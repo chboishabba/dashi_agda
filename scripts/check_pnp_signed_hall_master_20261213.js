@@ -48,6 +48,31 @@ function transportCampaign(){
  }return S
 }
 
+
+function regionalProfileCampaign(){
+ const L=require("./check_pnp_ndim_boundary_fabric_20261210.js");
+ let seed=6935,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n};
+ let S={sources:0,assignments:0,productive:0,nonforced:0,profiles:0,repairs:0,short:0,work:0};
+ for(let t=0;t<1600;t++){
+  let n=1+rnd(8),m=1+rnd(11),C=Array.from({length:m},()=>BigInt(1+rnd((1<<n)-1))),all=(1n<<BigInt(n))-1n;if(C.reduce((s,c)=>s|c,0n)!==all)continue;
+  let B=BigInt(rnd(1<<n)),target=rnd(m),P=new Map(),Q=new Map(),H=[];
+  for(let x=0;x<2**m;x++){S.assignments++;let seen=0n,ok=true;for(let i=0;i<m;i++)if(x>>i&1){if(seen&C[i]){ok=false;break}seen|=C[i]}if(!ok||(seen&~B)!==(all&~B))continue;let b=String(seen&B);P.set(b,1);if(x>>target&1)Q.set(b,1);H.push([x,b])}
+  let z=L.liveFold(n,C,1e7,{profile:{boundary:B,target},maxStates:65536,order:"natural"});if(z.status!=="PROFILE")throw Error("profile");
+  let A=new Map(z.parent),D=new Map(z.child);if(A.size!==P.size||D.size!==Q.size||[...P].some(([k])=>!A.has(k))||[...Q].some(([k])=>!D.has(k)))throw Error("image");
+  for(const [b,w] of [...A,...D])if(!H.some(([x,k])=>k===b&&BigInt(x)===BigInt(w)))throw Error("regional trace");
+  let productive=P.size===Q.size;if(productive!==z.productive)throw Error("productivity");
+  if(productive){S.productive++;if(H.some(([x])=>!(x>>target&1)))S.nonforced++;for(let [x,b] of H){if(!D.has(b))throw Error("reopen");S.repairs++}}
+  S.sources++;S.profiles+=P.size;S.work+=z.work;
+  if(t%5===0){let r=L.liveFold(n,C,z.work-1,{profile:{boundary:B,target},maxStates:65536,order:"natural"});if(r.status!=="UNKNOWN")throw Error("short");S.short++}
+ }
+ // Genuine exterior interface with both payments possible.
+ let C=[3n,9n,6n,12n,19n,25n],z=L.liveFold(5,C,100000,{profile:{boundary:16n,target:2}});
+ // Both boundary signatures can be supplied with target 2 only if
+ // the two straight alternatives at the other owner differ by row 4.
+ if(!z.productive||z.parent.length!==2||z.child.length!==2)throw Error("open seam");
+ return S
+}
+
 function campaign(){
 let seed=369123,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return (seed>>>8)%n};
 function make(k,parallel){let T=[],initial=[],next=Array(k).fill(-1);
@@ -122,7 +147,7 @@ for(let t=0;t<300;t++){let n=6+3*rnd(3),sets=null;
 
 // Connected high-nullity regular chart: >=6 distinct sets per element
 // before conditioning, no singleton row, no duplicate triple.
-let wide=[];let carryWide=[];let transportWide=[];
+let wide=[];let carryWide=[];let transportWide=[];let regionalWide=[];
 for(let n of [24,48,96,192])for(let degree of [6,9]){
  let R=totals(),diag=[];
  for(let t=0;t<4;t++){let sets=[],keys=new Set;
@@ -130,7 +155,7 @@ for(let n of [24,48,96,192])for(let degree of [6,9]){
   let adj=Array.from({length:n},()=>[]);for(const [a,b,c] of sets){adj[a].push(b,c);adj[b].push(a,c);adj[c].push(a,b)}
   let seen=new Set([0]),Q=[0];for(let i=0;i<Q.length;i++)for(const v of adj[Q[i]])if(!seen.has(v)){seen.add(v);Q.push(v)}if(seen.size!==n)throw Error("disconnected");
   for(let i=sets.length-1;i>0;i--){let j=rnd(i+1);[sets[i],sets[j]]=[sets[j],sets[i]]}
-  let a=x3c(n,sets);let tr=run(a,{collision:true,hallMaster:true,seedHall:true,affineHall:true,coverProjection:true,sectionTransport:true},2e6);transportWide.push({n,degree,t,status:tr.status,work:tr.work,pins:tr.transportPins??null,trials:tr.transportTrials??null,local:tr.transportWork??null});let c=run(a,{collision:true,hallMaster:true,seedHall:true,affineHall:true,coverProjection:true,normalHall:true,carryNormal:true},2e6);carryWide.push({n,degree,t,status:c.status,work:c.work,rank:c.rank??null,nullity:c.nullity??null,divisor:c.carryDivisor??null});for(let j=2;j<opts.length;j++){let z=run(a,opts[j],2e6);record(R[j],z);if(j===opts.length-1)diag.push([z.rank??null,z.nullity??null,z.hallBranches??null,z.reason??"witness"])}
+  let a=x3c(n,sets);let rg=run(a,{collision:true,hallMaster:true,seedHall:true,affineHall:true,coverProjection:true,regionalTransport:true},2e6);regionalWide.push({n,degree,t,status:rg.status,work:rg.work,pins:rg.regionalPins??null,probes:rg.regionalProbes??null,peak:rg.regionalPeak??null,local:rg.regionalWork??null});let tr=run(a,{collision:true,hallMaster:true,seedHall:true,affineHall:true,coverProjection:true,sectionTransport:true},2e6);transportWide.push({n,degree,t,status:tr.status,work:tr.work,pins:tr.transportPins??null,trials:tr.transportTrials??null,local:tr.transportWork??null});let c=run(a,{collision:true,hallMaster:true,seedHall:true,affineHall:true,coverProjection:true,normalHall:true,carryNormal:true},2e6);carryWide.push({n,degree,t,status:c.status,work:c.work,rank:c.rank??null,nullity:c.nullity??null,divisor:c.carryDivisor??null});for(let j=2;j<opts.length;j++){let z=run(a,opts[j],2e6);record(R[j],z);if(j===opts.length-1)diag.push([z.rank??null,z.nullity??null,z.hallBranches??null,z.reason??"witness"])}
  }wide.push({n,degree,results:R.slice(2),diag})
 }
 
@@ -152,7 +177,16 @@ if(!transportPartial)throw Error("partial productive control absent");
 // Every target has a two-column swap into any original section.
 for(let b of [2,4,8,16]){let n=3*b,sets=[];for(let i=0;i<b;i++)for(let j=0;j<b;j++)sets.push([i,b+j,2*b+j]);let a=x3c(n,sets),z=run(a,{...op,transportCap:1000000},2e6);if(z.status!=="WITNESS"||z.transportPins!==b)throw Error("connected transport");
  transportControls.push({n,connected:true,pins:z.transportPins,work:z.work,local:z.transportWork,patterns:z.transportPatterns})}
-return {transport:transportCampaign(),transportControls,transportPartial,transportWide,joint:jointWindowCampaign(),carry:carryCampaign(),directJoint,S,grow,X,planted,regular,unplanted,wide,carryWide};
+
+let regionalRings=[];
+for(let n of [4,16,64,192]){
+ let sets=[];for(let i=0;i<n;i++){sets.push([3*i,3*i+1,3*i+2],[3*i,3*((i+1)%n)+1,3*((i+1)%n)+2])}
+ let a=x3c(3*n,sets),direct=run(a,{...op,affineHall:false,coverProjection:false,hallMaster:true,masterNodes:1,hallRounds:1},2e6);
+ let z=run(a,{collision:true,hallMaster:true,seedHall:true,regionalTransport:true,regionalCap:1500000},2e6);
+ if(z.status!=="WITNESS"||z.regionalPins!==n)throw Error("regional ring "+JSON.stringify(z));
+ regionalRings.push({n,immediatePins:direct.transportPins,regionalPins:z.regionalPins,work:z.work,peak:z.regionalPeak,probes:z.regionalProbes,closed:z.regionalClosed})
+}
+return {regionalProfile:regionalProfileCampaign(),regionalRings,regionalWide,transport:transportCampaign(),transportControls,transportPartial,transportWide,joint:jointWindowCampaign(),carry:carryCampaign(),directJoint,S,grow,X,planted,regular,unplanted,wide,carryWide};
 }
 module.exports={campaign};
 if(require.main===module)console.log(JSON.stringify(campaign(),null,2));
