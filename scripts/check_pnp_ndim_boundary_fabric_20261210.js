@@ -676,5 +676,88 @@ function demandCampaign(){
  }
  return {checks,refusals}
 }
-module.exports={fold,parity,ternary,campaign,ternaryCampaign,liveFold,coupled,coupledOracle,liveCampaign,continuationPartition,continuationCampaign,auditHistory,reopenHistory,rankHistory,historyCampaign,signedHistory,signedCampaign,historyPoint,replayHistoryPrefix,sourcePointCampaign,historySession,verifyHistoryCheckpoint,checkpointCampaign,pullExactOne,pullCampaign,demandCampaign};
+function historyCredit(rows,cols,H,cap,saved=null){
+ const W=1+Math.ceil((rows+cols.length)/32),n=cols.length;
+ let work=0;const budget=Symbol();
+ function charge(k=1){if(!Number.isSafeInteger(k)||k<0)throw Error("credit charge");if(k>cap-work)throw budget;work+=k}
+ const add=(a,b)=>{const c=a+b;if(!Number.isSafeInteger(c)||c<0)throw RangeError("credit overflow");return c};
+ let A,source,owners,stage,zero,one,hard,scores,windows=0;
+ function rebuild(i,Z,O,B,next,pay){
+  const vs=owners[i],out=A.adj[i],result=[];let base=0,forced=-1,conflict=false;
+  for(const v of vs){pay();base=add(base,Z[v]);if(B[v]===1){if(forced>=0)conflict=true;forced=v}}
+  for(const arcs of out){
+   pay();let best=null;
+   if(!conflict)for(const [v,b] of arcs){
+    pay(W);if(forced>=0&&v!==forced||v>=0&&B[v]===0||next[b]===null)continue;
+    const local=v<0?base:add(base-Z[v],O[v]),loss=add(local,next[b].loss);
+    if(best===null||loss<best.loss)best={loss,v,b}
+   }
+   result.push(best)
+  }
+  return result
+ }
+ function replay(S,Z,O,B,pay){
+  if(S[0][0]===null)return {status:"EMPTY"};
+  let a=0,w=0n,covered=0n,chosen=[];
+  for(let i=0;i<owners.length;i++){pay(W);const z=S[i][a];ck(z!==null,"credit continuation");if(z.v>=0){const v=z.v,u=source[v];ck(!(covered&u),"credit overlap");covered|=u;w|=bit(v);chosen.push(v)}a=z.b}
+  ck(covered===(1n<<BigInt(rows))-1n,"credit coverage");
+  let loss=0;
+  for(let v=0;v<n;v++){pay(W);const b=Number((w>>BigInt(v))&1n);ck(B[v]<0||B[v]===b,"credit hard replay");loss=add(loss,b?O[v]:Z[v])}
+  ck(loss===S[0][0].loss,"credit loss replay");return {status:"WITNESS",witness:String(w),chosen,loss}
+ }
+ try{
+  if(!Number.isSafeInteger(cap)||cap<0)throw RangeError("credit cap");
+  A=auditHistory(rows,cols,H,charge);charge(W*(n+H.groups.length+1));
+  source=cols.slice();owners=H.groups.map(g=>g.vs.slice());stage=Array(n).fill(-1);
+  for(let i=0;i<owners.length;i++)for(const v of owners[i]){charge();ck(stage[v]===-1,"credit duplicate owner");stage[v]=i}
+  ck(stage.every(i=>i>=0),"credit missing owner");
+  zero=Array(n).fill(0);one=Array(n).fill(0);hard=Array(n).fill(-1);
+  if(saved){
+   checkHistoryScope(rows,source,H,saved,charge);
+   ck(Array.isArray(saved.zero)&&Array.isArray(saved.one)&&Array.isArray(saved.hard)&&saved.zero.length===n&&saved.one.length===n&&saved.hard.length===n&&Number.isSafeInteger(saved.windows)&&saved.windows>=0,"credit checkpoint shape");
+   for(let i=0;i<n;i++){charge();ck(Number.isSafeInteger(saved.zero[i])&&saved.zero[i]>=0&&Number.isSafeInteger(saved.one[i])&&saved.one[i]>=0&&[-1,0,1].includes(saved.hard[i]),"credit checkpoint entry")}
+   zero=saved.zero.slice();one=saved.one.slice();hard=saved.hard.slice();windows=saved.windows
+  }
+  scores=Array(owners.length+1);scores[owners.length]=[{loss:0,v:-1,b:0}];
+  for(let i=owners.length-1;i>=0;i--)scores[i]=rebuild(i,zero,one,hard,scores[i+1],charge);
+  if(replay(scores,zero,one,hard,charge).status==="EMPTY")return {status:"EMPTY",work}
+ }catch(e){if(e===budget)return {status:"UNKNOWN",work};throw e}
+ const openWork=work,order=H.groups.map(g=>g.j);
+ // The original archive and per-column loss factors are authoritative.
+ // Cached suffix minima are only an observer; no suboptimal arc is deleted.
+ function update(delta,allowance,commit){
+  let used=0,recomputed=0,dirty=new Set(),Z,O,B,S;
+  const stop=Symbol(),pay=(k=1)=>{if(!Number.isSafeInteger(k)||k<0)throw Error("credit charge");if(k>allowance-used)throw stop;used+=k};
+  try{
+   if(!Number.isSafeInteger(allowance)||allowance<0||!Array.isArray(delta))throw RangeError("credit update");
+   pay(3*n+owners.length+1);Z=zero.slice();O=one.slice();B=hard.slice();S=scores.slice();
+   for(const e of delta){
+    pay(W);const v=e.column,z=e.zero??0,o=e.one??0;
+    ck(Number.isSafeInteger(v)&&v>=0&&v<n&&Number.isSafeInteger(z)&&z>=0&&Number.isSafeInteger(o)&&o>=0&&(e.pin===undefined||e.pin===0||e.pin===1),"credit evidence");
+    if(e.pin!==undefined&&B[v]>=0&&B[v]!==e.pin)return {status:"EMPTY",work:used,recomputed,committed:false};
+    Z[v]=add(Z[v],z);O[v]=add(O[v],o);if(e.pin!==undefined)B[v]=e.pin;
+    if(z||o||e.pin!==undefined)dirty.add(stage[v])
+   }
+   // Recompute only dirty stages and their changed upstream minima.
+   // Same loss vector means predecessors cannot distinguish the update,
+   // even if local optimal choices or nonoptimal losses changed.
+   let changed=false;
+   for(let i=owners.length-1;i>=0;i--){
+    pay();if(!dirty.has(i)&&!changed)continue;
+    const next=rebuild(i,Z,O,B,S[i+1],pay),old=scores[i];recomputed++;
+    changed=false;for(let j=0;j<next.length;j++){pay();if((next[j]?.loss??null)!==(old[j]?.loss??null))changed=true}
+    S[i]=next
+   }
+   const result=replay(S,Z,O,B,pay);
+   if(commit&&result.status==="WITNESS"){zero=Z;one=O;hard=B;scores=S;windows=add(windows,1)}
+   return {...result,work:used,recomputed,committed:!!commit&&result.status==="WITNESS"}
+  }catch(e){if(e===stop)return {status:"UNKNOWN",work:used,recomputed,committed:false};throw e}
+ }
+ return {status:"VERIFIED",work:openWork,rows:A.adj.reduce((s,l)=>s+l.length,0),arcs:A.adj.reduce((s,l)=>s+l.reduce((t,a)=>t+a.length,0),0),
+  observe(delta,allowance){return update(delta,allowance,true)},
+  candidate(delta,allowance){return update(delta,allowance,false)},
+  checkpoint(){return {version:1,rows,source:source.map(String),order:order.slice(),zero:zero.slice(),one:one.slice(),hard:hard.slice(),windows}}
+ }
+}
+module.exports={historyCredit,fold,parity,ternary,campaign,ternaryCampaign,liveFold,coupled,coupledOracle,liveCampaign,continuationPartition,continuationCampaign,auditHistory,reopenHistory,rankHistory,historyCampaign,signedHistory,signedCampaign,historyPoint,replayHistoryPrefix,sourcePointCampaign,historySession,verifyHistoryCheckpoint,checkpointCampaign,pullExactOne,pullCampaign,demandCampaign};
 if(require.main===module)console.log(JSON.stringify({binary:campaign(),ternary:ternaryCampaign(),live:liveCampaign(),continuation:continuationCampaign(),history:historyCampaign(),signed:signedCampaign(),sourcePoints:sourcePointCampaign(),checkpoints:checkpointCampaign(),pull:pullCampaign()},null,2));
