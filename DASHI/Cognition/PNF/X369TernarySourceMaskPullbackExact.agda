@@ -528,3 +528,19 @@ module CreditHitComplement where
   hitMissTotal (true ∷ xs) = cong suc (hitMissTotal xs)
   hitMissTotal (false ∷ xs) =
     trans (+-suc (hits xs) (misses xs)) (cong suc (hitMissTotal xs))
+
+-- Actual local block-reset transport. This is not a continuous-history
+-- generation theorem. The zero older-coordinate coefficient forgets
+-- the root prefix; therefore a return inverse must NOT be assumed.
+module ObservableBlockTransport where
+  olderZeroForgets : ∀ j v x y z →
+    F3.triAdd j (F3.triAdd (F3.triMul F3.triZero x) (F3.triMul v z))
+    ≡ F3.triAdd j (F3.triAdd (F3.triMul F3.triZero y) (F3.triMul v z))
+  olderZeroForgets j v x y z
+    rewrite F3.triMul-zeroˡ x | F3.triMul-zeroˡ y = refl
+
+  nonzeroRouteSquare : ∀ r → F3.triIsZero r ≡ false →
+    F3.triMul r r ≡ F3.triOne
+  nonzeroRouteSquare Base.tri-low ()
+  nonzeroRouteSquare Base.tri-mid p = refl
+  nonzeroRouteSquare Base.tri-high p = refl
