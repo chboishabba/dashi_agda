@@ -46,3 +46,12 @@ Latest [TG100/101 original endpoint owner](https://github.com/chboishabba/dashi_
 ## 8. Verification
 
 Local Python/SymPy checker executed under timeout90; exact script blob 358ba75f3d6ecf975de5ddc30bd6d2224792c4b4. Counts above refer to actual executed tests, not continuum proof verification. No Agda/Lean executable found; no formal kernel, native GPU, CI, rendering or master mutation. Mathematical statements remain analytical derivations, not independently peer reviewed.
+
+
+## Final specialist reconciliation and verification
+
+- [Paper11 435f4f3c](https://github.com/chboishabba/dashi_agda/commit/435f4f3cd12f89560d329980f3fa81d1f3e431b6) canonical paired-plane absorption, preserving concurrent 8f1ea405 joint F3/Hall min-plus and integer carry normal (reported high-nullity result still 20/32, largest eight UNKNOWN). No raw/native replay in this portfolio pass.
+- [Pleccative 9c993704](https://github.com/chboishabba/dashi_agda/commit/9c993704f617646f518421d3910a9f672aca0a73) actual full finite FFT recursion added to canonical source.
+- [YM 02c3ffb7 HR1–4](https://github.com/chboishabba/dashi_agda/blob/02c3ffb7c934fc408f49671bd3ce912d778ce576/Docs/physics/YMClayP408HyperfabricRepairReturn20261213.md): actual stationary finite-cutoff residual coercivity, regular-fibre comparison with exceptional absolute norm cost, exact shifted Schur complement and retained physical metric M0. On an admitted pivot D>=r I, S0>=gamma M0 gives eta=gamma r/(gamma+r) by resolvent comparison. Fresh pivots and witness-relative exceptional costs are required, not implied by earlier local bound. Reported specialist 17,558 finite controls not independently replayed here; no common physical eta, B2/L5 remains open. Both Clay flags false.
+- [Executed checker](../../scripts/check_portfolio64.py) read back from repository with exact Git blob 358ba75f3d6ecf975de5ddc30bd6d2224792c4b4. [Scalar Lean candidates](../../Artifacts/portfolio/Portfolio64EnergySpectralReturn.lean) source-written only. TeX bodies synchronized, not built; no master change, CI invocation, native or proof-kernel acceptance.
+

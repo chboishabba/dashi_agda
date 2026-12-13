@@ -159,4 +159,9 @@ In the selected actual block chart, $D(u,v)=(u+v,-u+2v)$ and the balanced digit 
 \subsection*{Portfolio pass 63: minimality and parallel composition}
 From each reachable carry, feed three zero input pairs. The resulting words distinguish all thirteen carries (three distinct prefixes at length one, nine at length two, thirteen at length three). Thus any deterministic causal synchronous transducer for this selected chart needs at least thirteen states; the existing one attains that bound. For known input words, entering carry $c_i=(T_{i-1}\circ\cdots\circ T_0)(0)$ can be computed by an associative prefix scan of fixed thirteen-entry transition maps, with linear work and logarithmic parallel depth. This is a scoped algorithmic bound, not native GPU execution or a lower bound for other charts.
 
+
+
+\subsection*{Portfolio pass 64: full finite character recursion}
+For $X_n=\mathbb Z^2/D^n\mathbb Z^2$, split $x=d e_1+Dz$ and choose dual extensions $y=y_0+(D^T)^{n-1}t e_1$, with $d,t\in\{-1,0,1\}$. The actual character is $\chi_y(x)=\exp(2\pi i y^T D^{-n}x)$, whose restriction to $Dz$ is the depth-$(n-1)$ character of $y_0$. Thus the unnormalized transform is $\widehat f_n(y)=\sum_d\overline{\chi_y(de_1)}\widehat f_d(y_0)$, with $f_d(z)=f(de_1+Dz)$. Reuse of child transforms gives $O(n3^n)$ scalar operations per block, and $O(n81^n)$ on known dense four-block coordinates. Chart acquisition, precision, phase generation and native cost remain explicit. This is not the independent-trit Walsh transform.
+
 \end{document}
