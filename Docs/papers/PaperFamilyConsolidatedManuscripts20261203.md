@@ -1,5 +1,11 @@
 # Consolidated publication manuscripts — 3 December 2026
 
+
+## 13 December — portfolio pass 61
+
+[Proof and live specialist source ledger](../proofs/Portfolio61EnergyAllocationRootSystemRamifiedSmith20261213.md). Fourteen portfolio manuscript bodies updated; canonical Paper 11 and Pleccative continued on their own branches. Historical YM intake and collaborative ESD authority unchanged. No kernel, native, typeset or physical promotion.
+
+
 ## 13 December — portfolio pass 57
 
 [Source-specific proof ledger](../proofs/Portfolio57FrequencyStableSourceSelection20261213.md): actual scalar short-slab F8 frequency-stable differentiated hierarchy and wall L²-time tail; mixed-helicity common dissipation concentration; full trinification commutant and cubic contractions; same-source GNS commutant density; ramified imaginary dual alias and minimum-norm residual. YM #1589 1dd71063 unchanged: full signed periodic response remains open. Historical YM intake and collaborative ESD stable. Canonical PNP and pleccative follow-up separately; no new physical/complexity flags, native/CI/kernel or typeset acceptance. Sibling manuscript discovery incomplete.

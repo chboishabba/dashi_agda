@@ -23,3 +23,11 @@ Reuse actual four-block Eisenstein Lambda, D=I-W, D²=-3W with W integral unimod
 
 ## Verification
 Local exact Python/SymPy executed: 72 roots, 5184 reflection pairs, rational rank six and connected graph; 8190 binary equal-parcel rearrangement controls across n=1..12; 13 single-block Smith depths 0..12. Analytical derivations not kernel accepted. No Agda/Lean/native replay, CI, rendering or master mutation.
+
+
+## Final specialist reconciliation within pass 61
+
+- [YM #1589 ff6bc939](https://github.com/chboishabba/dashi_agda/blob/ff6bc9397189ae8263488ae4986ed4522e8a2cec/Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md): PV2 local fixed-word late-window projection reduction; PV3 retains signed collar, moving insertion and exterior term; PV5–PV6 use independent inside/outside completions conditional on the SAME collar. The exterior mean survives even when the rectangle vanishes. Resolve their combined signed pairing relative to the original E/D normalization, not another rectangle-only upper bound. No uniform word/clock control; B2/L5 remains decisive.
+- [Paper 11 canonical commit 06e8eaba](https://github.com/chboishabba/dashi_agda/commit/06e8eabac5ba641e72989f6208074f0cc9f726a1): exact binary character reachability of relaxed whole-pair matching by usable SCC edges and alternating-cycle potentials. 1050 deterministic small random support-mask controls passed against exhaustive matching/bit choices; no raw source/native/kernel replay. Original third-row distinctness and C1/C2 universal clock remain. A concurrent head move prevented the first lease; the subsequent file-SHA-guarded update preserved the new specialist text.
+- [Pleccative canonical commit d83b8ee9](https://github.com/chboishabba/dashi_agda/commit/d83b8ee993ad7f15c4ca7a1be928209a99648415): actual Smith-depth carry constraint added to original manuscript.
+

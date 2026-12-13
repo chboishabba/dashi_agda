@@ -107,3 +107,9 @@ Historical YM source audit preserved; collaborative ESD text untouched; no exhau
 - [Pleccative](https://github.com/chboishabba/dashi_agda/blob/dd008e6870e215dbfb2078653309a07ff654bc8b/Docs/papers/PleccativeTrialecticDivisionWeld20261210.md): actual fibre-local character inverse and representative phase, conditional partial-transform cost. No native speed or full E8 transform claim.
 
 Historical YM source-intake authority unchanged, collaborative ESD text unchanged, no new sibling inventory search. No native/kernel/CI/typeset, no master mutation or physical/Clay flag promotion. Existing adverse controls retained.
+
+
+### Final pass 61 specialist head reconciliation
+
+[Paper 11 06e8eaba](https://github.com/chboishabba/dashi_agda/commit/06e8eabac5ba641e72989f6208074f0cc9f726a1) binary parity relaxation; [Pleccative d83b8ee9](https://github.com/chboishabba/dashi_agda/commit/d83b8ee993ad7f15c4ca7a1be928209a99648415) exact Smith-depth carry; [YM ff6bc939](https://github.com/chboishabba/dashi_agda/blob/ff6bc9397189ae8263488ae4986ed4522e8a2cec/Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md) actual shared-collar mean and rectangle. The proof ledger preserves the remaining signed relative estimate, universal acquisition clock and native/kernel boundaries.
+
