@@ -18,6 +18,7 @@ import DASHI.Interop.SLRSharedEvidenceReducerExact as Reducer
 import DASHI.Education.DigitalESDOpenAxisStudyPartWorldExact as W
 import DASHI.Education.DigitalESDSLRSourceReviewBridgeExact as SLR
 import DASHI.Reasoning.PredicateNormalFormEvidenceAuditExact as PNF
+import DASHI.Reasoning.EvidenceDesignAdmissibilityExact as Design
 import DASHI.Core.AffectedDependencyClosureExact as Dep
 import DASHI.Core.ConsumerDescentMinimalObserverExact as D
 
@@ -48,6 +49,30 @@ spanRevisionExact pull = trans
   (Reducer.retainedSourceRevision (Reducer.sharedReducerMaterializeLazySpan (request pull)))
   (requestRevisionWeld pull)
 
+-- Revision equality by itself cannot establish occurrence containment.
+-- Text offsets are Unicode scalar positions in one pinned canonical text;
+-- structured providers must first supply an exact canonical range mapping.
+record TextSpanContains (outer inner : E.EvidenceSpan) : Set where
+  constructor textSpanContains
+  field
+    outerStart outerEnd innerStart innerEnd : Nat
+    outerRange : E.spanKind outer ≡ E.textRange outerStart outerEnd
+    innerRange : E.spanKind inner ≡ E.textRange innerStart innerEnd
+    sameRevision : E.spanSourceRevisionRef outer ≡ E.spanSourceRevisionRef inner
+    startsInside : outerStart ≤ innerStart
+    nonemptyInner : innerStart < innerEnd
+    endsInside : innerEnd ≤ outerEnd
+open TextSpanContains public
+
+containsCompose : ∀ {a b c} → TextSpanContains a b → TextSpanContains b c →
+  TextSpanContains a c
+containsCompose ab bc with trans (sym (innerRange ab)) (outerRange bc)
+... | refl = textSpanContains
+  (outerStart ab) (outerEnd ab) (innerStart bc) (innerEnd bc)
+  (outerRange ab) (innerRange bc) (trans (sameRevision ab) (sameRevision bc))
+  (≤-trans (startsInside ab) (startsInside bc)) (nonemptyInner bc)
+  (≤-trans (endsInside bc) (endsInside ab))
+
 -- One body occurrence and one reference-list occurrence, with an exact
 -- citing revision; the target work identity is not a claim-support receipt.
 record CitationUse (scope : W.StudyWorldScope) : Set where
@@ -61,6 +86,9 @@ record CitationUse (scope : W.StudyWorldScope) : Set where
     sameCitingRevision : revision statementPull ≡ revision referencePull
     occurrencePull : PartPull scope citingStudy citingPart
     occurrenceRevision : revision occurrencePull ≡ revision statementPull
+    groupPull : PartPull scope citingStudy citingPart
+    groupInsideStatement : TextSpanContains (spanOf statementPull) (spanOf groupPull)
+    markerInsideGroup : TextSpanContains (spanOf groupPull) (spanOf occurrencePull)
     citationOccurrence : String
     statement : PNF.PredicateNormalAssertion
     obligation : PNF.AssertionObligation
@@ -120,6 +148,30 @@ record ReviewedCitationUse {scope : W.StudyWorldScope} {use : CitationUse scope}
   field
     locatedReview : ReviewedReentry entry axis
     warrant : Warrants locatedReview
+
+-- A source-specific design finding must name the *same* obligation.
+-- A partial finding is retained, not silently promoted to full closure.
+record CitationFinding {scope : W.StudyWorldScope} (use : CitationUse scope) : Set where
+  constructor citationFinding
+  field
+    finding : Design.EvidenceForObligation
+    obligationIsExact : Design.obligation finding ≡ obligation use
+open CitationFinding public
+
+data WholeObligationPaid {scope : W.StudyWorldScope} {use : CitationUse scope}
+    (review : CitationFinding use) : Set where
+  wholePaid : Design.finding (finding review) ≡ Design.fullyAdmissible →
+    WholeObligationPaid review
+
+partialCannotPayWhole : ∀ {scope} {use : CitationUse scope}
+  (review : CitationFinding use) →
+  Design.finding (finding review) ≡ Design.partiallyAdmissible →
+  WholeObligationPaid review → ⊥
+partialCannotPayWhole review partial (wholePaid full) =
+  different (trans (sym partial) full)
+  where
+  different : Design.partiallyAdmissible ≡ Design.fullyAdmissible → ⊥
+  different ()
 
 -- Same exact request can share materialization, but two occurrences must
 -- retain their distinct use/obligation/review records. This lemma is
