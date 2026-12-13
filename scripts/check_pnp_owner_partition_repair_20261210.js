@@ -130,6 +130,12 @@ function makeDual(sup,R,V,pay,options,weighted){
       stats.defectMoves+=a.moves;stats.defectRecolourMoves+=a.recolourMoves;stats.defectLongMoves+=a.longMoves;stats.defectMaxLength=Math.max(stats.defectMaxLength,a.maxLength)
      }catch(e){if(e!==cut)throw e}
     }
+    if((!a||a.debt)&&options.rootExchange.bidi){
+     const cut=Symbol();let allowance=Math.floor(left/2);try{
+      const b=require('./check_pnp_bidi_cycle_constituents_20261213.js').compose(k,coords,A,p,q,a?.chosen??z.chosen,(n=1)=>{if(n>allowance)throw cut;charge(n);allowance-=n},{shortest:true});
+      if(!b.debt){stats.exchangeMoves+=b.moves;stats.exchangeWitness++;stats.dualRootWitness++;return b.chosen}
+     }catch(e){if(e!==cut)throw e}
+    }
     if(!a||a.debt)a=engine.exchange(k,coords,A,p,q,z.chosen,charge,options.rootExchange.length,options.rootExchange.plateau??0);stats.exchangeMoves+=a.moves;stats.exchangeNeutralMoves+=a.neutralMoves??0;stats.exchangeNeutralProbes+=a.neutralProbes??0;if(!a.debt){stats.exchangeWitness++;stats.dualRootWitness++;return a.chosen}}catch(e){if(e!==stop)throw e}}
   }return null
  }
