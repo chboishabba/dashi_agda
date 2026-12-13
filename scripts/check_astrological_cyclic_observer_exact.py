@@ -1,27 +1,58 @@
 #!/usr/bin/env python3
-"""Exact finite controls for the astrology cyclic-observer weld.
+"""Exact finite regression for the astrological cyclic-observer weld.
 
-This checks repository-native finite indexing and harmonic arithmetic only.
-It does not test astrological efficacy or identify distinct DASHI carriers.
+External numeric calibration:
+NASA/JPL Solar System Dynamics, Planetary Physical Parameters
+https://ssd.jpl.nasa.gov/planets/phys_par.html
+
+The decimal sidereal orbital periods are treated as exact decimal source
+literals for this regression. This checks finite arithmetic and observer-grid
+relationships only. It does not claim astrological causation or prediction.
 """
+from fractions import Fraction
 
-def archetype(d: int) -> str:
-    if d == 0:
-        return "liminal0"
-    names = (
-        "aries", "taurus", "gemini", "cancer", "leo", "virgo",
-        "libra", "scorpio", "sagittarius", "capricorn", "aquarius", "pisces",
-    )
-    return names[(d - 1) % 12]
+
+def q(decimal_text: str) -> Fraction:
+    whole, frac = decimal_text.split(".")
+    sign = -1 if whole.startswith("-") else 1
+    digits = whole.lstrip("-") + frac
+    return sign * Fraction(int(digits), 10 ** len(frac))
+
+
+JPL_YEARS = {
+    "Mercury": q("0.2408467"),
+    "Venus": q("0.61519726"),
+    "Earth": q("1.0000174"),
+    "Mars": q("1.8808476"),
+    "Jupiter": q("11.862615"),
+    "Saturn": q("29.447498"),
+    "Uranus": q("84.016846"),
+    "Neptune": q("164.79132"),
+}
+
+
+def synodic(a: Fraction, b: Fraction) -> Fraction:
+    return 1 / abs(1 / a - 1 / b)
+
+
+def degree_archetype(d: int) -> int | None:
+    assert 0 <= d < 30
+    return None if d == 0 else 1 + ((d - 1) % 12)
 
 
 def main() -> None:
-    assert [archetype(d) for d in (1, 13, 25)] == ["aries"] * 3
-    assert [archetype(d) for d in (11, 23)] == ["aquarius"] * 2
-    assert archetype(29) == "leo"
+    assert 12 * 30 == 360
+    assert 36 * 10 == 360
+    assert 5 * 72 == 360
+    assert 6 * 60 == 360
+    assert 4 * 90 == 360
+    assert 3 * 120 == 360
+    assert 2 * 180 == 360
 
-    absolute = {(sign, local) for sign in range(12) for local in range(30)}
-    assert len(absolute) == 360
+    assert [degree_archetype(d) for d in (1, 13, 25)] == [1, 1, 1]
+    assert [degree_archetype(d) for d in (11, 23)] == [11, 11]
+    assert degree_archetype(29) == 5
+    assert degree_archetype(0) is None
 
     critical = {
         "cardinal": {0, 13, 26},
@@ -32,20 +63,27 @@ def main() -> None:
     assert 22 not in critical["fixed"]
     assert 17 in critical["mutable"]
 
-    aspects = {2: 180, 3: 120, 4: 90, 5: 72, 6: 60}
-    assert all(360 // k == degrees for k, degrees in aspects.items())
+    tv, te = JPL_YEARS["Venus"], JPL_YEARS["Earth"]
+    sve = synodic(tv, te)
+    five_synodic = 5 * sve
+    eight_earth = 8 * te
+    relative_error = abs(five_synodic - eight_earth) / eight_earth
 
-    phase36_cardinality = 36
-    local_degree_cardinality = 30
-    assert phase36_cardinality != local_degree_cardinality
-    assert 360 % 9 == 0 and 360 % 6 == 0 and 360 % 3 == 0
+    assert relative_error < Fraction(1, 1000)
+    assert five_synodic != eight_earth
 
-    print("PASS 30->12 Stojanovic residue mapping")
-    print("PASS exact 12x30 = 360 absolute-degree index")
-    print("PASS modality-indexed traditional critical-degree sets")
-    print("PASS C2/C3/C4/C5/C6 equal-angle aspect controls")
-    print("PASS divisibility does not promote carrier identity")
-    print("BOUNDARY finite arithmetic only; no astrological efficacy claim")
+    resonance_error = abs(8 * te - 13 * tv) / (8 * te)
+    assert resonance_error < Fraction(1, 1000)
+    assert 8 * te != 13 * tv
+
+    print("PASS existing 360 grid refines C2/C3/C4/C5/C6/Phase36/sign-degree grids")
+    print("PASS 30->12 degree-theory residue mapping with zero kept separate")
+    print("PASS modality-indexed traditional critical-degree controls")
+    print(f"PASS JPL Venus-Earth synodic years = {float(sve):.9f}")
+    print(f"PASS 5 synodic vs 8 Earth relative mismatch = {float(relative_error):.9%}")
+    print(f"PASS 13 Venus vs 8 Earth relative mismatch = {float(resonance_error):.9%}")
+    print("BOUNDARY fivefold recurrence is a near resonance, not exact physical periodicity")
+    print("BOUNDARY no astrological semantic efficacy inferred from orbital arithmetic")
 
 
 if __name__ == "__main__":
