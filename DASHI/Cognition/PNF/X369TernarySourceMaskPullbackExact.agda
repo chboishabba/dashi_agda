@@ -324,3 +324,44 @@ routeBlendNegative : ∀ t h → routeBlend Base.tri-high t h ≡ F3.triMul Base
 routeBlendNegative t h =
   trans (cong (F3.triAdd (F3.triMul Base.tri-high t)) (F3.triMul-zeroˡ h))
     (F3.triAdd-identityʳ (F3.triMul Base.tri-high t))
+
+-- Persistent reset-window credit is pointwise in the original learned
+-- coefficient member; hard obstruction absorbs, ordinary loss adds.
+-- Keep these counters outside the primitive ternary learned carrier.
+module RetainedCredit where
+  open import Data.Nat using (ℕ; zero) renaming (_+_ to _⊕_)
+  open import Data.Nat.Properties using (+-assoc; +-identityˡ)
+  open import Agda.Builtin.Maybe using (Maybe; just; nothing)
+  open import Data.List.Base using (List; []; _∷_; _++_)
+
+  creditJoin : Maybe ℕ → Maybe ℕ → Maybe ℕ
+  creditJoin (just a) (just b) = just (a ⊕ b)
+  creditJoin (just a) nothing = nothing
+  creditJoin nothing b = nothing
+
+  creditJoinAssoc : ∀ a b c →
+    creditJoin (creditJoin a b) c ≡ creditJoin a (creditJoin b c)
+  creditJoinAssoc nothing b c = refl
+  creditJoinAssoc (just a) nothing c = refl
+  creditJoinAssoc (just a) (just b) nothing = refl
+  creditJoinAssoc (just a) (just b) (just c) = cong just (+-assoc a b c)
+
+  creditFold : List (Maybe ℕ) → Maybe ℕ
+  creditFold [] = just zero
+  creditFold (a ∷ as) = creditJoin a (creditFold as)
+
+  creditIdentity : ∀ a → creditJoin (just zero) a ≡ a
+  creditIdentity nothing = refl
+  creditIdentity (just a) = cong just (+-identityˡ a)
+
+  creditFoldAppend : ∀ xs ys →
+    creditFold (xs ++ ys) ≡ creditJoin (creditFold xs) (creditFold ys)
+  creditFoldAppend [] ys = Relation.Binary.PropositionalEquality.sym (creditIdentity (creditFold ys))
+  creditFoldAppend (a ∷ as) ys =
+    trans (cong (creditJoin a) (creditFoldAppend as ys))
+      (Relation.Binary.PropositionalEquality.sym (creditJoinAssoc a (creditFold as) (creditFold ys)))
+
+  resetWindowCost : ∀ {C Z : Set} (trace : C → Z)
+    (cost : C → Z → Maybe ℕ) (c : C) (z : Z) →
+    trace c ≡ z → cost c z ≡ cost c (trace c)
+  resetWindowCost trace cost c .(trace c) refl = refl
