@@ -89,7 +89,7 @@ def lift(patches,x):
     return x
 
 
-def productive_polarity(F,n,i,rows,cap,width=4):
+def productive_polarity(F,n,i,rows,cap,width=4,constituents=None):
     """Reuse exact local projection. A single polarity must occur in every
     admitted boundary/syndrome key. Return its uniform conditional fraction,
     not a claim that any key is globally inhabited. Refusal is UNKNOWN."""
@@ -106,6 +106,9 @@ def productive_polarity(F,n,i,rows,cap,width=4):
     calls=0
     for D in sorted(candidates,key=lambda d:(len(d),d)):
         if i not in D or used>=cap:continue
+        if constituents is not None:
+            c,cost=constituents.probe(F,n,D,rows,i,cap-used,width);used+=cost
+            if c is not None:return dict(c,used=used,calls=calls)
         P,cost=project(F,n,D,cap-used,width,rows,observe=i);used+=cost;calls+=1
         if P is None:continue
         bill=1+len(P['table'])*(2+len(D)+len(P['S'])+len(rows))
@@ -123,3 +126,122 @@ def productive_polarity(F,n,i,rows,cap,width=4):
             q=fraction[d]
             return dict(status='PRODUCTIVE',bit=d,ratio=(q.numerator,q.denominator),D=D,S=P['S'],keys=len(P['table']),used=used,calls=calls)
     return dict(status='UNKNOWN',used=used,calls=calls)
+
+class ProductiveConstituents:
+    """Bounded bank of canonical *operations*, not residuals or witness tables.
+
+    Role zero is the observed bit; other interior roles are ordered by original
+    label. An operation is an XOR mask on these roles. A program covers every
+    bad local point by at least one admitted mask, preserving the entire local
+    boundary and F3 contribution. Different charts can admit the same program.
+    Each mask is injective, so a program of m masks certifies rho >= 1/(m+1).
+    Every attachment is checked against the new ORIGINAL touched clauses and
+    restricted affine rows. No negative cache and no universal width claim.
+    """
+    def __init__(self,capacity=64,patch_cap=20000):
+        if capacity<0 or patch_cap<0:raise ValueError('constituent bounds')
+        self.capacity=capacity;self.patch_cap=patch_cap;self.bank={}
+        self.stats=dict(probes=0,attachments=0,hits=0,discovered=0,rejected=0,refused=0,work=0)
+
+    def probe(self,F,n,D,rows,observe,cap,width):
+        cap=min(cap,self.patch_cap);used=0
+        class Refusal(Exception):pass
+        def pay(k=1):
+            nonlocal used
+            if k>cap-used:raise Refusal
+            used+=k
+        def finish(receipt=None):
+            self.stats['work']+=used
+            return receipt,used
+        self.stats['probes']+=1
+        try:
+            scan=1+sum(1+len(c) for c in F)+len(rows)*(n+1)+len(D)
+            pay(scan)
+            if not D or observe not in D or any(not 0<=i<n for i in D) or any(not 1<=abs(l)<=n for c in F for l in c) or any(len(r)!=n for r in rows):raise ValueError('source')
+            I=set(D);H=tuple(c for c in F if any(abs(l)-1 in I for l in c))
+            S=tuple(sorted({abs(l)-1 for c in H for l in c}-I))
+            if len(D)>width or len(S)>width:return finish()
+            roles=(observe,)+tuple(i for i in D if i!=observe)
+            k=len(roles);p=k+len(S)
+            # Bound materialisation before allocating any packed chart.
+            if p>16:return finish()
+            N=1<<p;W=(N+31)//32;pay(1+(p+1)*(W+1)**2)
+            allbits=(1<<N)-1
+            pos=[]
+            for j in range(p):
+                block=1<<j;pos.append((allbits//((1<<block)+1))<<block)
+            index={v:j for j,v in enumerate(roles+S)}
+            Hmask=allbits
+            for c in H:
+                pay((len(c)+1)*(W+1));cm=0
+                for l in c:
+                    q=pos[index[abs(l)-1]];cm|=q if l>0 else allbits^q
+                Hmask &= cm
+            if not Hmask:return finish() # existing exact producer owns EMPTY
+            valid_cache={}
+            def valid(mask):
+                if mask in valid_cache:
+                    pay();return valid_cache[mask]
+                if mask<=0 or mask>=1<<k or not mask&1:raise AssertionError('role mask')
+                changed=tuple(j for j in range(k) if mask>>j&1)
+                z=Hmask
+                for j in changed:
+                    pay(4*(W+1));lo=allbits^pos[j];shift=1<<j
+                    z=((z&lo)<<shift)|((z&pos[j])>>shift)
+                if rows:
+                    # Compute the admissible SAME-syndrome input points on
+                    # interior roles alone. Exterior coordinates are unchanged.
+                    d=1<<k;safe=0
+                    pay(d*(1+len(rows)*(len(changed)+1))+W+1)
+                    for a in range(d):
+                        if all(sum(r[roles[j]]*(1-2*((a>>j)&1)) for j in changed)%3==0 for r in rows):safe|=1<<a
+                    # Replicate the same interior mask across all boundary bits.
+                    pay((W+1)**2);z &= safe*(allbits//((1<<d)-1))
+                pay(W+1);valid_cache[mask]=z
+                return z
+            def accept(b,program,origin):
+                # A mask program needs no exact histogram. On an inhabited
+                # parent the selected child has positive conditional fraction.
+                pay(1+len(program)+len(roles)+len(S));self.stats['attachments']+=1
+                return dict(status='PRODUCTIVE',bit=b,ratio=(1,1+len(program)),D=tuple(D),S=S,
+                            constituent=dict(roles=roles,masks=tuple(program),origin=origin))
+            bad_by_bit=[]
+            for b in (0,1):
+                pay(W+1);bad=Hmask & (pos[0] if b==0 else allbits^pos[0])
+                if not bad:return finish(accept(b,(),'trivial'))
+                bad_by_bit.append((b,bad))
+                pay()
+                program=self.bank.get(k)
+                if program is not None:
+                    pay(1+len(program))
+                    rest=bad
+                    for mask in program:
+                        pay(W+1);rest &= ~valid(mask)
+                        if not rest:break
+                    if not rest:
+                        receipt=accept(b,program,'transport');self.stats['hits']+=1
+                        return finish(receipt)
+                    self.stats['rejected']+=1
+            for b,bad in bad_by_bit:
+                # Discover only demanded operations, greedily cover remaining
+                # bad points. Do not enumerate boundary-key histograms.
+                rest=bad;program=[]
+                pay(1<<(k-1))
+                for mask in sorted(range(1,1<<k,2),key=lambda v:(v.bit_count(),v)):
+                    pay(W+1);q=rest&valid(mask)
+                    if not q:continue
+                    rest ^= q;program.append(mask)
+                    if not rest:break
+                if not rest:
+                    receipt=accept(b,program,'discovery')
+                    pay(1+len(program))
+                    if self.capacity:
+                        if k not in self.bank and len(self.bank)==self.capacity:
+                            self.bank.pop(next(iter(self.bank)))
+                        self.bank[k]=tuple(program)
+                    self.stats['discovered']+=1
+                    return finish(receipt)
+            return finish()
+        except Refusal:
+            self.stats['refused']+=1
+            return finish()
