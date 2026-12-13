@@ -4476,3 +4476,8 @@ For TB7 the average of the two endpoint intensities is a positive exterior weigh
 ### TG91 — dyadic weak-channel first-moment resolution
 
 [Analytical owner](../../physics/YMClayP408RetainedBridgeAmplification20261210.md#tg91--dyadic-conditional-reflection-first-moment-and-signed-score-pairing). DR1–7 recover the entire conditional-channel first moment and its signed dual pairing with explicit inverse-free depth errors, differentiate both projections on the actual moving measure, and bound integrated angle truncation by its two endpoint errors on a nonvanishing path. The surviving signed regular response, weak-channel physical control and common L5 margin remain open. 7611 exact controls PASS; Lean scalar source-written only; both flags false.
+
+
+### TG92 — endpoint-paid generated mark response
+
+[Analytical owner](../../physics/YMClayP408RetainedBridgeAmplification20261210.md#tg92--endpoint-paid-generated-mark-response). ER1–6 differentiate the exact positive cube-generated mark quotient on the original R=Q join B marginal. The full score is S_Q plus the conditional endpoint-likelihood correction Delta_B minus half the endpoint score; Delta_B is supported on affected cubes under literal coordinate factorization, and its Q-predictable marked direction cancels. The integrated generated-mark replacement is paid at its two endpoint angles under both finite-cutoff nonvanishing guards; dyadic errors can be added there. Actual signed regular response, physical weak-channel control, anchor integration and L5 remain open. 6505 exact local controls PASS; Lean source-written only; both flags false.

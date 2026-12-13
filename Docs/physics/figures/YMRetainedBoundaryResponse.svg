@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="580" viewBox="0 0 1000 580">
+<rect width="1000" height="580" fill="#f8fafc"/><g font-family="sans-serif" fill="#182638">
+<text x="40" y="46" font-size="26" font-weight="bold">Retained cube response: the endpoints still matter</text>
+<text x="40" y="77" font-size="16">Conditioning on the retained grid does not necessarily retain the reflected endpoints.</text>
+<rect x="40" y="110" width="920" height="210" rx="12" fill="#e1eaf5" stroke="#56718f"/>
+<text x="60" y="139" font-size="18" font-weight="bold">Original full Wilson law</text>
+<g stroke="#657f99" stroke-width="2"><rect x="75" y="165" width="215" height="118" rx="8" fill="#fff"/><rect x="335" y="165" width="215" height="118" rx="8" fill="#fff"/><rect x="595" y="165" width="215" height="118" rx="8" fill="#fff"/></g>
+<rect x="316" y="152" width="14" height="145" fill="#b3c9e4"/><rect x="576" y="152" width="14" height="145" fill="#b3c9e4"/>
+<text x="94" y="193" font-size="18" font-weight="bold">Cube 1</text><text x="94" y="222" font-size="16">Mark + score</text><text x="94" y="247" font-size="14">Moving mark term</text>
+<text x="354" y="193" font-size="18" font-weight="bold">Cube 2</text><text x="354" y="222" font-size="16">Score + endpoint</text><text x="354" y="247" font-size="14">Boundary correction</text>
+<text x="614" y="193" font-size="18" font-weight="bold">Cube 3</text><text x="614" y="222" font-size="16">Score only</text><text x="614" y="247" font-size="14">No extra correction</text>
+<path d="M 533 153 V 300" stroke="#b45309" stroke-width="4" stroke-dasharray="8 5"/><text x="550" y="307" font-size="14" fill="#92400e">B cuts through cube 2</text>
+<text x="831" y="183" font-size="15">Blue seams:</text><text x="831" y="205" font-size="15">retained Q</text>
+<rect x="40" y="350" width="920" height="100" rx="10" fill="#fff" stroke="#657f99"/><text x="60" y="380" font-size="19" font-weight="bold">Exact reduced response on Q joined with B</text>
+<text x="60" y="413" font-size="18">Moving mark - mark x (grid score + boundary correction - half endpoint score)</text>
+<text x="60" y="438" font-size="14">The correction is supported only on cubes intersecting B; their conditional laws are not frozen.</text>
+<rect x="40" y="475" width="920" height="65" rx="10" fill="#e7edf4"/><text x="60" y="501" font-size="17" font-weight="bold">Endpoint error: compare original and generated mark angles at the two couplings.</text><text x="60" y="525" font-size="15">The integrated signed response still requires a physical estimate. No gap follows from this identity.</text>
+</g></svg>

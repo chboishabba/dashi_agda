@@ -2958,3 +2958,75 @@ This does not require a cutoff-uniform intermediate lower bound on N merely to p
 DR1–7 supply a stable finite-depth resolution of B2.1e's first moment, its tangent and the signed score pairing, including the weak spectrum, and reduce an integrated truncation error to endpoint budgets. They do not bound the surviving first moment itself relative to E, or the sign of the signed dual pairings. Keep B2.1b moving local score, B2.1c retained collar and exterior mean, B2.1d mixed rectangle, B2.1e physical weak-channel control and B2.2 integrated signed response on the chosen derivative route open at their previous scope. Next target the joint signed recovered-band sum from the actual regular retained plane score and moving mark, with the same normalization and reflected partners, rather than independently estimating band magnitudes or trying to prove a gap for K. Direct physical BC5 margin remains the sole dynamical P0 or the already admitted sufficient thermal route. A0/C1/G1 separate; both flags false.
 
 [Exact checker](../../scripts/check_ym_dyadic_reflection.py), local OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 timeout 90s: 7611 rational/integer/SymPy controls PASS. The tests include scalar recurrences, actual finite conditional projections on nonproduct probability tables, both changing projections and measure, exact differentiated parallelogram, signed dual telescoping and residual, and scalar endpoint-ratio checks. They are not continuous Wilson integration, a physical contraction or a certified continuum angle calculation. [Visualization](figures/YMDyadicReflection.svg) rendered and inspected. Checker and SVG byte matched Git blobs 6ad9ed20e4229dd63eab9edaaa673e07947a2e51 and 9bb42b33e93fe846cc15bad76c585d31817d3174. Lean scalar proof source written only; no kernel replay, CI, master mutation, independent acceptance or standards certification.
+
+
+## TG92 — endpoint-paid generated mark response
+
+13 December 2026. Johl Brown / DASHI, ChatGPT-assisted. Entry #1589 a8b6a365, master 259b1632. Reuse actual TG68 five placements, CB3–5/CB8–9, RS1–4, PV3–6 and DR1–7. Classical conditional expectation, covariance differentiation, Hilbert norm geometry and the chain rule; Wilson, Phys. Rev. D 10 (1974) 2445, DOI 10.1103/PhysRevD.10.2445, and previous Balaban/donor provenance retained. New DASHI calculation: differentiate the exact generated-mark quotient on the original retained-plus-endpoint marginal and pay the integrated mark replacement at its endpoints. No extra terminal condition.
+
+### 1. A positive surrogate with the original law, not a signed reflected-pair approximation
+
+Use the actual full periodic law mu_t and full positive deficit S_full, t=log beta, at finite cutoff. Write Q for the TG89 retained coordinate sigma-field, B for the literal TG68 common endpoints, R=Q join B (not a product assumption). For the actual direct-sum raw marks A=(F_U,F_V), let X=P_B A, W=P_Q A, X0=P_B W. In general Q and B are not nested. E0=||X0_U||², D0=||X0_V||², N0=E0+D0, r0=E0/N0, Z0=((1-r0) X0_U,-r0 X0_V). Both norms are nonnegative by construction; CB6's approximate reflected product is not substituted for either norm.
+
+On the original law put S_Q=P_Q S_full, S_R=P_R S_full, S_B=P_B S_full. For literal moving raw marks, the quotient rule gives
+
+    dot W=P_Q dot A-Cov(A,S_full|Q),
+    dot X0=P_B dot W-Cov(W,S_full|B),
+    dot pi_B/pi_B=-(S_B-E_mu S_full).
+ 
+Differentiating both squared norms and cancelling the global normalization in r0 yields
+
+    N0 dot r0/2 =
+      Re E_mu <Z0, dot W-W(S_R-S_B/2-c)>                  (ER1)
+
+for any common real constant c. Here dot W and W are Q-measurable, Z0 is B-measurable, hence S_full may be projected to R in this pairing. The coefficient 1/2 of S_B is essential for the full-law score; RS1's half-score formula has a different convention. No freezing the conditional law or using an independent exterior.
+
+Equivalently on reference endpoint Haar coordinates the unnormalized amplitude of the *probability* marginal is sqrt(pi_B) X0; its derivative is the integral of the moving mark minus the effective score S_R-S_B/2-E S_full/2 against the joint marginal divided by sqrt(pi_B). All three score terms therefore refer to one law. Formula ER1 is exact even if the original reflected bridge has unequal padding. It is not the derivative of the approximate CB6 signed reflected product.
+
+### 2. Exact boundary correction and both adjacent partitions
+
+Under CB1's literal factorization into disjoint cube variables q_c conditional on Q, S_full=S_unt+sum_c S_c. Let I_A be the cubes on which the actual raw direct-sum mark depends at fixed Q. Let I_B be the cubes intersected by the additional raw coordinate inventory of B. This second factorization requires that B reveal separate coordinate subfields within cubes, with any cross-cube closure variables retained beforehand; if not, use ER1 with literal R and no factorization assertion.
+
+    dot W=P_Q dot A-sum_(c in I_A) Cov(A,S_c|Q),
+    S_R=S_Q+Delta_B,
+    Delta_B=sum_(c in I_B) (P_R S_c-P_Q S_c),
+    P_Q Delta_B=0.                                       (ER2)
+
+Indeed conditional on Q and these B coordinates, all unaffected cube laws remain exactly the original Q-conditioned laws; the affected cubes are independently further conditioned on their own revealed variables. All untouched faces remain in S_Q. With a fixed product reference for the extra B coordinates, Delta_B=-dot log p(B|Q), on positive densities. No face crossing an interior is deleted: CB8 differentiates both adjacent cube integrals and bare plane terms. The conditional covariance in dot W is precisely the original moving generated mark; it is not inferred from W alone.
+
+Substituting into ER1 yields the exact combined grid score, endpoint-likelihood correction and moving mark. In particular
+
+    E <Z0,W Delta_B>
+        =E <Z0-P_Q Z0,W Delta_B>.                         (ER3)
+
+This removes the invisible grid-predictable part of the boundary correction exactly. It does not remove the collar or exterior mean; the correction vanishes in this pairing if Z0 is already Q-measurable. On the original two-completion geometry PV5–6 can still be used for the joint signed pairing where its support hypotheses hold.
+
+For a face p in an affected cube sufficiently time-separated from the extra B coordinates and admitting k CB3 switches, put H=sign(P_R X_p-P_Q X_p), an R-measurable test invariant under the switches (Q and B fixed outside them). Then the tower gives
+
+    E |P_R X_p-P_Q X_p|
+        = E Cov(X_p,H|Q) <= 2 ||X_p||inf Psi(k)            (ER4)
+
+for a single cube (use CB3's m factor if multiple cubes are needed). Thus the extra endpoint likelihood can itself be localized in time face by face on the inherited CB3 calendar. This is an L1 score error, not a normalized signed error. Inserting it in ER1 at finite cutoff costs the actual sup norm of the marked pairing divided by N0 (or its angle-normalization version); no intermediate bound assumed. Near B retain the exact corrections. Dropping Delta_B simply because S_Q already integrates every cube changes ER1. Exact finite factorized fixtures with nonnested Q and B detect this error.
+
+### 3. Pay the entire generated-mark replacement at the two endpoints
+
+At any admitted endpoint, CB4 gives ||X-X0||<=eta for the joint direct-sum mark on the SAME endpoint law. Write alpha=atan2(||X_U||,||X_V||), alpha0 analogously. Reverse triangle inequality for each component gives distance between the two nonnegative two-dimensional norm vectors <=eta. If eta<sqrt(N), then N0>0 and perpendicular distance from the original norm vector to the ray of the generated one is sqrt(N)*sin|alpha-alpha0|. Therefore
+
+    |alpha-alpha0|<=arcsin(eta/sqrt(N)).                    (ER5)
+
+No estimate on the derivative of X-X0 is needed for this comparison. On a finite-cutoff compact coupling path where BOTH N and N0 stay positive and raw marks/densities are smooth, the angles are absolutely continuous even at individual component zeros. At endpoints t0,t1 with eta_i<sqrt(N_i), the fundamental theorem gives
+
+    |int (dot alpha-dot alpha0) dt|
+        <= sum_(i=0,1) arcsin(eta_i/sqrt(N_i)).             (ER6)
+
+This pays the replacement by the exact generated-mark surrogate even if its derivative is large in the interior. It neither assumes a cutoff-uniform intermediate lower bound nor proves finite-cutoff nonvanishing of N0. If N0 vanishes on the path, a continuation or another path must be justified. CB4's mesh and ordered-limit assumptions are required only at the two endpoints for this replacement; they are not automatically valid elsewhere on the path.
+
+With W in the inherited TI4 F-range (CB5), DR1–7 can then be applied to X0 using the same original endpoint projection, and the exact finite-depth angle of the generated marks. The two endpoint errors add: ER5 plus DR6 for the generated marked norm. The derivative is that of an actual quotient; do not truncate the numerator while retaining a mismatched denominator. ER1's recovered-band signed response now involves grid score plus Delta_B minus half endpoint score and the complete moving generated mark. Physical control of this complete sum is open.
+
+### 4. Status and verification
+
+ER1–6 remove the need for a derivative estimate of the generated-mark replacement itself when using this exact positive surrogate and a nonvanishing path. They do not establish a physical sign for the regular retained response or its integrated anchor margin. B2.1b–e physical payments, B2.2 signed response and L5 remain OPEN. A0/C1/G1 and same-H/acceptance unchanged. Both Clay flags false.
+
+[Exact checker](../../scripts/check_ym_retained_boundary_response.py): 6505 rational controls PASS locally (Python Fraction dual numbers, timeout 90s); omitting Delta_B changes the normalized response in 144 of 160 deterministic nonnested finite-law fixtures. Includes exact factorized score decomposition, both moving marks and probability weights, and the squared two-dimensional angle distance bound. Not continuous Wilson integration. Scalar Lean identities source-written, no kernel available, no CI or master mutation. The local visual proof was rendered and inspected.
+
+[Visual proof](figures/YMRetainedBoundaryResponse.svg), rendered and inspected; executed checker and SVG match the published blobs.

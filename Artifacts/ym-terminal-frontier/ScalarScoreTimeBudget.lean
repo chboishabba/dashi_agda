@@ -1102,3 +1102,23 @@ theorem dyadicRatioTail (r p q t : ℝ) (ht : 0 ≤ t)
   · nlinarith [mul_nonneg ht hp, mul_nonneg ht (sub_nonneg.mpr hq')]
 
 end DASHI.YM.ScalarScoreTime
+
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- TG92: full-law endpoint density contributes half the conditional
+score after the conditional-amplitude derivative. Scalar identity only. -/
+theorem generatedEndpointScore (w dw sr sb : ℝ) :
+    dw - w * (sr - sb) - w * sb / 2 =
+      dw - w * (sr - sb / 2) := by ring
+
+/-- TG92: squared perpendicular distance to the generated norm-vector
+line is bounded by squared displacement times its squared norm. -/
+theorem generatedAngleDistance (x y u v : ℝ) :
+    (x*v-y*u)^2 ≤ ((x-u)^2+(y-v)^2)*(u^2+v^2) := by
+  have h : 0 ≤ ((x-u)*u+(y-v)*v)^2 := sq_nonneg _
+  nlinarith only [h, show
+    ((x-u)^2+(y-v)^2)*(u^2+v^2)-(x*v-y*u)^2 =
+      ((x-u)*u+(y-v)*v)^2 by ring]
+
+end DASHI.YM.ScalarScoreTime

@@ -2600,4 +2600,14 @@
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
   }
+  ,"latestGeneratedEndpointTG92": {
+  "entryHead": "a8b6a36537dfbdf5a4eded20ba712fb3db8e0658",
+  "status": "partialPaid",
+  "owner": "Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md#tg92--endpoint-paid-generated-mark-response",
+  "derived": "ER1–6: exact generated-mark quotient, boundary correction, conditional score support, endpoint-only integrated replacement under nonvanishing guards",
+  "remaining": "B2.1b–e physical response, B2.2 actual signed integration, L5 common margin; A0/C1/G1 and same-H acceptance separate",
+  "validation": "6505 exact local controls PASS; checker and SVG byte match; Lean source-written only",
+  "YangMillsClaySolved": false,
+  "clayYangMillsPromoted": false
+}
 }
