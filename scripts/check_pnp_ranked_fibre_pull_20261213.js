@@ -2,11 +2,11 @@
 // Johl Brown / DASHI. Source-owned hypersimplex chart and exact query pull.
 // Classical mixed-radix / binomial ranking and finite separator DP.
 const ck=(v,m)=>{if(!v)throw Error(m)};
-function chart(n,C,k,pay=()=>{}){
+function chart(n,C,k,pay=()=>{},admittedRows=null){
  ck(Number.isSafeInteger(n)&&n>=0&&Number.isSafeInteger(k)&&k>=0&&k<=C.length,"chart scope");
  let post=Array.from({length:n},()=>[]),used=new Uint8Array(C.length),anchors=[],groups=[];
  pay(n+C.length);for(let i=0;i<C.length;i++){ck(C[i].length&&new Set(C[i]).size===C[i].length,"column");for(let r of C[i]){pay();ck(Number.isInteger(r)&&r>=0&&r<n,"row");post[r].push(i)}}
- let avail=new Uint8Array(n).fill(1);
+ let avail=new Uint8Array(n).fill(1);if(admittedRows!==null)for(let r=0;r<n;r++){pay();if(!admittedRows.has(r))avail[r]=0}
  for(;;){let a=-1,best=Infinity;for(let r=0;r<n;r++){pay();if(!avail[r]||!post[r].length)continue;let s=new Set();for(let i of post[r])for(let q of C[i]){pay();if(avail[q])s.add(q)}if(s.size<best){best=s.size;a=r}}
   if(a<0)break;anchors.push(a);groups.push(post[a]);for(let i of post[a]){pay();ck(!used[i],"disjoint anchor support");used[i]=1;for(let q of C[i]){pay();avail[q]=0}}
  }
