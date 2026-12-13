@@ -92,5 +92,43 @@ function defectCampaign(D,S,L){
  return {stats,rings,chains,dense}
 }
 
-module.exports={exchangeCampaign,defectCampaign};
-if(require.main===module)console.log(JSON.stringify((process.argv.includes('--defect')?defectCampaign:exchangeCampaign)(require('./check_pnp_joint_matching_dual_20261212.js'),require('./check_pnp_owner_partition_repair_20261210.js'),require('./check_pnp_ndim_boundary_fabric_20261210.js')),null,2));
+function hallCampaign(D,S,L){
+ let seed=3691214,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n};
+ const stats={sources:0,stalls:0,inhabitedStalls:0,recovered:0,remaining:0,barriers:0,dualChecks:0,capChecks:0,crossings:0,work:0},fresh={sources:0,stalls:0,inhabitedStalls:0,recovered:0,remaining:0,barriers:0,dualChecks:0,capChecks:0,crossings:0,work:0};
+ let adverse=null;
+ for(let t=0;t<1300;t++){
+  const k=t<256?2:t<1000?3+rnd(2):5+rnd(2),T=[],m=t<1000?4:5;
+  for(let a=0;a<k;a++)for(let b=0;b<k;b++)for(let c=0;c<k;c++)if(t<256?(t>>(a*4+b*2+c))&1:rnd(m)===0)T.push([a,b,c]);
+  const st=t<1000?stats:fresh,A=T.map((_,i)=>i);let sat=false;
+  function rec(a,B,C){if(sat)return;if(a===k){sat=true;return}for(const j of A){let [x,y,z]=T[j];if(x===a&&!(B>>y&1)&&!(C>>z&1))rec(a+1,B|1<<y,C|1<<z)}}rec(0,0,0);st.sources++;
+  for(const [p,q] of [[0,1],[0,2],[1,2]]){
+   const z=D.weighted(k,T,A,p,q,Array(k).fill(0),()=>{});if(!z)continue;
+   const base=D.defectExchange(k,T,A,p,q,z.chosen,()=>{});if(!base.debt)continue;
+   let w=0,v=D.hallCrossingExchange(k,T,A,p,q,z.chosen,(n=1)=>w+=n);st.stalls++;st.inhabitedStalls+=sat;st.work+=w;st.crossings+=v.crossingProbes;
+   if(!v.debt){
+    let count=Array.from({length:3},()=>Array(k).fill(0));for(const j of v.chosen)for(let a=0;a<3;a++)count[a][T[j][a]]++;
+    if(!sat||count.some(a=>a.some(x=>x!==1)))throw Error("original Hall witness");st.recovered++;
+   }else if(sat){st.remaining++;if(!adverse)adverse={k,T,p,q,initial:z.chosen}}
+   if(v.cutStatus==="BARRIER"){
+    if(sat)throw Error("false Hall barrier");st.barriers++;
+    const h=v.cutCertificate,r=3-p-q;
+    const target=h.cuts.reduce((s,c)=>s+c.Y.length,0),value=h.u.reduce((s,c)=>s+c,0)+h.v.reduce((s,c)=>s+c,0);
+    if(target!==h.target||value!==h.value||value<=target)throw Error("Hall dual total");
+    for(const c of h.cuts)if(new Set(c.X).size!==c.X.length||new Set(c.Y).size!==c.Y.length||c.X.length<=c.Y.length)throw Error("cut shape");
+    for(const j of A){let a=T[j],cost=h.cuts.filter(c=>c.X.includes(a[p])&&c.Y.includes(a[r])).length;if(cost<h.u[a[p]]+h.v[a[q]])throw Error("Hall dual source");st.dualChecks++}
+   }
+   const cut=Symbol();let used=0,refused=false;try{D.hallCrossingExchange(k,T,A,p,q,z.chosen,(n=1)=>{if(used+n>w-1)throw cut;used+=n})}catch(e){if(e!==cut)throw e;refused=true}
+   if(!refused||used>w-1)throw Error("Hall cap");st.capChecks++;
+  }
+ }
+ const dense=[];for(const a of S.fixtureSources()){
+  const row={k:a.k,t:a.t};for(const [name,hall] of [["defect",false],["hall",true]]){
+   const z=S.originalWitness(a.n,a.F,8e7,L,{rootAfter:1,maxRows:0,period:1,probes:1,retain:0,rootExchange:{cap:200000,length:4,plateau:64,defect:true,hall}});
+   if(z.status!=="WITNESS"||z.nodes!==1||!a.F.every(c=>c.some(l=>z.witness[Math.abs(l)-1]===Number(l>0))))throw Error("original dense");
+   row[name]={work:z.work,nodes:z.nodes,cuts:z.hallCuts,crossings:z.hallCrossings};
+  }dense.push(row);
+ }
+ return {stats,fresh,adverse,dense};
+}
+module.exports={exchangeCampaign,defectCampaign,hallCampaign};
+if(require.main===module)console.log(JSON.stringify((process.argv.includes('--hall')?hallCampaign:process.argv.includes('--defect')?defectCampaign:exchangeCampaign)(require('./check_pnp_joint_matching_dual_20261212.js'),require('./check_pnp_owner_partition_repair_20261210.js'),require('./check_pnp_ndim_boundary_fabric_20261210.js')),null,2));
