@@ -826,3 +826,27 @@ theorem thermalMixedDensityCoefficient (b x : ℝ) :
     2*(2*b*x)^2+2*(5*b^2*x)=b^2*(8*x^2+10*x) := by ring
 
 end DASHI.YM.ScalarScoreTime
+
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- TG80: exact removal of a shared contact variance from a quadratic score. -/
+theorem commonWardContactResidual (v w k a : ℝ) (h : a*k = 1) :
+    v - 2*a*w^2 + a^2*k*w^2 = v - a*w^2 := by
+  calc
+    v - 2*a*w^2 + a^2*k*w^2 =
+      v - 2*a*w^2 + (a*k)*(a*w^2) := by ring
+    _ = v - a*w^2 := by rw [h]; ring
+
+theorem commonWardContactCancellation (v₁ v₂ c : ℝ) :
+    (v₁-c)-(v₂-c) = v₁-v₂ := by ring
+
+/-- Multiplication of the two doubled-period weighted upper bounds. -/
+theorem doubledWardWeightedProduct (l w L W : ℝ)
+    (hl : 0 ≤ l) (hw : 0 ≤ w) (hL : l ≤ L) (hW : w ≤ W) :
+    l*w ≤ L*W := by
+  calc
+    l*w ≤ L*w := mul_le_mul_of_nonneg_right hL hw
+    _ ≤ L*W := mul_le_mul_of_nonneg_left hW (le_trans hl hL)
+
+end DASHI.YM.ScalarScoreTime

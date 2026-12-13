@@ -2480,5 +2480,15 @@
     "validation": "152734 exact local controls PASS; checker/SVG byte matches; visualization inspected; Lean source-written only.",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "latestSharedWardContactTG80": {
+    "entryHead": "a1ed6ddb7ddc5f29885ebc94d0ba7d2b04e3982f",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md#tg80--shared-conditional-ward-contact-and-doubled-period-excited-density-smoothing",
+    "derived": "Exterior-independent normalized mixed Ward pairing, conditional common Gram on original two-link fibre, matched exact contact subtraction from all three susceptibilities; global purity-weighted doubled local density derivative bounds without adjacent-period trace ratio.",
+    "remaining": "State-dependent actual signed collective residual susceptibility (or direct P.408); common contact is not full leading term, short and nonlocal sums unpaid.",
+    "validation": "54963 local controls including 16 numerical aligned two-link Haar quadrature; checker/SVG byte matches; rendered visualization inspected; Lean source-written only.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }
