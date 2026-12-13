@@ -2500,5 +2500,15 @@
     "validation": "19812 local exact checks PASS; executed checker and visually inspected SVG byte-match; Lean source-written only.",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "latestEndpointSwitchTG82": {
+    "entryHead": "f1bc9bb18890157f0c472b641295eefd9ae55097",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md#tg82--switching-retained-slices-and-transporting-the-full-second-moment",
+    "derived": "Stationary switch-count obstruction, BC5 pair control, exact exterior second moment and inverse-free linear forward loss.",
+    "remaining": "B2/L5 original late marked relative margin or signed thermal integral. Source, reconstruction, group coverage and independent verification remain separate.",
+    "validation": "2064 projection prefixes, symbolic BC5 pair and 1600 variance controls passed. Lean source only.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }

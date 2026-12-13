@@ -889,3 +889,32 @@ theorem starDoubledLoss (p p0 l cap : ℝ)
   mul_le_mul_of_nonneg_left h (mul_nonneg hp hp0)
 
 end DASHI.YM.ScalarScoreTime
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- TG82. Moving the reference predictor costs its distance d.
+u is the accumulated squared loss, x the previous residual norm. -/
+theorem switchBudget (u x d b y : ℝ) (hu : 0 ≤ u) (hb : 0 ≤ b)
+    (hd : 0 ≤ d) (hy : 0 ≤ y) (hxy : y ≤ x+d)
+    (h : u+x^2 ≤ b^2) : u+y^2 ≤ (b+d)^2 := by
+  have hx : x ≤ b := by nlinarith
+  nlinarith [mul_nonneg (sub_nonneg.mpr hx) hd,
+    mul_nonneg (sub_nonneg.mpr hxy) (show 0 ≤ x+d+y by linarith)]
+
+/-- Scalar spectral integrand of twice the initial prediction error
+minus squared predictor separation, t the m-step multiplier. -/
+theorem endpointSeparation (t : ℝ) :
+    2*(1-t^2)-2*t^2*(1-t^2) = 2*(1-t^2)^2 := by ring
+
+/-- Removing the inverse transfer powers leaves a positive difference square. -/
+theorem endpointTilt (y z : ℝ) :
+    (y^2+z^2)/2 - (y-z)^2/2 = y*z := by ring
+
+/-- Two equal-mass positive corrections tested on a bounded observable. -/
+theorem forwardRange (a j l b c : ℝ)
+    (hj : 0 ≤ j) (hl : 0 ≤ l) (hj' : j ≤ b) (hl' : l ≤ b)
+    (h : c = a+l-j) : |c-a| ≤ b := by
+  rw [abs_le]
+  constructor <;> linarith
+
+end DASHI.YM.ScalarScoreTime

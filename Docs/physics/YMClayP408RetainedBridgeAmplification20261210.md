@@ -1687,3 +1687,123 @@ For the actual short-period weights p_i=r_i^T/Z_T, epsilon=1-p0, eta_T=sum p_i(1
 For a normalized soft submixture supported on r_i>=exp(-a M), eta<=aM. These are all-path spectral bounds on the actual diagonal mixture with no spacing inverse. Q-weighted SB3/SB5 can be bounded by multiplying the two positive square-root factors with Q, retaining Q V_R; for unit profiles and only V_R<=F_sp² the long correction is O((1+b) F_sp^(3/2) sqrt(epsilon/T)+(1+b)² F_sp² epsilon/T), still not small on F_sp~T³. Use the stronger variance-sensitive bound rather than assuming an unproved volume-linear V_R. Neither a new physical condition on eta nor an independent Ward/contact terminal is required: the actual signed coherent integral or direct P.408 remains the receiver. The physical-time slow contribution of TB7, retained exterior variance difference, distribution of the state-dependent complete star outputs and the cutoff scaling of the short loss remain unpaid. #1557's first-shell estimate does not bound these. Both Clay flags false; no mass-gap proof or all-group promotion.
 
 Verification: [checker](../../scripts/check_ym_star_collective_ward.py), local single-thread Python timeout 90s, 19812 exact rational/integer checks PASS. Actual adjacent-link quaternion mixed contraction, literal 4D original star/face incidence and nonaliased root-colour separation (spatial sides 4,5,6), full conditional product pair variance, nonuniform stationary finite transfer fixtures with nonconstant squared eigenfunctions, exterior-centered bridge identities and bounds, thermal weight losses. Product finite fixtures are not a continuous interacting Wilson sample, and no uniform physical variance is inferred. [Visualization](figures/YMStarCollectiveWard20261213.svg) rendered, shortened heading and final render visually inspected. Executed checker and inspected SVG byte-match Git blobs 655418960023e55c105ccfee182c1f16dd451a18 and 0111e3a49b91d03d48d5d43a988cb7289bbd3aaa. Existing Lean scalar proof owner extended source-written, not kernel-run. No CI request, master mutation, independent acceptance, or standards certification.
+
+## TG82 — switching retained slices and transporting the full second moment
+
+13 December 2026. Johl Brown / DASHI, ChatGPT-assisted, PR #1589 at f1bc9bb1.
+Brown's supplied finite-seam and two-sided lift proposals use classical conditional
+expectation and TG43. The switch estimate and forward comparison below are
+DASHI derivations. We use TG65–68, TB7 and TG81 on their original domains.
+
+![Each refresh preserving the past fixes its predictor. Switching to the future changes the predictor by a controlled distance.](figures/YMEndpointSwitch.svg)
+
+### A. What moving the seams can actually buy
+
+Use the stationary Perron history with Y, X, Z at times −m, 0, m,
+m = ceil(τ/a). Let F = f(X) be a real centred unit vector. Put T = P^m
+in this subsection only. The two best predictions are hY = Tf(Y) and
+hZ = Tf(Z). By reversibility and the two independent arms given X,
+
+    L = 1 − ||Tf||²,     d² = ||hY−hZ||² = 2(||Tf||²−||T²f||²),
+    2L − d² = 2||(I−T²)f||² ≥ 0.
+
+Apply any finite sequence of conditional projections on this same history.
+Label each by a complete Y or Z that it retains. If both survive, choose
+either label to minimise switches. Write G for the current output and h
+for the current predictor. The following budget survives arbitrary run lengths
+with s switches, even when the total number of operations diverges with cutoff.
+
+    1 − ||G||² + ||G−h||² ≤ (√L + s d)².                   (ES1)
+
+Initially equality holds. A projection C fixing h preserves the left side
+exactly by expanding the square and using self-adjointness. At a switch,
+the norm of the pair (√(1−||G||²), G−h) increases by at most d by the
+triangle inequality. This proves ES1, including for non-eigenvectors.
+For s=0 the exact bound ||G||² ≥ 1−L is attained by conditioning on Y alone.
+For a target norm q<1 the required switch count obeys
+s d ≥ √(1−q²)−√L. This rules out amplification by refining each fixed-side
+sweep. It also gives ||G−F|| ≤ 2√L+s d. If k is small, keep the independent
+bound 1−||G||² ≤ 4kL from the innovation argument in the supplied proposal
+(sum the projection losses, pair each innovation with F minus its retained
+predictor and apply Cauchy–Schwarz).
+
+There is a circularity test for unrestricted seam choice. If retaining just
+one endpoint is allowed, a uniform L lower bound already gives a one-step
+contraction. Conversely ES1 forces L ≥ (1−q²)/(1+s√2)². Thus optimising over
+bounded sweeps alone has no independent analytic content. On TG66's stationary
+two-state chain with t = λ^m, alternating bare endpoints gives norm
+t^(1+2s) exactly, since the endpoint transition is P^(2m). Each projection
+actually moves a seam, yet the norm tends to one for fixed s as t tends to one.
+
+**Domain check.** A P.408 periodic padded mark is not automatically a single
+stationary slice vector. In BC5 the two spectral indices have transfer
+multipliers x,y. With the common padded matrix weight stripped off, the
+relative ratio is (x^b−y^b)²/(xy)^b for xy>0 and a nonzero denominator.
+It tends to zero also for x,y approaching the same value strictly below one,
+where the stationary loss 1−x^(2b) need not tend to zero. Even the antisymmetric
+filter only suppresses the weight of this pair, not its ratio. For example
+take b=1, x=1/2, y=1/2+ε. These can be realised by the symmetric stochastic
+matrix Π + x(I−Π) + ε uuᵀ on three points, Π the uniform projection,
+u=(1,−1,0)/√2, 0<ε<1/3. A first-coordinate indicator couples u to
+(1,1,−2)/√6. This tests a pair, not dominance in a late word. One must
+justify vacuum selection in the actual limit or work directly with BC5.
+Periodic endpoint conditioning cannot silently use stationary independence.
+
+### B. Remove the instantaneous transport error without inverse trace estimates
+
+Return to period T. On the stationary history use m=1, and the TG81 exterior
+E containing Y and Z. For real normalised Pf_i=r_i f_i, mixture weights t_i
+summing to one, R(X)=Σ t_i f_i(X)², define
+
+    A = Σ t_i (f_i(Y)²+f_i(Z)²)/2,    J = Σ t_i (f_i(Y)−f_i(Z))²/2,
+    U(X) = Σ t_i (1−r_i²) f_i(X)²,     ℓ = Σ t_i (1−r_i²).
+
+A is a positive probability tilt of the exterior. Both J and U are positive
+with mean ℓ. Crucially E₀[A−J | X]=R−U by TG43. For every bounded central H,
+writing H_E for its vacuum conditional mean, this gives the exact formula
+
+    E_R H = E₀[A H_E] + E₀[U H] − E₀[J H_E].               (ES2)
+    |E_R H − E₀[A H_E]| ≤ ℓ (sup H − inf H).
+
+Subtract inf H before bounding the two positive terms. This holds even at
+zero eigenvalues by monotone summation of positive terms. In particular for
+B=B_v, c=m_R−m_0, H=(B−m_0)² and H_E=V_E+(m_E−m_0)², TB7 starts with
+
+    Var_R B − Var_0 B = E₀[(A−1) H_E] − c²
+                       + E₀[U H] − E₀[J H_E].              (ES3)
+
+The last difference is at most min(ℓ ||H||∞, E₀[U H]) from above.
+For r_i≥exp(−aM) it is at most (1−exp(−2aM))(Var_R B+c²).
+This improves the worst-case square-root loss to linear loss for fixed
+bounded H. It need not improve every variance-sensitive SB5 estimate.
+For the short weights ℓ≤2η_T≤2ε and for doubled weights
+Qℓ≤2 min(ε²,ε(1−ε)/T) by SB6. The local part E₀[(A−1)V_E]
+still costs at most the nonvacuum mixture mass times osc V_E, by positivity.
+The full exterior square can scale as ||v||₁². No uniform volume saving
+for that term follows. The proof does not extend ES2 to arbitrary Ward
+history marks, since conditioning on X would then retain part of H.
+
+For comparison, when Σ t_i/r_i² is finite and r_i>0 on support,
+W=Σ t_i f_i(Y)f_i(Z)/r_i² gives E₀[W|X]=R and replaces A in ES3
+with both corrections deleted. Its negative mass is at most
+Σ t_i(r_i⁻²−1)/2 by 4(−yz)₊≤(y−z)² and stationarity.
+The soft bound is (exp(2aM)−1)/2. For doubled weights, multiplying by Q
+gives at most ε(1−ε)/T by TG80's r^(T−2)(1−r²)≤2/T.
+There is a useful distinction for T>2 with trace-class P^(T−2).
+The full short W is the nonnegative transition density P^(T−2)(Y,Z)
+relative to π, divided by Z_T, by spectral summation. The excited-only W
+is that same kernel minus one, divided by D_T. Positivity of the first
+does not transfer to the second. ES2 avoids either inverse estimate.
+
+### Remaining decision
+
+Keep the signed BC5 marked relative bound on late witnesses primary.
+ES1 prunes repeated fixed-side refreshes. ES3 is a substitution in TB7,
+not an additional gate. The actual signed exterior square, forward difference
+and noncontact terms together still require a physical estimate if using CE2.
+Neither a common positive rate nor continuum reconstruction is established.
+
+[Switch regression](../../scripts/check_ym_endpoint_switch.py) and
+[variance regression](../../scripts/check_ym_endpoint_variance.py) use finite
+reversible controls. [Lean scalar steps](../../Artifacts/ym-terminal-frontier/ScalarScoreTimeBudget.lean)
+are source only. The history identities above are analytical arguments.
