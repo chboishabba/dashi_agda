@@ -303,20 +303,20 @@ function sectionTransport(n,C,matching,pay,stats,opt){
  let trials=0,pins=0,patterns=0,failed=0;
  try{
   for(;;){
-   if(covered.size===rows){let x=Array(n).fill(0);pay(n);for(const i of selected){pay();x[i]=1}let a=matching(x);ck(a!==null,"complete section lift");return a}
+   if(covered.size===rows){let x=Array(n).fill(0);pay(n);for(const i of selected){pay();x[i]=1}let a=matching(x);ck(a!==null,"complete section lift");return {chosen:a,selected}}
    let post=Array.from({length:rows},()=>[]);charge(rows+live.size);for(const i of live)for(const r of columns[i]){charge();post[r].push(i)}
    let r=-1;for(let j=0;j<rows;j++){charge();if(!covered.has(j)&&(r<0||post[j].length<post[r].length))r=j}
-   if(r<0||!post[r].length)return null;
+   if(r<0||!post[r].length)return {chosen:null,selected};
    let winner=-1;
    for(const i of post[r]){
     charge();trials++;
     let z=blockerTransport(rows,columns,i,charge,{live:[...live]});patterns+=z.patterns??0;
     if(z.status==="PRODUCTIVE"){winner=i;break}failed++;
    }
-   if(winner<0)return null;
+   if(winner<0)return {chosen:null,selected};
    pins++;selected.push(winner);for(const j of columns[winner]){charge();covered.add(j);for(const u of post[j]){charge();live.delete(u)}}
   }
- }catch(e){if(e!==stop)throw e;return null}
+ }catch(e){if(e!==stop)throw e;return {chosen:null,selected}}
  finally{stats.transportWork=spent;stats.transportTrials=trials;stats.transportPins=pins;stats.transportPatterns=patterns;stats.transportFailed=failed}
 }
 
@@ -382,11 +382,14 @@ function solve(k,T,A,p,q,initial,pay,opt={}){
   let chosen=M.map((_,a)=>{pay();return region[a]>=0&&bits[region[a]]?alt[a][0]:same[a][0]});return replay(chosen)
  }
  if(opt.hallMaster&&!deterministic){
-  if(opt.sectionTransport){let C=x3cSection(k,T,r,same,alt,region,n,pay);if(C){let a=sectionTransport(n,C,matching,pay,stats,opt);if(a)return replay(a)}}
-  let I=opt.seedHall?incidenceHall(k,T,r,same,alt,region,n,pay):{cuts:[],rows:[]},binary=[],normals=I.rows;
+  let pins=[];
+  if(opt.sectionTransport){let C=x3cSection(k,T,r,same,alt,region,n,pay);if(C){let z=sectionTransport(n,C,matching,pay,stats,opt);if(z.chosen)return replay(z.chosen);pins=z.selected}}
+  let I=opt.seedHall?incidenceHall(k,T,r,same,alt,region,n,pay):{cuts:[],rows:[]};
+  let binary=[],pinRows=[];for(const i of pins){pay();binary.push([2*i+1]);pinRows.push({base:0,d:new Map([[i,1]])})}
+  let originalRows=I.rows.concat(pinRows),normals=originalRows;
   if(opt.carryNormal&&normals.length){let c=carryNormal(normals,pay);if(c.dead)return result("UNKNOWN",{reason:"integer carry divisibility obstruction"});if(c.row){normals=normals.concat([c.row]);stats.carryDivisor=c.divisor}}
-  if(opt.affineHall&&normals.length){let z=affineHall(n,normals,I.cuts,matching,pay,stats,opt);if(z.complete)return z.chosen?replay(z.chosen):result("UNKNOWN",{reason:"exact incidence affine fibre exhausted"});binary=z.binary}
-  if(opt.coverProjection){let a=positiveHallProjection(n,I.rows,matching,pay,stats,opt);if(a)return replay(a)}
+  if(opt.affineHall&&normals.length){let z=affineHall(n,normals,I.cuts,matching,pay,stats,opt);if(z.complete)return z.chosen?replay(z.chosen):result("UNKNOWN",{reason:"exact incidence affine fibre exhausted"});binary=binary.concat(z.binary)}
+  if(opt.coverProjection){let a=positiveHallProjection(n,originalRows,matching,pay,stats,opt);if(a)return replay(a)}
   if(opt.normalHall&&normals.length){let z=normalHallClosure(n,normals,I.cuts,pay,stats,opt);if(z.dead)return result("UNKNOWN",{reason:"joint normal Hall contradiction"});binary=binary.concat(z.binary)}
   let h=hallMaster(n,matching,C=>signedHall(k,T,r,same,alt,region,n,C,pay),pay,stats,opt,I.cuts,binary);
   return h.chosen?replay(h.chosen):result("UNKNOWN",{reason:h.reason})
