@@ -1173,3 +1173,132 @@ cross-decomposition slice reuse, bounded cache/epoch lifecycle,
 arbitrary nonlinear compact witness acquisition, larger indexed
 history/time/overlap integration and kernel acceptance. No Clay
 or ISO/NIST certification.
+
+
+## Local source-orbit resume and exact affine repartition
+
+14 December 2026. Johl Brown / DASHI, ChatGPT-assisted. Entry
+bcde2730534c6068e038f71cd870a4e812cfbcd8. Reuse the original
+[affine packet owner](../../DASHI/Reasoning/AffinePacketQuotientAcquisitionExact.agda),
+[Schreier receiver](../../scripts/check_affine_schreier_packet.py),
+[persistent address receiver](../../scripts/check_hypervoxel_packet_prefix.py),
+and existing TOE guided refinement and affected-dependency owners.
+No new ontology, external mathematical novelty claim, or empirical claim.
+Classical affine elimination and previously attributed Schreier and
+orbit constructions supply the mathematical background.
+
+### Exact geometry transfer across changed partitions
+
+Let C be a new affine coset, and C_i the disjoint old live cosets.
+Compute C intersect C_i by applying annihilator equations of C_i
+to the coefficient vector of C. If the sum of intersection cardinalities
+equals |C|, these disjoint subsets cover C. This is not comparison
+of unrelated whole-packet counts: each summand is an actual subset
+of C, and the old packet is a disjoint coset partition. Otherwise
+reacquire the new requested prefix rather than promote old absence.
+For an address cylinder U, the intersections C intersect (C_i
+intersect U) partition C intersect U. With every relevant old
+slice available, calculate each intersection in new coefficient
+coordinates. If none is nonempty, the new slice is empty. Otherwise
+take a point of one piece and span the direction rows and differences
+of all piece base points. The union is affine because it is exactly
+C intersect U, so its affine hull equals the union. The receiver
+also checks hull size against the sum of disjoint piece sizes.
+An old cached empty ancestor justifies its empty descendants.
+Incomplete old slice evidence falls back to ordinary acquisition.
+
+CoveredPrefix.toIntersections/fromIntersections and emptyCover
+establish the membership equivalence and absence transport on the
+original native chart. Actual finite cover detection, intersections,
+counts and hull reconstruction are Python reference implementation
+and analytical linear algebra, not kernel-verified matrix code.
+Only OLD LIVE disjoint cosets participate in each cover. The retired
+geometry pool may overlap and cannot be counted as a disjoint cover.
+Coverage planning and transferred-slice elimination have costs;
+zero raw prefix checks does not imply zero work or lower runtime.
+Current source-path witnesses still come from the current packet.
+
+### Local source-orbit acquisition
+
+On the stable normalized invertible affine carrier, retain an old
+translation certificate only if each signed generator in its word
+can be remapped to an identical current affine map. Exact matrix
+and displacement equality suffices for this mathematical action
+model, not for externally distinct identities, permissions or
+provenance. Retain actual words and close their translation span
+with the current same-linear-part collisions and conjugation.
+Invalidated basis words are discarded conservatively, even if
+another proof of the same translation might exist.
+
+If every old generator is still present, the old generated orbit
+survives. The newly witnessed normal translation space contains the
+old one. Project old reachable representatives into the new quotient;
+their images are closed under the old generators. Correct their
+representative words by actual translations to the current canonical
+points. Only NEW generator maps need to be tested on these seeded
+classes. All current generators must be tested on newly discovered
+classes. The drained worklist is closed, contains the seed, and
+every discovered class has an actual current word, so it is the
+exact residual orbit. AddedArrows.liftPath/liftExact/retainReach and
+Resume.reachToLive/liveToReach source-write the transport and closure
+argument. The abstract retained region must supply its old-edge
+closure and current witnesses; the matrix specialization above
+supplies them analytically.
+
+After removing or changing a generator, start at the actual seed
+and re-traverse current classes. Reuse only exact affine images
+keyed by current map content and canonical input point. A cached
+edge image does not prove current reachability of its input;
+CachedEdge.extendCurrent requires the current source path.
+This deletion algorithm may revisit all reachable classes and may
+require additional quotient refinement if translation certificates
+are lost. No general sublinear deletion guarantee. The edge-image
+LRU cache is bounded by entry count (not bytes); evictions change
+cost only. Canonical coset/prefix snapshots remain unbounded.
+Cap exhaustion raises before publication of a partial packet;
+previous installed epoch stays available but is not a certificate
+for the attempted update. The immutable normalized packet and
+fixed coordinate-chart preconditions are retained.
+
+### Execution and acceptance
+
+[Dynamic repartition checker](../../scripts/check_packet_dynamic_repartition.py)
+commit aac5b723bdd4c6422d8bab537f8c7ad788909528; source commit
+164719e3cb88ff6d0444364b5d481c26ab7ef72f. Local executed checker
+Git blob 20bb6397b1de8737c581065f8bd7d3e4dd2fb369.
+Local Python/Numpy timeout 90s PASS:
+- 120 deterministic random two-dimensional inventories, six updates
+  each (unchanged, addition, reversal, removal, empty inventory,
+  restoration): 720 updates, 9,360 prefix comparisons against fresh
+  acquisition and explicit point orbits, 7,892 current witnesses
+  replayed, 1,468 empty prefixes, 264 transferred slices.
+- Counters over those updates: 3,125 new affine edge evaluations,
+  1,887 cached images, 6,692 already-certified old-generator
+  obligations skipped. They exclude basis acquisition, word
+  construction, matrix inversion, cache lookup and geometry costs.
+- Twelve-coordinate specimen, 3^7 actual points, three rank-six
+  cosets versus one rank-seven coset: four merge and twelve split
+  slice transfers on fresh opposite-decomposition receivers, zero
+  additional raw prefix restrictions; exact intersection work remains.
+- 96-coordinate, 48 translations, one added reflection. Addition
+  50 new edge evaluations and 48 skipped versus 98 cold residual
+  obligations (two classes times 49 generators). Removal zero new
+  edge evaluations; restoration zero new evaluations, 50 cached
+  image uses and 48 skipped. Current positive/negative path
+  checks and cap refusal passed; bounded image cache checked.
+- Reran complete existing Schreier receiver (286 small groups,
+  2,358 kernel checks and both large exact orbit controls) and
+  existing persistent prefix receiver (6,788 original and 7,839
+  persistent comparisons, 480 updates); both exit 0.
+- Generated and visually inspected a local repartition explanation.
+
+SourceBacked: exact cover membership and absence equivalence, monotone
+source path embedding, resumed closure and current cached edge
+extension. Derived/executed: local normalized affine orbit updates,
+cross-decomposition prefix transfer, bounded edge-image inventory.
+General resistant residual acquisition, minimal deletion work,
+bounded full geometric-cache lifecycle, broader indexed history/time
+and overlap integration, non-affine and infinite acquisition, and
+kernel acceptance remain open. No subagents, CI, merge, master or
+#1291 mutation. No end-to-end speedup, Clay promotion, or standards
+certification.
