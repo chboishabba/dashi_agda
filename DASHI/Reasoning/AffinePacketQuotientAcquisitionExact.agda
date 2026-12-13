@@ -1045,3 +1045,157 @@ module TwoCosetAddressFixture where
     Demand.demanded (nativeParent x) ×
       (S.AddressReach tt (NativeAddress.encode (point x Base.tri-high)) → ⊥)
   parentDoesNotFillThird x = parentInhabited x , nativeMissing x
+
+
+------------------------------------------------------------------------
+-- Persistent recursive demand: geometry equality permits reuse of a
+-- slice, but a source change still requires a current reach witness.
+-- Johl Brown / DASHI, ChatGPT-assisted. Existing TOE dependency owner.
+------------------------------------------------------------------------
+
+module PersistentCosetGeometry {n : Nat} where
+
+  Space : L.F3Space
+  Space = V.syndromeSpace n
+
+  Coset : V.V n → L.F3Subspace Space → V.V n → Set
+  Coset b W x = Σ (V.V n) (λ v → L.Member W v × (V.addV b v ≡ x))
+
+  -- Exact equality of affine geometry, not equality of counts.
+  -- The matrix receiver checks canonical row spaces and canonical
+  -- representatives. The shift witnesses below are the algebraic
+  -- content of that equality.
+  transfer : (b d : V.V n) (W J : L.F3Subspace Space) →
+    L._⊆_ W J →
+    (u : V.V n) → L.Member J u → V.addV d u ≡ b →
+    (x : V.V n) → Coset b W x → Coset d J x
+  transfer b d W J incl u hu baseEq x (v , (hv , eq)) =
+    V.addV u v , (L.addMember J hu (incl hv) ,
+      trans (sym (addAssoc d u v))
+        (trans (cong (λ t → V.addV t v) baseEq) eq))
+
+  module EqualGeometry (b d : V.V n) (W J : L.F3Subspace Space)
+      (forward : L._⊆_ W J) (backward : L._⊆_ J W)
+      (u v : V.V n)
+      (hu : L.Member J u) (hv : L.Member W v)
+      (baseForward : V.addV d u ≡ b)
+      (baseBackward : V.addV b v ≡ d) where
+
+    toNew : (x : V.V n) → Coset b W x → Coset d J x
+    toNew = transfer b d W J forward u hu baseForward
+
+    toOld : (x : V.V n) → Coset d J x → Coset b W x
+    toOld = transfer d b J W backward v hv baseBackward
+
+    -- No new coefficient elimination is needed to transport a cached
+    -- geometric member or an empty-slice certificate. Keep the actual
+    -- point and the same native address query.
+    module Slice {coarse fine : Nat}
+        (depth : n ≡ Hyper._⊕_ coarse fine)
+        (p : Hyper.TernaryAddress 1 coarse) where
+
+      chart : V.V n → Hyper.TernaryAddress 1 (Hyper._⊕_ coarse fine)
+      chart x = subst (Hyper.TernaryAddress 1) depth (NativeAddress.encode x)
+
+      AtPrefix : V.V n → Set
+      AtPrefix x = NativeAddress.prefix fine (chart x) ≡ p
+
+      OldSlice : Set
+      OldSlice = Σ (V.V n) (λ x → Coset b W x × AtPrefix x)
+
+      NewSlice : Set
+      NewSlice = Σ (V.V n) (λ x → Coset d J x × AtPrefix x)
+
+      retain : OldSlice → NewSlice
+      retain (x , (member , prefixEq)) = x , (toNew x member , prefixEq)
+
+      restore : NewSlice → OldSlice
+      restore (x , (member , prefixEq)) = x , (toOld x member , prefixEq)
+
+      retainEmpty : (OldSlice → ⊥) → NewSlice → ⊥
+      retainEmpty absent h = absent (restore h)
+
+-- The current relation inventory is an explicit parameter. Geometry
+-- reuse alone gives no authority to replay a path from the old diagram.
+-- The existing exact coset-to-reach witness for the CURRENT packet
+-- supplies the current path, even when the geometric member is reused.
+module CurrentPrefixReopen {Context : Set} {Arrow : Context → Context → Set}
+    (dim : Context → Nat)
+    (D : U.ContextDiagram Context Arrow (λ c → V.V (dim c)))
+    (root : Context) (seed : V.V (dim root))
+    (c : Context) (coarse fine : Nat)
+    (depth : dim c ≡ Hyper._⊕_ coarse fine)
+    (base : V.V (dim c))
+    (W : L.F3Subspace (V.syndromeSpace (dim c))) where
+
+  module A = AddressPacket dim D
+  module S = A.Seed root seed
+  module Q = S.Demand c coarse fine depth
+  module G = PersistentCosetGeometry {dim c}
+
+  reopenCurrent :
+    ((x : V.V (dim c)) → G.Coset base W x → S.Reach c x) →
+    (p : Hyper.TernaryAddress 1 coarse) →
+    Σ (V.V (dim c)) (λ x → G.Coset base W x ×
+      (NativeAddress.prefix fine (Q.chart x) ≡ p)) →
+    Q.reopened p
+  reopenCurrent current p (x , (member , prefixEq)) =
+    Q.demandToSuffix p (x , (current x member , prefixEq))
+
+------------------------------------------------------------------------
+-- Actual reverse-dependency paths through the existing TOE owner.
+-- Source inventory changes reopen source witnesses; geometric identity
+-- is checked separately before retaining a slice. Membership of a coset
+-- in the live inventory is a separate dependency of the total.
+------------------------------------------------------------------------
+module PrefixDependencies (CosetId Prefix : Set) where
+
+  data Artifact : Set where
+    sourceWords liveInventory : Artifact
+    geometry : CosetId → Artifact
+    slice : CosetId → Prefix → Artifact
+    total currentPath : Prefix → Artifact
+
+  data Reads : Artifact → Artifact → Set where
+    geometrySlice : (i : CosetId) (p : Prefix) →
+      Reads (geometry i) (slice i p)
+    sliceTotal : (i : CosetId) (p : Prefix) →
+      Reads (slice i p) (total p)
+    slicePath : (i : CosetId) (p : Prefix) →
+      Reads (slice i p) (currentPath p)
+    sourcePath : (p : Prefix) → Reads sourceWords (currentPath p)
+    inventoryTotal : (p : Prefix) → Reads liveInventory (total p)
+    inventoryPath : (p : Prefix) → Reads liveInventory (currentPath p)
+
+  geometryReopensTotal : (i : CosetId) (p : Prefix) →
+    Dependency.ReopeningObligation Reads (geometry i) (total p)
+  geometryReopensTotal i p = Dependency.obligationsCompose
+    (Dependency.oneEdgeCreatesReopeningObligation (geometrySlice i p))
+    (Dependency.oneEdgeCreatesReopeningObligation (sliceTotal i p))
+
+  geometryReopensPath : (i : CosetId) (p : Prefix) →
+    Dependency.ReopeningObligation Reads (geometry i) (currentPath p)
+  geometryReopensPath i p = Dependency.obligationsCompose
+    (Dependency.oneEdgeCreatesReopeningObligation (geometrySlice i p))
+    (Dependency.oneEdgeCreatesReopeningObligation (slicePath i p))
+
+  sourceReopensPath : (p : Prefix) →
+    Dependency.ReopeningObligation Reads sourceWords (currentPath p)
+  sourceReopensPath p = Dependency.oneEdgeCreatesReopeningObligation (sourcePath p)
+
+  liveChangeReopensTotal : (p : Prefix) →
+    Dependency.ReopeningObligation Reads liveInventory (total p)
+  liveChangeReopensTotal p =
+    Dependency.oneEdgeCreatesReopeningObligation (inventoryTotal p)
+
+  liveChangeReopensPath : (p : Prefix) →
+    Dependency.ReopeningObligation Reads liveInventory (currentPath p)
+  liveChangeReopensPath p =
+    Dependency.oneEdgeCreatesReopeningObligation (inventoryPath p)
+
+  -- Only the provenance artifact changed here. A changed geometry
+  -- or live inventory must also be marked as such by the receiver.
+  sourceOnlyDoesNotInvalidateSlice : (i : CosetId) (p : Prefix) →
+    Dependency.AffectedClosure Reads sourceWords (slice i p) → ⊥
+  sourceOnlyDoesNotInvalidateSlice i p
+    (Dependency.affectedStep (sourcePath q) (Dependency.affectedStep () rest))
