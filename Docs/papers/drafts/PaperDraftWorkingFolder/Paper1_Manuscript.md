@@ -1,5 +1,11 @@
 # DASHI: A Constructive Carrier Derivation Program for Physics-Unification Structures
 
+### Portfolio pass 64 — 13 December 2026
+
+Pass64 integrates common atomic energy budget, conditional spatial derivative receiver, literal cubic coercive projection, full finite ramified Fourier recursion and exact paired-plane absorption. TG100–101 and signed Hall advances preserved at original scope; 15-stage CORE host receipt for named 39879a6d inspected, no GPU admission.
+
+[Proof and source ledger](../../../proofs/Portfolio64CubicProjectionRamifiedFFTPlaneSaturation20261213.md).
+
 ### Portfolio pass 63 — 13 December 2026
 
 Pass63 integrates quantitative energy-allocation stability, conditional spatial wall receiver, exact integral diagonal stabilizer of the literal cubic, minimal carry and exact rank-one SCC reachability. Analytic angle continuation conditional; physical endpoints and native/kernel gates remain separated. Committed host receipt inspected, no GPU permission.

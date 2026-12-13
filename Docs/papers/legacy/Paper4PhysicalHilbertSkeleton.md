@@ -1,5 +1,11 @@
 # Paper 4: Physical Hilbert Space Construction Route
 
+### Portfolio pass 64 — 13 December 2026
+
+For literal cubic incidence H, G=HH^T and J=11^T/27, P6=(G-15J)/6, P0=I-J-P6 are exact orthogonal projections. The actual finite diagonal compatibility kernel has an explicit nearest-point correction and residual coercivity 6 dist²<=||H^T x||²<=15 dist². Not a physical Hilbert or kinetic metric.
+
+[Proof and source ledger](../../proofs/Portfolio64CubicProjectionRamifiedFFTPlaneSaturation20261213.md).
+
 Author: Johl Brown
 
 Revised 7 December 2026. Historical/support manuscript; no promotion to live submission corpus.

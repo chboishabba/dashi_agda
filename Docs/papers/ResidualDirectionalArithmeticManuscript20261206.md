@@ -1,5 +1,11 @@
 # Residual-Preserving Directional Arithmetic: Antipodal Reconstruction, Contextual Completeness and Higher-Order Phase Transport
 
+### Portfolio pass 64 — 13 December 2026
+
+Full finite ramified Fourier recursion factors actual character phase through x=d e1+D z, y=y0+(D^T)^(n-1)t e1. Child transforms reused, O(n 3^n) scalar operations per block and O(n 81^n) on four-block known dense chart. Phase/representative acquisition and native precision/cost remain explicit.
+
+[Proof and source ledger](../proofs/Portfolio64CubicProjectionRamifiedFFTPlaneSaturation20261213.md).
+
 ### Portfolio pass 63 — 13 December 2026
 
 The 13 reachable carry states are pairwise distinguishable by three zero input pairs; hence minimal among causal synchronous least-significant-digit transducers for this chart. Associative transition-map prefix scans give O(n) work/O(log n) depth at fixed 13-state cost, not native throughput or canonical chart independence.

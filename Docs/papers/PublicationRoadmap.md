@@ -1,5 +1,11 @@
 # DASHI Publication Roadmap
 
+### Portfolio pass 64 — 13 December 2026
+
+Pass64 continues all confirmed manuscript lineages with new exact finite or conditional analytical results; canonical specialist owners retained. No new numbering, promotion, publication or coauthor modifications.
+
+[Proof and source ledger](../proofs/Portfolio64CubicProjectionRamifiedFFTPlaneSaturation20261213.md).
+
 ### Portfolio pass 63 — 13 December 2026
 
 Pass63 preserves all confirmed manuscript lineages and canonical owner branches. Source-specific exact results and current acceptance boundaries in the proof ledger; no new numbering, promotion, rendering or submission.

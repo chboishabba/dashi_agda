@@ -1,5 +1,11 @@
 # Paper 9 — Exact CM derivative certificates from modular polynomial slices
 
+### Portfolio pass 64 — 13 December 2026
+
+Actual finite ramified characters admit recursive radix-three transforms via x=d e1+D z and dual extensions y0+(D^T)^(n-1)t e1, retaining the true chi_y phase. Full finite transform O(n 3^n) in known charts, not elementary-trit Walsh or original CM/RH native analytic acceptance.
+
+[Proof and source ledger](../../proofs/Portfolio64CubicProjectionRamifiedFFTPlaneSaturation20261213.md).
+
 Author: Johl Brown
 
 Revised 7 December 2026. Independent working manuscript; not submitted, peer reviewed or kernel-certified by this revision.

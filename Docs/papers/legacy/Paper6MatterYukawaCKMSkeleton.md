@@ -1,5 +1,11 @@
 # Paper 6 Matter, Yukawa, CKM, and Penguin Draft
 
+### Portfolio pass 64 — 13 December 2026
+
+The actual 45 cubic monomial constraints admit a sharp finite consistency residual: squared log-coordinate distance to the compatible diagonal chart lies between ||H^T x||²/15 and ||H^T x||²/6. Exact correction, not physical broken kinetic or Yukawa calibration.
+
+[Proof and source ledger](../../proofs/Portfolio64CubicProjectionRamifiedFFTPlaneSaturation20261213.md).
+
 Author: Johl Brown
 
 Revised 7 December 2026. Historical/support manuscript; no promotion to live submission corpus.

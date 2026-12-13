@@ -1,5 +1,11 @@
 # Papers Index
 
+### Portfolio pass 64 — 13 December 2026
+
+Pass64 source and acceptance ledger tracks all confirmed manuscript bodies, canonical arithmetic/complexity drafts and actual specialist heads. Historical intake and collaborative ESD remain distinct.
+
+[Proof and source ledger](../proofs/Portfolio64CubicProjectionRamifiedFFTPlaneSaturation20261213.md).
+
 ### Portfolio pass 63 — 13 December 2026
 
 Pass63 continues all confirmed manuscript bodies and the canonical specialist arithmetic/complexity drafts. Historical intake and collaborative ESD scope unchanged; see proof ledger.

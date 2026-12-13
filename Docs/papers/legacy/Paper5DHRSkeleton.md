@@ -1,5 +1,11 @@
 # Paper 5 Draft: Finite Prime-Lane DHR Reconstruction
 
+### Portfolio pass 64 — 13 December 2026
+
+The six-dimensional diagonal Lie algebra has exact projector P0, with pseudoinverse of the cubic Gram J/15+P6/6. Real infinitesimal phase correction is explicit; global circle phases still need integral branches. No physical DHR locality or global gauge transfer.
+
+[Proof and source ledger](../../proofs/Portfolio64CubicProjectionRamifiedFFTPlaneSaturation20261213.md).
+
 Author: Johl Brown
 
 Revised 7 December 2026. Historical/support manuscript; no promotion to live submission corpus.

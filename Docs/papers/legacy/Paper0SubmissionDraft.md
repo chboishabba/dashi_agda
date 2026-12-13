@@ -1,5 +1,11 @@
 # Paper 0 Submission Draft: Shared Margin Grammar
 
+### Portfolio pass 64 — 13 December 2026
+
+Pass64 aggregates the original energy-clock atom cap by telescoping actual energy-square losses. The common budget covers only atomic defects; the diffuse singular margin remains unpaid.
+
+[Proof and source ledger](../../proofs/Portfolio64CubicProjectionRamifiedFFTPlaneSaturation20261213.md).
+
 Author: Johl Brown
 
 Revised 7 December 2026. Historical/support manuscript; no promotion to live submission corpus.

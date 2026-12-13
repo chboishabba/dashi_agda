@@ -1,5 +1,11 @@
 # Paper 2 Draft: DCHoTT Bridge and Finite GR Geometry
 
+### Portfolio pass 64 — 13 December 2026
+
+The revived Paper2 conditional zeroth-order spectral envelope now controls every fixed spatial derivative in L² time and uniform space by annular summation. No finite-to-continuum or coupled physical solver promotion.
+
+[Proof and source ledger](../../proofs/Portfolio64CubicProjectionRamifiedFFTPlaneSaturation20261213.md).
+
 Author: Johl Brown
 
 Revised 7 December 2026. Historical/support manuscript; no promotion to live submission corpus.
