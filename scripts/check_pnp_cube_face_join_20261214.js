@@ -206,7 +206,7 @@ function rankBank(S,parents,cap=300000,opt={},externalPay=()=>{}){
   function insert(i){pay(W);if(bank.has(i))return;bank.add(i);let q=reduce(col[i]),v=q.rem,t=sub([bits[i],0n],q.trace),k=(v[0]|v[1])&-(v[0]|v[1]);if(!k){free++;dependent.push(t);return}
    // q.rem has no existing pivot coordinates, so triangular
    // basis remains valid even when inserting an earlier pivot.
-   if(!(v[0]&k)){v=neg(v);t=neg(t)}basis.set(k,{v,trace:t});rank++
+   if(!(v[0]&k)){v=neg(v);t=neg(t)}basis.set(k,{v,trace:t});rank++;return {k,v}
   }
   for(let i of selected)insert(i);
   let target=reduce([one,0n]);missing=Number(Boolean(target.rem[0]|target.rem[1]));
@@ -221,11 +221,13 @@ function rankBank(S,parents,cap=300000,opt={},externalPay=()=>{}){
   while(target.rem[0]||target.rem[1]){
    let t=target.rem,k=(t[0]|t[1])&-(t[0]|t[1]),best=-1,score=Infinity;
    for(let i of avail){pay(W);let v=res[i];if(!((v[0]|v[1])&k))continue;let s=count((t[0]&k)===(v[0]&k)?sub(t,v).reduce((a,b)=>a|b,0n):add(t,v).reduce((a,b)=>a|b,0n));if(s<score){score=s;best=i}}
-   if(best<0)return result("REFUSED",{reason:"full original affine image"});insert(best);added++;avail.delete(best);
-   let q=basis.get(k); // best may own an earlier non-target pivot.
-   // Re-reduce the previous residuals only by the updated basis.
-   for(let i of avail){pay(W);res[i]=reduce(res[i]).rem}
-   target=reduce([one,0n]);
+   if(best<0)return result("REFUSED",{reason:"full original affine image"});let q=insert(best);added++;avail.delete(best);ck(q,"missing direction pivot");
+   // Every cached residual was already reduced at every old pivot.
+   // New normalized direction has zero old pivots. One update is exact.
+   function advance(v){pay(W);return v[0]&q.k?sub(v,q.v):v[1]&q.k?add(v,q.v):v}
+   for(let i of avail)res[i]=advance(res[i]);
+   target={rem:advance(target.rem)};
+   if(opt.verifyRank){let z=reduce([one,0n]).rem;ck(z[0]===target.rem[0]&&z[1]===target.rem[1],"incremental target");for(let i of avail){let q=reduce(col[i]).rem;ck(q[0]===res[i][0]&&q[1]===res[i][1],"incremental source image")}}
   }
   // Only a small admitted kernel bank is handed to the exact
   // Boolean/cardinality face solver. Additional kernel directions
@@ -242,6 +244,16 @@ function rankBank(S,parents,cap=300000,opt={},externalPay=()=>{}){
   }
   return result("UNKNOWN",{reason:"guarded source bank"})
  }catch(e){if(e===stop)return result("UNKNOWN");throw e}
+}
+
+
+function rankBankCampaign(){
+ let seed=36981,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n},T={sources:0,full:0,refused:0,unknown:0,added:0,subsets:0,caps:0};
+ for(let t=0;t<500;t++){let n=3*(1+rnd(4)),C=Array.from({length:1+rnd(12)},()=>{let s=new Set();while(s.size<3)s.add(rnd(n));return [...s]}),P=[C.map((_,i)=>i).filter(()=>rnd(2))],z=rankBank({n,C},P,1e6,{verifyRank:true}),hit=false;
+  for(let a=0;a<2**C.length;a++){T.subsets++;let rows=new Set(),ok=true;for(let j=0;j<C.length;j++)if(a>>j&1)for(let r of C[j]){if(rows.has(r))ok=false;rows.add(r)}if(ok&&rows.size===n)hit=true}
+  if(z.status==="WITNESS"){ck(hit,"rank bank witness");T.full++}else if(z.status==="REFUSED"){ck(!hit,"full source image refutation");T.refused++}else T.unknown++;
+  if(z.work){ck(rankBank({n,C},P,z.work-1,{verifyRank:true}).status==="UNKNOWN","rank bank cap");T.caps++}T.sources++;T.added+=z.added
+ }return T
 }
 
 function structured(){
@@ -269,5 +281,5 @@ function campaign(){
   let q=cover({n,C},P,1e7);ck(q.status!=="UNKNOWN"&&(q.status==="WITNESS")===hit,"three face oracle");T.cover++;T.witnesses+=Number(hit);if(q.work){ck(cover({n,C},P,q.work-1).status==="UNKNOWN","face cap");T.caps++}
  }return T
 }
-module.exports={guarded,faceGuarded,cover,campaign,structured,affineCover,affineCoverCampaign,rankBank};
-if(require.main===module)console.log(JSON.stringify({small:campaign(),structured:structured(),affineCover:affineCoverCampaign()}));
+module.exports={guarded,faceGuarded,cover,campaign,structured,affineCover,affineCoverCampaign,rankBank,rankBankCampaign};
+if(require.main===module)console.log(JSON.stringify({small:campaign(),structured:structured(),affineCover:affineCoverCampaign(),rankBank:rankBankCampaign()}));
