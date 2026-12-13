@@ -2040,3 +2040,10 @@ At [a03a7436](https://github.com/chboishabba/dashi_agda/blob/a03a7436a5f42f717d1
 Current TG108 gives exceptional-row recurrence. On its exact coupling, a relative good-edge Dirichlet floor alpha>0 replaces 1-2 lambda and gives A_(j+1)<=(1+4lambda/alpha²)A_j+4M_j^G V_f/alpha². Connected three-label path admits alpha>=1/3 despite max bad row mean 2/3. Synthetic example only; actual Wilson floor, regular budget and terminal neutral margin open.
 
 [Proof, source and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio68SignedSeamsConductorDetail20261214.md).
+
+
+## 14 December 2026 — portfolio pass 69
+
+Predecessor-complete support does not ensure weighted transfer. For a reversible stationary kernel, exact strong lumpability is equivalent to invariance of block-constant functions; conditional expectation then commutes with the kernel and its Dirichlet form splits exactly into coarse and detail forms. Both sector floors must be paid. TG108 actual Wilson good-edge form, approximate cross-form/commutator budget if needed, and physical clock remain open.
+
+[Proof, source and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio69PredecessorQuotientWeightedTransport20261214.md).

@@ -1123,3 +1123,10 @@ Exact finite-field quadratic Gauss elimination is not a constrained real physica
 For N_p(H)=sup derivative L^p_t L-infinity_x norm divided by C^m(m!)², N_r(HK)<=3 N_p(H)N_q(K) when 1/r=1/p+1/q<=1. In an admitted complete L-infinity-time algebra N_inf(h)<1/3 pays the inverse perturbation bound N_inf((1+h)^-1-1)<=N_inf(h)/(1-3N_inf(h)). Actual time-uniform nonlinear input remains open.
 
 [Proof, source and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio68SignedSeamsConductorDetail20261214.md).
+
+
+## 14 December 2026 — portfolio pass 69
+
+If |H|>=delta>0 uniformly and order-j spatial derivatives satisfy A C^j(j!)² in time-space sup norm, the scalar inverse satisfies delta^-1 D^m(m!)² with D=C(1+2A/delta). Leibniz induction and the geometric bound on inverse-binomial sums suffice, without smallness relative to 1. Actual uniform-time and nonvanishing admissions and coupled Hessian evolution remain unpaid.
+
+[Proof, source and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio69PredecessorQuotientWeightedTransport20261214.md).

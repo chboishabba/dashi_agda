@@ -2686,3 +2686,10 @@ SLR new guarded metric_e8_coordinates uses K F/3 on the original mass-divisible 
 Exact relative trace on the actual ramified cyclotomic chart keeps every third coefficient; normalized energy agrees at adjacent conductor levels and splits off the orthogonal detail. No independent RH proof, native CM build or analytic kernel acceptance.
 
 [Proof, source and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio68SignedSeamsConductorDetail20261214.md).
+
+
+## 14 December 2026 — portfolio pass 69
+
+Writing c=c0+z c1+z² c2 and d similarly over the lower conductor, exact relative trace gives E(cd)=c0d0+z³(c1d2+c2d1), and E(c conjugate(d))=sum_i ci conjugate(di). This reveals the precise detail payment for nonlinear spectral consumers, not a new CM/RH analytic theorem.
+
+[Proof, source and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio69PredecessorQuotientWeightedTransport20261214.md).

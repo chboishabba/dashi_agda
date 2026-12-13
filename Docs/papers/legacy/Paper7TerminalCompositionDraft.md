@@ -800,3 +800,10 @@ No common actual source/action/clock theorem follows from scoped consumers.
 Pass68 retains actual local energy constraints, conditional good-edge YM coercivity, finite cubic lift stability and explicit third-row matching seam. Each uses its own admitted source; no PhysicallyClosedTOE inhabitant.
 
 [Proof, source and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio68SignedSeamsConductorDetail20261214.md).
+
+
+## 14 December 2026 — portfolio pass 69
+
+Explicit bidirectional observation refinement gives the coarsest predecessor-complete quotient, while exact original triple matching remains a cardinality gate even on an acyclic diagram. Weighted transport, physical floors and consumer-relative lift choices remain separate. No PhysicallyClosedTOE inhabitant.
+
+[Proof, source and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio69PredecessorQuotientWeightedTransport20261214.md).

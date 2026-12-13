@@ -876,3 +876,10 @@ Fixed-stencil mirror cancellation preserves source placement but does not calibr
 The constant/centered cubic correction metric gives exact pairwise repair distance and stability on one admitted lift. Physical kinetic metric, common weak basis and complex calibrated operators are not supplied.
 
 [Proof, source and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio68SignedSeamsConductorDetail20261214.md).
+
+
+## 14 December 2026 — portfolio pass 69
+
+For the existing constant/centered correction metric, a supplied linear readout has an exact weighted least-norm lift and orthogonal hidden cost. This does not identify physical kinetic normalization, common weak basis or matter calibration.
+
+[Proof, source and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio69PredecessorQuotientWeightedTransport20261214.md).

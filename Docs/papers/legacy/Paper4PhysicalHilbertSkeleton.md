@@ -826,3 +826,10 @@ No continuum local net or common dense domains follow from this fixed-cutoff con
 For two admitted cubic principal lifts the difference of nearest repair vectors has squared norm ||r-s||²/6-(sum_j(r_j-s_j))²/450, bounded between ||r-s||²/15 and ||r-s||²/6. This is the finite circle metric, not the same-H physical Hilbert realization.
 
 [Proof, source and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio68SignedSeamsConductorDetail20261214.md).
+
+
+## 14 December 2026 — portfolio pass 69
+
+On the actual finite cubic residual image, M=R*R is positive. For a supplied linear consumer B and y in im B, the minimum repair is r*=M^-1 B*(B M^-1 B*)^dagger y, and every compatible residual differs by an M-orthogonal kernel element. Exact minimum payment is <y,(B M^-1 B*)^dagger y>. This is not the same-H physical metric.
+
+[Proof, source and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio69PredecessorQuotientWeightedTransport20261214.md).

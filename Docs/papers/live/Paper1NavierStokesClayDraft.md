@@ -990,3 +990,10 @@ No new nonlinear surviving joint-core estimate; cancellation of a finite spectra
 On the actual inverse energy clock, retain the mass in each measurable energy bin. Local clipped allocation yields a sharper global envelope; its improvement is the exact pass67 deficit evaluated on the stitched local optimizer. At constant weight it is the weighted between-bin variance. Mixed diffuse singular and unweighted continuation remain open.
 
 [Proof, source and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio68SignedSeamsConductorDetail20261214.md).
+
+
+## 14 December 2026 — portfolio pass 69
+
+On the actual inverse energy clock, refining partitions with retained local sign masses yield monotone optima M_k down to J(F) when the partition sigma algebras generate the energy coordinate. The exact error is bounded by int w_k(F-F_k)^2 + ||w-w_k||_1/4, with conditional means w_k,F_k. This removes optimization loss in the limit, not the mixed diffuse singular contribution.
+
+[Proof, source and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio69PredecessorQuotientWeightedTransport20261214.md).

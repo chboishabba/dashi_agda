@@ -567,3 +567,10 @@ Conditional relative strict margins do not establish the surviving retained phys
 Retaining the actual local sign masses on energy bins improves the global allocation by the exact weighted-square and threshold deficit. A good-edge graph coercivity may replace the exceptional-row threshold in the conditional YM recursion; neither establishes the missing physical margin.
 
 [Proof, source and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio68SignedSeamsConductorDetail20261214.md).
+
+
+## 14 December 2026 — portfolio pass 69
+
+The explicit predecessor-complete partition is the coarsest stable refinement of the prescribed observation, but a cardinality gate need not descend. Weighted transport is a separate obligation; exact local energy-bin refinement converges to the actual signed objective, not automatically zero.
+
+[Proof, source and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio69PredecessorQuotientWeightedTransport20261214.md).

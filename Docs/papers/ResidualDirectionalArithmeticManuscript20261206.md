@@ -164,3 +164,10 @@ The central candidate contribution is the explicit observer relating selected th
 At conductor 3^m, m>=2, relative normalized trace averages z->omega^k z, k=0,1,2, fixing omega. It keeps the j divisible by 3. The exact trace norm splits into coarse and detail energies; repeated projection telescopes to the Eisenstein base. This is coefficient-field projection, not arbitrary physical spectral filtering.
 
 [Proof, source and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio68SignedSeamsConductorDetail20261214.md).
+
+
+## 14 December 2026 — portfolio pass 69
+
+Regroup into c=c0+z c1+z² c2 over the lower field. Then E(cd)=c0d0+z³(c1d2+c2d1), E(c conjugate(d))=sum_i ci conjugate(di). Relative trace is a lower-field module projection, not a full ring homomorphism; hidden complementary detail can return to the retained sector.
+
+[Proof, source and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio69PredecessorQuotientWeightedTransport20261214.md).
