@@ -17,6 +17,8 @@ import DASHI.Education.DigitalESDSituatedAuditObserverExact as Situated
 import DASHI.Interop.SLRCanonicalEvidenceSubstrateExact as Canonical
 import DASHI.Education.IntersectionalPrincipleFutureLanguageExact as Upgrade
 import DASHI.Education.IntersectionalIndexedConsumerResidualCubeExact as Cube
+import DASHI.Education.IntersectionalLatentRelationalInterfaceExact as Latent
+import DASHI.Core.ConsumerDescentMinimalObserverExact as D
 open import Data.List.Membership.Propositional using (_∈_)
 
 Part : Set
@@ -186,9 +188,9 @@ record RelevantAt (p : Part) (a : Axis)
     exactCanonicalObservation :
       SLR.canonicalEvidenceObservation (candidateOf r) ≡ observation anchor
     exactCandidateDigest :
-      SLR.fullTextArtifactSha256 (SLR.fullText (SLR.analysis (candidateOf r))) ≡ digest
+      SLR.fullTextArtifactSha256 (SLR.SLRSourceUnitAnalysisReceipt.fullText (SLR.SLRCandidateAuditObservation.analysis (candidateOf r))) ≡ digest
     exactCandidateRevision :
-      SLR.fullTextRevisionReference (SLR.fullText (SLR.analysis (candidateOf r))) ≡ revision
+      SLR.fullTextRevisionReference (SLR.SLRSourceUnitAnalysisReceipt.fullText (SLR.SLRCandidateAuditObservation.analysis (candidateOf r))) ≡ revision
     reviewedMatchesCandidate :
       SLR.reviewedObservation r ≡ SLR.candidateObservation (candidateOf r)
     reviewedQuestionIsAnchor :
@@ -233,13 +235,13 @@ record ExactArtifactAdmission (p : Part) (a : Axis) : Set₁ where
   field
     receipt : W.ReviewedPartAxisEvidence scope E.getenetStudy p a
     exactPacketDigest :
-      SLR.fullTextArtifactSha256 (SLR.fullText (W.packet receipt)) ≡ digest
+      SLR.fullTextArtifactSha256 (SLR.SLRSourceReviewPacket.fullText (W.packet receipt)) ≡ digest
     exactPacketRevision :
-      SLR.fullTextRevisionReference (SLR.fullText (W.packet receipt)) ≡ revision
+      SLR.fullTextRevisionReference (SLR.SLRSourceReviewPacket.fullText (W.packet receipt)) ≡ revision
     candidateInPacket :
       candidateOf (W.reviewed receipt) ∈ SLR.candidateObservations (W.packet receipt)
     candidateAnalysisIsPacketAnalysis :
-      SLR.analysis (candidateOf (W.reviewed receipt)) ≡ SLR.analysis (W.packet receipt)
+      SLR.SLRCandidateAuditObservation.analysis (candidateOf (W.reviewed receipt)) ≡ SLR.SLRSourceReviewPacket.analysis (W.packet receipt)
 
 admitExact : ∀ {p a} → ExactArtifactAdmission p a →
   W.PartAxisAccounting scope E.getenetStudy p a
@@ -255,3 +257,66 @@ noDisabilityMeasureAdmission ()
 -- NOT an inhabitant of ExactArtifactAdmission. The remaining receipt
 -- dependencies are actual independent reviewer acceptance, source audit
 -- admission and proof-bearing membership, not another abstract predicate.
+
+
+-- Re-run the existing latent-interface acquisition on the actual enriched
+-- source-accounting world. No need to invent a new type-recovery owner.
+anchoredStatus : Part → Axis → Cube.AccountStatus
+anchoredStatus p a = Cube.accountStatus (W.accounting sourceAnchoredWorld E.getenetStudy p a)
+
+module AnchoredParts = Latent.Signature anchoredStatus
+module AnchoredAxes = Latent.Signature (λ a p → anchoredStatus p a)
+module AnchoredRelation = Latent.TwoRoles anchoredStatus
+
+partCode : Part → List Cube.AccountStatus
+partCode = AnchoredParts.encode E.allCandidateAxes
+
+axisCode : Axis → List Cube.AccountStatus
+axisCode = AnchoredAxes.encode E.allStudyParts
+
+partSufficient : (a : Axis) → D.ConsumerSufficient partCode (λ p → anchoredStatus p a)
+partSufficient a = AnchoredParts.codeSufficient E.allCandidateAxes a (E.axisListed a) Cube.notAssessed
+
+axisSufficient : (p : Part) → D.ConsumerSufficient axisCode (anchoredStatus p)
+axisSufficient p = AnchoredAxes.codeSufficient E.allStudyParts p (E.partListed E.getenetStudy p) Cube.notAssessed
+
+jointExact : ∀ p q a b → partCode p ≡ partCode q → axisCode a ≡ axisCode b →
+  anchoredStatus p a ≡ anchoredStatus q b
+jointExact = AnchoredRelation.joint partCode axisCode partSufficient axisSufficient
+
+-- A genuine readback-driven refinement: theoretical framing and the
+-- proposed DASHI recomposition formerly had equal all-unknown signatures.
+-- The published framing has now been anchored, the recomposition has not.
+oldTheoreticalCollision :
+  Latent.partCode E.socialConstructivistTheory ≡ Latent.partCode E.researcherRecomposition
+oldTheoreticalCollision = refl
+
+newTheoreticalSplit :
+  partCode E.socialConstructivistTheory ≡ partCode E.researcherRecomposition → ⊥
+newTheoreticalSplit ()
+
+oldSignatureFailsNewConsumer : D.ConsumerNonDescentWitness Latent.partCode
+  (λ p → anchoredStatus p E.pedagogyAndLearning)
+oldSignatureFailsNewConsumer = D.consumerNonDescentWitness
+  E.socialConstructivistTheory E.researcherRecomposition
+  oldTheoreticalCollision (λ ())
+
+-- New grounding still leaves the two wholly unassessed columns unresolved.
+stillSameUnknownAxes :
+  axisCode E.materialEcologicalBurden ≡ axisCode E.temporalInstitutionalDurability
+stillSameUnknownAxes = refl
+
+-- Published versus recomputed arithmetic: printed 65.98%, conventional
+-- two-decimal rounding of 584/885 = 65.99%. Table 2 component percentages
+-- sum to 99% by independent rounding. Do not silently rewrite the source.
+reportedResponseRateHundredthsPercent : Nat
+reportedResponseRateHundredthsPercent = 6598
+
+recomputedRoundedResponseRateHundredthsPercent : Nat
+recomputedRoundedResponseRateHundredthsPercent = 6599
+
+reportedTableRoundedComponents : Nat
+reportedTableRoundedComponents = 23 + 20 + 18 + 16 + 16 + 4 + 2
+
+roundedComponentsAre99 : reportedTableRoundedComponents ≡ 99
+roundedComponentsAre99 = refl
