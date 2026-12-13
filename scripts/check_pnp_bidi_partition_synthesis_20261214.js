@@ -173,8 +173,8 @@ function omittedCampaign(){
 // two-sided matching certificate, and every full exit is replayed.
 function acquire(n,C,cap=2000000,opt={},externalPay=()=>{}){
  let work=0,stop=Symbol(),pay=(v=1)=>{if(v>cap-work)throw stop;externalPay(v);work+=v},seed=opt.seed??369,rnd=n=>{pay();seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n};
- let best=[],merges=0,strict=0,steps=0,initial=null,pool=[],seen=new Set(),lastBest=0,bankCalls=0,bankRefused=0,bankUnknown=0,phasePulls=0,phaseExtensions=0,phaseGain=0,archive=new Set(),allSupport=new Set(),corePulls=0,coreColumns=0,pairMoves=0;
- const result=(status,extra={})=>({status,work,best:best.length,initial,merges,strict,steps,pool:pool.length,phasePulls,phaseExtensions,phaseGain,archive:archive.size,allSupport:allSupport.size,corePulls,coreColumns,pairMoves,bankCalls,bankRefused,bankUnknown,...extra});
+ let best=[],merges=0,strict=0,steps=0,initial=null,pool=[],seen=new Set(),lastBest=0,bankCalls=0,bankRefused=0,bankUnknown=0,phasePulls=0,phaseExtensions=0,phaseGain=0,pantsCalls=0,pantsHits=0,pantsLossy=0,pantsWork=0,meetCalls=0,meetPairExits=0,meetPhases=0,archive=new Set(),allSupport=new Set(),corePulls=0,coreColumns=0,pairMoves=0;
+ const result=(status,extra={})=>({status,work,best:best.length,initial,merges,strict,steps,pool:pool.length,phasePulls,phaseExtensions,phaseGain,pantsCalls,pantsHits,pantsLossy,pantsWork,meetCalls,meetPairExits,meetPhases,archive:archive.size,allSupport:allSupport.size,corePulls,coreColumns,pairMoves,bankCalls,bankRefused,bankUnknown,...extra});
  try{
   ck(n%3===0,"uniform source");let S=source(n,C,pay),{post}=S,k=n/3,owner=new Int32Array(n).fill(-1),selected=[],pos=new Int32Array(C.length).fill(-1),holes=[],hp=new Int32Array(n).fill(-1);
   function hole(r,b){let j=hp[r];if(b&&j<0){hp[r]=holes.length;holes.push(r)}else if(!b&&j>=0){let q=holes.pop();if(j<holes.length){holes[j]=q;hp[q]=j}hp[r]=-1}}
@@ -220,10 +220,12 @@ function acquire(n,C,cap=2000000,opt={},externalPay=()=>{}){
    if(steps% (opt.period??32)===0){
     let X=selected.slice();pay(X.length);
     if(pool.length){let R=pool[rnd(pool.length)],z=join(S,X,R,pay,opt.phase!==false);merges++;if(z.X.length>Math.max(X.length,R.length))strict++;
-     retain(X);retain(z.X);if(z.phase){for(let i of z.phase.support){pay();archive.add(i)}let y=z.phase.materialize([],rnd);phasePulls++;if(opt.extend&&steps%(opt.extendPeriod??128)===0&&z.X.length>=k-5){let v=z.phase.extend(2);phaseExtensions++;if(v.X){phaseGain+=v.gain;y=v.X}}retain(y);reset(y)}else reset(z.X);
+     retain(X);retain(z.X);if(z.phase){for(let i of z.phase.support){pay();archive.add(i)}let y=z.phase.materialize([],rnd);phasePulls++;if(opt.extend&&steps%(opt.extendPeriod??128)===0&&z.X.length>=k-5){let v=z.phase.extend(2);phaseExtensions++;if(v.X){phaseGain+=v.gain;y=v.X}}if(opt.pants&&steps%(opt.pantsPeriod??128)===0&&y.length<k&&y.length>=k-5){
+      let W=require("./check_pnp_trialectic_pants_meet_20261214.js"),q=W.pull(S,X,R,Math.min(opt.pantsCap??30000,cap-work),{maxExtra:2},pay);pantsCalls++;pantsWork+=q.work;if(q.status==="POINT"&&q.chosen.length>y.length){pantsHits++;pantsLossy+=q.lossy;y=q.chosen}}
+     retain(y);reset(y)}else reset(z.X);
      // Alternate dual root orientation periodically, retaining either
      // optimum section to keep diversity rather than pinning exterior.
-     if(steps%128===0&&(!opt.extend||selected.length<=z.X.length)){let y=join(S,R,X,pay);merges++;retain(y.X);reset(y.X)}
+     if(steps%128===0&&(!(opt.extend||opt.pants)||selected.length<=z.X.length)){let y=join(S,R,X,pay);merges++;retain(y.X);reset(y.X)}
     }
     if(opt.bank!==false&&steps% (opt.bankPeriod??128)===0&&pool.length>=3){
      bankCalls++;let p=[best,...pool,selected.slice()];if(opt.phase!==false&&steps%256===0)p.push([...archive]);if(opt.retainAll&&steps%256===0)p.push([...allSupport]);
@@ -235,8 +237,11 @@ function acquire(n,C,cap=2000000,opt={},externalPay=()=>{}){
        for(let i of choices.slice(0,opt.coreWidth??4)){pay();support.add(i);archive.add(i);coreColumns++}
       }p.push([...support])
      }
-     let z=bankCover(S,p,Math.min(opt.bankCap??25000,cap-work),pay);
-     if(z.status==="WITNESS"){best=z.chosen;return result("WITNESS",{chosen:best,route:"bank"})}
+     let z;
+     if(opt.meetBank){let W=require("./check_pnp_trialectic_pants_meet_20261214.js"),A=best,R=null,score=-Infinity,as=new Set(A);for(let q of pool){pay(q.length);let n=q.length-q.filter(i=>as.has(i)).length,s=2*q.length+n;if(s>score){score=s;R=q}}let third=[...new Set(p.flat())];pay(third.length);
+      z=W.bankMeet(S,A,R??selected,third,Math.min(opt.bankCap??25000,cap-work),{},pay);meetCalls++;meetPairExits+=z.pairExits;meetPhases+=z.phaseBranches}
+     else z=bankCover(S,p,Math.min(opt.bankCap??25000,cap-work),pay);
+     if(z.status==="WITNESS"){best=z.chosen;return result("WITNESS",{chosen:best,route:opt.meetBank?"pants-bank":"bank"})}
      if(z.status==="REFUSED")bankRefused++;else bankUnknown++;
     }
     if(steps-lastBest>256&&steps%128===0){let X=pool[rnd(pool.length)]??best;reset(X);for(let j=0;j<3&&selected.length;j++)remove(selected[rnd(selected.length)]);fill(holes.slice());}
