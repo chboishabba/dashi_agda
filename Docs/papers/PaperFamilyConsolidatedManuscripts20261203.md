@@ -1,6 +1,12 @@
 # Consolidated publication manuscripts — 3 December 2026
 
 
+## 13 December — portfolio pass 62
+
+[Source-specific proof ledger](../proofs/Portfolio62EnergyResolvedWeightIncidenceCarry20261213.md): energy-resolved helicity atom, explicit conditional F8 cutoff, literal 27 minuscule incidence, actual coherent 13-state carry and simultaneous matching-character affine hull. Canonical Paper11 and Pleccative updated separately. Historical source-intake and collaborative ESD boundaries preserved. No physical, kernel or typeset promotion.
+
+
+
 ## 13 December — portfolio pass 61
 
 [Proof and live specialist source ledger](../proofs/Portfolio61EnergyAllocationRootSystemRamifiedSmith20261213.md). Fourteen portfolio manuscript bodies updated; canonical Paper 11 and Pleccative continued on their own branches. Historical YM intake and collaborative ESD authority unchanged. No kernel, native, typeset or physical promotion.

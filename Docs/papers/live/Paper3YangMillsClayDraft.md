@@ -1986,3 +1986,9 @@ Local exact regression [9940 assertions PASS](https://github.com/chboishabba/das
 
 At [ff6bc939](https://github.com/chboishabba/dashi_agda/blob/ff6bc9397189ae8263488ae4986ed4522e8a2cec/Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md), PV2 reduces the local projection on the fixed-stride, sufficiently late fixed-word sequence. PV3–PV6 preserve the signed collar and exterior mean plus four-corner rectangle on two completions sharing the same collar. Pure exterior tests can retain the mean with zero rectangle. The combined moving/retained/exterior signed relative estimate remains open; no uniform rate or changed P.408 endpoint.
 
+
+
+### Portfolio pass 62 — final specialist reconciliation
+
+At [a03a7436](https://github.com/chboishabba/dashi_agda/blob/a03a7436a5f42f717d1693ea95011a1abb92d6d4/Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md), ER1–6 retain the exact endpoint-likelihood correction Delta_B, complete moving generated mark and both adjacent partitions. The integrated angle replacement error is paid by endpoint budgets along paths with both original and surrogate norms positive, not by freezing the conditional law. Reported 6505 finite rational controls; omitted correction changes 144/160 nonnested fixtures. The signed regular retained band sum and physical B2/L5 remain open; no kernel or continuum acceptance.
+

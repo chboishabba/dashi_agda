@@ -51,3 +51,12 @@ Use pass61 original whole-pair supports and one supplied label map from third ro
 ## 7. Executed verification
 
 Local Python exact checker: 1944 root-weight reflections, 351 distinct weight pairs, 2925 candidate triples (45 zero-sum), 117 carry transitions (13 reachable states), 1200 word reconstruction checks at depths1..12, 9837 discrete energy allocation controls, 600 matching affine-hull comparisons with 132 strict relaxations. Executed local Git blob a5f68fa55d4aeda2842545cda078fd65e79ded1a; checker attachment supplied with turn, repository blob readback to be recorded separately if committed. First carry hypothesis 7 states was falsified and corrected to 13 before final run. No Lean/Agda executable; no kernel/native run, CI, TeX build or physical promotion. No master mutation.
+
+
+## Final owner and verification addendum
+
+- [YM a03a7436](https://github.com/chboishabba/dashi_agda/blob/a03a7436a5f42f717d1693ea95011a1abb92d6d4/Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md) ER1–6 exact endpoint-likelihood correction Delta_B and moving generated marks; replacement angle endpoint bounds under nonvanishing original/surrogate paths. Reported 6505 rational controls, 144/160 nonnested fixtures detect omitted Delta_B; not replayed here. B2/L5 still unpaid.
+- [PNP 7811583e](https://github.com/chboishabba/dashi_agda/commit/7811583e0ea016c32d3c52afed367e2edd11d59d) adds simultaneous affine-hull result to canonical manuscript, preserving concurrent shared-row seam acquisition (593/800 small sources classified, 2175 reopenings, 207 refusals reported; 96-arm 215207 vs358709). No universal relation acquisition claim.
+- [Pleccative 3080bb25](https://github.com/chboishabba/dashi_agda/commit/3080bb2577c2f332ad27efb80479e62c11c54ed2) canonical coherent carry section added.
+- [Executed checker](../../scripts/check_portfolio62.py) Git blob a5f68fa55d4aeda2842545cda078fd65e79ded1a exactly matches local execution. [Lean scalar and finite carry candidates](../../Artifacts/portfolio/Portfolio62EnergyResolvedCarry.lean) source-written only, no kernel acceptance. Integrated and directional TeX synchronized, not rendered.
+
