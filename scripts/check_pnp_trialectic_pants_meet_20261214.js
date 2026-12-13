@@ -305,8 +305,8 @@ function affineCampaign(){
 // kernel translation. The free coefficients are original columns,
 // so only Boolean free phases are considered by the exact lift.
 function affineBank(S,L,R,third,cap=100000,opt={},externalPay=()=>{}){
- let work=0,stop=Symbol(),pay=(v=1)=>{if(v>cap-work)throw stop;externalPay(v);work+=v},rank=0,free=0,dim=0,columns=0,queries=0,boolean=0,overlaps=0,liftRefusals=0,attempted=0;
- const result=(status,extra={})=>({status,work,rank,free,dim,columns,queries,boolean,overlaps,liftRefusals,attempted,...extra});
+ let work=0,stop=Symbol(),pay=(v=1)=>{if(v>cap-work)throw stop;externalPay(v);work+=v},rank=0,free=0,dim=0,columns=0,queries=0,boolean=0,overlaps=0,liftRefusals=0,attempted=0,extraQueries=0,extraMatches=0,extraColumns=0;
+ const result=(status,extra={})=>({status,work,rank,free,dim,columns,queries,boolean,overlaps,liftRefusals,attempted,extraQueries,extraMatches,extraColumns,...extra});
  try{
   let Q=boundaryQuotient(S,L,R,pay),U=new Set(Q.U),D=[...new Set(third)].filter(i=>!U.has(i)),basis=new Map(),kernels=[],W=1+Math.ceil((S.n+Q.dim+D.length)/32);dim=Q.dim;columns=D.length;pay(D.length);
   const add=(a,b)=>{pay(W);return add3(a,b)},sub=(a,b)=>{pay(W);return sub3(a,b)};
@@ -317,28 +317,53 @@ function affineBank(S,L,R,third,cap=100000,opt={},externalPay=()=>{}){
     if(positive){v=sub(v,p.v);trace=sub(trace,p.trace)}else{v=add(v,p.v);trace=add(trace,p.trace)}
    }
   }
-  let target=Q.target,base=z3;
-  for(;;){pay(W);let p=(target[0]|target[1])&-(target[0]|target[1]);if(!p)break;let q=basis.get(p);if(!q)return result("REFUSED",{reason:"third-bank affine image"});
-   if(target[0]&p){target=sub(target,q.v);base=add(base,q.trace)}else{target=add(target,q.v);base=sub(base,q.trace)}
+  // Canonical reduction modulo the third bank: retain the remainder
+  // AND original coefficient path. Nonpivot coordinates must survive.
+  function reduce(v){let rem=z3,trace=z3;
+   for(;;){pay(W);let p=(v[0]|v[1])&-(v[0]|v[1]);if(!p)break;let q=basis.get(p);
+    if(!q){if(v[0]&p){rem=[rem[0]|p,rem[1]];v=[v[0]^p,v[1]]}else{rem=[rem[0],rem[1]|p];v=[v[0],v[1]^p]}continue}
+    if(v[0]&p){v=sub(v,q.v);trace=add(trace,q.trace)}else{v=add(v,q.v);trace=sub(trace,q.trace)}
+   }return {rem,trace}
   }
+  let target=reduce(Q.target);
   let masks=D.map(i=>S.C[i].reduce((a,r)=>a|1n<<BigInt(r),0n)),bits=new Map(D.map((_,j)=>[1n<<BigInt(j),j]));pay(D.length*W);
-  function lift(x){pay(W);attempted++;if(x[1])return null;boolean++;let p=x[0],mask=0n,path=[];
+  function lift(x,extras=[]){pay(W);attempted++;if(x[1])return null;boolean++;let p=x[0],mask=0n,path=[];for(let e of extras){pay(W);if(mask&e.mask)return null;mask|=e.mask;path.push(e.id)}
    while(p){pay(W);let b=p&-p;p^=b;let j=bits.get(b);if(mask&masks[j]){overlaps++;return null}mask|=masks[j];path.push(D[j])}
    let need=Array.from({length:S.n},(_,r)=>Number(!(mask>>BigInt(r)&1n)));pay(S.n);queries++;let z=knownMeet(S,L,R,need,pay);if(z.status!=="POINT"){liftRefusals++;return null}
    let chosen=z.chosen.concat(path),actual=Bidi.replay(S,chosen,pay);ck(chosen.length*3===S.n&&actual.every(i=>i>=0),"third affine original replay");
    return {chosen,meetPath:path,leftPath:z.leftPath,rightPath:z.rightPath,phase:z.phase,boundaryCoefficient:x.map(String)}
   }
-  // Try the acquired section first even if the entire kernel cannot
-  // be traversed within this budget. No affine membership promotion.
-  let z=lift(base);if(z)return result("WITNESS",z);
-  let max=opt.maxFree??16;if(free>max)return result("UNKNOWN",{reason:"Boolean kernel dimension"});
-  // Binary free-coordinate Gray traversal, with ternary translation
-  // addition/subtraction and an ORIGINAL Boolean + disjoint lift.
-  let x=base,prior=0;
-  for(let i=1;i<2**free;i++){pay(W);let g=i^(i>>1),d=g^prior,j=31-Math.clz32(d);x=g&d?add(x,kernels[j]):sub(x,kernels[j]);prior=g;
-   z=lift(x);if(z)return result("WITNESS",z)
+  let truncated=false,max=opt.maxFree??16;ck(Number.isInteger(max)&&max>=0&&max<=24,"Boolean free cap");
+  function solve(base,extras=[]){
+   let z=lift(base,extras);if(z)return z;if(free>max){truncated=true;return null}
+   // Binary free coordinates are original outside-column selections.
+   let x=base,prior=0;for(let i=1;i<2**free;i++){pay(W);let g=i^(i>>1),d=g^prior,j=31-Math.clz32(d);x=g&d?add(x,kernels[j]):sub(x,kernels[j]);prior=g;
+    z=lift(x,extras);if(z)return z
+   }return null
   }
-  return result("REFUSED",{reason:"Boolean boundary lift"})
+  let initial=eq3(target.rem,z3),out=initial?solve(target.trace):null;
+  if(out)return result("WITNESS",out);
+  let maxOutside=opt.maxOutside??0;ck(Number.isInteger(maxOutside)&&maxOutside>=0&&maxOutside<=2,"outside rank pull scope");
+  if(!maxOutside)return result(truncated?"UNKNOWN":"REFUSED",{reason:truncated?"Boolean kernel dimension":initial?"Boolean boundary lift":"third-bank affine image"});
+  let inside=new Set(D.concat(Q.U)),available=new Uint8Array(S.n);for(let i of inside)for(let r of S.C[i]){pay();available[r]=1}
+  let absent=[];for(let r=0;r<S.n;r++){pay();if(!available[r])absent.push(r)}
+  if(absent.length>3*maxOutside)return result("REFUSED",{reason:"third-bank source holes"});
+  // The quotient of the third bank is a LINEAR map. Reduce each
+  // original row once, then acquire arbitrary source column
+  // signatures by three additions, retaining original traces.
+  let row=Array.from({length:S.n},(_,r)=>reduce(Q.signature([r]))),cand=[],index=new Map();
+  for(let i of new Set(opt.outside??S.C.map((_,i)=>i))){pay();if(inside.has(i))continue;
+   let rem=z3,trace=z3,mask=0n;for(let r of S.C[i]){pay(W);rem=add(rem,row[r].rem);trace=add(trace,row[r].trace);mask|=1n<<BigInt(r)}
+   let q={id:i,rem,trace,mask,ordinal:cand.length};cand.push(q);let key=key3(rem);pay(W);if(!index.has(key))index.set(key,[]);index.get(key).push(q)
+  }
+  extraColumns=cand.length;
+  let absentMask=absent.reduce((a,r)=>a|1n<<BigInt(r),0n);
+  function query(extras){pay(W);let mask=0n,base=target.trace;for(let q of extras){pay(W);if(q.mask&mask)return null;mask|=q.mask;base=sub(base,q.trace)}
+   if(absentMask&~mask)return null;extraMatches++;extraQueries++;return solve(base,extras)
+  }
+  for(let q of index.get(key3(target.rem))??[]){pay(W);out=query([q]);if(out)return result("WITNESS",out)}
+  if(maxOutside>=2)for(let q of cand){pay(W);let comp=sub(target.rem,q.rem);for(let p of index.get(key3(comp))??[]){pay(W);if(p.ordinal<=q.ordinal)continue;out=query([q,p]);if(out)return result("WITNESS",out)}}
+  return result(truncated?"UNKNOWN":"REFUSED",{reason:truncated?"Boolean kernel dimension":"bounded third-bank lift"})
  }catch(e){if(e===stop)return result("UNKNOWN");throw e}
 }
 function affineBankCampaign(){
@@ -359,5 +384,18 @@ function affineBankCampaign(){
  return T
 }
 
-module.exports={prepare,pull,campaign,bankMeet,bankMeetCampaign,knownMeet,knownCampaign,boundaryQuotient,affinePull,affineCampaign,affineBank,affineBankCampaign};
-if(require.main===module)console.log(JSON.stringify({conditioned:campaign(),bank:bankMeetCampaign(),known:knownCampaign(),affine:affineCampaign(),affineBank:affineBankCampaign()}));
+
+function bankPullCampaign(){
+ let seed=369923,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n},T={sources:0,subsets:0,hits:0,refused:0,caps:0,extraHits:0,extraQueries:0};
+ for(let t=0;t<500;t++){let n=3*(1+rnd(4)),m=1+rnd(12),C=Array.from({length:m},()=>{let s=new Set();while(s.size<3)s.add(rnd(n));return [...s]}),S=Bidi.source(n,C);
+  function packing(){let rows=new Set(),X=[];for(let i=0;i<m;i++)if(rnd(2)&&C[i].every(r=>!rows.has(r))){X.push(i);for(let r of C[i])rows.add(r)}return X}
+  let L=packing(),R=packing(),D=C.map((_,i)=>i).filter(()=>rnd(2)),U=new Set(L.concat(R,D)),k=1+rnd(2),hit=false,initial=false;
+  for(let a=0;a<2**m;a++){T.subsets++;let rows=new Set(),ok=true,d=0;for(let j=0;j<m;j++)if(a>>j&1){if(!U.has(j))d++;for(let r of C[j]){if(rows.has(r))ok=false;rows.add(r)}}if(ok&&rows.size===n&&d<=k){hit=true;if(!d)initial=true}}
+  let z=affineBank(S,L,R,D,1e7,{maxFree:20,maxOutside:k});ck(z.status!=="UNKNOWN"&&(z.status==="WITNESS")===hit,"third-bank residual pull oracle");
+  T.hits+=Number(hit);T.refused+=Number(!hit);T.extraHits+=Number(hit&&!initial);T.extraQueries+=z.extraQueries;
+  if(z.work){ck(affineBank(S,L,R,D,z.work-1,{maxFree:20,maxOutside:k}).status==="UNKNOWN","bank pull cap");T.caps++}T.sources++
+ }return T
+}
+
+module.exports={prepare,pull,campaign,bankMeet,bankMeetCampaign,knownMeet,knownCampaign,boundaryQuotient,affinePull,affineCampaign,affineBank,affineBankCampaign,bankPullCampaign};
+if(require.main===module)console.log(JSON.stringify({conditioned:campaign(),bank:bankMeetCampaign(),known:knownCampaign(),affine:affineCampaign(),affineBank:affineBankCampaign(),bankPull:bankPullCampaign()}));
