@@ -247,3 +247,107 @@ newNotOld x ()
 admittedDependent : ∀ {Person Evidence : Set} →
   DependentAdmission Person Evidence → ExtendedPerson Person
 admittedDependent a = newDependent
+
+------------------------------------------------------------------------
+-- A multi-sibling chart with any explicitly supplied child index.
+-- It is a family of views of one carrier, not separate copies of carers.
+------------------------------------------------------------------------
+record SiblingFamily (Person ChildIndex : Set) : Set where
+  constructor siblingFamily
+  field
+    firstSupport secondSupport : Person
+    childAt : ChildIndex → Person
+
+open SiblingFamily public
+
+childChart : ∀ {P I : Set} → SiblingFamily P I → I → SupportChart P
+childChart f i = twoSupportChart (firstSupport f) (secondSupport f) (childAt f i)
+
+sharedSupportsForAllChildren : ∀ {P I : Set} (f : SiblingFamily P I) (i j : I) →
+  (personAt (childChart f i) Family.parentRoleA ≡
+   personAt (childChart f j) Family.parentRoleA) ×
+  (personAt (childChart f i) Family.parentRoleB ≡
+   personAt (childChart f j) Family.parentRoleB)
+sharedSupportsForAllChildren f i j = refl , refl
+
+-- Same underlying family carrier; the child index does not by itself
+-- assert distinct children. That is a separately supplied identity law.
+record DistinctSiblings {P I : Set} (f : SiblingFamily P I) : Set where
+  field
+    childIdentityReflects : (i j : I) → childAt f i ≡ childAt f j → i ≡ j
+
+localSiblings : SiblingFamily LocalPerson Bool
+localSiblings = siblingFamily caregiverA caregiverB (λ { false → sibA ; true → sibB })
+
+localDistinct : DistinctSiblings localSiblings
+localDistinct = record
+  { childIdentityReflects = λ
+      { false false eq → refl
+      ; false true ()
+      ; true false ()
+      ; true true eq → refl } }
+
+------------------------------------------------------------------------
+-- A fresh dependent is an EXPLICIT carrier extension, with separately
+-- admitted care links. Old identities and induced old-edge grammar are
+-- preserved. The fixture only tests these constructor laws.
+------------------------------------------------------------------------
+module ExtendDependent {P : Set} (E : P → P → Set)
+    (a b : P) (Admission : Set) where
+
+  data NewEdge : ExtendedPerson P → ExtendedPerson P → Set where
+    priorEdge : ∀ {x y} → E x y → NewEdge (earlier x) (earlier y)
+    careA : Admission → NewEdge (earlier a) newDependent
+    careB : Admission → NewEdge (earlier b) newDependent
+    childToA : Admission → NewEdge newDependent (earlier a)
+    childToB : Admission → NewEdge newDependent (earlier b)
+
+  restrictOldEdge : ∀ {x y} → NewEdge (earlier x) (earlier y) → E x y
+  restrictOldEdge (priorEdge e) = e
+
+  retainedEdgeExact : ∀ {x y} (e : E x y) → restrictOldEdge (priorEdge e) ≡ e
+  retainedEdgeExact e = refl
+
+  retainOldPath : ∀ {x y} → Path E x y → Path NewEdge (earlier x) (earlier y)
+  retainOldPath stay = stay
+  retainOldPath (step e p) = step (priorEdge e) (retainOldPath p)
+
+  -- The child identity is not the new relationship token.
+  dependentChart : Admission → SupportChart (ExtendedPerson P)
+  dependentChart admitted = twoSupportChart (earlier a) (earlier b) newDependent
+
+  supportRoute : (admitted : Admission) → Path NewEdge (earlier a) (earlier b)
+  supportRoute admitted = step (careA admitted) (step (childToB admitted) stay)
+
+module NewGeneration = ExtendDependent Families.New
+  (inj₁ sibA) (inj₂ sibA) FixtureAdmission
+
+otherSiblingToNewDependent : Path NewGeneration.NewEdge (earlier (inj₁ sibB)) newDependent
+otherSiblingToNewDependent =
+  append
+    (NewGeneration.retainOldPath (Families.retainPath (Families.leftPath otherSiblingToPartner)))
+    (step (NewGeneration.careA admittedFixture) stay)
+
+-- Residential changes are projections on the same kinship carrier.
+beforeResidence afterResidence : ResidentialView (LocalPerson ⊎ LocalPerson)
+beforeResidence = residence (λ { (inj₁ x) → homeA ; (inj₂ x) → homeB })
+afterResidence = residence (λ
+  { (inj₁ sibA) → sharedHome
+  ; (inj₂ sibA) → sharedHome
+  ; (inj₁ x) → homeA
+  ; (inj₂ x) → homeB })
+
+residenceChanges : homeOf beforeResidence (inj₁ sibA) ≡
+  homeOf afterResidence (inj₁ sibA) → ⊥
+residenceChanges ()
+
+-- Both views refer to the exact same already constructed kinship path.
+residentialViewsKeepKinship :
+  ResidentialView (LocalPerson ⊎ LocalPerson) →
+  Path Families.New (inj₁ sibB) (inj₂ grandA)
+residentialViewsKeepKinship _ = newSiblingGrandPath
+
+-- Preserve the repo's stronger boundary for arbitrary topology.
+-- The constructive result here is changed graph connectivity, not
+-- a promotion from an arbitrary changed state to a topology theorem.
+topologyPromotionBoundary = Top.canonicalFeedbackDoesNotAutomaticallyChangeTopology
