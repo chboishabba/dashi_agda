@@ -76,7 +76,7 @@ function regionalProfileCampaign(){
 
 function contextualProfileCampaign(){
  const {exteriorRefutes}=require("./check_pnp_collective_activation_boundary_20261213.js");
- let seed=593669,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n},S={sources:0,assignments:0,inhabited:0,plain:0,guarded:0,newNonforced:0,excluded:0,work:0};
+ let seed=593669,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n},S={sources:0,assignments:0,inhabited:0,plain:0,guarded:0,guardedInhabited:0,newNonforced:0,excluded:0,work:0};
  for(let t=0;t<2200;t++){
   let n=2+rnd(7),m=3+rnd(9),C=Array.from({length:m},()=>{let z=1+rnd((1<<n)-1);return Array.from({length:n},(_,i)=>i).filter(i=>z>>i&1)}),D=new Set(),E=new Set();for(let i=0;i<m;i++)(rnd(2)?D:E).add(i);if(!D.size||!E.size)continue;
   let target=[...D][rnd(D.size)],p=Array.from({length:n},()=>[]);C.forEach((a,i)=>a.forEach(r=>p[r].push(i)));let inside=new Set([...D].flatMap(i=>C[i])),outside=new Set([...E].flatMap(i=>C[i])),B=[...inside].filter(r=>outside.has(r)),I=[...inside].filter(r=>!outside.has(r)),BM=B.reduce((s,r)=>s|1<<r,0),IM=I.reduce((s,r)=>s|1<<r,0),all=(1<<n)-1,M=C.map(a=>a.reduce((s,r)=>s|1<<r,0));
@@ -87,7 +87,7 @@ function contextualProfileCampaign(){
   let missing=[...P].filter(k=>!Q.has(k));let w=0,allExcluded=true;
   for(let k of missing){let req=new Set(Array.from({length:n},(_,r)=>r).filter(r=>!((IM|k)>>r&1)));if(!exteriorRefutes(n,C,{post:p},E,req,(v=1)=>w+=v)){allExcluded=false;break}S.excluded++}
   S.sources++;S.inhabited+=!!H.length;S.plain+=!missing.length;S.work+=w;
-  if(missing.length&&allExcluded){S.guarded++;if(H.length&&!H.some(x=>x>>target&1))throw Error("false guarded selector");if(H.some(x=>!(x>>target&1)))S.newNonforced++}
+  if(missing.length&&allExcluded){S.guarded++;S.guardedInhabited+=!!H.length;if(H.length&&!H.some(x=>x>>target&1))throw Error("false guarded selector");if(H.some(x=>!(x>>target&1)))S.newNonforced++}
  }return S
 }
 
@@ -204,7 +204,11 @@ for(let n of [4,16,64,192]){
  if(z.status!=="WITNESS"||z.regionalPins!==n)throw Error("regional ring "+JSON.stringify(z));
  regionalRings.push({n,immediatePins:direct.transportPins,regionalPins:z.regionalPins,work:z.work,peak:z.regionalPeak,probes:z.regionalProbes,closed:z.regionalClosed})
 }
-return {contextualProfile:contextualProfileCampaign(),contextualWide,regionalProfile:regionalProfileCampaign(),regionalRings,regionalWide,transport:transportCampaign(),transportControls,transportPartial,transportWide,joint:jointWindowCampaign(),carry:carryCampaign(),directJoint,S,grow,X,planted,regular,unplanted,wide,carryWide};
+
+let guardedSource=[];
+let cs=[[0,1,2],[3,4,5],[6,7,8],[4,6,0],[2,1,6],[7,8,2],[3,4,8],[4,3,2],[8,3,6],[7,1,4],[8,4,2],[1,6,5],[5,1,6],[8,1,0],[8,5,7]];
+for(let g of [false,true]){let z=run(x3c(9,cs),{collision:true,hallMaster:true,seedHall:true,regionalTransport:true,regionalGuard:g},2e6);if(z.status!=="WITNESS"||g&&!z.regionalGuarded)throw Error("actual contextual attachment");guardedSource.push({guard:g,work:z.work,local:z.regionalWork,guarded:z.regionalGuarded,excluded:z.regionalExcluded,pins:z.regionalPins})}
+return {guardedSource,contextualProfile:contextualProfileCampaign(),contextualWide,regionalProfile:regionalProfileCampaign(),regionalRings,regionalWide,transport:transportCampaign(),transportControls,transportPartial,transportWide,joint:jointWindowCampaign(),carry:carryCampaign(),directJoint,S,grow,X,planted,regular,unplanted,wide,carryWide};
 }
 module.exports={campaign};
 if(require.main===module)console.log(JSON.stringify(campaign(),null,2));
