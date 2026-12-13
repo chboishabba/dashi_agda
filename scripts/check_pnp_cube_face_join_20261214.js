@@ -1,0 +1,122 @@
+'use strict';
+// Johl Brown / DASHI. Exact original-coordinate cube face joins.
+// Classical factor relations / variable elimination. Native 27-cell
+// interpretation, with Boolean corner restriction and integer weight.
+const ck=(v,m)=>{if(!v)throw Error(m)};
+const mod=x=>(x%3+3)%3;
+// A coordinate basis is chosen from ORIGINAL rows; change intrinsic
+// coordinates by invertible elimination, not an ambient projection.
+function chart(p,U,pay){
+ let r=U[0]?.length??0,m=p.length,basis=[],piv=[],A=U.map(a=>a.map(mod));pay(m*(r+1));
+ for(let i=0;i<m;i++){let v=A[i].slice();for(let j=0;j<basis.length;j++){let q=v[piv[j]];if(q)for(let k=0;k<r;k++){pay();v[k]=mod(v[k]-q*basis[j][k])}}
+  let k=v.findIndex(x=>x);pay(r);if(k>=0){let q=v[k];for(let j=0;j<r;j++){pay();v[j]=mod(v[j]*q)}basis.push(v);piv.push(k)}
+ }
+ ck(basis.length===r,"full intrinsic rank");
+ // Choose actual independent rows, and invert their matrix.
+ let E=[],ids=[];for(let i=0;i<m&&ids.length<r;i++){let v=A[i].slice();for(let q of E){let c=v[q.k];if(c)for(let j=0;j<r;j++){pay();v[j]=mod(v[j]-c*q.v[j])}}let k=v.findIndex(x=>x);pay(r);if(k>=0){let c=v[k];for(let j=0;j<r;j++){pay();v[j]=mod(v[j]*c)}E.push({k,v});ids.push(i)}}
+ let B=ids.map((i,j)=>A[i].concat(Array.from({length:r},(_,k)=>Number(j===k))));
+ for(let j=0;j<r;j++){let k=j;while(!B[k][j]){pay();k++}let t=B[j];B[j]=B[k];B[k]=t;let a=B[j][j];for(let u=0;u<2*r;u++){pay();B[j][u]=mod(B[j][u]*a)}
+  for(let k=0;k<r;k++)if(k!==j&&B[k][j]){let c=B[k][j];for(let u=0;u<2*r;u++){pay();B[k][u]=mod(B[k][u]-c*B[j][u])}}
+ }
+ let inv=B.map(a=>a.slice(r)),forms=A.map(a=>{let out=Array(r).fill(0);for(let j=0;j<r;j++)if(a[j])for(let k=0;k<r;k++){pay();out[k]=mod(out[k]+a[j]*inv[j][k])}return out});
+ // Use actual coordinate values z_i=x_{ids[i]}, not unshifted Bt.
+ let offset=p.map((v,i)=>{for(let j=0;j<r;j++){pay();v-=forms[i][j]*p[ids[j]]}return mod(v)});
+ return {ids,forms,offset,r}
+}
+// Component factorization and exact integer-weight generating
+// function. Local cells have at most three variables, higher arity
+// forms are joined via their exact running ternary residue.
+function guarded(p,U,weight=null,cap=2000000,opt={},externalPay=()=>{}){
+ let work=0,stop=Symbol(),pay=(v=1)=>{if(v>cap-work)throw stop;externalPay(v);work+=v},components=0,rank=0,peak=0,visits=0,joins=0,localCells=0;
+ const result=(status,extra={})=>({status,work,components,rank,peak,visits,joins,localCells,...extra});
+ try{
+  ck(p.length===U.length,"shape");let Q=chart(p,U,pay),r=Q.r,m=p.length,parent=Array.from({length:r},(_,i)=>i);rank=r;
+  function root(i){while(parent[i]!==i){pay();i=parent[i]}return i}
+  let guards=[];for(let i=0;i<m;i++){let terms=[];for(let j=0;j<r;j++){pay();if(Q.forms[i][j])terms.push([j,Q.forms[i][j]])}for(let j=1;j<terms.length;j++){pay();parent[root(terms[j][0])]=root(terms[0][0])}guards.push({i,terms,p:Q.offset[i]})}
+  let groups=new Map(),constant=0;
+  for(let j=0;j<r;j++){let k=root(j);if(!groups.has(k))groups.set(k,{vars:[],guards:[]});groups.get(k).vars.push(j)}
+  for(let g of guards){pay();if(!g.terms.length){if(g.p===2)return result("REFUSED",{count:"0"});constant+=g.p}else groups.get(root(g.terms[0][0])).guards.push(g)}
+  components=groups.size;let tables=[],z=Array(r).fill(0);
+  for(let G of groups.values()){
+   peak=Math.max(peak,G.vars.length);if(G.vars.length>(opt.maxRank??22))throw stop;
+   // Original basis coordinates are themselves Boolean; enumerate
+   // only 2^rank corners, not 3^rank ambient points. Guards retain
+   // original signed coefficients. Evaluate in rank-3 blocks.
+   let T=new Map(),blocks=[];for(let j=0;j<G.vars.length;j+=3)blocks.push(G.vars.slice(j,j+3));localCells+=blocks.length;
+   function go(b){pay();if(b<blocks.length){let vs=blocks[b];for(let mask=0;mask<2**vs.length;mask++){pay();for(let j=0;j<vs.length;j++){pay();z[vs[j]]=mask>>j&1}go(b+1)}return}
+    visits++;let w=0;for(let g of G.guards){pay();let v=g.p;for(let [i,c] of g.terms){pay();v+=c*z[i]}v=mod(v);if(v===2)return;w+=v}
+    let key=weight===null?0:w,q=T.get(key);if(q)q.count++;else T.set(key,{count:1n,trace:G.vars.map(i=>z[i])})
+   }go(0);if(!T.size)return result("REFUSED",{count:"0"});tables.push({G,T})
+  }
+  let D=new Map([[constant,{count:1n,path:[]}]]);for(let {G,T} of tables){let N=new Map();for(let [a,x] of D)for(let [b,y] of T){pay();joins++;let k=a+b;if(weight!==null&&k>weight)continue;let old=N.get(k),v=x.count*y.count;if(old)old.count+=v;else N.set(k,{count:v,path:x.path.concat([y.trace])})}D=N}
+  let q=weight===null?D.get(constant):D.get(weight);if(!q)return result("REFUSED",{count:"0"});
+  let j=0;for(let {G} of tables){for(let k=0;k<G.vars.length;k++){pay();z[G.vars[k]]=q.path[j][k]}j++}
+  let chosen=guards.map(g=>{let v=g.p;for(let [i,c] of g.terms){pay();v+=c*z[i]}return mod(v)});ck(chosen.every(x=>x<2)&&(weight===null||chosen.reduce((a,b)=>a+b,0)===weight),"original Boolean weight");
+  return result("POINT",{count:String(q.count),chosen,z,basis:Q.ids,weight:chosen.reduce((a,b)=>a+b,0)})
+ }catch(e){if(e===stop)return result("UNKNOWN");throw e}
+}
+// Exact face join on original row cells. Local relation x+y+z=1
+// (or lower arity) is compiled to bitset support. Wider original
+// rows are kept in the same exact-one relation, not dropped.
+// Dynamic signed degree-two faces are reopened as whole components.
+function cover(S,parents,cap=2000000,opt={},externalPay=()=>{}){
+ let work=0,stop=Symbol(),pay=(v=1)=>{if(v>cap-work)throw stop;externalPay(v);work+=v},nodes=0,phase=0,forced=0,peak=0,joins=0,best=0;
+ const result=(status,extra={})=>({status,work,nodes,phase,forced,peak,joins,best,...extra});
+ try{
+  let {n,C}=S,ids=[...new Set(parents.flat())],m=ids.length,W=1+Math.ceil(m/32),RW=1+Math.ceil(n/32),post=Array(n).fill(0n),row=Array(n).fill(0n),mask=[],bits=[],at=new Map();pay(n+m);
+  for(let j=0;j<m;j++){let i=ids[j],b=1n<<BigInt(j),q=0n;bits.push(b);at.set(b,j);for(let r of C[i]){pay(W+RW);post[r]|=b;q|=1n<<BigInt(r)}mask.push(q)}
+  let conflict=ids.map(i=>{let b=0n;for(let r of C[i]){pay(W);b|=post[r]}return b}),full=(1n<<BigInt(n))-1n,all=(1n<<BigInt(m))-1n;for(let r=0;r<n;r++)row[r]=1n<<BigInt(r);
+  function count(x){let k=0;while(x){pay();let v=Number(x&0xffffffffn)>>>0;x>>=32n;v=v-((v>>>1)&0x55555555);v=(v&0x33333333)+((v>>>2)&0x33333333);k+=(((v+(v>>>4))&0x0f0f0f0f)*0x01010101)>>>24}return k}
+  let path=[],memo=new Set();
+  function dfs(need,avail){
+   pay(W+RW);nodes++;let t=path.length;best=Math.max(best,t);peak=Math.max(peak,t);
+   let original=need,key=String(need);if(memo.has(key))return false; // avail uniquely determined by paid rows for fixed bank.
+   let options=0n,d=Infinity,twos=[];
+   for(;;){
+    if(!need)return true;options=0n;d=Infinity;twos=[];let p=need;
+    while(p){pay(W);let b=p&-p;p^=b;let r=Number(0); // map original row bit to ordinal below
+     r=rowIndex.get(b);let q=post[r]&avail;if(!q){path.length=t;return false}
+     if(!(q&(q-1n))){options=q;d=1;break}
+     let c=count(q);if(c===2)twos.push(q);if(c<d){d=c;options=q}
+    }
+    if(d!==1)break;
+    let j=at.get(options);pay(W+RW);path.push(j);forced++;need^=mask[j];avail&=~conflict[j]
+   }
+   let mid=path.length;best=Math.max(best,mid);
+   if(opt.phase!==false&&d===2){
+    // Only degree-two original rows define complement edges. This
+    // is the exact 2-face of the 27-cell, not an affine hull.
+    let graph=new Map();for(let q of twos){pay(W);let a=q&-q,b=q^a,i=at.get(a),j=at.get(b);if(!graph.has(i))graph.set(i,[]);if(!graph.has(j))graph.set(j,[]);graph.get(i).push(j);graph.get(j).push(i)}
+    let i=at.get(options&-options),Q=[i],color=new Map([[i,0]]),P=[[],[]],odd=false;
+    for(let k=0;k<Q.length;k++){let u=Q[k],c=color.get(u);pay();P[c].push(u);for(let v of graph.get(u)??[]){pay();if(color.has(v)){if(color.get(v)===c)odd=true}else{color.set(v,c^1);Q.push(v)}}}
+    if(!odd){P.sort((a,b)=>b.length-a.length);for(let a of P){let q=need,v=avail,ok=true;for(let j of a){pay(W+RW);if(!(v&bits[j])){ok=false;break}q^=mask[j];v&=~conflict[j];path.push(j)}
+      if(ok){phase++;joins++;if(dfs(q,v))return true}path.length=mid
+    }}
+   }else{
+    let a=[];while(options){pay(W);let b=options&-options;options^=b;let j=at.get(b);a.push(j)}
+    // Tie-break by live conflict pressure, retaining both alternatives.
+    if(opt.pressure){let scores=new Map(a.map(j=>[j,count(conflict[j]&avail)]));a.sort((i,j)=>{pay();return scores.get(i)-scores.get(j)||i-j})}
+    for(let j of a){pay(W+RW);path.push(j);joins++;if(dfs(need^mask[j],avail&~conflict[j]))return true;path.length=mid}
+   }
+   path.length=t;if(memo.size>=(opt.memoStates??65536))throw stop;memo.add(key);return false
+  }
+  let rowIndex=new Map(row.map((b,i)=>[b,i]));pay(n);
+  if(!dfs(full,all))return result("REFUSED");
+  let chosen=path.map(j=>ids[j]),seen=new Set();for(let i of chosen)for(let r of C[i]){pay();ck(!seen.has(r),"original replay overlap");seen.add(r)}ck(seen.size===n,"original full replay");return result("WITNESS",{chosen})
+ }catch(e){if(e===stop)return result("UNKNOWN");throw e}
+}
+function campaign(){
+ let seed=369912,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n},T={affine:0,assignments:0,weightQueries:0,points:0,cover:0,subsets:0,witnesses:0,caps:0};
+ for(let t=0;t<300;t++){let r=rnd(7),m=r+1+rnd(6),p=Array.from({length:m},()=>rnd(3)),U=Array.from({length:m},(_,i)=>Array.from({length:r},(_,j)=>i<r?Number(i===j):rnd(3))); // scramble the intrinsic basis by invertible column operations.
+  for(let j=1;j<r;j++)for(let a of U)a[j]=mod(a[j]+a[j-1]);
+  let count=Array(m+1).fill(0),total=0;for(let a=0;a<3**r;a++){T.assignments++;let b=a,z=[];for(let j=0;j<r;j++){z.push(b%3);b=Math.floor(b/3)}let x=U.map((u,i)=>mod(p[i]+u.reduce((s,v,j)=>s+v*z[j],0)));if(x.every(v=>v<2)){count[x.reduce((a,b)=>a+b,0)]++;total++}}
+  for(let w of [null,rnd(m+1)]){let q=guarded(p,U,w,1e7);ck(q.status!=="UNKNOWN"&&Number(q.count)===(w===null?total:count[w]),"weighted affine count");T.points+=Number(q.status==="POINT");T.weightQueries++;if(q.work){ck(guarded(p,U,w,q.work-1).status==="UNKNOWN","affine cap");T.caps++}}
+  T.affine++
+ }
+ for(let t=0;t<700;t++){let n=3*(1+rnd(4)),m=1+rnd(12),C=Array.from({length:m},()=>{let s=new Set();while(s.size<3)s.add(rnd(n));return [...s]}),P=Array.from({length:3},()=>{let X=[],s=new Set();for(let i=0;i<m;i++)if(rnd(2)&&C[i].every(r=>!s.has(r))){X.push(i);for(let r of C[i])s.add(r)}return X}),U=[...new Set(P.flat())],hit=false;
+  for(let a=0;a<2**U.length;a++){T.subsets++;let s=new Set(),ok=true;for(let j=0;j<U.length;j++)if(a>>j&1)for(let r of C[U[j]]){if(s.has(r))ok=false;s.add(r)}if(ok&&s.size===n)hit=true}
+  let q=cover({n,C},P,1e7);ck(q.status!=="UNKNOWN"&&(q.status==="WITNESS")===hit,"three face oracle");T.cover++;T.witnesses+=Number(hit);if(q.work){ck(cover({n,C},P,q.work-1).status==="UNKNOWN","face cap");T.caps++}
+ }return T
+}
+module.exports={guarded,cover,campaign};
+if(require.main===module)console.log(JSON.stringify(campaign()));
