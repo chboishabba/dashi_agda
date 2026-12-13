@@ -2171,3 +2171,107 @@ module RankedAmbientFibrePull (Address Original : Set)
   joinAt : ∀ {P Q : Original → Set} (i : Address) →
     P (decode i) → Q (decode i) → Pulled (λ x → P x × Q x)
   joinAt i p q = i , p , q
+
+
+
+-- Source-factor region transport. The seam is the product of the
+-- original shared row payments and the local free-weight payment.
+-- Replacing a local section must preserve that SAME seam, not merely
+-- the existence/count of an unrelated local section.
+module CollectiveFactorPaymentTransport (Local Exterior Signature : Set)
+  (signature : Local → Signature)
+  (Parent Child : Local → Set)
+  (Compatible : Signature → Exterior → Set) where
+
+  ParentPoint : Set
+  ParentPoint = Σ Local (λ l → Parent l × Σ Exterior (Compatible (signature l)))
+
+  ChildPoint : Set
+  ChildPoint = Σ Local (λ l → Child l × Σ Exterior (Compatible (signature l)))
+
+  LocalRepair : Set
+  LocalRepair = ∀ l → Parent l →
+    Σ Local (λ q → Child q × (signature q ≡ signature l))
+
+  transport : LocalRepair → ParentPoint → ChildPoint
+  transport repair (l , p , e , h) with repair l p
+  ... | q , child , same =
+    q , child , e , subst (λ s → Compatible s e) (sym same) h
+
+  parentExterior : ParentPoint → Exterior
+  parentExterior (l , p , e , h) = e
+
+  childExterior : ChildPoint → Exterior
+  childExterior (l , p , e , h) = e
+
+  exteriorPreserved : (repair : LocalRepair) (p : ParentPoint) →
+    childExterior (transport repair p) ≡ parentExterior p
+  exteriorPreserved repair (l , p , e , h) with repair l p
+  ... | q , child , same = refl
+
+-- Integer residual expressed as two natural payments.
+-- A factor swap affects a given original row by +1, -1 or 0.
+-- A missing payment demands at least one positive remaining move;
+-- an excess demands at least one negative remaining move.
+-- This is a necessary-sign lemma, not a bounded-distance or clock
+-- theorem for the whole original problem.
+module SignedFactorDemand where
+
+  data Sign : Set where
+    plus minus neutral : Sign
+
+  positiveCount : List Sign → Nat
+  positiveCount [] = zero
+  positiveCount (plus ∷ xs) = suc (positiveCount xs)
+  positiveCount (minus ∷ xs) = positiveCount xs
+  positiveCount (neutral ∷ xs) = positiveCount xs
+
+  negativeCount : List Sign → Nat
+  negativeCount [] = zero
+  negativeCount (minus ∷ xs) = suc (negativeCount xs)
+  negativeCount (plus ∷ xs) = negativeCount xs
+  negativeCount (neutral ∷ xs) = negativeCount xs
+
+  data HasPlus : List Sign → Set where
+    plusHere : ∀ {xs} → HasPlus (plus ∷ xs)
+    plusThere : ∀ {x xs} → HasPlus xs → HasPlus (x ∷ xs)
+
+  data HasMinus : List Sign → Set where
+    minusHere : ∀ {xs} → HasMinus (minus ∷ xs)
+    minusThere : ∀ {x xs} → HasMinus xs → HasMinus (x ∷ xs)
+
+  positivePresent : (xs : List Sign) → zero < positiveCount xs → HasPlus xs
+  positivePresent [] ()
+  positivePresent (plus ∷ xs) h = plusHere
+  positivePresent (minus ∷ xs) h = plusThere (positivePresent xs h)
+  positivePresent (neutral ∷ xs) h = plusThere (positivePresent xs h)
+
+  negativePresent : (xs : List Sign) → zero < negativeCount xs → HasMinus xs
+  negativePresent [] ()
+  negativePresent (minus ∷ xs) h = minusHere
+  negativePresent (plus ∷ xs) h = minusThere (negativePresent xs h)
+  negativePresent (neutral ∷ xs) h = minusThere (negativePresent xs h)
+
+  paymentDemand : ∀ {have want p n : Nat} →
+    have < want → have + p ≡ want + n → zero < p
+  paymentDemand {have} {want} {zero} {n} lt balance =
+    ⊥-elim (<-irrefl refl
+      (<-≤-trans lt
+        (subst (want ≤_)
+          (sym (trans (sym (+-identityʳ have)) balance))
+          (m≤m+n want n))))
+  paymentDemand {p = suc p} lt balance = s≤s z≤n
+
+  missingNeedsPlus : ∀ {have want : Nat} (moves : List Sign) →
+    have < want →
+    have + positiveCount moves ≡ want + negativeCount moves →
+    HasPlus moves
+  missingNeedsPlus moves lt balance =
+    positivePresent moves (paymentDemand lt balance)
+
+  excessNeedsMinus : ∀ {have want : Nat} (moves : List Sign) →
+    want < have →
+    have + positiveCount moves ≡ want + negativeCount moves →
+    HasMinus moves
+  excessNeedsMinus moves lt balance =
+    negativePresent moves (paymentDemand lt (sym balance))
