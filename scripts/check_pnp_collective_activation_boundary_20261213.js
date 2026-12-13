@@ -243,17 +243,22 @@ function hallMaster(n,matching,cutFor,pay,stats,opt,seeds=[],preClauses=[]){
 // acquire a fixed target without a parent witness. Every disjoint local
 // blocker tuple is reopened on its SAME integer row footprint. Exterior
 // rows/columns are untouched. Refusal proves nothing about the parent.
+function blockerIndex(rows,columns,pay,width=3){
+ let post=Array.from({length:rows},()=>[]),mask=Array(columns.length),W=1+Math.ceil(rows/32);pay(rows+columns.length);
+ for(let i=0;i<columns.length;i++){pay();if(columns[i].length===0||columns[i].length>width)return null;let s=0n;for(const r of columns[i]){pay(W);ck(Number.isInteger(r)&&r>=0&&r<rows&&!(s&(1n<<BigInt(r))),"transport original row");s|=1n<<BigInt(r);post[r].push(i)}mask[i]=s}
+ return {post,mask,W}
+}
 function blockerTransport(rows,columns,target,pay,opt={}){
- let post=Array.from({length:rows},()=>[]),mask=Array(columns.length),live=new Set(opt.live??columns.map((_,i)=>i)),width=opt.width??3;
- const W=1+Math.ceil(rows/32);pay(rows+columns.length+live.size);
- for(const i of live){let s=0n;for(const r of columns[i]){pay(W);ck(Number.isInteger(r)&&r>=0&&r<rows&&!(s&(1n<<BigInt(r))),"transport original row");s|=1n<<BigInt(r);post[r].push(i)}mask[i]=s}
+ let live=opt.live instanceof Set?opt.live:new Set(opt.live??columns.map((_,i)=>i)),width=opt.width??3;
+ if(!(opt.live instanceof Set))pay(live.size);
+ let idx=opt.index??blockerIndex(rows,columns,pay,width);if(!idx)return {status:"UNKNOWN",reason:"transport width"};
+ let {post,mask,W}=idx;
  ck(live.has(target)&&columns[target].length>0&&columns[target].length<=width,"transport target");
- if([...live].some(i=>{pay();return columns[i].length===0||columns[i].length>width}))return {status:"UNKNOWN",reason:"transport width"};
  let goal=mask[target],rules=new Map(),patterns=0,reopens=0,fail=null,stack=[];
  function first(s){pay(W);return (s&-s).toString(2).length-1}
  function reopen(rem){
   if(rem===0n)return [];
-  let r=first(rem);for(const i of post[r]){pay(W);if(i===target||(mask[i]&rem)!==mask[i])continue;let tail=reopen(rem^mask[i]);if(tail!==null)return [i,...tail]}return null
+  let r=first(rem);for(const i of post[r]){pay(W);if(!live.has(i)||i===target||(mask[i]&rem)!==mask[i])continue;let tail=reopen(rem^mask[i]);if(tail!==null)return [i,...tail]}return null
  }
  function visit(covered){
   pay(W);let missing=goal&~covered;
@@ -264,7 +269,7 @@ function blockerTransport(rows,columns,target,pay,opt={}){
    rules.set(key,[target,...tail]);return true
   }
   let r=first(missing);
-  for(const i of post[r]){pay(W);if(mask[i]&covered)continue;stack.push(i);if(!visit(covered|mask[i]))return false;stack.pop()}
+  for(const i of post[r]){pay(W);if(!live.has(i)||mask[i]&covered)continue;stack.push(i);if(!visit(covered|mask[i]))return false;stack.pop()}
   return true
  }
  if(!visit(0n))return {status:"UNKNOWN",reason:"unrepaired blocker tuple",patterns,reopens,fail};
@@ -302,19 +307,20 @@ function sectionTransport(n,C,matching,pay,stats,opt){
  ck(Number.isSafeInteger(limit)&&limit>=0,"transport cap");pay(n);let charge=(v=1)=>{if(spent+v>limit)throw stop;pay(v);spent+=v};
  let trials=0,pins=0,patterns=0,failed=0;
  try{
+  let idx=blockerIndex(rows,columns,charge);ck(idx!==null,"source admitted width");
   for(;;){
    if(covered.size===rows){let x=Array(n).fill(0);pay(n);for(const i of selected){pay();x[i]=1}let a=matching(x);ck(a!==null,"complete section lift");return {chosen:a,selected}}
-   let post=Array.from({length:rows},()=>[]);charge(rows+live.size);for(const i of live)for(const r of columns[i]){charge();post[r].push(i)}
-   let r=-1;for(let j=0;j<rows;j++){charge();if(!covered.has(j)&&(r<0||post[j].length<post[r].length))r=j}
-   if(r<0||!post[r].length)return {chosen:null,selected};
+   let r=-1,choices=null;
+   for(let j=0;j<rows;j++){charge();if(covered.has(j))continue;let a=[];for(const i of idx.post[j]){charge();if(live.has(i))a.push(i)}if(choices===null||a.length<choices.length){r=j;choices=a}if(a.length===0)break}
+   if(r<0||!choices.length)return {chosen:null,selected};
    let winner=-1;
-   for(const i of post[r]){
+   for(const i of choices){
     charge();trials++;
-    let z=blockerTransport(rows,columns,i,charge,{live:[...live]});patterns+=z.patterns??0;
+    let z=blockerTransport(rows,columns,i,charge,{live,index:idx});patterns+=z.patterns??0;
     if(z.status==="PRODUCTIVE"){winner=i;break}failed++;
    }
    if(winner<0)return {chosen:null,selected};
-   pins++;selected.push(winner);for(const j of columns[winner]){charge();covered.add(j);for(const u of post[j]){charge();live.delete(u)}}
+   pins++;selected.push(winner);for(const j of columns[winner]){charge();covered.add(j);for(const u of idx.post[j]){charge();live.delete(u)}}
   }
  }catch(e){if(e!==stop)throw e;return {chosen:null,selected}}
  finally{stats.transportWork=spent;stats.transportTrials=trials;stats.transportPins=pins;stats.transportPatterns=patterns;stats.transportFailed=failed}
