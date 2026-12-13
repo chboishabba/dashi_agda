@@ -130,6 +130,12 @@ function makeDual(sup,R,V,pay,options,weighted){
       stats.defectMoves+=a.moves;stats.defectRecolourMoves+=a.recolourMoves;stats.defectLongMoves+=a.longMoves;stats.defectMaxLength=Math.max(stats.defectMaxLength,a.maxLength)
      }catch(e){if(e!==cut)throw e}
     }
+    if((!a||a.debt)&&options.rootExchange.unitFlow){
+     let allowance=Math.floor(left/2);const cut=Symbol();try{
+      const b=require('./check_pnp_reverse_unit_cycle_flow_20261213.js').liftedAcquire(k,coords,A,p,q,a?.chosen??z.chosen,(n=1)=>{if(n>allowance)throw cut;charge(n);allowance-=n});
+      if(!b.debt){stats.exchangeMoves+=b.moves;stats.exchangeWitness++;stats.dualRootWitness++;return b.chosen}
+     }catch(e){if(e!==cut)throw e}
+    }
     if((!a||a.debt)&&options.rootExchange.bidi){
      const cut=Symbol();let allowance=Math.floor(left/2);try{
       const b=require('./check_pnp_bidi_cycle_constituents_20261213.js').compose(k,coords,A,p,q,a?.chosen??z.chosen,(n=1)=>{if(n>allowance)throw cut;charge(n);allowance-=n},{shortest:true});
