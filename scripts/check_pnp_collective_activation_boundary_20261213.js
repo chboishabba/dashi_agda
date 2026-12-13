@@ -326,6 +326,57 @@ function sectionTransport(n,C,matching,pay,stats,opt){
  finally{stats.transportWork=spent;stats.transportTrials=trials;stats.transportPins=pins;stats.transportPatterns=patterns;stats.transportFailed=failed}
 }
 
+
+// Acquire a coherent section by boundary-image equality in an actual
+// region, not by requiring every immediate blocker tuple to repair in
+// place. The existing frontier fold retains one original trace per
+// boundary payment and target-bit pair. No full history inventory.
+function regionalTransport(n,C,matching,pay,stats,opt,prefix=[]){
+ const {rows,columns}=C,live=new Set(columns.map((_,i)=>i)),selected=prefix.slice(),covered=new Set();
+ let spent=0,stop=Symbol(),limit=opt.regionalCap??300000,maxStates=opt.regionalStates??4096,Bmax=opt.regionalBoundary??6;
+ ck(Number.isSafeInteger(limit)&&limit>=0&&Number.isSafeInteger(Bmax)&&Bmax>=0&&Bmax<=20,"regional budget");
+ let charge=(v=1)=>{if(spent+v>limit)throw stop;pay(v);spent+=v};
+ let probes=0,pins=0,peak=0,profiles=0,closed=0;
+ try{
+  let idx=blockerIndex(rows,columns,charge);ck(idx!==null,"regional source width");
+  function retire(i){for(let r of columns[i]){charge();covered.add(r);for(let j of idx.post[r]){charge();live.delete(j)}}}
+  for(let i of prefix)retire(i);
+  function profile(D,target){
+   let touched=new Set(),B=new Set();for(let i of D)for(let r of columns[i]){charge();touched.add(r)}
+   for(let r of touched){charge();for(let j of idx.post[r]){charge();if(live.has(j)&&!D.has(j)){B.add(r);break}}}
+   if(B.size>Bmax)return null;
+   let rr=[...touched].sort((a,b)=>{charge();return a-b}),vv=[...D].sort((a,b)=>{charge();return a-b}),map=new Map(),bs=0n,W=1+Math.ceil(rr.length/32);
+   for(let i=0;i<rr.length;i++){charge(W);map.set(rr[i],i);if(B.has(rr[i]))bs|=1n<<BigInt(i)}
+   let cols=vv.map(i=>{let s=0n;for(let r of columns[i]){charge(W);s|=1n<<BigInt(map.get(r))}return s});
+   let targetAt=vv.indexOf(target);charge(vv.length);probes++;
+   let z=require("./check_pnp_ndim_boundary_fabric_20261210.js").liveFold(rr.length,cols,limit-spent,{maxStates,order:"natural",profile:{boundary:bs,target:targetAt},externalPay:charge});peak=Math.max(peak,z.peak??0);
+   if(z.status!=="PROFILE"||!z.productive||!z.parent.length)return null;
+   profiles+=z.parent.length;
+   if(B.size)return {take:[target]};
+   let w=BigInt(z.child[0][1]),take=[];for(let j=0;j<vv.length;j++){charge(1+Math.ceil(vv.length/32));if(w>>BigInt(j)&1n)take.push(vv[j])}closed++;return {take}
+  }
+  for(;;){
+   if(covered.size===rows){let x=Array(n).fill(0);pay(n);for(let i of selected){pay();x[i]=1}let a=matching(x);ck(a!==null,"regional exact lift");return {chosen:a,selected}}
+   let r=-1,choices=null;for(let j=0;j<rows;j++){charge();if(covered.has(j))continue;let a=[];for(let i of idx.post[j]){charge();if(live.has(i))a.push(i)}if(choices===null||a.length<choices.length){r=j;choices=a}if(!a.length)break}
+   if(r<0||!choices.length)return {chosen:null,selected};
+   let z=null;
+   for(let target of choices){
+    charge();let D=new Set([target]),Q=[target],seenRows=new Set(),head=0;
+    // Grow via actual original incidences; only probe sparse interfaces.
+    // A closed component is an exact regional witness bypass.
+    for(let level=0;head<Q.length;level++){
+     let end=Q.length;while(head<end){let i=Q[head++];charge();for(let a of columns[i]){charge();if(seenRows.has(a))continue;seenRows.add(a);for(let j of idx.post[a]){charge();if(live.has(j)&&!D.has(j)){D.add(j);Q.push(j)}}}}
+     if(head===Q.length||level===0||level===1||level===3||level===7){z=profile(D,target);if(z)break}
+    }
+    if(z)break
+   }
+   if(!z)return {chosen:null,selected};
+   for(let i of z.take){charge();selected.push(i);pins++;retire(i)}
+  }
+ }catch(e){if(e!==stop)throw e;return {chosen:null,selected}}
+ finally{stats.regionalWork=spent;stats.regionalProbes=probes;stats.regionalPins=pins;stats.regionalPeak=peak;stats.regionalProfiles=profiles;stats.regionalClosed=closed}
+}
+
 function solve(k,T,A,p,q,initial,pay,opt={}){
  const r=3-p-q,M=Array(k).fill(-1),owner=Array(k).fill(-1),adj=Array.from({length:k},()=>[]),active=new Set(A);pay(3*k+A.length);
  for(const j of initial){pay();let t=T[j];ck(active.has(j)&&M[t[p]]<0&&owner[t[q]]<0,"initial");M[t[p]]=j;owner[t[q]]=t[p]}
@@ -389,7 +440,7 @@ function solve(k,T,A,p,q,initial,pay,opt={}){
  }
  if(opt.hallMaster&&!deterministic){
   let pins=[];
-  if(opt.sectionTransport){let C=x3cSection(k,T,r,same,alt,region,n,pay);if(C){let z=sectionTransport(n,C,matching,pay,stats,opt);if(z.chosen)return replay(z.chosen);pins=z.selected}}
+  if(opt.sectionTransport||opt.regionalTransport){let C=x3cSection(k,T,r,same,alt,region,n,pay);if(C){if(opt.sectionTransport){let z=sectionTransport(n,C,matching,pay,stats,opt);if(z.chosen)return replay(z.chosen);pins=z.selected}if(opt.regionalTransport){let z=regionalTransport(n,C,matching,pay,stats,opt,pins);if(z.chosen)return replay(z.chosen);pins=z.selected}}}
   let I=opt.seedHall?incidenceHall(k,T,r,same,alt,region,n,pay):{cuts:[],rows:[]};
   let binary=[],pinRows=[];for(const i of pins){pay();binary.push([2*i+1]);pinRows.push({base:0,d:new Map([[i,1]])})}
   let originalRows=I.rows.concat(pinRows),normals=originalRows;
@@ -598,5 +649,5 @@ function denseCampaign(O,L){
   rows.push({k:a.k,t:a.t,work,status:z.status,root});
  }return rows
 }
-module.exports={blockerTransport,x3cSection,sectionTransport,carryNormal,normalHallWindow,normalHallClosure,solve,rail,campaign,support,supportedSolve,supportCampaign,branchingSolve,multiCampaign,denseCampaign};
+module.exports={regionalTransport,blockerTransport,x3cSection,sectionTransport,carryNormal,normalHallWindow,normalHallClosure,solve,rail,campaign,support,supportedSolve,supportCampaign,branchingSolve,multiCampaign,denseCampaign};
 if(require.main===module)console.log(JSON.stringify({functional:campaign(),support:supportCampaign(),branching:supportCampaign(true),multi:multiCampaign(),dense:denseCampaign(require("./check_pnp_owner_partition_repair_20261210.js"),require("./check_pnp_ndim_boundary_fabric_20261210.js"))},null,2));
