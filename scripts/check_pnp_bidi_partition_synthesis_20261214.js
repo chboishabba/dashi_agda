@@ -10,7 +10,7 @@ function source(n,C,pay=()=>{}){
  return {n,C,post}
 }
 function replay(S,X,pay=()=>{}){let a=new Int32Array(S.n).fill(-1);pay(S.n);for(let i of X){pay();ck(Number.isInteger(i)&&i>=0&&i<S.C.length,"column");for(let r of S.C[i]){pay();ck(a[r]<0,"disjoint original packing");a[r]=i}}return a}
-function join(S,L,R,pay=()=>{}){
+function join(S,L,R,pay=()=>{},retainRelation=false){
  const la=replay(S,L,pay),ra=replay(S,R,pay),right=new Set(R),left=new Set(L),common=L.filter(i=>right.has(i)),A=L.filter(i=>!right.has(i)),B=R.filter(i=>!left.has(i));pay(L.length+R.length);
  let ri=new Map(B.map((v,j)=>[v,j])),adj=A.map(i=>{let q=new Set();for(let r of S.C[i]){pay();let j=ri.get(ra[r]);if(j!==undefined)q.add(j)}return [...q]});
  let p=new Int32Array(A.length).fill(-1),q=new Int32Array(B.length).fill(-1),matching=0,vis=new Int32Array(B.length),epoch=0;
@@ -25,7 +25,30 @@ function join(S,L,R,pay=()=>{}){
  pay(A.length+B.length);ck(cover===matching&&X.length===common.length+A.length+B.length-matching,"dual size");
  for(let i=0;i<A.length;i++)for(let j of adj[i]){pay();ck(!zl[i]||zr[j],"edge covered")}
  replay(S,X,pay);
- return {X,matching,cover,common:common.length,left:A.length,right:B.length}
+
+ // All minimum vertex covers hit every matched edge exactly once
+ // and contain no unmatched vertex. Phase 1 retains the left endpoint;
+ // phase 0 retains the right endpoint. A cross-edge i->j enforces
+ // phase(i) <= phase(mate(j)); unmatched endpoints induce pins.
+ function phaseRelation(){
+  let g=Array.from({length:A.length},()=>[]),h=Array.from({length:A.length},()=>[]),dom=new Int8Array(A.length).fill(-1),queue=[];pay(A.length+B.length);
+  function set(i,b){pay();if(dom[i]===b)return;ck(dom[i]<0,"phase contradiction");dom[i]=b;queue.push(i)}
+  for(let i=0;i<A.length;i++)for(let j of adj[i]){pay();let k=q[j];if(p[i]<0){ck(k>=0,"unmatched edge");set(k,1)}else if(k<0)set(i,0);else if(k!==i){g[i].push(k);h[k].push(i)}}
+  function propagate(){for(let t=0;t<queue.length;t++){let i=queue[t],b=dom[i];for(let j of b?g[i]:h[i]){pay();set(j,b)}}queue=[]}
+  propagate();
+  let support=common.concat(A.filter((_,i)=>p[i]<0||dom[i]!==0),B.filter((_,j)=>q[j]<0||dom[q[j]]!==1));pay(A.length+B.length);
+  let root=dom.slice(),free=[];for(let i=0;i<A.length;i++){pay();if(p[i]>=0&&root[i]<0)free.push(i)}
+  function materialize(pins=[],rnd=null){dom=root.slice();queue=[];pay(A.length);
+   for(let [i,b] of pins){if(dom[i]>=0&&dom[i]!==b)return null;set(i,b);propagate()}
+   let order=free.slice();if(rnd)for(let i=order.length-1;i>0;i--){let j=rnd(i+1);[order[i],order[j]]=[order[j],order[i]]}
+   for(let i of order){pay();if(dom[i]<0){set(i,rnd?rnd(2):0);propagate()}}
+   let Y=common.concat(A.filter((_,i)=>p[i]<0||dom[i]===1),B.filter((_,j)=>q[j]<0||dom[q[j]]===0));pay(A.length+B.length);
+   ck(Y.length===X.length,"phase cardinality");replay(S,Y,pay);return Y
+  }
+  return {support,free:free.length,materialize,A,B,matched:[...p],mate:[...q],forced:[...root]}
+ }
+
+ return {X,matching,cover,common:common.length,left:A.length,right:B.length,...(retainRelation?{phase:phaseRelation()}:{})}
 }
 function campaign(){
  let seed=369073,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n},T={sources:0,subsets:0,joins:0,strict:0};
@@ -34,7 +57,7 @@ function campaign(){
   function packing(){let used=new Set(),X=[];for(let i=0;i<m;i++)if(rnd(2)&&C[i].every(r=>!used.has(r))){X.push(i);for(let r of C[i])used.add(r)}return X}
   let L=packing(),R=packing(),U=[...new Set(L.concat(R))],best=0;
   for(let mask=0;mask<2**U.length;mask++){T.subsets++;let rows=new Set(),k=0,ok=true;for(let j=0;j<U.length;j++)if(mask>>j&1){k++;for(let r of C[U[j]]){if(rows.has(r))ok=false;rows.add(r)}}if(ok)best=Math.max(best,k)}
-  let z=join(S,L,R),y=join(S,R,L);ck(z.X.length===best&&y.X.length===best,"two-sided union optimum");T.strict+=Number(best>Math.max(L.length,R.length));T.sources++;T.joins+=2
+  let z=join(S,L,R,()=>{},true),y=join(S,R,L);ck(z.X.length===best&&y.X.length===best,"two-sided union optimum");let support=new Set();for(let mask=0;mask<2**U.length;mask++){let rows=new Set(),k=0,ok=true;for(let j=0;j<U.length;j++)if(mask>>j&1){k++;for(let r of C[U[j]]){if(rows.has(r))ok=false;rows.add(r)}}if(ok&&k===best)for(let j=0;j<U.length;j++)if(mask>>j&1)support.add(U[j])}ck(support.size===z.phase.support.length&&z.phase.support.every(i=>support.has(i)),"complete optimum support");for(let j=0;j<4;j++)ck(z.phase.materialize([],rnd).length===best,"phase optimum");T.phaseChecks=(T.phaseChecks??0)+4;T.strict+=Number(best>Math.max(L.length,R.length));T.sources++;T.joins+=2
  }return T
 }
 
@@ -89,8 +112,8 @@ function bankCampaign(){
 // two-sided matching certificate, and every full exit is replayed.
 function acquire(n,C,cap=2000000,opt={},externalPay=()=>{}){
  let work=0,stop=Symbol(),pay=(v=1)=>{if(v>cap-work)throw stop;externalPay(v);work+=v},seed=opt.seed??369,rnd=n=>{pay();seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n};
- let best=[],merges=0,strict=0,steps=0,initial=null,pool=[],seen=new Set(),lastBest=0,bankCalls=0,bankRefused=0,bankUnknown=0;
- const result=(status,extra={})=>({status,work,best:best.length,initial,merges,strict,steps,pool:pool.length,bankCalls,bankRefused,bankUnknown,...extra});
+ let best=[],merges=0,strict=0,steps=0,initial=null,pool=[],seen=new Set(),lastBest=0,bankCalls=0,bankRefused=0,bankUnknown=0,phasePulls=0,archive=new Set();
+ const result=(status,extra={})=>({status,work,best:best.length,initial,merges,strict,steps,pool:pool.length,phasePulls,archive:archive.size,bankCalls,bankRefused,bankUnknown,...extra});
  try{
   ck(n%3===0,"uniform source");let S=source(n,C,pay),{post}=S,k=n/3,owner=new Int32Array(n).fill(-1),selected=[],pos=new Int32Array(C.length).fill(-1),holes=[],hp=new Int32Array(n).fill(-1);
   function hole(r,b){let j=hp[r];if(b&&j<0){hp[r]=holes.length;holes.push(r)}else if(!b&&j>=0){let q=holes.pop();if(j<holes.length){holes[j]=q;hp[q]=j}hp[r]=-1}}
@@ -119,14 +142,14 @@ function acquire(n,C,cap=2000000,opt={},externalPay=()=>{}){
    if(steps%17===0){for(let r of holes){pay();weights[r]++}if(steps%170===0)for(let r=0;r<n;r++){pay();weights[r]=Math.max(1,Math.floor(weights[r]*0.8))}}
    if(steps% (opt.period??32)===0){
     let X=selected.slice();pay(X.length);
-    if(pool.length){let R=pool[rnd(pool.length)],z=join(S,X,R,pay);merges++;if(z.X.length>Math.max(X.length,R.length))strict++;
-     retain(X);retain(z.X);reset(z.X);
+    if(pool.length){let R=pool[rnd(pool.length)],z=join(S,X,R,pay,opt.phase!==false);merges++;if(z.X.length>Math.max(X.length,R.length))strict++;
+     retain(X);retain(z.X);if(z.phase){for(let i of z.phase.support){pay();archive.add(i)}let y=z.phase.materialize([],rnd);phasePulls++;retain(y);reset(y)}else reset(z.X);
      // Alternate dual root orientation periodically, retaining either
      // optimum section to keep diversity rather than pinning exterior.
      if(steps%128===0){let y=join(S,R,X,pay);merges++;retain(y.X);reset(y.X)}
     }
     if(opt.bank!==false&&steps% (opt.bankPeriod??128)===0&&pool.length>=3){
-     bankCalls++;let p=[best,...pool,selected.slice()],z=bankCover(S,p,Math.min(opt.bankCap??25000,cap-work),pay);
+     bankCalls++;let p=[best,...pool,selected.slice()];if(opt.phase!==false&&steps%256===0)p.push([...archive]);let z=bankCover(S,p,Math.min(opt.bankCap??25000,cap-work),pay);
      if(z.status==="WITNESS"){best=z.chosen;return result("WITNESS",{chosen:best,route:"bank"})}
      if(z.status==="REFUSED")bankRefused++;else bankUnknown++;
     }
