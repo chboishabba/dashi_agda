@@ -1682,3 +1682,34 @@ theorem cutPairSecant (u v u' v' e r r' : ℝ)
   linear_combination h' - h
 
 end DASHI.YM.ScalarScoreTime
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- TG129 MC8. New swap ratio times direct density, before clipping. -/
+theorem matchedCutSwap (d c r : ℝ) (hd : 0 < d) :
+    d * max (1 - r*c/d) 0 = max (d - r*c) 0 := by
+  have h : d * (1 - r*c/d) = d - r*c := by
+    field_simp
+    <;> ring
+  rw [← h]
+  by_cases hx : 0 ≤ 1 - r*c/d
+  · rw [max_eq_left hx, max_eq_left (mul_nonneg hd.le hx)]
+  · have hn := le_of_not_ge hx
+    rw [max_eq_right hn, max_eq_right (mul_nonpos_of_nonneg_of_nonpos hd.le hn), mul_zero]
+
+/-- MC10. Complementary routing under the old swap involution. -/
+theorem matchedCutRoute (r : ℝ) (hr : 0 < r) :
+    1/(1+r) + 1/(1+1/r) = 1 := by
+  have hp : 0 < 1+r := by positivity
+  have hq : 0 < 1+1/r := by positivity
+  field_simp
+  <;> ring
+
+/-- TG129 MC9. Exterior likelihood drift including the mean correction. -/
+theorem matchedCutDrift (a g b : ℝ) (hb : 0 < b) :
+    (a+g)^2/b - a^2 =
+    2*a*g - (b-1)*a^2 + (g-(b-1)*a)^2/b := by
+  field_simp
+  <;> ring
+
+end DASHI.YM.ScalarScoreTime
