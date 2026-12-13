@@ -501,3 +501,30 @@ module ConsumerPolynomial where
   inactiveBlendFactor Base.tri-low = refl
   inactiveBlendFactor Base.tri-mid = refl
   inactiveBlendFactor Base.tri-high = refl
+
+-- The GPU evaluates cumulative loss as total observations minus hits.
+-- Counts belong to evidence metadata, never to the learned trit carrier.
+module CreditHitComplement where
+  open import Agda.Builtin.Nat using (Nat; zero; suc; _+_)
+  open import Agda.Builtin.List using (List; []; _∷_)
+  open import Data.Nat.Properties using (+-suc)
+
+  hits : List Bool → Nat
+  hits [] = zero
+  hits (true ∷ xs) = suc (hits xs)
+  hits (false ∷ xs) = hits xs
+
+  misses : List Bool → Nat
+  misses [] = zero
+  misses (true ∷ xs) = misses xs
+  misses (false ∷ xs) = suc (misses xs)
+
+  count : List Bool → Nat
+  count [] = zero
+  count (_ ∷ xs) = suc (count xs)
+
+  hitMissTotal : ∀ xs → hits xs + misses xs ≡ count xs
+  hitMissTotal [] = refl
+  hitMissTotal (true ∷ xs) = cong suc (hitMissTotal xs)
+  hitMissTotal (false ∷ xs) =
+    trans (+-suc (hits xs) (misses xs)) (cong suc (hitMissTotal xs))
