@@ -63,11 +63,46 @@ function incidenceHall(k,T,r,same,alt,region,n,pay){
   if(C.size===1)post(forced[C.values().next().value],i,b)
  }}
  function compile(row,sign,bound){let cap=bound-sign*row.base,terms=[];for(const [i,z] of row.d){pay();let d=sign*z;if(d>0)terms.push([2*i+1,d]);else if(d<0){terms.push([2*i,-d]);cap-=d}}return {cap,terms}}
- let cuts=[];for(let c=0;c<k;c++){pay();let a=compile(forced[c],1,1),b=compile(possible[c],-1,-1);if(a.terms.length||a.cap<0)cuts.push(a);if(b.terms.length||b.cap<0)cuts.push(b)}
- return cuts
+ let cuts=[],rows=[];for(let c=0;c<k;c++){pay();let a=compile(forced[c],1,1),b=compile(possible[c],-1,-1);if(a.terms.length||a.cap<0)cuts.push(a);if(b.terms.length||b.cap<0)cuts.push(b);
+  let F=forced[c],P=possible[c],eq=F.base===P.base;for(const [i,v] of F.d){pay();if(v!==(P.d.get(i)||0))eq=false}for(const [i,v] of P.d){pay();if(v!==(F.d.get(i)||0))eq=false}
+  if(eq)rows.push(F)
+ }
+ return {cuts,rows}
 }
 
-function hallMaster(n,matching,cutFor,pay,stats,opt,seeds=[]){
+
+// Exact rows survive even when OTHER colours have parallel choices.
+// F3 elimination is only an observer; Boolean and original matching
+// replay remain mandatory. A large nullity never triggers an unbounded scan.
+function affineHall(n,rows,cuts,matching,pay,stats,opt){
+ let basis=new Map(),binary=[],bad=false;stats.exactRows=rows.length;
+ for(const R of rows){let a=new Map(),b=mod(1-R.base);for(const [i,v] of R.d){pay();if(mod(v))a.set(i,mod(v))}
+  while(a.size){let j=Infinity;for(const i of a.keys()){pay();if(i<j)j=i}
+   let c=a.get(j),old=basis.get(j);
+   if(!old){if(c===2){for(const [i,v] of a){pay();a.set(i,mod(2*v))}b=mod(2*b)}basis.set(j,{a,b});break}
+   for(const [i,v] of old.a){pay();let z=mod((a.get(i)||0)-c*v);if(z)a.set(i,z);else a.delete(i)}b=mod(b-c*old.b)
+  }if(!a.size&&b){bad=true;break}
+ }
+ let free=[];for(let i=0;i<n;i++){pay();if(!basis.has(i))free.push(i)}stats.rank=basis.size;stats.nullity=free.length;
+ if(bad)return {complete:true,chosen:null,binary};
+ // Cheap Boolean restrictions from small echelon rows, even at high nullity.
+ for(const R of basis.values()){pay();if(R.a.size>2)continue;let L=[...R.a];pay(L.length);
+  for(let m=0;m<2**L.length;m++){pay();let v=0;for(let j=0;j<L.length;j++){pay();v+=L[j][1]*(m>>j&1)}if(mod(v)!==R.b)binary.push(L.map(([i],j)=>2*i+1-(m>>j&1)))}
+ }
+ let bound=opt.affineHallFree??10;ck(Number.isSafeInteger(bound)&&bound>=0&&bound<=20,"Hall affine free cap");
+ if(free.length>bound)return {complete:false,binary};
+ let piv=[...basis.keys()].sort((a,b)=>{pay();return b-a}),x=Array(n).fill(0);pay(n);
+ for(let mask=0;mask<2**free.length;mask++){
+  stats.affineTrials++;pay();for(let j=0;j<free.length;j++){pay();x[free[j]]=mask>>j&1}
+  let ok=true;for(const i of piv){let R=basis.get(i),v=R.b;for(const [j,c] of R.a){pay();if(i!==j)v-=c*x[j]}x[i]=mod(v);if(x[i]===2){ok=false;break}}
+  if(!ok)continue;
+  for(const cut of cuts){pay();let sum=0;for(const [l,w] of cut.terms){pay();if(x[l>>1]===(l&1))sum+=w}if(sum>cut.cap){ok=false;break}}
+  if(ok){let chosen=matching(x);if(chosen)return {complete:true,chosen,binary}}
+ }
+ return {complete:true,chosen:null,binary}
+}
+
+function hallMaster(n,matching,cutFor,pay,stats,opt,seeds=[],preClauses=[]){
  let cuts=[],clauses=[],keys=new Set(),max=opt.masterNodes??4096,rounds=opt.hallRounds??128;
  ck(Number.isSafeInteger(max)&&max>=1&&max<=100000&&Number.isSafeInteger(rounds)&&rounds>=1&&rounds<=4096,"Hall master limits");
  stats.hallCuts=0;stats.masterNodes=0;stats.hallBinary=0;stats.hallHigher=0;stats.hallBranches=0;
@@ -86,7 +121,7 @@ function hallMaster(n,matching,cutFor,pay,stats,opt,seeds=[]){
   let eligible=terms.filter(t=>{pay();return t[1]<=cap}).sort((a,b)=>{pay();return b[1]-a[1]});
   for(let i=0;i<eligible.length;i++){pay();for(let j=i+1;j<eligible.length;j++){pay();if(eligible[i][1]+eligible[j][1]<=cap)break;add(eligible[i][0]^1,eligible[j][0]^1)}}
  }
- stats.seedCuts=seeds.length;for(const c of seeds)learn(c);
+ stats.seedCuts=seeds.length;for(const c of seeds)learn(c);for(const c of preClauses)add(c[0],c[c.length-1]);
  let exhausted=false;
  function master(){
   let stack=[Array(n).fill(-1)];pay(n);
@@ -177,7 +212,9 @@ function solve(k,T,A,p,q,initial,pay,opt={}){
   let chosen=M.map((_,a)=>{pay();return region[a]>=0&&bits[region[a]]?alt[a][0]:same[a][0]});return replay(chosen)
  }
  if(opt.hallMaster&&!deterministic){
-  let h=hallMaster(n,matching,C=>signedHall(k,T,r,same,alt,region,n,C,pay),pay,stats,opt,opt.seedHall?incidenceHall(k,T,r,same,alt,region,n,pay):[]);
+  let I=opt.seedHall?incidenceHall(k,T,r,same,alt,region,n,pay):{cuts:[],rows:[]},binary=[];
+  if(opt.affineHall&&I.rows.length){let z=affineHall(n,I.rows,I.cuts,matching,pay,stats,opt);if(z.complete)return z.chosen?replay(z.chosen):result("UNKNOWN",{reason:"exact incidence affine fibre exhausted"});binary=z.binary}
+  let h=hallMaster(n,matching,C=>signedHall(k,T,r,same,alt,region,n,C,pay),pay,stats,opt,I.cuts,binary);
   return h.chosen?replay(h.chosen):result("UNKNOWN",{reason:h.reason})
  }
  if(deterministic){
