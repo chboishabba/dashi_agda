@@ -1146,3 +1146,10 @@ Normalized relative conductor trace projects the actual cyclotomic pair chart on
 The actual foundational #1597 predecessor-lifting owner admits canonical explicit forward/backward signature refinement; its affine F3 hidden-subspace owner is a compact special case. Exact conductor multiplication exposes paired hidden detail despite coarse trace sufficiency for linear queries. Preserve distinction between viability, minimum cardinality, selector and weighted transport. No new LILA native or GPU acceptance.
 
 [Proof, source and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio69PredecessorQuotientWeightedTransport20261214.md).
+
+
+## 14 December 2026 — portfolio pass 70
+
+The actual affine hidden-kernel owner accepts quadratic consumers through ker Q intersect ker b^T; Boolean original guard requires a separate component factorization. Exact cubic conductor return retains pure and mixed hidden detail. No new LILA native or physical performance claim.
+
+[Proof, source and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio70AffineGuardQuadraticTransport20261214.md).

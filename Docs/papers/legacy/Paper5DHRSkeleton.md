@@ -760,3 +760,10 @@ The admitted finite lifted nearest correction is Lipschitz with constant 1/sqrt(
 A coarse linear readout of the admitted finite cubic residual has a unique minimum-metric lift, but every compatible alternative in its readout kernel persists. Predecessor-complete finite packets preserve viability, not atomic sector selection or DHR local net reconstruction.
 
 [Proof, source and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio69PredecessorQuotientWeightedTransport20261214.md).
+
+
+## 14 December 2026 — portfolio pass 70
+
+Sequential declared linear readouts on the admitted finite cubic metric have exact Riesz correction and orthogonal additional payment. This is finite compatible lift selection, not DHR localization or a faithful net.
+
+[Proof, source and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio70AffineGuardQuadraticTransport20261214.md).

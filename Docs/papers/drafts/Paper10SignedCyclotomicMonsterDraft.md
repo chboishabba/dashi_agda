@@ -1023,3 +1023,10 @@ Relative cyclotomic trace is an exact conductor projection with orthogonal detai
 The actual conductor trace projects orthogonally, but does not preserve multiplication: complementary residue classes can return into the coarse field. The exact paired-detail formulas pay that finite interaction; authentic marked Monster action and real completion remain separate.
 
 [Proof, source and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio69PredecessorQuotientWeightedTransport20261214.md).
+
+
+## 14 December 2026 — portfolio pass 70
+
+The exact cubic conductor return retains the three pure residue triples and six mixed permutations. This is literal cyclotomic coefficient arithmetic, not authentic Monster action or physical real completion.
+
+[Proof, source and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio70AffineGuardQuadraticTransport20261214.md).

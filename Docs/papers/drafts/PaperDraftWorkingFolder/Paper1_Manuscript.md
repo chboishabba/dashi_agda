@@ -2279,3 +2279,10 @@ The current portfolio advances local sign allocation, conditional Gevrey inverse
 Portfolio69 distinguishes canonical predecessor-complete explicit quotient from minimum-cardinality original triple matching, then carries the distinction into weighted physical forms, exact local sign refinement, nonlinear scalar inverse, finite cubic consumer repair and conductor detail products. The foundational #1597 affine route remains the compact special case; physical and complexity endpoints are unchanged.
 
 [Proof, source and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio69PredecessorQuotientWeightedTransport20261214.md).
+
+
+## 14 December 2026 — portfolio pass 70
+
+Portfolio70 extends compact affine observation to quadratic consumers, factors original Boolean guards by dual coordinate components, pays exact weighted sign-observer loss, ordered matrix inverse, incremental repair cost and conditional weighted cross-form, and exposes cubic conductor detail return. Original terminal obligations unchanged.
+
+[Proof, source and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio70AffineGuardQuadraticTransport20261214.md).

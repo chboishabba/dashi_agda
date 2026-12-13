@@ -2047,3 +2047,10 @@ Current TG108 gives exceptional-row recurrence. On its exact coupling, a relativ
 Predecessor-complete support does not ensure weighted transfer. For a reversible stationary kernel, exact strong lumpability is equivalent to invariance of block-constant functions; conditional expectation then commutes with the kernel and its Dirichlet form splits exactly into coarse and detail forms. Both sector floors must be paid. TG108 actual Wilson good-edge form, approximate cross-form/commutator budget if needed, and physical clock remain open.
 
 [Proof, source and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio69PredecessorQuotientWeightedTransport20261214.md).
+
+
+## 14 December 2026 — portfolio pass 70
+
+For reversible K and retained conditional expectation P, the coarse/detail cross norm is bounded by epsilon²=sum_(x,B) pi(x)[K(x,B)-E_pi(K(.,B)|A(x))]²/pi(B) in squared norm. Positive diagonal floors gamma_c,gamma_d imply full floor (gamma_c+gamma_d-sqrt((gamma_c-gamma_d)^2+4epsilon²))/2 when epsilon²<gamma_c gamma_d. Actual Wilson budgets and TG114 signed collective channel open; conditional finite receiver only.
+
+[Proof, source and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio70AffineGuardQuadraticTransport20261214.md).

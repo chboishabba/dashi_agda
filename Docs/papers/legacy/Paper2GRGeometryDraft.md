@@ -695,3 +695,10 @@ The revived scalar Gevrey receiver admits conditional L-infinity-time multiplier
 The revived scalar F8 receiver admits a Gevrey2 inverse at a nonvanishing uniform-time scalar, with enlarged derivative radius. This is an additional conditional continuum scalar estimate, not finite DCHoTT identification.
 
 [Proof, source and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio69PredecessorQuotientWeightedTransport20261214.md).
+
+
+## 14 December 2026 — portfolio pass 70
+
+The conditional Gevrey inversion receiver now covers noncommuting matrices with uniform inverse norm. It does not establish the continuum correspondence of the finite antecedent.
+
+[Proof, source and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio70AffineGuardQuadraticTransport20261214.md).

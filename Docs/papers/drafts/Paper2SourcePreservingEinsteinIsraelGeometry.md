@@ -1130,3 +1130,10 @@ For N_p(H)=sup derivative L^p_t L-infinity_x norm divided by C^m(m!)², N_r(HK)<
 If |H|>=delta>0 uniformly and order-j spatial derivatives satisfy A C^j(j!)² in time-space sup norm, the scalar inverse satisfies delta^-1 D^m(m!)² with D=C(1+2A/delta). Leibniz induction and the geometric bound on inverse-binomial sums suffice, without smallness relative to 1. Actual uniform-time and nonvanishing admissions and coupled Hessian evolution remain unpaid.
 
 [Proof, source and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio69PredecessorQuotientWeightedTransport20261214.md).
+
+
+## 14 December 2026 — portfolio pass 70
+
+For a matrix H with uniform ||H^-1||<=1/delta and positive derivative bounds A C^m(m!)², ordered differentiation of HG=I gives ||partial^alpha G||<=delta^-1 [C(1+2A/delta)]^m(m!)². No commutativity needed. Actual inverse bound, coupled Hessian and nonlinear evolution remain unpaid.
+
+[Proof, source and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio70AffineGuardQuadraticTransport20261214.md).

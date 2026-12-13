@@ -883,3 +883,10 @@ The constant/centered cubic correction metric gives exact pairwise repair distan
 For the existing constant/centered correction metric, a supplied linear readout has an exact weighted least-norm lift and orthogonal hidden cost. This does not identify physical kinetic normalization, common weak basis or matter calibration.
 
 [Proof, source and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio69PredecessorQuotientWeightedTransport20261214.md).
+
+
+## 14 December 2026 — portfolio pass 70
+
+A new scalar readout on the remaining compatible lifted residual kernel has exact incremental least-norm cost and recovery; physical common weak basis and calibrated kinetic/matter operators remain distinct.
+
+[Proof, source and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio70AffineGuardQuadraticTransport20261214.md).

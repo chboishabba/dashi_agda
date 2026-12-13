@@ -2693,3 +2693,10 @@ Exact relative trace on the actual ramified cyclotomic chart keeps every third c
 Writing c=c0+z c1+z² c2 and d similarly over the lower conductor, exact relative trace gives E(cd)=c0d0+z³(c1d2+c2d1), and E(c conjugate(d))=sum_i ci conjugate(di). This reveals the precise detail payment for nonlinear spectral consumers, not a new CM/RH analytic theorem.
 
 [Proof, source and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio69PredecessorQuotientWeightedTransport20261214.md).
+
+
+## 14 December 2026 — portfolio pass 70
+
+Relative trace of c=c0+z c1+z² c2 cubed equals c0³+t c1³+t² c2³+6t c0c1c2, t=z³, in characteristic zero. Fixed probe readout rank is the lower-field span rank by nondegenerate trace pairing. No new CM/RH analytic endpoint.
+
+[Proof, source and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio70AffineGuardQuadraticTransport20261214.md).

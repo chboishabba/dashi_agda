@@ -574,3 +574,10 @@ Retaining the actual local sign masses on energy bins improves the global alloca
 The explicit predecessor-complete partition is the coarsest stable refinement of the prescribed observation, but a cardinality gate need not descend. Weighted transport is a separate obligation; exact local energy-bin refinement converges to the actual signed objective, not automatically zero.
 
 [Proof, source and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio69PredecessorQuotientWeightedTransport20261214.md).
+
+
+## 14 December 2026 — portfolio pass 70
+
+Quadratic consumer invariance gives exact initial hidden kernels for affine bidirectional refinement. The Boolean guard factors by original coordinate-form components; weighted sign loss and approximate weighted cross-form remain separate source obligations.
+
+[Proof, source and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio70AffineGuardQuadraticTransport20261214.md).
