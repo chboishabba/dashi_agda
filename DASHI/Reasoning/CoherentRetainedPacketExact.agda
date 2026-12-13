@@ -1,7 +1,7 @@
 module DASHI.Reasoning.CoherentRetainedPacketExact where
 
 open import DASHI.Core.Prelude using
-  ( Bool; false; true; ⊤; tt; ⊥; Σ; _×_; _,_; proj₁; proj₂
+  ( Nat; zero; suc; Bool; false; true; ⊤; tt; ⊥; Σ; _⊎_; inj₁; inj₂; _×_; _,_; proj₁; proj₂
   ; _≡_; refl; sym; trans; cong )
 import DASHI.Reasoning.CoherentUniversalInhabitationExact as U
 import DASHI.Philosophy.CoherentExistentialCompletionExact as E
@@ -482,3 +482,149 @@ module BinaryConsumer where
   noPacketSeparation separates =
     binaryCompoundNoSelector
       (D.Descended.liftSelector binaryCompound separates visibleSelector)
+
+------------------------------------------------------------------------
+-- Irreversible acquisition: reuse Prune; a seed may have alternative
+-- incoming witnesses. Coherent packets are closed under union, not
+-- arbitrary intersection. Least completion is not always inhabited.
+------------------------------------------------------------------------
+module SeededAcquisition {Context : Set} {Arrow : Context → Context → Set}
+    {Fibre : Context → Set} (D : U.ContextDiagram Context Arrow Fibre)
+    (root : Context) (seed : Fibre root) where
+
+  module P = PacketTheory D
+
+  Includes : P.SubsetFamily → P.SubsetFamily → Set
+  Includes X Y = (c : Context) (x : Fibre c) → X c x → Y c x
+
+  record Seeded : Set₁ where
+    field
+      packet : P.CoherentPacket
+      seedMember : P.Member packet root seed
+  open Seeded public
+
+  Least : Seeded → Set₁
+  Least s = (q : Seeded) → Includes (P.Member (packet s)) (P.Member (packet q))
+
+  unionPacket : P.CoherentPacket → P.CoherentPacket → P.CoherentPacket
+  unionPacket A B = record
+    { Member = λ c x → P.Member A c x ⊎ P.Member B c x
+    ; inhabited = λ c → proj₁ (P.inhabited A c) , inj₁ (proj₂ (P.inhabited A c))
+    ; forward = λ { a x (inj₁ h) → inj₁ (P.forward A a x h)
+                   ; a x (inj₂ h) → inj₂ (P.forward B a x h) }
+    ; backward = back }
+    where
+      back : ∀ {c d} (a : Arrow c d) (y : Fibre d) →
+        (P.Member A d y ⊎ P.Member B d y) →
+        Σ (Fibre c) (λ x → (P.Member A c x ⊎ P.Member B c x) ×
+          (U.transport D a x ≡ y))
+      back a y (inj₁ h) with P.backward A a y h
+      ... | x , (hx , eq) = x , (inj₁ hx , eq)
+      back a y (inj₂ h) with P.backward B a y h
+      ... | x , (hx , eq) = x , (inj₂ hx , eq)
+
+  -- A stable pruning result is a greatest packet within its initial
+  -- candidate whenever it contains the seed and inhabits every fibre.
+  rounds : Nat → P.SubsetFamily → P.SubsetFamily
+  rounds zero X = X
+  rounds (suc n) X = P.Prune (rounds n X)
+
+  survives : (n : Nat) (X : P.SubsetFamily) (s : Seeded) →
+    Includes (P.Member (packet s)) X →
+    Includes (P.Member (packet s)) (rounds n X)
+  survives zero X s h = h
+  survives (suc n) X s h =
+    P.prunePreservesPacket (packet s) (rounds n X) (survives n X s h)
+
+  seedDeleted : (n : Nat) (X : P.SubsetFamily) →
+    (rounds n X root seed → ⊥) → (s : Seeded) →
+    Includes (P.Member (packet s)) X → ⊥
+  seedDeleted n X absent s h = absent (survives n X s h root seed (seedMember s))
+
+  -- Constructive mandatory core: intersection over all seeded packets.
+  -- It lives in Set1 because it quantifies over Set1 packet witnesses.
+  Mandatory : (c : Context) → Fibre c → Set₁
+  Mandatory c x = (s : Seeded) → P.Member (packet s) c x
+
+  leastIsMandatory : (s : Seeded) → Least s → (c : Context) (x : Fibre c) →
+    P.Member (packet s) c x → Mandatory c x
+  leastIsMandatory s least c x h q = least q c x h
+
+  mandatoryInAny : (s : Seeded) → (c : Context) (x : Fibre c) →
+    Mandatory c x → P.Member (packet s) c x
+  mandatoryInAny s c x h = h s
+
+------------------------------------------------------------------------
+-- Exact finite obstruction to least seeded completion:
+-- two parallel sends. Seed forces both target values, which requires
+-- either of two alternative preimages. Neither alternative is mandatory.
+------------------------------------------------------------------------
+module AlternativePreimages where
+
+  data Context : Set where source target : Context
+  data Arrow : Context → Context → Set where
+    first second : Arrow source target
+
+  data Origin : Set where seed left right : Origin
+
+  Fibre : Context → Set
+  Fibre source = Origin
+  Fibre target = Bool
+
+  send : ∀ {c d} → Arrow c d → Fibre c → Fibre d
+  send first seed = false
+  send first left = true
+  send first right = true
+  send second seed = true
+  send second left = false
+  send second right = false
+
+  diagram : U.ContextDiagram Context Arrow Fibre
+  diagram = record { transport = send }
+
+  module A = SeededAcquisition diagram source seed
+  module P = A.P
+
+  memberLeft : P.SubsetFamily
+  memberLeft source seed = ⊤
+  memberLeft source left = ⊤
+  memberLeft source right = ⊥
+  memberLeft target x = ⊤
+
+  memberRight : P.SubsetFamily
+  memberRight source seed = ⊤
+  memberRight source left = ⊥
+  memberRight source right = ⊤
+  memberRight target x = ⊤
+
+  packetLeft : P.CoherentPacket
+  packetLeft = record
+    { Member = memberLeft
+    ; inhabited = λ { source → seed , tt ; target → false , tt }
+    ; forward = λ { first x h → tt ; second x h → tt }
+    ; backward = λ { first false h → seed , (tt , refl)
+                   ; first true h → left , (tt , refl)
+                   ; second false h → left , (tt , refl)
+                   ; second true h → seed , (tt , refl) } }
+
+  packetRight : P.CoherentPacket
+  packetRight = record
+    { Member = memberRight
+    ; inhabited = λ { source → seed , tt ; target → false , tt }
+    ; forward = λ { first x h → tt ; second x h → tt }
+    ; backward = λ { first false h → seed , (tt , refl)
+                   ; first true h → right , (tt , refl)
+                   ; second false h → right , (tt , refl)
+                   ; second true h → seed , (tt , refl) } }
+
+  seededLeft seededRight : A.Seeded
+  seededLeft = record { packet = packetLeft ; seedMember = tt }
+  seededRight = record { packet = packetRight ; seedMember = tt }
+
+  noLeast : (s : A.Seeded) → A.Least s → ⊥
+  noLeast s least with P.backward (A.packet s) first true
+    (P.forward (A.packet s) second seed (A.seedMember s))
+  ... | seed , (h , ())
+  ... | left , (h , eq) = least seededRight source left h
+  ... | right , (h , eq) = least seededLeft source right h
+
