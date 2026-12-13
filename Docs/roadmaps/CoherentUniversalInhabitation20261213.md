@@ -89,3 +89,79 @@ execution environment.
       with full proposition/capacity/phase/wave/openness evidence.
 - [ ] Domain-specific 369 transport and observational equivalence instances.
 - [ ] Establish affordable acquisition where needed; not implied by existence.
+
+## Retained-core extension (2026-12-13)
+
+Source commit 4d0c8740a02eea7a5781bf429aea322965780f45.
+For root r, define K_r = {(x, proof) : F(r) | T_p x = x for all admitted
+closed paths p at r}. Every coherent section restricts to K_r.
+
+**Exact converse:** supply an outgoing path p_c:r→c and return path
+q_c:c→r at each context, and injectivity of T_(q_c). If x belongs to K_r,
+then for parallel paths p,p' from r to c their compositions with q_c
+both fix x. Return cancellation gives T_p x = T_p' x. The previous
+root-agreement construction restores a global section, whose root is x.
+The two round trips preserve root and contextual values. Equality of proof
+fields is not asserted. Reversibility is sufficient, but stronger than
+necessary. Connectedness without injective return is insufficient.
+
+**Finite chord criterion:** with normalized root return (or its supplied
+fixed-point equation), it suffices to check the chosen outward/return
+loop for each context and the rooted edge loop for each arrow. Return
+cancellation gives edge compatibility. The restored section retains x,
+so all other root loops fix x. For a reversible spanning tree with
+canonical inverse returns, tree equations are automatic and only the
+remaining chords need checking. No efficient representation or acquisition
+bound is implied. The kernel is a fixed set, not necessarily a linear
+subspace or a singleton.
+
+**Lossy negative control:** singleton root, binary leaf, two arrows sending
+the root to distinct leaf values, and a constant return. Every root loop
+fixes the root; no coherent section exists. The formal witness and
+contradiction are source-written in the same owner. This separates
+observer projection from invertible relational transport.
+
+### Executed local finite tests
+
+Re-executed the original binary/ternary tests in this turn. Both passed.
+Additionally ran the following exhaustive Python control (no CI):
+
+```python
+from itertools import permutations, product
+A = range(3)
+P = list(permutations(A))
+hist = {}
+for p,q,u,v in product(P,repeat=4):
+    pi = tuple(p.index(x) for x in A)
+    qi = tuple(q.index(x) for x in A)
+    core = [x for x in A
+            if qi[u[p[x]]] == x and pi[v[q[x]]] == x]
+    sols = [(a,b,c) for a,b,c in product(A,repeat=3)
+            if p[a]==b and q[a]==c and u[b]==c and v[c]==b]
+    assert sols == [(x,p[x],q[x]) for x in core]
+    q2 = tuple(u[p[x]] for x in A)
+    q2i = tuple(q2.index(x) for x in A)
+    core2 = [x for x in A
+             if q2i[q[x]]==x and pi[v[q2[x]]]==x]
+    assert core2 == core
+    hist[len(core)] = hist.get(len(core),0)+1
+assert hist == {3:36,1:324,0:936}
+assert not [(a,b) for a,b in product([0],[0,1]) if b==0 and b==1]
+```
+
+1,296 diagrams; 34,992 vertex assignments; 3,888 root candidates;
+432 admitted roots. Core sizes: 0 in 936 diagrams, 1 in 324 diagrams,
+3 in 36 diagrams. Two different spanning path families produce exactly
+the same retained root set in all cases. These finite examples do not
+constitute generic Agda kernel acceptance. The executable is absent
+in the current environment (command -v agda returned no path).
+
+### Remaining
+
+- [x] Source-write retained core restriction, restoration and value round trips.
+- [x] Source-write finite rooted-edge sufficiency and necessity.
+- [x] Explicit lossy return counterexample.
+- [x] Exhaustive reversible ternary permutation and alternate-tree tests.
+- [ ] Agda type-check of exact head.
+- [ ] General finite enumeration owner / constructive acquisition cost.
+- [ ] Domain-specific 369, pants and observer instances with explicit interfaces.
