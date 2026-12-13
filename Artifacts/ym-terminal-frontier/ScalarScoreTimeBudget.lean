@@ -1076,3 +1076,29 @@ theorem tubeLocalMinimum (a b c y : ℝ) (ha : 0 < a) :
   exact le_add_of_nonneg_right h
 
 end DASHI.YM.ScalarScoreTime
+
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- TG91: the scalar dyadic positive-band difference. -/
+theorem dyadicReflectionBand (q c n s : ℝ)
+    (h : 1-c=2*n^2*s*q) :
+    q-q*(1+c)/2=n^2*s*q^2 := by
+  linear_combination (q/2)*h
+
+/-- Scalar form of the exact dyadic splitting of a unitary reflection. -/
+theorem dyadicReflectionSplit (x y : ℝ) (h : x^2=y^2) :
+    ((x-y)/2)^2+((x+y)/2)^2=x^2 := by
+  nlinarith
+
+/-- Adding a tail of weight t to a normalized two-component ratio
+changes that ratio by at most t. -/
+theorem dyadicRatioTail (r p q t : ℝ) (ht : 0 ≤ t)
+    (hp : 0 ≤ p) (hp' : p ≤ 1) (hq : 0 ≤ q) (hq' : q ≤ 1)
+    (hr : r=(1-t)*p+t*q) : |r-p| ≤ t := by
+  rw [abs_le]
+  constructor
+  · nlinarith [mul_nonneg ht hq, mul_nonneg ht (sub_nonneg.mpr hp')]
+  · nlinarith [mul_nonneg ht hp, mul_nonneg ht (sub_nonneg.mpr hq')]
+
+end DASHI.YM.ScalarScoreTime

@@ -4471,3 +4471,8 @@ For TB7 the average of the two endpoint intensities is a positive exterior weigh
 2. **B1/B3.** Apply SY2 and the dense spectral argument on the identical reconstructed Hamiltonian with its vacuum and clock.
 3. **A0.1, A0.2/C1, G1.** Match the exact source, establish nontrivial continuum fields, reconstruction, Ward and UV correspondence, and cover every required group and global form.
 4. **V1/V2.** Transitive verification and independent acceptance remain outstanding. Both Clay flags false.
+
+
+### TG91 — dyadic weak-channel first-moment resolution
+
+[Analytical owner](../../physics/YMClayP408RetainedBridgeAmplification20261210.md#tg91--dyadic-conditional-reflection-first-moment-and-signed-score-pairing). DR1–7 recover the entire conditional-channel first moment and its signed dual pairing with explicit inverse-free depth errors, differentiate both projections on the actual moving measure, and bound integrated angle truncation by its two endpoint errors on a nonvanishing path. The surviving signed regular response, weak-channel physical control and common L5 margin remain open. 7611 exact controls PASS; Lean scalar source-written only; both flags false.

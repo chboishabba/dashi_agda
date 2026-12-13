@@ -2867,3 +2867,94 @@ even when the spectral projection is nonlocal. The next quantitative
 task is the joint signed estimate of the exterior mean and rectangle
 with the collar and moving terms. Neither a bound on a rectangle alone
 nor independent sampling of the collar pays the mean.
+
+
+## TG91 — dyadic conditional-reflection first moment and signed score pairing
+
+13 December 2026. Johl Brown / DASHI, ChatGPT-assisted. Entry #1589 ff6bc939. Recovered actual TG89 CB1–9 and TG90 PV1–6, TI4–5, RS1–7 and SBW5–6. Master has the older roadmap and does not contain this active analytical owner at the checked path. Reuse [P.55 Chebyshev spectral calculus](YMClayTerminalChebyshevWindow20261208.md) at its actual physical-transfer scope, not as a conditional-channel gap. Mathematical background: classical product of orthogonal reflections, von Neumann alternating projections, Chebyshev trigonometric identities, spectral calculus, conditional-expectation differentiation, and the parallelogram identity. Wilson [Phys. Rev. D 10, 2445](https://doi.org/10.1103/PhysRevD.10.2445) and original Balaban/reviewed donor/JMD/meta-introspector provenance retained. The following dyadic resolution of the actual conditional channel, moving-measure estimate, signed dual score attachment and endpoint-angle control are source-specific DASHI calculations, not claims from those sources. No independent terminal criterion.
+
+### 1. Complete first moment as nonnegative conditional-reflection squares
+
+On the original full law, let P=P_F and Q=P_B be the two orthogonal conditional projections of TI4. Work on their actual full L² space, including both reflected orientations and the direct-sum pair of contrasts where needed. T=QP: ran P -> ran Q, K=T*T=PQP and K_B=TT*=QPQ on the respective ranges. Let C be the actual conditioned mark (C=P_(a,S) A componentwise). Then W=TC=P_B A and the first moment D=||W||²=<C,KC> (or E for the other contrast). CB5 also permits the actual generated cube mark W_gen in place of C with its already-derived first-moment error, but does not replace the law or transfer.
+
+Define the unitary U=−(2Q−I)(2P−I) on the full space. For n=1,2,4,... set
+
+    R_n(C)=(I−U^n)C/(2n),   B_n(C)=(I−U^n)R_n(C)/2.
+
+Because C∈ran P, R_1=QC exactly. Also R_(2n)=(I+U^n)R_n/2. The parallelogram identity and unitarity yield
+
+    ||R_n||²=||B_n||²+||R_(2n)||²,
+    D=Σ_(2^k<n) ||B_(2^k)||²+||R_n||²,
+    ||R_n||²≤||C||²/n².                                  (DR1)
+
+The identical formula holds for E and N=E+D. This is an algebraic iteration depth, not physical time, an RG flow, a repeated Wilson refresh, or a claim of spatial localization of U. The sum recovers the entire first moment including modes with arbitrarily small positive K eigenvalues. Zero eigenvalues contribute zero. No inverse power of K is used.
+
+The scalar form identifies exactly which band is recovered. U+U* commutes with P,Q; on either range (U+U*)/2 is I−2K or I−2K_B respectively. Put s=sin²(theta), 0≤theta≤pi/2, and q_n(s)=sin²(n theta)/(n² sin² theta), continuously extended at s=0 by 1. For integer n this is a polynomial in s via the Chebyshev formula. Then
+
+    ||R_n(C)||²=<C,K q_n(K) C>,
+    q_(2n)=q_n cos²(n theta),
+    q_n−q_(2n)=n² s q_n²,
+    ||B_n(C)||²=||n K q_n(K) C||².                       (DR2)
+
+Here q_1=1, 0≤q_(2n)≤q_n≤1 and s q_n≤1/n². A positive first moment with arbitrarily small s can survive nearly all of a fixed-depth residual. For C=s^(−1/2) on a single eigenmode, D=1, and the recovered fraction 1−q_n(s) tends to zero as s decreases at fixed n. This is an exact channel countercontrol, not Wilson equilibrium or a new spectral gap test. The depth certificate needs an actual raw source norm cap; the first moment alone does not provide one.
+
+### 2. Signed dual pairing of the entire retained response
+
+Use the actual endpoint test W=TC and any full-law score or test Y; replace Y by QY only in its pairing with W. Define for each dyadic n
+
+    a_n=n K q_n(K) C,
+    b_n=n q_n(K) T* QY.
+
+Since T q_n(K)=q_n(K_B) T, the positive band f_n(s)=q_n−q_(2n)=n²s q_n² gives <a_n,b_n>=<W,f_n(K_B)QY>. Thus
+
+    <W,Y>=Σ_(2^k<n) <a_(2^k),b_(2^k)>
+                 +<W,q_n(K_B)QY>,
+    |<W,q_n(K_B)QY>|≤||C|| ||QY||/n.                   (DR3)
+
+For the bound, the squared norm of q_n(K_B)W is <C,K q_n(K)^2 C>≤||C||²/n². The sum of ||a_n||² is D and the sum of ||b_n||² is ≤||QY||² (the zero channel can remain in the test only). Hence the series of pairings converges absolutely at each finite cutoff by Cauchy. One may use the tighter actual residual ||R_n(C)|| ||q_n(K_B)^(1/2)QY||. The signed expansion is a bilinear polarization of the SAME positive first-moment bands. It does not bound each band of the score separately by an independent Wilson variance.
+
+For the actual RS2/PV3 signed direction take C_Z=((1−r)C_U,−r C_V), so TC_Z=Z. Use Y=dot A−A(H−c), with the same c in all terms as PV3. This includes the collar, local and exterior pairings with their actual signs; SBW5 gives N dot r/2=Re<W,Y> with W=Z. Applying DR3 with C_Z and this Y retains the whole signed score, including the PV5 invisible-exterior removal and PV6 rectangle plus exterior mean, whenever those identities are used for the individual pairings with an endpoint band test f_n(K_B)Z. Such a band test is endpoint-measurable but not asserted local; no original switch support estimate is applied to it without proof. For finite-depth evaluation of the full signed expression the error in dot r is at most 2||C_Z|| ||QY||/(n N). This is an actual inverse-free normalized tail bound, with its N cost explicit. It is NOT a positive sign for any band, nor an upper bound on the recovered signed sum. In particular an exterior-only mean cannot be removed by the rectangle. The score test includes both adjacent cube derivatives and bare plane scores; omitting any of them changes DR3's target.
+
+### 3. Differentiate the first moment on the moving Wilson law
+
+Use the original finite-cutoff compact probability μ_t, with t=log beta on the stated isotropic path, and ell=∂_t log(dμ_t/dμ_ref)=−(S_full−E S_full). Move the Hilbert space to one fixed L²(μ_ref) by multiplication by sqrt(dμ_t/dμ_ref). Tildes are suppressed hereafter. At finite cutoff and compact coupling subinterval the density is smooth and strictly positive, the coordinate sigma-fields are fixed, and ell is bounded. For any one conditional projection J, differentiation of the literal conditional quotient and of this unitary identification gives
+
+    dot J= ( (I−J) M_ell J + J M_ell (I−J) )/2,
+    ||dot J||≤||ell||_∞/2.                              (DR4)
+
+Indeed the raw derivative on fixed functions is J M_ell−M_(J ell) J, and JM_ell J=M_(J ell)J. The transported derivative is self-adjoint and off-diagonal between ran J and its orthogonal complement. The norm of the off-diagonal self-adjoint block is the norm of either off-diagonal block. For the product of reflections, ||dot U||≤2(||dot P||+||dot Q||)≤2||ell||∞. For an actual transported C=P_(a,S) A, ||dot C||≤||dot A_raw||_(μ_t)+||ell||∞ ||A_raw||_(μ_t); this includes the explicit calibrated mark derivative. Generated C may also be differentiated directly, retaining its conditional normalization, not freezing the cubes. No bound on ||ell|| independent of volume is claimed.
+
+For every finite n, differentiate the exact telescoping identity. Since ||∂_t U^n||≤n||dot U|| by the product rule and unitarity, the last term has
+
+    ||dot R_n||≤||dot C||/n+||dot U|| ||C||/2,
+    |∂_t ||R_n||²|≤2||C|| ||dot C||/n²
+                          +||dot U|| ||C||²/n.           (DR5)
+
+Thus not only the norm, but its actual tangent, has an explicit finite-depth error without a lower bound on s. On any fixed compact finite-cutoff coupling interval these errors vanish uniformly for smooth bounded inputs; at growing cutoff use the actual caps and choose depth accordingly. At a fixed admitted j with positive limiting N and polynomial caps, polynomially growing depth can suppress the tail of the normalized norm tangent; the iterates need not have bounded support or feasible computational cost on the lattice. No uniform convergence in growing j or continuum limit order is assumed. DR5 applies to a squared first moment or its polarized version with two differentiable sources in ran P. It does NOT assert the derivative of DR3 for an arbitrary score test has the same error bound. If computing dot r directly from the two truncated norm derivatives using the original r,N as in CB7, divide their weighted DR5 budgets by N, not by either individual E or D.
+
+### 4. Endpoint control of the integrated truncation error
+
+For common n≥2 dyadic let E_n,D_n be the recovered sums in DR1 for the two contrasts, N_n=E_n+D_n, τ_n=N−N_n≥0. The first band has multiplier s² in the source squared norm, so N_n>0 whenever N>0. Define the actual and truncated angles by
+
+    alpha=arcsin sqrt(E/N),
+    alpha_n=arcsin sqrt(E_n/N_n).
+
+The full and truncated nonnegative two-component norm vectors are (sqrt(D),sqrt(E)) and (sqrt(D_n),sqrt(E_n)). Their dot product is at least N_n by componentwise monotonicity. Dividing by their norms gives cos(alpha−alpha_n)≥sqrt(N_n/N). Consequently
+
+    |alpha−alpha_n|≤arcsin sqrt(τ_n/N),
+    |E/N−E_n/N_n|≤τ_n/N,
+    τ_n≤(||C_U||²+||C_V||²)/n².                          (DR6)
+
+The ratio estimate is also immediate by expressing E/N as a convex mixture of E_n/N_n and the tail fraction. On a compact finite-cutoff path [t0,t1] with N>0 throughout and smooth sources, the component norms and these angles are absolutely continuous, including isolated zeros of an individual component; the two-dimensional norm stays positive. The exact integral difference of the full and truncated angle derivatives equals their endpoint differences. Therefore
+
+    |∫_(t0)^(t1) (dot alpha−dot alpha_n) dt|
+      ≤ arcsin sqrt(τ_n(t0)/N(t0))
+          + arcsin sqrt(τ_n(t1)/N(t1)).                   (DR7)
+
+This does not require a cutoff-uniform intermediate lower bound on N merely to pay the integrated truncation error. Choose common depth using the two actual endpoint budgets. The finite-cutoff path nonvanishing premise is essential; if N vanishes, one must analyze the angle continuation or use a different admitted route. Nor does this remove the need for intermediate bounds when replacing the actual generated scores by approximate ones, deleting events using SBW6, or estimating the sign of dot alpha_n. The truncated angle is its own exact finite-depth quotient, not the integral of an arbitrarily truncated numerator with original denominator. The same argument does not make bounded per-step score sufficient to control the normalized angle pointwise. Near a change of dominant modes, this derivative can still be large.
+
+### 5. Remaining physical calculation and verification
+
+DR1–7 supply a stable finite-depth resolution of B2.1e's first moment, its tangent and the signed score pairing, including the weak spectrum, and reduce an integrated truncation error to endpoint budgets. They do not bound the surviving first moment itself relative to E, or the sign of the signed dual pairings. Keep B2.1b moving local score, B2.1c retained collar and exterior mean, B2.1d mixed rectangle, B2.1e physical weak-channel control and B2.2 integrated signed response on the chosen derivative route open at their previous scope. Next target the joint signed recovered-band sum from the actual regular retained plane score and moving mark, with the same normalization and reflected partners, rather than independently estimating band magnitudes or trying to prove a gap for K. Direct physical BC5 margin remains the sole dynamical P0 or the already admitted sufficient thermal route. A0/C1/G1 separate; both flags false.
+
+[Exact checker](../../scripts/check_ym_dyadic_reflection.py), local OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 timeout 90s: 7611 rational/integer/SymPy controls PASS. The tests include scalar recurrences, actual finite conditional projections on nonproduct probability tables, both changing projections and measure, exact differentiated parallelogram, signed dual telescoping and residual, and scalar endpoint-ratio checks. They are not continuous Wilson integration, a physical contraction or a certified continuum angle calculation. [Visualization](figures/YMDyadicReflection.svg) rendered and inspected. Checker and SVG byte matched Git blobs 6ad9ed20e4229dd63eab9edaaa673e07947a2e51 and 9bb42b33e93fe846cc15bad76c585d31817d3174. Lean scalar proof source written only; no kernel replay, CI, master mutation, independent acceptance or standards certification.

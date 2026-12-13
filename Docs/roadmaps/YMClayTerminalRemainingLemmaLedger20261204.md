@@ -1331,3 +1331,8 @@ P.220 companion: the recovered periodic fixed-J halo §§27.2,36.3–36.4 gives 
 2. **B1/B3.** Apply SY2 and the dense spectral argument on the identical reconstructed Hamiltonian with its vacuum and clock.
 3. **A0.1, A0.2/C1, G1.** Match the exact source, establish nontrivial continuum fields, reconstruction, Ward and UV correspondence, and cover every required group and global form.
 4. **V1/V2.** Transitive verification and independent acceptance remain outstanding. Both Clay flags false.
+
+
+### 13 December 2026 — TG91 dyadic weak-channel first-moment resolution
+
+[Analytical owner](../physics/YMClayP408RetainedBridgeAmplification20261210.md#tg91--dyadic-conditional-reflection-first-moment-and-signed-score-pairing). Entry TG90 ff6bc939. DR1–2 recover the entire TI4 first moment by actual conditional-reflection dyadic squares, residual ≤||C||²/n², no inverse weak eigenvalue. DR3 uses the identical bands for the signed PV3–6 score pairings, retaining exterior mean, rectangle and collar together; normalized tail ≤2||C_Z||||QY||/(n N). DR4–5 differentiate both conditional projections on the moving original law and control the first-moment tangent residual, no uniform pressure cap assumed. DR6–7 pay the integrated truncation error at the actual endpoint angles on a finite-cutoff nonvanishing path, without an intermediate uniform lower bound for this truncation alone. Not a physical bound on the recovered weak first moment or its signed response; B2.1b–e/B2.2/L5 remain open, separate A0/C1/G1. 7611 exact local controls PASS; visualization inspected; Lean source-written only. Both Clay flags false.
