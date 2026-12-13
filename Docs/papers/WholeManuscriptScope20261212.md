@@ -1,5 +1,11 @@
 # Whole-manuscript scope and source reconciliation — pass 55
 
+### Portfolio pass 65 — 13 December 2026
+
+Pass65: diffuse time-energy helicity density, conditional spatial Gevrey receiver, exact global circle phase repair, fixed ramified radix butterfly, arbitrary common-span saturation. YM TG104–106 and PNP productive blocker transport reconciled; current LILA corpus refusal/repair distinguished from prior preflight. Historical/coauthored dispositions unchanged.
+
+[Proof and source ledger](../proofs/Portfolio65DiffuseHelicityPhaseRepairRadixSaturation20261213.md).
+
 ### Portfolio pass 64 — 13 December 2026
 
 Pass64 advances aggregate atomic energy budget, conditional all-order spatial receiver from zeroth-order tail, literal cubic nearest log correction, full phase-correct ramified Fourier recursion and paired rank-two SCC-plane saturation. TG100–101 and signed Hall specialist changes reconciled. Historical and coauthored source boundaries unchanged; no new sibling inventory search.

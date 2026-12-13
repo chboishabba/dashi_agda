@@ -18,6 +18,12 @@ The analytic relative frame/window exclusion and finite-projection/critical-tail
 
 ## Main results and proof dependencies
 
+### Portfolio pass 65 — 13 December 2026
+
+Actual ramified Fourier phase separates exact depth-dependent twiddle and fixed radix-three butterfly. CORE/Leech c5ad2b71/0c162464 records 39879a6d first-window 384-wide refusal despite scoped host preflight; F3 reduced polynomial consumer projection repair source-written, fresh host/corpus acceptance required. No GPU or quality claim.
+
+[Proof and source ledger](../../proofs/Portfolio65DiffuseHelicityPhaseRepairRadixSaturation20261213.md).
+
 ### Portfolio pass 63 — 13 December 2026
 
 Actual 13-state carry is minimal for the selected synchronous least-significant-digit transducer: all 78 state pairs distinguish by the same three zero input pairs. Composition of 13-entry transition maps permits O(n) work/O(log n) depth prefix computation; native implementation and cost unmeasured. Actual committed CORE host receipt dc645782 inspected: 14 PASS, no GPU/device/retirement/admission; no binary rehash or workstation replay.

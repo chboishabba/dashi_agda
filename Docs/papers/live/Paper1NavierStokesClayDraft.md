@@ -18,6 +18,12 @@ The same-flow critical defect localizes to high/high mixed helicity and is domin
 
 ## Main results and proof dependencies
 
+### Portfolio pass 65 — 13 December 2026
+
+The actual joint time-energy sign measures extend the harmonic bound to the diffuse component: mu<=16K pr_t*[h f(1-f) rho], f=d rho_+/d rho. Off jumps v=e(t); diffuse sign-pure sets cannot support this defect. The simultaneous mixed-sign diffuse singular contribution and unweighted XD remain open.
+
+[Proof and source ledger](../../proofs/Portfolio65DiffuseHelicityPhaseRepairRadixSaturation20261213.md).
+
 ### Portfolio pass 63 — 13 December 2026
 
 At the actual energy-jump atom, the clipped optimizer y=f_q and true f have exactly the same mass. The difference of their weighted harmonic objectives is int h(f-y)^2 + int_(h<=q)(q-h)f. Thus the pass62 optimized cap loses this exact nonnegative amount times 16KM/J; near saturation forces weighted allocation convergence and suppressed below-threshold leakage. No diffuse defect or arbitrary-data XD proof.

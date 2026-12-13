@@ -171,6 +171,12 @@ Targeted actual-source audit: specialist #1557 504e54f85070ab38a2a8a27055dcc0f41
 
 ## Main results and proof dependencies
 
+### Portfolio pass 65 — 13 December 2026
+
+TG104–106 retain actual conditional completion and additive detail clock. PF1–5 cancel Fisher against Perron curvature, giving full-space divergence span loss and bare-trace absolute decrement; signed coherent three-slice contact determinant and equal-time structure factor still unpaid. No stationary-to-periodic relative BC5 transfer or common margin.
+
+[Proof and source ledger](../../proofs/Portfolio65DiffuseHelicityPhaseRepairRadixSaturation20261213.md).
+
 ### Portfolio pass 63 — 13 December 2026
 
 Conditional finite-cutoff angle continuation: if the actual transported joint mark and generated surrogate are nonidentically-zero real analytic Hilbert-valued functions, each interior zero factors as (t-t*)^m Y with Y nonzero there. Their normalized norm angles extend locally Lipschitz across isolated zeros; endpoint derivative integral identities survive. Actual analytic admission must be checked, not inferred from smoothness. Full signed ER/DR response and B2/L5 remain open.

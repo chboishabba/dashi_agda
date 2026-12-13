@@ -18,6 +18,12 @@ For the separate F8 boundary problem, W101–W102 give pole-safe joint Airy char
 
 ## Main results and proof dependencies
 
+### Portfolio pass 65 — 13 December 2026
+
+Original conditional zeroth-order stretched-exponential wall tail yields weighted Fourier norm L_a<=e^a B0+C a/(b-a)e^{-(b-a)}, 0<a<b. Hence all spatial derivative L2-time L∞ norms bounded by (2pi)^(-3/2) sqrt(8pi L_a (4m+5)! / a^(4m+6)), conditional Gevrey2 receiver without separate higher hierarchy constants. Full coupled admission remains unpaid.
+
+[Proof and source ledger](../../proofs/Portfolio65DiffuseHelicityPhaseRepairRadixSaturation20261213.md).
+
 ### Portfolio pass 63 — 13 December 2026
 
 The original conditional H7 weighted Fourier tail yields an L2-time uniform-spatial derivative error on the 3D reconstruction: for |alpha|=r, s>r+3/2 and K>=1, bound by (2pi)^(-3/2)[4pi K^(2r+3-2s)/(2s-2r-3)]^(1/2) times the H^s tail norm (unitary Fourier convention). Actual cap constants and coupled physical receiver remain unpaid; not pointwise in time.
