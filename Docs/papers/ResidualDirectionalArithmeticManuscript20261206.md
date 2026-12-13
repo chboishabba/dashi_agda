@@ -1,5 +1,11 @@
 # Residual-Preserving Directional Arithmetic: Antipodal Reconstruction, Contextual Completeness and Higher-Order Phase Transport
 
+### Portfolio pass 66 — 13 December 2026
+
+Exact ramified character carrier Z[zeta_(3^m)] has L=3^(m-1) Eisenstein pair positions. Phase z^q maps j to (j+q) mod L and multiplies pair by omega^floor((j+q)/L), omega(a,b)=(-b,a-b). Actual fixed ternary DFT uses same ring; dense pair cost O(L), inverse denominators and coefficient bits charged.
+
+[Proof and source ledger](../proofs/Portfolio66SignedEnergyCircleProjectionCyclotomicTransversal20261213.md).
+
 ### Portfolio pass 65 — 13 December 2026
 
 In actual D chart y=y0+(D^T)^(n-1)t e1, character exponent splits y0^T D^-n d e1+2td/3. Pre-twiddle the three children, then fixed ternary DFT. Exact roots of depth-dependent order dividing 3^ceil(n/2) remain necessary; no elementary trit Walsh replacement.

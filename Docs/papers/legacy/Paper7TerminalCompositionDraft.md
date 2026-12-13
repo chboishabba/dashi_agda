@@ -18,6 +18,12 @@ A stable joint relative reconstruction criterion adds a quantitative composition
 
 ## Main results and proof dependencies
 
+### Portfolio pass 66 — 13 December 2026
+
+Signed diffuse energy budget, nearest circular correction, cyclotomic phase carrier and sharp independent-transversal saturation advance distinct owners. TG107 growing regular and weighted exceptional physical costs remain unpaid; no PhysicallyClosedTOE inhabitant.
+
+[Proof and source ledger](../../proofs/Portfolio66SignedEnergyCircleProjectionCyclotomicTransversal20261213.md).
+
 ### Portfolio pass 65 — 13 December 2026
 
 Diffuse harmonic sign domination, global circle repair, exact ramified twiddle and common-span saturation improve separate source owners. Yang–Mills TG106 divergence loss remains absolute rather than relative physical BC5. No PhysicallyClosedTOE inhabitant.

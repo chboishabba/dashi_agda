@@ -18,6 +18,12 @@ The literal first-Tits cubic/unit stabilizer is a same-carrier algebraic donor, 
 
 ## Main results and proof dependencies
 
+### Portfolio pass 66 — 13 December 2026
+
+Actual diagonal torus small-residual correction is unique nearest in product geodesic L2, via principal monomial residual lifts and the original rank21 incidence. No localized DHR or global physical gauge group follows.
+
+[Proof and source ledger](../../proofs/Portfolio66SignedEnergyCircleProjectionCyclotomicTransversal20261213.md).
+
 ### Portfolio pass 65 — 13 December 2026
 
 On the literal diagonal circle torus, approximate trace constraints correct by potentials A_i=-z_0i, B_j=y_j0, C_k=B_0-y_0k; two determinant sum corrections give exact phases with coordinate error <=15epsilon. Not local DHR sector reconstruction or global physical group.

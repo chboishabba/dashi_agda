@@ -1,5 +1,11 @@
 # DASHI Publication Roadmap
 
+### Portfolio pass 66 — 13 December 2026
+
+Pass66 [source-specific ledger](../proofs/Portfolio66SignedEnergyCircleProjectionCyclotomicTransversal20261213.md) advances all confirmed manuscript lineages and canonical specialist owners; no numbering, promotion, submission or coauthor change.
+
+[Proof and source ledger](../proofs/Portfolio66SignedEnergyCircleProjectionCyclotomicTransversal20261213.md).
+
 ### Portfolio pass 65 — 13 December 2026
 
 Pass65 [source-specific ledger](../proofs/Portfolio65DiffuseHelicityPhaseRepairRadixSaturation20261213.md) updates all confirmed lineages, with canonical Paper11/pleccative owners separate. No new numbering, promotion, submission or coauthor changes.

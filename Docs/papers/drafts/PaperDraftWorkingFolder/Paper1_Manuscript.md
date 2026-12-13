@@ -1,5 +1,11 @@
 # DASHI: A Constructive Carrier Derivation Program for Physics-Unification Structures
 
+### Portfolio pass 66 — 13 December 2026
+
+Pass66 integrates full-interval signed energy budget, conditional finite Taylor receiver, nearest small-residual cubic phase repair, exact cyclotomic phase arithmetic and sharp independent-transversal saturation. TG107 physical transport and PNP universal acquisition open. Actual LILA 256-window CPU campaign inspected, poor ablation quality and new GPU gates retained.
+
+[Proof and source ledger](../../../proofs/Portfolio66SignedEnergyCircleProjectionCyclotomicTransversal20261213.md).
+
 ### Portfolio pass 65 — 13 December 2026
 
 Pass65 integrates joint time-energy diffuse helicity domination, conditional spatial Gevrey receiver, branch-free first-Tits phase repair, fixed radix with depth-dependent twiddle, and common-span saturation. TG106 signed contact/structure factor open; LILA first full-width corpus refusal retained despite earlier scoped preflight. No physical or formal promotion.

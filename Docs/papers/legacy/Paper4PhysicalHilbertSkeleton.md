@@ -18,6 +18,12 @@ A relative Hilbert frame criterion separates bounded band reopening from exact j
 
 ## Main results and proof dependencies
 
+### Portfolio pass 66 — 13 December 2026
+
+Literal cubic residual epsilon<1/90 admits unique nearest product-circle L2 repair delta=QHr using actual incidence and Gram pseudoinverse; coordinate bound sqrt(17/3)epsilon. Not a physical Hilbert metric or reconstruction.
+
+[Proof and source ledger](../../proofs/Portfolio66SignedEnergyCircleProjectionCyclotomicTransversal20261213.md).
+
 ### Portfolio pass 65 — 13 December 2026
 
 The actual 45 cubic phase constraints admit global circle-valued repair within 15 times the maximum residual, by integral potentials and two exact sum corrections. No choice of logarithm branches; no physical Hilbert metric or reconstruction implied.

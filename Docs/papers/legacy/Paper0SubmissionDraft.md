@@ -18,6 +18,12 @@ The existing portfolio Lean owner now also contains the finite weighted-window a
 
 ## Main results and proof dependencies
 
+### Portfolio pass 66 — 13 December 2026
+
+Full interval signed energy budget subtracts the actual squared conditional sign imbalance from the joint harmonic defect bound. The mixed-sign diffuse physical margin remains unpaid.
+
+[Proof and source ledger](../../proofs/Portfolio66SignedEnergyCircleProjectionCyclotomicTransversal20261213.md).
+
 ### Portfolio pass 65 — 13 December 2026
 
 The original joint time-energy dissipation now has a variable harmonic sign density bound, including diffuse contributions. Sign-pure diffuse sets cannot support the weighted defect; no universal physical strict margin.

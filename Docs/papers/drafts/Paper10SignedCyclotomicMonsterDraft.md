@@ -18,6 +18,12 @@ The oriented ramified Weil pairing and signed conductor transports provide a com
 
 ## Main results and proof dependencies
 
+### Portfolio pass 66 — 13 December 2026
+
+Actual prime-power cyclotomic phase carrier gives exact signed integer pair action, not authentic marked Monster source or A–C/MMV identification.
+
+[Proof and source ledger](../../proofs/Portfolio66SignedEnergyCircleProjectionCyclotomicTransversal20261213.md).
+
 ### Portfolio pass 65 — 13 December 2026
 
 Actual cubic circle repair and phase-correct fixed radix are independent exact finite donors, not authentic marked Monster source or A–C/MMV proof.

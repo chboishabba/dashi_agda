@@ -18,6 +18,12 @@ Extension-aware spectral source inventory and exact arithmetic witnesses are com
 
 ## Main results and proof dependencies
 
+### Portfolio pass 66 — 13 December 2026
+
+Actual ramified FFT can represent exact phases in Z[zeta_(3^m)] as L=3^(m-1) Eisenstein pairs, with monomial shifts and order-three pair rotation. Dense ring cost and inverse denominators charged. Original CM/RH analytic/native gates unchanged.
+
+[Proof and source ledger](../../proofs/Portfolio66SignedEnergyCircleProjectionCyclotomicTransversal20261213.md).
+
 ### Portfolio pass 65 — 13 December 2026
 
 Actual depth-n ramified character twiddle separates fixed three-point DFT exp(-2pi i 2td/3); root order divides 3^ceil(n/2). No full native arithmetic or original CM/RH analytic gate promotion.

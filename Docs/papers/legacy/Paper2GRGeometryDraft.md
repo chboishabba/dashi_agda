@@ -18,6 +18,12 @@ The revived source-preserving manuscript separately carries W101–W102 joint Ai
 
 ## Main results and proof dependencies
 
+### Portfolio pass 66 — 13 December 2026
+
+Revived Paper2 conditional scalar receiver supports finite directional Taylor transport with exponentially small remainder in inverse displacement; finite GR antecedent is not full coupled continuum.
+
+[Proof and source ledger](../../proofs/Portfolio66SignedEnergyCircleProjectionCyclotomicTransversal20261213.md).
+
 ### Portfolio pass 65 — 13 December 2026
 
 Revived Paper2's conditional 3D scalar wall receiver has Gevrey-2 spatial derivatives in L2 time from a single zeroth-order tail. This is not identification of finite GR with the full coupled continuum.

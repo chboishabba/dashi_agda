@@ -1,5 +1,11 @@
 # Papers Index
 
+### Portfolio pass 66 — 13 December 2026
+
+Pass66 updates the confirmed portfolio, source evidence and [proof ledger](../proofs/Portfolio66SignedEnergyCircleProjectionCyclotomicTransversal20261213.md). Historical intake and collaborative ESD authority distinct.
+
+[Proof and source ledger](../proofs/Portfolio66SignedEnergyCircleProjectionCyclotomicTransversal20261213.md).
+
 ### Portfolio pass 65 — 13 December 2026
 
 Pass65 advances all confirmed manuscript lineages; see [proof and source ledger](../proofs/Portfolio65DiffuseHelicityPhaseRepairRadixSaturation20261213.md). Historical external intake and coauthored ESD stay distinct.

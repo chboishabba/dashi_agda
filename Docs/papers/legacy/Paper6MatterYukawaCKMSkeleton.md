@@ -18,6 +18,12 @@ The all-rank cubic Hessian gives explicit rank and inertia diagnostics, not phys
 
 ## Main results and proof dependencies
 
+### Portfolio pass 66 — 13 December 2026
+
+For all45 actual monomial phase residuals <=epsilon<1/90, exact nearest phase repair has ||delta||²<=45epsilon²/6 and max error<=sqrt(17/3)epsilon. Physical Yukawa/CKM and kinetic calibration remain separate.
+
+[Proof and source ledger](../../proofs/Portfolio66SignedEnergyCircleProjectionCyclotomicTransversal20261213.md).
+
 ### Portfolio pass 65 — 13 December 2026
 
 Actual first-Tits diagonal phase constraints admit branch-free repair with coordinate error <=15epsilon, preserving all 45 cubic monomials. No new physical Yukawa/CKM calibration or broken kinetic action.
