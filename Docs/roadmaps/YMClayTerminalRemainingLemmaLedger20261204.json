@@ -2935,5 +2935,16 @@
     "validation": "2,802 exact controls and 23,117 regression assertions passed. Lean scalar source only, no kernel replay or Wilson equilibrium integration.",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "latestReflectedDyadicTransportTG125": {
+    "entryHead": "02925a1c996813c853bbc7c21a67f9753d3cde87",
+    "publicationParent": "4bc4b134574816a723f20088b1c8727135f29a2f",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408ReflectedDyadicTransport20261214.md",
+    "derived": "RD1–5 exact matched-pad reflected bare signed norm; separated private covariance Schur tail with physical blank; exact retained second difference and relative private conditional calendar. Complementary to TG124 RL4 lower certificate.",
+    "remaining": "Uniform late-normalized retained reflected signed second difference or alternate direct B2/L5; physical blank and late denominator guard when needed. All-group, source, same-H and independent acceptance unchanged.",
+    "validation": "6809 exact rational assertions PASS; executed checker blob b6b61f560a94b033f8527eef76cb8ac4d9eed7e7; no continuous Wilson integration or kernel replay",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }
