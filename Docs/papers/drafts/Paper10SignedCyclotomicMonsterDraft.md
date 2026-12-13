@@ -12,6 +12,12 @@ The oriented ramified Weil pairing and signed conductor transports provide a com
 
 ## Main results and proof dependencies
 
+### Portfolio pass 61 — 13 December 2026
+
+Actual four-block ramified depth quotient has Smith types alternating between eight equal 3-power factors and four lower/four higher factors; dual carry indispensable beyond depth two. Finite first-Tits E6 weight recognition is independent of authentic Monster A–C/MMV custody or E8 physical realization.
+
+[Proof and source ledger](../../proofs/Portfolio61EnergyAllocationRootSystemRamifiedSmith20261213.md).
+
 ### Portfolio pass 60 — 13 December 2026
 
 Original ordinary C13 wheel over K=Q(zeta3) has V12 centralizer K(zeta13), V78 centralizer M6(K)×M6(K(zeta13)). At actual marked split primes31/127 the cyclotomic nontrivial factor splits into three quartics/two sextics respectively; exact Frobenius cycle count. No arbitrary independent K-eigenphase adjustment, no actual MMV/A–C or literal q attachment. Existing cyclic seed projector remains primary.

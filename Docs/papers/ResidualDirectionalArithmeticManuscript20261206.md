@@ -1,5 +1,11 @@
 # Residual-Preserving Directional Arithmetic: Antipodal Reconstruction, Contextual Completeness and Higher-Order Phase Transport
 
+### Portfolio pass 61 — 13 December 2026
+
+Original ramified four-block quotient has exact Smith types X_(2m)=(Z/3^m)^8, X_(2m+1)=(Z/3^m)^4×(Z/3^(m+1))^4 up to noncanonical isomorphism. This extends the local Fourier inverse with a depth carry obstruction, not a full native transform or original reel parity.
+
+[Proof and source ledger](../proofs/Portfolio61EnergyAllocationRootSystemRamifiedSmith20261213.md).
+
 Johl Brown / DASHI — 6 December 2026. Unnumbered mathematical review draft; no submission, peer review, novelty priority or native kernel claim. This note is the standalone mathematical part of Paper 8, with specialized ring applications in Paper 10 and resource controls in Paper 11.
 
 ## Abstract

@@ -12,6 +12,12 @@ Extension-aware spectral source inventory and exact arithmetic witnesses are com
 
 ## Main results and proof dependencies
 
+### Portfolio pass 61 — 13 December 2026
+
+The original ramified quotient Smith types give exact depth-dependent exponent and dual group structure, not a canonical compatible rechart. Prior selected-W moment donor and independent RH sign remain at admitted scope; original CM kernel/native acceptance unchanged.
+
+[Proof and source ledger](../../proofs/Portfolio61EnergyAllocationRootSystemRamifiedSmith20261213.md).
+
 ### Portfolio pass 60 — 13 December 2026
 
 Recovered actual Lean QuantitativeBand source blob 3d53a254: original W support L=pi+1, mass bound M0 and fourthLipschitz<=K0 at t>=200 already source-written. Thus original #1559 Gamma physical-kernel remainder <=4K0/r^7, r=t/16 and |T_j|<=L^j M0. Origin-density P(0) remainder separate, no L1 pointwise bound; FarExact signed margin, formal donor and CM native acceptance open. Actual E8 partial local L-character inverse is distinct arithmetic lane.

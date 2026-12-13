@@ -12,6 +12,12 @@ The existing portfolio Lean owner now also contains the finite weighted-window a
 
 ## Main results and proof dependencies
 
+### Portfolio pass 61 — 13 December 2026
+
+The actual NS energy clock and separate helicity allocation give an atom-specific sharp scalar optimization over a proven interval. This bounds the same weighted defect, not a universal strict margin.
+
+[Proof and source ledger](../../proofs/Portfolio61EnergyAllocationRootSystemRamifiedSmith20261213.md).
+
 ### Portfolio pass 60 — 13 December 2026
 
 Actual NS energy-square chain rule yields exact high-energy times dissipation measure, sharpening the previous left-envelope defect to mu<=4K h_bar xi, h_bar=(e_l+e_r)/2-||u||². No general strict absorber or physical closure.

@@ -1,5 +1,11 @@
 # Papers Index
 
+### Portfolio pass 61 — 13 December 2026
+
+Pass 61 reconciles specialist YM/Paper11/Pleccative heads and actual portfolio mathematics; historical and collaborative boundaries preserved. No publication or kernel promotion.
+
+[Proof and source ledger](../proofs/Portfolio61EnergyAllocationRootSystemRamifiedSmith20261213.md).
+
 ## Whole-manuscript scope — pass 55 (controlling scope)
 
 [Full manuscript inventory and source frontiers](WholeManuscriptScope20261212.md). All-papers covers every manuscript, numbered or independent, historical integrated/standalone and collaborative where authorised; Clay P0 priorities do not narrow the inventory. Check each owner and actual body, record stable sources explicitly, preserve publication disposition and external authority. No new paper numbering or theorem promotion.

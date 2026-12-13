@@ -12,6 +12,12 @@ A stable joint relative reconstruction criterion adds a quantitative composition
 
 ## Main results and proof dependencies
 
+### Portfolio pass 61 — 13 December 2026
+
+Actual ramified Smith types retain carry and distinguish finite root-system recognition from physical group identification. Neither arithmetic nor the sharper NS jump bound pays PhysicallyClosedTOE; latest YM/Paper11 specialist frontiers remain open.
+
+[Proof and source ledger](../../proofs/Portfolio61EnergyAllocationRootSystemRamifiedSmith20261213.md).
+
 ### Portfolio pass 60 — 13 December 2026
 
 Explicit compact first-Tits 78-dimensional infinitesimal basis and finite operator reconstruction retain actual source but no physical vacuum/local observable algebra. Canonical Paper11 mixed conjunction components preserve original full witness replay, not a universal machine clock. Terminal TOE inhabitant unchanged.

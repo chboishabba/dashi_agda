@@ -12,6 +12,12 @@ The literal first-Tits cubic/unit stabilizer is a same-carrier algebraic donor, 
 
 ## Main results and proof dependencies
 
+### Portfolio pass 61 — 13 December 2026
+
+The actual 18 within-block and 54 off-block torus weights form a reduced irreducible simply-laced rank-six root system with 72 roots, type E6 by classical classification. Exhaustion of the Lie algebra still requires the previous actual rank upper bound; global group form and physical localized DHR not inferred.
+
+[Proof and source ledger](../../proofs/Portfolio61EnergyAllocationRootSystemRamifiedSmith20261213.md).
+
 ### Portfolio pass 60 — 13 December 2026
 
 27 actual cyclic trinification conjugates of G and their transposes have distinct weights ±(A_a+B_b+C_c) and disjoint support. Together with sl3³ dimension24 they give explicit 78 complex norm directions; compact S,T pairs give 78 real skew-Hermitian directions. Existing local rank651 receipt supplies upper bound at its audited scope, not global group/DHR identification.

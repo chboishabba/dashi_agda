@@ -12,6 +12,12 @@ The all-rank cubic Hessian gives explicit rank and inertia diagnostics, not phys
 
 ## Main results and proof dependencies
 
+### Portfolio pass 61 — 13 December 2026
+
+The literal first-Tits torus root configuration is E6; all roots have squared length 2. This refines the finite symmetry donor, not actual kinetic metric, broken chart or Yukawa/CKM calibration.
+
+[Proof and source ledger](../../proofs/Portfolio61EnergyAllocationRootSystemRamifiedSmith20261213.md).
+
 ### Portfolio pass 60 — 13 December 2026
 
 Explicit compact first-Tits 78-direction basis consumes original 27 norm and cyclic action, under existing rank receipt spans full cubic Lie algebra. Same-model family metric restriction retained; physical gauge choice, broken kinetic normalization and CKM calibration unpaid.

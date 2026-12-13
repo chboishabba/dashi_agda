@@ -12,6 +12,12 @@ A relative Hilbert frame criterion separates bounded band reopening from exact j
 
 ## Main results and proof dependencies
 
+### Portfolio pass 61 — 13 December 2026
+
+The 72 actual torus weights of the finite first-Tits model form a rank-six irreducible E6 root system. This identifies a finite source representation geometry, not physical H, locality, vacuum or self-adjoint time evolution.
+
+[Proof and source ledger](../../proofs/Portfolio61EnergyAllocationRootSystemRamifiedSmith20261213.md).
+
 ### Portfolio pass 60 — 13 December 2026
 
 Actual compact first-Tits generators now supply explicit 78 independent skew-Hermitian norm infinitesimals: su3³ and 27 cyclic conjugates of G with transposed partners. Under existing rank651 receipt span is full cubic Lie algebra on literal 27. Finite operator model only; physical state/local net/OS/Stone unresolved.

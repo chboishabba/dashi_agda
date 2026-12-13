@@ -12,6 +12,12 @@ The revived source-preserving manuscript separately carries W101–W102 joint Ai
 
 ## Main results and proof dependencies
 
+### Portfolio pass 61 — 13 December 2026
+
+The revived Paper 2 gains a conditional explicit F8 frequency-tail cutoff, not continuum equivalence of this finite historical antecedent.
+
+[Proof and source ledger](../../proofs/Portfolio61EnergyAllocationRootSystemRamifiedSmith20261213.md).
+
 ### Portfolio pass 60 — 13 December 2026
 
 Original radial bump Cauchy radius delta/2 and partial fractions yield |F^(p)|<=e 4^p(p!)², improves Fourier exponential coefficient by 4/sqrt3 over pass59. Original conditional scalar hierarchy, not continuum GR equivalence.
