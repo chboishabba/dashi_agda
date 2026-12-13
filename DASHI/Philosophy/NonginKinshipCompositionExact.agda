@@ -16,6 +16,8 @@ open import Relation.Binary.PropositionalEquality using (cong; sym; trans)
 import DASHI.Foundations.FamilyDecimalMonsterCrossPollination as Family
 import DASHI.Philosophy.NonginRetainedCompletionSeamExact as N
 import DASHI.Philosophy.TopologyChangeCriteria as Top
+import DASHI.Reasoning.CoherentUniversalInhabitationExact as U
+open U using (stay; step)
 
 ------------------------------------------------------------------------
 -- The original three-role chart is a local role assignment, NOT three
@@ -124,14 +126,12 @@ siblingsRemainDistinct ()
 -- previously impossible cross-network paths. This is graph reachability,
 -- not a claim of change of arbitrary topological spaces.
 ------------------------------------------------------------------------
-data Path {P : Set} (Edge : P → P → Set) : P → P → Set where
-  stay : ∀ {p} → Path Edge p p
-  step : ∀ {p q r} → Edge p q → Path Edge q r → Path Edge p r
+Path : ∀ {P : Set} → (P → P → Set) → P → P → Set
+Path = U.TransportPath
 
 append : ∀ {P : Set} {E : P → P → Set} {p q r} →
   Path E p q → Path E q r → Path E p r
-append stay q = q
-append (step e p) q = step e (append p q)
+append = U.appendPath
 
 module JoinNetworks {L R : Set} (EL : L → L → Set) (ER : R → R → Set)
     (l : L) (r : R) (Admission : Set) where
