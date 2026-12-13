@@ -2745,5 +2745,15 @@
     "validation": "35715 exact + 250 numerical local controls; matched checker blob; no full Wilson integration or kernel replay",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "latestPerronFluxTG106": {
+    "entryHead": "24b4c6a86d0065151230d00b024dc046c108e7a8",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408PerronFlux20261213.md",
+    "derived": "PF1–5 cancel the dense conditional Fisher term against stationary Perron curvature. On N disjoint SU(2) plaquettes the orthonormalized divergence span has mean squared return at most O((1+β)²/b), uniformly in volume. Bare traces receive an absolute decrement. The signed three-slice contact and equal-time structure factor still need a relative estimate at coherent momenta. No BC5 margin or change to A0.1, A0.2/C1, B1/B3, G1 or V1/V2. Both Clay flags false.",
+    "remaining": "Control C(k)M(k)−d² and the complementary marked sector, or prove signed BC5 directly. B2/L5 open.",
+    "validation": "Local SymPy and two-rotor quadrature only. No kernel verification.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }

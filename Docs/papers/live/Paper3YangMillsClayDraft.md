@@ -4536,3 +4536,7 @@ For TB7 the average of the two endpoint intensities is a positive exterior weigh
 ### TG105 — actual latent-wall gluing and signed SU2 conditional transport
 
 [Analytical owner](../../physics/YMClayP408SeparatorTransport20261213.md). ST1–7 actual stationary slab conditional wall posterior + product cell coupling, exact interface matching and wall likelihood guard, SU2 shared radial quantile order/full local exponential cost, signed curl-energy relaxation and fixed-cell conditional sweep budget. Mismatched wall, direct fine seam and growing-cell costs explicitly retained; uniform CD6 budget and terminal neutral margin OPEN. 35,715 exact + 250 numerical controls PASS, Lean arithmetic source only; both flags false.
+
+### TG106 — simultaneous stationary plaquette divergence loss
+
+[Analytical proof](../../physics/YMClayP408PerronFlux20261213.md). PF1–5 cancel the dense conditional Fisher term against stationary Perron curvature. On N disjoint SU(2) plaquettes the orthonormalized divergence span has mean squared return at most O((1+β)²/b), uniformly in volume. Bare traces receive an absolute decrement. The signed three-slice contact and equal-time structure factor still need a relative estimate at coherent momenta. No BC5 margin or change to A0.1, A0.2/C1, B1/B3, G1 or V1/V2. Both Clay flags false.
