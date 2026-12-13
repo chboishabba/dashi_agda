@@ -2275,3 +2275,61 @@ module SignedFactorDemand where
     HasMinus moves
   excessNeedsMinus moves lt balance =
     negativePresent moves (paymentDemand lt (sym balance))
+
+
+
+-- Classical min-plus separator dominance (Dechter, Bucket elimination,
+-- Artificial Intelligence 113 (1999), doi:10.1016/S0004-3702(99)00059-4).
+-- DASHI specialization: the same original seam permits replacement
+-- with the cheaper original trace, retaining exactly the same exterior.
+-- Native donor: dashiCORE 3e890a516a55 x369_junction_learning.rs.
+module CollectiveMinPlusDominance (Local Exterior Key : Set)
+  (key : Local → Key)
+  (localCost : Local → Nat)
+  (exteriorCost : Exterior → Nat)
+  (Compatible : Key → Exterior → Set) where
+
+  record Dominates (cheap expensive : Local) : Set where
+    constructor dominance
+    field
+      sameKey : key cheap ≡ key expensive
+      costBound : localCost cheap ≤ localCost expensive
+
+  replaceTrace : ∀ {cheap expensive} →
+    Dominates cheap expensive →
+    (e : Exterior) →
+    Compatible (key expensive) e →
+    Compatible (key cheap) e
+  replaceTrace d e p =
+    subst (λ k → Compatible k e) (sym (Dominates.sameKey d)) p
+
+  jointCostBound : ∀ {cheap expensive} →
+    Dominates cheap expensive → (e : Exterior) →
+    localCost cheap + exteriorCost e ≤
+    localCost expensive + exteriorCost e
+  jointCostBound d e = +-mono-≤ (Dominates.costBound d) ≤-refl
+
+  contractOrderCost : ∀ (a b c : Nat) →
+    (a + b) + c ≡ a + (b + c)
+  contractOrderCost = +-assoc
+
+-- Exact regional refutation is scoped to its retained selected exterior.
+-- A core is an explicit assumption family; a global witness must violate
+-- at least one of its assumptions (constructive negation, no choice of
+-- violating coordinate without a finite decision procedure).
+module ExteriorAssumptionCore (Original Assumption : Set)
+  (Valid : Original → Set)
+  (Holds : Original → Assumption → Set) where
+
+  All : Original → List Assumption → Set
+  All x [] = ⊤
+  All x (a ∷ as) = Holds x a × All x as
+
+  Core : List Assumption → Set
+  Core as = ∀ x → Valid x → All x as → ⊥
+
+  refutesExtension : ∀ {as bs} →
+    (∀ x → All x bs → All x as) →
+    Core as → Core bs
+  refutesExtension retain core x valid pins =
+    core x valid (retain x pins)
