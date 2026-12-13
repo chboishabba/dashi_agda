@@ -3565,3 +3565,7 @@ For clarity, on the raw separated OS1 products this one-link calculation is exac
     (1/2) integral [w(x)w(vx)/(w(x)+w(vx))] (F(x)-F(vx)) (G(x)-G(vx)) dx
 
 for real marks by the same two-point conditional variance identity. This vanishing on separated raw supports is why the next nontrivial calculation must be on the padded endpoint predictions of TG68, with their actual boundary likelihood, or on a connected set touching both supports. Replacing that likelihood by w would not be justified.
+
+### TG100 — actual endpoint swap purity (13 December 2026)
+
+[Analytical owner](YMClayP408EndpointSwapPurity20261213.md). EP1–5 exact raw endpoint swap affinity = reduced transfer-state purity, gauge-invariant original marginal overlap <=2 exp(-c_G m log beta) for separated mixed faces, posterior moment payment and common signed BC5 endpoint projection. At fixed-j ordered inner limit removed coded endpoint orientations can be paid, but retained signed physical response is still OPEN. No physical gap from reduced purity; independent-factor slow diagnostic. 28,360 exact local controls PASS; no kernel replay, Wilson equilibrium integration, or independent acceptance. Both Clay flags false.

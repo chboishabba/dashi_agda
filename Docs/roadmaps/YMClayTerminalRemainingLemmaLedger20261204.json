@@ -2685,5 +2685,15 @@
     "validation": "944 new local checks and 10151 regressions. Lean arithmetic source only.",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "latestEndpointSwapPurityTG100": {
+    "entryHead": "9209762bcedde1f420bb8b197d6963adbf152f9d",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408EndpointSwapPurity20261213.md",
+    "derived": "EP1–5 exact raw endpoint swap affinity = reduced transfer-state purity, gauge-invariant original marginal overlap <=2 exp(-c_G m log beta) for separated mixed faces, posterior moment payment and common signed BC5 endpoint projection. At fixed-j ordered inner limit removed coded endpoint orientations can be paid, but retained signed physical response is still OPEN. No physical gap from reduced purity; independent-factor slow diagnostic. 28,360 exact local controls PASS; no kernel replay, Wilson equilibrium integration, or independent acceptance. Both Clay flags false.",
+    "remaining": "Actual retained witness-relative physical BC5 margin or direct P.408, and separate A/C, group/source and verification obligations.",
+    "validation": "28360 exact local assertions; no kernel or full Wilson integration",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }
