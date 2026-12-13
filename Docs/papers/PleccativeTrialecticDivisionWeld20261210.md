@@ -404,3 +404,8 @@ Use pass68 relative normalized trace E and write c=c0+z c1+z² c2, d=d0+z d1+z²
 ### Exact cubic retained return — portfolio pass 70
 
 With c=c0+z c1+z² c2, t=z³, pass68 relative trace gives E(c³)=c0³+t c1³+t² c2³+6t c0c1c2. Three pure residue triples and six mixed permutations return into the retained field. The factor six is characteristic-zero, not F3. The trace pairing in basis (1,z,z²) has matrix [[1,0,0],[0,0,t],[0,t,0]], so the coarsest linear observation for fixed probe pairings E(c d_j) has rank dim span(d_j) over the lower field. 300 literal integral pair-ring cubic checks. No original reel parity, physical spectral or native promotion. [Proof](https://github.com/chboishabba/dashi_agda/blob/07b7a11b38786e4d0d7b55f849a7211b6f78fee0/Docs/proofs/Portfolio70AffineGuardQuadraticTransport20261214.md).
+
+
+### Original conductor consumer collision — portfolio pass 71
+
+TOE-first consumer-guided refinement on actual characteristic-zero adjacent conductor. The full current nonlinear consumers E(c²), E(c³) admit no nonzero translation-linear hidden subspace: nondegenerate trace pairing and cubic shift polynomial in s isolate E(hc²), then polarization gives E(hab)=0 for all a,b. Three fixed dual basis probes detect a nonzero h; a square from (d±1)² and shift tests s=0,±1 witness a cubic collision. A nonlinear scalar current observation may still suffice for its declared query. 250 literal pair-ring controls. No original reel, physical or native promotion. [Proof](https://github.com/chboishabba/dashi_agda/blob/7c7462da108e353b4c41434d836558329fda3b87/Docs/proofs/Portfolio71TOEFirstBoundaryDemand20261214.md).
