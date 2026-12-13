@@ -2004,3 +2004,33 @@ module JointNormalHallTrace (State : Set)
   exclude : ∀ {v paid cap} →
     (lower v ≤ cap → ⊥) → Trace v paid → paid ≤ cap → ⊥
   exclude no t h = no (≤-trans (lowerAlong t) h)
+
+
+
+-- Productive local section transport from the original blocker fibre.
+-- LILA donor: dashiCORE 3e890a516a55, x369_junction_learning.rs
+-- compatible join and retained separator traceback. Here the replacement
+-- need not be injective, unique or the only admitted polarity.
+-- The source compiler must exhibit a repair on EVERY possible blocker
+-- tuple, with the same integer-payment footprint. This module proves
+-- exterior compatibility is preserved by that certified repair, not
+-- universal affordable discovery or the executable compiler.
+module OriginalBlockerSectionTransport (Exterior Parent Child : Set)
+  (exteriorPay : Exterior → List Bool)
+  (parentPay : Parent → List Bool)
+  (childPay : Child → List Bool)
+  (target : List Bool)
+  (repair : Parent → Child)
+  (samePay : ∀ p → childPay (repair p) ≡ parentPay p) where
+
+  ParentSection : Set
+  ParentSection = MultiRowPayment.Compatible exteriorPay parentPay target
+
+  ChildSection : Set
+  ChildSection = MultiRowPayment.Compatible exteriorPay childPay target
+
+  reopen : ParentSection → ChildSection
+  reopen (MultiRowPayment.compatible e p h) =
+    MultiRowPayment.compatible e (repair p)
+      (subst (λ m → MultiRowPayment.JoinMask (exteriorPay e) m target)
+        (sym (samePay p)) h)
