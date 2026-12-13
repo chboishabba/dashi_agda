@@ -2333,3 +2333,60 @@ module ExteriorAssumptionCore (Original Assumption : Set)
     Core as → Core bs
   refutesExtension retain core x valid pins =
     core x valid (retain x pins)
+
+
+
+-- Bipartite optimum phase relation, after the classical König
+-- matching/cover certificate. Source: D. König, Gráfok és mátrixok
+-- (1931), translation arXiv:2009.03780; A. L. Dulmage and
+-- N. S. Mendelsohn, Coverings of Bipartite Graphs (1958),
+-- doi:10.4153/CJM-1958-052-0. DASHI original-column phase pulling.
+-- The compiler's reachability and matching receipts remain separate.
+module BidiClosedPhase (V : Set) (Edge : V → V → Set)
+  (Positive Negative : V → Set)
+  (positiveForward : ∀ {u v} → Edge u v → Positive u → Positive v)
+  (negativeBackward : ∀ {u v} → Edge u v → Negative v → Negative u)
+  (separate : ∀ v → Positive v → Negative v → ⊥)
+  (positive? : ∀ v → Positive v ⊎ (Positive v → ⊥)) where
+
+  phase : V → Bool
+  phase v with positive? v
+  ... | inj₁ p = true
+  ... | inj₂ np = false
+
+  positiveTrue : ∀ v → Positive v → phase v ≡ true
+  positiveTrue v p with positive? v
+  ... | inj₁ q = refl
+  ... | inj₂ np = ⊥-elim (np p)
+
+  truePositive : ∀ v → phase v ≡ true → Positive v
+  truePositive v eq with positive? v
+  ... | inj₁ p = p
+  ... | inj₂ np with eq
+  ...   | ()
+
+  negativeFalse : ∀ v → Negative v → phase v ≡ false
+  negativeFalse v n with positive? v
+  ... | inj₁ p = ⊥-elim (separate v p n)
+  ... | inj₂ np = refl
+
+  implication : ∀ {u v} → Edge u v →
+    phase u ≡ true → phase v ≡ true
+  implication {u} {v} edge h =
+    positiveTrue v (positiveForward edge (truePositive u h))
+
+-- A union of two closed positive/negative demands is safe precisely
+-- when both internal and both cross intersections are empty. This is
+-- the constructive seam lemma used by outside-column pair pulling.
+module BidiDemandUnion (V : Set)
+  (P₁ N₁ P₂ N₂ : V → Set)
+  (own₁ : ∀ v → P₁ v → N₁ v → ⊥)
+  (own₂ : ∀ v → P₂ v → N₂ v → ⊥)
+  (cross₁₂ : ∀ v → P₁ v → N₂ v → ⊥)
+  (cross₂₁ : ∀ v → P₂ v → N₁ v → ⊥) where
+
+  unionSeparate : ∀ v → P₁ v ⊎ P₂ v → N₁ v ⊎ N₂ v → ⊥
+  unionSeparate v (inj₁ p) (inj₁ n) = own₁ v p n
+  unionSeparate v (inj₁ p) (inj₂ n) = cross₁₂ v p n
+  unionSeparate v (inj₂ p) (inj₁ n) = cross₂₁ v p n
+  unionSeparate v (inj₂ p) (inj₂ n) = own₂ v p n
