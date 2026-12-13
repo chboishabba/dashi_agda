@@ -80,6 +80,23 @@ module Grammar {l : Level} (X : Set l)
   invariant P s u b (combine op g h) =
     b op (invariant P s u b g) (invariant P s u b h)
 
+  -- Existing induction principle already proves least closure under
+  -- the supplied grammar. Expose the actual closure predicate, not a
+  -- second generation calculus.
+  record Closed (P : X → Set l) : Set l where
+    field
+      includesSeed : ∀ {x} → Seed x → P x
+      underUnary : ∀ {x y} → Unary x y → P x → P y
+      underBinary : ∀ {x y z} → Binary x y z → P x → P y → P z
+
+  generatedClosed : Closed Generated
+  generatedClosed = record
+    { includesSeed = origin ; underUnary = transform ; underBinary = combine }
+
+  leastClosed : (P : X → Set l) → Closed P → ∀ {x} → Generated x → P x
+  leastClosed P c = invariant P (Closed.includesSeed c)
+    (Closed.underUnary c) (Closed.underBinary c)
+
 ------------------------------------------------------------------------
 -- Exact surrogate guarantee theorem, using the original completion API.
 -- Root reachability suffices (strong connectivity is not needed).
@@ -291,7 +308,7 @@ guaranteeCannotRecoverIntersection =
 categoryChangeRequiresReceipt : McCall.CategoryStrategyBoundary
 categoryChangeRequiresReceipt = McCall.canonicalCategoryStrategyBoundary
 
-regulativeNotGuarantor : KantZ.omniscientGuarantorConstituted
+regulativeNotGuarantor : KantZ.BigOtherRegulativeBridge.omniscientGuarantorConstituted
   KantZ.canonicalBigOtherRegulativeBridge ≡ false
 regulativeNotGuarantor = refl
 
