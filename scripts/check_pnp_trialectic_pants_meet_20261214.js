@@ -386,7 +386,14 @@ function affineBank(S,L,R,third,cap=100000,opt={},externalPay=()=>{}){
   }
   let truncated=false,max=opt.maxFree??16;ck(Number.isInteger(max)&&max>=0&&max<=24,"Boolean free cap");
   function solve(base,extras=[]){
-   let z=lift(base,extras);if(z)return z;if(opt.propagate){let out=constrainedLift(S,L,R,D,base,kernels,freeIds,extras,pay,opt,closure);if(!out)return null;let set=new Set(out),x=[0n,0n];for(let i=0;i<D.length;i++){pay();if(set.has(D[i]))x[0]|=1n<<BigInt(i)}return lift(x,extras)}if(free>max){truncated=true;return null}
+   let z=lift(base,extras);if(z)return z;
+   if(opt.cubeLift){
+    let W=require("./check_pnp_cube_face_join_20261214.js"),q=W.affineCover(S,[L,R,D,extras.map(e=>e.id)],cap-work,{pins:extras.map(e=>e.id)},pay);
+    closure.cubeLifts=(closure.cubeLifts??0)+1;closure.cubeWidth=Math.max(closure.cubeWidth??0,q.faceWidth??0);
+    if(q.status==="UNKNOWN"){truncated=true;return null}if(q.status!=="WITNESS")return null;
+    let set=new Set(q.chosen),x=[0n,0n];for(let i=0;i<D.length;i++){pay();if(set.has(D[i]))x[0]|=1n<<BigInt(i)}return lift(x,extras)
+   }
+   if(opt.propagate){let out=constrainedLift(S,L,R,D,base,kernels,freeIds,extras,pay,opt,closure);if(!out)return null;let set=new Set(out),x=[0n,0n];for(let i=0;i<D.length;i++){pay();if(set.has(D[i]))x[0]|=1n<<BigInt(i)}return lift(x,extras)}if(free>max){truncated=true;return null}
    // Binary free coordinates are original outside-column selections.
    let x=base,prior=0;for(let i=1;i<2**free;i++){pay(W);let g=i^(i>>1),d=g^prior,j=31-Math.clz32(d);x=g&d?add(x,kernels[j]):sub(x,kernels[j]);prior=g;
     z=lift(x,extras);if(z)return z
@@ -394,7 +401,7 @@ function affineBank(S,L,R,third,cap=100000,opt={},externalPay=()=>{}){
   }
   let initial=eq3(target.rem,z3),out=initial?solve(target.trace):null;
   if(out)return result("WITNESS",{...out,receipt:destinationReceipt(S,L,R,out.chosen,pay)});
-  let maxOutside=opt.maxOutside??0;ck(Number.isInteger(maxOutside)&&maxOutside>=0&&maxOutside<=2,"outside rank pull scope");
+  let maxOutside=opt.maxOutside??0;ck(Number.isInteger(maxOutside)&&maxOutside>=0&&maxOutside<=3,"outside rank pull scope");
   if(!maxOutside)return result(truncated?"UNKNOWN":"REFUSED",{reason:truncated?"Boolean kernel dimension":initial?"Boolean boundary lift":"third-bank affine image"});
   let inside=new Set(D.concat(Q.U)),available=new Uint8Array(S.n);for(let i of inside)for(let r of S.C[i]){pay();available[r]=1}
   let absent=[];for(let r=0;r<S.n;r++){pay();if(!available[r])absent.push(r)}
@@ -414,6 +421,24 @@ function affineBank(S,L,R,third,cap=100000,opt={},externalPay=()=>{}){
   }
   for(let q of index.get(key3(target.rem))??[]){pay(W);out=query([q]);if(out)return result("WITNESS",out)}
   if(maxOutside>=2)for(let q of cand){pay(W);let comp=sub(target.rem,q.rem);for(let p of index.get(key3(comp))??[]){pay(W);if(p.ordinal<=q.ordinal)continue;out=query([q,p]);if(out)return result("WITNESS",out)}}
+  // Three-column admissible join: two original signed directions
+  // determine the third residual face. Retain all matching original
+  // columns, never just one representative for an equal signature.
+  if(maxOutside>=3){
+   let thirdPairs=0;
+   function pairPull(q,p){
+    pay(W);if(q.mask&p.mask)return null;thirdPairs++;
+    let comp=sub(sub(target.rem,q.rem),p.rem);for(let v of index.get(key3(comp))??[]){pay(W);if(v.ordinal<=p.ordinal)continue;let x=query([q,p,v]);if(x)return x}return null
+   }
+   if(absent.length){
+    // Any complete triple contains a column paying this original
+    // absent row. Orient that one first; deduplicate via original IDs.
+    let first=absent[0],bit=1n<<BigInt(first),seen=new Set();
+    for(let q of cand)if(q.mask&bit)for(let p of cand){pay(W);if(p===q||(q.mask&p.mask))continue;
+     let comp=sub(sub(target.rem,q.rem),p.rem);for(let v of index.get(key3(comp))??[]){pay(W);if(v===q||v.ordinal<=p.ordinal)continue;let key=[q.ordinal,p.ordinal,v.ordinal].sort((a,b)=>a-b).join(":");if(seen.has(key))continue;seen.add(key);let x=query([q,p,v]);if(x)return result("WITNESS",x)}
+    }
+   }else for(let i=0;i<cand.length;i++)for(let j=i+1;j<cand.length;j++){let x=pairPull(cand[i],cand[j]);if(x)return result("WITNESS",x)}
+  }
   return result(truncated?"UNKNOWN":"REFUSED",{reason:truncated?"Boolean kernel dimension":"bounded third-bank lift"})
  }catch(e){if(e===stop)return result("UNKNOWN");throw e}
 }
@@ -535,5 +560,18 @@ function destinationReceipt(S,L,R,chosen,pay=()=>{}){
  return {leftPath:lp,rightPath:rp,meetPath:meet,commonOrigin:L.filter(i=>R.includes(i)),originLeft:[...A],originRight:[...B],rows,signs,phaseAddress:address,knownOriginPayment:known}
 }
 
-module.exports={prepare,pull,campaign,bankMeet,bankMeetCampaign,knownMeet,knownCampaign,boundaryQuotient,affinePull,affineCampaign,affineBank,affineBankCampaign,bankPullCampaign,directedMeet,directedCampaign,destinationReceipt};
-if(require.main===module)console.log(JSON.stringify({conditioned:campaign(),bank:bankMeetCampaign(),known:knownCampaign(),affine:affineCampaign(),affineBank:affineBankCampaign(),bankPull:bankPullCampaign(),directed:directedCampaign()}));
+
+function threeBankPullCampaign(){
+ let seed=369193,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n},T={sources:0,subsets:0,hits:0,refused:0,caps:0,requiresThree:0,extraQueries:0,cubeLifts:0};
+ for(let t=0;t<600;t++){let n=3*(1+rnd(4)),m=1+rnd(12),C=Array.from({length:m},()=>{let s=new Set();while(s.size<3)s.add(rnd(n));return [...s]}),S=Bidi.source(n,C);
+  function packing(){let rows=new Set(),X=[];for(let i=0;i<m;i++)if(rnd(3)===0&&C[i].every(r=>!rows.has(r))){X.push(i);for(let r of C[i])rows.add(r)}return X}
+  let L=packing(),R=packing(),D=C.map((_,i)=>i).filter(()=>rnd(4)===0),U=new Set(L.concat(R,D)),minimum=Infinity;
+  for(let a=0;a<2**m;a++){T.subsets++;let rows=new Set(),ok=true,d=0;for(let j=0;j<m;j++)if(a>>j&1){if(!U.has(j))d++;for(let r of C[j]){if(rows.has(r))ok=false;rows.add(r)}}if(ok&&rows.size===n)minimum=Math.min(minimum,d)}
+  let opt={maxFree:20,maxOutside:3},z=affineBank(S,L,R,D,1e7,opt),q=affineBank(S,L,R,D,1e7,{...opt,cubeLift:true});ck(z.status!=="UNKNOWN"&&(z.status==="WITNESS")===(minimum<=3)&&q.status===z.status,"rank-three meet oracle");
+  T.hits+=Number(minimum<=3);T.refused+=Number(minimum>3);T.requiresThree+=Number(minimum===3);T.extraQueries+=z.extraQueries;T.cubeLifts+=q.cubeLifts??0;
+  if(z.work){ck(affineBank(S,L,R,D,z.work-1,opt).status==="UNKNOWN","three meet cap");T.caps++}T.sources++
+ }return T
+}
+
+module.exports={prepare,pull,campaign,bankMeet,bankMeetCampaign,knownMeet,knownCampaign,boundaryQuotient,affinePull,affineCampaign,affineBank,affineBankCampaign,bankPullCampaign,directedMeet,directedCampaign,destinationReceipt,threeBankPullCampaign};
+if(require.main===module)console.log(JSON.stringify({conditioned:campaign(),bank:bankMeetCampaign(),known:knownCampaign(),affine:affineCampaign(),affineBank:affineBankCampaign(),bankPull:bankPullCampaign(),directed:directedCampaign(),three:threeBankPullCampaign()}));
