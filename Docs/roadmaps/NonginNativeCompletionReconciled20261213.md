@@ -909,3 +909,145 @@ source policy and prior Clarke–Grumberg–Jha–Lu–Veith attribution
 (CAV 2000 DOI 10.1007/10722167_15; JACM 2003 DOI 10.1145/876638.876643)
 are inherited from the actual guided refinement owner, not new
 external research in this round. No Clay or standards certification.
+
+
+## Native recursive address demand on generated packets
+
+14 December 2026. Johl Brown / DASHI, ChatGPT-assisted. Entry
+a996461ff31d278a31f8c285ad77bdbf778eff47. TOE-first continuation:
+use the original [RecursiveRadixHypervoxel](../../DASHI/Foundations/RecursiveRadixHypervoxel.agda),
+[SSP369CylinderPathChartExact](../../DASHI/Geometry/SSP369CylinderPathChartExact.agda),
+[TernaryHypervoxelPermutationTransportExact](../../DASHI/Foundations/TernaryHypervoxelPermutationTransportExact.agda),
+[TernaryCylinderPantsGeometryExact](../../DASHI/Topology/TernaryCylinderPantsGeometryExact.agda),
+and [TwinPickoverHypervoxelAdmissibleJoinExact](../../DASHI/Core/TwinPickoverHypervoxelAdmissibleJoinExact.agda).
+Also audited TwinPickoverHistoryHypervoxelTransportExact and
+BalancedTernaryPointedDepthRefinementExact. The former's two read
+functions are definitionally identical; do not treat them as a
+proof of independent coarse sufficiency. The latter's signed
+newest-first orientation is not imposed on the F3 chart here.
+No changes to original TOE #1291 or master. No new external
+research needed for this native weld. Existing permutation group
+and self-similar-group attributions (Dixon/Mortimer 1996, DOI
+10.1007/978-1-4612-0731-3; Nekrashevych 2005, DOI
+10.1090/surv/117) remain in their original owner. The elementary
+coefficient elimination/count is classical finite linear algebra;
+the native address and actual packet weld is DASHI-specific.
+
+### Native address and actual generated paths
+
+NativeAddress uses rank-one TernaryAddress at arbitrary finite
+depth, the original Chart.toRadix/fromRadix, original Axis3,
+and the actual F3 vector convention tri-low=0, tri-mid=1,
+tri-high=2. Do not identify these labels with signed SSP zero
+or with a physical adjacency, cyclic carry, or orientation
+polarity. encode/decode prove both round trips. snoc and
+encodeSnoc prove that appending a right-hand coordinate is
+literally address-refine, with the original oneBlock.
+The general rank split/rejoin proof uses the existing native
+AddressSuffix, joinAddress, SubSuperVoxel constructors; prefixJoin,
+suffixJoin and joinSplit recover both parts and full address.
+encodeExtend and extendSplit connect suffix refinement to the
+same flat vector coordinates, not an unrelated address count.
+joinedRepair uses the original TwinPickover admissible-join
+FineAddressFactorisation and canonicalResidualRepair for a
+declared consumer. This full split is sufficient because it
+reopens the whole address; the prefix alone need not be.
+
+AddressPacket uses the existing ContextDiagram and ConsumerImage.
+Native transport is conjugation by the exact chart, so original
+coherent packets have native coherent images. encodePath and
+the two reach implications retain the very same original path.
+Demand.demandToSuffix and suffixToDemand prove that inhabited
+prefixes correspond to actual suffixes with actual generated
+fine witnesses. No new definition of universal existence.
+TwoCosetAddressFixture gives actual native paths for the six
+points of the two-trit orbit: translate first coordinate,
+reflect second by y -> 1-y, seed (0,0). Every depth-one prefix
+has two reached children (second code 0 and 1) and the third
+(second code 2) is impossible by an invariant along every
+original path. The positive prefix witness does not authorize
+all fine children. Source-level fix: the donor triAdd-assoc
+is oriented right-associated -> left-associated; the existing
+affine addAssoc proof required sym of that donor. Corrected
+without changing its statement. No kernel run.
+
+### Exact demanded coefficient fibres
+
+Start from a COMPLETED exact Packet or ResidualPacket (the
+previous Schreier/coset owner), with pairwise disjoint cosets
+b_i+W and independent row basis B of W. Use coefficient row
+vectors alpha, x=b_i+alpha B. Each demanded coordinate at
+position j is one linear constraint alpha B[:,j]=p_j-b_ij.
+A prefix cache retains for each still-compatible coset one
+coefficient point a and independent free row basis F, so all
+solutions are a+tF. On the next digit, calculate rhs=p_j-b_ij-
+a B[:,j], c=F B[:,j]. If c=0, the fibre survives unchanged
+when rhs=0, otherwise it is empty. If c has a nonzero pivot c_k,
+take a'=a+(rhs/c_k)F_k and for i!=k take F'_i=F_i-
+(c_i/c_k)F_k. These rows form the kernel of the new equation
+inside the original coefficient space: their images vanish,
+and the pivot coefficient is uniquely determined by the
+remaining free coefficients. This is exact in both directions,
+including dependent equations. Each surviving fibre contributes
+3^rank(F') distinct points, since B is independent. Summing over
+disjoint original cosets gives the exact count. Each parent is
+partitioned by its three next-coordinate children. Empty
+prefixes are genuine absence within the completed orbit, not
+absence of search evidence. The receiver does not accept an
+incomplete capped group traversal as an exact packet.
+
+The receiver opens only the missing portion of the requested
+prefix, retaining exact coefficient fibres in its cache.
+For any nonempty prefix, a retained coefficient point produces
+a fine x, and the existing packet.witness reopens a genuine
+signed normalized generator word. Original directed path
+expansion remains subject to the existing inverse-chart
+boundary. No fine-state or full tree enumeration on large
+specimens. Number of coefficient constraint checks is bounded
+by the number of actually visited parent coset fibres, at most
+number of demanded prefix nodes times number of original
+cosets. A single check uses polynomial matrix work in basis
+rank (dense free matrices can be quadratic in rank); cache
+memory and coefficient arithmetic are not free. Counts and
+single-point reopening do not prove a universal consumer,
+arbitrary address-level quotient safety, or general H12/H15
+cost closure. Arbitrary prefix order or nonlinear predicates
+require separate source-supported refinement. Changes to the
+packet or chart invalidate this receiver cache; dependency
+localized persistence across such changes is not implemented.
+
+### Executed validation and status
+
+[Existing affine source owner](../../DASHI/Reasoning/AffinePacketQuotientAcquisitionExact.agda)
+commits 9f3987c08d45056a6e4010cf88a1f86d3db93bbf and
+985787c28b281f27718ebf8d70baae634e81d280.
+[Prefix receiver checker](../../scripts/check_hypervoxel_packet_prefix.py)
+commit 4dff6073fa25a0d2f4037ea51779043a11d3935c,
+executed local blob 4ffa639c5a5bd0df53744f87ee62de57c76e1abd,
+matches remote blob exactly. Uses existing locally verified
+Schreier checker blob d0533553354ab9a60440c7814bf375d0be6478fb.
+Local Python/Numpy under 90-second timeout exit 0:
+286 small affine groups, both acquisition routes, all prefixes
+in dimensions 1/2, 6,788 exact counts against explicit point
+orbits, 6,712 positive source-word reopens, 76 empty prefixes,
+2,072 child-partition checks. Large 96-trit two-coset packet
+2*3^48=159532886153745019726722 points: demand 48 coordinates
+all equal to 2 leaves two points; next digit has counts (1,1,0).
+Reopen full 96-trit target and reject the absent third prefix.
+99 cached nodes, 149 actual coset constraints, repeat requests
+add zero constraints. No end-to-end speedup claimed. Local
+visual proof generated and opened for inspection. The numerical
+tests use tuple addresses in the same coordinate order, not an
+execution of the new Agda chart. Existing full test suite not
+rerun; previous receipts unchanged.
+
+SourceBacked: native chart, rank-general split/rejoin, existing
+residual repair instantiation, path transport, actual positive
+and absent children source-written. Analytical/executed: exact
+prefix coefficient receiver and count/reopen for completed coset
+packets. Actual broader indexed hyperfabric history/time/lane/
+overlap attachment, persistent cache invalidation across source
+changes, arbitrary nonlinear witness acquisition, resistant
+residual orbit decomposition, general H12/H15 cost and kernel
+acceptance remain open. No Agda/Lean available, no CI, native
+subagents, merge, master mutation, Clay or standards promotion.
