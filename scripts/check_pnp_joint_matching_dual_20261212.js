@@ -322,7 +322,8 @@ function combinedHall(k,T,A,p,q,initial,pay){
  if(z.cutStatus==="BARRIER"&&!replayPairHall(k,T,A,z.pairCertificate,pay))throw Error("pair Hall replay");
  return {...z,pairFallback:true,crossingProbes:old.crossingProbes};
 }
-function integralFibre(k,T,A,pay,maxScope=12,maxCells=262144){
+function integralFibre(k,T,A,pay,maxScope=12,maxCells=262144,chart='full'){
+ if(!['full','local'].includes(chart))throw RangeError('chart');
  if(!Number.isSafeInteger(k)||k<1||!Number.isSafeInteger(maxScope)||maxScope<0||maxScope>16||!Number.isSafeInteger(maxCells)||maxCells<0)throw RangeError("integral fibre bounds");
  const n=A.length,R=3*k,word=1+Math.ceil((n+R+1)/32),rows=Array.from({length:R},()=>[]),bits=[],index=new Map(),pivot=new Map();
  pay(1+R+n);let mask=1n;
@@ -332,6 +333,7 @@ function integralFibre(k,T,A,pay,maxScope=12,maxCells=262144){
  function list(m){let a=[];while(m){pay(word);const l=m&-m;a.push(index.get(l));m^=l}return a}
  // Forward binary chart with exact original-row provenance.
  for(let i=0;i<R;i++){
+  pay();if(chart==='local'&&rows[i].length>2)continue;
   let a=0n,y=1n<<BigInt(i),c=1;
   for(let j of rows[i]){pay(word);a^=bits[j]}
   while(a){pay(word);const l=a&-a,z=pivot.get(l);if(!z){pivot.set(l,{a,y,c});break}a^=z.a;y^=z.y;c^=z.c}
