@@ -316,3 +316,11 @@ See [GeneratedRelationalCompletion20261213](GeneratedRelationalCompletion2026121
 ## Collective face reopening
 
 [Proof and receipt](ZetaCollectiveFaceReopening20261213.md): exact marginal Fourier support, 27=1+6+12+8, signed tensor residual and eight-anchor reopening, twelve Latin-square packets and closed seam nonnegative obstruction. Source-written actual C3Phase rational line-fill roundtrip and separation in DASHI/Reasoning/ZetaFaceReopeningExact.agda; 5944 exact checks plus finite exhaustive controls, executed blob 80cc582e1ce999c25276a2a70e549e031b1ddfcb. General finite theory analytical; kernel and domain seam admission open. Preserves all previous philosophy and spectral owners.
+
+
+## Reconciled controlling status — nongin native completion
+
+The previous open lists above are historical, not the current acceptance gate.
+See [reconciled native completion proof and acceptance roadmap](NonginNativeCompletionReconciled20261213.md), including [kinship composition](NonginKinshipComposition20261213.md), [retained stage seam](NonginRetainedCompletionSeam20261213.md), [spectral politics of difference](SpectralPoliticsOfDifference20261213.md), and the application-specific [ESD spectral audit](DigitalESDSpectralDifferentiatedUniversality20261213.md).
+
+Least grammar closure and the least reversible root-generated packet are now source-written on the original owners. The actual second-couple graph produces a C3 holonomy obstruction and full generated packet. Native reflection/synthesis, attached face, productive trialectic state and five-coordinate interface are now welded through an actual compatible section, including the existing NativeEncounter and NativeHistory constructors. The domain projection/authority and general arbitrary topology obligations remain independent; kernel acceptance remains open. Executed local finite controls are recorded in the reconciled roadmap; no new Clay claim.
