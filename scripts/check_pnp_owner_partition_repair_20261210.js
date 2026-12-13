@@ -808,5 +808,5 @@ function campaign(K,L,options={}){
 module.exports={originalWitness,repair,sparseReopen,phaseQuotient,splitPort,separatorPort,differential,coreCampaign,phaseCampaign,jointCampaign,dirtyCampaign,signedTrailCampaign,fixtureSources,normalize,campaign};
 if(require.main===module&&process.argv.includes('--original-witness')){
  const q=JSON.parse(require('fs').readFileSync(0,'utf8'));
- console.log(JSON.stringify(originalWitness(q.n,q.F,q.cap,require('./check_pnp_ndim_boundary_fabric_20261210.js'),q.delayedRoot?{rootAfter:128,maxRows:0,period:1,probes:1,retain:0}:null)));
+ console.log(JSON.stringify(originalWitness(q.n,q.F,q.cap,require('./check_pnp_ndim_boundary_fabric_20261210.js'),q.collectiveExchange?{rootAfter:1,rootExchange:{cap:200000,length:4},maxRows:0,period:1,probes:1,retain:0}:q.delayedRoot?{rootAfter:128,maxRows:0,period:1,probes:1,retain:0}:null)));
 }else if(require.main===module)console.log(JSON.stringify(campaign(require("./check_pnp_mixed_source_certificate_20261129.js"),require("./check_pnp_ndim_boundary_fabric_20261210.js"),{reopen:process.argv.includes('--reopen'),sparse:process.argv.includes('--sparse')}),null,2));
