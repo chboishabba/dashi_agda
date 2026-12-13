@@ -16,6 +16,7 @@ import DASHI.Mathematics.Complexity.PNPF3SyndromeBoundaryExact as V
 import DASHI.Reasoning.CoherentUniversalInhabitationExact as U
 import DASHI.Reasoning.CoherentRetainedPacketExact as P
 open import Data.Empty using (⊥)
+open import Data.Sum using (_⊎_; inj₁; inj₂)
 import DASHI.Core.ConsumerGuidedReopenableRefinementExact as Guide
 import DASHI.Core.ConsumerIndexedResidualRefinementExact as Residual
 import DASHI.Core.AffectedDependencyClosureExact as Dependency
@@ -1261,3 +1262,141 @@ module RemovedSeamFixture where
     Old.S.AddressReach tt (NativeAddress.encode (Old.point x Base.tri-mid)) ×
     (S.AddressReach tt (NativeAddress.encode (Old.point x Base.tri-mid)) → ⊥)
   historyNotCurrentExistence x = Old.nativeUpper x , noCurrentNativeUpper x
+
+
+------------------------------------------------------------------------
+-- TOE reopening across exact repartition. A cover is a proof of
+-- membership, not equality of totals. The finite matrix receiver
+-- establishes coverage using disjoint affine intersections and sizes.
+------------------------------------------------------------------------
+module CoveredPrefix {n coarse fine : Nat}
+    (depth : n ≡ Hyper._⊕_ coarse fine)
+    (p : Hyper.TernaryAddress 1 coarse)
+    (Index : Set)
+    (base : Index → V.V n)
+    (spaces : Index → L.F3Subspace (V.syndromeSpace n))
+    (newBase : V.V n)
+    (newSpace : L.F3Subspace (V.syndromeSpace n)) where
+
+  module G = PersistentCosetGeometry {n}
+
+  Old : Index → V.V n → Set
+  Old i = G.Coset (base i) (spaces i)
+
+  New : V.V n → Set
+  New = G.Coset newBase newSpace
+
+  AtPrefix : V.V n → Set
+  AtPrefix x = NativeAddress.prefix fine
+    (subst (Hyper.TernaryAddress 1) depth (NativeAddress.encode x)) ≡ p
+
+  NewSlice : Set
+  NewSlice = Σ (V.V n) (λ x → New x × AtPrefix x)
+
+  IntersectionSlices : Set
+  IntersectionSlices = Σ Index (λ i → Σ (V.V n)
+    (λ x → New x × (Old i x × AtPrefix x)))
+
+  -- No disjointness needed for the membership equivalence. Counting
+  -- requires disjoint pieces, as in the executed receiver.
+  toIntersections :
+    ((x : V.V n) → New x → Σ Index (λ i → Old i x)) →
+    NewSlice → IntersectionSlices
+  toIntersections covers (x , (new , at)) with covers x new
+  ... | i , old = i , (x , (new , (old , at)))
+
+  fromIntersections : IntersectionSlices → NewSlice
+  fromIntersections (i , (x , (new , (old , at)))) = x , (new , at)
+
+  emptyCover :
+    (covers : (x : V.V n) → New x → Σ Index (λ i → Old i x)) →
+    (IntersectionSlices → ⊥) → NewSlice → ⊥
+  emptyCover covers absent h = absent (toIntersections covers h)
+
+------------------------------------------------------------------------
+-- Monotone source update: original arrows keep their actual transport.
+-- Use the same TransportPath owner. Old positive reach survives an
+-- addition, but removing an arrow is not the inverse of this proof.
+------------------------------------------------------------------------
+module AddedArrows {Context : Set}
+    {OldArrow AddedArrow : Context → Context → Set}
+    {Fibre : Context → Set}
+    (old : U.ContextDiagram Context OldArrow Fibre)
+    (added : U.ContextDiagram Context AddedArrow Fibre) where
+
+  Arrow : Context → Context → Set
+  Arrow c d = OldArrow c d ⊎ AddedArrow c d
+
+  current : U.ContextDiagram Context Arrow Fibre
+  current = record
+    { transport = λ { (inj₁ a) x → U.transport old a x
+                    ; (inj₂ a) x → U.transport added a x } }
+
+  liftPath : ∀ {c d} → U.TransportPath OldArrow c d → U.TransportPath Arrow c d
+  liftPath U.stay = U.stay
+  liftPath (U.step a q) = U.step (inj₁ a) (liftPath q)
+
+  liftExact : ∀ {c d} (q : U.TransportPath OldArrow c d) (x : Fibre c) →
+    U.pathMap current (liftPath q) x ≡ U.pathMap old q x
+  liftExact U.stay x = refl
+  liftExact (U.step a q) x = liftExact q (U.transport old a x)
+
+  retainReach : ∀ {r c} (seed : Fibre r) (x : Fibre c) →
+    Σ (U.TransportPath OldArrow r c) (λ q → U.pathMap old q seed ≡ x) →
+    Σ (U.TransportPath Arrow r c) (λ q → U.pathMap current q seed ≡ x)
+  retainReach seed x (q , eq) = liftPath q , trans (liftExact q seed) eq
+
+  -- The retained region may be the image of the old orbit under a
+  -- newly enlarged translation quotient. Supply its actual old-edge
+  -- closure and current witnesses. Only new edges there need testing.
+  module Resume (root : Context) (seed : Fibre root)
+      (Retained Fresh Live : (c : Context) → Fibre c → Set)
+      (retainedInLive : ∀ {c x} → Retained c x → Live c x)
+      (classify : ∀ {c x} → Live c x → Retained c x ⊎ Fresh c x)
+      (oldClosed : ∀ {c d} (a : OldArrow c d) {x} →
+        Retained c x → Retained d (U.transport old a x))
+      (freshOldChecked : ∀ {c d} (a : OldArrow c d) {x} →
+        Fresh c x → Live d (U.transport old a x))
+      (addedChecked : ∀ {c d} (a : AddedArrow c d) {x} →
+        Live c x → Live d (U.transport added a x))
+      (seedLive : Live root seed)
+      (currentWitness : (c : Context) (x : Fibre c) → Live c x →
+        Σ (U.TransportPath Arrow root c) (λ q → U.pathMap current q seed ≡ x)) where
+
+    forward : ∀ {c d} (a : Arrow c d) {x} →
+      Live c x → Live d (U.transport current a x)
+    forward (inj₁ a) h with classify h
+    ... | inj₁ oldMember = retainedInLive (oldClosed a oldMember)
+    ... | inj₂ newMember = freshOldChecked a newMember
+    forward (inj₂ a) h = addedChecked a h
+
+    along : ∀ {c d} (q : U.TransportPath Arrow c d) {x} →
+      Live c x → Live d (U.pathMap current q x)
+    along U.stay h = h
+    along (U.step a q) h = along q (forward a h)
+
+    reachToLive : (c : Context) (x : Fibre c) →
+      Σ (U.TransportPath Arrow root c) (λ q → U.pathMap current q seed ≡ x) →
+      Live c x
+    reachToLive c x (q , eq) = subst (Live c) eq (along q seedLive)
+
+    liveToReach : (c : Context) (x : Fibre c) → Live c x →
+      Σ (U.TransportPath Arrow root c) (λ q → U.pathMap current q seed ≡ x)
+    liveToReach = currentWitness
+
+-- Exact cached edge evaluation is a property of a map and input,
+-- not proof that the input is currently reachable. This lemma can
+-- be applied only after obtaining a current path to the source.
+module CachedEdge {Context : Set} {Arrow : Context → Context → Set}
+    {Fibre : Context → Set}
+    (D : U.ContextDiagram Context Arrow Fibre)
+    (root : Context) (seed : Fibre root) where
+
+  extendCurrent : ∀ {c d} (a : Arrow c d) (x : Fibre c) (y : Fibre d) →
+    U.transport D a x ≡ y →
+    Σ (U.TransportPath Arrow root c) (λ p → U.pathMap D p seed ≡ x) →
+    Σ (U.TransportPath Arrow root d) (λ p → U.pathMap D p seed ≡ y)
+  extendCurrent a x y edgeExact (p , eq) =
+    U.extendPath p a ,
+      trans (U.extendPathLaw D p a seed)
+        (trans (cong (U.transport D a) eq) edgeExact)
