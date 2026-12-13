@@ -2815,5 +2815,15 @@
     "validation": "81372 exact rational/integer and 6 numerical controls PASS, matching checker blob; visual inspected, Lean scalar source only; no full Wilson integration or kernel replay",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "latestGeneratedColumnHessianTG113": {
+    "entryHead": "dd4a21e66529abb9b55b4418b383cc405e367090",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408GeneratedColumnHessian20261214.md",
+    "derived": "GH1–6 weighted original forest-switch Lp covariance, normalized retained-link mixed derivatives of actual generated action, volume/cutoff-independent annealed exponential temporal weighted Schur row bound for fixed coupled-column blocks; direct physical-time Hessian tail O(exp(-sigma tau/a)) for polynomially capped tests, signed same-law retained score Gram.",
+    "remaining": "Actual collective covariance transmitted by near-time spatial retained interactions, growing-width/generated iteration or direct witness-relative BC5/P.408, full calibrated common B2/L5. No random operator-norm supremum, all-width or isotropic mixing inferred. Earlier gates unchanged.",
+    "validation": "3092 exact rational/integer local controls PASS; matched checker blob, local visual inspected; Lean scalar source only, no full Wilson integration/kernel replay",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }

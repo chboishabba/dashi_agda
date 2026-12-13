@@ -1455,3 +1455,14 @@ theorem columnInnovationBound (v c d eta : ℝ)
   nlinarith
 
 end DASHI.YM.ScalarScoreTime
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- TG113 signed generated Hessian numerator at a positive partition.
+Source differentiation and weighted forest estimates are in the analytical owner. -/
+theorem generatedHessianNumerator (z za zb zab eh : ℝ) (hz : z ≠ 0) :
+    -(z*zab-za*zb)/z^2 = eh/z-((zab+eh)/z-za*zb/z^2) := by
+  field_simp [hz]
+  <;> ring
+
+end DASHI.YM.ScalarScoreTime
