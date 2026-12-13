@@ -816,7 +816,48 @@ function campaign(K,L,options={}){
   out.push({k:a.k,t:a.t,n:a.n,clauses:a.F.length,normalization:work,ingress:P.work,...r,witness:undefined})
  }return out
 }
-module.exports={originalWitness,repair,sparseReopen,phaseQuotient,splitPort,separatorPort,differential,coreCampaign,phaseCampaign,jointCampaign,dirtyCampaign,signedTrailCampaign,fixtureSources,normalize,campaign};
+function originalCredit(n,F,cap,L,saved=null){
+ if(!Number.isSafeInteger(n)||n<0||!Number.isSafeInteger(cap)||cap<0)throw RangeError("original credit bounds");
+ let work=0;const pay=(x=1)=>{if(!Number.isSafeInteger(x)||x<0)throw Error("original credit charge");if(x>cap-work)throw "budget";work+=x};
+ try{
+  pay(1+n);
+  const source=F.map(c=>{pay(1+c.length);if(!Array.isArray(c)||c.some(l=>!Number.isSafeInteger(l)||!l||Math.abs(l)>n))throw Error("original credit literal");return c.slice()});
+  if(saved){
+   if(saved.version!==1||saved.n!==n||!Array.isArray(saved.F)||saved.F.length!==source.length)throw Error("original credit source identity");
+   for(let i=0;i<source.length;i++){let c=source[i],d=saved.F[i];pay(1+c.length);if(!Array.isArray(d)||c.length!==d.length||c.some((v,j)=>v!==d[j]))throw Error("original credit source identity")}
+  }
+  let N;
+  try{N=normalize(n,source,cap-work)}catch(e){if(e instanceof Error&&["conflict","unit contradiction"].includes(e.message))return {status:"UNKNOWN",work:cap,reason:"unit contradiction not published"};throw e}
+  pay(N.work);if(!N.H.length)return {status:"UNKNOWN",work,reason:"no retained exact-one owner"};
+  const P=L.pullExactOne(n,N.H,cap-work);pay(P.work);if(P.status!=="ADMITTED")return {status:"UNKNOWN",work,reason:P.reason??"unsupported exact-one ingress"};
+  const ids=P.ids.slice(),slot=new Map(ids.map((v,i)=>[v,i]));pay(1+ids.length);
+  if(saved){if(!Array.isArray(saved.ids)||saved.ids.length!==ids.length)throw Error("original credit owner identity");for(let i=0;i<ids.length;i++){pay();if(ids[i]!==saved.ids[i])throw Error("original credit owner identity")}}
+  const arc=L.liveFold(P.rows.length,P.cols,cap-work,{history:true,order:"retire",maxStates:4096});pay(arc.work);
+  if(arc.status!=="WITNESS")return {status:"UNKNOWN",work,reason:arc.status==="EMPTY"?"scoped empty archive not published":arc.reason??"archive cap"};
+  const verify=(got,charge)=>{
+   charge(1+n);const x=Array(n).fill(0);
+   for(const [i,b] of N.fixed){charge();x[i-1]=Number(b)}
+   for(const j of got.chosen){charge();x[ids[j]-1]=1}
+   for(const c of source){charge(1+c.length);if(!c.some(l=>x[Math.abs(l)-1]===Number(l>0)))throw Error("original credit CNF replay")}
+   return x
+  };
+  const bank=L.historyCredit(P.rows.length,P.cols,arc.history,cap-work,saved?.bank??null,verify);pay(bank.work);
+  if(bank.status!=="VERIFIED")return {status:"UNKNOWN",work,reason:"credit bank admission"};
+  function update(delta,allowance,commit){
+   if(!Number.isSafeInteger(allowance)||allowance<0||!Array.isArray(delta))throw RangeError("original credit query");
+   let used=0,local=[];
+   for(const e of delta){if(used+2>allowance)return {status:"UNKNOWN",work:used,committed:false};used+=2;const j=slot.get(e.column);
+    if(j===undefined)return {status:"UNKNOWN",work:used,committed:false,reason:"not a retained original owner"};local.push({...e,column:j})}
+   const got=bank[commit?"observe":"candidate"](local,allowance-used);return {...got,work:got.work+used}
+  }
+  return {status:"VERIFIED",work,ids:ids.slice(),rows:bank.rows,arcs:bank.arcs,
+   observe(delta,allowance){return update(delta,allowance,true)},
+   candidate(delta,allowance){return update(delta,allowance,false)},
+   checkpoint(){return {version:1,n,F:source.map(c=>c.slice()),ids:ids.slice(),bank:bank.checkpoint()}}
+  }
+ }catch(e){if(e==="budget")return {status:"UNKNOWN",work,reason:"budget"};throw e}
+}
+module.exports={originalCredit,originalWitness,repair,sparseReopen,phaseQuotient,splitPort,separatorPort,differential,coreCampaign,phaseCampaign,jointCampaign,dirtyCampaign,signedTrailCampaign,fixtureSources,normalize,campaign};
 if(require.main===module&&process.argv.includes('--original-witness')){
  const q=JSON.parse(require('fs').readFileSync(0,'utf8'));
  console.log(JSON.stringify(originalWitness(q.n,q.F,q.cap,require('./check_pnp_ndim_boundary_fabric_20261210.js'),q.hallExchange?{rootAfter:1,rootExchange:{cap:200000,length:4,plateau:64,defect:true,hall:true},maxRows:0,period:1,probes:1,retain:0}:q.collectiveExchange?{rootAfter:1,rootExchange:{cap:200000,length:4,plateau:64,defect:true},maxRows:0,period:1,probes:1,retain:0}:q.delayedRoot?{rootAfter:128,maxRows:0,period:1,probes:1,retain:0}:null)));
