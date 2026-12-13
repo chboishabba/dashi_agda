@@ -43,7 +43,7 @@ function pull(S,L,R,cap=100000,opt={},externalPay=()=>{}){
  let work=0,stop=Symbol(),pay=(v=1)=>{if(v>cap-work)throw stop;externalPay(v);work+=v},queries=0,bounds=0,pairs=0,lossy=0,candidates=0,best=null;
  const result=(status,extra={})=>({status,work,queries,bounds,pairs,lossy,candidates,...extra});
  try{
-  let F=prepare(S,L,R,pay),base=F.conditioned([],true),K=opt.maxExtra??2,known=new Map(),valid=[],baseHoles=new Set(base.seam.filter(s=>s.residual).map(s=>s.row));
+  let F=prepare(S,L,R,pay),base=F.conditioned([],true),K=opt.maxExtra??2;ck(Number.isInteger(K)&&K>=1&&K<=2,"costed boundary scope");let known=new Map(),valid=[],baseHoles=new Set(base.seam.filter(s=>s.residual).map(s=>s.row));
   let outside=opt.outside??S.C.map((_,i)=>i);pay(outside.length);
   // Ordering only: outstanding original zero-modes first.
   let score=new Map();for(let i of outside){pay();score.set(i,S.C[i].reduce((s,r)=>s+Number(baseHoles.has(r)),0))}
@@ -119,7 +119,7 @@ function knownCampaign(){
   for(let x=0;x<2**U.length;x++){T.subsets++;let p=new Uint8Array(n),ok=true,ids=[];for(let j=0;j<U.length;j++)if(x>>j&1){ids.push(U[j]);for(let r of C[U[j]]){if(p[r])ok=false;p[r]=1}}if(ok){let key=Array.from(p).join("");if(!by.has(key))by.set(key,new Set());by.get(key).add(ids.slice().sort((a,b)=>a-b).join(","))}}
   let queries=[...by.keys(),Array.from({length:n},()=>rnd(2)).join("")];
   for(let key of queries){let q=Array.from(key,Number),z=knownMeet(S,L,R,q),expected=by.get(key);ck((z.status==="POINT")===Boolean(expected),"known exact feasibility");T.queries++;
-   if(!expected){T.refused++;continue}T.hits++;ck(2**z.free===expected.size,"exact generated phase count");
+   if(!expected){T.refused++;ck(z.core!==undefined&&z.core!==0n,"nonempty original failure core");for(let other of by.keys()){let same=true;for(let r=0;r<n;r++)if(z.core>>BigInt(r)&1n&&other[r]!==key[r])same=false;ck(!same,"failure core excludes every agreeing actual predecessor");T.coreChecks=(T.coreChecks??0)+1}continue}T.hits++;ck(2**z.free===expected.size,"exact generated phase count");
    let have=new Set();for(let p=0;p<2**z.free;p++){let x=z.reopen(Array.from({length:z.free},(_,i)=>(p>>i)&1)),k=x.chosen.slice().sort((a,b)=>a-b).join(",");ck(expected.has(k)&&!have.has(k),"known phase actual path");have.add(k);T.reopens++}
    for(let origin of z.normalizedOrigins){let m=Array.from(Bidi.replay(S,origin),i=>Number(i>=0));let x=z.predecessor(origin,m);ck(x&&x.length===origin.length,"local predecessor identity");T.predecessors++}
   }T.sources++
@@ -188,7 +188,7 @@ function bankMeet(S,L,R,third,cap=200000,opt={},externalPay=()=>{}){
   // Original split retained: the path may commit either origin or
   // third-bank columns. It is not a privileged fixed exterior.
   let own=[[],[],[]];for(let i of out){pay();own[kind[i]-1].push(i)}
-  return result("WITNESS",{chosen:out,paths:own,boundary:z.meetPath,pairPaths:[z.leftPath,z.rightPath]})
+  return result("WITNESS",{chosen:out,paths:own,boundary:z.meetPath,pairPaths:[z.leftPath,z.rightPath],receipt:destinationReceipt(S,L,R,out,pay)})
  }catch(e){if(e===stop)return result("UNKNOWN");throw e}
 }
 function bankMeetCampaign(){
@@ -281,7 +281,7 @@ function affinePull(S,L,R,cap=300000,opt={},externalPay=()=>{}){
     }
    }return false
   }
-  if(dfs([],0n,Q.target,K))return result("WITNESS",found);
+  if(dfs([],0n,Q.target,K))return result("WITNESS",{...found,receipt:destinationReceipt(S,L,R,found.chosen,pay)});
   return result("REFUSED")
  }catch(e){if(e===stop)return result("UNKNOWN");throw e}
 }
@@ -393,7 +393,7 @@ function affineBank(S,L,R,third,cap=100000,opt={},externalPay=()=>{}){
    }return null
   }
   let initial=eq3(target.rem,z3),out=initial?solve(target.trace):null;
-  if(out)return result("WITNESS",out);
+  if(out)return result("WITNESS",{...out,receipt:destinationReceipt(S,L,R,out.chosen,pay)});
   let maxOutside=opt.maxOutside??0;ck(Number.isInteger(maxOutside)&&maxOutside>=0&&maxOutside<=2,"outside rank pull scope");
   if(!maxOutside)return result(truncated?"UNKNOWN":"REFUSED",{reason:truncated?"Boolean kernel dimension":initial?"Boolean boundary lift":"third-bank affine image"});
   let inside=new Set(D.concat(Q.U)),available=new Uint8Array(S.n);for(let i of inside)for(let r of S.C[i]){pay();available[r]=1}
@@ -431,7 +431,7 @@ function affineBankCampaign(){
  // path. Known boundary forces x=w=1, y=z=2 over F3. It has no Boolean
  // origin predecessor despite exact ternary quotient compatibility.
  let S=Bidi.source(9,[[0,1,2],[3,4,5],[0,1,3],[4,5,6],[0,1,7],[4,5,8]]),L=[0,1],R=[2,3],D=[4,5],Q=boundaryQuotient(S,L,R),need=Array.from({length:9},(_,i)=>Number(![0,1,4,5,7,8].includes(i)));
- ck(eq3(add3(Q.signature(S.C[4]),Q.signature(S.C[5])),Q.target),"modular counterexample");ck(knownMeet(S,L,R,need).status==="REFUSED","Boolean predecessor counterexample");let z=affineBank(S,L,R,D,1e6);ck(z.status==="REFUSED"&&z.liftRefusals>0,"guarded affine counterexample");T.modularCounterexample=1;
+ ck(eq3(add3(Q.signature(S.C[4]),Q.signature(S.C[5])),Q.target),"modular counterexample");ck(knownMeet(S,L,R,need).status==="REFUSED","Boolean predecessor counterexample");let z=affineBank(S,L,R,D,1e6);ck(z.status==="REFUSED"&&z.liftRefusals>0,"guarded affine counterexample");let d=directedMeet(S,L,R,1e6,{maxExtra:2,outside:D});ck(d.status==="REFUSED"&&d.zeroRefusals>0,"zero syndrome not generated destination");T.modularCounterexample=1;T.zeroCounterexample=d.zeroRefusals;
  return T
 }
 
@@ -472,7 +472,7 @@ function directedMeet(S,L,R,cap=200000,opt={},externalPay=()=>{}){
    if(!absent&&eq3(target,z3)){
     let need=Array.from({length:S.n},(_,r)=>Number(!(selectedMask>>BigInt(r)&1n)));pay(S.n);queries++;let z=knownMeet(S,L,R,need,pay);
     if(z.status==="POINT"){let boundary=path.map(v=>v.id),chosen=z.chosen.concat(boundary),a=Bidi.replay(S,chosen,pay);ck(chosen.length*3===S.n&&a.every(i=>i>=0),"directed original lift");answer={chosen,meetPath:boundary,leftPath:z.leftPath,rightPath:z.rightPath,phase:z.phase,knownPayment:need};return true}
-    zeroRefusals++;cores++;let core=z.core&~selectedMask;ck(z.core!==undefined,"actual Boolean failure path");if(!core||!left)return false;
+    zeroRefusals++;cores++;ck(z.core!==undefined,"actual Boolean failure path");let core=z.core&~selectedMask;if(!core||!left)return false;
     let a=[],seen=new Set();for(let r=0;r<S.n;r++){pay(W);if(!(core>>BigInt(r)&1n))continue;for(let i of S.post[r]){pay();let v=byId.get(i);if(v&&!seen.has(i)&&!(v.mask&selectedMask)){seen.add(i);a.push(v)}}}if(!a.length)return false;opts=a
    }
    if(!left)return false;
@@ -492,7 +492,7 @@ function directedMeet(S,L,R,cap=200000,opt={},externalPay=()=>{}){
    for(let q of ordered){add(q.v);if(dfs(q.t,left-1))return true;remove(q.v)}
    if(memo.size>=(opt.memoStates??65536))throw stop;memo.add(key);return false
   }
-  if(dfs(Q.target,K))return result("WITNESS",answer);
+  if(dfs(Q.target,K))return result("WITNESS",{...answer,receipt:destinationReceipt(S,L,R,answer.chosen,pay)});
   return result("REFUSED")
  }catch(e){if(e===stop)return result("UNKNOWN");throw e}
 }
@@ -509,5 +509,21 @@ function directedCampaign(){
  return T
 }
 
-module.exports={prepare,pull,campaign,bankMeet,bankMeetCampaign,knownMeet,knownCampaign,boundaryQuotient,affinePull,affineCampaign,affineBank,affineBankCampaign,bankPullCampaign,directedMeet,directedCampaign};
+
+// Canonical source-owner receipt. The three paths are a disjoint
+// ownership partition of original IDs, not three independent copies.
+// Row and activation signs describe before/after differences, not a
+// claim that every intermediate single flip preserves exact cover.
+function destinationReceipt(S,L,R,chosen,pay=()=>{}){
+ let A=new Set(L),B=new Set(R.filter(i=>!A.has(i))),U=new Set([...A,...B]),X=new Set(chosen),lp=chosen.filter(i=>A.has(i)),rp=chosen.filter(i=>B.has(i)),meet=chosen.filter(i=>!U.has(i));pay(L.length+R.length+chosen.length);
+ let oldL=Bidi.replay(S,[...A],pay),oldR=Bidi.replay(S,[...B],pay),l=Bidi.replay(S,lp,pay),r=Bidi.replay(S,rp,pay),m=Bidi.replay(S,meet,pay),all=Bidi.replay(S,chosen,pay),rows=[],signs=[];
+ for(let i=0;i<S.C.length;i++){pay();let old=Number(U.has(i)),now=Number(X.has(i)),sign=now-old;signs.push({column:i,owner:A.has(i)?"left":B.has(i)?"right":"meet",sign,zeroChange:sign===0,selected:now})}
+ for(let i=0;i<S.n;i++){pay();let a=Number(l[i]>=0),b=Number(r[i]>=0),c=Number(m[i]>=0),oa=Number(oldL[i]>=0),ob=Number(oldR[i]>=0),before=1-oa-ob,after=1-a-b-c,da=a-oa,db=b-ob;
+  ck(before-da-db-c===after&&after===Number(all[i]<0),"destination signed balance");
+  rows.push({row:i,left:a,right:b,meet:c,signLeft:da,signRight:db,signMeet:c,residualBefore:before,residual:after,zeroResidual:after===0,zeroChange:da===0&&db===0&&c===0})
+ }
+ return {leftPath:lp,rightPath:rp,meetPath:meet,commonOrigin:L.filter(i=>R.includes(i)),originLeft:[...A],originRight:[...B],rows,signs}
+}
+
+module.exports={prepare,pull,campaign,bankMeet,bankMeetCampaign,knownMeet,knownCampaign,boundaryQuotient,affinePull,affineCampaign,affineBank,affineBankCampaign,bankPullCampaign,directedMeet,directedCampaign,destinationReceipt};
 if(require.main===module)console.log(JSON.stringify({conditioned:campaign(),bank:bankMeetCampaign(),known:knownCampaign(),affine:affineCampaign(),affineBank:affineBankCampaign(),bankPull:bankPullCampaign(),directed:directedCampaign()}));
