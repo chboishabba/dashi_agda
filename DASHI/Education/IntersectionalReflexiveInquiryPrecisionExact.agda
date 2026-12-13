@@ -160,10 +160,10 @@ newQuestionReopens receipt =
 -- and model. It is not a demand that all evidence receives equal weight.
 -- Acquisition may be hypothesis-dependent; the adjudicator must not use
 -- bare preference as a warrant. The exact factorization is the condition.
-module Preference {Evidence Preference Decision : Set}
-  (adjudicate : Evidence × Preference → Decision) where
+module Preference {Evidence PreferenceType Decision : Set}
+  (adjudicate : Evidence × PreferenceType → Decision) where
 
-  fixedEvidence : Evidence × Preference → Evidence
+  fixedEvidence : Evidence × PreferenceType → Evidence
   fixedEvidence = proj₁
 
   invariant : D.FactorsThrough fixedEvidence adjudicate →
@@ -233,7 +233,7 @@ readingTrit : ∀ {H : Set} {live : H → Set} {q : H → Bool} →
 readingTrit (decided receipt) with closedValue receipt
 ... | false = Trit.contradicted
 ... | true = Trit.supported
-readingTrit (ambiguous x y hx hy no yes) = Trit.unresolved
+readingTrit (ambiguous x y hx hy isFalse isTrue) = Trit.unresolved
 readingTrit (emptyDiagnostic empty) = Trit.unresolved
 
 -- A coarse interval can decide a whole family of queries simultaneously,
