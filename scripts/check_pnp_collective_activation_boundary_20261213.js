@@ -148,6 +148,23 @@ function normalHallWindow(rows,cut,bits,pay){
 }
 // Sparse source attachment: only windows incident to the actual cut.
 // Keep bounded local discovery budget, never publish a negative on refusal.
+
+// Integer saturation of a source-owned sum of exact incidence equations.
+// If 3 divides every coefficient, dividing BEFORE reduction modulo 3
+// recovers a carry normal that ordinary F3 row addition would erase.
+function carryNormal(rows,pay){
+ let d=new Map(),rhs=0;
+ for(const R of rows){pay();rhs+=1-R.base;for(const [i,v] of R.d){pay();d.set(i,(d.get(i)||0)+v)}}
+ for(const [i,v] of d){pay();if(v===0)d.delete(i);else if(!Number.isSafeInteger(v)||v%3!==0)return {dead:false,row:null}}
+ ck(Number.isSafeInteger(rhs),"integer carry target");
+ if(rhs%3!==0)return {dead:true,row:null};
+ if(!d.size)return {dead:rhs!==0,row:null};
+ let q=3; // further exact 3-adic division, not modular division
+ while(rhs%(3*q)===0){let ok=true;for(const v of d.values()){pay();if(v%(3*q)!==0){ok=false;break}}if(!ok)break;q*=3}
+ for(const [i,v] of d){pay();d.set(i,v/q)}
+ return {dead:false,row:{base:1-rhs/q,d},divisor:q}
+}
+
 function normalHallClosure(n,rows,cuts,pay,stats,opt){
  let post=Array.from({length:n},()=>[]);pay(n);
  for(let j=0;j<rows.length;j++)for(const [i,v] of rows[j].d){pay();if(mod(v))post[i].push(j)}
@@ -161,7 +178,7 @@ function normalHallClosure(n,rows,cuts,pay,stats,opt){
    let list=[...ids];charge(list.length);if(!list.length)continue;
    // At most four source-incident normals per cut, plus their pairs.
    // This is a bounded admission policy, not exhaustive normal discovery.
-   let sample=list.slice(0,4);for(let a=0;a<sample.length;a++)for(let b=a;b<sample.length;b++){
+   let sample=list.slice(0,4);for(let a=0;a<sample.length&&!dead;a++)for(let b=a;b<sample.length;b++){
     charge();let R=a===b?[rows[sample[a]]]:[rows[sample[a]],rows[sample[b]]],z=normalHallWindow(R,cut,bits,charge);windows++;
     if(z.dead){dead=true;break}
     for(const [i,v] of z.forced){charge();if(bits[i]<0){bits[i]=v;forced++}}
@@ -283,10 +300,11 @@ function solve(k,T,A,p,q,initial,pay,opt={}){
   let chosen=M.map((_,a)=>{pay();return region[a]>=0&&bits[region[a]]?alt[a][0]:same[a][0]});return replay(chosen)
  }
  if(opt.hallMaster&&!deterministic){
-  let I=opt.seedHall?incidenceHall(k,T,r,same,alt,region,n,pay):{cuts:[],rows:[]},binary=[];
-  if(opt.affineHall&&I.rows.length){let z=affineHall(n,I.rows,I.cuts,matching,pay,stats,opt);if(z.complete)return z.chosen?replay(z.chosen):result("UNKNOWN",{reason:"exact incidence affine fibre exhausted"});binary=z.binary}
+  let I=opt.seedHall?incidenceHall(k,T,r,same,alt,region,n,pay):{cuts:[],rows:[]},binary=[],normals=I.rows;
+  if(opt.carryNormal&&normals.length){let c=carryNormal(normals,pay);if(c.dead)return result("UNKNOWN",{reason:"integer carry divisibility obstruction"});if(c.row){normals=normals.concat([c.row]);stats.carryDivisor=c.divisor}}
+  if(opt.affineHall&&normals.length){let z=affineHall(n,normals,I.cuts,matching,pay,stats,opt);if(z.complete)return z.chosen?replay(z.chosen):result("UNKNOWN",{reason:"exact incidence affine fibre exhausted"});binary=z.binary}
   if(opt.coverProjection){let a=positiveHallProjection(n,I.rows,matching,pay,stats,opt);if(a)return replay(a)}
-  if(opt.normalHall&&I.rows.length){let z=normalHallClosure(n,I.rows,I.cuts,pay,stats,opt);if(z.dead)return result("UNKNOWN",{reason:"joint normal Hall contradiction"});binary=binary.concat(z.binary)}
+  if(opt.normalHall&&normals.length){let z=normalHallClosure(n,normals,I.cuts,pay,stats,opt);if(z.dead)return result("UNKNOWN",{reason:"joint normal Hall contradiction"});binary=binary.concat(z.binary)}
   let h=hallMaster(n,matching,C=>signedHall(k,T,r,same,alt,region,n,C,pay),pay,stats,opt,I.cuts,binary);
   return h.chosen?replay(h.chosen):result("UNKNOWN",{reason:h.reason})
  }
@@ -488,5 +506,5 @@ function denseCampaign(O,L){
   rows.push({k:a.k,t:a.t,work,status:z.status,root});
  }return rows
 }
-module.exports={normalHallWindow,normalHallClosure,solve,rail,campaign,support,supportedSolve,supportCampaign,branchingSolve,multiCampaign,denseCampaign};
+module.exports={carryNormal,normalHallWindow,normalHallClosure,solve,rail,campaign,support,supportedSolve,supportCampaign,branchingSolve,multiCampaign,denseCampaign};
 if(require.main===module)console.log(JSON.stringify({functional:campaign(),support:supportCampaign(),branching:supportCampaign(true),multi:multiCampaign(),dense:denseCampaign(require("./check_pnp_owner_partition_repair_20261210.js"),require("./check_pnp_ndim_boundary_fabric_20261210.js"))},null,2));
