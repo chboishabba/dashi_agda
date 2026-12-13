@@ -170,12 +170,74 @@ function acquire(n,C,cap=2000000,opt={},externalPay=()=>{}){
   }
  }catch(e){if(e===stop)return result("UNKNOWN",{reason:"budget"});throw e}
 }
+
+// Adaptive chart pulled from an actual fixed-weight retained point.
+// The heuristic proposes points only, never certifies universal
+// productive transport or declares absence of a full cover.
+function adaptive(n,C,cap=2000000,opt={},externalPay=()=>{}){
+ let work=0,stop=Symbol(),pay=(v=1)=>{if(v>cap-work)throw stop;externalPay(v);work+=v},seed=opt.seed??36917,rnd=n=>{pay();seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n};
+ let bestBad=n,initialBad=null,walkWork=0,repairs=0,anchors=0,attempts=0,best=null,walkSteps=0;
+ const result=(status,extra={})=>({status,work,bestBad,initialBad,walkWork,walkSteps,repairs,anchors,attempts,...extra});
+ try{
+  if(n%3||C.length<n/3||C.some(c=>c.length!==3))return result("UNKNOWN");
+  let m=C.length,k=n/3,W=1+Math.ceil((n+m)/32),post=Array.from({length:n},()=>[]),a=new Int32Array(n),weights=new Int32Array(n).fill(1),selected=[],x=new Uint8Array(m),bad=[],where=new Int32Array(n).fill(-1);
+  pay(n+m);for(let i=0;i<m;i++)for(let r of C[i]){pay();post[r].push(i)}
+  function upd(r){let j=where[r];if(a[r]===1){if(j>=0){let y=bad.pop();if(j<bad.length){bad[j]=y;where[y]=j}where[r]=-1}}else if(j<0){where[r]=bad.length;bad.push(r)}}
+  for(let r=0;r<n;r++){pay();upd(r)}
+  function flip(i){pay();let d=x[i]?-1:1;x[i]^=1;for(let r of C[i]){pay();a[r]+=d;upd(r)}}
+  // Greedy original fixed-weight point; no supplied planted phases.
+  for(let j=0;j<k;j++){let b=-1,s=-Infinity;for(let i=0;i<m;i++){pay();if(x[i])continue;let t=0;for(let r of C[i]){pay();t+=a[r]===0?2:a[r]===1?-3:-1}if(t>s){b=i;s=t}}selected.push(b);flip(b)}
+  function save(){if(best===null||bad.length<bestBad){bestBad=bad.length;best=0n;for(let i of selected){pay(W);best|=1n<<BigInt(i)}}}
+  initialBad=bad.length;save();
+  let walkLimit=Math.min(cap,Math.floor(cap*(opt.walkFraction??0.58))),walkStop=Symbol(),charge=(v=1)=>{if(v>walkLimit-work)throw walkStop;pay(v)};
+  function delta(add,rem){let s=0;for(let r of C[add]){charge();if(!C[rem].includes(r))s+=weights[r]*(Math.abs(a[r]+1-1)-Math.abs(a[r]-1))}for(let r of C[rem]){charge();if(!C[add].includes(r))s+=weights[r]*(Math.abs(a[r]-1-1)-Math.abs(a[r]-1))}return s}
+  try{while(bad.length&&work<walkLimit){
+   walkSteps++;let r=bad[rnd(bad.length)],add=-1,rem=-1,bs=Infinity,ties=0;
+   function offer(i,j){charge();if(x[i]||!x[j]||C[i].includes(r)===C[j].includes(r))return;let v=delta(i,j);if(v<bs){add=i;rem=j;bs=v;ties=1}else if(v===bs&&rnd(++ties)===0){add=i;rem=j}}
+   if(a[r]===0){for(let i of post[r])if(!x[i]){
+    // Pull removals from original conflict postings, plus a bounded
+    // free-weight compensator sample.
+    for(let q of C[i])for(let j of post[q]){charge();if(x[j])offer(i,j)}
+    for(let z=0;z<4;z++)offer(i,selected[rnd(selected.length)])
+   }}else{
+    for(let j of post[r])if(x[j]){
+     for(let z=0;z<6;z++){let q=bad[rnd(bad.length)];if(a[q]!==0)continue;for(let i of post[q])offer(i,j)}
+     for(let z=0;z<8;z++)offer(rnd(m),j)
+    }
+   }
+   if(add<0||bs>=0){
+    for(let q of bad){charge();weights[q]++}
+    if(walkSteps%80===0)for(let q=0;q<n;q++){charge();weights[q]=Math.max(1,Math.floor(weights[q]*0.85))}
+    if(add<0||rnd(100)<12){rem=selected[rnd(selected.length)];add=rnd(m);if(x[add])continue}
+   }
+   let j=selected.indexOf(rem);charge(selected.length);ck(j>=0&&!x[add],"walk exchange");selected[j]=add;flip(rem);flip(add);save()
+  }}catch(e){if(e!==walkStop)throw e}
+  walkWork=work;
+  if(bestBad===0){let chosen=[];for(let i=0;i<m;i++){pay(W);if(best>>BigInt(i)&1n)chosen.push(i)}let q=counts({n,C},best);pay(n+m+3*q.k);ck(q.k===k&&q.a.every(v=>v===1),"adaptive walk replay");return result("WITNESS",{chosen})}
+  // Rechart around the retained point, selecting only rows it actually
+  // satisfies. A complete original witness remains in every such chart.
+  let p=counts({n,C},best);pay(n+m+3*p.k);let admitted=new Set();for(let r=0;r<n;r++){pay();if(p.a[r]===1)admitted.add(r)}
+  let A=Ranked.chart(n,C,k,pay,admitted),S=source(A,pay),prior=new Set([...admitted].filter(r=>!A.anchors.includes(r)));anchors=A.anchors.length;
+  ck(A.anchors.every(r=>p.a[r]===1),"adaptive chart point");
+  while(bestBad){
+   let advanced=false;
+   for(let r=0;r<n;r++){pay();if(p.a[r]===1)continue;attempts++;let z=signedRepair(S,best,prior,r,Math.min(cap-work,opt.localCap??250000),opt.depth??10,pay);
+    if(z.status!=="POINT")continue;
+    best=z.x;p=counts(A,best);pay(n+m+3*p.k);let b=p.a.filter(v=>v!==1).length;pay(n);ck(b<bestBad,"adaptive monotone repair");bestBad=b;repairs++;
+    for(let q=0;q<n;q++){pay();if(p.a[q]===1&&!A.anchors.includes(q))prior.add(q)}advanced=true;break
+   }
+   if(!advanced)return result("UNKNOWN",{reason:"no signed repair"});
+  }
+  let chosen=[];for(let i=0;i<m;i++){pay(W);if(best>>BigInt(i)&1n)chosen.push(i)}ck(chosen.length===k&&p.a.every(v=>v===1),"adaptive final original replay");return result("WITNESS",{chosen})
+ }catch(e){if(e===stop)return result("UNKNOWN",{reason:"budget"});throw e}
+}
+
 function wideCampaign(){
  let seed=3102084036,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n},results=[];
  for(let n of [24,48,96,192])for(let d of [6,9])for(let t=0;t<4;t++){let C=[],keys=new Set;for(let phase=0;phase<d;phase++){let block=null;for(let trial=0;trial<1000&&!block;trial++){let a=Array.from({length:n},(_,i)=>i);for(let i=n-1;i>0;i--){let j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}let b=[];for(let i=0;i<n;i+=3)b.push(a.slice(i,i+3).sort((u,v)=>u-v));if(b.every(s=>!keys.has(s.join(","))))block=b}ck(block,"regular generator");for(let s of block){keys.add(s.join(","));C.push(s)}}for(let i=C.length-1;i>0;i--){let j=rnd(i+1);[C[i],C[j]]=[C[j],C[i]]}
- let runs=["universal","point","monotone","signed"].map(mode=>acquire(n,C,2000000,{mode,localCap:mode==="signed"?150000:60000}));results.push({n,d,t,runs})
+ let runs=["universal","point","monotone","signed"].map(mode=>acquire(n,C,2000000,{mode,localCap:mode==="signed"?150000:60000}));results.push({n,d,t,runs,adaptive:adaptive(n,C,2000000,{seed:369+t})})
  }return results
 }
 
-module.exports={source,relation,counts,campaign,acquire,wideCampaign,signedRepair,signedCampaign};
+module.exports={source,relation,counts,campaign,acquire,wideCampaign,signedRepair,signedCampaign,adaptive};
 if(require.main===module)console.log(JSON.stringify({small:campaign(),signed:signedCampaign(),wide:wideCampaign()}));
