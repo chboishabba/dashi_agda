@@ -1713,3 +1713,21 @@ theorem matchedCutDrift (a g b : ℝ) (hb : 0 < b) :
   <;> ring
 
 end DASHI.YM.ScalarScoreTime
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- TG130 CH2. Cancellation after integrating the common heat derivative by parts. -/
+theorem cutHeatCancellation (p f dp df : ℝ) :
+    -2*df*(dp*f+p*df) + 2*f*df*dp = -2*p*df^2 := by
+  ring
+
+/-- TG130 CH5. Fourth-moment slack for the single-edge contraction. -/
+theorem cutHeatFourth (a d : ℝ) :
+    a^4+6*a^2*d^2/16+4*a*d^3/64+d^4/256 ≤ (a^2+d^2)^2 := by
+  have h : (a^2+d^2)^2 - (a^4+6*a^2*d^2/16+4*a*d^3/64+d^4/256) =
+      (a*d-d^2/32)^2 + 5/8*(a*d)^2 + 1019/1024*d^4 := by ring
+  apply sub_nonneg.mp
+  rw [h]
+  positivity
+
+end DASHI.YM.ScalarScoreTime

@@ -2986,5 +2986,15 @@
     "validation": "Symbolic drift, Haar and projected quadratures, 240 finite paired trials and 33,850 regression checks passed. Scalar Lean source only. No kernel replay or independent acceptance.",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "latestCutHeatTG130": {
+    "entryHead": "0293f06988f09183ad2b4de0cc62ff436d5e9975",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408CutHeat20261214.md",
+    "derived": "CH1–10 isolate the surviving common exterior covariance and bypass intermediate drift by heat observations of both physical cuts. Both tails are paid relative to padded norms on the late witness calendar. For defining SU(2), gauge cancellation and the original joint moment extend the noisy bound to n exp(-24t)=beta²/log(2+beta). At fixed multiples of beta² the orbit Gram has a uniform exponential inner-product limit on good inputs.",
+    "remaining": "The transverse signed CH6 integral in the remaining window is open. CH10 exposes the spatial action covariance at the crossover. No BC5 or B2/L5 promotion. Other gates unchanged. Both Clay flags false.",
+    "validation": "Symbolic identities, 84 coupled controls on each of two grids, four disjoint SU(2) square quadratures, 240 prior paired trials and 33,850 regression checks passed. Scalar Lean source only. No kernel or independent verification.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }
