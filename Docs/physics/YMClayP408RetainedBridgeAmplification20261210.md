@@ -3077,3 +3077,77 @@ The limitation is essential. For the positive symmetric two-state transfer with 
 Close the finite-cutoff intermediate path-zero guard on analytic paths for TG91–92. Establish strict finite-cutoff original BC5 margin for fixed finite families of literal nonconstant slice marks, but retain the actual uniform physical B2.1b–e/B2.2/L5 obligations: neither the signed regular neutral interaction nor a common physical delta_G has been bounded. The previously proved endpoint approximation and source clock hypotheses remain necessary. Both Clay flags false. Separate A0/C1/G1 and B1/B3/V1/V2 unchanged. No new terminal requirement.
 
 Verification: [exact checker](../../scripts/check_ym_analytic_midpoint_path.py), local Python/SymPy with OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 timeout 90s, 1444 exact symbolic/rational controls PASS (common analytic zeros, radial derivative cancellation, strict positive finite transfer contrasts, finite-dimensional Gram margin, and slow-mode degeneration). These checks do not prove a continuum or all-group gap. Local zero-crossing visualization rendered and inspected. Scalar Lean arithmetic extended, source-written only; no kernel replay or CI, continuous Wilson integration or master mutation. 
+
+
+## TG94 — joint cube score payment and direct source frontier reconciliation
+
+13 December 2026. Johl Brown / DASHI, ChatGPT-assisted. Entry #1589 e06739e0, master 259b1632; #1536 and #1557 merged, #1444 open. Read actual active owners BA53–68, BA91–94, BC5, PV1–6, ER1–6, AZ1–3, SY2 and the 12 December direct B source audit. Master roadmap at this base is older and lacks BA94/TG93; do not regress active owner status to master. Classical conditional expectation, variance decomposition, conditional Cauchy–Schwarz, exponential Markov and tail integration. Wilson, Phys. Rev. D 10 (1974) 2445, DOI 10.1103/PhysRevD.10.2445; original Balaban and pinned October donor/review provenance retained. The joint conditional source below is a DASHI deduction on the actual cube factorization, not a new independent terminal criterion.
+
+### 1. Reconcile the previously paid parts of B and distinguish the paths
+
+The [BA91–94 analytical owner](YMClayP408ContinuousBlockWeld20261211.md#ba9194--literal-donor-calibrated-word-cap-and-all-group-private-response-on-the-complete-restoration-path-12-december-2026), and the [direct B source audit](YMClayTerminalFixedSmearUrsellCylinder20261208.md#12-december-2026--direct-b-source-closure-audit-and-backward-slow-witness-test-supersedes-broad-b1b3-open-labels), already supply the literal fixed-smear word/stencil, polynomial raw sup cap, reflected adjoint and moment/reference-cap adapter, and the same selected H/dense future-word/vacuum receiver at the adopted donor scope. They are not a transitive trust audit or independent construction of A/C. No need to list B1/B3 as entirely missing on this route. They still require actual donor applicability, L5 and the stipulated acceptance and source correspondence.
+
+BA92–94 already pay the all-group private cross-gap conditional covariance and its full derivative error superpolynomially at fixed physical period across the anisotropic s in [0,beta] spatial-restoration interval. The calibrated donor words are fixed as functions on this path. The temporal-only anchor for the signed UNNORMALIZED filter is also paid. On the exact BA68/94 carrier, the remaining integral for any signed linear combination of separated covariances is the combined outer cumulant and the two moving conditional-mean terms. At fixed p its private error vanishes mesh first, and hence is also zero relative to a positive limiting hypothetical late-witness D_j. Do not repeat the all-group private switching proof or require a separate norm bound for each outer term. BA55 localizes the original homogeneous-point predictors; BA68/94 establishes the stated full-path cross-gap result, not a uniform contraction of the collective retained exterior. B2.1b moving conditional means are NOT the already-paid private cross-gap covariance.
+
+Important path guard: the BA94 anchor is an absolute vanishing signed-filter estimate, NOT a positive lower bound for the normalized angle alpha=atan2(sqrt(E),sqrt(D)). Both E and D can tend to zero there. TG91–93 remove analytic zero and replacement guards but do not supply an anchor angle or a common signed angle estimate. Nor may the isotropic log-beta derivative of ER1 be inserted into the anisotropic s integral. The direct signed-filter restoration path of BA94 may bypass all angle-specific auxiliary obligations. Hold the final calibrated mark functions fixed and normalize, if needed, by the final positive D_j, not the vanishing anchor. There is still one dynamical producer: actual collective relative physical loss. No inference from fixed-cutoff AZ3 to L5.
+
+### 2. Combine the moving mark and endpoint likelihood before bounding either
+
+On exactly ER1's full original Wilson law, retain Q, B, R=Q join B, W=P_Q A, X0=P_B W, Z0=((1-r0)X0_U,-r0 X0_V), and put z=P_Q Z0. Use real part for complex inner products. Let q_c be the full private coordinate inventory of cube c and B reveal separate subfields within the cubes, as in ER2; if the coordinate-factorization guard fails, keep ER1 instead. Let
+
+    d_c=P_(Q,q_c) A-W,
+    u_c=P_(Q,q_c) Z0-z,
+    g_c=Re(<z,d_c>+<u_c,W>),
+    h_c=S_c-P_Q S_c.
+
+Here z,W are Q-measurable and P_Q d_c=P_Q u_c=P_Q g_c=P_Q h_c=0. Because Z0 is B-measurable and Q-conditioned cubes factor, P_(Q,q_c) Z0 depends on q_c only through the extra B-subfield of that cube. In particular u_c=0 for unaffected cubes. A cube on which the mark does not depend has d_c=0. Both cancellations occur on the original law without changing the exterior distribution.
+
+The contribution of the moving generated mark for cube c is -Re E <z,Cov(A,S_c|Q)> = -E Re <z,d_c> h_c. The endpoint likelihood term is -Re E <Z0,W (P_R S_c-P_Q S_c)> = -E Re <u_c,W> h_c, by the conditional tower and the same factorization. Thus the two terms combine on each cube before any modulus:
+
+    J_private = sum_c E[g_c h_c].                         (JC1)
+
+More precisely the exact full ER1 numerator becomes
+
+    N0 dot r0/2 = Re E <z,P_Q dot A-W S_Q>
+                  + (1/2) E Re <Z0,X0> S_B
+                  - J_private.                           (JC2)
+
+The common scalar c cancels because E Re <z,W>=E Re <Z0,X0>=0. The endpoint score term is positive in this derivative convention, not a second negative full-law score. Every untouched face and both adjacent partition contributions remain in S_Q. This is the same exact generated response, not a deletion of the collective grid covariance.
+
+The centered scalars g_c and h_c are functions of Q and the respective one-cube coordinates. Distinct cubes are conditionally independent. Consequently
+
+    Gamma(Q)=sum_c E[g_c^2|Q] = E[(sum_c g_c)^2|Q],
+    V(Q)=sum_c Var(S_c|Q) = E[(sum_c h_c)^2|Q],
+    |J_private| <= E sqrt(Gamma(Q) V(Q)).                  (JC3)
+
+One may use the sharper sum_c E sqrt(E[g_c^2|Q] Var(S_c|Q)). Cubes with g_c=0 cost nothing and may be omitted from V. By orthogonality of the actual one-cube projections,
+
+    Gamma <= 2 (||z||^2 Var(A|Q)+||W||^2 Var(Z0|Q)).        (JC4)
+
+Use the exact Gamma rather than JC4 whenever the two terms cancel; charging the moving mark and likelihood independently loses that cancellation. These are conditional variances of the original law and include nonlinear mark interactions; no replacement by a product law of the retained planes. In particular the sum of variances, not the square of the total cube pressure, appears. This bounds the JOINT private tangent inside ER1, not the entire B2 signed outer term.
+
+### 3. Pay only the local time inventory of the joint cube score
+
+At the TG89 isotropic fixed-period switching calendar, choose for each cube a deterministic near inventory I_c of its original faces covering the time support of A, the additional B coordinates and sufficient switch padding. The time support must include literal time-extended words and junction frames. For omitted faces demand the actual CB3/ER4 cut guard: enough disjoint switches separating the face from the complete mark and from the additional B coordinates whenever the corresponding term is nonzero. If a face cannot satisfy both requisite guards retain it. No localization of a nonlocal dyadic band test is asserted. Write L_c=sum_(p in I_c) X_p for the complete positive deficit score over this retained time inventory, n_c=|I_c|, with untouched factors not included.
+
+For an omitted face the moving-mark pairing is bounded by the CB3 conditional covariance L1 estimate times the actual sup of z. For the likelihood term use ER4 times the actual sup of Z0 and W. All relevant sup caps are polynomial on the admitted fixed donor calendar (BA91). Sum over polynomially many original faces and use the superpolynomial CB3 bound. Thus JC1 can replace S_c by L_c, with O(a^K) error for every K at fixed physical period and j on that admitted isotropic calendar. Do not assume this on an arbitrary changing coupling path; the separate BA93 path theorem has its own collar and moment hypotheses. In particular the conditional variance budget now uses just the near scores L_c, not the entire time extent of the cube. For literal fixed-time insertions the near slab can be thin in physical time; for time-extended marks retain their whole support, not just its boundary.
+
+The original all-set moment input E exp(theta sum_(p in I) X_p)<=exp(J_* |I|) gives a conditional variance estimate on the actual Q marginal without assuming an all-set bound conditional on Q. Set k_c(Q)=log P_Q exp(theta L_c), so k_c>=0. For u>=0,
+
+    P(theta L_c >= k_c+u | Q) <= exp(-u).
+
+Tail integration gives Var(L_c|Q)<=E[L_c^2|Q]<=(k_c^2+2k_c+2)/theta^2. By the original annealed moment and Markov,
+
+    P_Qlaw(k_c>J_* n_c+ell) <= exp(-ell).
+
+For ell=log(1/a)^2 and polynomial number of cubes the union event has superpolynomial probability. No independence of the Q-marginal events required. On its complement, writing b_c=J_* n_c+ell,
+
+    V_near(Q) <= theta^-2 sum_(c with g_c nonzero) (b_c^2+2 b_c+2). (JC5)
+
+Empty near inventory has exact zero score. Exceptional deletion is after JC1, using the actual polynomial caps (not a renormalized good-event law); at fixed p,j with positive limiting N0 it is also negligible in the normalized response. The good-event bound by JC3 with V_near and the actual Gamma is a quantitative localized joint-score budget, independent of the time length of omitted interiors. Its face counts, Gamma and normalization can still diverge on the physical limit; no sign or o(D_j) claimed. It is not necessary to prove separate absolute payments for B2.1b and B2.1c if the exact joint signed response is controlled instead.
+
+### 4. Remaining decisive physical estimate
+
+The updated controlling direct-source ledger is: B1/B3 source adapters at audited conditional scope; private cross-gap and temporal-only unnormalized anchor paid at BA91–94 scope; B2.1a local innovation and B2.1e weak recovery paid at TG90–91 scope; exact generated replacement and analytic continuation at TG92–93 scope. JC1–5 combine and localize the moving/private likelihood tangent with an actual quantitative variance budget. Its physical relative size, complete S_Q/S_B collective covariance, PV6 exterior mean and mixed rectangle, and weak-channel physical loss are not yet controlled. These are components of one L5 estimate, not independent compulsory theorems. Use the actual direct signed BA94 filter or BC5 midpoint loss, preserving both marks and all retained interactions. In particular no claim of a positive anchor angle, no separate uniform K_F gap, no need to independently finish the optional angle route. A0/C/G1 physical group/application and V1/V2 independent acceptance separate; both flags false.
+
+Verification: [checker](../../scripts/check_ym_joint_cube_score.py), local OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 timeout 90s, 10024 exact Fraction assertions PASS on 120 deterministic conditionally independent nonnested finite-law fixtures, exact full changing-law derivative, joint cube score, invisible endpoint component, conditional orthogonality, variance bound, and cancellation arithmetic. They do not verify continuous Wilson equilibrium or inherited switching/moment hypotheses. [Visualization](figures/YMJointCubeScore.svg) rendered and inspected. Lean scalar identities source-written only, no kernel executable, CI or master mutation.

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="470" viewBox="0 0 900 470">
+<rect width="900" height="470" fill="#f9fafb"/><g font-family="DejaVu Sans,sans-serif" fill="#17243b">
+<text x="35" y="42" font-size="25" font-weight="bold">Combine the two signed corrections inside each cube</text>
+<text x="35" y="69" font-size="15">The common retained grid Q fixes the conditional law; different cubes are then independent.</text>
+<rect x="35" y="95" width="830" height="215" rx="12" fill="#e5edf5" stroke="#60788e"/>
+<g font-size="17" font-weight="bold"><text x="65" y="124">Cube 1</text><text x="337" y="124">Cube 2</text><text x="609" y="124">Cube 3</text></g>
+<g stroke="#64748b" fill="#fff"><rect x="55" y="140" width="245" height="145" rx="8"/><rect x="327" y="140" width="245" height="145" rx="8"/><rect x="599" y="140" width="245" height="145" rx="8"/></g>
+<g font-size="15"><text x="69" y="166">Moving mark contribution</text><text x="69" y="191">+ endpoint contribution</text><text x="341" y="166">Moving mark contribution</text><text x="341" y="191">+ endpoint contribution</text><text x="613" y="166">No mark or endpoint</text><text x="613" y="191">innovation in this cube</text></g>
+<g font-size="19" font-weight="bold" fill="#0b766d"><text x="69" y="234">Joint G₁</text><text x="341" y="234">Joint G₂</text><text x="613" y="234">G₃ = 0</text></g>
+<g font-size="13"><text x="69" y="259">Pair with centered local score</text><text x="341" y="259">Pair with centered local score</text><text x="613" y="259">No private pairing cost</text></g>
+<path d="M178 286 V337 M450 286 V337 M721 286 V337 M178 337 H721" stroke="#60788e" stroke-width="2" fill="none"/>
+<rect x="35" y="350" width="830" height="90" rx="10" fill="#fff" stroke="#60788e"/><text x="55" y="379" font-size="18" font-weight="bold">Sum conditional variances, not the square of the whole score.</text><text x="55" y="405" font-size="15">Cross-cube private terms cancel by conditional independence. Distant-time score faces can be removed</text><text x="55" y="425" font-size="15">at the inherited fixed-period switch scope. The collective grid law remains interacting.</text>
+</g></svg>

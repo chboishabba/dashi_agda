@@ -1133,3 +1133,18 @@ theorem commonRadialTangent (f df e de n dn : ℝ) :
   ring
 
 end DASHI.YM.ScalarScoreTime
+
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- TG94: combine moving-mark and endpoint terms before pairing.
+The conditional independence and locality arguments are analytical. -/
+theorem jointCubeScorePairing (a b h : ℝ) :
+    a*h+b*h=(a+b)*h := by ring
+
+/-- Charging the two source contributions separately loses cancellation. -/
+theorem jointCubeScoreEnvelope (a b : ℝ) :
+    (a+b)^2 ≤ 2*(a^2+b^2) := by
+  nlinarith [sq_nonneg (a-b)]
+
+end DASHI.YM.ScalarScoreTime
