@@ -20,6 +20,9 @@ import DASHI.Education.IntersectionalIndexedConsumerResidualCubeExact as Cube
 import DASHI.Education.IntersectionalLatentRelationalInterfaceExact as Latent
 import DASHI.Core.ConsumerDescentMinimalObserverExact as D
 open import Data.List.Membership.Propositional using (_∈_)
+open import Relation.Nullary using (Dec; yes; no)
+import Data.Nat.Properties as NatP
+import DASHI.Education.DigitalESDDependencyScopedWorldRevisionExact as Rev
 
 Part : Set
 Part = E.StudyPart E.getenetStudy
@@ -320,3 +323,157 @@ reportedTableRoundedComponents = 23 + 20 + 18 + 16 + 16 + 4 + 2
 
 roundedComponentsAre99 : reportedTableRoundedComponents ≡ 99
 roundedComponentsAre99 = refl
+
+
+-- A finite exact-address write, not a whole-world dependency verdict.
+-- Indices are derived local enumeration codes, not participant identities.
+
+partIndex : Part → Nat
+partIndex E.originalQuestions = 0
+partIndex E.socialConstructivistTheory = 1
+partIndex E.eligiblePopulationAndSampling = 2
+partIndex E.openResponseInstrument = 3
+partIndex E.codingAndThematicMethod = 4
+partIndex E.researcherPositionality = 5
+partIndex E.autonomyAndFlexibility = 6
+partIndex E.accessibleResources = 7
+partIndex E.communityAndInteraction = 8
+partIndex E.scaffoldingAndGuidance = 9
+partIndex E.selfOrganisation = 10
+partIndex E.negativeAndOutlierResponses = 11
+partIndex E.boundedOriginalInterpretation = 12
+partIndex E.unobservedAndExcludedPositions = 13
+partIndex E.researcherRecomposition = 14
+
+partFromIndex : Nat → Part
+partFromIndex 0 = E.originalQuestions
+partFromIndex 1 = E.socialConstructivistTheory
+partFromIndex 2 = E.eligiblePopulationAndSampling
+partFromIndex 3 = E.openResponseInstrument
+partFromIndex 4 = E.codingAndThematicMethod
+partFromIndex 5 = E.researcherPositionality
+partFromIndex 6 = E.autonomyAndFlexibility
+partFromIndex 7 = E.accessibleResources
+partFromIndex 8 = E.communityAndInteraction
+partFromIndex 9 = E.scaffoldingAndGuidance
+partFromIndex 10 = E.selfOrganisation
+partFromIndex 11 = E.negativeAndOutlierResponses
+partFromIndex 12 = E.boundedOriginalInterpretation
+partFromIndex 13 = E.unobservedAndExcludedPositions
+partFromIndex 14 = E.researcherRecomposition
+partFromIndex _ = E.originalQuestions
+
+partRoundTrip : (p : Part) → partFromIndex (partIndex p) ≡ p
+partRoundTrip E.originalQuestions = refl
+partRoundTrip E.socialConstructivistTheory = refl
+partRoundTrip E.eligiblePopulationAndSampling = refl
+partRoundTrip E.openResponseInstrument = refl
+partRoundTrip E.codingAndThematicMethod = refl
+partRoundTrip E.researcherPositionality = refl
+partRoundTrip E.autonomyAndFlexibility = refl
+partRoundTrip E.accessibleResources = refl
+partRoundTrip E.communityAndInteraction = refl
+partRoundTrip E.scaffoldingAndGuidance = refl
+partRoundTrip E.selfOrganisation = refl
+partRoundTrip E.negativeAndOutlierResponses = refl
+partRoundTrip E.boundedOriginalInterpretation = refl
+partRoundTrip E.unobservedAndExcludedPositions = refl
+partRoundTrip E.researcherRecomposition = refl
+
+partEq : (p q : Part) → Dec (p ≡ q)
+partEq p q with NatP._≟_ (partIndex p) (partIndex q)
+... | yes eq = yes (trans (sym (partRoundTrip p))
+  (trans (cong partFromIndex eq) (partRoundTrip q)))
+... | no ne = no (λ eq → ne (cong partIndex eq))
+
+axisIndex : Axis → Nat
+axisIndex E.pedagogyAndLearning = 0
+axisIndex E.participantVoice = 1
+axisIndex E.effectiveDisabilityAccess = 2
+axisIndex E.consequentialDecisionAuthority = 3
+axisIndex E.materialEcologicalBurden = 4
+axisIndex E.temporalInstitutionalDurability = 5
+axisIndex E.researcherEpistemicPosition = 6
+
+axisFromIndex : Nat → Axis
+axisFromIndex 0 = E.pedagogyAndLearning
+axisFromIndex 1 = E.participantVoice
+axisFromIndex 2 = E.effectiveDisabilityAccess
+axisFromIndex 3 = E.consequentialDecisionAuthority
+axisFromIndex 4 = E.materialEcologicalBurden
+axisFromIndex 5 = E.temporalInstitutionalDurability
+axisFromIndex 6 = E.researcherEpistemicPosition
+axisFromIndex _ = E.pedagogyAndLearning
+
+axisRoundTrip : (p : Axis) → axisFromIndex (axisIndex p) ≡ p
+axisRoundTrip E.pedagogyAndLearning = refl
+axisRoundTrip E.participantVoice = refl
+axisRoundTrip E.effectiveDisabilityAccess = refl
+axisRoundTrip E.consequentialDecisionAuthority = refl
+axisRoundTrip E.materialEcologicalBurden = refl
+axisRoundTrip E.temporalInstitutionalDurability = refl
+axisRoundTrip E.researcherEpistemicPosition = refl
+
+axisEq : (p q : Axis) → Dec (p ≡ q)
+axisEq p q with NatP._≟_ (axisIndex p) (axisIndex q)
+... | yes eq = yes (trans (sym (axisRoundTrip p))
+  (trans (cong axisFromIndex eq) (axisRoundTrip q)))
+... | no ne = no (λ eq → ne (cong axisIndex eq))
+
+replaceAt : (p : Part) (a : Axis) → ExactArtifactAdmission p a →
+  W.AccountedStudyWorld scope → (q : Part) (b : Axis) →
+  W.PartAxisAccounting scope E.getenetStudy q b
+replaceAt p a receipt before q b with partEq q p | axisEq b a
+... | yes refl | yes refl = admitExact receipt
+... | yes _ | no _ = W.accounting before E.getenetStudy q b
+... | no _ | _ = W.accounting before E.getenetStudy q b
+
+replaceWorld : (p : Part) (a : Axis) → ExactArtifactAdmission p a →
+  W.AccountedStudyWorld scope → W.AccountedStudyWorld scope
+replaceWorld p a receipt before = W.accounted-study-world
+  (λ { E.getenetStudy q b → replaceAt p a receipt before q b })
+
+targetInstalled : (p : Part) (a : Axis) (receipt : ExactArtifactAdmission p a)
+  (before : W.AccountedStudyWorld scope) →
+  W.accounting (replaceWorld p a receipt before) E.getenetStudy p a ≡ admitExact receipt
+targetInstalled p a receipt before with partEq p p | axisEq a a
+... | yes refl | yes refl = refl
+... | yes refl | no ne = ⊥-elim (ne refl)
+... | no ne | _ = ⊥-elim (ne refl)
+
+otherPartRetained : (p q : Part) (a b : Axis)
+  (receipt : ExactArtifactAdmission p a) (before : W.AccountedStudyWorld scope) →
+  (q ≡ p → ⊥) → replaceAt p a receipt before q b ≡ W.accounting before E.getenetStudy q b
+otherPartRetained p q a b receipt before different with partEq q p | axisEq b a
+... | yes eq | _ = ⊥-elim (different eq)
+... | no _ | _ = refl
+
+otherAxisRetained : (p q : Part) (a b : Axis)
+  (receipt : ExactArtifactAdmission p a) (before : W.AccountedStudyWorld scope) →
+  (b ≡ a → ⊥) → replaceAt p a receipt before q b ≡ W.accounting before E.getenetStudy q b
+otherAxisRetained p q a b receipt before different with partEq q p | axisEq b a
+... | yes _ | yes eq = ⊥-elim (different eq)
+... | yes _ | no _ = refl
+... | no _ | _ = refl
+
+-- Physical point-write isolation is weaker than dependency isolation.
+-- A governed committed revision must additionally pay the original
+-- dependency-closure contract. Fix ownership/Depends before the receipt;
+-- actual dependent cells may need revalidation or reopening.
+record GovernedReviewCommit
+  (Artifact : Set) (Depends : Artifact → Artifact → Set)
+  (owner : Part → Axis → Artifact)
+  (before : W.AccountedStudyWorld scope) (p : Part) (a : Axis) : Set₂ where
+  field
+    exactReview : ExactArtifactAdmission p a
+    after : W.AccountedStudyWorld scope
+    reviewedAtTarget :
+      W.accounting after E.getenetStudy p a ≡ admitExact exactReview
+    revisionReceipt : Rev.DependencyGovernedResearchWorldRevision
+      scope Artifact Depends before after
+    changedIsTarget : Rev.changed revisionReceipt ≡ owner p a
+    fixedOwner : (q : Part) (b : Axis) →
+      Rev.addressOwner revisionReceipt E.getenetStudy q b ≡ owner q b
+
+-- Neither exact source coordinates nor point-update code supplies an
+-- independent reviewed receipt or the actual dependency relation.
