@@ -278,7 +278,7 @@ function productiveRankReduction(ids,rowList,cut,cap=1000000,terminalOnly=false)
       for(const j of source.get(v)){
        if(!target.has(j)||degree.get(j)!==2){closed=false;continue}
        for(const u of posting.get(j)){
-        pay();
+        pay();if(u===v)continue;
         if(!color.has(u)){color.set(u,1-color.get(v));todo.push(u);component.push(u)}
         else if(color.get(u)===color.get(v))bipartite=false;
        }
