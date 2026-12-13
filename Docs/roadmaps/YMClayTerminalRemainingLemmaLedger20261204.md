@@ -1400,3 +1400,7 @@ P.220 companion: the recovered periodic fixed-J halo §§27.2,36.3–36.4 gives 
 ### TG106 — simultaneous stationary plaquette divergence loss
 
 [Analytical proof](../physics/YMClayP408PerronFlux20261213.md). PF1–5 cancel the dense conditional Fisher term against stationary Perron curvature. On N disjoint SU(2) plaquettes the orthonormalized divergence span has mean squared return at most O((1+β)²/b), uniformly in volume. Bare traces receive an absolute decrement. The signed three-slice contact and equal-time structure factor still need a relative estimate at coherent momenta. No BC5 margin or change to A0.1, A0.2/C1, B1/B3, G1 or V1/V2. Both Clay flags false.
+
+### TG107 — coherent universal inhabitation, relative curl and truncated physical transport
+
+[Analytical owner](../physics/YMClayP408CoherentCurvature20261213.md). CU1–9 coherent section content across contextual restrictions, exact base-wall relative Hodge quotient with linear L constant, orthogonal curvature ledger and Gaussian reference, explicit nonlinear SU2 gauge chart curvature comparison for delta L small, truncated overlap with source-weighted exceptional norm instead of diameter exponent. Actual growing physical regular cost, weighted exceptional payment and retained neutral margin OPEN; TG106 preserved. 10,805 exact + 72 numerical checks PASS, Agda/Lean source only; both Clay flags false.

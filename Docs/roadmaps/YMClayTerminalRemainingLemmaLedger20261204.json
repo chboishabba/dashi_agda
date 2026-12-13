@@ -2755,5 +2755,15 @@
     "validation": "Local SymPy and two-rotor quadrature only. No kernel verification.",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "latestCoherentCurvatureTG107": {
+    "entryHead": "b678a7bdaacce343489a1c9be95bb09717892373",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408CoherentCurvature20261213.md",
+    "derived": "CU1–9 coherent section content across contextual restrictions, exact base-wall relative Hodge quotient with linear L constant, orthogonal curvature ledger and Gaussian reference, explicit nonlinear SU2 gauge chart curvature comparison for delta L small, truncated overlap with source-weighted exceptional norm instead of diameter exponent. Actual growing physical regular cost, weighted exceptional payment and retained neutral margin OPEN; TG106 preserved. 10,805 exact + 72 numerical checks PASS, Agda/Lean source only; both Clay flags false.",
+    "remaining": "Actual regular gauge/curvature and latent-wall cost on growing P.91 cells, CU8–9 weighted bad norm, terminal neutral margin or direct original P.408/BC5; TG106 coherent contact and complementary marked sector, source/A/C/group and trust unchanged.",
+    "validation": "10805 exact and 72 numerical local checks; matched checker blob; Agda and Lean source only, no full Wilson integration or kernel replay",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }

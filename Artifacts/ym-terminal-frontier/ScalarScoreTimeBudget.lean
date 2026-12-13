@@ -1302,3 +1302,19 @@ theorem separatorCoordinateEnergy (h x b : ℝ) (hh : h ≠ 0) :
   <;> ring
 
 end DASHI.YM.ScalarScoreTime
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- TG107 CU6. Scalar absorption with a positive remaining coefficient.
+The cubical Hodge and quaternion derivative estimates are analytical. -/
+theorem coherentCurlAbsorb (x h k r t : ℝ)
+    (hx : x ≤ h + k*r + t*x) : (1-t)*x ≤ h+k*r := by
+  linarith
+
+/-- TG107 CU7. Truncated good and bad amplitudes retain the cross term
+through the triangle/Young estimate. Conditional coupling is analytical. -/
+theorem truncatedOverlapYoung (g e : ℝ) :
+    (g+e)^2 ≤ 2*g^2+2*e^2 := by
+  nlinarith [sq_nonneg (g-e)]
+
+end DASHI.YM.ScalarScoreTime
