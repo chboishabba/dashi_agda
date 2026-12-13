@@ -349,3 +349,128 @@ predecessor-lifting laws; analytical/executed reference for explicit
 finite minimal/mandatory acquisition. Arbitrary infinite acquisition,
 compact representation cost, domain authorization and kernel acceptance
 remain open. No Clay promotion.
+
+
+## Affine implicit acquisition — 14 December follow-on
+
+Entry 6251e002b8965831fe9ae3a8586a3145d611ba84. Existing donor
+[F3Subspace](../../DASHI/Foundations/FiniteLinear/F3Subspace.agda)
+provides kernel and linear image predicates;
+[PNPF3SyndromeBoundaryExact](../../DASHI/Mathematics/Complexity/PNPF3SyndromeBoundaryExact.agda)
+provides the exact vector difference, cancellation and restoration laws.
+PNPIntrinsicPatchImageExact retains systematic image witnesses.
+GenericFuturePartitionRefinementExact and
+FiniteRankedRefinementStabilizationExact retain their existing stability
+and rank owners. These are native source owners, not new attributions.
+Classical finite-dimensional linear algebra and Gaussian elimination
+supply the algorithm; this round adds the packet-specific weld and
+executed matrix acquisition, not an external theorem novelty claim.
+No new external source acquisition. Prior attribution policy retained.
+
+### Largest admissible hidden subspace
+
+For finite contexts with V_c = F3^n_c, affine edge maps T_a(x)=A_a x+b_a,
+and linear consumers O_c, seek linear codes R_c with kernel K_c.
+Consumer sufficiency requires K_c subset ker O_c. Forward factorisation
+requires A_a K_c subset K_d. Actual predecessor lifting requires the
+reverse inclusion K_d subset A_a K_c. Indeed choose a representative
+x0 of the source code; if y has the required target code then
+y-T_a(x0) lies in K_d. Solve A_a u=y-T_a(x0) with u in K_c and return
+x0+u. Conversely for any k in K_d, start at the zero source code and
+target T_a(0)+k, apply the predecessor lift, and obtain a kernel
+preimage of k. Hence the exact condition is A_a K_c=K_d.
+The new Agda Affine module constructs the forward factor and lift from
+the two inclusions, using the existing vector restoration laws and
+FibreCompleteImage. The converse is analytical here.
+
+Start X_c=ker O_c and iterate
+X'_c = X_c intersect all incoming A_a X_b intersect all outgoing
+A_a^(-1) X_d. This is a descending subspace refinement, not a fine-state
+search. Every exact kernel family within the initial kernels survives
+every round. At stability both inclusions hold, so the stable family
+is the largest such family. Agda Kernels.refine, survives, stableExact,
+allRounds and greatest reuse the F3Subspace carrier; proof of rank
+termination is analytical and tested by the matrix implementation.
+
+In row coordinates R_c (X_c=ker R_c) the forward update adds rows R_d A_a
+to R_c; backward update adds a basis of the annihilator of A_a X_c
+to R_d. RREF after each simultaneous round normalizes the basis.
+Each strict round increases total row rank by at least one, bounded by
+D=sum_c n_c. All calculations are exact mod 3. A straightforward
+dense implementation is polynomial in dimensions and explicit matrix
+inventory (e.g. O(D^4 (E+C+1)) field operations after row-normalizing
+the initial inputs, using cubic elimination per round and accounting
+for incident stacked rows). No claim of optimal implementation time.
+The result is the coarsest translation-invariant linear quotient for
+the declared observations, not necessarily the coarsest arbitrary
+nonlinear partition. Constant map on F3 with constant consumer:
+blocks {0},{1,2} form an exact nonlinear two-class quotient whereas
+the exact linear code must distinguish all three. This negative
+control is retained. Nor does the theorem promise polynomially many
+quotient classes: a rank-r code has 3^r classes.
+
+### Direct implicit greatest packet, no quotient enumeration
+
+For initial affine allowed sets X_c={x:R_c x=t_c}, the existing Prune
+step stays in the class of affine sets (or becomes empty). For each
+edge the outgoing obligation is R_d A_a x=t_d-R_d b_a.
+Given a point x0 of X_c and kernel basis K_c, its exact incoming
+image at the target is A_a x0+b_a+A_a K_c. If H annihilates A_a K_c,
+the incoming constraint is H y=H(A_a x0+b_a).
+Intersect these with the old equations and normalize by RREF.
+An inconsistent system in any context excludes all nonempty packets.
+Otherwise every strict round reduces total affine dimension by at
+least one, giving the same polynomial rank bound plus final check.
+At stability the result is the greatest coherent packet within the
+original allowed sets, including among NON-affine packets, because
+this is precisely the original Prune operator and all packets survive.
+Seed feasibility is exact membership of the seed in this greatest
+packet; an absent seed cannot be rescued by a different packet.
+This does not solve minimum-cardinality packet or atomic selection.
+Arbitrary deletion from a coset need not remain affine, so do not
+transfer the previous explicit finite mandatory/minimal deletion
+algorithm to this compact representation without further work.
+
+AffineAllowed.toIncoming/fromIncoming construct the actual source
+preimage and prove both implications between the existing Prune and
+linear-image equation semantics. No new packet definition. RREF
+acquisition is executed reference code, not a kernel-verified Agda
+matrix solver. Nonempty source points, full-row-rank output maps and
+their covers are the explicit algebraic hypotheses; the matrix
+algorithm computes the relevant bases/points. No universal nonlinear
+implicit acquisition bound.
+
+### Verification
+
+[New source](../../DASHI/Reasoning/AffinePacketQuotientAcquisitionExact.agda):
+18022e1ff291433506e300b52bbd573f5d202294 and
+6b736c0e6473ea41076ec374bfc72102627ad57c.
+[Executed checker](../../scripts/check_affine_packet_quotient.py):
+439d8b590848524fc1620f4919e8c9ccc774ef5f, local Git blob
+5cde05aec486cbd7ef73ecb93b8d9b7dbe9390ce.
+Local 90-second timeout, PASS:
+- 2,916 exhaustive one-edge 2D matrix/observation-space cases,
+  greatest kernel compared to all subspace pairs; actual predecessor
+  witnesses independently checked on fine states.
+- 250 seeded-random 3-context, four-edge 2D networks, independently
+  enumerated all candidate subspace families and checked lifts.
+- 96-coordinate two-context examples, no fine enumeration in solver:
+  ranks (1,1) for identity seams, (1,1)->(1,2)->(2,2) for one
+  rank-losing seam and identity return; respectively 3 and 9 codes.
+- 1,546 affine allowed-set cases against explicit greatest-packet
+  enumeration by original synchronous pruning (1,296 exhaustive 1D
+  and 250 2D random cases).
+- 96-coordinate rank-losing seam, original full allowed sets:
+  two strict rounds produce x_1=0 in both contexts (zero-based
+  coordinate 1), retaining 3^95 inhabitants per context in one
+  equation each. No enumeration in this large case.
+- Nonlinear partition boundary preserved.
+
+Status: sourceBacked affine kernel refinement and exact lift,
+sourceBacked direct affine pruning equivalence; derived and executed
+polynomial implicit acquisition for matrix/affine domain. Kernel
+acceptance, arbitrary nonlinear compact acquisition, arbitrary infinite
+acquisition, general domain authority and optimal/mandatory implicit
+completion remain open. No CI, subagents, merge, or Agda/Lean execution.
+No Clay promotion. The current work narrows the previous cost boundary
+rather than claiming to solve every implicit representation.
