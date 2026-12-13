@@ -298,4 +298,28 @@ function pairHallExchange(k,T,A,p,q,initial,pay,rounds=16){
   cur=w.chosen
  }
 }
-module.exports={pairHallExchange,hallCrossingExchange,hallCutExchange,defectExchange,exchange,weighted,solve,campaign,denseAudit,capacity,capacityCampaign};
+function replayPairHall(k,T,A,certificate,pay=()=>{}){
+ const {p,q,cuts,u,v,value,target}=certificate,r=3-p-q;
+ if(![0,1,2].includes(p)||![0,1,2].includes(q)||p===q||u.length!==k||v.length!==k||!u.every(Number.isSafeInteger)||!v.every(Number.isSafeInteger))return false;
+ let support=new Map();
+ for(const j of A){pay();const t=T[j],key=t[p]*k+t[q];if(!support.has(key))support.set(key,new Set());support.get(key).add(t[r])}
+ let cost=new Map([...support.keys()].map(key=>[key,0])),upper=0;pay(support.size);
+ for(const cut of cuts){
+  let Y=new Set(cut.Y);pay(1+Y.size);
+  if(Y.size!==cut.Y.length||[...Y].some(c=>!Number.isInteger(c)||c<0||c>=k)||!Number.isSafeInteger(cut.weight)||cut.weight<=0)return false;
+  upper+=cut.weight*Y.size;if(!Number.isSafeInteger(upper))return false;
+  for(const [key,cs] of support){let inside=true;pay();for(const c of cs){pay();if(!Y.has(c)){inside=false;break}}if(inside)cost.set(key,cost.get(key)+cut.weight)}
+ }
+ let lower=0;for(let i=0;i<k;i++){pay();lower+=u[i]+v[i]}
+ if(!Number.isSafeInteger(lower)||lower!==value||upper!==target||lower<=upper)return false;
+ for(const j of A){pay();const t=T[j];if(cost.get(t[p]*k+t[q])<u[t[p]]+v[t[q]])return false}
+ return true
+}
+function combinedHall(k,T,A,p,q,initial,pay){
+ const old=hallCrossingExchange(k,T,A,p,q,initial,pay);
+ if(!old.debt||old.cutStatus==="BARRIER")return {...old,pairFallback:false};
+ const z=pairHallExchange(k,T,A,p,q,old.chosen,pay);
+ if(z.cutStatus==="BARRIER"&&!replayPairHall(k,T,A,z.pairCertificate,pay))throw Error("pair Hall replay");
+ return {...z,pairFallback:true,crossingProbes:old.crossingProbes};
+}
+module.exports={combinedHall,replayPairHall,pairHallExchange,hallCrossingExchange,hallCutExchange,defectExchange,exchange,weighted,solve,campaign,denseAudit,capacity,capacityCampaign};
