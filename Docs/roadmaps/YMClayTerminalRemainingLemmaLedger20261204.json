@@ -2695,5 +2695,15 @@
     "validation": "28360 exact local assertions; no kernel or full Wilson integration",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "latestEndpointRevealTG101": {
+    "entryHead": "db4d28a3253459c4f879e9b41d03c3d281597bbd",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408EndpointSwapPurity20261213.md#tg101--the-padded-one-link-gram-and-a-complete-endpoint-reveal",
+    "derived": "EG1–12 padded one-link Gram, raw purity scale, complete martingale reveal, six thin winding predictions paid, normalized staple numerator tail and exact temporal plus moving suffix response.",
+    "remaining": "Signed prefix sum with both temporal and moving suffix terms, common relative BC5 margin or sufficient original P.408 producer. Ordered limits and source, group and verification scope unchanged.",
+    "validation": "92222 new finite controls, 30728 regressions, Lean arithmetic source only",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }

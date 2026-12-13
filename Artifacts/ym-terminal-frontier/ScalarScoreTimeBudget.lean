@@ -1220,3 +1220,19 @@ theorem sheetBernoulliAffinity (a b c d : ℝ)
     _ = 1 := by rw [h,k]; ring
 
 end DASHI.YM.ScalarScoreTime
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- TG101 EG2. Clearing the two-value conditional denominator. -/
+theorem paddedLinkMinor (a b p q : ℝ) :
+    (a^2+b^2)*(p^2+q^2) - (a*p+b*q)^2 = (a*q-b*p)^2 := by ring
+
+/-- TG101 EG3. The replica difference has the positive cross term. -/
+theorem swapDifferenceCross (x y w : ℝ) :
+    w*(x+y)^2 - w*(x-y)^2 = 4*w*x*y := by ring
+
+/-- TG101 EG8. Weighted reveal increment with denominators cleared. -/
+theorem revealIncrement (l r p q : ℝ) :
+    (l+r)*(r*p^2+l*q^2)-l*r*(p+q)^2=(r*p-l*q)^2 := by ring
+
+end DASHI.YM.ScalarScoreTime
