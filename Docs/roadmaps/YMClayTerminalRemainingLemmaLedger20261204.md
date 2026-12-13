@@ -1388,3 +1388,7 @@ P.220 companion: the recovered periodic fixed-J halo §§27.2,36.3–36.4 gives 
 ### TG103 — physical wall assembly (13 December 2026)
 
 [Analytical proof](../physics/YMClayP408WallAssembly20261213.md). WA1–4 assemble disjoint Wilson interiors, wall increments and the shifted return on the original stationary clock. One-sided conditioning pays sech²(mβ) for m deleted spatial links. The sharp compression bound is ργ. Cumulative deletion costs still deteriorate with cutoff. Uniform physical coercivity and signed BC5 remain open. Both Clay flags false. Exact finite Q8 and matrix controls passed. Lean scalar identities await kernel verification.
+
+### TG104 — coupled compatible completions and one physical detail clock
+
+[Analytical owner](../physics/YMClayP408CoupledDetailClock20261213.md). CD1–6 full-space rational amplification of original A1, arbitrary exact-marginal coupled completions, harmonic overlap and conditional inverse-cost / witness-relative detail bound, P.88 chord guard including exact tree-gauge matching, one additive physical clock B=2 sum M_j with terminal retained loss. On stated SU2 calendar single-link detail coefficient tends to one. Actual extensive physical completion coupling, terminal neutral margin, and same-source A/C/group/trust remain OPEN. 4,121 exact controls PASS; Lean source only; both Clay flags false.

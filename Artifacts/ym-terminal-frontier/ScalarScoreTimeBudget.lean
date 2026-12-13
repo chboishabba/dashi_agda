@@ -1266,3 +1266,17 @@ theorem wallUpperDet (c d r : ℝ) :
     (c-c*r)*(d-c*r)-(1-c)*(1-d) = (1-c*r)*(d-1+c-c*r) := by ring
 
 end DASHI.YM.ScalarScoreTime
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- TG104 CD2: weighted prediction error, with denominator cleared.
+The measure coupling and the full-space operator comparison are analytical. -/
+theorem coupledDetailSquare (p q x y z : ℝ) :
+    (p+q)*(p*(x-z)^2+q*(y-z)^2)-p*q*(x-y)^2 =
+      (p*(x-z)+q*(y-z))^2 := by ring
+
+/-- Scalar shared physical clock denominator (CD6). -/
+theorem sharedDetailClockDenominator (b B : ℝ) :
+    B+(b-1)=b-1+B := by ring
+
+end DASHI.YM.ScalarScoreTime

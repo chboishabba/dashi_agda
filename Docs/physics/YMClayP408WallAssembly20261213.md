@@ -62,3 +62,7 @@ The cumulative estimate deteriorates even at one link as β grows. A sharper rou
 ## Local checks
 
 [Exact checker](../../scripts/check_ym_wall_assembly.py) uses two Q8 conjugacy classes as slice coordinates with a product central convolution weighted by 2^Re and a coupled positive endpoint weight u. The reversible kernel is L(x,y)u(y)/(Lu)(x), with stationary weights proportional to class multiplicities times u Lu. This finite control has one temporal factor per coordinate and a nonzero return. It is separate from 4D Wilson equilibrium. Tests cover b=1,2, one- and two-sided conditioning, nonorthonormal physical metrics, trial enclosures, sharpness and a collapsing retained mode. Scalar Lean identities are source only.
+
+### TG104 — coupled compatible completions and one physical detail clock
+
+[Analytical owner](YMClayP408CoupledDetailClock20261213.md). CD1–6 full-space rational amplification of original A1, arbitrary exact-marginal coupled completions, harmonic overlap and conditional inverse-cost / witness-relative detail bound, P.88 chord guard including exact tree-gauge matching, one additive physical clock B=2 sum M_j with terminal retained loss. On stated SU2 calendar single-link detail coefficient tends to one. Actual extensive physical completion coupling, terminal neutral margin, and same-source A/C/group/trust remain OPEN. 4,121 exact controls PASS; Lean source only; both Clay flags false.

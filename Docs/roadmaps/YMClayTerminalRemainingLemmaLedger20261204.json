@@ -2725,5 +2725,15 @@
     "validation": "Exact finite controls only. Lean source only.",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "latestCoupledDetailClockTG104": {
+    "entryHead": "67f9ac194fac4bcf521cf8f45e3ddc1250daf618",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408CoupledDetailClock20261213.md",
+    "derived": "CD1–6 full-space rational amplification of original A1, arbitrary exact-marginal coupled completions, harmonic overlap and conditional inverse-cost / witness-relative detail bound, P.88 chord guard including exact tree-gauge matching, one additive physical clock B=2 sum M_j with terminal retained loss. On stated SU2 calendar single-link detail coefficient tends to one. Actual extensive physical completion coupling, terminal neutral margin, and same-source A/C/group/trust remain OPEN. 4,121 exact controls PASS; Lean source only; both Clay flags false.",
+    "remaining": "Actual source-valid collective physical completion transport cost B=O(b) and positive terminal physical margin, or direct original P.408; same-source A/C/group and independent verification unchanged.",
+    "validation": "4121 exact local rational assertions, matched script blob; no kernel or full Wilson integration",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }
