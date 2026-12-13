@@ -3569,3 +3569,7 @@ for real marks by the same two-point conditional variance identity. This vanishi
 ### TG100 — actual endpoint swap purity (13 December 2026)
 
 [Analytical owner](YMClayP408EndpointSwapPurity20261213.md). EP1–5 exact raw endpoint swap affinity = reduced transfer-state purity, gauge-invariant original marginal overlap <=2 exp(-c_G m log beta) for separated mixed faces, posterior moment payment and common signed BC5 endpoint projection. At fixed-j ordered inner limit removed coded endpoint orientations can be paid, but retained signed physical response is still OPEN. No physical gap from reduced purity; independent-factor slow diagnostic. 28,360 exact local controls PASS; no kernel replay, Wilson equilibrium integration, or independent acceptance. Both Clay flags false.
+
+### TG102 — source-validated hyperfabric repairs and physical-clock coherent return
+
+[Analytical owner](YMClayP408HyperfabricRepairReturn20261213.md). HR1–4 weld actual LILA signed fibre, PNP guarded repair and RTX coherent return to original stationary SU2 Wilson loss. Equal-action quaternion repairs, full angular/radial variance, actual physical-time telescoping, finite-cutoff single-link residual coercivity exp(-8 beta), regular aligned local cap comparison, exact shifted Schur with induced physical metric. Uniform coarse neutral energy and weighted exceptional payments remain OPEN; no physical gap from any local pivot alone, no new compulsory producer. TG101 signed endpoint route retained. 17,558 local exact controls PASS, Lean scalar source only. Both flags false.

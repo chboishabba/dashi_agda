@@ -1236,3 +1236,22 @@ theorem revealIncrement (l r p q : ℝ) :
     (l+r)*(r*p^2+l*q^2)-l*r*(p+q)^2=(r*p-l*q)^2 := by ring
 
 end DASHI.YM.ScalarScoreTime
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- TG102 HR1. Four-channel signed fibre inversion/Parseval (unnormalized). -/
+theorem repairWalshParseval (a b c d : ℝ) :
+    (a+b+c+d)^2+(a-b+c-d)^2+(a+b-c-d)^2+(a-b-c+d)^2 =
+      4*(a^2+b^2+c^2+d^2) := by ring
+
+/-- TG102 HR4. Scalar shifted return square completion, with the pivot
+denominator cleared. Operator positivity and source attachment are analytical. -/
+theorem repairShiftedReturnSquare (c b d e x y : ℝ) :
+    (d-e)*((c-e)*x^2+2*b*x*y+(d-e)*y^2) =
+      ((d-e)*(c-e)-b^2)*x^2+((d-e)*y+b*x)^2 := by ring
+
+/-- Physical clock threshold arithmetic after clearing positive denominator. -/
+theorem repairPhysicalThreshold (g r : ℝ) :
+    g*r*(g+r-r) = g*(g*r) := by ring
+
+end DASHI.YM.ScalarScoreTime
