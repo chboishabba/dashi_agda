@@ -2061,3 +2061,8 @@ For reversible K and retained conditional expectation P, the coarse/detail cross
 Use actual WT7–11 C,x and original endpoint metric. For admitted test v and nested P_j, a_j=<C*v,P_j x>, exact omitted scalar bounded by ||(I-P_j)C*v|| ||(I-P_j)x||. Hence q>= (|a_j|-tail)_+²/||v||². Actual signed refinement increments and norm tails need source payment; no new compulsory criterion. MR marked row budget retained, physical B2/L5 open.
 
 [Proof, original owners and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio71TOEFirstBoundaryDemand20261214.md).
+
+
+### Final pass71 owner reconciliation
+
+Actual short-bridge #1589 63c6c762 yields transported dictionary Gram G and response g, c_F=g*G^dagger g/D and E/D>=4 c_F/(1-c_F), with exact independent-feature residual gain. This is existing consumer repair on the actual BC5 carrier; nested dual tail bound can certify tests when actual tails are paid. Uniform physical margin open.

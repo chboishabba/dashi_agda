@@ -1160,3 +1160,8 @@ The actual affine hidden-kernel owner accepts quadratic consumers through ker Q 
 Original #1291 H12/H15 and indexed residual machinery are the architecture. H15 original Boolean row-span seam glues dual values on actual intersections; #1597 actual Schreier residual coset orbit owner retained. No parallel framework or new LILA/native performance claim.
 
 [Proof, original owners and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio71TOEFirstBoundaryDemand20261214.md).
+
+
+### Final pass71 owner reconciliation
+
+Foundational #1597 a996461f implements original selective reopening on affine incidence queues, including local reinitialization on deletion; 900 source-reported comparisons and five vs 387 edge checks in a separated insertion control. No general nonlinear or optimal connected dependency bound.
