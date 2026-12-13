@@ -541,6 +541,28 @@ module SeededAcquisition {Context : Set} {Arrow : Context → Context → Set}
     Includes (P.Member (packet s)) X → ⊥
   seedDeleted n X absent s h = absent (survives n X s h root seed (seedMember s))
 
+  roundsContained : (n : Nat) (X : P.SubsetFamily) →
+    Includes (rounds n X) X
+  roundsContained zero X c x h = h
+  roundsContained (suc n) X c x h = roundsContained n X c x (proj₁ h)
+
+  stableGreatest : (n : Nat) (X : P.SubsetFamily) →
+    ((c : Context) → Σ (Fibre c) (rounds n X c)) →
+    Includes (rounds n X) (P.Prune (rounds n X)) →
+    rounds n X root seed → Seeded
+  stableGreatest n X nonempty stable seedOK = record
+    { packet = P.stableIsPacket (rounds n X) nonempty stable
+    ; seedMember = seedOK }
+
+  greatestContains : (n : Nat) (X : P.SubsetFamily) →
+    (nonempty : (c : Context) → Σ (Fibre c) (rounds n X c)) →
+    (stable : Includes (rounds n X) (P.Prune (rounds n X))) →
+    (seedOK : rounds n X root seed) →
+    (s : Seeded) → Includes (P.Member (packet s)) X →
+    Includes (P.Member (packet s))
+      (P.Member (packet (stableGreatest n X nonempty stable seedOK)))
+  greatestContains n X nonempty stable seedOK s h = survives n X s h
+
   -- Constructive mandatory core: intersection over all seeded packets.
   -- It lives in Set1 because it quantifies over Set1 packet witnesses.
   Mandatory : (c : Context) → Fibre c → Set₁
