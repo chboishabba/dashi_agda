@@ -466,5 +466,101 @@ function phaseProductiveCampaign(){
  }
  return results
 }
-module.exports={standard,components,cutWidth,entryGraph,projectEntryTree,discover,projectComponents,projectionTest,selfTest,productiveRankReduction,reverseProductiveLedger,productiveRankCampaign,phaseProductiveCampaign};
+
+function highDegreePhaseCampaign(){
+ let seed=913369,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n};
+ const stats={random:0,assignments:0,inhabited:0,phasePivots:0,pivotCases:0,reverseAudits:0,smallCaps:0,positiveControls:[],negativeControls:[],large:[]};
+ function exact(ids,rows){
+  const target=new Set(ids.flatMap(v=>rows[v])),n=ids.length;
+  let sat=false,witness=null;
+  if(n>16)throw Error("exhaustive only small");
+  for(let bits=0;bits<2**n;bits++){
+   let used=new Set(),valid=true,chosen=[];
+   for(let i=0;i<n;i++)if(bits>>i&1){
+    chosen.push(ids[i]);
+    for(const j of rows[ids[i]]){if(used.has(j)){valid=false;break}used.add(j)}
+    if(!valid)break
+   }
+   if(valid&&used.size===target.size&&[...target].every(j=>used.has(j))){sat=true;witness??=chosen}
+   stats.assignments++;
+  }
+  return {sat,witness,target}
+ }
+ function check(ids,rows,brute=true){
+  const target=new Set(ids.flatMap(v=>rows[v])),q=productiveRankReduction(ids,rows,new Set(ids.filter((_,i)=>i%2===0)),1000000,"pivot");
+  if(q.status==="UNKNOWN")throw Error("unexpected budget");
+  const audit=reverseProductiveLedger(ids,rows,q);
+  if(audit.status!=="PASS")throw Error("inverse phase pivot");
+  stats.reverseAudits++;
+  let source=brute?exact(ids,rows):null;
+  if(source&&q.status==="WITNESS"&&!source.sat)throw Error("invalid witness");
+  if(source&&q.status==="EMPTY"&&source.sat)throw Error("false empty");
+  let residual=null;
+  if(brute){
+   residual=exact(q.active,rows);
+   // The original selected columns retire original rows; residual
+   // enumeration must target exactly the still-uncovered coordinates.
+   let sat=false;
+   for(let bits=0;bits<2**q.active.length;bits++){
+    const selected=[...q.chosen,...q.active.filter((_,i)=>bits>>i&1)],used=new Set();
+    let ok=true;
+    for(const v of selected)for(const j of rows[v]){if(used.has(j))ok=false;used.add(j)}
+    if(ok&&used.size===target.size&&[...target].every(j=>used.has(j)))sat=true
+    stats.assignments++
+   }
+   if(sat!==source.sat)throw Error("phase productive equivalence");
+  }
+  if(q.status==="WITNESS"){
+   let used=new Set();
+   for(const v of q.chosen)for(const j of rows[v]){if(used.has(j))throw Error("phase overlap");used.add(j)}
+   if(used.size!==target.size||[...target].some(j=>!used.has(j)))throw Error("original phase full cover")
+  }
+  stats.phasePivots+=q.steps.filter(x=>x.kind==="phase-pivot").length;
+  stats.pivotCases+=q.steps.some(x=>x.kind==="phase-pivot");
+  for(const cap of [0,1,2,5,20]){
+   let z=productiveRankReduction(ids,rows,new Set(),cap,"pivot");
+   if(z.work>cap)throw Error("cap overflow");stats.smallCaps+=z.status==="UNKNOWN"
+  }
+  return q
+ }
+ for(let i=0;i<400;i++){
+  const n=3+rnd(6),m=2+rnd(7),ids=Array.from({length:n},(_,j)=>j+1),rows={};
+  for(const v of ids)rows[v]=Array.from({length:m},(_,j)=>j).filter(()=>rnd(6)<2);
+  const original=exact(ids,rows);stats.inhabited+=original.sat;
+  check(ids,rows,true);stats.random++
+ }
+ for(const n of [4,6,8,10,12]){
+  const ids=Array.from({length:n},(_,j)=>j+1),rows={};
+  for(const v of ids)rows[v]=[(v+n-2)%n,(v-1)%n];
+  rows[1].push(n);rows[2].push(n);rows[3].push(n);
+  const q=check(ids,rows,true);
+  if(q.status!=="WITNESS"||q.steps.filter(x=>x.kind==="phase-pivot").length!==n/2)throw Error("pivot ring control");
+  stats.positiveControls.push({n,work:q.work,phase:q.steps.filter(x=>x.kind==="phase-pivot").length})
+ }
+ for(const n of [4,6,8]){
+  const ids=Array.from({length:n},(_,j)=>j+1),rows={};
+  for(const v of ids)rows[v]=[(v+n-2)%n,(v-1)%n];
+  // A high-degree row with three same-colour vertices has 3 or 0,
+  // never exactly one, and must NOT force a witness.
+  for(const v of [1,3,5].filter(v=>v<=n))rows[v].push(n);
+  const q=check(ids,rows,true);
+  if(q.status==="WITNESS")throw Error("adverse high-degree row");
+  stats.negativeControls.push({n,status:q.status,pivot:q.steps.some(x=>x.kind==="phase-pivot")})
+ }
+ for(const n of [16,32,64,128]){
+  const ids=Array.from({length:n},(_,j)=>j+1),rows={};
+  for(const v of ids)rows[v]=[(v+n-2)%n,(v-1)%n];
+  for(const v of [1,2,3])rows[v].push(n);
+  let old=productiveRankReduction(ids,rows,new Set(),"plain"==="plain"?500000:500000,"plain");
+  let got=productiveRankReduction(ids,rows,new Set(),500000,"pivot");
+  if(old.status!=="RESIDUAL"||got.status!=="WITNESS"||got.chosen.length!==n/2||reverseProductiveLedger(ids,rows,got).status!=="PASS")throw Error("growing pivot");
+  const target=new Set(ids.flatMap(v=>rows[v])),used=new Set();
+  for(const v of got.chosen)for(const j of rows[v]){if(used.has(j))throw Error("growing overlap");used.add(j)}
+  if(used.size!==target.size)throw Error("growing target");
+  stats.large.push({n,baselineStatus:old.status,baselineWork:old.work,pivotWork:got.work,selected:got.chosen.length})
+ }
+ return stats
+}
+
+module.exports={standard,components,cutWidth,entryGraph,projectEntryTree,discover,projectComponents,projectionTest,selfTest,productiveRankReduction,reverseProductiveLedger,productiveRankCampaign,phaseProductiveCampaign,highDegreePhaseCampaign};
 if(require.main===module)console.log(JSON.stringify(selfTest(),null,2));
