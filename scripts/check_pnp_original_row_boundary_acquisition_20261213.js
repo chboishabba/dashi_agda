@@ -73,15 +73,43 @@ function star(n){
 }
 function brute(rows,cols){let count=0n,all=bit(rows)-1n;
  function go(i,m){if(i===cols.length){if(m===all)count++;return}go(i+1,m);if(!(m&cols[i]))go(i+1,m|cols[i])}go(0,0n);return count}
+// Qualification-only exhaustive reopening of the factored relation.
+// Never use this Cartesian traversal in ordinary acquisition.
+function checkAllPaths(rows,cols,z){
+ const all=bit(rows)-1n,expected=new Set();
+ for(let k=0;k<2**cols.length;k++){
+  let m=0n,ok=true;for(let v=0;v<cols.length;v++)if(k>>v&1){if(m&cols[v]){ok=false;break}m|=cols[v]}
+  if(ok&&m===all)expected.add(String(k));
+ }
+ let S0=[0n],S1=[];
+ for(const arm of z.bank??[]){
+  const paths=arm.map(x=>{
+   if(x.c==="0")return [];
+   if(!x.history){ck(x.rs.length===0&&x.vs.length===0&&x.c==="1","empty local section");return [0n]}
+   const cs=x.columns.map(BigInt),A=L.auditHistory(x.rs.length,cs,x.history),out=[];
+   for(let i=0n;i<A.count;i++){
+    let p=BigInt(L.reopenHistory(x.rs.length,cs,x.history,i,()=>{},A).witness),w=0n;
+    for(let j=0;j<x.vs.length;j++)if(p&bit(j))w|=bit(x.vs[j]);out.push(w)
+   }
+   return out;
+  });
+  const [a,b]=paths,product=(x,y)=>x.flatMap(u=>y.map(v=>u|v));
+  [S0,S1]=[product(S0,a),[...product(S1,a),...product(S0,b)]];
+ }
+ const found=new Set(S1.map(String));
+ ck(found.size===S1.length&&found.size===expected.size&&[...found].every(w=>expected.has(w)),"complete original relation");
+ return found.size;
+}
 function campaign(){
  let seed=1548,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n};
- let checked=0,positive=0,empty=0,refused=0,tiny=0,archiveChecks=0;
+ let checked=0,positive=0,empty=0,refused=0,tiny=0,archiveChecks=0,fullRelationPaths=0;
  for(let i=0;i<800;i++){
   const r=1+rnd(7),cols=Array.from({length:1+rnd(11)},()=>BigInt(1+rnd((1<<r)-1))),e=brute(r,cols);
   const z=acquire(r,cols,1000000,{history:true});
   if(z.status==="UNKNOWN"){refused++;continue}
   ck(BigInt(z.count)===e,"random count");checked++;if(e)positive++;else empty++;
   for(const arm of z.bank??[])for(const x of arm)if(x.history){const a=L.auditHistory(x.rs.length,x.columns.map(BigInt),x.history);ck(a.count===BigInt(x.c),"local archive count");archiveChecks++}
+  fullRelationPaths+=checkAllPaths(r,cols,z);
   const b=acquire(r,cols,rnd(50),{history:true});if(b.status==="UNKNOWN")tiny++;else ck(BigInt(b.count)===e,"cap correctness");
  }
  let controls=[];
@@ -97,7 +125,7 @@ function campaign(){
   for(const q of [natural,greedy])if(q.status!=="UNKNOWN")ck(q.count===z.count,"matched source count");
   controls.push({n,count:z.count,work:z.work,arms:z.arms,peak:z.peak,nodes,arcs,retire:{status:natural.status,work:natural.work,peak:natural.peak},greedy:{status:greedy.status,work:greedy.work,peak:greedy.peak}})
  }
- return {checked,positive,empty,refused,tiny,archiveChecks,controls};
+ return {checked,positive,empty,refused,tiny,archiveChecks,fullRelationPaths,controls};
 }
 module.exports={acquire,star,campaign};
 if(require.main===module)console.log(JSON.stringify(campaign(),null,2));
