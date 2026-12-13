@@ -2093,3 +2093,181 @@ All fixed n,z moments converge to the base band, with no near-equal active contr
 TG82's seam and exterior transport, TG83's active occupation fold and TG84's character selection are already present. MT1 gives a further exact restriction of the sufficient fixed-word family. MT2–5 give an absolute joint transfer-momentum exclusion without a thermal occupation estimate. Do not mistake that for witness-relative exclusion on the original growing-period calendar. The still-unpaid producer is a common positive relative loss of the actual interacting charged near-energy transitions (including the near-axis surviving transfers and the vacuum contribution), or the already admitted alternative actual isotropic signed integral. The correct next use of the compact star/electric-magnetic geometry is on the normalized late marked weights, not further fixed-moment or purely kinematic estimates. B2/L5 OPEN; A0/C1, G1 and verification separate, both flags false.
 
 Verification: [checker](../../scripts/check_ym_joint_transfer_momentum.py), single-thread local Python timeout 90s, 5694 exact rational/integer controls PASS; Fourier transverse symbol and exact zeros, folded trace with zero/repeated multipliers, finite moment certificates, charge-compatible countercontrol and late ratio. [Visualization](figures/YMJointTransferMomentum.svg) rendered and inspected, corrected axis and labels and reinspected; log plot omits the common normalization factor. Executed checker and inspected SVG bytes match 224e8a997814452695730f75b45125d5fc45f2f9 and 8e1d0b031745b4c80135ce932d9beaf46294374c. Lean scalar inequalities source-written only. No CI, kernel execution, continuous Wilson equilibrium integration, master mutation, independent acceptance or standards certification.
+
+## TG86 — spatial cost of conditional innovations
+
+13 December 2026. Johl Brown / DASHI, ChatGPT-assisted, #1589 a27518a2.
+Apply also to TG85’s complete transverse mark, enclosing all translates in the tube. Its late countercontrol rules out transferring the fixed-j cone step to moving j. Use BC5 and TG68 above and [P.408 SY2 and 369.orbit.1](YMClayTerminalFixedSmearUrsellCylinder20261208.md)
+with their source and reconstruction hypotheses. Background for the local
+action is K. Wilson, [Phys. Rev. D 10, 2445](https://doi.org/10.1103/PhysRevD.10.2445).
+For the cubic Green integral see A. J. Guttmann,
+[Lattice Green functions in all dimensions](https://arxiv.org/abs/1004.1435).
+The estimate below is a DASHI derivation. It needs no tabulated value.
+
+### A bound before taking limits
+
+Realise the BC5 first contrast X as the TG68 conditional mean on the two
+end slices, pulled back to the **full periodic link law**. Use the direct
+sum for the literal orientations and complex marks. Thus ||X||²=D_j.
+Translation of X is exactly the contrast for the translated insertion,
+by covariance of the whole conditional kernel. Keep the same endpoints
+as random variables for both contrasts when taking the difference.
+All normalisations are unchanged.
+
+Take a spatial tube I of links through the entire period. Include in its
+collar S every outside link sharing a plaquette with I. Use unconstrained
+Haar link coordinates before gauge quotient. Given the exterior, the
+conditional density inside is the product of touching plaquette weights
+divided by its integral. It depends on the exterior only through S.
+Therefore, writing P for conditional expectation,
+
+    Q = P_(I∪S) − P_S
+
+is an orthogonal projection and every member of its range has zero
+conditional mean given the entire exterior of I. This holds also with
+a thicker S. It need not hold for the two-slice marginal treated as a
+local action. Q differs from the unrestricted full-history refresh
+1−P_exterior, whose range can contain nonlocal products.
+
+Choose a common integer spatial stride with physical length tending to
+l, large enough that translated enlarged tubes are disjoint for indices
+in [-m,m]³, without wrapping into one another. Write T_i for translation
+one stride along axis i and T^n for the product. Define
+
+    G = Σ_i ||(T_i−1)X||²,     c₃ = √3 π/8.
+    ||QX|| ≤ √c₃ (√G + √(3D_j)/m).                         (TI1)
+
+Indeed a_n=Q T^n X has sum of squared norms at most D_j by orthogonality
+of the translated ranges. Apply the same Bessel bound to (T_i−1)X for
+each internal forward difference. Multiply a by the tent
+χ_n=product_i (1−|n_i|/m)_+ and extend by zero. The discrete gradient
+of χa has norm at most √G + √(3D_j)/m by the product rule, since each
+tent difference is at most 1/m and the boundary vanishes. For every
+finitely supported Hilbert-valued sequence b, Fourier inversion and
+weighted Cauchy–Schwarz give
+
+    ||b_0||² ≤ ||∇b||² ∫_[−π,π]³ (4 Σ sin²(θ_i/2))⁻¹ dθ/(2π)³.
+
+The denominator dominates 4|θ|²/π². Integrating the reciprocal majorant
+on the ball of radius √3 π gives c₃. Apply this to b=χa. This proof
+requires neither divisibility of the torus nor a finite-volume cone.
+
+### Pay G with the actual fourth difference
+
+For each fixed admitted j≥1 take mesh first, then the unbounded spatial
+and temporal periods on the original sequence. Use the same fixed-word
+joint limit for X and its three translated differences (with matched
+roundings). Denote limiting D_j,E_j by D,E. The positive physical
+decrement measure dν_j includes both orientations, forward heat pads
+and the multiplier y^j(1−y)², y=exp(−2hλ), λ physical energy.
+This follows by taking the fixed separated correlations in SY2 and
+their polarizations. In particular the constant sector cancels. In the
+reference units with |p|≤λ,
+
+    lim G = ∫ 4 Σ sin²(l p_i/2) dν_j ≤ l² ∫ λ² dν_j
+          ≤ (l/2h)² E,    E = ∫ 4 sinh²(hλ) dν_j.
+
+Thus taking m arbitrarily large after these limits gives
+
+    limsup ||QX||² ≤ c₃ (l/2h)² E.                            (TI2)
+
+No convergence of Q itself is needed. For each j the tube may extend
+through all times. Its spatial diameter must fit the fixed stride.
+For D>0 this pays the squared fraction by c₃(l/2h)² E/D. In particular
+on a sequence with E/D tending to zero even strides growing as
+o(h√(D/E)) are allowed if chosen for each fixed j before the limits.
+For a fixed word the limiting ratio tends to the infimum of the SY2
+multiplier on its nonstatic support by exponential tilting (dominate
+the high tail by the first finite fourth difference and compare to a
+strictly slower positive band). Thus a family with edges tending to
+zero admits such late tests, choosing j separately for each word.
+There is no uniform interchange with j proportional to period. On
+that calendar TI1 still holds, but a thermal transition need not obey
+the physical cone. The fixed-j route tests the limiting P.408 moments
+directly, with the late limit last.
+
+### What survives repeated conditioning
+
+Take any full-history square-integrable W inside I. Pass it outwards
+through nested separating collars by conditional expectation, ending
+at S. The result is exactly P_S W by conditional independence at each
+separator and the tower law with the previous exterior (which contains
+all subsequent collars). Successive losses are orthogonal since each
+has zero mean given that exterior. More strongly their sum W−P_S W
+lies in ran Q. For unit X after division by √D_j put ε equal to the
+right side of TI1 divided by √D_j. Then
+
+    |〈X/√D_j,W〉 − 〈X/√D_j,P_S W〉|
+        ≤ ε √(||W||²−||P_S W||²).                            (TI3)
+
+There is one cost for the entire chain. In particular take W to be
+the projection of X/√D_j onto an inner tube, w=||W||>0. The outer
+collar retains at least (w−ε)_+ of the norm of W/w, by TI3 and
+Cauchy–Schwarz. Also ||P_(I∪S) X||² = ||P_S X||² + ||QX||² exactly.
+These are directional statements about the padded mark. A local
+variance of the raw insertion cannot substitute for w.
+
+![A normalized box average retains unit norm while spatial differences and its one-site projection vanish.](figures/YMTubeControl.png)
+
+For independent centred unit signs the sum on an L³ box divided by
+L^(3/2) has G=6/L at unit stride, yet D=1 and one-site projection
+square L^(−3). Thus TI1 cannot force w away from zero. Conversely a
+constant field common to all sites can live entirely on the separator.
+Neither control models the Wilson dynamics. The [checks](../../scripts/check_ym_tube_innovation.py)
+also test interacting conditional centering and finite-volume tapering.
+[Lean scalar source](../../Artifacts/ym-terminal-frontier/ScalarScoreTimeBudget.lean)
+covers the shell inequalities only.
+
+**Open calculation.** Split the actual X norm into the exterior of the
+enlarged-tube projection, the S prediction and the paid innovation.
+Estimate the first two terms together on the slow marked direction.
+In particular compute the two independent completions conditional on S
+for ||P_S X||² and compare their signed pair with the original D_j,
+retaining the loss D_j−||P_(I∪S) X||². A bound on separator transport
+alone leaves the delocalized control untouched. No uniform δ_G follows.
+
+### Two completions and the part invisible to a tube square
+
+Carry out that comparison at finite cutoff. Write F=I∪S, B for the
+original two end slices, A for their links in I, and V for the complete
+first contrast before endpoint prediction, supported in F. Set
+
+    C=P_(A,S)V,   K_F=P_F P_B P_F on L²(F),   X=P_B V=P_B C.
+
+The last identity holds because conditional on A,S, the remaining
+outside endpoints convey no information about V. Indeed first condition
+on B,S and then forget S. This uses full link endpoints in the path
+realisation, with the gauge-invariant contrast. K_F is a positive
+contraction, unrelated to a change of transfer time. Exactly,
+
+    D_j = 〈C,K_F C〉,
+    ||P_F X||² = ||K_F C||²,
+    ||P_S X||² = 〈X₁,X₂〉_shared S,
+    D_j − ||P_F X||² = 〈C,K_F(1−K_F) C〉.                    (TI4)
+
+Here take two independent original completions given S and average
+the inner product of their endpoint predictions. Sharing F instead
+gives the second line. Conditional on S the shared-F pair first draws
+one common interior and two independent exteriors. Thus TI1 bounds
+the **increase** from sharing that interior. No independent replacement
+of the two signed marks occurs inside either X.
+
+There is a useful joint bound even when the channel and collar
+projections fail to commute. For any 0<t≤1 let H_t be the spectral
+projection of K_F on [t,1], and L_t=H_t L²(F) ∩ ker P_S with
+orthogonal projection R_t. Then
+
+    ||R_t K_F C||² ≤ ||QX||²,
+    ||K_F^(1/2) H_t C|| ≤ t^(−1/2)(||QX|| + ||H_t P_S X||). (TI5)
+
+The first follows from range inclusion and the second by applying
+H_t to P_F X=QX+P_S X and spectral calculus. No commutation is used.
+In particular if the shared-S square and E/D are relatively small
+in the ordered limits, the **first** moment must concentrate below
+every fixed t. One cannot discard it on that account. For an eigenvalue
+s tending to zero, coefficient s^(−1/2) gives unit first moment and
+second moment s. The missing estimate in that regime is on
+∫_(0,t) s d||1_(0,s](K_F) C||² relative to D_j, with the actual
+signed C and no cutoff-uniform raw norm assumed. The alternative
+remaining contribution is H_t P_S X. Neither is paid by TG83, whose
+occupation projector is on a different space.

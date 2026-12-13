@@ -2540,5 +2540,14 @@
     "validation": "5694 exact local controls PASS; checker/SVG matched; rendered visual inspected; Lean source-written only.",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "latestTubeInnovationTG86": {
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md#tg86--spatial-cost-of-conditional-innovations",
+    "derived": "TI1–5. Conditional tube innovation paid by fourth difference at fixed j in ordered limits. Exact exterior first-minus-second moment.",
+    "remaining": "B2/L5. Low conditional-channel first moment and retained collar contribution. No uniform physical margin.",
+    "validation": "Analytical derivation, finite Python/SymPy controls and scalar Lean source. No kernel replay or independent acceptance.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }

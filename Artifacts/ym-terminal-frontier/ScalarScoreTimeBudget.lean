@@ -963,3 +963,21 @@ theorem jointTransverseSquares (x y z : ℝ) (h : x+y+z=0) :
   ring
 
 end DASHI.YM.ScalarScoreTime
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- TG86. Signed overlap after the whole collar chain.
+w is the inner projection norm and t the retained outer norm. -/
+theorem tubeOuterRetention (w t e a b : ℝ) (hw : 0 < w)
+    (he : 0 ≤ e) (hb : b ≤ w) (ha : a ≤ t)
+    (hloss : w^2 - a ≤ e*b) : w-e ≤ t/w := by
+  apply (le_div_iff₀ hw).2
+  nlinarith [mul_le_mul_of_nonneg_left hb he]
+
+/-- Orthogonal shell splitting with the spatial cost already squared. -/
+theorem tubeUnpaidMass (d inner shell q c energy : ℝ)
+    (hs : inner = shell + q) (hq : q ≤ c * energy) :
+    d - c * energy ≤ (d - inner) + shell := by
+  linarith
+
+end DASHI.YM.ScalarScoreTime
