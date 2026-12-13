@@ -1037,3 +1037,8 @@ The exact cubic conductor return retains the three pure residue triples and six 
 The original trace pairing exposes every nonzero hidden translation to a quadratic or cubic consumer collision, with three fixed dual basis probes and polarization. Finite conductor statement, not Monster action or physical completion.
 
 [Proof, original owners and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio71TOEFirstBoundaryDemand20261214.md).
+
+
+### Portfolio pass 72 — costed bidirectional reopening (14 December 2026)
+
+In the adjacent conductor E, t=z³, the active probes d=1,z,z² recover all three lower-field coefficients from q2(c+d)-q2(c-d)=4 E(cd), or q3(c+d)+q3(c-d)-2q3(c)=6 E(cd²). Their squares 1,z²,t z also span. A single unshifted scalar consumer does not recover the carrier. 300 exact conductor-nine shift controls; no native or physical promotion. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/ef78bb0d9af463630ec6b016ce08cab5ee5a4c91/Docs/proofs/Portfolio72CostedBidirectionalReopening20261214.md).

@@ -1165,3 +1165,8 @@ Original #1291 H12/H15 and indexed residual machinery are the architecture. H15 
 ### Final pass71 owner reconciliation
 
 Foundational #1597 a996461f implements original selective reopening on affine incidence queues, including local reinitialization on deletion; 900 source-reported comparisons and five vs 387 edge checks in a separated insertion control. No general nonlinear or optimal connected dependency bound.
+
+
+### Portfolio pass 72 — costed bidirectional reopening (14 December 2026)
+
+Retain the original H12/H15 and selective dependency reopening owners. The costed conditional two-parent packing deletes only original blockers of a declared complementary demand, then uses exact bipartite matching/cover on remaining columns, allowing nonmaximum local manifestations. 5616 exhaustive conditional triple-set controls, including 5010 reduced inner optima. Fixed tree dependency reopening, finite Gram dual bounds and active conductor probes are scoped instantiations, not a new calculus or universal acquisition bound. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/ef78bb0d9af463630ec6b016ce08cab5ee5a4c91/Docs/proofs/Portfolio72CostedBidirectionalReopening20261214.md).

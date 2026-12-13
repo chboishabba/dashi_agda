@@ -1011,3 +1011,8 @@ If actual weighted sign masses int_B wF are supplied on the inverse energy clock
 On the actual weighted inverse energy clock a binary split gains a_L a_R/(a_L+a_R)(m_L-m_R)^2. H15 leaf-budget recurrence G_B(k)=g_B+max_(i+j=k)(G_L(i)+G_R(j)), G_B(1)=0, selects optimal supplied-tree refinement from actual masses. Observer-loss optimality not physical mixed diffuse singular closure.
 
 [Proof, original owners and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio71TOEFirstBoundaryDemand20261214.md).
+
+
+### Portfolio pass 72 — costed bidirectional reopening (14 December 2026)
+
+On the fixed original energy-address tree, a leaf mass/sign-mass change invalidates only its ancestor gains and budget tables; unchanged siblings are retained. Exact recomputation costs O(depth K²) after mass acquisition with leaf budget K. 250 persistent tree/exhaustive pruning controls, not measured cached-table work. Address changes require both old and new dependency paths. Mixed diffuse singular helicity remains open. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/ef78bb0d9af463630ec6b016ce08cab5ee5a4c91/Docs/proofs/Portfolio72CostedBidirectionalReopening20261214.md).

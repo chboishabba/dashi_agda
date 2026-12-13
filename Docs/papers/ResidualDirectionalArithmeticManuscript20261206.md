@@ -185,3 +185,8 @@ On adjacent conductors E(c³)=c0³+t c1³+t² c2³+6t c0c1c2 with t=z³. The tra
 Full E(c²), E(c³) on adjacent conductor have no nonzero translation invariance: trace pairing nondegenerate and cubic shift polynomial/polarization isolate E(hab). Current nonlinear scalar code is not a translation-linear quotient. Literal characteristic-zero only.
 
 [Proof, original owners and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio71TOEFirstBoundaryDemand20261214.md).
+
+
+### Portfolio pass 72 — costed bidirectional reopening (14 December 2026)
+
+In the adjacent conductor E, t=z³, the active probes d=1,z,z² recover all three lower-field coefficients from q2(c+d)-q2(c-d)=4 E(cd), or q3(c+d)+q3(c-d)-2q3(c)=6 E(cd²). Their squares 1,z²,t z also span. A single unshifted scalar consumer does not recover the carrier. 300 exact conductor-nine shift controls; no native or physical promotion. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/ef78bb0d9af463630ec6b016ce08cab5ee5a4c91/Docs/proofs/Portfolio72CostedBidirectionalReopening20261214.md).

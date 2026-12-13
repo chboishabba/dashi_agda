@@ -808,3 +808,8 @@ Historical YM source-intake authority unchanged, collaborative ESD text unchange
 ### Portfolio pass 71 — TOE-first, 14 December 2026
 
 [Proof and source ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio71TOEFirstBoundaryDemand20261214.md): no parallel acquisition framework. Use original #1291 H12/H15 and residual owners. Connected original Boolean row-span seam, optimal weighted energy tree, H06 conditional Gevrey chart bound, finite shared Gram, actual WT dual test tail and conductor collision. 1234 executed fixtures; existing physical/complexity boundaries preserved. Historical intake and collaborative authority unchanged; no exhaustive sibling inventory, kernel/native/CI or TeX build.
+
+
+### Portfolio pass 72 — costed bidirectional reopening (14 December 2026)
+
+Retain the original H12/H15 and selective dependency reopening owners. The costed conditional two-parent packing deletes only original blockers of a declared complementary demand, then uses exact bipartite matching/cover on remaining columns, allowing nonmaximum local manifestations. 5616 exhaustive conditional triple-set controls, including 5010 reduced inner optima. Fixed tree dependency reopening, finite Gram dual bounds and active conductor probes are scoped instantiations, not a new calculus or universal acquisition bound. Next actual cuts: costed complementary demand discovery and strict cohort activation; actual transported Gram error/physical margin; source weighted energy mass acquisition. No promotion. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/ef78bb0d9af463630ec6b016ce08cab5ee5a4c91/Docs/proofs/Portfolio72CostedBidirectionalReopening20261214.md).

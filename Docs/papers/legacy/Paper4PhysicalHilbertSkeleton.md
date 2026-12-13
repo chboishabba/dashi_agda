@@ -847,3 +847,8 @@ In the admitted cubic residual metric, new scalar readout l restricted to the ol
 Original finite cubic metric batch acquisition on remaining kernel W: S=L M_W^-1 L*, d in im S iff feasible; correction M_W^-1 L* S^dagger d costs <d,S^dagger d>. Shared Gram cross term must remain. Physical same-H metric not paid.
 
 [Proof, original owners and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio71TOEFirstBoundaryDemand20261214.md).
+
+
+### Portfolio pass 72 — costed bidirectional reopening (14 December 2026)
+
+For the actual feasible finite shared Gram S and mismatch d in im S, any dual multiplier y gives the lower repair-energy certificate 2 Re(y*d)-y*S y ≤ d*S†d, by completing the square. This does not certify feasibility, recover the repair or establish physical realization. Retain the original cross terms and dependent readouts. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/ef78bb0d9af463630ec6b016ce08cab5ee5a4c91/Docs/proofs/Portfolio72CostedBidirectionalReopening20261214.md).

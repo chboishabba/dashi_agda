@@ -2293,3 +2293,8 @@ Portfolio70 extends compact affine observation to quadratic consumers, factors o
 Correct portfolio architecture: existing sections 4 and 12, original H12/H15, dependent residual repair and consumer-guided selective reopening own the programme. Pass71 instantiates original H15 on affine row-span boundaries and actual weighted energy tree, H06 conditional rechart, finite shared Gram and actual WT dual demand; exact conductor translation collision. No parallel framework. Original terminal obligations retained.
 
 [Proof, original owners and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio71TOEFirstBoundaryDemand20261214.md).
+
+
+### Portfolio pass 72 — costed bidirectional reopening (14 December 2026)
+
+Retain the original H12/H15 and selective dependency reopening owners. The costed conditional two-parent packing deletes only original blockers of a declared complementary demand, then uses exact bipartite matching/cover on remaining columns, allowing nonmaximum local manifestations. 5616 exhaustive conditional triple-set controls, including 5010 reduced inner optima. Fixed tree dependency reopening, finite Gram dual bounds and active conductor probes are scoped instantiations, not a new calculus or universal acquisition bound. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/ef78bb0d9af463630ec6b016ce08cab5ee5a4c91/Docs/proofs/Portfolio72CostedBidirectionalReopening20261214.md).

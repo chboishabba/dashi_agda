@@ -897,3 +897,8 @@ A new scalar readout on the remaining compatible lifted residual kernel has exac
 Batch finite readout repair uses shared residual metric Gram and exact Schur payment; no independent local minimum shortcut. Matter/kinetic calibration distinct.
 
 [Proof, original owners and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio71TOEFirstBoundaryDemand20261214.md).
+
+
+### Portfolio pass 72 — costed bidirectional reopening (14 December 2026)
+
+For the actual feasible finite shared Gram S and mismatch d in im S, any dual multiplier y gives the lower repair-energy certificate 2 Re(y*d)-y*S y ≤ d*S†d, by completing the square. This does not certify feasibility, recover the repair or establish physical realization. Retain the original cross terms and dependent readouts. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/ef78bb0d9af463630ec6b016ce08cab5ee5a4c91/Docs/proofs/Portfolio72CostedBidirectionalReopening20261214.md).

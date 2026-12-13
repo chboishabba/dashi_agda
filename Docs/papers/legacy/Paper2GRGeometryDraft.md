@@ -709,3 +709,8 @@ The conditional Gevrey inversion receiver now covers noncommuting matrices with 
 Original H06 rechart remains owner. On matched pulled-back chart g'=J^TgJ gives conditional Gevrey bound 9 N(J)^2 N(g), inverse analogous. Actual chart and physical adapters not inferred.
 
 [Proof, original owners and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio71TOEFirstBoundaryDemand20261214.md).
+
+
+### Portfolio pass 72 — costed bidirectional reopening (14 December 2026)
+
+On a common admitted pullback chart, the resolvent identity gives N(g_new^-1-g_old^-1) ≤ 9 N(g_new^-1) N(g_new-g_old) N(g_old^-1) in the pass71 Gevrey-2 norm. Telescoping the three Jacobian/metric factors gives the corresponding conditional chart-change bound. Actual pullback regularity, nondegeneracy and continuum evolution remain open. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/ef78bb0d9af463630ec6b016ce08cab5ee5a4c91/Docs/proofs/Portfolio72CostedBidirectionalReopening20261214.md).

@@ -2066,3 +2066,8 @@ Use actual WT7–11 C,x and original endpoint metric. For admitted test v and ne
 ### Final pass71 owner reconciliation
 
 Actual short-bridge #1589 63c6c762 yields transported dictionary Gram G and response g, c_F=g*G^dagger g/D and E/D>=4 c_F/(1-c_F), with exact independent-feature residual gain. This is existing consumer repair on the actual BC5 carrier; nested dual tail bound can certify tests when actual tails are paid. Uniform physical margin open.
+
+
+### Portfolio pass 72 — costed bidirectional reopening (14 December 2026)
+
+Actual TG118 transported Gram G and overlap g, D=||X||², admit a fixed-coefficient certificate c_F≥|a*g|²/(D a*G a). Certified norm errors in Gram/overlap and a positive upper bound on D give a conservative lower quotient without inversion of a near-singular Gram. TG119's signed equal-length Chebyshev placements supply a relative approximation receiver, not a uniform physical margin. Original errors, D budget and uniform positive q remain unpaid; both Clay flags false. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/ef78bb0d9af463630ec6b016ce08cab5ee5a4c91/Docs/proofs/Portfolio72CostedBidirectionalReopening20261214.md).
