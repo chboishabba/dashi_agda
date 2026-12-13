@@ -32,16 +32,16 @@ function join(S,L,R,pay=()=>{},retainRelation=false){
  // phase(i) <= phase(mate(j)); unmatched endpoints induce pins.
  function phaseRelation(){
   let g=Array.from({length:A.length},()=>[]),h=Array.from({length:A.length},()=>[]),dom=new Int8Array(A.length).fill(-1),queue=[];pay(A.length+B.length);
-  function set(i,b){pay();if(dom[i]===b)return;ck(dom[i]<0,"phase contradiction");dom[i]=b;queue.push(i)}
+  let contradiction=false;function set(i,b){pay();if(dom[i]===b)return;if(dom[i]>=0){contradiction=true;return}dom[i]=b;queue.push(i)}
   for(let i=0;i<A.length;i++)for(let j of adj[i]){pay();let k=q[j];if(p[i]<0){ck(k>=0,"unmatched edge");set(k,1)}else if(k<0)set(i,0);else if(k!==i){g[i].push(k);h[k].push(i)}}
   function propagate(){for(let t=0;t<queue.length;t++){let i=queue[t],b=dom[i];for(let j of b?g[i]:h[i]){pay();set(j,b)}}queue=[]}
-  propagate();
+  propagate();ck(!contradiction,"maximum matching phase consistency");
   let support=common.concat(A.filter((_,i)=>p[i]<0||dom[i]!==0),B.filter((_,j)=>q[j]<0||dom[q[j]]!==1));pay(A.length+B.length);
   let root=dom.slice(),free=[];for(let i=0;i<A.length;i++){pay();if(p[i]>=0&&root[i]<0)free.push(i)}
-  function materialize(pins=[],rnd=null){dom=root.slice();queue=[];pay(A.length);
-   for(let [i,b] of pins){if(dom[i]>=0&&dom[i]!==b)return null;set(i,b);propagate()}
+  function materialize(pins=[],rnd=null){dom=root.slice();queue=[];contradiction=false;pay(A.length);
+   for(let [i,b] of pins){ck(Number.isInteger(i)&&i>=0&&i<A.length&&p[i]>=0&&(b===0||b===1),"phase pin");set(i,b);propagate();if(contradiction)return null}
    let order=free.slice();if(rnd)for(let i=order.length-1;i>0;i--){let j=rnd(i+1);[order[i],order[j]]=[order[j],order[i]]}
-   for(let i of order){pay();if(dom[i]<0){set(i,rnd?rnd(2):0);propagate()}}
+   for(let i of order){pay();if(dom[i]<0){set(i,rnd?rnd(2):0);propagate();ck(!contradiction,"free phase extension")}}
    let Y=common.concat(A.filter((_,i)=>p[i]<0||dom[i]===1),B.filter((_,j)=>q[j]<0||dom[q[j]]===0));pay(A.length+B.length);
    ck(Y.length===X.length,"phase cardinality");replay(S,Y,pay);return Y
   }
@@ -57,7 +57,7 @@ function campaign(){
   function packing(){let used=new Set(),X=[];for(let i=0;i<m;i++)if(rnd(2)&&C[i].every(r=>!used.has(r))){X.push(i);for(let r of C[i])used.add(r)}return X}
   let L=packing(),R=packing(),U=[...new Set(L.concat(R))],best=0;
   for(let mask=0;mask<2**U.length;mask++){T.subsets++;let rows=new Set(),k=0,ok=true;for(let j=0;j<U.length;j++)if(mask>>j&1){k++;for(let r of C[U[j]]){if(rows.has(r))ok=false;rows.add(r)}}if(ok)best=Math.max(best,k)}
-  let z=join(S,L,R,()=>{},true),y=join(S,R,L);ck(z.X.length===best&&y.X.length===best,"two-sided union optimum");let support=new Set();for(let mask=0;mask<2**U.length;mask++){let rows=new Set(),k=0,ok=true;for(let j=0;j<U.length;j++)if(mask>>j&1){k++;for(let r of C[U[j]]){if(rows.has(r))ok=false;rows.add(r)}}if(ok&&k===best)for(let j=0;j<U.length;j++)if(mask>>j&1)support.add(U[j])}ck(support.size===z.phase.support.length&&z.phase.support.every(i=>support.has(i)),"complete optimum support");for(let j=0;j<4;j++)ck(z.phase.materialize([],rnd).length===best,"phase optimum");T.phaseChecks=(T.phaseChecks??0)+4;T.strict+=Number(best>Math.max(L.length,R.length));T.sources++;T.joins+=2
+  let z=join(S,L,R,()=>{},true),y=join(S,R,L);ck(z.X.length===best&&y.X.length===best,"two-sided union optimum");let support=new Set();for(let mask=0;mask<2**U.length;mask++){let rows=new Set(),k=0,ok=true;for(let j=0;j<U.length;j++)if(mask>>j&1){k++;for(let r of C[U[j]]){if(rows.has(r))ok=false;rows.add(r)}}if(ok&&k===best){let selected=new Set(U.filter((_,j)=>mask>>j&1));for(let i of selected)support.add(i);let pins=z.phase.A.flatMap((i,j)=>z.phase.matched[j]>=0?[[j,Number(selected.has(i))]]:[]),Y=z.phase.materialize(pins);ck(Y&&Y.length===selected.size&&Y.every(i=>selected.has(i)),"all optimal manifestations reopen");T.fullPhaseReopens=(T.fullPhaseReopens??0)+1}}ck(support.size===z.phase.support.length&&z.phase.support.every(i=>support.has(i)),"complete optimum support");for(let j=0;j<4;j++)ck(z.phase.materialize([],rnd).length===best,"phase optimum");for(let j=0;j<z.phase.A.length;j++)if(z.phase.matched[j]>=0)for(let b=0;b<2;b++){let Y=z.phase.materialize([[j,b]]);ck(Boolean(Y)===support.has(b?z.phase.A[j]:z.phase.B[z.phase.matched[j]]),"phase pin feasibility");T.pinChecks=(T.pinChecks??0)+1}T.phaseChecks=(T.phaseChecks??0)+4;T.strict+=Number(best>Math.max(L.length,R.length));T.sources++;T.joins+=2
  }return T
 }
 
@@ -142,8 +142,8 @@ function omittedCampaign(){
 // two-sided matching certificate, and every full exit is replayed.
 function acquire(n,C,cap=2000000,opt={},externalPay=()=>{}){
  let work=0,stop=Symbol(),pay=(v=1)=>{if(v>cap-work)throw stop;externalPay(v);work+=v},seed=opt.seed??369,rnd=n=>{pay();seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n};
- let best=[],merges=0,strict=0,steps=0,initial=null,pool=[],seen=new Set(),lastBest=0,bankCalls=0,bankRefused=0,bankUnknown=0,phasePulls=0,archive=new Set(),corePulls=0,coreColumns=0,pairMoves=0;
- const result=(status,extra={})=>({status,work,best:best.length,initial,merges,strict,steps,pool:pool.length,phasePulls,archive:archive.size,corePulls,coreColumns,pairMoves,bankCalls,bankRefused,bankUnknown,...extra});
+ let best=[],merges=0,strict=0,steps=0,initial=null,pool=[],seen=new Set(),lastBest=0,bankCalls=0,bankRefused=0,bankUnknown=0,phasePulls=0,archive=new Set(),allSupport=new Set(),corePulls=0,coreColumns=0,pairMoves=0;
+ const result=(status,extra={})=>({status,work,best:best.length,initial,merges,strict,steps,pool:pool.length,phasePulls,archive:archive.size,allSupport:allSupport.size,corePulls,coreColumns,pairMoves,bankCalls,bankRefused,bankUnknown,...extra});
  try{
   ck(n%3===0,"uniform source");let S=source(n,C,pay),{post}=S,k=n/3,owner=new Int32Array(n).fill(-1),selected=[],pos=new Int32Array(C.length).fill(-1),holes=[],hp=new Int32Array(n).fill(-1);
   function hole(r,b){let j=hp[r];if(b&&j<0){hp[r]=holes.length;holes.push(r)}else if(!b&&j>=0){let q=holes.pop();if(j<holes.length){holes[j]=q;hp[q]=j}hp[r]=-1}}
@@ -152,7 +152,7 @@ function acquire(n,C,cap=2000000,opt={},externalPay=()=>{}){
   function reset(X){pay(n+C.length);owner.fill(-1);pos.fill(-1);hp.fill(-1);selected=[];holes=[];for(let r=0;r<n;r++)hole(r,true);for(let i of X)add(i)}
   function blockers(i){let s=new Set();for(let r of C[i]){pay();if(owner[r]>=0)s.add(owner[r])}return s}
   function fill(rows){let q=rows.slice(),at=0;while(at<q.length){let r=q[at++];pay();if(owner[r]>=0)continue;let eligible=[];for(let i of post[r]){pay();if(!blockers(i).size)eligible.push(i)}if(eligible.length)add(eligible[rnd(eligible.length)])}}
-  function retain(X){if(X.length>best.length){best=X.slice();pay(X.length);lastBest=steps}let key=X.slice().sort((a,b)=>{pay();return a-b}).join(",");pay(X.length);if(seen.has(key))return;seen.add(key);pool.push(X.slice());if(pool.length>(opt.pool??12)){let j=0;for(let i=1;i<pool.length;i++){pay();if(pool[i].length<pool[j].length)j=i}pool.splice(j,1)}if(seen.size>512)seen=new Set(pool.map(x=>x.slice().sort((a,b)=>a-b).join(",")))}
+  function retain(X){if(opt.retainAll)for(let i of X){pay();allSupport.add(i)}if(X.length>best.length){best=X.slice();pay(X.length);lastBest=steps}let key=X.slice().sort((a,b)=>{pay();return a-b}).join(",");pay(X.length);if(seen.has(key))return;seen.add(key);pool.push(X.slice());if(pool.length>(opt.pool??12)){let j=0;for(let i=1;i<pool.length;i++){pay();if(pool[i].length<pool[j].length)j=i}pool.splice(j,1)}if(seen.size>512)seen=new Set(pool.map(x=>x.slice().sort((a,b)=>a-b).join(",")))}
   reset([]);let order=Array.from({length:n},(_,i)=>i);for(let i=n-1;i>0;i--){let j=rnd(i+1);[order[i],order[j]]=[order[j],order[i]]}fill(order);initial=selected.length;retain(selected);
   let weights=new Int32Array(n).fill(1),tabu=new Int32Array(C.length);
   while(best.length<k){
@@ -195,7 +195,7 @@ function acquire(n,C,cap=2000000,opt={},externalPay=()=>{}){
      if(steps%128===0){let y=join(S,R,X,pay);merges++;retain(y.X);reset(y.X)}
     }
     if(opt.bank!==false&&steps% (opt.bankPeriod??128)===0&&pool.length>=3){
-     bankCalls++;let p=[best,...pool,selected.slice()];if(opt.phase!==false&&steps%256===0)p.push([...archive]);
+     bankCalls++;let p=[best,...pool,selected.slice()];if(opt.phase!==false&&steps%256===0)p.push([...archive]);if(opt.retainAll&&steps%256===0)p.push([...allSupport]);
      if(opt.dualCore&&steps%256===0){
       let support=new Set(p.flat());pay(support.size);let sub=0;
       for(let j=0;j<(opt.coreRounds??2);j++){let y=omittedCore(S,support,pay);if(y.status==="WITNESS"){best=y.chosen;return result("WITNESS",{chosen:best,route:"dual-core"})}if(y.status!=="CORE"||!y.mask)break;
@@ -215,10 +215,10 @@ function acquire(n,C,cap=2000000,opt={},externalPay=()=>{}){
   return result("UNKNOWN")
  }catch(e){if(e===stop)return result("UNKNOWN");throw e}
 }
-function wideCampaign(){
+function wideCampaign(opt={},cap=2000000){
  let seed=3102084036,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n},results=[];
  for(let n of [24,48,96,192])for(let d of [6,9])for(let t=0;t<4;t++){let C=[],keys=new Set;for(let phase=0;phase<d;phase++){let block=null;for(let trial=0;trial<1000&&!block;trial++){let a=Array.from({length:n},(_,i)=>i);for(let i=n-1;i>0;i--){let j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}let b=[];for(let i=0;i<n;i+=3)b.push(a.slice(i,i+3).sort((u,v)=>u-v));if(b.every(s=>!keys.has(s.join(","))))block=b}ck(block,"regular generator");for(let s of block){keys.add(s.join(","));C.push(s)}}for(let i=C.length-1;i>0;i--){let j=rnd(i+1);[C[i],C[j]]=[C[j],C[i]]}
- let z=acquire(n,C,2000000,{seed:369+t});results.push({n,d,t,...z})
+ let z=acquire(n,C,cap,{seed:369+t,...opt});results.push({n,d,t,...z})
  }return results
 }
 module.exports={source,replay,join,campaign,acquire,wideCampaign,bankCover,bankCampaign,omittedCore,omittedCampaign};
