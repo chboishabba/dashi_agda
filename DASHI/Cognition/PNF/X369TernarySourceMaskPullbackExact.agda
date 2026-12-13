@@ -442,3 +442,45 @@ module CausalDemand where
     cost c (restrict fill c (extend fill c (restrict fill c z))) ≡
     cost c (restrict fill c z)
   demandCost fill c cost z = refl
+
+-- Scalar affine feedback in the existing ternary field: after the
+-- first step, six further steps return the same scalar state.
+module AffineFeedback where
+  open import Agda.Builtin.Nat using (Nat; zero; suc)
+  step : Base.TriTruth → Base.TriTruth → Base.TriTruth → Base.TriTruth
+  step a b h = F3.triAdd (F3.triMul a h) b
+
+  iterate : Nat → (Base.TriTruth → Base.TriTruth) →
+    Base.TriTruth → Base.TriTruth
+  iterate zero g h = h
+  iterate (suc n) g h = iterate n g (g h)
+
+  affinePeriod : ∀ a b h →
+    iterate 7 (step a b) h ≡ step a b h
+  affinePeriod Base.tri-low Base.tri-low Base.tri-low = refl
+  affinePeriod Base.tri-low Base.tri-low Base.tri-mid = refl
+  affinePeriod Base.tri-low Base.tri-low Base.tri-high = refl
+  affinePeriod Base.tri-low Base.tri-mid Base.tri-low = refl
+  affinePeriod Base.tri-low Base.tri-mid Base.tri-mid = refl
+  affinePeriod Base.tri-low Base.tri-mid Base.tri-high = refl
+  affinePeriod Base.tri-low Base.tri-high Base.tri-low = refl
+  affinePeriod Base.tri-low Base.tri-high Base.tri-mid = refl
+  affinePeriod Base.tri-low Base.tri-high Base.tri-high = refl
+  affinePeriod Base.tri-mid Base.tri-low Base.tri-low = refl
+  affinePeriod Base.tri-mid Base.tri-low Base.tri-mid = refl
+  affinePeriod Base.tri-mid Base.tri-low Base.tri-high = refl
+  affinePeriod Base.tri-mid Base.tri-mid Base.tri-low = refl
+  affinePeriod Base.tri-mid Base.tri-mid Base.tri-mid = refl
+  affinePeriod Base.tri-mid Base.tri-mid Base.tri-high = refl
+  affinePeriod Base.tri-mid Base.tri-high Base.tri-low = refl
+  affinePeriod Base.tri-mid Base.tri-high Base.tri-mid = refl
+  affinePeriod Base.tri-mid Base.tri-high Base.tri-high = refl
+  affinePeriod Base.tri-high Base.tri-low Base.tri-low = refl
+  affinePeriod Base.tri-high Base.tri-low Base.tri-mid = refl
+  affinePeriod Base.tri-high Base.tri-low Base.tri-high = refl
+  affinePeriod Base.tri-high Base.tri-mid Base.tri-low = refl
+  affinePeriod Base.tri-high Base.tri-mid Base.tri-mid = refl
+  affinePeriod Base.tri-high Base.tri-mid Base.tri-high = refl
+  affinePeriod Base.tri-high Base.tri-high Base.tri-low = refl
+  affinePeriod Base.tri-high Base.tri-high Base.tri-mid = refl
+  affinePeriod Base.tri-high Base.tri-high Base.tri-high = refl
