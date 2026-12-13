@@ -329,6 +329,7 @@ routeBlendNegative t h =
 -- coefficient member; hard obstruction absorbs, ordinary loss adds.
 -- Keep these counters outside the primitive ternary learned carrier.
 module RetainedCredit where
+  open import Relation.Binary.PropositionalEquality using (sym)
   open import Data.Nat using (ℕ; zero) renaming (_+_ to _⊕_)
   open import Data.Nat.Properties using (+-assoc; +-identityˡ)
   open import Agda.Builtin.Maybe using (Maybe; just; nothing)
@@ -356,10 +357,10 @@ module RetainedCredit where
 
   creditFoldAppend : ∀ xs ys →
     creditFold (xs ++ ys) ≡ creditJoin (creditFold xs) (creditFold ys)
-  creditFoldAppend [] ys = Relation.Binary.PropositionalEquality.sym (creditIdentity (creditFold ys))
+  creditFoldAppend [] ys = sym (creditIdentity (creditFold ys))
   creditFoldAppend (a ∷ as) ys =
     trans (cong (creditJoin a) (creditFoldAppend as ys))
-      (Relation.Binary.PropositionalEquality.sym (creditJoinAssoc a (creditFold as) (creditFold ys)))
+      (sym (creditJoinAssoc a (creditFold as) (creditFold ys)))
 
   resetWindowCost : ∀ {C Z : Set} (trace : C → Z)
     (cost : C → Z → Maybe ℕ) (c : C) (z : Z) →
