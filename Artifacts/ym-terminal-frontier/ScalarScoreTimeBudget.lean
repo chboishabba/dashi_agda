@@ -1731,3 +1731,25 @@ theorem cutHeatFourth (a d : ℝ) :
   positivity
 
 end DASHI.YM.ScalarScoreTime
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- TG131 SP6. Log of the triple likelihood relative to the common tilt.
+Apply coordinatewise and sum before bounding any absolute values. -/
+theorem cutTripleLog (x y z m : ℝ) :
+    ((x+y+z-2*m)^2 - x^2 - y^2 - z^2 + 2*m^2)/2 =
+      (x-m)*(y-m) + (x-m)*(z-m) + (y-m)*(z-m) := by
+  ring
+
+/-- TG131 SP5. The two likelihood rows and the triple control the
+small-denominator event under each fixed input. -/
+theorem cutTripleRow (triple pair e : ℝ)
+    (ht : triple ≤ 1+e) (hp : 1-e ≤ pair) :
+    triple - 2*pair + 1 ≤ 3*e := by
+  linarith
+
+theorem cutSmallDensity (p : ℝ) (hp : p ≤ 1/2) :
+    1 ≤ 4*(p-1)^2 := by
+  nlinarith [sq_nonneg (p-1/2)]
+
+end DASHI.YM.ScalarScoreTime
