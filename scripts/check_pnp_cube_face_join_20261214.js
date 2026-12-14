@@ -70,7 +70,7 @@ function cover(S,parents,cap=2000000,opt={},externalPay=()=>{}){
   let path=[],memo=new Set(),required=opt.required??full;ck(typeof required==='bigint'&&!(required&~full)&&required>=0n,'required original rows');
   function dfs(need,avail,paid=0n){
    pay(W+RW);nodes++;let t=path.length;best=Math.max(best,t);peak=Math.max(peak,t);
-   let original=need,key=String(paid);if(memo.has(key))return false; // avail uniquely determined by paid rows for fixed bank.
+   let original=need,key=String(required===full?need:paid);if(memo.has(key))return false; // optional rows need full paid mask to determine availability.
    let options=0n,d=Infinity,twos=[];
    for(;;){
     if(!need)return true;options=0n;d=Infinity;twos=[];let p=need;
@@ -103,7 +103,7 @@ function cover(S,parents,cap=2000000,opt={},externalPay=()=>{}){
   let rowIndex=new Map(row.map((b,i)=>[b,i]));pay(n);
   let need=required,avail=all,paid=0n;for(const i of opt.pins??[]){pay(W+RW);let j=ids.indexOf(i);pay(ids.length);ck(j>=0,'original pin');if(!(avail&bits[j]))return result('REFUSED');path.push(j);need&=~mask[j];paid|=mask[j];avail&=~conflict[j]}
   if(!dfs(need,avail,paid))return result("REFUSED");
-  let chosen=path.map(j=>ids[j]),seen=new Set();for(let i of chosen)for(let r of C[i]){pay();ck(!seen.has(r),"original replay overlap");seen.add(r)}let got=0n;for(let r of seen){pay(RW);got|=row[r]}ck((got&required)===required,"original required replay");return result("WITNESS",{chosen})
+  let chosen=path.map(j=>ids[j]),seen=new Set();for(let i of chosen)for(let r of C[i]){pay();ck(!seen.has(r),"original replay overlap");seen.add(r)}if(required===full)ck(seen.size===n,"original full replay");else{let got=0n;for(let r of seen){pay(RW);got|=row[r]}ck((got&required)===required,"original required replay")}return result("WITNESS",{chosen})
  }catch(e){if(e===stop)return result("UNKNOWN");throw e}
 }
 
@@ -318,5 +318,10 @@ function campaign(){
   let q=cover({n,C},P,1e7);ck(q.status!=="UNKNOWN"&&(q.status==="WITNESS")===hit,"three face oracle");T.cover++;T.witnesses+=Number(hit);if(q.work){ck(cover({n,C},P,q.work-1).status==="UNKNOWN","face cap");T.caps++}
  }return T
 }
-module.exports={guarded,faceGuarded,cover,campaign,structured,affineCover,affineCoverCampaign,rankBank,rankBankCampaign,cosetGuarded,cosetCampaign};
-if(require.main===module)console.log(JSON.stringify({small:campaign(),structured:structured(),affineCover:affineCoverCampaign(),rankBank:rankBankCampaign(),coset:cosetCampaign()}));
+function requiredCampaign(){
+ let seed=36967,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n},stats={sources:0,queries:0,subsets:0,positive:0,negative:0,caps:0,phase:0};
+ for(let t=0;t<500;t++){let n=3*(1+rnd(4)),m=1+rnd(12),C=Array.from({length:m},()=>{let a=new Set();while(a.size<3)a.add(rnd(n));return [...a]}),M=C.map(c=>c.reduce((a,r)=>a|1n<<BigInt(r),0n)),P=[C.map((_,i)=>i)];for(let k=0;k<3;k++){let need=BigInt(rnd(2**n)),pins=k===1?[rnd(m)]:k===2?[rnd(m),rnd(m)]:[],yes=false;pins=[...new Set(pins)];for(let x=0;x<2**m;x++){stats.subsets++;if(pins.some(i=>!(x>>i&1)))continue;let u=0n,ok=true;for(let i=0;i<m;i++)if(x>>i&1){if(u&M[i]){ok=false;break}u|=M[i]}if(ok&&(u&need)===need)yes=true}let z=cover({n,C},P,1e7,{required:need,pins,pressure:true});ck((z.status==="WITNESS")===yes&&z.status!=="UNKNOWN","required oracle");if(z.work)ck(cover({n,C},P,z.work-1,{required:need,pins,pressure:true}).status==="UNKNOWN","required cap");stats.queries++;stats.positive+=Number(yes);stats.negative+=Number(!yes);stats.caps++;stats.phase+=z.phase}stats.sources++}
+ return stats;
+}
+module.exports={requiredCampaign,guarded,faceGuarded,cover,campaign,structured,affineCover,affineCoverCampaign,rankBank,rankBankCampaign,cosetGuarded,cosetCampaign};
+if(require.main===module)console.log(JSON.stringify({small:campaign(),required:requiredCampaign(),structured:structured(),affineCover:affineCoverCampaign(),rankBank:rankBankCampaign(),coset:cosetCampaign()}));
