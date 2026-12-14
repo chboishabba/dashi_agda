@@ -287,3 +287,72 @@ probability algebra comparator, not numerical or
 continuous Wilson integration. Lean source written for
 scalar density/anchor arithmetic only, no kernel replay,
 CI, master mutation or independent acceptance.
+
+## AS7. Growing-order anchor payment and exact remaining strong return
+
+The proof of AS4 is quantitative in n, not just pointwise.
+Fix 0<gamma<1/2 and N_a=floor(a^(-gamma)) in fixed reference
+length units (use a dimensionless mesh). At fixed physical
+p and fixed mark windows, each of the two blank arcs has
+length at least c_p/a. For every n<=N_a the largest gap
+on each arc has length at least c'_p a^(-1+gamma)
+for sufficiently small a; subtracting two lattice steps
+does not change this assertion. The AS1 exponential
+minorization therefore gives, uniformly in these n,
+
+    eps <= exp(-a^(-1+gamma+o(1))).
+
+Here beta=O(log(1/a)), m=ceil(sqrt(beta)) and
+delta_beta=exp(-C_G sqrt(beta)) imply m^-1 delta_beta
+=a^(o(1)) (or bounded below by this order if beta bounded).
+The prefactor 1+||k_beta||_infty is polynomial in beta.
+The constants in the AS2 two-window density comparison
+and AS4 small-complex-polydisc rational comparison are
+absolute: ||exp V-1||<=1/4 and denominators >=3/4
+hold with the radius 1/(8n), even for varying n.
+No local cumulant constants of uncontrolled order enter.
+
+Let P_a be the number of spatial plaquettes. M, P_a
+and fixed raw mark caps grow at most polynomially in
+1/a on the actual fixed-p source calendar. Consequently
+the derivative bound after summing labels is
+
+    |R_Q^(n)(0)| <= C B_F B_G (8n P_a)^n Delta_n,
+
+where Delta_n<=exp(C M eps_n)-1 and n=0 uses AS3.
+For 0<=n<=N_a the logarithm of every prefactor on the
+right is O(a^(-gamma) log(1/a)). Choose any
+gamma<xi<1-gamma. The negative logarithm of Delta_n
+dominates a^(-xi) by a factor tending to infinity.
+Thus for sufficiently fine mesh, uniformly for n<=N_a
+and deterministic S,
+
+    |R_Q^(n)(0)| <= exp(-a^(-xi)).
+
+In particular the finite Taylor polynomial
+sum_(n<=N_a) beta^n R_Q^(n)(0)/n! is superpolynomially
+small: its absolute bound is exp(beta-a^(-xi)).
+The same holds for finite signed separated filters and
+deterministic polynomial-count shell subsets, after
+weakening xi within the stated interval if needed.
+There is no assertion of an analytic disk reaching beta.
+The original full real interpolation is smooth at every
+finite cutoff. Its exact Taylor formula with integral
+remainder therefore yields
+
+    R_Q(beta) =
+      sum_(n<=N_a) beta^n R_Q^(n)(0)/n!
+      + (1/N_a!) int_0^beta (beta-s)^(N_a)
+                              R_Q^(N_a+1)(s) ds.
+
+In the mesh-first limit the complete endpoint equals
+the high-order interacting return in this exact sense,
+not a truncation of it. The proof does not estimate that
+remainder. A proof based on finitely many perturbative
+score insertions, or even this growing number, cannot
+supply the missing relative sign merely from their
+smallness. This is a direct limitation on a particular
+restoration proof strategy, not a new compulsory high-order
+criterion: direct original P.408/BC5 remains primary.
+No uniformity in simultaneous p(a) or shrinking mark blanks.
+No new physical positive margin or Clay flag promotion.
