@@ -429,3 +429,8 @@ Actual q(c)=c0²+2t c1 c2. Query q(c),q(c+1),q(c+z) to get c0,c2, then c1 from t
 ### Portfolio pass 75 — joint backward certificates and chronological geometry (14 December 2026)
 
 Cross-PR #1598 actual cyclic frame chart versus #1597 original guarded twelve-stage history. Exact Fourier conjugation over Z[z]/(z^4-z²+1) on the literal17-edge atlas retains all132 nonzero off-diagonal entries. Diagonal-only cyclic averaging creates absent 11→0 edge with weight11/12. 288 exact inverse/twirl checks,300 guarded checkpoint histories; no identification of arithmetic C3 phase with time-specific guarded transitions, source reel, physical dynamics or Monster action. Original conductor queries and zero pivot fallback unchanged. [Proof and test scope](https://github.com/chboishabba/dashi_agda/blob/364a56177c864a7800ae911baaff69177f762db2/Docs/proofs/Portfolio75JointBackwardChronologicalGeometry20261214.md).
+
+
+### Portfolio pass 76 — joint defect and sharp phase contraction (14 December 2026)
+
+Use actual #1597 joint polynomial rank and exact projective dual-line population. Inverse tensor radix-three transform over Z[zeta3] costs O(r3^r) ring operations after dual acquisition; actual95-state donor13 independent line histograms,27 butterflies, all27 bins match independent block convolution, mass3^95. Actual #1598 [111] integer key19 values; unscaled modulo3 key9 fibres of3; scaled Euclidean projection reduced modulo3 rank1/3 fibres of9. Distinct observations, no physical/reel/Monster identification. Prior conditional conductor acquisition unchanged. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/3c83bb0f78fd4446374d41586387e02cff3b2194/Docs/proofs/Portfolio76JointDefectSharpPhase20261214.md).
