@@ -91,4 +91,29 @@ for N in (8,12,20):
         w=multiplicity*lam**N/Z
         shifted=multiplicity*lam**(N-4)/Z
         check(shifted==1/Z and shifted>F(1,2) and w<=lam**4)
+# Complete local acceleration and velocity: keep ratio factors and use a
+# diagonal thermal moment rather than a supremum norm for the slice mark.
+for case in range(12):
+    lam=(F(1),F(1,3),F(1,4),F(1,5+case%3))
+    h=tuple(F(rng.randint(-7,7),2) for _ in range(4))
+    H=prod(transpose(U),diag(h),U)
+    for L in (4,6,8):
+        N=2*L; Z=sum(x**N for x in lam)
+        for n in (2,4,8):
+            moment=sum(lam[i]**N*sum(U[k][i]**2*abs(h[k])**(2*n) for k in range(4)) for i in range(4))/Z
+            for cut in lam:
+                J=tuple(i for i in range(4) if lam[i]<=cut)
+                w=sum(lam[i]**N for i in J)/Z
+                C=sum(lam[i]**N*sum(z*z for z in H[i]) for i in J)/Z
+                check(C**n<=w**(n-1)*moment)
+                for l in range(1,L-2):
+                    r=L-2-l
+                    for ratio in (F(0),F(1,2),F(4,5),F(1)):
+                        pairs=[(i,j) for i,j in product(J,repeat=2) if min(lam[i],lam[j])>=ratio*max(lam[i],lam[j])]
+                        A2=sum(lam[i]**(2*l)*lam[j]**(2*r)*(lam[i]-lam[j])**4*H[i][j]**2 for i,j in pairs)/Z
+                        V2=sum(lam[i]**(2*l)*lam[j]**(2*r)*(lam[i]**2-lam[j]**2)**2*H[i][j]**2 for i,j in pairs)/(4*Z)
+                        check(A2<=2*(1-ratio)**4*C)
+                        check(V2<=(1-ratio**2)**2*C/2)
+                        check(A2**n<=(2*(1-ratio)**4)**n*w**(n-1)*moment)
+                        check(V2**n<=((1-ratio**2)**2/2)**n*w**(n-1)*moment)
 print(f'{checks} exact rational assertions PASS')
