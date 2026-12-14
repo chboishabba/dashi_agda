@@ -2028,3 +2028,38 @@ theorem terminalSingletPurity (p z : ℝ) (hp : 0 ≤ p)
   linarith
 
 end DASHI.YM.ScalarScoreTime
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- TG171 FA2: polynomial factor in the positive second derivative of the
+logarithmic comparison. The analytic log/exp inequalities are in the owner. -/
+theorem fractionalAscentCurvature (k : ℝ) :
+    12*(2*k-1)^2+24*k*(2*k-1)-36*k*(2*k-1) =
+      12*(2*k-1)*(k-1) := by ring
+
+/-- FA4: exact starting defect comparison for the larger initial datum. -/
+theorem fractionalAscentStart :
+    (1/207 : ℝ) < 2*(1/410)/(1+1/410)^2 := by norm_num
+
+/-- FA2: exact affine recurrence certificate, without dividing by k-1.
+The logarithmic comparison is the separate analytical input. -/
+theorem fractionalAscentIterate (k c : ℝ) (u : ℕ → ℝ)
+    (hk : 1 ≤ k) (hu : 0 ≤ u 0)
+    (step : ∀ j : ℕ, k*u j+c ≤ u (j+1)) (n : ℕ) :
+    c*(k^n-1) ≤ (k-1)*u n := by
+  have hk0 : 0 ≤ k := by linarith
+  have hk1 : 0 ≤ k-1 := by linarith
+  induction n with
+  | zero =>
+    simpa using mul_nonneg hk1 hu
+  | succ j ih =>
+    calc
+      c*(k^(j+1)-1) = k*(c*(k^j-1))+(k-1)*c := by
+        rw [pow_succ]
+        ring
+      _ ≤ k*((k-1)*u j)+(k-1)*c :=
+        add_le_add_right (mul_le_mul_of_nonneg_left ih hk0) _
+      _ = (k-1)*(k*u j+c) := by ring
+      _ ≤ (k-1)*u (j+1) := mul_le_mul_of_nonneg_left (step j) hk1
+
+end DASHI.YM.ScalarScoreTime

@@ -167,3 +167,16 @@ terminal-reference-normalization g t r s = Ring.solve-∀ g t r s
 terminal-reference-correction : ∀ (g r s : ℚ) →
   g - (g + twice r - s) ≡ s - twice r
 terminal-reference-correction g r s = Ring.solve-∀ g r s
+
+-- TG171 FA2, Docs/physics/YMClayP408SharpFractionalAscent20261214.md.
+-- Polynomial curvature factor divided by 12.
+fractional-ascent-curvature : ∀ (k : ℚ) →
+  ((twice k - 1ℚ) * (twice k - 1ℚ) + twice (k * (twice k - 1ℚ))) -
+    (twice (k * (twice k - 1ℚ)) + k * (twice k - 1ℚ)) ≡
+  (twice k - 1ℚ) * (k - 1ℚ)
+fractional-ascent-curvature k = Ring.solve-∀ k
+
+-- FA2 affine iteration: one exact recurrence weld.
+fractional-ascent-recurrence : ∀ (k u c : ℚ) →
+  (k - 1ℚ) * (k * u + c) ≡ k * ((k - 1ℚ) * u) + (k - 1ℚ) * c
+fractional-ascent-recurrence k u c = Ring.solve-∀ k u c

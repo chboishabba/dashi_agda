@@ -3358,5 +3358,15 @@
     "validation": "14552 exact rational/integer assertions locally PASS; executed blob da8643e1772c9c2aa1427364bf2293531b2dc410; scalar Lean/Agda source only.",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "latestSharpFractionalAscentTG171": {
+    "entryHead": "822e9dbbd79ed037f8a12740175ad112dbc6d0ff",
+    "owner": "Docs/physics/YMClayP408SharpFractionalAscent20261214.md",
+    "status": "partialPaid",
+    "derived": "Sharp scalar basin of existing fractional-volume ascent at inherited comparison scope; rigorous convexity, defect-only boundary, explicit rational even-calendar enlargement, correction of TG170 initial versus final datum.",
+    "remaining": "Actual initial Wilson finite-volume defect and nonlinear signed interaction or direct marked B2/L5/P.408. No compulsory additional scalar optimization. TG141 OG5 unchanged.",
+    "validation": "10271 exact rational/symbolic assertions PASS; executed blob c57a1588790ca981efa2448a72c5308d5e5e4042; Lean/Agda source only.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }
