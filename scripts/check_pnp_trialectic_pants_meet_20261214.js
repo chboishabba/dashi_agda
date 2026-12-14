@@ -825,13 +825,13 @@ function binaryRowCampaign(){
  }return T
 }
 function dualExteriorCampaign(){
- let seed=369371,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n},T={sources:0,subsets:0,queries:0,positive:0,caps:0,pruned:0,rejected:0};
+ let seed=369371,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n},T={sources:0,subsets:0,queries:0,positive:0,caps:0,pruned:0,rejected:0,residualPasses:0,residualRaised:0,residualPruned:0,residualRefused:0};
  for(let t=0;t<500;t++){let n=3*(1+rnd(3)),m=1+rnd(12),C=Array.from({length:m},()=>{let a=new Set;while(a.size<3)a.add(rnd(n));return [...a]}),S=Bidi.source(n,C);
   function pack(){let a=[],rows=new Set;for(let i=0;i<m;i++)if(rnd(2)&&C[i].every(r=>!rows.has(r))){a.push(i);for(let r of C[i])rows.add(r)}return a}
   let L=pack(),R=pack(),U=new Set(L.concat(R)),K=rnd(6),yes=false,Q=12,y=Array(n).fill(-Q);
-  for(let k=0;k<3;k++)for(let r=0;r<n;r++){if(!S.post[r].length)continue;let room=Math.min(...S.post[r].map(i=>(U.has(i)?0:Q)-C[i].reduce((a,q)=>a+y[q],0)));y[r]+=Math.min(room,rnd(Q+1))}
+  for(let k=0;k<3;k++)for(let r=0;r<n;r++){if(!S.post[r].length)continue;let room=Math.min(...S.post[r].map(i=>(U.has(i)?0:Q)-C[i].reduce((a,q)=>a+y[q],0)));y[r]+=t%2===0?room:Math.min(room,rnd(Q+1))}
   let cert={scale:Q,weights:y};for(let x=0;x<2**m;x++){T.subsets++;let mask=0n,ok=true,outside=0;for(let i=0;i<m;i++)if(x>>i&1){let z=C[i].reduce((a,r)=>a|1n<<BigInt(r),0n);if(mask&z){ok=false;break}mask|=z;outside+=Number(!U.has(i))}if(ok&&outside<=K&&mask===(1n<<BigInt(n))-1n)yes=true}
-  let opt={maxOutside:K,dual:cert,dualRowBound:true,dualFrontier:true,residualDual:true},D=C.map((_,i)=>i),z=bankMeet(S,L,R,D,1e7,opt);ck(z.status!=="UNKNOWN"&&(z.status==="WITNESS")===yes,"dual bank bounded original oracle");ck(bankMeet(S,L,R,D,z.work-1,opt).status==="UNKNOWN","dual bank cap");T.queries++;T.positive+=Number(yes);T.pruned+=z.dualPruned;T.rejected+=z.dualRejects;T.caps++;T.sources++
+  let opt={maxOutside:K,dual:cert,dualRowBound:true,dualFrontier:true,residualDual:true},D=C.map((_,i)=>i),z=bankMeet(S,L,R,D,1e7,opt);ck(z.status!=="UNKNOWN"&&(z.status==="WITNESS")===yes,"dual bank bounded original oracle");ck(bankMeet(S,L,R,D,z.work-1,opt).status==="UNKNOWN","dual bank cap");T.queries++;T.positive+=Number(yes);T.pruned+=z.dualPruned;T.rejected+=z.dualRejects;T.residualPasses+=z.residualDualPasses;T.residualRaised+=z.residualDualRaised;T.residualPruned+=z.residualDualPruned;T.residualRefused+=z.residualDualRefusals;T.caps++;T.sources++
  }return T
 }
 module.exports={exteriorDual,dualExteriorCampaign,binaryRowImplications,binaryRowCampaign,boxClosureCampaign,integerGuardCampaign,integerPairCycles,integerCycleCampaign,pairConflictCores,pairCoreCampaign,bankProofCampaign,neutralMeet,neutralCampaign,signedCoreCampaign,prepare,pull,campaign,bankMeet,bankMeetCampaign,knownMeet,knownCampaign,boundaryQuotient,affinePull,affineCampaign,affineBank,affineBankCampaign,bankPullCampaign,directedMeet,directedCampaign,destinationReceipt,threeBankPullCampaign};
