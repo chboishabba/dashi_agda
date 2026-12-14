@@ -575,3 +575,27 @@ module RecursiveWitness
   chainSource : ∀ {a b} → Chain a b → source a ≡ source b
   chainSource retain = refl
   chainSource (extend l rest) = trans (Link.sourcePreserved l) (chainSource rest)
+
+
+  -- The two seam receipts do not determine every possible collective
+  -- relation. A face-sensitive consumer supplies its own proof on the
+  -- actual triple. This is the higher-order (trialectic) admission gate.
+  module WithCollective
+      (FaceEvidence : Witness → Witness → Witness → Set) where
+
+    CollectiveJoin : Witness → Witness → Witness → Set
+    CollectiveJoin left right child =
+      Join left right child × FaceEvidence left right child
+
+    boundary : ∀ {left right child} →
+      CollectiveJoin left right child → Join left right child
+    boundary = proj₁
+
+    face : ∀ {left right child} →
+      CollectiveJoin left right child → FaceEvidence left right child
+    face = proj₂
+
+    noFaceNoJoin : ∀ {left right child} →
+      (FaceEvidence left right child → ⊥) →
+      CollectiveJoin left right child → ⊥
+    noFaceNoJoin absent witness = absent (face witness)
