@@ -61,5 +61,33 @@ function campaign(){
  let chains=[];for(let k of [8,32,128,512]){let C=[],X=[];for(let i=0;i<k;i++){X.push(C.length);C.push([3*i,3*i+1,3*i+2])}C.push([3*k,3*k+1,0]);for(let i=0;i<k-1;i++)C.push([3*i+1,3*i+2,3*(i+1)]);C.push([3*(k-1)+1,3*(k-1)+2,3*k+2]);let S=source(3*k+3,C),z=rootedMeet(S,X,3*k,1e8,{support:false});ck(z.status==="POINT"&&z.removed.length===k&&z.gain===1,"chain");chains.push({k,work:z.work,nodes:z.nodes,forced:z.forced,gain:z.gain})}
  return {stats,chains};
 }
-module.exports={rootedMeet,campaign};
-if(require.main===module)console.log(JSON.stringify(campaign(),null,2));
+function jointSupportCounterexample(){
+ const C=[[0,1,2],[3,4,5],[2,4,6],[3,5,8],[0,1,5],[3,4,6]],X=[0,1],n=9,h=6,post=Array.from({length:n},()=>[]);C.forEach((c,i)=>c.forEach(r=>post[r].push(i)));
+ const z=rootedMeet({n,C,post},X,h,100000,{support:true});
+ if(z.status!=="EMPTY"||z.branches!==1||z.nodes!==3)throw Error("joint support counterexample");
+ return {n,C,X,h,...z};
+}
+function wideRootedCampaign(Bidi,cap=2000000){
+ const data=[];
+ Bidi.wideCampaign({},cap,(n,C,cap,opt)=>{
+ let post=Array.from({length:n},()=>[]);for(let i=0;i<C.length;i++)for(let r of C[i])post[r].push(i);
+ let S={n,C,post},seed=opt.seed,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n},order=C.map((_,i)=>i);
+ for(let i=order.length-1;i>0;i--){let j=rnd(i+1);[order[i],order[j]]=[order[j],order[i]]}
+ let paid=new Set(),X=[];for(let i of order)if(C[i].every(r=>!paid.has(r))){X.push(i);for(let r of C[i])paid.add(r)}
+ function run(support,memo){
+ let x=X.slice(),used=n+C.length*4+order.length,repairs=0,nodes=0,pruned=0,hits=0,status="UNKNOWN";
+ while(x.length*3<n&&used<cap){
+ let p=new Set(x.flatMap(i=>C[i]));used+=n+3*x.length;let h=Array.from({length:n},(_,i)=>i).find(i=>!p.has(i));
+ if(used>cap){used=cap;break}
+ let z=rootedMeet(S,x,h,cap-used,{support,memo});used+=z.work;nodes+=z.nodes;pruned+=z.pruned;hits+=z.hits;
+ if(z.status!=="POINT"){status=z.status;break}x=z.chosen;repairs++;
+ }
+ if(x.length*3===n){let p=Bidi.replay(S,x);if(p.some(i=>i<0))throw Error("witness");status="WITNESS"}
+ return {status,best:x.length,work:used,repairs,nodes,pruned,hits};
+ }
+ data.push({n,degree:C.length*3/n,seed:opt.seed,initial:X.length,plain:run(false,false),memo:run(false,true),support:run(true,true)});return {};
+ });
+ return data;
+}
+module.exports={rootedMeet,campaign,jointSupportCounterexample,wideRootedCampaign};
+if(require.main===module)console.log(JSON.stringify(process.argv.includes('--wide')?wideRootedCampaign(require('./check_pnp_bidi_partition_synthesis_20261214.js')):{...campaign(),jointSupport:jointSupportCounterexample()},null,2));
