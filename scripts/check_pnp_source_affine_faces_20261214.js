@@ -49,5 +49,19 @@ function campaign(){
  let work=0,q=boundaryCandidates(n,C,V,B,v=>work+=v);ck(q.free===12&&q.visits===4096&&q.candidates.length===4096,"wide paired source");
  return {T,wide:{rows:n,rank:q.rank,free:q.free,visits:q.visits,profiles:q.candidates.length,work,ambientProfiles:String(2n**36n)}};
 }
-module.exports={boundaryCandidates,campaign};
+function sourceCutRank(rows,cols,parts,pay=()=>{}){
+ const ck=(v,m)=>{if(!v)throw Error(m)},W=1+Math.ceil((rows+cols.length)/32),all=(1n<<BigInt(rows))-1n;
+ pay(W*(1+rows+cols.length+parts.length));ck(Number.isSafeInteger(rows)&&rows>=0&&parts.length>=2,"source cut");
+ let owner=new Int32Array(cols.length).fill(-1),bases=parts.map(()=>new Map()),full=new Map(),support=parts.map(()=>0n);
+ for(let j=0;j<parts.length;j++)for(let i of parts[j]){pay();ck(Number.isInteger(i)&&i>=0&&i<cols.length&&owner[i]<0,"partition ownership");owner[i]=j}
+ function add(a,b){pay(W);let [p,n]=a,[q,s]=b,u=~(p|n),v=~(q|s);return [(p&v)|(u&q)|(n&s),(n&v)|(u&s)|(p&q)]}
+ function reduce(a,base){for(;;){pay(W);let k=(a[0]|a[1])&-(a[0]|a[1]);if(!k||!base.has(k))return a;let q=base.get(k);a=add(a,a[0]&k?[q[1],q[0]]:q)}}
+ function insert(c,base){let a=reduce([c,0n],base),k=(a[0]|a[1])&-(a[0]|a[1]);if(k)base.set(k,a[0]&k?a:[a[1],a[0]])}
+ for(let i=0;i<cols.length;i++){pay(W);let c=cols[i],j=owner[i];ck(j>=0&&typeof c==="bigint"&&c>0n&&!(c&~all),"original source");support[j]|=c;insert(c,bases[j]);insert(c,full)}
+ let shared=0n,seen=0n;for(let c of support){pay(W);shared|=seen&c;seen|=c}
+ let sharedRows=0;while(shared){pay(W);shared&=shared-1n;sharedRows++}
+ let target=reduce([all,0n],full),ranks=bases.map(b=>b.size),feasible=!(target[0]|target[1]),dimension=ranks.reduce((a,b)=>a+b,0)-full.size;
+ return {ranks,fullRank:full.size,sharedRows,feasible,dimension:feasible?dimension:null};
+}
+module.exports={boundaryCandidates,campaign,sourceCutRank};
 if(require.main===module)console.log(JSON.stringify(campaign(),null,2));
