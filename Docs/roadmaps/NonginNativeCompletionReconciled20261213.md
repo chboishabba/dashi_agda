@@ -1750,3 +1750,156 @@ physical or Clay promotion. Uploaded HTML unchanged.
 Remaining: source-row dual reopening, general nonlinear minimum
 demand, higher-rank multi-quadratic interactions, collective incremental
 elimination, weighted physical/ infinite history and kernel acceptance.
+
+
+## Joint quadratic phase populations — collective face acquisition
+
+14 December 2026. Johl Brown / DASHI, ChatGPT-assisted. Entry
+fe252c0aaddb927270d91f7daaa84c6518290844. Continue the original
+[IndexedHistoryOverlapExact](../../DASHI/Reasoning/IndexedHistoryOverlapExact.agda),
+[ZetaFaceReopeningExact](../../DASHI/Reasoning/ZetaFaceReopeningExact.agda),
+[PNPQuadraticMobiusExact](../../DASHI/Mathematics/Complexity/PNPQuadraticMobiusExact.agda),
+[PNPDualSyndromeFourierExact](../../DASHI/Mathematics/Complexity/PNPDualSyndromeFourierExact.agda)
+and [Paper 11 equation-rank donor](https://github.com/chboishabba/dashi_agda/blob/5c7e780f86d3c83c7bb5e5b290ceaa2170d495f6/Docs/proofs/PNPQuadraticGaussEquationRank20261208.md).
+Classical finite Fourier inversion, conjugate-paired additive characters,
+finite-field congruence and counting self-reduction retain original
+attribution. No new general quadratic counting or complexity theorem.
+Previous attached carrier/shadow correspondence remains the motivating
+rank-nine geometry; no identification with an external representation.
+
+### Joint rank and exact dual-line contraction
+
+On an exact nonempty affine coefficient chart of dimension n, let
+m declared quadratic phases have symmetric matrices A_j, linear rows
+b_j and constants c_j over F3. Select independent rows of the full
+nonconstant polynomial coefficient matrix (vec A_j,b_j). Let rank r.
+Retain the checked coefficient relation C expressing all original
+nonconstant polynomials in the selected ones. Original phase tuple is
+c+C y; C has full column rank, so the reconstruction is injective.
+Constants do not add a dual dimension. The cap is applied to 3^r
+before any phase enumeration; refusal raises Deferred. It is not a
+negative witness or complete work/memory bound.
+
+For each projective dual line choose the nonzero vector s whose first
+nonzero coordinate is one. Form the actual linear combination of the
+selected quadratic polynomials, diagonalize using the previous exact
+congruence owner, and fold its three-bin axis histograms H_s. The
+character pair s,-s contributes 3 H_s(s dot y)-M, where M=3^n:
+each coefficient assignment contributes 2 if s dot q=s dot y and -1
+otherwise. Together with the zero character contribution M, orthogonality
+gives exact count
+N_y = (M + sum_lines (3 H_s(s dot y)-M))/3^r.
+Check integer division, nonnegativity and total mass. Return nonempty
+original phase bins only. The remaining bins of the affine output
+envelope and outside it are empty. Exactly (3^r-1)/2 nonzero dual
+evaluations, not 3^n source enumeration. Direct inversion in this
+reference code costs O(r 3^(2r)) integer operations in addition to
+polynomial coefficient acquisition and 3^r dense quadratic eliminations.
+Integer bit lengths are polynomial in n,r. No fast multidimensional
+FFT or end-to-end runtime improvement claimed.
+
+The common translation-invariance kernel of the vector consumer is
+intersection_j (ker A_j intersect ker b_j^T), by applying the earlier
+single-quadratic difference law to every component. Its maximal hidden
+linear subspace gives the minimum linear observer rank, the rank of the
+stack of all A_j and b_j^T. Distinguish this from independent polynomial
+rank r and from nonlinear observation sufficiency. A high minimum linear
+observer rank is compatible with a small aggregate contraction rank.
+
+### Constructive joint witnesses and actual collective chart
+
+For a requested positive phase, fix coefficient coordinates one at a
+time, substitute into all remaining polynomials, and choose a value with
+positive exact count. Constant shifts and cross-term linear corrections
+are retained. At most 3n+1 counts per witness; no claim of cheap
+simultaneous diagonalization. Alternatively take connected components
+of the union of the actual off-diagonal nonzero incidences of ALL
+quadratic matrices. In these coordinates each component contributes
+an independent joint phase increment, so convolve the sparse joint
+tables, retaining actual source coefficient witnesses for their bins.
+A dense change of basis preserves the population but can destroy this
+coordinate factorization; no inference of intrinsic components from
+the display alone.
+
+collective_chart pulls back all forms through the actual previous
+acquired chart (z,B,k,read,reopen,owners). Demand keys must already be
+retained. Multiply each joint bin by private multiplicity 3^k. For a
+given attained demand assignment solve its affine lift through the
+actual read matrix, then use the original collective reopen function
+and verify the demanded assignment and phase. The large full-demand
+test obtains all phase witnesses via the independent chronological
+state chart and lifts them through this actual three-window interface.
+The dense general coefficient receiver separately uses positive-prefix
+self-reduction. The adapter is not a general automatically optimized
+joint witness search for every nonlinear input. Uniform affine measure
+only; arbitrary external weights and physical signed responses remain
+separate.
+
+### Exact rank-nine collective distinction
+
+On the actual 27^3 ternary address inventory use a=x1+x2^2,
+b=x4+x5^2 and c=a+b+offset (offset zero or one). Every (a,b) has
+3^7 source addresses, so each of all three pair projections has all
+nine cells with that same population. The two full joint supports
+are disjoint nine-cell planes. Full mixed direction a+b-c is constant
+zero versus two, giving exact character mass M versus M*zeta^2;
+all single and pair nonconstant Fourier modes vanish. This is a
+structured actual population instance of the previous face residual,
+not a claim that every rank-nine carrier has this phase law.
+Independent polynomial rank two, minimum linear observer rank four.
+The four projective directions suffice. Neither matching counts nor
+the projected pairwise geometry determine the joint law.
+
+JointPhaseSupport in the existing Agda history owner uses the actual
+nonlinear two-factor source witnesses, proves onto support for all
+three pairs and disjoint triple support between offsets, and
+constructs the existing guided-refinement certificate when the offset
+is an admitted world parameter. Reuses Face.reopenExact, the original
+three pair marginals plus eight anchors reconstruction. PairedDualLine
+proves the scalar paired contrast using the existing rational
+histogram mass and character owner. Source-written only; general
+matrix receiver correctness and Fourier count are analytical/reference
+executed, not kernel-verified native theorems.
+
+### Execution and acceptance
+
+New [checker](../../scripts/check_history_joint_phase.py) at
+f9ddca3d1d8841f3bcdbc01f39fb00c3bd7878f0 and
+170fffd65b1ffa784331e4e82548089334b82069, final executed Git blob
+60cbae6788e4b9b3dec9946201ff1199b255822d. Native source commit
+19acc23d2d45f6477edde72182af3b871e1c5c3a, already on the previous
+TOE/Nongin import graph. Local Python/Numpy timeout 90s exit 0:
+- 200 seeded joint systems, n=0..4, m=1..3; 4,840 explicit
+  source points, exact agreement of direct dual inversion and
+  independent-block fold with enumeration, 1,248 actual joint
+  witnesses, 4,840 common-kernel candidates against every actual
+  translation difference.
+- Two rank-nine populations checked against all 19,683 addresses
+  each, all 27 pair cells agree, disjoint supports, exact full
+  mixed-mode populations, rank-two cap eight refuses.
+- 96-step phase history, 95 free states, 3^95 histories,
+  three coupled quadratic phases, 63 independent coordinate blocks,
+  all 27 joint outcomes witnessed. Direct global dual inversion
+  with 13 lines agrees exactly with the block-fold table.
+  Minimum linear observer rank 95, independent polynomial rank three.
+- Actual previous three-window collective chart with all 95 state
+  demands agrees on complete table, all 27 witnessed assignments
+  lifted through original source reopen and all 96 transitions checked.
+  Demand only x12,x84 with consumer (p,q,pq) gives nine populated bins
+  of mass 3^93 each, retained private multiplicity, nine actual lifts.
+- Dense 24-coordinate invertible rechart of three diagonal phases:
+  full population unchanged and requested phase (2,1,0) reopened
+  by exact positive-prefix counts.
+- Local donor quadratic checker Git blob d24fbc855a9be6604e66d88a4f0e8266a58fe000
+  matches the fetched source. Local donor history/collective test copies
+  contain exact relevant function bodies (solve, window, WindowFactor,
+  phase_window, solve_cert, acquire), lengths and FNV fingerprints
+  checked against previously fetched owners; full donor scripts and
+  earlier full suites were not rerun this round.
+
+No Agda/Lean executable, CI, subagents, master merge or external
+physical/Clay/Monster promotion. Remaining: incremental quadratic
+dual-cache invalidation and original source-row dual certificates;
+general nonlinear minimum demand; independent polynomial rank too
+large, sparse interaction separators beyond disconnected components,
+physical weighted and infinite closure, kernel acceptance.
