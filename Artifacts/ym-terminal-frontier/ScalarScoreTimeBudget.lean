@@ -2171,3 +2171,25 @@ theorem centerMixtureFourthDifference (a b c d e k : ℝ) :
     a-4*b+6*c-4*d+e := by ring
 
 end DASHI.YM.ScalarScoreTime
+
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- TG184 WC3: three-edge periodic sign expansion with one sign fixed
+by the global flip. The general cycle incidence argument is analytical. -/
+theorem windingSignTriangle (a b c x y z : ℝ) :
+    (a+x)*(b+y)*(c+z) + (a+x)*(b-y)*(c-z) +
+    (a-x)*(b-y)*(c+z) + (a-x)*(b+y)*(c-z) =
+    4*(a*b*c+x*y*z) := by ring
+
+/-- TG184 WC4: denominator-cleared log-partition mixed Hessian.
+The integral differentiation and the physical bound are separate. -/
+theorem windingInducedHessian (Z X Y XY H : ℝ) :
+    (-X)*(-Y)-Z*(XY-H) = Z*H-(Z*XY-X*Y) := by ring
+
+/-- On a nonadjacent slice pair the bare mixed derivative vanishes.
+Only the connected reaction remains; no sign of that reaction is assumed. -/
+theorem windingNonadjacentReaction (Z X Y XY : ℝ) :
+    (-X)*(-Y)-Z*XY = -(Z*XY-X*Y) := by ring
+
+end DASHI.YM.ScalarScoreTime
