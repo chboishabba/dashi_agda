@@ -1903,3 +1903,142 @@ dual-cache invalidation and original source-row dual certificates;
 general nonlinear minimum demand; independent polynomial rank too
 large, sparse interaction separators beyond disconnected components,
 physical weighted and infinite closure, kernel acceptance.
+
+
+## Affine quadratic future closure and original Yijing/Torah chart weld
+
+14 December 2026. Johl Brown / DASHI, ChatGPT-assisted. Entry
+5fa58ac90684e1f20daf723fc45f02ead9076973. User supplied integrated
+geometry summaries as inspiration, including recursive ordinal carry,
+Yijing, Tao, trialectic faces, H45 Torah chart and planetary phase
+projections. This tranche advances the existing #1597 mathematical
+receiver, not the HTML or astronomy PR. Original source owners:
+[ConsumerRelativeReductionKernelExact](../../DASHI/Core/ConsumerRelativeReductionKernelExact.agda),
+[original Yijing relational operators](../../DASHI/Biology/DASHIYijingRelationalOperatorsExact.agda)
+blob d7694159740f6c2c213ef30e24cbb7f4abcce6c6,
+[H45 source transport](../../scripts/check_torah_source_transport_h45.mjs)
+blob 41a4e09c22a07d89598b08855c07054e82473a6e,
+[TrialecticEdgeSynthesisCompatibilityExact](../../DASHI/Reasoning/TrialecticEdgeSynthesisCompatibilityExact.agda)
+blob 47d94397cc39fb63ffeaf42ec79befaa94b4767a.
+Existing Yijing attribution including Richard Rutt, Zhouyi: The
+Book of Changes, and later nuclear operator authority boundary retained.
+Classical affine pullback, polynomial linear span, finite transition
+partition refinement and finite Fourier reindexing are prior mathematics.
+No independent historical Hebrew encoding, religious doctrine, divination,
+physical or philosophical truth promoted.
+
+### Exact finite-dimensional future equivalence
+
+On an already acquired full F3^n coefficient chart, suppose the
+declared total actions are affine maps g(t)=M t+c (not necessarily
+invertible), and each query is q(t)=t^T A t+b^T t+e with symmetric A.
+Modulo constant polynomials, pullback gives
+A'=M^T A M, b'=M^T(b+2 A c).
+This is linear on coefficient pairs (A,b), including the affine offset
+contribution to the linear term. Constants cancel in equality tests,
+not in phase population evaluation. The vector space dimension is
+D=n(n+3)/2. The symmetric representation is faithful modulo constants
+over F3 (2 invertible; degrees at most two in each variable).
+
+Starting with declared query pairs, acquire independent actual query
+pullbacks, then apply every generator to every newly admitted basis row.
+When a row is dependent, linearity ensures its future pulls are already
+in the eventual invariant span. At most D independent admissions; the
+result is the smallest invariant linear subspace containing the original
+queries. Actual query-origin and action-word provenance retained for
+every independent row (prepend the new action, since pullback is
+composition on the right). No synthetic linear combination is promoted
+to an actual individual action witness.
+
+Two states have equal values on the acquired basis iff all original
+queries have equal values after every finite word in the actions:
+one direction because every future pullback belongs to the invariant
+span; the other because each basis row is an actual future query
+modulo its constant. Thus this finite polynomial observer realizes
+the original future-equivalence kernel without enumerating all states.
+It induces the coarsest exact observational partition for the declared
+future tests. A least-rank LINEAR sufficient observer has kernel
+intersection of ker A and ker b^T over the acquired basis, by the
+quadratic difference argument above. Its rank is the rank of the stack
+of those matrices and rows. Do not conflate the size of the polynomial
+basis with minimum linear observer rank or minimum arbitrary nonlinear
+code size. Dense repeated elimination is polynomial in explicit n,
+query and action count; no optimized runtime or arbitrary implicit
+source acquisition theorem. The source chart and total action closure
+must already be certified. Partial guarded transitions require definedness
+and admission observations; arbitrary nonlinear actions and changing
+carriers do not satisfy this theorem without further work.
+
+### Actual Yijing reopening
+
+Use existing N=nuclearHexagram, S=exchangeTrigrams on six lines:
+N(a,b,c,d,e,f)=(b,c,d,c,d,e),
+N(S(x))=(e,f,a,f,a,b).
+If u=N(x), v=N(S(x)), the exact original source reconstruction is
+(v3,u1,u2,u3,u6,v2), one-based indexing.
+N alone forgets endpoints; observing after S reveals precisely those
+two coordinates. On the full ternary carrier 81 present classes of
+nine states, 729 future classes of one state. On binary primary
+hexagrams 16 present classes of four states, 64 future classes of one.
+On a separate coordinate-selection extension to four-valued cast
+words 256 present classes of 16 casts, 4096 future classes of one.
+The latter extension acts on cast values including moving information,
+not an assertion that the original nuclear primary operator sees
+moving masks. If the consumer sees primary polarity only, N and N S
+recover the primary six lines but all 64 moving masks per primary
+remain hidden. Any sequence of coordinate permutations and simultaneous
+polarity inversions that descends to primary polarity also cannot
+distinguish these masks. Resulting-polarity or explicit mask observations
+must be separately admitted. Nuclear extraction remains a formalized
+later interpretive operator, not an earliest-Zhouyi historical claim.
+
+Native NuclearFutureObservation in existing IndexedHistoryOverlapExact
+uses actual Yijing lineAt, nuclearHexagram and exchangeTrigrams, with
+source-written decoder, injectivity and an actual present-equal,
+future-distinct guided refinement witness. No new cultural operator
+enum. Existing guarded stage and trialectic face distinctions remain
+unchanged. A shared boundary cannot determine a face by repeated
+edge-only operations if all such operations and observations factor
+through that boundary; an actual face-sensitive witness is required.
+
+### H45 passive transport versus active action
+
+H45 affine chart T(x)=L x+c, L(a,b,c)=(b-a,c-a,a), offset
+(1,-1,-1). For integer histogram H on source points and pushforward
+H', additive character convention plus sign gives
+hat H'(k)=zeta^(k dot c) hat H(L^T k).
+The full three-bin directional population is reindexed by the same
+dual map and phase shift. Difference transport cancels the offset:
+T(x)-T(y)=L(x-y). Support weight is a separate chart-dependent
+consumer, not an affine invariant. Passive change of chart is NOT an
+active transformation of the text. As an explicitly declared synthetic
+active action, repeated T with query x1 gives independent nonconstant
+linear queries x1, x2-x1, x3-x2; future rank three from present rank one.
+This illustrative action is not a recovered historical text process.
+No claim of unknown glyph recovery or creator-provided Shoe Hebrew
+transliteration. The earlier source-indexed Shem, H37 codec and H45
+transport owners keep their separate original acceptance boundaries.
+
+### Execution
+
+New [checker](../../scripts/check_history_future_quadratic.py), commit
+a61e0888cfca6c5f5231035c35bfb4124f9856b6, executed local Git blob
+f561e885ffdaae0e212555e54ec3f5e0ee4fc8c4 matches fetched committed blob.
+Local Python/Numpy with OPENBLAS_NUM_THREADS=1 timeout 90s exit 0:
+120 seeded affine-action/query systems, dimensions 1..3, 1560 source
+states; exact equality partitions against independent explicit stable
+partition oracle; actual basis action words and invariant translation
+kernel cardinalities checked. H45 synthetic integer histogram all
+27 dual-direction bins matched, all 729 residual pairs exact, support
+weight changes for 12 of 27 residuals, active illustrative future
+rank three. Full 729 ternary, 64 binary and 4096 four-valued
+coordinate-selection words reopened exactly; all 4096 casts checked
+for 64-per-primary motion ambiguity. Donor rank function from previous
+local quadratic checker. Native history commit
+fec9f132d7e624cf1fbdc887e444f66379194061 source-written, not kernel
+accepted. No Agda/Lean executable, CI, subagents, master merge, HTML
+edit, whole-Torah corpus rerun, ephemeris, physical or Clay promotion.
+Remaining: guard-aware affine future closure with explicit admission,
+cross-scale carrier changes, structured higher-degree acquisition,
+source-row dual reopening, incremental and connected-separator
+contraction and kernel acceptance.
