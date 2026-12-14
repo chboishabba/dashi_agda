@@ -3046,5 +3046,15 @@
     "validation": "53,024 root-edge cases, six scale identities, 128 posterior trials, 64 character pairs and TG129–134 regressions passed. Scalar Lean written. No kernel replay or independent acceptance.",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "latestBipartitePosteriorTG136": {
+    "entryHead": "e215d8861e323a3d2cc9266a301fc54e174cdf6e",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408BipartitePosterior20261214.md",
+    "derived": "BP1–6 re-audit, all-set joint square-exponential posterior cost without B², bipartite connected support and square Schur cancellation of degree-five score, improved total upper heat cutoff and paired face response theta<1/3.",
+    "remaining": "Signed paired conditional mark-face temporal-neighbour response and lower transverse integral on this route, or an alternative strict physical BC5/P.408 margin. B2/L5 open, A0/C/G1 and independent acceptance scoped as before.",
+    "validation": "1118 exact rational/integer assertions PASS; executed checker blob ed836029de0be64a4b294b5884394766fe147da2; no continuous Wilson integration or kernel replay",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }
