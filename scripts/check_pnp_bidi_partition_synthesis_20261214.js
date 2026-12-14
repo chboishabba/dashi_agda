@@ -272,10 +272,10 @@ function acquire(n,C,cap=2000000,opt={},externalPay=()=>{}){
   return result("UNKNOWN")
  }catch(e){if(e===stop)return result("UNKNOWN");throw e}
 }
-function wideCampaign(opt={},cap=2000000){
+function wideCampaign(opt={},cap=2000000,receiver=acquire){
  let seed=3102084036,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n},results=[];
  for(let n of [24,48,96,192])for(let d of [6,9])for(let t=0;t<4;t++){let C=[],keys=new Set;for(let phase=0;phase<d;phase++){let block=null;for(let trial=0;trial<1000&&!block;trial++){let a=Array.from({length:n},(_,i)=>i);for(let i=n-1;i>0;i--){let j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}let b=[];for(let i=0;i<n;i+=3)b.push(a.slice(i,i+3).sort((u,v)=>u-v));if(b.every(s=>!keys.has(s.join(","))))block=b}ck(block,"regular generator");for(let s of block){keys.add(s.join(","));C.push(s)}}for(let i=C.length-1;i>0;i--){let j=rnd(i+1);[C[i],C[j]]=[C[j],C[i]]}
- let z=acquire(n,C,cap,{seed:369+t,...opt});results.push({n,d,t,...z})
+ let z=receiver(n,C,cap,{seed:369+t,...opt});results.push({n,d,t,...z})
  }return results
 }
 module.exports={source,replay,join,campaign,acquire,wideCampaign,bankCover,bankCampaign,omittedCore,omittedCampaign};
