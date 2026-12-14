@@ -55,6 +55,14 @@ function verifyRelation(n,C,bank,pins,R){
  if(R.compatible&&(R.compatible.length!==R.quotientMinimum||R.compatible.some(j=>!B.has(j))||R.compatible.reduce((s,j)=>s^sig[j],0)!==target||R.compatible.some((j,i)=>R.compatible.slice(0,i).some(h=>C[j].some(r=>C[h].includes(r))))))return false;
  return true;
 }
+function verifyConditionedRelation(n,C,bank,pins,R){
+ let m=C.length,B=new Set(bank),v=Array.from({length:m},(_,j)=>B.has(j)?-1:0),post=Array.from({length:n},()=>[]);
+ for(let j of pins){if(!B.has(j))return false;v[j]=1}
+ for(let j=0;j<m;j++)for(let r of C[j])post[r].push(j);
+ let change=true;while(change){change=false;for(let row of post){let one=row.filter(j=>v[j]===1),live=row.filter(j=>v[j]!==0);if(one.length>1||!live.length)return false;if(one.length){for(let j of row)if(v[j]===-1){v[j]=0;change=true}}else if(live.length===1){v[live[0]]=1;change=true}}}
+ let closed=Array.from({length:m},(_,j)=>j).filter(j=>v[j]!==0),fixed=closed.filter(j=>v[j]===1);
+ return verifyRelation(n,C,closed,fixed,R);
+}
 function packing(n,C,pins,bank,limit=30000000,options={}){
  const m=C.length,stop=Symbol(),EPS=1e-9,W=1+Math.ceil(m/32);let work=0,pivots=0,cliques=0,passes=0,oddCuts=0;
  const pay=(v=1)=>{if(v>limit-work)throw stop;work+=v},out=(status,e={})=>({status,work,pivots,cliques,passes,oddCuts,...e}),ck=(v,s)=>{if(!v)throw Error(s)};
@@ -213,7 +221,7 @@ function replay(sources,ret,prior,K,limit=30000000,options={}){
     if(h.status==="UNKNOWN"||(h.status==="CORE"&&T.controls.length<8)){
      let bank=[...B],z=K.query(n,C,P,bank,limit,options);ck(K.verify(n,C,P,bank,z),"capacity independent proof");
      let row={attempt:attempt.i,index,prior:h.status,status:z.status,kind:z.capacityKind??z.kind??null,work:z.work,width:z.plus?.length+z.minus?.length||0};
-     if(h.status==="UNKNOWN"){T.queries++;T.work+=z.work;T.oldWork+=h.work;let s=z.capacityStats;if(s){T.oddCuts+=s.oddCuts;T.queriesWithCuts+=Number(s.oddCuts>0);T.pivots+=s.pivots;T.diagnostics.push({...row,...s,final:z.status})}if(z.status==="CORE"){T[z.capacityKind??z.kind]++;T.cores.push({...row,plus:z.plus,minus:z.minus,certificate:z.certificate})}else if(z.status==="WITNESS"){T.witness++;T.cores.push({...row,chosen:z.chosen})}else if(z.status==="OPEN")T.open++;else T.capped++}
+     if(h.status==="UNKNOWN"){T.queries++;T.work+=z.work;T.oldWork+=h.work;let s=z.capacityStats;if(s){T.oddCuts+=s.oddCuts;T.queriesWithCuts+=Number(s.oddCuts>0);T.pivots+=s.pivots;if(s.requirements)ck(K.verifyConditionedRelation(n,C,bank,P,s.requirements),"actual conditioned parity relation");T.diagnostics.push({...row,...s,final:z.status})}if(z.status==="CORE"){T[z.capacityKind??z.kind]++;T.cores.push({...row,plus:z.plus,minus:z.minus,certificate:z.certificate})}else if(z.status==="WITNESS"){T.witness++;T.cores.push({...row,chosen:z.chosen})}else if(z.status==="OPEN")T.open++;else T.capped++}
      else {ck(z.status!=="WITNESS","prior contradiction");T.controls.push(row)}
     }
     for(let x of h.actions){if(x.kind==="release"){ck(P.includes(x.j),"release");P=P.filter(j=>j!==x.j)}else{ck(!B.has(x.j),"admit");B.add(x.j)}}index++;
@@ -221,7 +229,7 @@ function replay(sources,ret,prior,K,limit=30000000,options={}){
   }out.push(T);
  }return out;
 }
-function actual(limit=30000000,options={}){const G=require('./check_pnp_bidi_partition_synthesis_20261214.js'),ret=require('./receipts/pnp_collective_retained_escape_20261214.json').results,prior=require('./receipts/pnp_bidi_signed_original_core_20261214.json').results,sources=[];G.wideCampaign({},0,(n,C,_,o)=>{if(n===192&&C.length===576&&o.seed<=370)sources.push({n,C,seed:o.seed});return {}});return replay(sources,ret,prior,{query,verify},limit,options)}
+function actual(limit=30000000,options={}){const G=require('./check_pnp_bidi_partition_synthesis_20261214.js'),ret=require('./receipts/pnp_collective_retained_escape_20261214.json').results,prior=require('./receipts/pnp_bidi_signed_original_core_20261214.json').results,sources=[];G.wideCampaign({},0,(n,C,_,o)=>{if(n===192&&C.length===576&&o.seed<=370)sources.push({n,C,seed:o.seed});return {}});return replay(sources,ret,prior,{query,verify,verifyConditionedRelation},limit,options)}
 function parityCampaign(K){
  let ck=(v,s)=>{if(!v)throw Error(s)},edges=[];for(let i=0;i<5;i++){edges.push([i,(i+1)%5],[i,i+5],[i+5,(i+2)%5+5])}let C=Array.from({length:10},()=>[]);edges.forEach(([a,b],r)=>{C[a].push(r);C[b].push(r)});let bank=C.map((_,j)=>j),opt={parityRounds:8,primal:true,warm:true,cliques:false},base=K.query(15,C,[],bank),z=K.query(15,C,[],bank,3e7,opt),cold=K.query(15,C,[],bank,3e7,{...opt,warm:false});
  ck(base.status==="OPEN"&&z.kind==="capacity"&&z.capacityKind==="parity"&&K.verify(15,C,[],bank,z)&&cold.kind==="capacity"&&K.verify(15,C,[],bank,cold),"Petersen odd parity control");
@@ -248,10 +256,10 @@ function relationCampaign(K){
   for(let x=0;x<2**m;x++){T.subsets++;let y=[],a=Array(n).fill(0);for(let j=0;j<m;j++)if(x>>j&1){y.push(j);for(let r of C[j])a[r]++}if(a.every(v=>v===1))Y.push(y)}
   for(let k=0;k<3;k++){let B=C.map((_,j)=>j).filter(()=>rnd(5)!==0),P=B.filter(()=>rnd(7)===0),z=K.query(n,C,P,B,3e7,opt),ys=Y.filter(y=>P.every(j=>y.includes(j))&&y.every(j=>B.includes(j)));T.queries++;ck(z.status!=="UNKNOWN"&&K.verify(n,C,P,B,z),"proof");
    if(z.status==="CORE"){ck(!ys.length,"false core");T[z.capacityKind??z.kind]++;for(let y of Y){T.globalChecks++;ck(!z.plus.every(j=>y.includes(j))||z.minus.some(j=>y.includes(j)),"global signed")}}
-   else if(z.status==="WITNESS"){T.witness++;ck(ys.length,"witness")}else{T.open++;let R=z.capacityStats?.requirements;if(R){T.relations++;T.rankMax=Math.max(T.rankMax,R.rank);T.lower2+=Number(R.disjointLower>=2);T.lower3+=Number(R.disjointLower>=3);ck(K.verifyRelation(n,C,B,P,R),"joint relation");let S=R.rows.map(a=>new Set(a));for(let y of ys){let crossing=y.filter(j=>S.some(a=>C[j].filter(r=>a.has(r)).length%2));T.relationChecks++;ck(R.disjointLower!==null&&crossing.length>=R.disjointLower,"integer relation lower")}}}
+   else if(z.status==="WITNESS"){T.witness++;ck(ys.length,"witness")}else{T.open++;let R=z.capacityStats?.requirements;if(R){T.relations++;T.rankMax=Math.max(T.rankMax,R.rank);T.lower2+=Number(R.disjointLower>=2);T.lower3+=Number(R.disjointLower>=3);ck(K.verifyConditionedRelation(n,C,B,P,R),"joint relation");let S=R.rows.map(a=>new Set(a));for(let y of ys){let crossing=y.filter(j=>S.some(a=>C[j].filter(r=>a.has(r)).length%2));T.relationChecks++;ck(R.disjointLower!==null&&crossing.length>=R.disjointLower,"integer relation lower")}}}
    ck(K.query(n,C,P,B,z.work-1,opt).status==="UNKNOWN","cap");T.caps++;
   }T.sources++;
  }return {T,controls:[r0,r1]};
 }
-module.exports={packing,verify,query,campaign,replay,actual,parityCampaign,relationCampaign,verifyRelation,jointParity};if(require.main===module)console.log(JSON.stringify(process.argv.includes('--relations')?relationCampaign({query,verify,verifyRelation,jointParity}):process.argv.includes('--actual-parity')?actual(30000000,{parityRounds:8,primal:true,warm:true,cliques:false,trace:true}):process.argv.includes('--actual')?actual():process.argv.includes('--parity')?parityCampaign({query,verify}):campaign()));
+module.exports={packing,verify,query,campaign,replay,actual,parityCampaign,relationCampaign,verifyRelation,verifyConditionedRelation,jointParity};if(require.main===module)console.log(JSON.stringify(process.argv.includes('--actual-relations')?actual(30000000,{binary:true,requirements:true,primal:true,cliques:false,trace:true}):process.argv.includes('--relations')?relationCampaign({query,verify,verifyRelation,verifyConditionedRelation,jointParity}):process.argv.includes('--actual-parity')?actual(30000000,{parityRounds:8,primal:true,warm:true,cliques:false,trace:true}):process.argv.includes('--actual')?actual():process.argv.includes('--parity')?parityCampaign({query,verify}):campaign()));
 
