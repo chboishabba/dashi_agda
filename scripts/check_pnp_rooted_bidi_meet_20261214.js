@@ -1,0 +1,65 @@
+'use strict';
+// Johl Brown / DASHI, agent-assisted. Rooted monotone original payments.
+// Reuses source/replay contract of bidi partition synthesis; rooted trade,
+// blocker transport and exact requirement branch cover. Classical CSP
+// support consistency and memoized search; no universal discovery claim.
+function rootedMeet(S,X,h,cap=2000000,opt={},externalPay=()=>{}){
+ const ck=(x,m)=>{if(!x)throw Error(m)},STOP=Symbol(),{n,C,post}=S,m=C.length,W=1+Math.ceil((n+m)/32),bit=i=>1n<<BigInt(i);
+ let work=0,nodes=0,pruned=0,passes=0,hits=0,forced=0,branches=0,peak=0,closed=0;
+ const pay=(v=1)=>{if(v>cap-work)throw STOP;externalPay(v);work+=v};
+ const out=(status,e={})=>({status,work,nodes,pruned,passes,hits,forced,branches,peak,closed,...e});
+ try{
+  ck(Number.isSafeInteger(cap)&&cap>=0&&Number.isInteger(h)&&h>=0&&h<n,"root scope");pay(W*(n+m+1));let owner=new Int32Array(n).fill(-1),mask=C.map(c=>{let b=0n;for(let r of c){pay(W);b|=bit(r)}return b}),old=new Set(X),paid=0n;
+  for(let i of X){pay(W);ck(i>=0&&i<m&&!(paid&mask[i]),"incumbent");paid|=mask[i];for(let r of C[i])owner[r]=i}ck(!(paid&bit(h)),"unpaid root");
+  let postMask=post.map(a=>{let b=0n;for(let i of a){pay(W);b|=bit(i)}return b}),all=0n,conflict=[],debt=[],rb=new Map(),cb=new Map();
+  for(let r=0;r<n;r++){pay(W);rb.set(bit(r),r)}
+  for(let i=0;i<m;i++){pay(W);cb.set(bit(i),i);if(!old.has(i))all|=bit(i);let f=0n,d=0n;for(let r of C[i]){pay(W);f|=postMask[r];if(owner[r]>=0)d|=mask[owner[r]]}conflict.push(f);debt.push(d)}
+  function bits(b,fn){while(b){pay(W);let k=b&-b;b^=k;if(fn(k)===false)return false}return true}
+  // Candidate greatest fixed point: each forced original row must
+  // have a compatible supporting candidate, or the candidate is impossible.
+  function reduce(U,L,R){
+   if(!opt.support)return L;
+   let changed=true;
+   while(changed){passes++;changed=false;
+    bits(L,k=>{let i=cb.get(k);if(!(L&k))return;let owed=(debt[i]|R)&~(U|mask[i]),compatible=L&~conflict[i];
+     let ok=bits(owed,b=>{pay(W);return Boolean(postMask[rb.get(b)]&compatible)});
+     if(!ok){pay(W);L&=~k;pruned++;changed=true}
+    });
+   }return L;
+  }
+  const failed=new Set(),path=[];
+  function dfs(U,R,L){
+   pay(W);nodes++;peak=Math.max(peak,path.length);
+   if(!R)return true;
+   if(opt.memo!==false&&failed.has(U)){hits++;return false}
+   L=reduce(U,L,R);
+   let options=0n,best=Infinity;
+   bits(R,b=>{let p=postMask[rb.get(b)]&L,count=0;bits(p,()=>{count++});if(count<best){best=count;options=p}return best!==0});
+   if(best===1)forced++;
+   if(best>1&&Number.isFinite(best))branches++;
+   let choices=[];bits(options,k=>{let i=cb.get(k),r=(R|debt[i])&~(U|mask[i]),size=0;bits(r,()=>{size++});choices.push({i,r,size})});
+   choices.sort((a,b)=>{pay();return a.size-b.size||a.i-b.i});
+   for(let {i,r} of choices){pay(W);path.push(i);if(dfs(U|mask[i],r,L&~conflict[i]))return true;path.pop()}
+   if(opt.memo!==false){pay(W);if(failed.size>=(opt.states??65536))throw STOP;failed.add(U);closed++}
+   return false;
+  }
+  if(!dfs(0n,bit(h),all))return out("EMPTY");
+  let U=0n,D=new Set();for(let i of path){pay(W);ck(!(U&mask[i]),"new overlap");U|=mask[i];for(let r of C[i])if(owner[r]>=0)D.add(owner[r])}
+  let chosen=X.filter(i=>!D.has(i)).concat(path),V=0n;for(let i of chosen){pay(W);ck(!(V&mask[i]),"replay overlap");V|=mask[i]}
+  ck((V&paid)===paid&&(V&bit(h))&&chosen.length>X.length,"productive original replay");
+  return out("POINT",{introduced:path.slice(),removed:[...D],chosen,gain:chosen.length-X.length});
+ }catch(e){if(e===STOP)return out("UNKNOWN");throw e}
+}
+function campaign(){
+ let seed=3691412,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n},ck=(x,m)=>{if(!x)throw Error(m)},stats={sources:0,queries:0,subsets:0,inhabited:0,empty:0,caps:0,pruned:0,cacheHits:0},bit=i=>1n<<BigInt(i);
+ function source(n,C){let post=Array.from({length:n},()=>[]);C.forEach((c,i)=>c.forEach(r=>post[r].push(i)));return {n,C,post}}
+ for(let t=0;t<600;t++){let n=3*(1+rnd(4)),m=1+rnd(12),C=Array.from({length:m},()=>{let a=new Set();while(a.size<3)a.add(rnd(n));return [...a]}),S=source(n,C),X=[],U=0n,M=C.map(c=>c.reduce((a,r)=>a|bit(r),0n));for(let i=0;i<m;i++)if(rnd(2)&&!(U&M[i])){X.push(i);U|=M[i]}
+  let H=Array.from({length:n},(_,i)=>i).filter(i=>!(U&bit(i))),valid=0n;for(let x=0;x<2**m;x++){let V=0n,ok=true;for(let i=0;i<m;i++)if(x>>i&1){if(V&M[i]){ok=false;break}V|=M[i]}stats.subsets++;if(ok&&(V&U)===U)valid|=V}
+  for(let h of H){let expected=Boolean(valid&bit(h)),a=rootedMeet(S,X,h,1e7,{support:false,memo:false}),b=rootedMeet(S,X,h,1e7,{support:true});ck(a.status===(expected?"POINT":"EMPTY")&&b.status===a.status,"rooted oracle");ck(rootedMeet(S,X,h,b.work-1,{support:true}).status==="UNKNOWN","cap");stats.queries++;stats.inhabited+=Number(expected);stats.empty+=Number(!expected);stats.caps++;stats.pruned+=b.pruned;stats.cacheHits+=b.hits}
+  stats.sources++;
+ }
+ let chains=[];for(let k of [8,32,128,512]){let C=[],X=[];for(let i=0;i<k;i++){X.push(C.length);C.push([3*i,3*i+1,3*i+2])}C.push([3*k,3*k+1,0]);for(let i=0;i<k-1;i++)C.push([3*i+1,3*i+2,3*(i+1)]);C.push([3*(k-1)+1,3*(k-1)+2,3*k+2]);let S=source(3*k+3,C),z=rootedMeet(S,X,3*k,1e8,{support:false});ck(z.status==="POINT"&&z.removed.length===k&&z.gain===1,"chain");chains.push({k,work:z.work,nodes:z.nodes,forced:z.forced,gain:z.gain})}
+ return {stats,chains};
+}
+module.exports={rootedMeet,campaign};
+if(require.main===module)console.log(JSON.stringify(campaign(),null,2));
