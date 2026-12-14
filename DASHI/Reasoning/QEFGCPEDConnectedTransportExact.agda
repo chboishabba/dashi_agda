@@ -1441,3 +1441,26 @@ gateReverse t s = siteDifferenceReverse (stageSite t s) (stageSite t (A.advance 
 -- The actual QEF predicates, face evidence and external publication are
 -- NOT supplied by numeric guards. Numeric realization is independently
 -- replayed on this finite selected carrier in the accompanying Python.
+
+-- The geometric hexagram folds by identifying equal ROLE ports, not
+-- independent data values. Its converse edges then reverse the forward
+-- edges in the common three-role carrier. Five gates subdivide this cycle
+-- with two identity-on-site control transitions.
+pairedPortSameRole : ∀ r →
+  R.Vertex.role (R.edgeStart (R.conversePair r)) ≡
+  R.Vertex.role (R.edgeEnd (R.conversePair r))
+pairedPortSameRole r = refl
+
+converseEdgeReversesForward : ∀ r →
+  (R.Vertex.role (R.edgeStart (R.triangleEdge R.converse r)) ,
+   R.Vertex.role (R.edgeEnd (R.triangleEdge R.converse r))) ≡
+  (R.Vertex.role (R.edgeEnd (R.triangleEdge R.forward (R.previousRole r))) ,
+   R.Vertex.role (R.edgeStart (R.triangleEdge R.forward (R.previousRole r))))
+converseEdgeReversesForward r = cong (λ x → x , R.previousRole r)
+  (sym (R.forwardAfterConverse r))
+
+openingKeepsSite : ∀ t → stageSite t (A.advance R.invitation) ≡ stageSite t R.invitation
+openingKeepsSite t = refl
+
+handoffKeepsSite : ∀ t → stageSite t (A.advance R.dismissal) ≡ stageSite t R.dismissal
+handoffKeepsSite t = refl
