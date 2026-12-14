@@ -3179,5 +3179,15 @@
     "validation": "1800 exact rational assertions PASS; d754dfe05696b99474c4305301314da6286785f0; TG144 28665 replay; no continuous integration/kernel",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "latestGELUProductParityTG147": {
+    "entryHead": "a043566a50ff461a41f52840683d46d14246e2c4",
+    "owner": "Docs/physics/YMClayP408GELUProductParity20261214.md",
+    "status": "partialPaid",
+    "derived": "Exact nonlinear product response, weighted parity regression, spectral middle pairing and integrated covariance budget",
+    "remaining": "Uniform original physical acceleration/velocity floor or direct P.408; no inference from even nonlinear measurement alone; whole-proof crosswalk unchanged",
+    "validation": "5213 locally executed exact rational assertions PASS; 2bbfc47479198f033488a793f58c38a281e2ae5a; no continuous integration/kernel",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }
