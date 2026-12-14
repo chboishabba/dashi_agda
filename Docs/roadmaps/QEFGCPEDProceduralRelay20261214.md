@@ -65,3 +65,23 @@ The JavaScript checker and renderer consume Agda source labels, slot and role li
 ## Chronology
 
 The typed first-implementation receipts use Git commit timestamps (UTC and Australia/Melbourne). Initial source atlas be72169376e237ae553de9847b7d5d0e3dda2080 at 2026-12-14T01:37:19Z; relay 2df7831328415a3ba4a9f0f78c69653164f99668 at 01:37:22Z; renderer 5cd019862bf7dd262bb07761cc743aad2c1087c0 at 01:39:40Z. These are source implementation events, not typecheck, merge or publication dates. Later changes strengthen missing-constraint, incidence and converse-recovery statements. No original donor priority is backdated or reassigned.
+
+## Antipodal-five weld — 14 December 2026
+
+User explicitly pointed to the original antipodal-five. Johl Brown / DASHI owns the original 369 signed carrier, antipodal-five, pointed residual and decision-boundary programme (see PointedAntipodalDepthWeightedSynthesisP020261207.md and merged PR #1581). Do not conflate Johl Brown with James Michael DuPont: the latter owns the supplied five-stage liturgical image; JD Redding proposed the converse triangle. Original classical orbit/stabilizer attribution to Serre retained. The selected liturgical stage chart and no-descent theorem are new DASHI integration, not attributed to DuPont or Redding or to the classical sources.
+
+The new QEFGCPEDAntipodalFiveWeldExact imports the literal original AntipodalClass9, SSPTrit, Orientation2, pointed depth codec, Base369FiveModePhaseQuotientExact and TernaryNineAntipodalD4SeparationExact. It does not introduce another five-class quotient. Choose reading as centre (text/witness as object, midpoint of stage order); choose the other four directions as the table below. This is an explicit selected convention, not a recovered source assignment.
+
+| Stage | Original orbit | Direct representative | Counter representative | Pointed labels |
+|---|---|---|---|---|
+| Invitation | firstAxis9 | (1,0) | (-1,0) | ordinary1/2 |
+| Psalmody | sameSignDiagonal9 | (1,1) | (-1,-1) | ordinary3/4 |
+| Reading | centre9 | (0,0) | (0,0) | ordinary0/completionJ |
+| Canticle | oppositeSignDiagonal9 | (1,-1) | (-1,1) | ordinary5/6 |
+| Dismissal | secondAxis9 | (0,1) | (0,-1) | ordinary7/8 |
+
+Stage successor A is an order-five chart permutation, not protocol permission. Stage reversal R fixes reading and swaps the two outer pairs of stages; RAR=A^-1. Orientation flip F fixes stage labels, swaps direct/counter, and commutes with the lifted A. These involutions are distinct. The ten oriented stage labels use the existing pointed ten-state codec with two-sided roundtrip and lifted successor intertwining. The D4 irrep names are reused as *indices* only, never as a representation identification; TernaryNineAntipodalD4SeparationExact explicitly forbids that promotion.
+
+**Exact obstruction:** both reading orientations have the same raw ternary state (0,0), but advancing yields (1,-1) and (-1,1). Thus no function on the collapsed nine states implements the lifted successor. Moreover every antipode-equivariant raw map fixes the unique antipodal fixed point (0,0), so none induces a five-cycle moving the centre. The pointed completion distinguishes the two reading orientations without adding a spurious bit to the original dependent depth-two codec. The original nine-state codec still reconstructs its own raw states. This does not imply a five-cycle acts by field multiplication on GF(9); nonzero antipodal classes have size four, not five. Nor does it establish an action on a Monster representation or automatic evidence-gated progression.
+
+Reference replay: 35 stage-law checks, 60 oriented-law checks, all 10 pointed states, 9 raw states, 1 fixed point, explicit collapsed-centre collision and no-equivariant-lift control. Source-written Agda proofs, no kernel acceptance. Run node scripts/check_qef_gcped_antipodal_five.mjs. The original procedural renderer remains a separate schematic; the new checker emits the stage chart for future rendering. First weld commit a2c34797ed87ddc15d5946e437df40be045887da, Git UTC 2026-12-14T01:49:21Z; first reference checker 9f075eb193dd0da53d96d4e80a0fa620e8f80a61. No original donor chronology reassigned. Attached JMD - Dashi and Physics Insights.pdf could not be parsed (missing trailer/xref; alternate reader exposed zero pages); no claims taken from it.
