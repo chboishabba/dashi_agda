@@ -3379,5 +3379,15 @@
     "validation": "Local Python and SymPy, finite quadrature and SVG replay. Agda and Lean source only.",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "latestElectricClusterCutTG173": {
+    "entryHead": "7f712ea11651617feb5a0aa7e4129eb345dff6a9",
+    "owner": "Docs/physics/YMClayP408ElectricClusterCut20261214.md",
+    "status": "partialPaid",
+    "derived": "EC1–4 joint electric label tail, connected set deletion on both BC5 contrasts under EC3 caps, two-energy rare sector return.",
+    "remaining": "Ordinary-spin signed retained response relative to D. B2/L5 open, OG5 unchanged.",
+    "validation": "SymPy, 720 moment checks, 8 square truncations, 1000 scales, 128 Schur controls. Lean source only.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }

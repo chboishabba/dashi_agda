@@ -4808,3 +4808,9 @@ At zero momentum the soft bound still costs spatial volume divided by M⁸ at bo
 [Midpoint calculation and controls](../../physics/YMClayP408MidpointVirial20261214.md#tg172--retained-signed-response-on-a-whole-physical-cell)
 
 Overlapping microscopic accelerations with triangular weights exactly recover the full cell acceleration Y. The centred midpoint insertion J satisfies ⟨J,Y⟩=D. At matching period the centred swap score is orthogonal to Y. If Q₀ is the squared equal-energy part of J, then D²≤E(‖J‖²−Q₀). The same Q₀ controls the squared thermal covariance from above after multiplication by the swap score variance. A positive three-state sandwich family crosses the defect strip while E/D tends to zero. This separates the two estimates at the level of transfer algebra. The original interacting Wilson lower bound remains open.
+
+### TG173 — connected electric representation cuts
+
+[EC1–5 proof and controls](../../physics/YMClayP408ElectricClusterCut20261214.md) give a simultaneous Casimir tail on the interacting Wilson row. On n spatial links, deleting connected sets of size at least k whose mean normalized square-root Casimir exceeds 6√β costs at most n 50^(−k)/98 in relative operator and period Schatten norm. With polynomial mark caps and geometry, k growing as log² of inverse mesh gives o(√D) amplitude error on TB2 witnesses, mesh first. The magnetic interaction and common Z stay exact. Literal marked widths retain EC3's norm or padding conditions.
+
+EC4 also bounds the two-energy return from one specified large-Casimir sector. The retained Gram still contains collective ordinary-spin returns. Neither the cut nor the one-square numerical checks imply a positive common midpoint margin.

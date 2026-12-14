@@ -328,3 +328,33 @@ theorem determinant_nonneg
   exact (not_lt_of_ge hn) (mul_neg_of_pos_of_neg (mul_pos he hv) hneg)
 
 end DASHI.YM.P408.CrossTransport.Matched
+
+namespace DASHI.YM.P408.ElectricCut
+
+-- TG173 EC3. Signed placement errors in the common Hilbert space.
+variable {V : Type*} [NormedAddCommGroup V]
+
+theorem placement (x y x' y' : V) (a b : ℝ)
+    (hx : ‖x - x'‖ ≤ a) (hy : ‖y - y'‖ ≤ b) :
+    ‖(x - y) - (x' - y')‖ ≤ a + b := by
+  rw [show x - y - (x' - y') = (x - x') - (y - y') by abel]
+  exact (norm_sub_le _ _).trans (add_le_add hx hy)
+
+theorem acceleration (x y z x' y' z' : V) (a : ℝ)
+    (hx : ‖x - x'‖ ≤ a) (hy : ‖y - y'‖ ≤ a) (hz : ‖z - z'‖ ≤ a) :
+    ‖((x - y) - (y - z)) - ((x' - y') - (y' - z'))‖ ≤ 4 * a := by
+  have h := placement _ _ _ _ _ _ (placement _ _ _ _ _ _ hx hy)
+    (placement _ _ _ _ _ _ hy hz)
+  exact h.trans (by linarith)
+
+theorem signed_reserve (x y x' y' : V) (a k : ℝ) (hk : 0 ≤ k)
+    (hx : ‖x - x'‖ ≤ 2 * a) (hy : ‖y - y'‖ ≤ 4 * a)
+    (h : k * (‖x'‖ + 2 * a) + 4 * a ≤ ‖y'‖) :
+    k * ‖x‖ ≤ ‖y‖ := by
+  have ux : ‖x‖ ≤ ‖x'‖ + 2 * a := by
+    linarith [norm_sub_norm_le x x']
+  have uy := norm_sub_norm_le y' y
+  rw [norm_sub_rev y' y] at uy
+  linarith [mul_le_mul_of_nonneg_left ux hk]
+
+end DASHI.YM.P408.ElectricCut

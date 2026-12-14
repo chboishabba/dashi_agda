@@ -1547,3 +1547,9 @@ Forward: original matched finite-volume comparison at the same bare coupling. Re
 [Midpoint calculation and controls](../physics/YMClayP408MidpointVirial20261214.md#tg172--retained-signed-response-on-a-whole-physical-cell)
 
 Preserve TB3, FA6 and the same-H receiver. MV5–9 complete the finite clock and matched projection calculations. The next B2 calculation must bound the signed off-diagonal response for the actual retained Wilson law after private-column integration. Require the same pins, both orientations and the full stationary Gram identity before accepting a numerical candidate. Test any proposed constant against MV8 and the neutral chain. Require a common within-group margin after mesh refinement and then late periods. The optional W6 route still owes a signed bound with the full 2T N_sp factor. OG5 source applicability, continuum fields, group coverage, synthesis, kernels and independent acceptance remain unchanged.
+
+### TG173 — connected electric representation cuts
+
+[EC1–5 proof and controls](../physics/YMClayP408ElectricClusterCut20261214.md) give a simultaneous Casimir tail on the interacting Wilson row. On n spatial links, deleting connected sets of size at least k whose mean normalized square-root Casimir exceeds 6√β costs at most n 50^(−k)/98 in relative operator and period Schatten norm. With polynomial mark caps and geometry, k growing as log² of inverse mesh gives o(√D) amplitude error on TB2 witnesses, mesh first. The magnetic interaction and common Z stay exact. Literal marked widths retain EC3's norm or padding conditions.
+
+B2/L5 remains open. Next bound the signed ordinary-spin Schur returns with the complete two-energy mark, induced metric and both pads. Low energy difference alone does not put either energy below a fixed cutoff. Keep TG143, TG171 and OG5 including A0.1, A0.2/C1, conditional same-H B1/B3, G1, H04–06, V01–04 and both false flags. Local checks only, Lean norm source unverified.
