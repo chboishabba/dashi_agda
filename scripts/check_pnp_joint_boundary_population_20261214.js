@@ -54,19 +54,19 @@ function jointBoundary(n,C,U,V,B,cap=10000000,mode='separate',probeRows=[]){
    for(let r of bits(unsupported))marginal[r]=h.count;
    for(let i=layers.length-1;i>=0;i--){let {H:prev,f,retire}=layers[i],back=new Map(),edges=[];
     for(let [a,x] of prev)for(let b of f.opts){pay();if(a&b.mask)continue;let k=a|b.mask,holes=retire&~k;k&=~retire;let t=suffix.get(k);if(t===undefined)continue;let y=end.get(k);if(x.cost+bits(holes).length!==y.cost)continue;
-     back.set(a,(back.get(a)??0n)+t);edges.push({a,k,holes});let mass=x.count*t;for(let r of bits(holes)){pay();marginal[r]+=mass}
+     back.set(a,(back.get(a)??0n)+t);edges.push({a,k,holes,chosen:b.chosen});let mass=x.count*t;for(let r of bits(holes)){pay();marginal[r]+=mass}
     }
     optimalLayers.push({edges,retire});suffix=back;end=prev
    }
    ck(suffix.get(0n)===h.count,"optimal DAG count");let sum=0n;for(let v of marginal){pay();sum+=v}ck(sum===BigInt(h.cost)*h.count,"marginal mass");
    // Each probe is an exact joint missing event on the optimal-path DAG.
-   let probes=[];
+   let probes=[],probeWitnesses=[];
    for(let R of probeRows){let mask=0n;for(let r of R){pay();ck(bi.has(r),"probe boundary");mask|=bit(bi.get(r))}
-    let P=new Map([[0n,1n]]);
-    for(let i=optimalLayers.length-1;i>=0;i--){let {edges,retire}=optimalLayers[i],next=new Map(),want=mask&retire;for(let e of edges){pay();let q=P.get(e.a);if(q===undefined||(e.holes&want)!==want)continue;next.set(e.k,(next.get(e.k)??0n)+q)}P=next}
-    probes.push((P.get(0n)??0n).toString())
+    let P=new Map([[0n,{count:1n,chosen:0n}]]);
+    for(let i=optimalLayers.length-1;i>=0;i--){let {edges,retire}=optimalLayers[i],next=new Map(),want=mask&retire;for(let e of edges){pay();let q=P.get(e.a);if(q===undefined||(e.holes&want)!==want)continue;let z=next.get(e.k);if(z)z.count+=q.count;else next.set(e.k,{count:q.count,chosen:q.chosen|e.chosen})}P=next}
+    let z=P.get(0n);probes.push((z?.count??0n).toString());let witness=null;if(z){witness=[];for(let i=0;i<m+vi.length;i++){pay();if(z.chosen&bit(i))witness.push(i<m?ui[i]:vi[i-m])}let rr=new Uint8Array(n);pay(n);for(let j of witness)for(let r of C[j]){pay();rr[r]++}for(let r=0;r<n;r++){pay();ck(rr[r]<=1&&(bi.has(r)||rr[r]===1),'probe original replay')}ck(witness.length===chosen.length&&R.every(r=>rr[r]===0),'probe rank and joint holes')}probeWitnesses.push(witness)
    }
-   return result(h.cost===0?"WITNESS":"PACKING",{count:h.count.toString(),defect:h.cost,rank:chosen.length,chosen,missing,marginal:marginal.map(v=>v.toString()),probes,frontierWidth})
+   return result(h.cost===0?"WITNESS":"PACKING",{count:h.count.toString(),defect:h.cost,rank:chosen.length,chosen,missing,marginal:marginal.map(v=>v.toString()),probes,probeWitnesses,frontierWidth})
   }
   if(mode==="fused"){
    // Retain original IDs in a common bit address space. A boundary row
