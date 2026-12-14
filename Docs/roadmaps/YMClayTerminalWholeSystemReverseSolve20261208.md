@@ -1453,3 +1453,29 @@ R --> P
 ### TG166 — local polar contact
 
 [Proof and fixed-mark control](../physics/YMClayP408LocalPolarContact20261214.md). On TG165's defining SU(2) transfer, the electric skew contact is the positive Fourier filter eG of a sum of local commutators. Both padded contact norms admit bounds without absolute-energy moments. The magnetic ordered products are controlled by original one-step increments, giving O(1/β+1/b) for the spatial-only first contact of two plaquette sums with bounded absolute coefficients on the admitted UV calendar. P.205 forces matching β⁻² squared filter order on fixed nonzero stencils but the full score increment grows at least as the face count divided by β². The electric bound grows as the link count times sinh(4β). A fixed-mark four-state transfer has E/D of order b⁻² but full spatial derivative of order b². The extensive signed bulk and witness-relative contacts remain open on this route. B2/L5 still needs the actual common Wilson margin or direct P.408. Keep TG141 OG5 scopes for A0.1, A0.2/C1, same-Hamiltonian B1/B3, G1 and V1/V2. Both flags false.
+
+### TG167 — collective polar increment
+
+[Proof, diagram and exact tests](../physics/YMClayP408PolarIncrement20261214.md). The original polar midpoint W=U K^N U*/Z supplies Delta+G/2=J on the actual spatial deficit coefficients, with Delta the one-step increment Gram, G the full skew-conjugation Gram and J the positive sparse commutator Gram (zero for disjoint plaquette supports). Product electric locality and original row Laplacian insertion give polar spin moments O(beta^k) on the isotropic UV calendar, O(beta^(2k)) uniformly in finite spatial restoration. SU2 character shifts give local skew squared norm O(1/beta), respectively O(1). Thus Delta(c)<=C||c||_2²/beta at isotropy, <=C||c||_2² along restoration, and retain min with C||c||_1²/beta² at isotropy. Full spatial m-face increment has upper O(m/beta) versus former O(m²/beta²), lower Omega(m/beta²) unchanged. TG166 first ordered magnetic product gains this square-root collective budget; the second ordered product, padding, electric part, bulk S and actual relative D payment remain open. No promotion of the one-step increment to the physical margin. B2/L5 sole selected dynamic producer; TG141 OG5 A0.1/A0.2/C1/G1/B1/B3 and acceptance scopes unchanged. Both flags false. 14,878 exact rational/symbolic and 520 numerical Bessel checks locally passed; source-written Lean/Agda only, no kernel verification.
+
+Forward: actual product electric row and sparse J. Requirements: retain the complete signed bulk/contact pairing, including the PI2 subtraction and original calibrated normalization. Backward: TG143 TB3 common compact-band share or direct P.408. No new compulsory route.
+
+```plantuml
+@startuml
+title TG167 — original collective increment
+[Original K=MCM and same Z] as K
+[Polar midpoint W] as W
+[Sparse local commutator J] as J
+[Full skew Gram G] as G
+[Increment Delta=J-G/2] as D
+[TG166 first ordered contact] as C
+[Physical B2/L5 margin: open] as B
+K --> W
+W --> J
+W --> G
+J --> D
+G --> D : subtract
+D --> C
+C --> B : relative signed payment needed
+@enduml
+```

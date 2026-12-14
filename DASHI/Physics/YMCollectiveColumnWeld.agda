@@ -119,3 +119,15 @@ thermal-increment-pair x y = Ring.solve-∀ x y
 polar-contact : ∀ (e g s p : ℚ) →
   (g * s) * e * p ≡ e * g * (s * p)
 polar-contact e g s p = Ring.solve-∀ e g s p
+
+-- TG167 PI4: nonnegative square slack in the bounded-incidence sum.
+-- The actual original midpoint state and its operator domain are analytical.
+polar-incidence-slack : ∀ (a b : ℚ) →
+  (a * a + b * b) - twice (a * b) ≡ (a - b) * (a - b)
+polar-incidence-slack a b = Ring.solve-∀ a b
+
+-- PI1 doubled scalar specialization (the full associative identity is Lean).
+polar-increment-cancellation : ∀ (t u : ℚ) →
+  ((t * t + u * u) - twice (u * t)) + (u - t) * (t - u) ≡
+  t * u - u * t
+polar-increment-cancellation t u = Ring.solve-∀ t u

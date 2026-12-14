@@ -3317,5 +3317,15 @@
     "validation": "12248 mixed symbolic, exact and numerical checks. Scalar Lean and Agda source only.",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "latestPolarIncrementTG167": {
+    "entryHead": "4b4a847b205a2e6bb16c1511db32b12f5a1e3521",
+    "owner": "Docs/physics/YMClayP408PolarIncrement20261214.md",
+    "status": "partialPaid",
+    "derived": "PI1-6 exact original-period polar increment Gram, bounded-incidence collective score cost, actual midpoint spin moments from original temporal row insertions; first TG166 ordered magnetic product improved",
+    "remaining": "Actual signed bulk and both padded contacts relative to calibrated D or direct P.408/TG143. Whole-proof OG5 unchanged.",
+    "validation": "14878 exact rational/symbolic assertions and 520 numerical Bessel diagnostics PASS; executed 5c4b87428dba04ef75af6e5efa68a62bdabeca0a; Lean/Agda source-written only.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }

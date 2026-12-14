@@ -1935,3 +1935,26 @@ theorem polarIncrementBound (x y q : ℝ)
         (mul_le_mul_of_nonneg_left (by linarith) (sub_nonneg.mpr hu)) (by norm_num)
 
 end DASHI.YM.ScalarScoreTime
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- TG167 PI1: doubled polar increment plus the full skew square.
+The actual Wilson domain and thermal trace are in the analytical owner. -/
+theorem polarIncrementCancellation {A : Type*} [Ring A] (t u : A) :
+    (t*t+u*u-(u*t+u*t))+(u-t)*(t-u)=t*u-u*t := by
+  noncomm_ring
+
+/-- PI2: disjoint conjugated factors contribute zero cross commutator. -/
+theorem polarDisjointCross {A : Type*} [Ring A] (t u v w : A)
+    (h₁ : t*w=w*t) (h₂ : v*u=u*v) :
+    t*w-w*t+v*u-u*v=0 := by
+  rw [h₁, h₂]
+  noncomm_ring
+
+/-- PI6: retain the positive square when using a sparse Gram cap. -/
+theorem polarGramBudget (d g j cap : ℝ) (hd : 0 ≤ d) (hg : 0 ≤ g)
+    (h : d+g/2=j) (hj : j ≤ cap) :
+    d ≤ cap ∧ g ≤ 2*cap := by
+  constructor <;> linarith
+
+end DASHI.YM.ScalarScoreTime
