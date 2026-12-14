@@ -53,7 +53,7 @@ function session(n,C,limit=50000000,cacheLimit=2048){
   scores.sort((a,b)=>b.s-a.s||a.tie-b.tie);return scores[0].j
  }
  function known(pins){let X=0n;for(let j of pins){pay();X|=bit(j)}let K=cached(X,null);if(K===null)return null;let a=[];for(let v=K;v;v&=v-1n){pay();a.push(idx(v))}return a}
- return {solve,release,known,stats:()=>({...T,work}),get work(){return work},get left(){return limit-work},stop};
+ return {solve,release,known,pay,stats:()=>({...T,work}),get work(){return work},get left(){return limit-work},stop};
 }
 function campaign(){
  let s=369617,rnd=n=>{s=(Math.imul(s,1664525)+1013904223)>>>0;return(s>>>8)%n},T={fixtures:0,subsets:0,queries:0,yes:0,cores:0,empty:0,checkedCoreSubsets:0,capChecks:0,backjumps:0,cacheHits:0};
