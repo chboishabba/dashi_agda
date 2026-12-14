@@ -14,6 +14,7 @@ import DASHI.Reasoning.TypedMemeCompiler as Meme
 import DASHI.Reasoning.SFMVerifiedClaimPresentation as SFM
 import DASHI.Core.ConsumerDescentMinimalObserverExact as Descent
 import DASHI.Core.SequentialRelationalExperimentPlannerExact as Relational
+import DASHI.Statistics.ConfidenceIntervalRegionEvidenceExact as CI
 import DASHI.Reasoning.TypedHyperfabricCore as Hyper
 import DASHI.Moonshine.OggSSPMonster3BSelectedGF729WeldExact as Field
 import DASHI.Moonshine.Monster3BAtlasGF729LeanReceiptExact as FieldLean
@@ -1116,3 +1117,86 @@ module RecursiveWitness
         Relational.SequentialRelationalPlan system demand live → ⊥
       blockedPublicPlan total support x y lx ly same different plan =
         different (publicPlanRequiresDescent total support plan x y lx ly same)
+
+
+      -- Endpoint demand pull / forward outcome support, specialized from
+      -- dashiRTX #6 and the original relational experiment planner.
+      -- The predicate adjunction is possibilistic, not a probability law.
+      PushSupport : (Witness → Set) → Experiment → Observation → Set
+      PushSupport live e = Relational.RelationalOutcomePossible system live e
+
+      PullAll : Experiment → (Observation → Set) → Witness → Set
+      PullAll e target w = (o : Observation) → Predicts w e o → target o
+
+      pushContainedToPull :
+        ∀ {live e target} →
+        ((o : Observation) → PushSupport live e o → target o) →
+        (w : Witness) → live w → PullAll e target w
+      pushContainedToPull contained w lw o predicted =
+        contained o (w , (lw , predicted))
+
+      pullContainedToPush :
+        ∀ {live e target} →
+        ((w : Witness) → live w → PullAll e target w) →
+        (o : Observation) → PushSupport live e o → target o
+      pullContainedToPush contained o (w , (lw , predicted)) =
+        contained w lw o predicted
+
+      -- Two readouts reuse the same original witness. A joint observation
+      -- relation is supplied: marginal feasibility cannot fabricate joint
+      -- feasibility, especially with shared nuisance or sample histories.
+      module WithJointReadout (e f : Experiment)
+        (Joint : Witness → Observation → Observation → Set)
+        (leftSound : ∀ w a b → Joint w a b → Predicts w e a)
+        (rightSound : ∀ w a b → Joint w a b → Predicts w f b) where
+
+        JointFibre : (Witness → Set) → Observation → Observation → Witness → Set
+        JointFibre live a b w = live w × Joint w a b
+
+        jointRestrictsLeft : ∀ {live a b w} →
+          JointFibre live a b w → Refined live e a w
+        jointRestrictsLeft {a = a} {b = b} {w = w} (lw , j) =
+          lw , leftSound w a b j
+
+        jointRestrictsRight : ∀ {live a b w} →
+          JointFibre live a b w → Refined live f b w
+        jointRestrictsRight {a = a} {b = b} {w = w} (lw , j) =
+          lw , rightSound w a b j
+
+        jointConclusion : ∀ {live a b} →
+          Σ Witness (JointFibre live a b) →
+          Closed (JointFibre live a b) →
+          Σ Outcome (λ value → (w : Witness) →
+            JointFibre live a b w → demand w ≡ value)
+        jointConclusion (w , lw) closes =
+          demand w , λ v lv → closes v w lv lw
+
+    -- Reuse the original CI region geometry, with sampling validity
+    -- supplied separately. This theorem transports containment, NOT a
+    -- confidence level, truth of a hypothesis, or probability coverage.
+    module WithIntervalFibre {Parameter : Set}
+      (order : CI.OrderedIntervalGeometry Parameter)
+      (estimand : Witness → Parameter) where
+
+      IntervalFibre : CI.ConfidenceInterval order →
+        (Witness → Set) → Witness → Set
+      IntervalFibre interval live w = live w × CI.Within interval (estimand w)
+
+      intervalRestricts : ∀ {interval live w} →
+        IntervalFibre interval live w → live w
+      intervalRestricts = proj₁
+
+      pullRegion : ∀ {interval live} {region : Parameter → Set} →
+        CI.IntervalContainedIn interval region →
+        (w : Witness) → IntervalFibre interval live w → region (estimand w)
+      pullRegion contained w refined = contained (proj₂ refined)
+
+      -- Same source for all estimands; no multiplication of marginal
+      -- confidence levels. Joint sampling coverage is a separate receipt.
+      jointIntervalRegion : ∀ {a b live} {left right : Parameter → Set} →
+        CI.IntervalContainedIn a left → CI.IntervalContainedIn b right →
+        (w : Witness) →
+        IntervalFibre a (IntervalFibre b live) w →
+        left (estimand w) × right (estimand w)
+      jointIntervalRegion left right w ((lw , bw) , aw) =
+        left aw , right bw
