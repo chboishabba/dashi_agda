@@ -78,6 +78,39 @@ def check(data):
             ok('full native integer reverse replay',n==encode(v,config(v)))
             u=v
         ok('ten inverse macros full closure',u==t and n==encode(t,config(t)))
+    # The two native halves form the ten-state class x temporal-sheet chart.
+    first_half=set(first[:-1]); second_half=set(second[:-1])
+    chart10={t:(cls(seq[t]),int(t in second_half)) for t in macro}
+    unchart={v:k for k,v in chart10.items()}
+    ok('ten pointed labels complete',len(unchart)==10 and set(unchart)==set(product(('C','A','B','D+','D-'),range(2))))
+    ok('centre completion separates native phases',chart10[2]==('C',0) and chart10[8]==('C',1))
+    ok('class-only macro obstruction',cls(seq[3])==cls(seq[9]) and cls(seq[macro[3]])!=cls(seq[macro[9]]))
+    ok('half is not strict spatial antipode',seq[3]==seq[9] and seq[3]!=anti(seq[9]))
+    for t in macro:
+        ok('ten chart readback',unchart[chart10[t]]==t)
+        ok('mirror half flip',chart10[(t+6)%12][1]==1-chart10[t][1])
+        u=t
+        for k in range(10):
+            u=macro[u]
+            ok('pointed least return',(u==t)==(k==9))
+    active=lambda t,r:(t+4*r)%12 in macro
+    step=lambda t,r:(macro.get((t+4*r)%12,(t+4*r)%12)-4*r)%12
+    back=lambda t,r:(reverse.get((t+4*r)%12,(t+4*r)%12)-4*r)%12
+    ok('single chart not C3-stable',3 in macro and 7 not in macro)
+    ok('no common macro duration even at shared boundary',step(0,0)==2 and step(0,1)==1)
+    for t in range(12):
+        ok('three role admission profile',sum(active(t,r) for r in range(3))==(3 if t%2==0 else 2))
+        for r in range(3):
+            u=step(t,r)
+            ok('role macro inverse',back(u,r)==t and step(back(t,r),r)==t)
+            ok('C3 role admission square',active((t+4)%12,r)==active(t,(r+1)%3))
+            ok('C3 role transport square',step((t+4)%12,r)==(step(t,(r+1)%3)+4)%12)
+            if active(t,r):
+                label=chart10[(t+4*r)%12]
+                ok('role pointed phase readback',(unchart[label]-4*r)%12==t)
+                n=encode(t,config(t))
+                for _ in range((u-t)%12): n=scan(program,scan(program,n)[1])[1]
+                ok('role macro native replay',n==encode(u,config(u)))
     # No one fixed C3 translation can realize the five-class path.
     for d in points:
         ok('no constant translation realizes cycle',not all(add(seq[a],d)==seq[b] for a,b in zip(first,first[1:])))
