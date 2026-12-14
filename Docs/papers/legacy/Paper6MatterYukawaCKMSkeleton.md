@@ -917,3 +917,8 @@ For original feasible target d in im L and admitted right inverse R on im L, rep
 ### Portfolio pass 75 — joint backward certificates and chronological geometry (14 December 2026)
 
 Reuse #1578 actual compact separator panel and SeparatorGlueExact. For fixed v, P orthogonal projection onto im A_I, exact residual squared=||(I-P)(A_S v-b)||²+||A_I(u-u*)||² with A_I u*=P(b-A_S v). Coefficient-free QR residual may leave minimizer selection but remains in full acceptance; actual RHS/edited operator guards retained. 300 finite disjoint-coordinate controls; no native QR forward-error or physical realization. [Proof and source scope](https://github.com/chboishabba/dashi_agda/blob/31b20f9e5b9ac3033732ca59dde62c6caf4a158c/Docs/proofs/Portfolio75JointBackwardChronologicalGeometry20261214.md).
+
+
+### Portfolio pass 76 — joint defect and sharp phase contraction (14 December 2026)
+
+Original admitted finite residual r and available nonzero direction a: exact one-coordinate projection t=<a,r>/||a||² removes squared residual |<a,r>|²/||a||². Rank-one specialization of actual separator panel/gap; previous conditions may reopen for nonorthogonal directions. 300 exact integer cleared controls; original feasibility and physical realization separate. [Proof and source scope](https://github.com/chboishabba/dashi_agda/blob/a42710d18a386e74d1e16dea72b02bd44daa81cc/Docs/proofs/Portfolio76JointDefectSharpPhase20261214.md).

@@ -1031,3 +1031,8 @@ On fixed original energy tree b_B=b_L+b_R, bottom-up intersection with child int
 ### Portfolio pass 75 — joint backward certificates and chronological geometry (14 December 2026)
 
 On original energy-tree split x=b_L,y=b_R and positive weights a_L,a_R, exact gain=(a_R x-a_L y)^2/[a_L a_R(a_L+a_R)]. Linear contrast extrema on child interval box intersect parent sum strip occur at admitted polygon vertices; square interval gives exact real-model robust gain bounds. 300 integer controls,45 empty; no actual mixed-helicity physical acquisition or greedy global claim. [Proof and source scope](https://github.com/chboishabba/dashi_agda/blob/31b20f9e5b9ac3033732ca59dde62c6caf4a158c/Docs/proofs/Portfolio75JointBackwardChronologicalGeometry20261214.md).
+
+
+### Portfolio pass 76 — joint defect and sharp phase contraction (14 December 2026)
+
+Original pruning score telescopes S(P)=S_root+sum split gains. Conservation-constrained gain intervals from pass75 allow H15 lower/upper total-gain DP; common root cancels exactly in regret U_gain-L_gain. 300 exact pruning checks; no greedy optimality or actual mixed singular helicity closure. [Proof and source scope](https://github.com/chboishabba/dashi_agda/blob/a42710d18a386e74d1e16dea72b02bd44daa81cc/Docs/proofs/Portfolio76JointDefectSharpPhase20261214.md).

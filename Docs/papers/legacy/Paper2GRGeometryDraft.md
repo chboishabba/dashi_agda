@@ -729,3 +729,8 @@ On admitted common chart, inverse nonlinear remainder g1^-1-g0^-1+g0^-1 Delta g0
 ### Portfolio pass 75 — joint backward certificates and chronological geometry (14 December 2026)
 
 Actual approximate inverse X on admitted finite square chart, R=I-gX. 3N(R)<1 admits g^-1=X(I-R)^-1 and N(g^-1-X)<=3N(X)N(R)/(1-3N(R)) under existing complete Gevrey product norm. 300 exact noncommuting residual identities, analytical norm admission. Actual chart, physical nondegeneracy and continuum evolution remain open. [Proof and source scope](https://github.com/chboishabba/dashi_agda/blob/31b20f9e5b9ac3033732ca59dde62c6caf4a158c/Docs/proofs/Portfolio75JointBackwardChronologicalGeometry20261214.md).
+
+
+### Portfolio pass 76 — joint defect and sharp phase contraction (14 December 2026)
+
+Admitted chart inverse refinement X+=2X-XgX preserves symmetry and squares actual residual R+=R², both left/right. Existing Gevrey product norm yields 3N(R_j)<=(3N(R_0))^(2^j) under small residual guard. 300 exact noncommuting symmetric matrix controls; actual chart norms, signature and continuum dynamics separate. [Proof and source scope](https://github.com/chboishabba/dashi_agda/blob/a42710d18a386e74d1e16dea72b02bd44daa81cc/Docs/proofs/Portfolio76JointDefectSharpPhase20261214.md).

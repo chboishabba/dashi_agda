@@ -2086,3 +2086,8 @@ TG141 actual overlap law and additive loop response now admit exact transported 
 ### Portfolio pass 75 — joint backward certificates and chronological geometry (14 December 2026)
 
 TG152 exact virial cancels same-side traces, not mixed exterior response. Condition on original z,P,Q only: U=u+s/2,V=v+s/2 independent, means a,c, covariances Sigma_U,Sigma_V. Var(U^T H V)=tr(H Sigma_V H^T Sigma_U)+a^T H Sigma_V H^T a+c^T H^T Sigma_U H c. Conditional pin-mean fluctuations remain after z integrated. 300 finite exact controls; no physical cross sign, relative late margin, source/field or same-H acceptance. Both Clay flags false. [Proof and source scope](https://github.com/chboishabba/dashi_agda/blob/31b20f9e5b9ac3033732ca59dde62c6caf4a158c/Docs/proofs/Portfolio75JointBackwardChronologicalGeometry20261214.md).
+
+
+### Portfolio pass 76 — joint defect and sharp phase contraction (14 December 2026)
+
+TG158 actual joint ternary phase affinity improves from F<=M-|Z|²/(2M) to sharp F<=M-2|Z|²/(3M) (equality p/M=(2/3,1/6,1/6)). Apply per v fibre of actual A_k comparison; character deficit increased by 4/3, leakage/thermal pinching/offset cost unchanged. 1000 exact square-population controls. Actual physical compensator, joint masses, signed low-band interaction and common B2/L5 margin remain unpaid. Both Clay flags false. [Proof and source scope](https://github.com/chboishabba/dashi_agda/blob/a42710d18a386e74d1e16dea72b02bd44daa81cc/Docs/proofs/Portfolio76JointDefectSharpPhase20261214.md).
