@@ -424,3 +424,8 @@ For the actual adjacent conductor, q2(c+d)-q2(c)-q2(d)=2E(cd). One baseline and 
 ### Portfolio pass 74 — collective phase and overlap geometry (14 December 2026)
 
 Actual q(c)=c0²+2t c1 c2. Query q(c),q(c+1),q(c+z) to get c0,c2, then c1 from the baseline if c2!=0; fourth q(c+z²) when c2=0. 300 exact Eisenstein-pair controls,222 three-query and78 fallback with injected degeneracies; worst-case four. No universal optimal query count or physical/native/reel parity. [Proof and test scope](https://github.com/chboishabba/dashi_agda/blob/07afbf21a2c701251d3abf88fa76f5f1e60ba46f/Docs/proofs/Portfolio74CollectivePhaseOverlapGeometry20261214.md).
+
+
+### Portfolio pass 75 — joint backward certificates and chronological geometry (14 December 2026)
+
+Cross-PR #1598 actual cyclic frame chart versus #1597 original guarded twelve-stage history. Exact Fourier conjugation over Z[z]/(z^4-z²+1) on the literal17-edge atlas retains all132 nonzero off-diagonal entries. Diagonal-only cyclic averaging creates absent 11→0 edge with weight11/12. 288 exact inverse/twirl checks,300 guarded checkpoint histories; no identification of arithmetic C3 phase with time-specific guarded transitions, source reel, physical dynamics or Monster action. Original conductor queries and zero pivot fallback unchanged. [Proof and test scope](https://github.com/chboishabba/dashi_agda/blob/364a56177c864a7800ae911baaff69177f762db2/Docs/proofs/Portfolio75JointBackwardChronologicalGeometry20261214.md).
