@@ -581,10 +581,10 @@ function threeBankPullCampaign(){
 }
 
 function neutralMeet(S,L,origins,cap=2000000,opt={},externalPay=()=>{}){
- let work=0,stop=Symbol(),pay=(v=1)=>{if(v>cap-work)throw stop;externalPay(v);work+=v},best=L,pool=[],keys=new Set,queries=0,zero=0,gains=0,pairs=0,cores=0,events=[],seenPairs=new Set,exhausted=false;
+ let work=0,stop=Symbol(),pay=(v=1)=>{if(v>cap-work)throw stop;externalPay(v);work+=v},best=L,pool=[],keys=new Set,queries=0,zero=0,gains=0,pairs=0,cores=0,events=[],seenPairs=new Set,exhausted=false,verifiedBest=false;
  function retain(x){pay(x.length);Bidi.replay(S,x,pay);let key=x.slice().sort((a,b)=>{pay();return a-b}).join(",");pay(x.length);if(keys.has(key))return false;keys.add(key);pool.push(x.slice());return true}
  const result=(status)=>({status,best:best.length,chosen:best,work,queries,zero,gains,pairs,cores,pool:pool.length,events,...(opt.retainPaths?{paths:pool}: {})});
- try{retain(L);for(let x of origins){retain(x);if(x.length>best.length)best=x}let seed=opt.seed??369,rnd=n=>{pay();seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n};
+ try{retain(L);verifiedBest=true;for(let x of origins){retain(x);if(x.length>best.length)best=x}let seed=opt.seed??369,rnd=n=>{pay();seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n};
  for(let t=0;t<(opt.rounds??10000)&&best.length*3<S.n;t++){pay();if(pool.length<2){exhausted=true;break}let i=t<pool.length-1?0:pool.length-1-rnd(Math.min(pool.length,12)),j=t<pool.length-1?t+1:rnd(pool.length);if(i===j)continue;let key=Math.min(i,j)+":"+Math.max(i,j);if(seenPairs.has(key))continue;seenPairs.add(key);
   let a=pool[i],b=pool[j];if(Math.max(a.length,b.length)<best.length-1)continue;let F=prepare(S,a,b,pay);pairs++;
   if(F.optimum>best.length){let q=F.conditioned([],true);retain(q.chosen);best=q.chosen;gains++;events.push({t,size:best.length,method:"pair",work});if(best.length*3===S.n)break}
@@ -592,8 +592,8 @@ function neutralMeet(S,L,origins,cap=2000000,opt={},externalPay=()=>{}){
   let z=knownMeet(S,a,b,Array(S.n).fill(1),pay);if(z.status==="POINT"){retain(z.chosen);best=z.chosen;gains++;events.push({t,size:best.length,method:"known",work});break}cores++;let core=z.core,inside=F.union,ids=new Set();for(let r=0;r<S.n;r++){pay();if(core>>BigInt(r)&1n)for(let c of S.post[r]){pay();if(!inside.has(c))ids.add(c)}}let cand=[...ids];for(let k=cand.length-1;k>0;k--){let j=rnd(k+1);[cand[k],cand[j]]=[cand[j],cand[k]]}
   let kept=0;for(let c of cand){pay();let h=F.blockers(c);if(F.bound(h.a,h.b)+1<best.length)continue;let v=F.conditioned([c]);queries++;if(v.total<best.length)continue;let q=F.conditioned([c],true),isNew=retain(q.chosen);if(q.total>best.length){best=q.chosen;gains++;events.push({t,size:best.length,c,method:"core",work});if(best.length*3===S.n)break}else if(isNew)zero++;if(isNew&&++kept>=(opt.keep??3))break}
  }
- return result(best.length*3===S.n?"WITNESS":"UNKNOWN");
- }catch(e){if(e!==stop)throw e;return result(best.length*3===S.n?"WITNESS":"UNKNOWN")}
+ return result(verifiedBest&&best.length*3===S.n?"WITNESS":"UNKNOWN");
+ }catch(e){if(e!==stop)throw e;return result(verifiedBest&&best.length*3===S.n?"WITNESS":"UNKNOWN")}
 }
 function neutralCampaign(){
  let seed=369231,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n},T={sources:0,paths:0,zero:0,gains:0,witnesses:0,caps:0};
