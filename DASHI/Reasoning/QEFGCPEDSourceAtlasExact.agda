@@ -1,0 +1,117 @@
+module DASHI.Reasoning.QEFGCPEDSourceAtlasExact where
+
+open import DASHI.Core.Prelude
+import DASHI.Core.AttributedSourceCore as Source
+
+-- Source supplied by the user, X thread displayed 13/14 December 2026.
+-- Titles below are descriptive locators, not author-assigned titles.
+-- No independent retrieval, rights transfer, or theorem import asserted.
+
+invitationSource : Source.AttributedSource
+invitationSource = Source.mkNoDOISource
+  "Mike DuPont / James Michael DuPont (@introsp3ctor)"
+  "QEF_GCPED invitation (descriptive title)" "X, supplied thread" "2026"
+  "https://x.com/introsp3ctor/status/2132103041474314396"
+  Source.communitySource
+  "Invitation to participate, SOLFUNMEME acknowledgement and linked GIF; GIF content not independently inspected."
+  Source.publicAttribution
+
+mainSource : Source.AttributedSource
+mainSource = Source.mkNoDOISource
+  "Mike DuPont / James Michael DuPont (@introsp3ctor)"
+  "mycfactor 1 / SCP196884 / QEF_GCPED (descriptive title)"
+  "X, displayed 13 December 2026 11:28 PM; AI-made label in supplied post" "2026"
+  "https://x.com/introsp3ctor/status/2132105404473913677"
+  Source.communitySource
+  "Source claim: eight constraints, one operator, networked relay, Eval(P) = encode(P), produce term, post witness, challenge next; supplied five-stage image."
+  Source.publicAttribution
+
+creditSource : Source.AttributedSource
+creditSource = Source.mkNoDOISource
+  "Mike DuPont / James Michael DuPont (@introsp3ctor)"
+  "Acknowledgement of JD Redding (descriptive title)" "X, supplied thread" "2026"
+  "https://x.com/introsp3ctor/status/2132112021881540792"
+  Source.communitySource "Explicit acknowledgement of JD Redding for many ideas; individual unstated ideas not reassigned."
+  Source.publicAttribution
+
+converseSource : Source.AttributedSource
+converseSource = Source.mkNoDOISource
+  "JD Redding (@JDRedding)"
+  "Converse triangle / mathematical archeology (descriptive title)" "X, supplied thread" "2026"
+  "https://x.com/JDRedding/status/2132111504673763665"
+  Source.communitySource
+  "Proposes missing converse triangle, Star of David style, and his mathematical archeology; no maps or equations supplied."
+  Source.publicAttribution
+
+proceduralSource : Source.AttributedSource
+proceduralSource = Source.mkNoDOISource
+  "Mike DuPont / James Michael DuPont (@introsp3ctor)"
+  "Procedural diagram reply (descriptive title)" "X, supplied thread" "2026"
+  "https://x.com/introsp3ctor/status/2132130996686626846"
+  Source.communitySource "Agrees with Redding and proposes making diagram procedural."
+  Source.publicAttribution
+
+tritWiseSource : Source.AttributedSource
+tritWiseSource = Source.mkNoDOISource
+  "TritWise (@3B3AN3)"
+  "Relaying numerical family and witness notation (descriptive title)"
+  "X, supplied thread" "2026"
+  "https://x.com/3B3AN3/status/2132206431948697694"
+  Source.communitySource
+  "Four decimal terms and I ⊢ π§(∀m ∈ ℳ); self-posting is a reported claim, not verified execution."
+  Source.publicAttribution
+
+imageLocator : String
+imageLocator = "https://x.com/introsp3ctor/status/2132105404473913677/photo/1"
+
+gifLocator : String
+gifLocator = "https://video.twimg.com/tweet_video/HZbAYsmWIAAuFNS.mp4"
+
+sourceAtlas : Source.AttributedSourceAtlas
+sourceAtlas = Source.mkSourceAtlas
+  "QEF_GCPED supplied December 2026 thread"
+  "DASHI.Reasoning.QEFGCPEDSourceAtlasExact"
+  (invitationSource ∷ mainSource ∷ creditSource ∷ converseSource ∷
+   proceduralSource ∷ tritWiseSource ∷ [])
+  "Six supplied textual posts plus image locator and GIF link; no inferred expansion of QEF_GCPED, no unpublished constraint values, no source licence asserted."
+
+sixPosts : Source.sourceCount (Source.sources sourceAtlas) ≡ 6
+sixPosts = refl
+
+-- Source-facing labels: not mathematical identities.
+data ImageMotif : Set where
+  balancedTritLattice skLikeGlyphs otherGlyphs gf729 orbitRings
+  unclearInnerRing interlacedCentralCurves polyhedralGlyph spiralGlyph : ImageMotif
+
+imageMotifs : List ImageMotif
+imageMotifs = balancedTritLattice ∷ skLikeGlyphs ∷ otherGlyphs ∷ gf729 ∷
+  orbitRings ∷ unclearInnerRing ∷ interlacedCentralCurves ∷
+  polyhedralGlyph ∷ spiralGlyph ∷ []
+
+mainEquation : String
+mainEquation = "Eval(P) = encode(P)"
+
+uninterpretedWitnessNotation : String
+uninterpretedWitnessNotation = "I ⊢ π§(∀m ∈ ℳ)"
+
+challengeTag : String
+challengeTag = "#QEF_GCPED"
+
+monsterTag : String
+monsterTag = "#SCP196884"
+
+memeTag : String
+memeTag = "#SOLFUNMEME"
+
+mycFactorLabel : String
+mycFactorLabel = "mycfactor 1"
+
+reportedWitnessPosting : String
+reportedWitnessPosting = "The witness will post itself."
+
+-- Source does not give the meaning of I, π§ or ℳ. A binding must be supplied.
+record WitnessNotationBinding : Set₁ where
+  field
+    notationMeaning : Set
+    sourceBindingReference : String
+    inhabitant : notationMeaning
