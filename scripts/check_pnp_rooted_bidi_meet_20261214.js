@@ -5,9 +5,9 @@
 // support consistency and memoized search; no universal discovery claim.
 function rootedMeet(S,X,h,cap=2000000,opt={},externalPay=()=>{}){
  const ck=(x,m)=>{if(!x)throw Error(m)},STOP=Symbol(),{n,C,post}=S,m=C.length,W=1+Math.ceil((n+m)/32),bit=i=>1n<<BigInt(i);
- let work=0,nodes=0,pruned=0,passes=0,hits=0,forced=0,branches=0,peak=0,closed=0;
+ let work=0,nodes=0,pruned=0,passes=0,hits=0,forced=0,branches=0,peak=0,closed=0,splits=0,irrelevant=0;
  const pay=(v=1)=>{if(v>cap-work)throw STOP;externalPay(v);work+=v};
- const out=(status,e={})=>({status,work,nodes,pruned,passes,hits,forced,branches,peak,closed,...e});
+ const out=(status,e={})=>({status,work,nodes,pruned,passes,hits,forced,branches,peak,closed,splits,irrelevant,...e});
  try{
   ck(Number.isSafeInteger(cap)&&cap>=0&&Number.isInteger(h)&&h>=0&&h<n,"root scope");pay(W*(n+m+1));let owner=new Int32Array(n).fill(-1),mask=C.map(c=>{let b=0n;for(let r of c){pay(W);b|=bit(r)}return b}),old=new Set(X),paid=0n;
   for(let i of X){pay(W);ck(i>=0&&i<m&&!(paid&mask[i]),"incumbent");paid|=mask[i];for(let r of C[i])owner[r]=i}ck(!(paid&bit(h)),"unpaid root");
@@ -28,11 +28,24 @@ function rootedMeet(S,X,h,cap=2000000,opt={},externalPay=()=>{}){
    }return L;
   }
   const failed=new Set(),path=[];
+  // Source-owned connected components of *future* footprint plus blocker debt.
+  // Rows already paid by the introduced prefix are not live obligations.
+  let scopes=null,scopePost=null;
+  if(opt.factor){scopes=mask.map((b,i)=>{pay(W);return b|debt[i]});scopePost=Array(n).fill(0n);bits(all,k=>{let i=cb.get(k);bits(scopes[i],b=>{pay(W);scopePost[rb.get(b)]|=k})})}
+  function components(U,R,L){let todo=R,G=[],used=0n;
+   while(todo){let pending=todo&-todo,rows=0n,live=0n;while(pending){pay(W);let b=pending&-pending;pending^=b;if(rows&b)continue;rows|=b;let next=scopePost[rb.get(b)]&L&~live;live|=next;bits(next,k=>{pay(W);pending|=scopes[cb.get(k)]&~(U|rows)})}todo&=~rows;used|=live;G.push({R:R&rows,L:live})}
+   bits(L&~used,()=>{irrelevant++});return G;
+  }
+  function remember(key){if(opt.memo!==false){pay(W);if(failed.size>=(opt.states??65536))throw STOP;failed.add(key);closed++}}
   function dfs(U,R,L){
    pay(W);nodes++;peak=Math.max(peak,path.length);
    if(!R)return true;
-   if(opt.memo!==false&&failed.has(U)){hits++;return false}
+   const key=opt.factor?`${U}:${R}:${L}`:U; if(opt.memo!==false&&failed.has(key)){hits++;return false}
    L=reduce(U,L,R);
+   if(opt.factor){let G=components(U,R,L);if(G.length>1){splits++;let start=path.length;
+    for(const g of G)if(!dfs(U,g.R,g.L)){path.length=start;remember(key);return false}return true}
+    L=G[0].L;
+   }
    let options=0n,best=Infinity;
    bits(R,b=>{let p=postMask[rb.get(b)]&L,count=0;bits(p,()=>{count++});if(count<best){best=count;options=p}return best!==0});
    if(best===1)forced++;
@@ -40,7 +53,7 @@ function rootedMeet(S,X,h,cap=2000000,opt={},externalPay=()=>{}){
    let choices=[];bits(options,k=>{let i=cb.get(k),r=(R|debt[i])&~(U|mask[i]),size=0;bits(r,()=>{size++});choices.push({i,r,size})});
    choices.sort((a,b)=>{pay();return a.size-b.size||a.i-b.i});
    for(let {i,r} of choices){pay(W);path.push(i);if(dfs(U|mask[i],r,L&~conflict[i]))return true;path.pop()}
-   if(opt.memo!==false){pay(W);if(failed.size>=(opt.states??65536))throw STOP;failed.add(U);closed++}
+   remember(key);
    return false;
   }
   if(!dfs(0n,bit(h),all))return out("EMPTY");
@@ -51,11 +64,11 @@ function rootedMeet(S,X,h,cap=2000000,opt={},externalPay=()=>{}){
  }catch(e){if(e===STOP)return out("UNKNOWN");throw e}
 }
 function campaign(){
- let seed=3691412,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n},ck=(x,m)=>{if(!x)throw Error(m)},stats={sources:0,queries:0,subsets:0,inhabited:0,empty:0,caps:0,pruned:0,cacheHits:0},bit=i=>1n<<BigInt(i);
+ let seed=3691412,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n},ck=(x,m)=>{if(!x)throw Error(m)},stats={sources:0,queries:0,subsets:0,inhabited:0,empty:0,caps:0,pruned:0,cacheHits:0,factorQueries:0,factorCaps:0,factorSplits:0,factorIrrelevant:0},bit=i=>1n<<BigInt(i);
  function source(n,C){let post=Array.from({length:n},()=>[]);C.forEach((c,i)=>c.forEach(r=>post[r].push(i)));return {n,C,post}}
  for(let t=0;t<600;t++){let n=3*(1+rnd(4)),m=1+rnd(12),C=Array.from({length:m},()=>{let a=new Set();while(a.size<3)a.add(rnd(n));return [...a]}),S=source(n,C),X=[],U=0n,M=C.map(c=>c.reduce((a,r)=>a|bit(r),0n));for(let i=0;i<m;i++)if(rnd(2)&&!(U&M[i])){X.push(i);U|=M[i]}
   let H=Array.from({length:n},(_,i)=>i).filter(i=>!(U&bit(i))),valid=0n;for(let x=0;x<2**m;x++){let V=0n,ok=true;for(let i=0;i<m;i++)if(x>>i&1){if(V&M[i]){ok=false;break}V|=M[i]}stats.subsets++;if(ok&&(V&U)===U)valid|=V}
-  for(let h of H){let expected=Boolean(valid&bit(h)),a=rootedMeet(S,X,h,1e7,{support:false,memo:false}),b=rootedMeet(S,X,h,1e7,{support:true});ck(a.status===(expected?"POINT":"EMPTY")&&b.status===a.status,"rooted oracle");ck(rootedMeet(S,X,h,b.work-1,{support:true}).status==="UNKNOWN","cap");stats.queries++;stats.inhabited+=Number(expected);stats.empty+=Number(!expected);stats.caps++;stats.pruned+=b.pruned;stats.cacheHits+=b.hits}
+  for(let h of H){let expected=Boolean(valid&bit(h)),a=rootedMeet(S,X,h,1e7,{support:false,memo:false}),b=rootedMeet(S,X,h,1e7,{support:true});ck(a.status===(expected?"POINT":"EMPTY")&&b.status===a.status,"rooted oracle");ck(rootedMeet(S,X,h,b.work-1,{support:true}).status==="UNKNOWN","cap");stats.queries++;stats.inhabited+=Number(expected);stats.empty+=Number(!expected);stats.caps++;stats.pruned+=b.pruned;stats.cacheHits+=b.hits;let f=rootedMeet(S,X,h,1e7,{support:true,factor:true});ck(f.status===a.status,"factor oracle");ck(rootedMeet(S,X,h,f.work-1,{support:true,factor:true}).status==="UNKNOWN","factor cap");stats.factorQueries++;stats.factorCaps++;stats.factorSplits+=f.splits;stats.factorIrrelevant+=f.irrelevant}
   stats.sources++;
  }
  let chains=[];for(let k of [8,32,128,512]){let C=[],X=[];for(let i=0;i<k;i++){X.push(C.length);C.push([3*i,3*i+1,3*i+2])}C.push([3*k,3*k+1,0]);for(let i=0;i<k-1;i++)C.push([3*i+1,3*i+2,3*(i+1)]);C.push([3*(k-1)+1,3*(k-1)+2,3*k+2]);let S=source(3*k+3,C),z=rootedMeet(S,X,3*k,1e8,{support:false});ck(z.status==="POINT"&&z.removed.length===k&&z.gain===1,"chain");chains.push({k,work:z.work,nodes:z.nodes,forced:z.forced,gain:z.gain})}
