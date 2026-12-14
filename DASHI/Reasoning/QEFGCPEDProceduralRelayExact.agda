@@ -23,6 +23,8 @@ import DASHI.Mathematics.Complexity.PNotEqualsNPLiteralCookQuotationSelfInputNoG
 import DASHI.Foundations.CanonicalProvenancePromotion as Provenance
 import DASHI.Interop.KantRuntimeObservationExact as Kant
 import DASHI.Algebra.Trit as Trit
+import DASHI.Moonshine.Monster196884FibreInterferenceExact
+import DASHI.Reasoning.TrialecticDirectedSourceTargetHyperfabricExact
 
 ------------------------------------------------------------------------
 -- Eight slots, not eight invented predicates. One evaluator. Partial
@@ -62,6 +64,27 @@ failedEvaluationCannotAccept : ∀ {Term Encoding}
 failedEvaluationCannotAccept failed accepted =
   nothingNotJust (trans (sym failed)
     (SelfEvaluation.returnsEncoding (Accepted.selfEvaluation accepted)))
+
+-- Exact self-output is insufficient: one missing constraint blocks acceptance.
+blockedSlots : Slot → ⊤ → Set
+blockedSlots c1 _ = ⊤
+blockedSlots c2 _ = ⊤
+blockedSlots c3 _ = ⊤
+blockedSlots c4 _ = ⊤
+blockedSlots c5 _ = ⊤
+blockedSlots c6 _ = ⊤
+blockedSlots c7 _ = ⊤
+blockedSlots c8 _ = ⊥
+
+blockedChallenge : Challenge ⊤ ⊤
+blockedChallenge = record
+  { evaluate = λ _ → just tt ; encode = λ _ → tt ; constraint = blockedSlots }
+
+blockedSelfEvaluation : SelfEvaluation blockedChallenge tt
+blockedSelfEvaluation = record { returnsEncoding = refl }
+
+blockedAcceptance : Accepted blockedChallenge tt → ⊥
+blockedAcceptance accepted = Accepted.everyConstraint accepted c8
 
 -- The actual source evaluator must be bound, not inferred from a donor.
 record SourceBinding (Term Encoding : Set) : Set₁ where
@@ -218,6 +241,44 @@ oppositeTwice (vertex converse r) = refl
 triangle : Orientation → List Vertex
 triangle side = vertex side sign ∷ vertex side object ∷ vertex side interpretant ∷ []
 
+-- Explicit endpoints permit procedural traversal rather than image inference.
+nextRole : Role → Role
+nextRole sign = object
+nextRole object = interpretant
+nextRole interpretant = sign
+
+data Edge : Set where
+  triangleEdge : Orientation → Role → Edge
+  conversePair : Role → Edge
+
+edgeStart : Edge → Vertex
+edgeStart (triangleEdge side r) = vertex side r
+edgeStart (conversePair r) = vertex forward r
+
+edgeEnd : Edge → Vertex
+edgeEnd (triangleEdge side r) = vertex side (nextRole r)
+edgeEnd (conversePair r) = vertex converse r
+
+pairIsOpposite : ∀ r → edgeEnd (conversePair r) ≡ opposite (edgeStart (conversePair r))
+pairIsOpposite r = refl
+
+-- Actual TypedHyperfabric incidence: both endpoints must agree on the
+-- shared evidence for an edge. This is a selected diagram carrier only;
+-- it does not identify semantic roles or their entire stalks.
+data DiagramIncidence : Vertex → Edge → Set where
+  atStart : (e : Edge) → DiagramIncidence (edgeStart e) e
+  atEnd : (e : Edge) → DiagramIncidence (edgeEnd e) e
+
+diagramFabric : (VS : Vertex → Set) → (ES : Edge → Set) →
+  (∀ {v e} → DiagramIncidence v e → VS v → ES e) →
+  Hyper.TypedHyperfabric Vertex Edge
+diagramFabric VS ES restriction = record
+  { vertexStalk = VS ; edgeStalk = ES ; incidence = DiagramIncidence
+  ; restrict = restriction
+  ; edgeProvenance = λ _ → Sources.imageLocator ∷ []
+  ; edgeSalience = λ _ → 1
+  ; fabricLabel = "DASHI selected forward/converse triangle graph" }
+
 -- Exact reconstruction uses existing SFM views, including a retained
 -- residual when a projected sign is insufficient. No invertibility is
 -- attributed to Peirce's semiotic relation itself.
@@ -245,6 +306,11 @@ record DiagramSection {V E : Set} (fabric : Hyper.TypedHyperfabric V E) : Set₁
   field
     section : Hyper.GlobalSection fabric
     presentation : SFM.SchematicView String String
+
+renderSection : ∀ {V E : Set} {fabric : Hyper.TypedHyperfabric V E} →
+  DiagramSection fabric → String
+renderSection d = SFM.SchematicView.render (DiagramSection.presentation d)
+  (Hyper.GlobalSection.sectionReceipt (DiagramSection.section d))
 
 ------------------------------------------------------------------------
 -- GF729: use actual signed-trit field coordinates and donor matrices;
