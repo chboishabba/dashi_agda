@@ -1561,3 +1561,79 @@ markerExitSelects R.dismissal = FRACTRAN.choose-head ≤-refl
 
 -- No lower-priority exit is incorrectly selected just because its
 -- denominator divides the marker. Actual integer replay checks this.
+
+------------------------------------------------------------------------
+-- Populate the literal existing two-pants seam with the SAME source
+-- payload, rather than giving its three outputs role names only.
+-- Finite payload transport (not smooth pants or an inferred channel wave).
+------------------------------------------------------------------------
+
+record RoutedValue (channel : Pants.BranchChannel) (Value : Set) : Set where
+  constructor routedValue
+  field
+    payload : Value
+open RoutedValue public
+
+routeSource : B.Triple B.Site → RoutedValue Pants.coarseChannel3 (B.Triple B.Site)
+routeSource = routedValue
+
+outerPayloadSplit :
+  RoutedValue (Pants.coarseInput Pants.outerOneToTwo) (B.Triple B.Site) →
+  RoutedValue Pants.selectedChannel2 (B.Site × B.Site) ×
+  RoutedValue Pants.remainderChannel1 B.Site
+outerPayloadSplit (routedValue (B.triple s o i)) =
+  routedValue (s , o) , routedValue i
+
+innerPayloadInput :
+  RoutedValue Pants.selectedChannel2 (B.Site × B.Site) →
+  RoutedValue (Pants.coarseInput Pants.innerOneToTwo) (B.Site × B.Site)
+innerPayloadInput (routedValue v) = routedValue v
+
+payloadMatchesSeam : ∀ v →
+  payload (innerPayloadInput v) ≡ payload v
+payloadMatchesSeam (routedValue v) = refl
+
+-- The underlying selected channel seam uses ALL five original interface
+-- checks; the payload equality above is a further actual same-data check.
+selectedPayloadInterface : Pants.InterfaceMatch
+  Pants.selectedChannel2 (Pants.coarseInput Pants.innerOneToTwo)
+selectedPayloadInterface = Seam.seamInterface Seam.canonicalPantsGluing
+
+innerPayloadSplit :
+  RoutedValue (Pants.coarseInput Pants.innerOneToTwo) (B.Site × B.Site) →
+  RoutedValue Pants.fineChannelA B.Site × RoutedValue Pants.fineChannelB B.Site
+innerPayloadSplit (routedValue (s , o)) = routedValue s , routedValue o
+
+RoutedLeaves : Set
+RoutedLeaves = RoutedValue (roleChannel R.sign) B.Site ×
+  (RoutedValue (roleChannel R.object) B.Site × RoutedValue (roleChannel R.interpretant) B.Site)
+
+routedLeaves : B.Triple B.Site → RoutedLeaves
+routedLeaves x with outerPayloadSplit (routeSource x)
+... | pair , last with innerPayloadSplit (innerPayloadInput pair)
+... | a , b = a , (b , last)
+
+readLeaves : RoutedLeaves → B.Triple B.Site
+readLeaves (routedValue s , (routedValue o , routedValue i)) = B.triple s o i
+
+readRoutedLeaves : ∀ x → readLeaves (routedLeaves x) ≡ x
+readRoutedLeaves (B.triple s o i) = refl
+
+-- The actual output of the glued pants is consumed by the earlier
+-- synthesis and Grothendieck descent, not an unrelated example.
+pantsSpokenBoundary : B.Triple B.Site → Cell.CompatibleThreeCellTrialecticBoundary
+pantsSpokenBoundary x = spokenBoundary (readLeaves (routedLeaves x))
+
+pantsSpokenExact : ∀ x → pantsSpokenBoundary x ≡ spokenBoundary x
+pantsSpokenExact x = cong spokenBoundary (readRoutedLeaves x)
+
+pantsCarry : (d : Nat) (x : B.Triple B.Site) (f : Face.TriadicFaceRelation) →
+  Carry.TrialecticCellCarryStep d
+    (Groth.mediatedStructuredState (canticleSection (pantsSpokenBoundary x) f))
+    (Groth.toSecondOrderCellGluing (canticleSection (pantsSpokenBoundary x) f))
+pantsCarry d x f = dismissalCarry d (pantsSpokenBoundary x) f
+
+pantsCarryReadback : ∀ d x f →
+  recoverSpoken (Cell.structuredBoundary (Carry.retainedSource (pantsCarry d x f))) ≡ x
+pantsCarryReadback d x f = trans
+  (readingReadback (readLeaves (routedLeaves x))) (readRoutedLeaves x)
