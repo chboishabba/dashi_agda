@@ -21,6 +21,7 @@ function rowCores(n,C,bank,pay=()=>{},limit=7){
  return cores
 }
 function backwardPull(n,C,Zs,maxExtra=2,cap=10000000){
+ if(!Number.isInteger(maxExtra)||maxExtra<0||maxExtra>2||!Number.isSafeInteger(cap)||cap<0)throw Error('supported exterior cap 0..2 and nonnegative safe work allowance required');
  let work=0,queries=0,branches=0,coreCount=0,maxCoreCount=0,corePrunes=0,stop=Symbol(),pay=(v=1)=>{if(v>cap-work)throw stop;work+=v},seen=new Set();
  try{
    const base=[...new Set(Zs.flat())],post=Array.from({length:n},()=>[]);pay(n+C.length);
