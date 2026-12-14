@@ -3327,5 +3327,15 @@
     "validation": "14878 exact rational/symbolic assertions and 520 numerical Bessel diagnostics PASS; executed 5c4b87428dba04ef75af6e5efa68a62bdabeca0a; Lean/Agda source-written only.",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "latestCollectiveContactTG168": {
+    "entryHead": "41fd6f63fbde50851ff440f29ba70fb528fc8934",
+    "owner": "Docs/physics/YMClayP408CollectiveContact20261214.md",
+    "status": "partialPaid",
+    "derived": "Original polar skew supplies both ordered padded contact estimates via same-period Schatten interpolation and local spin moments; smooth complementary signed bulk moves exactly into contacts; near-band central factors; no full-score sup in this absolute magnetic estimate",
+    "remaining": "Near-resonant signed bulk and actual contact payment relative to calibrated D, general fixed-smear admission and common physical B2/L5 margin or direct P.408. Whole-proof OG5 unchanged.",
+    "validation": "38277 exact rational/symbolic assertions and 8435 numerical matrix diagnostics PASS; executed blob 3e50ce3668757c65abe462e481cda6f147cd8f90; source-written Lean/Agda only.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }

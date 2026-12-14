@@ -1958,3 +1958,24 @@ theorem polarGramBudget (d g j cap : ℝ) (hd : 0 ≤ d) (hg : 0 ≤ g)
   constructor <;> linarith
 
 end DASHI.YM.ScalarScoreTime
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- TG168 CC3, complete signed magnetic/electric reallocation.
+The original Fourier filters, domains and trace transport are analytical. -/
+theorem smoothBulkReallocation (w m e d t p : ℝ) :
+    t-p+w^2*(m*t+e*p) =
+      (1-w^2*d)*(t-p)+w^2*((m+d)*t+(e-d)*p) := by
+  ring
+
+/-- TG168 CC12: both ordered products consume the same period. -/
+theorem collectiveContactPadShare (a d n : ℝ) (hn : n ≠ 0)
+    (h : a+d=n/2) : a/n+d/n=1/2 := by
+  rw [← add_div, h]
+  field_simp
+
+/-- CC14: the central placement uses the original first and second differences. -/
+theorem collectiveContactCentral (a b : ℝ) :
+    (a-b)^2 = a^2+b^2-2*a*b := by ring
+
+end DASHI.YM.ScalarScoreTime

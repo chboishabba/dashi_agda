@@ -1479,3 +1479,29 @@ D --> C
 C --> B : relative signed payment needed
 @enduml
 ```
+
+### TG168 — collective ordered contacts
+
+[Analytical proof, visual walkthrough and checks](../physics/YMClayP408CollectiveContact20261214.md). CC1–6 identify the original magnetic skew as -(mg)(ad L) U* A_T U, using TG167's exact G=2(J-Delta). Smooth chi_nu=exp(-omega²/nu²) transfers the complementary bulk into Q_nu=Q+d_nu(ad L)[L,S], d_nu=(1-chi_nu)/omega² regular at zero. Magnetic filter (m+d_nu)g has positive mass 1/12+nu^-2; electric filter (e-d_nu)g retains its actual sign. Local higher spin moment and dyadic fold yield original one-sided Schatten bounds interpolating exact collective sqrt(c^T G c) with C_n||c||_1/sqrt(beta) at isotropy. Both ordered products use a+d=N/2, exponents N/a,N/d and same Z; no full-score supremum or row-freezing remainder for this estimate. Literal Hermitian slice-mark moments can replace raw H supremum. Fixed positive pad fractions give a sublinear magnetic volume exponent (11/14 at equal central placement, n=8), not a uniform bound for vanishing pad fractions, arbitrary paths or calibrated D. Exact central near-contact factors and MC6 signed variance apply. The near-resonant signed S_nu bulk and calibrated relative contact payment remain OPEN; a physical nu costs nu^-2, and TG166 slow four-state countercontrol is preserved. No common physical attenuation. B2/L5 sole selected dynamical producer or direct P.408; TG141 OG5 unchanged, both flags false. 38,277 exact rational/symbolic assertions and 8,435 numerical matrix diagnostics locally passed; source-written Lean/Agda only.
+
+Forward: original polar skew and both products on the same period. Requirements: complete remaining signed near-resonant bulk and actual witness-relative contact, or direct physical attenuation. Backward: TG143 TB3 common physical compact-band share. Do not add a separate compulsory bulk filter or full score norm criterion.
+
+```plantuml
+@startuml
+title TG168 — signed bulk and both ordered contacts
+[Original tangent S+[L,Q]] as S
+[Near-resonant S_nu] as N
+[Complementary bulk] as F
+[Combined Q_nu] as Q
+[Original skew Gram G] as G
+[Both ordered products] as C
+[Actual E/D margin: open] as R
+S --> N
+S --> F
+F --> Q : exact trace transport
+G --> Q : positive magnetic filter
+Q --> C
+N --> R
+C --> R : relative payment needed
+@enduml
+```

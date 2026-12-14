@@ -131,3 +131,16 @@ polar-increment-cancellation : ∀ (t u : ℚ) →
   ((t * t + u * u) - twice (u * t)) + (u - t) * (t - u) ≡
   t * u - u * t
 polar-increment-cancellation t u = Ring.solve-∀ t u
+
+-- TG168 CC3, Docs/physics/YMClayP408CollectiveContact20261214.md.
+-- Signed smooth bulk reallocation on each actual spectral entry.
+smooth-bulk-reallocation : ∀ (w m e d t p : ℚ) →
+  (t - p) + (w * w) * (m * t + e * p) ≡
+  (1ℚ - (w * w) * d) * (t - p) +
+    (w * w) * ((m + d) * t + (e - d) * p)
+smooth-bulk-reallocation w m e d t p = Ring.solve-∀ w m e d t p
+
+-- CC14 central second contrast.
+collective-contact-central : ∀ (a b : ℚ) →
+  (a - b) * (a - b) ≡ (a * a + b * b) - twice (a * b)
+collective-contact-central a b = Ring.solve-∀ a b
