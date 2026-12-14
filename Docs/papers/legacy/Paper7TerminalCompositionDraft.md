@@ -893,3 +893,9 @@ Exact syndrome suffix bound and original guarded predecessor lift tested on inde
 Unique original GF2 parity predecessor tested on independently grown185 bank, full column rank; all1000 matched predecessor checks agree. Complete cardinality1/2/3 omitted scopes 38/6808/699964 disjoint syndrome-paying sections all overlap upon lift. No full64, C1 open; bank-specific >=4, not prior fixed-pair bound.
 
 [Proof and source ledger](../../proofs/Portfolio84IntegralObstruction20261215.md).
+
+### Portfolio pass 85 — actual shtuka programme / TOE crosswalk (15 December 2026)
+
+On supplied correlated free-line residual tuples, direct root tensor clearing is max total carry; optimal fixed binary routing uses subset split DP with max local carries. Exact 400 tree oracle comparisons;68 strict overhead cases. PNP f172be36 one-hot affine contraction does not guarantee joint original cover; full64/C1 open.
+
+[Proof and source ledger](../../proofs/Portfolio85ShtukaTOECrosswalk20261215.md).

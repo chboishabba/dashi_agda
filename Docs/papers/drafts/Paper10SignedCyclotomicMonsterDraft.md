@@ -1109,3 +1109,9 @@ Exact finite stochastic consumer quotient and indexed guarded realization preser
 Integral signed source/image obstruction transport uses actual c rho(A), not cH. Exact integer lattice witness or annihilator and common-correction guard;1300 finite abelian chain fixtures. No authenticated Monster/Griess or actual syntomic realization.
 
 [Proof and source ledger](../../proofs/Portfolio84IntegralObstruction20261215.md).
+
+### Portfolio pass 85 — actual shtuka programme / TOE crosswalk (15 December 2026)
+
+CP087-O actual cyclic group-algebra extension has exact integer carry and strict composition; CP093-N1 actual graded tensor clearing has correlated routing specialization. 3/9/27 and 5/25/125 are separate carrier instances, no authenticated Monster/Griess representation, phase equality or physical identification.
+
+[Proof and source ledger](../../proofs/Portfolio85ShtukaTOECrosswalk20261215.md).

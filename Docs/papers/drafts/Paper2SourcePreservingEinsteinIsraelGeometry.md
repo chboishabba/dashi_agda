@@ -1216,3 +1216,9 @@ Exact cached tangent inverse P'=P-vv^T/sigma and strict lock energy payment on a
 The original source kernel may survive a projected correction; finite integral lattice receiver is conditional on supplied presentation. No replacement of original Lorentzian geometry, source or actual coupled evolution.
 
 [Proof and source ledger](../../proofs/Portfolio84IntegralObstruction20261215.md).
+
+### Portfolio pass 85 — actual shtuka programme / TOE crosswalk (15 December 2026)
+
+The actual CP087-O arithmetic derived transition demonstrates extension information beyond separate coarse homology maps; new carry receipt preserves it. No replacement of the original Lorentzian geometry or coupled Einstein–Israel source.
+
+[Proof and source ledger](../../proofs/Portfolio85ShtukaTOECrosswalk20261215.md).

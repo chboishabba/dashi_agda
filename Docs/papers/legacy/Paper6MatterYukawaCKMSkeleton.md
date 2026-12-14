@@ -969,3 +969,9 @@ Fixed weighted balanced kernel now has cached constrained inverse update: 80 all
 Exact integer presentation membership gives original correction or modular/free annihilator; projected agreement is not source correction. No calibrated kinetic/Yukawa/CKM or physical claim.
 
 [Proof and source ledger](../../proofs/Portfolio84IntegralObstruction20261215.md).
+
+### Portfolio pass 85 — actual shtuka programme / TOE crosswalk (15 December 2026)
+
+Actual CP093 integral graded tensor clearing and CP087-O off-diagonal extension are source-attributed arithmetic donors. Scalar-cleared inverse and exact original realization remain separate. No calibrated kinetic/Yukawa/CKM promotion.
+
+[Proof and source ledger](../../proofs/Portfolio85ShtukaTOECrosswalk20261215.md).

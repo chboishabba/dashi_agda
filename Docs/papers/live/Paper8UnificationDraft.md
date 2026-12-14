@@ -1237,3 +1237,9 @@ Coarsest finite stochastic consumer quotient preserves original labels, availabi
 Marked integral residual exact sequence and constructive lift/refusal receiver expose detector incompleteness. Image-corrected residual r=l p-c a lies in ker rho; its class modulo ker rho intersect cA is independent of correction. Common correction must pay all actual restrictions simultaneously.
 
 [Proof and source ledger](../../proofs/Portfolio84IntegralObstruction20261215.md).
+
+### Portfolio pass 85 — actual shtuka programme / TOE crosswalk (15 December 2026)
+
+Brox CP087-P/O and CP093-N/P give an actual arithmetic root phase, monic derived overlap and scalar-cleared tensor comparison. New exact off-diagonal carry C_G,h(u)=-sum floor(i/h)u_i obeys C_G,l=(h/l)C_G,h+C_h,l(Q u), including original norm transport. New typed ClearedComparison receiver composes scalar budgets without claiming exact reopening; existing CoarseFineRelativeFibreExact and TypedHyperfabricCore retain authority. Actual Weil-type arithmetic base, intrinsic differential/KS, Frobenius endpoints and marked same-object realization remain open.
+
+[Proof and source ledger](../../proofs/Portfolio85ShtukaTOECrosswalk20261215.md).

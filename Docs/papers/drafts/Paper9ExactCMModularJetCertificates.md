@@ -2779,3 +2779,9 @@ Explicit finite action-conditioned stochastic quotient preserves ordered future 
 Arithmetic donor CP093/T17/RA224 selected Hodge detector vanishes with torsion representative and inverse-W primitive, not genuine syntomic. Exact source kernel and integer presentation receiver; actual higher-weight preceding image, Frobenius and filtration, norm/degree and absolute base open. No RH/abc or CM backend promotion.
 
 [Proof and source ledger](../../proofs/Portfolio84IntegralObstruction20261215.md).
+
+### Portfolio pass 85 — actual shtuka programme / TOE crosswalk (15 December 2026)
+
+Directly inspected Brox actual root-stack, monic overlap, phase and arithmetic base programme. Attached arithmetic branch4ff68da finite primitive test retains coefficient-h source and genuine Nygaard/divided-Frobenius fibre equations; actual Q_h cochain producer and independent free trace/norm/degree remain open. CP087-O full low-block carry and CP093 native tensor budget specialized without identifying Hodge/monic Tor with syntomic. No absolute shtuka or RH/abc/CM promotion.
+
+[Proof and source ledger](../../proofs/Portfolio85ShtukaTOECrosswalk20261215.md).
