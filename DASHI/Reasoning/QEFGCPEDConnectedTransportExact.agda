@@ -43,6 +43,9 @@ import DASHI.Reasoning.TrialecticGrothendieckTransportCoherenceExact as Coh
 import DASHI.Reasoning.RelationalBranchCobordismGeometry as Pants
 import DASHI.Reasoning.TypedHyperfabricPantsGluingBridgeExact as Seam
 import DASHI.Foundations.Base369Ternary27HypervoxelFabricGeometryExact as Fabric
+import DASHI.Foundations.Base369FaceSheetPunctureIncidenceIdentityExact as CubeFace
+import DASHI.Foundations.Base369Ternary27HypervoxelStratificationExact as Strata
+import Data.Sum.Base as Sum
 import Base369 as Base
 import DASHI.Foundations.Base369MobiusTransport as Mobius
 import DASHI.Biology.HalfChartNineRingQuotientExact as Half
@@ -3804,3 +3807,437 @@ diagramFixedTargetIntertwinerImpossible : ∀ {Y : Set} (encode : DiagramVertexE
 diagramFixedTargetIntertwinerImpossible encode injective commute =
   diagramProductRotateNoFixed (R.vertex R.forward R.sign , R.triangleEdge R.forward R.sign)
     (injective (commute (R.vertex R.forward R.sign , R.triangleEdge R.forward R.sign)))
+
+
+------------------------------------------------------------------------
+-- Cubical incidence weld: Johl Brown / DASHI original 27-site cube,
+-- six face sheets and projective13 sign chart. New result is the
+-- actual native edge correspondence and relative-role C3 quotient.
+-- The fixed relative carrier is NOT an identification with Monster V2.
+------------------------------------------------------------------------
+
+freePairSheet : SSP.SSPTrit → SSP.SSPTrit → CubeFace.FaceSheet9
+freePairSheet SSP.sspNegOne SSP.sspNegOne = (CubeFace.facePuncture CubeFace.negNeg)
+freePairSheet SSP.sspNegOne SSP.sspZero = (CubeFace.facePuncture CubeFace.negZero)
+freePairSheet SSP.sspNegOne SSP.sspPosOne = (CubeFace.facePuncture CubeFace.negPos)
+freePairSheet SSP.sspZero SSP.sspNegOne = (CubeFace.facePuncture CubeFace.zeroNeg)
+freePairSheet SSP.sspZero SSP.sspZero = CubeFace.faceCentre
+freePairSheet SSP.sspZero SSP.sspPosOne = (CubeFace.facePuncture CubeFace.zeroPos)
+freePairSheet SSP.sspPosOne SSP.sspNegOne = (CubeFace.facePuncture CubeFace.posNeg)
+freePairSheet SSP.sspPosOne SSP.sspZero = (CubeFace.facePuncture CubeFace.posZero)
+freePairSheet SSP.sspPosOne SSP.sspPosOne = (CubeFace.facePuncture CubeFace.posPos)
+
+freePairSheetReadback : ∀ a b →
+  CubeFace.faceSheetFreePair (freePairSheet a b) ≡ (a , b)
+freePairSheetReadback SSP.sspNegOne SSP.sspNegOne = refl
+freePairSheetReadback SSP.sspNegOne SSP.sspZero = refl
+freePairSheetReadback SSP.sspNegOne SSP.sspPosOne = refl
+freePairSheetReadback SSP.sspZero SSP.sspNegOne = refl
+freePairSheetReadback SSP.sspZero SSP.sspZero = refl
+freePairSheetReadback SSP.sspZero SSP.sspPosOne = refl
+freePairSheetReadback SSP.sspPosOne SSP.sspNegOne = refl
+freePairSheetReadback SSP.sspPosOne SSP.sspZero = refl
+freePairSheetReadback SSP.sspPosOne SSP.sspPosOne = refl
+
+sheetFreePairReadback : ∀ s →
+  freePairSheet (proj₁ (CubeFace.faceSheetFreePair s))
+    (proj₂ (CubeFace.faceSheetFreePair s)) ≡ s
+sheetFreePairReadback (CubeFace.facePuncture CubeFace.negNeg) = refl
+sheetFreePairReadback (CubeFace.facePuncture CubeFace.negZero) = refl
+sheetFreePairReadback (CubeFace.facePuncture CubeFace.negPos) = refl
+sheetFreePairReadback (CubeFace.facePuncture CubeFace.zeroNeg) = refl
+sheetFreePairReadback CubeFace.faceCentre = refl
+sheetFreePairReadback (CubeFace.facePuncture CubeFace.zeroPos) = refl
+sheetFreePairReadback (CubeFace.facePuncture CubeFace.posNeg) = refl
+sheetFreePairReadback (CubeFace.facePuncture CubeFace.posZero) = refl
+sheetFreePairReadback (CubeFace.facePuncture CubeFace.posPos) = refl
+
+flagOuter : CubeFace.FaceIncidence54 → Fabric.Ternary27Point
+flagOuter (f , s) = CubeFace.placeOnFace f s
+
+flagInner : CubeFace.FaceIncidence54 → Fabric.Ternary27Point
+flagInner (Fabric.xNegativeFace , s) with CubeFace.faceSheetFreePair s
+... | a , b = Fabric.ternary27Point SSP.sspZero a b
+flagInner (Fabric.xPositiveFace , s) with CubeFace.faceSheetFreePair s
+... | a , b = Fabric.ternary27Point SSP.sspZero a b
+flagInner (Fabric.yNegativeFace , s) with CubeFace.faceSheetFreePair s
+... | a , b = Fabric.ternary27Point a SSP.sspZero b
+flagInner (Fabric.yPositiveFace , s) with CubeFace.faceSheetFreePair s
+... | a , b = Fabric.ternary27Point a SSP.sspZero b
+flagInner (Fabric.zNegativeFace , s) with CubeFace.faceSheetFreePair s
+... | a , b = Fabric.ternary27Point a b SSP.sspZero
+flagInner (Fabric.zPositiveFace , s) with CubeFace.faceSheetFreePair s
+... | a , b = Fabric.ternary27Point a b SSP.sspZero
+
+flagNativeEdge : ∀ f → Fabric.HypervoxelAdjacent (flagInner f) (flagOuter f)
+flagNativeEdge (Fabric.xNegativeFace , s) with CubeFace.faceSheetFreePair s
+... | a , b = Fabric.adjacentX Fabric.zeroToNeg
+flagNativeEdge (Fabric.xPositiveFace , s) with CubeFace.faceSheetFreePair s
+... | a , b = Fabric.adjacentX Fabric.zeroToPos
+flagNativeEdge (Fabric.yNegativeFace , s) with CubeFace.faceSheetFreePair s
+... | a , b = Fabric.adjacentY Fabric.zeroToNeg
+flagNativeEdge (Fabric.yPositiveFace , s) with CubeFace.faceSheetFreePair s
+... | a , b = Fabric.adjacentY Fabric.zeroToPos
+flagNativeEdge (Fabric.zNegativeFace , s) with CubeFace.faceSheetFreePair s
+... | a , b = Fabric.adjacentZ Fabric.zeroToNeg
+flagNativeEdge (Fabric.zPositiveFace , s) with CubeFace.faceSheetFreePair s
+... | a , b = Fabric.adjacentZ Fabric.zeroToPos
+
+nativeEdgeFlag : ∀ {p q} → Fabric.HypervoxelAdjacent p q → CubeFace.FaceIncidence54
+nativeEdgeFlag (Fabric.adjacentX {y0 = a} {z0 = b} Fabric.negToZero) = Fabric.xNegativeFace , freePairSheet a b
+nativeEdgeFlag (Fabric.adjacentX {y0 = a} {z0 = b} Fabric.zeroToNeg) = Fabric.xNegativeFace , freePairSheet a b
+nativeEdgeFlag (Fabric.adjacentX {y0 = a} {z0 = b} Fabric.zeroToPos) = Fabric.xPositiveFace , freePairSheet a b
+nativeEdgeFlag (Fabric.adjacentX {y0 = a} {z0 = b} Fabric.posToZero) = Fabric.xPositiveFace , freePairSheet a b
+nativeEdgeFlag (Fabric.adjacentY {x0 = a} {z0 = b} Fabric.negToZero) = Fabric.yNegativeFace , freePairSheet a b
+nativeEdgeFlag (Fabric.adjacentY {x0 = a} {z0 = b} Fabric.zeroToNeg) = Fabric.yNegativeFace , freePairSheet a b
+nativeEdgeFlag (Fabric.adjacentY {x0 = a} {z0 = b} Fabric.zeroToPos) = Fabric.yPositiveFace , freePairSheet a b
+nativeEdgeFlag (Fabric.adjacentY {x0 = a} {z0 = b} Fabric.posToZero) = Fabric.yPositiveFace , freePairSheet a b
+nativeEdgeFlag (Fabric.adjacentZ {x0 = a} {y0 = b} Fabric.negToZero) = Fabric.zNegativeFace , freePairSheet a b
+nativeEdgeFlag (Fabric.adjacentZ {x0 = a} {y0 = b} Fabric.zeroToNeg) = Fabric.zNegativeFace , freePairSheet a b
+nativeEdgeFlag (Fabric.adjacentZ {x0 = a} {y0 = b} Fabric.zeroToPos) = Fabric.zPositiveFace , freePairSheet a b
+nativeEdgeFlag (Fabric.adjacentZ {x0 = a} {y0 = b} Fabric.posToZero) = Fabric.zPositiveFace , freePairSheet a b
+
+flagEdgeRoundTrip : ∀ f → nativeEdgeFlag (flagNativeEdge f) ≡ f
+flagEdgeRoundTrip (Fabric.xNegativeFace , (CubeFace.facePuncture CubeFace.negNeg)) = refl
+flagEdgeRoundTrip (Fabric.xNegativeFace , (CubeFace.facePuncture CubeFace.negZero)) = refl
+flagEdgeRoundTrip (Fabric.xNegativeFace , (CubeFace.facePuncture CubeFace.negPos)) = refl
+flagEdgeRoundTrip (Fabric.xNegativeFace , (CubeFace.facePuncture CubeFace.zeroNeg)) = refl
+flagEdgeRoundTrip (Fabric.xNegativeFace , CubeFace.faceCentre) = refl
+flagEdgeRoundTrip (Fabric.xNegativeFace , (CubeFace.facePuncture CubeFace.zeroPos)) = refl
+flagEdgeRoundTrip (Fabric.xNegativeFace , (CubeFace.facePuncture CubeFace.posNeg)) = refl
+flagEdgeRoundTrip (Fabric.xNegativeFace , (CubeFace.facePuncture CubeFace.posZero)) = refl
+flagEdgeRoundTrip (Fabric.xNegativeFace , (CubeFace.facePuncture CubeFace.posPos)) = refl
+flagEdgeRoundTrip (Fabric.xPositiveFace , (CubeFace.facePuncture CubeFace.negNeg)) = refl
+flagEdgeRoundTrip (Fabric.xPositiveFace , (CubeFace.facePuncture CubeFace.negZero)) = refl
+flagEdgeRoundTrip (Fabric.xPositiveFace , (CubeFace.facePuncture CubeFace.negPos)) = refl
+flagEdgeRoundTrip (Fabric.xPositiveFace , (CubeFace.facePuncture CubeFace.zeroNeg)) = refl
+flagEdgeRoundTrip (Fabric.xPositiveFace , CubeFace.faceCentre) = refl
+flagEdgeRoundTrip (Fabric.xPositiveFace , (CubeFace.facePuncture CubeFace.zeroPos)) = refl
+flagEdgeRoundTrip (Fabric.xPositiveFace , (CubeFace.facePuncture CubeFace.posNeg)) = refl
+flagEdgeRoundTrip (Fabric.xPositiveFace , (CubeFace.facePuncture CubeFace.posZero)) = refl
+flagEdgeRoundTrip (Fabric.xPositiveFace , (CubeFace.facePuncture CubeFace.posPos)) = refl
+flagEdgeRoundTrip (Fabric.yNegativeFace , (CubeFace.facePuncture CubeFace.negNeg)) = refl
+flagEdgeRoundTrip (Fabric.yNegativeFace , (CubeFace.facePuncture CubeFace.negZero)) = refl
+flagEdgeRoundTrip (Fabric.yNegativeFace , (CubeFace.facePuncture CubeFace.negPos)) = refl
+flagEdgeRoundTrip (Fabric.yNegativeFace , (CubeFace.facePuncture CubeFace.zeroNeg)) = refl
+flagEdgeRoundTrip (Fabric.yNegativeFace , CubeFace.faceCentre) = refl
+flagEdgeRoundTrip (Fabric.yNegativeFace , (CubeFace.facePuncture CubeFace.zeroPos)) = refl
+flagEdgeRoundTrip (Fabric.yNegativeFace , (CubeFace.facePuncture CubeFace.posNeg)) = refl
+flagEdgeRoundTrip (Fabric.yNegativeFace , (CubeFace.facePuncture CubeFace.posZero)) = refl
+flagEdgeRoundTrip (Fabric.yNegativeFace , (CubeFace.facePuncture CubeFace.posPos)) = refl
+flagEdgeRoundTrip (Fabric.yPositiveFace , (CubeFace.facePuncture CubeFace.negNeg)) = refl
+flagEdgeRoundTrip (Fabric.yPositiveFace , (CubeFace.facePuncture CubeFace.negZero)) = refl
+flagEdgeRoundTrip (Fabric.yPositiveFace , (CubeFace.facePuncture CubeFace.negPos)) = refl
+flagEdgeRoundTrip (Fabric.yPositiveFace , (CubeFace.facePuncture CubeFace.zeroNeg)) = refl
+flagEdgeRoundTrip (Fabric.yPositiveFace , CubeFace.faceCentre) = refl
+flagEdgeRoundTrip (Fabric.yPositiveFace , (CubeFace.facePuncture CubeFace.zeroPos)) = refl
+flagEdgeRoundTrip (Fabric.yPositiveFace , (CubeFace.facePuncture CubeFace.posNeg)) = refl
+flagEdgeRoundTrip (Fabric.yPositiveFace , (CubeFace.facePuncture CubeFace.posZero)) = refl
+flagEdgeRoundTrip (Fabric.yPositiveFace , (CubeFace.facePuncture CubeFace.posPos)) = refl
+flagEdgeRoundTrip (Fabric.zNegativeFace , (CubeFace.facePuncture CubeFace.negNeg)) = refl
+flagEdgeRoundTrip (Fabric.zNegativeFace , (CubeFace.facePuncture CubeFace.negZero)) = refl
+flagEdgeRoundTrip (Fabric.zNegativeFace , (CubeFace.facePuncture CubeFace.negPos)) = refl
+flagEdgeRoundTrip (Fabric.zNegativeFace , (CubeFace.facePuncture CubeFace.zeroNeg)) = refl
+flagEdgeRoundTrip (Fabric.zNegativeFace , CubeFace.faceCentre) = refl
+flagEdgeRoundTrip (Fabric.zNegativeFace , (CubeFace.facePuncture CubeFace.zeroPos)) = refl
+flagEdgeRoundTrip (Fabric.zNegativeFace , (CubeFace.facePuncture CubeFace.posNeg)) = refl
+flagEdgeRoundTrip (Fabric.zNegativeFace , (CubeFace.facePuncture CubeFace.posZero)) = refl
+flagEdgeRoundTrip (Fabric.zNegativeFace , (CubeFace.facePuncture CubeFace.posPos)) = refl
+flagEdgeRoundTrip (Fabric.zPositiveFace , (CubeFace.facePuncture CubeFace.negNeg)) = refl
+flagEdgeRoundTrip (Fabric.zPositiveFace , (CubeFace.facePuncture CubeFace.negZero)) = refl
+flagEdgeRoundTrip (Fabric.zPositiveFace , (CubeFace.facePuncture CubeFace.negPos)) = refl
+flagEdgeRoundTrip (Fabric.zPositiveFace , (CubeFace.facePuncture CubeFace.zeroNeg)) = refl
+flagEdgeRoundTrip (Fabric.zPositiveFace , CubeFace.faceCentre) = refl
+flagEdgeRoundTrip (Fabric.zPositiveFace , (CubeFace.facePuncture CubeFace.zeroPos)) = refl
+flagEdgeRoundTrip (Fabric.zPositiveFace , (CubeFace.facePuncture CubeFace.posNeg)) = refl
+flagEdgeRoundTrip (Fabric.zPositiveFace , (CubeFace.facePuncture CubeFace.posZero)) = refl
+flagEdgeRoundTrip (Fabric.zPositiveFace , (CubeFace.facePuncture CubeFace.posPos)) = refl
+
+-- Every native oriented adjacency has the same endpoint pair as its
+-- canonical zero-to-nonzero flag edge (possibly reversed).
+nativeEdgeEndpoints : ∀ {p q} (e : Fabric.HypervoxelAdjacent p q) →
+  ((flagInner (nativeEdgeFlag e) ≡ p) × (flagOuter (nativeEdgeFlag e) ≡ q))
+  Sum.⊎ ((flagInner (nativeEdgeFlag e) ≡ q) × (flagOuter (nativeEdgeFlag e) ≡ p))
+nativeEdgeEndpoints (Fabric.adjacentX {y0 = a} {z0 = b} Fabric.negToZero)
+  rewrite freePairSheetReadback a b = Sum.inj₂ (refl , refl)
+nativeEdgeEndpoints (Fabric.adjacentX {y0 = a} {z0 = b} Fabric.zeroToNeg)
+  rewrite freePairSheetReadback a b = Sum.inj₁ (refl , refl)
+nativeEdgeEndpoints (Fabric.adjacentX {y0 = a} {z0 = b} Fabric.zeroToPos)
+  rewrite freePairSheetReadback a b = Sum.inj₁ (refl , refl)
+nativeEdgeEndpoints (Fabric.adjacentX {y0 = a} {z0 = b} Fabric.posToZero)
+  rewrite freePairSheetReadback a b = Sum.inj₂ (refl , refl)
+nativeEdgeEndpoints (Fabric.adjacentY {x0 = a} {z0 = b} Fabric.negToZero)
+  rewrite freePairSheetReadback a b = Sum.inj₂ (refl , refl)
+nativeEdgeEndpoints (Fabric.adjacentY {x0 = a} {z0 = b} Fabric.zeroToNeg)
+  rewrite freePairSheetReadback a b = Sum.inj₁ (refl , refl)
+nativeEdgeEndpoints (Fabric.adjacentY {x0 = a} {z0 = b} Fabric.zeroToPos)
+  rewrite freePairSheetReadback a b = Sum.inj₁ (refl , refl)
+nativeEdgeEndpoints (Fabric.adjacentY {x0 = a} {z0 = b} Fabric.posToZero)
+  rewrite freePairSheetReadback a b = Sum.inj₂ (refl , refl)
+nativeEdgeEndpoints (Fabric.adjacentZ {x0 = a} {y0 = b} Fabric.negToZero)
+  rewrite freePairSheetReadback a b = Sum.inj₂ (refl , refl)
+nativeEdgeEndpoints (Fabric.adjacentZ {x0 = a} {y0 = b} Fabric.zeroToNeg)
+  rewrite freePairSheetReadback a b = Sum.inj₁ (refl , refl)
+nativeEdgeEndpoints (Fabric.adjacentZ {x0 = a} {y0 = b} Fabric.zeroToPos)
+  rewrite freePairSheetReadback a b = Sum.inj₁ (refl , refl)
+nativeEdgeEndpoints (Fabric.adjacentZ {x0 = a} {y0 = b} Fabric.posToZero)
+  rewrite freePairSheetReadback a b = Sum.inj₂ (refl , refl)
+
+swapFaceSheet : CubeFace.FaceSheet9 → CubeFace.FaceSheet9
+swapFaceSheet s = freePairSheet (proj₂ (CubeFace.faceSheetFreePair s))
+  (proj₁ (CubeFace.faceSheetFreePair s))
+
+cubeRotate : Fabric.Ternary27Point → Fabric.Ternary27Point
+cubeRotate (Fabric.ternary27Point x y z) = Fabric.ternary27Point z x y
+
+flagRotate : CubeFace.FaceIncidence54 → CubeFace.FaceIncidence54
+flagRotate (Fabric.xNegativeFace , s) = Fabric.yNegativeFace , swapFaceSheet s
+flagRotate (Fabric.xPositiveFace , s) = Fabric.yPositiveFace , swapFaceSheet s
+flagRotate (Fabric.yNegativeFace , s) = Fabric.zNegativeFace , swapFaceSheet s
+flagRotate (Fabric.yPositiveFace , s) = Fabric.zPositiveFace , swapFaceSheet s
+flagRotate (Fabric.zNegativeFace , s) = Fabric.xNegativeFace , s
+flagRotate (Fabric.zPositiveFace , s) = Fabric.xPositiveFace , s
+
+flagRotationCube : ∀ f → flagRotate (flagRotate (flagRotate f)) ≡ f
+flagRotationCube (Fabric.xNegativeFace , (CubeFace.facePuncture CubeFace.negNeg)) = refl
+flagRotationCube (Fabric.xNegativeFace , (CubeFace.facePuncture CubeFace.negZero)) = refl
+flagRotationCube (Fabric.xNegativeFace , (CubeFace.facePuncture CubeFace.negPos)) = refl
+flagRotationCube (Fabric.xNegativeFace , (CubeFace.facePuncture CubeFace.zeroNeg)) = refl
+flagRotationCube (Fabric.xNegativeFace , CubeFace.faceCentre) = refl
+flagRotationCube (Fabric.xNegativeFace , (CubeFace.facePuncture CubeFace.zeroPos)) = refl
+flagRotationCube (Fabric.xNegativeFace , (CubeFace.facePuncture CubeFace.posNeg)) = refl
+flagRotationCube (Fabric.xNegativeFace , (CubeFace.facePuncture CubeFace.posZero)) = refl
+flagRotationCube (Fabric.xNegativeFace , (CubeFace.facePuncture CubeFace.posPos)) = refl
+flagRotationCube (Fabric.xPositiveFace , (CubeFace.facePuncture CubeFace.negNeg)) = refl
+flagRotationCube (Fabric.xPositiveFace , (CubeFace.facePuncture CubeFace.negZero)) = refl
+flagRotationCube (Fabric.xPositiveFace , (CubeFace.facePuncture CubeFace.negPos)) = refl
+flagRotationCube (Fabric.xPositiveFace , (CubeFace.facePuncture CubeFace.zeroNeg)) = refl
+flagRotationCube (Fabric.xPositiveFace , CubeFace.faceCentre) = refl
+flagRotationCube (Fabric.xPositiveFace , (CubeFace.facePuncture CubeFace.zeroPos)) = refl
+flagRotationCube (Fabric.xPositiveFace , (CubeFace.facePuncture CubeFace.posNeg)) = refl
+flagRotationCube (Fabric.xPositiveFace , (CubeFace.facePuncture CubeFace.posZero)) = refl
+flagRotationCube (Fabric.xPositiveFace , (CubeFace.facePuncture CubeFace.posPos)) = refl
+flagRotationCube (Fabric.yNegativeFace , (CubeFace.facePuncture CubeFace.negNeg)) = refl
+flagRotationCube (Fabric.yNegativeFace , (CubeFace.facePuncture CubeFace.negZero)) = refl
+flagRotationCube (Fabric.yNegativeFace , (CubeFace.facePuncture CubeFace.negPos)) = refl
+flagRotationCube (Fabric.yNegativeFace , (CubeFace.facePuncture CubeFace.zeroNeg)) = refl
+flagRotationCube (Fabric.yNegativeFace , CubeFace.faceCentre) = refl
+flagRotationCube (Fabric.yNegativeFace , (CubeFace.facePuncture CubeFace.zeroPos)) = refl
+flagRotationCube (Fabric.yNegativeFace , (CubeFace.facePuncture CubeFace.posNeg)) = refl
+flagRotationCube (Fabric.yNegativeFace , (CubeFace.facePuncture CubeFace.posZero)) = refl
+flagRotationCube (Fabric.yNegativeFace , (CubeFace.facePuncture CubeFace.posPos)) = refl
+flagRotationCube (Fabric.yPositiveFace , (CubeFace.facePuncture CubeFace.negNeg)) = refl
+flagRotationCube (Fabric.yPositiveFace , (CubeFace.facePuncture CubeFace.negZero)) = refl
+flagRotationCube (Fabric.yPositiveFace , (CubeFace.facePuncture CubeFace.negPos)) = refl
+flagRotationCube (Fabric.yPositiveFace , (CubeFace.facePuncture CubeFace.zeroNeg)) = refl
+flagRotationCube (Fabric.yPositiveFace , CubeFace.faceCentre) = refl
+flagRotationCube (Fabric.yPositiveFace , (CubeFace.facePuncture CubeFace.zeroPos)) = refl
+flagRotationCube (Fabric.yPositiveFace , (CubeFace.facePuncture CubeFace.posNeg)) = refl
+flagRotationCube (Fabric.yPositiveFace , (CubeFace.facePuncture CubeFace.posZero)) = refl
+flagRotationCube (Fabric.yPositiveFace , (CubeFace.facePuncture CubeFace.posPos)) = refl
+flagRotationCube (Fabric.zNegativeFace , (CubeFace.facePuncture CubeFace.negNeg)) = refl
+flagRotationCube (Fabric.zNegativeFace , (CubeFace.facePuncture CubeFace.negZero)) = refl
+flagRotationCube (Fabric.zNegativeFace , (CubeFace.facePuncture CubeFace.negPos)) = refl
+flagRotationCube (Fabric.zNegativeFace , (CubeFace.facePuncture CubeFace.zeroNeg)) = refl
+flagRotationCube (Fabric.zNegativeFace , CubeFace.faceCentre) = refl
+flagRotationCube (Fabric.zNegativeFace , (CubeFace.facePuncture CubeFace.zeroPos)) = refl
+flagRotationCube (Fabric.zNegativeFace , (CubeFace.facePuncture CubeFace.posNeg)) = refl
+flagRotationCube (Fabric.zNegativeFace , (CubeFace.facePuncture CubeFace.posZero)) = refl
+flagRotationCube (Fabric.zNegativeFace , (CubeFace.facePuncture CubeFace.posPos)) = refl
+flagRotationCube (Fabric.zPositiveFace , (CubeFace.facePuncture CubeFace.negNeg)) = refl
+flagRotationCube (Fabric.zPositiveFace , (CubeFace.facePuncture CubeFace.negZero)) = refl
+flagRotationCube (Fabric.zPositiveFace , (CubeFace.facePuncture CubeFace.negPos)) = refl
+flagRotationCube (Fabric.zPositiveFace , (CubeFace.facePuncture CubeFace.zeroNeg)) = refl
+flagRotationCube (Fabric.zPositiveFace , CubeFace.faceCentre) = refl
+flagRotationCube (Fabric.zPositiveFace , (CubeFace.facePuncture CubeFace.zeroPos)) = refl
+flagRotationCube (Fabric.zPositiveFace , (CubeFace.facePuncture CubeFace.posNeg)) = refl
+flagRotationCube (Fabric.zPositiveFace , (CubeFace.facePuncture CubeFace.posZero)) = refl
+flagRotationCube (Fabric.zPositiveFace , (CubeFace.facePuncture CubeFace.posPos)) = refl
+
+flagInnerRotation : ∀ f → flagInner (flagRotate f) ≡ cubeRotate (flagInner f)
+flagInnerRotation (Fabric.xNegativeFace , (CubeFace.facePuncture CubeFace.negNeg)) = refl
+flagInnerRotation (Fabric.xNegativeFace , (CubeFace.facePuncture CubeFace.negZero)) = refl
+flagInnerRotation (Fabric.xNegativeFace , (CubeFace.facePuncture CubeFace.negPos)) = refl
+flagInnerRotation (Fabric.xNegativeFace , (CubeFace.facePuncture CubeFace.zeroNeg)) = refl
+flagInnerRotation (Fabric.xNegativeFace , CubeFace.faceCentre) = refl
+flagInnerRotation (Fabric.xNegativeFace , (CubeFace.facePuncture CubeFace.zeroPos)) = refl
+flagInnerRotation (Fabric.xNegativeFace , (CubeFace.facePuncture CubeFace.posNeg)) = refl
+flagInnerRotation (Fabric.xNegativeFace , (CubeFace.facePuncture CubeFace.posZero)) = refl
+flagInnerRotation (Fabric.xNegativeFace , (CubeFace.facePuncture CubeFace.posPos)) = refl
+flagInnerRotation (Fabric.xPositiveFace , (CubeFace.facePuncture CubeFace.negNeg)) = refl
+flagInnerRotation (Fabric.xPositiveFace , (CubeFace.facePuncture CubeFace.negZero)) = refl
+flagInnerRotation (Fabric.xPositiveFace , (CubeFace.facePuncture CubeFace.negPos)) = refl
+flagInnerRotation (Fabric.xPositiveFace , (CubeFace.facePuncture CubeFace.zeroNeg)) = refl
+flagInnerRotation (Fabric.xPositiveFace , CubeFace.faceCentre) = refl
+flagInnerRotation (Fabric.xPositiveFace , (CubeFace.facePuncture CubeFace.zeroPos)) = refl
+flagInnerRotation (Fabric.xPositiveFace , (CubeFace.facePuncture CubeFace.posNeg)) = refl
+flagInnerRotation (Fabric.xPositiveFace , (CubeFace.facePuncture CubeFace.posZero)) = refl
+flagInnerRotation (Fabric.xPositiveFace , (CubeFace.facePuncture CubeFace.posPos)) = refl
+flagInnerRotation (Fabric.yNegativeFace , (CubeFace.facePuncture CubeFace.negNeg)) = refl
+flagInnerRotation (Fabric.yNegativeFace , (CubeFace.facePuncture CubeFace.negZero)) = refl
+flagInnerRotation (Fabric.yNegativeFace , (CubeFace.facePuncture CubeFace.negPos)) = refl
+flagInnerRotation (Fabric.yNegativeFace , (CubeFace.facePuncture CubeFace.zeroNeg)) = refl
+flagInnerRotation (Fabric.yNegativeFace , CubeFace.faceCentre) = refl
+flagInnerRotation (Fabric.yNegativeFace , (CubeFace.facePuncture CubeFace.zeroPos)) = refl
+flagInnerRotation (Fabric.yNegativeFace , (CubeFace.facePuncture CubeFace.posNeg)) = refl
+flagInnerRotation (Fabric.yNegativeFace , (CubeFace.facePuncture CubeFace.posZero)) = refl
+flagInnerRotation (Fabric.yNegativeFace , (CubeFace.facePuncture CubeFace.posPos)) = refl
+flagInnerRotation (Fabric.yPositiveFace , (CubeFace.facePuncture CubeFace.negNeg)) = refl
+flagInnerRotation (Fabric.yPositiveFace , (CubeFace.facePuncture CubeFace.negZero)) = refl
+flagInnerRotation (Fabric.yPositiveFace , (CubeFace.facePuncture CubeFace.negPos)) = refl
+flagInnerRotation (Fabric.yPositiveFace , (CubeFace.facePuncture CubeFace.zeroNeg)) = refl
+flagInnerRotation (Fabric.yPositiveFace , CubeFace.faceCentre) = refl
+flagInnerRotation (Fabric.yPositiveFace , (CubeFace.facePuncture CubeFace.zeroPos)) = refl
+flagInnerRotation (Fabric.yPositiveFace , (CubeFace.facePuncture CubeFace.posNeg)) = refl
+flagInnerRotation (Fabric.yPositiveFace , (CubeFace.facePuncture CubeFace.posZero)) = refl
+flagInnerRotation (Fabric.yPositiveFace , (CubeFace.facePuncture CubeFace.posPos)) = refl
+flagInnerRotation (Fabric.zNegativeFace , (CubeFace.facePuncture CubeFace.negNeg)) = refl
+flagInnerRotation (Fabric.zNegativeFace , (CubeFace.facePuncture CubeFace.negZero)) = refl
+flagInnerRotation (Fabric.zNegativeFace , (CubeFace.facePuncture CubeFace.negPos)) = refl
+flagInnerRotation (Fabric.zNegativeFace , (CubeFace.facePuncture CubeFace.zeroNeg)) = refl
+flagInnerRotation (Fabric.zNegativeFace , CubeFace.faceCentre) = refl
+flagInnerRotation (Fabric.zNegativeFace , (CubeFace.facePuncture CubeFace.zeroPos)) = refl
+flagInnerRotation (Fabric.zNegativeFace , (CubeFace.facePuncture CubeFace.posNeg)) = refl
+flagInnerRotation (Fabric.zNegativeFace , (CubeFace.facePuncture CubeFace.posZero)) = refl
+flagInnerRotation (Fabric.zNegativeFace , (CubeFace.facePuncture CubeFace.posPos)) = refl
+flagInnerRotation (Fabric.zPositiveFace , (CubeFace.facePuncture CubeFace.negNeg)) = refl
+flagInnerRotation (Fabric.zPositiveFace , (CubeFace.facePuncture CubeFace.negZero)) = refl
+flagInnerRotation (Fabric.zPositiveFace , (CubeFace.facePuncture CubeFace.negPos)) = refl
+flagInnerRotation (Fabric.zPositiveFace , (CubeFace.facePuncture CubeFace.zeroNeg)) = refl
+flagInnerRotation (Fabric.zPositiveFace , CubeFace.faceCentre) = refl
+flagInnerRotation (Fabric.zPositiveFace , (CubeFace.facePuncture CubeFace.zeroPos)) = refl
+flagInnerRotation (Fabric.zPositiveFace , (CubeFace.facePuncture CubeFace.posNeg)) = refl
+flagInnerRotation (Fabric.zPositiveFace , (CubeFace.facePuncture CubeFace.posZero)) = refl
+flagInnerRotation (Fabric.zPositiveFace , (CubeFace.facePuncture CubeFace.posPos)) = refl
+
+flagOuterRotation : ∀ f → flagOuter (flagRotate f) ≡ cubeRotate (flagOuter f)
+flagOuterRotation (Fabric.xNegativeFace , (CubeFace.facePuncture CubeFace.negNeg)) = refl
+flagOuterRotation (Fabric.xNegativeFace , (CubeFace.facePuncture CubeFace.negZero)) = refl
+flagOuterRotation (Fabric.xNegativeFace , (CubeFace.facePuncture CubeFace.negPos)) = refl
+flagOuterRotation (Fabric.xNegativeFace , (CubeFace.facePuncture CubeFace.zeroNeg)) = refl
+flagOuterRotation (Fabric.xNegativeFace , CubeFace.faceCentre) = refl
+flagOuterRotation (Fabric.xNegativeFace , (CubeFace.facePuncture CubeFace.zeroPos)) = refl
+flagOuterRotation (Fabric.xNegativeFace , (CubeFace.facePuncture CubeFace.posNeg)) = refl
+flagOuterRotation (Fabric.xNegativeFace , (CubeFace.facePuncture CubeFace.posZero)) = refl
+flagOuterRotation (Fabric.xNegativeFace , (CubeFace.facePuncture CubeFace.posPos)) = refl
+flagOuterRotation (Fabric.xPositiveFace , (CubeFace.facePuncture CubeFace.negNeg)) = refl
+flagOuterRotation (Fabric.xPositiveFace , (CubeFace.facePuncture CubeFace.negZero)) = refl
+flagOuterRotation (Fabric.xPositiveFace , (CubeFace.facePuncture CubeFace.negPos)) = refl
+flagOuterRotation (Fabric.xPositiveFace , (CubeFace.facePuncture CubeFace.zeroNeg)) = refl
+flagOuterRotation (Fabric.xPositiveFace , CubeFace.faceCentre) = refl
+flagOuterRotation (Fabric.xPositiveFace , (CubeFace.facePuncture CubeFace.zeroPos)) = refl
+flagOuterRotation (Fabric.xPositiveFace , (CubeFace.facePuncture CubeFace.posNeg)) = refl
+flagOuterRotation (Fabric.xPositiveFace , (CubeFace.facePuncture CubeFace.posZero)) = refl
+flagOuterRotation (Fabric.xPositiveFace , (CubeFace.facePuncture CubeFace.posPos)) = refl
+flagOuterRotation (Fabric.yNegativeFace , (CubeFace.facePuncture CubeFace.negNeg)) = refl
+flagOuterRotation (Fabric.yNegativeFace , (CubeFace.facePuncture CubeFace.negZero)) = refl
+flagOuterRotation (Fabric.yNegativeFace , (CubeFace.facePuncture CubeFace.negPos)) = refl
+flagOuterRotation (Fabric.yNegativeFace , (CubeFace.facePuncture CubeFace.zeroNeg)) = refl
+flagOuterRotation (Fabric.yNegativeFace , CubeFace.faceCentre) = refl
+flagOuterRotation (Fabric.yNegativeFace , (CubeFace.facePuncture CubeFace.zeroPos)) = refl
+flagOuterRotation (Fabric.yNegativeFace , (CubeFace.facePuncture CubeFace.posNeg)) = refl
+flagOuterRotation (Fabric.yNegativeFace , (CubeFace.facePuncture CubeFace.posZero)) = refl
+flagOuterRotation (Fabric.yNegativeFace , (CubeFace.facePuncture CubeFace.posPos)) = refl
+flagOuterRotation (Fabric.yPositiveFace , (CubeFace.facePuncture CubeFace.negNeg)) = refl
+flagOuterRotation (Fabric.yPositiveFace , (CubeFace.facePuncture CubeFace.negZero)) = refl
+flagOuterRotation (Fabric.yPositiveFace , (CubeFace.facePuncture CubeFace.negPos)) = refl
+flagOuterRotation (Fabric.yPositiveFace , (CubeFace.facePuncture CubeFace.zeroNeg)) = refl
+flagOuterRotation (Fabric.yPositiveFace , CubeFace.faceCentre) = refl
+flagOuterRotation (Fabric.yPositiveFace , (CubeFace.facePuncture CubeFace.zeroPos)) = refl
+flagOuterRotation (Fabric.yPositiveFace , (CubeFace.facePuncture CubeFace.posNeg)) = refl
+flagOuterRotation (Fabric.yPositiveFace , (CubeFace.facePuncture CubeFace.posZero)) = refl
+flagOuterRotation (Fabric.yPositiveFace , (CubeFace.facePuncture CubeFace.posPos)) = refl
+flagOuterRotation (Fabric.zNegativeFace , (CubeFace.facePuncture CubeFace.negNeg)) = refl
+flagOuterRotation (Fabric.zNegativeFace , (CubeFace.facePuncture CubeFace.negZero)) = refl
+flagOuterRotation (Fabric.zNegativeFace , (CubeFace.facePuncture CubeFace.negPos)) = refl
+flagOuterRotation (Fabric.zNegativeFace , (CubeFace.facePuncture CubeFace.zeroNeg)) = refl
+flagOuterRotation (Fabric.zNegativeFace , CubeFace.faceCentre) = refl
+flagOuterRotation (Fabric.zNegativeFace , (CubeFace.facePuncture CubeFace.zeroPos)) = refl
+flagOuterRotation (Fabric.zNegativeFace , (CubeFace.facePuncture CubeFace.posNeg)) = refl
+flagOuterRotation (Fabric.zNegativeFace , (CubeFace.facePuncture CubeFace.posZero)) = refl
+flagOuterRotation (Fabric.zNegativeFace , (CubeFace.facePuncture CubeFace.posPos)) = refl
+flagOuterRotation (Fabric.zPositiveFace , (CubeFace.facePuncture CubeFace.negNeg)) = refl
+flagOuterRotation (Fabric.zPositiveFace , (CubeFace.facePuncture CubeFace.negZero)) = refl
+flagOuterRotation (Fabric.zPositiveFace , (CubeFace.facePuncture CubeFace.negPos)) = refl
+flagOuterRotation (Fabric.zPositiveFace , (CubeFace.facePuncture CubeFace.zeroNeg)) = refl
+flagOuterRotation (Fabric.zPositiveFace , CubeFace.faceCentre) = refl
+flagOuterRotation (Fabric.zPositiveFace , (CubeFace.facePuncture CubeFace.zeroPos)) = refl
+flagOuterRotation (Fabric.zPositiveFace , (CubeFace.facePuncture CubeFace.posNeg)) = refl
+flagOuterRotation (Fabric.zPositiveFace , (CubeFace.facePuncture CubeFace.posZero)) = refl
+flagOuterRotation (Fabric.zPositiveFace , (CubeFace.facePuncture CubeFace.posPos)) = refl
+
+flagRotationNoFixed : ∀ f → flagRotate f ≡ f → ⊥
+flagRotationNoFixed (Fabric.xNegativeFace , s) ()
+flagRotationNoFixed (Fabric.xPositiveFace , s) ()
+flagRotationNoFixed (Fabric.yNegativeFace , s) ()
+flagRotationNoFixed (Fabric.yPositiveFace , s) ()
+flagRotationNoFixed (Fabric.zNegativeFace , s) ()
+flagRotationNoFixed (Fabric.zPositiveFace , s) ()
+
+-- A co-moving role frame is additional retained data, not an equality
+-- between the raw face flag action and a fixed Monster sector.
+roleFrame : R.Role → CubeFace.FaceIncidence54 → CubeFace.FaceIncidence54
+roleFrame R.sign f = f
+roleFrame R.object f = flagRotate f
+roleFrame R.interpretant f = flagRotate (flagRotate f)
+
+roleUnframe : R.Role → CubeFace.FaceIncidence54 → CubeFace.FaceIncidence54
+roleUnframe R.sign f = f
+roleUnframe R.object f = flagRotate (flagRotate f)
+roleUnframe R.interpretant f = flagRotate f
+
+relativeFlagInvariant : ∀ r f →
+  roleUnframe (R.nextRole r) (flagRotate f) ≡ roleUnframe r f
+relativeFlagInvariant R.sign f = flagRotationCube f
+relativeFlagInvariant R.object f = refl
+relativeFlagInvariant R.interpretant f = refl
+
+relativeFlagReopen : ∀ r f → roleFrame r (roleUnframe r f) ≡ f
+relativeFlagReopen R.sign f = refl
+relativeFlagReopen R.object f = flagRotationCube f
+relativeFlagReopen R.interpretant f = flagRotationCube f
+
+relativeFlagClose : ∀ r f → roleUnframe r (roleFrame r f) ≡ f
+relativeFlagClose R.sign f = refl
+relativeFlagClose R.object f = flagRotationCube f
+relativeFlagClose R.interpretant f = flagRotationCube f
+
+relativeFlagCanonical : ∀ r f → Σ CubeFace.FaceIncidence54
+  (λ g → roleFrame r g ≡ f)
+relativeFlagCanonical r f = roleUnframe r f , relativeFlagReopen r f
+
+-- Existing cube strata and face-incidence counts, no new enumeration.
+cubeCoreShell : Fabric.hypervoxelStateCount ≡
+  Strata.centreCount + Strata.cornerCount + (Strata.edgeCentreCount + Strata.faceCentreCount)
+cubeCoreShell = refl
+
+cubeIntermediateShell18 : Strata.edgeCentreCount + Strata.faceCentreCount ≡ 18
+cubeIntermediateShell18 = refl
+
+cubeFaceFlag54 : CubeFace.faceIncidenceCount ≡ 54
+cubeFaceFlag54 = refl
+
+-- Pascal recurrence for coefficients of (2+x)^n: fixed signed
+-- coordinate contributes two choices; free coordinate contributes one.
+-- Zero-count is face dimension, NOT finite-field incidence.
+cubicalFaceCount : Nat → Nat → Nat
+cubicalFaceCount zero zero = 1
+cubicalFaceCount zero (suc k) = 0
+cubicalFaceCount (suc n) zero = 2 * cubicalFaceCount n zero
+cubicalFaceCount (suc n) (suc k) =
+  2 * cubicalFaceCount n (suc k) + cubicalFaceCount n k
+
+cubeFacePolynomial : List Nat
+cubeFacePolynomial = cubicalFaceCount 3 0 ∷ cubicalFaceCount 3 1 ∷
+  cubicalFaceCount 3 2 ∷ cubicalFaceCount 3 3 ∷ []
+
+cubeFacePolynomialExact : cubeFacePolynomial ≡ 8 ∷ 12 ∷ 6 ∷ 1 ∷ []
+cubeFacePolynomialExact = refl
+
+penteractFacePolynomial : List Nat
+penteractFacePolynomial = cubicalFaceCount 5 0 ∷ cubicalFaceCount 5 1 ∷
+  cubicalFaceCount 5 2 ∷ cubicalFaceCount 5 3 ∷ cubicalFaceCount 5 4 ∷
+  cubicalFaceCount 5 5 ∷ []
+
+penteractFacePolynomialExact : penteractFacePolynomial ≡ 32 ∷ 80 ∷ 80 ∷ 40 ∷ 10 ∷ 1 ∷ []
+penteractFacePolynomialExact = refl
