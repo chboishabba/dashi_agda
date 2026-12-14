@@ -1651,3 +1651,173 @@ module StageSpiralBidi
   -- execution must return to the actual original state.
   ClosedExecution : OrdList.List Action → State → Set
   ClosedExecution actions x = PromotionReach.Executes system actions x x
+
+
+------------------------------------------------------------------------
+-- Selected source-specific 8..12 weld. Original repair permission and
+-- valuation/learning/authority policy must be supplied. No numeral,
+-- Bool field or existence of a coordinate creates those witnesses.
+------------------------------------------------------------------------
+import DASHI.Foundations.MarkedUnitExtensionCore as StageMark
+import DASHI.Biology.IndexedJExternalGluingExact as StageJ
+import DASHI.Foundations.RelationalStageTwelveSiteExact as StageCover
+import DASHI.Foundations.StageTwelveGrothendieckRelationHyperformExact as StageRelation
+
+module StageAdmissionWeld
+    (Repair : StageCover.TriadicLocals CarryCell.CellDialectic →
+      StageCover.TriadicLocals CarryCell.CellDialectic → Set) where
+
+  Locals : Set
+  Locals = StageCover.TriadicLocals CarryCell.CellDialectic
+
+  Eight : Set
+  Eight = Locals × CarryFace.TriadicFaceRelation
+
+  record Nine : Set where
+    field
+      old8 : Eight
+      repaired : Locals
+      repairReceipt : Repair (proj₁ old8) repaired
+      compatible : StageCover.CompatibleOnTriadicCover
+        CarryGroth.cellOverlapSystem repaired
+      output : SelectedMediatedCarryFibre.C
+      mediation : SelectedMediatedCarryFibre.law
+        (CarryGroth.glueStructured repaired compatible) (proj₂ old8) output
+
+  section : Nine → SelectedMediatedCarryFibre.Section
+  section n = CarryGroth.grothendieck-face-mediated-section
+    (Nine.repaired n) (Nine.compatible n) (proj₂ (Nine.old8 n))
+    (Nine.output n) (Nine.mediation n)
+
+  carriedSourceReopens : (d : Nat) (n : Nine) →
+    SelectedMediatedCarryFibre.sourceState
+      (SelectedMediatedCarryFibre.reopen
+        (CarryDepth.nextDepthCell
+          (SelectedMediatedCarryFibre.carry d (section n)) ,
+         SelectedMediatedCarryFibre.residual (section n)))
+      ≡ CarryDepth.retainedSource
+        (SelectedMediatedCarryFibre.carry d (section n))
+  carriedSourceReopens d n =
+    SelectedMediatedCarryFibre.reopenWholeState d (section n)
+
+  record Ten : Set where
+    field
+      old9 : Nine
+      external : StageJ.JRepresentation
+      transported : external ≡ StageJ.transportedTen
+      mark : StageMark.MarkedUnitExtension
+      externalOrigin : StageMark.unitOrigin mark ≡ StageMark.freshExternalUnit
+      fromNine : StageMark.carrierMeasure mark ≡ 9
+      toTen : StageMark.extendedMeasure mark ≡ 10
+
+  record Eleven : Set where
+    field
+      old10 : Ten
+      joined : StageJ.JoinedCoordinate
+      sameGuest : StageJ.externalCoordinate joined ≡ Ten.external old10
+      localOne : StageJ.intrinsicCoordinate joined ≡ StageJ.r1
+      mark : StageMark.MarkedUnitExtension
+      fromTen : StageMark.carrierMeasure mark ≡ 10
+      toEleven : StageMark.extendedMeasure mark ≡ 11
+
+  record Twelve : Set where
+    field
+      old11 : Eleven
+      nextLocals : Locals
+      compatible : StageCover.CompatibleOnTriadicCover
+        CarryGroth.cellOverlapSystem nextLocals
+      carriedParticipant : CarryCell.leftCell (StageCover.localAB nextLocals)
+        ≡ Nine.output (Ten.old9 (Eleven.old10 old11))
+      relationAnchor : StageRelation.StageRelation144
+
+  opened : Twelve → StageCover.StageTwelveAnchoredGlobal
+    CarryCell.CompatibleThreeCellTrialecticBoundary
+  opened t = Twelve.relationAnchor t ,
+    CarryGroth.glueStructured (Twelve.nextLocals t) (Twelve.compatible t)
+
+  readAB : (t : Twelve) →
+    CarryCell.edgeAB (proj₂ (opened t)) ≡ StageCover.localAB (Twelve.nextLocals t)
+  readAB t = CarryGroth.glueStructuredRestrictsAB
+    (Twelve.nextLocals t) (Twelve.compatible t)
+
+  readBC : (t : Twelve) →
+    CarryCell.edgeBC (proj₂ (opened t)) ≡ StageCover.localBC (Twelve.nextLocals t)
+  readBC t = CarryGroth.glueStructuredRestrictsBC
+    (Twelve.nextLocals t) (Twelve.compatible t)
+
+  readCA : (t : Twelve) →
+    CarryCell.edgeCA (proj₂ (opened t)) ≡ StageCover.localCA (Twelve.nextLocals t)
+  readCA t = CarryGroth.glueStructuredRestrictsCA
+    (Twelve.nextLocals t) (Twelve.compatible t)
+
+  readCarriedParticipant : (t : Twelve) →
+    CarryCell.leftCell (CarryCell.edgeAB (proj₂ (opened t)))
+      ≡ Nine.output (Ten.old9 (Eleven.old10 (Twelve.old11 t)))
+  readCarriedParticipant t =
+    trans (cong CarryCell.leftCell (readAB t)) (Twelve.carriedParticipant t)
+
+  originalEight : Twelve → Eight
+  originalEight t = Nine.old8 (Ten.old9 (Eleven.old10 (Twelve.old11 t)))
+
+  Fibre : Stage012.StageAtlasZeroToTwelve → Set
+  Fibre Stage012.stage-8 = Eight
+  Fibre Stage012.stage-9 = Nine
+  Fibre Stage012.stage-10 = Ten
+  Fibre Stage012.stage-11 = Eleven
+  Fibre Stage012.stage-12 = Twelve
+  Fibre _ = ⊤
+
+  -- Explicit domain-specific proofs still needed for the particular
+  -- selected edge. These may be valuation, learning, memory or permission
+  -- witnesses. A geometric join is not a proof of any of those policies.
+  module WithEvidence
+      (E89 : Eight → Nine → Set)
+      (E910 : Nine → Ten → Set)
+      (E1011 : Ten → Eleven → Set)
+      (E1112 : Eleven → Twelve → Set) where
+
+    Admits : ∀ {s t} → StageEdges.GuardedStage012Edge s t →
+      Fibre s → Fibre t → Set
+    Admits StageEdges.retainResidualInSynthesis x y =
+      (Nine.old8 y ≡ x) × E89 x y
+    Admits StageEdges.admitExternalCoordinate x y =
+      (Ten.old9 y ≡ x) × E910 x y
+    Admits StageEdges.addFreshLocalUnit x y =
+      (Eleven.old10 y ≡ x) × E1011 x y
+    Admits StageEdges.openCrossScaleRelation x y =
+      (Twelve.old11 y ≡ x) × E1112 x y
+    Admits _ _ _ = ⊥
+
+    module Spiral = StageSpiralBidi Fibre Admits
+
+    -- Backward requirements of the actual supplied terminal section.
+    -- All intermediate states are re-opened from its retained payloads.
+    Requirements : Twelve → Set
+    Requirements t =
+      E89 (originalEight t) (Ten.old9 (Eleven.old10 (Twelve.old11 t))) ×
+      (E910 (Ten.old9 (Eleven.old10 (Twelve.old11 t))) (Eleven.old10 (Twelve.old11 t)) ×
+      (E1011 (Eleven.old10 (Twelve.old11 t)) (Twelve.old11 t) ×
+       E1112 (Twelve.old11 t) t))
+
+    Route : Twelve → Set
+    Route t = PromotionReach.Executes Spiral.system
+      (Spiral.edgeAction StageEdges.retainResidualInSynthesis OrdList.∷
+       Spiral.edgeAction StageEdges.admitExternalCoordinate OrdList.∷
+       Spiral.edgeAction StageEdges.addFreshLocalUnit OrdList.∷
+       Spiral.edgeAction StageEdges.openCrossScaleRelation OrdList.∷ OrdList.[])
+      (Stage012.stage-8 , originalEight t) (Stage012.stage-12 , t)
+
+    forward : (t : Twelve) → Requirements t → Route t
+    forward t (p , (q , (r , s))) =
+      PromotionReach.executesCons
+        (Spiral.witness StageEdges.retainResidualInSynthesis
+          (originalEight t) (Ten.old9 (Eleven.old10 (Twelve.old11 t))) (refl , p))
+        (PromotionReach.executesCons
+          (Spiral.witness StageEdges.admitExternalCoordinate
+            (Ten.old9 (Eleven.old10 (Twelve.old11 t))) (Eleven.old10 (Twelve.old11 t)) (refl , q))
+          (PromotionReach.executesCons
+            (Spiral.witness StageEdges.addFreshLocalUnit
+              (Eleven.old10 (Twelve.old11 t)) (Twelve.old11 t) (refl , r))
+            (PromotionReach.executesCons
+              (Spiral.witness StageEdges.openCrossScaleRelation (Twelve.old11 t) t (refl , s))
+              PromotionReach.executesNil)))
