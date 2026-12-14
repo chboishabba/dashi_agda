@@ -67,3 +67,41 @@ paidBudget pot done = ≤-refl
 paidBudget pot (next {c = c} {d = d} hs rest)
   rewrite +-assoc c d _ =
   ≤-trans (+-mono-≤ ≤-refl (paidBudget pot rest)) hs
+
+
+------------------------------------------------------------------------
+-- Existing Paid receiver specialized to a decreasing original debt:
+-- for X3C, debt = number of missing triples. Row identity need not be
+-- monotone, only rank. The producer still owes every local cost bound,
+-- including failed acquisition and verification.
+-- Lean companion: PNPCostedFrontierClosure.rankedPaidComplete.
+------------------------------------------------------------------------
+open import Agda.Builtin.Nat using (zero; suc; _*_)
+open import Data.Nat.Base using (z≤n; s≤s)
+open import Data.Nat.Properties using (m≤m+n; +-identityʳ)
+open import Relation.Binary.PropositionalEquality using (sym)
+
+rankBudget : Nat → Nat → Nat
+rankBudget B zero = B
+rankBudget B (suc d) = B + rankBudget B d
+
+rankBudgetExact : ∀ B d → rankBudget B d ≡ suc d * B
+rankBudgetExact B zero = sym (+-identityʳ B)
+rankBudgetExact B (suc d) rewrite rankBudgetExact B d = refl
+
+rankBudgetMono : ∀ B {m n} → m ≤ n → rankBudget B m ≤ rankBudget B n
+rankBudgetMono B {zero} {zero} z≤n = ≤-refl
+rankBudgetMono B {zero} {suc n} z≤n = m≤m+n B (rankBudget B n)
+rankBudgetMono B (s≤s h) = +-mono-≤ ≤-refl (rankBudgetMono B h)
+
+rankStepPaid : ∀ {R : Set} (B : Nat) (debt : R → Nat)
+  {r s : R} {c : Nat} → c ≤ B → suc (debt s) ≤ debt r →
+  c + rankBudget B (debt s) ≤ rankBudget B (debt r)
+rankStepPaid B debt hc drop =
+  ≤-trans (+-mono-≤ hc ≤-refl) (rankBudgetMono B drop)
+
+rankedNext : ∀ {R : Set} (B : Nat) (debt : R → Nat)
+  {r s t : R} {c d : Nat} → c ≤ B → suc (debt s) ≤ debt r →
+  Paid (λ x → rankBudget B (debt x)) s d t →
+  Paid (λ x → rankBudget B (debt x)) r (c + d) t
+rankedNext B debt hc drop rest = next (rankStepPaid B debt hc drop) rest
