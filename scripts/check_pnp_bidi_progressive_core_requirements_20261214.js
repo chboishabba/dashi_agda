@@ -6,7 +6,8 @@ function progressive(n,C,carriers,limit=25000000){
  // Use at most four source-derived bases, not planted endpoints.
  const indices=[...new Set([0,Math.floor(carriers.length/3),Math.floor(carriers.length*2/3),carriers.length-1])];
  try{
- for(let i of indices){if(S.left<5000)break;let P=carriers[i],trail=[],before=S.work,soft=[],floor=0,seen=new Set(),allowance=Math.ceil(limit/indices.length);
+ for(let i of indices){if(S.left<5000)break;let P=carriers[i],trail=[],before=S.work,soft=[],floor=0,seen=new Set(),allowance=Math.ceil(limit/indices.length),record={i,work:0,trail};attempts.push(record);
+  try{
   while(S.left>5000&&S.work-before<allowance){
    let plan=R.requirements(P,cores,soft,S.pay,(Math.imul(i+1,369)+trail.length)>>>0);if(!plan)break;
    let pins=plan.pins.slice(),released=plan.released.slice();while(released.length<floor&&pins.length){let j=S.release(pins,pins,(Math.imul(i+1,369)+trail.length+released.length)>>>0,trail.length%3===2?"random":"geometry");pins=pins.filter(x=>x!==j);released.push(j)}
@@ -20,7 +21,7 @@ function progressive(n,C,carriers,limit=25000000){
    // A policy exploration floor, NOT a proven lower bound on release.
    floor=Math.max(floor+2,released.length+1);
   }
-  attempts.push({i,work:S.work-before,trail});if(chosen)break
+  }finally{record.work=S.work-before}if(chosen)break
  }
  }catch(e){if(e!==S.stop)throw e}
  return {status:chosen?"WITNESS":"UNKNOWN",...S.stats(),planner:T,attempts,chosen}
