@@ -2086,3 +2086,18 @@ theorem outerShellEndpointBudget (p₀ n₀ p₁ n₁ : ℝ)
     (p₁-n₁)-(p₀-n₀) ≤ p₁+n₀ := by linarith
 
 end DASHI.YM.ScalarScoreTime
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- TG178 EB2: the characteristic polynomial after the two-mark
+endpoint congruence. The PSD trace minimization is analytical. -/
+theorem outerEndpointCharacteristic (a b c x : ℝ) :
+    (2*x-c)^2-a*b = 4*(x^2-c*x-(a*b-c^2)/4) := by ring
+
+/-- The optimized upper envelope retains the actual signed difference.
+Its dominating variance product is a separate analytical premise. -/
+theorem outerEndpointEnvelope (c₀ c₁ root : ℝ)
+    (h : c₁-c₀ ≤ root) :
+    c₁-c₀ ≤ (c₁-c₀+root)/2 := by linarith
+
+end DASHI.YM.ScalarScoreTime
