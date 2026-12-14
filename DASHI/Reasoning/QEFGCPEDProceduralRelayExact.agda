@@ -12,6 +12,7 @@ import DASHI.Reasoning.QEFGCPEDSourceAtlasExact as Sources
 import DASHI.Core.AttributedSourceCore as Attribution
 import DASHI.Reasoning.TypedMemeCompiler as Meme
 import DASHI.Reasoning.SFMVerifiedClaimPresentation as SFM
+import DASHI.Core.ConsumerDescentMinimalObserverExact as Descent
 import DASHI.Reasoning.TypedHyperfabricCore as Hyper
 import DASHI.Moonshine.OggSSPMonster3BSelectedGF729WeldExact as Field
 import DASHI.Moonshine.Monster3BAtlasGF729LeanReceiptExact as FieldLean
@@ -761,3 +762,126 @@ module RecursiveWitness
     chainRetains stay i v eq = eq
     chainRetains (hop scope link rest) i v eq =
       chainRetains rest i v (SituatedLink.retained link i v eq)
+
+
+  ----------------------------------------------------------------------
+  -- Selective reopening (DASHI extension, 14 Dec 2026).
+  -- Reuse the consumer kernel order; no cryptographic or external
+  -- permission inference. The policy must include relevant side
+  -- information, and the observed response includes its status.
+  ----------------------------------------------------------------------
+
+  module WithSelectiveReopening
+      {Recipient Scope PolicyView Outcome : Set}
+      (recipient : Recipient) (scope : Scope)
+      (permittedView : Witness → PolicyView)
+      (payloadQuery : Payload → Outcome)
+      (MayObserve : Recipient → Scope → Witness → Set)
+      (Checked : (w : Witness) → Outcome → Set) where
+
+    demand : Witness → Outcome
+    demand w = payloadQuery (reopen w)
+
+    demandExact : (w : Witness) →
+      demand w ≡ payloadQuery (payloadOf (Witness.term w))
+    demandExact w = cong payloadQuery (reopenExact w)
+
+    NoExtra : ∀ {Surface : Set} → (Witness → Surface) → Set
+    NoExtra observe = Descent.ConsumerSufficient permittedView observe
+
+    Permissible : Set
+    Permissible = NoExtra demand
+
+    record ReleasePlan (Surface : Set) : Set where
+      field
+        observe : Witness → Surface
+        noExtra : NoExtra observe
+        sufficient : Descent.ConsumerSufficient observe demand
+
+    planRequiresPolicy : ∀ {Surface : Set} → ReleasePlan Surface → Permissible
+    planRequiresPolicy p x y same =
+      ReleasePlan.sufficient p x y (ReleasePlan.noExtra p x y same)
+
+    minimumPlan : Permissible → ReleasePlan Outcome
+    minimumPlan allowed = record
+      { observe = demand ; noExtra = allowed
+      ; sufficient = Descent.consumerObserverIsSufficient demand }
+
+    minimumBelowEveryPlan : ∀ {Surface : Set} (p : ReleasePlan Surface) →
+      Descent.ConsumerSufficient (ReleasePlan.observe p) demand
+    minimumBelowEveryPlan p = ReleasePlan.sufficient p
+
+    impossibleDemand : Descent.ConsumerNonDescentWitness permittedView demand →
+      ∀ {Surface : Set} → ReleasePlan Surface → ⊥
+    impossibleDemand collision p =
+      Descent.nonDescentWitnessBlocksSufficiency collision (planRequiresPolicy p)
+
+    -- A deterministic joint transcript must fit the SAME policy,
+    -- including the prior disclosed history. Independent per-query
+    -- policies cannot be silently combined into a stronger grant.
+    pairSafe : ∀ {A B : Set} {a : Witness → A} {b : Witness → B} →
+      NoExtra a → NoExtra b → NoExtra (λ w → a w , b w)
+    pairSafe {a = a} {b = b} left right x y same =
+      cong₂ _,_ (left x y same) (right x y same)
+
+    pairSafeLeft : ∀ {A B : Set} {a : Witness → A} {b : Witness → B} →
+      NoExtra (λ w → a w , b w) → NoExtra a
+    pairSafeLeft safe x y same = cong proj₁ (safe x y same)
+
+    pairSafeRight : ∀ {A B : Set} {a : Witness → A} {b : Witness → B} →
+      NoExtra (λ w → a w , b w) → NoExtra b
+    pairSafeRight safe x y same = cong proj₂ (safe x y same)
+
+    adaptiveSafe : ∀ {A B : Set} (old : Witness → A)
+      (new : A → Witness → B) → NoExtra old →
+      ((h : A) → NoExtra (new h)) →
+      NoExtra (λ w → old w , new (old w) w)
+    adaptiveSafe old new oldSafe newSafe x y same =
+      cong₂ _,_ oldEq
+        (trans (newSafe (old x) x y same)
+          (cong (λ h → new h y) oldEq))
+      where
+      oldEq : old x ≡ old y
+      oldEq = oldSafe x y same
+
+    -- Explicit response status is observable too; do not hide it
+    -- from the policy by proving only the successful answer safe.
+    response : (Witness → Bool) → Witness → Maybe Outcome
+    response gate w with gate w
+    ... | true = just (demand w)
+    ... | false = nothing
+
+    responseSafe : (gate : Witness → Bool) →
+      NoExtra gate → Permissible → NoExtra (response gate)
+    responseSafe gate gateSafe answerSafe x y same
+      with gate x | gate y | gateSafe x y same
+    ... | true | true | refl = cong just (answerSafe x y same)
+    ... | false | false | refl = refl
+
+    -- This receipt stays in the trusted reconstruction context.
+    -- The returned value is not a public proof object or ZKP.
+    -- Access, actual checking and information sufficiency are distinct.
+    record AuthorizedAnswer (w : Witness) : Set where
+      field
+        grant : MayObserve recipient scope w
+        actualCheck : Checked w (demand w)
+        safePlan : Permissible
+
+    disclose : (w : Witness) → AuthorizedAnswer w → Outcome
+    disclose w receipt = demand w
+
+    discloseExact : (w : Witness) (receipt : AuthorizedAnswer w) →
+      disclose w receipt ≡ payloadQuery (payloadOf (Witness.term w))
+    discloseExact w receipt = demandExact w
+
+    blockedAccess : ∀ {w} → (MayObserve recipient scope w → ⊥) →
+      AuthorizedAnswer w → ⊥
+    blockedAccess refused receipt = refused (AuthorizedAnswer.grant receipt)
+
+    blockedCheck : ∀ {w} → (Checked w (demand w) → ⊥) →
+      AuthorizedAnswer w → ⊥
+    blockedCheck refused receipt = refused (AuthorizedAnswer.actualCheck receipt)
+
+    blockedPolicy : ∀ {w} → (Permissible → ⊥) →
+      AuthorizedAnswer w → ⊥
+    blockedPolicy refused receipt = refused (AuthorizedAnswer.safePlan receipt)
