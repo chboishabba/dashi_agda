@@ -3159,5 +3159,15 @@
     "validation": "28665 exact rational assertions PASS; db91c68df4c20ec1710507e151583c8eaa07b1c5; no continuous integration or kernel",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "latestLocalAccelerationTG145": {
+    "entryHead": "26851db926417d7881e0733e3a95247f230d075a",
+    "owner": "Docs/physics/YMClayP408LocalAcceleration20261214.md",
+    "status": "partialPaid",
+    "derived": "Fixed-clock three-slice bounds, inverse-paired Wilson substitution, exact commuting cancellation and indefinite mixed strip test",
+    "remaining": "B2/L5 uniform scaled acceleration on actual witnesses or direct P.408. OG5 scope unchanged.",
+    "validation": "6545 exact checks PASS, 91aac11a4ddef052b5174277122cf120d116dba6. No kernel or continuum claim.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }
