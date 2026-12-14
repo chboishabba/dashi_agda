@@ -129,3 +129,22 @@ theorem oddLoss (x : ℝ) (hx : 0 ≤ x) (n : ℕ) :
       (oddEnergy x n).le) (sq_nonneg _)
 
 end DASHI.YM.CollectiveColumnWeld
+
+namespace DASHI.YM.CollectiveColumnWeld
+/- TG164, Docs/physics/YMClayP408WallFrequency20261214.md §§2,7.
+   Scalar algebra after differentiation and after the energy split. -/
+theorem wallFlux (g gx gy gxy a b abx : ℝ) :
+    g*(gxy-b*gx-a*gy+(a*b-abx)*g) =
+      g*gxy+a*b*g^2-((2*g*gx*b+g^2*abx)+(2*g*gy*a+g^2*abx))/2 := by
+  ring
+
+theorem frequencySplit (s low high : ℝ)
+    (hs : 0 ≤ s) (h : s ≤ low + high) :
+    s^2 ≤ 2*low^2 + 2*high^2 := by
+  have aux : s^2 ≤ (low + high)^2 := by
+    exact pow_le_pow_left₀ hs h 2
+  nlinarith [sq_nonneg (low - high)]
+
+theorem signedPacket (x y p q : ℝ) :
+    (x+y)*(p+q) - 2*(x*q+y*p) = (x-y)*(p-q) := by ring
+end DASHI.YM.CollectiveColumnWeld

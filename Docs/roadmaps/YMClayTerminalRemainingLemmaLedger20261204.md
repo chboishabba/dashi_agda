@@ -1615,3 +1615,8 @@ At zero momentum the soft bound still costs spatial volume divided by M⁸ at bo
 ### TG162 — exact interior lifts
 
 [Proof and sharpness control](../physics/YMClayP408BridgeFilter20261214.md). TG160–161 use all-time columns. With single-link projections the original BC5 bridge means instead admit exact local lifts with total conditional variance at most 324/n² times the raw second moment for odd n fitting a 19n-layer blank collar. Two cuts bracketing all marks absorb both TG115 mixed cumulant corrections into one coupled wall cubic under stencil clearance. A two-state nonlinear minimum shows the mesh power is sharp in that class and the cost ratio can lose another mass squared. **B2/L5 remains open** on the signed Wilson weights. Preserve the same Hamiltonian in B1/B3, TG141 OG5 source applicability A0.1, reconstruction A0.2/C1, G1 and V1/V2 scopes and both false flags.
+
+
+### TG164 — coupled wall cubic
+
+[Estimate, proof and controls](../physics/YMClayP408WallFrequency20261214.md). TG162's two-wall cubic has a directional L² bound relative to its marked norm with explicit logarithmic cost. The signed normalized term is O(W(L_D) R (1+log(1/R))²) for 0<R=E/D≤1. Fixed raw colour pairings vanish after gauge averaging. For separated endpoint frames the derivative contribution on dimensionless energies ≤1 costs O((1+β) R), with explicit absolute-energy tail and cross terms in §7. This does not pay TG163's signed current or potential. B2/L5 still requires the actual relative Wilson margin or direct P.408. Keep B1/B3 on the same Hamiltonian, A0.1 applicability, A0.2/C1 fields and reconstruction, G1 coverage and V1/V2 verification and acceptance at TG141 OG5 scope. Both flags false.

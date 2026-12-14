@@ -88,3 +88,11 @@ private
 odd-rotation : ∀ x a b →
   weight x (rot-a x a b) (rot-b x a b) ≡ weight x a b
 odd-rotation x a b = Ring.solve-∀ x a b
+
+-- TG164, YMClayP408WallFrequency20261214.md §2.
+-- Doubled quotient identity after applying the two product rules.
+wall-flux : ∀ (g gx gy gxy a b c : ℚ) →
+  twice (g * (gxy - b * gx - a * gy + (a * b - c) * g)) ≡
+  twice (g * gxy + a * b * (g * g)) -
+  ((twice (g * gx * b) + g * g * c) + (twice (g * gy * a) + g * g * c))
+wall-flux g gx gy gxy a b c = Ring.solve-∀ g gx gy gxy a b c

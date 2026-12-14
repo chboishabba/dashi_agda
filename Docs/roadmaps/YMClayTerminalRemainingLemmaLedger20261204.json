@@ -3299,5 +3299,14 @@
     "validation": "Local finite and symbolic checks only. Lean and Agda source unchecked.",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "coupledWallTG164": {
+    "owner": "Docs/physics/YMClayP408WallFrequency20261214.md",
+    "status": "partialPaid",
+    "derived": "Directional relative wall cubic, cancellation of mixed log Hessian, absolute-energy derivative budget",
+    "remaining": "B2/L5 physical Wilson margin. Absolute tails and signed current remain on the response route. TG141 OG5 unchanged.",
+    "validation": "Symbolic and numerical controls. Lean and Agda scalar source unchecked.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }
