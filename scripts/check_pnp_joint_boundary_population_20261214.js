@@ -1,7 +1,7 @@
 'use strict';
 // Johl Brown / DASHI, agent-assisted. Original row payment population and complementary boundary meet.
 // Classical parity graph and exact subset DP; conditional on supplied boundary and banks.
-function jointBoundary(n,C,U,V,B,cap=10000000,mode='separate',probeRows=[]){
+function jointBoundary(n,C,U,V,B,cap=10000000,mode='separate',probeRows=[],reopenLimit=0){
  let work=0,stop=Symbol(),pay=(v=1)=>{if(v>cap-work)throw stop;work+=v},ck=(b,m)=>{if(!b)throw Error(m)},metrics={components:0,forwardProfiles:0,backwardProfiles:0,joins:0,peak:0};
  const bit=i=>1n<<BigInt(i);
  try{
@@ -66,7 +66,22 @@ function jointBoundary(n,C,U,V,B,cap=10000000,mode='separate',probeRows=[]){
     for(let i=optimalLayers.length-1;i>=0;i--){let {edges,retire}=optimalLayers[i],next=new Map(),want=mask&retire;for(let e of edges){pay();let q=P.get(e.a);if(q===undefined||(e.holes&want)!==want)continue;let z=next.get(e.k);if(z)z.count+=q.count;else next.set(e.k,{count:q.count,chosen:q.chosen|e.chosen})}P=next}
     let z=P.get(0n);probes.push((z?.count??0n).toString());let witness=null;if(z){witness=[];for(let i=0;i<m+vi.length;i++){pay();if(z.chosen&bit(i))witness.push(i<m?ui[i]:vi[i-m])}let rr=new Uint8Array(n);pay(n);for(let j of witness)for(let r of C[j]){pay();rr[r]++}for(let r=0;r<n;r++){pay();ck(rr[r]<=1&&(bi.has(r)||rr[r]===1),'probe original replay')}ck(witness.length===chosen.length&&R.every(r=>rr[r]===0),'probe rank and joint holes')}probeWitnesses.push(witness)
    }
-   return result(h.cost===0?"WITNESS":"PACKING",{count:h.count.toString(),defect:h.cost,rank:chosen.length,chosen,missing,marginal:marginal.map(v=>v.toString()),probes,probeWitnesses,frontierWidth})
+   ck(Number.isSafeInteger(reopenLimit)&&reopenLimit>=0,"reopen limit");
+   let allOptimal=null;
+   if(reopenLimit&&h.count<=BigInt(reopenLimit)){
+    allOptimal=[];let seen=new Set();
+    // Adjacency index only over globally optimal DAG edges.
+    let L=optimalLayers.slice().reverse().map(({edges})=>{let a=new Map();for(let e of edges){pay();if(!a.has(e.a))a.set(e.a,[]);a.get(e.a).push(e)}return a});
+    let stack=[{i:0,k:0n,chosen:0n}];
+    while(stack.length){pay();let x=stack.pop();if(x.i<L.length){for(let e of L[x.i].get(x.k)??[]){pay();stack.push({i:x.i+1,k:e.k,chosen:x.chosen|e.chosen})}continue}
+     ck(x.k===0n&&!seen.has(x.chosen),"optimal path uniqueness");seen.add(x.chosen);let w=[],rr=new Uint8Array(n);pay(n);
+     for(let i=0;i<m+vi.length;i++){pay();if(x.chosen&bit(i)){let j=i<m?ui[i]:vi[i-m];w.push(j);for(let r of C[j]){pay();rr[r]++}}}
+     for(let r=0;r<n;r++){pay();ck(rr[r]<=1&&(bi.has(r)||rr[r]===1),"optimal path replay")}
+     ck(w.length===chosen.length,"optimal path rank");allOptimal.push(w)
+    }
+    ck(BigInt(allOptimal.length)===h.count,"complete optimal reopen count")
+   }
+   return result(h.cost===0?"WITNESS":"PACKING",{count:h.count.toString(),defect:h.cost,rank:chosen.length,chosen,missing,marginal:marginal.map(v=>v.toString()),probes,probeWitnesses,allOptimal,frontierWidth})
   }
   if(mode==="fused"){
    // Retain original IDs in a common bit address space. A boundary row
@@ -133,8 +148,8 @@ function minimumCampaign(){
    for(let mask=0;mask<2**bank.length;mask++){T.subsets++;let rows=new Uint8Array(n);for(let i=0;i<bank.length;i++)if(mask>>i&1)for(let r of C[bank[i]])rows[r]++;
     if(rows.some((x,r)=>x>1||(!B.has(r)&&x!==1)))continue;let h=rows.filter(x=>x===0).length;if(h>d)continue;if(h<d){d=h;count=0;marg.fill(0);pr.fill(0)}count++;br.forEach((r,i)=>marg[i]+=Number(!rows[r]));probes.forEach((R,i)=>pr[i]+=Number(R.every(r=>!rows[r])))
    }
-   let z=jointBoundary(n,C,U,v,br,1e7,"minimum",probes);if(!count){if(z.status!=="REFUSED")throw Error("empty")}else{if(z.defect!==d||z.count!==String(count)||z.status!==(d?"PACKING":"WITNESS")||z.marginal.join()!=marg.join()||z.probes.join()!=pr.join())throw Error("oracle "+JSON.stringify({t,l,z,d,count,marg,pr}));T.probeChecks+=probes.length;T.marginalChecks+=br.length}
-   if(jointBoundary(n,C,U,v,br,z.work-1,"minimum",probes).status!=="UNKNOWN")throw Error("cap");
+   let z=jointBoundary(n,C,U,v,br,1e7,"minimum",probes,64);if(!count){if(z.status!=="REFUSED")throw Error("empty")}else{if(z.defect!==d||z.count!==String(count)||z.status!==(d?"PACKING":"WITNESS")||z.marginal.join()!=marg.join()||z.probes.join()!=pr.join())throw Error("oracle "+JSON.stringify({t,l,z,d,count,marg,pr}));if(count<=64&&z.allOptimal.length!==count)throw Error("complete reopen");T.probeChecks+=probes.length;T.marginalChecks+=br.length}
+   if(jointBoundary(n,C,U,v,br,z.work-1,"minimum",probes,64).status!=="UNKNOWN")throw Error("cap");
    T.queries++;T.capChecks++;T.empty+=Number(!count);T.packing+=Number(count>0&&d>0);T.witnesses+=Number(d===0);T.multiple+=Number(count>1);T.peak=Math.max(T.peak,z.peak)
   }T.fixtures++
  }return T
