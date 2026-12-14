@@ -40,6 +40,40 @@ def join(L,R):
     return 3**len(F),dict(zip(lk,left))|dict(zip(rk,right))
 
 
+class WindowFactor:
+    """One local solve; project independent boundary directions with source rows."""
+    def __init__(self,W):
+        self.keys,self.A,self.b=W
+        self.solution=solve(self.A,self.b,len(self.keys))
+        self.views={}
+
+    def view(self,shared):
+        if shared in self.views:return self.views[shared]
+        x,U=self.solution; cols=[self.keys.index(k) for k in shared]
+        rows=[]; chosen=[]
+        for i,v in enumerate(U[:,cols]):
+            r=v.copy()
+            for p,w in rows:r=(r-r[p]*w)%3
+            hits=np.flatnonzero(r)
+            if len(hits):
+                p=int(hits[0]);rows.append((p,r*r[p]%3));rows.sort(key=lambda x:x[0]);chosen.append(i)
+        B=U[chosen]; view=(x[cols],B[:,cols],B,len(U)-len(B))
+        self.views[shared]=view;return view
+
+
+def factor_join(L,R):
+    if L.solution is None or R.solution is None:return 0,None,0
+    shared=tuple(k for k in L.keys if k in R.keys)
+    a,P,U,k=L.view(shared);b,Q,V,l=R.view(shared)
+    m,n=len(P),len(Q)
+    fibre=solve(np.column_stack((P.T,-Q.T)),(b-a)%3,m+n)
+    if fibre is None:return 0,None,m+n
+    z,F=fibre;x=(L.solution[0]+z[:m]@U)%3;y=(R.solution[0]+z[m:]@V)%3
+    assert all(x[L.keys.index(t)]==y[R.keys.index(t)] for t in shared)
+    assert np.array_equal(L.A@x%3,L.b%3) and np.array_equal(R.A@y%3,R.b%3)
+    return 3**(len(F)+k+l),dict(zip(L.keys,x))|dict(zip(R.keys,y)),m+n
+
+
 def explicit(L,R):
     lk,A,a=L; rk,B,b=R; keys=tuple(dict.fromkeys(lk+rk)); out=[]
     for v in product(range(3),repeat=len(keys)):
@@ -69,6 +103,8 @@ def main():
         a=rng.integers(0,3,len(A));b=rng.integers(0,3,len(B));L=window(lk,A,a);R=window(rk,B,b)
         count,w=join(L,R); ref=explicit(L,R)
         assert count==len(ref) and (w is not None)==bool(ref)
+        fc,fw,_=factor_join(WindowFactor(L),WindowFactor(R))
+        assert fc==count and (fw is None if not ref else fw in ref)
         if w is not None: assert w in ref;positive+=1
         else:empty+=1
         checks+=1
@@ -83,10 +119,19 @@ def main():
     # coordinate is one variable, not two independently sampled histories.
     L=phase_window(0,64,{('x',0):0});R=phase_window(32,96,{('x',96):0})
     count,w=join(L,R); assert count==3**95
+    left=WindowFactor(L); right=WindowFactor(R)
+    fc,fw,columns=factor_join(left,right);assert fc==count and columns==66
+    assert all((fw[('x',t)]+fw[('u',t)])%3==fw[('x',t+1)] for t in range(96))
+    oldview=next(iter(left.views.values()))
     assert all((w[('x',t)]+w[('u',t)])%3==w[('x',t+1)] for t in range(96))
     # A changed constraint on an actual shared time cuts one dimension.
     R=phase_window(32,96,{('x',96):0,('x',48):2})
     smaller,w=join(L,R);assert smaller==3**94 and w[('x',48)]==2
+    fc,fw,updated_columns=factor_join(left,WindowFactor(R))
+    assert fc==smaller and updated_columns==65 and fw[('x',48)]==2
+    assert next(iter(left.views.values())) is oldview
+    assert all((fw[('x',t)]+fw[('u',t)])%3==fw[('x',t+1)] for t in range(96))
+    print('PASS factor-only boundary columns:',columns,'then',updated_columns,'; left factor reused')
     print('PASS',checks,'small joins;',positive,'positive;',empty,'empty; incompatible overlap rejected')
     print('PASS 96-step history:',count,'histories;',smaller,'after shared constraint; witness replay')
 
