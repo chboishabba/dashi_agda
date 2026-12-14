@@ -68,16 +68,17 @@ function campaign(){
 function acquire(n,C,carriers,limit=25000000){
  let J=session(n,C,limit),attempts=[],result=null,order=carriers.map((_,i)=>i);
  try{
-  for(let i of order){if(J.left<5000)break;let pins=carriers[i].slice(),trail=[],start=J.work;
+  for(let i of order){if(J.left<5000)break;let pins=carriers[i].slice(),trail=[],start=J.work,record={i,work:0,trail,remaining:pins};attempts.push(record);
+   try{
    while(J.left>5000&&J.work-start<Math.ceil(limit/order.length)){
     let K=J.known(pins),z=K!==null?{status:"CORE",core:K,work:0,known:true}:J.solve(pins,Math.min(350000,J.left),"learn");
     trail.push({pins:pins.length,...z});
     if(z.status==="WITNESS"){result=z.chosen;break}
     if(z.status==="CORE"&&!z.core.length)break;
     if(!pins.length)break;
-    let core=z.status==="CORE"?z.core:pins,j=J.release(pins,core,(Math.imul(i+1,369)+trail.length)>>>0,i%3===2?"random":"geometry");pins=pins.filter(x=>x!==j);trail[trail.length-1].released=j;
+    let core=z.status==="CORE"?z.core:pins,j=J.release(pins,core,(Math.imul(i+1,369)+trail.length)>>>0,i%3===2?"random":"geometry");pins=pins.filter(x=>x!==j);record.remaining=pins;trail[trail.length-1].released=j;
    }
-   attempts.push({i,work:J.work-start,trail,remaining:pins});if(result)break
+   }finally{record.work=J.work-start;record.remaining=pins}if(result)break
   }
  }catch(e){if(e!==J.stop)throw e}
  return {status:result?"WITNESS":"UNKNOWN",...J.stats(),attempts,chosen:result}
