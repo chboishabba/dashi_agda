@@ -20,6 +20,8 @@ import DASHI.Core.ConsumerGuidedReopenableRefinementExact as Guide
 import DASHI.Mathematics.CrossPollination.PolySignBoundaryPhaseHistoryExact as Phase
 import DASHI.Foundations.Base369TriTruthField as F
 import Base369 as Base
+import DASHI.Foundations.StageAtlasZeroToEleven as Atlas
+import DASHI.Foundations.StageValuationBundleAtlas as Guard
 
 -- Two genuinely independent local payloads, with the ACTUAL overlap
 -- as the original hyperfabric edge stalk. No constant seam observer.
@@ -206,3 +208,91 @@ module PhaseFixture where
   controlFromBoundary h =
     trans (cong (Phase.difference (proj₁ (C.drop h))) (sym (C.lastStep h)))
       (Phase.differenceAfterStep (proj₁ (C.drop h)) (C.lastControl h))
+
+
+------------------------------------------------------------------------
+-- Original guarded stage topology, instantiated in the same Clocked
+-- history owner. Edge constructors witness topology only; valuation,
+-- memory, learned transport and authority remain independent guards.
+-- No stage/person classification or therapeutic inference.
+------------------------------------------------------------------------
+
+module GuardedAtlasHistory where
+  S : Set
+  S = Atlas.StageAtlasZeroToEleven
+
+  module C = Clocked (λ _ → S) (λ _ → S) (λ _ _ target → target)
+    (λ _ source target → Guard.GuardedStageEdge source target) Atlas.atlas-0
+
+  h0 : C.History zero Atlas.atlas-0
+  h0 = C.initial
+
+  h1 : C.History 1 Atlas.atlas-1
+  h1 = C.next h0 Atlas.atlas-1 Guard.instantiate
+  h2 : C.History 2 Atlas.atlas-2
+  h2 = C.next h1 Atlas.atlas-2 Guard.openRelation
+  h3 : C.History 3 Atlas.atlas-3
+  h3 = C.next h2 Atlas.atlas-3 Guard.articulateLocal
+  h4 : C.History 4 Atlas.atlas-4
+  h4 = C.next h3 Atlas.atlas-4 Guard.exposeCounterframe
+
+  -- Both length-ten paths reach stage 6; one revisits the earlier
+  -- relation, the other spends the extra four steps at stage 6.
+  arrest5 : C.History 5 Atlas.atlas-1
+  arrest5 = C.next h4 Atlas.atlas-1 Guard.arrestedTetralemma
+  arrest6 : C.History 6 Atlas.atlas-2
+  arrest6 = C.next arrest5 Atlas.atlas-2 Guard.openRelation
+  arrest7 : C.History 7 Atlas.atlas-3
+  arrest7 = C.next arrest6 Atlas.atlas-3 Guard.articulateLocal
+  arrest8 : C.History 8 Atlas.atlas-4
+  arrest8 = C.next arrest7 Atlas.atlas-4 Guard.exposeCounterframe
+  arrest9 : C.History 9 Atlas.atlas-5
+  arrest9 = C.next arrest8 Atlas.atlas-5 Guard.preserveTetralemma
+  arrest10 : C.History 10 Atlas.atlas-6
+  arrest10 = C.next arrest9 Atlas.atlas-6 Guard.branchAfterDecision
+
+  forward5 : C.History 5 Atlas.atlas-5
+  forward5 = C.next h4 Atlas.atlas-5 Guard.preserveTetralemma
+  forward6 : C.History 6 Atlas.atlas-6
+  forward6 = C.next forward5 Atlas.atlas-6 Guard.branchAfterDecision
+  loop7 : C.History 7 Atlas.atlas-6
+  loop7 = C.next forward6 Atlas.atlas-6 Guard.reflexiveOscillation
+  loop8 : C.History 8 Atlas.atlas-6
+  loop8 = C.next loop7 Atlas.atlas-6 Guard.reflexiveOscillation
+  loop9 : C.History 9 Atlas.atlas-6
+  loop9 = C.next loop8 Atlas.atlas-6 Guard.reflexiveOscillation
+  loop10 : C.History 10 Atlas.atlas-6
+  loop10 = C.next loop9 Atlas.atlas-6 Guard.reflexiveOscillation
+
+  a b : C.Prefix 10
+  a = Atlas.atlas-6 , arrest10
+  b = Atlas.atlas-6 , loop10
+
+  checkpoint5 : C.Prefix 10 → C.Prefix 5
+  checkpoint5 h = C.drop (C.drop (C.drop (C.drop (C.drop h))))
+
+  observedCheckpoint : C.Prefix 10 → S
+  observedCheckpoint h = proj₁ (checkpoint5 h)
+
+  equalTerminal : proj₁ a ≡ proj₁ b
+  equalTerminal = refl
+
+  differentCheckpoint : observedCheckpoint a ≡ observedCheckpoint b → ⊥
+  differentCheckpoint ()
+
+  historyConsumer : Guide.ConsumerGuidedRefinement
+    (λ (h : C.Prefix 10) → proj₁ h) (λ h → proj₁ h , observedCheckpoint h)
+    observedCheckpoint
+  historyConsumer = Guide.consumerGuidedRefinement
+    (Guide.strictProjectionRefinement proj₁ (λ _ → refl)
+      a b equalTerminal (λ eq → differentCheckpoint (cong proj₂ eq)))
+    differentCheckpoint
+
+  module O = Overlap (C.Prefix 5) (C.Prefix 10) (C.Prefix 5)
+    (λ h → h) checkpoint5
+
+  noMixedHistory : (s : H.GlobalSection O.fabric) →
+    H.vertexValue s O.left ≡ checkpoint5 a →
+    H.vertexValue s O.right ≡ b → ⊥
+  noMixedHistory s l r = differentCheckpoint (cong proj₁
+    (trans (sym l) (trans (proj₂ (proj₂ (O.fromSection s))) (cong checkpoint5 r))))
