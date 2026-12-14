@@ -1834,3 +1834,36 @@ theorem slabSignedPair (a b c d : ℝ) :
     (a-b)*(c-d) = a*c+b*d-a*d-b*c := by ring
 
 end DASHI.YM.ScalarScoreTime
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- TG163 EJ3 scalar concave-tangent receiver. The exact Brownian bridge
+entropy and occupation estimates are in the analytical owner. -/
+theorem excursionSlopeBound (b f m : ℝ) (hb : 0 < b)
+    (hf : f ≤ 400*b) (hm : b^2*m ≤ f) :
+    2*b*m ≤ 800 := by
+  by_contra! h
+  have hp := mul_pos hb (sub_pos.mpr h)
+  nlinarith [hf, hm]
+
+/-- EJ2: reciprocal coupling integral after the mean-one exponential
+Jensen step. The positive measure inequality is analytical. -/
+theorem excursionDensityCap (b kE kA : ℝ) (hb : 1 ≤ b)
+    (h : kE / (800*b+1) ≤ kA) :
+    kE ≤ (800*b+1)*kA := by
+  have hp : 0 < 800*b+1 := by linarith
+  have h' := (div_le_iff₀ hp).mp h
+  simpa [mul_comm] using h'
+
+/-- EJ5: remove the artificial Brownian-time cutoff from the scalar
+mixed-gradient budget, conditional on the actual full-arc telescope. -/
+theorem excursionMixedBudget (b k d c l z : ℝ)
+    (hb : 1 ≤ b) (hl : 0 ≤ l)
+    (hk : k ≤ 800*b+1) (hd : d ≤ c*b)
+    (hz : |z| ≤ (k/2+d/4)*l) :
+    |z| ≤ ((801/2 : ℝ)+c/4)*b*l := by
+  have hcap : k/2+d/4 ≤ ((801/2 : ℝ)+c/4)*b := by
+    linarith
+  exact le_trans hz (mul_le_mul_of_nonneg_right hcap hl)
+
+end DASHI.YM.ScalarScoreTime
