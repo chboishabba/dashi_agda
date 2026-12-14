@@ -2,7 +2,7 @@
 // Johl Brown / DASHI, agent-assisted. Original row-anchored owner demand with mandatory blocker union. Scoped only.
 const G=require('./check_pnp_bidi_partition_synthesis_20261214.js'),old=require('./receipts/pnp_collective_owner_escape_20261214.json').results;
 function anchored(n,C,P,L,cap=10000000,mode='base'){
- let work=0,stop=Symbol(),pay=(v=1)=>{if(v>cap-work)throw stop;work+=v},metrics={nodes:0,checks:0,memo:0,deadRows:0,mandatoryPrunes:0,maxRemoved:0,bestDebt:null,jointChecks:0,jointPrunes:0,jointBranches:0,terminalCalls:0,terminalOwnerSets:0,terminalNodes:0,terminalChecks:0,ownerNodes:0,ownerMemo:0,ownerBranches:0,ownerEmpty:0,transportUpdates:0,transportRowChecks:0,transportDomainScans:0,transportCoreHits:0,transportCoreStored:0,transportCoreChecks:0,transportCoreEvictions:0,forcedOwners:0,forcedOwnerRounds:0,forcedOwnerPrunes:0,bitDomainRows:0,bitDomainTests:0,unitBatches:0,unitColumns:0,unitConflicts:0,unitBudgetPrunes:0,pairRows:0,pairPrunes:0,pairTests:0,pairForwardPrunes:0,antiRows:0,antiJoins:0,antiDominance:0,antiPrunes:0,antiPeak:0,antiForwardPrunes:0,pullRows:0,pullGroups:0,pullPrunes:0,pullPeak:0,pullForwardPrunes:0};
+ let work=0,stop=Symbol(),pay=(v=1)=>{if(v>cap-work)throw stop;work+=v},metrics={nodes:0,checks:0,memo:0,deadRows:0,mandatoryPrunes:0,maxRemoved:0,bestDebt:null,jointChecks:0,jointPrunes:0,jointBranches:0,terminalCalls:0,terminalOwnerSets:0,terminalNodes:0,terminalChecks:0,ownerNodes:0,ownerMemo:0,ownerBranches:0,ownerEmpty:0,transportUpdates:0,transportRowChecks:0,transportDomainScans:0,transportCoreHits:0,transportCoreStored:0,transportCoreChecks:0,transportCoreEvictions:0,forcedOwners:0,forcedOwnerRounds:0,forcedOwnerPrunes:0,bitDomainRows:0,bitDomainTests:0,unitBatches:0,unitColumns:0,unitConflicts:0,unitBudgetPrunes:0,pairRows:0,pairPrunes:0,pairTests:0,pairForwardPrunes:0,antiRows:0,antiJoins:0,antiDominance:0,antiPrunes:0,antiPeak:0,antiForwardPrunes:0,pullRows:0,pullGroups:0,pullPrunes:0,pullPeak:0,pullForwardPrunes:0,closedCalls:0,closedOwnerSets:0,closedDead:0,closedFillNodes:0};
  const bit=i=>1n<<BigInt(i),pop=x=>{let k=0;for(;x;x&=x-1n){pay();k++}return k};
  try{
   if(!Number.isSafeInteger(cap)||cap<0||!Number.isInteger(L)||L<0||P.length!==n/3-1)throw Error("parameters");
@@ -12,7 +12,7 @@ function anchored(n,C,P,L,cap=10000000,mode='base'){
   for(let j=0;j<C.length;j++){let a=0n,b=0n;for(let r of C[j]){pay();a|=bit(r);if(owner[r]>=0)b|=bit(owner[r]);if(!S.has(j))post[r].push(j)}mask[j]=a;block[j]=b}
   const seen=new Set(),path=[];
   // Fixed source/packing session: original-ID posting bitsets and owner incidence.
-  const useTransport=mode==="transport"||mode==="transportCore"||mode==="propagate"||mode==="bitDomain"||mode==="unitBatch"||mode==="pairDomain"||mode==="anti2"||mode==="anti3"||mode==="anti4"||mode==="pairPull3";
+  const useTransport=mode==="transport"||mode==="transportCore"||mode==="propagate"||mode==="bitDomain"||mode==="unitBatch"||mode==="pairDomain"||mode==="anti2"||mode==="anti3"||mode==="anti4"||mode==="pairPull3"||mode==="closedPair";
   let classes=[0n,0n,0n,0n],avail=0n,pbits=[],obits=[],collision=[],ids=new Map(),cores=new Map();
   if(useTransport){
    pbits=Array(n).fill(0n);obits=Array(P.length).fill(0n);pay(n+P.length);
@@ -25,10 +25,10 @@ function anchored(n,C,P,L,cap=10000000,mode='base'){
   // The exact set of possible remaining owner sets of size <=2,
   // with singleton/empty addresses included. Used only as a necessary
   // projection of the original compatible target, never as a witness.
-  let pairMasks=[],pairIDs=new Map(),pairUniverse=0n,singleUniverse=0n,ownerIndex=new Map();
-  if(mode==="pairDomain"||mode==="pairPull3"){
+  let pairMasks=[],pairIDs=new Map(),pairUniverse=0n,singleUniverse=0n,ownerIndex=new Map(),pairByBit=new Map();
+  if(mode==="pairDomain"||mode==="pairPull3"||mode==="closedPair"){
    pairMasks=Array(P.length).fill(0n);let p=0;pay(P.length);
-   function add(E){pay();let b=bit(p++);pairIDs.set(E,b);pairUniverse|=b;if(!E||(E&(E-1n))===0n)singleUniverse|=b;for(let a=E;a;a&=a-1n){pay();pairMasks[ownerIndex.get(a&-a)]|=b}}
+   function add(E){pay();let b=bit(p++);pairIDs.set(E,b);if(mode==='closedPair'){pay();pairByBit.set(b,E)}pairUniverse|=b;if(!E||(E&(E-1n))===0n)singleUniverse|=b;for(let a=E;a;a&=a-1n){pay();pairMasks[ownerIndex.get(a&-a)]|=b}}
    for(let i=0;i<P.length;i++){pay();ownerIndex.set(bit(i),i)}
    add(0n);for(let i=0;i<P.length;i++){add(bit(i));for(let j=i+1;j<P.length;j++)add(bit(i)|bit(j))}
   }
@@ -56,7 +56,7 @@ function anchored(n,C,P,L,cap=10000000,mode='base'){
    pay();metrics.nodes++;metrics.maxRemoved=Math.max(metrics.maxRemoved,rc);let unpaid=F&~I,debt=rc-path.length;metrics.bestDebt=metrics.bestDebt===null?debt:Math.min(metrics.bestDebt,debt);
    if(!unpaid){let chosen=P.filter((_,i)=>!(R&bit(i))).concat(path),rows=new Uint8Array(n);pay(P.length+n);for(let j of chosen)for(let r of C[j]){pay();rows[r]++}if(chosen.length!==n/3||!rows.every(x=>x===1))throw Error("original gain replay");return {chosen,removed:P.filter((_,i)=>R&bit(i)),added:path.slice()}}
    if(seen.has(I)){metrics.memo++;return null}
-   if(mode==="propagate"||mode==="bitDomain"||mode==="unitBatch"||mode==="pairDomain"||mode==="anti2"||mode==="anti3"||mode==="anti4"||mode==="pairPull3"){
+   if(mode==="propagate"||mode==="bitDomain"||mode==="unitBatch"||mode==="pairDomain"||mode==="anti2"||mode==="anti3"||mode==="anti4"||mode==="pairPull3"||mode==="closedPair"){
     // Forced removal is a source obligation, not a selected column.
     // Keep R in the key once its membership need not be determined by I.
     const key=I.toString()+":"+R.toString();
@@ -69,7 +69,7 @@ function anchored(n,C,P,L,cap=10000000,mode='base'){
       pay();metrics.bitDomainRows++;let r=(a&-a).toString(2).length-1,v=pbits[r]&eligible;
       if(!v){metrics.deadRows++;seen.add(key);return null}
       if(mode==='unitBatch'){pay();if((v&(v-1n))===0n)forced|=v}
-      if((mode==="pairDomain"||mode==="pairPull3")&&budget>0&&budget<=2&&!(v&K[0])){
+      if((mode==="pairDomain"||mode==="pairPull3"||mode==="closedPair")&&budget>0&&budget<=2&&!(v&K[0])){
        pay();metrics.pairRows++;let possible=0n;
        for(let z=v;z;z&=z-1n){pay();metrics.pairTests++;let j=ids.get(z&-z);possible|=extension(block[j]&~R,budget)}
        joint=joint===null?possible:joint&possible;if(!joint){metrics.pairPrunes++;seen.add(key);return null}
@@ -104,7 +104,27 @@ function anchored(n,C,P,L,cap=10000000,mode='base'){
       let z=go(X,R|E,G,rc+c,update(K,E),V);path.length-=added.length;
       if(z)return z;seen.add(key);return null
      }
-     if((mode==="pairDomain"||mode==="pairPull3")&&joint!==null){let v=0n;for(let a=best;a;a&=a-1n){pay();let j=ids.get(a&-a);if(extension(block[j]&~R,budget)&joint)v|=a&-a;else metrics.pairForwardPrunes++}if(!v){metrics.pairPrunes++;seen.add(key);return null}best=v}
+     if(mode==="closedPair"&&joint!==null){
+      metrics.closedCalls++;let tested=new Set();
+      // Every genuine full target induces an owner address surviving
+      // the joint unpaid-row projection. Reopen that address exactly.
+      for(let a=joint;a;a&=a-1n){
+       pay();let E=pairByBit.get(a&-a)&~R;if(tested.has(E))continue;tested.add(E);metrics.closedOwnerSets++;
+       let M=F&~I;for(let b=E;b;b&=b-1n){pay();M|=pm[(b&-b).toString(2).length-1]}
+       let bank=A&update(K,E)[0],ok=true;
+       for(let v=M;v;v&=v-1n){pay();let r=(v&-v).toString(2).length-1;if(!(pbits[r]&bank)){ok=false;break}}
+       if(!ok){metrics.closedDead++;continue}
+       let failed=new Set(),added=[];
+       function fill(N,live){
+        pay();metrics.closedFillNodes++;if(!N)return added.slice();if(failed.has(N))return null;
+        let best=0n,sz=Infinity;for(let a=N;a;a&=a-1n){pay();let r=(a&-a).toString(2).length-1,v=pbits[r]&live,k=0;for(let q=v;q&&k<sz;q&=q-1n){pay();k++}if(!k){failed.add(N);return null}if(k<sz){best=v;sz=k}if(sz===1)break}
+        for(let a=best;a;a&=a-1n){pay();let j=ids.get(a&-a);if((mask[j]&N)!==mask[j])throw Error("closed pair footprint");added.push(j);let q=fill(N^mask[j],live&~collision[j]);added.pop();if(q)return q}failed.add(N);return null
+       }
+       let q=fill(M,bank);if(q){let rr=R|E,chosen=P.filter((_,i)=>!(rr&bit(i))).concat(path,q),rows=new Uint8Array(n);pay(P.length+n);for(let j of chosen)for(let r of C[j]){pay();rows[r]++}if(chosen.length!==n/3||!rows.every(x=>x===1))throw Error("closed pair replay");return {chosen,removed:P.filter((_,i)=>rr&bit(i)),added:path.concat(q)}}
+      }
+      seen.add(key);return null
+     }
+     if((mode==="pairDomain"||mode==="pairPull3"||mode==="closedPair")&&joint!==null){let v=0n;for(let a=best;a;a&=a-1n){pay();let j=ids.get(a&-a);if(extension(block[j]&~R,budget)&joint)v|=a&-a;else metrics.pairForwardPrunes++}if(!v){metrics.pairPrunes++;seen.add(key);return null}best=v}
      if(anti!==null){let v=0n;for(let a=best;a;a&=a-1n){pay();let e=block[ids.get(a&-a)]&~R,ok=false;for(let x of anti){pay();if(pop(x|e)<=budget){ok=true;break}}if(ok)v|=a&-a;else metrics.antiForwardPrunes++}if(!v){metrics.antiPrunes++;seen.add(key);return null}best=v}
      if(pull!==null){let v=0n;for(let a=best;a;a&=a-1n){pay();let E=block[ids.get(a&-a)]&~R,ok=false;for(let g of pull){pay();if(extension(E&~g.E,g.b)&g.X){ok=true;break}}if(ok)v|=a&-a;else metrics.pullForwardPrunes++}if(!v){metrics.pullPrunes++;seen.add(key);return null}best=v}
      if((mode!=="propagate"&&mode!=="unitBatch")||!k){choice=best;break}
