@@ -46,6 +46,7 @@ import DASHI.Foundations.Base369Ternary27HypervoxelFabricGeometryExact as Fabric
 import DASHI.Foundations.Base369FaceSheetPunctureIncidenceIdentityExact as CubeFace
 import DASHI.Foundations.Base369Ternary27HypervoxelStratificationExact as Strata
 import Data.Sum.Base as Sum
+import DASHI.Unified.HyperfabricPunctured27Projective13OrientationExact as CubeProjective
 import Base369 as Base
 import DASHI.Foundations.Base369MobiusTransport as Mobius
 import DASHI.Biology.HalfChartNineRingQuotientExact as Half
@@ -4241,3 +4242,80 @@ penteractFacePolynomial = cubicalFaceCount 5 0 ∷ cubicalFaceCount 5 1 ∷
 
 penteractFacePolynomialExact : penteractFacePolynomial ≡ 32 ∷ 80 ∷ 80 ∷ 40 ∷ 10 ∷ 1 ∷ []
 penteractFacePolynomialExact = refl
+
+
+-- Arbitrary-rank cubical faces: the very same original Depth.Word is
+-- reconstructed from the dimension-indexed face constructors.
+data CubicalFace : Nat → Nat → Set where
+  emptyCoordinateFace : CubicalFace 0 0
+  lowerFixed : ∀ {n k} → CubicalFace n k → CubicalFace (suc n) k
+  upperFixed : ∀ {n k} → CubicalFace n k → CubicalFace (suc n) k
+  freeCoordinate : ∀ {n k} → CubicalFace n k → CubicalFace (suc n) (suc k)
+
+AnyCubicalFace : Nat → Set
+AnyCubicalFace n = Σ Nat (CubicalFace n)
+
+prependCubical : ∀ {n} → SSP.SSPTrit → AnyCubicalFace n → AnyCubicalFace (suc n)
+prependCubical SSP.sspNegOne (k , f) = k , lowerFixed f
+prependCubical SSP.sspPosOne (k , f) = k , upperFixed f
+prependCubical SSP.sspZero (k , f) = suc k , freeCoordinate f
+
+wordCubicalFace : ∀ {n} → Depth.Word n → AnyCubicalFace n
+wordCubicalFace Vec.[] = 0 , emptyCoordinateFace
+wordCubicalFace (x Vec.∷ xs) = prependCubical x (wordCubicalFace xs)
+
+faceToWord : ∀ {n k} → CubicalFace n k → Depth.Word n
+faceToWord emptyCoordinateFace = Vec.[]
+faceToWord (lowerFixed f) = SSP.sspNegOne Vec.∷ faceToWord f
+faceToWord (upperFixed f) = SSP.sspPosOne Vec.∷ faceToWord f
+faceToWord (freeCoordinate f) = SSP.sspZero Vec.∷ faceToWord f
+
+unpackCubicalFace : ∀ {n} → AnyCubicalFace n → Depth.Word n
+unpackCubicalFace (k , f) = faceToWord f
+
+prependCubicalWord : ∀ {n} x (f : AnyCubicalFace n) →
+  unpackCubicalFace (prependCubical x f) ≡ x Vec.∷ unpackCubicalFace f
+prependCubicalWord SSP.sspNegOne (k , f) = refl
+prependCubicalWord SSP.sspPosOne (k , f) = refl
+prependCubicalWord SSP.sspZero (k , f) = refl
+
+cubicalWordReadback : ∀ {n} (w : Depth.Word n) →
+  unpackCubicalFace (wordCubicalFace w) ≡ w
+cubicalWordReadback Vec.[] = refl
+cubicalWordReadback (x Vec.∷ xs) =
+  trans (prependCubicalWord x (wordCubicalFace xs))
+    (cong (λ ys → x Vec.∷ ys) (cubicalWordReadback xs))
+
+cubicalFaceReadback : ∀ {n k} (f : CubicalFace n k) →
+  wordCubicalFace (faceToWord f) ≡ (k , f)
+cubicalFaceReadback emptyCoordinateFace = refl
+cubicalFaceReadback (lowerFixed f) =
+  cong (prependCubical SSP.sspNegOne) (cubicalFaceReadback f)
+cubicalFaceReadback (upperFixed f) =
+  cong (prependCubical SSP.sspPosOne) (cubicalFaceReadback f)
+cubicalFaceReadback (freeCoordinate f) =
+  cong (prependCubical SSP.sspZero) (cubicalFaceReadback f)
+
+cubicalDimension : ∀ {n} → Depth.Word n → Nat
+cubicalDimension w = proj₁ (wordCubicalFace w)
+
+-- Native antipode preserves every cubical face dimension.
+prependDimensionAntipode : ∀ {n} (t : SSP.SSPTrit) (x y : AnyCubicalFace n) →
+  proj₁ x ≡ proj₁ y →
+  proj₁ (prependCubical (Antipode.strictAntipode t) x) ≡
+  proj₁ (prependCubical t y)
+prependDimensionAntipode SSP.sspNegOne (k , f) (j , g) eq = eq
+prependDimensionAntipode SSP.sspPosOne (k , f) (j , g) eq = eq
+prependDimensionAntipode SSP.sspZero (k , f) (j , g) eq = cong suc eq
+
+cubicalDimensionAntipode : ∀ {n} (w : Depth.Word n) →
+  cubicalDimension (Depth.negateWord w) ≡ cubicalDimension w
+cubicalDimensionAntipode Vec.[] = refl
+cubicalDimensionAntipode (x Vec.∷ xs) =
+  prependDimensionAntipode x (wordCubicalFace (Depth.negateWord xs))
+    (wordCubicalFace xs) (cubicalDimensionAntipode xs)
+
+-- Same underlying rank-three axes already owned by the original signed
+-- projective chart; the geometric and finite-field incidences differ.
+cubeProjectiveSupportCounts : 13 ≡ 3 + 6 + 4
+cubeProjectiveSupportCounts = CubeProjective.exactThirteenBySupport
