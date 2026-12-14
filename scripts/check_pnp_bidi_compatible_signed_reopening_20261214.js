@@ -65,28 +65,30 @@ function verifyPlan(n,C,cores,pins,base,allowed,z){
 }
 
 function acquire(R,solver,pins,base,allowed,limit=500000,options={}){
- let start=solver.work,cap=Math.min(limit,solver.left),trail=[],learned=0,plans=0,plannerWork=0,receiverWork=0,unknown=0,bestExterior=null,distinctBank=new Set(),source=R.src;
- const out=(status,e={})=>({status,work:solver.work-start,plans,learned,plannerWork,receiverWork,unknown,bestExterior,distinctBanks:distinctBank.size,trail,...e});
+ let start=solver.work,cap=Math.min(limit,solver.left),trail=[],learned=0,plans=0,plannerWork=0,receiverWork=0,unknown=0,bestExterior=null,distinctBank=new Set(),source=R.src,current=base.slice(),mustGrow=false,admitted=0,stages=0,baseSet=new Set(base),allowedSet=new Set(allowed);
+ const out=(status,e={})=>({status,work:solver.work-start,plans,learned,plannerWork,receiverWork,unknown,bestExterior,distinctBanks:distinctBank.size,admitted,stages,finalBank:current.length,trail,...e});
  // All current signed clauses are source-global. The actual pins and
  // allowed bank remain fixed; the smaller base can be reopened by the
  // jointly selected original postings, not arbitrary additions.
  while(cap-(solver.work-start)>1000){
-  let room=cap-(solver.work-start),p=plan(R,pins,base,allowed,Math.min(options.planCap??30000,Math.floor(room/3)),{first:options.first??false,indexed:options.indexed??false});solver.pay(p.work);plannerWork+=p.work;
+  let room=cap-(solver.work-start),p=plan(R,pins,options.monotone?current:base,allowed,Math.min(options.planCap??30000,Math.floor(room/3)),{first:options.first??false,indexed:options.indexed??false});solver.pay(p.work);plannerWork+=p.work;
   if(p.status==="CORE")return out("CORE",{plus:p.plus,minus:p.minus,plannerCore:true});
   if(p.status!=="PLAN"){unknown++;break}
-  plans++;bestExterior=bestExterior===null?p.exterior:Math.min(bestExterior,p.exterior);let P=pins.concat(p.selection),B=[...new Set(base.concat(p.admissions))].sort((a,b)=>a-b);
+  plans++;bestExterior=bestExterior===null?p.exterior:Math.min(bestExterior,p.exterior);let P=options.monotone?pins:pins.concat(p.selection),B=[...new Set((options.monotone?current:base).concat(p.admissions))].sort((a,b)=>a-b);
+  if(options.monotone){if(mustGrow&&!p.admissions.length)throw Error('monotone bank must grow');if(B.length!==current.length+p.admissions.length)throw Error('admission identity');current=B;admitted=B.length-base.length;stages++;if(stages>allowed.length-base.length+1)throw Error('monotone stage bound')}
   let key=B.join(",");distinctBank.add(key);let rem=cap-(solver.work-start);if(rem<1000)break;
   let reserve=(source.W+1+Math.ceil((R.cores.length+1)/32))*(source.m+1);if(rem<=reserve+1000)break;let z=solver.solve(P,B,Math.min(rem-reserve,options.receiverCap??40000));receiverWork+=z.work;trail.push({p,...z,selected:P.length,bank:B.length});
   if(z.status==="WITNESS")return out("WITNESS",{chosen:z.chosen});
   if(z.status!=="CORE"){unknown++;break}
   if(!R.add(z,solver.pay))throw Error("planner violated an existing source requirement");learned++;
+  if(options.monotone){if(z.minus.every(j=>!allowedSet.has(j)))return out('CORE',{plus:z.plus,minus:z.minus,bankCore:true});mustGrow=true}
  }
  let rest=cap-(solver.work-start);if(rest>1000&&options.fallback!==false){let z=solver.solve(pins,allowed,rest);receiverWork+=z.work;if(z.status==="CORE"){return out("CORE",{plus:z.plus,minus:z.minus,fallback:true})}if(z.status==="WITNESS")return out("WITNESS",{chosen:z.chosen,fallback:true})}
  return out("UNKNOWN");
 }
 
 function campaign(K){
- let seed=369633,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n},T={sources:0,queries:0,subsets:0,seedCores:0,plans:0,cores:0,unknown:0,positiveCost:0,globalChecks:0,capChecks:0,acquisitionQueries:0,acquisitionWitness:0,acquisitionCore:0,acquisitionLearned:0},ck=(v,s)=>{if(!v)throw Error(s)};
+ let seed=369633,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n},T={sources:0,queries:0,subsets:0,seedCores:0,plans:0,cores:0,unknown:0,positiveCost:0,globalChecks:0,capChecks:0,acquisitionQueries:0,acquisitionWitness:0,acquisitionCore:0,acquisitionLearned:0,monotoneQueries:0,monotoneWitness:0,monotoneCore:0,monotoneLearned:0},ck=(v,s)=>{if(!v)throw Error(s)};
  for(let t=0;t<300;t++){let n=3*(2+rnd(3)),C=[];for(let j=0;j<6+rnd(9);j++){let a=new Set();while(a.size<3)a.add(rnd(n));C.push([...a])}if(t%3===0)for(let r=0;r<n;r+=3)C.push([r,r+1,r+2]);let m=C.length,Y=[],pack=[];
   for(let x=0;x<2**m;x++){T.subsets++;let y=[],a=Array(n).fill(0);for(let j=0;j<m;j++)if(x>>j&1){y.push(j);for(let r of C[j])a[r]++}if(a.every(v=>v<=1))pack.push(y);if(a.every(v=>v===1))Y.push(y)}
   let cores=[];for(let j=0;j<4;j++){let B=C.map((_,j)=>j).filter(()=>rnd(3)!==0),z=S.mixedSession(n,C,1e6).solve([],B);if(z.status==="CORE"){cores.push(z);T.seedCores++}}
@@ -99,10 +101,11 @@ function campaign(K){
    let q=K.plan(R,P,B,A,z.work-1);ck(q.status==="UNKNOWN"||q.status==="PLAN"&&!q.optimal,"short cap");T.capChecks++;
    let r0=K.requirements(src);for(let z of cores)r0.add(z);let ses=S.mixedSession(n,C,1e7),r=K.acquire(r0,ses,P,B,A,1e6,{planCap:20000,receiverCap:30000});T.acquisitionQueries++;T.acquisitionLearned+=r.learned;ck(r.status!=="UNKNOWN"&&(r.status==="WITNESS")===!!ys.length,"acquisition oracle");
    if(r.status==="WITNESS"){T.acquisitionWitness++;ck(Y.some(y=>y.length===r.chosen.length&&y.every(j=>r.chosen.includes(j))),"original witness")}else{T.acquisitionCore++;for(let y of Y)ck(!r.plus.every(j=>y.includes(j))||r.minus.some(j=>y.includes(j)),"acquisition global core")}
+   let rm=K.requirements(src);for(let z of cores)rm.add(z);let sm=S.mixedSession(n,C,1e7),rm0=K.acquire(rm,sm,P,B,A,1e6,{indexed:true,first:true,monotone:true,planCap:20000,receiverCap:30000});T.monotoneQueries++;T.monotoneLearned+=rm0.learned;ck(rm0.status!=='UNKNOWN'&&(rm0.status==='WITNESS')===!!ys.length,'monotone oracle');if(rm0.status==='WITNESS'){T.monotoneWitness++;ck(ys.some(y=>y.length===rm0.chosen.length&&y.every(j=>rm0.chosen.includes(j))),'monotone witness')}else{T.monotoneCore++;for(let y of Y)ck(!rm0.plus.every(j=>y.includes(j))||rm0.minus.some(j=>y.includes(j)),'monotone global core')}for(let i=1;i<rm0.trail.length;i++)ck(rm0.trail[i].bank>rm0.trail[i-1].bank,'strict bank growth');
   }T.sources++;
  }return T;
 }
-function actualReplay(sources,ret,prior,refresh,weld,K,limit=25000000,queryCap=500000,modes=["indexed_minimum","indexed_first"]){
+function actualReplay(sources,ret,prior,refresh,weld,K,limit=25000000,queryCap=500000,modes=["indexed_monotone_minimum","indexed_monotone_first"]){
  let results=[],ck=(v,s)=>{if(!v)throw Error(s)},same=(a,b)=>a.length===b.length&&a.every(x=>b.includes(x));
  for(let {seed,n,C} of sources){let hash=2166136261;for(let a of C)for(let r of a)hash=Math.imul(hash^r,16777619)>>>0;ck(hash===[1802515415,2953556593][seed-369],"fingerprint");
   let carriers=ret.find(x=>x.seed===seed).closure.queue.map(x=>x.P),p=prior.find(x=>x.seed===seed),initial=[...new Set(carriers.flat())],states=new Map(),index=0;
@@ -112,11 +115,11 @@ function actualReplay(sources,ret,prior,refresh,weld,K,limit=25000000,queryCap=5
   let arms=[];
   for(let mode of modes){
    let ses=S.mixedSession(n,C,limit),src=D.demandSource(n,C,[],ses.pay),R=K.requirements(src);for(let z of cores)R.add(z,ses.pay);
-   let T={mode,queries:0,core:0,witness:0,unknown:0,unrun:0,plans:0,optimalPlans:0,learned:0,plannerWork:0,receiverWork:0,plannerCore:0,fallbackCore:0,positiveAdmissions:0,maxAdmissions:0,maxSelected:0,distinctBanks:0,details:[]};
+   let T={mode,queries:0,core:0,witness:0,unknown:0,unrun:0,plans:0,optimalPlans:0,learned:0,plannerWork:0,receiverWork:0,plannerCore:0,fallbackCore:0,positiveAdmissions:0,maxAdmissions:0,maxSelected:0,distinctBanks:0,admitted:0,maxAdmitted:0,bankCore:0,stages:0,details:[]};
    for(let [i,st] of states){if(ses.left<10000){T.unrun++;continue}
     let base=[...new Set(carriers[st.i].concat(best.get(i)))].sort((a,b)=>a-b);ck(base.every(j=>st.bank.includes(j)),"root bank allowed");
-    let z=K.acquire(R,ses,st.pins,base,st.bank,Math.min(queryCap,ses.left),{first:mode.endsWith("first"),indexed:mode.startsWith("indexed"),planCap:30000,receiverCap:40000});
-    T.queries++;T[z.status.toLowerCase()]++;T.plans+=z.plans;T.learned+=z.learned;T.plannerWork+=z.plannerWork;T.receiverWork+=z.receiverWork;T.plannerCore+=Number(!!z.plannerCore);T.fallbackCore+=Number(!!z.fallback&&z.status==="CORE");T.distinctBanks+=z.distinctBanks;
+    let z=K.acquire(R,ses,st.pins,base,st.bank,Math.min(queryCap,ses.left),{first:mode.endsWith("first"),indexed:mode.startsWith("indexed"),monotone:mode.includes("monotone"),planCap:30000,receiverCap:40000});
+    T.queries++;T[z.status.toLowerCase()]++;T.plans+=z.plans;T.learned+=z.learned;T.plannerWork+=z.plannerWork;T.receiverWork+=z.receiverWork;T.plannerCore+=Number(!!z.plannerCore);T.fallbackCore+=Number(!!z.fallback&&z.status==="CORE");T.distinctBanks+=z.distinctBanks;T.admitted+=z.admitted;T.maxAdmitted=Math.max(T.maxAdmitted,z.admitted);T.bankCore+=Number(!!z.bankCore);T.stages+=z.stages;if(mode.includes('monotone'))for(let k=1;k<z.trail.length;k++)ck(z.trail[k].bank>z.trail[k-1].bank,'monotone actual bank');
     for(let q of z.trail){T.optimalPlans+=Number(q.p.optimal);T.positiveAdmissions+=Number(q.p.exterior>0);T.maxAdmissions=Math.max(T.maxAdmissions,q.p.exterior);T.maxSelected=Math.max(T.maxSelected,q.p.count)}
     if(z.status==="CORE")ck(z.plus.every(j=>st.pins.includes(j))&&z.minus.every(j=>!st.bank.includes(j)),"original core scope");
     if(z.status==="WITNESS"){let a=Array(n).fill(0);for(let j of z.chosen)for(let r of C[j])a[r]++;ck(a.every(v=>v===1)&&st.pins.every(j=>z.chosen.includes(j))&&z.chosen.every(j=>st.bank.includes(j)),"independent witness")}
