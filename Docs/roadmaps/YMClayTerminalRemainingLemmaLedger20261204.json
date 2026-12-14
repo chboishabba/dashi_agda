@@ -3199,5 +3199,15 @@
     "validation": "4186 locally executed exact rational assertions PASS; 4a93bbfeb73ff4beb6264886f59b406c8ca05c3e; no continuous integration/kernel",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "latestMarkedSwapQuotientTG149": {
+    "entryHead": "c4ba5059a41d2744e5201c45fb7d789e75b77c3f",
+    "owner": "Docs/physics/YMClayP408MarkedSwapQuotient20261214.md",
+    "status": "partialPaid",
+    "derived": "Exact mark-relative pushforward swap score and two weighted orthogonal projection losses; actual closing arc; exact independent spectator cancellation and full-affinity inflation",
+    "remaining": "Actual interacting retained mark-relative signed estimate on the ordered witness calendar, or original BC5/P.408; unchanged whole-proof crosswalk",
+    "validation": "1215 locally executed exact rational checks PASS; 73547b2ef04595458cf3ea429d397450c0598bd5; no continuous integration/kernel",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }
