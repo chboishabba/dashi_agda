@@ -74,6 +74,28 @@ def acquire(base,U,Q,l,c):
     return hist,witnesses,observer_rank,A,b
 
 
+def collective_phase(acquired,demand,Q,l,c):
+    """Consume check_collective_history_overlap.acquire's completed chart.
+    Every demanded key must already be in the local joint boundary views.
+    Private multiplicity is valid only for a consumer of those keys.
+    """
+    z,B,k,read,reopen,owners=acquired
+    if len(set(demand))!=len(demand):raise ValueError('duplicate demand key')
+    reads=[read(owners[key][0],key) for key in demand]
+    R=np.asarray([r for a,r in reads],dtype=np.int64).reshape(len(demand),len(z))
+    a=(np.asarray([a for a,r in reads],dtype=np.int64)+R@z)%3
+    P=B@R.T%3;Q=np.asarray(Q,dtype=np.int64)%3;l=np.asarray(l,dtype=np.int64)%3
+    A=P@Q@P.T%3;b=P@(2*Q@a+l)%3;offset=value(Q,l,c,a)
+    # Reduced coefficient chart is injective even if its demand image is not.
+    h,w,r,*_=acquire(np.zeros(len(B),dtype=np.int64),np.eye(len(B),dtype=np.int64),A,b,offset)
+    witnesses={}
+    for phase,t in w.items():
+        x=reopen((z+t@B)%3)
+        assert value(Q,l,c,np.asarray([x[key] for key in demand],dtype=np.int64))==phase
+        witnesses[phase]=x
+    return [v*3**k for v in h],witnesses,r
+
+
 def main():
     rng=np.random.default_rng(369);cases=points=kernel_checks=0
     for n in range(1,6):
@@ -130,6 +152,24 @@ def main():
     h,w,r,*_=acquire(base,U,Q,l,0);assert h==[3**94]*3 and r==95
     for p,x in w.items():assert np.array_equal((x[1:97]-x[:96])%3,x[97:])
     print('PASS radical linear phase: uniform',h[0],'per phase; trace (0,0), full support')
+    # Integration with the existing collective receiver interface. The
+    # real receiver's private fibres may remain hidden when demand is small.
+    # Three chronological windows with overlapping actual coordinate IDs.
+    from check_indexed_history_overlap import WindowFactor, phase_window
+    from check_collective_history_overlap import acquire as acquire_collective
+    fs=[WindowFactor(phase_window(a,b,g)) for a,b,g in [(0,48,{('x',0):0}),(24,72,{}),(48,96,{('x',96):0})]]
+    demand=tuple(('x',t) for t in range(1,96))
+    ac,why,columns=acquire_collective(fs,demand);assert why is None
+    h,w,r=collective_phase(ac,demand,np.eye(95,dtype=np.int64),np.zeros(95,dtype=np.int64),0)
+    assert h==ref and r==95
+    for x in w.values():assert all((x[('x',t)]+x[('u',t)])%3==x[('x',t+1)] for t in range(96))
+    # Keep only two demanded coordinates; both the hidden collective
+    # directions and the private local directions retain multiplicity.
+    demand=(('x',12),('x',84));ac,why,columns=acquire_collective(fs,demand);assert why is None and ac[2]>0
+    h,w,r=collective_phase(ac,demand,np.array([[0,2],[2,0]]),np.zeros(2,dtype=np.int64),0)
+    assert h==[5*3**93,2*3**93,2*3**93] and r==2
+    for x in w.values():assert all((x[('x',t)]+x[('u',t)])%3==x[('x',t+1)] for t in range(96))
+    print('PASS actual three-window collective interface: all 95 state demands and two-coordinate demand; private multiplicity retained')
 
 
 if __name__=='__main__':main()
