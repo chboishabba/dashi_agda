@@ -869,3 +869,9 @@ Shortest original separating words arise from guarded pair-graph reverse BFS. Po
 Finite original repair returns a witness or backward annihilator. Named positive-demand conflict exclusions are sound by induction on the retained live domain (1200 controls); fixed point is not global existence. Specialist reports all75 historical conditioned queries locally resolved; no full64 or universal producer.
 
 [Proof and source ledger](../../proofs/Portfolio80ConstructiveCompatibility20261214.md).
+
+### Portfolio pass 81 — optimal realization (14 December 2026)
+
+Bank-sensitive residual DAG guards are antitone in bank membership and incrementally replay via reverse original dependencies. 4800 synthetic edits/842736 oracle comparisons. Actual #1548 graceful-stop retention implemented; productive original replacement and C1 remain open. Complete policy components require paid source acquisition.
+
+[Proof and source ledger](../../proofs/Portfolio81OptimalRealization20261214.md).

@@ -1213,3 +1213,9 @@ Reverse BFS on finite deterministic guarded pairs acquires shortest original sep
 Simultaneous deterministic policy restrictions permit exactly observers constant on connected components of the union of fibre equivalences. Non-descent yields a same-policy collision. This selected conjunction is not a grant union, actual authority or relational stage admission; preserve original guarded Repair requirements.
 
 [Proof and source ledger](../../proofs/Portfolio80ConstructiveCompatibility20261214.md).
+
+### Portfolio pass 81 — optimal realization (14 December 2026)
+
+Simultaneous complete-policy components admit an optional response iff every state is granted/checked and demand constant. Original policy paths certify refusal; incomplete acquisition stays UNKNOWN. 57600 explicit inventories,4665600 candidate plans. No actual authority or arbitrary relational admission.
+
+[Proof and source ledger](../../proofs/Portfolio81OptimalRealization20261214.md).

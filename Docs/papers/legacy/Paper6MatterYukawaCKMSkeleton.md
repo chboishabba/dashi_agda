@@ -945,3 +945,9 @@ Literal balanced potential space on K3,3,3: of296010 size-six locks,130320 arbit
 Complete finite balanced repair admits rational lock RHS constructively, preserving the original fit residual or returning exact refusal. 5475 compatible witnesses verified. No physical kinetic normalization, calibrated Yukawa/CKM or minimum-norm acceptance.
 
 [Proof and source ledger](../../proofs/Portfolio80ConstructiveCompatibility20261214.md).
+
+### Portfolio pass 81 — optimal realization (14 December 2026)
+
+For positive rational coordinate weights, the literal balanced cubic repair has unique rational minimum energy, verified original lock constraints and KKT stationarity. 348 admitted/212 inconsistent fixtures. No calibrated physical kinetic or Yukawa/CKM acceptance.
+
+[Proof and source ledger](../../proofs/Portfolio81OptimalRealization20261214.md).

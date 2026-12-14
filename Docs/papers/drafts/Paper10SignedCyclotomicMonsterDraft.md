@@ -1085,3 +1085,9 @@ Finite guarded shortest distinguishing words retain original action labels and d
 Simultaneous finite observer restrictions require common component-constant demand, retaining original chart and definedness. No authentic Monster/Griess realization or native acceptance.
 
 [Proof and source ledger](../../proofs/Portfolio80ConstructiveCompatibility20261214.md).
+
+### Portfolio pass 81 — optimal realization (14 December 2026)
+
+On admitted finite character-observer charts, simultaneous complete policy components support exact optional response and original obstruction paths. No authenticated Monster action, Griess realization, actual permission or native acceptance.
+
+[Proof and source ledger](../../proofs/Portfolio81OptimalRealization20261214.md).

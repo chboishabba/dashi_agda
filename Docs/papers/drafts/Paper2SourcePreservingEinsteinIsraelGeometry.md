@@ -1192,3 +1192,9 @@ Conditional finite-rank update signature and inverse follow from -C^-1-U^T g^-1 
 Finite-rank singular chart directions have exact two-way lowering via the small Schur kernel. Analytical conditional result only, not actual coupled evolution or multirank numerical acceptance.
 
 [Proof and source ledger](../../proofs/Portfolio80ConstructiveCompatibility20261214.md).
+
+### Portfolio pass 81 — optimal realization (14 December 2026)
+
+Positive weighted finite cubic repair now has exact minimum-energy realization and strict tangent identity, not a positive definite replacement for the original Lorentzian metric. Existing finite-rank Schur singular direction and actual coupled evolution boundary unchanged.
+
+[Proof and source ledger](../../proofs/Portfolio81OptimalRealization20261214.md).

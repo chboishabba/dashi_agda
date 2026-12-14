@@ -2755,3 +2755,9 @@ Declared finite deterministic chart actions admit shortest separating words with
 Admitted finite chart observers under simultaneous restrictions permit only component-constant demand on their union-fibre graph. Original chart, definedness and representative readback remain required; no CM/analytic or backend admission. RH selected-W/FarExact separate.
 
 [Proof and source ledger](../../proofs/Portfolio80ConstructiveCompatibility20261214.md).
+
+### Portfolio pass 81 — optimal realization (14 December 2026)
+
+Complete finite joint policy fibres admit maximal optional responses only with constant demand and actual grant/check on every member. Source acquisition cost and original chart/definedness remain guarded; no analytic CM/backend or RH selected-W/FarExact closure.
+
+[Proof and source ledger](../../proofs/Portfolio81OptimalRealization20261214.md).
