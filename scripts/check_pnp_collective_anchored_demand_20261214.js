@@ -2,7 +2,7 @@
 // Johl Brown / DASHI, agent-assisted. Original row-anchored owner demand with mandatory blocker union. Scoped only.
 const G=require('./check_pnp_bidi_partition_synthesis_20261214.js'),old=require('./receipts/pnp_collective_owner_escape_20261214.json').results;
 function anchored(n,C,P,L,cap=10000000,mode='base'){
- let work=0,stop=Symbol(),pay=(v=1)=>{if(v>cap-work)throw stop;work+=v},metrics={nodes:0,checks:0,memo:0,deadRows:0,mandatoryPrunes:0,maxRemoved:0,bestDebt:null,jointChecks:0,jointPrunes:0,jointBranches:0,terminalCalls:0,terminalOwnerSets:0,terminalNodes:0,terminalChecks:0,ownerNodes:0,ownerMemo:0,ownerBranches:0,ownerEmpty:0,transportUpdates:0,transportRowChecks:0,transportDomainScans:0,transportCoreHits:0,transportCoreStored:0,transportCoreChecks:0,transportCoreEvictions:0,forcedOwners:0,forcedOwnerRounds:0,forcedOwnerPrunes:0,bitDomainRows:0,bitDomainTests:0,unitBatches:0,unitColumns:0,unitConflicts:0,unitBudgetPrunes:0,pairRows:0,pairPrunes:0,pairTests:0,pairForwardPrunes:0};
+ let work=0,stop=Symbol(),pay=(v=1)=>{if(v>cap-work)throw stop;work+=v},metrics={nodes:0,checks:0,memo:0,deadRows:0,mandatoryPrunes:0,maxRemoved:0,bestDebt:null,jointChecks:0,jointPrunes:0,jointBranches:0,terminalCalls:0,terminalOwnerSets:0,terminalNodes:0,terminalChecks:0,ownerNodes:0,ownerMemo:0,ownerBranches:0,ownerEmpty:0,transportUpdates:0,transportRowChecks:0,transportDomainScans:0,transportCoreHits:0,transportCoreStored:0,transportCoreChecks:0,transportCoreEvictions:0,forcedOwners:0,forcedOwnerRounds:0,forcedOwnerPrunes:0,bitDomainRows:0,bitDomainTests:0,unitBatches:0,unitColumns:0,unitConflicts:0,unitBudgetPrunes:0,pairRows:0,pairPrunes:0,pairTests:0,pairForwardPrunes:0,antiRows:0,antiJoins:0,antiDominance:0,antiPrunes:0,antiPeak:0,antiForwardPrunes:0};
  const bit=i=>1n<<BigInt(i),pop=x=>{let k=0;for(;x;x&=x-1n){pay();k++}return k};
  try{
   if(!Number.isSafeInteger(cap)||cap<0||!Number.isInteger(L)||L<0||P.length!==n/3-1)throw Error("parameters");
@@ -12,7 +12,7 @@ function anchored(n,C,P,L,cap=10000000,mode='base'){
   for(let j=0;j<C.length;j++){let a=0n,b=0n;for(let r of C[j]){pay();a|=bit(r);if(owner[r]>=0)b|=bit(owner[r]);if(!S.has(j))post[r].push(j)}mask[j]=a;block[j]=b}
   const seen=new Set(),path=[];
   // Fixed source/packing session: original-ID posting bitsets and owner incidence.
-  const useTransport=mode==="transport"||mode==="transportCore"||mode==="propagate"||mode==="bitDomain"||mode==="unitBatch"||mode==="pairDomain";
+  const useTransport=mode==="transport"||mode==="transportCore"||mode==="propagate"||mode==="bitDomain"||mode==="unitBatch"||mode==="pairDomain"||mode==="anti2"||mode==="anti3"||mode==="anti4";
   let classes=[0n,0n,0n,0n],avail=0n,pbits=[],obits=[],collision=[],ids=new Map(),cores=new Map();
   if(useTransport){
    pbits=Array(n).fill(0n);obits=Array(P.length).fill(0n);pay(n+P.length);
@@ -56,7 +56,7 @@ function anchored(n,C,P,L,cap=10000000,mode='base'){
    pay();metrics.nodes++;metrics.maxRemoved=Math.max(metrics.maxRemoved,rc);let unpaid=F&~I,debt=rc-path.length;metrics.bestDebt=metrics.bestDebt===null?debt:Math.min(metrics.bestDebt,debt);
    if(!unpaid){let chosen=P.filter((_,i)=>!(R&bit(i))).concat(path),rows=new Uint8Array(n);pay(P.length+n);for(let j of chosen)for(let r of C[j]){pay();rows[r]++}if(chosen.length!==n/3||!rows.every(x=>x===1))throw Error("original gain replay");return {chosen,removed:P.filter((_,i)=>R&bit(i)),added:path.slice()}}
    if(seen.has(I)){metrics.memo++;return null}
-   if(mode==="propagate"||mode==="bitDomain"||mode==="unitBatch"||mode==="pairDomain"){
+   if(mode==="propagate"||mode==="bitDomain"||mode==="unitBatch"||mode==="pairDomain"||mode==="anti2"||mode==="anti3"||mode==="anti4"){
     // Forced removal is a source obligation, not a selected column.
     // Keep R in the key once its membership need not be determined by I.
     const key=I.toString()+":"+R.toString();
@@ -64,7 +64,7 @@ function anchored(n,C,P,L,cap=10000000,mode='base'){
     let choice=null;
     while(true){
      let eligible=K[0],budget=L-rc;for(let i=1;i<=Math.min(3,budget);i++){pay();eligible|=K[i]}
-     eligible&=A;let mandatory=0n,best=null,sz=Infinity,forced=0n,joint=null;
+     eligible&=A;let mandatory=0n,best=null,sz=Infinity,forced=0n,joint=null,anti=null;
      for(let a=F&~I;a;a&=a-1n){
       pay();metrics.bitDomainRows++;let r=(a&-a).toString(2).length-1,v=pbits[r]&eligible;
       if(!v){metrics.deadRows++;seen.add(key);return null}
@@ -73,6 +73,13 @@ function anchored(n,C,P,L,cap=10000000,mode='base'){
        pay();metrics.pairRows++;let possible=0n;
        for(let z=v;z;z&=z-1n){pay();metrics.pairTests++;let j=ids.get(z&-z);possible|=extension(block[j]&~R,budget)}
        joint=joint===null?possible:joint&possible;if(!joint){metrics.pairPrunes++;seen.add(key);return null}
+      }
+      if((mode==="anti2"||mode==="anti3"||mode==="anti4")&&budget>0&&budget<=Number(mode.slice(-1))&&!(v&K[0])){
+       metrics.antiRows++;let D=[];
+       function insert(A,e){pay();for(let x of A){pay();metrics.antiDominance++;if((x&e)===x)return}let w=0;for(let x of A){pay();metrics.antiDominance++;if((x&e)!==e)A[w++]=x}A.length=w;A.push(e)}
+       for(let z=v;z;z&=z-1n){pay();insert(D,block[ids.get(z&-z)]&~R)}
+       let T=[];for(let x of anti??[0n])for(let y of D){pay();metrics.antiJoins++;let e=x|y;if(pop(e)<=budget)insert(T,e)}
+       anti=T;metrics.antiPeak=Math.max(metrics.antiPeak,T.length);if(!T.length){metrics.antiPrunes++;seen.add(key);return null}
       }
       // An extra owner of the first posting is mandatory exactly if
       // every surviving posting belongs to its original incidence mask.
@@ -92,6 +99,7 @@ function anchored(n,C,P,L,cap=10000000,mode='base'){
       if(z)return z;seen.add(key);return null
      }
      if(mode==="pairDomain"&&joint!==null){let v=0n;for(let a=best;a;a&=a-1n){pay();let j=ids.get(a&-a);if(extension(block[j]&~R,budget)&joint)v|=a&-a;else metrics.pairForwardPrunes++}if(!v){metrics.pairPrunes++;seen.add(key);return null}best=v}
+     if(anti!==null){let v=0n;for(let a=best;a;a&=a-1n){pay();let e=block[ids.get(a&-a)]&~R,ok=false;for(let x of anti){pay();if(pop(x|e)<=budget){ok=true;break}}if(ok)v|=a&-a;else metrics.antiForwardPrunes++}if(!v){metrics.antiPrunes++;seen.add(key);return null}best=v}
      if((mode!=="propagate"&&mode!=="unitBatch")||!k){choice=best;break}
      metrics.forcedOwnerRounds++;metrics.forcedOwners+=k;rc+=k;R|=mandatory;K=update(K,mandatory);
      for(let b=mandatory;b;b&=b-1n){pay();F|=pm[(b&-b).toString(2).length-1]}
