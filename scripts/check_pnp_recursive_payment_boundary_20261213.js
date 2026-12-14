@@ -3,6 +3,7 @@
 // Classical separator decomposition and sum-product/min-plus DP.
 "use strict";
 const L=require("./check_pnp_ndim_boundary_fabric_20261210.js");
+const AffineFaces=require("./check_pnp_source_affine_faces_20261214.js");
 const bit=i=>1n<<BigInt(i),ck=(x,m)=>{if(!x)throw Error(m)},STOP=Symbol("cap");
 function meter(cap){ck(Number.isSafeInteger(cap)&&cap>=0,"cap");let work=0;return {pay(n=1){ck(Number.isSafeInteger(n)&&n>=0,"charge");if(n>cap-work)throw STOP;work+=n},get work(){return work},get left(){return cap-work}}}
 function add(a,b){let c=a+b;ck(Number.isSafeInteger(c)&&c>=0,"loss overflow");return c}
@@ -11,7 +12,7 @@ function acquire(rows,cols,cap=1000000,opt={}){
  const stats={nodes:0,leaves:0,splits:0,pairs:0,depth:0,probes:0,peakBoundary:0,peakLocal:0,archives:0};
  const out=(status,x={})=>({status,work:M.work,stats,...x});
  try{
-  ck(Number.isSafeInteger(rows)&&rows>=0&&Number.isSafeInteger(Bmax)&&Bmax>=0&&Bmax<=8&&Number.isSafeInteger(probe)&&probe>=0&&probe<=16&&Number.isSafeInteger(depth)&&depth>=0&&depth<=32,"scope");
+  ck(Number.isSafeInteger(rows)&&rows>=0&&Number.isSafeInteger(Bmax)&&Bmax>=0&&Bmax<=(opt.affineBoundary?32:8)&&Number.isSafeInteger(probe)&&probe>=0&&probe<=16&&Number.isSafeInteger(depth)&&depth>=0&&depth<=32,"scope");
   pay(W*(rows+cols.length+1));let C=cols.slice(),all=bit(rows)-1n,post=Array.from({length:rows},()=>[]),sup=[],ids=new Map();
   for(let r=0;r<rows;r++){pay(W);ids.set(bit(r),r)}
   for(let v=0;v<C.length;v++){pay(W);let u=C[v];ck(typeof u==="bigint"&&u>0n&&!(u&~all),"support");let a=[];while(u){pay(W);let b=u&-u;u^=b;let r=ids.get(b);a.push(r);post[r].push(v)}sup.push(a)}
@@ -32,7 +33,12 @@ function acquire(rows,cols,cap=1000000,opt={}){
   function build(rs,vs,B,d){pay(W*(rs.length+vs.length+B.length+1));let inc=0n;for(const v of vs){pay(W);inc|=C[v]}B=B.filter(r=>{pay(W);return !!(inc&bit(r))});
    stats.depth=Math.max(stats.depth,d);stats.peakBoundary=Math.max(stats.peakBoundary,B.length);let t={id:stats.nodes++,vs,bm:mask(B),profiles:new Map()},cut=discover(rs,vs,B,d);
    if(cut){stats.splits++;if(cut.cut.length===2)stats.pairs++;t.cm=mask(cut.cut);t.children=cut.parts.map(p=>build(p.rs,p.vs,[...B,...cut.cut],d+1));t.profiles=join(t,c=>c.profiles,false,M);return t}
-   stats.leaves++;t.locals=new Map();for(let sig=0;sig<2**B.length;sig++){pay(W);let paid=B.filter((_,i)=>sig>>i&1),key=mask(paid),rr=[...rs,...paid],ix=new Map(rr.map((r,i)=>[r,i])),cs=[],map=[];pay(rr.length);
+   stats.leaves++;t.locals=new Map();
+   // Optional global affine cut: all actual global witnesses survive.
+   // Local profiles are now globally affine-admissible only; root counts
+   // and weighted original witnesses retain their original semantics.
+   let bank=null;if(opt.affineBoundary&&B.length){let q=AffineFaces.boundaryCandidates(rows,C,vs,B,pay);bank=q.candidates;stats.affineCalls=(stats.affineCalls??0)+1;stats.affineVisits=(stats.affineVisits??0)+q.visits;stats.affineProfiles=(stats.affineProfiles??0)+bank.length;stats.affineFreeMax=Math.max(stats.affineFreeMax??0,q.free)}
+   for(let sig=0;sig<(bank?bank.length:2**B.length);sig++){pay(W);let paid=bank?B.filter(r=>!!(bank[sig]&bit(r))):B.filter((_,i)=>sig>>i&1),key=mask(paid),rr=[...rs,...paid],ix=new Map(rr.map((r,i)=>[r,i])),cs=[],map=[];pay(rr.length);
     for(const v of vs){pay(W);if(C[v]&t.bm&~key)continue;let u=0n;for(const r of sup[v]){pay(W);ck(ix.has(r),"local scope");u|=bit(ix.get(r))}ck(u>0n,"zero column");cs.push(u);map.push(v)}
     let z;if(!rr.length){ck(!cs.length,"empty");z={status:"WITNESS",count:"1",witness:"0",peak:1}}else{z=L.liveFold(rr.length,cs,M.left,{history:true,order:"retire",maxStates:opt.maxStates??4096});pay(z.work);if(z.status==="UNKNOWN")throw STOP;stats.peakLocal=Math.max(stats.peakLocal,z.peak)}
     if(z.status==="EMPTY")continue;let w=0n,x=BigInt(z.witness);for(let j=0;j<map.length;j++){pay(W);if(x&bit(j))w|=bit(map[j])}
@@ -67,7 +73,7 @@ function nested(n){let cols=[],next=1;for(let i=0;i<n;i++){let h=bit(next++);col
 function campaign(){
  let seed=3691548,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n},S={sources:0,assignments:0,paths:0,empty:0,inhabited:0,windows:0,commits:0,caps:0,restores:0,wrongSource:0,splits:0,pairs:0},controls=[];
  function check(rows,cols){let sols=[],n=cols.length,all=bit(rows)-1n;for(let x=0;x<2**n;x++){let m=0n,ok=true;for(let v=0;v<n;v++)if(x>>v&1){if(m&cols[v]){ok=false;break}m|=cols[v]}if(ok&&m===all)sols.push(x);S.assignments++}
-  let a=acquire(rows,cols,3000000);S.sources++;S.splits+=a.stats.splits;S.pairs+=a.stats.pairs;ck(a.status!=="UNKNOWN"&&BigInt(a.count)===BigInt(sols.length),"count");if(!sols.length){S.empty++;return}S.inhabited++;let got=a.qualify();ck(got.length===sols.length&&new Set(got).size===got.length&&got.every(w=>sols.includes(Number(w))),"paths");S.paths+=got.length;
+  let a=acquire(rows,cols,3000000);let affine=acquire(rows,cols,3000000,{affineBoundary:true});ck(affine.status===a.status&&affine.count===a.count,"global affine profile root count");if(affine.status==="WITNESS"){let paths=affine.qualify();ck(paths.length===sols.length&&new Set(paths).size===paths.length&&paths.every(w=>sols.includes(Number(w))),"affine profile root paths")}S.sources++;S.splits+=a.stats.splits;S.pairs+=a.stats.pairs;ck(a.status!=="UNKNOWN"&&BigInt(a.count)===BigInt(sols.length),"count");if(!sols.length){S.empty++;return}S.inhabited++;let got=a.qualify();ck(got.length===sols.length&&new Set(got).size===got.length&&got.every(w=>sols.includes(Number(w))),"paths");S.paths+=got.length;
   let q=a.credit(3000000);ck(q.status==="VERIFIED","credit");for(let i=0;i<4;i++){let before=q.checkpoint(),d=Array.from({length:1+rnd(3)},()=>({column:rnd(n),zero:rnd(4),one:rnd(4),...(rnd(4)===0?{pin:rnd(2)}:{})})),z=before.zero.slice(),o=before.one.slice(),h=before.hard.slice(),bad=false;
    for(const e of d){z[e.column]+=e.zero;o[e.column]+=e.one;if(e.pin!==undefined){if(h[e.column]>=0&&h[e.column]!==e.pin)bad=true;h[e.column]=e.pin}}
    let allowed=bad?[]:sols.filter(x=>h.every((b,j)=>b<0||b===(x>>j&1))),cost=x=>z.reduce((a,b,j)=>a+((x>>j&1)?o[j]:b),0),best=allowed.length?Math.min(...allowed.map(cost)):null;
