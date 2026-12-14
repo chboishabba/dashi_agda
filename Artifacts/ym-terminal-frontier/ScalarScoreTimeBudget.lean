@@ -2152,3 +2152,22 @@ theorem neutralPatchWickCoefficient (v w c : ℝ) :
     (3*(v*w+2*c^2)+6*v*w)/4-9*v*w/4 = 3*c^2/2 := by ring
 
 end DASHI.YM.ScalarScoreTime
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- TG183 CT1: compact transverse square completion, after the
+spherical gradient and Laplacian have been supplied analytically. -/
+theorem compactToronSquare (a w : ℝ) :
+    a*(4-8*w)-4*a^2*w*(1-w)+(4*a^2+8*a)*w =
+    4*a+4*a^2*w^2 := by ring
+
+/-- CT4: the second difference annihilates the static mixture term. -/
+theorem centerMixtureSecondDifference (x y z c : ℝ) :
+    (x+c)-2*(y+c)+(z+c) = x-2*y+z := by ring
+
+/-- CT4: the fourth difference annihilates the same term. -/
+theorem centerMixtureFourthDifference (a b c d e k : ℝ) :
+    (a+k)-4*(b+k)+6*(c+k)-4*(d+k)+(e+k) =
+    a-4*b+6*c-4*d+e := by ring
+
+end DASHI.YM.ScalarScoreTime
