@@ -3169,5 +3169,15 @@
     "validation": "6545 exact checks PASS, 91aac11a4ddef052b5174277122cf120d116dba6. No kernel or continuum claim.",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "latestTemporalEndpointOrbitTG146": {
+    "entryHead": "785f8db153d72a2d2be52a7ead174a2ef57d4a4f",
+    "owner": "Docs/physics/YMClayP408TemporalEndpointOrbit20261214.md",
+    "status": "partialPaid",
+    "derived": "Exact linkwise endpoint orientation invariance of full middle law, even/odd Walsh expansion, paired outer likelihood and weighted backward condition",
+    "remaining": "Common actual Wilson forward exclusion of simultaneous odd response and cancelled even acceleration or direct P.408; original whole-proof crosswalk unchanged",
+    "validation": "1800 exact rational assertions PASS; d754dfe05696b99474c4305301314da6286785f0; TG144 28665 replay; no continuous integration/kernel",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }
