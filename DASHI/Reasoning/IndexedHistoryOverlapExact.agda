@@ -444,3 +444,75 @@ module CollectiveCycle where
       caShift : H.vertexValue s ca ≡ F.triAdd (H.vertexValue s ca) F.triOne
       caShift = trans (sym abToCa)
         (trans (H.compatible s abA) (sym (H.compatible s caA)))
+
+
+------------------------------------------------------------------------
+-- The overlap alone need not determine a collective consumer. This
+-- fixture uses actual compatible assignments of the same typed fabric,
+-- with two independently retained private coordinates.
+------------------------------------------------------------------------
+module PrivateConsumer where
+
+  T : Set
+  T = Base.TriTruth
+
+  data Window : Set where left right : Window
+  data Key : Set where common leftPrivate rightPrivate : Key
+
+  data Present : Window → Key → Set where
+    leftCommon : Present left common
+    rightCommon : Present right common
+    leftOwn : Present left leftPrivate
+    rightOwn : Present right rightPrivate
+
+  read : ∀ {w k} → Present w k → T × T → T
+  read leftCommon = proj₁
+  read rightCommon = proj₁
+  read leftOwn = proj₂
+  read rightOwn = proj₂
+
+  owner : (k : Key) → Σ Window (λ w → Present w k)
+  owner common = left , leftCommon
+  owner leftPrivate = left , leftOwn
+  owner rightPrivate = right , rightOwn
+
+  module Joint = SharedCoordinates Window Key T (λ _ → T × T) Present read owner
+
+  assign : T → T → T → Joint.Assignment
+  assign s p q = (λ { left → s , p ; right → s , q }) ,
+    ((λ { common → s ; leftPrivate → p ; rightPrivate → q }) ,
+     (λ { leftCommon → refl ; rightCommon → refl ; leftOwn → refl ; rightOwn → refl }))
+
+  boundary : Joint.Assignment → T
+  boundary a = proj₁ (proj₂ a) common
+
+  demand : Joint.Assignment → T × T
+  demand a = proj₁ (proj₂ a) leftPrivate , proj₁ (proj₂ a) rightPrivate
+
+  interaction : Joint.Assignment → T
+  interaction a = F.triMul (proj₁ (demand a)) (proj₂ (demand a))
+
+  one zeroProduct : Joint.Assignment
+  one = assign Base.tri-low Base.tri-mid Base.tri-mid
+  zeroProduct = assign Base.tri-low Base.tri-mid Base.tri-low
+
+  sameBoundary : boundary one ≡ boundary zeroProduct
+  sameBoundary = refl
+
+  differentInteraction : interaction one ≡ interaction zeroProduct → ⊥
+  differentInteraction ()
+
+  refinement : Guide.ConsumerGuidedRefinement boundary
+    (λ a → boundary a , demand a) interaction
+  refinement = Guide.consumerGuidedRefinement
+    (Guide.strictProjectionRefinement proj₁ (λ _ → refl)
+      one zeroProduct sameBoundary
+      (λ eq → differentInteraction
+        (cong (λ v → F.triMul (proj₁ (proj₂ v)) (proj₂ (proj₂ v))) eq)))
+    differentInteraction
+
+  -- The joint private demand is sufficient for this particular
+  -- interaction. It is not claimed to be necessary for every query.
+  interactionReadback : (a : Joint.Assignment) →
+    interaction a ≡ F.triMul (proj₁ (demand a)) (proj₂ (demand a))
+  interactionReadback a = refl
