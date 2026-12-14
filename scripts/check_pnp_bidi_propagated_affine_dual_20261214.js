@@ -1,7 +1,7 @@
 'use strict';
 // Johl Brown / DASHI, ChatGPT-assisted. Signed exact-one unit closure from exteriorCore and omittedCore, extended to transport original row-provenance GF(3) certificate through forced literal reasons. Classical unit propagation and Gaussian elimination. No unconditional C1 or clock claim.
 const D=require('./check_pnp_bidi_affine_signed_dual_20261214.js');
-function query(n,C,pins,support,limit=10000000,affine=true,cardinality=false){
+function query(n,C,pins,support,limit=10000000,affine=true,cardinality=false,capacity=null){
  const m=C.length,W=1+Math.ceil(m/32),bit=i=>1n<<BigInt(i),stop=Symbol();let work=0,forced=0,scans=0,dualWork=0;
  const pay=(k=1)=>{if(k>limit-work)throw stop;work+=k},out=(status,e={})=>({status,work,forced,scans,dualWork,...e}),ck=(v,s)=>{if(!v)throw Error(s)};
  try{pay(n+m+pins.length+support.length);let P=new Set(pins),B=new Set(support),post=Array.from({length:n},()=>[]),v=new Int8Array(m).fill(-1),why=Array(m).fill(0n),Q=[],queued=new Uint8Array(n),at=0,conflict=null;
@@ -20,6 +20,11 @@ function query(n,C,pins,support,limit=10000000,affine=true,cardinality=false){
   }
   let p=[],b=[];for(let j=0;j<m;j++){pay();if(v[j]===1)p.push(j);if(v[j]!==0)b.push(j)}
   if(p.length===b.length){let a=Array(n).fill(0);pay(n+p.length);for(let j of p)for(let r of C[j]){pay();a[r]++}ck(a.every(x=>x===1),"complete unit witness");return out("WITNESS",{chosen:p})}
+  if(capacity){let z=capacity(n,C,p,b,limit-work);pay(z.work);
+   if(z.status==="CORE"){let h=0n;for(let j of z.minus){pay(W);ck(v[j]===0,"capacity zero reason");h|=why[j]}return core(h,"capacity",{certificate:z.certificate,capacityKind:z.kind,capacityWork:z.work})}
+   if(z.status==="WITNESS")return out("WITNESS",{chosen:z.chosen});
+   if(z.status==="UNKNOWN")return out("UNKNOWN");
+  }
   if(!affine)return out("OPEN");
   // The original integer sum gives 3*sum(x)=n. Divide BEFORE reducing modulo 3.
   let card=false;if(cardinality){pay(m+n);card=n%3===0&&C.every(c=>c.length===3)}
