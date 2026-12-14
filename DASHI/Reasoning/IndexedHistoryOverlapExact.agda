@@ -1346,3 +1346,68 @@ module SelectedMediatedCarryFibre where
   reopenWholeState d s =
     trans (cong sourceState (reopenCarry d s))
       (stateReadback (CarryDepth.retainedSource (carry d s)))
+
+
+  -- A selected chain uses the previous output as participant A.
+  -- Each next boundary supplies B,C, the three synthesis cells, and
+  -- the independent face. These are 16 fresh ternary coordinates.
+  -- This is a coordinate chain, not automatic admission at every depth.
+  record Fresh16 : Set where
+    constructor fresh16
+    field
+      b c sab sbc sca : C
+      face : CarryFace.TriadicFaceRelation
+
+  plug : C × Fresh16 → Source
+  plug (a , fresh16 b c sab sbc sca f) =
+    CarryCell.structured-boundary-coordinates a b c sab sbc sca , f
+
+  unplug : Source → C × Fresh16
+  unplug (CarryCell.structured-boundary-coordinates a b c sab sbc sca , f) =
+    a , fresh16 b c sab sbc sca f
+
+  unplugPlug : (p : C × Fresh16) → unplug (plug p) ≡ p
+  unplugPlug (a , fresh16 b c sab sbc sca f) = refl
+
+  plugUnplug : (s : Source) → plug (unplug s) ≡ s
+  plugUnplug (CarryCell.structured-boundary-coordinates a b c sab sbc sca , f) = refl
+
+  advance : C × Fresh16 → C × Residual16
+  advance p = pack (plug p)
+
+  undo : C × Residual16 → C × Fresh16
+  undo p = unplug (reopen p)
+
+  undoAdvance : (p : C × Fresh16) → undo (advance p) ≡ p
+  undoAdvance p = trans (cong unplug (reopenExact (plug p))) (unplugPlug p)
+
+  advanceUndo : (p : C × Residual16) → advance (undo p) ≡ p
+  advanceUndo p = trans (cong pack (plugUnplug (reopen p))) (packExact p)
+
+  run : C → OrdList.List Fresh16 → C × OrdList.List Residual16
+  run a OrdList.[] = a , OrdList.[]
+  run a (f OrdList.∷ fs) =
+    let p = advance (a , f)
+        q = run (proj₁ p) fs
+    in proj₁ q , (proj₂ p OrdList.∷ proj₂ q)
+
+  rewind : C → OrdList.List Residual16 → C × OrdList.List Fresh16
+  rewind y OrdList.[] = y , OrdList.[]
+  rewind y (r OrdList.∷ rs) =
+    let q = rewind y rs
+        p = undo (proj₁ q , r)
+    in proj₁ p , (proj₂ p OrdList.∷ proj₂ q)
+
+  runReopens : (a : C) (fs : OrdList.List Fresh16) →
+    rewind (proj₁ (run a fs)) (proj₂ (run a fs)) ≡ (a , fs)
+  runReopens a OrdList.[] = refl
+  runReopens a (f OrdList.∷ fs)
+    rewrite runReopens (proj₁ (advance (a , f))) fs
+          | undoAdvance (a , f) = refl
+
+  rewindRuns : (y : C) (rs : OrdList.List Residual16) →
+    run (proj₁ (rewind y rs)) (proj₂ (rewind y rs)) ≡ (y , rs)
+  rewindRuns y OrdList.[] = refl
+  rewindRuns y (r OrdList.∷ rs)
+    rewrite advanceUndo (proj₁ (rewind y rs) , r)
+          | rewindRuns y rs = refl
