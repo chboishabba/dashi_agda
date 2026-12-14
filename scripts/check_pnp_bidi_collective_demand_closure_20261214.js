@@ -75,11 +75,11 @@ function compose(S,solver,pins,bank,cap=500000,options={}){
  let start=solver.work,limit=Math.min(cap,solver.left),z=closure(S,pins,bank,limit,options);solver.pay(z.work);
  let meta={...z};delete meta.reasonMasks;delete meta.pins;delete meta.support;
  if(z.status!=="OPEN")return {...z,work:solver.work-start,closure:meta};
- if(solver.work-start>=limit)return {status:"UNKNOWN",work:solver.work-start,closure:meta};
- let r=solver.solve(z.pins,z.support,limit-(solver.work-start));
+ let reserve=3*S.m+1;if(solver.work-start+reserve>=limit)return {status:"UNKNOWN",work:solver.work-start,closure:meta};
+ let r=solver.solve(z.pins,z.support,limit-(solver.work-start)-reserve);
  if(r.status!=="CORE")return {...r,work:solver.work-start,closure:meta};
  // Substitute each contracted literal's original sufficient provenance.
- let h=0n;for(let j of r.plus.concat(r.minus))h|=BigInt(z.reasonMasks[j]);let plus=[],minus=[],P=new Set(pins),B=new Set(bank);
+ solver.pay(S.m+r.plus.length+r.minus.length+1);let h=0n;for(let j of r.plus.concat(r.minus))h|=BigInt(z.reasonMasks[j]);let plus=[],minus=[],P=new Set(pins),B=new Set(bank);
  for(let j=0;j<S.m;j++)if(h&(1n<<BigInt(j))){if(P.has(j))plus.push(j);else if(!B.has(j))minus.push(j);else throw Error("transported core scope")}
  return {...r,plus,minus,work:solver.work-start,closure:meta};
 }
@@ -99,4 +99,27 @@ function campaign(K){
   }T.sources++;
  }return T;
 }
-module.exports={demandSource,closure,independent,compose,campaign};if(require.main===module)console.log(JSON.stringify(campaign({demandSource,closure,independent,compose})));
+function actualReplay(sources,ret,prior,refresh,weld,K,limit=25000000,queryCap=500000){
+ let results=[],ck=(v,s)=>{if(!v)throw Error(s)},same=(a,b)=>a.length===b.length&&a.every(x=>b.includes(x));
+ for(let {seed,n,C} of sources){let hash=2166136261;for(let a of C)for(let r of a)hash=Math.imul(hash^r,16777619)>>>0;ck(hash===[1802515415,2953556593][seed-369],"fingerprint");
+  let carriers=ret.find(x=>x.seed===seed).closure.queue.map(x=>x.P),p=prior.find(x=>x.seed===seed),initial=[...new Set(carriers.flat())],states=new Map(),index=0;
+  for(let a of p.attempts){let pins=carriers[a.i].slice(),B=new Set(initial);for(let h of a.trail){if(h.status==="UNKNOWN")states.set(index,{pins:pins.slice(),bank:[...B],i:a.i,oldWork:h.work});for(let x of h.actions){if(x.kind==="release")pins=pins.filter(j=>j!==x.j);else B.add(x.j)}index++}}
+  let points=new Map();for(let schedule of refresh)for(let d of schedule.results.find(x=>x.seed===seed).details)if(d.lift?.point?.chosen)points.set(schedule.opt.name+":"+d.index,d.lift.point.chosen);
+  let cores=[],seedWork=0,seen=new Set();for(let q of weld.find(x=>x.seed===seed).unionResults){let st=states.get(q.index),Y=points.get(q.schedule+":"+q.index),bank=[...new Set(carriers[st.i].concat(Y))].sort((a,b)=>a-b),ses=S.mixedSession(n,C,100000),z=ses.solve(st.pins,bank,ses.left);seedWork+=ses.work;ck(z.status==="CORE"&&same(z.plus,q.plus)&&same(z.minus,q.minus),"rederive seed");let key=z.plus.slice().sort((a,b)=>a-b).join(",")+"|"+z.minus.slice().sort((a,b)=>a-b).join(",");if(!seen.has(key)){seen.add(key);cores.push(z)}}
+  let arms=[];
+  for(let mode of ["original","rows","seeded"]){
+   let ses=S.mixedSession(n,C,limit),source=mode==="original"?null:K.demandSource(n,C,mode==="seeded"?cores:[],ses.pay),T={mode,queries:0,core:0,witness:0,unknown:0,unrun:0,closureWork:0,compatibility:0,seedCompatibility:0,unit:0,seedUnits:0,activeSeeds:0,closureCore:0,closureWitness:0,closureUnknown:0,details:[]};
+   for(let [i,st] of states){if(ses.left<10000){T.unrun++;continue}
+    let z=mode==="original"?ses.solve(st.pins,st.bank,Math.min(queryCap,ses.left)):K.compose(source,ses,st.pins,st.bank,Math.min(queryCap,ses.left));
+    T.queries++;T[z.status.toLowerCase()]++;
+    if(z.closure){let q=z.closure;T.closureWork+=q.work;T.compatibility+=q.compatibility;T.seedCompatibility+=q.seedCompatibility;T.unit+=q.unit;T.seedUnits+=q.seedUnits;T.activeSeeds+=q.activeSeeds;T.closureCore+=Number(q.status==="CORE");T.closureWitness+=Number(q.status==="WITNESS");T.closureUnknown+=Number(q.status==="UNKNOWN")}
+    if(z.status==="CORE"){ck(z.plus.every(j=>st.pins.includes(j))&&z.minus.every(j=>!st.bank.includes(j)),"core scope");if(z.closure?.status==="CORE")ck(K.independent(n,C,mode==="seeded"?cores:[],z.plus,C.map((_,j)=>j).filter(j=>!z.minus.includes(j))).status==="CORE","independent closure core")}
+    if(z.status==="WITNESS"){let a=Array(n).fill(0);for(let j of z.chosen)for(let r of C[j])a[r]++;ck(a.every(v=>v===1)&&st.pins.every(j=>z.chosen.includes(j))&&z.chosen.every(j=>st.bank.includes(j)),"original witness")}
+    T.details.push({index:i,pins:st.pins.length,bank:st.bank.length,...z});
+   }
+   T.stats=ses.stats();arms.push(T);
+  }results.push({seed,fingerprint:hash,seedWork,uniqueSeeds:cores.length,arms})
+ }return results;
+}
+function actual(limit=25000000,queryCap=500000){const G=require('./check_pnp_bidi_partition_synthesis_20261214.js'),ret=require('./receipts/pnp_collective_retained_escape_20261214.json').results,prior=require('./receipts/pnp_bidi_signed_original_core_20261214.json').results,refresh=require('./receipts/pnp_bidi_binary_parity_refresh_20261214.json').results,weld=require('./receipts/pnp_bidi_rooted_parity_packing_weld_20261214.json').results,sources=[];G.wideCampaign({},0,(n,C,_,o)=>{if(n===192&&C.length===576&&o.seed<=370)sources.push({n,C,seed:o.seed});return {}});return actualReplay(sources,ret,prior,refresh,weld,{demandSource,closure,independent,compose},limit,queryCap)}
+module.exports={demandSource,closure,independent,compose,campaign,actualReplay,actual};if(require.main===module)console.log(JSON.stringify(process.argv.includes('--actual')?actual():campaign({demandSource,closure,independent,compose})));
