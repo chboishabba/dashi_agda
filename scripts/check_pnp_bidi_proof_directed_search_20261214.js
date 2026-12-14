@@ -19,7 +19,7 @@ function ancestors(proof,branches){
 // Independent set replay for the generalized positive proof, without trusting
 // stored bit masks or the producer's conflict masks.
 function verifyLift(G,P,st,record){
- let D=new Map(),lookup=r=>D.has(r)?D.get(r):new Set(ids(P.D.get(r)));
+ let D=new Map(),lookup=r=>{if(D.has(r))return D.get(r);let e=P.D.get(r);ck(typeof e==="bigint","missing original proof reference");return new Set(ids(e))};
  function step(base,branches){
   let e=new Set(base),seen=new Set();
   for(let b of branches){let j=b.j,h=lookup(b.ref);ck(base.has(j)&&e.has(j)&&!seen.has(j)&&!h.has(j),"independent pivot");seen.add(j);e.delete(j);
