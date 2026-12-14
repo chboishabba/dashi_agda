@@ -3056,5 +3056,15 @@
     "validation": "1118 exact rational/integer assertions PASS; executed checker blob ed836029de0be64a4b294b5884394766fe147da2; no continuous Wilson integration or kernel replay",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "latestAntipodalLoopTG137": {
+    "entryHead": "86b819d89a7446697bf240bedd13445086fb1704",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408AntipodalLoopScore20261214.md",
+    "derived": "AL1–6 original JMD antipodal five crosswalk; centre parity selection; four/six-loop score expansion and first square-square correction cancellation; paired conditional Gram theta<3/7.",
+    "remaining": "Signed physical four/six-loop response and lower transverse integral, or alternative BC5/P.408 strict margin. No identification of antipodal five with five edges. B2/L5 open.",
+    "validation": "1838 exact assertions PASS; checker bdb47b9090cb89d9078aa0d150f34893de0c4e6a; no continuous Wilson integration or kernel replay",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }
