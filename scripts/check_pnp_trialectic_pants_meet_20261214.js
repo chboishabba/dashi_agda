@@ -136,25 +136,34 @@ function exteriorDual(S,L,R,certificate,K,pay=()=>{}){
  const {n,C}=S,Q=certificate.scale,y=certificate.weights,U=new Set(L.concat(R)),slack=[];
  ck(Number.isSafeInteger(Q)&&Q>0&&Number.isSafeInteger(K)&&K>=0&&y.length===n&&y.every(Number.isSafeInteger),"integer dual certificate shape");
  let B=0;for(let w of y){pay();B+=w;ck(Number.isSafeInteger(B),"integer dual bound overflow")}
- let budget=K*Q-B;ck(Number.isSafeInteger(budget),"integer dual budget overflow");
+ let budget=K*Q-B;ck(Number.isSafeInteger(budget),"integer dual budget overflow");let abs=BigInt(Q)*BigInt(K+n+1);for(let w of y){pay();abs+=BigInt(Math.abs(w))*BigInt(n+1)}ck(abs*3n<=BigInt(Number.MAX_SAFE_INTEGER),'exact dual arithmetic envelope');
  let bank=[];for(let i=0;i<C.length;i++){pay();let v=0;for(let r of C[i]){pay();v+=y[r];ck(Number.isSafeInteger(v),"integer dual column overflow")}let d=(U.has(i)?0:Q)-v;ck(Number.isSafeInteger(d)&&d>=0,"original incidence dual inequality");slack.push(d);if(d<=budget)bank.push(i)}
  return {bound:B,scale:Q,budget,slack,bank,minimum:Math.max(0,Math.ceil(B/Q))};
 }
 function bankMeet(S,L,R,third,cap=200000,opt={},externalPay=()=>{}){
- let work=0,stop=Symbol(),pay=(v=1)=>{if(v>cap-work)throw stop;externalPay(v);work+=v},nodes=0,forced=0,pairQueries=0,pairExits=0,pairRefusals=0,branches=0,best=0,phaseBranches=0,phaseColumns=0,dualBound=null,dualBank=null,dualPruned=0,dualRejects=0,exteriorPruned=0;
- const {n,C}=S,m=C.length,result=(status,extra={})=>({status,work,nodes,forced,pairQueries,pairExits,pairRefusals,branches,best,phaseBranches,phaseColumns,dualBound,dualBank,dualPruned,dualRejects,exteriorPruned,...extra});
+ let work=0,stop=Symbol(),pay=(v=1)=>{if(v>cap-work)throw stop;externalPay(v);work+=v},nodes=0,forced=0,pairQueries=0,pairExits=0,pairRefusals=0,branches=0,best=0,phaseBranches=0,phaseColumns=0,dualBound=null,dualBank=null,dualPruned=0,dualRejects=0,exteriorPruned=0,frontierVisits=0;
+ const {n,C}=S,m=C.length,result=(status,extra={})=>({status,work,nodes,forced,pairQueries,pairExits,pairRefusals,branches,best,phaseBranches,phaseColumns,dualBound,dualBank,dualPruned,dualRejects,exteriorPruned,frontierVisits,...extra});
  try{
   ck(n%3===0,"uniform source");Bidi.replay(S,L,pay);Bidi.replay(S,R,pay);
   let a=new Set(L),b=new Set(R.filter(i=>!a.has(i))),U=[...new Set([...L,...R,...third])],post=Array.from({length:n},()=>[]),active=new Uint8Array(m),live=new Uint8Array(n).fill(1),kind=new Uint8Array(m),left=0,right=0,extra=0;pay(n+m+U.length);
   let K=opt.maxOutside??null,D=null,usedSlack=0,usedOutside=0;ck(K===null||Number.isSafeInteger(K)&&K>=0,'outside count scope');if(opt.dual){ck(K!==null&&!opt.omittedProof,'dual bounded proof scope');D=exteriorDual(S,L,R,opt.dual,K,pay);dualBound=D.bound;if(D.budget<0)return result('REFUSED');let allowed=new Set(D.bank);for(let k=U.length-1;k>=0;k--){pay();if(!allowed.has(U[k])){U.splice(k,1);dualPruned++}}dualBank=U.length}ck(K===null||!opt.omittedProof,'bounded exterior not global omitted proof');
   for(let i of U){pay();ck(i>=0&&i<m,"original bank id");active[i]=1;kind[i]=a.has(i)?1:b.has(i)?2:3;if(kind[i]===1)left++;else if(kind[i]===2)right++;else extra++;for(let r of C[i]){pay();post[r].push(i)}}
   let omitted=null,failure=0n,coreRows=0,W=1+Math.ceil(m/32);if(opt.omittedProof){omitted=Array.from({length:n},()=>[]);pay(n+m);for(let i=0;i<m;i++){pay();if(kind[i])continue;for(let r of C[i]){pay();omitted[r].push(i)}}}
+  let frontier=[],outsideFrontier=[],cut=0,outsideCut=false,mark=m+U.length+1;if(K!==null&&opt.dualFrontier){frontier=D?U.slice().sort((a,b)=>{pay();return D.slack[b]-D.slack[a]||a-b}):[];outsideFrontier=U.filter(i=>{pay();return kind[i]===3})}
   function outsideRow(r){if(!omitted)return 0n;let mask=0n;coreRows++;for(let i of omitted[r]){pay(W);if(C[i].every(q=>{pay();return live[q]}))mask|=1n<<BigInt(i)}return mask}
   function outsideCore(rows){let mask=0n;for(let r=0;r<n;r++){pay(W);if(rows>>BigInt(r)&1n)mask|=outsideRow(r)}return mask}
   let deg=Int32Array.from(post,q=>q.length),buckets=Array.from({length:Math.max(0,...post.map(p=>p.length))+1},()=>new Set()),chosen=[],trail=[],remaining=n;for(let r=0;r<n;r++){pay();buckets[deg[r]].add(r)}
   function remove(i){pay();if(!active[i])return;active[i]=0;trail.push(i);if(kind[i]===1)left--;else if(kind[i]===2)right--;else extra--;for(let r of C[i]){pay();if(live[r])buckets[deg[r]].delete(r);deg[r]--;if(live[r])buckets[deg[r]].add(r)}}
   function select(i){ck(active[i],"boundary choice");pay();chosen.push(i);if(K!==null)usedOutside+=Number(kind[i]===3);if(D)usedSlack+=D.slack[i];for(let r of C[i]){pay();ck(live[r],"boundary disjoint");live[r]=0;buckets[deg[r]].delete(r);remaining--;trail.push(-r-1)}for(let r of C[i])for(let j of post[r])remove(j)}
-  function undo(t,c){while(trail.length>t){let i=trail.pop();pay();if(i<0){let r=-i-1;live[r]=1;remaining++;buckets[deg[r]].add(r)}else{active[i]=1;if(kind[i]===1)left++;else if(kind[i]===2)right++;else extra++;for(let r of C[i]){pay();if(live[r])buckets[deg[r]].delete(r);deg[r]++;if(live[r])buckets[deg[r]].add(r)}}}if(K!==null||D)for(let j=chosen.length-1;j>=c;j--){pay();let i=chosen[j];if(K!==null)usedOutside-=Number(kind[i]===3);if(D)usedSlack-=D.slack[i]}chosen.length=c}
+  function undo(t,c){while(trail.length>t){let i=trail.pop();pay();if(i===mark){outsideCut=false}else if(i>=m){cut=i-m}else if(i<0){let r=-i-1;live[r]=1;remaining++;buckets[deg[r]].add(r)}else{active[i]=1;if(kind[i]===1)left++;else if(kind[i]===2)right++;else extra++;for(let r of C[i]){pay();if(live[r])buckets[deg[r]].delete(r);deg[r]++;if(live[r])buckets[deg[r]].add(r)}}}if(K!==null||D)for(let j=chosen.length-1;j>=c;j--){pay();let i=chosen[j];if(K!==null)usedOutside-=Number(kind[i]===3);if(D)usedSlack-=D.slack[i]}chosen.length=c}
+  function reduceBudget(){
+   if(usedOutside>K||D&&usedSlack>D.budget)return false;
+   if(opt.dualFrontier){
+    if(D&&cut<frontier.length&&D.slack[frontier[cut]]>D.budget-usedSlack){trail.push(m+cut);pay();while(cut<frontier.length&&D.slack[frontier[cut]]>D.budget-usedSlack){pay();frontierVisits++;let i=frontier[cut++];if(active[i]){dualPruned++;remove(i)}}}
+    if(usedOutside===K&&!outsideCut){trail.push(mark);outsideCut=true;pay();for(let i of outsideFrontier){pay();frontierVisits++;if(active[i]){exteriorPruned++;remove(i)}}}
+   }else for(let i of U){pay();if(active[i]&&(usedOutside===K&&kind[i]===3||D&&D.slack[i]>D.budget-usedSlack)){if(D&&D.slack[i]>D.budget-usedSlack)dualPruned++;else exteriorPruned++;remove(i)}}
+   return true;
+  }
   function pair(){
    let LL=L.filter(i=>{pay();return active[i]}),RR=R.filter(i=>{pay();return active[i]&&!a.has(i)});pairQueries++;
    let k=knownMeet(S,LL,RR,Array.from(live),pay);if(k.status==="POINT"){pairExits++;return {witness:chosen.concat(k.chosen),leftPath:k.leftPath,rightPath:k.rightPath,meetPath:chosen.slice()}}
@@ -166,7 +175,7 @@ function bankMeet(S,L,R,third,cap=200000,opt={},externalPay=()=>{}){
    let row=-1,d=0;
    for(;;){
     best=Math.max(best,chosen.length);
-    if(K!==null){if(usedOutside>K||D&&usedSlack>D.budget){dualRejects++;undo(t,c);return null}for(let i of U){pay();if(active[i]&&(usedOutside===K&&kind[i]===3||D&&D.slack[i]>D.budget-usedSlack)){if(D&&D.slack[i]>D.budget-usedSlack)dualPruned++;else exteriorPruned++;remove(i)}}}
+    if(K!==null&&!reduceBudget()){dualRejects++;undo(t,c);return null}
     if(!remaining)return {witness:chosen.slice(),leftPath:[],rightPath:[],meetPath:chosen.slice()};
     for(d=0;d<buckets.length;d++){pay();if(buckets[d].size){row=buckets[d].values().next().value;break}}
     if(!d||!omitted&&3*(left+right+extra)<remaining){if(!d&&omitted)proof|=outsideRow(row);undo(t,c);failure=proof;return null}
@@ -192,7 +201,7 @@ function bankMeet(S,L,R,third,cap=200000,opt={},externalPay=()=>{}){
    }
    let rr=row,minExtra=Infinity;
    for(let r of buckets[d]){pay();let count=0;for(let i of post[r]){pay();if(active[i]&&kind[i]===3)count++}if(count<minExtra){minExtra=count;rr=r}if(!count)break}
-   let options=post[rr].filter(i=>{pay();return active[i]});options.sort((i,j)=>{pay();return Number(kind[i]===3)-Number(kind[j]===3)||i-j});
+   let options=post[rr].filter(i=>{pay();return active[i]});options.sort((i,j)=>{pay();return (opt.dualOrder&&D?D.slack[i]-D.slack[j]:0)||Number(kind[i]===3)-Number(kind[j]===3)||i-j});
    let mid=trail.length,cm=chosen.length;if(omitted)proof|=outsideRow(rr);
    for(let i of options){branches++;select(i);let z=dfs();if(z)return z;proof|=failure;undo(mid,cm)}
    undo(t,c);failure=proof;return null
@@ -806,7 +815,7 @@ function dualExteriorCampaign(){
   let L=pack(),R=pack(),U=new Set(L.concat(R)),K=rnd(6),yes=false,Q=12,y=Array(n).fill(-Q);
   for(let k=0;k<3;k++)for(let r=0;r<n;r++){if(!S.post[r].length)continue;let room=Math.min(...S.post[r].map(i=>(U.has(i)?0:Q)-C[i].reduce((a,q)=>a+y[q],0)));y[r]+=Math.min(room,rnd(Q+1))}
   let cert={scale:Q,weights:y};for(let x=0;x<2**m;x++){T.subsets++;let mask=0n,ok=true,outside=0;for(let i=0;i<m;i++)if(x>>i&1){let z=C[i].reduce((a,r)=>a|1n<<BigInt(r),0n);if(mask&z){ok=false;break}mask|=z;outside+=Number(!U.has(i))}if(ok&&outside<=K&&mask===(1n<<BigInt(n))-1n)yes=true}
-  let opt={maxOutside:K,dual:cert,dualRowBound:true},D=C.map((_,i)=>i),z=bankMeet(S,L,R,D,1e7,opt);ck(z.status!=="UNKNOWN"&&(z.status==="WITNESS")===yes,"dual bank bounded original oracle");ck(bankMeet(S,L,R,D,z.work-1,opt).status==="UNKNOWN","dual bank cap");T.queries++;T.positive+=Number(yes);T.pruned+=z.dualPruned;T.rejected+=z.dualRejects;T.caps++;T.sources++
+  let opt={maxOutside:K,dual:cert,dualRowBound:true,dualFrontier:true},D=C.map((_,i)=>i),z=bankMeet(S,L,R,D,1e7,opt);ck(z.status!=="UNKNOWN"&&(z.status==="WITNESS")===yes,"dual bank bounded original oracle");ck(bankMeet(S,L,R,D,z.work-1,opt).status==="UNKNOWN","dual bank cap");T.queries++;T.positive+=Number(yes);T.pruned+=z.dualPruned;T.rejected+=z.dualRejects;T.caps++;T.sources++
  }return T
 }
 module.exports={exteriorDual,dualExteriorCampaign,binaryRowImplications,binaryRowCampaign,boxClosureCampaign,integerGuardCampaign,integerPairCycles,integerCycleCampaign,pairConflictCores,pairCoreCampaign,bankProofCampaign,neutralMeet,neutralCampaign,signedCoreCampaign,prepare,pull,campaign,bankMeet,bankMeetCampaign,knownMeet,knownCampaign,boundaryQuotient,affinePull,affineCampaign,affineBank,affineBankCampaign,bankPullCampaign,directedMeet,directedCampaign,destinationReceipt,threeBankPullCampaign};
