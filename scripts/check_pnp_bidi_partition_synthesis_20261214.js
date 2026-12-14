@@ -143,12 +143,13 @@ function bankCampaign(){
 // omitted original columns false; propagate both ways through original
 // exact-one rows. Explanation K means every full source witness uses
 // at least one original column in K. No source witness => possibly K=0.
-function omittedCore(S,support,pay=()=>{}){
+function omittedCore(S,support,pay=()=>{},opt={}){
  let {n,C,post}=S,m=C.length,W=1+Math.ceil(m/32),v=new Int8Array(m).fill(-1),why=Array(m).fill(0n),deg=Int32Array.from(post,p=>p.length),selected=new Int32Array(n).fill(-1),lost=Array(n).fill(0n),queue=[],at=0,conflict=null;pay(m+n);
  function force(i,b,h){pay(W);if(v[i]>=0){if(v[i]!==b)conflict=why[i]|h;return}v[i]=b;why[i]=h;
   for(let r of C[i]){pay(W);if(b){if(selected[r]>=0){conflict=why[selected[r]]|h;return}selected[r]=i}else{deg[r]--;lost[r]|=h}queue.push(r)}
  }
  for(let i=0;i<m;i++){pay();if(!support.has(i))force(i,0,1n<<BigInt(i))}
+ for(let i of opt.pins??[]){pay();ck(support.has(i),'original pinned support');force(i,1,0n);if(conflict!==null)return {status:'CORE',mask:conflict}}
  for(let r=0;r<n;r++){pay();queue.push(r)}
  while(at<queue.length){let r=queue[at++];pay();if(selected[r]>=0){let i=selected[r];for(let j of post[r]){pay();if(j!==i)force(j,0,why[i]);if(conflict!==null)return {status:"CORE",mask:conflict}}}
   else if(deg[r]===0)return {status:"CORE",mask:lost[r]};
@@ -156,7 +157,44 @@ function omittedCore(S,support,pay=()=>{}){
  }
  let chosen=[];for(let i=0;i<m;i++){pay();if(v[i]===1)chosen.push(i)}
  if(chosen.length*3===n){replay(S,chosen,pay);return {status:"WITNESS",chosen}}
+ if(opt.branch){let row=-1,best=Infinity;for(let r=0;r<n;r++){pay();if(selected[r]<0&&deg[r]<best){best=deg[r];row=r}}ck(row>=0&&best>=2,"open original requirement");let choices=post[row].filter(i=>{pay();return v[i]!==0});ck(choices.length===best,"live branch cover");return {status:"OPEN",row,choices,lost:lost[row]}}
  return {status:"OPEN"}
+}
+function omittedBranchCore(S,support,cap=2000000,opt={},externalPay=()=>{}){
+ let work=0,stop=Symbol(),nodes=0,leaves=0,joins=0,peak=0,pins=[],W=1+Math.ceil(S.C.length/32),pay=(v=1)=>{if(v>cap-work)throw stop;externalPay(v);work+=v},out=(status,e={})=>({status,work,nodes,leaves,joins,peak,...e});
+ try{
+  function go(){pay(W);nodes++;peak=Math.max(peak,pins.length);if(nodes>(opt.nodes??65536))throw stop;
+   let z=omittedCore(S,support,pay,{pins,branch:true});if(z.status==="WITNESS")return z;
+   if(z.status==="CORE"){leaves++;return z}
+   // The lost mask proves that, absent those omitted original columns,
+   // any full continuation must select one of the live row alternatives.
+   let mask=z.lost;for(let i of z.choices){pay(W);pins.push(i);let v=go();pins.pop();if(v.status==="WITNESS")return v;mask|=v.mask;joins++}
+   return {status:"CORE",mask}
+  }
+  let z=go();if(z.status==="WITNESS")return out("WITNESS",{chosen:z.chosen});for(let i of support){pay(W);ck(!(z.mask>>BigInt(i)&1n),"omitted proof source disjoint")}return out("CORE",{mask:z.mask});
+ }catch(e){if(e===stop)return out("UNKNOWN");throw e}
+}
+function branchCoreCampaign(){
+ let seed=369908,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n},T={sources:0,subsets:0,cores:0,empty:0,witnesses:0,joins:0,branchProofs:0,caps:0};
+ for(let t=0;t<500;t++){let n=3*(1+rnd(4)),m=1+rnd(13),C=Array.from({length:m},()=>{let a=new Set();while(a.size<3)a.add(rnd(n));return [...a]}),S=source(n,C),support=new Set(C.map((_,i)=>i).filter(()=>rnd(3)!==0)),z=omittedBranchCore(S,support,1e7),H=[],bank=false;
+  for(let a=0;a<2**m;a++){T.subsets++;let rows=new Set(),ok=true,inside=true;for(let j=0;j<m;j++)if(a>>j&1){if(!support.has(j))inside=false;for(let r of C[j]){if(rows.has(r))ok=false;rows.add(r)}}if(ok&&rows.size===n){H.push(BigInt(a));if(inside)bank=true}}
+  ck(z.status!=="UNKNOWN"&&(z.status==="WITNESS")===bank,"branch omitted bank exact");if(z.status==="CORE"){ck(H.every(x=>Boolean(x&z.mask)),"branch original omitted implication");T.cores++;T.empty+=Number(z.mask===0n);T.branchProofs+=Number(z.joins>0)}else{ck(z.chosen.every(i=>support.has(i)),"original bank witness");T.witnesses++}
+  ck(omittedBranchCore(S,support,z.work-1).status==="UNKNOWN","branch omitted cap");T.caps++;T.joins+=z.joins;T.sources++
+ }
+ return T;
+}
+function coreBankContinuation(S,parents,cap=2000000,opt={},externalPay=()=>{}){
+ let work=0,stop=Symbol(),pay=(v=1)=>{if(v>cap-work)throw stop;externalPay(v);work+=v},support=new Set(),history=[],rounds=0;
+ let out=(status,e={})=>({status,work,rounds,bank:[...support],history,...e});
+ try{for(let a of parents){replay(S,a,pay);for(let i of a){pay();support.add(i)}}
+  while(rounds<(opt.rounds??64)){rounds++;let z=omittedBranchCore(S,support,Math.min(opt.probeCap??cap,cap-work),{nodes:opt.nodes??65536},pay);let h={status:z.status,work:z.work,nodes:z.nodes,joins:z.joins,bank:support.size};history.push(h);
+   if(z.status==="WITNESS"){replay(S,z.chosen,pay);return out("WITNESS",{chosen:z.chosen})}
+   if(z.status==="UNKNOWN")return out("UNKNOWN");if(!z.mask){h.core=[];return out("EMPTY")}
+   let ids=[];for(let b=z.mask;b;){pay();let k=b&-b;b^=k;let i=k.toString(2).length-1;ck(!support.has(i),"new original core column");ids.push(i)}
+   h.core=ids;let old=support.size;for(let i of ids.slice(0,opt.coreWidth??ids.length)){pay();support.add(i)}h.added=support.size-old;
+   if(!h.added)return out("UNKNOWN");
+  }return out("UNKNOWN");
+ }catch(e){if(e===stop)return out("UNKNOWN");throw e}
 }
 function omittedCampaign(){
  let seed=369813,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n},T={sources:0,subsets:0,cores:0,empty:0,witnesses:0,open:0};
@@ -278,5 +316,5 @@ function wideCampaign(opt={},cap=2000000,receiver=acquire){
  let z=receiver(n,C,cap,{seed:369+t,...opt});results.push({n,d,t,...z})
  }return results
 }
-module.exports={source,replay,join,campaign,acquire,wideCampaign,bankCover,bankCampaign,omittedCore,omittedCampaign};
-if(require.main===module)console.log(JSON.stringify({small:campaign(),bank:bankCampaign(),omitted:omittedCampaign(),wide:wideCampaign()}));
+module.exports={omittedBranchCore,branchCoreCampaign,coreBankContinuation,source,replay,join,campaign,acquire,wideCampaign,bankCover,bankCampaign,omittedCore,omittedCampaign};
+if(require.main===module)console.log(JSON.stringify({small:campaign(),bank:bankCampaign(),omitted:omittedCampaign(),branchCore:branchCoreCampaign(),wide:wideCampaign()}));
