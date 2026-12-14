@@ -1080,3 +1080,90 @@ module CompositionalOrdinal where
 
     exact : (x : Fine) → reopen (observe x) ≡ x
     exact (w , p) rewrite geometryReadback w = refl
+
+
+------------------------------------------------------------------------
+-- A residual may control the admission of a new scale even if it
+-- is invisible to the present consumer. Use the ORIGINAL dependency,
+-- reachability and future-language owners. This is a declared finite
+-- promotion fixture, not a historical stage or external relay rule.
+------------------------------------------------------------------------
+import DASHI.Core.TypedDependencyCore as PromotionDependency
+import DASHI.Core.AdmissibleReachability as PromotionReach
+import DASHI.Core.FutureObservationLanguageQuotientExact as PromotionFuture
+
+module GuardedPromotionFixture where
+
+  T : Set
+  T = Base.TriTruth
+
+  data State : Set where
+    ready : T → T → State
+    carried : T → T → T → State
+
+  data Action : Set where
+    promote : Action
+
+  admission : State → Action → Set
+  admission (ready x r) promote = r ≡ F.triOne
+  admission (carried x r fresh) promote = ⊥
+
+  target : State → State
+  target (ready x r) = carried x r F.triOne
+  target (carried x r fresh) = carried x r fresh
+
+  system : PromotionDependency.DependentActionSystem State Action
+  system = record
+    { Precondition = admission
+    ; Postcondition = λ before action after → after ≡ target before
+    ; actionLabel = λ _ → "guarded fixture scale promotion" }
+
+  visible : State → T
+  visible (ready x r) = x
+  visible (carried x r fresh) = x
+
+  good bad : State
+  good = ready F.triZero F.triOne
+  bad = ready F.triZero F.triZero
+
+  samePresent : visible good ≡ visible bad
+  samePresent = refl
+
+  admitted : PromotionDependency.AdmissibleAction system good promote
+  admitted = record
+    { precondition = refl
+    ; after = carried F.triZero F.triOne F.triOne
+    ; postcondition = refl
+    ; dependencyReceipt = "actual residual is one; fresh coordinate retained" }
+
+  goodFuture : PromotionFuture.FutureObservation system visible good
+    (promote OrdList.∷ OrdList.[]) F.triZero
+  goodFuture = PromotionFuture.futureObservation
+    (carried F.triZero F.triOne F.triOne)
+    (PromotionReach.executesCons admitted PromotionReach.executesNil) refl
+
+  badNoAdmission : F.triZero ≡ F.triOne → ⊥
+  badNoAdmission ()
+
+  noBadFuture : PromotionFuture.FutureObservation system visible bad
+    (promote OrdList.∷ OrdList.[]) F.triZero → ⊥
+  noBadFuture (PromotionFuture.futureObservation after
+    (PromotionReach.executesCons step rest) eq) =
+    badNoAdmission (PromotionDependency.precondition step)
+
+  notFutureEquivalent :
+    PromotionFuture.FutureObservationEquivalent system visible good bad → ⊥
+  notFutureEquivalent equiv = noBadFuture
+    (PromotionFuture.forward
+      (PromotionFuture.sameFutureLanguage equiv
+        (promote OrdList.∷ OrdList.[]) F.triZero) goodFuture)
+
+  -- The actual source pair, including the hidden guard, can be
+  -- reopened from the promoted state in this particular fixture.
+  reopenSource : State → State
+  reopenSource (ready x r) = ready x r
+  reopenSource (carried x r fresh) = ready x r
+
+  promotionReadback : (x r : T) →
+    reopenSource (target (ready x r)) ≡ ready x r
+  promotionReadback x r = refl
