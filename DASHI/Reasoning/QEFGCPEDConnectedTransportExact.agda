@@ -4319,3 +4319,68 @@ cubicalDimensionAntipode (x Vec.∷ xs) =
 -- projective chart; the geometric and finite-field incidences differ.
 cubeProjectiveSupportCounts : 13 ≡ 3 + 6 + 4
 cubeProjectiveSupportCounts = CubeProjective.exactThirteenBySupport
+
+
+-- The relative coordinate distinguishes EXACTLY the simultaneous
+-- role/flag orbits: equality is equivalent to reopening in the other
+-- role. The raw C3 action remains free; the diagonal quotient is fixed.
+relativeFlagFibreForward : ∀ r s f g →
+  roleUnframe r f ≡ roleUnframe s g →
+  roleFrame s (roleUnframe r f) ≡ g
+relativeFlagFibreForward r s f g eq =
+  trans (cong (roleFrame s) eq) (relativeFlagReopen s g)
+
+relativeFlagFibreBackward : ∀ r s f g →
+  roleFrame s (roleUnframe r f) ≡ g →
+  roleUnframe r f ≡ roleUnframe s g
+relativeFlagFibreBackward r s f g eq =
+  trans (sym (relativeFlagClose s (roleUnframe r f)))
+    (cong (roleUnframe s) eq)
+
+-- Gaussian subspace count recurrence (RREF pivot split); rank-five
+-- concrete values. This is a count calculator, not a general typed
+-- enumeration of every finite-field subspace.
+cubicalPow3 : Nat → Nat
+cubicalPow3 zero = 1
+cubicalPow3 (suc n) = 3 * cubicalPow3 n
+
+projectiveSubspaceCount : Nat → Nat → Nat
+projectiveSubspaceCount zero zero = 1
+projectiveSubspaceCount zero (suc k) = 0
+projectiveSubspaceCount (suc n) zero = 1
+projectiveSubspaceCount (suc n) (suc k) =
+  projectiveSubspaceCount n (suc k) +
+  cubicalPow3 (n ∸ k) * projectiveSubspaceCount n k
+
+rankFiveProjectiveCounts : List Nat
+rankFiveProjectiveCounts = projectiveSubspaceCount 5 1 ∷
+  projectiveSubspaceCount 5 2 ∷ projectiveSubspaceCount 5 3 ∷
+  projectiveSubspaceCount 5 4 ∷ projectiveSubspaceCount 5 5 ∷ []
+
+rankFiveProjectiveCountsExact :
+  rankFiveProjectiveCounts ≡ 121 ∷ 1210 ∷ 1210 ∷ 121 ∷ 1 ∷ []
+rankFiveProjectiveCountsExact = refl
+
+-- Explicit oriented native four-cycle across the core/shell boundary.
+-- Four adjacent moves use original HypervoxelAdjacent constructors;
+-- each endpoint is shared, so an oriented unit circulation balances.
+cubeFlowX : Fabric.Ternary27Point
+cubeFlowX = Fabric.ternary27Point SSP.sspPosOne SSP.sspZero SSP.sspZero
+
+cubeFlowY : Fabric.Ternary27Point
+cubeFlowY = Fabric.ternary27Point SSP.sspZero SSP.sspPosOne SSP.sspZero
+
+cubeFlowXY : Fabric.Ternary27Point
+cubeFlowXY = Fabric.ternary27Point SSP.sspPosOne SSP.sspPosOne SSP.sspZero
+
+cubeFlowFirst : Fabric.HypervoxelAdjacent Fabric.origin cubeFlowX
+cubeFlowFirst = Fabric.adjacentX Fabric.zeroToPos
+
+cubeFlowSecond : Fabric.HypervoxelAdjacent cubeFlowX cubeFlowXY
+cubeFlowSecond = Fabric.adjacentY Fabric.zeroToPos
+
+cubeFlowThird : Fabric.HypervoxelAdjacent cubeFlowXY cubeFlowY
+cubeFlowThird = Fabric.adjacentX Fabric.posToZero
+
+cubeFlowFourth : Fabric.HypervoxelAdjacent cubeFlowY Fabric.origin
+cubeFlowFourth = Fabric.adjacentY Fabric.posToZero
