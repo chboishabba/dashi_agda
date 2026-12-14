@@ -599,3 +599,165 @@ module RecursiveWitness
       (FaceEvidence left right child → ⊥) →
       CollectiveJoin left right child → ⊥
     noFaceNoJoin absent witness = absent (face witness)
+
+  ----------------------------------------------------------------------
+  -- Differentiated composition (DASHI, 14 Dec 2026).
+  -- Whole-source equality above is the same-root specialization.
+  -- Distinct sources may coexist: agree on shared original IDs and
+  -- retain every inherited row. New constitutive evidence is separate.
+  -- See the roadmap for Irigaray, Two-Eyed Seeing, Kant/Lacan/Zizek,
+  -- and the epistemic-power and attached-face owners.
+  ----------------------------------------------------------------------
+
+  module WithSituatedComposition
+      (Id : Set) (Value : Id → Set)
+      (rows : Payload → (i : Id) → Maybe (Value i))
+      (Scope : Set)
+      (MayRelay : Witness → Witness → Scope → Set)
+      (FaceEvidence : Witness → Witness → Witness → Scope → Set) where
+
+    Rows : Set
+    Rows = (i : Id) → Maybe (Value i)
+
+    inherited : Witness → Rows
+    inherited w = rows (reopen w)
+
+    Retains : Rows → Rows → Set
+    Retains a c = (i : Id) (v : Value i) → a i ≡ just v → c i ≡ just v
+
+    Overlap : Rows → Rows → Set
+    Overlap a b = (i : Id) (v w : Value i) →
+      a i ≡ just v → b i ≡ just w → v ≡ w
+
+    NoFabricated : Rows → Rows → Rows → Set
+    NoFabricated a b c = (i : Id) (v : Value i) →
+      c i ≡ just v → (a i ≡ just v) ⊎ (b i ≡ just v)
+
+    justInjective : ∀ {A : Set} {a b : A} → just a ≡ just b → a ≡ b
+    justInjective refl = refl
+
+    retainsImplyOverlap : ∀ {a b c : Rows} →
+      Retains a c → Retains b c → Overlap a b
+    retainsImplyOverlap l r i v w av bw =
+      justInjective (trans (sym (l i v av)) (r i w bw))
+
+    mergeCell : ∀ {A : Set} → Maybe A → Maybe A → Maybe A
+    mergeCell nothing b = b
+    mergeCell (just a) b = just a
+
+    mergeRows : Rows → Rows → Rows
+    mergeRows a b i = mergeCell (a i) (b i)
+
+    cellRetainsLeft : ∀ {A : Set} (a b : Maybe A) (v : A) →
+      a ≡ just v → mergeCell a b ≡ just v
+    cellRetainsLeft nothing b v ()
+    cellRetainsLeft (just a) b v eq = eq
+
+    cellRetainsRight : ∀ {A : Set} (a b : Maybe A) (v : A) →
+      b ≡ just v →
+      ((x y : A) → a ≡ just x → b ≡ just y → x ≡ y) →
+      mergeCell a b ≡ just v
+    cellRetainsRight nothing b v eq agree = eq
+    cellRetainsRight (just a) b v eq agree =
+      cong just (agree a v refl eq)
+
+    cellNoFabricated : ∀ {A : Set} (a b : Maybe A) (v : A) →
+      mergeCell a b ≡ just v → (a ≡ just v) ⊎ (b ≡ just v)
+    cellNoFabricated nothing b v eq = inj₂ eq
+    cellNoFabricated (just a) b v eq = inj₁ eq
+
+    mergeRetainsLeft : (a b : Rows) → Retains a (mergeRows a b)
+    mergeRetainsLeft a b i v = cellRetainsLeft (a i) (b i) v
+
+    mergeRetainsRight : (a b : Rows) → Overlap a b →
+      Retains b (mergeRows a b)
+    mergeRetainsRight a b agree i v eq =
+      cellRetainsRight (a i) (b i) v eq (agree i)
+
+    mergeNoFabricated : (a b : Rows) → NoFabricated a b (mergeRows a b)
+    mergeNoFabricated a b i v = cellNoFabricated (a i) (b i) v
+
+    cellUnique : ∀ {A : Set} (a b c : Maybe A) →
+      ((v : A) → a ≡ just v → c ≡ just v) →
+      ((v : A) → b ≡ just v → c ≡ just v) →
+      ((v : A) → c ≡ just v → (a ≡ just v) ⊎ (b ≡ just v)) →
+      c ≡ mergeCell a b
+    cellUnique (just a) b c l r exact = l a refl
+    cellUnique nothing (just b) c l r exact = r b refl
+    cellUnique nothing nothing nothing l r exact = refl
+    cellUnique nothing nothing (just c) l r exact with exact c refl
+    ... | inj₁ ()
+    ... | inj₂ ()
+
+    exactUnionUnique : ∀ {a b c : Rows} →
+      Retains a c → Retains b c → NoFabricated a b c →
+      (i : Id) → c i ≡ mergeRows a b i
+    exactUnionUnique {a} {b} {c} l r exact i =
+      cellUnique (a i) (b i) (c i) (l i) (r i) (exact i)
+
+    -- This plan is an exact inherited source union, NOT a new accepted
+    -- witness, permission to disclose, or proof of a domain-specific face.
+    plan : (a b : Rows) → Overlap a b →
+      Σ Rows (λ c → Retains a c × (Retains b c × NoFabricated a b c))
+    plan a b agree = mergeRows a b ,
+      (mergeRetainsLeft a b ,
+        (mergeRetainsRight a b agree , mergeNoFabricated a b))
+
+    record SituatedLink (parent child : Witness) (scope : Scope) : Set where
+      field
+        nextMatches : InvitationMatches (next parent) (Witness.term child)
+        retained : Retains (inherited parent) (inherited child)
+        permitted : MayRelay parent child scope
+
+    record SituatedJoin (left right child : Witness) (scope : Scope) : Set where
+      field
+        leftLink : SituatedLink left child scope
+        rightLink : SituatedLink right child scope
+        noFabricatedInherited :
+          NoFabricated (inherited left) (inherited right) (inherited child)
+        collective : FaceEvidence left right child scope
+
+    joinOverlap : ∀ {l r c scope} → SituatedJoin l r c scope →
+      Overlap (inherited l) (inherited r)
+    joinOverlap j = retainsImplyOverlap
+      (SituatedLink.retained (SituatedJoin.leftLink j))
+      (SituatedLink.retained (SituatedJoin.rightLink j))
+
+    joinExactUnion : ∀ {l r c scope} → SituatedJoin l r c scope →
+      (i : Id) → inherited c i ≡ mergeRows (inherited l) (inherited r) i
+    joinExactUnion j = exactUnionUnique
+      (SituatedLink.retained (SituatedJoin.leftLink j))
+      (SituatedLink.retained (SituatedJoin.rightLink j))
+      (SituatedJoin.noFabricatedInherited j)
+
+    blockedOverlap : ∀ {l r c scope} →
+      (Overlap (inherited l) (inherited r) → ⊥) →
+      SituatedJoin l r c scope → ⊥
+    blockedOverlap conflict j = conflict (joinOverlap j)
+
+    blockedLeftUse : ∀ {l r c scope} →
+      (MayRelay l c scope → ⊥) → SituatedJoin l r c scope → ⊥
+    blockedLeftUse refused j =
+      refused (SituatedLink.permitted (SituatedJoin.leftLink j))
+
+    blockedRightUse : ∀ {l r c scope} →
+      (MayRelay r c scope → ⊥) → SituatedJoin l r c scope → ⊥
+    blockedRightUse refused j =
+      refused (SituatedLink.permitted (SituatedJoin.rightLink j))
+
+    blockedCollective : ∀ {l r c scope} →
+      (FaceEvidence l r c scope → ⊥) → SituatedJoin l r c scope → ⊥
+    blockedCollective refused j = refused (SituatedJoin.collective j)
+
+    -- Every hop must pay its own scope; never derive permission by
+    -- transitivity of source agreement. Missing evidence is not refusal.
+    data SituatedChain : Witness → Witness → Set where
+      stay : ∀ {w} → SituatedChain w w
+      hop : ∀ {a b c} (scope : Scope) →
+        SituatedLink a b scope → SituatedChain b c → SituatedChain a c
+
+    chainRetains : ∀ {a b} → SituatedChain a b →
+      Retains (inherited a) (inherited b)
+    chainRetains stay i v eq = eq
+    chainRetains (hop scope link rest) i v eq =
+      chainRetains rest i v (SituatedLink.retained link i v eq)
