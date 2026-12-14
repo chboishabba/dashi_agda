@@ -3249,5 +3249,15 @@
     "validation": "11146 locally executed exact rational/Laurent assertions; blob 0b09972e1b6e1829f198f370498d66fd64db7d30; no continuous integration/kernel",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "latestPerronRowOccupationTG154": {
+    "entryHead": "cf8aea58e92c2210c5d40e371db411db9999b211",
+    "owner": "Docs/physics/YMClayP408PerronRowOccupation20261214.md",
+    "status": "partialPaid",
+    "derived": "Exact original one-row mixed virial producer with local UV moments and contact transport; Perron force/centered excitation as conditional row components; original periodic near-static weighted single-copy occupation estimate",
+    "remaining": "Common normalized signed separated force/correction Gram or direct P.408; calibrated collective constant and weighted high occupation not paid; whole-proof crosswalk unchanged",
+    "validation": "20988 locally executed exact rational assertions PASS; blob 8343a821f40334eff17f26c3f19c3700b01576bd; no continuous integration/kernel",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }
