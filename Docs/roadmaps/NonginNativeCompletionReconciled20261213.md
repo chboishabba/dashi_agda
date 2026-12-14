@@ -2289,3 +2289,149 @@ transitions, unbounded changing charts, affordable domain-key
 discovery, source-row dual reopening, incremental and connected
 separator acquisition, kernel acceptance. No external relay,
 physical, philosophical or Clay theorem promoted.
+
+
+## Selected face-mediated carry: exact residual fibre and recursive readback
+
+14 December 2026. Johl Brown / DASHI, ChatGPT-assisted. Entry
+83545e6564e116bdf722c4f8962316a433d34293. User supplied the arbitrary
+rank, compositional-wave and Clay residual-sufficiency crosswalk.
+Original [PolySign discrete-wave/infinite-depth crosswalk](../papers/PolySignDiscreteWaveInfiniteDepthCrosswalk20261206.md),
+[Clay residual dichotomy](../../DASHI/Core/Clay369ResidualSufficiencyDichotomyExact.agda),
+[carry-memory receipt](../../DASHI/Reasoning/CarryMemorySubvoxelReceipt.agda)
+and [guarded stage topology](../../DASHI/Foundations/StageZeroToTwelveTransitionCore.agda)
+inspected. They distinguish arithmetic carry, admission, future
+sufficiency, coordinate towers and conductor towers. The original
+stage 9->10 edge remains structural only; its actual valuation,
+memory, learning and authority conditions are not discharged here.
+This tranche specializes the existing concrete selected face law,
+not an invented psychological admission guard.
+
+### Original geometry and law
+
+Reuse
+[structured three-cell synthesis](../../DASHI/Reasoning/TrialecticThreeCellHyperformSynthesisExact.agda),
+[Grothendieck T18 descent](../../DASHI/Reasoning/TrialecticGrothendieckThreeCellDescentExact.agda),
+[boundary-anchored mediation](../../DASHI/Reasoning/TrialecticGrothendieckBoundaryAnchoredMediationExact.agda),
+[original next-depth carry](../../DASHI/Reasoning/TrialecticThreeCellCarryDepthExact.agda)
+and [original C3 boundary action](../../DASHI/Mathematics/Symmetry/TrialecticT18CyclicBoundaryActionExact.agda).
+The concrete law is the actual selectedMediation/selectedFaceLaw
+in [QEF connected transport](https://github.com/chboishabba/dashi_agda/blob/1d06aadd9ddba8224d01089bd88d1cb37424d4d8/DASHI/Reasoning/QEFGCPEDConnectedTransportExact.agda)
+at the inspected #1598 head, source lines around 1253--1320:
+sum of participant x coordinates, sum of participant y coordinates,
+and independent face tag (reciprocal +1, underdetermined 0,
+coercive -1). This is a declared finite mathematical mediator,
+NOT original DuPont/Redding semantics or independently supplied QEF
+predicate. Retain original Johl Brown/DASHI geometry attribution and
+the distinct DuPont/Redding source authorship already recorded there.
+The selected weighted-graph face law in the older
+TrialecticWeightedGraphFaceMediationSelectedExact is a DIFFERENT law
+(face maps to a corner), not silently identified with this one.
+No import from an unmerged PR. The new native coordinate version
+of the selected law explicitly uses the common original owners.
+Classical linear algebra and character orthogonality are prior art.
+
+Each of the three raw edge cells AB, BC, CA has 9 trits, plus one
+independent face tag = 28 trits before compatibility. Match the
+three duplicated participant cubes by nine independent equalities.
+The compatible chart is the existing six independent T3 cells
+A,B,C,S_AB,S_BC,S_CA, plus face (rank 19). No claim of independence
+for an arbitrary additional source law. With SSP signed labels
+converted to F3 (-1=2,0=0,+1=1), the selected promoted cell is
+y=(A_x+B_x+C_x,A_y+B_y+C_y,f). Projection rank 3, every fibre
+has exactly 3^16 source coordinate states. Retain actual A and B,
+C_z and all three synthesis cubes (6+1+9=16). Then C_x and C_y
+are obtained by subtracting A and B from the promoted sums; face
+reopens from y_z. Both inverse laws hold, including all source
+coordinates. Cardinality proves that no uniformly smaller
+ternary residual can reopen every source when only y is visible.
+This does NOT make the residual necessary for every consumer:
+a query of y already descends; actual future or history queries
+may need a proper part, or all, of the source fibre.
+
+Native SelectedMediatedCarryFibre in IndexedHistoryOverlapExact
+uses original SSP and field types, existing Syndrome.cancelTrit/
+restoreTrit, original six-cell chart round trip, original
+Tower.FibreEquivalence, and the boundary-anchored (stronger)
+SecondOrderCellGluing adapter. reopenCarry and reopenWholeState
+take an actual GrothendieckFaceMediatedSection of the selected law;
+the original admission/mediation receipt is supplied, not
+constructed from a bare output. No new higher-stack claim.
+
+### Guarded backward acquisition and dual rejection
+
+Use actual raw coordinates (A,B,SAB; B',C,SBC; C',A',SCA; face).
+Rows E impose B=B', C=C', A=A'. Rows P implement the selected
+three-coordinate mediator. A requested output y and additional
+source-coordinate requirements R x=b give the exact joint system
+E x=0, P x=y, R x=b. Elimination retains row-combination provenance.
+A positive result returns affine point and independent directions,
+with actual original-row replay. A negative result returns lambda
+with lambda^T A_sys=0 and lambda^T rhs nonzero. This certifies
+incompatibility of the original rows, not of an unrelated relaxation.
+For example demanding B_x=0 and B'_x=1 conflicts with the actual
+overlap; demanding promoted x=1 with all three original participant
+x coordinates zero conflicts with the selected mediation. Empty
+solutions are distinct from zero output and signed cancellation.
+The selected face-tag row is not a proof that an actual ethical,
+procedural or developmental face was supplied or permitted.
+
+The original C3 simultaneous rotation of participant and synthesis
+labels preserves the selected output (commutativity of the sum,
+face fixed). Thus the full directed source may change under the
+action while its promoted observation is unchanged. For the
+positive-exponent finite Fourier convention, pushforward satisfies
+hat(P_* H)(k)=hat(H)(P^T k). The uniform indicator of any fixed
+nonempty output fibre has character support exactly im(P^T), with
+mass 3^16 and phase zeta^(k dot y) there. This analytical identity
+uses orthogonality on ker P; it is not an assertion about physical
+Clay populations or a kernel-accepted Fourier theorem.
+
+### Arbitrary finite depth, without an independent-carrier assumption
+
+For a SELECTED chain, use the previous output as the next participant
+A, and supply the two new participant cubes, the three new synthesis
+cubes and a new independent face tag (16 fresh trits). The original
+compatible boundary is constructed from these actual coordinates,
+not from independent overlapping copies. Start with one T3 cell.
+After d steps, the retained input coordinate inventory has rank
+3+16d. The output plus the ordered stack of 16-trit residuals is
+bijective with this inventory: undo the last carry to recover its
+previous output and fresh data, then repeat. Conversely forward
+execution reconstitutes every residual. Native Fresh16/plug/unplug,
+advance/undo, run/rewind and the two list-induction readback laws
+implement this coordinate chain. For any given final cell, each
+residual stack is possible for the unrestricted selected coordinate
+law, hence exactly 3^(16d) source assignments. Not a theorem of
+arbitrary branching hyperfabric, unbounded guarded existence, or
+semantic promotion. An actual infinite admitted tower still needs
+compatible proof-bearing mediations and admissible choices at each
+depth. Source-coordinate inverse is not a decoder of unrecorded
+external authority or chronological witnesses beyond this chain.
+
+### Execution and acceptance
+
+[Reference checker](../../scripts/check_mediated_carry_fibre.py)
+commits 2a950d8bca47b0cccb884f6a2612c58828138a5e and
+c5fc613ee76c21a14e51a66864501591636a1cf3. Final local executed Git
+blob 4840bdeab6eddc2eb0ec8373de881b8d54eea5b6 matches remote.
+OPENBLAS_NUM_THREADS=1 local Python/Numpy timeout 90s exit 0:
+all 27 output fibres rank 16, 891 explicit source residual
+reconstructions (zero, basis and seeded residuals); 100 positive
+source/target demands, 100 duplicate-row contradictions, one
+actual mismatched-overlap contradiction and one actual mismatched
+target-sum contradiction, each with original-row dual certificate.
+Two-depth chart rank 35 -> 3, 216 reconstructed source witnesses.
+300 original simultaneous C3 coordinate transports preserve output.
+120 selected chain round trips at depths 1,2,3,9,24,100.
+Not enumeration of 3^19 states; ranks and symbolic inverse
+laws supply the general fibre calculation. Reference matrix source
+formula independently compared to the actual fetched #1598 law.
+Native source commits 8c4d7a5f3b92ffd7356d30e86744a29e8b0852a6
+and 95a5b477758a6fae2d70766ddca9bb81ac6356ce reuse the existing
+import owner. Agda/Lean executable absent; no kernel claim.
+No CI, subagents, master merge, HTML changes or edits to other PRs.
+The source-row certificates here cover the original selected affine
+mediator; general nonlinear admission, general structured constraint
+domain discovery, connected separator acquisition, unbounded
+proof-bearing promotion, and kernel acceptance remain open.
