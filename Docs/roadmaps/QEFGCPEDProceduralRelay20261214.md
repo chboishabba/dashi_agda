@@ -1,5 +1,8 @@
 # QEF_GCPED: source-bound procedural relay and converse diagram
 
+> **Controlling correction (14 December, third pass):** the second-pass five-gate site assignment and filled planar triangle are retired as geometry. The arithmetic fixture is retained only as a negative/control example, not an implementation of QEF or a geometric subdivision. The original twelve-phase donor and its full ordered configuration are authoritative. See the final section for actual geometry, full-state FRACTRAN, exact obstructions and scope.
+
+
 14 December 2026 — DASHI source-specific specialization. Status: Agda source committed, finite independent JavaScript reference checked; no Agda kernel receipt or source-protocol execution. No manual CI.
 
 ## Attribution and source boundary
@@ -162,3 +165,46 @@ Verification: exact committed Python blob 7b122523427351c45e68926f4ec54f2280a80b
 First implementation chronology (Git UTC, 14 December): converse correction b626005c at 02:12:06; operational weld 81e5e9ad at 02:13:33; pointed actual destination dea6e2ef at 02:18:12; strict numeric replay f9909de7 at 02:19:42; original pants payload consumption 53556d0d at 02:20:43. These are new DASHI integration commits, not donor priority claims.
 
 Remaining P0: native Agda acceptance; source binding for Q-square, eight predicates and Eval/encode; actual external relay and authority, and if a global braid/depth action is claimed its coherence/holonomy witness. Do not treat the finite selected face law or token as a source-provided mediation rule. Keep the signed route and retained history distinct from the independent 60-clock product.
+
+
+## Controlling geometry correction — third pass
+
+**No inserted geometric vertex.** Invitation and Dismissal are typed evidence/control transitions of the original Relay constructors. The three middle source labels identify relational roles, not extra spatial sites. The earlier stageRole mapping and five-gate token machine remain only a synthetic arithmetic fixture. Their passed tests do not prove a spatial embedding, an actual QEF evaluator, a real face law or a depth transition. The selected face-tag example is not a source-provided synthesis rule.
+
+The literal phase t0 sites are (-1,-1), (1,1), (0,0). They are collinear. Six of twelve donor snapshots have planar twice-area zero; the other six have twice-area two. The previous diagram falsely rendered t0 as a filled nondegenerate planar triangle. The original [attached-two-cell owner](../../DASHI/Reasoning/TrialecticAttachedTwoCellExact.agda) already separates the independent semantic face from an empty triple intersection. Its first recovered source commit is 5424f3c7 (2026-09-25T05:56:06Z). Original [cyclic chart transport](../../DASHI/Reasoning/TrialecticGrothendieckTransportCoherenceExact.agda) first recovered d4e5a91d (2026-09-25T13:27:55Z), [reverse cocycle](../../DASHI/Reasoning/TrialecticGrothendieckTransitionCocycleExact.agda) 89ef810a/de0ed65b (2026-09-25T13:31:27Z/13:31:43Z), and [original 12-phase orbit](../../DASHI/Foundations/C3NineSiteAlternatingOrbitExact.agda) 66a9e7e8 (2026-10-22T03:10:01Z). These are source chronology, not kernel dates. Redding Plate XIX is external application context, not the origin of the existing converse action.
+
+### Actual positive geometry and execution
+
+For X=(S,O,I) in the six-coordinate product, the original R rotates the ordered triple. All three squared chord lengths between X,RX,R²X equal D=|S-O|²+|O-I|²+|I-S|². The Gram determinant of the two chord vectors is 3D²/4, so the intrinsic Euclidean triangle is equilateral of area sqrt(3)D/4 when D>0. D=12 at even phases, 8 at odd phases. This is a genuine configuration-space triangle, not a claim that its geometric interior is the semantic face. The original cyclic 27-cell chart rotates with the donor shift4; inverse is shift4 twice. Four native unit steps realize each coarse chart shift, with all three role paths phase-shifted. The source signed per-edge displacement reverses exactly; the twelve-step configuration returns. Exact address transport uses the existing six-coordinate rank/depth chart. Continuous framing/winding does not follow from finite endpoint equality.
+
+The antipodal five is a quotient of the native 3x3 grid. Its unit-step adjacency is precisely K2,3, with the two axis classes on one side and centre plus two diagonals on the other. The Agda owner proves both directions via literal grid witnesses, and all five-edge closed walks are impossible by parity. The selected former five-stage class ordering has three nonedges; shortest ordered quotient walks have 8 unit steps, and 12 choices. These are quotient walks, not a claim that every one lifts to a closed raw-grid path or is semantically admissible. No C5->C3 single-generator intertwiner exists either. Keep the stage graph independent of the spatial graph until the actual source action binds them. A stage can read a role of the same whole configuration; opening and handoff have no forced site.
+
+### Full original state compiler
+
+Use all fifteen original SSP primes, not the artificial stage cycle. Six pairs of exponents encode the six signed coordinates (u+1,1-u), total 2 per pair. A phase pair encodes (t,11-t), total 11. The fifteenth prime is a temporary arithmetic control marker, never a geometric point. Each entry fraction consumes the full original code and produces the marker; the exit reconstructs the actual next donor configuration. Marker exit priority is descending. Complementary fixed-sum guard lemma: if a+c=b+d and a<=b,c<=d, then a=b (and likewise c=d). This prevents cancellation from admitting wrong coordinates/phase on the declared domain. The Agda source proves entry exactness and first-applicable marker priority, not prime factorization or arbitrary-integer admission. Reverse replay is the literal reciprocal program. No QEF proof/publication is implied.
+
+### Explicit testing phase and acceptance
+
+Exact checked-in [Python audit and compiler](../../scripts/check_qef_geometry.py), blob b60f420cbac6203d152ff60a67c67d20dee72040, run locally with extracted original orbit, chart, stageClass and SSP prime tables. 24,312 grouped assertions passed: all 729 ordered triples (equal side lengths, Gram determinant and collapse equivalence); all 3,125 five-class closed-walk candidates refused; all 243 maps from C5 to C3 fail generator intertwining; 36 actual four-step strand paths and their reverses; 8,736 wrong full configurations refused in each direction; 12 exact forward/reverse entries/exits; all 12 starts replay both full trajectories with no premature forward return. Actual state domain is 12 x 729, 12 admitted. [Renderer](../../scripts/render_qef_geometry.py), blob c659803cb74fe393b7a2b6164b1738f719dea1f2, run and visually inspected, label overlap corrected and rerendered. Use repository checkout:
+    python scripts/check_qef_geometry.py > /tmp/qef-geometry.json
+    python scripts/render_qef_geometry.py --results /tmp/qef-geometry.json --out /tmp/qef-geometry
+
+No Agda kernel run, no CI, no product/native host performance or external proof promotion. The local snapshot was extracted, not a full checkout.
+
+### Remaining max-cut (supersedes earlier tables)
+
+| Item | Status |
+|---|---|
+| Planar filled face at t0 / arbitrary geometric point V | Refuted / retired |
+| Pentagon as native unit-step antipodal quotient | Refuted |
+| One procedural step = one C3 or C12 generator | Refuted |
+| Exact intrinsic configuration triangle / real 12-phase motion | Source-written; finite replay passed |
+| Existing cyclic chart transport and genuine reverse path | Reused; finite replay passed |
+| Full six-coordinate SSP arithmetic, guard and priority | Source-written; finite exact integer replay passed |
+| Discrete closure and retained address | Source-written; finite closure replay passed |
+| Native Agda acceptance | Open |
+| Actual QEF stage-to-geometry action, Q-square, eight predicates/evaluator | Source-dependent; no invented binding |
+| Semantic face mediation and global next-depth coherence | Existing conditional donors, specific source law open |
+| Continuous framing/holonomy | Separate original framing owner; not inferred from finite return |
+
+Source reuse review: #1581 pointed depth, #1291 hyperfabric/pants, #1597 coherent inhabitation, #1590 pleccative and #1567 portfolio heads rechecked. No sibling branch or ESD edits, no Clay endpoint promotion. Current focus is the actual geometric/source binding, not another generic inverse construction. The user's requested ZKP framing is applied as source identity, guards, exact target and replay; no claim of a cryptographic ZKP or standards certification.
