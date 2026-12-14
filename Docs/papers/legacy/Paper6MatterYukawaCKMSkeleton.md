@@ -957,3 +957,9 @@ For positive rational coordinate weights, the literal balanced cubic repair has 
 Exact incremental protected lock realization on the fixed weighted balanced kernel: 984 fresh-solve comparisons,419 redundant,226 inconsistent and339 independent updates. Strict energy payment, no calibrated kinetic or Yukawa/CKM claim.
 
 [Proof and source ledger](../../proofs/Portfolio82AdaptiveRealization20261214.md).
+
+### Portfolio pass 83 — indexed joint acquisition (14 December 2026 UTC)
+
+Fixed weighted balanced kernel now has cached constrained inverse update: 80 all-lock sequences,2160 exact fresh KKT comparisons,480 independent updates and1680 redundant/inconsistent alternative controls. No native or calibrated kinetic/Yukawa/CKM promotion.
+
+[Proof and source ledger](../../proofs/Portfolio83IndexedAcquisition20261214.md).

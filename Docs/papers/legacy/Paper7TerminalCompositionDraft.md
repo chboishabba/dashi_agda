@@ -881,3 +881,9 @@ Bank-sensitive residual DAG guards are antitone in bank membership and increment
 Actual phase-cut predecessor and weighted row min-cut relaxation; seed370 prior priced minimum>=6 preserved. New K6 slack-coupled cut excludes no additional exterior candidates; no productive full64/C1. Finite history-complete positive-cost minimax realization is a separate admitted receiver.
 
 [Proof and source ledger](../../proofs/Portfolio82AdaptiveRealization20261214.md).
+
+### Portfolio pass 83 — indexed joint acquisition (14 December 2026 UTC)
+
+Exact syndrome suffix bound and original guarded predecessor lift tested on independently rank-grown seed370 bank185/rank122/quotient7. 3000 capped sections,2183 guard skips, predecessor nodes14958->7383; matched1000 indexed guard evaluations139502->5127. Actual full64/C1 open, no all-in speedup.
+
+[Proof and source ledger](../../proofs/Portfolio83IndexedAcquisition20261214.md).

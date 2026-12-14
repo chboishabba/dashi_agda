@@ -1097,3 +1097,9 @@ On admitted finite character-observer charts, simultaneous complete policy compo
 Finite guarded action graphs support exact robust planning only on history-complete states and original successor support. No authenticated Monster action, Griess realization, native acceptance or actual authority.
 
 [Proof and source ledger](../../proofs/Portfolio82AdaptiveRealization20261214.md).
+
+### Portfolio pass 83 — indexed joint acquisition (14 December 2026 UTC)
+
+Exact finite stochastic consumer quotient and indexed guarded realization preserve original transition block masses, source IDs and costs. No authenticated Monster action, Griess realization, actual authority, calibration or native acceptance.
+
+[Proof and source ledger](../../proofs/Portfolio83IndexedAcquisition20261214.md).

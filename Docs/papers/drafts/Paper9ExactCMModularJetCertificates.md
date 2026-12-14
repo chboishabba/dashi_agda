@@ -2767,3 +2767,9 @@ Complete finite joint policy fibres admit maximal optional responses only with c
 Finite guarded history-state minimax acquisition preserves all actual successor support and costs; incomplete state graph stays UNKNOWN, not losing. No analytic CM/backend or independent RH selected-W/FarExact closure.
 
 [Proof and source ledger](../../proofs/Portfolio82AdaptiveRealization20261214.md).
+
+### Portfolio pass 83 — indexed joint acquisition (14 December 2026 UTC)
+
+Explicit finite action-conditioned stochastic quotient preserves ordered future block reads only on supplied transition probability mass, not merely same support. Original guarded chart, arithmetic source acquisition and RH/CM backend boundaries retained.
+
+[Proof and source ledger](../../proofs/Portfolio83IndexedAcquisition20261214.md).

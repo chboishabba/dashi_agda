@@ -1225,3 +1225,9 @@ Simultaneous complete-policy components admit an optional response iff every sta
 For a complete sufficient finite history-state graph, positive-cost adversarial successor minimax label-setting returns optimal terminal strategy or closed losing trap. 802 systems/61429 budget comparisons. Coarse observation alone does not pay transition support, actual authority or history acquisition. X369 additive evidence does not imply additive nonlinear selection.
 
 [Proof and source ledger](../../proofs/Portfolio82AdaptiveRealization20261214.md).
+
+### Portfolio pass 83 — indexed joint acquisition (14 December 2026 UTC)
+
+Coarsest finite stochastic consumer quotient preserves original labels, availability, cost and block transition probabilities;700 systems/21174 trace checks. Actual recurrent output/transition collisions and original ordered page read guards from X369 retained. No actual stochastic calibration or privacy.
+
+[Proof and source ledger](../../proofs/Portfolio83IndexedAcquisition20261214.md).

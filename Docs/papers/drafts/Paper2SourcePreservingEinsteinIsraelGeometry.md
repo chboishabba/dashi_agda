@@ -1204,3 +1204,9 @@ Positive weighted finite cubic repair now has exact minimum-energy realization a
 Constrained tangent incremental weighted repair pays exact new read by delta^2/sigma in an admitted SPD chart, not by replacing the original Lorentzian metric. Conditional finite chart directions and actual coupled evolution remain distinct.
 
 [Proof and source ledger](../../proofs/Portfolio82AdaptiveRealization20261214.md).
+
+### Portfolio pass 83 — indexed joint acquisition (14 December 2026 UTC)
+
+Exact cached tangent inverse P'=P-vv^T/sigma and strict lock energy payment on admitted fixed SPD chart; does not replace original Lorentzian metric. Actual coupled Einstein–Israel source and evolution remain distinct.
+
+[Proof and source ledger](../../proofs/Portfolio83IndexedAcquisition20261214.md).
