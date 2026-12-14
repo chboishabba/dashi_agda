@@ -37,6 +37,7 @@ import DASHI.Reasoning.RelationalBranchCobordismGeometry as Pants
 import DASHI.Reasoning.TypedHyperfabricPantsGluingBridgeExact as Seam
 import DASHI.Foundations.Base369Ternary27HypervoxelFabricGeometryExact as Fabric
 import Base369 as Base
+import DASHI.Programmes.FRACDASHNumericInterpreterTargetExact as FRACTRAN
 
 
 ------------------------------------------------------------------------
@@ -1520,3 +1521,43 @@ pointedDrivesActualTraversal t x = operationalNextSite t (A.decodePointed x)
 pointedTraversalExact : ∀ t x →
   pointedDrivesActualTraversal t (A.encodePointed x) ≡ operationalNextSite t x
 pointedTraversalExact t x = cong (operationalNextSite t) (A.decodeEncodePointed x)
+
+-- Strict two-microstep one-hot numeric realization in the Python owner:
+-- entry consumes source site primes plus stage tag; marker 71^k encodes
+-- the pending row. Exit rules use descending marker exponents. This is
+-- the exponent-guard first-applicable proof, not a generic prime theorem.
+data MacroControl : Set where
+  boundaryControl : R.Stage → MacroControl
+  intermediateControl : Nat → MacroControl
+
+markerRank : R.Stage → Nat
+markerRank R.invitation = 1
+markerRank R.psalmody = 2
+markerRank R.reading = 3
+markerRank R.canticle = 4
+markerRank R.dismissal = 5
+
+markerRules : List R.Stage
+markerRules = R.dismissal ∷ R.canticle ∷ R.reading ∷ R.psalmody ∷ R.invitation ∷ []
+
+markerApplies : MacroControl → R.Stage → Set
+markerApplies (boundaryControl _) _ = ⊥
+markerApplies (intermediateControl n) s = markerRank s ≤ n
+
+markerApply : MacroControl → R.Stage → MacroControl
+markerApply _ s = boundaryControl (A.advance s)
+
+notMarkerFit : ∀ {n m} → n < m → m ≤ n → ⊥
+notMarkerFit p q = strictSelf (≤-trans p q)
+
+markerExitSelects : ∀ s →
+  FRACTRAN.FirstApplicableStep markerApplies markerApply markerRules
+    (intermediateControl (markerRank s)) (boundaryControl (A.advance s))
+markerExitSelects R.invitation = FRACTRAN.skip-head (notMarkerFit (s≤s (s≤s (z≤n)))) (FRACTRAN.skip-head (notMarkerFit (s≤s (s≤s (z≤n)))) (FRACTRAN.skip-head (notMarkerFit (s≤s (s≤s (z≤n)))) (FRACTRAN.skip-head (notMarkerFit (s≤s (s≤s (z≤n)))) (FRACTRAN.choose-head ≤-refl))))
+markerExitSelects R.psalmody = FRACTRAN.skip-head (notMarkerFit (s≤s (s≤s (s≤s (z≤n))))) (FRACTRAN.skip-head (notMarkerFit (s≤s (s≤s (s≤s (z≤n))))) (FRACTRAN.skip-head (notMarkerFit (s≤s (s≤s (s≤s (z≤n))))) (FRACTRAN.choose-head ≤-refl)))
+markerExitSelects R.reading = FRACTRAN.skip-head (notMarkerFit (s≤s (s≤s (s≤s (s≤s (z≤n)))))) (FRACTRAN.skip-head (notMarkerFit (s≤s (s≤s (s≤s (s≤s (z≤n)))))) (FRACTRAN.choose-head ≤-refl))
+markerExitSelects R.canticle = FRACTRAN.skip-head (notMarkerFit (s≤s (s≤s (s≤s (s≤s (s≤s (z≤n))))))) (FRACTRAN.choose-head ≤-refl)
+markerExitSelects R.dismissal = FRACTRAN.choose-head ≤-refl
+
+-- No lower-priority exit is incorrectly selected just because its
+-- denominator divides the marker. Actual integer replay checks this.
