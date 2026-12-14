@@ -2,6 +2,7 @@ module DASHI.Reasoning.ZizekPNFEverything where
 
 import DASHI.Reasoning.QEFGCPEDProceduralRelayExact
 import DASHI.Reasoning.QEFGCPEDAntipodalFiveWeldExact
+import DASHI.Reasoning.QEFGCPEDConnectedTransportExact
 
 import DASHI.Combinatorics.MemeDiagonal
 import DASHI.Dynamics.LogisticDecimalPNFBridge
