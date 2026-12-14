@@ -1,0 +1,225 @@
+# Current controlling completion cut — P.408 / B2 / L5
+
+15 December 2026 · Johl Brown / DASHI, ChatGPT-assisted.
+Entry PR #1589, head 7f42633575d31eec4a435d9c951007a2df02d324
+(883 commits, mergeable on inspection). This supersedes older
+*mandatory-work interpretations*, not any actual proof, historical
+row, negative control or source scope. One selected dynamical
+theorem remains. This is a dependency/phase audit, not a new
+attenuation proof. Both Clay flags false.
+
+## 1. Authority and audit
+
+Reopened the actual branch bodies of
+- [original P.408](../physics/YMClayTerminalFixedSmearUrsellCylinder20261208.md),
+  especially late.loss.1–3, LRB1–5 and the 12 December witness-relative design;
+- [BA91–94](../physics/YMClayP408ContinuousBlockWeld20261211.md),
+  [TG94–95](../physics/YMClayP408RetainedBridgeAmplification20261210.md);
+- [TG141 OG5](../physics/YMClayP408OverlapLoopGram20261214.md),
+  [TG143 TB1–5](../physics/YMClayP408TerminalBandCut20261214.md),
+  [TG177 OS1–5](../physics/YMClayP408OuterShellResummation20261214.md);
+- [whole-system reverse-solve](YMClayTerminalWholeSystemReverseSolve20261208.md),
+  [selected actor](YMClaySelectedActorCompletionPlan20261207.md),
+  [60-row ledger](YMClayTerminalRemainingLemmaLedger20261204.md)
+  and its machine JSON;
+- recent [FT1–7](../physics/YMClayP408PeriodicFastToron20261214.md),
+  [FP1–5](../physics/YMClayP408FastParityGram20261215.md),
+  [RP1–6](../physics/YMClayP408RootedChartPayment20261215.md),
+  [SPG1–5](../physics/YMClayP408CollectiveSignProbability20261215.md),
+  [SH1–6](../physics/YMClayP408SmoothHorizontalScoreWeld20261215.md).
+
+The direct donor audit remains pinned to
+yang-mills-group/YM@55ba9fc36293b3f4d52c6b1f813169a0be76ee98
+as in the 12 December audit and OG5. No fresh transitive donor
+verification or adoption promotion is claimed. Wilson/Bałaban,
+JMD, reviewer, meta-introspector and all donor attributions remain
+with their original owners, per Docs/SourceAttributionPolicy.md.
+The 60 historical IDs/kinds/owners are not 60 required new theorems.
+
+## 2. Freeze the selected endpoint and exact remaining lemma
+
+For every actual admitted compact connected simple G (including
+the required global-form coverage), fixed physical h>0 and
+SAME reconstructed H_G, let T_G=exp(-2h H_G). The terminal
+selected B output is a common q_G in (0,1) per G such that every
+admitted dense centered fixed-smear word w has finite A_w with
+
+    d_w(n)=<w,T_G^n(I-T_G)w> <= A_w q_G^n.
+
+Existing same-H spectral calculus consumes this bound, excluding
+the nonstatic band (q_G,1) and, with the actual full vacuum and
+density premises, yields kappa_G=-log(q_G)/(2h)>0. This is not
+a theorem about the bare Wilson Hamiltonian at one fixed mesh,
+or a number uniform in all groups.
+
+**L5 — OPEN, sole selected dynamical payment.** On the actual
+SY2/BC5 folded measure, with literal H/H*, both orientations,
+both original arcs and one common partition, let
+
+    D_j=int (1+y^J)y^j dA_*,
+    E_j=int f(y)(1+y^J)y^j dA_*,
+    f(y)=(1-y)^2/y, F_*=int dA_*.
+
+The mesh-first fixed physical period p, then late-period/width
+calendar, and same fixed-smear witnesses of P.18.3/SY2/TB2 are
+unchanged. For a hypothetical compact positive slow spectral
+witness [r,s] inside (v,1), D_j>=c_w r^j and F_*<=exp(o_w(j))
+at the admitted scope. The already-derived backward inequality is
+
+    E_j/D_j <= f(v)+2 v^(j-1) F_*/D_j = f(v)+o(1), v<r.
+
+**Primary deliverable L5-relative:** establish a common
+delta_G>0 (and common sufficiently-slow band threshold) for
+every such putative slow visible witness, with
+
+    E_j >= delta_G D_j - o(D_j)
+
+on an admitted unbounded late subsequence in the ordered limits,
+or directly contradict the witness. No uniform relative bound
+over all finite-cutoff tests, all periods or arbitrary tiny
+denominators is demanded. The witness selects a positive D_j.
+For r>v_delta=(2+delta_G-sqrt(delta_G^2+4 delta_G))/2, choose
+v between v_delta and r; f(v)<delta_G contradicts the
+backward inequality. The corresponding excluded band gives
+energy threshold -log(v_delta)/(2h) subject to the existing
+same-H premises. Constants common per G, amplitudes and
+subsequences may depend on the witness.
+
+**Equivalent/sufficient alternatives (OR, not AND):**
+1. TB2 bounded contrast or compact-band/far-share floor on the
+   same late witness with the paid fast tail; or direct P.18.3
+   soft-band contradiction.
+2. Original P.408 signed Q_j(q)=(1-q)^2 D_j-q E_j, with
+   common q in (0,1) and positive part mesh-first at most
+   exp(-eta_G p+o_w(p)), eta_G>0 per G. Choose q near 1 for
+   the relative floor; a direct Q bound is also sufficient via
+   the existing slow-witness/quarter-calendar argument.
+3. Original direct D_j decay / late.loss.1–3 comparison on
+   its literal calendar, or a correctly normalized physical
+   slab/transfer/thermal criterion with an actual common rate.
+
+No fresh spectral receiver, local curvature positivity,
+universal physical Poincare estimate, full toron integration
+or all-depth native RG is mandatory alongside a direct L5 proof.
+
+## 3. Actual forward cut: paid vs remaining
+
+| Component | Audit disposition |
+| --- | --- |
+| BA91 actual calibrated fixed-smear polynomial mark/support caps | Supplied at pinned source scope; retain actual mark/clock applicability |
+| BA92–94 all-group private covariance and third score cumulant, whole restoration interval | Supplied on admitted collars/calendar; fixed-p mesh-first zero, not a simultaneous p(a) estimate |
+| BA94 temporal-only unnormalized signed anchor | Supplied, mesh-first zero; no positive normalized angle at this vanishing anchor |
+| TG95 common grid and distant-time moving contacts | Supplied on compatible deterministic grid; near/contact and collective neutral terms retained |
+| TG177 signed endpoint Gram / triangular tangent | Exact source-written identity; do not estimate each opposite-sign derivative in isolation |
+| TG142/TG143 E/D measurement, folded band, fast-tail and spectral receiver | Supplied at stated scope, conditional on actual source/witness; no forward lower floor yet |
+| RP1–2 long connected rough events and full exceptional covariance | Supplied under inherited all-set and polynomial caps; short/mixed and chart-specific excluded terms not generally paid |
+| P.84, SPG1–5, SH1–6 score/overlap tools | Supporting fixed-depth and local algebra; not a uniform physical estimate |
+| Complete interacting outer retained signed response on original isotropic source | OPEN — the only selected dynamical producer |
+
+At finite cutoff use BA93's actual mu_s proportional to
+exp(s A) mu_0, 0<=s<=beta, with fixed literal marks, full original
+spatial score A and original normalization. In TG177 notation
+W_k=E_s[W|Q_k], A_k=E_s[A|Q_k], u_k=W_k-W_(k-1),
+v_k=A_k-A_(k-1), w_k=W_k-W_0, a_k=A_k-A_0,
+c_k=Cov_s(W,A|Q_k). For symmetric signed filter T,
+
+    R(s)=sum_k E_s[u_k^T T u_k],
+    R'(s)=sum_k E_s[a_k u_k^T T u_k
+                   +2 v_k w_(k-1)^T T u_k]
+          +2 E_s[w_L^T T c_L].
+
+Keep both moving marks and every coherent exterior interaction.
+BA94 pays the private terms and anchor on the ordered calendar;
+the complete remaining signed outer endpoint/integral is the
+forward quantity, not an independent pressure or all-cuts gap.
+For a deterministic shell subset I, TG177 OS5 already gives the
+exact signed endpoint difference Tr T(Gamma_I(beta)-Gamma_I(0)).
+This removes a needless absolute derivative sum, but does not
+bound the surviving marked core relative to D_j.
+
+### Exact work packages inside L5 (not extra theorems)
+
+L5.a: literal same-source complete marked reduction and combined
+error o(D_j) on the hypothetical witness. Private/anchor and
+long rough sectors supplied at their scopes as above. If no
+replacement is made, keep full original response instead of
+introducing a replacement-error theorem. No compulsory toron
+chart or RG representation.
+
+L5.b: actual non-Abelian collective neutral retained response
+with a strict favourable physical margin, including short/mixed,
+untouched, near/contact, cross-cubic and odd-mark terms.
+The remaining B2.1a core / B2.1b newly resolved shell /
+B2.1c nonlinear response are one signed budget, not three
+independently positive quantities. Direct alternative may
+bypass this decomposition entirely. This is the unresolved
+mathematical difficulty, not a bookkeeping omission.
+
+L5.c: prove uniformity of that combined bound on the admitted
+physical clock and ordered limits, with common delta_G per
+group and correct word-relative denominator. This is a
+quantifier of L5, not an independent second uniformity theorem.
+The already-existing backward receiver consumes the result.
+No positive strict reserve inferred from finite positivity,
+log-small local errors, auxiliary mixing, or summability alone.
+
+## 4. Prune the exploratory max-cut
+
+| Recent reported open item | Correct disposition |
+| --- | --- |
+| TG185/P.84 quantitative score correspondence | Optional specific smooth-chart route; SH1–6 partial, not mandatory |
+| Retained predictor discrepancy | Sub-budget of the same optional route; cannot assume Q subset orbit |
+| Geometric divergence discrepancy | Same optional route; action gauge cancellation does not pay its Jacobian |
+| Original smooth-shell affinity inventory | Alternative statistical payment for sign reaction; not required in addition to a score bound |
+| Global transverse chart and excluded-region payment | Required only when replacing the full original integral by that chart |
+| Uniform connected good-shell sum / collective nonconstant modes / renormalized radial and kinetic control | Mechanism-specific pieces of the one retained physical response; no separate compulsory global determinant/rotor/RG theorem |
+| Independent strict margin | The missing positivity in L5 itself, not an additional gate after L5 |
+| B2/L5 physical attenuation | ONE active selected dynamical theorem |
+
+Keep all actual partial proofs. Do not promote them beyond their
+admitted scopes. Use TG170 massless singlet, TG177 slow positive
+transfer, Maxwell signed filter and SH4 nonnested/normalization
+controls to reject proposed shortcuts, not as counterexamples to
+actual Wilson mass gap. The B2 ledger grew because an exploratory
+route was recursively expanded; the actual selected cut did not
+grow. No percentage or time-to-proof estimate follows from the
+number of rows.
+
+## 5. Phase plan and exact deliverables
+
+| Phase | Exit deliverable | Current disposition |
+| --- | --- | --- |
+| A0.1 source freeze/applicability | Pinned reviewed same-family group/global form, Haar/Wilson/RP, beta trajectory, fixed physical clock, ordered limits, source/semantic admission | OPEN full applicability; reviewed scalar source scope retained |
+| B1 source/mark geometry | Literal H/H*, calibrated dense fixed smears, both arcs and reference caps on admitted calendar | SUPPLIED at 12 Dec/TG94/BA91–94 direct-source scope, conditional on A0.1; verify actual instantiation, do not rederive wholesale |
+| B2 research | One actual L5-relative or sufficient alternative proof body, constants/quantifiers, complete source and signed error inventory | ACTIVE OPEN, highest priority |
+| B3 same-H spectral synthesis | Apply SY2–3/P.85/TG143 and dense-word/phase/full-vacuum receiver to obtain common physical threshold | Conditional adapters SUPPLIED at audited direct scope; blocked by L5 and actual actor |
+| A0.2/C1 same-witness existence/fields | Actual joint renormalized local-field distributions, continuum/OS and AF/OPE/metric/Ward/anomaly/nontriviality at requested scope | OPEN full correspondence; native/published alternatives only for unmet required premises |
+| G1 coverage | Actual required compact simple G/global forms and per-G constants for A/B/C | OPEN; group-generic private proof supplied, defining SU2 fast-chart result not all groups |
+| H04–06 semantic synthesis | Instantiate actual mathematical and formal predicates on one actor | Conditional existing consumers; not independent new dynamics |
+| V01–03 verification | Full analytical proof and provenance, pinned transitive trust/axiom audit, local Agda/Lean kernel replay, regression including negative controls | OPEN; finite JS/Python receipts not formal acceptance |
+| V04 independent release | Independent mathematical review/publication and Clay governance | OPEN separately; no promotion from repo status |
+
+B2 execution focus now: (1) freeze literal witness and signed
+TG177 outer endpoint/BC5 denominator; (2) attack the combined
+retained response directly, reusing existing exact identities
+and only those local estimates that pay that response;
+(3) produce explicit positive per-G reserve and ordered-limit
+proof OR one sufficient alternative; (4) test countercontrols
+and exact finite identities, and replay available formal kernels
+locally; (5) update the analytical owner and canonical ledger
+with proof-body/constant/clock evidence. No CI, no new auxiliary
+criterion without a demonstrated contribution to the selected
+cut. Source and field audit may proceed separately; A/C are not
+automatically paid by L5.
+
+## 6. Acceptance gates and historical inventory
+
+Retain OG5's all-60 row crosswalk exactly: S01–07; R01–09;
+B01–05; E01–12; C01–09; H01–06; V01–04; P01–03;
+N01–03; Q01–02. B01–03 jointly one L5; B04–05 scoped
+adapters. R/P/N and Q alternatives conditional on route choice;
+if actual A/C premise needs one, pay that premise, not every
+historical route in parallel. No change to row identities,
+original provenance or false flags. This audit makes no new
+proof claim. Testing here is ledger consistency and exact
+source readback, not continuous integration or kernel replay.
