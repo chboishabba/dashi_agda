@@ -161,3 +161,18 @@ rendererFirstImplementation = Time.first-implementation-receipt
   "check_qef_gcped_procedural_relay.mjs" "5cd019862bf7dd262bb07761cc743aad2c1087c0"
   "2026-12-14T01:39:40Z" "2026-12-14T12:39:40+11:00" "Australia/Melbourne"
   Time.compilerImplemented Time.sourceCommittedOnly
+
+-- Connected transport: Johl Brown / DASHI original antipodal-five and
+-- nine-site braid, DuPont's supplied five stages, Redding's converse.
+-- First source implementation, not a proof-kernel or runtime receipt.
+connectedTransportFirstImplementation : Time.FirstImplementationReceipt
+connectedTransportFirstImplementation = Time.first-implementation-receipt
+  "QEFGCPEDConnectedTransportExact" "20bf9fc7b39e610629f41b58f3043bd9383c89f6"
+  "2026-12-14T01:59:39Z" "2026-12-14T12:59:39+11:00" "Australia/Melbourne"
+  Time.openConsumerImplemented Time.sourceCommittedOnly
+
+connectedReferenceFirstImplementation : Time.FirstImplementationReceipt
+connectedReferenceFirstImplementation = Time.first-implementation-receipt
+  "check_qef_gcped_connected_transport.py" "4513016d71fbb69bd5933508ea710b5de8810974"
+  "2026-12-14T02:03:04Z" "2026-12-14T13:03:04+11:00" "Australia/Melbourne"
+  Time.compilerImplemented Time.sourceCommittedOnly
