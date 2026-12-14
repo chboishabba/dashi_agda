@@ -12,6 +12,7 @@ from hashlib import sha256
 from pathlib import Path
 import json
 import sys
+from check_qef_situated_composition import merge_inherited
 
 PRIMES = (2,3,5,7,11,13,17,19,23,29,31,41,47,59,71)
 PROGRAM = [[47,2],[59,3],[71,5]]
@@ -94,6 +95,11 @@ def verify(body,store,root):
         require(inv in parent['next'] and n==parent['result'],'actual next invitation seam')
         for k,v in parent['facts'].items():require(k in body['facts'] and body['facts'][k]==v,'protected shared source conflict: '+k)
     require(sorted(store[p]['invitation']['name'] for p in ps)==inv['requires'],'complete designated parent inventory')
+    # This selected arithmetic fixture admits no fresh protected facts.
+    # New evidence belongs to a separately authorized extension, not this union.
+    if ps:
+        require(body['facts']==merge_inherited(store[p]['facts'] for p in ps),
+                'invented inherited source fact')
     require(len(body['steps'])<=128,'bounded receipt')
     states=[n]
     for row in body['steps']:
@@ -181,6 +187,7 @@ def tests(root,store,ids):
             x=deepcopy(body);x['parents']=['missing'];reject('unavailable dependency',x)
     x=deepcopy(store[d]);x['parents']=[a];reject('wrong next invitation',x)
     x=deepcopy(store[d]);x['parents']=[b];reject('omitted required branch',x)
+    x=deepcopy(store[d]);x['facts']['source:invented']=1;reject('fabricated inherited row',x)
     x=deepcopy(store[a]);x['facts']['source:original-seed']=31;reject('changed root fact',x)
     x=deepcopy(store[a]);x['steps']=x['steps'][:2];reject('incomplete synthesis',x)
     # Complete branch histories have the same wave population, but different receipts.
