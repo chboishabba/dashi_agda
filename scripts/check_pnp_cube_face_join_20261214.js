@@ -60,8 +60,8 @@ function guarded(p,U,weight=null,cap=2000000,opt={},externalPay=()=>{}){
 // rows are kept in the same exact-one relation, not dropped.
 // Dynamic signed degree-two faces are reopened as whole components.
 function cover(S,parents,cap=2000000,opt={},externalPay=()=>{}){
- let work=0,stop=Symbol(),pay=(v=1)=>{if(v>cap-work)throw stop;externalPay(v);work+=v},nodes=0,phase=0,forced=0,peak=0,joins=0,best=0,phaseTests=0,phaseForced=0,phaseReject=0,binaryCalls=0,binaryHits=0,binaryEmpty=0;
- const result=(status,extra={})=>({status,work,nodes,phase,forced,peak,joins,best,phaseTests,phaseForced,phaseReject,binaryCalls,binaryHits,binaryEmpty,...extra});
+ let work=0,stop=Symbol(),pay=(v=1)=>{if(v>cap-work)throw stop;externalPay(v);work+=v},nodes=0,phase=0,forced=0,peak=0,joins=0,best=0,phaseTests=0,phaseForced=0,phaseReject=0,binaryCalls=0,binaryHits=0,binaryEmpty=0,frontierBranches=0,frontierDepth=0;
+ const result=(status,extra={})=>({status,work,nodes,phase,forced,peak,joins,best,phaseTests,phaseForced,phaseReject,binaryCalls,binaryHits,binaryEmpty,frontierBranches,frontierDepth,...extra});
  try{
   let {n,C}=S,ids=[...new Set(parents.flat())],m=ids.length,W=1+Math.ceil(m/32),RW=1+Math.ceil(n/32),post=Array(n).fill(0n),row=Array(n).fill(0n),mask=[],bits=[],at=new Map();pay(n+m);
   for(let j=0;j<m;j++){let i=ids[j],b=1n<<BigInt(j),q=0n;bits.push(b);at.set(b,j);for(let r of C[i]){pay(W+RW);post[r]|=b;q|=1n<<BigInt(r)}mask.push(q)}
@@ -95,28 +95,29 @@ function cover(S,parents,cap=2000000,opt={},externalPay=()=>{}){
    let chosen=[];for(let i=0;i<V.length;i++){pay();if(comp[2*i]===comp[2*i+1])return {chosen:null};if(comp[2*i]>comp[2*i+1])chosen.push(V[i])}
    let paid=0n;for(let i of chosen){pay(W+RW);ck(!(paid&mask[i]),"binary phase overlap");paid|=mask[i]}ck(!(need&~paid),"binary phase coverage");return {chosen}
   }
-  function dfs(need,avail,paid=0n){
+  function dfs(need,avail,paid=0n,hardDepth=0){
    pay(W+RW);nodes++;let t=path.length;best=Math.max(best,t);peak=Math.max(peak,t);
    let original=need,key=String(required===full?need:paid);if(memo.has(key))return false; // optional rows need full paid mask to determine availability.
-   let options=0n,d=Infinity,twos=[];
+   let options=0n,d=Infinity,twos=[],hard=0n,hardSize=Infinity;
    for(;;){
-    if(!need)return true;options=0n;d=Infinity;twos=[];let p=need;
+    if(!need)return true;options=0n;d=Infinity;twos=[];hard=0n;hardSize=Infinity;let p=need;
     while(p){pay(W);let b=p&-p;p^=b;let r=Number(0); // map original row bit to ordinal below
      r=rowIndex.get(b);let q=post[r]&avail;if(!q){path.length=t;return false}
-     if(backing&&backing[r]&avail){if(q&(q-1n)){if(count(q)===2)twos.push(q)}continue}
+     if(backing&&backing[r]&avail){if(q&(q-1n)){let c=count(q);if(c===2)twos.push(q);if(opt.binaryFrontier&&c>2&&c<hardSize){hard=q;hardSize=c}}continue}
      if(!(q&(q-1n))){options=q;d=1;break}
-     let c=count(q);if(c===2)twos.push(q);if(c<d){d=c;options=q}
+     let c=count(q);if(c===2)twos.push(q);if(opt.binaryFrontier&&c>2&&c<hardSize){hard=q;hardSize=c}if(c<d){d=c;options=q}
     }
     if(d===Infinity&&backing){let p=need;while(p){pay(W+RW);let b=p&-p,r=rowIndex.get(b),j=at.get(backing[r]);ck(j!==undefined&&(avail&bits[j]),"retained incumbent completion");path.push(j);p&=~mask[j];avail&=~conflict[j]}return true}
     if(d!==1)break;
     let j=at.get(options);pay(W+RW);path.push(j);forced++;need&=~mask[j];paid|=mask[j];avail&=~conflict[j]
    }
    let mid=path.length;best=Math.max(best,mid);
-   if(opt.binary&&d<=2){let z=binaryMeet(need,avail);if(z){if(z.chosen===null){binaryEmpty++;path.length=t;return false}binaryHits++;for(let j of z.chosen){pay();path.push(j)}return true}}
+   if((opt.binary||opt.binaryFrontier)&&!hard&&d<=2){let z=binaryMeet(need,avail);if(z){if(z.chosen===null){binaryEmpty++;path.length=t;return false}binaryHits++;for(let j of z.chosen){pay();path.push(j)}return true}}
    // Optional collective backward test of entire complement phases.
    // A phase must be internally disjoint and leave support for every
    // still-required original row. Only forced phases are committed.
-   if(opt.phasePull&&twos.length){
+   if(opt.binaryFrontier&&hard){options=hard;d=hardSize;frontierBranches++;hardDepth++;frontierDepth=Math.max(frontierDepth,hardDepth)}
+   if(opt.phasePull&&twos.length&&!opt.binaryFrontier){
     let graph=new Map();for(let q of twos){pay(W);let a=q&-q,b=q^a,i=at.get(a),j=at.get(b);if(!graph.has(i))graph.set(i,[]);if(!graph.has(j))graph.set(j,[]);graph.get(i).push(j);graph.get(j).push(i)}
     let color=new Map();for(let root of graph.keys()){pay();if(color.has(root))continue;let Q=[root],P=[[],[]],odd=false;color.set(root,0);
      for(let k=0;k<Q.length;k++){let u=Q[k],c=color.get(u);pay();P[c].push(u);for(let v of graph.get(u)){pay();if(color.has(v)){if(color.get(v)===c)odd=true}else{color.set(v,c^1);Q.push(v)}}}
@@ -133,13 +134,13 @@ function cover(S,parents,cap=2000000,opt={},externalPay=()=>{}){
     let i=at.get(options&-options),Q=[i],color=new Map([[i,0]]),P=[[],[]],odd=false;
     for(let k=0;k<Q.length;k++){let u=Q[k],c=color.get(u);pay();P[c].push(u);for(let v of graph.get(u)??[]){pay();if(color.has(v)){if(color.get(v)===c)odd=true}else{color.set(v,c^1);Q.push(v)}}}
     if(!odd){P.sort((a,b)=>b.length-a.length);for(let a of P){let q=need,v=avail,p=paid,ok=true;for(let j of a){pay(W+RW);if(!(v&bits[j])){ok=false;break}q&=~mask[j];p|=mask[j];v&=~conflict[j];path.push(j)}
-      if(ok){phase++;joins++;if(dfs(q,v,p))return true}path.length=mid
+      if(ok){phase++;joins++;if(dfs(q,v,p,hardDepth))return true}path.length=mid
     }}
    }else{
     let a=[];while(options){pay(W);let b=options&-options;options^=b;let j=at.get(b);a.push(j)}
     // Tie-break by live conflict pressure, retaining both alternatives.
     if(opt.pressure){let scores=new Map(a.map(j=>[j,count(conflict[j]&avail)]));a.sort((i,j)=>{pay();return scores.get(i)-scores.get(j)||i-j})}
-    for(let j of a){pay(W+RW);path.push(j);joins++;if(dfs(need&~mask[j],avail&~conflict[j],paid|mask[j]))return true;path.length=mid}
+    for(let j of a){pay(W+RW);path.push(j);joins++;if(dfs(need&~mask[j],avail&~conflict[j],paid|mask[j],hardDepth))return true;path.length=mid}
    }
    path.length=t;if(memo.size>=(opt.memoStates??65536))throw stop;memo.add(key);return false
   }
