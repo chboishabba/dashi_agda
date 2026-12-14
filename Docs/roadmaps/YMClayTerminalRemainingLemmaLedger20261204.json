@@ -3526,5 +3526,16 @@
     "validation": "4083 exact finite controls, AS7 analytical only; source blobs verified; Lean unchecked.",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "latestStrongSpatialScoreTransportSTS20261215": {
+    "entryHead": "24198a93090d21c2ffee6336a0673c682f25acbd",
+    "owner": "Docs/physics/YMClayP408StrongSpatialScoreTransport20261215.md",
+    "proofHead": "47903156b389115eae3d3f34951d9233f105ef38",
+    "status": "partialPaid",
+    "derived": "Exact strong-path SU2 conditional axial/angular spatial score transport on a nonincident inventory; annealed local mobility beta^-3/2, conditional score variance beta^-2; exact deterministic vacuum subtraction and local remainder O(beta^-2), complete moving-mark/retained-score derivative.",
+    "remaining": "Actual extensive collective signed retained response and witness-relative common positive physical margin; no new mandatory lemma, B2/L5 sole active dynamical theorem.",
+    "validation": "2560 exact integer and 7980 floating conditional quadrature checks, integrated residual <=2.88e-10; non-certified numerics; Lean scalar source unchecked.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }
