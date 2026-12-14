@@ -857,3 +857,9 @@ Reuse actual original released-row demand, joint phase coefficient edit and guar
 Actual positive-boundary signed requirements survive literal deletion only when the original exterior remains covered. Protected cubic and guarded observer receivers preserve original readback; neither supplies a total terminal producer or PhysicallyClosedTOE inhabitant.
 
 [Proof and acceptance ledger](../../proofs/Portfolio78ProtectedRepairTerminalRelative20261214.md).
+
+### Portfolio pass 79 — balanced potentials and collective acquisition (14 December 2026)
+
+Shortest original separating words arise from guarded pair-graph reverse BFS. Positive boundary union-counted resource tests on29 PNP states yielded zero selected-pair bound. No universal producer.
+
+[Proof and source ledger](../../proofs/Portfolio79BalancedPotentialCollectiveAcquisition20261214.md).

@@ -2329,3 +2329,9 @@ Reuse actual original released-row demand, joint phase coefficient edit and guar
 Original source requirements are protected through finite nullspace repair, scoped signed-boundary tightening and explicit partial-action future equivalence. The specialist L369.4–5 stage weld keeps Repair supplied, not inferred. No physical or universal acquisition closure.
 
 [Proof and acceptance ledger](../../../proofs/Portfolio78ProtectedRepairTerminalRelative20261214.md).
+
+### Portfolio pass 79 — balanced potentials and collective acquisition (14 December 2026)
+
+Balanced cubic potentials expose cycle and balance requirements; guarded shortest observation words provide finite backward witnesses. Specialist ancestor reuse resolves15 additional historical PNP queries; selected pair bounds zero on29 remaining. No physical or polynomial endpoint.
+
+[Proof and source ledger](../../../proofs/Portfolio79BalancedPotentialCollectiveAcquisition20261214.md).

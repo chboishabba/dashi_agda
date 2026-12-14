@@ -1201,3 +1201,9 @@ Reuse actual original released-row demand, joint phase coefficient edit and guar
 For finite deterministic partial actions, an explicitly distinguished absorbing undefined state and successor-class refinement yield exact future observation equivalence in at most N-c strict rounds. This is a guarded finite specialization, not arbitrary relational stage admission. Preserve original L369.4 protected source and L369.5 explicit Repair relation.
 
 [Proof and acceptance ledger](../../proofs/Portfolio78ProtectedRepairTerminalRelative20261214.md).
+
+### Portfolio pass 79 — balanced potentials and collective acquisition (14 December 2026)
+
+Reverse BFS on finite deterministic guarded pairs acquires shortest original separating words, not just partition classes. Actual relational admission and native lifecycle separate.
+
+[Proof and source ledger](../../proofs/Portfolio79BalancedPotentialCollectiveAcquisition20261214.md).

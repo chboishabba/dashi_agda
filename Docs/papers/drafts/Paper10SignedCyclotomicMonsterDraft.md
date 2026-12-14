@@ -1073,3 +1073,9 @@ Fixed original coefficient chart and selected joint rank r, nonconstant phase co
 A finite character observer must refine by admitted future partial-action definedness, not arbitrary total extensions. This is an exact finite deterministic receiver, not authenticated Monster action, Griess realization or A–C/native acceptance.
 
 [Proof and acceptance ledger](../../proofs/Portfolio78ProtectedRepairTerminalRelative20261214.md).
+
+### Portfolio pass 79 — balanced potentials and collective acquisition (14 December 2026)
+
+Finite guarded shortest distinguishing words retain original action labels and definedness, not authentic Monster action or Griess realization.
+
+[Proof and source ledger](../../proofs/Portfolio79BalancedPotentialCollectiveAcquisition20261214.md).

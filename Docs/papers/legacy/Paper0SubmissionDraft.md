@@ -624,3 +624,9 @@ Reuse actual original released-row demand, joint phase coefficient edit and guar
 Protected requirement transport and contrast-relative acceptance remain conditional. Pass78 distinguishes an admitted finite repair from permission to alter original observations; actual source criteria cannot be replaced by a new carrier. The reference mismatch is a conditional refusal, not a physical absorber.
 
 [Proof and acceptance ledger](../../proofs/Portfolio78ProtectedRepairTerminalRelative20261214.md).
+
+### Portfolio pass 79 — balanced potentials and collective acquisition (14 December 2026)
+
+Original balanced graph potential repair separates cycle and group-balance compatibility. No generic physical margin follows.
+
+[Proof and source ledger](../../proofs/Portfolio79BalancedPotentialCollectiveAcquisition20261214.md).

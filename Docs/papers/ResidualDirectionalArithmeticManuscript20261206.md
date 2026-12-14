@@ -221,3 +221,9 @@ Fixed original coefficient chart and selected joint rank r, nonconstant phase co
 For admitted finite deterministic directional actions, distinguish undefinedness before future-observation contraction. Exact finite refinement preserves the original representative for readback. Does not identify a reel semantic action, total 3-adic arithmetic or arbitrary relational stage dynamics.
 
 [Proof and acceptance ledger](../proofs/Portfolio78ProtectedRepairTerminalRelative20261214.md).
+
+### Portfolio pass 79 — balanced potentials and collective acquisition (14 December 2026)
+
+Declared finite deterministic directional actions admit shortest separating words by reverse pair-graph reachability, preserving original action labels and definedness. No reel or relational admission.
+
+[Proof and source ledger](../proofs/Portfolio79BalancedPotentialCollectiveAcquisition20261214.md).

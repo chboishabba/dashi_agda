@@ -2743,3 +2743,9 @@ Fixed original coefficient chart and selected joint rank r, nonconstant phase co
 Conditional finite guarded action consumers may retain the coarsest future observation equivalence only when action definedness and original chart are included. No actual CM/analytic or GMP backend acceptance inferred; independent RH selected-W/FarExact remains separate.
 
 [Proof and acceptance ledger](../../proofs/Portfolio78ProtectedRepairTerminalRelative20261214.md).
+
+### Portfolio pass 79 — balanced potentials and collective acquisition (14 December 2026)
+
+Declared finite deterministic chart actions admit shortest separating words with explicit definedness; original analytic and backend acquisition not inferred. RH selected-W/FarExact remain separate.
+
+[Proof and source ledger](../../proofs/Portfolio79BalancedPotentialCollectiveAcquisition20261214.md).
