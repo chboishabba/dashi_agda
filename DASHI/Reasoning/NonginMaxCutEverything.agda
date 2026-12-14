@@ -102,3 +102,6 @@ import DASHI.Philosophy.NonginAttachedDescendantProgrammesExact
 import DASHI.Philosophy.NonginAttachedDescendantProgrammesValidation
 import DASHI.Philosophy.NonginExtendedRoadmapExact
 import DASHI.Philosophy.NonginExtendedRoadmapValidation
+
+-- Current coherent inhabitation: actual chronological overlap, not terminal agreement.
+import DASHI.Reasoning.IndexedHistoryOverlapExact
