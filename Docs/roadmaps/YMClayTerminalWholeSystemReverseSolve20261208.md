@@ -1269,3 +1269,25 @@ At zero momentum the soft bound still costs spatial volume divided by M⁸ at bo
 [Analytical owner and complete 60-row crosswalk OG5](../physics/YMClayP408OverlapLoopGram20261214.md). OG1–5 evaluate the actual complementary-arc residual as the longer padded midpoint, and the additive loop response as a positive mixed spectral Gram dominating the matching mark's first contrast (twice at equal pads). Exact overlap and sum-transport cost Grams give optimized finite dual tests, with the remaining witness-relative lower bound OPEN; no independent auxiliary criterion. Re-audit all 60 original terminal row IDs and reconcile A0.1, A0.2/C1, B2, B1/B3, G1, literal semantic/verification/review dependencies and alternative published/native/slab routes. 4,686 exact rational assertions PASS; checker blob 51d85c648439339d84598fa5c5f819e503584c07. No physical or source promotion; both Clay flags false.
 
 **Controlling completion map.** A0.1 selected source/group/clock applicability; A0.2/C1 actual renormalized joint local fields/OS and same-family AF/OPE/Ward/noncollapse; B2/L5 only selected dynamical payment (actual common per-G rate); B1/B3 direct fixed-smear and dense/vacuum/phase adapters supplied at audited scope, conditional on applicability and B2; G1 every compact simple group/global form; H04–06 literal semantic end-to-end synthesis; V01–03 transitive source/trust/local kernel/regressions; V04 independent review/publication/promotion. Published/native RG and auxiliary slab contraction are alternatives unless a specific missing input requires them. No duplicate mandatory theorem from individual rows. A/B/C remain OPEN; both flags false.
+
+### TG142 — physical weight after exact recovery · 14 December 2026
+
+[Derivation, controls and donor audit](../physics/YMClayP408ReflectedResponse20261214.md) · [Visual walkthrough](../physics/YMReflectedResponse.html)
+
+- **Derived at finite cutoff.** Reflection recovers E with one shortened midpoint probe for u,v≥b/2. On the stated continuous Wilson slice, a nonconstant mark has arbitrarily large transfer ratios. The shared-edge example identifies a missing mixed reading.
+- **Pruned.** Same-loop products alone miss leading enclosing flux on the anisotropic strip. Absolute defect summability alone cannot pay physical attenuation. The inspected v1 step-scaling inference needs a relative budget with strict reserve.
+- **P0 open.** For R=exp(η/b), control the actual fraction D_far/D on the original slow sequence or directly its E/D. Evaluate the weighted crossing estimate in Section 3 before enlarging a dictionary. A positive uniform fraction suffices. Support alone has no such implication. Preserve full physical pads, Z and the actual fixed-smear word. A path insertion still needs the corresponding source argument.
+- **Downstream.** Compared #1444 b0e53e2e with master 9f1bbba7 for R552/R557. Their transfer and Wilson carrier inputs remain explicit. #1536 and #1557 are merged. Retain TG141 OG5 for A0, C1, G1, same-H synthesis and independent review. Local symbolic controls passed. Kernel status pending, both flags false.
+
+The component dependencies below keep the physical estimate separate from the conditional spectral consumer.
+
+```plantuml
+@startuml
+[Wilson transfer and mark] --> [Two reflected arcs] : same period
+[Two reflected arcs] --> [Midpoint energy] : exact with sufficient pads
+[Wilson transfer and mark] --> [Weighted crossings] : spectral projections
+[Weighted crossings] --> [Physical margin] : uniform fraction open
+[Midpoint energy] --> [Physical margin] : divide by D
+[Physical margin] --> [Same-H exclusion] : conditional
+@enduml
+```

@@ -3129,5 +3129,14 @@
     "validation": "4686 exact rational assertions PASS; checker 51d85c648439339d84598fa5c5f819e503584c07; no continuous Wilson integration/kernel",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "reflectedResponseTG142": {
+    "owner": "../physics/YMClayP408ReflectedResponse20261214.md",
+    "status": "partialPaid",
+    "scope": "Reflected projection and finite-cutoff Wilson spectral support, source-written",
+    "B2": "leafOpen",
+    "remaining": "Normalized physical weight on the actual fixed-smear sequence. TG141 OG5 dependencies retained.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }
