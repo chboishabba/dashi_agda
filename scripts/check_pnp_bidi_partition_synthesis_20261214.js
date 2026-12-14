@@ -310,11 +310,41 @@ function acquire(n,C,cap=2000000,opt={},externalPay=()=>{}){
   return result("UNKNOWN")
  }catch(e){if(e===stop)return result("UNKNOWN");throw e}
 }
-function wideCampaign(opt={},cap=2000000,receiver=acquire){
+function wideCampaign(opt={},cap=2000000,receiver=acquire,audit=null){
  let seed=3102084036,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n},results=[];
- for(let n of [24,48,96,192])for(let d of [6,9])for(let t=0;t<4;t++){let C=[],keys=new Set;for(let phase=0;phase<d;phase++){let block=null;for(let trial=0;trial<1000&&!block;trial++){let a=Array.from({length:n},(_,i)=>i);for(let i=n-1;i>0;i--){let j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}let b=[];for(let i=0;i<n;i+=3)b.push(a.slice(i,i+3).sort((u,v)=>u-v));if(b.every(s=>!keys.has(s.join(","))))block=b}ck(block,"regular generator");for(let s of block){keys.add(s.join(","));C.push(s)}}for(let i=C.length-1;i>0;i--){let j=rnd(i+1);[C[i],C[j]]=[C[j],C[i]]}
+ for(let n of [24,48,96,192])for(let d of [6,9])for(let t=0;t<4;t++){let C=[],keys=new Set,blocks=[];for(let phase=0;phase<d;phase++){let block=null;for(let trial=0;trial<1000&&!block;trial++){let a=Array.from({length:n},(_,i)=>i);for(let i=n-1;i>0;i--){let j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}let b=[];for(let i=0;i<n;i+=3)b.push(a.slice(i,i+3).sort((u,v)=>u-v));if(b.every(s=>!keys.has(s.join(","))))block=b}ck(block,"regular generator");if(audit)blocks.push(block);for(let s of block){keys.add(s.join(","));C.push(s)}}for(let i=C.length-1;i>0;i--){let j=rnd(i+1);[C[i],C[j]]=[C[j],C[i]]}
+ // Diagnostic callback only: generator identities never reach receiver.
+ if(audit){let ids=new Map(C.map((c,i)=>[c,i]));audit(n,d,t,C.map(c=>c.slice()),blocks.map(b=>b.map(c=>ids.get(c))))}
  let z=receiver(n,C,cap,{seed:369+t,...opt});results.push({n,d,t,...z})
  }return results
 }
-module.exports={omittedBranchCore,branchCoreCampaign,coreBankContinuation,source,replay,join,campaign,acquire,wideCampaign,bankCover,bankCampaign,omittedCore,omittedCampaign};
+function generatorReverseAudit(sources,edges,pairs){
+ let result=[];
+ wideCampaign({},0,()=>({}),(n,d,t,C,plants)=>{
+  if(n!==192||d!==9||t>1)return;
+  let seed=369+t,x=sources.find(x=>x.seed===seed),e=edges.find(x=>x.seed===seed),p=pairs.find(x=>x.seed===seed);
+  ck(JSON.stringify(C)===JSON.stringify(x.C),"same original generated source");
+  let S=source(n,C),X=e.chosen,ox=replay(S,X),U=new Set(p.L.concat(p.R)),Xset=new Set(X);
+  ck(X.length===n/3-1,"actual one-column deficit");
+  let rows=plants.map((Y,phase)=>{
+   let oy=replay(S,Y);ck(Y.length===n/3&&oy.every(i=>i>=0),"generator endpoint replay");
+   let Yset=new Set(Y),removed=X.filter(i=>!Yset.has(i)),introduced=Y.filter(i=>!Xset.has(i)),adj=new Map([...removed,...introduced].map(i=>[i,[]]));
+   for(let r=0;r<n;r++){let a=ox[r],b=oy[r];if(a>=0&&a!==b){adj.get(a).push(b);adj.get(b).push(a)}}
+   let seen=new Set,components=[];
+   for(let i of adj.keys()){if(seen.has(i))continue;let Q=[i];seen.add(i);for(let k=0;k<Q.length;k++)for(let z of adj.get(Q[k]))if(!seen.has(z)){seen.add(z);Q.push(z)}
+    let A=Q.filter(i=>Xset.has(i)),B=Q.filter(i=>Yset.has(i)),paid=[...new Set(B.flatMap(i=>C[i]))].filter(r=>ox[r]<0),gain=B.length-A.length;
+    ck(gain>=0&&3*gain===paid.length,"original signed endpoint component");components.push({removed:A,introduced:B,paid,gain})
+   }
+   let positive=components.filter(c=>c.gain>0);ck(positive.length===1&&positive[0].gain===1&&positive[0].paid.length===3,"one positive rooted component");
+   let trade=new Set(positive[0].removed),Z=X.filter(i=>!trade.has(i)).concat(positive[0].introduced),oz=replay(S,Z);
+   ck(Z.length===n/3&&oz.every(i=>i>=0),"positive component alone closes original packing");
+   return {phase,shared:X.length-removed.length,exterior:Y.filter(i=>!U.has(i)).length,positiveRemoved:positive[0].removed.length,positiveIntroduced:positive[0].introduced.length,neutralComponents:components.length-1,trade:positive[0],endpoint:Z,plant:Y}
+  });
+  rows.sort((a,b)=>a.positiveIntroduced-b.positiveIntroduced||a.exterior-b.exterior);
+  result.push({seed,originSize:U.size,forward:X,holes:Array.from(ox).flatMap((v,r)=>v<0?[r]:[]),donors:rows})
+ });
+ return result
+}
+
+module.exports={generatorReverseAudit,omittedBranchCore,branchCoreCampaign,coreBankContinuation,source,replay,join,campaign,acquire,wideCampaign,bankCover,bankCampaign,omittedCore,omittedCampaign};
 if(require.main===module)console.log(JSON.stringify({small:campaign(),bank:bankCampaign(),omitted:omittedCampaign(),branchCore:branchCoreCampaign(),wide:wideCampaign()}));
