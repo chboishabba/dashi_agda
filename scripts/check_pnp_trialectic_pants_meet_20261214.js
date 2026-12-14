@@ -161,12 +161,15 @@ function exteriorDual(S,L,R,certificate,K,pay=()=>{}){
  return {bound:B,scale:Q,budget,slack,bank,cores,inc,minimum:Math.max(0,Math.ceil(B/Q))};
 }
 function bankMeet(S,L,R,third,cap=200000,opt={},externalPay=()=>{}){
+ return bankMeetInternal(S,L,R,third,cap,opt,externalPay);
+}
+function bankMeetInternal(S,L,R,third,cap=200000,opt={},externalPay=()=>{},verified=null){
  let work=0,stop=Symbol(),pay=(v=1)=>{if(v>cap-work)throw stop;externalPay(v);work+=v},nodes=0,forced=0,pairQueries=0,pairExits=0,pairRefusals=0,branches=0,best=0,phaseBranches=0,phaseColumns=0,dualBound=null,dualBank=null,dualPruned=0,dualRejects=0,exteriorPruned=0,frontierVisits=0,residualDualPasses=0,residualDualRaised=0,residualDualPruned=0,residualDualRefusals=0,coreProofWork=0,coreForces=0,coreRefusals=0,coreOverpay=0,coreBranches=0;
  const {n,C}=S,m=C.length,result=(status,extra={})=>({status,work,nodes,forced,pairQueries,pairExits,pairRefusals,branches,best,phaseBranches,phaseColumns,dualBound,dualBank,dualPruned,dualRejects,exteriorPruned,frontierVisits,residualDualPasses,residualDualRaised,residualDualPruned,residualDualRefusals,coreProofWork,coreForces,coreRefusals,coreOverpay,coreBranches,...extra});
  try{
   ck(n%3===0,"uniform source");Bidi.replay(S,L,pay);Bidi.replay(S,R,pay);
   let a=new Set(L),b=new Set(R.filter(i=>!a.has(i))),U=[...new Set([...L,...R,...third])],post=Array.from({length:n},()=>[]),active=new Uint8Array(m),live=new Uint8Array(n).fill(1),kind=new Uint8Array(m),left=0,right=0,extra=0;pay(n+m+U.length);
-  let K=opt.maxOutside??null,D=null,usedSlack=0,usedOutside=0,usedCore=0,hit=[],costBank=opt.costBank?new Set(opt.costBank):null;let costly=null;if(costBank){ck(K!==null&&!opt.dual&&!opt.omittedProof,'independent shell scope');for(let i of costBank){pay();ck(Number.isInteger(i)&&i>=0&&i<m,'original shell id')}for(let i of a){pay();ck(costBank.has(i),'left origin in shell')}for(let i of b){pay();ck(costBank.has(i),'right origin in shell')}costly=new Uint8Array(m);for(let i=0;i<m;i++){pay();costly[i]=Number(!costBank.has(i))}}const isOutside=i=>costly?costly[i]:Number(kind[i]===3);ck(K===null||Number.isSafeInteger(K)&&K>=0,'outside count scope');if(opt.dual){ck(K!==null&&!opt.omittedProof,'dual bounded proof scope');let before=work;D=exteriorDual(S,L,R,opt.dual,K,pay);coreProofWork=work-before;hit=Array(D.cores.length).fill(0);dualBound=D.bound;if(D.budget<0)return result('REFUSED');let allowed=new Set(D.bank);for(let k=U.length-1;k>=0;k--){pay();if(!allowed.has(U[k])){U.splice(k,1);dualPruned++}}dualBank=U.length}ck(K===null||!opt.omittedProof,'bounded exterior not global omitted proof');
+  let K=opt.maxOutside??null,D=null,usedSlack=0,usedOutside=0,usedCore=0,hit=[],costBank=opt.costBank?new Set(opt.costBank):null;let costly=null;if(costBank){ck(K!==null&&!opt.dual&&!opt.omittedProof,'independent shell scope');for(let i of costBank){pay();ck(Number.isInteger(i)&&i>=0&&i<m,'original shell id')}for(let i of a){pay();ck(costBank.has(i),'left origin in shell')}for(let i of b){pay();ck(costBank.has(i),'right origin in shell')}costly=new Uint8Array(m);for(let i=0;i<m;i++){pay();costly[i]=Number(!costBank.has(i))}}const isOutside=i=>costly?costly[i]:Number(kind[i]===3);ck(K===null||Number.isSafeInteger(K)&&K>=0,'outside count scope');if(opt.dual||verified){ck(K!==null&&!opt.omittedProof&&!costBank,'dual bounded proof scope');let before=work;if(verified){ck(K<=verified.Kmax,'verified dual budget range');let budget=K*verified.D.scale-verified.D.bound,bank=[];for(let i=0;i<m;i++){pay();if(verified.D.slack[i]<=budget)bank.push(i)}D={...verified.D,budget,bank}}else D=exteriorDual(S,L,R,opt.dual,K,pay);coreProofWork=verified?0:work-before;hit=Array(D.cores.length).fill(0);dualBound=D.bound;if(D.budget<0)return result('REFUSED');let allowed=new Set(D.bank);for(let k=U.length-1;k>=0;k--){pay();if(!allowed.has(U[k])){U.splice(k,1);dualPruned++}}dualBank=U.length}ck(K===null||!opt.omittedProof,'bounded exterior not global omitted proof');
   for(let i of U){pay();ck(i>=0&&i<m,"original bank id");active[i]=1;kind[i]=a.has(i)?1:b.has(i)?2:3;if(kind[i]===1)left++;else if(kind[i]===2)right++;else extra++;for(let r of C[i]){pay();post[r].push(i)}}
   let omitted=null,failure=0n,coreRows=0,W=1+Math.ceil(m/32);if(opt.omittedProof){omitted=Array.from({length:n},()=>[]);pay(n+m);for(let i=0;i<m;i++){pay();if(kind[i])continue;for(let r of C[i]){pay();omitted[r].push(i)}}}
   let frontier=[],outsideFrontier=[],cut=0,outsideCut=false,mark=m+U.length+1;if(K!==null&&opt.dualFrontier){frontier=D?U.slice().sort((a,b)=>{pay();return D.slack[b]-D.slack[a]||a-b}):[];outsideFrontier=U.filter(i=>{pay();return isOutside(i)})}
@@ -252,6 +255,27 @@ function bankMeet(S,L,R,third,cap=200000,opt={},externalPay=()=>{}){
   return result("WITNESS",{chosen:out,paths:own,boundary:z.meetPath,pairPaths:[z.leftPath,z.rightPath],receipt:destinationReceipt(S,L,R,out,pay)})
  }catch(e){if(e===stop)return result("UNKNOWN");throw e}
 }
+function dualSectionSession(S,L,R,certificate,Kmax,cap){
+ let work=0,stop=Symbol(),pay=(k=1)=>{if(k>cap-work)throw stop;work+=k};
+ try{
+  ck(Number.isSafeInteger(cap)&&cap>=0&&Number.isSafeInteger(Kmax)&&Kmax>=0,"dual section scope");
+  // Copy the original incidence and origin identities. No caller can
+  // mutate or supply the verified section after this admission.
+  let C=S.C.map(c=>{pay(c.length+1);return c.slice()}),source=Bidi.source(S.n,C,pay),left=L.slice(),right=R.slice();pay(left.length+right.length);Bidi.replay(source,left,pay);Bidi.replay(source,right,pay);
+  let D=exteriorDual(source,left,right,certificate,Kmax,pay),verified={Kmax,D},all=C.map((_,i)=>i);pay(C.length);
+  const openWork=work;
+  return {status:"VERIFIED",work:openWork,bound:D.bound,minimum:D.minimum,
+   query(K,allowance,opt={}){
+    ck(Number.isSafeInteger(K)&&K>=0&&K<=Kmax&&Number.isSafeInteger(allowance)&&allowance>=0,"dual section query");
+    ck(!opt.dual&&!opt.costBank&&!opt.omittedProof,"immutable verified scope");
+    let q=bankMeetInternal(source,left,right,all,Math.min(allowance,cap-work),{...opt,maxOutside:K,dualFrontier:true},()=>{},verified);work+=q.work;
+    return {...q,totalWork:work,remaining:cap-work}
+   },
+   state(){return {work,openWork,remaining:cap-work}}
+  }
+ }catch(e){if(e===stop)return {status:"UNKNOWN",work};throw e}
+}
+
 function bankMeetCampaign(){
  let seed=369978,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n},T={sources:0,subsets:0,hits:0,refused:0,caps:0,pairQueries:0,pairExits:0};
  for(let t=0;t<700;t++){let n=3*(1+rnd(4)),m=1+rnd(12),C=Array.from({length:m},()=>{let s=new Set();while(s.size<3)s.add(rnd(n));return [...s]}),S=Bidi.source(n,C);
@@ -935,5 +959,19 @@ function shellDualCampaign(){
   let opt={maxOutside:K,dual:{scale:Q,weights,cores},dualFrontier:true,corePull:true,coreBranch:true},z=bankMeet(S,L,R,C.map((_,i)=>i),1e7,opt);ck(z.status!=="UNKNOWN"&&(z.status==="WITNESS")===yes,"shell dual original oracle");ck(bankMeet(S,L,R,C.map((_,i)=>i),z.work-1,opt).status==="UNKNOWN","shell dual cap");T.sources++;T.caps++;T.positives+=Number(yes);T.forces+=z.coreForces;T.refused+=z.coreRefusals;T.overpay+=z.coreOverpay
  }return T
 }
-module.exports={shellDualCampaign,shellAffineMeet,shellAffineCampaign,shellCountCampaign,coreDualCampaign,exteriorDual,dualExteriorCampaign,binaryRowImplications,binaryRowCampaign,boxClosureCampaign,integerGuardCampaign,integerPairCycles,integerCycleCampaign,pairConflictCores,pairCoreCampaign,bankProofCampaign,neutralMeet,neutralCampaign,signedCoreCampaign,prepare,pull,campaign,bankMeet,bankMeetCampaign,knownMeet,knownCampaign,boundaryQuotient,affinePull,affineCampaign,affineBank,affineBankCampaign,bankPullCampaign,directedMeet,directedCampaign,destinationReceipt,threeBankPullCampaign};
-if(require.main===module)console.log(JSON.stringify({conditioned:campaign(),bank:bankMeetCampaign(),bankProof:bankProofCampaign(),dualExterior:dualExteriorCampaign(),coreDual:coreDualCampaign(),shellCount:shellCountCampaign(),shellAffine:shellAffineCampaign(),shellDual:shellDualCampaign(),known:knownCampaign(),affine:affineCampaign(),affineBank:affineBankCampaign(),bankPull:bankPullCampaign(),directed:directedCampaign(),signedCores:signedCoreCampaign(),pairCores:pairCoreCampaign(),integerCycles:integerCycleCampaign(),integerGuards:integerGuardCampaign(),boxClosure:boxClosureCampaign(),binaryRows:binaryRowCampaign(),neutral:neutralCampaign(),three:threeBankPullCampaign()}));
+function dualSessionCampaign(){
+ let seed=369130,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n},T={sources:0,queries:0,caps:0,mutation:0,total:0,positive:0,proof:0};
+ for(let t=0;t<300;t++){let n=3*(1+rnd(3)),m=1+rnd(10),C=Array.from({length:m},()=>{let a=new Set;while(a.size<3)a.add(rnd(n));return [...a]}),S=Bidi.source(n,C);
+  function pack(){let a=[],rows=new Set;for(let i=0;i<m;i++)if(rnd(3)===0&&C[i].every(r=>!rows.has(r))){a.push(i);for(let r of C[i])rows.add(r)}return a}
+  let L=pack(),R=pack(),U=new Set(L.concat(R)),bank=C.flatMap((_,i)=>U.has(i)||rnd(4)===0?[i]:[]),A=new Set(bank),Kmax=3,cert={scale:12,weights:Array(n).fill(0),cores:[]},minimum=0;
+  for(let k=0;k<=2;k++){let z=shellAffineMeet(S,bank,1e7,{maxExtra:k,maxFree:4,guardGroups:12});if(z.status!=="REFUSED")break;minimum=k+1}
+  let mask=C.reduce((a,_,i)=>A.has(i)?a:a|1n<<BigInt(i),0n);if(minimum&&mask){cert.cores.push({bank,core:mask.toString(16),weight:1+rnd(12),minimum,proof:"affineShell"});T.proof++}
+  let expected=[];for(let K=0;K<=Kmax;K++){let z=bankMeet(S,L,R,C.map((_,i)=>i),1e7,{maxOutside:K,dual:cert,dualFrontier:true,corePull:true,coreBranch:true});ck(z.status!=="UNKNOWN","direct session comparison");expected.push(z.status)}
+  let open=dualSectionSession(S,L,R,cert,Kmax,1e7);ck(open.status==="VERIFIED","dual section admission");ck(dualSectionSession(S,L,R,cert,Kmax,open.work-1).status==="UNKNOWN","section admission cap");T.caps++;
+  let oldC=C[0].slice();C[0][0]=-1;cert.weights[0]=999999;L.push(-1);T.mutation++;
+  let total=open.work;for(let K=0;K<=Kmax;K++){let z=open.query(K,1e7,{corePull:true,coreBranch:true});ck(z.status===expected[K],"immutable verified query");ck(z.coreProofWork===0,"no proof reopen");total+=z.work;ck(z.totalWork===total,"all inclusive section charge");T.queries++;T.positive+=Number(z.status==="WITNESS")}
+  ck(open.state().work===total,"retained section state");ck(open.query(Kmax,0).status==="UNKNOWN"&&open.state().work===total,"atomic exhausted query");T.total+=total;T.sources++;
+ }return T
+}
+module.exports={dualSectionSession,dualSessionCampaign,shellDualCampaign,shellAffineMeet,shellAffineCampaign,shellCountCampaign,coreDualCampaign,exteriorDual,dualExteriorCampaign,binaryRowImplications,binaryRowCampaign,boxClosureCampaign,integerGuardCampaign,integerPairCycles,integerCycleCampaign,pairConflictCores,pairCoreCampaign,bankProofCampaign,neutralMeet,neutralCampaign,signedCoreCampaign,prepare,pull,campaign,bankMeet,bankMeetCampaign,knownMeet,knownCampaign,boundaryQuotient,affinePull,affineCampaign,affineBank,affineBankCampaign,bankPullCampaign,directedMeet,directedCampaign,destinationReceipt,threeBankPullCampaign};
+if(require.main===module)console.log(JSON.stringify({conditioned:campaign(),bank:bankMeetCampaign(),bankProof:bankProofCampaign(),dualExterior:dualExteriorCampaign(),coreDual:coreDualCampaign(),shellCount:shellCountCampaign(),shellAffine:shellAffineCampaign(),shellDual:shellDualCampaign(),dualSession:dualSessionCampaign(),known:knownCampaign(),affine:affineCampaign(),affineBank:affineBankCampaign(),bankPull:bankPullCampaign(),directed:directedCampaign(),signedCores:signedCoreCampaign(),pairCores:pairCoreCampaign(),integerCycles:integerCycleCampaign(),integerGuards:integerGuardCampaign(),boxClosure:boxClosureCampaign(),binaryRows:binaryRowCampaign(),neutral:neutralCampaign(),three:threeBankPullCampaign()}));
