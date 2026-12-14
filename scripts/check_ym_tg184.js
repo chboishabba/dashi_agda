@@ -18,7 +18,7 @@ console.log('TG184 exact assertions PASS:', (function checkTG184(){
  const step=(i,k)=>{let x=coord(i);x[k]=(x[k]+1)%L[k];return idx(x)};
  const cut=(i,d)=>d===0&&coord(i)[0]===L[0]-1;
  const pla=(U,x,i,j)=>mul(mul(mul(U[x][i],U[step(x,i)][j]),bar(U[step(x,j)][i])),bar(U[x][j]))[0];
- let seed=19;const rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return units[seed%8]};
+ let seed=19;const rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return units[(seed>>>24)%8]};
  for(let trial=0;trial<40;trial++){
   const R=Array.from({length:vol},()=>Array.from({length:4},rnd)),g=Array.from({length:3},rnd),h=Array.from({length:3},rnd);
   // Anchor remainder identity; anchor at (1,0,0,t).
