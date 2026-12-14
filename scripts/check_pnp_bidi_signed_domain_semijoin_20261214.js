@@ -62,4 +62,29 @@ function campaign(K){
   let q=K.compress(src,seeds,Math.max(0,z.work-1));ck(q.status==="UNKNOWN"&&K.verify(src,seeds,q),"cutoff proof");T.cap++;T.sources++;T.seeds+=seeds.length;T.outputs+=z.cores.length;T.proofs+=z.steps.length;for(let k of ["semijoins","blocked","subsumed","removed","strict"])T[k]+=z[k];
  }return T;
 }
-module.exports={compress,verify,campaign};if(require.main===module)console.log(JSON.stringify(campaign({compress,verify})));
+function actualReplay(sources,ret,prior,weld,mono,K,limit=25000000,queryCap=500000){
+ let results=[],ck=(v,s)=>{if(!v)throw Error(s)};
+ for(let {seed,n,C} of sources){
+  let hash=2166136261;for(let a of C)for(let r of a)hash=Math.imul(hash^r,16777619)>>>0;ck(hash===[1802515415,2953556593][seed-369],"fingerprint");
+  let carriers=ret.find(x=>x.seed===seed).closure.queue.map(x=>x.P),initial=[...new Set(carriers.flat())],states=[],index=0,all=C.map((_,j)=>j);
+  for(let a of prior.find(x=>x.seed===seed).attempts){let P=carriers[a.i].slice(),B=new Set(initial);for(let h of a.trail){if(h.status==="UNKNOWN")states.push({index,pins:P.slice(),bank:[...B]});for(let x of h.actions){if(x.kind==="release")P=P.filter(j=>j!==x.j);else B.add(x.j)}index++}}
+  let input=weld.find(x=>x.seed===seed).unionResults.concat(mono.find(x=>x.seed===seed).arms.find(x=>x.mode==="indexed_monotone_first").details.flatMap(x=>x.trail.filter(z=>z.status==="CORE")));
+  let seeds=[],seen=new Set(),reproof=0,unverified=0,duplicates=0,reproved=0,solver=S.mixedSession(n,C,limit);
+  for(let z of input){let key=z.plus.slice().sort((a,b)=>a-b).join(",")+"|"+z.minus.slice().sort((a,b)=>a-b).join(",");if(seen.has(key)){duplicates++;continue}seen.add(key);
+   let q=solver.solve(z.plus,all.filter(j=>!z.minus.includes(j)),Math.min(100000,solver.left));reproof+=q.work;if(q.status==="UNKNOWN"){unverified++;continue}ck(q.status==="CORE","seed contradiction");reproved++;seeds.push({plus:q.plus,minus:q.minus})}
+  let src=D.demandSource(n,C,[]),z=K.compress(src,seeds,10000000,{rounds:3});ck(K.verify(src,seeds,z),"independent proof");
+  const widths=a=>({count:a.length,positive:a.reduce((s,c)=>s+c.plus.length,0),negative:a.reduce((s,c)=>s+c.minus.length,0),mean:a.reduce((s,c)=>s+c.plus.length+c.minus.length,0)/Math.max(1,a.length),min:Math.min(...a.map(c=>c.plus.length+c.minus.length))});
+  let arms=[];
+  for(let mode of ["raw","compressed"]){
+   let ses=S.mixedSession(n,C,limit),bank=mode==="raw"?seeds:z.cores,ds=D.demandSource(n,C,bank,ses.pay),T={mode,queries:0,core:0,witness:0,unknown:0,closureWork:0,seedUnits:0,seedCompatibility:0,compatibility:0,unit:0,removed:0,closureCore:0,details:[]};
+   for(let st of states){let q=D.compose(ds,ses,st.pins,st.bank,Math.min(queryCap,ses.left));T.queries++;T[q.status.toLowerCase()]++;let cl=q.closure;if(cl){T.closureWork+=cl.work;T.seedUnits+=cl.seedUnits;T.seedCompatibility+=cl.seedCompatibility;T.compatibility+=cl.compatibility;T.unit+=cl.unit;T.removed+=cl.released??0;T.closureCore+=Number(cl.status==="CORE")}
+    if(q.status==="CORE"){ck(q.plus.every(j=>st.pins.includes(j))&&q.minus.every(j=>!st.bank.includes(j)),"core scope");if(cl?.status==="CORE")ck(D.independent(n,C,bank,q.plus,all.filter(j=>!q.minus.includes(j))).status==="CORE","core replay")}
+    if(q.status==="WITNESS"){let a=Array(n).fill(0);for(let j of q.chosen)for(let r of C[j])a[r]++;ck(a.every(x=>x===1)&&st.pins.every(j=>q.chosen.includes(j))&&q.chosen.every(j=>st.bank.includes(j)),"witness")}
+    T.details.push({index:st.index,...q});
+   }T.stats=ses.stats();arms.push(T)
+  }
+  let {steps,cores,active,...stats}=z;results.push({seed,fingerprint:hash,input:input.length,reproved,duplicates,unverified,reproof,raw:widths(seeds),compressed:widths(cores),compression:stats,proof:{steps,active,cores},seeds,arms})
+ }return results
+}
+function actual(){const G=require('./check_pnp_bidi_partition_synthesis_20261214.js'),ret=require('./receipts/pnp_collective_retained_escape_20261214.json').results,prior=require('./receipts/pnp_bidi_signed_original_core_20261214.json').results,weld=require('./receipts/pnp_bidi_rooted_parity_packing_weld_20261214.json').results,mono=require('./receipts/pnp_bidi_monotone_signed_reopening_20261214.json').results,sources=[];G.wideCampaign({},0,(n,C,_,o)=>{if(n===192&&C.length===576&&o.seed<=370)sources.push({n,C,seed:o.seed});return {}});return actualReplay(sources,ret,prior,weld,mono,{compress,verify})}
+module.exports={compress,verify,campaign,actualReplay,actual};if(require.main===module)console.log(JSON.stringify(process.argv.includes('--actual')?actual():campaign({compress,verify})));
