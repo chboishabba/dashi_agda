@@ -2132,3 +2132,9 @@ TG178 optimal endpoint PSD split, TG179 electric character visits and TG180 cond
 TG181–185 at 697cee41: complete magnetic return retained; fixed open patch neutral gap and auxiliary compact rotor characterwise gap do not give uniform original physical rate. Static center-sector covariance cancels; periodic winding induced mixed Hessian retains torque covariance. TG185 same leading beta/8-11 log L/(24 pi^2) quartic and finite-frequency kinetic terms cancel at matched slope; fixed-box remainder not uniform. Actual full marked nonlinear remainder, radial/nonconstant coupling and original B2/L5 common rate OPEN. Both flags false; no new terminal.
 
 [Proof and source ledger](../../proofs/Portfolio83IndexedAcquisition20261214.md).
+
+### Portfolio pass 84 — integral obstruction transport (15 December 2026)
+
+At a46f46a8 conditional winding innovation Gram is bounded by (d/(1-d))^2 times eligible remaining conditional covariance under TG186. Fast antipodal chart parity has quadratic diagonal odd-tilt cost but potentially linear mixed-parity term. Explicit plaquette remainder, Jacobian and complement/between-mean Gram retained. Neither screening nor local bounds pay actual neutral radial/nonconstant B2/L5. Both flags false; no new terminal.
+
+[Proof and source ledger](../../proofs/Portfolio84IntegralObstruction20261215.md).

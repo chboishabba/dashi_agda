@@ -654,3 +654,9 @@ The original weighted protected optimum admits an exact incremental lock update 
 The fixed positive weighted protected repair now retains a constrained inverse P and exact rank-one tangent update P'=P-vv^T/sigma; independent locks reduce tangent rank, redundant locks leave P unchanged. Exact original-coordinate acceptance, not physical margin.
 
 [Proof and source ledger](../../proofs/Portfolio83IndexedAcquisition20261214.md).
+
+### Portfolio pass 84 — integral obstruction transport (15 December 2026)
+
+A zero detector residual need not remove the original source obstruction. The exact kernel of lA/cA -> lI/cI is (ker rho intersect lA)/(ker rho intersect cA); one common source correction, not independent detector witnesses, is required. Finite integer presentation receiver only.
+
+[Proof and source ledger](../../proofs/Portfolio84IntegralObstruction20261215.md).

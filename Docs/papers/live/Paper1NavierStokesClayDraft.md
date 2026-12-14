@@ -1077,3 +1077,9 @@ Finite history-complete experiment planning now admits an exact positive-cost ad
 Finite stochastic action kernels admit the coarsest stable consumer partition preserving original observations, availability, costs and transition block probabilities. This is a conditional resource/experiment receiver; no physical calibration, statistical coverage or NS regularity. Existing conserved-regret and physical gain boundaries preserved.
 
 [Proof and source ledger](../../proofs/Portfolio83IndexedAcquisition20261214.md).
+
+### Portfolio pass 84 — integral obstruction transport (15 December 2026)
+
+The marked source/image kernel gives a general nonpromotion guard for projected conserved quantities: detector nullity does not pay an original residual. No new NS physical regularity or calibrated gain claim.
+
+[Proof and source ledger](../../proofs/Portfolio84IntegralObstruction20261215.md).

@@ -840,3 +840,9 @@ Incremental protected read updates preserve the old tangent: zero sigma admits u
 Cached constrained inverse preserves all old protected reads, dependent lock refusal and strict positive energy increment at original coordinate scope. No local net or transportable sector realization.
 
 [Proof and source ledger](../../proofs/Portfolio83IndexedAcquisition20261214.md).
+
+### Portfolio pass 84 — integral obstruction transport (15 December 2026)
+
+Separate detector corrections do not guarantee a simultaneous original lift. The finite common-unknown integer presentation test preserves source relations; no localized transportable sector or physical net realization.
+
+[Proof and source ledger](../../proofs/Portfolio84IntegralObstruction20261215.md).

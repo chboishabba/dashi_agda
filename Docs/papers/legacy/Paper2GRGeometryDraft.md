@@ -775,3 +775,9 @@ For a fixed admitted positive metric on the literal cubic repair chart, a new lo
 Cached constrained inverse on admitted SPD cubic chart gives exact rank-one lock update and PGP=P. This is not a positive definite replacement for the original Lorentzian metric or a continuum evolution. Existing finite-rank singular Schur witnesses retained.
 
 [Proof and source ledger](../../proofs/Portfolio83IndexedAcquisition20261214.md).
+
+### Portfolio pass 84 — integral obstruction transport (15 December 2026)
+
+Original source/image residual kernel and integer witness/refusal certificates apply to supplied integral presentations, not automatically to Lorentzian geometry or physical metric realization. Existing Schur and cached positive tangent guards preserved.
+
+[Proof and source ledger](../../proofs/Portfolio84IntegralObstruction20261215.md).

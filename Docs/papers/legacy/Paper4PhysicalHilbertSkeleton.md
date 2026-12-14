@@ -913,3 +913,9 @@ Fixed SPD cubic metric and old locks give KKT tangent v for a new original lock 
 On fixed weighted balanced carrier, P maps covectors to G-Riesz tangent representatives, BP=0, PGP=P. Exact rank-one update after independent lock; 2160 fresh optimum comparisons and77760 operator checks, no physical Hilbert admission.
 
 [Proof and source ledger](../../proofs/Portfolio83IndexedAcquisition20261214.md).
+
+### Portfolio pass 84 — integral obstruction transport (15 December 2026)
+
+Integral source/image obstruction exact sequence and constructive lattice witnesses retain original residual after a projected correction. No identification with physical Hilbert admission; cached constrained inverse remains fixed-SPD scope.
+
+[Proof and source ledger](../../proofs/Portfolio84IntegralObstruction20261215.md).
