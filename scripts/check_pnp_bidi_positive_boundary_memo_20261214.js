@@ -1,0 +1,73 @@
+'use strict';
+// Johl Brown / DASHI, ChatGPT-assisted. Original positive boundary clause resolution; reuse original mixedSession exact-cover branch order and signed loss transport, separator-component geometry and frontier-resolution proof replay. Classical memoization; no total C1 or native bit clock.
+function session(n,C,limit=25000000,opt={}){
+ let m=C.length,work=0,cap=limit,stop=Symbol(),pay=(v=1)=>{if(v>cap-work)throw stop;work+=v},ck=(v,s)=>{if(!v)throw Error(s)},bit=j=>1n<<BigInt(j),idx=v=>v.toString(2).length-1,all=bit(m)-1n,full=bit(n)-1n,post=Array(n).fill(0n),mask=[],conflict=[],proof=[],memo=new Map(),T={queries:0,nodes:0,branches:0,dead:0,backjumps:0,memoHits:0,crossQueryHits:0,learned:0,components:0,componentCalls:0,witnesses:0,cores:0,unknown:0,rootWidth:0};
+ pay(n+m);for(let j=0;j<m;j++){let a=0n;ck(C[j].length===3&&new Set(C[j]).size===3,"triple");for(let r of C[j]){pay();ck(Number.isInteger(r)&&r>=0&&r<n,"row");a|=bit(r);post[r]|=bit(j)}mask.push(a)}
+ for(let j=0;j<m;j++){pay();conflict[j]=C[j].reduce((v,r)=>{pay();return v|post[r]},0n)}
+ function ids(v){let a=[];for(;v;v&=v-1n){pay();a.push(idx(v&-v))}return a}
+ function toMask(a){let v=0n;for(let j of a){pay();ck(Number.isInteger(j)&&j>=0&&j<m&&!(v&bit(j)),"original ID");v|=bit(j)}return v}
+ function pop(v){let a=0;for(;v;v&=v-1n){pay();a++}return a}
+ function learn(q,a,e,r,children){
+  pay(1+children.length);ck(!(e&a),"boundary invariant");let id=proof.length;
+  proof.push({id,row:r,children,e:String(e)});T.learned++;
+  if(opt.memo!==false){let k=q+":"+a;if(memo.size<(opt.cacheLimit??100000))memo.set(k,{id,e,query:T.queries})}return {id,e};
+ }
+ function solve(pins,bank,allowance=500000){
+  let start=work,base={...T};cap=Math.min(limit,work+allowance);
+  function out(status,e={}){return {status,work:work-start,...Object.fromEntries(Object.keys(T).map(k=>[k,T[k]-base[k]])),...e}}
+  try{
+   T.queries++;let B=toMask(bank),X=0n,Q=full,A=B;for(let j of pins){pay();ck(B&bit(j)&&!(mask[j]&~Q),"pin");X|=bit(j);Q^=mask[j];A&=~conflict[j]}
+   function split(q,a){
+    let left=q,parts=[];while(left){let rows=left&-left,queue=rows,cols=0n;left&=~rows;
+     while(queue){let h=queue&-queue;queue^=h;pay();let fresh=post[idx(h)]&a&~cols;cols|=fresh;for(let f=fresh;f;f&=f-1n){pay();let rs=mask[idx(f&-f)]&left;left&=~rs;rows|=rs;queue|=rs}}
+     parts.push({q:rows,a:cols});
+    }return parts;
+   }
+   function go(q,a,depth){
+    pay();T.nodes++;if(!q)return {chosen:[]};
+    let key=q+":"+a,old=opt.memo===false?null:memo.get(key);
+    if(old){T.memoHits++;if(old.query!==T.queries)T.crossQueryHits++;return old}
+    let best=0n,r=-1,sz=Infinity;
+    for(let v=q;v;v&=v-1n){pay();let i=idx(v&-v),d=post[i]&a;if(!d){T.dead++;return learn(q,a,post[i],i,[])}let k=0;for(let w=d;w&&k<sz;w&=w-1n){pay();k++}if(k<sz){best=d;sz=k;r=i}if(k===1)break}
+    if(opt.split&&sz>1&&(depth===0||depth%8===0)){
+     let parts=split(q,a);if(parts.length>1){T.components+=parts.length;let chosen=[];parts.sort((a,b)=>pop(a.q)-pop(b.q));for(let p of parts){T.componentCalls++;let z=go(p.q,p.a,depth+1);if(z.e!==undefined){
+       if(z.e&a)throw Error("component exterior");return z
+      }chosen.push(...z.chosen)}return {chosen}}
+    }
+    let E=post[r]&~a,children=[],opts=[];
+    for(let v=best;v;v&=v-1n){pay();let j=idx(v&-v),score=0;for(let t of C[j]){pay();score+=pop(post[t]&a)}opts.push({j,score})}opts.sort((a,b)=>a.score-b.score||a.j-b.j);
+    for(let {j} of opts){pay();T.branches++;let z=go(q^mask[j],a&~conflict[j],depth+1);if(z.chosen)return {chosen:[j,...z.chosen]};
+     ck(!(z.e&bit(j)),"chosen edge not in residual demand");
+     if(!(z.e&a)){T.backjumps++;return z}
+     children.push({j,ref:z.id});E|=z.e&~conflict[j]
+    }
+    return learn(q,a,E,r,children)
+   }
+   let z=go(Q,A,0);
+   if(z.chosen){let Y=pins.concat(z.chosen),a=Array(n).fill(0);pay(n+Y.length);for(let j of Y)for(let r of C[j]){pay();a[r]++}ck(a.every(v=>v===1)&&Y.every(j=>B&bit(j)),"witness");T.witnesses++;return out("WITNESS",{chosen:Y})}
+   let plus=0n,minus=0n;for(let j of ids(z.e)){pay();let h=conflict[j]&X;ck(!(X&bit(j)),"root demand outside pins");if(h)plus|=h&-h;else{ck(!(B&bit(j)),"root loss");minus|=bit(j)}}
+   let p=ids(plus),q=ids(minus),exterior=ids(z.e);T.cores++;T.rootWidth+=exterior.length;return out("CORE",{plus:p,minus:q,exterior,proofId:z.id})
+  }catch(e){if(e===stop){T.unknown++;return out("UNKNOWN")}throw e}finally{cap=limit}
+ }
+ function verify(){
+  let checked=[],p=Array.from({length:n},()=>new Set());for(let j=0;j<m;j++)for(let r of C[j])p[r].add(j);
+  for(let a of proof){if(a.id!==checked.length||!p[a.row])return false;let E=new Set(p[a.row]),used=new Set();
+   for(let b of a.children){let c=checked[b.ref];if(!c||!E.has(b.j)||!p[a.row].has(b.j)||used.has(b.j)||c.has(b.j))return false;used.add(b.j);E.delete(b.j);for(let j of c)if(!C[j].some(r=>C[b.j].includes(r)))E.add(j)}
+   let v=BigInt(a.e),actual=new Set();if(v<0n||(v&~all))return false;for(let j=0;j<m;j++)if(v&bit(j))actual.add(j);if(actual.size!==E.size||[...E].some(j=>!actual.has(j)))return false;checked.push(actual);
+  }return true
+ }
+ return {solve,verify,proof,stats:()=>({...T,work,memo:memo.size}),get work(){return work},get left(){return limit-work}}
+}
+
+function campaign(K){
+ let seed=369822,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n},T={sources:0,queries:0,subsets:0,witness:0,core:0,proofs:0,globalChecks:0,memoHits:0,crossQueryHits:0,components:0,cap:0},ck=(v,s)=>{if(!v)throw Error(s)};
+ for(let t=0;t<300;t++){let n=3*(2+rnd(3)),C=[];for(let j=0;j<6+rnd(9);j++){let a=new Set();while(a.size<3)a.add(rnd(n));C.push([...a])}if(t%3===0)for(let r=0;r<n;r+=3)C.push([r,r+1,r+2]);let m=C.length,Y=[],all=C.map((_,j)=>j);
+  for(let x=0;x<2**m;x++){T.subsets++;let y=[],a=Array(n).fill(0);for(let j=0;j<m;j++)if(x>>j&1){y.push(j);for(let r of C[j])a[r]++}if(a.every(v=>v===1))Y.push(y)}
+  let ses=K.session(n,C,1e7,{split:true});
+  for(let i=0;i<5;i++){let B=all.filter(()=>rnd(4)!==0),P=[],rs=new Set();for(let j of B)if(rnd(6)===0&&C[j].every(r=>!rs.has(r))){P.push(j);C[j].forEach(r=>rs.add(r))}let ys=Y.filter(y=>P.every(j=>y.includes(j))&&y.every(j=>B.includes(j))),z=ses.solve(P,B,1e6);T.queries++;ck(z.status!=="UNKNOWN"&&(z.status==="WITNESS")===!!ys.length,"oracle");
+   if(z.status==="CORE"){T.core++;ck(z.plus.every(j=>P.includes(j))&&z.minus.every(j=>!B.includes(j)),"scope");for(let y of Y){ck(z.exterior.some(j=>y.includes(j))&&(!z.plus.every(j=>y.includes(j))||z.minus.some(j=>y.includes(j))),"global boundary");T.globalChecks++}}else T.witness++;
+   if(i===0){let q=K.session(n,C,1e7,{split:true});ck(q.solve(P,B,z.work-1).status==="UNKNOWN","cap");T.cap++}
+  }ck(ses.verify(),"independent boundary proof");T.proofs+=ses.proof.length;for(let k of ["memoHits","crossQueryHits","components"])T[k]+=ses.stats()[k];T.sources++;
+ }return T;
+}
+module.exports={session,campaign};if(require.main===module)console.log(JSON.stringify(campaign({session})));
