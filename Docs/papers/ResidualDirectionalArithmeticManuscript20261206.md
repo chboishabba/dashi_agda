@@ -257,3 +257,9 @@ The coarsest stable finite stochastic quotient preserves original observations, 
 For actual rho:A->H, I=rho(A), l=L2 and c=kl, kernel of lA/cA -> lI/cI is (ker rho intersect lA)/(ker rho intersect cA). Image correction yields a correction-independent original residual; distinct detector lifts must share one common witness. Selected Hodge nullity does not decide syntomic correction, actual arithmetic chart and reel semantics remain guarded.
 
 [Proof and source ledger](../proofs/Portfolio84IntegralObstruction20261215.md).
+
+### Portfolio pass 85 — actual shtuka programme / TOE crosswalk (15 December 2026)
+
+CP087-O exact canonical extension carry C_G,h(u)=-sum floor(i/h)u_i transports the original augmentation ideal and norm component through strict refinements; CP093 native graded tensor carries compose, with independently optimized fixed binary routing costs. The arithmetic root grade and 369 phase are separate typed instances; no original reel semantic or global arithmetic base promotion.
+
+[Proof and source ledger](../proofs/Portfolio85ShtukaTOECrosswalk20261215.md).

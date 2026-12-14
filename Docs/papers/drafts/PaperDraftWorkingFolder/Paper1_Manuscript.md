@@ -2365,3 +2365,9 @@ Pass83 adds cached constrained inverse (2160 exact fresh comparisons), finite st
 Pass84 incorporates the selected Hodge detector nullity, exact source-kernel quotient and constructive integer correction/refusal receiver (1300 finite abelian chains). Actual syntomic image and independent strict degree remain open. Original parity predecessor on independently grown185 bank gives exact refusal of 38/6808/699964 disjoint syndrome sections of sizes1/2/3; no full64/C1. YM eligible conditional winding/fast chart bounds leave original radial/nonconstant marked response open.
 
 [Proof and source ledger](../../../proofs/Portfolio84IntegralObstruction20261215.md).
+
+### Portfolio pass 85 — actual shtuka programme / TOE crosswalk (15 December 2026)
+
+Pass85 directly inspects Brox's actual CP087-P/O and CP093-N/P root-stack and derived monic overlap programme, retaining attribution and hypothetical absolute-base boundary. Exact compositional extension carry and correlated scalar tensor-routing budget tested; typed scalar-cleared comparison receipt is not exact reopening. Actual finite primitive Nygaard/Frobenius producer and independent strict degree, PNP productive full64/C1 and YM physical B2/L5 remain open.
+
+[Proof and source ledger](../../../proofs/Portfolio85ShtukaTOECrosswalk20261215.md).

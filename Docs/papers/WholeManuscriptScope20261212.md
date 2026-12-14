@@ -285,3 +285,9 @@ Pass83: 30 updated PR records/nine heads; PNP actual specialist guarded quotient
 Pass84: 30 updated PR records/nine heads plus attached arithmetic report confirmed against branch files. Source-kernel exact sequence, finite integral presentation receiver1300 chains/4200 membership controls; actual syntomic preceding image and norm/degree OPEN. PNP original unique parity predecessor on independent185 bank and complete sizes1–3 scope (706810 sections), no full64/C1. YM winding/fast parity relative Gram at admitted scope, physical B2/L5 OPEN. No native/kernel/CI/typeset, actual syntomic or physical/Clay promotion. Canonical ownership and attribution preserved.
 
 [Proof and source ledger](../proofs/Portfolio84IntegralObstruction20261215.md).
+
+### Portfolio pass 85 — actual shtuka programme / TOE crosswalk (15 December 2026)
+
+Pass85: directly opened Brox main9603129d CP087-P/O, CP093-N/P, AKS1–8, RA223–225 and T17; source-attributed actual derived monic overlap carry (3200 vectors/compositions), correlated root tensor routing (400 inventories,68 strict overhead), typed Agda scalar comparison receiver. Attached primitive arithmetic branch4ff68da actual Nygaard/Frobenius producer and independent strict degree OPEN, no absolute base. PNP f172be36 local affine supports not joint cover, YM1273d304 rooted chart and score conditional scopes, both Clay flags false. No native/kernel/CI/typeset/actual syntomic/physical promotion.
+
+[Proof and source ledger](../proofs/Portfolio85ShtukaTOECrosswalk20261215.md).

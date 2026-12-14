@@ -404,3 +404,9 @@ Pass83 indexed joint acquisition ledger: cached tangent inverse, exact stochasti
 Pass84 integral obstruction ledger: selected Hodge detector zero, exact source-kernel correction, finite integer certificates, unique parity predecessor and complete small section scopes, eligible winding/fast parity Gram. Canonical arithmetic, Paper11 and Pleccative owners retained; no actual syntomic, full64, physical or complexity endpoint.
 
 [Proof and source ledger](../proofs/Portfolio84IntegralObstruction20261215.md).
+
+### Portfolio pass 85 — actual shtuka programme / TOE crosswalk (15 December 2026)
+
+Pass85 direct Brox actual shtuka programme source crosswalk, exact low overlap extension carry, correlated root tensor routing, typed scalar comparison and primitive source producer boundary. Canonical Paper11, Pleccative and arithmetic owners retained; no absolute-base, full64, physical or complexity endpoint.
+
+[Proof and source ledger](../proofs/Portfolio85ShtukaTOECrosswalk20261215.md).
