@@ -1,6 +1,6 @@
 {
  "sourceHead": "0add74248a54c48896ef775c39009b88936beeb8",
- "implementation": "3e512ef050ab88b8a8bead1f2beb6d511d9b8c09",
+ "implementation": "e21631fe2adc85db0253539899f449e8135ef77d",
  "scope": "Original 44 remaining conditioned queries; batch ancestor transpose then capped compatible-domain discharge. New logical work counts are not matched earlier query metrics; source replay and export separately unmetered. No unrestricted infeasibility or C1 claim.",
  "results": [
   {
@@ -7286,12 +7286,12 @@
      "status": "UNKNOWN",
      "T": {
       "projectionChecks": 42516,
-      "conflictIntersections": 115549,
-      "killWrites": 3,
-      "domainChecks": 820078,
-      "discharges": 21854,
-      "rounds": 1,
-      "work": 1000000
+      "conflictIntersections": 461922,
+      "killWrites": 128,
+      "domainChecks": 169431,
+      "discharges": 84233,
+      "rounds": 4,
+      "work": 758230
      }
     },
     {
@@ -7300,12 +7300,12 @@
      "status": "UNKNOWN",
      "T": {
       "projectionChecks": 42516,
-      "conflictIntersections": 116078,
-      "killWrites": 8,
-      "domainChecks": 812810,
-      "discharges": 28588,
-      "rounds": 1,
-      "work": 1000000
+      "conflictIntersections": 462802,
+      "killWrites": 116,
+      "domainChecks": 169361,
+      "discharges": 77501,
+      "rounds": 4,
+      "work": 752296
      }
     },
     {
@@ -7314,12 +7314,12 @@
      "status": "UNKNOWN",
      "T": {
       "projectionChecks": 42516,
-      "conflictIntersections": 116137,
-      "killWrites": 3,
-      "domainChecks": 819217,
-      "discharges": 22127,
-      "rounds": 1,
-      "work": 1000000
+      "conflictIntersections": 463173,
+      "killWrites": 86,
+      "domainChecks": 169471,
+      "discharges": 68867,
+      "rounds": 4,
+      "work": 744113
      }
     },
     {
@@ -7328,12 +7328,12 @@
      "status": "UNKNOWN",
      "T": {
       "projectionChecks": 42516,
-      "conflictIntersections": 116157,
-      "killWrites": 4,
-      "domainChecks": 813186,
-      "discharges": 28137,
-      "rounds": 1,
-      "work": 1000000
+      "conflictIntersections": 463142,
+      "killWrites": 95,
+      "domainChecks": 169491,
+      "discharges": 77681,
+      "rounds": 4,
+      "work": 752925
      }
     }
    ]
@@ -7356,12 +7356,12 @@
      "status": "UNKNOWN",
      "T": {
       "projectionChecks": 21097,
-      "conflictIntersections": 100857,
-      "killWrites": 67,
-      "domainChecks": 834043,
-      "discharges": 43931,
-      "rounds": 2,
-      "work": 999995
+      "conflictIntersections": 200734,
+      "killWrites": 259,
+      "domainChecks": 73131,
+      "discharges": 58737,
+      "rounds": 4,
+      "work": 353958
      }
     },
     {
@@ -7370,12 +7370,12 @@
      "status": "UNKNOWN",
      "T": {
       "projectionChecks": 21097,
-      "conflictIntersections": 100967,
-      "killWrites": 54,
-      "domainChecks": 841697,
-      "discharges": 36185,
-      "rounds": 2,
-      "work": 1000000
+      "conflictIntersections": 201325,
+      "killWrites": 165,
+      "domainChecks": 73484,
+      "discharges": 41967,
+      "rounds": 4,
+      "work": 338038
      }
     },
     {
@@ -7386,10 +7386,10 @@
       "projectionChecks": 21097,
       "conflictIntersections": 101092,
       "killWrites": 45,
-      "domainChecks": 857727,
+      "domainChecks": 36900,
       "discharges": 20039,
       "rounds": 2,
-      "work": 1000000
+      "work": 179173
      }
     },
     {
@@ -7400,10 +7400,10 @@
       "projectionChecks": 21097,
       "conflictIntersections": 101466,
       "killWrites": 25,
-      "domainChecks": 870945,
+      "domainChecks": 36998,
       "discharges": 6467,
       "rounds": 2,
-      "work": 1000000
+      "work": 166053
      }
     },
     {
@@ -7414,10 +7414,10 @@
       "projectionChecks": 21097,
       "conflictIntersections": 101502,
       "killWrites": 25,
-      "domainChecks": 870909,
+      "domainChecks": 37000,
       "discharges": 6467,
       "rounds": 2,
-      "work": 1000000
+      "work": 166091
      }
     },
     {
@@ -7428,10 +7428,10 @@
       "projectionChecks": 21097,
       "conflictIntersections": 101524,
       "killWrites": 19,
-      "domainChecks": 872497,
+      "domainChecks": 37009,
       "discharges": 4863,
       "rounds": 2,
-      "work": 1000000
+      "work": 164512
      }
     },
     {
@@ -8064,10 +8064,10 @@
       "projectionChecks": 21097,
       "conflictIntersections": 90223,
       "killWrites": 19,
-      "domainChecks": 767515,
+      "domainChecks": 32417,
       "discharges": 4443,
       "rounds": 2,
-      "work": 883297
+      "work": 148199
      }
     },
     {
@@ -8078,10 +8078,10 @@
       "projectionChecks": 21097,
       "conflictIntersections": 45153,
       "killWrites": 0,
-      "domainChecks": 392693,
+      "domainChecks": 0,
       "discharges": 0,
       "rounds": 1,
-      "work": 458943
+      "work": 66250
      }
     },
     {
@@ -8092,10 +8092,10 @@
       "projectionChecks": 21097,
       "conflictIntersections": 96967,
       "killWrites": 22,
-      "domainChecks": 871885,
+      "domainChecks": 35211,
       "discharges": 10029,
       "rounds": 2,
-      "work": 1000000
+      "work": 163326
      }
     },
     {
@@ -8104,12 +8104,12 @@
      "status": "UNKNOWN",
      "T": {
       "projectionChecks": 21097,
-      "conflictIntersections": 99381,
-      "killWrites": 14,
-      "domainChecks": 871800,
-      "discharges": 7708,
-      "rounds": 2,
-      "work": 1000000
+      "conflictIntersections": 198759,
+      "killWrites": 53,
+      "domainChecks": 72480,
+      "discharges": 12951,
+      "rounds": 4,
+      "work": 305340
      }
     },
     {
@@ -8118,12 +8118,12 @@
      "status": "UNKNOWN",
      "T": {
       "projectionChecks": 21097,
-      "conflictIntersections": 101946,
-      "killWrites": 18,
-      "domainChecks": 865125,
-      "discharges": 11814,
-      "rounds": 2,
-      "work": 1000000
+      "conflictIntersections": 255579,
+      "killWrites": 106,
+      "domainChecks": 93756,
+      "discharges": 23806,
+      "rounds": 5,
+      "work": 394344
      }
     },
     {
@@ -8132,12 +8132,12 @@
      "status": "UNKNOWN",
      "T": {
       "projectionChecks": 21097,
-      "conflictIntersections": 102039,
-      "killWrites": 24,
-      "domainChecks": 861218,
-      "discharges": 15622,
-      "rounds": 2,
-      "work": 1000000
+      "conflictIntersections": 204509,
+      "killWrites": 86,
+      "domainChecks": 75066,
+      "discharges": 21512,
+      "rounds": 4,
+      "work": 322270
      }
     },
     {
@@ -8148,10 +8148,10 @@
       "projectionChecks": 21097,
       "conflictIntersections": 102221,
       "killWrites": 13,
-      "domainChecks": 869438,
+      "domainChecks": 37592,
       "discharges": 7231,
       "rounds": 2,
-      "work": 1000000
+      "work": 168154
      }
     },
     {
@@ -8162,10 +8162,10 @@
       "projectionChecks": 21097,
       "conflictIntersections": 47021,
       "killWrites": 0,
-      "domainChecks": 478817,
+      "domainChecks": 0,
       "discharges": 0,
       "rounds": 1,
-      "work": 546935
+      "work": 68118
      }
     },
     {
@@ -8176,10 +8176,10 @@
       "projectionChecks": 21097,
       "conflictIntersections": 47011,
       "killWrites": 0,
-      "domainChecks": 485910,
+      "domainChecks": 0,
       "discharges": 0,
       "rounds": 1,
-      "work": 554018
+      "work": 68108
      }
     },
     {
@@ -8190,10 +8190,10 @@
       "projectionChecks": 21097,
       "conflictIntersections": 47011,
       "killWrites": 0,
-      "domainChecks": 493742,
+      "domainChecks": 0,
       "discharges": 0,
       "rounds": 1,
-      "work": 561850
+      "work": 68108
      }
     },
     {
@@ -8204,10 +8204,10 @@
       "projectionChecks": 21097,
       "conflictIntersections": 47019,
       "killWrites": 0,
-      "domainChecks": 504438,
+      "domainChecks": 0,
       "discharges": 0,
       "rounds": 1,
-      "work": 572554
+      "work": 68116
      }
     },
     {
@@ -8218,10 +8218,10 @@
       "projectionChecks": 21097,
       "conflictIntersections": 47032,
       "killWrites": 0,
-      "domainChecks": 510103,
+      "domainChecks": 0,
       "discharges": 0,
       "rounds": 1,
-      "work": 578232
+      "work": 68129
      }
     },
     {
@@ -8232,10 +8232,10 @@
       "projectionChecks": 21097,
       "conflictIntersections": 47051,
       "killWrites": 0,
-      "domainChecks": 518788,
+      "domainChecks": 0,
       "discharges": 0,
       "rounds": 1,
-      "work": 586936
+      "work": 68148
      }
     },
     {
@@ -8246,10 +8246,10 @@
       "projectionChecks": 21097,
       "conflictIntersections": 47056,
       "killWrites": 0,
-      "domainChecks": 529703,
+      "domainChecks": 0,
       "discharges": 0,
       "rounds": 1,
-      "work": 597856
+      "work": 68153
      }
     },
     {
@@ -8260,10 +8260,10 @@
       "projectionChecks": 21097,
       "conflictIntersections": 97306,
       "killWrites": 4,
-      "domainChecks": 878803,
+      "domainChecks": 35212,
       "discharges": 2790,
       "rounds": 2,
-      "work": 1000000
+      "work": 156409
      }
     },
     {
@@ -8274,10 +8274,10 @@
       "projectionChecks": 21097,
       "conflictIntersections": 104800,
       "killWrites": 12,
-      "domainChecks": 871499,
+      "domainChecks": 37933,
       "discharges": 2592,
       "rounds": 2,
-      "work": 1000000
+      "work": 166434
      }
     },
     {
@@ -8936,6 +8936,370 @@
       "projectionChecks": 21097,
       "conflictIntersections": 109827,
       "killWrites": 70,
+      "domainChecks": 40293,
+      "discharges": 29279,
+      "rounds": 2,
+      "work": 200566
+     }
+    },
+    {
+     "index": 228,
+     "mode": "joint",
+     "status": "UNKNOWN",
+     "T": {
+      "projectionChecks": 21097,
+      "conflictIntersections": 109919,
+      "killWrites": 47,
+      "domainChecks": 40364,
+      "discharges": 22035,
+      "rounds": 2,
+      "work": 193462
+     }
+    },
+    {
+     "index": 229,
+     "mode": "joint",
+     "status": "UNKNOWN",
+     "T": {
+      "projectionChecks": 21097,
+      "conflictIntersections": 164845,
+      "killWrites": 69,
+      "domainChecks": 60552,
+      "discharges": 23302,
+      "rounds": 3,
+      "work": 269865
+     }
+    }
+   ]
+  }
+ ],
+ "initialJointAttempt": [
+  {
+   "seed": 369,
+   "unknown": [
+    {
+     "index": 186,
+     "T": {
+      "projectionChecks": 42516,
+      "conflictIntersections": 115549,
+      "killWrites": 3,
+      "domainChecks": 820078,
+      "discharges": 21854,
+      "rounds": 1,
+      "work": 1000000
+     }
+    },
+    {
+     "index": 245,
+     "T": {
+      "projectionChecks": 42516,
+      "conflictIntersections": 116078,
+      "killWrites": 8,
+      "domainChecks": 812810,
+      "discharges": 28588,
+      "rounds": 1,
+      "work": 1000000
+     }
+    },
+    {
+     "index": 246,
+     "T": {
+      "projectionChecks": 42516,
+      "conflictIntersections": 116137,
+      "killWrites": 3,
+      "domainChecks": 819217,
+      "discharges": 22127,
+      "rounds": 1,
+      "work": 1000000
+     }
+    },
+    {
+     "index": 247,
+     "T": {
+      "projectionChecks": 42516,
+      "conflictIntersections": 116157,
+      "killWrites": 4,
+      "domainChecks": 813186,
+      "discharges": 28137,
+      "rounds": 1,
+      "work": 1000000
+     }
+    }
+   ]
+  },
+  {
+   "seed": 370,
+   "unknown": [
+    {
+     "index": 51,
+     "T": {
+      "projectionChecks": 21097,
+      "conflictIntersections": 100857,
+      "killWrites": 67,
+      "domainChecks": 834043,
+      "discharges": 43931,
+      "rounds": 2,
+      "work": 999995
+     }
+    },
+    {
+     "index": 52,
+     "T": {
+      "projectionChecks": 21097,
+      "conflictIntersections": 100967,
+      "killWrites": 54,
+      "domainChecks": 841697,
+      "discharges": 36185,
+      "rounds": 2,
+      "work": 1000000
+     }
+    },
+    {
+     "index": 53,
+     "T": {
+      "projectionChecks": 21097,
+      "conflictIntersections": 101092,
+      "killWrites": 45,
+      "domainChecks": 857727,
+      "discharges": 20039,
+      "rounds": 2,
+      "work": 1000000
+     }
+    },
+    {
+     "index": 54,
+     "T": {
+      "projectionChecks": 21097,
+      "conflictIntersections": 101466,
+      "killWrites": 25,
+      "domainChecks": 870945,
+      "discharges": 6467,
+      "rounds": 2,
+      "work": 1000000
+     }
+    },
+    {
+     "index": 55,
+     "T": {
+      "projectionChecks": 21097,
+      "conflictIntersections": 101502,
+      "killWrites": 25,
+      "domainChecks": 870909,
+      "discharges": 6467,
+      "rounds": 2,
+      "work": 1000000
+     }
+    },
+    {
+     "index": 56,
+     "T": {
+      "projectionChecks": 21097,
+      "conflictIntersections": 101524,
+      "killWrites": 19,
+      "domainChecks": 872497,
+      "discharges": 4863,
+      "rounds": 2,
+      "work": 1000000
+     }
+    },
+    {
+     "index": 106,
+     "T": {
+      "projectionChecks": 21097,
+      "conflictIntersections": 90223,
+      "killWrites": 19,
+      "domainChecks": 767515,
+      "discharges": 4443,
+      "rounds": 2,
+      "work": 883297
+     }
+    },
+    {
+     "index": 107,
+     "T": {
+      "projectionChecks": 21097,
+      "conflictIntersections": 45153,
+      "killWrites": 0,
+      "domainChecks": 392693,
+      "discharges": 0,
+      "rounds": 1,
+      "work": 458943
+     }
+    },
+    {
+     "index": 108,
+     "T": {
+      "projectionChecks": 21097,
+      "conflictIntersections": 96967,
+      "killWrites": 22,
+      "domainChecks": 871885,
+      "discharges": 10029,
+      "rounds": 2,
+      "work": 1000000
+     }
+    },
+    {
+     "index": 109,
+     "T": {
+      "projectionChecks": 21097,
+      "conflictIntersections": 99381,
+      "killWrites": 14,
+      "domainChecks": 871800,
+      "discharges": 7708,
+      "rounds": 2,
+      "work": 1000000
+     }
+    },
+    {
+     "index": 110,
+     "T": {
+      "projectionChecks": 21097,
+      "conflictIntersections": 101946,
+      "killWrites": 18,
+      "domainChecks": 865125,
+      "discharges": 11814,
+      "rounds": 2,
+      "work": 1000000
+     }
+    },
+    {
+     "index": 111,
+     "T": {
+      "projectionChecks": 21097,
+      "conflictIntersections": 102039,
+      "killWrites": 24,
+      "domainChecks": 861218,
+      "discharges": 15622,
+      "rounds": 2,
+      "work": 1000000
+     }
+    },
+    {
+     "index": 112,
+     "T": {
+      "projectionChecks": 21097,
+      "conflictIntersections": 102221,
+      "killWrites": 13,
+      "domainChecks": 869438,
+      "discharges": 7231,
+      "rounds": 2,
+      "work": 1000000
+     }
+    },
+    {
+     "index": 167,
+     "T": {
+      "projectionChecks": 21097,
+      "conflictIntersections": 47021,
+      "killWrites": 0,
+      "domainChecks": 478817,
+      "discharges": 0,
+      "rounds": 1,
+      "work": 546935
+     }
+    },
+    {
+     "index": 168,
+     "T": {
+      "projectionChecks": 21097,
+      "conflictIntersections": 47011,
+      "killWrites": 0,
+      "domainChecks": 485910,
+      "discharges": 0,
+      "rounds": 1,
+      "work": 554018
+     }
+    },
+    {
+     "index": 169,
+     "T": {
+      "projectionChecks": 21097,
+      "conflictIntersections": 47011,
+      "killWrites": 0,
+      "domainChecks": 493742,
+      "discharges": 0,
+      "rounds": 1,
+      "work": 561850
+     }
+    },
+    {
+     "index": 170,
+     "T": {
+      "projectionChecks": 21097,
+      "conflictIntersections": 47019,
+      "killWrites": 0,
+      "domainChecks": 504438,
+      "discharges": 0,
+      "rounds": 1,
+      "work": 572554
+     }
+    },
+    {
+     "index": 171,
+     "T": {
+      "projectionChecks": 21097,
+      "conflictIntersections": 47032,
+      "killWrites": 0,
+      "domainChecks": 510103,
+      "discharges": 0,
+      "rounds": 1,
+      "work": 578232
+     }
+    },
+    {
+     "index": 172,
+     "T": {
+      "projectionChecks": 21097,
+      "conflictIntersections": 47051,
+      "killWrites": 0,
+      "domainChecks": 518788,
+      "discharges": 0,
+      "rounds": 1,
+      "work": 586936
+     }
+    },
+    {
+     "index": 173,
+     "T": {
+      "projectionChecks": 21097,
+      "conflictIntersections": 47056,
+      "killWrites": 0,
+      "domainChecks": 529703,
+      "discharges": 0,
+      "rounds": 1,
+      "work": 597856
+     }
+    },
+    {
+     "index": 174,
+     "T": {
+      "projectionChecks": 21097,
+      "conflictIntersections": 97306,
+      "killWrites": 4,
+      "domainChecks": 878803,
+      "discharges": 2790,
+      "rounds": 2,
+      "work": 1000000
+     }
+    },
+    {
+     "index": 175,
+     "T": {
+      "projectionChecks": 21097,
+      "conflictIntersections": 104800,
+      "killWrites": 12,
+      "domainChecks": 871499,
+      "discharges": 2592,
+      "rounds": 2,
+      "work": 1000000
+     }
+    },
+    {
+     "index": 227,
+     "T": {
+      "projectionChecks": 21097,
+      "conflictIntersections": 109827,
+      "killWrites": 70,
       "domainChecks": 839727,
       "discharges": 29279,
       "rounds": 2,
@@ -8944,8 +9308,6 @@
     },
     {
      "index": 228,
-     "mode": "joint",
-     "status": "UNKNOWN",
      "T": {
       "projectionChecks": 21097,
       "conflictIntersections": 109919,
@@ -8958,8 +9320,6 @@
     },
     {
      "index": 229,
-     "mode": "joint",
-     "status": "UNKNOWN",
      "T": {
       "projectionChecks": 21097,
       "conflictIntersections": 109907,
