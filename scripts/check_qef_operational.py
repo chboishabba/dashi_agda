@@ -53,6 +53,18 @@ def fractions(positions,lanes):
                  (Fraction(h,q) if i==3 else Fraction(1,l) if i==4 else 1)
                  for i in range(5))
 
+def strict_program(positions):
+    """Two-microstep one-hot gate; 71^k is the intermediate tag.
+    Higher marker powers must occur before lower ones in the scan.
+    No coordinate factor can cancel against the marker.
+    """
+    _,_,tags,h,q,l=ONEHOT
+    begin=tuple(Fraction(71**(i+1),tags[i]*sitecode(positions[i],ONEHOT)*
+                         (q if i==3 else l if i==4 else 1)) for i in range(5))
+    finish=tuple(Fraction(tags[(i+1)%5]*sitecode(positions[(i+1)%5],ONEHOT)*
+                          (h if i==3 else 1),71**(i+1)) for i in range(5))
+    return begin+finish[::-1],tuple(1/f for f in finish)+tuple(1/f for f in begin[::-1])
+
 def tri(v):return (v+1)%3-1
 
 def face_output(sites,tag):
@@ -109,6 +121,26 @@ def check(data):
                     ok('initial restored',n==initial)
             if t=='t0' and lanes==ONEHOT:
                 sample=dict(sites=src,positions=positions,deltas=deltas,forward=[str(f) for f in prog],inverse=[str(f) for f in inv],face_outputs=out)
+        strict,reverse=strict_program(positions)
+        for i,site,depth,face,link in product(range(5),chart.values(),range(4),range(2),range(2)):
+            n=statecode(site,i,depth,face,link,ONEHOT)
+            enabled=site==positions[i] and not (i==3 and not face) and not (i==4 and not link)
+            a=scan(strict,n)
+            if not enabled:
+                ok('strict source/guard refusal',a is None)
+                continue
+            ok('strict exact entry',a is not None and a[0]==i)
+            mid=a[1]; target=statecode(positions[(i+1)%5],(i+1)%5,depth+(i==3),face-(i==3),link-(i==4),ONEHOT)
+            ok('strict priority exit',scan(strict,mid)==(9-i,target))
+            ok('strict reverse entry',scan(reverse,target)==(i,mid))
+            ok('strict reverse exit',scan(reverse,mid)==(9-i,n))
+        for i in range(5):
+            # Lower marker powers divide the intermediate; reversed priority
+            # would incorrectly choose an earlier exit for k>1.
+            mid=71**(i+1)
+            ok('marker order exact',scan(strict,mid)[0]==9-i)
+            if i:
+                ok('ascending marker order fails',scan(strict[:5]+strict[5:][::-1],mid)[0]==5)
     # Domain admission matters: a reduced fraction may cancel unchanged
     # coordinate primes. The interpreter alone cannot certify the source chart.
     positions=sample['positions']; prog=fractions(positions,ONEHOT)
