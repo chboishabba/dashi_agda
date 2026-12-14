@@ -2353,3 +2353,9 @@ Pass81 adds exact weighted cubic minimum repair (560 fixtures), two-partition si
 Pass82 adds incremental protected lock optimum (984 exact fresh-solve comparisons) and history-complete robust finite planning (802 systems). Actual PNP weighted cut diagnostic is weaker than prior >=6; K6 priced phase-cut probe has zero additional exclusions, no full64/C1. TG180 conditional two-sided electric cut does not pay neutral scalar propagation. No physical or uniform complexity promotion.
 
 [Proof and source ledger](../../../proofs/Portfolio82AdaptiveRealization20261214.md).
+
+### Portfolio pass 83 — indexed joint acquisition (14 December 2026 UTC)
+
+Pass83 adds cached constrained inverse (2160 exact fresh comparisons), finite stochastic consumer quotient (700 systems), and actual indexed guarded syndrome acquisition on a separately reconstructed 185-column bank. Guarded 3000-section arm reduces predecessor nodes14958->7383; indexed1000 arm reduces guard evaluations139502->5127 with identical decisions. All capped UNKNOWN, no64/C1; TG185 leading kinetic/quartic cancellation not full nonlinear marked control. No physical or universal complexity promotion.
+
+[Proof and source ledger](../../../proofs/Portfolio83IndexedAcquisition20261214.md).

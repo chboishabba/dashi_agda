@@ -273,3 +273,9 @@ Pass81: 30 recent PR records/nine heads. PNP graceful-stop retention implemented
 Pass82: 30 updated PR records/nine heads. PNP directed phase-cut donor, actual weighted cut diagnostic weaker than prior >=6 seed370; actual K6 price-coupled cut no extra exclusions, C1 OPEN/C2 PARTIAL. TG178–180 signed endpoint optimization, visits and conditional two-sided electric cut; scalar neutral propagation open. Exact protected lock updates984, history-complete robust planning802 systems/61429 budget comparisons. X369 count additivity not nonlinear fitting. Canonical ownership retained; no kernel/native/CI/typeset, physical/Clay or complexity promotion, no exhaustive sibling inventory.
 
 [Proof and source ledger](../proofs/Portfolio82AdaptiveRealization20261214.md).
+
+### Portfolio pass 83 — indexed joint acquisition (14 December 2026 UTC)
+
+Pass83: 30 updated PR records/nine heads; PNP actual specialist guarded quotient7 on grown185 remains UNKNOWN; independently rank-grown185 test 3000 capped sections and2183 verified guard skips; matched1000 indexed guard evaluations139502->5127, no full64/C1 or all-in speedup. TG181–185 complete magnetic return, fixed patch, auxiliary rotor, periodic winding and matched leading kinetic/quartic cancellation; full marked nonlinear remainder and B2/L5 open. Cached tangent2160 exact comparisons, stochastic quotient700 systems/21174 trace reads. Canonical ownership retained; no native/kernel/CI/typeset/physical/Clay or complexity promotion, no exhaustive sibling inventory.
+
+[Proof and source ledger](../proofs/Portfolio83IndexedAcquisition20261214.md).

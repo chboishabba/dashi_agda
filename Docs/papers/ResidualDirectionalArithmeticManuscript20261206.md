@@ -245,3 +245,9 @@ Simultaneous complete policy components admit optional answers precisely with co
 History-complete finite guarded action graphs admit positive-cost minimax strategy or losing trap only with original nonempty successor supports. The same observation can conceal different future state transitions. Actual chart, history acquisition and original reel semantics remain guarded.
 
 [Proof and source ledger](../proofs/Portfolio82AdaptiveRealization20261214.md).
+
+### Portfolio pass 83 — indexed joint acquisition (14 December 2026 UTC)
+
+The coarsest stable finite stochastic quotient preserves original observations, action availability, costs and transition block mass, not merely support. Original ordered page reads and reachable output/successor collision refusals guard the X369 weld. Actual chart, calibration and history acquisition separate; no reel semantic promotion.
+
+[Proof and source ledger](../proofs/Portfolio83IndexedAcquisition20261214.md).

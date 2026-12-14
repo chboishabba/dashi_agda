@@ -392,3 +392,9 @@ Pass81: optimal realization and retained proof geometry ledger. Weighted protect
 Pass82 adaptive realization ledger: incremental protected lock energy, complete history-state minimax, original weighted phase-cut lower bound and negative priced K6 test, TG180 conditional electric control and X369 weighted evidence. No physical or complexity endpoint; canonical Paper11 and Pleccative retained.
 
 [Proof and source ledger](../proofs/Portfolio82AdaptiveRealization20261214.md).
+
+### Portfolio pass 83 — indexed joint acquisition (14 December 2026 UTC)
+
+Pass83 indexed joint acquisition ledger: cached tangent inverse, exact stochastic quotient, original syndrome DP with guarded indexed predecessor replay, TG181–185 physical marked remainder and X369 original page/collision guards. No full witness, physical or complexity endpoint; canonical Paper11 and Pleccative retained.
+
+[Proof and source ledger](../proofs/Portfolio83IndexedAcquisition20261214.md).
