@@ -13,7 +13,6 @@ import DASHI.Core.AttributedSourceCore as Attribution
 import DASHI.Reasoning.TypedMemeCompiler as Meme
 import DASHI.Reasoning.SFMVerifiedClaimPresentation as SFM
 import DASHI.Reasoning.TypedHyperfabricCore as Hyper
-import DASHI.Unified.Relate369HyperfabricPantsTOEExact as Pants
 import DASHI.Moonshine.OggSSPMonster3BSelectedGF729WeldExact as Field
 import DASHI.Moonshine.Monster3BAtlasGF729LeanReceiptExact as FieldLean
 import DASHI.Moonshine.Monster3BFiniteHeisenbergGeneratorsExact as G
@@ -23,7 +22,6 @@ import DASHI.Mathematics.Complexity.PNotEqualsNPCodedQuoteSensitiveKleeneExact a
 import DASHI.Mathematics.Complexity.PNotEqualsNPLiteralCookQuotationSelfInputNoGoExact
 import DASHI.Foundations.CanonicalProvenancePromotion as Provenance
 import DASHI.Interop.KantRuntimeObservationExact as Kant
-import DASHI.Algebra.Trit as Trit
 import DASHI.Moonshine.Monster196884FibreInterferenceExact as Monster
 import DASHI.Reasoning.TrialecticDirectedSourceTargetHyperfabricExact
 
@@ -193,6 +191,16 @@ canticleAccepted (interpret readingState allSlots _) = record
 dismissalAccepted : ∀ {Term Encoding C R p} →
   Relay {Term} {Encoding} C R p dismissal → Accepted C p
 dismissalAccepted (sendForth canticleState _ _ _) = canticleAccepted canticleState
+
+canticleIndependent : ∀ {Term Encoding C R p} →
+  Relay {Term} {Encoding} C R p canticle →
+  RelayPolicy.IndependentlyChecked R p (Challenge.encode C p)
+canticleIndependent (interpret _ _ evidence) = evidence
+
+dismissalIndependent : ∀ {Term Encoding C R p} →
+  Relay {Term} {Encoding} C R p dismissal →
+  RelayPolicy.IndependentlyChecked R p (Challenge.encode C p)
+dismissalIndependent (sendForth canticleState _ _ _) = canticleIndependent canticleState
 
 dismissalPublication : ∀ {Term Encoding C R p} →
   Relay {Term} {Encoding} C R p dismissal →
