@@ -2761,3 +2761,9 @@ Admitted finite chart observers under simultaneous restrictions permit only comp
 Complete finite joint policy fibres admit maximal optional responses only with constant demand and actual grant/check on every member. Source acquisition cost and original chart/definedness remain guarded; no analytic CM/backend or RH selected-W/FarExact closure.
 
 [Proof and source ledger](../../proofs/Portfolio81OptimalRealization20261214.md).
+
+### Portfolio pass 82 — adaptive realization (14 December 2026)
+
+Finite guarded history-state minimax acquisition preserves all actual successor support and costs; incomplete state graph stays UNKNOWN, not losing. No analytic CM/backend or independent RH selected-W/FarExact closure.
+
+[Proof and source ledger](../../proofs/Portfolio82AdaptiveRealization20261214.md).

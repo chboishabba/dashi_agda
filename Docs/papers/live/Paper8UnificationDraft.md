@@ -1219,3 +1219,9 @@ Simultaneous deterministic policy restrictions permit exactly observers constant
 Simultaneous complete-policy components admit an optional response iff every state is granted/checked and demand constant. Original policy paths certify refusal; incomplete acquisition stays UNKNOWN. 57600 explicit inventories,4665600 candidate plans. No actual authority or arbitrary relational admission.
 
 [Proof and source ledger](../../proofs/Portfolio81OptimalRealization20261214.md).
+
+### Portfolio pass 82 — adaptive realization (14 December 2026)
+
+For a complete sufficient finite history-state graph, positive-cost adversarial successor minimax label-setting returns optimal terminal strategy or closed losing trap. 802 systems/61429 budget comparisons. Coarse observation alone does not pay transition support, actual authority or history acquisition. X369 additive evidence does not imply additive nonlinear selection.
+
+[Proof and source ledger](../../proofs/Portfolio82AdaptiveRealization20261214.md).

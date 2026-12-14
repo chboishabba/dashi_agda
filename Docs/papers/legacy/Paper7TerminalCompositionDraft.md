@@ -875,3 +875,9 @@ Finite original repair returns a witness or backward annihilator. Named positive
 Bank-sensitive residual DAG guards are antitone in bank membership and incrementally replay via reverse original dependencies. 4800 synthetic edits/842736 oracle comparisons. Actual #1548 graceful-stop retention implemented; productive original replacement and C1 remain open. Complete policy components require paid source acquisition.
 
 [Proof and source ledger](../../proofs/Portfolio81OptimalRealization20261214.md).
+
+### Portfolio pass 82 — adaptive realization (14 December 2026)
+
+Actual phase-cut predecessor and weighted row min-cut relaxation; seed370 prior priced minimum>=6 preserved. New K6 slack-coupled cut excludes no additional exterior candidates; no productive full64/C1. Finite history-complete positive-cost minimax realization is a separate admitted receiver.
+
+[Proof and source ledger](../../proofs/Portfolio82AdaptiveRealization20261214.md).

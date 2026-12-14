@@ -951,3 +951,9 @@ Complete finite balanced repair admits rational lock RHS constructively, preserv
 For positive rational coordinate weights, the literal balanced cubic repair has unique rational minimum energy, verified original lock constraints and KKT stationarity. 348 admitted/212 inconsistent fixtures. No calibrated physical kinetic or Yukawa/CKM acceptance.
 
 [Proof and source ledger](../../proofs/Portfolio81OptimalRealization20261214.md).
+
+### Portfolio pass 82 — adaptive realization (14 December 2026)
+
+Exact incremental protected lock realization on the fixed weighted balanced kernel: 984 fresh-solve comparisons,419 redundant,226 inconsistent and339 independent updates. Strict energy payment, no calibrated kinetic or Yukawa/CKM claim.
+
+[Proof and source ledger](../../proofs/Portfolio82AdaptiveRealization20261214.md).

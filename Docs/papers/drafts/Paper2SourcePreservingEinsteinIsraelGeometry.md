@@ -1198,3 +1198,9 @@ Finite-rank singular chart directions have exact two-way lowering via the small 
 Positive weighted finite cubic repair now has exact minimum-energy realization and strict tangent identity, not a positive definite replacement for the original Lorentzian metric. Existing finite-rank Schur singular direction and actual coupled evolution boundary unchanged.
 
 [Proof and source ledger](../../proofs/Portfolio81OptimalRealization20261214.md).
+
+### Portfolio pass 82 — adaptive realization (14 December 2026)
+
+Constrained tangent incremental weighted repair pays exact new read by delta^2/sigma in an admitted SPD chart, not by replacing the original Lorentzian metric. Conditional finite chart directions and actual coupled evolution remain distinct.
+
+[Proof and source ledger](../../proofs/Portfolio82AdaptiveRealization20261214.md).
