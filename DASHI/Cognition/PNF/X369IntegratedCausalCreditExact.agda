@@ -148,3 +148,48 @@ module WeightedObservation (K : Set) (read : K → N.ℕ) where
 -- integer extents and readbacks. The above equality pays only the
 -- mathematical multiplicity substitution, including arbitrary
 -- per-group indicator functions. No floating gate equality follows.
+
+
+-- Exact local update of the original additive evidence carrier.
+-- Zero new mass at an untouched cell leaves its count unchanged.
+-- No assumption that nonlinear feature selection commutes with merge.
+untouchedCount : ∀ {K} (old delta : Counts K) (k : K) →
+  delta k ≡ N.zero → merge old delta k ≡ old k
+untouchedCount old delta k eq rewrite eq = NP.+-identityʳ (old k)
+
+replacementAudit : (unchanged old new : ℤ) →
+  (((unchanged + old) - old) + new) ≡ (unchanged + new)
+replacementAudit unchanged old new =
+  solve 3 (λ u o n → (((u :+ o) :- o) :+ n) := (u :+ n))
+    refl unchanged old new
+
+-- Exact original recurrent consumer weld. Instantiate teacherStep
+-- with the actual biased GELU/HistoryOrbitMoE transition and encode
+-- with the actual proposed categorical quotient. Both squares must be
+-- proved on the admitted source carrier, including orientation,
+-- inactive history and original output. A finite numerical agreement
+-- or the scalar parity identity alone cannot supply these premises.
+module OriginalConsumerWeld
+  (Input Teacher Code Output : Set)
+  (teacherStep : Input → Teacher → Teacher)
+  (studentStep : Input → Code → Code)
+  (teacherObserve : Input → Teacher → Output)
+  (studentObserve : Input → Code → Output)
+  (encode : Teacher → Code)
+  (outputWeld : (u : Input) (x : Teacher) →
+    teacherObserve u x ≡ studentObserve u (encode x))
+  (stepWeld : (u : Input) (x : Teacher) →
+    encode (teacherStep u x) ≡ studentStep u (encode x)) where
+
+  transEq : ∀ {A : Set} {x y z : A} → x ≡ y → y ≡ z → x ≡ z
+  transEq refl q = q
+
+  traceWeld : (us : List Input) (x : Teacher) →
+    Future.trace teacherStep teacherObserve us x ≡
+    Future.trace studentStep studentObserve us (encode x)
+  traceWeld [] x = refl
+  traceWeld (u ∷ us) x =
+    Future.cong₂ _∷_ (outputWeld u x)
+      (transEq (traceWeld us (teacherStep u x))
+        (Future.cong (Future.trace studentStep studentObserve us)
+          (stepWeld u x)))
