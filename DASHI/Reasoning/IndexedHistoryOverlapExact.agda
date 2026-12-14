@@ -1411,3 +1411,106 @@ module SelectedMediatedCarryFibre where
   rewindRuns y (r OrdList.∷ rs)
     rewrite advanceUndo (proj₁ (rewind y rs) , r)
           | rewindRuns y rs = refl
+
+
+------------------------------------------------------------------------
+-- Johl Brown / DASHI, ChatGPT-assisted. Branching selected carry uses
+-- actual shared node identities, not independent copies of histories.
+-- Original TypedHyperfabricCore (Duta et al., arXiv:2309.17116
+-- calibration) and SelectedMediatedCarryFibre are the owners.
+-- This is an incidence/readback theorem, not a universal existence
+-- theorem for arbitrary cyclic networks or an external admission rule.
+------------------------------------------------------------------------
+module BranchingMediatedCarry (Node Gate : Set)
+    (aNode bNode cNode abNode bcNode caNode outNode : Gate → Node) where
+
+  module M = SelectedMediatedCarryFibre
+
+  data Port : Set where
+    aPort bPort cPort abPort bcPort caPort outputPort : Port
+
+  portNode : Gate → Port → Node
+  portNode g aPort = aNode g
+  portNode g bPort = bNode g
+  portNode g cPort = cNode g
+  portNode g abPort = abNode g
+  portNode g bcPort = bcNode g
+  portNode g caPort = caNode g
+  portNode g outputPort = outNode g
+
+  readPort : Port → M.Source → M.C
+  readPort aPort s = CarryCell.cellA (proj₁ s)
+  readPort bPort s = CarryCell.cellB (proj₁ s)
+  readPort cPort s = CarryCell.cellC (proj₁ s)
+  readPort abPort s = CarryCell.cellSAB (proj₁ s)
+  readPort bcPort s = CarryCell.cellSBC (proj₁ s)
+  readPort caPort s = CarryCell.cellSCA (proj₁ s)
+  readPort outputPort s = M.project s
+
+  data Vertex : Set where
+    cell : Node → Vertex
+    gate : Gate → Vertex
+
+  stalk : Vertex → Set
+  stalk (cell _) = M.C
+  stalk (gate _) = M.Source
+
+  data Incidence : Vertex → Node → Set where
+    atCell : (n : Node) → Incidence (cell n) n
+    atPort : (g : Gate) (p : Port) →
+      Incidence (gate g) (portNode g p)
+
+  restrict : ∀ {v n} → Incidence v n → stalk v → M.C
+  restrict (atCell n) x = x
+  restrict (atPort g p) s = readPort p s
+
+  fabric : H.TypedHyperfabric Vertex Node
+  fabric = record
+    { vertexStalk = stalk
+    ; edgeStalk = λ _ → M.C
+    ; incidence = Incidence
+    ; restrict = restrict
+    ; edgeProvenance = λ _ → "shared indexed cell, not a copied path" ∷ []
+    ; edgeSalience = λ _ → 1
+    ; fabricLabel = "selected mediated carry on shared cell incidence" }
+
+  Section : Set₁
+  Section = H.GlobalSection fabric
+
+  cellAt : Section → Node → M.C
+  cellAt s n = H.vertexValue s (cell n)
+
+  sourceAt : Section → Gate → M.Source
+  sourceAt s g = H.vertexValue s (gate g)
+
+  portAgreement : (s : Section) (g : Gate) (p : Port) →
+    readPort p (sourceAt s g) ≡ cellAt s (portNode g p)
+  portAgreement s g p =
+    trans (H.compatible s (atPort g p))
+      (sym (H.compatible s (atCell (portNode g p))))
+
+  sharedPortAgreement : (s : Section) (g h : Gate) (p q : Port) →
+    portNode g p ≡ portNode h q →
+    readPort p (sourceAt s g) ≡ readPort q (sourceAt s h)
+  sharedPortAgreement s g h p q eq =
+    trans (portAgreement s g p)
+      (trans (cong (cellAt s) eq) (sym (portAgreement s h q)))
+
+  -- Every incident gate sees the same shared cell. A consumer may
+  -- reopen the whole original local source using its actual residual.
+  gateReopens : (s : Section) (g : Gate) →
+    M.reopen (cellAt s (outNode g) ,
+      proj₂ (M.pack (sourceAt s g))) ≡ sourceAt s g
+  gateReopens s g =
+    trans (cong (λ y → M.reopen (y , proj₂ (M.pack (sourceAt s g))))
+      (sym (portAgreement s g outputPort)))
+      (M.reopenExact (sourceAt s g))
+
+  -- The numerical coordinate law cannot produce an authority receipt.
+  -- An admitted network retains the actual external obligations on
+  -- the SAME original gate sources of the compatible section.
+  record AdmittedNetwork
+      (Allowed : (g : Gate) → M.Source → Set) : Set₁ where
+    field
+      section : Section
+      allowedAt : (g : Gate) → Allowed g (sourceAt section g)
