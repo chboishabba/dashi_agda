@@ -49,11 +49,11 @@ function batch(G,K,states){
  }return {ans,T};
 }
 function joint(G,K,st,cap=1000000){
- const {X,V,A}=G.carrier(st),local=new Map(),proof=[],T={projectionChecks:0,conflictIntersections:0,killWrites:0,domainChecks:0,discharges:0,rounds:0,work:0};
+ const {X,V,A}=G.carrier(st),local=new Map(),proof=[],excluded=new Map(),T={projectionChecks:0,conflictIntersections:0,killWrites:0,domainChecks:0,discharges:0,rounds:0,work:0};
  const stop=Symbol();function pay(k=1){if(T.work+k>cap)throw stop;T.work+=k}
  const lookup=r=>local.has(r)?local.get(r):K.D.get(r);
  function insert(M,d,e,ref){let z=M.get(d);if(!z||pop(e)<pop(z.e))M.set(d,{d,e,ref})}
- function out(ref){return {status:ref===null?"UNKNOWN":"CORE",ref,proof,T}}
+ function out(ref){return {status:ref===null?"UNKNOWN":"CORE",ref,proof,T,excluded:[...excluded]}}
  try{
   let M=new Map();for(let z of K.unique){pay();T.projectionChecks++;if(z.e&X)continue;let d=z.e&A;if(!d)return out(z.ref);insert(M,d,z.e,z.ref)}
   while(true){T.rounds++;let kill=Array(G.m).fill(null),killMask=0n;
@@ -61,7 +61,7 @@ function joint(G,K,st,cap=1000000){
     let h=G.all;for(let j of ids(z.d)){pay();T.conflictIntersections++;h&=G.conf[j]&~bit(j);if(!h)break}
     for(let j of ids(h&A)){pay();T.killWrites++;if(kill[j]===null){kill[j]=z.ref;killMask|=bit(j)}}
    }
-   if(!killMask)return out(null);let next=new Map(),changed=false;
+   for(let j of ids(killMask))if(!excluded.has(j))excluded.set(j,kill[j]);if(!killMask)return out(null);let next=new Map(),changed=false;
    for(let z of M.values()){
     pay();T.domainChecks++;let branches=ids(z.d&killMask).map(j=>({j,ref:kill[j]}));
     if(!branches.length){insert(next,z.d,z.e,z.ref);continue}
@@ -104,5 +104,5 @@ function actual(cap=1000000){
  G.wideCampaign({},0,(n,C,_,o)=>{if(n===192&&C.length===576&&o.seed<=370)sources.push({n,C,seed:o.seed});return {}});
  return sources.map(({n,C,seed})=>{let row=ledger.find(x=>x.seed===seed);return runSource(n,C,row,row.packs.map(p=>({path:p.path,pack:require("./"+p.path.replace(/^scripts\//,""))})),statesFor(seed,ret,prior),cap)})
 }
-module.exports={geometry,compile,batch,joint,verifyJoint,payment,statesFor,runSource,actual};
+module.exports={discharge,geometry,compile,batch,joint,verifyJoint,payment,statesFor,runSource,actual};
 if(require.main===module)console.log(JSON.stringify(actual(Number(process.argv[2]??1000000))));
