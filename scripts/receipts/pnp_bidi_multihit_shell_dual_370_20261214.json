@@ -789,6 +789,34 @@
       "coreRefusals": 0,
       "coreOverpay": 0,
       "coreBranches": 0
+    },
+    "continuation": {
+      "status": "UNKNOWN",
+      "work": 21445066,
+      "nodes": 5934,
+      "forced": 1877,
+      "pairQueries": 0,
+      "pairExits": 0,
+      "pairRefusals": 0,
+      "branches": 5933,
+      "best": 35,
+      "phaseBranches": 4193,
+      "phaseColumns": 4272,
+      "dualBound": 50593,
+      "dualBank": 552,
+      "dualPruned": 178176,
+      "dualRejects": 1027,
+      "exteriorPruned": 3884,
+      "frontierVisits": 531222,
+      "residualDualPasses": 0,
+      "residualDualRaised": 0,
+      "residualDualPruned": 0,
+      "residualDualRefusals": 0,
+      "coreProofWork": 18442066,
+      "coreForces": 0,
+      "coreRefusals": 0,
+      "coreOverpay": 9373734,
+      "coreBranches": 0
     }
   }
 }
