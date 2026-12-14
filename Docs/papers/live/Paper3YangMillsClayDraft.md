@@ -2102,3 +2102,9 @@ TG159 actual local relative actor and uncut twist z>=q M/6. Pass76 sharp deficit
 Specialist TG170 at 822e9dbb quantifies the optional two-period free reference obstruction even after global colour-singlet projection. Under a separately admitted common Hilbert space and corresponding reference purity bound, small trace-distance matching (<0.4467) cannot attain the existing purity threshold. No actual Wilson trace comparison, no additional mandatory lemma. B2/L5/P.408 open; both Clay flags false.
 
 [Proof and acceptance ledger](../../proofs/Portfolio78ProtectedRepairTerminalRelative20261214.md).
+
+### Portfolio pass 79 — balanced potentials and collective acquisition (14 December 2026)
+
+TG171 finishes the existing optional scalar basin: defect boundary approximately .00489695, delta<=1/207 gives D<1/410 and252 steps scale<645. Pass78 trace-distance obstruction concerns raw final purity, not relaxed initial scale. Actual Wilson initial datum or direct P.408 open, both flags false.
+
+[Proof and source ledger](../../proofs/Portfolio79BalancedPotentialCollectiveAcquisition20261214.md).

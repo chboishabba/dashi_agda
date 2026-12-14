@@ -933,3 +933,9 @@ Actual literal 27x45 first-Tits H, arbitrary unwrapped noisy monomial readout r,
 Protected cubic repair preserves the actual compatible residual using the six-dimensional nullspace. The 45 original monomial triples alone among all2925 triples constrain their displacement sum; all others admit arbitrary protected changes. This does not fix physical kinetic normalization or common weak-basis calibrated operators.
 
 [Proof and acceptance ledger](../../proofs/Portfolio78ProtectedRepairTerminalRelative20261214.md).
+
+### Portfolio pass 79 — balanced potentials and collective acquisition (14 December 2026)
+
+Literal balanced potential space on K3,3,3: of296010 size-six locks,130320 arbitrary,153720 rank5,11970 rank4. No physical kinetic or calibrated Yukawa/CKM acceptance.
+
+[Proof and source ledger](../../proofs/Portfolio79BalancedPotentialCollectiveAcquisition20261214.md).

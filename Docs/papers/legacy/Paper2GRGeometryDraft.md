@@ -745,3 +745,9 @@ Admitted finite symmetric g and symmetric approximate inverse X, R=I-gX, norm gu
 For an admitted symmetric finite metric revision g'=g+alpha uu^T, d=1+alpha u^T g^-1 u gives exact determinant/inverse and inertia transport: d>0 preserves inertia; d<0 changes negative count by -sign(alpha); d=0 singular. Finite chart guard, no continuum equivalence.
 
 [Proof and acceptance ledger](../../proofs/Portfolio78ProtectedRepairTerminalRelative20261214.md).
+
+### Portfolio pass 79 — balanced potentials and collective acquisition (14 December 2026)
+
+Finite-rank metric updates admit exact inertia via the two Schur complements of [[g,U],[U^T,-C^-1]]. Small interaction matrix determines signature, not independent rank-one effects.
+
+[Proof and source ledger](../../proofs/Portfolio79BalancedPotentialCollectiveAcquisition20261214.md).

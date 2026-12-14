@@ -1180,3 +1180,9 @@ Admitted finite symmetric g and symmetric approximate inverse X, R=I-gX, norm gu
 The same original rank-one metric revision has an exact Schur complement inertia guard and Sherman–Morrison readback on admitted chart. It does not supply the actual signed higher-graph boundary flux or coupled Einstein–Israel evolution.
 
 [Proof and acceptance ledger](../../proofs/Portfolio78ProtectedRepairTerminalRelative20261214.md).
+
+### Portfolio pass 79 — balanced potentials and collective acquisition (14 December 2026)
+
+Conditional finite-rank update signature and inverse follow from -C^-1-U^T g^-1 U. Actual coupled evolution remains open; no fresh numerical multirank checks.
+
+[Proof and source ledger](../../proofs/Portfolio79BalancedPotentialCollectiveAcquisition20261214.md).

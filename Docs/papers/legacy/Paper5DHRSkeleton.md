@@ -810,3 +810,9 @@ Actual literal 27x45 first-Tits H, arbitrary unwrapped noisy monomial readout r,
 On the literal cubic incidence, the protected-read refusal is an original dual nullspace certificate, not a replacement sector. All27 singles,351 pairs and2880 nonmonomial triples admit arbitrary locks at unchanged optimal fit; original monomial triples require zero-sum displacement. Local net and localized transportable sector realization remain unpaid.
 
 [Proof and acceptance ledger](../../proofs/Portfolio78ProtectedRepairTerminalRelative20261214.md).
+
+### Portfolio pass 79 — balanced potentials and collective acquisition (14 December 2026)
+
+Original cubic kernel has complete balanced graph potential chart. Cycle inconsistency or two-row balance refusal preserves original reads. Exhaustive397593 subset ranks through size6 verified. No local net or sectors inferred.
+
+[Proof and source ledger](../../proofs/Portfolio79BalancedPotentialCollectiveAcquisition20261214.md).

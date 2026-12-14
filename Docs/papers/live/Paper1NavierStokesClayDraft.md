@@ -1047,3 +1047,9 @@ For fixed candidate pruning P, shared split gains cancel exactly against any com
 On the existing gain tree, with fixed candidate and comparator and an independently certified conservation sum of gains, exact box-slice worst-case regret is obtained by capacity allocation in decreasing signed objective weights (+1,0,-1). Shared nodes retain zero objective but participate in the conservation equation. No actual conservation admission or minimax DP inferred; mixed diffuse singular helicity and continuation remain open.
 
 [Proof and acceptance ledger](../../proofs/Portfolio78ProtectedRepairTerminalRelative20261214.md).
+
+### Portfolio pass 79 — balanced potentials and collective acquisition (14 December 2026)
+
+Disjoint certified conservation groups permit exact independent signed capacity allocation for a fixed comparator on the box-slice. Shared nodes retain conservation membership. No physical admission or mixed-helicity closure.
+
+[Proof and source ledger](../../proofs/Portfolio79BalancedPotentialCollectiveAcquisition20261214.md).
