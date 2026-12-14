@@ -3259,5 +3259,15 @@
     "validation": "20988 locally executed exact rational assertions PASS; blob 8343a821f40334eff17f26c3f19c3700b01576bd; no continuous integration/kernel",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "latestMixedRowThermalFoldTG155": {
+    "entryHead": "afd478b297573a452a270024943c60d44994ef43",
+    "owner": "Docs/physics/YMClayP408MixedRowThermalFold20261214.md",
+    "status": "partialPaid",
+    "derived": "Same-period thermal fold for complete signed mixed virial row using ordinary active occupation and actual row moments; near-static high-high bounds for complete acceleration and velocity and necessary occupation test",
+    "remaining": "Actual relative ordinary occupation, coherent calibrated moment and retained low-absolute-band signed force/correction response or direct P.408; isolated RO7 excitation tail not replaced; whole-proof crosswalk unchanged",
+    "validation": "57945 locally executed exact rational assertions PASS; e547b9f9741f99618a94b92b669f4685fc982907; no continuous integration/kernel",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }
