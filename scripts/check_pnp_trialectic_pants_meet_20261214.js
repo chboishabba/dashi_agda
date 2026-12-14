@@ -142,12 +142,21 @@ function exteriorDual(S,L,R,certificate,K,pay=()=>{}){
  for(let entry of certificate.cores??[]){
   pay();ck(Number.isSafeInteger(entry.weight)&&entry.weight>0&&Array.isArray(entry.bank)&&typeof entry.core==="string"&&/^[0-9a-f]+$/.test(entry.core),"core dual shape");
   let mask=BigInt("0x"+entry.core);ck(mask>0n&&!(mask>>BigInt(C.length)),"core dual original IDs");
-  let z=bankMeet(S,L,R,entry.bank,Number.MAX_SAFE_INTEGER,{omittedProof:true},pay);
-  ck(z.status==="REFUSED"&&z.core===mask,"replayed global omitted core");
+  let minimum=entry.minimum??1;ck(Number.isInteger(minimum)&&minimum>=1&&minimum<=4,"bounded shell multiplicity");
+  if(entry.proof==="affineShell"){
+   let bank=new Set(entry.bank),outside=0n;for(let k=0;k<C.length;k++){pay(1+Math.ceil(C.length/32));if(!bank.has(k))outside|=1n<<BigInt(k)}
+   ck(outside===mask,"shell complement scope");
+   let z=shellAffineMeet(S,entry.bank,Number.MAX_SAFE_INTEGER,{maxExtra:minimum-1,maxFree:4,guardGroups:12},pay);
+   ck(z.status==="REFUSED","replayed global shell cardinality proof")
+  }else{
+   ck(entry.proof===undefined&&minimum===1,"single hit proof scope");
+   let z=bankMeet(S,L,R,entry.bank,Number.MAX_SAFE_INTEGER,{omittedProof:true},pay);
+   ck(z.status==="REFUSED"&&z.core===mask,"replayed global omitted core")
+  }
   let ids=[];for(let k=0;k<C.length;k++){pay(1+Math.ceil(C.length/32));if(mask>>BigInt(k)&1n){ids.push(k);inc[k].push(cores.length)}}
-  cores.push({ids,weight:entry.weight});B+=entry.weight;ck(Number.isSafeInteger(B),"core bound overflow")
+  cores.push({ids,weight:entry.weight,minimum});B+=entry.weight*minimum;ck(Number.isSafeInteger(B),"core bound overflow")
  }
- let budget=K*Q-B;ck(Number.isSafeInteger(budget),"integer dual budget overflow");let abs=BigInt(Q)*BigInt(K+n+1);for(let w of y){pay();abs+=BigInt(Math.abs(w))*BigInt(n+1)}for(let c of cores){pay();abs+=BigInt(c.weight)*BigInt(n+1)}ck(abs*3n<=BigInt(Number.MAX_SAFE_INTEGER),'exact dual arithmetic envelope');
+ let budget=K*Q-B;ck(Number.isSafeInteger(budget),"integer dual budget overflow");let abs=BigInt(Q)*BigInt(K+n+1);for(let w of y){pay();abs+=BigInt(Math.abs(w))*BigInt(n+1)}for(let c of cores){pay();abs+=BigInt(c.weight)*BigInt(n+1+c.minimum)}ck(abs*3n<=BigInt(Number.MAX_SAFE_INTEGER),'exact dual arithmetic envelope');
  let bank=[];for(let i=0;i<C.length;i++){pay();let v=0;for(let r of C[i]){pay();v+=y[r];ck(Number.isSafeInteger(v),"integer dual column overflow")}for(let k of inc[i]){pay();v+=cores[k].weight;ck(Number.isSafeInteger(v),'core column overflow')}let d=(U.has(i)?0:Q)-v;ck(Number.isSafeInteger(d)&&d>=0,"original incidence dual inequality");slack.push(d);if(d<=budget)bank.push(i)}
  return {bound:B,scale:Q,budget,slack,bank,cores,inc,minimum:Math.max(0,Math.ceil(B/Q))};
 }
@@ -165,8 +174,8 @@ function bankMeet(S,L,R,third,cap=200000,opt={},externalPay=()=>{}){
   function outsideCore(rows){let mask=0n;for(let r=0;r<n;r++){pay(W);if(rows>>BigInt(r)&1n)mask|=outsideRow(r)}return mask}
   let deg=Int32Array.from(post,q=>q.length),buckets=Array.from({length:Math.max(0,...post.map(p=>p.length))+1},()=>new Set()),chosen=[],trail=[],remaining=n;for(let r=0;r<n;r++){pay();buckets[deg[r]].add(r)}
   function remove(i){pay();if(!active[i])return;active[i]=0;trail.push(i);if(kind[i]===1)left--;else if(kind[i]===2)right--;else extra--;for(let r of C[i]){pay();if(live[r])buckets[deg[r]].delete(r);deg[r]--;if(live[r])buckets[deg[r]].add(r)}}
-  function select(i){ck(active[i],"boundary choice");pay();chosen.push(i);if(K!==null)usedOutside+=isOutside(i);if(D){usedSlack+=D.slack[i];for(let k of D.inc[i]){pay();if(hit[k]++>0){usedCore+=D.cores[k].weight;coreOverpay+=D.cores[k].weight}}}for(let r of C[i]){pay();ck(live[r],"boundary disjoint");live[r]=0;buckets[deg[r]].delete(r);remaining--;trail.push(-r-1)}for(let r of C[i])for(let j of post[r])remove(j)}
-  function undo(t,c){while(trail.length>t){let i=trail.pop();pay();if(i===mark){outsideCut=false}else if(i>=m){cut=i-m}else if(i<0){let r=-i-1;live[r]=1;remaining++;buckets[deg[r]].add(r)}else{active[i]=1;if(kind[i]===1)left++;else if(kind[i]===2)right++;else extra++;for(let r of C[i]){pay();if(live[r])buckets[deg[r]].delete(r);deg[r]++;if(live[r])buckets[deg[r]].add(r)}}}if(K!==null||D)for(let j=chosen.length-1;j>=c;j--){pay();let i=chosen[j];if(K!==null)usedOutside-=isOutside(i);if(D){usedSlack-=D.slack[i];for(let k of D.inc[i]){pay();if(--hit[k]>0)usedCore-=D.cores[k].weight}}}chosen.length=c}
+  function select(i){ck(active[i],"boundary choice");pay();chosen.push(i);if(K!==null)usedOutside+=isOutside(i);if(D){usedSlack+=D.slack[i];for(let k of D.inc[i]){pay();if(hit[k]++>=D.cores[k].minimum){usedCore+=D.cores[k].weight;coreOverpay+=D.cores[k].weight}}}for(let r of C[i]){pay();ck(live[r],"boundary disjoint");live[r]=0;buckets[deg[r]].delete(r);remaining--;trail.push(-r-1)}for(let r of C[i])for(let j of post[r])remove(j)}
+  function undo(t,c){while(trail.length>t){let i=trail.pop();pay();if(i===mark){outsideCut=false}else if(i>=m){cut=i-m}else if(i<0){let r=-i-1;live[r]=1;remaining++;buckets[deg[r]].add(r)}else{active[i]=1;if(kind[i]===1)left++;else if(kind[i]===2)right++;else extra++;for(let r of C[i]){pay();if(live[r])buckets[deg[r]].delete(r);deg[r]++;if(live[r])buckets[deg[r]].add(r)}}}if(K!==null||D)for(let j=chosen.length-1;j>=c;j--){pay();let i=chosen[j];if(K!==null)usedOutside-=isOutside(i);if(D){usedSlack-=D.slack[i];for(let k of D.inc[i]){pay();if(--hit[k]>=D.cores[k].minimum)usedCore-=D.cores[k].weight}}}chosen.length=c}
   function reduceBudget(){
    if(usedOutside>K||D&&usedSlack+usedCore>D.budget)return false;
    if(opt.dualFrontier){
@@ -206,7 +215,7 @@ function bankMeet(S,L,R,third,cap=200000,opt={},externalPay=()=>{}){
     if(!remaining)return {witness:chosen.slice(),leftPath:[],rightPath:[],meetPath:chosen.slice()};
     for(d=0;d<buckets.length;d++){pay();if(buckets[d].size){row=buckets[d].values().next().value;break}}
     if(!d||!omitted&&3*(left+right+extra)<remaining){if(!d&&omitted)proof|=outsideRow(row);undo(t,c);failure=proof;return null}
-    coreChoice=null;if(D&&D.cores.length&&opt.corePull){for(let k=0;k<D.cores.length;k++){pay();if(hit[k])continue;let choices=[];for(let i of D.cores[k].ids){pay();if(active[i])choices.push(i)}if(!choices.length){coreRefusals++;undo(t,c);return null}if(!coreChoice||choices.length<coreChoice.length)coreChoice=choices}if(coreChoice?.length===1){coreForces++;select(coreChoice[0]);continue}}
+    coreChoice=null;if(D&&D.cores.length&&opt.corePull){for(let k=0;k<D.cores.length;k++){pay();let need=D.cores[k].minimum-hit[k];if(need<=0)continue;let choices=[];for(let i of D.cores[k].ids){pay();if(active[i])choices.push(i)}if(choices.length<need){coreRefusals++;undo(t,c);return null}if(choices.length===need){coreChoice=choices;break}if(!coreChoice||choices.length<coreChoice.length)coreChoice=choices}if(coreChoice){let forcedCore=false;for(let k=0;k<D.cores.length;k++){pay();let need=D.cores[k].minimum-hit[k];if(need<=0)continue;let num=0,last=-1;for(let i of D.cores[k].ids){pay();if(active[i]){num++;last=i}}if(num===need){coreForces++;select(last);forcedCore=true;break}}if(forcedCore)continue}}
     if(D&&opt.dualRowBound){let debt=0;for(let r=0;r<n;r++){pay();if(!live[r])continue;let v=Infinity;for(let i of post[r]){pay();if(active[i])v=Math.min(v,D.slack[i])}debt+=v}if(debt>3*(D.budget-usedSlack-usedCore)){dualRejects++;undo(t,c);return null}}
     if(d!==1){if(D&&opt.residualDual&&(pathScope()>=0)){let z=residualDual();if(z<0){residualDualRefusals++;undo(t,c);return null}if(z)continue}break}
     let i=post[row].find(j=>{pay();return active[j]});ck(i!==undefined,"boundary unit");if(omitted)proof|=outsideRow(row);forced++;select(i)
@@ -915,5 +924,16 @@ function shellAffineCampaign(){
   let opt={maxExtra:K,maxFree:4,guardGroups:3},z=shellAffineMeet(S,bank,1e7,opt);if(z.status==="UNKNOWN"){ck(z.reason==="retained kernel cap","unexpected shell cap");T.kernelUnknown++;continue}ck((z.status==="WITNESS")===yes,"affine shell original oracle");ck(shellAffineMeet(S,bank,z.work-1,opt).status==="UNKNOWN","affine shell cap");T.sources++;T.caps++;T.positive+=Number(yes);T.refused+=Number(!yes);T.prefixes+=z.prefixes;T.guards+=z.guards;T.lifts+=z.lifts
  }return T
 }
-module.exports={shellAffineMeet,shellAffineCampaign,shellCountCampaign,coreDualCampaign,exteriorDual,dualExteriorCampaign,binaryRowImplications,binaryRowCampaign,boxClosureCampaign,integerGuardCampaign,integerPairCycles,integerCycleCampaign,pairConflictCores,pairCoreCampaign,bankProofCampaign,neutralMeet,neutralCampaign,signedCoreCampaign,prepare,pull,campaign,bankMeet,bankMeetCampaign,knownMeet,knownCampaign,boundaryQuotient,affinePull,affineCampaign,affineBank,affineBankCampaign,bankPullCampaign,directedMeet,directedCampaign,destinationReceipt,threeBankPullCampaign};
-if(require.main===module)console.log(JSON.stringify({conditioned:campaign(),bank:bankMeetCampaign(),bankProof:bankProofCampaign(),dualExterior:dualExteriorCampaign(),coreDual:coreDualCampaign(),shellCount:shellCountCampaign(),shellAffine:shellAffineCampaign(),known:knownCampaign(),affine:affineCampaign(),affineBank:affineBankCampaign(),bankPull:bankPullCampaign(),directed:directedCampaign(),signedCores:signedCoreCampaign(),pairCores:pairCoreCampaign(),integerCycles:integerCycleCampaign(),integerGuards:integerGuardCampaign(),boxClosure:boxClosureCampaign(),binaryRows:binaryRowCampaign(),neutral:neutralCampaign(),three:threeBankPullCampaign()}));
+function shellDualCampaign(){
+ let seed=369624,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n},T={sources:0,subsets:0,positives:0,priced:0,multi:0,caps:0,forces:0,refused:0,overpay:0};
+ for(let t=0;t<400;t++){let n=3*(1+rnd(4)),m=1+rnd(12),C=Array.from({length:m},()=>{let a=new Set;while(a.size<3)a.add(rnd(n));return [...a]}),S=Bidi.source(n,C);
+  function pack(){let a=[],rows=new Set;for(let i=0;i<m;i++)if(rnd(3)===0&&C[i].every(r=>!rows.has(r))){a.push(i);for(let r of C[i])rows.add(r)}return a}
+  let L=pack(),R=pack(),U=new Set(L.concat(R)),bank=C.flatMap((_,i)=>U.has(i)||rnd(4)===0?[i]:[]),A=new Set(bank),K=rnd(5),Q=12,weights=Array(n).fill(0),cores=[],yes=false,minimum=0;
+  for(let k=0;k<=3;k++){let z=shellAffineMeet(S,bank,1e7,{maxExtra:k,maxFree:4,guardGroups:12});if(z.status!=="REFUSED")break;minimum=k+1}
+  let mask=C.reduce((a,_,i)=>A.has(i)?a:a|1n<<BigInt(i),0n);if(minimum&&mask){cores.push({bank,core:mask.toString(16),weight:1+rnd(Q),minimum,proof:"affineShell"});T.priced++;T.multi+=Number(minimum>1)}
+  for(let x=0;x<2**m;x++){T.subsets++;let mask=0n,ok=true,out=0;for(let i=0;i<m;i++)if(x>>i&1){let z=C[i].reduce((a,r)=>a|1n<<BigInt(r),0n);if(mask&z){ok=false;break}mask|=z;out+=Number(!U.has(i))}if(ok&&out<=K&&mask===(1n<<BigInt(n))-1n)yes=true}
+  let opt={maxOutside:K,dual:{scale:Q,weights,cores},dualFrontier:true,corePull:true,coreBranch:true},z=bankMeet(S,L,R,C.map((_,i)=>i),1e7,opt);ck(z.status!=="UNKNOWN"&&(z.status==="WITNESS")===yes,"shell dual original oracle");ck(bankMeet(S,L,R,C.map((_,i)=>i),z.work-1,opt).status==="UNKNOWN","shell dual cap");T.sources++;T.caps++;T.positives+=Number(yes);T.forces+=z.coreForces;T.refused+=z.coreRefusals;T.overpay+=z.coreOverpay
+ }return T
+}
+module.exports={shellDualCampaign,shellAffineMeet,shellAffineCampaign,shellCountCampaign,coreDualCampaign,exteriorDual,dualExteriorCampaign,binaryRowImplications,binaryRowCampaign,boxClosureCampaign,integerGuardCampaign,integerPairCycles,integerCycleCampaign,pairConflictCores,pairCoreCampaign,bankProofCampaign,neutralMeet,neutralCampaign,signedCoreCampaign,prepare,pull,campaign,bankMeet,bankMeetCampaign,knownMeet,knownCampaign,boundaryQuotient,affinePull,affineCampaign,affineBank,affineBankCampaign,bankPullCampaign,directedMeet,directedCampaign,destinationReceipt,threeBankPullCampaign};
+if(require.main===module)console.log(JSON.stringify({conditioned:campaign(),bank:bankMeetCampaign(),bankProof:bankProofCampaign(),dualExterior:dualExteriorCampaign(),coreDual:coreDualCampaign(),shellCount:shellCountCampaign(),shellAffine:shellAffineCampaign(),shellDual:shellDualCampaign(),known:knownCampaign(),affine:affineCampaign(),affineBank:affineBankCampaign(),bankPull:bankPullCampaign(),directed:directedCampaign(),signedCores:signedCoreCampaign(),pairCores:pairCoreCampaign(),integerCycles:integerCycleCampaign(),integerGuards:integerGuardCampaign(),boxClosure:boxClosureCampaign(),binaryRows:binaryRowCampaign(),neutral:neutralCampaign(),three:threeBankPullCampaign()}));
