@@ -3723,3 +3723,84 @@ halfChartMonsterDimension :
   Half.unfoldedCount * MonsterFibre.finePhaseFieldCount +
   MonsterFibre.coarseSectorDimension ≡ 196884
 halfChartMonsterDimension = MonsterFibre.fibreInterferenceTotalIs196884
+
+
+------------------------------------------------------------------------
+-- Distinguish a 54-element incidence PRODUCT from the Monster 3B
+-- fixed coarse sector. Under simultaneous geometric role rotation
+-- this product has no fixed basis indices, hence its permutation trace
+-- is zero, not 54. No equivalence intertwining these actions follows.
+------------------------------------------------------------------------
+
+diagramRoleRotateVertex : R.Vertex → R.Vertex
+diagramRoleRotateVertex (R.vertex o r) = R.vertex o (R.nextRole r)
+
+diagramRoleRotateEdge : R.Edge → R.Edge
+diagramRoleRotateEdge (R.triangleEdge o r) = R.triangleEdge o (R.nextRole r)
+diagramRoleRotateEdge (R.conversePair r) = R.conversePair (R.nextRole r)
+
+diagramRoleRotateStart : ∀ e →
+  R.edgeStart (diagramRoleRotateEdge e) ≡ diagramRoleRotateVertex (R.edgeStart e)
+diagramRoleRotateStart (R.triangleEdge o r) = refl
+diagramRoleRotateStart (R.conversePair r) = refl
+
+diagramRoleRotateEnd : ∀ e →
+  R.edgeEnd (diagramRoleRotateEdge e) ≡ diagramRoleRotateVertex (R.edgeEnd e)
+diagramRoleRotateEnd (R.triangleEdge R.forward R.sign) = refl
+diagramRoleRotateEnd (R.triangleEdge R.forward R.object) = refl
+diagramRoleRotateEnd (R.triangleEdge R.forward R.interpretant) = refl
+diagramRoleRotateEnd (R.triangleEdge R.converse R.sign) = refl
+diagramRoleRotateEnd (R.triangleEdge R.converse R.object) = refl
+diagramRoleRotateEnd (R.triangleEdge R.converse R.interpretant) = refl
+diagramRoleRotateEnd (R.conversePair r) = refl
+
+diagramRoleRotateVertexCube : ∀ v →
+  iterate diagramRoleRotateVertex 3 v ≡ v
+diagramRoleRotateVertexCube (R.vertex R.forward R.sign) = refl
+diagramRoleRotateVertexCube (R.vertex R.forward R.object) = refl
+diagramRoleRotateVertexCube (R.vertex R.forward R.interpretant) = refl
+diagramRoleRotateVertexCube (R.vertex R.converse R.sign) = refl
+diagramRoleRotateVertexCube (R.vertex R.converse R.object) = refl
+diagramRoleRotateVertexCube (R.vertex R.converse R.interpretant) = refl
+
+diagramRoleRotateEdgeCube : ∀ e → iterate diagramRoleRotateEdge 3 e ≡ e
+diagramRoleRotateEdgeCube (R.triangleEdge R.forward R.sign) = refl
+diagramRoleRotateEdgeCube (R.triangleEdge R.forward R.object) = refl
+diagramRoleRotateEdgeCube (R.triangleEdge R.forward R.interpretant) = refl
+diagramRoleRotateEdgeCube (R.triangleEdge R.converse R.sign) = refl
+diagramRoleRotateEdgeCube (R.triangleEdge R.converse R.object) = refl
+diagramRoleRotateEdgeCube (R.triangleEdge R.converse R.interpretant) = refl
+diagramRoleRotateEdgeCube (R.conversePair R.sign) = refl
+diagramRoleRotateEdgeCube (R.conversePair R.object) = refl
+diagramRoleRotateEdgeCube (R.conversePair R.interpretant) = refl
+
+diagramVertexRotationNoFixed : ∀ v → diagramRoleRotateVertex v ≡ v → ⊥
+diagramVertexRotationNoFixed (R.vertex R.forward R.sign) ()
+diagramVertexRotationNoFixed (R.vertex R.forward R.object) ()
+diagramVertexRotationNoFixed (R.vertex R.forward R.interpretant) ()
+diagramVertexRotationNoFixed (R.vertex R.converse R.sign) ()
+diagramVertexRotationNoFixed (R.vertex R.converse R.object) ()
+diagramVertexRotationNoFixed (R.vertex R.converse R.interpretant) ()
+
+DiagramVertexEdgeProduct : Set
+DiagramVertexEdgeProduct = R.Vertex × R.Edge
+
+diagramProductRotate : DiagramVertexEdgeProduct → DiagramVertexEdgeProduct
+diagramProductRotate (v , e) = diagramRoleRotateVertex v , diagramRoleRotateEdge e
+
+diagramProductRotateCube : ∀ p → iterate diagramProductRotate 3 p ≡ p
+diagramProductRotateCube (v , e) =
+  cong₂ _,_ (diagramRoleRotateVertexCube v) (diagramRoleRotateEdgeCube e)
+
+diagramProductRotateNoFixed : ∀ p → diagramProductRotate p ≡ p → ⊥
+diagramProductRotateNoFixed (v , e) eq =
+  diagramVertexRotationNoFixed v (cong proj₁ eq)
+
+-- In particular no injective coding into a pointwise-fixed C3 carrier
+-- can intertwine the natural simultaneous role action.
+diagramFixedTargetIntertwinerImpossible : ∀ {Y : Set} (encode : DiagramVertexEdgeProduct → Y) →
+  (∀ {x y} → encode x ≡ encode y → x ≡ y) →
+  (∀ x → encode (diagramProductRotate x) ≡ encode x) → ⊥
+diagramFixedTargetIntertwinerImpossible encode injective commute =
+  diagramProductRotateNoFixed (R.vertex R.forward R.sign , R.triangleEdge R.forward R.sign)
+    (injective (commute (R.vertex R.forward R.sign , R.triangleEdge R.forward R.sign)))
