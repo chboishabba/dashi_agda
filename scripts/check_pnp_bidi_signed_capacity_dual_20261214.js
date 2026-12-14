@@ -1,6 +1,60 @@
 'use strict';
 // Johl Brown / DASHI, ChatGPT-assisted. Original signed capacity extension of propagated affine dual and existing joint matching/exterior dual owners. Classical primal simplex (numerical proposal only), fractional packing, clique inequalities. Exact integer original-source verification is authoritative. No total C1 or clock claim.
 const P=require('./check_pnp_bidi_propagated_affine_dual_20261214.js');
+function binaryBankNormal(n,C,pins,bank,pay){
+ const W=1+Math.ceil(n/32),P=new Set(pins),paid=new Set(pins.flatMap(j=>C[j])),base=new Map(),bit=r=>1n<<BigInt(r);let U=0n;
+ for(let r=0;r<n;r++){pay();if(!paid.has(r))U|=bit(r)}
+ function insert(v,b){while(v){pay(W);let h=v&-v,q=base.get(h);if(!q){base.set(h,{v,b});return true}v^=q.v;b^=q.b}return b===0}
+ if(!insert(U,1))return null;
+ for(let j of bank){pay();if(P.has(j))continue;let v=0n;for(let r of C[j]){pay(W);v|=bit(r)}if(!insert(v,0))return null}
+ let s=0n,piv=[...base.keys()].sort((a,b)=>{pay(W);return a>b?-1:a<b?1:0});
+ for(let h of piv){let q=base.get(h),z=q.v&s,b=0;while(z){pay(W);z&=z-1n;b^=1}if(b!==q.b)s|=h}
+ let rows=[];for(let r=0;r<n;r++){pay(W);if(s&bit(r))rows.push(r)}return rows;
+}
+
+function verifyBinaryCore(n,C,pins,bank,z){
+ let R=z.certificate.parityRows;if(!Array.isArray(R)||R.length%2!==1||new Set(R).size!==R.length||R.some(r=>!Number.isInteger(r)||r<0||r>=n))return false;
+ let m=C.length,post=Array.from({length:n},()=>[]),v=Array(m).fill(-1),S=new Set(R);
+ for(let j=0;j<m;j++)for(let r of C[j])post[r].push(j);
+ for(let j of z.plus)v[j]=1;for(let j of z.minus)v[j]=0;
+ let change=true;while(change){change=false;for(let row of post){let one=row.filter(j=>v[j]===1),live=row.filter(j=>v[j]!==0);if(one.length>1||!live.length)return true;if(one.length){for(let j of row)if(v[j]===-1){v[j]=0;change=true}}else if(live.length===1){v[live[0]]=1;change=true}}}
+ let parity=0;for(let j=0;j<m;j++)if(C[j].filter(r=>S.has(r)).length%2){if(v[j]===-1)return false;if(v[j]===1)parity^=1}return parity===0;
+}
+
+function jointParity(n,C,bank,pins,candidates,heavy,pay,maxRank=12){
+ const W=1+Math.ceil(n/32),base=new Map(),rows=[],ck=(v,s)=>{if(!v)throw Error(s)};
+ for(let R of candidates){let a=0n;for(let r of R){pay(W);a|=1n<<BigInt(r)}let b=a;while(b){pay(W);let h=b&-b;if(!base.has(h)){base.set(h,b);rows.push(R.slice());break}b^=base.get(h)}if(rows.length>=maxRank)break}
+ let q=rows.length,target=(1<<q)-1,sets=rows.map(R=>new Set(R)),sig=C.map(col=>{let s=0;for(let i=0;i<q;i++){pay();if(col.filter(r=>sets[i].has(r)).length%2)s|=1<<i}return s});
+ ck(q>0&&rows.every(R=>R.length%2===1)&&heavy.every(j=>sig[j]===0)&&pins.every(j=>sig[j]===0),"joint normal geometry");
+ // Each nonzero signature column must cross the heavy carrier. Exact
+ // minimum in the quotient, not in the original disjoint-cover problem.
+ let classes=new Map();for(let j of bank){pay();let s=sig[j];if(s&&!classes.has(s))classes.set(s,[]);if(s)classes.get(s).push(j)}
+ let dist=new Int32Array(1<<q).fill(-1),prev=new Int32Array(1<<q).fill(-1),edge=new Int32Array(1<<q).fill(-1),queue=[0],at=0;pay(3*(1<<q));dist[0]=0;
+ while(at<queue.length&&dist[target]<0){let s=queue[at++];for(let [g,js] of classes){pay();let t=s^g;if(dist[t]>=0)continue;dist[t]=dist[s]+1;prev[t]=s;edge[t]=js[0];queue.push(t)}}
+ let trace=[];if(dist[target]>=0)for(let t=target;t;t=prev[t]){pay();trace.push(edge[t])}
+ // A length-two quotient trace may fail original disjointness. Test all
+ // exact complementary signature pairs without enumerating covers.
+ let compatible=null,one=classes.get(target)??[];
+ if(one.length)compatible=[one[0]];
+ else if(dist[target]===2){outer:for(let [g,js] of classes){let hs=classes.get(target^g)??[];for(let j of js)for(let h of hs){pay();if(!C[j].some(r=>C[h].includes(r))){compatible=[j,h];break outer}}}}
+ let lower=dist[target]<0?null:dist[target];if(lower===2&&!compatible)lower=3;
+ return {rows,heavy:heavy.slice(),rank:q,target,activeClasses:classes.size,activeCrossing:bank.filter(j=>sig[j]!==0).length,originalCrossing:sig.filter(s=>s!==0).length,quotientMinimum:dist[target]<0?null:dist[target],disjointLower:lower,trace,compatible};
+}
+
+function verifyRelation(n,C,bank,pins,R){
+ if(!R||R.rows.length!==R.rank||R.rank<1||R.rank>12||R.rows.some(a=>a.length%2!==1||new Set(a).size!==a.length||a.some(r=>r<0||r>=n)))return false;
+ let S=R.rows.map(a=>new Set(a)),sig=C.map(c=>S.reduce((s,a,i)=>s|((c.filter(r=>a.has(r)).length%2)<<i),0)),target=(1<<R.rank)-1,B=new Set(bank);
+ if(R.target!==target||R.heavy.some(j=>!B.has(j)||sig[j])||pins.some(j=>sig[j]))return false;
+ let gs=[...new Set(bank.map(j=>sig[j]).filter(Boolean))],D=Array(1<<R.rank).fill(Infinity);D[0]=0;let front=new Set([0]);
+ for(let t=1;front.size&&D[target]===Infinity;t++){let next=new Set();for(let s of front)for(let g of gs){let v=s^g;if(D[v]===Infinity){D[v]=t;next.add(v)}}front=next}
+ if((Number.isFinite(D[target])?D[target]:null)!==R.quotientMinimum||gs.length!==R.activeClasses||bank.filter(j=>sig[j]).length!==R.activeCrossing||sig.filter(Boolean).length!==R.originalCrossing)return false;
+ if(R.quotientMinimum!==null&&(R.trace.length!==R.quotientMinimum||new Set(R.trace).size!==R.trace.length||R.trace.some(j=>!B.has(j))||R.trace.reduce((s,j)=>s^sig[j],0)!==target))return false;
+ let exact=R.quotientMinimum;
+ if(exact===2){let ok=false;for(let j of bank)for(let h of bank)if(j!==h&&sig[j]&&sig[h]&&(sig[j]^sig[h])===target&&!C[j].some(r=>C[h].includes(r)))ok=true;if(!ok)exact=3}
+ if(R.disjointLower!==exact)return false;
+ if(R.compatible&&(R.compatible.length!==R.quotientMinimum||R.compatible.some(j=>!B.has(j))||R.compatible.reduce((s,j)=>s^sig[j],0)!==target||R.compatible.some((j,i)=>R.compatible.slice(0,i).some(h=>C[j].some(r=>C[h].includes(r))))))return false;
+ return true;
+}
 function packing(n,C,pins,bank,limit=30000000,options={}){
  const m=C.length,stop=Symbol(),EPS=1e-9,W=1+Math.ceil(m/32);let work=0,pivots=0,cliques=0,passes=0,oddCuts=0;
  const pay=(v=1)=>{if(v>limit-work)throw stop;work+=v},out=(status,e={})=>({status,work,pivots,cliques,passes,oddCuts,...e}),ck=(v,s)=>{if(!v)throw Error(s)};
@@ -10,6 +64,7 @@ function packing(n,C,pins,bank,limit=30000000,options={}){
   for(let j=0;j<m;j++)for(let r of C[j]){pay();allPost[r].push(j)}
   for(let a=0;a<N;a++)for(let r of C[free[a]]){pay();ck(!Paid.has(r),"closure not disjoint");post[r].push(a)}
   let constraints=[];for(let r=0;r<n;r++){pay();if(!Paid.has(r))constraints.push({row:r,local:post[r]})}
+  if(options.binary){let normal=binaryBankNormal(n,C,pins,bank,pay);if(normal){let R=new Set(normal),minus=[];for(let j=0;j<m;j++){pay();if(C[j].filter(r=>R.has(r)).length%2){ck(!B.has(j),'binary normal support');minus.push(j)}}return out('CORE',{kind:'binary',certificate:{parityRows:normal},minus})}}
   function certify(y){
    for(let scale of [1,6,60,1000,1000000]){
     let weight=y.map(x=>Math.max(0,Math.ceil(x*scale-1e-7))),terms=[],coef=Array(m).fill(0),bound=0;pay(y.length+m);
@@ -77,22 +132,23 @@ function packing(n,C,pins,bank,limit=30000000,options={}){
    const pc=v=>{let q=0;while(v){pay(W2);v&=v-1n;q^=1}return q};
    function insert(v,b){while(v){pay(W2);let h=v&-v,q=base.get(h);if(!q){base.set(h,{v,b});return true}v^=q.v;b^=q.b}return b===0}
    if(!insert(unpaid,1))return null;
-   let order=free.map((_,i)=>i).filter(i=>x[i]>EPS).sort((a,b)=>{pay();return x[b]-x[a]||a-b}),failed=false;
-   for(let i of order){pay();if(!insert(bits[free[i]],0)){failed=true;break}}
+   let order=free.map((_,i)=>i).filter(i=>x[i]>EPS).sort((a,b)=>{pay();return x[b]-x[a]||a-b}),failed=false,heavy=[];
+   for(let i of order){pay();if(!insert(bits[free[i]],0)){failed=true;break}heavy.push(free[i])}
    // The first incompatible heavy-support equation is not inserted.
    let piv=[...base.keys()].sort((a,b)=>{pay(W2);return a>b?-1:a<b?1:0}),fs=[];
    for(let v=unpaid;v;v&=v-1n){pay(W2);let h=v&-v;if(!base.has(h))fs.push(h)}
-   let best=null;
+   let best=null,candidates=[];
    for(let seed of [0n,...fs.slice(0,15)]){
     let mask=seed;for(let h of piv){let q=base.get(h);if(pc(q.v&mask)!==q.b)mask|=h}
     let key=mask.toString();if(usedOdd.has(key))continue;let rows=[];for(let v=mask;v;v&=v-1n){pay(W2);rows.push((v&-v).toString(2).length-1)}
     if(rows.length%2!==1||rows.length<3)continue;
     let R=new Set(rows),local=[],value=0;for(let i=0;i<N;i++){pay();if(C[free[i]].filter(r=>R.has(r)).length>=2){local.push(i);value+=x[i]}}
-    let cap=(rows.length-1)/2,violation=value-cap;if(violation>EPS&&(!best||violation>best.violation))best={rows,local,cap,violation,key,failed};
+    let cap=(rows.length-1)/2,violation=value-cap;if(violation>EPS){let q={rows,local,cap,violation,key,failed};candidates.push(q);if(!best||violation>best.violation)best=q}
    }
-   return best;
+   return best?{...best,candidates,heavy}:null;
   }
   let z=lp(),answer=accept(z,"row");if(answer)return answer;
+  if(options.requirements&&z&&z.value>=k-P.size-EPS){let q=oddSeparator(z.x);if(q){let relation=jointParity(n,C,bank,pins,q.candidates.map(v=>v.rows),q.heavy,pay);return out('OPEN',{requirements:relation})}return out('OPEN')}
   for(let t=0;t<(options.parityRounds??0)&&z&&z.value>=k-P.size-EPS;t++){
    let q=oddSeparator(z.x);if(!q)break;usedOdd.add(q.key);constraints.push(q);oddCuts++;
    z=lp();answer=accept(z,"parity");if(answer)return answer;
@@ -117,6 +173,7 @@ function verify(n,C,pins,bank,z){
  if(z.status!=="CORE"||n%3||C.some(c=>c.length!==3)||!z.certificate)return false;
  const m=C.length,B=new Set(bank),A=new Set(pins),plus=new Set(z.plus),minus=new Set(z.minus);
  if(plus.size!==z.plus.length||minus.size!==z.minus.length||z.plus.some(j=>!A.has(j))||z.minus.some(j=>!Number.isInteger(j)||j<0||j>=m||B.has(j)))return false;
+ if(z.certificate.parityRows)return verifyBinaryCore(n,C,pins,bank,z);
  const {scale,terms}=z.certificate;if(!Number.isSafeInteger(scale)||scale<=0||!Array.isArray(terms))return false;
  let coeff=Array(m).fill(0),bound=0,post=Array.from({length:n},()=>[]),v=Array(m).fill(-1);
  for(let j=0;j<m;j++)for(let r of C[j])post[r].push(j);
@@ -133,7 +190,7 @@ function verify(n,C,pins,bank,z){
  return Number.isSafeInteger(bound+extra)&&bound+extra<n/3*scale;
 }
 
-function query(n,C,pins,bank,limit=30000000,options={}){let meta=null;let z=P.query(n,C,pins,bank,limit,false,false,(n,C,p,b,cap)=>{meta=packing(n,C,p,b,cap,options);return meta});return options.trace&&meta?{...z,capacityStats:{status:meta.status,pivots:meta.pivots,oddCuts:meta.oddCuts,passes:meta.passes,cliques:meta.cliques,work:meta.work}}:z}
+function query(n,C,pins,bank,limit=30000000,options={}){let meta=null;let z=P.query(n,C,pins,bank,limit,false,false,(n,C,p,b,cap)=>{meta=packing(n,C,p,b,cap,options);return meta});return options.trace&&meta?{...z,capacityStats:{status:meta.status,pivots:meta.pivots,oddCuts:meta.oddCuts,passes:meta.passes,cliques:meta.cliques,work:meta.work,requirements:meta.requirements??null}}:z}
 
 function campaign(){
  const ck=(v,s)=>{if(!v)throw Error(s)};let seed=369611,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n},T={sources:0,queries:0,subsets:0,unit:0,capacity:0,witness:0,open:0,openUnsat:0,globalChecks:0,caps:0};
@@ -150,7 +207,7 @@ function campaign(){
 function replay(sources,ret,prior,K,limit=30000000,options={}){
  let out=[],ck=(v,s)=>{if(!v)throw Error(s)};
  for(let {seed,n,C} of sources){let hash=2166136261;for(let a of C)for(let r of a)hash=Math.imul(hash^r,16777619)>>>0;ck(hash===[1802515415,2953556593][seed-369],"original fingerprint");
-  let carriers=ret.find(x=>x.seed===seed).closure.queue.map(x=>x.P),initial=[...new Set(carriers.flat())],p=prior.find(x=>x.seed===seed),T={seed,fingerprint:hash,queries:0,row:0,clique:0,parity:0,unit:0,witness:0,open:0,capped:0,work:0,oldWork:0,oddCuts:0,queriesWithCuts:0,pivots:0,cores:[],controls:[],diagnostics:[]},index=0;
+  let carriers=ret.find(x=>x.seed===seed).closure.queue.map(x=>x.P),initial=[...new Set(carriers.flat())],p=prior.find(x=>x.seed===seed),T={seed,fingerprint:hash,queries:0,row:0,clique:0,parity:0,binary:0,unit:0,witness:0,open:0,capped:0,work:0,oldWork:0,oddCuts:0,queriesWithCuts:0,pivots:0,cores:[],controls:[],diagnostics:[]},index=0;
   for(let attempt of p.attempts){let P=carriers[attempt.i].slice(),B=new Set(initial);
    for(let h of attempt.trail){ck(P.length===h.pins&&B.size===h.bank,"prior replay counts");
     if(h.status==="UNKNOWN"||(h.status==="CORE"&&T.controls.length<8)){
@@ -178,5 +235,23 @@ function parityCampaign(K){
  }T.sources++}
  return {fixture:{n:15,C,base,warm:z,cold},T};
 }
-module.exports={packing,verify,query,campaign,replay,actual,parityCampaign};if(require.main===module)console.log(JSON.stringify(process.argv.includes('--actual-parity')?actual(30000000,{parityRounds:8,primal:true,warm:true,cliques:false,trace:true}):process.argv.includes('--actual')?actual():process.argv.includes('--parity')?parityCampaign({query,verify}):campaign()));
+function relationCampaign(K){
+ let seed=369162,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n},T={sources:0,queries:0,subsets:0,binary:0,unit:0,row:0,witness:0,open:0,relations:0,rankMax:0,lower2:0,lower3:0,globalChecks:0,relationChecks:0,caps:0},ck=(v,s)=>{if(!v)throw Error(s)},opt={binary:true,requirements:true,primal:true,cliques:false,trace:true};
+ // Two independent odd normal rows, each must be paid by a different
+ // original disjoint column. Exact quotient minimum two.
+ let C0=[[0,2,3],[1,4,5],[2,3,4],[3,4,5]],r0=K.jointParity(6,C0,[0,1,2,3],[],[[0],[1]],[2,3],()=>{});
+ ck(r0.quotientMinimum===2&&r0.disjointLower===2&&K.verifyRelation(6,C0,[0,1,2,3],[],r0),"two-normal control");
+ // Complementary signatures exist but all such pairs conflict.
+ let C1=[[0,2,3],[1,2,4],[2,3,4],[3,4,5]],r1=K.jointParity(6,C1,[0,1,2,3],[],[[0],[1]],[2,3],()=>{});
+ ck(r1.quotientMinimum===2&&r1.disjointLower===3&&K.verifyRelation(6,C1,[0,1,2,3],[],r1),"disjoint strengthening control");
+ for(let t=0;t<400;t++){let n=3*(2+rnd(3)),C=[];for(let j=0;j<5+rnd(9);j++){let a=new Set();while(a.size<3)a.add(rnd(n));C.push([...a])}if(t%4===0)for(let r=0;r<n;r+=3)C.push([r,r+1,r+2]);let m=C.length,Y=[];
+  for(let x=0;x<2**m;x++){T.subsets++;let y=[],a=Array(n).fill(0);for(let j=0;j<m;j++)if(x>>j&1){y.push(j);for(let r of C[j])a[r]++}if(a.every(v=>v===1))Y.push(y)}
+  for(let k=0;k<3;k++){let B=C.map((_,j)=>j).filter(()=>rnd(5)!==0),P=B.filter(()=>rnd(7)===0),z=K.query(n,C,P,B,3e7,opt),ys=Y.filter(y=>P.every(j=>y.includes(j))&&y.every(j=>B.includes(j)));T.queries++;ck(z.status!=="UNKNOWN"&&K.verify(n,C,P,B,z),"proof");
+   if(z.status==="CORE"){ck(!ys.length,"false core");T[z.capacityKind??z.kind]++;for(let y of Y){T.globalChecks++;ck(!z.plus.every(j=>y.includes(j))||z.minus.some(j=>y.includes(j)),"global signed")}}
+   else if(z.status==="WITNESS"){T.witness++;ck(ys.length,"witness")}else{T.open++;let R=z.capacityStats?.requirements;if(R){T.relations++;T.rankMax=Math.max(T.rankMax,R.rank);T.lower2+=Number(R.disjointLower>=2);T.lower3+=Number(R.disjointLower>=3);ck(K.verifyRelation(n,C,B,P,R),"joint relation");let S=R.rows.map(a=>new Set(a));for(let y of ys){let crossing=y.filter(j=>S.some(a=>C[j].filter(r=>a.has(r)).length%2));T.relationChecks++;ck(R.disjointLower!==null&&crossing.length>=R.disjointLower,"integer relation lower")}}}
+   ck(K.query(n,C,P,B,z.work-1,opt).status==="UNKNOWN","cap");T.caps++;
+  }T.sources++;
+ }return {T,controls:[r0,r1]};
+}
+module.exports={packing,verify,query,campaign,replay,actual,parityCampaign,relationCampaign,verifyRelation,jointParity};if(require.main===module)console.log(JSON.stringify(process.argv.includes('--relations')?relationCampaign({query,verify,verifyRelation,jointParity}):process.argv.includes('--actual-parity')?actual(30000000,{parityRounds:8,primal:true,warm:true,cliques:false,trace:true}):process.argv.includes('--actual')?actual():process.argv.includes('--parity')?parityCampaign({query,verify}):campaign()));
 
