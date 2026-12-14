@@ -2,7 +2,7 @@
 // Johl Brown / DASHI, agent-assisted. Original row-anchored owner demand with mandatory blocker union. Scoped only.
 const G=require('./check_pnp_bidi_partition_synthesis_20261214.js'),old=require('./receipts/pnp_collective_owner_escape_20261214.json').results;
 function anchored(n,C,P,L,cap=10000000,mode='base'){
- let work=0,stop=Symbol(),pay=(v=1)=>{if(v>cap-work)throw stop;work+=v},metrics={nodes:0,checks:0,memo:0,deadRows:0,mandatoryPrunes:0,maxRemoved:0,bestDebt:null,jointChecks:0,jointPrunes:0,jointBranches:0};
+ let work=0,stop=Symbol(),pay=(v=1)=>{if(v>cap-work)throw stop;work+=v},metrics={nodes:0,checks:0,memo:0,deadRows:0,mandatoryPrunes:0,maxRemoved:0,bestDebt:null,jointChecks:0,jointPrunes:0,jointBranches:0,terminalCalls:0,terminalOwnerSets:0,terminalNodes:0,terminalChecks:0};
  const bit=i=>1n<<BigInt(i),pop=x=>{let k=0;for(;x;x&=x-1n){pay();k++}return k};
  try{
   if(!Number.isSafeInteger(cap)||cap<0||!Number.isInteger(L)||L<0||P.length!==n/3-1)throw Error("parameters");
@@ -15,6 +15,40 @@ function anchored(n,C,P,L,cap=10000000,mode='base'){
    pay();metrics.nodes++;metrics.maxRemoved=Math.max(metrics.maxRemoved,rc);let unpaid=F&~I,debt=rc-path.length;metrics.bestDebt=metrics.bestDebt===null?debt:Math.min(metrics.bestDebt,debt);
    if(!unpaid){let chosen=P.filter((_,i)=>!(R&bit(i))).concat(path),rows=new Uint8Array(n);pay(P.length+n);for(let j of chosen)for(let r of C[j]){pay();rows[r]++}if(chosen.length!==n/3||!rows.every(x=>x===1))throw Error("original gain replay");return {chosen,removed:P.filter((_,i)=>R&bit(i)),added:path.slice()}}
    if(seen.has(I)){metrics.memo++;return null}
+   if(mode==="terminal"&&L-rc<=1){
+    metrics.terminalCalls++;
+    // The paid owner boundary is fixed or has one additional owner.
+    // Build the actual residual posting bank once, then solve exact
+    // disjoint completion on each necessary owner candidate.
+    let candidates=0n,required=null;
+    for(let a=unpaid;a;a&=a-1n){pay();let r=(a&-a).toString(2).length-1,extraSet=0n,zero=false;
+     for(let j of post[r]){pay();metrics.terminalChecks++;if(mask[j]&I)continue;let x=block[j]&~R;if(!x)zero=true;else if(L>rc&&(x&(x-1n))===0n)extraSet|=x}
+     if(!zero){required=required===null?extraSet:required&extraSet;if(!required){seen.add(I);return null}}
+     candidates|=extraSet
+    }
+    if(required!==null)candidates=required;
+    function finish(M,E){
+     metrics.terminalOwnerSets++;let bank=Array.from({length:n},()=>[]),fail=new Set();pay(n);
+     // Only complete columns contained in the remaining free region.
+     for(let a=M;a;a&=a-1n){pay();let r=(a&-a).toString(2).length-1;
+      for(let j of post[r]){pay();metrics.terminalChecks++;if((mask[j]&M)===mask[j])bank[r].push(j)}if(!bank[r].length)return null
+     }
+     let added=[];
+     function fill(M){
+      pay();metrics.terminalNodes++;if(!M)return added.slice();if(fail.has(M))return null;
+      let opts=null;
+      for(let a=M;a;a&=a-1n){pay();let r=(a&-a).toString(2).length-1,local=[];for(let j of bank[r]){pay();if((mask[j]&M)===mask[j])local.push(j)}if(!local.length){fail.add(M);return null}if(opts===null||local.length<opts.length)opts=local;if(opts.length===1)break}
+      for(let j of opts){pay();added.push(j);let q=fill(M^mask[j]);added.pop();if(q)return q}fail.add(M);return null
+     }
+     let q=fill(M);if(!q)return null;
+     let rr=R|E,chosen=P.filter((_,i)=>!(rr&bit(i))).concat(path,q),rows=new Uint8Array(n);pay(P.length+n);
+     for(let j of chosen)for(let r of C[j]){pay();rows[r]++}if(chosen.length!==n/3||!rows.every(x=>x===1))throw Error("terminal replay");
+     return {chosen,removed:P.filter((_,i)=>rr&bit(i)),added:path.concat(q)}
+    }
+    if(required===null){let q=finish(unpaid,0n);if(q)return q}
+    for(let a=candidates;a;a&=a-1n){pay();let e=a&-a,q=finish(unpaid|pm[e.toString(2).length-1],e);if(q)return q}
+    seen.add(I);return null
+   }
    // Every unpaid row must have an admissible original posting. Intersect
    // the new blocker requirements for each row; their union is necessary.
    let options=null,mandatory=0n,domains=[];
@@ -28,7 +62,7 @@ function anchored(n,C,P,L,cap=10000000,mode='base'){
    // transition retains the actual disjoint footprint and union of blockers.
    // For every first posting, require compatible joint payment of the
    // selected window; retain its minimum union as an admissible lower bound.
-   if(mode!=="base"&&domains.length>1&&L-rc<=3&&options.length>1){
+   if((mode==="joint2"||mode==="joint3")&&domains.length>1&&L-rc<=3&&options.length>1){
     let sorted=domains.slice().sort((a,b)=>a.opts.length-b.opts.length||a.r-b.r);
     let W=sorted.slice(0,Math.min(mode==="joint3"?3:2,sorted.length));
     let viable=[];
