@@ -108,3 +108,14 @@ modular-centered-square : ∀ w f r →
   w * ((f - r) * (f - r)) ≡
   w * (f * f) - (r + r) * (w * f) + w * (r * r)
 modular-centered-square w f r = Ring.solve-∀ w f r
+
+-- TG166 §5, Docs/physics/YMClayP408LocalPolarContact20261214.md.
+-- x is the lower-to-higher transfer ratio and y its return-arc power.
+thermal-increment-pair : ∀ (x y : ℚ) →
+  (1ℚ + x * y) - x - y ≡ (1ℚ - x) * (1ℚ - y)
+thermal-increment-pair x y = Ring.solve-∀ x y
+
+-- TG166 §1. Scalar electric multiplier without division at degeneracy.
+polar-contact : ∀ (e g s p : ℚ) →
+  (g * s) * e * p ≡ e * g * (s * p)
+polar-contact e g s p = Ring.solve-∀ e g s p

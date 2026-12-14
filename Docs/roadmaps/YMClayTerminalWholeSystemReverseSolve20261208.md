@@ -1448,3 +1448,8 @@ H --> R
 R --> P
 @enduml
 ```
+
+
+### TG166 — local polar contact
+
+[Proof and fixed-mark control](../physics/YMClayP408LocalPolarContact20261214.md). On TG165's defining SU(2) transfer, the electric skew contact is the positive Fourier filter eG of a sum of local commutators. Both padded contact norms admit bounds without absolute-energy moments. The magnetic ordered products are controlled by original one-step increments, giving O(1/β+1/b) for the spatial-only first contact of two plaquette sums with bounded absolute coefficients on the admitted UV calendar. P.205 forces matching β⁻² squared filter order on fixed nonzero stencils but the full score increment grows at least as the face count divided by β². The electric bound grows as the link count times sinh(4β). A fixed-mark four-state transfer has E/D of order b⁻² but full spatial derivative of order b². The extensive signed bulk and witness-relative contacts remain open on this route. B2/L5 still needs the actual common Wilson margin or direct P.408. Keep TG141 OG5 scopes for A0.1, A0.2/C1, same-Hamiltonian B1/B3, G1 and V1/V2. Both flags false.

@@ -3308,5 +3308,14 @@
     "validation": "Symbolic and numerical controls. Lean and Agda scalar source unchecked.",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "localPolarContactTG166": {
+    "owner": "Docs/physics/YMClayP408LocalPolarContact20261214.md",
+    "status": "partialPaid",
+    "derived": "TG165 electric polar commutator, absolute padded contacts without energy moments and magnetic original-period increment",
+    "remaining": "B2/L5 physical Wilson margin. Extensive signed bulk and calibrated relative contact on the response route. TG141 OG5 unchanged.",
+    "validation": "12248 mixed symbolic, exact and numerical checks. Scalar Lean and Agda source only.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }

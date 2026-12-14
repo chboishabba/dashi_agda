@@ -1895,3 +1895,43 @@ theorem modularRatioCommon (e d r z ze zd : ℝ) (h : e = r*d) :
   ring
 
 end DASHI.YM.ScalarScoreTime
+
+namespace DASHI.YM.ScalarScoreTime
+/- TG166. Local polar transport and original-period increment.
+   Docs/physics/YMClayP408LocalPolarContact20261214.md §§1,3,5.
+   Operator domains, the SU(2) tensor rule and Haar integrals are analytical. -/
+theorem polarSandwich {A : Type*} [Ring A] (m j r : A)
+    (hl : m*r = 1) (hr : r*m = 1) :
+    m*(r*j*m - m*j*r)*m = j*(m*m) - (m*m)*j := by
+  calc
+    _ = (m*r)*j*(m*m) - (m*m)*j*(r*m) := by noncomm_ring
+    _ = _ := by rw [hl, hr, one_mul, mul_one]
+
+theorem polarMultiplier (d s g p a e : ℝ)
+    (hs : s*p = a) (hd : d = g*s) : d*e*p = e*g*a := by
+  rw [hd, ← hs]
+  ring
+
+theorem polarIncrementFactor (x y : ℝ) :
+    (1+x*y)-x-y = (1-x)*(1-y) := by ring
+
+theorem polarIncrementBound (x y q : ℝ)
+    (hx : 0 ≤ x) (hu : x ≤ 1) (hy : y ≤ x)
+    (hq : |q| ≤ 1-x) :
+    (1+x*y)*q^2 ≤ 2*((1+x*y)-x-y) := by
+  have hp : x*y ≤ 1 := by
+    calc
+      x*y ≤ x*1 := mul_le_mul_of_nonneg_left (hy.trans hu) hx
+      _ ≤ 1 := by simpa using hu
+  have hq2 : q^2 ≤ (1-x)^2 := by
+    simpa only [sq_abs] using pow_le_pow_left₀ (abs_nonneg q) hq 2
+  rw [polarIncrementFactor]
+  calc
+    _ ≤ 2*q^2 := mul_le_mul_of_nonneg_right (by linarith) (sq_nonneg q)
+    _ ≤ 2*(1-x)^2 := mul_le_mul_of_nonneg_left hq2 (by norm_num)
+    _ ≤ _ := by
+      rw [pow_two]
+      exact mul_le_mul_of_nonneg_left
+        (mul_le_mul_of_nonneg_left (by linarith) (sub_nonneg.mpr hu)) (by norm_num)
+
+end DASHI.YM.ScalarScoreTime
