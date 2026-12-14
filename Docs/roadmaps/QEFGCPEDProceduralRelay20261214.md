@@ -596,3 +596,73 @@ implicit acquisition cost, nonlinear and infinite admitted continuation;
 native kernel and runtime acceptance. ZKP is not a substitute for
 situated authority or provenance. No external publication or permissions
 are inferred.
+
+
+## Paper 11 cross-pollination: complete policy fibres and paid knowledge acquisition
+
+14 December 2026, Johl Brown / DASHI, agent-assisted. Source-inspected canonical
+[Paper 11](https://github.com/chboishabba/dashi_agda/blob/7b8ec4d1d7e61b39458aac12f4fdfafd71aaa4f9/Docs/papers/drafts/Paper11GlobalCompatibilityResourceBounds.md),
+[live C/H/S exact remaining lemmas](https://github.com/chboishabba/dashi_agda/blob/7b8ec4d1d7e61b39458aac12f4fdfafd71aaa4f9/Docs/roadmaps/ClayP0SevenRouteExactRemainingLemmas20261126.md),
+[affine boundary §141](https://github.com/chboishabba/dashi_agda/blob/7b8ec4d1d7e61b39458aac12f4fdfafd71aaa4f9/Docs/proofs/PNPF3AffineBoundary20261209.md),
+[arbitrary-dimensional §150](https://github.com/chboishabba/dashi_agda/blob/7b8ec4d1d7e61b39458aac12f4fdfafd71aaa4f9/Docs/proofs/PNPNDimBoundaryHyperfabric20261210.md),
+[shared costed recovery](https://github.com/chboishabba/dashi_agda/blob/7b8ec4d1d7e61b39458aac12f4fdfafd71aaa4f9/Docs/roadmaps/SharedCostedRecoveryJointDemand20261202.md),
+and [final conditioned residual proof / backward lift](https://github.com/chboishabba/dashi_agda/blob/7b8ec4d1d7e61b39458aac12f4fdfafd71aaa4f9/Docs/proofs/PNPScopedMatchingBudget20261212.md).
+Portfolio #1567 head ad5b09b9 confirms canonical ownership on #1548.
+The manuscript records locally 75/75 conditioned proofs, 407279 proof nodes,
+2108573 incidence checks, original-global lift 297937 nodes/15645072 boundary
+checks, 72 compatible omitted admissions and bank316->388, reopened probe
+UNKNOWN at 3M nodes. Both best63/64, C1 leafOpen, C2 partialPaid, H/S unchanged.
+Not rerun here. A necessary source-global payment is not a sufficient witness.
+
+For a fixed permitted observation P, demand D, and actual per-state grant/check
+predicate G, a deterministic optional answer at w can be safe and sound iff
+every v in the complete P-fibre of w has G(v) and D(v)=D(w).
+Necessity: transport the observable successful answer along equal P, then
+apply soundness at v. Sufficiency: on this entire fibre return D(w), elsewhere
+unavailable (assuming a decision of membership); with a supplied total
+FibreReady decision simultaneously release on every ready fibre.
+Readiness transports along equal P; the resulting broker is safe, sound, and
+dominates every safe sound optional broker in success inclusion. This is
+maximal availability, not maximal disclosure. Global demand sufficiency on
+unanswered fibres is unnecessary. Native extension of WithSelectiveReopening
+in existing QEFGCPEDProceduralRelayExact commit d398bef39617fe9fa95aecca16a02aae3e9c308a
+uses actual Witness, MayObserve, Checked and existing Descent. Source-written;
+no Agda kernel available. Decision is an explicit hypothesis, not a free
+acquisition or a permission oracle.
+
+Exact succinct complexity boundary (standard SAT reduction): for a Boolean
+formula F(a), use the complete Boolean state space (t,a), P constant,
+D(t,a)=t AND F(a), all grant/check predicates true. P-sufficiency of D
+holds iff F is unsatisfiable, because t=0 gives a known baseline zero and
+t=1 witnesses any satisfying assignment. For polynomial-size Boolean
+circuits P,D on an explicitly bounded Boolean input, non-descent is in NP
+(two assignments, equal P and unequal D); the construction gives NP-hardness,
+hence descent is coNP-complete in this succinct model. Explicit finite-table
+checking is polynomial in the table, not the original succinct size.
+Classical SAT/UNSAT complexity and deterministic fibre semantics are prior
+mathematics; DASHI application to scoped recursive relay is the crosswalk.
+This does not prove P!=NP or that selected affine/ternary observers are hard.
+Section 150 is an important negative control: all proper marginals identical,
+joint phase distinct, yet the original chain has a three-state live boundary
+and linear-in-length state count. Non-descent alone cannot imply hardness.
+
+Finite checker scripts/check_qef_costed_conditional_reopening.py commit
+f993a7a69eb089c7c6956dca0d2689ada996e383, fetched blob
+e434bbb77443d4367ac0546ac02b7354a17870fb matches final local execution.
+3600 complete inventories, 57600 candidate responses, 18000 capped scans,
+256 Boolean truth tables passed. A completed fibre can answer even where
+the global demand fails. Incomplete fibres retain UNKNOWN and a common
+unavailable public marker; no inference of refusal from cap. Cap counts
+visits only, not initial grouping, policy evaluation, allocation, verification
+or physical bit clock. Complete supplied table is assumed, not acquired.
+
+For relay acquisition reuse Paper11 paid descent and exact boundary
+certificates rather than price a new witness as one step. Budget must
+charge original source discovery, failed probes, scope/authority acquisition,
+source reconstruction, checking, retained proof representation, and output.
+Proof-size-relative polynomial replay is not original-input polynomial
+discovery. An interrupted proof may retain verified children, not declare the
+parent empty. Neither ZKP nor disclosure minimization supplies proof search
+or authority. No original QEF eight-predicate binding, native acceptance,
+cryptographic implementation, external publication or Clay promotion.
+Only #1598 changed; Paper11 remains on #1548.
