@@ -2737,3 +2737,125 @@ recursive scale lift and infinite compatible continuation,
 native global coordinate-section equivalence and kernel/runtime
 acceptance. No automatic stage-8 collapse, automatic reset,
 universal psychological or Clay promotion.
+
+
+## L369.4–5 — protected residual extension and selected 8..12 typed admission weld
+
+14 December 2026. Johl Brown / DASHI, ChatGPT-assisted. Entry
+df2902d3ed0298b3fb1ee00d93d8018851c3569b. User supplied L369.4
+extension derivation and distinction between temporal tone, closure band,
+prime witness and actual recurrence. Original
+[MarkedUnitExtensionCore](../../DASHI/Foundations/MarkedUnitExtensionCore.agda)
+blob 33b429b4cae3c63ea304c8a33874a46b67277b08,
+[IndexedJExternalGluingExact](../../DASHI/Biology/IndexedJExternalGluingExact.agda)
+blob 616af94132a204d9dbeb4fe223d17b035e156604,
+[RelationalStageTwelveSiteExact](../../DASHI/Foundations/RelationalStageTwelveSiteExact.agda)
+blob 8e47a580ac51a4e3b6ce87ed87363e91d767559e,
+[CarryMemorySubvoxelReceipt](../../DASHI/Reasoning/CarryMemorySubvoxelReceipt.agda)
+blob 347f7145f9bacf097f10ab5efd4f94d12f4870ee,
+[TrialecticThreeCellCarryDepthExact](../../DASHI/Reasoning/TrialecticThreeCellCarryDepthExact.agda)
+blob 1b2df62d55cb7e010db6a13e3127935218fbc683,
+original Grothendieck structured descent, StageTwelveGrothendieckRelationHyperformExact
+and CompositeRadixPrimeLaneBridge read. Existing Mac Lane attribution in
+external attachment retained; classical linear algebra/affine elimination
+is prior mathematics. Carry-memory source explicitly leaves runtime
+persistence and observer integration OPEN. 6 and 9 are not new prime fields,
+closure bands are not automatically balanced ternary orientation, and
+the original temporal quotient seam remains distinct. No prime or tone
+observation creates an admitted stage transition.
+
+### L369.4 — protected source and directed repair
+
+On declared F3 charts, original rows A x=b partition into protected and
+extensible rows. New coordinate columns C must vanish on protected rows.
+This is necessary to avoid a false repair that rewrites the original
+constraints. If actual source values must remain fixed, include their
+original coordinate read equations as protected rows. The mere choice of
+protected rows is not an acquired permission to modify the other rows.
+K spans left nullspace of A. Existence of x for given z in A x+C z=b
+is equivalent to K C z=K b. If this is consistent, acquire z=z0+D t
+(column convention), x0 with A x0=b-C z0, lifts L with A L=-C D,
+and kernel basis B of A. Complete fibre x=x0+L t+B u, z=z0+D t.
+Every solution occurs uniquely in (t,u), because first z determines t
+then the x residual determines u. With n source, k extra coordinates,
+r=rank A, s=rank(K C)=rank[A C]-r, count is 3^(n+k-r-s).
+If dual mu^T K C=0 and mu^T K b !=0, lambda^T=mu^T K is a genuine
+original-row contradiction with lambda^T A=lambda^T C=0.
+Reject an invalid declared extension (nonzero C on protected rows)
+separately from an empty well-formed extension fibre.
+The selected repair need not exist or be unique. The original Stage8
+observation of one missing axis is not a universal theorem that one
+dimension suffices for all obstructions.
+
+Reference checker scripts/check_stage_extension_bidi.py commit
+c2d85e366059fb1702b8b30369e8d4d5444b7297, exact executed/fetched blob
+5742efdc1f01f09d7a2aad752b1861e18e48aa6d. Reuses donor solver blob
+4840bdeab6eddc2eb0ec8373de881b8d54eea5b6. Local Python/Numpy
+OPENBLAS_NUM_THREADS=1 timeout 90s exit 0. 600 seeded systems with
+positive dimensions 1..3, 97,344 exhaustive assignments, 492
+compatible, 108 original-row contradictions; exact full fibre set
+reconstruction and protected-row rejection. Nine explicitly
+declared corrections of one mismatched shared-coordinate seam,
+protecting both actual original reads. 300 two-cover selected
+coordinate readbacks and mismatched carried-participant controls.
+These are new independently executed counts, not the earlier
+user-supplied 144,594 assignment run. No arbitrary implicit
+resource or nonlinear acquisition claim.
+
+### L369.5 — actual typed selected admission receiver
+
+Native StageAdmissionWeld in existing IndexedHistoryOverlapExact
+uses original selected mediator, original three-overlap witness,
+marked-unit and external-J types, and original StageSpiralBidi.
+Eight = original raw locals plus independent face. Nine retains
+the whole Eight, supplied Repair on old and repaired locals,
+all three actual overlap equalities and the selected mediation
+equality. Constructs actual GrothendieckFaceMediatedSection and
+uses earlier exact carry source reopening. A repair is not a
+proof of permission; Repair remains a supplied relation, not
+inferred from the affine extension. Ten retains Nine, explicit
+transportedTen representation and a marked 9-to-10 external
+origin. Eleven retains Ten, actual JoinedCoordinate with same
+transported guest, intrinsic r1, and marked 10-to-11 measure.
+Eleven retains its unit origin without asserting that every
+possible local witness is an external unit. The finite external-J
+chart provides coordinate transport, not evidence of availability
+or identity of a real-world object. Twelve retains Eleven,
+next actual local triple with all overlap equalities, equality
+of its A participant to the earlier mediated output, and an
+explicit supplied StageRelation144 anchor. Original glue yields
+all three exact restriction-back equations; the carried participant
+equality survives gluing. The anchor is not inferred from the
+numeral; no global semantic relationship to J is inferred.
+
+WithEvidence explicitly requires E89/E910/E1011/E1112 dependent
+proofs on actual source/target states, for domain-specific
+valuation, learning, memory and permission. Instantiates original
+StageSpiralBidi.Admits for ONLY these four edges; it is not a
+replacement of the complete 18-edge graph. Requirements reopens
+the retained intermediate states of a supplied terminal Twelve.
+forward constructs actual typed Executes 8..12 with the supplied
+evidence. backward extracts preceding receipts using their actual
+predecessor equalities, not stage labels; backwardForward is
+source-written. Does not assert proof relevance can be discarded
+or reconstruct arbitrary receipt strings from terminal coordinates.
+Native commits dfa77d00b726f4e7524df4c77d14e74977607ac4 and
+dc7ce729a63471c378c149079237bf541ca5a905, final native blob
+742496e957efbd42810c8b80acafc574b8313dfb. Not kernel executed.
+No automatic stage-8 collapse, reset, semantic authority, runtime
+persistence, infinite tower or Clay endpoint inferred.
+
+### Remaining exact cut
+
+L369.4 protected affine extension complete analytically/reference;
+L369.5 selected structural/coordinate typed admission bridge
+source-written. OPEN: derive Repair and actual E89/E910/E1011/E1112
+from concrete original valuation, memory and learning policies,
+including source-specific authority where necessary; align actual
+affine solver receipts with native Repair via checked proof
+interpretation; acquire target sections rather than assume them;
+source-specific treatment of other branches/resets; nonlinear
+implicit guards, SCC/local separator resource bound, proof-bearing
+recursive/infinite continuation, kernel and runtime acceptance.
+No Agda executable, CI, subagents, master merge, HTML changes or
+other PR edits in this tranche.
