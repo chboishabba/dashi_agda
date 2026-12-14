@@ -3086,5 +3086,15 @@
     "validation": "3057 checks PASS (657 exact rational, 2400 numerical matrix diagnostics), checker c43ec76f426a13067dc4ee7d9aa0af8e1891b2ef; no Wilson integration/kernel",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "latestOverlapPhysicalDualTG140": {
+    "entryHead": "9eed348d9c5bc61c70234a01fc13cfd13749aa1e",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408OverlapPhysicalDual20261214.md",
+    "derived": "OD1–5 actual common-period overlapping bridge dual, conditional adjoints, positive projected residual certificate and bounded cost, explicit central-mark preimage cost obstruction.",
+    "remaining": "Witness-relative lower bound on original geometric overlap response, or alternative physical BC5/P.408 exclusion; no B2/L5 closure. Source/group/acceptance boundaries unchanged.",
+    "validation": "3082 exact rational assertions PASS; checker 7dd608d77bc8e75333f7455e0fedfd8f64a56706; no Wilson integration/kernel",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }
