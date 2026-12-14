@@ -97,6 +97,29 @@ function campaign(K){
  }return T;
 }
 const S=require('./check_pnp_bidi_signed_original_core_20261214.js');
+function verifyCore(n,C,pins,bank,z,proof){
+ if(z.status!=="CORE"||!Number.isInteger(z.proofId)||!proof[z.proofId])return false;
+ const m=C.length,P=new Set(pins),B=new Set(bank),p=new Set(z.plus),q=new Set(z.minus),E=new Set(z.exterior);
+ if(p.size!==z.plus.length||q.size!==z.minus.length||E.size!==z.exterior.length||[...p].some(j=>!P.has(j))||[...q].some(j=>B.has(j)||!Number.isInteger(j)||j<0||j>=m))return false;
+ let e=0n;for(let j of E){if(!Number.isInteger(j)||j<0||j>=m)return false;e|=1n<<BigInt(j);if(!q.has(j)&&![...p].some(h=>h!==j&&C[h].some(r=>C[j].includes(r))))return false}
+ return e===BigInt(proof[z.proofId].e)
+}
+
+function exportRoots(proof,results){
+ let used=new Set(),stack=results.filter(z=>z.status==="CORE").map(z=>z.proofId);
+ while(stack.length){let i=stack.pop();if(used.has(i))continue;used.add(i);for(let b of proof[i].children)stack.push(b.ref)}
+ let order=[...used].sort((a,b)=>a-b),remap=new Map(order.map((j,i)=>[j,i]));
+ return {nodes:order.map((j,i)=>{let a=proof[j];return {id:i,row:a.row,children:a.children.map(b=>({j:b.j,ref:remap.get(b.ref)})),e:a.e}}),roots:results.filter(z=>z.status==="CORE").map(z=>({index:z.index,plus:z.plus,minus:z.minus,exterior:z.exterior,proofId:remap.get(z.proofId)}))}
+}
+
+function verifyExport(n,C,pack,states){
+ const post=Array.from({length:n},()=>new Set()),D=[],m=C.length;for(let j=0;j<m;j++)for(let r of C[j])post[r].add(j);
+ for(let a of pack.nodes){if(a.id!==D.length||!post[a.row])return false;let E=new Set(post[a.row]),used=new Set();
+  for(let b of a.children){let d=D[b.ref];if(!d||!post[a.row].has(b.j)||!E.has(b.j)||used.has(b.j)||d.has(b.j))return false;used.add(b.j);E.delete(b.j);for(let j of d)if(!C[j].some(r=>C[b.j].includes(r)))E.add(j)}
+  let e=0n;for(let j of E)e|=1n<<BigInt(j);if(e!==BigInt(a.e))return false;D.push(E)
+ }
+ return pack.roots.every(z=>{let st=states.find(a=>a.index===z.index);return st&&verifyCore(n,C,st.pins,st.bank,{...z,status:"CORE"},pack.nodes)})
+}
 function actualReplay(sources,ret,prior,K,limit=25000000,queryCap=500000,modes=["row","row_global"]){
  let results=[],ck=(v,s)=>{if(!v)throw Error(s)};
  for(let {seed,n,C} of sources){let hash=2166136261;for(let a of C)for(let r of a)hash=Math.imul(hash^r,16777619)>>>0;ck(hash===[1802515415,2953556593][seed-369],"fingerprint");let carriers=ret.find(x=>x.seed===seed).closure.queue.map(x=>x.P),initial=[...new Set(carriers.flat())],states=[],index=0;
@@ -105,13 +128,13 @@ function actualReplay(sources,ret,prior,K,limit=25000000,queryCap=500000,modes=[
   for(let mode of modes){
    let ses=mode==="original"?S.mixedSession(n,C,limit):K.session(n,C,limit,{memo:mode!=="positive"&&!mode.startsWith("row"),split:mode==="split",compact:mode==="compact"||mode==="global"||mode.startsWith("row"),global:mode==="global"||mode==="row_global",rowMemo:mode.startsWith("row"),backjumpMemo:mode.startsWith("row")}),T={mode,queries:0,core:0,witness:0,unknown:0,details:[]};
    for(let st of states){let z=ses.solve(st.pins,st.bank,Math.min(queryCap,ses.left));T.queries++;T[z.status.toLowerCase()]++;
-    if(z.status==="CORE"){ck(z.plus.every(j=>st.pins.includes(j))&&z.minus.every(j=>!st.bank.includes(j)),"scope");if(z.exterior)ck(z.exterior.every(j=>!st.pins.includes(j)&&(st.pins.some(h=>C[h].some(r=>C[j].includes(r)))||!st.bank.includes(j))),"boundary transport")}
+    if(z.status==="CORE"){ck(z.plus.every(j=>st.pins.includes(j))&&z.minus.every(j=>!st.bank.includes(j)),"scope");if(z.exterior)ck(verifyCore(n,C,st.pins,st.bank,z,ses.proof),"independent signed boundary transport")}
     if(z.status==="WITNESS"){let a=Array(n).fill(0);for(let j of z.chosen)for(let r of C[j])a[r]++;ck(a.every(v=>v===1)&&st.pins.every(j=>z.chosen.includes(j))&&z.chosen.every(j=>st.bank.includes(j)),"original witness")}
     T.details.push({index:st.index,...z})
-   }if(mode!=="original"){ck(ses.verify(),"actual named boundary proof");T.proofVerified=true;T.proofRecords=ses.proof.length}
+   }if(mode!=="original"){ck(ses.verify(),"actual named boundary proof");T.proofVerified=true;T.proofRecords=ses.proof.length;if(mode.startsWith("row")){let pack=exportRoots(ses.proof,T.details);ck(verifyExport(n,C,pack,states),"independent exported root proof");T.rootProof=pack;T.rootProofRecords=pack.nodes.length}}
    T.stats=ses.stats();arms.push(T)
   }results.push({seed,fingerprint:hash,arms})
  }return results
 }
 function actual(){const G=require('./check_pnp_bidi_partition_synthesis_20261214.js'),ret=require('./receipts/pnp_collective_retained_escape_20261214.json').results,prior=require('./receipts/pnp_bidi_signed_original_core_20261214.json').results,sources=[];G.wideCampaign({},0,(n,C,_,o)=>{if(n===192&&C.length===576&&o.seed<=370)sources.push({n,C,seed:o.seed});return {}});return actualReplay(sources,ret,prior,{session})}
-module.exports={session,campaign,actualReplay,actual};if(require.main===module)console.log(JSON.stringify(process.argv.includes('--actual')?actual():campaign({session})));
+module.exports={session,campaign,actualReplay,actual,verifyCore,exportRoots,verifyExport};if(require.main===module)console.log(JSON.stringify(process.argv.includes('--actual')?actual():campaign({session})));
