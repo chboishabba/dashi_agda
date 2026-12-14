@@ -591,3 +591,187 @@ module QuadraticPhaseFold where
   -- an existence witness.
   phaseSummary : Hist.Hist → Rat.ℚ × (Rat.ℚ × Rat.ℚ)
   phaseSummary h = Syndrome.mass h , (Hist.ca h , Hist.cb h)
+
+
+------------------------------------------------------------------------
+-- The attached geometry viewer uses INTEGER coordinate differences
+-- for the real diagonal shadow. Here the original F3 field gives a
+-- DIFFERENT quotient. Actual quadratic non-descent is witnessed in
+-- that finite-field quotient, without claiming a real-chart identity.
+------------------------------------------------------------------------
+module DiagonalConsumer where
+  T : Set
+  T = Base.TriTruth
+
+  Triple : Set
+  Triple = T × (T × T)
+
+  diff : T → T → T
+  diff x y = F.triAdd (F.triNeg y) x
+
+  diffShift : (x y t : T) →
+    diff (F.triAdd x t) (F.triAdd y t) ≡ diff x y
+  diffShift Base.tri-low Base.tri-low Base.tri-low = refl
+  diffShift Base.tri-low Base.tri-low Base.tri-mid = refl
+  diffShift Base.tri-low Base.tri-low Base.tri-high = refl
+  diffShift Base.tri-low Base.tri-mid Base.tri-low = refl
+  diffShift Base.tri-low Base.tri-mid Base.tri-mid = refl
+  diffShift Base.tri-low Base.tri-mid Base.tri-high = refl
+  diffShift Base.tri-low Base.tri-high Base.tri-low = refl
+  diffShift Base.tri-low Base.tri-high Base.tri-mid = refl
+  diffShift Base.tri-low Base.tri-high Base.tri-high = refl
+  diffShift Base.tri-mid Base.tri-low Base.tri-low = refl
+  diffShift Base.tri-mid Base.tri-low Base.tri-mid = refl
+  diffShift Base.tri-mid Base.tri-low Base.tri-high = refl
+  diffShift Base.tri-mid Base.tri-mid Base.tri-low = refl
+  diffShift Base.tri-mid Base.tri-mid Base.tri-mid = refl
+  diffShift Base.tri-mid Base.tri-mid Base.tri-high = refl
+  diffShift Base.tri-mid Base.tri-high Base.tri-low = refl
+  diffShift Base.tri-mid Base.tri-high Base.tri-mid = refl
+  diffShift Base.tri-mid Base.tri-high Base.tri-high = refl
+  diffShift Base.tri-high Base.tri-low Base.tri-low = refl
+  diffShift Base.tri-high Base.tri-low Base.tri-mid = refl
+  diffShift Base.tri-high Base.tri-low Base.tri-high = refl
+  diffShift Base.tri-high Base.tri-mid Base.tri-low = refl
+  diffShift Base.tri-high Base.tri-mid Base.tri-mid = refl
+  diffShift Base.tri-high Base.tri-mid Base.tri-high = refl
+  diffShift Base.tri-high Base.tri-high Base.tri-low = refl
+  diffShift Base.tri-high Base.tri-high Base.tri-mid = refl
+  diffShift Base.tri-high Base.tri-high Base.tri-high = refl
+
+  shadow : Triple → T × T
+  shadow (x , (y , z)) = diff x z , diff y z
+
+  shift : Triple → T → Triple
+  shift (x , (y , z)) t = F.triAdd x t ,
+    (F.triAdd y t , F.triAdd z t)
+
+  shadowInvariant : (p : Triple) (t : T) →
+    shadow (shift p t) ≡ shadow p
+  shadowInvariant (x , (y , z)) t
+    rewrite diffShift x z t | diffShift y z t = refl
+
+  sum3 : Triple → T
+  sum3 (x , (y , z)) = F.triAdd x (F.triAdd y z)
+
+  phaseNorm : Triple → T
+  phaseNorm (x , (y , z)) =
+    F.triAdd (Quad.square x) (F.triAdd (Quad.square y) (Quad.square z))
+
+  -- 3 t^2 = 0 in the field, not in the real cube.
+  normShift : (p : Triple) (t : T) →
+    phaseNorm (shift p t) ≡ F.triAdd (phaseNorm p)
+      (F.triMul Base.tri-high (F.triMul t (sum3 p)))
+  normShift (Base.tri-low , (Base.tri-low , Base.tri-low)) Base.tri-low = refl
+  normShift (Base.tri-low , (Base.tri-low , Base.tri-low)) Base.tri-mid = refl
+  normShift (Base.tri-low , (Base.tri-low , Base.tri-low)) Base.tri-high = refl
+  normShift (Base.tri-low , (Base.tri-low , Base.tri-mid)) Base.tri-low = refl
+  normShift (Base.tri-low , (Base.tri-low , Base.tri-mid)) Base.tri-mid = refl
+  normShift (Base.tri-low , (Base.tri-low , Base.tri-mid)) Base.tri-high = refl
+  normShift (Base.tri-low , (Base.tri-low , Base.tri-high)) Base.tri-low = refl
+  normShift (Base.tri-low , (Base.tri-low , Base.tri-high)) Base.tri-mid = refl
+  normShift (Base.tri-low , (Base.tri-low , Base.tri-high)) Base.tri-high = refl
+  normShift (Base.tri-low , (Base.tri-mid , Base.tri-low)) Base.tri-low = refl
+  normShift (Base.tri-low , (Base.tri-mid , Base.tri-low)) Base.tri-mid = refl
+  normShift (Base.tri-low , (Base.tri-mid , Base.tri-low)) Base.tri-high = refl
+  normShift (Base.tri-low , (Base.tri-mid , Base.tri-mid)) Base.tri-low = refl
+  normShift (Base.tri-low , (Base.tri-mid , Base.tri-mid)) Base.tri-mid = refl
+  normShift (Base.tri-low , (Base.tri-mid , Base.tri-mid)) Base.tri-high = refl
+  normShift (Base.tri-low , (Base.tri-mid , Base.tri-high)) Base.tri-low = refl
+  normShift (Base.tri-low , (Base.tri-mid , Base.tri-high)) Base.tri-mid = refl
+  normShift (Base.tri-low , (Base.tri-mid , Base.tri-high)) Base.tri-high = refl
+  normShift (Base.tri-low , (Base.tri-high , Base.tri-low)) Base.tri-low = refl
+  normShift (Base.tri-low , (Base.tri-high , Base.tri-low)) Base.tri-mid = refl
+  normShift (Base.tri-low , (Base.tri-high , Base.tri-low)) Base.tri-high = refl
+  normShift (Base.tri-low , (Base.tri-high , Base.tri-mid)) Base.tri-low = refl
+  normShift (Base.tri-low , (Base.tri-high , Base.tri-mid)) Base.tri-mid = refl
+  normShift (Base.tri-low , (Base.tri-high , Base.tri-mid)) Base.tri-high = refl
+  normShift (Base.tri-low , (Base.tri-high , Base.tri-high)) Base.tri-low = refl
+  normShift (Base.tri-low , (Base.tri-high , Base.tri-high)) Base.tri-mid = refl
+  normShift (Base.tri-low , (Base.tri-high , Base.tri-high)) Base.tri-high = refl
+  normShift (Base.tri-mid , (Base.tri-low , Base.tri-low)) Base.tri-low = refl
+  normShift (Base.tri-mid , (Base.tri-low , Base.tri-low)) Base.tri-mid = refl
+  normShift (Base.tri-mid , (Base.tri-low , Base.tri-low)) Base.tri-high = refl
+  normShift (Base.tri-mid , (Base.tri-low , Base.tri-mid)) Base.tri-low = refl
+  normShift (Base.tri-mid , (Base.tri-low , Base.tri-mid)) Base.tri-mid = refl
+  normShift (Base.tri-mid , (Base.tri-low , Base.tri-mid)) Base.tri-high = refl
+  normShift (Base.tri-mid , (Base.tri-low , Base.tri-high)) Base.tri-low = refl
+  normShift (Base.tri-mid , (Base.tri-low , Base.tri-high)) Base.tri-mid = refl
+  normShift (Base.tri-mid , (Base.tri-low , Base.tri-high)) Base.tri-high = refl
+  normShift (Base.tri-mid , (Base.tri-mid , Base.tri-low)) Base.tri-low = refl
+  normShift (Base.tri-mid , (Base.tri-mid , Base.tri-low)) Base.tri-mid = refl
+  normShift (Base.tri-mid , (Base.tri-mid , Base.tri-low)) Base.tri-high = refl
+  normShift (Base.tri-mid , (Base.tri-mid , Base.tri-mid)) Base.tri-low = refl
+  normShift (Base.tri-mid , (Base.tri-mid , Base.tri-mid)) Base.tri-mid = refl
+  normShift (Base.tri-mid , (Base.tri-mid , Base.tri-mid)) Base.tri-high = refl
+  normShift (Base.tri-mid , (Base.tri-mid , Base.tri-high)) Base.tri-low = refl
+  normShift (Base.tri-mid , (Base.tri-mid , Base.tri-high)) Base.tri-mid = refl
+  normShift (Base.tri-mid , (Base.tri-mid , Base.tri-high)) Base.tri-high = refl
+  normShift (Base.tri-mid , (Base.tri-high , Base.tri-low)) Base.tri-low = refl
+  normShift (Base.tri-mid , (Base.tri-high , Base.tri-low)) Base.tri-mid = refl
+  normShift (Base.tri-mid , (Base.tri-high , Base.tri-low)) Base.tri-high = refl
+  normShift (Base.tri-mid , (Base.tri-high , Base.tri-mid)) Base.tri-low = refl
+  normShift (Base.tri-mid , (Base.tri-high , Base.tri-mid)) Base.tri-mid = refl
+  normShift (Base.tri-mid , (Base.tri-high , Base.tri-mid)) Base.tri-high = refl
+  normShift (Base.tri-mid , (Base.tri-high , Base.tri-high)) Base.tri-low = refl
+  normShift (Base.tri-mid , (Base.tri-high , Base.tri-high)) Base.tri-mid = refl
+  normShift (Base.tri-mid , (Base.tri-high , Base.tri-high)) Base.tri-high = refl
+  normShift (Base.tri-high , (Base.tri-low , Base.tri-low)) Base.tri-low = refl
+  normShift (Base.tri-high , (Base.tri-low , Base.tri-low)) Base.tri-mid = refl
+  normShift (Base.tri-high , (Base.tri-low , Base.tri-low)) Base.tri-high = refl
+  normShift (Base.tri-high , (Base.tri-low , Base.tri-mid)) Base.tri-low = refl
+  normShift (Base.tri-high , (Base.tri-low , Base.tri-mid)) Base.tri-mid = refl
+  normShift (Base.tri-high , (Base.tri-low , Base.tri-mid)) Base.tri-high = refl
+  normShift (Base.tri-high , (Base.tri-low , Base.tri-high)) Base.tri-low = refl
+  normShift (Base.tri-high , (Base.tri-low , Base.tri-high)) Base.tri-mid = refl
+  normShift (Base.tri-high , (Base.tri-low , Base.tri-high)) Base.tri-high = refl
+  normShift (Base.tri-high , (Base.tri-mid , Base.tri-low)) Base.tri-low = refl
+  normShift (Base.tri-high , (Base.tri-mid , Base.tri-low)) Base.tri-mid = refl
+  normShift (Base.tri-high , (Base.tri-mid , Base.tri-low)) Base.tri-high = refl
+  normShift (Base.tri-high , (Base.tri-mid , Base.tri-mid)) Base.tri-low = refl
+  normShift (Base.tri-high , (Base.tri-mid , Base.tri-mid)) Base.tri-mid = refl
+  normShift (Base.tri-high , (Base.tri-mid , Base.tri-mid)) Base.tri-high = refl
+  normShift (Base.tri-high , (Base.tri-mid , Base.tri-high)) Base.tri-low = refl
+  normShift (Base.tri-high , (Base.tri-mid , Base.tri-high)) Base.tri-mid = refl
+  normShift (Base.tri-high , (Base.tri-mid , Base.tri-high)) Base.tri-high = refl
+  normShift (Base.tri-high , (Base.tri-high , Base.tri-low)) Base.tri-low = refl
+  normShift (Base.tri-high , (Base.tri-high , Base.tri-low)) Base.tri-mid = refl
+  normShift (Base.tri-high , (Base.tri-high , Base.tri-low)) Base.tri-high = refl
+  normShift (Base.tri-high , (Base.tri-high , Base.tri-mid)) Base.tri-low = refl
+  normShift (Base.tri-high , (Base.tri-high , Base.tri-mid)) Base.tri-mid = refl
+  normShift (Base.tri-high , (Base.tri-high , Base.tri-mid)) Base.tri-high = refl
+  normShift (Base.tri-high , (Base.tri-high , Base.tri-high)) Base.tri-low = refl
+  normShift (Base.tri-high , (Base.tri-high , Base.tri-high)) Base.tri-mid = refl
+  normShift (Base.tri-high , (Base.tri-high , Base.tri-high)) Base.tri-high = refl
+
+  origin point : Triple
+  origin = Base.tri-low , (Base.tri-low , Base.tri-low)
+  point = Base.tri-mid , (Base.tri-low , Base.tri-low)
+
+  originConstant : (t : T) → phaseNorm (shift origin t) ≡ Base.tri-low
+  originConstant Base.tri-low = refl
+  originConstant Base.tri-mid = refl
+  originConstant Base.tri-high = refl
+
+  pointPhase0 : phaseNorm (shift point Base.tri-low) ≡ Base.tri-mid
+  pointPhase0 = refl
+
+  pointPhase1 : phaseNorm (shift point Base.tri-mid) ≡ Base.tri-low
+  pointPhase1 = refl
+
+  pointPhase2 : phaseNorm (shift point Base.tri-high) ≡ Base.tri-high
+  pointPhase2 = refl
+
+  differentNorm : phaseNorm point ≡ phaseNorm (shift point Base.tri-mid) → ⊥
+  differentNorm ()
+
+  -- Same original finite-field shadow, distinct consumer outcomes.
+  -- Reuse the existing strict refinement owner.
+  refineShadow : Guide.ConsumerGuidedRefinement shadow
+    (λ p → shadow p , phaseNorm p) phaseNorm
+  refineShadow = Guide.consumerGuidedRefinement
+    (Guide.strictProjectionRefinement proj₁ (λ _ → refl)
+      point (shift point Base.tri-mid)
+      (sym (shadowInvariant point Base.tri-mid))
+      (λ eq → differentNorm (cong proj₂ eq)))
+    differentNorm
