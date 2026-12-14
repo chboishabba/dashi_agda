@@ -791,3 +791,95 @@ real QEF evaluator/eight predicates, original Q-square, cryptographic
 verification, actual authority and execution, infinite admitted
 continuation. No CI, master merge, external experiment, publication, or
 P-vs-NP promotion. Only #1598 changed.
+
+
+## RTX endpoint fibre pull / statistical evidence crosswalk — 14 December 2026
+
+DASHI extension, user-directed. Original dashiRTX #6 at
+[a3970859](https://github.com/chboishabba/dashiRTX/tree/a397085986777994c8373b568f8028d4f6a525a9),
+RTX_P0_ROADMAP.md, section Hyperfabric endpoint demand pull, and
+native/wave_chart.rs PullIndex: fixed acquired chart detector row pulls
+back through ordered operators, structural incidence retained even for
+zero/cancelled coefficients, source values acquired where demanded.
+Original donor ObserverConditionedTransportBridge, FibreRestrictionCore,
+DependencyPullbackCore, LightTransportFibreClosure and the existing
+consumer reduction/future-sufficiency owners. Classical adjoints, Kajiya
+(The Rendering Equation, 1986, DOI 10.1145/15886.15902), Igehy (Tracing
+Ray Differentials, 1999, DOI 10.1145/311535.311555) and Veach (1997
+path-space measurement/adjoint transport, as credited by RTX roadmap)
+remain prior art; not attributed to the new inquiry weld. Rendering
+physical coefficients, observation probabilities, and Boolean support
+are different carriers. No claim of native renderer acceptance or speedup.
+
+For a finite Markov observation kernel K(o|w), normalized source law mu,
+and observable g, sum_o g(o)(K_*mu)(o) = sum_w (K^*g)(w)mu(w),
+where K^*g(w)=sum_o K(o|w)g(o). Classical finite summation identity;
+probability weights are not inferred from support. For a relation R,
+existential image PushSupport(L,e) is contained in a target T iff L is
+contained in the universal pullback PullAll(e,T). Native proofs reuse
+the exact RelationalOutcomePossible constructor. Same-source joint
+readout uses a supplied joint relation, with sound marginal projections;
+the converse is not assumed. The joint fibre remains inhabited before
+consumer closure yields an answer. CI interval containment pulls back
+through the estimand using ConfidenceIntervalRegionEvidenceExact, and
+two interval restrictions on the same retained estimand yield both
+region memberships CONDITIONALLY on those restrictions. No sampling
+coverage theorem, confidence level, or truth assertion follows from
+the geometry. Native commit ae575ac13fac8d6facead39e248cbc4a4687a8e4.
+
+Source statistical owners: ConfidenceIntervalRegionEvidenceExact,
+StandardConfidenceIntervalInterpretationExact, HypothesisRegionGeometryExact,
+StatisticalEvidenceCore, StableProbabilisticObservationFutureBridgeExact.
+Vec15Inference explicitly uses deterministic summary scaffolds; do not
+interpret its pValue field as a calibrated statistical p-value. Equal
+support is weaker than equal probability laws; the existing stable
+probabilistic future owner covers deterministic actions with probability
+valued observations, not general stochastic state transitions. A public
+statistical transcript needs an appropriate joint distribution/privacy
+receipt, not just the preceding possibilistic obstruction theorem.
+
+Classical finite statistical example: exact equal-tail binomial test
+inversion (Clopper and Pearson, 1934, Biometrika 26(4), 404–413,
+DOI 10.1093/biomet/26.4.404), with three predeclared cumulative looks
+at n=9,18,27 under iid Bernoulli sampling, fixed parameter p. Coverage
+of each confidence set is at least 1-alpha by exact tail probabilities.
+For simultaneous coverage spend alpha/3 per look; Boole's union bound
+requires no independence of failure events. Compute exact joint
+coverage by propagating the cumulative success-count distribution and
+retaining only counts whose confidence sets contain p. On the 21-point
+grid p=k/20, minimum three-look coverage is 0.91491769 for unadjusted
+alpha=.05 at p=.35, versus 0.97836475 with allocation .05/3 at p=.40.
+Grid minima are not unrestricted minima; the union-bound guarantee is
+analytic under the specified sampling model. The adjusted sets are
+conservative. Not an anytime-valid result for unlimited looks, nor a
+Bayesian posterior. For arbitrary adaptive experiment selection need
+conditional validity or a suitable time-uniform procedure, explicitly
+accounting for selection, dependence, optional stopping and calibration.
+No empirical data used. A region-overlapping interval is unresolved for
+that directional claim, not centre containment or evidence of opposite
+direction. Empty model-compatible fibre is not an affirmative answer.
+
+Executed checker scripts/check_qef_fibre_statistical_transport.py,
+initial 1c4127fa03ac21f633837a6026308caa1231aa6f and final
+ffc52f9b586d4788e679fb0212df08e4aee86839, local blob
+1fee65b856bed3123cbdda5537f007f9f75ffa20 matches remote.
+2400 rational kernel-duality comparisons, 2400 retained-fibre reads,
+300 local row updates, 63 marginal coverage checks, 21 joint look
+controls, same-source versus independent-copy, equal-support unequal-law,
+centre-vs-unresolved, zero-slot activation and stale-generation rejection
+controls PASS. RetainedFibre uses fixed normalized weights and full
+supplied row inventory; caches mass once, local update adds mu_i times
+(new row-old row). No general geometry discovery, index sparsity or
+physical time bound. Source and outcome IDs are fixed positions in this
+fixture. Setup, memory, row discovery, query evaluation, calibration
+and audit remain paid. No raw sample duplication counts as additional
+independent evidence. Actual permission is separate from cached data
+availability; generation labels are not authentication.
+
+Next: actual Paper11 proof DAG source producer/replay, indexed structural
+dependencies and versioned shared evidence packets, jointly calibrated
+statistical and causal estimand producers, adaptive error budgets,
+history/action-conditioned world transition, original QEF bindings,
+cryptographic verification and actual scoped authority. Native source
+not kernel checked (Agda unavailable), no CI, master merge, external
+experiment, physical renderer or Clay promotion. Only #1598 changed.
