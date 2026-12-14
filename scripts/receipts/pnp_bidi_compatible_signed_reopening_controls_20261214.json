@@ -1,0 +1,21 @@
+{
+  "sourceHead": "f0dc81e484f1de47a53934f67705bb7c7c210102",
+  "implementation": "2b2c6b1cde6818f71552dade81e212c5cabf6289",
+  "scope": "Code-mode JS; exhaustive disjoint partial selection oracle for exact lexicographic objective, original full-cover oracle and signed core soundness; bounded acquisition with original receiver fallback. No C1 totality or native clock.",
+  "tests": {
+    "sources": 300,
+    "queries": 900,
+    "subsets": 815296,
+    "seedCores": 864,
+    "plans": 350,
+    "cores": 550,
+    "unknown": 0,
+    "positiveCost": 108,
+    "globalChecks": 241,
+    "capChecks": 900,
+    "acquisitionQueries": 900,
+    "acquisitionWitness": 243,
+    "acquisitionCore": 657,
+    "acquisitionLearned": 270
+  }
+}
