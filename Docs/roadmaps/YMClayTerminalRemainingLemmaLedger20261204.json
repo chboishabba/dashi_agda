@@ -3413,5 +3413,107 @@
     "validation": "Rational transverse majorant, 28 boxes, 64 constrained symbols, 12 principal comparisons, 120 static angular evaluations, sideband matrix jets. Lean/Agda algebra only.",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "currentCompletionCut20261215": {
+    "auditHead": "7f42633575d31eec4a435d9c951007a2df02d324",
+    "authority": "Docs/roadmaps/YMClayP408CurrentCompletionCut20261215.md",
+    "authorityCommit": "5bfe680f0e89e118bbeea13d5da10f22c46b6011",
+    "auditType": "scope and dependency reconciliation; no new dynamical proof",
+    "historicalRowCount": 60,
+    "selectedOpenDynamicalTheoremCount": 1,
+    "selectedOpenDynamicalTheorem": {
+      "id": "B2/L5",
+      "rows": [
+        "B01",
+        "B02",
+        "B03"
+      ],
+      "status": "open",
+      "primary": "For each admitted compact simple G, on actual late slow witness and ordered mesh/period/width limits, common delta_G>0 and E_j >= delta_G D_j - o(D_j) along an admitted unbounded subsequence, or direct contradiction of witness.",
+      "alternativesOR": [
+        "TB2 bounded contrast or compact-band floor with actual fast-tail cap",
+        "direct P.18.3 soft-band exclusion",
+        "original P.408 exponential positive-part Q_j bound",
+        "direct D_j decay or late.loss comparison",
+        "actual physical slab/transfer/thermal common-rate criterion"
+      ],
+      "workPackagesNotIndependentGates": [
+        "L5.a combined same-source reduction and error relative to D_j; no replacement theorem if full law retained",
+        "L5.b strict favorable complete collective retained response; B2.1a/b/c one signed budget",
+        "L5.c per-G physical-clock and ordered-limit uniformity"
+      ]
+    },
+    "suppliedAtScope": [
+      "BA91 fixed donor calibrated mark caps",
+      "BA92–94 group-generic private response, whole restoration and temporal anchor",
+      "TG95 compatible common-grid and distant-time contacts",
+      "TG177 signed shell identity and endpoint budget",
+      "TG142/TG143 measurement and backward spectral receiver",
+      "RP1–2 long rough event and exceptional covariance control",
+      "B1/B3 direct source adapters conditional on actual applicability and rate"
+    ],
+    "optionalOrRouteConditional": [
+      "TG185/P84 score correspondence",
+      "retained predictor orbit discrepancy",
+      "geometric divergence discrepancy",
+      "smooth-shell sign affinity",
+      "global transverse chart payment",
+      "separate renormalized radial/kinetic control",
+      "good-shell/nonconstant decomposition",
+      "native all-depth RG and published UV",
+      "auxiliary slab/Poincare"
+    ],
+    "notAdditionalGate": "strict physical margin is L5 itself; optional strict reserve construction only if selected",
+    "phases": [
+      {
+        "id": "A0.1",
+        "status": "openApplicability",
+        "deliverable": "Literal pinned same-family source/group/clock/RP/ordered-limit applicability and trust"
+      },
+      {
+        "id": "B1",
+        "status": "suppliedAtAuditedScope",
+        "deliverable": "Fixed-smear H/H*, both arcs and reference cap; actual source instantiation"
+      },
+      {
+        "id": "B2",
+        "status": "activeOpen",
+        "deliverable": "One complete original L5 proof with explicit per-G constants and ordered limits"
+      },
+      {
+        "id": "B3",
+        "status": "conditionalReceiver",
+        "deliverable": "Same-H spectral/dense-word/phase/full-vacuum synthesis after L5"
+      },
+      {
+        "id": "A0.2/C1",
+        "status": "openFullCorrespondence",
+        "deliverable": "Joint continuum field/OS/AF/OPE/Ward/anomaly/noncollapse on same actor"
+      },
+      {
+        "id": "G1",
+        "status": "openFullCoverage",
+        "deliverable": "Each required group/global form and per-G constants"
+      },
+      {
+        "id": "H04–06",
+        "status": "conditionalReceiver",
+        "deliverable": "Literal semantic synthesis"
+      },
+      {
+        "id": "V01–03",
+        "status": "open",
+        "deliverable": "Transitive trust, formal kernel replay and regressions"
+      },
+      {
+        "id": "V04",
+        "status": "open",
+        "deliverable": "Independent review/publication and Clay governance"
+      }
+    ],
+    "completionFlags": {
+      "YangMillsClaySolved": false,
+      "clayYangMillsPromoted": false
+    }
   }
 }
