@@ -2737,3 +2737,9 @@ Actual #1597 independent polynomial rank r dual-line histograms invert via exact
 ### Portfolio pass 77 — released demand and cut-stable phase deficit (14 December 2026)
 
 Fixed original coefficient chart and selected joint rank r, nonconstant phase coefficient edit matrix E rank d. Dual s annihilating E retains line histogram up to known constant shift; (3^(r-d)-1)/2 nonzero projective lines certified reusable. Actual95-state donor edit x0 in phase0 retains4/13 lines, other9 changed; exact separate63-block line convolutions. Witness reopening/source chart guards separate. Not native cache integration, authentic Monster source or physical phase. Prior independent RH selected-W/FarExact and JMD integer/modular boundary unchanged. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/38a752388f904cb068eb2575d43d6d9b813c4ecb/Docs/proofs/Portfolio77ReleasedDemandContrastStability20261214.md).
+
+### Portfolio pass 78 — protected repair and terminal-relative acquisition (14 December 2026)
+
+Conditional finite guarded action consumers may retain the coarsest future observation equivalence only when action definedness and original chart are included. No actual CM/analytic or GMP backend acceptance inferred; independent RH selected-W/FarExact remains separate.
+
+[Proof and acceptance ledger](../../proofs/Portfolio78ProtectedRepairTerminalRelative20261214.md).

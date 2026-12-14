@@ -2096,3 +2096,9 @@ TG158 actual joint ternary phase affinity improves from F<=M-|Z|²/(2M) to sharp
 ### Portfolio pass 77 — released demand and cut-stable phase deficit (14 December 2026)
 
 TG159 actual local relative actor and uncut twist z>=q M/6. Pass76 sharp deficit gives G(S)<=(1-q²/54)M. On admitted total spectral cut Q, omitted marked mass ell=||(1-Q)SH||², joint square-root population reverse triangle gives sqrt(Delta_Q)>=(sqrt(Delta)-sqrt(3ell/2))_+. Thus ell<=q²M/324 implies G(S_Q)<=M_Q-q²M/216. No finer packet or padded D-relative inference; actual Wilson cut mass and contrast-weighted sector payment remain open. 500 finite controls, both Clay flags false. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/38a752388f904cb068eb2575d43d6d9b813c4ecb/Docs/proofs/Portfolio77ReleasedDemandContrastStability20261214.md).
+
+### Portfolio pass 78 — protected repair and terminal-relative acquisition (14 December 2026)
+
+Specialist TG170 at 822e9dbb quantifies the optional two-period free reference obstruction even after global colour-singlet projection. Under a separately admitted common Hilbert space and corresponding reference purity bound, small trace-distance matching (<0.4467) cannot attain the existing purity threshold. No actual Wilson trace comparison, no additional mandatory lemma. B2/L5/P.408 open; both Clay flags false.
+
+[Proof and acceptance ledger](../../proofs/Portfolio78ProtectedRepairTerminalRelative20261214.md).

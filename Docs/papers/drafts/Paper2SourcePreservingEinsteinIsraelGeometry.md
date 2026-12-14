@@ -1174,3 +1174,9 @@ Admitted chart inverse refinement X+=2X-XgX preserves symmetry and squares actua
 ### Portfolio pass 77 — released demand and cut-stable phase deficit (14 December 2026)
 
 Admitted finite symmetric g and symmetric approximate inverse X, R=I-gX, norm guard ||R||op<1 or admitted Neumann condition. Symmetric nonsingular path X(t)=g^-1(I-tR) certifies X has same inertia as g. 279 exact nonsingular matrix determinant controls, 21 singular inputs skipped; physical chart and continuum admission separate. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/38a752388f904cb068eb2575d43d6d9b813c4ecb/Docs/proofs/Portfolio77ReleasedDemandContrastStability20261214.md).
+
+### Portfolio pass 78 — protected repair and terminal-relative acquisition (14 December 2026)
+
+The same original rank-one metric revision has an exact Schur complement inertia guard and Sherman–Morrison readback on admitted chart. It does not supply the actual signed higher-graph boundary flux or coupled Einstein–Israel evolution.
+
+[Proof and acceptance ledger](../../proofs/Portfolio78ProtectedRepairTerminalRelative20261214.md).

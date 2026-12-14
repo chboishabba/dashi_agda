@@ -1041,3 +1041,9 @@ Original pruning score telescopes S(P)=S_root+sum split gains. Conservation-cons
 ### Portfolio pass 77 — released demand and cut-stable phase deficit (14 December 2026)
 
 For fixed candidate pruning P, shared split gains cancel exactly against any competitor Q. Exact interval-box worst-case regret is one H15 DP with lower weights on P split nodes, upper elsewhere, minus P lower gain. 300 exact controls over all128 corners; upper enclosure for actual correlated energy masses, no minimax or mixed diffuse singular helicity closure. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/38a752388f904cb068eb2575d43d6d9b813c4ecb/Docs/proofs/Portfolio77ReleasedDemandContrastStability20261214.md).
+
+### Portfolio pass 78 — protected repair and terminal-relative acquisition (14 December 2026)
+
+On the existing gain tree, with fixed candidate and comparator and an independently certified conservation sum of gains, exact box-slice worst-case regret is obtained by capacity allocation in decreasing signed objective weights (+1,0,-1). Shared nodes retain zero objective but participate in the conservation equation. No actual conservation admission or minimax DP inferred; mixed diffuse singular helicity and continuation remain open.
+
+[Proof and acceptance ledger](../../proofs/Portfolio78ProtectedRepairTerminalRelative20261214.md).

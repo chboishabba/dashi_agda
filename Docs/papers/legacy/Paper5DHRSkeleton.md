@@ -804,3 +804,9 @@ Original admitted finite residual r and available nonzero direction a: exact one
 ### Portfolio pass 77 — released demand and cut-stable phase deficit (14 December 2026)
 
 Actual literal 27x45 first-Tits H, arbitrary unwrapped noisy monomial readout r, v=Hr,s=sum r. Nearest compatible r*=H^T v/6-(s/30)1, exact incompatibility squared ||r||²-||Hr||²/6+s²/30. Reuses actual Gram rank21, rather than assume compatibility. 400 exact actual support controls,100 compatible. Circle branches, physical kinetic/local net and calibrated matter separate. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/38a752388f904cb068eb2575d43d6d9b813c4ecb/Docs/proofs/Portfolio77ReleasedDemandContrastStability20261214.md).
+
+### Portfolio pass 78 — protected repair and terminal-relative acquisition (14 December 2026)
+
+On the literal cubic incidence, the protected-read refusal is an original dual nullspace certificate, not a replacement sector. All27 singles,351 pairs and2880 nonmonomial triples admit arbitrary locks at unchanged optimal fit; original monomial triples require zero-sum displacement. Local net and localized transportable sector realization remain unpaid.
+
+[Proof and acceptance ledger](../../proofs/Portfolio78ProtectedRepairTerminalRelative20261214.md).
