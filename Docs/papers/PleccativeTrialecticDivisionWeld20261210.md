@@ -419,3 +419,8 @@ On the actual adjacent conductor E, t=z³ and q_j(c)=E(c^j), shifted quadratic d
 ### Portfolio pass 73 — source-paid certified acquisition (14 December 2026)
 
 For the actual adjacent conductor, q2(c+d)-q2(c)-q2(d)=2E(cd). One baseline and shifts by 1,z,z² recover c0,t c2,t c1 after division by 2, requiring four exact consumer evaluations rather than six symmetric evaluations. Given an admitted affine prior, choose independent restrictions of the trace pairing rows to its free subspace W; baseline plus dim W shifts suffice. This is a conditional linear residual acquisition, not a lower bound on arbitrary nonlinear queries. 300 exact conductor-nine integer controls; no native, physical or original reel parity. [Proof and test scope](https://github.com/chboishabba/dashi_agda/blob/dd8f194d24299c2704b09e1f504197c8a53d9f09/Docs/proofs/Portfolio73SourcePaidCertifiedRejection20261214.md).
+
+
+### Portfolio pass 74 — collective phase and overlap geometry (14 December 2026)
+
+Actual q(c)=c0²+2t c1 c2. Query q(c),q(c+1),q(c+z) to get c0,c2, then c1 from the baseline if c2!=0; fourth q(c+z²) when c2=0. 300 exact Eisenstein-pair controls,222 three-query and78 fallback with injected degeneracies; worst-case four. No universal optimal query count or physical/native/reel parity. [Proof and test scope](https://github.com/chboishabba/dashi_agda/blob/07afbf21a2c701251d3abf88fa76f5f1e60ba46f/Docs/proofs/Portfolio74CollectivePhaseOverlapGeometry20261214.md).
