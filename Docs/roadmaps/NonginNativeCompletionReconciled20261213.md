@@ -1452,3 +1452,140 @@ No Clay or physical closure promotion.
 Reuse [original guarded stage atlas](../../DASHI/Foundations/StageValuationBundleAtlas.agda) and [indexed history owner](../../DASHI/Reasoning/IndexedHistoryOverlapExact.agda). Johl Brown / DASHI original history, stage and valuation owners retained; ChatGPT-assisted integration, 14 December 2026. No new ontology or clinical authority. Commit 26d64dc1 instantiates the existing Clocked constructor with the original typed GuardedStageEdge. Both histories start at 0, have length 10 and terminate at 6. A is 0,1,2,3,4,1,2,3,4,5,6; B is 0,1,2,3,4,5,6,6,6,6,6. At actual time 5 they disagree (1 vs 5); the original strict consumer-refinement and typed GlobalSection reject mixed overlap. This verifies the topology of the declared edge types, not the separate valuation, memory, or learning admission obligations.
 
 [Reference checker](../../scripts/check_stage_history_bridge.py) commit a14ebd0b, local Git blob match 06f18880e7bf737c3a9dfc83b0deae3139deb062. All 131 grouped checks passed. 17 edges; endpoint dynamic counts equal explicit enumeration for lengths 0..10. Three independent windows [0,6], [4,8], [6,10] have respectively 4,50,50 local paths (only first seed anchored). Joining on all actual overlap coordinates gives exactly 16 full paths, matching direct enumeration; three terminate at 6. No cyclic shift automorphism, no direct 7→9 edge. This is finite nonlinear/non-affine topology-specific acquisition, not general weighted nonlinear multiscale closure. The native cyclic phase chart is a separate owner on [PR #1598](https://github.com/chboishabba/dashi_agda/pull/1598), commit 6e5dd670; no cross-branch dependency added. No kernel run or CI.
+
+
+## Collective history overlap and signed/private consumer acquisition
+
+14 December 2026. Johl Brown / DASHI, ChatGPT-assisted. Entry
+921bda42a2ffed7a266f5214cef72cfc5263d4bc includes the guarded
+atlas history extension above; retained unchanged. Targeted current
+PR/manuscript audit: [Paper 8/10 portfolio #1567](https://github.com/chboishabba/dashi_agda/pull/1567)
+932e5fd4a45ca020986d63dc402ff1aacd1cd1e9 (actual Paper 8 passages
+and existing boundary histories); [Paper 11 #1548](https://github.com/chboishabba/dashi_agda/pull/1548)
+160175a3bd8dcdc367b7e3aeab3616382df7489b (actual
+PNPF3SyndromeBoundaryExact and PNPF3CollectiveNormalExact);
+[YM #1589](https://github.com/chboishabba/dashi_agda/pull/1589)
+7da6d625b49366eba0879b6b2cf5e9a717d8bc4b (actual roadmap TG151–152,
+signed shared-link synthesis and midpoint virial identity);
+[QEF/GCPED #1598](https://github.com/chboishabba/dashi_agda/pull/1598)
+bccd0f3b0aac1a02256462f156c32dfda5d9e1e1 (metadata, ordered incidence
+and temporal charts); #1590 and #1291 metadata and previous owners.
+No new Clay, physical, liturgical or external empirical claim.
+This is not a comprehensive reread of every manuscript. Original
+TOE, phase, F3 and typed-hyperfabric attribution retained. Classical
+finite linear algebra, finite sums and pullbacks underlie this
+specialization; no new external mathematical priority claimed.
+
+### Multi-window exact compatibility
+
+IndexedHistoryOverlapExact.SharedCoordinates instantiates the
+original TypedHyperfabric with windows as vertices and actual shared
+coordinate IDs as edge stalks. Local values retain their own admitted
+payload; each incidence supplies the actual coordinate read. A supplied
+global assignment with local witnesses and incidence equalities
+constructs the original GlobalSection and conversely. Coordinate
+coverage forces the shared values pointwise for a fixed local family
+(no function-extensionality axiom). A single simultaneous selection
+with all shared coordinate agreements yields a section. In contrast,
+separately existential pairwise witnesses cannot necessarily be chosen
+simultaneously. CollectiveCycle supplies full onto restrictions,
+actual local pair extension, and no global section for a=b, b=c,
+a=c+1 over F3. Not a new definition of universal existence.
+
+For a finite list of affine windows with independent local bases,
+retain each window's JOINT image on all variables shared with another
+window, plus declared consumer coordinates. Do not project each
+overlap independently: this would lose within-window correlations.
+For each common coordinate choose one owner and equate its value
+with every other incidence of that coordinate. This gives one linear
+system M z = b on the sum of the local boundary-image coefficient
+dimensions. The original independent local basis rows implementing
+the boundary sections are retained for reopening. A solution yields
+an actual consistent union of local assignments, checked against
+all original equations. The discarded local directions are private
+because all shared and declared demanded coordinates are observed.
+If the collective coefficient solution has dimension d and local
+private dimensions k_i, there are exactly 3^(d+sum k_i) global
+assignments. This counts original variable assignments, not arbitrary
+proof-term multiplicity. The receiver reopens one witness, not an
+enumerator of all private lifts.
+
+A contradiction in the collective boundary system is accompanied
+by original BOUNDARY equation row coefficients c with c M=0
+and c b !=0 mod 3, checked by actual arithmetic. This is a dual
+certificate for the reduced joint system; converting it to an
+original unprojected input-row certificate is separate. Local
+inconsistent windows are detected independently by their local solve.
+The triangle negative control has three pairwise compatible
+two-window joins but no collective solution. No assumption of
+tree structure or pairwise sufficient marginals. Dense elimination
+and the row-provenance matrix incur their actual resource costs.
+
+### Nonlinear and signed consumer images
+
+For a declared consumer of original coordinates Q, include Q in
+the local joint boundary images before discarding private directions.
+PrivateConsumer in the actual SharedCoordinates fixture supplies
+two compatible assignments with identical shared coordinate but
+different product of their private coordinates, using original
+ConsumerGuidedRefinement. Reading both private coordinates is
+sufficient for this product; minimality is not asserted.
+In the numerical solver, project the collective coefficient fibre
+onto Q and compute independent image directions retaining their
+actual source directions. If image rank r, enumerate only 3^r
+distinct consumer values; each has constant multiplicity
+3^(d-r+sum k_i). Thus for any declared integer weight w(Q),
+including nonlinear Boolean guards or signed integer weights,
+sum over original histories = multiplicity times sum over the
+actual consumer image. Track positive sum, negative magnitude,
+nonzero-weight support count and a reopened nonzero-weight witness
+separately. Signed cancellation to zero is not proof of empty
+support or nonexistence. The integer weight callback must actually
+factor through the declared coordinate demand; arbitrary functions
+of forgotten data, floating or noninteger weights, conditional
+physical measures, and external authority are not covered. Cap
+exhaustion before image enumeration raises Deferred, not a zero
+result. Consumer image may still be exponential in its rank.
+This does not solve general nonlinear acquisition or YM signed
+physical attenuation. Local factor caches persist for unchanged
+windows; the global collective system is solved anew on update.
+No minimal global update/deletion or general H12/H15 resource claim.
+
+### Executed verification
+
+Source commits 618950ae2ab7c10104d705f4c59b17dea3e80bc6 and
+e0be989cd97ea88f2e1b0d5ce6a1c37c13f18206 on the existing
+[IndexedHistoryOverlapExact](../../DASHI/Reasoning/IndexedHistoryOverlapExact.agda)
+owner, already imported by the original TOE and Nongin roots.
+[Collective checker](../../scripts/check_collective_history_overlap.py)
+commit cd460512a4f3e4e0f4ca7456124491ab81595888, local/remote Git blob
+b6076c22cbaeacf26da1cb02946c69ad153d4360 verified equal.
+Local Python/Numpy timeout 90s exit 0:
+600 seeded three-window affine systems, explicit enumeration
+comparison. 266 compatible cases (counts, reopened original
+assignments and nonlinear/signed consumer sums), 334 empty
+(254 local failures, 80 verified collective boundary dual
+certificates). Actual cyclic counterexample: all three proper
+pair joins each have three realizations; all three together zero.
+96-step three-window phase schedule [0,48], [24,72], [48,96],
+seed and terminal zero, demand x12 and x84. Exact 3^95 histories;
+nonlinear guard x12*x84=1 admits 2*3^93. Weight +1 on (1,1),
+-1 on (2,2), zero otherwise: total zero with positive and negative
+magnitudes each 3^93 and nonzero support 2*3^93. Nine consumer
+values only; nonzero-weight witness replayed across all 96 steps.
+Cap eight correctly refuses. Change middle window by x48=2,
+count 3^94, joint boundary coefficient columns 101 -> 100;
+both outer local boundary views retained by identity. No claim
+of timing speedup; dense matrix, cache and witness costs remain.
+Original two-window checker blob b873ff7c3d7316ce45b788673b50ca6fb5bdcd8a
+rerun locally: 720 cases and large 96-step controls PASS.
+No Agda/Lean executable or kernel acceptance; no CI, subagents,
+master merge or edits to other PRs. SourceBacked: collective typed
+incidence, actual pair-support/global obstruction, actual private
+nonfactorability. Derived/executed: finite affine collective
+acquisition, reduced dual contradiction certificate, exact bounded
+nonlinear/signed consumer evaluation and local factor reuse.
+Remaining: source-row dual reopening, minimal demand discovery
+for arbitrary nonlinear consumers, multiple changing scales and
+non-affine source interaction, collective incremental elimination,
+weighted physical and infinite-history closure, kernel acceptance.
