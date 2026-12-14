@@ -666,3 +666,128 @@ parent empty. Neither ZKP nor disclosure minimization supplies proof search
 or authority. No original QEF eight-predicate binding, native acceptance,
 cryptographic implementation, external publication or Clay promotion.
 Only #1598 changed; Paper11 remains on #1548.
+
+
+## Proof-world / experimental-design cross-pollination — 14 December 2026
+
+DASHI extension of the existing selective-reopening relay, not an independent
+proof-search engine, physical simulator, source QEF binding, or cryptographic
+implementation. Reopened the actual owners:
+[PredictionEnvelopeExact](../../DASHI/Core/PredictionEnvelopeExact.agda),
+[DiscriminatorSynthesisExact](../../DASHI/Core/DiscriminatorSynthesisExact.agda),
+[SequentialConsumerExperimentPlannerExact](../../DASHI/Core/SequentialConsumerExperimentPlannerExact.agda),
+[SequentialRelationalExperimentPlannerExact](../../DASHI/Core/SequentialRelationalExperimentPlannerExact.agda),
+[AristotleMergeExperimentDesignExact](../../DASHI/Reasoning/AristotleMergeExperimentDesignExact.agda),
+[AristotleActiveExperimentalProofSearchLoopExact](../../DASHI/Reasoning/AristotleActiveExperimentalProofSearchLoopExact.agda),
+[ProofSearchExperimentalParetoCrossPollinationExact](../../DASHI/Core/ProofSearchExperimentalParetoCrossPollinationExact.agda),
+[LiteralFrontierSchedulerExact](../../DASHI/Core/LiteralFrontierSchedulerExact.agda),
+[RecursiveParetoFrontierLiftingExact](../../DASHI/Core/RecursiveParetoFrontierLiftingExact.agda),
+[AdaptiveConsumerModelLoopExact](../../DASHI/Core/AdaptiveConsumerModelLoopExact.agda),
+[RobustExperimentInferenceFrontierExact](../../DASHI/Core/RobustExperimentInferenceFrontierExact.agda),
+[HistoryIndexedProofExperimentActionLoopExact](../../DASHI/Core/HistoryIndexedProofExperimentActionLoopExact.agda),
+[ProofExperimentAction369IntegrationExact](../../DASHI/Core/ProofExperimentAction369IntegrationExact.agda),
+[ActionConditionedWorldModelCore](../../DASHI/WorldModel/ActionConditionedWorldModelCore.agda),
+and [VERID experiment bridge](../../DASHI/WorldModel/VERIDExperimentProofSearchBridgeExact.agda).
+
+Source attribution: Harmonic Team, *Aristotle: IMO-level Automated Theorem
+Proving*, arXiv:2510.01346v1 (1 Oct 2025),
+DOI 10.48550/arXiv.2510.01346, §§2.1–2.2, as attributed in
+AristotleMCGSHypergraphExact. The AND/OR MCGS substrate, observable state
+quotient and monotone formal feedback are source-calibrated. The
+experimental design, guarded merge, retained world fibre, policy obstruction
+and relay weld are DASHI extensions. Classical set-valued predictions,
+decision-tree minimax recursion and finite dynamic programming are prior
+mathematics. No empirical Aristotle performance or physical success claim.
+Paper11 donor and earlier QEF / Redding / TritWise attribution remain intact.
+
+### Exact relational experimental requirement
+
+For a declared live world predicate L, experiment e, outcome o and
+relational predictions R(w,e,o), retain the source world in
+L_o(w) = L(w) × R(w,e,o). The consumer D is point-identifiable in every
+realizable outcome iff any two live worlds predicting the same outcome
+have equal D. This is a disjoint-outcome-support test across
+consumer-disagreeing worlds, not merely separation at a matched nuisance.
+An actual realized conclusion additionally consumes an inhabitant of L_o;
+a vacuously constant empty fibre supplies no answer. A model-inconsistent
+measurement triggers reconciliation or revision, not fabricated proof.
+The new WithRelationalExperiments module uses Witness, permittedView and
+demand from the existing selective-reopening owner and the original
+SequentialRelationalPlan / RefineByOutcome, with constructive two-way
+readback and a one-shot plan. Commit f419bb66c30498ec203d9fcf138ba26f8acc791c.
+No model state or physical action is silently identified with a witness.
+
+For fixed permitted observation P and total static relational probes,
+require for every declared publicly observed probe e that equal P implies
+equal possible-outcome supports. If two live witnesses agree in P but
+disagree in D, no finite guaranteed consumer-closing adaptive plan using
+only these probes exists: choose any possible outcome for the first
+witness, transfer it to the second, and follow the same subtree until
+closure contradicts the differing consumer. The native theorem
+publicPlanRequiresDescent and blockedPublicPlan express that induction.
+This is possibilistic support-level safety, not statistical privacy,
+equal probabilities, timing noninterference, permission to perform a test,
+or a cryptographic proof. Private trusted experiments can refine a
+private fibre; their public outputs must still be checked against the
+original public policy, including prior disclosed evidence. Merely
+shrinking an internally known fibre does not justify revealing its
+identity or answer.
+
+### Finite paid plan reference
+
+For an explicit static live set S and positive supplied costs, let
+C(S)=0 for a consumer-constant set, otherwise take the minimum over
+allowed experiments of c(e)+max C(S_o) over nonempty outcome fibres.
+Discard experiments with a realizable unchanged child S: under the
+static adversarial-outcome model that branch supplies no progress, and
+positive cost cannot improve the optimum. The strict-subset recurrence
+terminates on finite worlds; infinity means no finite guaranteed plan in
+that declared probe language, not uninhabited worlds. In correlated,
+history-conditioned or intervention-changing models use the actual
+retained history/state and transition relation rather than this static
+subset key. Worst-case probe cost is not expected cost, total acquisition
+cost or original input polynomial time. Paper11 C1/C2 remain open/partial.
+
+[Checker](../../scripts/check_qef_relational_world_planning.py),
+commit 4096caef34175555db4dc139793ebc33ad076b07, local executed Git blob
+dc92301aa672646576d336ffed299fa33f357a95 matches remote. 381 systems
+(81 exhaustive two-world support configurations, 300 seeded four-world
+systems), 5334 bounded-plan comparisons with independent budget recursion,
+304 protected collisions, original Aristotle branch and nuisance controls
+PASS. Original four worlds: left/compatible have local dependency and
+inherited lineage; hidden has global-sensitive dependency; reintroduced
+has introduced lineage. The actual existing dependency/provenance probe
+costs are 1 each. Dependency-first plan has worst-case 2 and closes the
+global-sensitive branch in 1. Left and compatible need not be distinguished
+to determine the merge consumer. This checks the source-derived finite
+specimen, not kernel replay of the original native planner. The
+matched-nuisance counterexample has outcomes n and 1-n; pointwise
+separation with identical nuisance does not separate independently
+unobserved nuisance supports {0,1}. Empty outcome remains unsupported.
+
+### Operational next invitation and authority boundary
+
+A relay may request think/look/test/act, not only another completed
+proposition. Preserve the original live residual and consumer, proposed
+move, same-object prerequisites, cost vector, actual outcome, refined
+fibre, remaining envelope and source/authority receipt. The existing
+literal scheduler separates close, redirect and reject; an experiment
+can redirect without proving a formal leaf; a theorem cannot authorize
+physical manipulation. Preserve UNKNOWN on incomplete search and retain
+independently verified children. Recursive Pareto lift opens only
+residual-relevant coordinates while preserving existing costs; predicted
+information gain and nondominance are not execution or promotion evidence.
+Actual physical action requires the existing live dependency, authority
+and bridge gates, and actual outcome reconciliation. Model revision may
+reopen affected certificates but must not rewrite prior evidence.
+Long-horizon assessment at 3/6/9 is distinct from algebraic phase,
+and predicted or local success does not establish long-horizon benefit.
+
+Remaining: native kernel acceptance of this induction; actual proof-DAG
+producer/replay and charged plan discovery beneath the relay; data/model
+calibration, history-correlated relational plans and action-conditioned
+state updates; authorized conditional/private-public evidence acquisition;
+real QEF evaluator/eight predicates, original Q-square, cryptographic
+verification, actual authority and execution, infinite admitted
+continuation. No CI, master merge, external experiment, publication, or
+P-vs-NP promotion. Only #1598 changed.
