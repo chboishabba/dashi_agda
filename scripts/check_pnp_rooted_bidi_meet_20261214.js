@@ -72,7 +72,7 @@ function collectiveMeet(S,X,h,cap=2000000,opt={},externalPay=()=>{}){
   for(let i of X){pay(W);ck(Number.isInteger(i)&&i>=0&&i<m,"incumbent id");for(let r of C[i]){pay(W);ck(!(P&bit(r)),"incumbent disjoint");P|=bit(r)}}
   ck(h>=0&&h<n&&!(P&bit(h)),"unpaid root");
   let required=P|bit(h);if(opt.allHoles)required=bit(n)-1n;
-  let z=CUBE.cover(S,[ids],cap-work,{required,pins:opt.pins??[],pressure:opt.pressure!==false,phase:opt.phase!==false,memoStates:opt.states??65536},pay);
+  let z=CUBE.cover(S,[ids],cap-work,{required,pins:opt.pins??[],defer:opt.defer?X:null,pressure:opt.pressure!==false,phase:opt.phase!==false,memoStates:opt.states??65536},pay);
   phase=z.phase;joins=z.joins;nodes=z.nodes;
   if(z.status==="UNKNOWN")return out("UNKNOWN");if(z.status==="REFUSED")return out("EMPTY");
   let chosen=z.chosen,V=0n,selected=new Set(chosen),introduced=chosen.filter(i=>!old.has(i)),removed=X.filter(i=>!selected.has(i));pay(m+X.length+chosen.length);
@@ -83,11 +83,11 @@ function collectiveMeet(S,X,h,cap=2000000,opt={},externalPay=()=>{}){
  }catch(e){if(e===stop)return out("UNKNOWN");throw e}
 }
 function campaign(){
- let seed=3691412,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n},ck=(x,m)=>{if(!x)throw Error(m)},stats={sources:0,queries:0,subsets:0,inhabited:0,empty:0,caps:0,pruned:0,cacheHits:0,factorQueries:0,factorCaps:0,factorSplits:0,factorIrrelevant:0,collectiveQueries:0,collectiveCaps:0,collectivePhase:0,collectivePins:0},bit=i=>1n<<BigInt(i);
+ let seed=3691412,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n},ck=(x,m)=>{if(!x)throw Error(m)},stats={sources:0,queries:0,subsets:0,inhabited:0,empty:0,caps:0,pruned:0,cacheHits:0,factorQueries:0,factorCaps:0,factorSplits:0,factorIrrelevant:0,collectiveQueries:0,collectiveCaps:0,collectivePhase:0,collectivePins:0,deferQueries:0,deferCaps:0},bit=i=>1n<<BigInt(i);
  function source(n,C){let post=Array.from({length:n},()=>[]);C.forEach((c,i)=>c.forEach(r=>post[r].push(i)));return {n,C,post}}
  for(let t=0;t<600;t++){let n=3*(1+rnd(4)),m=1+rnd(12),C=Array.from({length:m},()=>{let a=new Set();while(a.size<3)a.add(rnd(n));return [...a]}),S=source(n,C),X=[],U=0n,M=C.map(c=>c.reduce((a,r)=>a|bit(r),0n));for(let i=0;i<m;i++)if(rnd(2)&&!(U&M[i])){X.push(i);U|=M[i]}
   let H=Array.from({length:n},(_,i)=>i).filter(i=>!(U&bit(i))),valid=0n;for(let x=0;x<2**m;x++){let V=0n,ok=true;for(let i=0;i<m;i++)if(x>>i&1){if(V&M[i]){ok=false;break}V|=M[i]}stats.subsets++;if(ok&&(V&U)===U)valid|=V}
-  for(let h of H){let expected=Boolean(valid&bit(h)),a=rootedMeet(S,X,h,1e7,{support:false,memo:false}),b=rootedMeet(S,X,h,1e7,{support:true});ck(a.status===(expected?"POINT":"EMPTY")&&b.status===a.status,"rooted oracle");ck(rootedMeet(S,X,h,b.work-1,{support:true}).status==="UNKNOWN","cap");stats.queries++;stats.inhabited+=Number(expected);stats.empty+=Number(!expected);stats.caps++;stats.pruned+=b.pruned;stats.cacheHits+=b.hits;let f=rootedMeet(S,X,h,1e7,{support:true,factor:true});ck(f.status===a.status,"factor oracle");ck(rootedMeet(S,X,h,f.work-1,{support:true,factor:true}).status==="UNKNOWN","factor cap");stats.factorQueries++;stats.factorCaps++;stats.factorSplits+=f.splits;stats.factorIrrelevant+=f.irrelevant;let g=collectiveMeet(S,X,h,1e7);ck(g.status===a.status,'collective oracle');ck(collectiveMeet(S,X,h,g.work-1).status==='UNKNOWN','collective cap');stats.collectiveQueries++;stats.collectiveCaps++;stats.collectivePhase+=g.phase;let j=(t+h)%m,p=collectiveMeet(S,X,h,1e7,{pins:[j]});let has=false;for(let x=0;x<2**m;x++){if(!(x>>j&1))continue;let V=0n,ok=true;for(let i=0;i<m;i++)if(x>>i&1){if(V&M[i]){ok=false;break}V|=M[i]}if(ok&&(V&U)===U&&(V&bit(h))){has=true;break}}ck(p.status===(has?'POINT':'EMPTY'),'conditioned collective oracle');stats.collectivePins++}
+  for(let h of H){let expected=Boolean(valid&bit(h)),a=rootedMeet(S,X,h,1e7,{support:false,memo:false}),b=rootedMeet(S,X,h,1e7,{support:true});ck(a.status===(expected?"POINT":"EMPTY")&&b.status===a.status,"rooted oracle");ck(rootedMeet(S,X,h,b.work-1,{support:true}).status==="UNKNOWN","cap");stats.queries++;stats.inhabited+=Number(expected);stats.empty+=Number(!expected);stats.caps++;stats.pruned+=b.pruned;stats.cacheHits+=b.hits;let f=rootedMeet(S,X,h,1e7,{support:true,factor:true});ck(f.status===a.status,"factor oracle");ck(rootedMeet(S,X,h,f.work-1,{support:true,factor:true}).status==="UNKNOWN","factor cap");stats.factorQueries++;stats.factorCaps++;stats.factorSplits+=f.splits;stats.factorIrrelevant+=f.irrelevant;let g=collectiveMeet(S,X,h,1e7);ck(g.status===a.status,'collective oracle');ck(collectiveMeet(S,X,h,g.work-1).status==='UNKNOWN','collective cap');stats.collectiveQueries++;stats.collectiveCaps++;stats.collectivePhase+=g.phase;let j=(t+h)%m,p=collectiveMeet(S,X,h,1e7,{pins:[j]});let has=false;for(let x=0;x<2**m;x++){if(!(x>>j&1))continue;let V=0n,ok=true;for(let i=0;i<m;i++)if(x>>i&1){if(V&M[i]){ok=false;break}V|=M[i]}if(ok&&(V&U)===U&&(V&bit(h))){has=true;break}}ck(p.status===(has?'POINT':'EMPTY'),'conditioned collective oracle');stats.collectivePins++;let d=collectiveMeet(S,X,h,1e7,{defer:true});ck(d.status===a.status,'defer oracle');ck(collectiveMeet(S,X,h,d.work-1,{defer:true}).status==='UNKNOWN','defer cap');stats.deferQueries++;stats.deferCaps++}
   stats.sources++;
  }
  let chains=[];for(let k of [8,32,128,512]){let C=[],X=[];for(let i=0;i<k;i++){X.push(C.length);C.push([3*i,3*i+1,3*i+2])}C.push([3*k,3*k+1,0]);for(let i=0;i<k-1;i++)C.push([3*i+1,3*i+2,3*(i+1)]);C.push([3*(k-1)+1,3*(k-1)+2,3*k+2]);let S=source(3*k+3,C),z=rootedMeet(S,X,3*k,1e8,{support:false});ck(z.status==="POINT"&&z.removed.length===k&&z.gain===1,"chain");chains.push({k,work:z.work,nodes:z.nodes,forced:z.forced,gain:z.gain})}
@@ -106,18 +106,18 @@ function wideRootedCampaign(Bidi,cap=2000000){
  let S={n,C,post},seed=opt.seed,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n},order=C.map((_,i)=>i);
  for(let i=order.length-1;i>0;i--){let j=rnd(i+1);[order[i],order[j]]=[order[j],order[i]]}
  let paid=new Set(),X=[];for(let i of order)if(C[i].every(r=>!paid.has(r))){X.push(i);for(let r of C[i])paid.add(r)}
- function run(support,memo,factor=false,collective=false,allHoles=false){
+ function run(support,memo,factor=false,collective=false,allHoles=false,defer=false){
  let x=X.slice(),used=n+C.length*4+order.length,repairs=0,nodes=0,pruned=0,hits=0,status="UNKNOWN";
  while(x.length*3<n&&used<cap){
  let p=new Set(x.flatMap(i=>C[i]));used+=n+3*x.length;let h=Array.from({length:n},(_,i)=>i).find(i=>!p.has(i));
  if(used>cap){used=cap;break}
- let z=collective?collectiveMeet(S,x,h,cap-used,{allHoles}):rootedMeet(S,x,h,cap-used,{support,memo,factor});used+=z.work;nodes+=z.nodes;pruned+=z.pruned??0;hits+=z.hits??0;
+ let z=collective?collectiveMeet(S,x,h,cap-used,{allHoles,defer}):rootedMeet(S,x,h,cap-used,{support,memo,factor});used+=z.work;nodes+=z.nodes;pruned+=z.pruned??0;hits+=z.hits??0;
  if(z.status!=="POINT"){status=z.status;break}x=z.chosen;repairs++;
  }
  if(x.length*3===n){let p=Bidi.replay(S,x);if(p.some(i=>i<0))throw Error("witness");status="WITNESS"}
  return {status,best:x.length,work:used,repairs,nodes,pruned,hits};
  }
- data.push({n,degree:C.length*3/n,seed:opt.seed,initial:X.length,plain:run(false,false),memo:run(false,true),support:run(true,true),factor:run(true,true,true),collective:run(false,false,false,true),full:run(false,false,false,true,true)});return {};
+ data.push({n,degree:C.length*3/n,seed:opt.seed,initial:X.length,plain:run(false,false),memo:run(false,true),support:run(true,true),factor:run(true,true,true),collective:run(false,false,false,true),full:run(false,false,false,true,true),defer:run(false,false,false,true,false,true),deferFull:run(false,false,false,true,true,true)});return {};
  });
  return data;
 }
