@@ -177,3 +177,205 @@ The spectrum of (KᵀF+FᵀK)/tr(AᵀA), with A weighted identically, is about
 Thus there is numerical evidence against termwise sign even in this small
 continuous model. This star has neither the lattice gauge projection nor
 stationary temporal translation. No inference of a Wilson counterexample.
+
+## TG172 — retained signed response on a whole physical cell
+
+14 December 2026. Johl Brown / DASHI, ChatGPT-assisted. Entry a1be2302.
+Continue MV1, [RO1](YMClayP408PerronRowOccupation20261214.md),
+[CS1](YMClayP408ContrastSlot20261214.md),
+[TG143](YMClayP408TerminalBandCut20261214.md) and
+[W3–8](YMClayTerminalPeriodicThermalMarkWeld20261207.md).
+Wilson and Lüscher as above. The deductions below use finite differences,
+Haar integration by parts and orthogonal projection. Preserve the donor
+and reviewer credits. [Component diagram](diagrams/YMRetainedSignedGram.puml).
+
+**Finding.** The signed response can be assembled at the exact clock.
+There is also an exact constraint relating it to the thermal response
+when both use the very same transfer. The constraint still permits a
+slow mode. The counterexample below isolates why.
+
+![Three overlapping measurements, signed cancellation and the endpoint audit](../../Artifacts/ym-terminal-frontier/TG172SignedResponse.svg)
+
+### MV5. Reassemble the two arcs before taking any norm
+
+Fix the finite physical transfer K at one cutoff, the same bounded smooth
+invariant real slice mark h with multiplication H, even b ≥ 2, positive
+pads u,v, L=u+v+2b, Z=Tr K^(2L). Write
+
+    I_t = K^t H K^(L−t)/√Z
+    2V_t = I_t − I_(t+2),    A_t = I_t − 2 I_(t+1) + I_(t+2)
+    X = Σ_{k=0}^{b/2−1} 2 V_(u+b/2+2k)
+    Y = Σ_{k=0}^{2b−2} min(k+1,2b−1−k) A_(u+k).
+
+The first sum telescopes to I_(u+b/2)−I_(u+3b/2).
+The second is I_u−2I_(u+b)+I_(u+2b) since the polynomial
+(1−z)²(1+…+z^(b−1))² equals (1−z^b)². Thus these are exactly CS1,
+D=‖X‖² and E=‖Y‖². MV1 at t uses pads t,L−t−2. Its M+C+R is
+A_t after multiplying by K^L(P,Q)/√Z. A single such norm at the centre
+is generally **not** E. Both shifts and all marks must be added first.
+For a signed mark inventory the Gram is the sum of all nine ordered
+component products at every pair of shifts, with both triangular weights.
+
+For each placement, integrating div(Hess h ∇(BC)) in z gives zero on the
+compact group. With F=Hess h, the cross term of this divergence is
+2F[∇B,∇C]. Expand the other terms and use E[w|z,pins]=a+c−s. Under
+the MV1 conditional mean the entire contribution −F[a,c]−T becomes
+
+    F:(Hess B/B + Hess C/C)/(2β²) + (div F·s − F:E[J|z,pins])/(2β).
+
+Here J is the MV1 electric Jacobian only in this formula. This uses both
+orientations of RO1, cancelling the first derivatives against T. It
+leaves the two actual second derivatives, including conditional variance.
+Keep −g·s, F[s,s]/4 and the two exact remainders. Pin-only tests commute
+with the integration. A test varying with z adds the derivative of the
+test. A quadrature that misses a divergence must carry that signed defect
+through both copies. The [Lean](../../Artifacts/ym-terminal-frontier/P408CrossTransport.lean)
+and [Agda](../../DASHI/Physics/YMCollectiveColumnWeld.agda) extensions
+record finite algebra, including the projection below. No kernel replay.
+
+### MV6. A signed matrix lower bound with a recoverable correction
+
+Let U and A have the central V_(u+b−1) and A_(u+b−1) as columns over
+marks, flattened in the transfer eigenbasis. Write G_V=U*U, G_A=A*A
+and similarly G_X,G_Y. For an ordered positive eigenpair put
+t=|log(λ_i/λ_j)| and define
+
+    r=4b² tanh²(t/2),       F(r)=4 sinh²(b atanh(√r/(2b))),
+    g(r)=[2 sinh(bt/2)/sinh t]²,   g(0)=b²,   κ=(1+2/b²)/12.
+
+Each velocity row contributes its outer product times r, g, gF to
+b²G_A, G_X, G_Y respectively. This follows by cancelling the common
+middle power. Equal energies contribute zero. For any 0≤d<4b², set
+Q=b²G_A−dG_V. In positive semidefinite order,
+
+    G_Y − F(d)G_X ≥ g(d) [ F′(d)Q + κ Q G_V† Q ].
+
+Indeed g increases by pairing opposite exponents in the geometric sum
+for sinh(bt/2)/sinh t. F has nonnegative power coefficients starting
+r+κr² by the series of atanh and cosh. Hence the row surplus above the
+tangent is at least g(d)κ(r−d)², since (g−g(d))(F−F(d))≥0.
+Project the rows of W=diag(r−d)U onto the column space of U.
+Then U*W=Q and W*W≥Q G_V† Q, including singular inventories. All
+inequalities sum on the positive spectral support by the finite padded
+norms and bounded r. No commutation of the mark Grams is used.
+
+At d=0 this recovers a nonnegative contribution from other marks on
+the same velocity inventory. For a single signed combination convexity
+also gives E/D≥F(b²‖Ac‖²/‖Uc‖²) when D>0 by choosing its own d.
+This does not give a positive lower bound on that argument. A single
+pair can attain equality. [Exact checks](../../scripts/check_ym_tg172_spectral.py).
+
+### MV7. What the same thermal source can and cannot see
+
+Only match periods when T=2L on the identical spatial box, transfer,
+couplings and representation. For W6 take h to be the spatial average
+of the plaquette traces, centred under P=K^T/Z. Use symmetry before
+conditioning. For another mark the covariance below concerns that mark
+and need not be the W6 derivative. Set
+
+    J=I_(u+b),    p=Tr P²,    Z₀=√P (p I−P),    v₀=Tr P³−p².
+    C=Cov(W,h)=Tr[P(p I−P)H].
+
+The last equality follows by integrating the second boundary in W3, so
+its weighted marginal is the diagonal of P−P². On each ordered pair
+Y_ij=4 sinh²(bt/2) J_ij and |X_ij|²=conj(J_ij)Y_ij.
+Consequently J*Y=X*X as column Grams, also across marks. Z₀ is diagonal,
+‖Z₀‖²=v₀, ⟨J,Z₀⟩=C and ⟨Y,Z₀⟩=0. Thus the actual swap score alone
+has zero pairing with acceleration. Projecting J away from the whole
+equal-energy subspace gives the stronger joint bound
+
+    C² ≤ v₀ Q₀,     D² ≤ E (‖J‖²−Q₀),
+    Q₀=Σ_{λ_i=λ_j} √(P_i P_j) |H_ij|².
+
+No division is needed in the zero cases. In particular the norm squared
+of Ev₀J−Dv₀Y−CEZ₀ equals Ev₀(Ev₀‖J‖²−v₀D²−EC²).
+A lower bound for Q₀ helps the direct route. An upper bound helps W6.
+The two directions cannot be interchanged.
+
+To bound Q₀ from above without resolving eigenvectors, measure the
+connected short-torus correlations c_j at separation T/2−j. Pairing
+orientations gives weights √(P_i P_k)|H_ik|² times cosh(j log(λ_i/λ_k)).
+For 4m<T form B_ij=(c_(i+j)+c_|i−j|)/2, 0≤i,j≤m. By the cosh
+product rule, Q₀ ≤ min_{Σz_i=1} zᵀBz. Each equal-energy term survives
+with multiplier one and every other multiplier is a square. For m=1
+the bound is c₀−2(c₁−c₀)²/(c₂−4c₁+3c₀), retaining c₀ if the
+denominator vanishes. This filters separated data with no inverse K.
+The original derivative is 2T N_sp C with N_sp=3(2T)³. The filter
+does not remove this factor. Apply W6–7's rare-event error afterwards.
+There is no transfer diagonalization of the conditioned law here.
+[Exact checks](../../scripts/check_ym_tg172_thermal.py).
+
+### MV8. A joint negative control
+
+For ε>0 small take K with diagonal (1,q,q), q=16/25, off-diagonal
+entries K₁₂=K₁₃=ε³, K₂₃=ε and their transposes. This is strictly
+entrywise positive and positive definite by diagonal dominance.
+Use H=diag(0,1,0), K_s=exp(sH/2) K exp(sH/2), T=16, u=1,v=3,b=2.
+At ε=0 put r=exp(s/2). The thermal probabilities are proportional to
+(1,(qr²)^16,q^16). At r=0.97,1,1.05 their defects lie respectively
+below, inside and above [1/414,1/207], strictly. By continuity the
+same holds for small positive ε. A crossing therefore occurs and the
+integral of the derivative over a complete strip traversal is 1/414.
+
+Yet at r=1 the 2,3 block has eigenvalues q±ε to leading order.
+With the first state disconnected H couples just that pair off the
+diagonal with magnitude 1/2. Thus X has order ε and Y order ε².
+Restoring the first state's links changes each fixed matrix polynomial
+by O(ε³) and the common normalization is regular. Hence
+E/D ~ 16 ε²/q² while C stays positive. The physical source and the
+marked observable here even use the same H. [Rational checks](../../scripts/check_ym_tg172_joint.py).
+This refutes a shortcut based solely on the sandwich, positivity and
+matched Gram. It is a finite transfer example, with no Wilson realization
+or claim about late continuum mass.
+
+### MV9. Two shared SU(2) plaquettes and the failed pin restriction
+
+[Wilson calculation](../../scripts/check_ym_tg172_wilson.py) and
+[figure generator](../../scripts/check_ym_tg172_visual.py). With unit
+quaternions U,V and d=(1,2,−1,3)/√15 the marks are U·d and U·V.
+They are half real traces of U d* and U V*. Both move through seven steps
+with electric weight exp(U·U′+V·V′) and half of each spatial action
+at each end. Exterior links and temporal frames are fixed. β=1, b=2,
+u=1,v=2. The dual span consists of the constant and both marks at either
+pin, multiplied by the common path kernel divided by √Z. No acceleration
+is used to choose this span.
+
+| Nodes per link | Endpoint states | min E/D | min projected E/D | ‖J*Y−X*X‖ Frobenius |
+|---|---:|---:|---:|---:|
+| 120 rotated | 4 | 7.42481 | 7.16372 | 0.00898 |
+| 24 | 576 | 14.21130 | 10.32981 | <5e−18 |
+| 48 | 2,304 | 14.26157 | 10.33008 | <5e−18 |
+
+The first row independently evaluates the remainders. It reproduces
+the direct acceleration within 6e−9 but **fails** the stationary test.
+The other rows use the whole product grid throughout. For left minus
+right on the 24-node grid the signed Gram in magnetic, mixed, residual
+order is approximately
+
+    [ 10.487848  −0.386846  −10.100841 ]
+    [ −0.386846   0.018722    0.370339 ]
+    [−10.100841   0.370339    9.734514 ].
+
+The trace 20.241085 falls to 0.00638740 after cross terms. The mixed
+term differentiates the two arc kernels separately, including magnetic
+halves. Here the residual is obtained by subtraction and includes
+quadrature error. Neither grid encloses the continuous integral. No
+gauge projection, four-dimensional field sampling or uniform estimate
+is inferred. The check of the stationary identity detects a wrong
+measure even when the local virial reconstruction is accurate.
+
+### MV10. Scope of the remaining proof
+
+For fixed smooth slice marks, MV5 retains all shells and nonlinear
+returns without charging their unsigned sizes. Conditioning private
+columns as in [TG160](YMClayP408CollectiveColumnWeld20261214.md)
+still leaves their interacting exterior. The missing estimate is a
+common positive lower bound on the full signed response relative to X
+for the original Wilson family, including growing smear inventories
+and any temporal widths outside the slice argument. For instance the
+projection of J off the equal energies pairs with Y to D, but its
+squared norm divided by D can diverge on MV8. There is no proof here
+that it stays bounded on Wilson slow witnesses. Nor is there an upper
+bound below 1/414 for the integrated W6 covariance with fixed reserve.
+Retain the TG143 mesh-first then late-period order with ab tending to
+the fixed duration, the original group and source, and all OG5 rows.

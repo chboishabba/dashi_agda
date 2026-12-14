@@ -196,3 +196,135 @@ theorem jensen_remainder {t q : ℝ} (ht : t < 1) (hq : q < 1) :
 
 end
 end DASHI.YM.P408.CrossTransport
+
+/-!
+TG172. Johl Brown / DASHI, ChatGPT-assisted. Extension of TG152 MV1,
+Docs/physics/YMClayP408MidpointVirial20261214.md at a1be2302e.
+At fixed pins integrate in the middle slice z with raw Haar measure.
+The new algebra uses the product rule on div(H ∇(BC)). The geometric
+product rule, vanishing integral on the compact group, and conditional
+mean of w are analytical steps. Both possible defects are kept below.
+The entries are real, or real and imaginary coordinates taken separately.
+-/
+namespace DASHI.YM.P408.CrossTransport.Virial
+
+noncomputable section
+
+-- All contractions use the same mark Hessian H. left₂ and right₂
+-- are H:Hess B and H:Hess C. left₁ and right₁ contract div H with
+-- ∇B and ∇C. mixed is H[∇B,∇C]. drift contracts div H with s,
+-- motion with E[w|z,pins], curvature is H:E[J|z,pins].
+structure Slice where
+  B : ℝ
+  C : ℝ
+  left₂ : ℝ
+  right₂ : ℝ
+  left₁ : ℝ
+  right₁ : ℝ
+  mixed : ℝ
+  drift : ℝ
+  motion : ℝ
+  curvature : ℝ
+
+def divergence (x : Slice) : ℝ :=
+  2 * x.mixed + x.C * (x.left₂ + x.left₁) + x.B * (x.right₂ + x.right₁)
+
+def scoreError (β : ℝ) (x : Slice) : ℝ :=
+  β * x.B * x.C * (x.motion + x.drift) - x.C * x.left₁ - x.B * x.right₁
+
+-- Both numerators include 2β²BC. The magnetic term and the two
+-- Taylor remainders are unchanged. No division by either arc.
+def original (β : ℝ) (x : Slice) : ℝ :=
+  -2 * x.mixed - β * x.B * x.C * (x.motion + x.curvature)
+
+def separated (β : ℝ) (x : Slice) : ℝ :=
+  x.C * x.left₂ + x.B * x.right₂ + β * x.B * x.C * (x.drift - x.curvature)
+
+theorem pointwise_balance (β : ℝ) (x : Slice) :
+    separated β x - original β x = divergence x + scoreError β x := by
+  unfold separated original divergence scoreError
+  ring
+
+variable {Z : Type*} (I : (Z → ℝ) →ₗ[ℝ] ℝ) (β : ℝ) (x : Z → Slice)
+
+-- A finite quadrature need not annihilate the divergence. Its error
+-- is signed and must be propagated through both reflected copies.
+theorem integrated_balance :
+    I (separated β ∘ x) - I (original β ∘ x) =
+      I (divergence ∘ x) + I (scoreError β ∘ x) := by
+  rw [← map_sub, ← map_add]
+  apply congrArg I
+  funext z
+  exact pointwise_balance β (x z)
+
+theorem cancel_motion (hdiv : I (divergence ∘ x) = 0)
+    (hscore : ∀ z, scoreError β (x z) = 0) :
+    I (separated β ∘ x) = I (original β ∘ x) := by
+  have hz : scoreError β ∘ x = 0 := funext hscore
+  apply sub_eq_zero.mp
+  rw [integrated_balance, hdiv, hz, map_zero, add_zero]
+
+-- M, L, R below are already integrated and padded. M includes the
+-- unchanged terms and local correction, L and R the two Hessians.
+-- d includes both defects with the same normalization. This expansion
+-- allows distinct marks on the two copies, including unequal pads.
+def gramEntry (m l r m' l' r' : ℝ) : ℝ :=
+  m * m' + l * l' + r * r' + m * l' + l * m' + m * r' + r * m' +
+    l * r' + r * l'
+
+theorem reflected_balance {P : Type*} (pins : Finset P)
+    (weight m l r d m' l' r' d' : P → ℝ) :
+    (∑ p ∈ pins, weight p * (m p + l p + r p - d p) *
+      (m' p + l' p + r' p - d' p)) =
+    ∑ p ∈ pins, weight p * (gramEntry (m p) (l p) (r p) (m' p) (l' p) (r' p)
+      - d p * (m' p + l' p + r' p) - d' p * (m p + l p + r p) + d p * d' p) := by
+  apply Finset.sum_congr rfl
+  intro p _
+  unfold gramEntry
+  ring
+
+end
+end DASHI.YM.P408.CrossTransport.Virial
+
+/-!
+TG172. Finite matched thermal and direct coordinates, continuing MV1 above.
+J is the centered insertion, Y the acceleration, Z the centered purity score.
+The three vectors must include the same square root of the probability
+weight. Orthogonality of Y and Z must be established on that law.
+-/
+namespace DASHI.YM.P408.CrossTransport.Matched
+
+variable {ι : Type*} (S : Finset ι) (J Y Z : ι → ℝ) {E v D cov : ℝ}
+
+theorem determinant_squares
+    (hy : (∑ i ∈ S, Y i ^ 2) = E) (hz : (∑ i ∈ S, Z i ^ 2) = v)
+    (hd : (∑ i ∈ S, J i * Y i) = D) (hc : (∑ i ∈ S, J i * Z i) = cov)
+    (ho : (∑ i ∈ S, Y i * Z i) = 0) :
+    (∑ i ∈ S, (E * v * J i - D * v * Y i - cov * E * Z i) ^ 2) =
+    E * v * (E * v * (∑ i ∈ S, J i ^ 2) - v * D ^ 2 - E * cov ^ 2) := by
+  calc
+    _ = ∑ i ∈ S, ((E * v) ^ 2 * J i ^ 2 + (D * v) ^ 2 * Y i ^ 2 +
+        (cov * E) ^ 2 * Z i ^ 2 - (2 * E * D * v ^ 2) * (J i * Y i) -
+        (2 * E ^ 2 * cov * v) * (J i * Z i) +
+        (2 * D * v * cov * E) * (Y i * Z i)) := by
+      apply Finset.sum_congr rfl
+      intro i _
+      ring
+    _ = _ := by
+      simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum,
+        hy, hz, hd, hc, ho]
+      ring
+
+theorem determinant_nonneg
+    (hy : (∑ i ∈ S, Y i ^ 2) = E) (hz : (∑ i ∈ S, Z i ^ 2) = v)
+    (hd : (∑ i ∈ S, J i * Y i) = D) (hc : (∑ i ∈ S, J i * Z i) = cov)
+    (ho : (∑ i ∈ S, Y i * Z i) = 0) (he : 0 < E) (hv : 0 < v) :
+    0 ≤ E * v * (∑ i ∈ S, J i ^ 2) - v * D ^ 2 - E * cov ^ 2 := by
+  have h := (determinant_squares S J Y Z hy hz hd hc ho).symm
+  have hn : 0 ≤ E * v * (E * v * (∑ i ∈ S, J i ^ 2) - v * D ^ 2 - E * cov ^ 2) := by
+    rw [h]
+    exact Finset.sum_nonneg fun _ _ => sq_nonneg _
+  by_contra! hneg
+  exact (not_lt_of_ge hn) (mul_neg_of_pos_of_neg (mul_pos he hv) hneg)
+
+end DASHI.YM.P408.CrossTransport.Matched

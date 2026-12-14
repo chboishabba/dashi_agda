@@ -3368,5 +3368,16 @@
     "validation": "10271 exact rational/symbolic assertions PASS; executed blob c57a1588790ca981efa2448a72c5308d5e5e4042; Lean/Agda source only.",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "latestRetainedSignedResponseTG172": {
+    "entryHead": "a1be2302e9b856c27517c20936c7e55d0165fb67",
+    "owner": "Docs/physics/YMClayP408MidpointVirial20261214.md",
+    "status": "partialPaid",
+    "derived": "MV5–7 exact cell assembly, signed Gram lower bound and matched unconditioned W6 projection. MV9 reduced two-link quadrature.",
+    "pruned": "MV8 simultaneous crossing and collapsing response in a positive sandwich family. Four restricted pins fail the stationary identity.",
+    "remaining": "B2/L5 open on the original interacting Wilson law. TG143 and TG171 unchanged. OG5 retained.",
+    "validation": "Local Python and SymPy, finite quadrature and SVG replay. Agda and Lean source only.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }

@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1710" viewBox="0 0 1200 1710" role="img" aria-labelledby="title desc">
+<title id="title">How much acceleration survives cancellation?</title>
+<desc id="desc">Finite SU(2) diagnostic. Signed pairings cancel 99.95% of the separate squares. The smallest squared acceleration at unit squared contrast is 7.4248 for restricted endpoints. This restriction fails the reflection identity. Using all endpoints restores the identity at 24 and 48 nodes per link. No continuum bound follows.</desc>
+<style>text{font-family:DejaVu Sans, sans-serif}</style>
+<rect x="0" y="0" width="1200.0000" height="1710" fill="#faf9f4"/>
+<rect x="0" y="0" width="1200.0000" height="125" fill="#142e43"/>
+<text x="45" y="40" fill="#9ee7dc" font-size="17" font-weight="700" text-anchor="start">DASHI    /    YANG–MILLS     •     TG172     /     SU(2)    /    120 NODES PER LINK, FOUR ENDPOINT STATES</text>
+<text x="43" y="94" fill="white" font-size="40" font-weight="700" text-anchor="start">How much acceleration survives cancellation?</text>
+<text x="45" y="175" fill="#142e43" font-size="26" font-weight="700" text-anchor="start">1    Follow two squares that share a moving edge</text>
+<rect x="62" y="205" width="120.0000" height="108" fill="#e0f1ef"/>
+<path d="M62 205 L182 205" stroke="#142e43" stroke-width="2"/>
+<path d="M62 313 L182 313" stroke="#142e43" stroke-width="2"/>
+<text x="122" y="266" fill="#142e43" font-size="19" font-weight="700" text-anchor="middle">Left</text>
+<rect x="182" y="205" width="120.0000" height="108" fill="#ebeaf4"/>
+<path d="M182 205 L302 205" stroke="#142e43" stroke-width="2"/>
+<path d="M182 313 L302 313" stroke="#142e43" stroke-width="2"/>
+<text x="242" y="266" fill="#142e43" font-size="19" font-weight="700" text-anchor="middle">Right</text>
+<path d="M62 204 L62 314" stroke="#142e43" stroke-width="2"/>
+<path d="M182 204 L182 314" stroke="#a73a17" stroke-width="8"/>
+<path d="M302 204 L302 314" stroke="#006963" stroke-width="8"/>
+<text x="182" y="343" fill="#a73a17" font-size="18" font-weight="700" text-anchor="middle">U</text>
+<text x="302" y="343" fill="#006963" font-size="18" font-weight="700" text-anchor="middle">V</text>
+<text x="370" y="215" fill="#142e43" font-size="19" font-weight="400" text-anchor="start">Each square measures the rotation around its boundary. Changing U</text>
+<text x="370" y="244" fill="#142e43" font-size="19" font-weight="400" text-anchor="start">affects both readings. Subtract the right reading from the left.</text>
+<text x="370" y="281" fill="#142e43" font-size="19" font-weight="700" text-anchor="start">Fix both endpoints and average over the paths between them.</text>
+<text x="370" y="312" fill="#142e43" font-size="19" font-weight="400" text-anchor="start">Take five readings. Contrast is the second minus the fourth.</text>
+<text x="370" y="341" fill="#142e43" font-size="19" font-weight="400" text-anchor="start">Block acceleration is the first plus the last minus twice the middle.</text>
+<text x="45" y="397" fill="#142e43" font-size="21" font-weight="700" text-anchor="start">How the two-step block forms</text>
+<text x="45" y="436" fill="#142e43" font-size="19" font-weight="400" text-anchor="start">At each of three successive times, take</text>
+<text x="45" y="465" fill="#142e43" font-size="19" font-weight="400" text-anchor="start">the sum of the two neighbours minus</text>
+<text x="45" y="494" fill="#142e43" font-size="19" font-weight="400" text-anchor="start">twice the reading at that time.</text>
+<text x="45" y="531" fill="#006963" font-size="19" font-weight="700" text-anchor="start">Double the middle result, then add.</text>
+<text x="707" y="395" fill="#385366" font-size="16" font-weight="700" text-anchor="middle">Time 1</text>
+<text x="801" y="395" fill="#385366" font-size="16" font-weight="700" text-anchor="middle">Time 2</text>
+<text x="895" y="395" fill="#385366" font-size="16" font-weight="700" text-anchor="middle">Time 3</text>
+<text x="989" y="395" fill="#385366" font-size="16" font-weight="700" text-anchor="middle">Time 4</text>
+<text x="1083" y="395" fill="#385366" font-size="16" font-weight="700" text-anchor="middle">Time 5</text>
+<text x="636" y="429" fill="#142e43" font-size="17" font-weight="400" text-anchor="end">First × 1</text>
+<rect x="663" y="406" width="88.0000" height="31" fill="#e0f1ef"/>
+<text x="707" y="429" fill="#142e43" font-size="18" font-weight="700" text-anchor="middle">+1</text>
+<rect x="757" y="406" width="88.0000" height="31" fill="#f8e0d4"/>
+<text x="801" y="429" fill="#142e43" font-size="18" font-weight="700" text-anchor="middle">-2</text>
+<rect x="851" y="406" width="88.0000" height="31" fill="#e0f1ef"/>
+<text x="895" y="429" fill="#142e43" font-size="18" font-weight="700" text-anchor="middle">+1</text>
+<rect x="945" y="406" width="88.0000" height="31" fill="#eff0ed"/>
+<text x="989" y="429" fill="#142e43" font-size="18" font-weight="700" text-anchor="middle">0</text>
+<rect x="1039" y="406" width="88.0000" height="31" fill="#eff0ed"/>
+<text x="1083" y="429" fill="#142e43" font-size="18" font-weight="700" text-anchor="middle">0</text>
+<text x="636" y="465" fill="#142e43" font-size="17" font-weight="400" text-anchor="end">Middle × 2</text>
+<rect x="663" y="442" width="88.0000" height="31" fill="#eff0ed"/>
+<text x="707" y="465" fill="#142e43" font-size="18" font-weight="700" text-anchor="middle">0</text>
+<rect x="757" y="442" width="88.0000" height="31" fill="#e0f1ef"/>
+<text x="801" y="465" fill="#142e43" font-size="18" font-weight="700" text-anchor="middle">+2</text>
+<rect x="851" y="442" width="88.0000" height="31" fill="#f8e0d4"/>
+<text x="895" y="465" fill="#142e43" font-size="18" font-weight="700" text-anchor="middle">-4</text>
+<rect x="945" y="442" width="88.0000" height="31" fill="#e0f1ef"/>
+<text x="989" y="465" fill="#142e43" font-size="18" font-weight="700" text-anchor="middle">+2</text>
+<rect x="1039" y="442" width="88.0000" height="31" fill="#eff0ed"/>
+<text x="1083" y="465" fill="#142e43" font-size="18" font-weight="700" text-anchor="middle">0</text>
+<text x="636" y="501" fill="#142e43" font-size="17" font-weight="400" text-anchor="end">Last × 1</text>
+<rect x="663" y="478" width="88.0000" height="31" fill="#eff0ed"/>
+<text x="707" y="501" fill="#142e43" font-size="18" font-weight="700" text-anchor="middle">0</text>
+<rect x="757" y="478" width="88.0000" height="31" fill="#eff0ed"/>
+<text x="801" y="501" fill="#142e43" font-size="18" font-weight="700" text-anchor="middle">0</text>
+<rect x="851" y="478" width="88.0000" height="31" fill="#e0f1ef"/>
+<text x="895" y="501" fill="#142e43" font-size="18" font-weight="700" text-anchor="middle">+1</text>
+<rect x="945" y="478" width="88.0000" height="31" fill="#f8e0d4"/>
+<text x="989" y="501" fill="#142e43" font-size="18" font-weight="700" text-anchor="middle">-2</text>
+<rect x="1039" y="478" width="88.0000" height="31" fill="#e0f1ef"/>
+<text x="1083" y="501" fill="#142e43" font-size="18" font-weight="700" text-anchor="middle">+1</text>
+<text x="636" y="537" fill="#142e43" font-size="17" font-weight="700" text-anchor="end">Block</text>
+<rect x="663" y="514" width="88.0000" height="31" fill="#142e43"/>
+<text x="707" y="537" fill="white" font-size="18" font-weight="700" text-anchor="middle">+1</text>
+<rect x="757" y="514" width="88.0000" height="31" fill="#142e43"/>
+<text x="801" y="537" fill="white" font-size="18" font-weight="700" text-anchor="middle">0</text>
+<rect x="851" y="514" width="88.0000" height="31" fill="#142e43"/>
+<text x="895" y="537" fill="white" font-size="18" font-weight="700" text-anchor="middle">-2</text>
+<rect x="945" y="514" width="88.0000" height="31" fill="#142e43"/>
+<text x="989" y="537" fill="white" font-size="18" font-weight="700" text-anchor="middle">0</text>
+<rect x="1039" y="514" width="88.0000" height="31" fill="#142e43"/>
+<text x="1083" y="537" fill="white" font-size="18" font-weight="700" text-anchor="middle">+1</text>
+<g transform="translate(0 200)">
+<path d="M45 369 L1155 369" stroke="#bdcccf" stroke-width="2"/>
+<text x="45" y="412" fill="#142e43" font-size="26" font-weight="700" text-anchor="start">2    Add the three responses before squaring</text>
+<text x="45" y="448" fill="#142e43" font-size="19" font-weight="400" text-anchor="start">Pair the responses at the same endpoints. Each distinct pair appears twice, once in each order.</text>
+<text x="115" y="535" fill="#142e43" font-size="17" font-weight="700" text-anchor="end">Magnetic</text>
+<text x="197" y="488" fill="#142e43" font-size="17" font-weight="700" text-anchor="middle">Magnetic</text>
+<rect x="129" y="499" width="136.0000" height="53" fill="#dceeed"/>
+<text x="197" y="534" fill="#006963" font-size="18" font-weight="700" text-anchor="middle">+10.653</text>
+<rect x="268" y="499" width="136.0000" height="53" fill="#fae1d5"/>
+<text x="336" y="534" fill="#a73a17" font-size="18" font-weight="700" text-anchor="middle">-0.35459</text>
+<rect x="407" y="499" width="136.0000" height="53" fill="#fae1d5"/>
+<text x="475" y="534" fill="#a73a17" font-size="18" font-weight="700" text-anchor="middle">-10.273</text>
+<text x="115" y="591" fill="#142e43" font-size="17" font-weight="700" text-anchor="end">Mixed</text>
+<text x="336" y="488" fill="#142e43" font-size="17" font-weight="700" text-anchor="middle">Mixed</text>
+<rect x="129" y="555" width="136.0000" height="53" fill="#fae1d5"/>
+<text x="197" y="590" fill="#a73a17" font-size="18" font-weight="700" text-anchor="middle">-0.35459</text>
+<rect x="268" y="555" width="136.0000" height="53" fill="#dceeed"/>
+<text x="336" y="590" fill="#006963" font-size="18" font-weight="700" text-anchor="middle">+0.014159</text>
+<rect x="407" y="555" width="136.0000" height="53" fill="#dceeed"/>
+<text x="475" y="590" fill="#006963" font-size="18" font-weight="700" text-anchor="middle">+0.34404</text>
+<text x="115" y="647" fill="#142e43" font-size="17" font-weight="700" text-anchor="end">Residual</text>
+<text x="475" y="488" fill="#142e43" font-size="17" font-weight="700" text-anchor="middle">Residual</text>
+<rect x="129" y="611" width="136.0000" height="53" fill="#fae1d5"/>
+<text x="197" y="646" fill="#a73a17" font-size="18" font-weight="700" text-anchor="middle">-10.273</text>
+<rect x="268" y="611" width="136.0000" height="53" fill="#dceeed"/>
+<text x="336" y="646" fill="#006963" font-size="18" font-weight="700" text-anchor="middle">+0.34404</text>
+<rect x="407" y="611" width="136.0000" height="53" fill="#dceeed"/>
+<text x="475" y="646" fill="#006963" font-size="18" font-weight="700" text-anchor="middle">+9.909</text>
+<text x="590" y="493" fill="#a73a17" font-size="21" font-weight="700" text-anchor="start">99.954% of the separate squares cancels out</text>
+<text x="590" y="532" fill="#142e43" font-size="18" font-weight="400" text-anchor="start">Separate squares</text>
+<text x="1148" y="532" fill="#142e43" font-size="19" font-weight="700" text-anchor="end">20.5762</text>
+<rect x="590" y="542" width="550.0000" height="8" fill="#e0e6e5"/>
+<rect x="590" y="542" width="550.0000" height="8" fill="#006963"/>
+<text x="590" y="584" fill="#142e43" font-size="18" font-weight="400" text-anchor="start">Cross terms</text>
+<text x="1148" y="584" fill="#142e43" font-size="19" font-weight="700" text-anchor="end">-20.5668</text>
+<rect x="590" y="594" width="550.0000" height="8" fill="#e0e6e5"/>
+<rect x="590" y="594" width="549.7490" height="8" fill="#a73a17"/>
+<text x="590" y="636" fill="#142e43" font-size="18" font-weight="700" text-anchor="start">Signed total</text>
+<text x="1148" y="636" fill="#142e43" font-size="19" font-weight="700" text-anchor="end">0.00938969</text>
+<rect x="590" y="646" width="550.0000" height="8" fill="#e0e6e5"/>
+<rect x="590" y="646" width="0.2510" height="8" fill="#006963"/>
+<text x="45" y="704" fill="#385366" font-size="18" font-weight="400" text-anchor="start">Magnetic measures the spatial force. Mixed couples the two sides in time. Residual keeps the corrections.</text>
+<text x="45" y="734" fill="#385366" font-size="18" font-weight="400" text-anchor="start">Direct squared acceleration is 0.00938969. Its difference from the signed total is 1.54e-10 under numerical integration.</text>
+<path d="M45 763 L1155 763" stroke="#bdcccf" stroke-width="2"/>
+<text x="45" y="805" fill="#142e43" font-size="26" font-weight="700" text-anchor="start">3    Which combination has the least acceleration?</text>
+<text x="45" y="844" fill="#142e43" font-size="19" font-weight="400" text-anchor="start">Allow any weighted sum of the two readings. Set mean squared contrast to one for a fair comparison.</text>
+<text x="45" y="889" fill="#142e43" font-size="19" font-weight="700" text-anchor="start">Minimum</text>
+<text x="192" y="889" fill="#142e43" font-size="19" font-weight="400" text-anchor="start">12.43 × left  +200.8 × right</text>
+<rect x="580" y="873" width="403.0000" height="18" fill="#dce6e6"/>
+<rect x="580" y="873" width="38.7429" height="18" fill="#006963"/>
+<text x="1148" y="889" fill="#142e43" font-size="20" font-weight="700" text-anchor="end">7.42481</text>
+<text x="45" y="932" fill="#142e43" font-size="19" font-weight="700" text-anchor="start">Maximum</text>
+<text x="192" y="932" fill="#142e43" font-size="19" font-weight="400" text-anchor="start">81.36 × left  -425.5 × right</text>
+<rect x="580" y="916" width="403.0000" height="18" fill="#dce6e6"/>
+<rect x="580" y="916" width="403.0000" height="18" fill="#006963"/>
+<text x="1148" y="932" fill="#142e43" font-size="20" font-weight="700" text-anchor="end">77.2322</text>
+<text x="45" y="980" fill="#385366" font-size="18" font-weight="400" text-anchor="start">Five tests using only the path endpoints give a lower estimate of 7.16372 for the minimum in this sample.</text>
+<path d="M45 1012 L1155 1012" stroke="#bdcccf" stroke-width="2"/>
+<text x="45" y="1054" fill="#142e43" font-size="26" font-weight="700" text-anchor="start">4    What changes when every endpoint is included?</text>
+<text x="45" y="1095" fill="#142e43" font-size="19" font-weight="400" text-anchor="start">For the full sum, pairing the centre reading J with acceleration Y must reproduce the contrast matrix D.</text>
+<text x="45" y="1126" fill="#a73a17" font-size="19" font-weight="700" text-anchor="start">Four endpoint states break this identity. Now use the same grid inside the path and at both ends.</text>
+<text x="57" y="1173" fill="#142e43" font-size="18" font-weight="700" text-anchor="start">Grid per link</text>
+<text x="635" y="1173" fill="#142e43" font-size="18" font-weight="700" text-anchor="end">Direct minimum</text>
+<text x="877" y="1173" fill="#142e43" font-size="18" font-weight="700" text-anchor="end">Five tests</text>
+<text x="1140" y="1173" fill="#142e43" font-size="18" font-weight="700" text-anchor="end">Error ‖JᵀY − D‖</text>
+<rect x="45" y="1185" width="1110.0000" height="34" fill="#fae1d5"/>
+<text x="57" y="1210" fill="#142e43" font-size="18" font-weight="400" text-anchor="start">120 nodes, 4 endpoint states</text>
+<text x="635" y="1210" fill="#142e43" font-size="18" font-weight="400" text-anchor="end">7.42481</text>
+<text x="877" y="1210" fill="#142e43" font-size="18" font-weight="400" text-anchor="end">7.16372</text>
+<text x="1140" y="1210" fill="#142e43" font-size="18" font-weight="400" text-anchor="end">0.00898</text>
+<rect x="45" y="1222" width="1110.0000" height="34" fill="#dceeed"/>
+<text x="57" y="1247" fill="#142e43" font-size="18" font-weight="400" text-anchor="start">24 nodes, all 576 states</text>
+<text x="635" y="1247" fill="#142e43" font-size="18" font-weight="400" text-anchor="end">14.2113</text>
+<text x="877" y="1247" fill="#142e43" font-size="18" font-weight="400" text-anchor="end">10.3298</text>
+<text x="1140" y="1247" fill="#142e43" font-size="18" font-weight="400" text-anchor="end">3.56e-18</text>
+<rect x="45" y="1259" width="1110.0000" height="34" fill="#dceeed"/>
+<text x="57" y="1284" fill="#142e43" font-size="18" font-weight="400" text-anchor="start">48 nodes, all 2,304 states</text>
+<text x="635" y="1284" fill="#142e43" font-size="18" font-weight="400" text-anchor="end">14.2616</text>
+<text x="877" y="1284" fill="#142e43" font-size="18" font-weight="400" text-anchor="end">10.3301</text>
+<text x="1140" y="1284" fill="#142e43" font-size="18" font-weight="400" text-anchor="end">4.16e-18</text>
+<text x="45" y="1320" fill="#385366" font-size="18" font-weight="400" text-anchor="start">The error falls to rounding noise. The two full grids also change the interior sampling, so their minima</text>
+<text x="45" y="1347" fill="#385366" font-size="18" font-weight="400" text-anchor="start">do not isolate the effect of the endpoints or establish convergence.</text>
+</g><g transform="translate(0 610)">
+<rect x="0" y="961" width="1200.0000" height="139" fill="#142e43"/>
+<text x="45" y="996" fill="white" font-size="22" font-weight="700" text-anchor="start">These are squared accelerations in lattice units. The physical gap remains open.</text>
+<text x="45" y="1032" fill="#e0f1ef" font-size="18" font-weight="400" text-anchor="start">Two moving links, fixed exterior, β = 1, pads of 1 and 2 steps. Each endpoint pair is weighted by the squared</text>
+<text x="45" y="1060" fill="#e0f1ef" font-size="18" font-weight="400" text-anchor="start">path kernel. The full gauge projection and uniform control as the grid shrinks are still required.</text>
+<text x="45" y="1086" fill="#9ee7dc" font-size="14" font-weight="400" text-anchor="start">DASHI   /   TG152 MV1   •   TG145 LA1   •   check_ym_tg172_wilson.py</text>
+</g></svg>

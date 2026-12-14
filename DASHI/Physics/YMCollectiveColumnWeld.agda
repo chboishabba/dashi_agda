@@ -180,3 +180,168 @@ fractional-ascent-curvature k = Ring.solve-∀ k
 fractional-ascent-recurrence : ∀ (k u c : ℚ) →
   (k - 1ℚ) * (k * u + c) ≡ k * ((k - 1ℚ) * u) + (k - 1ℚ) * c
 fractional-ascent-recurrence k u c = Ring.solve-∀ k u c
+
+-- TG172, Johl Brown / DASHI, ChatGPT-assisted. New finite algebra from
+-- Docs/physics/YMClayP408MidpointVirial20261214.md §MV1 (Wilson context
+-- DOI 10.1103/PhysRevD.10.2445). No Haar quadrature is assumed exact.
+-- Keep a flux remainder even after reflection, since integrating a
+-- divergence against a variable test need not give zero.
+module MidpointReturn where
+  open import Data.List.Base using (List; []; _∷_)
+  open import Relation.Binary.PropositionalEquality using (cong₂; sym)
+
+  -- One weighted midpoint contribution at fixed pins. Absorb the same
+  -- quadrature weight and signed mark coefficient into all contractions.
+  -- m = β² BC (magnetic + conditional rₓ + rᵧ)
+  -- k = H[∇B,∇C], l = C H:Hess B, r = B H:Hess C
+  -- d = div H · (C ∇B + B ∇C)
+  -- s = β BC div H · ∇S, j = β BC H:E[J|z,pins].
+  -- Thus d - s + j is the doubled scaled conditional T term.
+  record Entry : Set where
+    constructor entry
+    field base mixed leftH rightH drift spatial jac : ℚ
+
+  original returned flux : Entry → ℚ
+  original (entry m k l r d s j) = twice (m - k) - (d - s + j)
+  returned (entry m k l r d s j) = twice m + (l + r) + s - j
+  flux     (entry m k l r d s j) = twice k + (l + r) + d
+
+  -- The product rule identifies flux with div(H ∇(BC)). The cancellation
+  -- is algebraic at each entry, before using a boundary condition.
+  private
+    cancel-drift : ∀ (m k l r d s j : ℚ) →
+      (twice (m - k) - (d - s + j)) + (twice k + (l + r) + d) ≡
+      twice m + (l + r) + s - j
+    cancel-drift m k l r d s j = Ring.solve-∀ m k l r d s j
+
+  redistribute : ∀ x → original x + flux x ≡ returned x
+  redistribute (entry m k l r d s j) = cancel-drift m k l r d s j
+
+  total : List Entry → (Entry → ℚ) → ℚ
+  total [] f = 0ℚ
+  total (x ∷ xs) f = f x + total xs f
+
+  private
+    empty-sum : ∀ (x : ℚ) → x + 0ℚ ≡ x
+    empty-sum x = Ring.solve-∀ x
+
+    regroup : ∀ (a b c d : ℚ) →
+      (a + b) + (c + d) ≡ (a + c) + (b + d)
+    regroup a b c d = Ring.solve-∀ a b c d
+
+  signed-return : ∀ xs →
+    total xs original + total xs flux ≡ total xs returned
+  signed-return [] = empty-sum 0ℚ
+  signed-return (x ∷ xs) = trans
+    (regroup (original x) (total xs original) (flux x) (total xs flux))
+    (cong₂ _+_ (redistribute x) (signed-return xs))
+
+  private
+    correction : ∀ (a b f g : ℚ) →
+      (a + f) * (b + g) - a * b ≡ a * g + f * b + f * g
+    correction a b f g = Ring.solve-∀ a b f g
+
+  -- Arbitrary signed inventories on the two copies at the same pins.
+  -- Replacing both responses without their fluxes changes the pairing
+  -- by the following exact defect. Nothing here assumes equal pads.
+  reflected-defect : ∀ xs ys →
+    total xs returned * total ys returned - total xs original * total ys original ≡
+    total xs original * total ys flux + total xs flux * total ys original +
+    total xs flux * total ys flux
+  reflected-defect xs ys
+    rewrite sym (signed-return xs)
+          | sym (signed-return ys) =
+    correction (total xs original) (total ys original) (total xs flux) (total ys flux)
+
+-- TG172 matched finite thermal/direct projection. In a common transfer
+-- basis J is the centered midpoint, Y the acceleration (zero on diagonal)
+-- and Z the centered swap diagonal. Encode disjoint support in the rows.
+-- This is a new DASHI calculation, not a claim of Wilson realization.
+module MatchedProjection where
+  open import Data.List.Base using (List; []; _∷_)
+  open import Relation.Binary.PropositionalEquality using (cong₂)
+
+  data Row : Set where
+    diagonal : ℚ → ℚ → Row
+    off-diagonal : ℚ → ℚ → Row
+
+  J Y Z : Row → ℚ
+  J (diagonal j z) = j
+  J (off-diagonal j y) = j
+  Y (diagonal j z) = 0ℚ
+  Y (off-diagonal j y) = y
+  Z (diagonal j z) = z
+  Z (off-diagonal j y) = 0ℚ
+
+  dot : List Row → (Row → ℚ) → (Row → ℚ) → ℚ
+  dot [] f g = 0ℚ
+  dot (x ∷ xs) f g = f x * g x + dot xs f g
+
+  residual : ℚ → ℚ → ℚ → Row → ℚ
+  residual a b c x = a * J x - b * Y x - c * Z x
+
+  private
+    zero-form : ∀ (a b c : ℚ) →
+      0ℚ ≡ a * 0ℚ - b * 0ℚ - c * 0ℚ
+    zero-form a b c = Ring.solve-∀ a b c
+
+    linear-step : ∀ (a b c j y z t u v w : ℚ) →
+      (a * j - b * y - c * z) * t + (a * u - b * v - c * w) ≡
+      a * (t * j + u) - b * (t * y + v) - c * (t * z + w)
+    linear-step a b c j y z t u v w = Ring.solve-∀ a b c j y z t u v w
+
+    linear : ∀ xs a b c f →
+      dot xs (residual a b c) f ≡
+      a * dot xs f J - b * dot xs f Y - c * dot xs f Z
+    linear [] a b c f = zero-form a b c
+    linear (x ∷ xs) a b c f = trans
+      (cong (λ t → residual a b c x * f x + t) (linear xs a b c f))
+      (linear-step a b c (J x) (Y x) (Z x) (f x)
+        (dot xs f J) (dot xs f Y) (dot xs f Z))
+
+    flip-step : ∀ (x y t : ℚ) → x * y + t ≡ y * x + t
+    flip-step x y t = Ring.solve-∀ x y t
+
+    flip : ∀ xs f g → dot xs f g ≡ dot xs g f
+    flip [] f g = Relation.Binary.PropositionalEquality.refl
+    flip (x ∷ xs) f g = trans
+      (cong (λ t → f x * g x + t) (flip xs f g))
+      (flip-step (f x) (g x) (dot xs g f))
+
+    disjoint : ∀ (x : ℚ) → 0ℚ * x + 0ℚ ≡ 0ℚ
+    disjoint x = Ring.solve-∀ x
+
+  orthogonal : ∀ xs → dot xs Y Z ≡ 0ℚ
+  orthogonal [] = Relation.Binary.PropositionalEquality.refl
+  orthogonal (diagonal j z ∷ xs) rewrite orthogonal xs = disjoint z
+  orthogonal (off-diagonal j y ∷ xs) rewrite orthogonal xs =
+    trans (flip-step y 0ℚ 0ℚ) (disjoint y)
+
+  private
+    factor : ∀ (e v d c n : ℚ) →
+      (e * v) * ((e * v) * n - (d * v) * d - (c * e) * c) -
+      (d * v) * ((e * v) * d - (d * v) * e - (c * e) * 0ℚ) -
+      (c * e) * ((e * v) * c - (d * v) * 0ℚ - (c * e) * v) ≡
+      (e * v) * ((e * v) * n - v * (d * d) - e * (c * c))
+    factor e v d c n = Ring.solve-∀ e v d c n
+
+    A B C : List Row → ℚ
+    A xs = dot xs Y Y * dot xs Z Z
+    B xs = dot xs J Y * dot xs Z Z
+    C xs = dot xs J Z * dot xs Y Y
+
+  -- No division by either squared norm, even in degenerate inventories.
+  completion : ∀ xs →
+    let e = dot xs Y Y
+        v = dot xs Z Z
+        d = dot xs J Y
+        c = dot xs J Z
+        r = residual (e * v) (d * v) (c * e)
+    in dot xs r r ≡ (e * v) * ((e * v) * dot xs J J - v * (d * d) - e * (c * c))
+  completion xs
+    rewrite linear xs (A xs) (B xs) (C xs) (residual (A xs) (B xs) (C xs))
+          | linear xs (A xs) (B xs) (C xs) J
+          | linear xs (A xs) (B xs) (C xs) Y
+          | linear xs (A xs) (B xs) (C xs) Z
+          | flip xs Y J | flip xs Z J | flip xs Z Y | orthogonal xs =
+    factor (dot xs Y Y) (dot xs Z Z) (dot xs J Y) (dot xs J Z) (dot xs J J)
