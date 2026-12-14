@@ -1142,6 +1142,34 @@
     "minimum": 7,
     "verificationWork": 18201403,
     "bankAtMinimum": 421,
-    "allOriginalInequalities": 576
+    "allOriginalInequalities": 576,
+    "continuation": {
+      "status": "REFUSED",
+      "work": 19773680,
+      "nodes": 3902,
+      "forced": 5267,
+      "pairQueries": 0,
+      "pairExits": 0,
+      "pairRefusals": 0,
+      "branches": 3901,
+      "best": 48,
+      "phaseBranches": 3880,
+      "phaseColumns": 4219,
+      "dualBound": 65675,
+      "dualBank": 421,
+      "dualPruned": 60646,
+      "dualRejects": 862,
+      "exteriorPruned": 1419,
+      "frontierVisits": 145462,
+      "residualDualPasses": 0,
+      "residualDualRaised": 0,
+      "residualDualPruned": 0,
+      "residualDualRefusals": 0,
+      "coreProofWork": 18201403,
+      "coreForces": 0,
+      "coreRefusals": 0,
+      "coreOverpay": 5048963,
+      "coreBranches": 0
+    }
   }
 }
