@@ -293,3 +293,136 @@ User annotation 14 December: put odd phase 5 on the actual crossing of edges 8â€
 Orthogonal projection along (1,1,1) uses integer key (x-z+2,y-z+2) or scaled Euclidean projection P(v)=3v-(sum v)(1,1,1). Exact 27-address partition: 12 singly lifted rim locations, 6 doubly lifted inner crossings, 1 triply lifted centre. 19 distinct planar locations, not 27 distinct planar points. On a selected phase embedding, choose t0=(1,-1,0), even tips obtained by cyclic coordinate rotation (+4) and antipode (+6); the odd intersection is (P(t-1)+P(t+1))/3 and the corresponding projected outer corner is twice that. True inner radius is R/sqrt(3); cube hull is not the uniform clock circle. Three outer corner antipodal pairs + one central diagonal = core four; three outer edge pairs + six inner lifted pairs = shell nine. This phase embedding's antipode is not the actual nine-site donor's spatial mirror. Five-edge path stays on the common indexed boundary, with the original two native waypoint histories; it is not a regular spatial pentagram. The corrected uploaded HTML fixes four donor-table rows (t0,t1,t9,t10), both even role triangles have b=0, and retains the original spatial centre at t2/t8. Raw 54 rotating trace-zero remains a negative control, not the current conclusion.
 
 Commit 2f37a376 extends existing connected transport with explicit 27 cube key fibre counts and two-way codec from face flags into original Zeta54Site: sign selects zeta sheet, face axis selects a trit, free pair retained. Compose with relative role unframing; invariant and reopen written, then original Shem53 glue consumed. The resulting relative 54 has trivial diagonal C3 character; original sheet exchange is a different action. No full Monster/Griess identification. Exact local Python reference 734 grouped assertions including all intersection equations, projection multiplicities, Shem source coordinate fibres, both flag/zeta roundtrips and 162 each relative invariance/reopening. Offline corrected HTML and checker delivered as conversation artifacts, not committed; browser controls and mobile width tested, desktop screenshot inspected; no kernel run or CI.
+
+
+## Recursive witness calculus â€” Nongin, 369 and the next invitation
+
+14 December 2026. Johl Brown / DASHI, ChatGPT-assisted. Entry
+1d06aadd9ddba8224d01089bd88d1cb37424d4d8 (#1598). Cross-read #1597
+0c8d4489c991ba4b80a17b1cd9a8deff890adbdf, manuscript portfolio
+#1567 ad5b09b95a9013ee5fbd67c0ad6244d9f536d80c, pleccative #1590
+33c8f0f563a6fb99067568a8fb006fd4eb59c620 (PR metadata and scoped
+crosswalk, not whole-portfolio audit). User supplied original
+Nongin-to-recursive-constitution and synthesis summaries.
+The original problem is consequential information outside the
+present frame, not a numerological identity. 1.0 -> 1.1 is an
+observer extension; 9+1 -> 10 is a constitutive carry reading.
+Neither automatically proves an authorized action.
+Preserve [original attributed source atlas](../../DASHI/Reasoning/QEFGCPEDSourceAtlasExact.agda):
+James Michael DuPont (@introsp3ctor), supplied QEF_GCPED relay
+13 December 2026, https://x.com/introsp3ctor/status/2132105404473913677;
+JD Redding, converse triangle proposal,
+https://x.com/JDRedding/status/2132111504673763665 and Plate XIX
+locator in the atlas; TritWise (@3B3AN3), supplied numerical
+family/witness notation https://x.com/3B3AN3/status/2132206431948697694.
+The selected recursive calculus below is DASHI's extension, not
+a newly recovered statement of any of those source authors.
+
+### Exact witness and next-challenge composition
+
+Extend the existing [procedural relay](../../DASHI/Reasoning/QEFGCPEDProceduralRelayExact.agda)
+rather than defining a competing protocol. RecursiveWitness consumes
+the original Challenge, RelayPolicy, Relay dismissal and
+SFM.ExactView on the actual term payload. Witness retains the term,
+completed relay, residual and exact pair encoding. reopenExact
+reuses the original decode-after-encode proof. accepted projects all
+original source slots from dismissal, never fabricates them.
+Link binds the actual NextChallenge retained by dismissal to the child
+term and preserves the protected source read. Requirements and Link
+convert both ways; finite Chains compose at the identical witness and
+preserve source identity. Join has both actual parent links;
+joinSourcesAgree and incompatibleSourcesBlockJoin follow. The
+WithCollective extension additionally requires a dependent FaceEvidence
+on the actual three witnesses; pairwise compatibility does not
+manufacture the collective proof. No universal reification of
+Peircean semantics, proof irrelevance, infinite continuation,
+cryptographic authorization or availability inferred.
+
+The selected executable below uses a finite invitation roster in
+place of an external NextChallenge policy. The abstract NextChallenge
+can be such a roster with membership as InvitationMatches, but the
+concrete Python policy has not been interpreted into the native
+original QEF predicates. Native commits eef91ea72be8b8ada2bf41a2a872a36df46cf05d
+and 2586282f2055c0686aac6a014c79abf5e89ae371, final source blob
+fb9a2803ca3010169ea2a711baace18a78e02209. Existing TOE import verified.
+Source-written, no Agda executable/kernel/CI acceptance.
+
+### Executed specimen: same retained witness across all observers
+
+Reuse original PerfHistory.agda trace and
+[FRACDASHNumericInterpreterTargetExact](../../DASHI/Programmes/FRACDASHNumericInterpreterTargetExact.agda),
+[SignedSSPFRACTRANWeaveExact](../../DASHI/Biology/SignedSSPFRACTRANWeaveExact.agda).
+Classical ordered FRACTRAN: John H. Conway, FRACTRAN: A Simple
+Universal Programming Language for Arithmetic (1987).
+The selected program (47/2,59/3,71/5) gives
+30 -> 705 -> 13865 -> 196883. All three immediate predecessors of
+196883 are 8378 (rule 1), 10011 (rule 2), 13865 (rule 3).
+Each inverse candidate is checked against the original earliest
+applicable rule; the actual receipt selects 13865. Terminal
+arithmetic requires a newly declared program to continue.
+Two separately invited reciprocal programs give
+196883 -> 13865 -> 705 -> 30 and
+196883 -> 8378 -> 426 -> 30. Both declare a collective next
+invitation requiring BOTH designated parent names and the exact
+available parent content identifiers. The shared ancestor is stored
+once, and the new witness retains both original parent references.
+The fixture protects the original source seed (30) in every
+handoff; no arbitrary authority or license is thereby established.
+
+Signed lane increments preserve all fifteen SSP prime multiplicities
+and the non-lane cofactor. Selected character exponent is
+v2+v3+v5 mod 3, not signed orientation or the Monster generator.
+The forward path phases 0,2,1,0 have visit mass 4 and character 1;
+three arrivals have mass 3 and character 0. Both return paths
+have the same complete selected wave observation, distinct
+arithmetic receipts and content identifiers. Thus even the full
+selected ordered phase observation need not recover the path.
+SHA-256 canonical JSON identifiers bind content under the usual
+hash assumptions, not authorship, authority, availability or ZKP.
+No cryptographic proof or protocol publication is claimed.
+Selected terminal equality to a declared expected encoding is NOT
+DuPont's original self-evaluation equation or the eight predicates.
+They remain explicitly unbound; native dismissal cannot be
+constructed from these local data alone.
+
+### Verification and exact cut
+
+[scripts/check_qef_recursive_witness.py](../../scripts/check_qef_recursive_witness.py):
+a32e3355bf6cd9d8686eab40660906d775001716 and
+1efeda5c0d5cfdee81f6f8eb21a94d636a1479b0.
+Final local executed bytes match Git blob
+5c10bee25be5e14d47c5c66cd8602bb2683b2a2d.
+OPENBLAS_NUM_THREADS=1 timeout 90s local Python, 3082 checks PASS:
+3000 exact inverse comparisons; 4 complete reference replays and
+4 content identities; 36 altered arithmetic, 12 altered SSP,
+4 altered zero-mode, 4 altered encoding, 3 protected source conflicts,
+3 unavailable dependencies; wrong invitation, omitted designated
+parent, altered root fact, incomplete synthesis, reversed bundle
+order controls; full JSON roundtrip from trusted root, path and
+phase distinction, cancellation and shared ancestry.
+Producer uses divmod; separate replay uses Fraction and explicitly
+scans all rules. Independent implementation path, not independent
+external checker/person. Verify_bundle accepts a supplied finite
+topologically ordered inventory from its trusted root; it does not
+prove every possible invitation has been fulfilled.
+
+Local standalone DASHI_recursive_witness_lab.html and JSON bundle
+delivered in chat, plus generator/checker. Synchronized arithmetic,
+signed SSP, converse, phase and decimal/conductor observation, relay
+guard and provenance diamond. Chromium in-memory page verification
+passed all four witnesses and three browser rejection modes, mobile
+width, inverse decimal transport; rendered desktop inspected.
+Direct file navigation blocked by environment; browser crypto.subtle
+unavailable during in-memory test, Python SHA-256 replay executed.
+Prior geometry atlases remain unmodified, linked as companion views;
+not merged into this standalone HTML. No external relay publication.
+
+Remaining: bind actual QEF source evaluator/encoding and eight
+predicates; Redding's source Q-square admissibility; concrete
+independent checker/identity, publication and permission receipts;
+checked interpretation of numeric and content-addressed receipts;
+collective source-specific face and memory evidence (not implied
+by the fixture); incremental general nonlinear acquisition and
+infinite admitted continuation; native kernel/runtime acceptance.
+No CI, subagents, master merge, Clay or Monster representation
+promotion. No changes to other branches.
