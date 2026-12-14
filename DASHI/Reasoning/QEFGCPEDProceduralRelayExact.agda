@@ -885,3 +885,64 @@ module RecursiveWitness
     blockedPolicy : ∀ {w} → (Permissible → ⊥) →
       AuthorizedAnswer w → ⊥
     blockedPolicy refused receipt = refused (AuthorizedAnswer.safePlan receipt)
+
+
+    -- Bind the observed success/failure gate to actual evidence.
+    -- This is a conservative broker: the proposed demand and the
+    -- complete optional response must both respect the fixed policy.
+    record AuthorizedBroker : Set where
+      field
+        gate : Witness → Bool
+        gateSafe : NoExtra gate
+        answerSafe : Permissible
+        sound : (w : Witness) → gate w ≡ true →
+          MayObserve recipient scope w × Checked w (demand w)
+
+    publish : AuthorizedBroker → Witness → Maybe Outcome
+    publish broker = response (AuthorizedBroker.gate broker)
+
+    publishSafe : (broker : AuthorizedBroker) → NoExtra (publish broker)
+    publishSafe broker = responseSafe (AuthorizedBroker.gate broker)
+      (AuthorizedBroker.gateSafe broker) (AuthorizedBroker.answerSafe broker)
+
+    successGate : (gate : Witness → Bool) (w : Witness) (o : Outcome) →
+      response gate w ≡ just o → gate w ≡ true
+    successGate gate w o with gate w
+    ... | true = λ _ → refl
+    ... | false = λ ()
+
+    successValue : (gate : Witness → Bool) (w : Witness) (o : Outcome) →
+      response gate w ≡ just o → demand w ≡ o
+    successValue gate w o with gate w
+    ... | true = λ { refl → refl }
+    ... | false = λ ()
+
+    publishedAnswerRequiresEvidence :
+      (broker : AuthorizedBroker) (w : Witness) (o : Outcome) →
+      publish broker w ≡ just o →
+      MayObserve recipient scope w × Checked w o
+    publishedAnswerRequiresEvidence broker w o eq =
+      proj₁ receipts , subst (Checked w) valueEq (proj₂ receipts)
+      where
+      receipts : MayObserve recipient scope w × Checked w (demand w)
+      receipts = AuthorizedBroker.sound broker w
+        (successGate (AuthorizedBroker.gate broker) w o eq)
+      valueEq : demand w ≡ o
+      valueEq = successValue (AuthorizedBroker.gate broker) w o eq
+
+    -- Necessary status condition for ANY policy-safe optional response.
+    present : Maybe Outcome → Bool
+    present nothing = false
+    present (just _) = true
+
+    statusExact : (gate : Witness → Bool) (w : Witness) →
+      present (response gate w) ≡ gate w
+    statusExact gate w with gate w
+    ... | true = refl
+    ... | false = refl
+
+    safeResponseRequiresSafeStatus : (gate : Witness → Bool) →
+      NoExtra (response gate) → NoExtra gate
+    safeResponseRequiresSafeStatus gate safe x y same =
+      trans (sym (statusExact gate x))
+        (trans (cong present (safe x y same)) (statusExact gate y))
