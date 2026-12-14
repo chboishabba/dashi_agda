@@ -2,7 +2,7 @@
 // Johl Brown / DASHI, agent-assisted. Original row-anchored owner demand with mandatory blocker union. Scoped only.
 const G=require('./check_pnp_bidi_partition_synthesis_20261214.js'),old=require('./receipts/pnp_collective_owner_escape_20261214.json').results;
 function anchored(n,C,P,L,cap=10000000,mode='base'){
- let work=0,stop=Symbol(),pay=(v=1)=>{if(v>cap-work)throw stop;work+=v},metrics={nodes:0,checks:0,memo:0,deadRows:0,mandatoryPrunes:0,maxRemoved:0,bestDebt:null,jointChecks:0,jointPrunes:0,jointBranches:0,terminalCalls:0,terminalOwnerSets:0,terminalNodes:0,terminalChecks:0,ownerNodes:0,ownerMemo:0,ownerBranches:0,ownerEmpty:0};
+ let work=0,stop=Symbol(),pay=(v=1)=>{if(v>cap-work)throw stop;work+=v},metrics={nodes:0,checks:0,memo:0,deadRows:0,mandatoryPrunes:0,maxRemoved:0,bestDebt:null,jointChecks:0,jointPrunes:0,jointBranches:0,terminalCalls:0,terminalOwnerSets:0,terminalNodes:0,terminalChecks:0,ownerNodes:0,ownerMemo:0,ownerBranches:0,ownerEmpty:0,transportUpdates:0,transportRowChecks:0,transportDomainScans:0,transportCoreHits:0,transportCoreStored:0,transportCoreChecks:0,transportCoreEvictions:0};
  const bit=i=>1n<<BigInt(i),pop=x=>{let k=0;for(;x;x&=x-1n){pay();k++}return k};
  try{
   if(!Number.isSafeInteger(cap)||cap<0||!Number.isInteger(L)||L<0||P.length!==n/3-1)throw Error("parameters");
@@ -11,10 +11,73 @@ function anchored(n,C,P,L,cap=10000000,mode='base'){
   const H=full^occ;
   for(let j=0;j<C.length;j++){let a=0n,b=0n;for(let r of C[j]){pay();a|=bit(r);if(owner[r]>=0)b|=bit(owner[r]);if(!S.has(j))post[r].push(j)}mask[j]=a;block[j]=b}
   const seen=new Set(),path=[];
-  function go(I,R,F,rc){
+  // Fixed source/packing session: original-ID posting bitsets and owner incidence.
+  const useTransport=mode==="transport"||mode==="transportCore";
+  let classes=[0n,0n,0n,0n],avail=0n,pbits=[],obits=[],collision=[],ids=new Map(),cores=new Map();
+  if(useTransport){
+   pbits=Array(n).fill(0n);obits=Array(P.length).fill(0n);pay(n+P.length);
+   for(let j=0;j<C.length;j++){pay();if(S.has(j))continue;let v=bit(j);ids.set(v,j);avail|=v;classes[pop(block[j])]|=v;
+    for(let r of C[j]){pay();pbits[r]|=v}
+    for(let b=block[j];b;b&=b-1n){pay();obits[(b&-b).toString(2).length-1]|=v}
+   }
+   for(let j=0;j<C.length;j++){pay();let m=0n;for(let r of C[j]){pay();m|=pbits[r]}collision[j]=m}
+  }
+  function update(K,E){let T=K;
+   for(let b=E;b;b&=b-1n){pay(4);metrics.transportUpdates++;let a=obits[(b&-b).toString(2).length-1];T=[(T[0]&~a)|(T[1]&a),(T[1]&~a)|(T[2]&a),(T[2]&~a)|(T[3]&a),T[3]&~a]}
+   return T
+  }
+  // A core is a row set plus the exact surviving relevant posting
+  // masks at discovery. It is reusable at the same R,b if these rows
+  // are unpaid and their relevant availability only shrank.
+  function remember(R,Q,rows){
+   if(mode!=="transportCore")return;
+   let k=R.toString(),list=cores.get(k);if(!list){pay();if(cores.size>=1024){cores.delete(cores.keys().next().value);metrics.transportCoreEvictions++}list=[];cores.set(k,list)}
+   pay(rows.length+1);if(list.length>=4){list.shift();metrics.transportCoreEvictions++}list.push({Q,rows});metrics.transportCoreStored++
+  }
+  function known(R,Q,A){
+   if(mode!=="transportCore")return false;
+   pay();let list=cores.get(R.toString());if(!list)return false;
+   for(let c of list){pay();metrics.transportCoreChecks++;if((Q&c.Q)!==c.Q)continue;let ok=true;for(let q of c.rows){pay();if((A&q.relevant&~q.live)!==0n){ok=false;break}}if(ok){metrics.transportCoreHits++;return true}}
+   return false
+  }
+
+  function go(I,R,F,rc,K,A){
    pay();metrics.nodes++;metrics.maxRemoved=Math.max(metrics.maxRemoved,rc);let unpaid=F&~I,debt=rc-path.length;metrics.bestDebt=metrics.bestDebt===null?debt:Math.min(metrics.bestDebt,debt);
    if(!unpaid){let chosen=P.filter((_,i)=>!(R&bit(i))).concat(path),rows=new Uint8Array(n);pay(P.length+n);for(let j of chosen)for(let r of C[j]){pay();rows[r]++}if(chosen.length!==n/3||!rows.every(x=>x===1))throw Error("original gain replay");return {chosen,removed:P.filter((_,i)=>R&bit(i)),added:path.slice()}}
    if(seen.has(I)){metrics.memo++;return null}
+   if(useTransport&&L-rc<=1){
+    metrics.terminalCalls++;
+    if(known(R,unpaid,A)){seen.add(I);return null}
+    let budget=L-rc,eligible=K[0]|(budget?K[1]:0n),candidates=0n,required=null,explain=[],Q=0n;
+    for(let a=unpaid;a;a&=a-1n){
+     pay();metrics.transportRowChecks++;let r=(a&-a).toString(2).length-1,rel=pbits[r]&eligible,live=rel&A;
+     if(live&K[0]){if(required===null&&budget)for(let v=live&K[1];v;v&=v-1n){pay();metrics.transportDomainScans++;candidates|=block[ids.get(v&-v)]&~R}continue}
+     let extra=0n;for(let v=live;v;v&=v-1n){pay();metrics.transportDomainScans++;extra|=block[ids.get(v&-v)]&~R}
+     if(required===null||((required&extra)!==required)){explain.push({relevant:rel,live});Q|=a}
+     required=required===null?extra:required&extra;
+     if(!required){remember(R,Q,explain);seen.add(I);return null}
+    }
+    if(required!==null)candidates=required;
+    // All rows have local support. Reuse exact original free-region
+    // completion with the globally transported available-column bank.
+    function finish(M,E){
+     metrics.terminalOwnerSets++;const fixed=E?update(K,E)[0]:K[0],bank=A&fixed,bad=new Set(),added=[];
+     function fill(N,available){
+      pay();metrics.terminalNodes++;if(!N)return added.slice();if(bad.has(N))return null;
+      let best=null,sz=Infinity;
+      for(let a=N;a;a&=a-1n){pay();let r=(a&-a).toString(2).length-1,v=pbits[r]&available,k=pop(v);if(!k){bad.add(N);return null}if(k<sz){best=v;sz=k}if(sz===1)break}
+      for(let v=best;v;v&=v-1n){pay();let j=ids.get(v&-v);if((mask[j]&N)!==mask[j])throw Error("fixed available footprint");added.push(j);let q=fill(N^mask[j],available&~collision[j]);added.pop();if(q)return q}
+      bad.add(N);return null
+     }
+     let q=fill(M,bank);if(!q)return null;
+     let rr=R|E,chosen=P.filter((_,i)=>!(rr&bit(i))).concat(path,q),rows=new Uint8Array(n);pay(P.length+n);
+     for(let j of chosen)for(let r of C[j]){pay();rows[r]++}if(chosen.length!==n/3||!rows.every(x=>x===1))throw Error("transport replay");
+     return {chosen,removed:P.filter((_,i)=>rr&bit(i)),added:path.concat(q)}
+    }
+    if(required===null){let q=finish(unpaid,0n);if(q)return q}
+    for(let a=candidates;a;a&=a-1n){pay();let e=a&-a,q=finish(unpaid|pm[e.toString(2).length-1],e);if(q)return q}
+    seen.add(I);return null
+   }
    if(mode==="owner2"&&L-rc<=2){
     metrics.terminalCalls++;
     const failed=new Set(),budget=L-rc;
@@ -109,10 +172,10 @@ function anchored(n,C,P,L,cap=10000000,mode='base'){
     options=viable;
    }
    options.sort((a,b)=>(a.joint??a.k)-(b.joint??b.k)||a.k-b.k||a.j-b.j);
-   for(let {j,extra,k} of options){pay();let G=F;for(let b=extra;b;b&=b-1n){pay();G|=pm[(b&-b).toString(2).length-1]}path.push(j);let z=go(I|mask[j],R|extra,G,rc+k);path.pop();if(z)return z}
+   for(let {j,extra,k} of options){pay();let G=F;for(let b=extra;b;b&=b-1n){pay();G|=pm[(b&-b).toString(2).length-1]}path.push(j);let z=go(I|mask[j],R|extra,G,rc+k,useTransport?update(K,extra):undefined,useTransport?A&~collision[j]:undefined);path.pop();if(z)return z}
    seen.add(I);return null
   }
-  let z=go(0n,0n,H,0);return {status:z?"WITNESS":"SCOPED_REFUSED",work,...metrics,...z}
+  let z=go(0n,0n,H,0,classes,avail);return {status:z?"WITNESS":"SCOPED_REFUSED",work,...metrics,...z}
  }catch(e){if(e===stop)return {status:"UNKNOWN",work,...metrics};throw e}
 }
 function campaign(mode='base'){let s=369225,rnd=n=>{s=(Math.imul(s,1664525)+1013904223)>>>0;return(s>>>8)%n},T={fixtures:0,subsets:0,queries:0,positive:0,negative:0,caps:0,mandatoryPrunes:0};
