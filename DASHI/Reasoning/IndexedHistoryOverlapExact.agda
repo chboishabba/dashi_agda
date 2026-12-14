@@ -516,3 +516,78 @@ module PrivateConsumer where
   interactionReadback : (a : Joint.Assignment) →
     interaction a ≡ F.triMul (proj₁ (demand a)) (proj₂ (demand a))
   interactionReadback a = refl
+
+
+------------------------------------------------------------------------
+-- Quadratic consumer contraction after the actual affine chart has
+-- been acquired. Reuse Paper 11's one-axis quadratic population and
+-- the C3 histogram owner, not a second spectral algebra.
+-- General congruence diagonalization and its source-chart certificates
+-- are separate receiver obligations (reference checker).
+------------------------------------------------------------------------
+
+import DASHI.Mathematics.Complexity.PNPQuadraticMobiusExact as Quad
+import DASHI.Mathematics.Complexity.PNPSignedCharacterTailExact as Hist
+import DASHI.Mathematics.Complexity.PNPDualSyndromeFourierExact as Dual
+import DASHI.Mathematics.Complexity.PNPF3SyndromeBoundaryExact as Syndrome
+import Data.Vec.Base as Vec
+import Data.Rational.Base as Rat
+
+module QuadraticPhaseFold where
+
+  T : Set
+  T = Base.TriTruth
+
+  Coeff : Set
+  Coeff = T × T
+
+  axis : Coeff → Hist.Hist
+  axis (a , b) = Quad.axisQuad a b
+
+  axisMass : (p : Coeff) → Syndrome.mass (axis p) ≡ Dual.three
+  axisMass (Base.tri-low , Base.tri-low) = refl
+  axisMass (Base.tri-low , Base.tri-mid) = refl
+  axisMass (Base.tri-low , Base.tri-high) = refl
+  axisMass (Base.tri-mid , Base.tri-low) = refl
+  axisMass (Base.tri-mid , Base.tri-mid) = refl
+  axisMass (Base.tri-mid , Base.tri-high) = refl
+  axisMass (Base.tri-high , Base.tri-low) = refl
+  axisMass (Base.tri-high , Base.tri-mid) = refl
+  axisMass (Base.tri-high , Base.tri-high) = refl
+
+  fold : ∀ {n} → Vec.Vec Coeff n → Hist.Hist
+  fold Vec.[] = Dual.phase Base.tri-low
+  fold (p Vec.∷ ps) = Hist.conv (axis p) (fold ps)
+
+  foldMass : ∀ {n} (ps : Vec.Vec Coeff n) →
+    Syndrome.mass (fold ps) ≡ Dual.pow3 n
+  foldMass Vec.[] = refl
+  foldMass (p Vec.∷ ps)
+    rewrite Syndrome.massProduct (axis p) (fold ps)
+          | axisMass p | foldMass ps = refl
+
+  -- A linear phase on the quadratic radical cancels the nontrivial
+  -- character without making the underlying coordinate set empty.
+  radicalMidA : Hist.ca (axis (Base.tri-low , Base.tri-mid)) ≡ Rat.0ℚ
+  radicalMidA = refl
+
+  radicalMidB : Hist.cb (axis (Base.tri-low , Base.tri-mid)) ≡ Rat.0ℚ
+  radicalMidB = refl
+
+  radicalHighA : Hist.ca (axis (Base.tri-low , Base.tri-high)) ≡ Rat.0ℚ
+  radicalHighA = refl
+
+  radicalHighB : Hist.cb (axis (Base.tri-low , Base.tri-high)) ≡ Rat.0ℚ
+  radicalHighB = refl
+
+  radicalCancels : (h : Hist.Hist) →
+    (Hist.ca (Hist.conv (axis (Base.tri-low , Base.tri-mid)) h) ≡ Rat.0ℚ) ×
+    (Hist.cb (Hist.conv (axis (Base.tri-low , Base.tri-mid)) h) ≡ Rat.0ℚ)
+  radicalCancels h = Dual.zeroCharacterLeft
+    (axis (Base.tri-low , Base.tri-mid)) h radicalMidA radicalMidB
+
+  -- The retained phase population supplies the actual total mass
+  -- alongside both character coordinates. A character alone is not
+  -- an existence witness.
+  phaseSummary : Hist.Hist → Rat.ℚ × (Rat.ℚ × Rat.ℚ)
+  phaseSummary h = Syndrome.mass h , (Hist.ca h , Hist.cb h)
