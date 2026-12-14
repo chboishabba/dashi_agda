@@ -2138,3 +2138,17 @@ theorem magneticBlockRelativeSaturation (u c : ℝ)
   simpa [mul_comm] using h
 
 end DASHI.YM.ScalarScoreTime
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- TG182 NP3: dimensionless Mehler ratio polynomial on a complete
+coupled mode, not a physical continuum spectral estimate. -/
+theorem neutralPatchMehlerPolynomial (d r : ℝ) :
+    2*r*(1+d/2)-(1+r^2) = d*r-r^2+2*r-1 := by ring
+
+/-- TG182 NP4: three independent colour components in the limiting
+Gaussian kernel. The actual Wick moment identities are analytic inputs. -/
+theorem neutralPatchWickCoefficient (v w c : ℝ) :
+    (3*(v*w+2*c^2)+6*v*w)/4-9*v*w/4 = 3*c^2/2 := by ring
+
+end DASHI.YM.ScalarScoreTime
