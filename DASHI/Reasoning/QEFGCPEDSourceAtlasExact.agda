@@ -176,3 +176,14 @@ connectedReferenceFirstImplementation = Time.first-implementation-receipt
   "check_qef_gcped_connected_transport.py" "4513016d71fbb69bd5933508ea710b5de8810974"
   "2026-12-14T02:03:04Z" "2026-12-14T13:03:04+11:00" "Australia/Melbourne"
   Time.compilerImplemented Time.sourceCommittedOnly
+
+-- New source inspected on 14 December; preserve original six-post atlas.
+plateXIXSource : Source.AttributedSource
+plateXIXSource = Source.mkNoDOISource
+  "JD Redding (@JDRedding)"
+  "PLATE XIX - Monstrous Moonshine & The Triadic Converse Reconstruction"
+  "Domain-papers PR 1, head b36d3f302feb8c43d583e59a216eb61e667f9674" "2026"
+  "https://github.com/JDRedding/Domain-papers/pull/1/changes#diff-a602e25767f883099c6deacbe43132c7b3ff03a8ebb29c6b90aa7262a92fcd73"
+  Source.communitySource
+  "Explicit forward S-O-I-S and converse S-I-O-S; unresolved Q-square; distinguishes geometric reversal, inversion, evaluation, encoding, admissibility and reconstruction. DASHI selected operational realization is not attributed to Redding."
+  Source.publicAttribution
