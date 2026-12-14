@@ -939,3 +939,9 @@ Protected cubic repair preserves the actual compatible residual using the six-di
 Literal balanced potential space on K3,3,3: of296010 size-six locks,130320 arbitrary,153720 rank5,11970 rank4. No physical kinetic or calibrated Yukawa/CKM acceptance.
 
 [Proof and source ledger](../../proofs/Portfolio79BalancedPotentialCollectiveAcquisition20261214.md).
+
+### Portfolio pass 80 — constructive compatibility (14 December 2026)
+
+Complete finite balanced repair admits rational lock RHS constructively, preserving the original fit residual or returning exact refusal. 5475 compatible witnesses verified. No physical kinetic normalization, calibrated Yukawa/CKM or minimum-norm acceptance.
+
+[Proof and source ledger](../../proofs/Portfolio80ConstructiveCompatibility20261214.md).

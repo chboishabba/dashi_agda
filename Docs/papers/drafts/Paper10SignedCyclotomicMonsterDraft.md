@@ -1079,3 +1079,9 @@ A finite character observer must refine by admitted future partial-action define
 Finite guarded shortest distinguishing words retain original action labels and definedness, not authentic Monster action or Griess realization.
 
 [Proof and source ledger](../../proofs/Portfolio79BalancedPotentialCollectiveAcquisition20261214.md).
+
+### Portfolio pass 80 — constructive compatibility (14 December 2026)
+
+Simultaneous finite observer restrictions require common component-constant demand, retaining original chart and definedness. No authentic Monster/Griess realization or native acceptance.
+
+[Proof and source ledger](../../proofs/Portfolio80ConstructiveCompatibility20261214.md).

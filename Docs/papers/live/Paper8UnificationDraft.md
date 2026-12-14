@@ -1207,3 +1207,9 @@ For finite deterministic partial actions, an explicitly distinguished absorbing 
 Reverse BFS on finite deterministic guarded pairs acquires shortest original separating words, not just partition classes. Actual relational admission and native lifecycle separate.
 
 [Proof and source ledger](../../proofs/Portfolio79BalancedPotentialCollectiveAcquisition20261214.md).
+
+### Portfolio pass 80 — constructive compatibility (14 December 2026)
+
+Simultaneous deterministic policy restrictions permit exactly observers constant on connected components of the union of fibre equivalences. Non-descent yields a same-policy collision. This selected conjunction is not a grant union, actual authority or relational stage admission; preserve original guarded Repair requirements.
+
+[Proof and source ledger](../../proofs/Portfolio80ConstructiveCompatibility20261214.md).

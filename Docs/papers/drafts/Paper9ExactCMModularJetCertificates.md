@@ -2749,3 +2749,9 @@ Conditional finite guarded action consumers may retain the coarsest future obser
 Declared finite deterministic chart actions admit shortest separating words with explicit definedness; original analytic and backend acquisition not inferred. RH selected-W/FarExact remain separate.
 
 [Proof and source ledger](../../proofs/Portfolio79BalancedPotentialCollectiveAcquisition20261214.md).
+
+### Portfolio pass 80 — constructive compatibility (14 December 2026)
+
+Admitted finite chart observers under simultaneous restrictions permit only component-constant demand on their union-fibre graph. Original chart, definedness and representative readback remain required; no CM/analytic or backend admission. RH selected-W/FarExact separate.
+
+[Proof and source ledger](../../proofs/Portfolio80ConstructiveCompatibility20261214.md).

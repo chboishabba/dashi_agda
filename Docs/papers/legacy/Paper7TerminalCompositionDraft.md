@@ -863,3 +863,9 @@ Actual positive-boundary signed requirements survive literal deletion only when 
 Shortest original separating words arise from guarded pair-graph reverse BFS. Positive boundary union-counted resource tests on29 PNP states yielded zero selected-pair bound. No universal producer.
 
 [Proof and source ledger](../../proofs/Portfolio79BalancedPotentialCollectiveAcquisition20261214.md).
+
+### Portfolio pass 80 — constructive compatibility (14 December 2026)
+
+Finite original repair returns a witness or backward annihilator. Named positive-demand conflict exclusions are sound by induction on the retained live domain (1200 controls); fixed point is not global existence. Specialist reports all75 historical conditioned queries locally resolved; no full64 or universal producer.
+
+[Proof and source ledger](../../proofs/Portfolio80ConstructiveCompatibility20261214.md).

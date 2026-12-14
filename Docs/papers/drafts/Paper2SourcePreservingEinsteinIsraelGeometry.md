@@ -1186,3 +1186,9 @@ The same original rank-one metric revision has an exact Schur complement inertia
 Conditional finite-rank update signature and inverse follow from -C^-1-U^T g^-1 U. Actual coupled evolution remains open; no fresh numerical multirank checks.
 
 [Proof and source ledger](../../proofs/Portfolio79BalancedPotentialCollectiveAcquisition20261214.md).
+
+### Portfolio pass 80 — constructive compatibility (14 December 2026)
+
+Finite-rank singular chart directions have exact two-way lowering via the small Schur kernel. Analytical conditional result only, not actual coupled evolution or multirank numerical acceptance.
+
+[Proof and source ledger](../../proofs/Portfolio80ConstructiveCompatibility20261214.md).
