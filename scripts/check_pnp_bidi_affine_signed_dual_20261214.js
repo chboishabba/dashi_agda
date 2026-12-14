@@ -1,14 +1,14 @@
 'use strict';
 // Johl Brown / DASHI, ChatGPT-assisted. Classical GF(3) elimination, original row provenance; extension of check_pnp_source_affine_faces_20261214.js and check_pnp_bidi_signed_original_core_20261214.js at 3e5ae7e51ea1e9f509594683b93d16fcaa3e1df5. No unconditional acquisition or clock bound.
-function dual(n,C,pins,support,limit=10000000){
+function dual(n,C,pins,support,limit=10000000,target=Array(n).fill(1)){
  const m=C.length,W=1+Math.ceil((n+m+1)/32),stop=Symbol(),bit=i=>1n<<BigInt(i),idx=b=>b.toString(2).length-1,mod=x=>(x%3+3)%3;let work=0,rank=0;
  const pay=(k=1)=>{if(k>limit-work)throw stop;work+=k},ck=(v,s)=>{if(!v)throw Error(s)},out=(status,extra={})=>({status,work,rank,...extra});
  function add(p,q,r,s){pay(W);let a=~(p|q),b=~(r|s);return [(p&b)|(a&r)|(q&s),(q&b)|(a&s)|(p&r)]}
  function subtract(a,b,sign){let [p,q]=add(a.p,a.q,sign===1?b.q:b.p,sign===1?b.p:b.q),[u,v]=add(a.u,a.v,sign===1?b.v:b.u,sign===1?b.u:b.v);return {p,q,u,v}}
  function normalize(a,k){pay(W);return a.p&k?a:{p:a.q,q:a.p,u:a.v,v:a.u}}
  try{
-  ck(Number.isSafeInteger(limit)&&limit>=0&&Number.isSafeInteger(n)&&n>=0,"input");pay(n+m+pins.length+support.length);
-  let P=new Set(pins),B=new Set(support),F=new Set(),fmask=0n,rows=Array(n).fill(0n),rhs=Array(n).fill(1),R=bit(m);
+  ck(Number.isSafeInteger(limit)&&limit>=0&&Number.isSafeInteger(n)&&n>=0&&target.length===n&&target.every(v=>Number.isSafeInteger(v)&&v>=0),"input");pay(n+m+pins.length+support.length);
+  let P=new Set(pins),B=new Set(support),F=new Set(),fmask=0n,rows=Array(n).fill(0n),rhs=target.map(mod),R=bit(m);
   ck(P.size===pins.length&&B.size===support.length&&support.every(j=>Number.isInteger(j)&&j>=0&&j<m)&&pins.every(j=>B.has(j)),"assumptions");
   for(let j of B){pay(W);if(!P.has(j)){F.add(j);fmask|=bit(j)}}
   for(let j=0;j<m;j++){pay();let seen=new Set();for(let r of C[j]){pay(W);ck(Number.isInteger(r)&&r>=0&&r<n&&!seen.has(r),"incidence");seen.add(r);if(P.has(j))rhs[r]=mod(rhs[r]-1);else if(F.has(j))rows[r]|=bit(j)}}
@@ -31,17 +31,17 @@ function dual(n,C,pins,support,limit=10000000){
   }
   // Canonical affine section (nonpivots=0); accept only full integer replay.
   let Y=pins.slice(),boolean=true;for(let [k,a] of done){pay(W);if(a.q&R){boolean=false;break}if(a.p&R)Y.push(idx(k))}
-  if(boolean){let count=Array(n).fill(0);pay(n+Y.length);for(let j of Y)for(let r of C[j]){pay();count[r]++}if(count.every(v=>v===1))return out("WITNESS",{chosen:Y})}
+  if(boolean){let count=Array(n).fill(0);pay(n+Y.length);for(let j of Y)for(let r of C[j]){pay();count[r]++}if(count.every((v,r)=>v===target[r]))return out("WITNESS",{chosen:Y})}
   return out("OPEN");
  }catch(e){if(e===stop)return out("UNKNOWN");throw e}
 }
 
-function verify(n,C,pins,support,z){
+function verify(n,C,pins,support,z,target=Array(n).fill(1)){
  const P=new Set(pins),B=new Set(support),mod=x=>(x%3+3)%3;
- if(z.status==="WITNESS"){let Y=new Set(z.chosen),count=Array(n).fill(0);if(Y.size!==z.chosen.length||pins.some(j=>!Y.has(j))||z.chosen.some(j=>!B.has(j)))return false;for(let j of Y)for(let r of C[j])count[r]++;return count.every(v=>v===1)}
+ if(z.status==="WITNESS"){let Y=new Set(z.chosen),count=Array(n).fill(0);if(Y.size!==z.chosen.length||pins.some(j=>!Y.has(j))||z.chosen.some(j=>!B.has(j)))return false;for(let j of Y)for(let r of C[j])count[r]++;return count.every((v,r)=>v===target[r])}
  if(z.status!=="CORE")return z.status==="OPEN"||z.status==="UNKNOWN";
  if(z.lambda.length!==n||!z.lambda.every(v=>v===0||v===1||v===2))return false;
- let a=C.map(c=>mod(c.reduce((s,r)=>s+z.lambda[r],0))),b=mod(z.lambda.reduce((s,v)=>s+v,0)-pins.reduce((s,j)=>s+a[j],0)),plus=[],minus=[];
+ let a=C.map(c=>mod(c.reduce((s,r)=>s+z.lambda[r],0))),b=mod(z.lambda.reduce((s,v,r)=>s+v*target[r],0)-pins.reduce((s,j)=>s+a[j],0)),plus=[],minus=[];
  for(let j=0;j<C.length;j++){if(P.has(j)){if(a[j])plus.push(j)}else if(!B.has(j)){if(a[j])minus.push(j)}else if(a[j]!==Number(j===z.forced))return false}
  if(JSON.stringify(plus)!==JSON.stringify(z.plus)||JSON.stringify(minus)!==JSON.stringify(z.minus))return false;
  return z.kind==="affine"?z.forced===null&&b!==0:z.kind==="boolean"&&B.has(z.forced)&&!P.has(z.forced)&&b===2;
