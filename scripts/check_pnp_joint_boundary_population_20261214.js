@@ -1,7 +1,7 @@
 'use strict';
 // Johl Brown / DASHI, agent-assisted. Original row payment population and complementary boundary meet.
 // Classical parity graph and exact subset DP; conditional on supplied boundary and banks.
-function jointBoundary(n,C,U,V,B,cap=10000000){
+function jointBoundary(n,C,U,V,B,cap=10000000,mode='separate'){
  let work=0,stop=Symbol(),pay=(v=1)=>{if(v>cap-work)throw stop;work+=v},ck=(b,m)=>{if(!b)throw Error(m)},metrics={components:0,forwardProfiles:0,backwardProfiles:0,joins:0,peak:0};
  const bit=i=>1n<<BigInt(i);
  try{
@@ -28,6 +28,33 @@ function jointBoundary(n,C,U,V,B,cap=10000000){
    let H=new Map([[0n,{count:1n,chosen:0n}]]);
    for(let f of fs){pay();let next=new Map();for(let [a,x] of H)for(let b of f){pay();metrics.joins++;if(a&b.mask)continue;let k=a|b.mask,y=next.get(k);if(y)y.count+=x.count;else next.set(k,{count:x.count,chosen:x.chosen|b.chosen})}H=next;metrics.peak=Math.max(metrics.peak,H.size);if(!H.size)break}return H
   }
+  if(mode==="fused"){
+   // Retain original IDs in a common bit address space. A boundary row
+   // is retired only after its final possible contributing factor.
+   let fs=factors.concat(vm.map((mask,i)=>[{mask:0n,chosen:0n},{mask,chosen:bit(m+i)}])).map(opts=>({opts,support:opts.reduce((a,b)=>a|b.mask,0n)}));
+   let counts=new Int32Array(br.length);pay(br.length);
+   function bits(v){let a=[];for(let i=0;i<br.length;i++){pay();if(v&bit(i))a.push(i)}return a}
+   for(let f of fs){f.rows=bits(f.support);for(let r of f.rows){pay();counts[r]++}}
+   if(counts.some(c=>c===0))return result("REFUSED",{reason:"missing joint support",count:"0"});
+   let H=new Map([[0n,{count:1n,chosen:0n}]]),active=0n,frontierWidth=0,retired=0;
+   while(fs.length){
+    let pick=-1,best=Infinity;
+    for(let i=0;i<fs.length;i++){
+     pay();let score=0;for(let r of fs[i].rows){pay();if(counts[r]===1)score-=Number((active&bit(r))!==0n);else if(!(active&bit(r)))score++}
+     if(score<best){best=score;pick=i}
+    }
+    let f=fs.splice(pick,1)[0],retire=0n;
+    for(let r of f.rows){pay();if(--counts[r]===0){retire|=bit(r);retired++}}
+    active=(active|f.support)&~retire;frontierWidth=Math.max(frontierWidth,bits(active).length);
+    let next=new Map();
+    for(let [a,x] of H)for(let b of f.opts){pay();metrics.joins++;if(a&b.mask)continue;let k=a|b.mask;if((k&retire)!==retire)continue;k&=~retire;let y=next.get(k);if(y)y.count+=x.count;else next.set(k,{count:x.count,chosen:x.chosen|b.chosen})}
+    H=next;metrics.peak=Math.max(metrics.peak,H.size);if(!H.size)return result("REFUSED",{reason:"empty joint frontier",count:"0",frontierWidth,retired});
+   }
+   ck(retired===br.length&&H.size===1&&H.has(0n),"complete frontier retirement");
+   let h=H.get(0n),chosen=[];for(let i=0;i<m+vi.length;i++){pay();if(h.chosen&bit(i))chosen.push(i<m?ui[i]:vi[i-m])}
+   let rows=new Int32Array(n);pay(n);for(let j of chosen)for(let r of C[j]){pay();rows[r]++}ck(chosen.length===n/3&&rows.every(v=>v===1),"fused original replay");
+   return result("WITNESS",{count:h.count.toString(),chosen,frontierWidth,retired})
+  }
   // Pinned / single-option and large boundary masks first, deterministic.
   factors.sort((a,b)=>a.length-b.length);
   const H=fold(factors);metrics.forwardProfiles=H.size;
@@ -41,7 +68,7 @@ function jointBoundary(n,C,U,V,B,cap=10000000){
 }
 function campaign(){
  let seed=369117,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n};
- let T={fixtures:0,subsets:0,queries:0,capChecks:0,witnesses:0,refusals:0,multiple:0,peak:0};
+ let T={fixtures:0,subsets:0,queries:0,capChecks:0,witnesses:0,refusals:0,multiple:0,peak:0,fusedPeak:0,fusedQueries:0,fusedCaps:0};
  for(let t=0;t<600;t++){
   let n=3*(2+rnd(3)),C=[],U=[],V=[],k=n/3;
   for(let a=0;a<2;a++){let p=Array.from({length:n},(_,i)=>i);for(let i=n-1;i>0;i--){let j=rnd(i+1);[p[i],p[j]]=[p[j],p[i]]}for(let i=0;i<k;i++){U.push(C.length);C.push(p.slice(3*i,3*i+3))}if(t%3!==0)C[U[a*k]][0]=C[U[a*k+1]][0]}
@@ -50,7 +77,7 @@ function campaign(){
   for(let l=0;l<=V.length;l++){
    let v=V.slice(0,l),bank=U.concat(v),count=0;
    for(let mask=0;mask<2**bank.length;mask++){T.subsets++;let rows=new Int8Array(n),k2=0;for(let i=0;i<bank.length;i++)if(mask>>i&1){k2++;for(let r of C[bank[i]])rows[r]++}if(k2===k&&rows.every(x=>x===1))count++}
-   let z=jointBoundary(n,C,U,v,[...B],1e7);if(z.count!==String(count)||z.status!==(count?"WITNESS":"REFUSED"))throw Error("oracle "+JSON.stringify({t,l,z,count}));if(jointBoundary(n,C,U,v,[...B],z.work-1).status!=="UNKNOWN")throw Error("cap");T.queries++;T.capChecks++;T.witnesses+=Number(count>0);T.refusals+=Number(count===0);T.multiple+=Number(count>1);T.peak=Math.max(T.peak,z.peak)
+   let z=jointBoundary(n,C,U,v,[...B],1e7);if(z.count!==String(count)||z.status!==(count?"WITNESS":"REFUSED"))throw Error("oracle "+JSON.stringify({t,l,z,count}));if(jointBoundary(n,C,U,v,[...B],z.work-1).status!=="UNKNOWN")throw Error("cap");let g=jointBoundary(n,C,U,v,[...B],1e7,'fused');if(g.count!==String(count)||g.status!==z.status)throw Error('fused oracle');if(jointBoundary(n,C,U,v,[...B],g.work-1,'fused').status!=='UNKNOWN')throw Error('fused cap');T.fusedQueries++;T.fusedCaps++;T.fusedPeak=Math.max(T.fusedPeak,g.peak);T.queries++;T.capChecks++;T.witnesses+=Number(count>0);T.refusals+=Number(count===0);T.multiple+=Number(count>1);T.peak=Math.max(T.peak,z.peak)
   }T.fixtures++
  }
  return T
