@@ -3026,5 +3026,15 @@
     "validation": "48 isolated component checks, 64 directional jets, four posterior Hessian checks and 186 collar solves passed. TG129–132 and 47,778 earlier regression assertions passed. Scalar Lean source only. No kernel replay or independent acceptance.",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "latestInnovationOrbitScoreTG134": {
+    "entryHead": "1cf0b06f18a396f3db114758d70f84057e9d21d5",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408InnovationOrbitScore20261214.md",
+    "derived": "IO1–10 next-reveal weighted divergence difference; vector score martingale; finite local common-reference orbit-score removal on upper HJ6 segment; relative curvature score good/bad budget.",
+    "remaining": "Signed input-dependent diffuse curvature/innovation mixed coupling plus direct derivative increments, lower heat segment, or alternative strict BC5/B2/L5 route. Source/group/same-H/acceptance unchanged.",
+    "validation": "5030 exact rational/symbolic assertions PASS; executed checker blob 980470818c2f46f751353cea2f5bd53543f8e032; no continuous Wilson integration or kernel replay",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }
