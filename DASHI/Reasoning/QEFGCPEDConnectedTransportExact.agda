@@ -55,6 +55,8 @@ import DASHI.Interop.PrimeLaneStage12ActionAdapter as Adapter
 import DASHI.Foundations.Base369MobiusTransport as Mobius
 import DASHI.Biology.HalfChartNineRingQuotientExact as Half
 import DASHI.Moonshine.Monster196884FibreInterferenceExact as MonsterFibre
+import DASHI.Moonshine.Base369ZetaHeisenbergFiftyFourCarrierExact as Zeta54
+import DASHI.Wikimedia.ShemZeta54ZeroGluingExact as Shem53
 import DASHI.Programmes.FRACDASHNumericInterpreterTargetExact as FRACTRAN
 
 
@@ -4626,3 +4628,235 @@ atlasOneNativeIntermediate = refl
 
 atlasSevenNativeIntermediate : nativeMacroActive (atlasNative Atlas12.atlas-7) ≡ false
 atlasSevenNativeIntermediate = refl
+
+
+------------------------------------------------------------------------
+-- [111] axial projection of the ORIGINAL 27-address cube. Offset
+-- integer differences (not F3 differences) retain the 19 planar keys.
+-- The new chart is a display/coordinate weld, not a braid isotopy.
+------------------------------------------------------------------------
+
+projectionTritRank : SSP.SSPTrit → Nat
+projectionTritRank SSP.sspNegOne = 0
+projectionTritRank SSP.sspZero = 1
+projectionTritRank SSP.sspPosOne = 2
+
+cubeProjectionDifference : SSP.SSPTrit → SSP.SSPTrit → Nat
+cubeProjectionDifference a b = (projectionTritRank a + 2) ∸ projectionTritRank b
+
+CubeProjectionKey : Set
+CubeProjectionKey = Nat × Nat
+
+cubeDiagonalProjection : Fabric.Ternary27Point → CubeProjectionKey
+cubeDiagonalProjection (Fabric.ternary27Point x y z) =
+  cubeProjectionDifference x z , cubeProjectionDifference y z
+
+cubeProjectionKeyEqual : CubeProjectionKey → CubeProjectionKey → Bool
+cubeProjectionKeyEqual (a , b) (c , d) with ambientNatEqual a c
+... | false = false
+... | true = ambientNatEqual b d
+
+cubeProjectionPoints : List Fabric.Ternary27Point
+cubeProjectionPoints = (Fabric.ternary27Point SSP.sspNegOne SSP.sspNegOne SSP.sspNegOne) ∷ (Fabric.ternary27Point SSP.sspNegOne SSP.sspNegOne SSP.sspZero) ∷ (Fabric.ternary27Point SSP.sspNegOne SSP.sspNegOne SSP.sspPosOne) ∷ (Fabric.ternary27Point SSP.sspNegOne SSP.sspZero SSP.sspNegOne) ∷ (Fabric.ternary27Point SSP.sspNegOne SSP.sspZero SSP.sspZero) ∷ (Fabric.ternary27Point SSP.sspNegOne SSP.sspZero SSP.sspPosOne) ∷ (Fabric.ternary27Point SSP.sspNegOne SSP.sspPosOne SSP.sspNegOne) ∷ (Fabric.ternary27Point SSP.sspNegOne SSP.sspPosOne SSP.sspZero) ∷ (Fabric.ternary27Point SSP.sspNegOne SSP.sspPosOne SSP.sspPosOne) ∷ (Fabric.ternary27Point SSP.sspZero SSP.sspNegOne SSP.sspNegOne) ∷ (Fabric.ternary27Point SSP.sspZero SSP.sspNegOne SSP.sspZero) ∷ (Fabric.ternary27Point SSP.sspZero SSP.sspNegOne SSP.sspPosOne) ∷ (Fabric.ternary27Point SSP.sspZero SSP.sspZero SSP.sspNegOne) ∷ (Fabric.ternary27Point SSP.sspZero SSP.sspZero SSP.sspZero) ∷ (Fabric.ternary27Point SSP.sspZero SSP.sspZero SSP.sspPosOne) ∷ (Fabric.ternary27Point SSP.sspZero SSP.sspPosOne SSP.sspNegOne) ∷ (Fabric.ternary27Point SSP.sspZero SSP.sspPosOne SSP.sspZero) ∷ (Fabric.ternary27Point SSP.sspZero SSP.sspPosOne SSP.sspPosOne) ∷ (Fabric.ternary27Point SSP.sspPosOne SSP.sspNegOne SSP.sspNegOne) ∷ (Fabric.ternary27Point SSP.sspPosOne SSP.sspNegOne SSP.sspZero) ∷ (Fabric.ternary27Point SSP.sspPosOne SSP.sspNegOne SSP.sspPosOne) ∷ (Fabric.ternary27Point SSP.sspPosOne SSP.sspZero SSP.sspNegOne) ∷ (Fabric.ternary27Point SSP.sspPosOne SSP.sspZero SSP.sspZero) ∷ (Fabric.ternary27Point SSP.sspPosOne SSP.sspZero SSP.sspPosOne) ∷ (Fabric.ternary27Point SSP.sspPosOne SSP.sspPosOne SSP.sspNegOne) ∷ (Fabric.ternary27Point SSP.sspPosOne SSP.sspPosOne SSP.sspZero) ∷ (Fabric.ternary27Point SSP.sspPosOne SSP.sspPosOne SSP.sspPosOne) ∷ []
+
+cubeProjectionKeys : List CubeProjectionKey
+cubeProjectionKeys = (0 , 0) ∷ (0 , 1) ∷ (0 , 2) ∷ (0 , 3) ∷ (0 , 4) ∷ (1 , 0) ∷ (1 , 1) ∷ (1 , 2) ∷ (1 , 3) ∷ (1 , 4) ∷ (2 , 0) ∷ (2 , 1) ∷ (2 , 2) ∷ (2 , 3) ∷ (2 , 4) ∷ (3 , 0) ∷ (3 , 1) ∷ (3 , 2) ∷ (3 , 3) ∷ (3 , 4) ∷ (4 , 0) ∷ (4 , 1) ∷ (4 , 2) ∷ (4 , 3) ∷ (4 , 4) ∷ []
+
+cubeProjectionFibreSize : CubeProjectionKey → Nat
+cubeProjectionFibreSize k = ambientCountWhere
+  (λ p → boolCount (cubeProjectionKeyEqual k (cubeDiagonalProjection p))) cubeProjectionPoints
+
+cubeProjectionMultiplicity : Nat → Nat
+cubeProjectionMultiplicity n = ambientCountWhere
+  (λ k → boolCount (ambientNatEqual n (cubeProjectionFibreSize k))) cubeProjectionKeys
+
+cubeProjectionTwelveSingle : cubeProjectionMultiplicity 1 ≡ 12
+cubeProjectionTwelveSingle = refl
+
+cubeProjectionSixDouble : cubeProjectionMultiplicity 2 ≡ 6
+cubeProjectionSixDouble = refl
+
+cubeProjectionOneTriple : cubeProjectionMultiplicity 3 ≡ 1
+cubeProjectionOneTriple = refl
+
+cubeProjectionSixEmpty : cubeProjectionMultiplicity 0 ≡ 6
+cubeProjectionSixEmpty = refl
+
+cubeProjectionCentralFibre : cubeProjectionFibreSize (2 , 2) ≡ 3
+cubeProjectionCentralFibre = refl
+
+cubeProjectionMass : ambientCountWhere cubeProjectionFibreSize cubeProjectionKeys ≡ 27
+cubeProjectionMass = refl
+
+------------------------------------------------------------------------
+-- Reuse original Zeta54Site (also Shem's 54->53 quotient input).
+-- A relative face flag can be read as sheet sign, selected coordinate
+-- index (a trit) and the two free trits. This chart does not equate
+-- phase exchange, global antipode, and the diagonal C3 action.
+------------------------------------------------------------------------
+
+flagToZetaSite : CubeFace.FaceIncidence54 → Zeta54.Zeta54Site
+flagToZetaSite (Fabric.xNegativeFace , s) with CubeFace.faceSheetFreePair s
+... | a , b = Zeta54.zeta54Site Zeta54.inverseZetaSheet
+  (Fabric.ternary27Point SSP.sspNegOne a b)
+flagToZetaSite (Fabric.xPositiveFace , s) with CubeFace.faceSheetFreePair s
+... | a , b = Zeta54.zeta54Site Zeta54.zetaSheet
+  (Fabric.ternary27Point SSP.sspNegOne a b)
+flagToZetaSite (Fabric.yNegativeFace , s) with CubeFace.faceSheetFreePair s
+... | a , b = Zeta54.zeta54Site Zeta54.inverseZetaSheet
+  (Fabric.ternary27Point SSP.sspZero a b)
+flagToZetaSite (Fabric.yPositiveFace , s) with CubeFace.faceSheetFreePair s
+... | a , b = Zeta54.zeta54Site Zeta54.zetaSheet
+  (Fabric.ternary27Point SSP.sspZero a b)
+flagToZetaSite (Fabric.zNegativeFace , s) with CubeFace.faceSheetFreePair s
+... | a , b = Zeta54.zeta54Site Zeta54.inverseZetaSheet
+  (Fabric.ternary27Point SSP.sspPosOne a b)
+flagToZetaSite (Fabric.zPositiveFace , s) with CubeFace.faceSheetFreePair s
+... | a , b = Zeta54.zeta54Site Zeta54.zetaSheet
+  (Fabric.ternary27Point SSP.sspPosOne a b)
+
+zetaSiteToFlag : Zeta54.Zeta54Site → CubeFace.FaceIncidence54
+zetaSiteToFlag (Zeta54.zeta54Site Zeta54.inverseZetaSheet (Fabric.ternary27Point SSP.sspNegOne a b)) =
+  Fabric.xNegativeFace , freePairSheet a b
+zetaSiteToFlag (Zeta54.zeta54Site Zeta54.zetaSheet (Fabric.ternary27Point SSP.sspNegOne a b)) =
+  Fabric.xPositiveFace , freePairSheet a b
+zetaSiteToFlag (Zeta54.zeta54Site Zeta54.inverseZetaSheet (Fabric.ternary27Point SSP.sspZero a b)) =
+  Fabric.yNegativeFace , freePairSheet a b
+zetaSiteToFlag (Zeta54.zeta54Site Zeta54.zetaSheet (Fabric.ternary27Point SSP.sspZero a b)) =
+  Fabric.yPositiveFace , freePairSheet a b
+zetaSiteToFlag (Zeta54.zeta54Site Zeta54.inverseZetaSheet (Fabric.ternary27Point SSP.sspPosOne a b)) =
+  Fabric.zNegativeFace , freePairSheet a b
+zetaSiteToFlag (Zeta54.zeta54Site Zeta54.zetaSheet (Fabric.ternary27Point SSP.sspPosOne a b)) =
+  Fabric.zPositiveFace , freePairSheet a b
+
+flagZetaRoundtrip : ∀ f → zetaSiteToFlag (flagToZetaSite f) ≡ f
+flagZetaRoundtrip (Fabric.xNegativeFace , (CubeFace.facePuncture CubeFace.negNeg)) = refl
+flagZetaRoundtrip (Fabric.xNegativeFace , (CubeFace.facePuncture CubeFace.negZero)) = refl
+flagZetaRoundtrip (Fabric.xNegativeFace , (CubeFace.facePuncture CubeFace.negPos)) = refl
+flagZetaRoundtrip (Fabric.xNegativeFace , (CubeFace.facePuncture CubeFace.zeroNeg)) = refl
+flagZetaRoundtrip (Fabric.xNegativeFace , CubeFace.faceCentre) = refl
+flagZetaRoundtrip (Fabric.xNegativeFace , (CubeFace.facePuncture CubeFace.zeroPos)) = refl
+flagZetaRoundtrip (Fabric.xNegativeFace , (CubeFace.facePuncture CubeFace.posNeg)) = refl
+flagZetaRoundtrip (Fabric.xNegativeFace , (CubeFace.facePuncture CubeFace.posZero)) = refl
+flagZetaRoundtrip (Fabric.xNegativeFace , (CubeFace.facePuncture CubeFace.posPos)) = refl
+flagZetaRoundtrip (Fabric.xPositiveFace , (CubeFace.facePuncture CubeFace.negNeg)) = refl
+flagZetaRoundtrip (Fabric.xPositiveFace , (CubeFace.facePuncture CubeFace.negZero)) = refl
+flagZetaRoundtrip (Fabric.xPositiveFace , (CubeFace.facePuncture CubeFace.negPos)) = refl
+flagZetaRoundtrip (Fabric.xPositiveFace , (CubeFace.facePuncture CubeFace.zeroNeg)) = refl
+flagZetaRoundtrip (Fabric.xPositiveFace , CubeFace.faceCentre) = refl
+flagZetaRoundtrip (Fabric.xPositiveFace , (CubeFace.facePuncture CubeFace.zeroPos)) = refl
+flagZetaRoundtrip (Fabric.xPositiveFace , (CubeFace.facePuncture CubeFace.posNeg)) = refl
+flagZetaRoundtrip (Fabric.xPositiveFace , (CubeFace.facePuncture CubeFace.posZero)) = refl
+flagZetaRoundtrip (Fabric.xPositiveFace , (CubeFace.facePuncture CubeFace.posPos)) = refl
+flagZetaRoundtrip (Fabric.yNegativeFace , (CubeFace.facePuncture CubeFace.negNeg)) = refl
+flagZetaRoundtrip (Fabric.yNegativeFace , (CubeFace.facePuncture CubeFace.negZero)) = refl
+flagZetaRoundtrip (Fabric.yNegativeFace , (CubeFace.facePuncture CubeFace.negPos)) = refl
+flagZetaRoundtrip (Fabric.yNegativeFace , (CubeFace.facePuncture CubeFace.zeroNeg)) = refl
+flagZetaRoundtrip (Fabric.yNegativeFace , CubeFace.faceCentre) = refl
+flagZetaRoundtrip (Fabric.yNegativeFace , (CubeFace.facePuncture CubeFace.zeroPos)) = refl
+flagZetaRoundtrip (Fabric.yNegativeFace , (CubeFace.facePuncture CubeFace.posNeg)) = refl
+flagZetaRoundtrip (Fabric.yNegativeFace , (CubeFace.facePuncture CubeFace.posZero)) = refl
+flagZetaRoundtrip (Fabric.yNegativeFace , (CubeFace.facePuncture CubeFace.posPos)) = refl
+flagZetaRoundtrip (Fabric.yPositiveFace , (CubeFace.facePuncture CubeFace.negNeg)) = refl
+flagZetaRoundtrip (Fabric.yPositiveFace , (CubeFace.facePuncture CubeFace.negZero)) = refl
+flagZetaRoundtrip (Fabric.yPositiveFace , (CubeFace.facePuncture CubeFace.negPos)) = refl
+flagZetaRoundtrip (Fabric.yPositiveFace , (CubeFace.facePuncture CubeFace.zeroNeg)) = refl
+flagZetaRoundtrip (Fabric.yPositiveFace , CubeFace.faceCentre) = refl
+flagZetaRoundtrip (Fabric.yPositiveFace , (CubeFace.facePuncture CubeFace.zeroPos)) = refl
+flagZetaRoundtrip (Fabric.yPositiveFace , (CubeFace.facePuncture CubeFace.posNeg)) = refl
+flagZetaRoundtrip (Fabric.yPositiveFace , (CubeFace.facePuncture CubeFace.posZero)) = refl
+flagZetaRoundtrip (Fabric.yPositiveFace , (CubeFace.facePuncture CubeFace.posPos)) = refl
+flagZetaRoundtrip (Fabric.zNegativeFace , (CubeFace.facePuncture CubeFace.negNeg)) = refl
+flagZetaRoundtrip (Fabric.zNegativeFace , (CubeFace.facePuncture CubeFace.negZero)) = refl
+flagZetaRoundtrip (Fabric.zNegativeFace , (CubeFace.facePuncture CubeFace.negPos)) = refl
+flagZetaRoundtrip (Fabric.zNegativeFace , (CubeFace.facePuncture CubeFace.zeroNeg)) = refl
+flagZetaRoundtrip (Fabric.zNegativeFace , CubeFace.faceCentre) = refl
+flagZetaRoundtrip (Fabric.zNegativeFace , (CubeFace.facePuncture CubeFace.zeroPos)) = refl
+flagZetaRoundtrip (Fabric.zNegativeFace , (CubeFace.facePuncture CubeFace.posNeg)) = refl
+flagZetaRoundtrip (Fabric.zNegativeFace , (CubeFace.facePuncture CubeFace.posZero)) = refl
+flagZetaRoundtrip (Fabric.zNegativeFace , (CubeFace.facePuncture CubeFace.posPos)) = refl
+flagZetaRoundtrip (Fabric.zPositiveFace , (CubeFace.facePuncture CubeFace.negNeg)) = refl
+flagZetaRoundtrip (Fabric.zPositiveFace , (CubeFace.facePuncture CubeFace.negZero)) = refl
+flagZetaRoundtrip (Fabric.zPositiveFace , (CubeFace.facePuncture CubeFace.negPos)) = refl
+flagZetaRoundtrip (Fabric.zPositiveFace , (CubeFace.facePuncture CubeFace.zeroNeg)) = refl
+flagZetaRoundtrip (Fabric.zPositiveFace , CubeFace.faceCentre) = refl
+flagZetaRoundtrip (Fabric.zPositiveFace , (CubeFace.facePuncture CubeFace.zeroPos)) = refl
+flagZetaRoundtrip (Fabric.zPositiveFace , (CubeFace.facePuncture CubeFace.posNeg)) = refl
+flagZetaRoundtrip (Fabric.zPositiveFace , (CubeFace.facePuncture CubeFace.posZero)) = refl
+flagZetaRoundtrip (Fabric.zPositiveFace , (CubeFace.facePuncture CubeFace.posPos)) = refl
+
+zetaFlagRoundtrip : ∀ z → flagToZetaSite (zetaSiteToFlag z) ≡ z
+zetaFlagRoundtrip (Zeta54.zeta54Site Zeta54.inverseZetaSheet (Fabric.ternary27Point SSP.sspNegOne SSP.sspNegOne SSP.sspNegOne)) = refl
+zetaFlagRoundtrip (Zeta54.zeta54Site Zeta54.inverseZetaSheet (Fabric.ternary27Point SSP.sspNegOne SSP.sspNegOne SSP.sspZero)) = refl
+zetaFlagRoundtrip (Zeta54.zeta54Site Zeta54.inverseZetaSheet (Fabric.ternary27Point SSP.sspNegOne SSP.sspNegOne SSP.sspPosOne)) = refl
+zetaFlagRoundtrip (Zeta54.zeta54Site Zeta54.inverseZetaSheet (Fabric.ternary27Point SSP.sspNegOne SSP.sspZero SSP.sspNegOne)) = refl
+zetaFlagRoundtrip (Zeta54.zeta54Site Zeta54.inverseZetaSheet (Fabric.ternary27Point SSP.sspNegOne SSP.sspZero SSP.sspZero)) = refl
+zetaFlagRoundtrip (Zeta54.zeta54Site Zeta54.inverseZetaSheet (Fabric.ternary27Point SSP.sspNegOne SSP.sspZero SSP.sspPosOne)) = refl
+zetaFlagRoundtrip (Zeta54.zeta54Site Zeta54.inverseZetaSheet (Fabric.ternary27Point SSP.sspNegOne SSP.sspPosOne SSP.sspNegOne)) = refl
+zetaFlagRoundtrip (Zeta54.zeta54Site Zeta54.inverseZetaSheet (Fabric.ternary27Point SSP.sspNegOne SSP.sspPosOne SSP.sspZero)) = refl
+zetaFlagRoundtrip (Zeta54.zeta54Site Zeta54.inverseZetaSheet (Fabric.ternary27Point SSP.sspNegOne SSP.sspPosOne SSP.sspPosOne)) = refl
+zetaFlagRoundtrip (Zeta54.zeta54Site Zeta54.zetaSheet (Fabric.ternary27Point SSP.sspNegOne SSP.sspNegOne SSP.sspNegOne)) = refl
+zetaFlagRoundtrip (Zeta54.zeta54Site Zeta54.zetaSheet (Fabric.ternary27Point SSP.sspNegOne SSP.sspNegOne SSP.sspZero)) = refl
+zetaFlagRoundtrip (Zeta54.zeta54Site Zeta54.zetaSheet (Fabric.ternary27Point SSP.sspNegOne SSP.sspNegOne SSP.sspPosOne)) = refl
+zetaFlagRoundtrip (Zeta54.zeta54Site Zeta54.zetaSheet (Fabric.ternary27Point SSP.sspNegOne SSP.sspZero SSP.sspNegOne)) = refl
+zetaFlagRoundtrip (Zeta54.zeta54Site Zeta54.zetaSheet (Fabric.ternary27Point SSP.sspNegOne SSP.sspZero SSP.sspZero)) = refl
+zetaFlagRoundtrip (Zeta54.zeta54Site Zeta54.zetaSheet (Fabric.ternary27Point SSP.sspNegOne SSP.sspZero SSP.sspPosOne)) = refl
+zetaFlagRoundtrip (Zeta54.zeta54Site Zeta54.zetaSheet (Fabric.ternary27Point SSP.sspNegOne SSP.sspPosOne SSP.sspNegOne)) = refl
+zetaFlagRoundtrip (Zeta54.zeta54Site Zeta54.zetaSheet (Fabric.ternary27Point SSP.sspNegOne SSP.sspPosOne SSP.sspZero)) = refl
+zetaFlagRoundtrip (Zeta54.zeta54Site Zeta54.zetaSheet (Fabric.ternary27Point SSP.sspNegOne SSP.sspPosOne SSP.sspPosOne)) = refl
+zetaFlagRoundtrip (Zeta54.zeta54Site Zeta54.inverseZetaSheet (Fabric.ternary27Point SSP.sspZero SSP.sspNegOne SSP.sspNegOne)) = refl
+zetaFlagRoundtrip (Zeta54.zeta54Site Zeta54.inverseZetaSheet (Fabric.ternary27Point SSP.sspZero SSP.sspNegOne SSP.sspZero)) = refl
+zetaFlagRoundtrip (Zeta54.zeta54Site Zeta54.inverseZetaSheet (Fabric.ternary27Point SSP.sspZero SSP.sspNegOne SSP.sspPosOne)) = refl
+zetaFlagRoundtrip (Zeta54.zeta54Site Zeta54.inverseZetaSheet (Fabric.ternary27Point SSP.sspZero SSP.sspZero SSP.sspNegOne)) = refl
+zetaFlagRoundtrip (Zeta54.zeta54Site Zeta54.inverseZetaSheet (Fabric.ternary27Point SSP.sspZero SSP.sspZero SSP.sspZero)) = refl
+zetaFlagRoundtrip (Zeta54.zeta54Site Zeta54.inverseZetaSheet (Fabric.ternary27Point SSP.sspZero SSP.sspZero SSP.sspPosOne)) = refl
+zetaFlagRoundtrip (Zeta54.zeta54Site Zeta54.inverseZetaSheet (Fabric.ternary27Point SSP.sspZero SSP.sspPosOne SSP.sspNegOne)) = refl
+zetaFlagRoundtrip (Zeta54.zeta54Site Zeta54.inverseZetaSheet (Fabric.ternary27Point SSP.sspZero SSP.sspPosOne SSP.sspZero)) = refl
+zetaFlagRoundtrip (Zeta54.zeta54Site Zeta54.inverseZetaSheet (Fabric.ternary27Point SSP.sspZero SSP.sspPosOne SSP.sspPosOne)) = refl
+zetaFlagRoundtrip (Zeta54.zeta54Site Zeta54.zetaSheet (Fabric.ternary27Point SSP.sspZero SSP.sspNegOne SSP.sspNegOne)) = refl
+zetaFlagRoundtrip (Zeta54.zeta54Site Zeta54.zetaSheet (Fabric.ternary27Point SSP.sspZero SSP.sspNegOne SSP.sspZero)) = refl
+zetaFlagRoundtrip (Zeta54.zeta54Site Zeta54.zetaSheet (Fabric.ternary27Point SSP.sspZero SSP.sspNegOne SSP.sspPosOne)) = refl
+zetaFlagRoundtrip (Zeta54.zeta54Site Zeta54.zetaSheet (Fabric.ternary27Point SSP.sspZero SSP.sspZero SSP.sspNegOne)) = refl
+zetaFlagRoundtrip (Zeta54.zeta54Site Zeta54.zetaSheet (Fabric.ternary27Point SSP.sspZero SSP.sspZero SSP.sspZero)) = refl
+zetaFlagRoundtrip (Zeta54.zeta54Site Zeta54.zetaSheet (Fabric.ternary27Point SSP.sspZero SSP.sspZero SSP.sspPosOne)) = refl
+zetaFlagRoundtrip (Zeta54.zeta54Site Zeta54.zetaSheet (Fabric.ternary27Point SSP.sspZero SSP.sspPosOne SSP.sspNegOne)) = refl
+zetaFlagRoundtrip (Zeta54.zeta54Site Zeta54.zetaSheet (Fabric.ternary27Point SSP.sspZero SSP.sspPosOne SSP.sspZero)) = refl
+zetaFlagRoundtrip (Zeta54.zeta54Site Zeta54.zetaSheet (Fabric.ternary27Point SSP.sspZero SSP.sspPosOne SSP.sspPosOne)) = refl
+zetaFlagRoundtrip (Zeta54.zeta54Site Zeta54.inverseZetaSheet (Fabric.ternary27Point SSP.sspPosOne SSP.sspNegOne SSP.sspNegOne)) = refl
+zetaFlagRoundtrip (Zeta54.zeta54Site Zeta54.inverseZetaSheet (Fabric.ternary27Point SSP.sspPosOne SSP.sspNegOne SSP.sspZero)) = refl
+zetaFlagRoundtrip (Zeta54.zeta54Site Zeta54.inverseZetaSheet (Fabric.ternary27Point SSP.sspPosOne SSP.sspNegOne SSP.sspPosOne)) = refl
+zetaFlagRoundtrip (Zeta54.zeta54Site Zeta54.inverseZetaSheet (Fabric.ternary27Point SSP.sspPosOne SSP.sspZero SSP.sspNegOne)) = refl
+zetaFlagRoundtrip (Zeta54.zeta54Site Zeta54.inverseZetaSheet (Fabric.ternary27Point SSP.sspPosOne SSP.sspZero SSP.sspZero)) = refl
+zetaFlagRoundtrip (Zeta54.zeta54Site Zeta54.inverseZetaSheet (Fabric.ternary27Point SSP.sspPosOne SSP.sspZero SSP.sspPosOne)) = refl
+zetaFlagRoundtrip (Zeta54.zeta54Site Zeta54.inverseZetaSheet (Fabric.ternary27Point SSP.sspPosOne SSP.sspPosOne SSP.sspNegOne)) = refl
+zetaFlagRoundtrip (Zeta54.zeta54Site Zeta54.inverseZetaSheet (Fabric.ternary27Point SSP.sspPosOne SSP.sspPosOne SSP.sspZero)) = refl
+zetaFlagRoundtrip (Zeta54.zeta54Site Zeta54.inverseZetaSheet (Fabric.ternary27Point SSP.sspPosOne SSP.sspPosOne SSP.sspPosOne)) = refl
+zetaFlagRoundtrip (Zeta54.zeta54Site Zeta54.zetaSheet (Fabric.ternary27Point SSP.sspPosOne SSP.sspNegOne SSP.sspNegOne)) = refl
+zetaFlagRoundtrip (Zeta54.zeta54Site Zeta54.zetaSheet (Fabric.ternary27Point SSP.sspPosOne SSP.sspNegOne SSP.sspZero)) = refl
+zetaFlagRoundtrip (Zeta54.zeta54Site Zeta54.zetaSheet (Fabric.ternary27Point SSP.sspPosOne SSP.sspNegOne SSP.sspPosOne)) = refl
+zetaFlagRoundtrip (Zeta54.zeta54Site Zeta54.zetaSheet (Fabric.ternary27Point SSP.sspPosOne SSP.sspZero SSP.sspNegOne)) = refl
+zetaFlagRoundtrip (Zeta54.zeta54Site Zeta54.zetaSheet (Fabric.ternary27Point SSP.sspPosOne SSP.sspZero SSP.sspZero)) = refl
+zetaFlagRoundtrip (Zeta54.zeta54Site Zeta54.zetaSheet (Fabric.ternary27Point SSP.sspPosOne SSP.sspZero SSP.sspPosOne)) = refl
+zetaFlagRoundtrip (Zeta54.zeta54Site Zeta54.zetaSheet (Fabric.ternary27Point SSP.sspPosOne SSP.sspPosOne SSP.sspNegOne)) = refl
+zetaFlagRoundtrip (Zeta54.zeta54Site Zeta54.zetaSheet (Fabric.ternary27Point SSP.sspPosOne SSP.sspPosOne SSP.sspZero)) = refl
+zetaFlagRoundtrip (Zeta54.zeta54Site Zeta54.zetaSheet (Fabric.ternary27Point SSP.sspPosOne SSP.sspPosOne SSP.sspPosOne)) = refl
+
+relativeZetaSite : R.Role → CubeFace.FaceIncidence54 → Zeta54.Zeta54Site
+relativeZetaSite r f = flagToZetaSite (roleUnframe r f)
+
+relativeZetaInvariant : ∀ r f →
+  relativeZetaSite (R.nextRole r) (flagRotate f) ≡ relativeZetaSite r f
+relativeZetaInvariant r f = cong flagToZetaSite (relativeFlagInvariant r f)
+
+relativeZetaReopen : ∀ r f →
+  roleFrame r (zetaSiteToFlag (relativeZetaSite r f)) ≡ f
+relativeZetaReopen r f =
+  trans (cong (roleFrame r) (flagZetaRoundtrip (roleUnframe r f))) (relativeFlagReopen r f)
+
+-- Apply the existing zero-gluing consumer to the actual relative site.
+relativeShem53 : R.Role → CubeFace.FaceIncidence54 → Shem53.ZeroGlued53
+relativeShem53 r f = Shem53.glue (relativeZetaSite r f)
+
+relativeShemInvariant : ∀ r f →
+  relativeShem53 (R.nextRole r) (flagRotate f) ≡ relativeShem53 r f
+relativeShemInvariant r f = cong Shem53.glue (relativeZetaInvariant r f)
