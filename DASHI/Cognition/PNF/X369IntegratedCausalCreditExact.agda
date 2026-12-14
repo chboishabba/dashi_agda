@@ -7,7 +7,8 @@ module DASHI.Cognition.PNF.X369IntegratedCausalCreditExact where
 -- must separately inhabit the codec/transition hypotheses.
 
 open import Agda.Builtin.Equality using (_≡_; refl)
-open import Agda.Builtin.List using (List)
+open import Agda.Builtin.List using (List; []; _∷_)
+open import Data.Product using (_×_; _,_)
 open import Data.Empty using (⊥; ⊥-elim)
 open import Relation.Nullary using (Dec; yes; no)
 open import Data.Integer using (ℤ; _+_; _-_; +_)
@@ -105,3 +106,45 @@ module CausalQuotient
 -- Open concrete bridge: admitted native root/child tables and event T
 -- must inhabit the above output/transition hypotheses. Host and device
 -- finite comparisons are tests, not proofs of unrestricted equivalence.
+
+-- Weighted source observations: exact equality to explicit
+-- multiplicity expansion for every natural-valued consumer.
+-- Instantiate separately with each of gain/loss/disagreement and
+-- each source/group/feature/target indicator. This is not an
+-- assertion that fitting or selection itself is additive.
+module WeightedObservation (K : Set) (read : K → N.ℕ) where
+  total : List K → N.ℕ
+  total [] = N.zero
+  total (k ∷ ks) = read k N.+ total ks
+
+  prependCopies : K → N.ℕ → List K → List K
+  prependCopies k N.zero tail = tail
+  prependCopies k (N.suc n) tail = k ∷ prependCopies k n tail
+
+  prependCopiesTotal : (k : K) (n : N.ℕ) (tail : List K) →
+    total (prependCopies k n tail) ≡
+      (n N.* read k) N.+ total tail
+  prependCopiesTotal k N.zero tail = refl
+  prependCopiesTotal k (N.suc n) tail
+    rewrite prependCopiesTotal k n tail |
+      NP.+-assoc (read k) (n N.* read k) (total tail) = refl
+
+  expand : List (K × N.ℕ) → List K
+  expand [] = []
+  expand ((k , n) ∷ rest) = prependCopies k n (expand rest)
+
+  weighted : List (K × N.ℕ) → N.ℕ
+  weighted [] = N.zero
+  weighted ((k , n) ∷ rest) = (n N.* read k) N.+ weighted rest
+
+  weightedEqualsExpansion : (xs : List (K × N.ℕ)) →
+    total (expand xs) ≡ weighted xs
+  weightedEqualsExpansion [] = refl
+  weightedEqualsExpansion ((k , n) ∷ rest)
+    rewrite prependCopiesTotal k n (expand rest) |
+      weightedEqualsExpansion rest = refl
+
+-- The physical GPU reduction must separately supply exact finite
+-- integer extents and readbacks. The above equality pays only the
+-- mathematical multiplicity substitution, including arbitrary
+-- per-group indicator functions. No floating gate equality follows.
