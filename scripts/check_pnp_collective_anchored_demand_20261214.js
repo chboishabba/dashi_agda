@@ -1,8 +1,8 @@
 'use strict';
 // Johl Brown / DASHI, agent-assisted. Original row-anchored owner demand with mandatory blocker union. Scoped only.
 const G=require('./check_pnp_bidi_partition_synthesis_20261214.js'),old=require('./receipts/pnp_collective_owner_escape_20261214.json').results;
-function anchored(n,C,P,L,cap=10000000){
- let work=0,stop=Symbol(),pay=(v=1)=>{if(v>cap-work)throw stop;work+=v},metrics={nodes:0,checks:0,memo:0,deadRows:0,mandatoryPrunes:0,maxRemoved:0,bestDebt:null};
+function anchored(n,C,P,L,cap=10000000,mode='base'){
+ let work=0,stop=Symbol(),pay=(v=1)=>{if(v>cap-work)throw stop;work+=v},metrics={nodes:0,checks:0,memo:0,deadRows:0,mandatoryPrunes:0,maxRemoved:0,bestDebt:null,jointChecks:0,jointPrunes:0,jointBranches:0};
  const bit=i=>1n<<BigInt(i),pop=x=>{let k=0;for(;x;x&=x-1n){pay();k++}return k};
  try{
   if(!Number.isSafeInteger(cap)||cap<0||!Number.isInteger(L)||L<0||P.length!==n/3-1)throw Error("parameters");
@@ -17,14 +17,37 @@ function anchored(n,C,P,L,cap=10000000){
    if(seen.has(I)){metrics.memo++;return null}
    // Every unpaid row must have an admissible original posting. Intersect
    // the new blocker requirements for each row; their union is necessary.
-   let options=null,mandatory=0n;
+   let options=null,mandatory=0n,domains=[];
    for(let a=unpaid;a;a&=a-1n){pay();let r=(a&-a).toString(2).length-1,opts=[],common=null;
     for(let j of post[r]){pay();metrics.checks++;if(mask[j]&I)continue;let extra=block[j]&~R,k=pop(extra);if(rc+k>L)continue;opts.push({j,extra,k});common=common===null?extra:common&extra}
     if(!opts.length){metrics.deadRows++;seen.add(I);return null}
-    mandatory|=common;if(options===null||opts.length<options.length)options=opts;
+    mandatory|=common;domains.push({r,opts});if(options===null||opts.length<options.length)options=opts;
    }
    if(rc+pop(mandatory)>L){metrics.mandatoryPrunes++;seen.add(I);return null}
-   options.sort((a,b)=>a.k-b.k||a.j-b.j);
+   // Joint backward demand over a small source-owned row window. Each
+   // transition retains the actual disjoint footprint and union of blockers.
+   // For every first posting, require compatible joint payment of the
+   // selected window; retain its minimum union as an admissible lower bound.
+   if(mode!=="base"&&domains.length>1&&L-rc<=3&&options.length>1){
+    let sorted=domains.slice().sort((a,b)=>a.opts.length-b.opts.length||a.r-b.r);
+    let W=sorted.slice(0,Math.min(mode==="joint3"?3:2,sorted.length));
+    let viable=[];
+    for(let first of W[0].opts){
+     pay();let best=Infinity;
+     function join(i,J,B){
+      pay();metrics.jointChecks++;
+      let k=pop(B|mandatory);if(rc+k>L||k>=best)return;
+      while(i<W.length&&(J&bit(W[i].r)))i++;
+      if(i===W.length){best=k;return}
+      for(let q of W[i].opts){pay();if(J&mask[q.j])continue;join(i+1,J|mask[q.j],B|q.extra)}
+     }
+     join(1,mask[first.j],first.extra);
+     if(best<Infinity)viable.push({...first,joint:best});else metrics.jointBranches++;
+    }
+    if(!viable.length){metrics.jointPrunes++;seen.add(I);return null}
+    options=viable;
+   }
+   options.sort((a,b)=>(a.joint??a.k)-(b.joint??b.k)||a.k-b.k||a.j-b.j);
    for(let {j,extra,k} of options){pay();let G=F;for(let b=extra;b;b&=b-1n){pay();G|=pm[(b&-b).toString(2).length-1]}path.push(j);let z=go(I|mask[j],R|extra,G,rc+k);path.pop();if(z)return z}
    seen.add(I);return null
   }
