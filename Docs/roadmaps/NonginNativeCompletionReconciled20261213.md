@@ -2042,3 +2042,128 @@ Remaining: guard-aware affine future closure with explicit admission,
 cross-scale carrier changes, structured higher-degree acquisition,
 source-row dual reopening, incremental and connected-separator
 contraction and kernel acceptance.
+
+
+## Compositional ordinal meaning and retained ten-state geometry
+
+14 December 2026. Johl Brown / DASHI, ChatGPT-assisted. Entry
+45d8b473e087618ee847a9441fd7eb82ded505a6. User explicitly requests
+compositional meanings beyond the given ordinal/card set, including
+24=2*10+4 and retained sign, phase, residual, path/trace and zero mode.
+The original direct stage and card atlases remain authoritative for
+their actual assignments. The new composition is a declared DASHI
+interpretation, not historical Tarot or an admitted transition.
+
+### Original donors and portfolio reconciliation
+
+Read actual
+[NonaryCompletionPhaseQuotientExact](../../DASHI/Biology/NonaryCompletionPhaseQuotientExact.agda),
+[Ten / Rank Seventeen Hyperformalism](../../DASHI/Moonshine/JInvariant369TenRankSeventeenHyperformalismExact.agda),
+[RadixValuationStageBridge](../../DASHI/Foundations/RadixValuationStageBridge.agda),
+[StageAtlasZeroToTwelve](../../DASHI/Foundations/StageAtlasZeroToTwelve.agda),
+[StageZeroToTwelveTransitionCore](../../DASHI/Foundations/StageZeroToTwelveTransitionCore.agda),
+[StageZeroToTwelveKantLacanZizekBridge](../../DASHI/Reasoning/StageZeroToTwelveKantLacanZizekBridge.agda),
+[CarryMemorySubvoxelReceipt](../../DASHI/Reasoning/CarryMemorySubvoxelReceipt.agda),
+[JPlusOne369FibreCarryHyperformalismExact](../../DASHI/Interop/JPlusOne369FibreCarryHyperformalismExact.agda),
+[StageTwelveGrothendieckRelationHyperformExact](../../DASHI/Foundations/StageTwelveGrothendieckRelationHyperformExact.agda),
+[Tarot semantic formalisation](../support/reference/TarotSymbolicHyperfabricFormalisation.md),
+[Sporadic stage and Euler separation](../support/reference/SporadicStageSymmetryEulerTotalisation.md),
+[arbitrary-base PolySign manuscript](../papers/PolySignArbitraryBase369RelationalResidual20261206.md).
+Portfolio #1567 head a305c39936178f6ce36bfe9b04320422eda7f94c:
+read consolidated all-paper register and targeted live Paper 8
+carry/zero-mode/residual paragraphs. PR metadata #1598
+1d06aadd9ddba8224d01089bd88d1cb37424d4d8, #1596
+19c63b771204b622b46e374ed2a855ab9b0c8915, #1590
+33c8f0f563a6fb99067568a8fb006fd4eb59c620, #1548
+bcb3f1f7818bb8ff47a66deb0955bc7381c4829e, #1589
+d0367a969de326de07632ebd95d5b6e2f7814897, #1291
+e637a9a2725d54ae538f9cc8be342d12a4db8d17. Targeted crosswalk,
+not exhaustive reread of every proof. Paper 8/10 retain anchor and
+increment, Paper11 original source/resource obligations, #1590
+synthesis/trace non-descent, #1598 face-dependent carry and actual
+relay guards, #1291 indexed residual reopening; no other PR mutated.
+Existing RWS deck attribution Pamela Colman Smith / Arthur Edward
+Waite (1909), original JMD partial poster and source-boundary
+authority preserved. No new philosophical, group, clinical or
+divinatory theorem. Classical positional words and product bijections
+are not novel mathematics.
+
+### Exact compositional carrier
+
+The original ten-state completion carrier is independently
+(T^2 disjoint-union {J}) isomorphic to (five complement modes x two
+binary phases); the decimal word selects it via the existing digit
+bijection d0..d8,j9. For digit d<9 the actual original signed pair
+is (floor(d/3)-1,d mod 3-1). d9 is the distinguished completion
+channel, not another pair. Mode m=min(d,9-d), phase p=(d>=5);
+inverse d=m if direct, 9-m if counter. Complement flips phase and
+preserves mode; this is not integer negation, arbitrary Fourier
+conjugation, or Tarot reversal. d0 is (-1,-1), d4 is (0,0),
+j9 is completion. The numeral zero, semantic root, ordinary centre,
+completion and Fourier DC are different observations, not identical
+by name. A fixed length l word is exactly a product of l original
+ten-state carriers, cardinality 10^l, with place labels. Positional
+integer value is evaluated in base ten; leading zeros/length need
+retention for arbitrary words. Other radices and phase clocks
+remain separate charts, as the existing radix owner requires.
+
+24 = 2*10+4: ordered constituent geometry (-1,+1) x (0,0),
+mode27/direct x mode45/direct; completion complement word 75.
+The carried-bundle role 10, relation role 2, counterframe role 4
+give the declared compositional interpretation of a counterframe
+within differentiated carried context. Original card lenses Wheel
+of Fortune, High Priestess, Emperor, not a newly authored Major
+Arcana. The original graph contains 2->3->4 actual structural
+edge constructors articulateLocal/exposeCounterframe; that local
+template is not evidence of the promoted path, two historical
+promotions, or actual external relay completion. Count of coarse
+units is not a count of actual carry events. For 100 use word
+1,0,0 and recursively retained place context, not stage10 equality
+or a third chronological transition. Tarot reversal is the original
+contextual lens, not field negation. Direct source card assignments
+0..21 are preserved. Original relay obligations remain independent;
+composed process analogies can point to them, never certify them.
+
+For a selected three-coordinate slice of ordinary digit pairs,
+keep each coordinate ID, omitted coordinates, original word length
+and completion tags. This reopens the full product word; zero
+padding for a cube display is not an additional source coordinate.
+The viewer can also capture/reopen current selected cube, rank,
+independent clock phase, signed lens, directed residuals, Shem sheet
+and residual, constituent and slice selection and original graph
+trace. This is a viewer observation receipt, not proof of admission.
+No claim to infer all historical or physical zero modes from digits.
+
+Native CompositionalOrdinal in IndexedHistoryOverlapExact uses
+original toCoarseChannel/fromCoarseChannel, encodeModePhase/
+decodeModePhase, their four inverse laws by list induction,
+actual 24 readbacks, constituent role lookup, actual local edge
+constructors and exact geometry/payload preservation. The retained
+payload is supplied by the consumer; the numeral cannot create
+its evidence. Kernel acceptance and guard-aware promoted path
+construction remain open. Do not replace arbitrary semantic
+context by this simple digit atlas.
+
+### Local and browser acceptance
+
+New [checker](../../scripts/check_compositional_ordinal.py) commit
+c3190f2dc68a895ac60857401d021ce7fcac1f0a, local/fetched Git blob
+415c02407f57bc718c953e79aa156349c7482398 verified equal:
+local Python timeout 90s exit 0; 1111 words of length 0..3,
+3622 indexed slice round trips, 101 canonical ordinals, leading
+zero distinction, mode-phase inverse and complement, completion
+tags. Native source commit ef10d823129abca70ff1b08d988c417d07735dd4.
+The available complete previous integrated HTML was patched rather
+than replaced; dashi_geometry_compositional_100.html local output,
+all original routes retained in source. Chromium in-memory loading
+(direct file navigation blocked by browser policy): 101 ordinal
+selections, 183 rendered constituent codec checks, actual 24 cube
+slice and capture/reopen, local template 2->3->4, no JS errors,
+mobile document width 390px on 390px viewport. This is targeted
+regression, not exhaustive retest of all original routes. HTML not
+committed to repository. No Agda/Lean kernel, CI, subagents, merge,
+whole-corpus text recovery, arbitrary guard closure, physical or
+Clay promotion. Remaining: promoted stage admission with actual
+cross-scale trace, explicit consumer-dependent zero-mode/signed
+phase and nonlinear closure, source-row dual reopening and
+incremental acquisition, kernel acceptance.
