@@ -26,6 +26,18 @@ import DASHI.Moonshine.Monster3BFiniteHeisenbergGeneratorsExact as G
 import DASHI.Reasoning.TypedHyperfabricCore as H
 import DASHI.Mathematics.CrossPollination.PolySignBoundaryPhaseHistoryExact as History
 import DASHI.Foundations.Base369TriTruthField as F
+import DASHI.Foundations.SSPTritCarrier as SSP
+import DASHI.Biology.SignedSSPFRACTRANWeaveExact as Signed
+import DASHI.Reasoning.TrialecticThreeCellHyperformSynthesisExact as Cell
+import DASHI.Reasoning.TrialecticGrothendieckThreeCellDescentExact as Groth
+import DASHI.Reasoning.TrialecticThreeCellCarryDepthExact as Carry
+import DASHI.Reasoning.TrialecticBoundaryFaceNonfactorabilityExact as Face
+import DASHI.Reasoning.TrialecticGrothendieckTransportCoherenceExact as Coh
+import DASHI.Reasoning.RelationalBranchCobordismGeometry as Pants
+import DASHI.Reasoning.TypedHyperfabricPantsGluingBridgeExact as Seam
+import DASHI.Foundations.Base369Ternary27HypervoxelFabricGeometryExact as Fabric
+import Base369 as Base
+
 
 ------------------------------------------------------------------------
 -- The role-labelled donor configuration, not an invented orbit.
@@ -1133,3 +1145,299 @@ restoreFromAddressReadback : ∀ p →
 restoreFromAddressReadback p
   rewrite addressPhaseReadback (phase (portClock p)) =
   cong just (restorePortReadback p)
+
+------------------------------------------------------------------------
+-- Operational weld, not a second synchronized clock.
+-- Redding Plate XIX, PR 1 b36d3f30 (converse hypothesis, not its proof);
+-- DuPont five stages; Johl Brown original signed FRACDASH and trialectic
+-- owners. Selected finite computation below is DASHI synthesis only.
+------------------------------------------------------------------------
+
+-- Use the SAME labelled orbit to form the original T^3 participant cells.
+-- The third coordinate is a retained zero in this selected planar instance.
+toSSP : BT.Trit → SSP.SSPTrit
+toSSP BT.neg = SSP.sspNegOne
+toSSP BT.zero = SSP.sspZero
+toSSP BT.pos = SSP.sspPosOne
+
+fromSSP : SSP.SSPTrit → BT.Trit
+fromSSP SSP.sspNegOne = BT.neg
+fromSSP SSP.sspZero = BT.zero
+fromSSP SSP.sspPosOne = BT.pos
+
+siteCell : B.Site → Cell.TrialecticBasis3Cell
+siteCell s = Fabric.ternary27Point
+  (toSSP (Chart.row (Chart.encode s)))
+  (toSSP (Chart.column (Chart.encode s))) SSP.sspZero
+
+cellSite : Cell.TrialecticBasis3Cell → B.Site
+cellSite c = Chart.decode (Chart.point (fromSSP (Fabric.x c)) (fromSSP (Fabric.y c)))
+
+cellSiteReadback : ∀ s → cellSite (siteCell s) ≡ s
+cellSiteReadback B.TL = refl
+cellSiteReadback B.TM = refl
+cellSiteReadback B.TR = refl
+cellSiteReadback B.ML = refl
+cellSiteReadback B.MM = refl
+cellSiteReadback B.MR = refl
+cellSiteReadback B.BL = refl
+cellSiteReadback B.BM = refl
+cellSiteReadback B.BR = refl
+
+-- Psalmody supplies a selected cyclic synthesis choice, with the third
+-- participant retained as the synthesis cell. It is NOT inferred from
+-- the two endpoints alone. This is the existing rotateCell construction.
+spokenBoundary : B.Triple B.Site → Cell.CompatibleThreeCellTrialecticBoundary
+spokenBoundary (B.triple s o i) =
+  Cell.coordinatesToCompatibleBoundary
+    (Cell.structured-boundary-coordinates
+      (siteCell s) (siteCell o) (siteCell i)
+      (siteCell i) (siteCell s) (siteCell o))
+
+spokenRotationAB : ∀ x →
+  Coh.rotateCell (Cell.edgeAB (spokenBoundary x)) ≡ Cell.edgeBC (spokenBoundary x)
+spokenRotationAB (B.triple s o i) = refl
+
+spokenRotationBC : ∀ x →
+  Coh.rotateCell (Cell.edgeBC (spokenBoundary x)) ≡ Cell.edgeCA (spokenBoundary x)
+spokenRotationBC (B.triple s o i) = refl
+
+spokenRotationCA : ∀ x →
+  Coh.rotateCell (Cell.edgeCA (spokenBoundary x)) ≡ Cell.edgeAB (spokenBoundary x)
+spokenRotationCA (B.triple s o i) = refl
+
+-- Reading actually glues the three local cells using the original sheaf.
+readBoundary : Cell.CompatibleThreeCellTrialecticBoundary →
+  Cell.CompatibleThreeCellTrialecticBoundary
+readBoundary b = Groth.glueStructured (Groth.structuredLocals b) (Groth.structuredCompatibility b)
+
+readBoundaryExact : ∀ b → readBoundary b ≡ b
+readBoundaryExact = Groth.structuredGlueRoundTrip
+
+recoverSpoken : Cell.CompatibleThreeCellTrialecticBoundary → B.Triple B.Site
+recoverSpoken b = B.triple
+  (cellSite (Cell.leftCell (Cell.edgeAB b)))
+  (cellSite (Cell.rightCell (Cell.edgeAB b)))
+  (cellSite (Cell.rightCell (Cell.edgeBC b)))
+
+spokenReadback : ∀ x → recoverSpoken (spokenBoundary x) ≡ x
+spokenReadback (B.triple s o i)
+  rewrite cellSiteReadback s | cellSiteReadback o | cellSiteReadback i = refl
+
+readingReadback : ∀ x → recoverSpoken (readBoundary (spokenBoundary x)) ≡ x
+readingReadback x =
+  trans (cong recoverSpoken (readBoundaryExact (spokenBoundary x))) (spokenReadback x)
+
+-- Face label is supplied independently. The selected output is a finite
+-- additive coordinate receiver (row/column sums mod 3, face tag in z).
+-- This is a concrete example of mediation, not a theory of ethical truth.
+sspToField : SSP.SSPTrit → Base.TriTruth
+sspToField SSP.sspNegOne = Base.tri-high
+sspToField SSP.sspZero = Base.tri-low
+sspToField SSP.sspPosOne = Base.tri-mid
+
+fieldToSSP : Base.TriTruth → SSP.SSPTrit
+fieldToSSP Base.tri-high = SSP.sspNegOne
+fieldToSSP Base.tri-low = SSP.sspZero
+fieldToSSP Base.tri-mid = SSP.sspPosOne
+
+sumThree : SSP.SSPTrit → SSP.SSPTrit → SSP.SSPTrit → SSP.SSPTrit
+sumThree a b c = fieldToSSP (F.triAdd (F.triAdd (sspToField a) (sspToField b)) (sspToField c))
+
+faceTag : Face.TriadicFaceRelation → SSP.SSPTrit
+faceTag Face.reciprocalFace = SSP.sspPosOne
+faceTag Face.underdeterminedFace = SSP.sspZero
+faceTag Face.coerciveFace = SSP.sspNegOne
+
+selectedMediation : Cell.CompatibleThreeCellTrialecticBoundary →
+  Face.TriadicFaceRelation → Cell.TrialecticBasis3Cell
+selectedMediation b f =
+  let a = Cell.leftCell (Cell.edgeAB b)
+      c = Cell.rightCell (Cell.edgeAB b)
+      d = Cell.rightCell (Cell.edgeBC b)
+  in Fabric.ternary27Point
+    (sumThree (Fabric.x a) (Fabric.x c) (Fabric.x d))
+    (sumThree (Fabric.y a) (Fabric.y c) (Fabric.y d))
+    (faceTag f)
+
+selectedFaceLaw : Groth.FaceMediationLaw
+selectedFaceLaw b f output = output ≡ selectedMediation b f
+
+canticleSection : (b : Cell.CompatibleThreeCellTrialecticBoundary) →
+  Face.TriadicFaceRelation → Groth.GrothendieckFaceMediatedSection selectedFaceLaw
+canticleSection b f = record
+  { Groth.localSections = Groth.structuredLocals b
+  ; Groth.localCompatibility = Groth.structuredCompatibility b
+  ; Groth.face = f
+  ; Groth.nextDepthCell = selectedMediation (readBoundary b) f
+  ; Groth.faceMediation = refl }
+
+-- Dismissal is a real donor carry that preserves the entire lower source.
+dismissalCarry : (d : Nat) (b : Cell.CompatibleThreeCellTrialecticBoundary)
+  (f : Face.TriadicFaceRelation) →
+  Carry.TrialecticCellCarryStep d
+    (Groth.mediatedStructuredState (canticleSection b f))
+    (Groth.toSecondOrderCellGluing (canticleSection b f))
+dismissalCarry d b f = Carry.promoteGrothendieckMediated d (canticleSection b f)
+
+carryReopensBraid : ∀ d t f →
+  recoverSpoken (Cell.structuredBoundary
+    (Carry.retainedSource (dismissalCarry d (spokenBoundary (B.configuration t)) f)))
+    ≡ B.configuration t
+carryReopensBraid d t f = readingReadback (B.configuration t)
+
+carryDepthAdvances : ∀ d b f → Carry.promotedDepth (dismissalCarry d b f) ≡ suc d
+carryDepthAdvances d b f = refl
+
+carryRetainsFaceTag : ∀ d b f →
+  Fabric.z (Carry.nextDepthCell (dismissalCarry d b f)) ≡ faceTag f
+carryRetainsFaceTag d b f = refl
+
+-- Same compatible boundary really can produce different promoted cells.
+faceChoiceChangesCarry : ∀ d b →
+  Carry.nextDepthCell (dismissalCarry d b Face.reciprocalFace) ≡
+  Carry.nextDepthCell (dismissalCarry d b Face.underdeterminedFace) → ⊥
+faceChoiceChangesCarry d b eq = distinctTags (cong Fabric.z eq)
+  where
+  distinctTags : SSP.sspPosOne ≡ SSP.sspZero → ⊥
+  distinctTags ()
+
+-- Reuse actual finite pants substitution, NOT just a picture of a split.
+-- The ordered output ports label the three relational strands; the
+-- canonical capacity/amplitude fixture is a separate channel observable.
+roleChannel : R.Role → Pants.BranchChannel
+roleChannel R.sign = Pants.fineChannelA
+roleChannel R.object = Pants.fineChannelB
+roleChannel R.interpretant = Pants.remainderChannel1
+
+pantsExposeRoles : Pants.fineOutputs Pants.composedOneToThree ≡
+  roleChannel R.sign ∷ roleChannel R.object ∷ roleChannel R.interpretant ∷ []
+pantsExposeRoles = refl
+
+pantsSeam : Pants.InterfaceMatch Pants.selectedChannel2 Pants.innerInputChannel2
+pantsSeam = Pants.outerInnerMatch
+
+pantsConservation : Pants.CapacityConservative Pants.composedOneToThree
+pantsConservation = Pants.composedCapacityConservative
+
+pantsWaveConservation : Pants.WaveConservative Pants.composedOneToThree
+pantsWaveConservation = Pants.composedWaveConservative
+
+------------------------------------------------------------------------
+-- Signed executable IR: each inner directed edge gives the actual signed
+-- row/column displacement. Offset +1 realizes bounded signed coordinates
+-- as nonnegative prime exponents (0,1,2); it is not a general Z^n codec.
+------------------------------------------------------------------------
+
+tritExponent : BT.Trit → Nat
+tritExponent BT.neg = 0
+tritExponent BT.zero = 1
+tritExponent BT.pos = 2
+
+signedDifference : BT.Trit → BT.Trit → Signed.SignedMultiplicity
+signedDifference BT.neg BT.neg = Signed.zeroMultiplicity
+signedDifference BT.neg BT.zero = Signed.positiveMultiplicity 1
+signedDifference BT.neg BT.pos = Signed.positiveMultiplicity 2
+signedDifference BT.zero BT.neg = Signed.negativeMultiplicity 1
+signedDifference BT.zero BT.zero = Signed.zeroMultiplicity
+signedDifference BT.zero BT.pos = Signed.positiveMultiplicity 1
+signedDifference BT.pos BT.neg = Signed.negativeMultiplicity 2
+signedDifference BT.pos BT.zero = Signed.negativeMultiplicity 1
+signedDifference BT.pos BT.pos = Signed.zeroMultiplicity
+
+numeratorExponent : Signed.SignedMultiplicity → Nat
+numeratorExponent (Signed.positiveMultiplicity n) = n
+numeratorExponent _ = 0
+
+denominatorExponent : Signed.SignedMultiplicity → Nat
+denominatorExponent (Signed.negativeMultiplicity n) = n
+denominatorExponent _ = 0
+
+differenceReverses : ∀ a b →
+  signedDifference b a ≡ Signed.negateMultiplicity (signedDifference a b)
+differenceReverses BT.neg BT.neg = refl
+differenceReverses BT.neg BT.zero = refl
+differenceReverses BT.neg BT.pos = refl
+differenceReverses BT.zero BT.neg = refl
+differenceReverses BT.zero BT.zero = refl
+differenceReverses BT.zero BT.pos = refl
+differenceReverses BT.pos BT.neg = refl
+differenceReverses BT.pos BT.zero = refl
+differenceReverses BT.pos BT.pos = refl
+
+differenceBalance : ∀ a b →
+  tritExponent b + denominatorExponent (signedDifference a b) ≡
+  tritExponent a + numeratorExponent (signedDifference a b)
+differenceBalance BT.neg BT.neg = refl
+differenceBalance BT.neg BT.zero = refl
+differenceBalance BT.neg BT.pos = refl
+differenceBalance BT.zero BT.neg = refl
+differenceBalance BT.zero BT.zero = refl
+differenceBalance BT.zero BT.pos = refl
+differenceBalance BT.pos BT.neg = refl
+differenceBalance BT.pos BT.zero = refl
+differenceBalance BT.pos BT.pos = refl
+
+differenceEnabled : ∀ a b →
+  denominatorExponent (signedDifference a b) ≤ tritExponent a
+differenceEnabled BT.neg BT.neg = z≤n
+differenceEnabled BT.neg BT.zero = z≤n
+differenceEnabled BT.neg BT.pos = z≤n
+differenceEnabled BT.zero BT.neg = s≤s (z≤n)
+differenceEnabled BT.zero BT.zero = z≤n
+differenceEnabled BT.zero BT.pos = z≤n
+differenceEnabled BT.pos BT.neg = s≤s (s≤s (z≤n))
+differenceEnabled BT.pos BT.zero = s≤s (z≤n)
+differenceEnabled BT.pos BT.pos = z≤n
+
+siteDifference : B.Site → B.Site → Signed.SignedMultiplicity × Signed.SignedMultiplicity
+siteDifference a b =
+  signedDifference (Chart.row (Chart.encode a)) (Chart.row (Chart.encode b)) ,
+  signedDifference (Chart.column (Chart.encode a)) (Chart.column (Chart.encode b))
+
+siteDifferenceReverse : ∀ a b →
+  siteDifference b a ≡
+  (Signed.negateMultiplicity (proj₁ (siteDifference a b)) ,
+   Signed.negateMultiplicity (proj₂ (siteDifference a b)))
+siteDifferenceReverse a b = cong₂ _,_
+  (differenceReverses (Chart.row (Chart.encode a)) (Chart.row (Chart.encode b)))
+  (differenceReverses (Chart.column (Chart.encode a)) (Chart.column (Chart.encode b)))
+
+-- The three nonidentity gate positions are the inner triangle itself.
+-- Invitation opens the source, Dismissal retains the face/carry and next
+-- challenge evidence is separate. These are selected execution positions.
+stageRole : R.Stage → R.Role
+stageRole R.invitation = R.sign
+stageRole R.psalmody = R.sign
+stageRole R.reading = R.object
+stageRole R.canticle = R.interpretant
+stageRole R.dismissal = R.sign
+
+stageSite : B.T12 → R.Stage → B.Site
+stageSite t s = readRole (stageRole s) (B.configuration t)
+
+gateDifference : B.T12 → R.Stage → Signed.SignedMultiplicity × Signed.SignedMultiplicity
+gateDifference t s = siteDifference (stageSite t s) (stageSite t (A.advance s))
+
+gateSignObject : ∀ t → gateDifference t R.psalmody ≡
+  siteDifference (readRole R.sign (B.configuration t)) (readRole R.object (B.configuration t))
+gateSignObject t = refl
+
+gateObjectInterpretant : ∀ t → gateDifference t R.reading ≡
+  siteDifference (readRole R.object (B.configuration t)) (readRole R.interpretant (B.configuration t))
+gateObjectInterpretant t = refl
+
+gateInterpretantSign : ∀ t → gateDifference t R.canticle ≡
+  siteDifference (readRole R.interpretant (B.configuration t)) (readRole R.sign (B.configuration t))
+gateInterpretantSign t = refl
+
+-- Reverse the actual directed step, not the drawn geometry.
+gateReverse : ∀ t s →
+  siteDifference (stageSite t (A.advance s)) (stageSite t s) ≡
+  (Signed.negateMultiplicity (proj₁ (gateDifference t s)) ,
+   Signed.negateMultiplicity (proj₂ (gateDifference t s)))
+gateReverse t s = siteDifferenceReverse (stageSite t s) (stageSite t (A.advance s))
+
+-- The actual QEF predicates, face evidence and external publication are
+-- NOT supplied by numeric guards. Numeric realization is independently
+-- replayed on this finite selected carrier in the accompanying Python.
