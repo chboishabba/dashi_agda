@@ -3269,5 +3269,15 @@
     "validation": "57945 locally executed exact rational assertions PASS; e547b9f9741f99618a94b92b669f4685fc982907; no continuous integration/kernel",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "latestRelativePhaseOccupationTG156": {
+    "entryHead": "87e0c0632c13d263c00a7cd01ee773176acd3562",
+    "owner": "Docs/physics/YMClayP408RelativePhaseOccupation20261214.md",
+    "status": "partialPaid",
+    "derived": "Original BC5 two-endpoint relative character/energy matched occupation; exact bin reopening, marked character deficit and finite Wilson twisted seam; packet-specific positive folded moment allocation and full mixed row bound; conserved spectator diagnostic",
+    "remaining": "Actual relative marked phase-energy affinity and uniform twisted seam/retained signed response at calibrated physical scale or direct P.408; no assumed Monster action or phase-only gap; whole-proof crosswalk unchanged",
+    "validation": "54198 locally executed exact rational assertions PASS; blob 96d25200358e2c5906cf0b8402d2ce5c4d26dc8e; no continuous integration/kernel",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }
