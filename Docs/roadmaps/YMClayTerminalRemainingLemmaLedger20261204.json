@@ -3389,5 +3389,19 @@
     "validation": "SymPy, 720 moment checks, 8 square truncations, 1000 scales, 128 Schur controls. Lean source only.",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "latestElectricVisitsTG179": {
+    "entryHead": "b2ae4d60a9e5a7e064eec444bcfe4adda52b719b",
+    "owner": "Docs/physics/YMClayP408ElectricVisits20261214.md",
+    "status": "partialPaid",
+    "reused": [
+      "Docs/physics/YMClayP408PacketReturn20261214.md",
+      "Docs/physics/YMClayP408OuterShellResummation20261214.md"
+    ],
+    "derived": "EV1–8 thermal resonance and padded returns for chosen character compressions, scheduled joint visits, centered adjacent patch bound.",
+    "remaining": "B2/L5 actual signed retained scalar propagation and positive physical reserve. TG143 TB3, TG141 OG5 unchanged.",
+    "validation": "14400 tile incidences, 729 signed paths, 540 thermal bounds, 120 lifts, 360 pad bounds, 36 patch checks, 10 floating square tests. Lean/Agda source only.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }

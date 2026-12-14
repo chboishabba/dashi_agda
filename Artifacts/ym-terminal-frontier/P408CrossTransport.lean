@@ -358,3 +358,38 @@ theorem signed_reserve (x y x' y' : V) (a k : ℝ) (hk : 0 ≤ k)
   linarith [mul_le_mul_of_nonneg_left ux hk]
 
 end DASHI.YM.P408.ElectricCut
+
+namespace DASHI.YM.P408.ElectricVisits
+
+-- TG179 EV5. First hit with ordered multiplication, no commutativity.
+variable {R : Type*} [Ring R]
+
+def firstHit (k r : R) : ℕ → R
+  | 0 => 0
+  | n+1 => (k-r) * k^n + r * firstHit k r n
+
+theorem firstHit_eq (k r : R) (n : ℕ) :
+    firstHit k r n = k^n - r^n := by
+  induction n with
+  | zero => simp [firstHit]
+  | succ n ih =>
+    rw [firstHit, ih, pow_succ' k, pow_succ' r]
+    noncomm_ring
+
+-- EV5, opposite orders are distinct.
+theorem successive (k r s : R) (n : ℕ) :
+    firstHit k s n * firstHit k r n =
+    k^n * k^n - s^n * k^n - k^n * r^n + s^n * r^n := by
+  rw [firstHit_eq, firstHit_eq]
+  noncomm_ring
+
+-- EV4 thermal comparison before summing the squared overlaps.
+theorem resonance_weight (t z c : ℝ) (ht : 0 ≤ t) (hz : 0 ≤ z)
+    (hc : t*z ≤ c) (i j : ℕ) :
+    t^i * (z^i * c^j) ≤ c^(i+j) := by
+  have h := mul_nonneg ht hz
+  rw [← mul_assoc, ← mul_pow, pow_add]
+  exact mul_le_mul_of_nonneg_right (pow_le_pow_left₀ h hc i)
+    (pow_nonneg (h.trans hc) j)
+
+end DASHI.YM.P408.ElectricVisits

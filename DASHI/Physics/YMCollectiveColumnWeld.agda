@@ -345,3 +345,17 @@ module MatchedProjection where
           | linear xs (A xs) (B xs) (C xs) Z
           | flip xs Y J | flip xs Z J | flip xs Z Y | orthogonal xs =
     factor (dot xs Y Y) (dot xs Z Z) (dot xs J Y) (dot xs J Z) (dot xs J J)
+
+-- TG179 EV4, Docs/physics/YMClayP408ElectricVisits20261214.md.
+-- Exact signed inclusion-exclusion for a path and two miss indicators.
+-- The matrix first-hit calculation is in P408CrossTransport.lean.
+module ElectricVisits179 where
+  two-misses : ∀ a b w →
+    ((1ℚ - a) * (1ℚ - b)) * w ≡
+    ((w - a * w) - b * w) + (a * b) * w
+  two-misses a b w = Ring.solve-∀ a b w
+
+  -- Budget after composing two windows, retaining the product error.
+  two-windows : ∀ x y →
+    (1ℚ + x) * (1ℚ + y) - 1ℚ ≡ (x + y) + x * y
+  two-windows x y = Ring.solve-∀ x y
