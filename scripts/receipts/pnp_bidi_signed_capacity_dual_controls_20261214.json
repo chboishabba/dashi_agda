@@ -1,0 +1,76 @@
+{
+  "sourceHead": "c0cc38443fa0e6657ae08c1541c9d0f1062871fa",
+  "implementation": "ae9cbc3047bc0cd5b0a5329492d17c087a78f34d",
+  "scope": "Code-mode JS executed functions; exact independent integer certificate replay, numerical simplex proposal only, fixed finite tests; not native clock or C1 totality.",
+  "T": {
+    "sources": 400,
+    "queries": 1600,
+    "subsets": 246448,
+    "unit": 1412,
+    "capacity": 4,
+    "witness": 130,
+    "open": 54,
+    "openUnsat": 0,
+    "globalChecks": 850,
+    "caps": 1600
+  },
+  "fixture": {
+    "status": "CORE",
+    "work": 820,
+    "forced": 0,
+    "scans": 6,
+    "dualWork": 0,
+    "kind": "capacity",
+    "plus": [],
+    "minus": [],
+    "certificate": {
+      "scale": 6,
+      "terms": [
+        {
+          "row": 0,
+          "w": 4
+        },
+        {
+          "row": 3,
+          "w": 2
+        },
+        {
+          "row": 4,
+          "w": 2
+        },
+        {
+          "row": 5,
+          "w": 2
+        }
+      ]
+    },
+    "capacityKind": "row",
+    "capacityWork": 642
+  },
+  "pasch": {
+    "status": "CORE",
+    "work": 669,
+    "forced": 0,
+    "scans": 6,
+    "dualWork": 0,
+    "kind": "capacity",
+    "plus": [],
+    "minus": [],
+    "certificate": {
+      "scale": 1,
+      "terms": [
+        {
+          "cols": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "w": 1
+        }
+      ]
+    },
+    "capacityKind": "clique",
+    "capacityWork": 587
+  }
+}
