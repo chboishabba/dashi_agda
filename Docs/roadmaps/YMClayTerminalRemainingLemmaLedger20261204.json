@@ -3239,5 +3239,15 @@
     "validation": "SymPy, eight continuous S3 fixtures, reflected star and 32 zonal controls. 9912d05565c8a1babea7ad0c25b54dbc77027e84. No kernel or full Wilson integration.",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "latestMixedPerronResponseTG153": {
+    "entryHead": "7da6d625b49366eba0879b6b2cf5e9a717d8bc4b",
+    "owner": "Docs/physics/YMClayP408MixedPerronResponse20261214.md",
+    "status": "partialPaid",
+    "derived": "Exact ground-state force and mixed excitation split, two-sided physical transfer loss factor with original periodic padding and vacuum nullity; local row-score Fisher bound",
+    "remaining": "Actual normalized signed force/excitation/correction cross Gram, calibrated coefficient and occupation estimates or direct P.408; no ratio-to-absolute energy substitution; original whole-proof crosswalk unchanged",
+    "validation": "11146 locally executed exact rational/Laurent assertions; blob 0b09972e1b6e1829f198f370498d66fd64db7d30; no continuous integration/kernel",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }
