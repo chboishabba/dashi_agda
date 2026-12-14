@@ -398,3 +398,9 @@ Pass82 adaptive realization ledger: incremental protected lock energy, complete 
 Pass83 indexed joint acquisition ledger: cached tangent inverse, exact stochastic quotient, original syndrome DP with guarded indexed predecessor replay, TG181–185 physical marked remainder and X369 original page/collision guards. No full witness, physical or complexity endpoint; canonical Paper11 and Pleccative retained.
 
 [Proof and source ledger](../proofs/Portfolio83IndexedAcquisition20261214.md).
+
+### Portfolio pass 84 — integral obstruction transport (15 December 2026)
+
+Pass84 integral obstruction ledger: selected Hodge detector zero, exact source-kernel correction, finite integer certificates, unique parity predecessor and complete small section scopes, eligible winding/fast parity Gram. Canonical arithmetic, Paper11 and Pleccative owners retained; no actual syntomic, full64, physical or complexity endpoint.
+
+[Proof and source ledger](../proofs/Portfolio84IntegralObstruction20261215.md).

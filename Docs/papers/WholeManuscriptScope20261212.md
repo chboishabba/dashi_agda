@@ -279,3 +279,9 @@ Pass82: 30 updated PR records/nine heads. PNP directed phase-cut donor, actual w
 Pass83: 30 updated PR records/nine heads; PNP actual specialist guarded quotient7 on grown185 remains UNKNOWN; independently rank-grown185 test 3000 capped sections and2183 verified guard skips; matched1000 indexed guard evaluations139502->5127, no full64/C1 or all-in speedup. TG181–185 complete magnetic return, fixed patch, auxiliary rotor, periodic winding and matched leading kinetic/quartic cancellation; full marked nonlinear remainder and B2/L5 open. Cached tangent2160 exact comparisons, stochastic quotient700 systems/21174 trace reads. Canonical ownership retained; no native/kernel/CI/typeset/physical/Clay or complexity promotion, no exhaustive sibling inventory.
 
 [Proof and source ledger](../proofs/Portfolio83IndexedAcquisition20261214.md).
+
+### Portfolio pass 84 — integral obstruction transport (15 December 2026)
+
+Pass84: 30 updated PR records/nine heads plus attached arithmetic report confirmed against branch files. Source-kernel exact sequence, finite integral presentation receiver1300 chains/4200 membership controls; actual syntomic preceding image and norm/degree OPEN. PNP original unique parity predecessor on independent185 bank and complete sizes1–3 scope (706810 sections), no full64/C1. YM winding/fast parity relative Gram at admitted scope, physical B2/L5 OPEN. No native/kernel/CI/typeset, actual syntomic or physical/Clay promotion. Canonical ownership and attribution preserved.
+
+[Proof and source ledger](../proofs/Portfolio84IntegralObstruction20261215.md).

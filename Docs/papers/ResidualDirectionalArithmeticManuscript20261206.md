@@ -251,3 +251,9 @@ History-complete finite guarded action graphs admit positive-cost minimax strate
 The coarsest stable finite stochastic quotient preserves original observations, action availability, costs and transition block mass, not merely support. Original ordered page reads and reachable output/successor collision refusals guard the X369 weld. Actual chart, calibration and history acquisition separate; no reel semantic promotion.
 
 [Proof and source ledger](../proofs/Portfolio83IndexedAcquisition20261214.md).
+
+### Portfolio pass 84 — integral obstruction transport (15 December 2026)
+
+For actual rho:A->H, I=rho(A), l=L2 and c=kl, kernel of lA/cA -> lI/cI is (ker rho intersect lA)/(ker rho intersect cA). Image correction yields a correction-independent original residual; distinct detector lifts must share one common witness. Selected Hodge nullity does not decide syntomic correction, actual arithmetic chart and reel semantics remain guarded.
+
+[Proof and source ledger](../proofs/Portfolio84IntegralObstruction20261215.md).

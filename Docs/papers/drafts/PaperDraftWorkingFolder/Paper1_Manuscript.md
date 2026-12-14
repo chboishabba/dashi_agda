@@ -2359,3 +2359,9 @@ Pass82 adds incremental protected lock optimum (984 exact fresh-solve comparison
 Pass83 adds cached constrained inverse (2160 exact fresh comparisons), finite stochastic consumer quotient (700 systems), and actual indexed guarded syndrome acquisition on a separately reconstructed 185-column bank. Guarded 3000-section arm reduces predecessor nodes14958->7383; indexed1000 arm reduces guard evaluations139502->5127 with identical decisions. All capped UNKNOWN, no64/C1; TG185 leading kinetic/quartic cancellation not full nonlinear marked control. No physical or universal complexity promotion.
 
 [Proof and source ledger](../../../proofs/Portfolio83IndexedAcquisition20261214.md).
+
+### Portfolio pass 84 — integral obstruction transport (15 December 2026)
+
+Pass84 incorporates the selected Hodge detector nullity, exact source-kernel quotient and constructive integer correction/refusal receiver (1300 finite abelian chains). Actual syntomic image and independent strict degree remain open. Original parity predecessor on independently grown185 bank gives exact refusal of 38/6808/699964 disjoint syndrome sections of sizes1/2/3; no full64/C1. YM eligible conditional winding/fast chart bounds leave original radial/nonconstant marked response open.
+
+[Proof and source ledger](../../../proofs/Portfolio84IntegralObstruction20261215.md).
