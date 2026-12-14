@@ -2220,8 +2220,8 @@ SitePairGuard a b =
   TritPairGuard (Chart.column (Chart.encode a)) (Chart.column (Chart.encode b))
 
 sitePairGuardExact : ∀ {a b} → SitePairGuard a b → a ≡ b
-sitePairGuardExact (r , c) =
-  Chart.chartInjective (cong₂ Chart.point (tritPairExact r) (tritPairExact c))
+sitePairGuardExact {a} {b} (r , c) =
+  Chart.chartInjective {a} {b} (cong₂ Chart.point (tritPairExact r) (tritPairExact c))
 
 ConfigPairGuard : B.Triple B.Site → B.Triple B.Site → Set
 ConfigPairGuard (B.triple a b c) (B.triple x y z) =
@@ -2238,7 +2238,8 @@ configPairGuardExact {B.triple a b c} {B.triple x y z} (p , (q , r))
 nativeEntryExact : ∀ {t u x} →
   PhasePairGuard t u × ConfigPairGuard (B.configuration t) x →
   (t ≡ u) × (B.configuration t ≡ x)
-nativeEntryExact (p , q) = phasePairExact p , configPairGuardExact q
+nativeEntryExact {t} {u} {x} (p , q) =
+  phasePairExact {t} {u} p , configPairGuardExact {B.configuration t} {x} q
 
 -- Native phase marker is derived from the actual 12-row table. The
 -- first-applicable exit proof uses original FRACDASH semantics.
@@ -2278,3 +2279,34 @@ nativeMarkerExitSelects B.t11 = FRACTRAN.choose-head ≤-refl
 -- Source-level guard and priority results above. Actual integer fractions
 -- and complete forward/reverse trajectories checked by check_qef_geometry.py.
 -- No assertion of arbitrary-integer admission or full protocol execution.
+
+
+-- Discrete closed transport is the original 12-phase cycle, not the
+-- proposed five-stage scheduler. Do not infer continuous framing from
+-- this endpoint equality (original Framing owner still applies).
+nativeTwelveStepClosure : ∀ t → iterate B.next 12 t ≡ t
+nativeTwelveStepClosure B.t0 = refl
+nativeTwelveStepClosure B.t1 = refl
+nativeTwelveStepClosure B.t2 = refl
+nativeTwelveStepClosure B.t3 = refl
+nativeTwelveStepClosure B.t4 = refl
+nativeTwelveStepClosure B.t5 = refl
+nativeTwelveStepClosure B.t6 = refl
+nativeTwelveStepClosure B.t7 = refl
+nativeTwelveStepClosure B.t8 = refl
+nativeTwelveStepClosure B.t9 = refl
+nativeTwelveStepClosure B.t10 = refl
+nativeTwelveStepClosure B.t11 = refl
+
+nativeTwelveStepConfigurationClosure : ∀ t →
+  B.configuration (iterate B.next 12 t) ≡ B.configuration t
+nativeTwelveStepConfigurationClosure t = cong B.configuration (nativeTwelveStepClosure t)
+
+nativeFourStepAddress : ∀ t →
+  configurationAddress (iterate B.next 4 t) ≡ configurationAddress (B.shift4 t)
+nativeFourStepAddress t = cong configurationAddress (fourNativeSteps t)
+
+nativeReverseFourStepAddress : ∀ t →
+  configurationAddress (iterate previous 4 t) ≡
+  configurationAddress (B.shift4 (B.shift4 t))
+nativeReverseFourStepAddress t = cong configurationAddress (fourNativeReverseSteps t)
