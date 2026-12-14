@@ -1,7 +1,7 @@
 'use strict';
 // Johl Brown / DASHI, ChatGPT-assisted. Signed exact-one unit closure from exteriorCore and omittedCore, extended to transport original row-provenance GF(3) certificate through forced literal reasons. Classical unit propagation and Gaussian elimination. No unconditional C1 or clock claim.
 const D=require('./check_pnp_bidi_affine_signed_dual_20261214.js');
-function query(n,C,pins,support,limit=10000000,affine=true){
+function query(n,C,pins,support,limit=10000000,affine=true,cardinality=false){
  const m=C.length,W=1+Math.ceil(m/32),bit=i=>1n<<BigInt(i),stop=Symbol();let work=0,forced=0,scans=0,dualWork=0;
  const pay=(k=1)=>{if(k>limit-work)throw stop;work+=k},out=(status,e={})=>({status,work,forced,scans,dualWork,...e}),ck=(v,s)=>{if(!v)throw Error(s)};
  try{pay(n+m+pins.length+support.length);let P=new Set(pins),B=new Set(support),post=Array.from({length:n},()=>[]),v=new Int8Array(m).fill(-1),why=Array(m).fill(0n),Q=[],queued=new Uint8Array(n),at=0,conflict=null;
@@ -21,8 +21,11 @@ function query(n,C,pins,support,limit=10000000,affine=true){
   let p=[],b=[];for(let j=0;j<m;j++){pay();if(v[j]===1)p.push(j);if(v[j]!==0)b.push(j)}
   if(p.length===b.length){let a=Array(n).fill(0);pay(n+p.length);for(let j of p)for(let r of C[j]){pay();a[r]++}ck(a.every(x=>x===1),"complete unit witness");return out("WITNESS",{chosen:p})}
   if(!affine)return out("OPEN");
-  let z=D.dual(n,C,p,b,limit-work);dualWork=z.work;pay(z.work);
-  if(z.status==="CORE"){let h=0n;for(let j of z.plus.concat(z.minus)){pay(W);h|=why[j]}return core(h,z.kind,{lambda:z.lambda,affineForced:z.forced,affineWidth:z.plus.length+z.minus.length})}
+  // The original integer sum gives 3*sum(x)=n. Divide BEFORE reducing modulo 3.
+  let card=false;if(cardinality){pay(m+n);card=n%3===0&&C.every(c=>c.length===3)}
+  let H=card?C.map(c=>c.concat(n)):C,target=card?Array(n).fill(1).concat(n/3):Array(n).fill(1);if(card)pay(m+n);
+  let z=D.dual(target.length,H,p,b,limit-work,target);dualWork=z.work;pay(z.work);
+  if(z.status==="CORE"){let h=0n;for(let j of z.plus.concat(z.minus)){pay(W);h|=why[j]}return core(h,z.kind,{lambda:z.lambda,cardinality:card,affineForced:z.forced,affineWidth:z.plus.length+z.minus.length})}
   if(z.status==="WITNESS")return out("WITNESS",{chosen:z.chosen});return out(z.status);
  }catch(e){if(e===stop)return out("UNKNOWN");throw e}
 }
@@ -38,31 +41,32 @@ function verify(n,C,pins,support,z){
   else if(live.length===1){v[live[0]]=1;change=true}
  }}
  if(z.kind==="unit")return false;
- if(!["affine","boolean"].includes(z.kind)||!Array.isArray(z.lambda)||z.lambda.length!==n||!z.lambda.every(a=>[0,1,2].includes(a)))return false;
- let mod=x=>(x%3+3)%3,b=mod(z.lambda.reduce((s,x)=>s+x,0)),free=[];
- for(let j=0;j<m;j++){let a=mod(C[j].reduce((s,r)=>s+z.lambda[r],0));if(v[j]===1)b=mod(b-a);else if(v[j]===-1&&a)free.push(a)}
+ let card=z.cardinality===true;if(card&&!(n%3===0&&C.every(c=>c.length===3)))return false;
+ if(!["affine","boolean"].includes(z.kind)||!Array.isArray(z.lambda)||z.lambda.length!==n+Number(card)||!z.lambda.every(a=>[0,1,2].includes(a)))return false;
+ let mod=x=>(x%3+3)%3,mu=card?z.lambda[n]:0,b=mod(z.lambda.slice(0,n).reduce((s,x)=>s+x,0)+mu*(n/3)),free=[];
+ for(let j=0;j<m;j++){let a=mod(C[j].reduce((s,r)=>s+z.lambda[r],0)+mu);if(v[j]===1)b=mod(b-a);else if(v[j]===-1&&a)free.push(a)}
  return free.length===0?b!==0:free.length===1&&mod(b*free[0])===2;
 }
 
-function campaign(){
+function campaign(cardinality=false){
  let seed=369142,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n},T={sources:0,assignments:0,queries:0,unit:0,affine:0,boolean:0,witness:0,open:0,openUnsat:0,globalChecks:0,caps:0},ck=(v,s)=>{if(!v)throw Error(s)};
  for(let t=0;t<500;t++){let n=1+rnd(7),m=1+rnd(10),C=Array.from({length:m},()=>{let b=1+rnd((1<<n)-1);return Array.from({length:n},(_,i)=>i).filter(i=>b>>i&1)}),Y=[];
   if(t%4===0){C.push(...Array.from({length:n},(_,r)=>[r]));m=C.length}
   for(let x=0;x<2**m;x++){T.assignments++;let q=[],a=Array(n).fill(0);for(let j=0;j<m;j++)if(x>>j&1){q.push(j);for(let r of C[j])a[r]++}if(a.every(v=>v===1))Y.push(q)}
-  for(let k=0;k<4;k++){let B=C.map((_,j)=>j).filter(()=>rnd(4)!==0),P=B.filter(()=>rnd(5)===0),z=query(n,C,P,B),yes=Y.some(y=>P.every(j=>y.includes(j))&&y.every(j=>B.includes(j)));
+  for(let k=0;k<4;k++){let B=C.map((_,j)=>j).filter(()=>rnd(4)!==0),P=B.filter(()=>rnd(5)===0),z=query(n,C,P,B,10000000,true,cardinality),yes=Y.some(y=>P.every(j=>y.includes(j))&&y.every(j=>B.includes(j)));
    ck(z.status!=="UNKNOWN"&&verify(n,C,P,B,z),"independent core proof replay");T.queries++;
    if(z.status==="CORE"){ck(!yes,"conditioned soundness");T[z.kind]++;for(let y of Y){T.globalChecks++;ck(!z.plus.every(j=>y.includes(j))||z.minus.some(j=>y.includes(j)),"global signed soundness")}}
    else if(z.status==="WITNESS"){T.witness++;ck(yes,"witness oracle")}else{T.open++;if(!yes)T.openUnsat++}
-   ck(query(n,C,P,B,z.work-1).status==="UNKNOWN","exact logical cap");T.caps++;
+   ck(query(n,C,P,B,z.work-1,true,cardinality).status==="UNKNOWN","exact logical cap");T.caps++;
   }T.sources++;
  }return T;
 }
 
-function replay(sources,ret,prior){
+function replay(sources,ret,prior,cardinality=false){
  const ck=(v,s)=>{if(!v)throw Error(s)},out=[];
  for(let {seed,n,C} of sources){let carriers=ret.find(x=>x.seed===seed).closure.queue.map(x=>x.P),initial=[...new Set(carriers.flat())],p=prior.find(x=>x.seed===seed),T={seed,queries:0,oldCore:0,oldUnknown:0,unit:0,affine:0,boolean:0,witness:0,open:0,capped:0,oldCoreDirect:0,oldUnknownDirect:0,oldUnknownWitness:0,oldCoreWidth:0,directWidth:0,work:0,dualWork:0,matchedBranchWork:0,matchedDirectWork:0,smaller:0,equal:0,larger:0};
   for(let attempt of p.attempts){let P=carriers[attempt.i].slice(),B=new Set(initial);
-   for(let h of attempt.trail){ck(P.length===h.pins&&B.size===h.bank,"prior replay counts");let bank=[...B],z=query(n,C,P,bank);ck(verify(n,C,P,bank,z),"actual original proof");T.queries++;T.work+=z.work;T.dualWork+=z.dualWork;if(h.status==="CORE")T.oldCore++;else if(h.status==="UNKNOWN")T.oldUnknown++;
+   for(let h of attempt.trail){ck(P.length===h.pins&&B.size===h.bank,"prior replay counts");let bank=[...B],z=query(n,C,P,bank,10000000,true,cardinality);ck(verify(n,C,P,bank,z),"actual original proof");T.queries++;T.work+=z.work;T.dualWork+=z.dualWork;if(h.status==="CORE")T.oldCore++;else if(h.status==="UNKNOWN")T.oldUnknown++;
     if(z.status==="CORE"){T[z.kind]++;if(h.status==="CORE"){T.oldCoreDirect++;let a=h.plus.length+h.minus.length,b=z.plus.length+z.minus.length;T.oldCoreWidth+=a;T.directWidth+=b;T.matchedBranchWork+=h.work;T.matchedDirectWork+=z.work;T[b<a?"smaller":b===a?"equal":"larger"]++}else if(h.status==="UNKNOWN")T.oldUnknownDirect++}
     else if(z.status==="WITNESS"){T.witness++;ck(h.status!=="CORE","contradiction with original core");if(h.status==="UNKNOWN")T.oldUnknownWitness++}
     else if(z.status==="OPEN")T.open++;else T.capped++;
@@ -71,5 +75,5 @@ function replay(sources,ret,prior){
   }out.push(T)
  }return out;
 }
-function actual(){const G=require('./check_pnp_bidi_partition_synthesis_20261214.js'),ret=require('./receipts/pnp_collective_retained_escape_20261214.json').results,prior=require('./receipts/pnp_bidi_signed_original_core_20261214.json').results,sources=[];G.wideCampaign({},0,(n,C,_,o)=>{if(n===192&&C.length===576&&o.seed<=370)sources.push({n,C,seed:o.seed});return {}});return replay(sources,ret,prior)}
-module.exports={query,verify,campaign,replay,actual};if(require.main===module)console.log(JSON.stringify({tests:campaign(),results:actual()}));
+function actual(cardinality=false){const G=require('./check_pnp_bidi_partition_synthesis_20261214.js'),ret=require('./receipts/pnp_collective_retained_escape_20261214.json').results,prior=require('./receipts/pnp_bidi_signed_original_core_20261214.json').results,sources=[];G.wideCampaign({},0,(n,C,_,o)=>{if(n===192&&C.length===576&&o.seed<=370)sources.push({n,C,seed:o.seed});return {}});return replay(sources,ret,prior,cardinality)}
+module.exports={query,verify,campaign,replay,actual};if(require.main===module){let card=process.argv.includes('--cardinality');console.log(JSON.stringify({cardinality:card,tests:campaign(card),results:actual(card)}))}
