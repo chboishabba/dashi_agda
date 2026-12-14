@@ -100,5 +100,23 @@ def main():
         assert np.array_equal(split(s)[0],split(rot)[0])
     print('PASS two-depth rank 35 -> 3, 216 lifted witnesses; 300 cyclic coordinate transports')
 
+    # Actual target contradiction: all source x reads zero, target x one.
+    A=np.vstack((E,P[0],I[0],I[3],I[12]));b=np.r_[np.zeros(9,dtype=np.int64),1,0,0,0]
+    no,w=solve(A,b,28);assert no is None and all(w[9:])
+    print('PASS target/source incompatibility certificate')
+    # Arbitrary selected chain: subsequent source participant A is the
+    # previous output, with 16 newly supplied coordinates per step.
+    for d in (1,2,3,9,24,100):
+        for _ in range(20):
+            initial=rng.integers(0,3,3);fresh=rng.integers(0,3,(d,16))
+            y=initial;receipts=[]
+            for f in fresh:
+                y,r=split(np.r_[y,f]);receipts.append(r)
+            recovered=[]
+            for r in reversed(receipts):
+                s=reopen(y,r);y=s[:3];recovered.append(s[3:])
+            assert np.array_equal(y,initial) and np.array_equal(recovered[::-1],fresh)
+    print('PASS 120 arbitrary-depth chain round trips through depth 100')
+
 
 if __name__=='__main__':main()
