@@ -59,8 +59,9 @@ def converse(y,program):
             out.append([j,x.numerator])
     return out
 
-def invitation(name,seed,program,expected):
-    return {'name':name,'seed':seed,'program':program,'encoded':expected,'policy':POLICY}
+def invitation(name,seed,program,expected,requires=()):
+    return {'name':name,'seed':seed,'program':program,'encoded':expected,'policy':POLICY,
+            'requires':sorted(requires)}
 
 def produce(inv,parents,next_inv,facts):
     n=inv['seed'];steps=[];states=[n]
@@ -84,12 +85,15 @@ def verify(body,store,root):
     require(all(type(a) is int and type(b) is int and a>0 and b>0 for a,b in program),'positive FRACTRAN rules')
     ps=body['parents'];require(ps==sorted(set(ps)),'unique canonical parent IDs')
     require(body['source']==SOURCE,'source locator')
-    if not ps:require(inv==root,'trusted root invitation')
+    if not ps:
+        require(inv==root,'trusted root invitation')
+        require(body['facts']=={'source:original-seed':root['seed']},'trusted root fact')
     for p in ps:
         require(p in store and digest(store[p])==p,'unavailable or mismatched parent')
         parent=store[p]
         require(inv in parent['next'] and n==parent['result'],'actual next invitation seam')
         for k,v in parent['facts'].items():require(k in body['facts'] and body['facts'][k]==v,'protected shared source conflict: '+k)
+    require(sorted(store[p]['invitation']['name'] for p in ps)==inv['requires'],'complete designated parent inventory')
     require(len(body['steps'])<=128,'bounded receipt')
     states=[n]
     for row in body['steps']:
@@ -125,15 +129,25 @@ def accept(body,store,root):
 
 def build():
     root=invitation('Original three-step witness',30,PROGRAM,196883)
-    left=invitation('Converse A: reverse order',196883,[[5,71],[3,59],[2,47]],30)
-    right=invitation('Converse B: different order',196883,[[2,47],[3,59],[5,71]],30)
-    join=invitation('Collective next invitation',30,PROGRAM,196883)
+    left=invitation('Converse A: reverse order',196883,[[5,71],[3,59],[2,47]],30,[root['name']])
+    right=invitation('Converse B: different order',196883,[[2,47],[3,59],[5,71]],30,[root['name']])
+    join=invitation('Collective next invitation',30,PROGRAM,196883,[left['name'],right['name']])
     facts={'source:original-seed':30};store={}
     a=accept(produce(root,[],[left,right],facts),store,root)
     b=accept(produce(left,[a],[join],facts),store,root)
     c=accept(produce(right,[a],[join],facts),store,root)
     d=accept(produce(join,[b,c],[],facts),store,root)
     return root,store,[a,b,c,d]
+
+def verify_bundle(result,root):
+    require(result['root']==root and result['scope']==POLICY,'trusted bundle policy')
+    require(result['qef_original_slots']==['unbound']*8 and result['qef_original_evaluator']=='unbound','unbound source firewall')
+    pending=result['witnesses'];accepted={};order=result['order']
+    require(len(order)==len(set(order)) and set(order)==set(pending),'complete unique inventory')
+    for key in order:
+        body=pending[key];require(digest(body)==key,'content digest mismatch')
+        accept(body,accepted,root)
+    return accepted
 
 def tests(root,store,ids):
     a,b,c,d=ids;checks=Counter()
@@ -166,6 +180,8 @@ def tests(root,store,ids):
             x=deepcopy(body);x['facts']['source:original-seed']=31;reject('protected source conflict',x)
             x=deepcopy(body);x['parents']=['missing'];reject('unavailable dependency',x)
     x=deepcopy(store[d]);x['parents']=[a];reject('wrong next invitation',x)
+    x=deepcopy(store[d]);x['parents']=[b];reject('omitted required branch',x)
+    x=deepcopy(store[a]);x['facts']['source:original-seed']=31;reject('changed root fact',x)
     x=deepcopy(store[a]);x['steps']=x['steps'][:2];reject('incomplete synthesis',x)
     # Complete branch histories have the same wave population, but different receipts.
     ok('wave not history',store[b]['wave']==store[c]['wave'] and digest(store[b])!=digest(store[c]))
@@ -177,5 +193,11 @@ if __name__=='__main__':
     result={'scope':POLICY,'qef_original_slots':['unbound']*8,'qef_original_evaluator':'unbound',
             'root':root,'order':ids,'witnesses':store,'converse':converse(196883,PROGRAM),'tests':checks,
             'authority':'local finite reference replay only; no external publication, ZKP or proof-kernel acceptance'}
+    require(verify_bundle(json.loads(json.dumps(result)),root)==store,'bundle roundtrip')
+    checks['exported bundle replay']=1
+    bad=deepcopy(result);bad['order'][0],bad['order'][-1]=bad['order'][-1],bad['order'][0]
+    try:verify_bundle(bad,root)
+    except ValueError:checks['out of order bundle rejection']=1
+    else:raise AssertionError('accepted broken bundle order')
     if len(sys.argv)>1:Path(sys.argv[1]).write_text(json.dumps(result,indent=2)+'\n')
     print('PASS',sum(checks.values()),checks)
