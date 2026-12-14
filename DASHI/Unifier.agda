@@ -1,6 +1,7 @@
 module DASHI.Unifier where
 
 import DASHI.Reasoning.QEFGCPEDProceduralRelayExact
+import DASHI.Reasoning.QEFGCPEDAntipodalFiveWeldExact
 import DASHI.Foundations.BalancedTernaryPointedDepthRefinementExact
 import DASHI.Interop.ITIRMCPFullRegistryCoverageExact
 import DASHI.Interop.SLRFullWorkspaceCrateCoverageExact
