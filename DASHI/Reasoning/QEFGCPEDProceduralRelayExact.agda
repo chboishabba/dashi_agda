@@ -24,7 +24,7 @@ import DASHI.Mathematics.Complexity.PNotEqualsNPLiteralCookQuotationSelfInputNoG
 import DASHI.Foundations.CanonicalProvenancePromotion as Provenance
 import DASHI.Interop.KantRuntimeObservationExact as Kant
 import DASHI.Algebra.Trit as Trit
-import DASHI.Moonshine.Monster196884FibreInterferenceExact
+import DASHI.Moonshine.Monster196884FibreInterferenceExact as Monster
 import DASHI.Reasoning.TrialecticDirectedSourceTargetHyperfabricExact
 
 ------------------------------------------------------------------------
@@ -287,6 +287,22 @@ diagramFabric VS ES restriction = record
   ; edgeSalience = λ _ → 1
   ; fabricLabel = "DASHI selected forward/converse triangle graph" }
 
+-- A concrete global section on the selected incidence carrier: for any
+-- edge-valued evidence family, each local row reads its own incident value.
+-- This does not prove arbitrary independently supplied local rows compatible.
+incidentFabric : (A : Set) → Hyper.TypedHyperfabric Vertex Edge
+incidentFabric A = diagramFabric
+  (λ v → (e : Edge) → DiagramIncidence v e → A)
+  (λ _ → A)
+  (λ {v} {e} membership row → row e membership)
+
+sectionFromEdgeValues : ∀ {A : Set} → (Edge → A) → Hyper.GlobalSection (incidentFabric A)
+sectionFromEdgeValues values = record
+  { vertexValue = λ v e membership → values e
+  ; edgeValue = values
+  ; compatible = λ membership → refl
+  ; sectionReceipt = "Selected incidence restrictions read the same supplied edge value." }
+
 -- Exact reconstruction uses existing SFM views, including a retained
 -- residual when a projected sign is insufficient. No invertibility is
 -- attributed to Peirce's semiotic relation itself.
@@ -351,6 +367,18 @@ renderSection d = SFM.SchematicView.render (DiagramSection.presentation d)
 
 GF729Coordinates : Set
 GF729Coordinates = G.X6
+
+fieldCoordinateCount : Nat
+fieldCoordinateCount = G.schrodingerBasisDimension
+
+fieldCoordinateCountIs729 : fieldCoordinateCount ≡ 3 * 3 * 3 * 3 * 3 * 3
+fieldCoordinateCountIs729 = refl
+
+moonshineArithmetic : Monster.fibreInterferenceTotal ≡ 196884
+moonshineArithmetic = Monster.fibreInterferenceTotalIs196884
+
+moonshineBoundary : Monster.Monster196884Boundary
+moonshineBoundary = Monster.canonicalMonster196884Boundary
 
 selectedPrimitive : GF729Coordinates
 selectedPrimitive = Field.selectedFieldDelta
