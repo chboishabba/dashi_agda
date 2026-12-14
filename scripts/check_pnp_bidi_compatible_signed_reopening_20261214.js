@@ -75,12 +75,12 @@ function acquire(R,solver,pins,base,allowed,limit=500000,options={}){
   if(p.status!=="PLAN"){unknown++;break}
   plans++;bestExterior=bestExterior===null?p.exterior:Math.min(bestExterior,p.exterior);let P=pins.concat(p.selection),B=[...new Set(base.concat(p.admissions))].sort((a,b)=>a-b);
   let key=B.join(",");distinctBank.add(key);let rem=cap-(solver.work-start);if(rem<1000)break;
-  let z=solver.solve(P,B,Math.min(rem,options.receiverCap??40000));receiverWork+=z.work;trail.push({p,...z,selected:P.length,bank:B.length});
+  let reserve=source.W*(source.m+1);if(rem<=reserve+1000)break;let z=solver.solve(P,B,Math.min(rem-reserve,options.receiverCap??40000));receiverWork+=z.work;trail.push({p,...z,selected:P.length,bank:B.length});
   if(z.status==="WITNESS")return out("WITNESS",{chosen:z.chosen});
   if(z.status!=="CORE"){unknown++;break}
   if(!R.add(z,solver.pay))throw Error("planner violated an existing source requirement");learned++;
  }
- let rest=cap-(solver.work-start);if(rest>1000&&options.fallback!==false){let z=solver.solve(pins,allowed,rest);receiverWork+=z.work;if(z.status==="CORE"){try{R.add(z,()=>{})}catch(e){throw e}return out("CORE",{plus:z.plus,minus:z.minus,fallback:true})}if(z.status==="WITNESS")return out("WITNESS",{chosen:z.chosen,fallback:true})}
+ let rest=cap-(solver.work-start);if(rest>1000&&options.fallback!==false){let z=solver.solve(pins,allowed,rest);receiverWork+=z.work;if(z.status==="CORE"){return out("CORE",{plus:z.plus,minus:z.minus,fallback:true})}if(z.status==="WITNESS")return out("WITNESS",{chosen:z.chosen,fallback:true})}
  return out("UNKNOWN");
 }
 
@@ -100,4 +100,29 @@ function campaign(K){
   }T.sources++;
  }return T;
 }
-module.exports={requirements,plan,verifyPlan,acquire,campaign};if(require.main===module)console.log(JSON.stringify(campaign({requirements,plan,verifyPlan,acquire})));
+function actualReplay(sources,ret,prior,refresh,weld,K,limit=25000000,queryCap=500000){
+ let results=[],ck=(v,s)=>{if(!v)throw Error(s)},same=(a,b)=>a.length===b.length&&a.every(x=>b.includes(x));
+ for(let {seed,n,C} of sources){let hash=2166136261;for(let a of C)for(let r of a)hash=Math.imul(hash^r,16777619)>>>0;ck(hash===[1802515415,2953556593][seed-369],"fingerprint");
+  let carriers=ret.find(x=>x.seed===seed).closure.queue.map(x=>x.P),p=prior.find(x=>x.seed===seed),initial=[...new Set(carriers.flat())],states=new Map(),index=0;
+  for(let a of p.attempts){let pins=carriers[a.i].slice(),B=new Set(initial);for(let h of a.trail){if(h.status==="UNKNOWN")states.set(index,{pins:pins.slice(),bank:[...B],i:a.i,oldWork:h.work});for(let x of h.actions){if(x.kind==="release")pins=pins.filter(j=>j!==x.j);else B.add(x.j)}index++}}
+  let points=new Map(),best=new Map();for(let schedule of refresh)for(let d of schedule.results.find(x=>x.seed===seed).details)if(d.lift?.point?.chosen){let Y=d.lift.point.chosen;points.set(schedule.opt.name+":"+d.index,Y);if(!best.has(d.index)||Y.length<best.get(d.index).length)best.set(d.index,Y)}
+  let cores=[],seedWork=0,seen=new Set();for(let q of weld.find(x=>x.seed===seed).unionResults){let st=states.get(q.index),Y=points.get(q.schedule+":"+q.index),bank=[...new Set(carriers[st.i].concat(Y))].sort((a,b)=>a-b),ses=S.mixedSession(n,C,100000),z=ses.solve(st.pins,bank,ses.left);seedWork+=ses.work;ck(z.status==="CORE"&&same(z.plus,q.plus)&&same(z.minus,q.minus),"rederive seed");let key=z.plus.slice().sort((a,b)=>a-b).join(",")+"|"+z.minus.slice().sort((a,b)=>a-b).join(",");if(!seen.has(key)){seen.add(key);cores.push(z)}}
+  let arms=[];
+  for(let mode of ["minimum","first"]){
+   let ses=S.mixedSession(n,C,limit),src=D.demandSource(n,C,[],ses.pay),R=K.requirements(src);for(let z of cores)R.add(z,ses.pay);
+   let T={mode,queries:0,core:0,witness:0,unknown:0,unrun:0,plans:0,optimalPlans:0,learned:0,plannerWork:0,receiverWork:0,plannerCore:0,fallbackCore:0,positiveAdmissions:0,maxAdmissions:0,maxSelected:0,distinctBanks:0,details:[]};
+   for(let [i,st] of states){if(ses.left<10000){T.unrun++;continue}
+    let base=[...new Set(carriers[st.i].concat(best.get(i)))].sort((a,b)=>a-b);ck(base.every(j=>st.bank.includes(j)),"root bank allowed");
+    let z=K.acquire(R,ses,st.pins,base,st.bank,Math.min(queryCap,ses.left),{first:mode==="first",planCap:30000,receiverCap:40000});
+    T.queries++;T[z.status.toLowerCase()]++;T.plans+=z.plans;T.learned+=z.learned;T.plannerWork+=z.plannerWork;T.receiverWork+=z.receiverWork;T.plannerCore+=Number(!!z.plannerCore);T.fallbackCore+=Number(!!z.fallback&&z.status==="CORE");T.distinctBanks+=z.distinctBanks;
+    for(let q of z.trail){T.optimalPlans+=Number(q.p.optimal);T.positiveAdmissions+=Number(q.p.exterior>0);T.maxAdmissions=Math.max(T.maxAdmissions,q.p.exterior);T.maxSelected=Math.max(T.maxSelected,q.p.count)}
+    if(z.status==="CORE")ck(z.plus.every(j=>st.pins.includes(j))&&z.minus.every(j=>!st.bank.includes(j)),"original core scope");
+    if(z.status==="WITNESS"){let a=Array(n).fill(0);for(let j of z.chosen)for(let r of C[j])a[r]++;ck(a.every(v=>v===1)&&st.pins.every(j=>z.chosen.includes(j))&&z.chosen.every(j=>st.bank.includes(j)),"independent witness")}
+    let {trail,...summary}=z;T.details.push({index:i,pins:st.pins.length,base:base.length,bank:st.bank.length,...summary,trail:trail.map(q=>({p:q.p,status:q.status,work:q.work,selected:q.selected,bank:q.bank,...(q.status==="CORE"?{plus:q.plus,minus:q.minus}:q.status==="WITNESS"?{chosen:q.chosen}:{})}))});
+   }
+   T.stats=ses.stats();T.finalRequirements=R.cores.length;arms.push(T);
+  }results.push({seed,fingerprint:hash,seedWork,uniqueSeeds:cores.length,arms})
+ }return results;
+}
+function actual(limit=25000000,queryCap=500000){const G=require('./check_pnp_bidi_partition_synthesis_20261214.js'),ret=require('./receipts/pnp_collective_retained_escape_20261214.json').results,prior=require('./receipts/pnp_bidi_signed_original_core_20261214.json').results,refresh=require('./receipts/pnp_bidi_binary_parity_refresh_20261214.json').results,weld=require('./receipts/pnp_bidi_rooted_parity_packing_weld_20261214.json').results,sources=[];G.wideCampaign({},0,(n,C,_,o)=>{if(n===192&&C.length===576&&o.seed<=370)sources.push({n,C,seed:o.seed});return {}});return actualReplay(sources,ret,prior,refresh,weld,{requirements,plan,verifyPlan,acquire},limit,queryCap)}
+module.exports={requirements,plan,verifyPlan,acquire,campaign,actualReplay,actual};if(require.main===module)console.log(JSON.stringify(process.argv.includes('--actual')?actual():campaign({requirements,plan,verifyPlan,acquire})));
