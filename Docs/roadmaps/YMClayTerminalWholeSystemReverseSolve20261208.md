@@ -1390,3 +1390,25 @@ CW6–8 apply the result to the complete original TG145/152/154 two-step velocit
 
 The next execution sequence remains: acquire the retained coherent signed Gram from the existing generated response and physical separator owners; test relative lower margin on the original padded witness, including the low and mixed absolute bands; synchronize the accepted same-source constructor and independent verification. No new compulsory phase or private-column gate.
 
+
+### TG161 — original-law sweeps and common slow sector
+
+[Analytical owner and visual proof](../physics/YMClayP408OriginalColumnSweep20261214.md). OS1–5 cover all raw spatial and temporal links by at most 22 nonincident all-time families and apply their average P on the unchanged original Wilson history law (not a successive generated action). A logarithmic temporal collar per step gives OS2 for order 1/(a log(1/a)) overlapping updates at fixed positive physical separation under TG160's inherited uniform fixed-block switch moment admission and polynomial caps. OS3 simultaneously transports the actual separated BC5 placements and signed midpoint Gram into the common near-unit spectral sector of P, with OS4 controlling the sum of all original conditional residuals relative to the history norm. Exact spectral marks are nonlocal; no independent reflection positivity or relative D payment claimed. On a fixed separated noncollapse calendar OS5 forces the auxiliary centered relaxation gap to be O(a log²(1/a)); a massive Gaussian control has sweep loss O(a²) with physical energy tending to m>0. **Do not demand fast auxiliary Gibbs mixing as the physical producer.** This is an original-law reduction and auxiliary-route obstruction, not B2 closure. P0 remains TG143/TG159's actual calibrated signed physical weight or direct P.408. Preserve all 60 historical rows and both false flags. Locally 21,798 exact rational/symbolic assertions plus 7,502 TG160 replay PASS; source-written scalar Lean/Agda, no kernel or continuous integration.
+
+```plantuml
+@startuml
+title TG161 — common original-law sector
+[Original Wilson history] as W
+[All conditional families] as C
+[Average P with local collars] as P
+[Common slow sector] as S
+[Original signed physical Gram] as G
+[Physical B2/L5 margin: open] as M
+W --> C
+C --> P
+P --> S
+W --> G
+S --> G : separated pairing approximation
+G --> M
+@enduml
+```

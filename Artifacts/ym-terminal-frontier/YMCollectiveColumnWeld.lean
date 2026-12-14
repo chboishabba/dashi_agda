@@ -54,3 +54,42 @@ theorem signedGramReassembly (m f cross : ℝ) :
     m^2+f^2+2*m*f = (m+f)^2 := by ring
 
 end DASHI.YM.CollectiveColumnWeld
+
+namespace DASHI.YM.CollectiveColumnWeld
+
+/-- TG161 OS3, finite geometric power residual. The original-law operator
+spectral calculus and physical collar estimate are analytical premises. -/
+theorem powerResidual (x : ℝ) (hx : 0 ≤ x) (hu : x ≤ 1) (n : ℕ) :
+    ((n : ℝ)+1)*(1-x)*x^n ≤ 1-x^(n+1) := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    have hp : x^(n+1) ≤ 1 := pow_le_one₀ hx hu
+    have hi := mul_le_mul_of_nonneg_right ih hx
+    have hj := mul_le_mul_of_nonneg_left hp (sub_nonneg.mpr hu)
+    rw [Nat.cast_succ]
+    calc
+      ((n : ℝ)+1+1)*(1-x)*x^(n+1) =
+          (((n : ℝ)+1)*(1-x)*x^n)*x + (1-x)*x^(n+1) := by
+        rw [pow_succ]
+        ring
+      _ ≤ (1-x^(n+1))*x + (1-x)*1 := add_le_add hi hj
+      _ = 1-x^(n+1+1) := by
+        rw [pow_succ]
+        ring
+
+/-- Accumulate localized and original conditional pairing errors without
+multiplying the complete mark cap per update. -/
+theorem sweepTwoErrors (k a l B local total : ℝ)
+    (hlocal : local ≤ k*B*(a+l))
+    (hfull : total ≤ local+k*B*l) :
+    total ≤ k*B*(a+2*l) := by
+  linarith
+
+/-- The actual massive Gaussian two-parity eigenvalue has this residual. -/
+theorem gaussianParityLoss (d x c t : ℝ) (h : 0 < 2*d+x+t) :
+    1-(1+(2*d-c)/(2*d+x+t))/2 = (x+t+c)/(2*(2*d+x+t)) := by
+  field_simp
+  <;> ring
+
+end DASHI.YM.CollectiveColumnWeld

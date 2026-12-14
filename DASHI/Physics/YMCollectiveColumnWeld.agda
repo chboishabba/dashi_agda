@@ -8,7 +8,7 @@ module DASHI.Physics.YMCollectiveColumnWeld where
 
 open import Agda.Builtin.Nat using (Nat; zero; suc)
 open import Relation.Binary.PropositionalEquality using (_≡_; cong; trans)
-open import Data.Rational.Base using (ℚ; 0ℚ; _+_; _-_; _*_)
+open import Data.Rational.Base using (ℚ; 0ℚ; 1ℚ; _+_; _-_; _*_)
 import Data.Rational.Tactic.RingSolver as Ring
 
 walk-diff : Nat → (Nat → ℚ) → ℚ
@@ -40,3 +40,34 @@ hybrid-square-slack a b = Ring.solve-∀ a b
 signed-cross : ∀ a b c d →
   (a - b) * (c - d) ≡ a * c - a * d - b * c + b * d
 signed-cross a b c d = Ring.solve-∀ a b c d
+
+-- TG161 OS3: scalar power smoothing, finite geometric identity.
+-- Conditional projections, spectral calculus and original Wilson collars
+-- are the analytical owner YMClayP408OriginalColumnSweep20261214.md.
+power : Nat → ℚ → ℚ
+power zero x = 1ℚ
+power (suc n) x = x * power n x
+
+geometric : Nat → ℚ → ℚ
+geometric zero x = 0ℚ
+geometric (suc n) x = 1ℚ + x * geometric n x
+
+private
+  geometric-base : ∀ x → (1ℚ - x) * 0ℚ ≡ 1ℚ - 1ℚ
+  geometric-base x = Ring.solve-∀ x
+
+  geometric-step : ∀ x s →
+    (1ℚ - x) * (1ℚ + x * s) ≡ (1ℚ - x) + x * ((1ℚ - x) * s)
+  geometric-step x s = Ring.solve-∀ x s
+
+  geometric-close : ∀ x p →
+    (1ℚ - x) + x * (1ℚ - p) ≡ 1ℚ - x * p
+  geometric-close x p = Ring.solve-∀ x p
+
+geometric-telescope : ∀ n x →
+  (1ℚ - x) * geometric n x ≡ 1ℚ - power n x
+geometric-telescope zero x = geometric-base x
+geometric-telescope (suc n) x = trans
+  (geometric-step x (geometric n x))
+  (trans (cong (λ y → (1ℚ - x) + x * y) (geometric-telescope n x))
+    (geometric-close x (power n x)))
