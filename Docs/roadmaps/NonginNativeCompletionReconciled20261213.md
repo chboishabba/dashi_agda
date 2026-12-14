@@ -2435,3 +2435,132 @@ The source-row certificates here cover the original selected affine
 mediator; general nonlinear admission, general structured constraint
 domain discovery, connected separator acquisition, unbounded
 proof-bearing promotion, and kernel acceptance remain open.
+
+
+## Branching selected carry: shared-ID demand contraction and reopening
+
+14 December 2026. Johl Brown / DASHI, ChatGPT-assisted. Entry
+09e0682fa73d70f489d1946907936fc200c85568. Continue the preceding
+selected mediated carry law, not a new semantics. Original owners:
+[TypedHyperfabricCore](../../DASHI/Reasoning/TypedHyperfabricCore.agda)
+(Duta, Cassarà, Silvestri, Liò, Sheaf Hypergraph Networks,
+DOI 10.48550/arXiv.2309.17116, stalk-pattern calibration only);
+[TypedHyperfabricPantsGluingBridgeExact](../../DASHI/Reasoning/TypedHyperfabricPantsGluingBridgeExact.agda)
+(seam certificate, not automatic topology change);
+[collective-history receiver](../../scripts/check_collective_history_overlap.py);
+[mediated carry checker](../../scripts/check_mediated_carry_fibre.py).
+Original #1291 head e637a9a2725d54ae538f9cc8be342d12a4db8d17 and
+#1598 head 1d06aadd9ddba8224d01089bd88d1cb37424d4d8 checked.
+The selected QEF finite face-sum map remains a DASHI construction
+with source attribution and independent admission boundaries as above.
+Classical sparse linear substitution, Gaussian elimination, shared
+DAG evaluation and affine fibre counting are prior mathematics.
+
+### Actual source identities, not independent branch copies
+
+Supply a finite acyclic, topologically ordered selected carry network.
+Each cell has three coordinate IDs, a gate has six cell input ports
+(A,B,C,SAB,SBC,SCA), an independent supplied face coordinate, and
+three uniquely defined output coordinates. Primitive coordinate IDs
+can intentionally be shared; each distinct ID is one variable.
+A derived output can be read by any number of later ports. Retain
+all input and synthesis coordinates even if the selected output
+ignores some. The gate equations are exactly
+y_x=A_x+B_x+C_x, y_y=A_y+B_y+C_y, y_z=f, mod 3.
+Shared IDs implement overlap equality by construction; the original
+local six-cell source is reconstructed and evaluated with the donor
+selected(edges(local)) on forward replay. The finite reference does
+not infer source identity from equality of numerical values, handle
+cycles, or solve arbitrary extra semantic admission predicates.
+
+For a demand row d on primitive or derived coordinates, eliminate
+derived coordinates in reverse topological order, accumulating
+coefficients modulo 3 on identical IDs. Retain an exact row identity
+d=p+sum_g t_g G_g where p is a primitive-source row and G_g is an
+original gate equation with RHS zero. Each identity is checked by
+sparse row replay. In particular, shared source multiplicities are
+combined before demand acquisition: two copies of the same x
+contribute -x, three contribute zero. This is pointwise cancellation,
+not independent stochastic averaging. With all other inputs zero,
+the three-way join has population (27,0,0) as its one original root
+cube varies; three incorrectly independent scalar copies yield
+(9,9,9). Same total mass, different character populations. No
+identification with physical interference or arbitrary semantic law.
+
+### Exact demand packet and original-row contradiction
+
+For a family of demanded equations d_i x=b_i, pull each back and
+acquire only the union of nonzero primitive supports. If there are
+N unique primitive coordinates in the full declared inventory and
+rank r of the pulled system, every consistent target has exactly
+3^(N-r) global assignments; every primitive assignment has exactly
+one derived assignment by topological evaluation. Select free
+original coordinates in the active system and retain every inactive
+source ID. This residual has N-r coordinates and is a bijective
+coordinate chart of the requested fibre. Reopen and retain check
+actual original gate rows and every demand. Cardinality gives the
+minimum uniform ternary residual length for this exact source
+reconstruction task, not minimum storage for an arbitrary consumer
+or compressed structured population. The packet assumes the
+declared fabric and demands remain unchanged.
+
+If pulled equations have lambda^T p=0, lambda^T b!=0, expand
+lambda through the retained gate-row identities. Then the linear
+combination of actual demands with weights lambda and actual gate
+equations with weights -sum_i lambda_i t_ig has zero LHS and
+nonzero RHS. This is a certificate over original indexed gate and
+demand rows; duplicated local port copies are already identified,
+not separately encoded as raw overlap rows. The checker includes
+a real contradiction demanding a join's x=1 and its three input
+x coordinates zero, and verifies the nonzero gate provenance.
+No negative inferred from a cap, missing authority or search delay.
+
+The reference scans the original gate rows per demand, then uses
+dense elimination only on demand-active primitive columns, with
+original row combinations. It is not an optimized sparse/parallel
+implementation, an arbitrary nonlinear separator theorem or a
+general polynomial bound on other implicit carriers. Reopening
+all original data costs at least reading/writing that inventory.
+
+### Native typed incidence
+
+BranchingMediatedCarry in existing IndexedHistoryOverlapExact:
+a cell stalk M.C is indexed by Node; a gate stalk is the existing
+M.Source. Seven ports use actual coordinate projections or the
+selected output. Each port restricts to its original node's edge
+stalk; H.GlobalSection enforces equality at shared node IDs.
+portAgreement and sharedPortAgreement derive equality from the
+actual incidence compatibility, not a separately assumed equality.
+gateReopens uses the actual section output and the existing local
+residual inverse. AdmittedNetwork requires the supplied Allowed
+predicate on every actual gate source. This proves the source
+shape conditional on a compatible section; no claim of existence
+for arbitrary cyclic networks, of a global minimal native codec
+or of a new pants topology/authority theorem. No unmerged imports.
+
+### Execution and acceptance
+
+New [checker](../../scripts/check_branching_mediated_carry.py)
+commit 8478ee69619bdddea90a76ff2d408c4d0b0148f5; final local executed
+and remote Git blob 0933f854b8771646529e476de03a45c7bd0155a3 match.
+Donor local/fetched blob 4840bdeab6eddc2eb0ec8373de881b8d54eea5b6
+verified. Local OPENBLAS_NUM_THREADS=1 Python/Numpy timeout 90s
+exit 0: 100 shared-ID DAGs over four primitive coordinates,
+8100 exhaustive assignments; 50 compatible, 50 contradictory,
+462 exact source reopens, all counts agree with independent full
+original-equation elimination and exhaustive assignment filtering.
+Diamond/two-branch and three-way reconvergence checks including
+pointwise shared-root cancellation; 27 full target fibres in the
+74-source-coordinate combined fixture agree with full-system
+elimination, each rank 3 and mass 3^71, plus original gate-row
+contradiction. 100 repeated three-way reconvergences (400 gates):
+5803 unique primitive trits, only 13 active in final-cell demand,
+rank 3, 5800 residual trits; exact full source readback and
+additional original root demand raises rank to 6. No source
+enumeration of these large fibres and no measured speedup claim.
+Native source commit c3fc30673d4038f3118e8ce65f80a26dc56447f4,
+source-written only; Agda not installed. No CI, subagents,
+master merge, HTML changes or other PR edits. Remaining: arbitrary
+cyclic and nonlinear joint guards, weighted connected separators,
+incremental changes of shared-ID topology, actual all-depth
+admission and native kernel acceptance.
