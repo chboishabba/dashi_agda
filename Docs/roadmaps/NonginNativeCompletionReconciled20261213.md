@@ -1302,3 +1302,147 @@ and overlap integration, non-affine and infinite acquisition, and
 kernel acceptance remain open. No subagents, CI, merge, master or
 #1291 mutation. No end-to-end speedup, Clay promotion, or standards
 certification.
+
+
+## Indexed chronological history and actual overlap — TOE-first weld
+
+14 December 2026. Johl Brown / DASHI, ChatGPT-assisted. Entry #1597
+2bd4b402e0d74a8ec5c16af9625aa73aec5c8766. Targeted latest portfolio
+and PR audit (not exhaustive proof verification). Read Paper 8 on
+[portfolio #1567](https://github.com/chboishabba/dashi_agda/pull/1567)
+head 932e5fd4a45ca020986d63dc402ff1aacd1cd1e9, particularly its
+actual boundary-phase history and epoch/invariant distinctions.
+Source [PolySignBoundaryPhaseHistoryExact](../../DASHI/Mathematics/CrossPollination/PolySignBoundaryPhaseHistoryExact.agda)
+already proves anchor/increment readback and coherent boundary history.
+Original [StratifiedResolutionTowerExact](../../DASHI/Foundations/StratifiedResolutionTowerExact.agda)
+owns compatible towers, with Mac Lane (1998), DOI
+10.1007/978-1-4757-4721-8, and Goresky/MacPherson (1988),
+DOI 10.1007/978-3-642-71714-7, attribution inherited.
+[TypedHyperfabricCore](../../DASHI/Reasoning/TypedHyperfabricCore.agda)
+retains Duta, Cassara, Silvestri and Lio, Sheaf Hypergraph Networks,
+DOI 10.48550/arXiv.2309.17116, as source calibration only.
+
+Latest [#1598](https://github.com/chboishabba/dashi_agda/pull/1598)
+87108bbd9a9f04bfc65557d7a0e66d6cf1636407 metadata/roadmap:
+role-specific macro schedules on the common T12 clock, not a shared
+macro clock; earlier synthetic five-gate geometry retired in the
+newer PR description. This motivates retaining actual microtime
+coordinates, not importing any liturgical or external source claim.
+[#1590](https://github.com/chboishabba/dashi_agda/pull/1590)
+c0a69f95a5514c0ae37145c7d9afc089e9beee91 metadata: exact rechart
+and recursive/operational prefix equality; synthesis and trace
+non-descent. [#1589](https://github.com/chboishabba/dashi_agda/pull/1589)
+2d140c41b13f80dae13e35f4f593e50d3623056e roadmap and Paper 8:
+same-object signed half-history and original endpoint/face response;
+do not flatten signed closures to probabilities. This is motivation
+for exact common overlap, not an application of the affine counting
+solver to the physical Wilson measure. #1594 and #1548 inspected at
+metadata level, #1291 remains original H12/H15 owner. No other PR,
+manuscript, master or external source mutated. Original policy:
+distinguish external source, DASHI reconstruction and actual proof/
+reference execution. No new literature priority or standards claim.
+
+### Original history, actual time, and exact overlap
+
+Reuse the dependent trace pattern of ProofCarryingRuleApplicationExact
+and TemporalProofCarryingTextileFibreExact (actual state reached
+before the next admissibility witness), and the original TransportPath
+owner. Clocked in IndexedHistoryOverlapExact has natural-number time
+contexts, actual typed next-time control, explicit Allowed(t,x,u),
+and history indexed by time and reached state. Forgetting the
+admission witnesses yields an original path with exact endpoint;
+the converse does not follow. Prefix is a dependent pair of endpoint
+and complete admitted history; drop removes only the final step.
+Instantiate the original ResolutionTower with these prefixes.
+Every supplied compatible inverse-limit point has actual paths at
+all finite times; no existence of such a point follows from this
+construction. This is a chronological instance of the resolution
+tower, not an identification of physical time, address depth, or
+all scale/role clocks.
+
+Overlap instantiates TypedHyperfabric with independently supplied
+left and right payloads, and their actual overlap read as edge
+stalk. A GlobalSection supplies exact agreement and conversely a
+matched pair supplies a section; value readback retains both
+payloads, without equating receipt strings or proof terms.
+Clocked.Adjacent uses actual preceding history as overlap. The
+PhaseFixture histories 0 -> 1 -> 0 and 0 -> 2 -> 0 share terminal
+phase, but no mixed section can pair the earlier prefix of the first
+with the later history of the second. Actual consumer of previous
+phase gives the existing ConsumerGuidedRefinement certificate.
+ControlFromBoundary reuses the original PolySign differenceAfterStep
+law to recover the last control. Retained history can be necessary
+for one overlap/consumer but not for every endpoint question.
+
+### Exact affine temporal receiver and boundary factorization
+
+Finite window variables have original coordinate IDs, e.g. state
+x_t or increment u_t. All variables common to both windows denote
+the SAME original coordinate, not independent copies. Local affine
+constraints may include time-specific transition laws and linear
+admission/observation equations. For nonempty local solution sets
+L=x+span U and R=y+span V, equality of all shared coordinates is
+a linear system on the two independent coefficient vectors.
+The resulting coefficient solution is in bijection with the
+compatible pairs, hence with assignments to the union of original
+variables. Empty system means no compatible history; otherwise
+3^free_dimension is the exact count. Reopen using an actual
+coefficient point; check every original local equation and actual
+common coordinate. This counts assignments, not multiplicity of
+arbitrary proof objects or histories after forgetting controls.
+
+Factor the local affine families first at the actual shared
+coordinates. Let I_L, I_R be their affine boundary images, and
+k_L, k_R their private kernel dimensions (local dimension minus
+boundary-image rank). For each common boundary z in I_L intersect
+I_R there are 3^k_L left and 3^k_R right private lifts. Thus
+count = |I_L intersect I_R| * 3^(k_L+k_R).
+Independent projected rows retain their ORIGINAL full local
+direction rows, yielding constructive sections of boundary images.
+The factor_join solver operates only on these boundary coordinates,
+then reopens actual full local witnesses. A WindowFactor caches
+local solutions and boundary views; changing one window need not
+recompute the other when its original constraint matrix/variable
+identity/overlap inventory is unchanged. This is exact H15-compatible
+boundary factorization for finite affine histories, with independent
+private coordinates conditioned on all shared variables. It does not
+apply automatically to nonlinear guards, nonlocal couplings omitted
+from both windows, or signed/weighted physical transfer operators.
+No global multi-window/treewidth or resource theorem. The executable
+uses dense GF(3) elimination, not a native H12 scheduler.
+
+### Verification and attachment
+
+Source [IndexedHistoryOverlapExact](../../DASHI/Reasoning/IndexedHistoryOverlapExact.agda)
+commits 29174badeb5e3950fe908c601b19587f78488f8c and
+2d5198fad7bfb003fcebb0e9dffe64b14d932db5. Attached to existing
+NonginMaxCutEverything (64b339554d346e1b15da018298d2d0fd4a8c4515)
+and EverythingTOESymmetryResolved369
+(cd7dd3c31d95ea95e37e9fbf4fb337fad56208c0), on #1597 only.
+[Executed local checker](../../scripts/check_indexed_history_overlap.py)
+commits b7d92806f031cc33180334e55d858c325b4c2d74 and
+5c73569fc414df02f99c542618aad7d4beb27eb1. Final local Python/Numpy
+90s timeout exit 0; local Git blob b873ff7c3d7316ce45b788673b50ca6fb5bdcd8a
+matches committed version. 720 seeded random overlapping four-variable
+affine systems compared with explicit assignments; 369 nonempty,
+351 empty; direct and factored counts and actual witnesses agree.
+Negative phase windows with common terminal x_2=0 but incompatible
+x_1 correctly reject; compatible replacement count one.
+96-step original phase schedule x_(t+1)=x_t+u_t over F3, initial and
+terminal zero, windows [0,64] and [32,96]. 3^95 compatible histories
+(2120895147045314119491609587512844743630072107); full chronological
+transition replay. Two local affine dimensions 64 each; direct
+coefficient system 128 variables vs 66 projected boundary coefficient
+variables (two rank-33 images). On right constraint x_48=2, count
+3^94 (706965049015104706497203195837614914543357369), 65 boundary
+coefficient variables; left factor and cached boundary view retained
+by identity, actual updated witness replayed. Variable-count comparison,
+not elapsed-time speedup; original local solves still required.
+No Agda/Lean installed; no subagents, CI, merge, or earlier full-suite
+rerun this round. SourceBacked only for typed overlap and chronological
+history weld; analytical/executed for compact affine count and reopen.
+Remaining: actual indexed overlap across independent arbitrary-scale
+charts with time-varying admission and multiple windows; native
+kernel acceptance, general nonlinear/weighted history acquisition,
+bounded geometric-cache lifecycle, infinite actual history existence.
+No Clay or physical closure promotion.
