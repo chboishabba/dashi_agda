@@ -2063,3 +2063,26 @@ theorem fractionalAscentIterate (k c : ℝ) (u : ℕ → ℝ)
       _ ≤ (k-1)*u (j+1) := mul_le_mul_of_nonneg_left (step j) hk1
 
 end DASHI.YM.ScalarScoreTime
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- TG177 OS4 scalar diagonal of the complete shell-product increment.
+The two remaining terms cancel in expectation by the original
+conditional martingale orthogonality, not pointwise. -/
+theorem outerShellProduct (a v w u : ℝ) :
+    (a+v)*(w+u)^2-a*w^2 =
+      (a+v)*u^2+2*v*w*u+2*a*w*u+v*w^2 := by ring
+
+/-- Polarized shell-product increment; both moving marks are retained. -/
+theorem outerShellProductPolarized (a v f g u t : ℝ) :
+    (a+v)*(f+u)*(g+t)-a*f*g =
+      (a+v)*u*t+v*(f*t+g*u)+a*(f*t+g*u)+v*f*g := by ring
+
+/-- OS5 signed endpoint credit. The nonnegative endpoint trace inputs
+come from the positive and negative parts of the same symmetric form.
+No dynamical estimate is proved by this arithmetic lemma. -/
+theorem outerShellEndpointBudget (p₀ n₀ p₁ n₁ : ℝ)
+    (hp₀ : 0 ≤ p₀) (hn₁ : 0 ≤ n₁) :
+    (p₁-n₁)-(p₀-n₀) ≤ p₁+n₀ := by linarith
+
+end DASHI.YM.ScalarScoreTime
