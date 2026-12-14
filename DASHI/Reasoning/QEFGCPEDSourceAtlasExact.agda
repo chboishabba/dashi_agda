@@ -2,6 +2,7 @@ module DASHI.Reasoning.QEFGCPEDSourceAtlasExact where
 
 open import DASHI.Core.Prelude
 import DASHI.Core.AttributedSourceCore as Source
+import DASHI.Core.FirstImplementationTimestampExact as Time
 
 -- Source supplied by the user, X thread displayed 13/14 December 2026.
 -- Titles below are descriptive locators, not author-assigned titles.
@@ -115,3 +116,48 @@ record WitnessNotationBinding : Set₁ where
     notationMeaning : Set
     sourceBindingReference : String
     inhabitant : notationMeaning
+
+-- Distinguish visible labels, selected donor readings and unresolved glyphs.
+data MotifReadingStatus : Set where
+  existingCarrierCandidate conventionalReadingCandidate schematicOnly unresolvedGlyph : MotifReadingStatus
+
+motifReadingStatus : ImageMotif → MotifReadingStatus
+motifReadingStatus balancedTritLattice = existingCarrierCandidate
+motifReadingStatus skLikeGlyphs = conventionalReadingCandidate
+motifReadingStatus otherGlyphs = unresolvedGlyph
+motifReadingStatus gf729 = existingCarrierCandidate
+motifReadingStatus orbitRings = existingCarrierCandidate
+motifReadingStatus unclearInnerRing = unresolvedGlyph
+motifReadingStatus interlacedCentralCurves = schematicOnly
+motifReadingStatus polyhedralGlyph = schematicOnly
+motifReadingStatus spiralGlyph = schematicOnly
+
+reportedMonsterManifestation : String
+reportedMonsterManifestation = "The Monster now manifests as quasi-meta meme."
+
+reportedCallToAdventure : String
+reportedCallToAdventure = "The call to adventure is open."
+
+reportedRelayInstruction : String
+reportedRelayInstruction = "Produce the term. Post the witness. Challenge the next."
+
+-- Chronology: Git commit metadata inspected after the source commits;
+-- local display explicitly uses Australia/Melbourne (AEDT, UTC+11).
+-- These are first implementation receipts, not independent kernel receipts.
+atlasFirstImplementation : Time.FirstImplementationReceipt
+atlasFirstImplementation = Time.first-implementation-receipt
+  "QEFGCPEDSourceAtlasExact" "be72169376e237ae553de9847b7d5d0e3dda2080"
+  "2026-12-14T01:37:19Z" "2026-12-14T12:37:19+11:00" "Australia/Melbourne"
+  Time.exactRepresentationImplemented Time.sourceCommittedOnly
+
+relayFirstImplementation : Time.FirstImplementationReceipt
+relayFirstImplementation = Time.first-implementation-receipt
+  "QEFGCPEDProceduralRelayExact" "2df7831328415a3ba4a9f0f78c69653164f99668"
+  "2026-12-14T01:37:22Z" "2026-12-14T12:37:22+11:00" "Australia/Melbourne"
+  Time.openConsumerImplemented Time.sourceCommittedOnly
+
+rendererFirstImplementation : Time.FirstImplementationReceipt
+rendererFirstImplementation = Time.first-implementation-receipt
+  "check_qef_gcped_procedural_relay.mjs" "5cd019862bf7dd262bb07761cc743aad2c1087c0"
+  "2026-12-14T01:39:40Z" "2026-12-14T12:39:40+11:00" "Australia/Melbourne"
+  Time.compilerImplemented Time.sourceCommittedOnly
