@@ -3189,5 +3189,15 @@
     "validation": "5213 locally executed exact rational assertions PASS; 2bbfc47479198f033488a793f58c38a281e2ae5a; no continuous integration/kernel",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "latestMarkedPairBudgetTG148": {
+    "entryHead": "aa8936cacd1813a44c7e7a74278c9b84a8ab8214",
+    "owner": "Docs/physics/YMClayP408MarkedPairBudget20261214.md",
+    "status": "partialPaid",
+    "derived": "Common normalized middle source odd/even budget, bounded local-source estimates, actual closing-arc outer affinity and central-pair weighted necessary slow-witness estimate",
+    "remaining": "Strict common forward exclusion of weighted outer-affinity budget or original physical BC5/P.408; diagonal calibration and original whole-proof crosswalk unchanged",
+    "validation": "4186 locally executed exact rational assertions PASS; 4a93bbfeb73ff4beb6264886f59b406c8ca05c3e; no continuous integration/kernel",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }
