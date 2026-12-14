@@ -261,3 +261,9 @@ Pass79: 30 recent PR records/10 heads. TG171 sharp optional scalar basin correct
 Pass80: six inspected PR heads; PNP specialist ledger reports75/75 historical conditioned queries complete locally (final proof binaries not remotely replayed), reopened bank316->388 remains UNKNOWN at3M, no full64/C1 closure. TG176 scoped nonresonant reconstruction paid, signed resonant physical attenuation open. Exact rational protected witnesses/dual certificates8962 fixtures, original named demand exclusions1200, two-partition overlapping conservation700. GR singular Schur kernel and common-policy component criterion analytical. No native/kernel/CI/typeset or physical/complexity promotion. Canonical Paper11 and Pleccative specialist ownership retained; no exhaustive sibling inventory.
 
 [Proof and source ledger](../proofs/Portfolio80ConstructiveCompatibility20261214.md).
+
+### Portfolio pass 81 — optimal realization (14 December 2026)
+
+Pass81: 30 recent PR records/nine heads. PNP graceful-stop retention implemented,6073531 completed records, actual frontier pressure and matched full-source arms still negative; no64/C1. YM TG177 exact signed shell endpoint resummation, no new compulsory gate; B2/L5 open. Weighted rational repair560 fixtures, conserved regret900, bank replay4800 edits/842736 oracle comparisons, joint-policy57600 inventories/4665600 plans. No native/kernel/CI/typeset or physical/complexity promotion. Canonical specialist authority preserved; no exhaustive sibling inventory.
+
+[Proof and source ledger](../proofs/Portfolio81OptimalRealization20261214.md).

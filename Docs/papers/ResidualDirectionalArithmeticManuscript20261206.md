@@ -233,3 +233,9 @@ Declared finite deterministic directional actions admit shortest separating word
 Conjunctive finite observer restrictions admit exactly demands constant on the connected components of the union of their fibres, not independent permission aggregation. Original partial actions and representative readback remain guarded; no reel semantic or relational admission.
 
 [Proof and source ledger](../proofs/Portfolio80ConstructiveCompatibility20261214.md).
+
+### Portfolio pass 81 — optimal realization (14 December 2026)
+
+Simultaneous complete policy components admit optional answers precisely with constant demand and actual grant/check on all members; source policy edges reconstruct obstruction paths. Incomplete acquisition is UNKNOWN. Original partial-action chart, definedness and reel semantic boundary remain guarded.
+
+[Proof and source ledger](../proofs/Portfolio81OptimalRealization20261214.md).

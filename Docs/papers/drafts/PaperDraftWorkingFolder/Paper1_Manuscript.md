@@ -2341,3 +2341,9 @@ Balanced cubic potentials expose cycle and balance requirements; guarded shortes
 Original protected cubic reads now have constructive rational witnesses or signed cycle/balance annihilators (8962 exact fixtures). Two-partition conservation admits an original flow or cut certificate (700 fixtures). Specialist reports75/75 historical PNP conditioned refusals locally; final binaries not remotely replayed; full64/C1 open. TG176 pays scoped nonresonant mark reconstruction, not signed resonant physical attenuation. No physical or universal complexity promotion.
 
 [Proof and source ledger](../../../proofs/Portfolio80ConstructiveCompatibility20261214.md).
+
+### Portfolio pass 81 — optimal realization (14 December 2026)
+
+Pass81 adds exact weighted cubic minimum repair (560 fixtures), two-partition signed regret (900 fixtures), bank-sensitive proof replay (4800 edits) and complete joint policy optional answer (57600 inventories). Specialist PNP graceful interruption retained but actual frontier pressure negative; TG177 signed shell endpoint resummation is exact but physical B2/L5 remains open. No physical or universal complexity promotion.
+
+[Proof and source ledger](../../../proofs/Portfolio81OptimalRealization20261214.md).

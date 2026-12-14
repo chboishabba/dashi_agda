@@ -380,3 +380,9 @@ User-supplied architecture review: paths are pointwise syntheses of retained com
 Pass80: cross-paper constructive compatibility ledger; original cubic witnesses or cycle/balance obstruction, two-partition conservation flow/cut, finite-rank singular chart direction, named demand exclusion and conjunctive policy restriction. PNP historical75/75 locally per specialist ledger, full64 and C1 remain open; TG176 nonresonant reconstruction not physical margin. Canonical specialist ownership retained.
 
 [Proof and source ledger](../proofs/Portfolio80ConstructiveCompatibility20261214.md).
+
+### Portfolio pass 81 — optimal realization (14 December 2026)
+
+Pass81: optimal realization and retained proof geometry ledger. Weighted protected minimum, signed two-partition flow dual, bank replay, complete common policy optional answers; specialist graceful interruption and TG177 scope reconciled. No physical, native or uniform complexity endpoint. Canonical Paper11 and Pleccative owners retained.
+
+[Proof and source ledger](../proofs/Portfolio81OptimalRealization20261214.md).
