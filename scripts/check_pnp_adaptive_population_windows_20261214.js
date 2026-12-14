@@ -1,7 +1,7 @@
 'use strict';
 // Johl Brown / DASHI. Forward exact inhabited carrier demand and backward original-row expansion.
 const {jointBoundary:joint}=require('./check_pnp_joint_boundary_population_20261214.js');const {forwardDemand:demand}=require('./check_pnp_forward_population_demand_20261214.js');const G=require('./check_pnp_bidi_partition_synthesis_20261214.js');const retained=require('./receipts/pnp_defect_carrier_portfolio_20261214.json').results;const base=require('./receipts/pnp_joint_boundary_windows_20261214.json').results;
-function adaptive(n,C,pools,old,cap=25000000){
+function adaptive(n,C,pools,old,cap=25000000,mode='separate'){
  let work=0,stop=Symbol(),pay=(v=1)=>{if(v>cap-work)throw stop;work+=v},T={windows:0,completed:0,unknown:0,forwardCalls:0,forwardLive:0,coreSteps:0,consumerSteps:0,jointCalls:0,jointWork:0,jointLive:0,refused:0,peak:0,maxBoundary:0,maxExterior:0},records=[];
  let seed=369201,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n};
  try{
@@ -25,9 +25,9 @@ function adaptive(n,C,pools,old,cap=25000000){
    }
    if(!live){live=true;T.forwardLive++}
    let V=[];for(let j=0;j<C.length;j++){pay();if(!us.has(j)&&C[j].every(r=>B.has(r)))V.push(j)}
-   let z=joint(n,C,U,V,[...B],Math.min(350000,cap-work));pay(z.work);T.jointCalls++;T.jointWork+=z.work;T.peak=Math.max(T.peak,z.peak);T.maxBoundary=Math.max(T.maxBoundary,B.size);T.maxExterior=Math.max(T.maxExterior,V.length);
+   let z=joint(n,C,U,V,[...B],Math.min(350000,cap-work),mode);pay(z.work);T.jointCalls++;T.jointWork+=z.work;T.peak=Math.max(T.peak,z.peak);T.maxBoundary=Math.max(T.maxBoundary,B.size);T.maxExterior=Math.max(T.maxExterior,V.length);
    if(z.status==="UNKNOWN"){last="UNKNOWN";break}
-   T.jointLive+=Number(z.forwardProfiles>0);
+   T.jointLive+=Number(mode==='fused'||z.forwardProfiles>0);
    if(z.status==="WITNESS"){records.push({i:w.i,j:w.j,B:[...B],V,steps,history,result:z});return {work,metrics:T,records,chosen:z.chosen,U,V,B:[...B]}}
    T.refused++;
    // One actual forward predecessor supplies a concrete backward missing-row demand.
