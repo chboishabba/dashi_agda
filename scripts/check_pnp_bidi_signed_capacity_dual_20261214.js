@@ -89,4 +89,23 @@ function campaign(){
   T.sources++;
  }return {T,fixture,pasch:pf};
 }
-module.exports={packing,verify,query,campaign};if(require.main===module)console.log(JSON.stringify(campaign()));
+function replay(sources,ret,prior,K,limit=30000000){
+ let out=[],ck=(v,s)=>{if(!v)throw Error(s)};
+ for(let {seed,n,C} of sources){let hash=2166136261;for(let a of C)for(let r of a)hash=Math.imul(hash^r,16777619)>>>0;ck(hash===[1802515415,2953556593][seed-369],"original fingerprint");
+  let carriers=ret.find(x=>x.seed===seed).closure.queue.map(x=>x.P),initial=[...new Set(carriers.flat())],p=prior.find(x=>x.seed===seed),T={seed,fingerprint:hash,queries:0,row:0,clique:0,unit:0,witness:0,open:0,capped:0,work:0,oldWork:0,cores:[],controls:[]},index=0;
+  for(let attempt of p.attempts){let P=carriers[attempt.i].slice(),B=new Set(initial);
+   for(let h of attempt.trail){ck(P.length===h.pins&&B.size===h.bank,"prior replay counts");
+    if(h.status==="UNKNOWN"||(h.status==="CORE"&&T.controls.length<8)){
+     let bank=[...B],z=K.query(n,C,P,bank,limit);ck(K.verify(n,C,P,bank,z),"capacity independent proof");
+     let row={attempt:attempt.i,index,prior:h.status,status:z.status,kind:z.capacityKind??z.kind??null,work:z.work,width:z.plus?.length+z.minus?.length||0};
+     if(h.status==="UNKNOWN"){T.queries++;T.work+=z.work;T.oldWork+=h.work;if(z.status==="CORE"){T[z.capacityKind??z.kind]++;T.cores.push({...row,plus:z.plus,minus:z.minus,certificate:z.certificate})}else if(z.status==="WITNESS"){T.witness++;T.cores.push({...row,chosen:z.chosen})}else if(z.status==="OPEN")T.open++;else T.capped++}
+     else {ck(z.status!=="WITNESS","prior contradiction");T.controls.push(row)}
+    }
+    for(let x of h.actions){if(x.kind==="release"){ck(P.includes(x.j),"release");P=P.filter(j=>j!==x.j)}else{ck(!B.has(x.j),"admit");B.add(x.j)}}index++;
+   }ck(JSON.stringify(P)===JSON.stringify(attempt.pins)&&JSON.stringify([...B])===JSON.stringify(attempt.support),"final replay");
+  }out.push(T);
+ }return out;
+}
+function actual(limit=30000000){const G=require('./check_pnp_bidi_partition_synthesis_20261214.js'),ret=require('./receipts/pnp_collective_retained_escape_20261214.json').results,prior=require('./receipts/pnp_bidi_signed_original_core_20261214.json').results,sources=[];G.wideCampaign({},0,(n,C,_,o)=>{if(n===192&&C.length===576&&o.seed<=370)sources.push({n,C,seed:o.seed});return {}});return replay(sources,ret,prior,{query,verify},limit)}
+module.exports={packing,verify,query,campaign,replay,actual};if(require.main===module)console.log(JSON.stringify(process.argv.includes('--actual')?actual():campaign()));
+
