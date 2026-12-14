@@ -816,3 +816,9 @@ On the literal cubic incidence, the protected-read refusal is an original dual n
 Original cubic kernel has complete balanced graph potential chart. Cycle inconsistency or two-row balance refusal preserves original reads. Exhaustive397593 subset ranks through size6 verified. No local net or sectors inferred.
 
 [Proof and source ledger](../../proofs/Portfolio79BalancedPotentialCollectiveAcquisition20261214.md).
+
+### Portfolio pass 80 — constructive compatibility (14 December 2026)
+
+Cycle/group-balance incompatibility yields original-coordinate duals annihilating the balanced kernel. 3259 cycle and228 balance refusals in finite fixtures. Local net and localized sectors remain open.
+
+[Proof and source ledger](../../proofs/Portfolio80ConstructiveCompatibility20261214.md).

@@ -751,3 +751,9 @@ For an admitted symmetric finite metric revision g'=g+alpha uu^T, d=1+alpha u^T 
 Finite-rank metric updates admit exact inertia via the two Schur complements of [[g,U],[U^T,-C^-1]]. Small interaction matrix determines signature, not independent rank-one effects.
 
 [Proof and source ledger](../../proofs/Portfolio79BalancedPotentialCollectiveAcquisition20261214.md).
+
+### Portfolio pass 80 — constructive compatibility (14 December 2026)
+
+For admitted invertible g,C, the kernel of g+U C U^T is isomorphic to the kernel of S=C^-1+U^T g^-1 U via y -> -g^-1 U y, inverse x -> C U^T x. Conditional classical Schur complement, no continuum claim.
+
+[Proof and source ledger](../../proofs/Portfolio80ConstructiveCompatibility20261214.md).

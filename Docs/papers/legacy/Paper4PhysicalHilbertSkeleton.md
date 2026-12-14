@@ -889,3 +889,9 @@ Literal first-Tits minimum-norm fit x*=G^dagger Hr can be repaired in ker H^T wh
 Literal six-dimensional cubic kernel is exactly X_ij=a_i-b_j,Y_jk=b_j-c_k,Z_ki=c_k-a_i with three zero-sum groups. Protected locks use signed cycles and two group-balance rows; rank=7-c+rank B. Algebraic only.
 
 [Proof and source ledger](../../proofs/Portfolio79BalancedPotentialCollectiveAcquisition20261214.md).
+
+### Portfolio pass 80 — constructive compatibility (14 December 2026)
+
+Arbitrary rational locked displacement returns exact balanced potentials or original-lock annihilator on the six-dimensional carrier. 8962 exact fixtures; not minimum norm or physical Hilbert admission.
+
+[Proof and source ledger](../../proofs/Portfolio80ConstructiveCompatibility20261214.md).

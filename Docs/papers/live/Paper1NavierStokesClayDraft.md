@@ -1053,3 +1053,9 @@ On the existing gain tree, with fixed candidate and comparator and an independen
 Disjoint certified conservation groups permit exact independent signed capacity allocation for a fixed comparator on the box-slice. Shared nodes retain conservation membership. No physical admission or mixed-helicity closure.
 
 [Proof and source ledger](../../proofs/Portfolio79BalancedPotentialCollectiveAcquisition20261214.md).
+
+### Portfolio pass 80 — constructive compatibility (14 December 2026)
+
+For two certified partition families of the same gains, original coordinates become bipartite capacity edges. Exact feasibility or min-cut refusal, 700 exhaustive controls (476 admitted/224 refused). Fixed-comparator regret reduces to min-cost flow, not executed; physical conservation and mixed helicity remain open.
+
+[Proof and source ledger](../../proofs/Portfolio80ConstructiveCompatibility20261214.md).

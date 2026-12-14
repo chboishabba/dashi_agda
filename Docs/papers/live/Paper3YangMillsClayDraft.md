@@ -2108,3 +2108,9 @@ Specialist TG170 at 822e9dbb quantifies the optional two-period free reference o
 TG171 finishes the existing optional scalar basin: defect boundary approximately .00489695, delta<=1/207 gives D<1/410 and252 steps scale<645. Pass78 trace-distance obstruction concerns raw final purity, not relaxed initial scale. Actual Wilson initial datum or direct P.408 open, both flags false.
 
 [Proof and source ledger](../../proofs/Portfolio79BalancedPotentialCollectiveAcquisition20261214.md).
+
+### Portfolio pass 80 — constructive compatibility (14 December 2026)
+
+TG176 at f018468a reconstructs nonresonant relative-energy packet returns with complete two-energy marks, original Z, both pads and explicit reopening of resonances. Stated mesh-first error o(sqrt(D)), no absolute-energy cutoff required. Signed resonant response and common B2/L5 rate open; both flags false.
+
+[Proof and source ledger](../../proofs/Portfolio80ConstructiveCompatibility20261214.md).

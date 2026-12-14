@@ -630,3 +630,9 @@ Protected requirement transport and contrast-relative acceptance remain conditio
 Original balanced graph potential repair separates cycle and group-balance compatibility. No generic physical margin follows.
 
 [Proof and source ledger](../../proofs/Portfolio79BalancedPotentialCollectiveAcquisition20261214.md).
+
+### Portfolio pass 80 — constructive compatibility (14 December 2026)
+
+Original balanced repair now has a constructive protected-read witness or signed original-lock annihilator; simultaneous observer restrictions use connected components of the union of fibre equivalences. No physical margin follows.
+
+[Proof and source ledger](../../proofs/Portfolio80ConstructiveCompatibility20261214.md).
