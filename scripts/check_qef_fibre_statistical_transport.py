@@ -48,6 +48,62 @@ def path_coverage(p, looks, alpha):
     return sum(live.values(),Q(0))
 
 
+class RetainedFibre:
+    """Selected fixed-inventory reference; all source and outcome IDs retained."""
+    def __init__(self, mu, rows):
+        self.mu = tuple(mu)
+        self.rows = list(rows)
+        self.mass = push(self.mu, self.rows)
+        self.generation = 0
+
+    def read(self, g, generation):
+        if generation != self.generation:
+            raise ValueError('stale observer generation')
+        return dot(g, self.mass)
+
+    def replace_row(self, i, row, generation):
+        if generation != self.generation:
+            raise ValueError('stale source generation')
+        if len(row) != len(self.mass) or min(row) < 0 or sum(row) != 1:
+            raise ValueError('invalid stochastic row')
+        old = self.rows[i]
+        self.mass = tuple(m+self.mu[i]*(b-a)
+                          for m,a,b in zip(self.mass,old,row))
+        self.rows[i] = tuple(row)
+        self.generation += 1
+
+
+def cache_controls(rng):
+    reads = updates = 0
+    for _ in range(100):
+        mu = norm([rng.randint(1,9) for _ in range(9)])
+        rows = tuple(norm([rng.randint(1,9) for _ in range(6)]) for _ in mu)
+        packet = RetainedFibre(mu,rows)
+        for step in range(4):
+            for _ in range(6):
+                g = tuple(rng.randint(-3,3) for _ in packet.mass)
+                assert packet.read(g,step) == dot(pull(packet.rows,g),mu)
+                reads += 1
+            if step < 3:
+                i = rng.randrange(len(mu))
+                row = tuple(Q(j == step) for j in range(6))
+                packet.replace_row(i,row,step)
+                assert packet.mass == push(mu,packet.rows)
+                updates += 1
+    packet = RetainedFibre((Q(1),),((Q(1),Q(0)),))
+    packet.replace_row(0,(Q(0),Q(1)),0)
+    assert packet.mass == (0,1)
+    for fn in (lambda: packet.read((0,1),0),
+               lambda: packet.replace_row(0,(Q(1),Q(0)),0)):
+        try:
+            fn()
+        except ValueError:
+            pass
+        else:
+            raise AssertionError('stale receipt admitted')
+    return reads, updates
+
+
 def main():
     rng = Random(369)
     tests = 0
@@ -60,6 +116,7 @@ def main():
             g = tuple(rng.randint(-3,3) for _ in mass)
             assert dot(g,mass)==dot(pull(K,g),mu)
             tests += 1
+    reads, updates = cache_controls(rng)
     # Same shared trit, two deterministic readouts; never clone its mass.
     joint = {(x,x):Q(1,3) for x in range(3)}
     independent = {(x,y):Q(1,9) for x,y in product(range(3),repeat=2)}
@@ -91,6 +148,7 @@ def main():
     assert classify([Q(-1,5),Q(1,5)]) is None
     assert classify([]) is None
     print(f'PASS {tests} kernel duality comparisons; {checks} marginal coverage checks; {len(grid)} joint look controls; dependence, support and region controls')
+    print(f'PASS {reads} retained-fibre reads; {updates} localized row replacements; zero-slot and stale controls')
     print(f'Worst grid coverage unadjusted {float(naive[0]):.8f} at p={naive[1]}; adjusted {float(adjusted[0]):.8f} at p={adjusted[1]}')
 
 if __name__ == '__main__':
