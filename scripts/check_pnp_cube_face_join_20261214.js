@@ -60,8 +60,8 @@ function guarded(p,U,weight=null,cap=2000000,opt={},externalPay=()=>{}){
 // rows are kept in the same exact-one relation, not dropped.
 // Dynamic signed degree-two faces are reopened as whole components.
 function cover(S,parents,cap=2000000,opt={},externalPay=()=>{}){
- let work=0,stop=Symbol(),pay=(v=1)=>{if(v>cap-work)throw stop;externalPay(v);work+=v},nodes=0,phase=0,forced=0,peak=0,joins=0,best=0,phaseTests=0,phaseForced=0,phaseReject=0;
- const result=(status,extra={})=>({status,work,nodes,phase,forced,peak,joins,best,phaseTests,phaseForced,phaseReject,...extra});
+ let work=0,stop=Symbol(),pay=(v=1)=>{if(v>cap-work)throw stop;externalPay(v);work+=v},nodes=0,phase=0,forced=0,peak=0,joins=0,best=0,phaseTests=0,phaseForced=0,phaseReject=0,binaryCalls=0,binaryHits=0,binaryEmpty=0;
+ const result=(status,extra={})=>({status,work,nodes,phase,forced,peak,joins,best,phaseTests,phaseForced,phaseReject,binaryCalls,binaryHits,binaryEmpty,...extra});
  try{
   let {n,C}=S,ids=[...new Set(parents.flat())],m=ids.length,W=1+Math.ceil(m/32),RW=1+Math.ceil(n/32),post=Array(n).fill(0n),row=Array(n).fill(0n),mask=[],bits=[],at=new Map();pay(n+m);
   for(let j=0;j<m;j++){let i=ids[j],b=1n<<BigInt(j),q=0n;bits.push(b);at.set(b,j);for(let r of C[i]){pay(W+RW);post[r]|=b;q|=1n<<BigInt(r)}mask.push(q)}
@@ -69,6 +69,32 @@ function cover(S,parents,cap=2000000,opt={},externalPay=()=>{}){
   function count(x){let k=0;while(x){pay();let v=Number(x&0xffffffffn)>>>0;x>>=32n;v=v-((v>>>1)&0x55555555);v=(v&0x33333333)+((v>>>2)&0x33333333);k+=(((v+(v>>>4))&0x0f0f0f0f)*0x01010101)>>>24}return k}
   let path=[],memo=new Set(),required=opt.required??full,backing=null;ck(typeof required==='bigint'&&!(required&~full)&&required>=0n,'required original rows');
   if(opt.defer){backing=Array(n).fill(0n);pay(n);for(let id of opt.defer){pay(ids.length);let j=ids.indexOf(id);ck(j>=0,"incumbent owner");for(let r of C[id]){pay(W);ck(!backing[r],"disjoint incumbent");backing[r]=bits[j]}}}
+  // Exact binary residual: positive unit/pair clauses for demanded
+  // rows, negative pair clauses for every original overlap, including
+  // optional rows. Classical implication SCC (Aspvall-Plass-Tarjan).
+  function binaryMeet(need,avail){
+   let rel=0n,R=[],p=need;
+   while(p){pay(W+RW);let b=p&-p;p^=b;let q=post[rowIndex.get(b)]&avail;if(!q)return {chosen:null};if(count(q)>2)return null;R.push(q);rel|=q}
+   binaryCalls++;let V=[],atV=new Map();while(rel){pay(W);let b=rel&-rel;rel^=b;atV.set(b,V.length);V.push(at.get(b))}
+   const K=2*V.length,g=Array.from({length:K},()=>[]),rev=Array.from({length:K},()=>[]);pay(K);
+   function edge(a,b){pay();g[a].push(b);rev[b].push(a)}
+   function clause(a,b){edge(a^1,b);edge(b^1,a)}
+   let relevant=0n;for(let j of V){pay(W);relevant|=bits[j]}
+   for(let q of R){pay(W);let b=q&-q,c=q^b,a=2*atV.get(b);clause(a,c?2*atV.get(c):a)}
+   for(let j of V){pay(W);let a=2*atV.get(bits[j]),q=conflict[j]&relevant&~((bits[j]<<1n)-1n);
+    while(q){pay(W);let b=q&-q;q^=b;clause(a^1,(2*atV.get(b))^1)}
+   }
+   let seen=new Uint8Array(K),order=[];
+   for(let i=0;i<K;i++){pay();if(seen[i])continue;seen[i]=1;let stack=[[i,0]];
+    while(stack.length){pay();let f=stack[stack.length-1];if(f[1]===g[f[0]].length){order.push(f[0]);stack.pop();continue}let k=g[f[0]][f[1]++];if(!seen[k]){seen[k]=1;stack.push([k,0])}}
+   }
+   let comp=new Int32Array(K).fill(-1),k=0;
+   for(let i=order.length-1;i>=0;i--){pay();let a=order[i];if(comp[a]>=0)continue;let stack=[a];comp[a]=k;
+    while(stack.length){pay();let v=stack.pop();for(let u of rev[v]){pay();if(comp[u]<0){comp[u]=k;stack.push(u)}}}k++
+   }
+   let chosen=[];for(let i=0;i<V.length;i++){pay();if(comp[2*i]===comp[2*i+1])return {chosen:null};if(comp[2*i]>comp[2*i+1])chosen.push(V[i])}
+   let paid=0n;for(let i of chosen){pay(W+RW);ck(!(paid&mask[i]),"binary phase overlap");paid|=mask[i]}ck(!(need&~paid),"binary phase coverage");return {chosen}
+  }
   function dfs(need,avail,paid=0n){
    pay(W+RW);nodes++;let t=path.length;best=Math.max(best,t);peak=Math.max(peak,t);
    let original=need,key=String(required===full?need:paid);if(memo.has(key))return false; // optional rows need full paid mask to determine availability.
@@ -86,6 +112,7 @@ function cover(S,parents,cap=2000000,opt={},externalPay=()=>{}){
     let j=at.get(options);pay(W+RW);path.push(j);forced++;need&=~mask[j];paid|=mask[j];avail&=~conflict[j]
    }
    let mid=path.length;best=Math.max(best,mid);
+   if(opt.binary&&d<=2){let z=binaryMeet(need,avail);if(z){if(z.chosen===null){binaryEmpty++;path.length=t;return false}binaryHits++;for(let j of z.chosen){pay();path.push(j)}return true}}
    // Optional collective backward test of entire complement phases.
    // A phase must be internally disjoint and leave support for every
    // still-required original row. Only forced phases are committed.
