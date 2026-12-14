@@ -1,3 +1,5 @@
+> **Current controlling cut — 15 December 2026.** [Exact remaining lemmas, phases and deliverables](YMClayP408CurrentCompletionCut20261215.md) supersede older mandatory-work interpretations. B01–03 jointly form ONE selected dynamical theorem, B2/L5: common witness-relative BC5 physical margin, or an existing sufficient direct P.408/soft-band/thermal alternative. B1/B3 adapters supplied at audited conditional scope. Recent smooth-chart/score/affinity/RG work is optional, not a new compulsory cut. A0.1, A0.2/C1, G1, H04–06 and V01–04 remain at OG5 scope. All historical rows/proofs and both false Clay flags retained. Machine authority: `currentCompletionCut20261215` in [ledger JSON](YMClayTerminalRemainingLemmaLedger20261204.json). This is a dependency audit, not a new proof.
+
 ## 23 November 2026 — MASS GAP P0 SU(N) PHYSICAL ONE-T STEP: exact continuous Haar centre-charge/BARYON and 64-pair independence NO-GO
 
 
