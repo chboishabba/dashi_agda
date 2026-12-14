@@ -96,3 +96,15 @@ wall-flux : ∀ (g gx gy gxy a b c : ℚ) →
   twice (g * gxy + a * b * (g * g)) -
   ((twice (g * gx * b) + g * g * c) + (twice (g * gy * a) + g * g * c))
 wall-flux g gx gy gxy a b c = Ring.solve-∀ g gx gy gxy a b c
+
+-- TG165 MC5: common partition score cancels in the signed ratio.
+-- Analytic transfer and contact transport are separate.
+modular-ratio-common : ∀ r d z e c →
+  (e - z * (r * d)) - r * (c - z * d) ≡ e - r * c
+modular-ratio-common r d z e c = Ring.solve-∀ r d z e c
+
+-- Centered second moment of one weighted entry, summed in MC6.
+modular-centered-square : ∀ w f r →
+  w * ((f - r) * (f - r)) ≡
+  w * (f * f) - (r + r) * (w * f) + w * (r * r)
+modular-centered-square w f r = Ring.solve-∀ w f r

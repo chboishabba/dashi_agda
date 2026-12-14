@@ -1867,3 +1867,31 @@ theorem excursionMixedBudget (b k d c l z : ℝ)
   exact le_trans hz (mul_le_mul_of_nonneg_right hcap hl)
 
 end DASHI.YM.ScalarScoreTime
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- TG165. The analytic logarithmic tangent supplies the actual skew
+correction. This ring identity transports it through both original arcs;
+a cyclic trace kills the final commutator. No operator domain claim here. -/
+theorem modularContactTransport {A : Type*} [Ring A]
+    (h a g b q : A) :
+    h*(a*q-q*a)*g*b+h*a*g*(b*q-q*b) -
+      ((q*h-h*q)*a*g*b+h*a*(q*g-g*q)*b) =
+      (h*a*g*b)*q-q*(h*a*g*b) := by
+  noncomm_ring
+
+/-- Transfer the double commutator to a complete marked product. -/
+theorem modularDoubleProduct {A : Type*} [Ring A] (l x y : A) :
+    l*(l*(x*y)-(x*y)*l)-(l*(x*y)-(x*y)*l)*l =
+      (l*(l*x-x*l)-(l*x-x*l)*l)*y +
+      (l*x-x*l)*(l*y-y*l)+(l*x-x*l)*(l*y-y*l) +
+      x*(l*(l*y-y*l)-(l*y-y*l)*l) := by
+  noncomm_ring
+
+/-- Actual signed ratio derivative after the common partition subtraction. -/
+theorem modularRatioCommon (e d r z ze zd : ℝ) (h : e = r*d) :
+    (ze-z*e)-r*(zd-z*d) = ze-r*zd := by
+  rw [h]
+  ring
+
+end DASHI.YM.ScalarScoreTime

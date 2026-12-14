@@ -1426,3 +1426,25 @@ G --> M
 ### TG164 — coupled wall cubic
 
 [Estimate, proof and controls](../physics/YMClayP408WallFrequency20261214.md). TG162's two-wall cubic has a directional L² bound relative to its marked norm with explicit logarithmic cost. The signed normalized term is O(W(L_D) R (1+log(1/R))²) for 0<R=E/D≤1. Fixed raw colour pairings vanish after gauge averaging. For separated endpoint frames the derivative contribution on dimensionless energies ≤1 costs O((1+β) R), with explicit absolute-energy tail and cross terms in §7. This does not pay TG163's signed current or potential. B2/L5 still requires the actual relative Wilson margin or direct P.408. Keep B1/B3 on the same Hamiltonian, A0.1 applicability, A0.2/C1 fields and reconstruction, G1 coverage and V1/V2 verification and acceptance at TG141 OG5 scope. Both flags false.
+
+### TG165 — original coupling bulk-to-contact transport
+
+[Analytical owner, visual proof and tests](../physics/YMClayP408ModularScore20261214.md). Reuse TG55–64/TG163 actual electric and magnetic generators, TG164 and TG127, not new auxiliary relaxation. At fixed defining SU(2) cutoff polar C^(1/2)M=U K^(1/2) gives P=U* E_el U and L=-log K. Classical divided differences yield dot L=S+[L,[L,R]], S=beta B-P, with positive Fourier filters m=(F-1)/omega², e=(1-G)/omega², masses 1/12,1/24. Q=[L,R] is skew at finite spectral cutoff and regular at zero relative energy. Actual trace/pad estimates justify dot K^n=-int K^(n-t) S K^t dt+[K^n,Q] in trace norm at fixed original lattice. The arc commutator terms transport exactly to [Q,H],[Q,H*] on the actual marked trace, no separate intermediate current cost and no correction to dot Z from Q. Spatial-only restoration uses S=B, R=m(ad L)B. Neither JS3 potential/current individually vanishes nor S has proved sign. MC6–7 bound contact sensitivity by 2 sqrt(Var_rho f) times the actual padded contact norm relative to sqrt(D); the second f moment uses existing reference tail 2 v^(j-2) F_*/D. MC8 gives an actual relative marked-density estimate for the double commutator with bounded magnetic source, O(b^-2)(r+sqrt(r)), vanishing on the physical clock for fixed bounded spatial weights. Do not sum over the full extensive score without payment; full electric correction has absolute-energy weighted costs. **P0 open:** signed bulk S and padded contact contribution on the calibrated original witness, or direct TG143 compact-band floor/P.408. No source/group/acceptance promotion; all 60 historical rows retained, both flags false. Locally 1,663 exact rational/symbolic and 2,408 numerical diagnostics PASS; Lean/Agda source-written algebra only, no kernel verification.
+
+```plantuml
+@startuml
+title TG165 — original coupling response
+[Original Wilson K=MCM] as K
+[Signed logarithmic tangent] as L
+[Bulk S] as S
+[Both mark contacts] as H
+[Original signed ratio E/D] as R
+[Common physical margin: open] as P
+K --> L
+L --> S
+L --> H : commutator telescope
+S --> R
+H --> R
+R --> P
+@enduml
+```
