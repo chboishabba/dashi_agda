@@ -15,9 +15,10 @@ function audit(src) {
   require(slots.length===8&&new Set(slots).size===8,"eight distinct slots");
   require(roles.join(",")==="sign,object,interpretant","source triangle roles");
   const vertices=["forward","converse"].flatMap(side=>roles.map(role=>({side,role,id:side+"/"+role})));
-  const edges=["forward","converse"].flatMap(side=>roles.map((role,i)=>({kind:side,from:side+"/"+role,to:side+"/"+roles[(i+1)%3]})));
+  const edges=["forward","converse"].flatMap(side=>roles.map((role,i)=>({kind:side,from:side+"/"+role,to:side+"/"+roles[(i+(side==="forward"?1:2))%3]})));
   for(const role of roles)edges.push({kind:"pair",from:"forward/"+role,to:"converse/"+role});
   require(vertices.length===6&&edges.length===9,"diagram incidence count");
+  for(const role of roles){const i=roles.indexOf(role);const prev=src.match(new RegExp("^previousRole "+role+" = (\\w+)$","m"));require(prev&&prev[1]===roles[(i+2)%3],"converse role cycle");}
   const ids=new Set(vertices.map(x=>x.id));
   require(edges.every(e=>ids.has(e.from)&&ids.has(e.to)&&e.from!==e.to),"edge endpoints");
   for(const role of roles){const next=src.match(new RegExp("^nextRole "+role+" = (\\w+)$","m"));require(next&&next[1]===roles[(roles.indexOf(role)+1)%3],"role cycle");}
