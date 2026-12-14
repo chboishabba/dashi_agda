@@ -67,10 +67,10 @@ function cover(S,parents,cap=2000000,opt={},externalPay=()=>{}){
   for(let j=0;j<m;j++){let i=ids[j],b=1n<<BigInt(j),q=0n;bits.push(b);at.set(b,j);for(let r of C[i]){pay(W+RW);post[r]|=b;q|=1n<<BigInt(r)}mask.push(q)}
   let conflict=ids.map(i=>{let b=0n;for(let r of C[i]){pay(W);b|=post[r]}return b}),full=(1n<<BigInt(n))-1n,all=(1n<<BigInt(m))-1n;for(let r=0;r<n;r++)row[r]=1n<<BigInt(r);
   function count(x){let k=0;while(x){pay();let v=Number(x&0xffffffffn)>>>0;x>>=32n;v=v-((v>>>1)&0x55555555);v=(v&0x33333333)+((v>>>2)&0x33333333);k+=(((v+(v>>>4))&0x0f0f0f0f)*0x01010101)>>>24}return k}
-  let path=[],memo=new Set();
-  function dfs(need,avail){
+  let path=[],memo=new Set(),required=opt.required??full;ck(typeof required==='bigint'&&!(required&~full)&&required>=0n,'required original rows');
+  function dfs(need,avail,paid=0n){
    pay(W+RW);nodes++;let t=path.length;best=Math.max(best,t);peak=Math.max(peak,t);
-   let original=need,key=String(need);if(memo.has(key))return false; // avail uniquely determined by paid rows for fixed bank.
+   let original=need,key=String(paid);if(memo.has(key))return false; // avail uniquely determined by paid rows for fixed bank.
    let options=0n,d=Infinity,twos=[];
    for(;;){
     if(!need)return true;options=0n;d=Infinity;twos=[];let p=need;
@@ -80,7 +80,7 @@ function cover(S,parents,cap=2000000,opt={},externalPay=()=>{}){
      let c=count(q);if(c===2)twos.push(q);if(c<d){d=c;options=q}
     }
     if(d!==1)break;
-    let j=at.get(options);pay(W+RW);path.push(j);forced++;need^=mask[j];avail&=~conflict[j]
+    let j=at.get(options);pay(W+RW);path.push(j);forced++;need&=~mask[j];paid|=mask[j];avail&=~conflict[j]
    }
    let mid=path.length;best=Math.max(best,mid);
    if(opt.phase!==false&&d===2){
@@ -89,20 +89,21 @@ function cover(S,parents,cap=2000000,opt={},externalPay=()=>{}){
     let graph=new Map();for(let q of twos){pay(W);let a=q&-q,b=q^a,i=at.get(a),j=at.get(b);if(!graph.has(i))graph.set(i,[]);if(!graph.has(j))graph.set(j,[]);graph.get(i).push(j);graph.get(j).push(i)}
     let i=at.get(options&-options),Q=[i],color=new Map([[i,0]]),P=[[],[]],odd=false;
     for(let k=0;k<Q.length;k++){let u=Q[k],c=color.get(u);pay();P[c].push(u);for(let v of graph.get(u)??[]){pay();if(color.has(v)){if(color.get(v)===c)odd=true}else{color.set(v,c^1);Q.push(v)}}}
-    if(!odd){P.sort((a,b)=>b.length-a.length);for(let a of P){let q=need,v=avail,ok=true;for(let j of a){pay(W+RW);if(!(v&bits[j])){ok=false;break}q^=mask[j];v&=~conflict[j];path.push(j)}
-      if(ok){phase++;joins++;if(dfs(q,v))return true}path.length=mid
+    if(!odd){P.sort((a,b)=>b.length-a.length);for(let a of P){let q=need,v=avail,p=paid,ok=true;for(let j of a){pay(W+RW);if(!(v&bits[j])){ok=false;break}q&=~mask[j];p|=mask[j];v&=~conflict[j];path.push(j)}
+      if(ok){phase++;joins++;if(dfs(q,v,p))return true}path.length=mid
     }}
    }else{
     let a=[];while(options){pay(W);let b=options&-options;options^=b;let j=at.get(b);a.push(j)}
     // Tie-break by live conflict pressure, retaining both alternatives.
     if(opt.pressure){let scores=new Map(a.map(j=>[j,count(conflict[j]&avail)]));a.sort((i,j)=>{pay();return scores.get(i)-scores.get(j)||i-j})}
-    for(let j of a){pay(W+RW);path.push(j);joins++;if(dfs(need^mask[j],avail&~conflict[j]))return true;path.length=mid}
+    for(let j of a){pay(W+RW);path.push(j);joins++;if(dfs(need&~mask[j],avail&~conflict[j],paid|mask[j]))return true;path.length=mid}
    }
    path.length=t;if(memo.size>=(opt.memoStates??65536))throw stop;memo.add(key);return false
   }
   let rowIndex=new Map(row.map((b,i)=>[b,i]));pay(n);
-  if(!dfs(full,all))return result("REFUSED");
-  let chosen=path.map(j=>ids[j]),seen=new Set();for(let i of chosen)for(let r of C[i]){pay();ck(!seen.has(r),"original replay overlap");seen.add(r)}ck(seen.size===n,"original full replay");return result("WITNESS",{chosen})
+  let need=required,avail=all,paid=0n;for(const i of opt.pins??[]){pay(W+RW);let j=ids.indexOf(i);pay(ids.length);ck(j>=0,'original pin');if(!(avail&bits[j]))return result('REFUSED');path.push(j);need&=~mask[j];paid|=mask[j];avail&=~conflict[j]}
+  if(!dfs(need,avail,paid))return result("REFUSED");
+  let chosen=path.map(j=>ids[j]),seen=new Set();for(let i of chosen)for(let r of C[i]){pay();ck(!seen.has(r),"original replay overlap");seen.add(r)}let got=0n;for(let r of seen){pay(RW);got|=row[r]}ck((got&required)===required,"original required replay");return result("WITNESS",{chosen})
  }catch(e){if(e===stop)return result("UNKNOWN");throw e}
 }
 
