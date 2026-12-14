@@ -2,7 +2,7 @@
 // Johl Brown / DASHI, ChatGPT-assisted. Classical GF(2) syndrome solving and kernel-circuit Hamming descent; original signed closure and original mixedSession local repair reused. A parity point is not a full original cover unless integer replay passes. No uniform C1 or clock claim.
 const P=require('./check_pnp_bidi_propagated_affine_dual_20261214.js'),S=require('./check_pnp_bidi_signed_original_core_20261214.js');
 function parityLift(n,C,pins,bank,limit=500000,opt={}){
- const m=C.length,k=n/3,W=1+Math.ceil(m/32),R=1+Math.ceil(n/32),stop=Symbol(),bit=i=>1n<<BigInt(i);let work=0,first=null,best=null,bestWeight=Infinity,bases=0,cycles=0,improvements=0,pairMoves=0,repairCalls=0,repairWork=0,seed=opt.seed??369;
+ const m=C.length,k=n/3,W=1+Math.ceil(m/32),R=1+Math.ceil(n/32),stop=Symbol(),bit=i=>1n<<BigInt(i);let work=0,first=null,best=null,chosenPoint=null,bestWeight=Infinity,bases=0,cycles=0,improvements=0,pairMoves=0,repairCalls=0,repairWork=0,seed=opt.seed??369;
  const pay=(v=1)=>{if(v>limit-work)throw stop;work+=v},out=(status,e={})=>({status,work,firstWeight:first,bestWeight:Number.isFinite(bestWeight)?bestWeight:null,bases,cycles,improvements,pairMoves,repairCalls,repairWork,...e}),ck=(v,s)=>{if(!v)throw Error(s)};
  function pop(x){pay(W);let v=0;while(x){let t=Number(x&0xffffffffn)>>>0;t-= (t>>>1)&0x55555555;t=(t&0x33333333)+((t>>>2)&0x33333333);v+=Math.imul((t+(t>>>4))&0x0f0f0f0f,0x01010101)>>>24;x>>=32n}return v}
  function ids(x){let a=[];while(x){pay(W);let h=x&-x;a.push(h.toString(2).length-1);x^=h}return a}
@@ -13,7 +13,6 @@ function parityLift(n,C,pins,bank,limit=500000,opt={}){
   for(let j of pins){pay(R);ck(B.has(j)&&!(paid&mask[j]),"closed pins");paid|=mask[j];pm|=bit(j)}
   let free=bank.filter(j=>!P0.has(j));for(let j of free){pay(R);ck(!(paid&mask[j]),"closed free");for(let r of C[j]){pay();deg[r]++}}
   let target=all^paid,priority=free.map(j=>({j,score:C[j].reduce((a,r)=>a+deg[r],0),tie:j}));pay(4*free.length);
-  let chosenPoint=null;
   function remember(x,w){
    if(first===null)first=w;
    if(w>=bestWeight)return;let Y=ids(x|pm),a=Array(n).fill(0);pay(n+Y.length);for(let j of Y){pay();ck(B.has(j),"bank");for(let r of C[j]){pay();a[r]++}}
@@ -22,6 +21,7 @@ function parityLift(n,C,pins,bank,limit=500000,opt={}){
    best=x;bestWeight=w;chosenPoint={chosen:Y,defects,excess:w-k};return chosenPoint;
   }
   for(let pass=0;pass<(opt.bases??6);pass++){
+   let soft=opt.balanced?Math.floor(limit*(pass+1)/(opt.bases??6)):limit;
    let order=priority.map(a=>({...a,tie:pass?rnd():a.j}));pay(order.length);
    order.sort((a,b)=>{pay(W);let aa=best&&best&bit(a.j)?1:0,bb=best&&best&bit(b.j)?1:0;return pass%2===1&&aa!==bb?bb-aa:a.score-b.score||a.tie-b.tie});
    let greedy=[],rest=[],occ=0n;for(let a of order){pay(R);if(!(occ&mask[a.j])){occ|=mask[a.j];greedy.push(a.j)}else rest.push(a.j)}
@@ -35,12 +35,13 @@ function parityLift(n,C,pins,bank,limit=500000,opt={}){
    let w=pop(x)+pins.length;remember(x,w);
    if(w===k)return out("WITNESS",{chosen:chosenPoint.chosen});
    for(;;){
-    let bestMove=0n,bw=w;for(let g of kernel){let h=pop(x^g)+pins.length;if(h<bw){bw=h;bestMove=g}}
+    let bestMove=0n,bw=w,scored=[];for(let g of kernel){let h=pop(x^g)+pins.length;if(opt.pairTop)scored.push({g,h});if(h<bw){bw=h;bestMove=g}}
     if(!bestMove&&opt.pairs!==false){
-     for(let i=0;i<kernel.length;i++)for(let j=i+1;j<kernel.length;j++){let g=kernel[i]^kernel[j],h=pop(x^g)+pins.length;if(h<bw){bw=h;bestMove=g}}
+     let list=kernel;if(opt.pairTop){scored.sort((a,b)=>{pay();return a.h-b.h});list=scored.slice(0,opt.pairTop).map(a=>a.g)}
+     pairScan:for(let i=0;i<list.length;i++)for(let j=i+1;j<list.length;j++){if(opt.balanced&&work+W>soft)break pairScan;let g=list[i]^list[j],h=pop(x^g)+pins.length;if(h<bw){bw=h;bestMove=g}}
      if(bestMove)pairMoves++;
     }
-    if(!bestMove)break;x^=bestMove;w=bw;improvements++;remember(x,w);if(w===k)return out("WITNESS",{chosen:chosenPoint.chosen});
+    if(!bestMove)break;x^=bestMove;w=bw;improvements++;remember(x,w);if(w===k)return out("WITNESS",{chosen:chosenPoint.chosen});if(opt.balanced&&work>=soft)break;
    }
    // Original-source local repair only: keep every immutable pin and
    // clean selected column; release the overpaid-row owners.
@@ -51,7 +52,7 @@ function parityLift(n,C,pins,bank,limit=500000,opt={}){
    }
   }
   return out("OPEN",chosenPoint?{point:chosenPoint}:{});
- }catch(e){if(e===stop)return out("UNKNOWN",best===null?{}:{pointMask:best.toString()});throw e}
+ }catch(e){if(e===stop)return out("UNKNOWN",chosenPoint?{point:chosenPoint}:{});throw e}
 }
 
 function query(n,C,pins,bank,limit=500000,opt={}){
@@ -90,4 +91,4 @@ function replay(sources,ret,prior,K,limit=500000,opt={}){
  }return out;
 }
 function actual(limit=500000,opt={bases:4,pairs:true,repair:true,repairCap:50000,maxRepairExcess:8}){const G=require('./check_pnp_bidi_partition_synthesis_20261214.js'),ret=require('./receipts/pnp_collective_retained_escape_20261214.json').results,prior=require('./receipts/pnp_bidi_signed_original_core_20261214.json').results,sources=[];G.wideCampaign({},0,(n,C,_,o)=>{if(n===192&&C.length===576&&o.seed<=370)sources.push({n,C,seed:o.seed});return {}});return replay(sources,ret,prior,{query,verify},limit,opt)}
-module.exports={parityLift,query,verify,campaign,replay,actual};if(require.main===module)console.log(JSON.stringify(process.argv.includes('--actual')?actual():campaign({query,verify})));
+module.exports={parityLift,query,verify,campaign,replay,actual};if(require.main===module)console.log(JSON.stringify(process.argv.includes('--refresh')?actual(500000,{bases:8,pairs:false,repair:true,repairCap:50000,maxRepairExcess:8}):process.argv.includes('--balanced')?actual(500000,{bases:6,pairs:true,pairTop:24,balanced:true,repair:true,repairCap:50000,maxRepairExcess:8}):process.argv.includes('--actual')?actual():campaign({query,verify})));
