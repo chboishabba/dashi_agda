@@ -193,3 +193,78 @@ module OriginalConsumerWeld
       (transEq (traceWeld us (teacherStep u x))
         (Future.cong (Future.trace studentStep studentObserve us)
           (stepWeld u x)))
+
+
+-- Physical paging changes the representation of a request, not its
+-- original ordered score consumer. The Rust span-remapping proof
+-- obligation is precisely that each local request has the same read
+-- as its original request. This lemma then composes every page.
+module OrderedDiscoveryPages (Request Score : Set)
+  (read : Request → Score) where
+
+  append : ∀ {A : Set} → List A → List A → List A
+  append [] ys = ys
+  append (x ∷ xs) ys = x ∷ append xs ys
+
+  readAll : List Request → List Score
+  readAll [] = []
+  readAll (x ∷ xs) = read x ∷ readAll xs
+
+  flatten : ∀ {A : Set} → List (List A) → List A
+  flatten [] = []
+  flatten (xs ∷ xss) = append xs (flatten xss)
+
+  readPages : List (List Request) → List Score
+  readPages [] = []
+  readPages (xs ∷ xss) = append (readAll xs) (readPages xss)
+
+  readAppend : (xs ys : List Request) →
+    readAll (append xs ys) ≡ append (readAll xs) (readAll ys)
+  readAppend [] ys = refl
+  readAppend (x ∷ xs) ys rewrite readAppend xs ys = refl
+
+  orderedReplay : (pages : List (List Request)) →
+    readAll (flatten pages) ≡ readPages pages
+  orderedReplay [] = refl
+  orderedReplay (xs ∷ xss)
+    rewrite readAppend xs (flatten xss) | orderedReplay xss = refl
+
+-- BIDI negative certificate for the original recurrent GELU carrier.
+-- A pair of original reachable states with one categorical address
+-- but distinct original observations OR encoded successors rules out
+-- the corresponding exact weld. This must use actual original model
+-- states and an explicitly declared encoder/consumer, not a synthetic
+-- result from a different chart or an approximate scalar GELU parity.
+module OriginalWeldRefusal
+  (Input Teacher Code Output : Set)
+  (encode : Teacher → Code)
+  (teacherStep : Input → Teacher → Teacher)
+  (teacherObserve : Input → Teacher → Output) where
+
+  eqTrans : ∀ {A : Set} {x y z : A} → x ≡ y → y ≡ z → x ≡ z
+  eqTrans refl q = q
+
+  eqSym : ∀ {A : Set} {x y : A} → x ≡ y → y ≡ x
+  eqSym refl = refl
+
+  outputCollisionRefuses :
+    (studentObserve : Input → Code → Output) →
+    (u : Input) (x y : Teacher) →
+    encode x ≡ encode y →
+    (teacherObserve u x ≡ teacherObserve u y → ⊥) →
+    ((v : Input) (z : Teacher) →
+      teacherObserve v z ≡ studentObserve v (encode z)) → ⊥
+  outputCollisionRefuses studentObserve u x y same distinct weld =
+    distinct (eqTrans (weld u x)
+      (eqTrans (Future.cong (studentObserve u) same) (eqSym (weld u y))))
+
+  transitionCollisionRefuses :
+    (studentStep : Input → Code → Code) →
+    (u : Input) (x y : Teacher) →
+    encode x ≡ encode y →
+    (encode (teacherStep u x) ≡ encode (teacherStep u y) → ⊥) →
+    ((v : Input) (z : Teacher) →
+      encode (teacherStep v z) ≡ studentStep v (encode z)) → ⊥
+  transitionCollisionRefuses studentStep u x y same distinct weld =
+    distinct (eqTrans (weld u x)
+      (eqTrans (Future.cong (studentStep u) same) (eqSym (weld u y))))
