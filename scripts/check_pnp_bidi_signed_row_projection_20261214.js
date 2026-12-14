@@ -78,4 +78,18 @@ function campaign(K){
   }T.sources++;
  }return T
 }
-module.exports={pull,verify,compose,campaign};if(require.main===module)console.log(JSON.stringify(campaign({pull,verify,compose})));
+function actualReplay(sources,ret,prior,prev,K,limit=25000000,queryCap=500000){
+ let results=[],ck=(v,s)=>{if(!v)throw Error(s)};
+ for(let {seed,n,C} of sources){let hash=2166136261;for(let a of C)for(let r of a)hash=Math.imul(hash^r,16777619)>>>0;ck(hash===[1802515415,2953556593][seed-369],"fingerprint");
+  let seeds=prev.find(x=>x.seed===seed).cores,all=C.map((_,j)=>j),carriers=ret.find(x=>x.seed===seed).closure.queue.map(x=>x.P),initial=[...new Set(carriers.flat())],states=[],index=0;
+  for(let a of prior.find(x=>x.seed===seed).attempts){let P=carriers[a.i].slice(),B=new Set(initial);for(let h of a.trail){if(h.status==="UNKNOWN")states.push({index,pins:P.slice(),bank:[...B]});for(let x of h.actions){if(x.kind==="release")P=P.filter(j=>j!==x.j);else B.add(x.j)}index++}}
+  let solver=S.mixedSession(n,C,limit),src=D.demandSource(n,C,seeds,solver.pay),T={seed,fingerprint:hash,queries:0,core:0,witness:0,unknown:0,projections:0,potential:0,strict:0,pullWork:0,closureWork:0,details:[]};
+  for(let st of states){let z=K.compose(src,solver,st.pins,st.bank,Math.min(queryCap,solver.left));T.queries++;T[z.status.toLowerCase()]++;let q=z.pull;T.projections+=q.projections;T.potential+=q.potential;T.strict+=Number(q.baseSupport!==null&&q.finalSupport!==null&&q.finalSupport<q.baseSupport||q.baseStatus==="OPEN"&&z.status==="CORE"&&q.projections>0);T.pullWork+=q.work;T.closureWork+=q.closureWork;ck(K.verify(src,seeds,{proof:q.proof}),"projection independent");
+   if(z.status==="CORE"){ck(z.plus.every(j=>st.pins.includes(j))&&z.minus.every(j=>!st.bank.includes(j)),"scope");}
+   if(z.status==="WITNESS"){let a=Array(n).fill(0);for(let j of z.chosen)for(let r of C[j])a[r]++;ck(a.every(v=>v===1)&&st.pins.every(j=>z.chosen.includes(j))&&z.chosen.every(j=>st.bank.includes(j)),"original witness")}
+   T.details.push({index:st.index,...z})
+  }T.stats=solver.stats();results.push(T)
+ }return results
+}
+function actual(){const G=require('./check_pnp_bidi_partition_synthesis_20261214.js'),ret=require('./receipts/pnp_collective_retained_escape_20261214.json').results,prior=require('./receipts/pnp_bidi_signed_original_core_20261214.json').results,prev=require('./receipts/pnp_bidi_signed_core_reproof_20261214.json').results,sources=[];G.wideCampaign({},0,(n,C,_,o)=>{if(n===192&&C.length===576&&o.seed<=370)sources.push({n,C,seed:o.seed});return {}});return actualReplay(sources,ret,prior,prev,{pull,verify,compose})}
+module.exports={pull,verify,compose,campaign,actualReplay,actual};if(require.main===module)console.log(JSON.stringify(process.argv.includes('--actual')?actual():campaign({pull,verify,compose})));
