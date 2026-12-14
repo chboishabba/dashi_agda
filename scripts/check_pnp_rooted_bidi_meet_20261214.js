@@ -99,10 +99,10 @@ function jointSupportCounterexample(){
  if(z.status!=="EMPTY"||z.branches!==1||z.nodes!==3)throw Error("joint support counterexample");
  return {n,C,X,h,...z};
 }
-function wideRootedCampaign(Bidi,cap=2000000){
+function wideRootedCampaign(Bidi,cap=2000000,options={}){
  const data=[];
  Bidi.wideCampaign({},cap,(n,C,cap,opt)=>{
- let post=Array.from({length:n},()=>[]);for(let i=0;i<C.length;i++)for(let r of C[i])post[r].push(i);
+ if(options.filter&&!options.filter(n,C,opt))return {};let post=Array.from({length:n},()=>[]);for(let i=0;i<C.length;i++)for(let r of C[i])post[r].push(i);
  let S={n,C,post},seed=opt.seed,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n},order=C.map((_,i)=>i);
  for(let i=order.length-1;i>0;i--){let j=rnd(i+1);[order[i],order[j]]=[order[j],order[i]]}
  let paid=new Set(),X=[];for(let i of order)if(C[i].every(r=>!paid.has(r))){X.push(i);for(let r of C[i])paid.add(r)}
@@ -115,9 +115,9 @@ function wideRootedCampaign(Bidi,cap=2000000){
  if(z.status!=="POINT"){status=z.status;break}x=z.chosen;repairs++;
  }
  if(x.length*3===n){let p=Bidi.replay(S,x);if(p.some(i=>i<0))throw Error("witness");status="WITNESS"}
- return {status,best:x.length,work:used,repairs,nodes,pruned,hits};
+ return {status,best:x.length,work:used,repairs,nodes,pruned,hits,...(options.returnPaths?{chosen:x.slice()}: {})};
  }
- data.push({n,degree:C.length*3/n,seed:opt.seed,initial:X.length,plain:run(false,false),memo:run(false,true),support:run(true,true),factor:run(true,true,true),collective:run(false,false,false,true),full:run(false,false,false,true,true),defer:run(false,false,false,true,false,true),deferFull:run(false,false,false,true,true,true),phasePull:run(false,false,false,true,false,false,true),deferPhase:run(false,false,false,true,false,true,true),binary:run(false,false,false,true,false,false,false,true),deferBinary:run(false,false,false,true,false,true,false,true),frontier:run(false,false,false,true,false,false,false,true,true),deferFrontier:run(false,false,false,true,false,true,false,true,true)});return {};
+ data.push({...(options.returnPaths?{C}:{}),n,degree:C.length*3/n,seed:opt.seed,initial:X.length,plain:run(false,false),memo:run(false,true),support:run(true,true),factor:run(true,true,true),collective:run(false,false,false,true),full:run(false,false,false,true,true),defer:run(false,false,false,true,false,true),deferFull:run(false,false,false,true,true,true),phasePull:run(false,false,false,true,false,false,true),deferPhase:run(false,false,false,true,false,true,true),binary:run(false,false,false,true,false,false,false,true),deferBinary:run(false,false,false,true,false,true,false,true),frontier:run(false,false,false,true,false,false,false,true,true),deferFrontier:run(false,false,false,true,false,true,false,true,true)});return {};
  });
  return data;
 }
