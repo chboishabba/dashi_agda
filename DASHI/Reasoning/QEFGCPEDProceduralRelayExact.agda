@@ -946,3 +946,78 @@ module RecursiveWitness
     safeResponseRequiresSafeStatus gate safe x y same =
       trans (sym (statusExact gate x))
         (trans (cong present (safe x y same)) (statusExact gate y))
+
+
+    -- Paper 11 crosswalk: complete policy-fibre acquisition is stronger
+    -- than checking one witness. A safe answer need not require the
+    -- demand to descend globally on fibres that will never answer.
+    FibreReady : Witness → Set
+    FibreReady w = (v : Witness) → permittedView v ≡ permittedView w →
+      MayObserve recipient scope v ×
+      (Checked v (demand v) × (demand v ≡ demand w))
+
+    readyTransport : ∀ {x y} → permittedView x ≡ permittedView y →
+      FibreReady x → FibreReady y
+    readyTransport {x} {y} same ready v eq =
+      let r = ready v (trans eq (sym same))
+          s = ready y (sym same)
+      in proj₁ r , (proj₁ (proj₂ r) ,
+        trans (proj₂ (proj₂ r)) (sym (proj₂ (proj₂ s))))
+
+    record ConditionalBroker : Set where
+      field
+        result : Witness → Maybe Outcome
+        safe : NoExtra result
+        sound : (w : Witness) (o : Outcome) → result w ≡ just o →
+          MayObserve recipient scope w × (Checked w o × (demand w ≡ o))
+
+    conditionalSuccessRequiresFibre :
+      (broker : ConditionalBroker) (w : Witness) (o : Outcome) →
+      ConditionalBroker.result broker w ≡ just o → FibreReady w
+    conditionalSuccessRequiresFibre broker w o success v same =
+      let a = ConditionalBroker.sound broker w o success
+          b = ConditionalBroker.sound broker v o
+            (trans (ConditionalBroker.safe broker v w same) success)
+      in proj₁ b ,
+        (subst (Checked v) (sym (proj₂ (proj₂ b))) (proj₁ (proj₂ b)) ,
+         trans (proj₂ (proj₂ b)) (sym (proj₂ (proj₂ a))))
+
+    -- A total decision of the complete fibre is a supplied hypothesis,
+    -- not a free or polynomial acquisition procedure. UNKNOWN must
+    -- never be interpreted as the negative branch of this decision.
+    module WithFibreDecision
+      (decide : (w : Witness) → FibreReady w ⊎ (FibreReady w → ⊥)) where
+
+      release : Witness → Maybe Outcome
+      release w with decide w
+      ... | inj₁ _ = just (demand w)
+      ... | inj₂ _ = nothing
+
+      releaseSafe : NoExtra release
+      releaseSafe x y same with decide x | decide y
+      ... | inj₁ a | inj₁ b =
+        cong just (proj₂ (proj₂ (b x same)))
+      ... | inj₁ a | inj₂ b = ⊥-elim (b (readyTransport same a))
+      ... | inj₂ a | inj₁ b = ⊥-elim (a (readyTransport (sym same) b))
+      ... | inj₂ a | inj₂ b = refl
+
+      releaseSound : (w : Witness) (o : Outcome) → release w ≡ just o →
+        MayObserve recipient scope w × (Checked w o × (demand w ≡ o))
+      releaseSound w o with decide w
+      ... | inj₁ a = λ { refl →
+        let r = a w refl in proj₁ r , (proj₁ (proj₂ r) , refl) }
+      ... | inj₂ _ = λ ()
+
+      maximal : (w : Witness) → FibreReady w → release w ≡ just (demand w)
+      maximal w ready with decide w
+      ... | inj₁ _ = refl
+      ... | inj₂ no = ⊥-elim (no ready)
+
+      broker : ConditionalBroker
+      broker = record { result = release ; safe = releaseSafe ; sound = releaseSound }
+
+      dominates : (other : ConditionalBroker) (w : Witness) (o : Outcome) →
+        ConditionalBroker.result other w ≡ just o → release w ≡ just o
+      dominates other w o success =
+        trans (maximal w (conditionalSuccessRequiresFibre other w o success))
+          (cong just (proj₂ (proj₂ (ConditionalBroker.sound other w o success))))
