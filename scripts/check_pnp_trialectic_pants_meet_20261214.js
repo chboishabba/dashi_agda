@@ -481,9 +481,25 @@ function bankPullCampaign(){
 // owns an ORIGINAL row mask and an actual selected-column path.
 // Residual/zero mode is not a witness: failed Boolean phase lifts
 // return a source row core which a later boundary must change.
+function pairConflictCores(S,L,R,need,pay=()=>{}){
+ let a=Bidi.replay(S,L,pay),b=Bidi.replay(S,R,pay),U=[...new Set(L.concat(R))],id=new Map(U.map((v,i)=>[v,i])),g=U.map(()=>[]),pins=U.map(()=>[]),cores=[],W=1+Math.ceil(S.n/32);pay(S.n+U.length);ck(need.length===S.n,"original required pattern");
+ function add(mask){for(let c of cores){pay(W);if((c&mask)===c)return}cores=cores.filter(c=>{pay(W);return (c&mask)!==mask});cores.push(mask)}
+ for(let r=0;r<S.n;r++){pay(W);let p=a[r]>=0?id.get(a[r]):-1,q=b[r]>=0?id.get(b[r]):-1;if(p===q)q=-1;if(p<0){p=q;q=-1}let bit=1n<<BigInt(r),v=need[r];ck(v===0||v===1,"Boolean original payment");
+  if(!v){if(p>=0)pins[p].push({v:0,bit});if(q>=0)pins[q].push({v:0,bit})}
+  else if(p<0)add(bit);else if(q<0)pins[p].push({v:1,bit});else{g[p].push({to:q,bit});g[q].push({to:p,bit})}
+ }
+ // A path of complement rows transfers a pin with alternating parity.
+ // Every opposite pin is a proof, not just the first encountered.
+ for(let root=0;root<U.length;root++){pay();if(!pins[root].length)continue;let col=new Int8Array(U.length).fill(-1),path=Array(U.length).fill(0n),Q=[root];pay(U.length);col[root]=0;
+  for(let k=0;k<Q.length;k++){let i=Q[k];pay(W);for(let p of pins[root])for(let q of pins[i]){pay(W);if((p.v^col[i])!==q.v)add(p.bit|path[i]|q.bit)}
+   for(let e of g[i]){pay(W);if(col[e.to]>=0){ck(col[e.to]!==col[i],"two-origin bipartite phase");continue}col[e.to]=col[i]^1;path[e.to]=path[i]|e.bit;Q.push(e.to)}
+  }
+ }
+ return {status:cores.length?"REFUSED":"POINT",cores};
+}
 function directedMeet(S,L,R,cap=200000,opt={},externalPay=()=>{}){
- let work=0,stop=Symbol(),pay=(v=1)=>{if(v>cap-work)throw stop;externalPay(v);work+=v},nodes=0,queries=0,cores=0,zeroRefusals=0,cacheHits=0,peak=0,dim=0,missing=0,packedBounds=0,depths=0,learned=0,coreReuse=0,coreTests=0,coreEmpty=0;
- const result=(status,extra={})=>({status,work,nodes,queries,cores,zeroRefusals,cacheHits,peak,dim,missing,packedBounds,depths,learned,coreReuse,coreTests,coreEmpty,...extra});
+ let work=0,stop=Symbol(),pay=(v=1)=>{if(v>cap-work)throw stop;externalPay(v);work+=v},nodes=0,queries=0,cores=0,zeroRefusals=0,cacheHits=0,peak=0,dim=0,missing=0,packedBounds=0,depths=0,learned=0,coreReuse=0,coreTests=0,coreEmpty=0,batchCores=0;
+ const result=(status,extra={})=>({status,work,nodes,queries,cores,zeroRefusals,cacheHits,peak,dim,missing,packedBounds,depths,learned,coreReuse,coreTests,coreEmpty,batchCores,...extra});
  try{
   let Q=boundaryQuotient(S,L,R,pay),U=new Set(Q.U),F=prepare(S,L,R,pay),K=opt.maxExtra??10,W=1+Math.ceil((S.n+Q.dim)/32);ck(Number.isSafeInteger(K)&&K>=0,"boundary size");dim=Q.dim;missing=Q.missing.length;
   let Cands=[],post=Array(Q.dim).fill(0n),rowPost=Array(S.n).fill(0n),bits=Array.from({length:Q.dim},(_,i)=>1n<<BigInt(i)),ord=new Map(bits.map((x,i)=>[x,i])),missingMask=Q.missing.reduce((a,r)=>a|1n<<BigInt(r),0n),at=new Map(),CW=1+Math.ceil(S.C.length/32);
@@ -496,6 +512,7 @@ function directedMeet(S,L,R,cap=200000,opt={},externalPay=()=>{}){
   // Original row-pattern core, reusable across siblings and depths.
   function rememberCore(core){pay(W);let on=core&selectedMask,off=core&~selectedMask,key=on+':'+off;if(clauseKeys.has(key))return;let posts=0n;for(let r=0;r<S.n;r++){pay(W);if(off>>BigInt(r)&1n)posts|=rowPost[r]}if(clauses.length<(opt.coreStates??4096)){clauseKeys.add(key);clauses.push({on,off,posts});learned++}}
   function activeCores(avail,demand){let found=false;for(let c of clauses){pay(W+CW);coreTests++;if((selectedMask&c.on)!==c.on||(selectedMask&c.off))continue;coreReuse++;found=true;if(!demand(c.posts)){coreEmpty++;return -1}}return found?1:0}
+  if(opt.coreBatch){let z=pairConflictCores(S,L,R,Array(S.n).fill(1),pay);for(let c of z.cores){rememberCore(c);batchCores++}}
   function add(v){pay(W);path.push(v);selectedMask|=v.mask}
   function remove(v){pay(W);ck(path.pop()===v,"boundary path");selectedMask^=v.mask}
   // Wordwise population count; charge actual 32-bit chunks rather
@@ -509,7 +526,7 @@ function directedMeet(S,L,R,cap=200000,opt={},externalPay=()=>{}){
    if(!absent&&(eq3(target,z3)||opt.signedCores&&active===0)){
     let need=Array.from({length:S.n},(_,r)=>Number(!(selectedMask>>BigInt(r)&1n)));pay(S.n);queries++;let z=knownMeet(S,L,R,need,pay);
     if(z.status==="POINT"){ck(eq3(target,z3),"original predecessor quotient agreement");let boundary=path.map(v=>v.id),chosen=z.chosen.concat(boundary),a=Bidi.replay(S,chosen,pay);ck(chosen.length*3===S.n&&a.every(i=>i>=0),"directed original lift");answer={chosen,meetPath:boundary,leftPath:z.leftPath,rightPath:z.rightPath,phase:z.phase,knownPayment:need};return true}
-    zeroRefusals++;cores++;ck(z.core!==undefined,"actual Boolean failure path");if(opt.signedCores)rememberCore(z.core);let core=z.core&~selectedMask;if(!core||!left)return false;let a=0n;
+    zeroRefusals++;cores++;ck(z.core!==undefined,"actual Boolean failure path");if(opt.signedCores){if(opt.coreBatch){let batch=pairConflictCores(S,L,R,need,pay);for(let c of batch.cores){rememberCore(c);batchCores++}}else rememberCore(z.core)}let core=z.core&~selectedMask;if(!core||!left)return false;let a=0n;
     for(let r=0;r<S.n;r++){pay(W);if(core>>BigInt(r)&1n){pay(CW);a|=rowPost[r]}}
     if(!demand(a))return false;
    }
@@ -625,5 +642,16 @@ function bankProofCampaign(){
   ck(bankMeet(S,L,R,D,z.work-1,{omittedProof:true}).status==="UNKNOWN","phase proof cap");T.caps++;T.phaseBranches+=z.phaseBranches;T.sources++;
  }return T;
 }
-module.exports={bankProofCampaign,neutralMeet,neutralCampaign,signedCoreCampaign,prepare,pull,campaign,bankMeet,bankMeetCampaign,knownMeet,knownCampaign,boundaryQuotient,affinePull,affineCampaign,affineBank,affineBankCampaign,bankPullCampaign,directedMeet,directedCampaign,destinationReceipt,threeBankPullCampaign};
-if(require.main===module)console.log(JSON.stringify({conditioned:campaign(),bank:bankMeetCampaign(),bankProof:bankProofCampaign(),known:knownCampaign(),affine:affineCampaign(),affineBank:affineBankCampaign(),bankPull:bankPullCampaign(),directed:directedCampaign(),signedCores:signedCoreCampaign(),neutral:neutralCampaign(),three:threeBankPullCampaign()}));
+function pairCoreCampaign(){
+ let seed=369208,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n},T={sources:0,patterns:0,cores:0,implications:0,positive:0,batchQueries:0,batchCaps:0};
+ for(let t=0;t<350;t++){let n=3*(1+rnd(3)),m=1+rnd(11),C=Array.from({length:m},()=>{let a=new Set();while(a.size<3)a.add(rnd(n));return [...a]}),S=Bidi.source(n,C);
+  function pack(){let a=[],rows=new Set;for(let i=0;i<m;i++)if(rnd(2)&&C[i].every(r=>!rows.has(r))){a.push(i);for(let r of C[i])rows.add(r)}return a}
+  let L=pack(),R=pack(),U=[...new Set(L.concat(R))],valid=new Set,yes=false,K=rnd(6);
+  for(let x=0;x<2**m;x++){let p=0n,ok=true,outside=0;for(let i=0;i<m;i++)if(x>>i&1){let mask=C[i].reduce((a,r)=>a|1n<<BigInt(r),0n);if(p&mask){ok=false;break}p|=mask;outside+=Number(!U.includes(i))}if(ok){if(!outside)valid.add(p);if(outside<=K&&p===(1n<<BigInt(n))-1n)yes=true}}
+  for(let k=0;k<Math.min(32,2**n);k++){let p=BigInt(k===0?2**n-1:rnd(2**n)),need=Array.from({length:n},(_,r)=>Number(p>>BigInt(r)&1n)),z=pairConflictCores(S,L,R,need);ck((z.status==="POINT")===valid.has(p),"batch phase exact pattern");T.patterns++;T.positive+=Number(z.status==="POINT");for(let c of z.cores){T.cores++;for(let v of valid){T.implications++;ck((v&c)!==(p&c),"batch original path implication")}}}
+  let z=directedMeet(S,L,R,1e7,{maxExtra:K,deepen:true,signedCores:true,coreBatch:true,matchBound:false});ck(z.status!=="UNKNOWN"&&(z.status==="WITNESS")===yes,"batch directed source oracle");T.batchQueries++;ck(directedMeet(S,L,R,z.work-1,{maxExtra:K,deepen:true,signedCores:true,coreBatch:true,matchBound:false}).status==="UNKNOWN","batch directed cap");T.batchCaps++;T.sources++
+ }
+ return T
+}
+module.exports={pairConflictCores,pairCoreCampaign,bankProofCampaign,neutralMeet,neutralCampaign,signedCoreCampaign,prepare,pull,campaign,bankMeet,bankMeetCampaign,knownMeet,knownCampaign,boundaryQuotient,affinePull,affineCampaign,affineBank,affineBankCampaign,bankPullCampaign,directedMeet,directedCampaign,destinationReceipt,threeBankPullCampaign};
+if(require.main===module)console.log(JSON.stringify({conditioned:campaign(),bank:bankMeetCampaign(),bankProof:bankProofCampaign(),known:knownCampaign(),affine:affineCampaign(),affineBank:affineBankCampaign(),bankPull:bankPullCampaign(),directed:directedCampaign(),signedCores:signedCoreCampaign(),pairCores:pairCoreCampaign(),neutral:neutralCampaign(),three:threeBankPullCampaign()}));
