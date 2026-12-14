@@ -2193,3 +2193,33 @@ theorem windingNonadjacentReaction (Z X Y XY : ℝ) :
     (-X)*(-Y)-Z*XY = -(Z*XY-X*Y) := by ring
 
 end DASHI.YM.ScalarScoreTime
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- TG185 FT3. The constrained longitudinal correction has zero
+angular average. The scalar and spin traces give this coefficient. -/
+theorem fastToronAngular (s t : ℝ) :
+    -s/2 + s - 4*(2*s+t)/24 + (2*t-2*s) =
+      11/12*(2*t-2*s) := by ring
+
+/-- TG185 FT2. Secant control after removing the homogeneous factor. -/
+theorem fastToronSecant (a b x : ℝ) (hx : 0 < x)
+    (ha : a ≤ 1) (hb : 0 < b) (hg : x/4 ≤ b-a) :
+    (a/b-1)/x ≤ -(1/(4+x)) := by
+  have h : 0 < 4+x := by linarith
+  field_simp
+  nlinarith [mul_le_mul_of_nonneg_right ha hx.le]
+
+/-- TG185 FT4. Compare the two quartic contributions at matched slope. -/
+theorem fastToronSlope (b l p : ℝ) :
+    b*p/8 - 11*l*p/24 = (b-11*l/3)*p/8 := by ring
+
+end DASHI.YM.ScalarScoreTime
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- FT7, angular scalar bubble and the two curvature orientations. -/
+theorem fastToronKinetic :
+    (8:ℝ)/24 - 2/4 + 2 = 11/6 := by norm_num
+
+end DASHI.YM.ScalarScoreTime

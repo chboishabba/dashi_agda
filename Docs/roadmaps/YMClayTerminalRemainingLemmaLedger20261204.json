@@ -3403,5 +3403,15 @@
     "validation": "14400 tile incidences, 729 signed paths, 540 thermal bounds, 120 lifts, 360 pad bounds, 36 patch checks, 10 floating square tests. Lean/Agda source only.",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "latestPeriodicFastToronTG185": {
+    "entryHead": "2032967d58b84e42c8d5b4cc4f2fe8c1be511c17",
+    "owner": "Docs/physics/YMClayP408PeriodicFastToron20261214.md",
+    "status": "partialPaid",
+    "derived": "FT1–7 local periodic fast determinant, negative curvature per temporal frequency, static quartic and kinetic logarithms.",
+    "remaining": "B2/L5 marked nonlinear remainder and full signed propagation open. Fixed-box Laplace asymptotics do not commute with the continuum calendar. OG5 retained.",
+    "validation": "Rational transverse majorant, 28 boxes, 64 constrained symbols, 12 principal comparisons, 120 static angular evaluations, sideband matrix jets. Lean/Agda algebra only.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }

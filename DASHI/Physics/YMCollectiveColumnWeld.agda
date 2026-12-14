@@ -359,3 +359,19 @@ module ElectricVisits179 where
   two-windows : ∀ x y →
     (1ℚ + x) * (1ℚ + y) - 1ℚ ≡ (x + y) + x * y
   two-windows x y = Ring.solve-∀ x y
+
+-- TG185 FT3, Docs/physics/YMClayP408PeriodicFastToron20261214.md.
+-- Denominator-cleared scalar and spin terms in the 4D angular trace.
+module FastToron185 where
+  private
+      two = 1ℚ + 1ℚ
+      four = two + two
+      twelve = four + four + four
+      twentyFour = twelve + twelve
+      twentyTwo = twentyFour - two
+
+  angular-trace : ∀ s t →
+    ((0ℚ - twelve * s) + twentyFour * s - four * ((s + s) + t)) +
+      twentyFour * ((t + t) - (s + s)) ≡
+    twentyTwo * ((t + t) - (s + s))
+  angular-trace s t = Ring.solve-∀ s t
