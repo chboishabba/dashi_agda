@@ -1,0 +1,47 @@
+'use strict';
+// Johl Brown / DASHI, agent-assisted. Original row-anchored owner demand with mandatory blocker union. Scoped only.
+const G=require('./check_pnp_bidi_partition_synthesis_20261214.js'),old=require('./receipts/pnp_collective_owner_escape_20261214.json').results;
+function anchored(n,C,P,L,cap=10000000){
+ let work=0,stop=Symbol(),pay=(v=1)=>{if(v>cap-work)throw stop;work+=v},metrics={nodes:0,checks:0,memo:0,deadRows:0,mandatoryPrunes:0,maxRemoved:0,bestDebt:null};
+ const bit=i=>1n<<BigInt(i),pop=x=>{let k=0;for(;x;x&=x-1n){pay();k++}return k};
+ try{
+  if(!Number.isSafeInteger(cap)||cap<0||!Number.isInteger(L)||L<0||P.length!==n/3-1)throw Error("parameters");
+  let owner=new Int32Array(n).fill(-1),pm=[],mask=[],block=[],post=Array.from({length:n},()=>[]),S=new Set(P),full=bit(n)-1n,occ=0n;pay(n+C.length+P.length);
+  for(let i=0;i<P.length;i++){let a=0n;for(let r of C[P[i]]){pay();if(owner[r]>=0)throw Error("overlap");owner[r]=i;a|=bit(r)}pm[i]=a;occ|=a}
+  const H=full^occ;
+  for(let j=0;j<C.length;j++){let a=0n,b=0n;for(let r of C[j]){pay();a|=bit(r);if(owner[r]>=0)b|=bit(owner[r]);if(!S.has(j))post[r].push(j)}mask[j]=a;block[j]=b}
+  const seen=new Set(),path=[];
+  function go(I,R,F,rc){
+   pay();metrics.nodes++;metrics.maxRemoved=Math.max(metrics.maxRemoved,rc);let unpaid=F&~I,debt=rc-path.length;metrics.bestDebt=metrics.bestDebt===null?debt:Math.min(metrics.bestDebt,debt);
+   if(!unpaid){let chosen=P.filter((_,i)=>!(R&bit(i))).concat(path),rows=new Uint8Array(n);pay(P.length+n);for(let j of chosen)for(let r of C[j]){pay();rows[r]++}if(chosen.length!==n/3||!rows.every(x=>x===1))throw Error("original gain replay");return {chosen,removed:P.filter((_,i)=>R&bit(i)),added:path.slice()}}
+   if(seen.has(I)){metrics.memo++;return null}
+   // Every unpaid row must have an admissible original posting. Intersect
+   // the new blocker requirements for each row; their union is necessary.
+   let options=null,mandatory=0n;
+   for(let a=unpaid;a;a&=a-1n){pay();let r=(a&-a).toString(2).length-1,opts=[],common=null;
+    for(let j of post[r]){pay();metrics.checks++;if(mask[j]&I)continue;let extra=block[j]&~R,k=pop(extra);if(rc+k>L)continue;opts.push({j,extra,k});common=common===null?extra:common&extra}
+    if(!opts.length){metrics.deadRows++;seen.add(I);return null}
+    mandatory|=common;if(options===null||opts.length<options.length)options=opts;
+   }
+   if(rc+pop(mandatory)>L){metrics.mandatoryPrunes++;seen.add(I);return null}
+   options.sort((a,b)=>a.k-b.k||a.j-b.j);
+   for(let {j,extra,k} of options){pay();let G=F;for(let b=extra;b;b&=b-1n){pay();G|=pm[(b&-b).toString(2).length-1]}path.push(j);let z=go(I|mask[j],R|extra,G,rc+k);path.pop();if(z)return z}
+   seen.add(I);return null
+  }
+  let z=go(0n,0n,H,0);return {status:z?"WITNESS":"SCOPED_REFUSED",work,...metrics,...z}
+ }catch(e){if(e===stop)return {status:"UNKNOWN",work,...metrics};throw e}
+}
+function campaign(){let s=369225,rnd=n=>{s=(Math.imul(s,1664525)+1013904223)>>>0;return(s>>>8)%n},T={fixtures:0,subsets:0,queries:0,positive:0,negative:0,caps:0,mandatoryPrunes:0};
+ for(let t=0;t<450;t++){let n=3*(2+rnd(4)),P=Array.from({length:n/3-1},(_,i)=>i),C=P.map(i=>[3*i,3*i+1,3*i+2]);for(let i=0;i<3+rnd(10);i++){let a=new Set();while(a.size<3)a.add(rnd(n));C.push([...a])}if(t%4===0)C.push([n-3,n-2,n-1]);
+ let best=Infinity;for(let a=0;a<2**C.length;a++){T.subsets++;let Y=C.flatMap((_,j)=>a>>j&1?[j]:[]);if(Y.length===n/3&&new Set(Y.flatMap(j=>C[j])).size===n)best=Math.min(best,P.filter(j=>!Y.includes(j)).length)}
+ for(let L=0;L<=P.length;L++){let z=anchored(n,C,P,L,10000000),yes=best<=L;if((z.status==="WITNESS")!==yes||z.status==="UNKNOWN")throw Error("gain oracle");if(anchored(n,C,P,L,z.work-1).status!=="UNKNOWN")throw Error("cap");T.queries++;T.caps++;T.positive+=Number(yes);T.negative+=Number(!yes);T.mandatoryPrunes+=z.mandatoryPrunes}T.fixtures++
+ }return T
+}
+function runActual(n,C,row,cap=25000000){
+ let work=0,results=[],T={completed:0,unknown:0,nodes:0,checks:0,memo:0,mandatoryPrunes:0};
+ // Round-robin wider owner budgets; use actual retained original states.
+ for(let L of [4,6,8,12,63])for(let w of row.records){if(cap-work<1000)return {status:"UNKNOWN",work,T,results};let z=anchored(n,C,w.P,L,Math.min(L<=6?600000:1000000,cap-work));work+=z.work;T.nodes+=z.nodes;T.checks+=z.checks;T.memo+=z.memo;T.mandatoryPrunes+=z.mandatoryPrunes;T.completed+=Number(z.status==="SCOPED_REFUSED");T.unknown+=Number(z.status==="UNKNOWN");results.push({i:w.i,L,...z});if(z.status==="WITNESS")return {status:"WITNESS",work,T,results,chosen:z.chosen,predecessor:w.P}}
+ return {status:"UNKNOWN",work,T,results}
+}
+function run(){let results=[];G.wideCampaign({},0,(n,C,_,o)=>{if(n===192&&C.length===576&&o.seed<=370)results.push({seed:o.seed,...runActual(n,C,old.find(x=>x.seed===o.seed))});return {}});return results}
+module.exports={anchored,campaign,runActual,run};if(require.main===module)console.log(JSON.stringify({tests:campaign(),results:run()}));
