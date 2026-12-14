@@ -44,3 +44,47 @@ module Marked
     trans (f-add t k) (trans (cong₂ addP ft fk) (add-zero b)) ,
     trans (c-add t k)
       (trans (cong (addH (c t)) ck) (add-sub (c t)))
+
+-- RA224 to CP093-P2 first-bottom restriction: the residual after subtracting
+-- a k-multiple is tested by L2 on the original source and on its image.
+-- This is the group-algebra step only, not the cone/Bockstein calculation.
+module ImageCharge
+  (A H : Set)
+  (zeroA : A) (zeroH : H)
+  (subA : A → A → A) (subH : H → H → H)
+  (kA lA : A → A) (rho : A → H)
+  (scaleH : H → H)
+  (rho-zero : rho zeroA ≡ zeroH)
+  (rho-sub : (x y : A) → rho (subA x y) ≡ subH (rho x) (rho y))
+  (rho-l : (x : A) → rho (lA x) ≡ scaleH (rho x))
+  (scale-sub : (x y : H) → scaleH (subH x y) ≡ subH (scaleH x) (scaleH y))
+  (sub-self : (x : H) → subH x x ≡ zeroH)
+  (sub-zero : (x y : H) → subH x y ≡ zeroH → x ≡ y)
+  where
+
+  SourceCorrection : A → Set
+  SourceCorrection p = Σ A (λ a → lA (subA p (kA a)) ≡ zeroA)
+
+  ImageCorrection : A → Set
+  ImageCorrection p = Σ A (λ a →
+    scaleH (subH (rho p) (rho (kA a))) ≡ zeroH)
+
+  ImageEquality : A → Set
+  ImageEquality p = Σ A (λ a → scaleH (rho p) ≡ scaleH (rho (kA a)))
+
+  source-to-image : (p : A) → SourceCorrection p → ImageCorrection p
+  source-to-image p (a , h) = a ,
+    trans (cong scaleH (sym (rho-sub p (kA a))))
+      (trans (sym (rho-l (subA p (kA a))))
+        (trans (cong rho h) rho-zero))
+
+  image-to-equality : (p : A) → ImageCorrection p → ImageEquality p
+  image-to-equality p (a , h) = a ,
+    sub-zero (scaleH (rho p)) (scaleH (rho (kA a)))
+      (trans (sym (scale-sub (rho p) (rho (kA a)))) h)
+
+  equality-to-image : (p : A) → ImageEquality p → ImageCorrection p
+  equality-to-image p (a , h) = a ,
+    trans (scale-sub (rho p) (rho (kA a)))
+      (trans (cong (λ x → subH x (scaleH (rho (kA a)))) h)
+        (sub-self (scaleH (rho (kA a)))))
