@@ -1589,3 +1589,164 @@ Remaining: source-row dual reopening, minimal demand discovery
 for arbitrary nonlinear consumers, multiple changing scales and
 non-affine source interaction, collective incremental elimination,
 weighted physical and infinite-history closure, kernel acceptance.
+
+
+## Quadratic phase populations on collective history — carrier versus shadow
+
+14 December 2026. Johl Brown / DASHI, ChatGPT-assisted. Entry
+42a8cc3854239f70f62332a5c121c152d9f7b503. Inspected all three user
+supplied HTML visualizers, including the actual integer diagonal key
+and source address retention, relative role/flag character distinction,
+and named correspondence/closure boundaries:
+- dashi_geometry_viewer.html SHA256
+  39809a160757c4b1ea59969dcd2c4d9e918813a1d590635a5ff444e9b73e9f76
+- dashi_monster_phase_visualizer.html SHA256
+  2e6b75bec1502b6bab3fce53843ffcbe9d697a27b4fc6daedf2eba1527fa28f6
+- dashi_geometry_correspondence.html SHA256
+  99ca7615fab28638d08b8f62eaedfcc9e7102d5776fe1ae0090c67cf9e67b87a
+
+Source visuals inspire the geometry; no browser layout audit, no change
+to the uploads and no claim of physical, Monster/Griess, Sona cultural
+or E8 representation identification. The real [111] shadow key is
+integer (x1-x3,x2-x3), with 19 sites on the 27-site cube:
+12 singleton, six double, one triple. The analogous F3 key reduces
+these differences mod 3 and has nine fibres of three points each.
+Do not identify their charts. Actual F3 consumer q=sum of three
+coordinate squares has q(x+t*1)=q(x)+2t*sum(x) mod 3; the quadratic
+term 3t^2 vanishes in F3, not in the real geometry. On six fibres
+all three phases occur; on three fibres the phase is constant.
+E.g. origin fibre has (3,0,0), the (1,0) key has (1,1,1).
+The original strict refinement certificate witnesses non-descent of q
+through the modular shadow. This does not require every consumer to
+retain the missing direction. The visualizer's distinction between
+54 free-orbit vertex-edge pairs (trace 0) and a fixed character sector
+(trace 54) motivates retaining phase populations and total mass
+alongside character, not treating dimension as an action proof.
+Display text caution: in the Monster HTML, the two triangles
+{0,4,8} and {2,6,10} both have parity b=0 under t=2h+b.
+There are four C3 triangles under t->t+4 in the full 12-clock,
+two per parity sheet. The two triangles shown are the even outer
+tip set. No alteration to the supplied source.
+
+### Original mathematics owners and exact quadratic receiver
+
+Reuse [Paper 11 equation-rank Gauss owner](https://github.com/chboishabba/dashi_agda/blob/5c7e780f86d3c83c7bb5e5b290ceaa2170d495f6/Docs/proofs/PNPQuadraticGaussEquationRank20261208.md),
+the inspected latest #1548 head 160175a3bd8dcdc367b7e3aeab3616382df7489b,
+[PNPQuadraticMobiusExact](../../DASHI/Mathematics/Complexity/PNPQuadraticMobiusExact.agda),
+[PNPDualSyndromeFourierExact](../../DASHI/Mathematics/Complexity/PNPDualSyndromeFourierExact.agda)
+and [PNPSignedCharacterTailExact](../../DASHI/Mathematics/Complexity/PNPSignedCharacterTailExact.agda).
+Classical finite-field congruence, quadratic Gauss sums and additive
+convolution retain the existing Paper 11 attribution. No new general
+Gauss-sum or MQ complexity theorem claimed. The new specialization
+returns the full three-bin population with an actual history for each
+attained phase, and distinguishes pointwise linear observer rank from
+aggregate acquisition cost.
+
+Let an exact nonempty affine history be x=x0+U^T t over F3, with
+independent rows of U, t in F3^d. A declared quadratic q(x)=x^T Qx
++l^T x+c (symmetric Q) pulls back to t^T A t+b^T t+c0, with
+A=U Q U^T, b=U(2Qx0+l), c0=q(x0). Translation difference is
+2 t^T A v+v^T A v+b^T v. Vanishing for all t implies Av=0 by
+subtracting the identity at t=0 from that at each coordinate basis
+vector (2 invertible); then b^T v=0. Conversely these two conditions
+suffice. Thus the maximal translation kernel of this consumer is
+ker A intersect ker b^T, and the minimum rank of a LINEAR sufficient
+observer is rank of stacked A and b^T. Any linear observer kernel
+must be contained in that kernel; the stack realizes equality.
+This is not a minimum over arbitrary nonlinear observers.
+
+Choose invertible T with T^T A T diagonal by ordinary congruence:
+if a trailing diagonal pivot is absent but an off-diagonal entry is
+nonzero, add one basis vector to another to obtain a nonzero diagonal
+(2 invertible). Remove cross terms by column/row congruence additions.
+Retain T; assert its full rank and exact diagonalization. Then the
+phase is c0+sum_j (a_j z_j^2+b'_j z_j), b'=T^T b.
+Convolve the three-bin populations of individual coordinates, including
+the initial constant phase. This counts all d-dimensional coefficient
+assignments bijectively, not just character values. Keep one predecessor
+word per populated phase through the three-state recurrence; reconstruct
+t=Tz and x=x0+U^T t and verify q(x). Ordinary dense field elimination
+is polynomial in chart/variable dimension, convolution uses nine
+bin additions per axis and polynomial-bit integer counts; retained
+tuple witnesses in this reference implementation cost polynomial
+copying. Full rank does not force 3^d enumeration for this structured
+aggregate. No claim of affordable arbitrary high-degree or multiple
+unbounded-rank quadratic constraints. Matrix construction and source
+chart acquisition are paid separately.
+
+The original collective receiver returns (z,B,k,read,reopen,owners).
+A declared demand has affine reads a+Rz, with joint coefficient
+directions P=B R^T. Pull back the quadratic to the independent
+collective coefficients; use the same phase acquisition even when the
+demand image is not injective. Multiply all bins by 3^k for the
+independent private fibres. Reopen the original history through the
+CURRENT collective reopen function; check actual demanded phase and
+all original equations via that function. Demand must already be
+retained in the original joint views, so the consumer is truly
+constant on private fibres; no hidden nonlinear dependence inferred.
+Do not apply to empty/partial charts or nonuniform physical measures.
+
+### Native source specialization and cancellation
+
+Extend [IndexedHistoryOverlapExact](../../DASHI/Reasoning/IndexedHistoryOverlapExact.agda)
+with QuadraticPhaseFold, using original axisQuad, phase, conv, massProduct
+and zeroCharacterLeft. Source-written mass law is 3^n for the
+separable axis fold; nonzero linear phase on a quadratic radical
+annuls both nontrivial character coordinates without deleting total
+mass. phaseSummary retains mass and the original exact cyclotomic
+character coordinates. DiagonalConsumer uses actual Base369 F3
+coordinates, proves modular shadow invariance and phase shift
+by finite cases, supplies constant-origin and all-three-phase
+specimens and the original ConsumerGuidedRefinement witness.
+No separate phase algebra or new import root. The native fold is
+not a kernel-verified theorem of general matrix diagonalization
+or enumeration-to-histogram equivalence. Those receiver arguments
+are analytical/reference executed here.
+
+If populations are N0,N1,N2, the character is (N0-N2)+(N1-N2)*zeta,
+where zeta^2+zeta+1=0. It vanishes iff N0=N1=N2. Combined with total
+M, the two character coordinates recover all populations exactly:
+N2=(M-a-b)/3, N0=N2+a, N1=N2+b. A zero character alone neither
+establishes empty support nor proves the underlying action has no
+fixed points. In the declared character-weighted history model,
+the uniform population is an actual nonempty phase cancellation.
+Do not interpret a general phase consumer as a group character or
+as the original Monster representation without a separate action
+certificate.
+
+### Execution and status
+
+Source commits cdb4a73be3d6df1d27ad20d8093ce2f8d4df5c78 and
+f3ac683004208ca2d8542946e6de4319f925a0fb. New reference
+[checker](../../scripts/check_history_quadratic_phase.py) commits
+0ee1d751439f053a021972ea2fc43da73d7c7ab4 and
+8a9a2c4e7945f22035b0f7d06176e4a282b21df9. Local and remote final
+Git blob d24fbc855a9be6604e66d88a4f0e8266a58fe000.
+Local Python/Numpy timeout 90s PASS:
+500 random independent affine charts of ambient dimension 1..5
+(including zero-dimensional, singular and off-diagonal cases);
+10,668 explicit points for population comparisons and 10,668
+translation-kernel candidates checked against all actual differences.
+All witnesses replayed. Actual 27-site real vs modular diagonal
+and nine modular phase histograms validated. 96-step history
+x0=x96=0, all x1..x95 free, increments determined by consecutive
+states. Full-rank sum-of-squares consumer: 3^95 histories,
+three exact phase populations checked against independent axis
+recurrence, minimum linear rank 95, all three original history
+witnesses replayed. Replacing the last square by its linear term
+gives radical-linear cancellation: each bin 3^94, exact zero
+character, full nonempty support. Integration through existing
+three-window collective receiver with all 95 demanded state
+coordinates gives same population; two-coordinate product demand
+gives (5,2,2)*3^93, rank two and retained private multiplicity.
+All 96 transitions of the reconstructed witnesses checked.
+Local donor execution used the copied exact function/class bodies
+solve, window, WindowFactor, phase_window, solve_cert, acquire;
+lengths and normalized FNV fingerprints compared with fetched
+repo bodies and matched, not a full donor-file checkout or full
+previous-suite rerun. New checker Git blob itself matches exactly.
+No CI, subagents, Agda/Lean executable, kernel replay, master merge,
+physical or Clay promotion. Uploaded HTML unchanged.
+Remaining: source-row dual reopening, general nonlinear minimum
+demand, higher-rank multi-quadratic interactions, collective incremental
+elimination, weighted physical/ infinite history and kernel acceptance.
