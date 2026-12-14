@@ -1,5 +1,8 @@
 # Clay selected-actor completion plan — 7 December 2026
 
+> **Current controlling cut — 15 December 2026.** [Exact remaining lemmas, phases and deliverables](YMClayP408CurrentCompletionCut20261215.md) supersede older mandatory-work interpretations below. **ONE selected dynamical theorem remains: B2/L5 (B01–03 jointly).** Primary deliverable is the actual witness-relative common positive BC5 margin E_j >= delta_G D_j - o(D_j), or any already-admitted sufficient direct P.408/soft-band/thermal alternative. BA91–94 private/anchor and fixed-smear caps, TG95 common-grid contacts, TG177 signed assembly and TG143 backward receiver are supplied at their stated scopes; B1/B3 direct adapters supplied conditional on actual source and rate. TG185/P.84 score correspondence, retained predictor/divergence defects, smooth-shell affinity, global chart and separate radial/RG closure are optional route-specific work, not additional mandatory gates. A0.1, A0.2/C1, G1, H04–06 and V01–04 remain at OG5 scope; all 60 historical rows and both false Clay flags retained. Machine authority: `currentCompletionCut20261215` in [ledger JSON](YMClayTerminalRemainingLemmaLedger20261204.json). No new dynamical proof or acceptance in this audit.
+
+
 
 ## Current P0 regular collective response — RC1–3 (10 December 2026)
 
