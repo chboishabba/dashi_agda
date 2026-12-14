@@ -1464,3 +1464,59 @@ openingKeepsSite t = refl
 
 handoffKeepsSite : ∀ t → stageSite t (A.advance R.dismissal) ≡ stageSite t R.dismissal
 handoffKeepsSite t = refl
+
+-- Operational antipodal orientation is now consumed, not decorative.
+-- Direct runs the selected forward path; counter runs its reciprocal
+-- path on the image. This differs from the earlier independent chart
+-- lift, which advances both orientation fibres in the same direction.
+operationalStageStep : A.OrientedStage → A.OrientedStage
+operationalStageStep (s , O.direct) = A.advance s , O.direct
+operationalStageStep (s , O.counter) = A.retreat s , O.counter
+
+operationalStageUndo : A.OrientedStage → A.OrientedStage
+operationalStageUndo (s , O.direct) = A.retreat s , O.direct
+operationalStageUndo (s , O.counter) = A.advance s , O.counter
+
+operationalUndoStep : ∀ x → operationalStageUndo (operationalStageStep x) ≡ x
+operationalUndoStep (s , O.direct) = cong (λ z → z , O.direct) (A.retreatAdvance s)
+operationalUndoStep (s , O.counter) = cong (λ z → z , O.counter) (A.advanceRetreat s)
+
+operationalStepUndo : ∀ x → operationalStageStep (operationalStageUndo x) ≡ x
+operationalStepUndo (s , O.direct) = cong (λ z → z , O.direct) (A.advanceRetreat s)
+operationalStepUndo (s , O.counter) = cong (λ z → z , O.counter) (A.retreatAdvance s)
+
+operationalNextSite : B.T12 → A.OrientedStage → B.Site
+operationalNextSite t x = stageSite t (proj₁ (operationalStageStep x))
+
+-- At Reading the original antipodal centre collapses both orientations,
+-- but the actual directed traversal sends Object to Interpretant or Sign.
+-- All twelve genuine donor configurations separate those two endpoints.
+readingOrientationsSeparateActualSite : ∀ t →
+  operationalNextSite t (R.reading , O.direct) ≡
+  operationalNextSite t (R.reading , O.counter) → ⊥
+readingOrientationsSeparateActualSite B.t0 ()
+readingOrientationsSeparateActualSite B.t1 ()
+readingOrientationsSeparateActualSite B.t2 ()
+readingOrientationsSeparateActualSite B.t3 ()
+readingOrientationsSeparateActualSite B.t4 ()
+readingOrientationsSeparateActualSite B.t5 ()
+readingOrientationsSeparateActualSite B.t6 ()
+readingOrientationsSeparateActualSite B.t7 ()
+readingOrientationsSeparateActualSite B.t8 ()
+readingOrientationsSeparateActualSite B.t9 ()
+readingOrientationsSeparateActualSite B.t10 ()
+readingOrientationsSeparateActualSite B.t11 ()
+
+rawCannotDriveActualTraversal : (t : B.T12) → (f : A.Nine → B.Site) →
+  (∀ x → f (A.raw x) ≡ operationalNextSite t x) → ⊥
+rawCannotDriveActualTraversal t f comm =
+  readingOrientationsSeparateActualSite t
+    (trans (sym (comm (R.reading , O.direct)))
+      (trans (cong f A.readingCollapses) (comm (R.reading , O.counter))))
+
+pointedDrivesActualTraversal : B.T12 → P.PointedNonary10 → B.Site
+pointedDrivesActualTraversal t x = operationalNextSite t (A.decodePointed x)
+
+pointedTraversalExact : ∀ t x →
+  pointedDrivesActualTraversal t (A.encodePointed x) ≡ operationalNextSite t x
+pointedTraversalExact t x = cong (operationalNextSite t) (A.decodeEncodePointed x)
