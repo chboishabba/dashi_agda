@@ -9,6 +9,7 @@ module DASHI.Reasoning.QEFGCPEDProceduralRelayExact where
 open import DASHI.Core.Prelude
 open import Agda.Builtin.Maybe using (Maybe; just; nothing)
 import DASHI.Reasoning.QEFGCPEDSourceAtlasExact as Sources
+import DASHI.Core.AttributedSourceCore as Attribution
 import DASHI.Reasoning.TypedMemeCompiler as Meme
 import DASHI.Reasoning.SFMVerifiedClaimPresentation as SFM
 import DASHI.Reasoning.TypedHyperfabricCore as Hyper
@@ -269,13 +270,20 @@ data DiagramIncidence : Vertex → Edge → Set where
   atStart : (e : Edge) → DiagramIncidence (edgeStart e) e
   atEnd : (e : Edge) → DiagramIncidence (edgeEnd e) e
 
+diagramEdgeSources : Edge → List String
+diagramEdgeSources (triangleEdge forward _) = Sources.imageLocator ∷ []
+diagramEdgeSources (triangleEdge converse _) =
+  Attribution.canonicalURL Sources.converseSource ∷ Attribution.canonicalURL Sources.proceduralSource ∷ []
+diagramEdgeSources (conversePair _) =
+  Attribution.canonicalURL Sources.converseSource ∷ Attribution.canonicalURL Sources.proceduralSource ∷ []
+
 diagramFabric : (VS : Vertex → Set) → (ES : Edge → Set) →
   (∀ {v e} → DiagramIncidence v e → VS v → ES e) →
   Hyper.TypedHyperfabric Vertex Edge
 diagramFabric VS ES restriction = record
   { vertexStalk = VS ; edgeStalk = ES ; incidence = DiagramIncidence
   ; restrict = restriction
-  ; edgeProvenance = λ _ → Sources.imageLocator ∷ []
+  ; edgeProvenance = λ e → diagramEdgeSources e
   ; edgeSalience = λ _ → 1
   ; fabricLabel = "DASHI selected forward/converse triangle graph" }
 
@@ -290,6 +298,11 @@ record ConverseWeld (Vehicle Object Interpretant Context View Residual : Set) : 
   field
     event : Meme.SignEvent Vehicle Object Interpretant Context
     exactView : SFM.ExactView Object (View × Residual)
+    viewOfVehicle : Vehicle → View
+    retained : Residual
+    signAndResidualAreEncoding :
+      SFM.ExactView.encode exactView (Meme.SignEvent.object event) ≡
+      (viewOfVehicle (Meme.SignEvent.vehicle event) , retained)
     evidenceTheory : Meme.EvidenceTheoryAdjunction View Object
 
 converseRecoversObject : ∀ {V O I C View Residual}
@@ -299,6 +312,25 @@ converseRecoversObject : ∀ {V O I C View Residual}
       (Meme.SignEvent.object (ConverseWeld.event w))) ≡
   Meme.SignEvent.object (ConverseWeld.event w)
 converseRecoversObject w = reconstruct (ConverseWeld.exactView w) (Meme.SignEvent.object (ConverseWeld.event w))
+
+converseRecoversFromSignAndResidual : ∀ {V O I C View Residual}
+  (w : ConverseWeld V O I C View Residual) →
+  SFM.ExactView.decode (ConverseWeld.exactView w)
+    (ConverseWeld.viewOfVehicle w (Meme.SignEvent.vehicle (ConverseWeld.event w)) ,
+     ConverseWeld.retained w) ≡ Meme.SignEvent.object (ConverseWeld.event w)
+converseRecoversFromSignAndResidual w =
+  trans (cong (SFM.ExactView.decode (ConverseWeld.exactView w))
+    (sym (ConverseWeld.signAndResidualAreEncoding w)))
+    (converseRecoversObject w)
+
+-- A closed reification is a special case, not a claim that every
+-- interpretant must reproduce the current sign.
+record ClosedReification {Vehicle Object Interpretant Context : Set}
+  (event : Meme.SignEvent Vehicle Object Interpretant Context) : Set₁ where
+  field
+    step : Meme.SemiosisStep Vehicle Interpretant
+    signBound : Meme.SemiosisStep.currentSign step ≡ Meme.SignEvent.vehicle event
+    interpretantBound : Meme.SemiosisStep.currentInterpretant step ≡ Meme.SignEvent.interpretant event
 
 -- Local/global geometry remains the actual Hyper.GlobalSection interface.
 -- A drawing is not a global-section witness.
