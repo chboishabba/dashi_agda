@@ -28,6 +28,11 @@ import DASHI.Mathematics.CrossPollination.PolySignBoundaryPhaseHistoryExact as H
 import DASHI.Foundations.Base369TriTruthField as F
 import DASHI.Foundations.SSPTritCarrier as SSP
 import DASHI.Foundations.BalancedTernaryAntipodalOrbitExact as Antipode
+import DASHI.Algebra.TriadicDepthOneCharacters as C3
+import DASHI.Moonshine.C3FourierConjugationExact as Fourier
+import DASHI.Moonshine.Monster3BPhaseTransportExact as MonsterPhase
+import DASHI.Foundations.BalancedTernaryPointedDepthRefinementExact as Depth
+import Data.Vec as Vec
 import DASHI.Biology.SignedSSPFRACTRANWeaveExact as Signed
 import DASHI.Reasoning.TrialecticThreeCellHyperformSynthesisExact as Cell
 import DASHI.Reasoning.TrialecticGrothendieckThreeCellDescentExact as Groth
@@ -2310,3 +2315,436 @@ nativeReverseFourStepAddress : ∀ t →
   configurationAddress (iterate previous 4 t) ≡
   configurationAddress (B.shift4 (B.shift4 t))
 nativeReverseFourStepAddress t = cong configurationAddress (fourNativeReverseSteps t)
+
+
+------------------------------------------------------------------------
+-- Fourth pass: original C3 character chart and actual pentagram path.
+-- Johl Brown/DASHI original antipodal-five and C3/369; supplied HTML
+-- selects C -> first axis -> same diagonal -> second axis -> opposite
+-- diagonal -> C. This is a selected composite-edge graph, NOT a
+-- pentagon of unit edges and NOT a single C3 generator.
+-- Terras / Serre / Barraclough-Wilson attribution retained in Fourier.
+------------------------------------------------------------------------
+
+phaseOfSSP : SSP.SSPTrit → C3.C3Phase
+phaseOfSSP SSP.sspNegOne = Fourier.zetaSquared
+phaseOfSSP SSP.sspZero = Fourier.one
+phaseOfSSP SSP.sspPosOne = Fourier.zeta
+
+sspOfPhase : C3.C3Phase → SSP.SSPTrit
+sspOfPhase C3.phase0 = SSP.sspZero
+sspOfPhase C3.phase1 = SSP.sspPosOne
+sspOfPhase C3.phase2 = SSP.sspNegOne
+
+sspPhaseReadback : ∀ t → sspOfPhase (phaseOfSSP t) ≡ t
+sspPhaseReadback SSP.sspNegOne = refl
+sspPhaseReadback SSP.sspZero = refl
+sspPhaseReadback SSP.sspPosOne = refl
+
+phaseSSPReadback : ∀ p → phaseOfSSP (sspOfPhase p) ≡ p
+phaseSSPReadback C3.phase0 = refl
+phaseSSPReadback C3.phase1 = refl
+phaseSSPReadback C3.phase2 = refl
+
+phaseAntipode : ∀ t →
+  phaseOfSSP (Antipode.strictAntipode t) ≡ C3.conjugatePhase (phaseOfSSP t)
+phaseAntipode SSP.sspNegOne = refl
+phaseAntipode SSP.sspZero = refl
+phaseAntipode SSP.sspPosOne = refl
+
+-- Reuse the recursive word carrier and original antipode, for every depth.
+-- 0 is the additive identity; 1 is its multiplicative character image.
+phaseWord : ∀ {n} → Depth.Word n → Vec.Vec C3.C3Phase n
+phaseWord = Vec.map phaseOfSSP
+
+sspWord : ∀ {n} → Vec.Vec C3.C3Phase n → Depth.Word n
+sspWord = Vec.map sspOfPhase
+
+sspWordReadback : ∀ {n} (w : Depth.Word n) → sspWord (phaseWord w) ≡ w
+sspWordReadback Vec.[] = refl
+sspWordReadback (t Vec.∷ w)
+  rewrite sspPhaseReadback t | sspWordReadback w = refl
+
+phaseWordReadback : ∀ {n} (w : Vec.Vec C3.C3Phase n) → phaseWord (sspWord w) ≡ w
+phaseWordReadback Vec.[] = refl
+phaseWordReadback (p Vec.∷ w)
+  rewrite phaseSSPReadback p | phaseWordReadback w = refl
+
+phaseWordAntipode : ∀ {n} (w : Depth.Word n) →
+  phaseWord (Depth.negateWord w) ≡ Vec.map C3.conjugatePhase (phaseWord w)
+phaseWordAntipode Vec.[] = refl
+phaseWordAntipode (t Vec.∷ w)
+  rewrite phaseAntipode t | phaseWordAntipode w = refl
+
+PhasePair : Set
+PhasePair = C3.C3Phase × C3.C3Phase
+
+pairPhases : A.Nine → PhasePair
+pairPhases (x , y) = phaseOfSSP x , phaseOfSSP y
+
+phasePairSSP : PhasePair → A.Nine
+phasePairSSP (x , y) = sspOfPhase x , sspOfPhase y
+
+phasePairReadback : ∀ p → phasePairSSP (pairPhases p) ≡ p
+phasePairReadback (x , y) = cong₂ _,_ (sspPhaseReadback x) (sspPhaseReadback y)
+
+sspPairReadback : ∀ p → pairPhases (phasePairSSP p) ≡ p
+sspPairReadback (x , y) = cong₂ _,_ (phaseSSPReadback x) (phaseSSPReadback y)
+
+conjugatePair : PhasePair → PhasePair
+conjugatePair (x , y) = C3.conjugatePhase x , C3.conjugatePhase y
+
+pairAntipodeSquare : ∀ p → pairPhases (A.anti p) ≡ conjugatePair (pairPhases p)
+pairAntipodeSquare (x , y) = cong₂ _,_ (phaseAntipode x) (phaseAntipode y)
+
+-- Consume the original exact SYMBOLIC Monster phase square, not the
+-- conditional actual-appraisal normalizer premise.
+monsterPairSquare : ∀ (p : PhasePair) →
+  (Fourier.phaseToMonster (proj₁ (conjugatePair p)) ,
+   Fourier.phaseToMonster (proj₂ (conjugatePair p))) ≡
+  (MonsterPhase.transportPhase MonsterPhase.invertsGenerator (Fourier.phaseToMonster (proj₁ p)) ,
+   MonsterPhase.transportPhase MonsterPhase.invertsGenerator (Fourier.phaseToMonster (proj₂ p)))
+monsterPairSquare (x , y) = cong₂ _,_
+  (Fourier.monsterInversionIntertwinesConjugation x)
+  (Fourier.monsterInversionIntertwinesConjugation y)
+
+-- Four character directions. Exactly one character vanishes at a
+-- noncentral direction, all four at the centre. The actual five classes
+-- are recovered without a drawing or arbitrary five-label permutation.
+phaseIsOne : C3.C3Phase → Bool
+phaseIsOne C3.phase0 = true
+phaseIsOne C3.phase1 = false
+phaseIsOne C3.phase2 = false
+
+neutralMask : A.Nine → List Bool
+neutralMask p with pairPhases p
+... | x , y =
+  phaseIsOne x ∷ phaseIsOne y ∷
+  phaseIsOne (C3.multiplyPhase x y) ∷
+  phaseIsOne (C3.multiplyPhase x (C3.conjugatePhase y)) ∷ []
+
+classNeutralMask : Antipode.AntipodalClass9 → List Bool
+classNeutralMask Antipode.centre9 = true ∷ true ∷ true ∷ true ∷ []
+classNeutralMask Antipode.firstAxis9 = false ∷ true ∷ false ∷ false ∷ []
+classNeutralMask Antipode.secondAxis9 = true ∷ false ∷ false ∷ false ∷ []
+classNeutralMask Antipode.sameSignDiagonal9 = false ∷ false ∷ false ∷ true ∷ []
+classNeutralMask Antipode.oppositeSignDiagonal9 = false ∷ false ∷ true ∷ false ∷ []
+
+neutralMaskFactors : ∀ p → neutralMask p ≡ classNeutralMask (A.classify p)
+neutralMaskFactors (SSP.sspNegOne , SSP.sspNegOne) = refl
+neutralMaskFactors (SSP.sspNegOne , SSP.sspZero) = refl
+neutralMaskFactors (SSP.sspNegOne , SSP.sspPosOne) = refl
+neutralMaskFactors (SSP.sspZero , SSP.sspNegOne) = refl
+neutralMaskFactors (SSP.sspZero , SSP.sspZero) = refl
+neutralMaskFactors (SSP.sspZero , SSP.sspPosOne) = refl
+neutralMaskFactors (SSP.sspPosOne , SSP.sspNegOne) = refl
+neutralMaskFactors (SSP.sspPosOne , SSP.sspZero) = refl
+neutralMaskFactors (SSP.sspPosOne , SSP.sspPosOne) = refl
+
+classFromNeutralMask : List Bool → Maybe Antipode.AntipodalClass9
+classFromNeutralMask (true ∷ true ∷ true ∷ true ∷ []) = just Antipode.centre9
+classFromNeutralMask (false ∷ true ∷ false ∷ false ∷ []) = just Antipode.firstAxis9
+classFromNeutralMask (true ∷ false ∷ false ∷ false ∷ []) = just Antipode.secondAxis9
+classFromNeutralMask (false ∷ false ∷ false ∷ true ∷ []) = just Antipode.sameSignDiagonal9
+classFromNeutralMask (false ∷ false ∷ true ∷ false ∷ []) = just Antipode.oppositeSignDiagonal9
+classFromNeutralMask _ = nothing
+
+maskClassReadback : ∀ c → classFromNeutralMask (classNeutralMask c) ≡ just c
+maskClassReadback Antipode.centre9 = refl
+maskClassReadback Antipode.firstAxis9 = refl
+maskClassReadback Antipode.secondAxis9 = refl
+maskClassReadback Antipode.sameSignDiagonal9 = refl
+maskClassReadback Antipode.oppositeSignDiagonal9 = refl
+
+maskReadback : ∀ p → classFromNeutralMask (neutralMask p) ≡ just (A.classify p)
+maskReadback p = trans (cong classFromNeutralMask (neutralMaskFactors p))
+  (maskClassReadback (A.classify p))
+
+maskComplete : ∀ p q → neutralMask p ≡ neutralMask q → A.classify p ≡ A.classify q
+maskComplete p q eq = justInjective
+  (trans (sym (maskReadback p)) (trans (cong classFromNeutralMask eq) (maskReadback q)))
+
+maskInvariant : ∀ p q → A.classify p ≡ A.classify q → neutralMask p ≡ neutralMask q
+maskInvariant p q eq = trans (neutralMaskFactors p)
+  (trans (cong classNeutralMask eq) (sym (neutralMaskFactors q)))
+
+-- Independent coordinate phases commute; their product observer need
+-- not distinguish states. A diagonal closure is NOT a scalar rotation.
+rowPhaseShift : C3.C3Phase → PhasePair → PhasePair
+rowPhaseShift a (x , y) = C3.multiplyPhase a x , y
+
+columnPhaseShift : C3.C3Phase → PhasePair → PhasePair
+columnPhaseShift b (x , y) = x , C3.multiplyPhase b y
+
+coordinatePhaseSquare : ∀ a b p →
+  rowPhaseShift a (columnPhaseShift b p) ≡
+  columnPhaseShift b (rowPhaseShift a p)
+coordinatePhaseSquare a b (x , y) = refl
+
+diagonalPhaseStep : PhasePair → PhasePair
+diagonalPhaseStep p = rowPhaseShift Fourier.zeta (columnPhaseShift Fourier.zetaSquared p)
+
+diagonalPhaseUndo : PhasePair → PhasePair
+diagonalPhaseUndo p = rowPhaseShift Fourier.zetaSquared (columnPhaseShift Fourier.zeta p)
+
+phaseProduct : PhasePair → C3.C3Phase
+phaseProduct (x , y) = C3.multiplyPhase x y
+
+diagonalPhaseNeutral : ∀ p → phaseProduct (diagonalPhaseStep p) ≡ phaseProduct p
+diagonalPhaseNeutral (C3.phase0 , C3.phase0) = refl
+diagonalPhaseNeutral (C3.phase0 , C3.phase1) = refl
+diagonalPhaseNeutral (C3.phase0 , C3.phase2) = refl
+diagonalPhaseNeutral (C3.phase1 , C3.phase0) = refl
+diagonalPhaseNeutral (C3.phase1 , C3.phase1) = refl
+diagonalPhaseNeutral (C3.phase1 , C3.phase2) = refl
+diagonalPhaseNeutral (C3.phase2 , C3.phase0) = refl
+diagonalPhaseNeutral (C3.phase2 , C3.phase1) = refl
+diagonalPhaseNeutral (C3.phase2 , C3.phase2) = refl
+
+diagonalPhaseRoundTrip : ∀ p → diagonalPhaseUndo (diagonalPhaseStep p) ≡ p
+diagonalPhaseRoundTrip (C3.phase0 , C3.phase0) = refl
+diagonalPhaseRoundTrip (C3.phase0 , C3.phase1) = refl
+diagonalPhaseRoundTrip (C3.phase0 , C3.phase2) = refl
+diagonalPhaseRoundTrip (C3.phase1 , C3.phase0) = refl
+diagonalPhaseRoundTrip (C3.phase1 , C3.phase1) = refl
+diagonalPhaseRoundTrip (C3.phase1 , C3.phase2) = refl
+diagonalPhaseRoundTrip (C3.phase2 , C3.phase0) = refl
+diagonalPhaseRoundTrip (C3.phase2 , C3.phase1) = refl
+diagonalPhaseRoundTrip (C3.phase2 , C3.phase2) = refl
+
+sitePhases : B.Site → PhasePair
+sitePhases s = pairPhases
+  (toSSP (Chart.row (Chart.encode s)) , toSSP (Chart.column (Chart.encode s)))
+
+-- Literal original t6 -> t7 -> t8. The other commuting corner is MR.
+nativeClosureFirst : sitePhases (B.orbit B.t7) ≡
+  columnPhaseShift Fourier.zetaSquared (sitePhases (B.orbit B.t6))
+nativeClosureFirst = refl
+
+nativeClosureSecond : sitePhases (B.orbit B.t8) ≡
+  rowPhaseShift Fourier.zeta (sitePhases (B.orbit B.t7))
+nativeClosureSecond = refl
+
+nativeClosureDiagonal : sitePhases (B.orbit B.t8) ≡
+  diagonalPhaseStep (sitePhases (B.orbit B.t6))
+nativeClosureDiagonal = trans nativeClosureSecond (cong (rowPhaseShift Fourier.zeta) nativeClosureFirst)
+
+nativeClosureOtherCorner : sitePhases B.MR ≡
+  rowPhaseShift Fourier.zeta (sitePhases (B.orbit B.t6))
+nativeClosureOtherCorner = refl
+
+nativeClosureOtherPath : sitePhases (B.orbit B.t8) ≡
+  columnPhaseShift Fourier.zetaSquared (sitePhases B.MR)
+nativeClosureOtherPath = refl
+
+nativeClosureScalarSame : phaseProduct (sitePhases (B.orbit B.t8)) ≡
+  phaseProduct (sitePhases (B.orbit B.t6))
+nativeClosureScalarSame =
+  trans (cong phaseProduct nativeClosureDiagonal)
+    (diagonalPhaseNeutral (sitePhases (B.orbit B.t6)))
+
+nativeClosureSitesDifferent : B.orbit B.t6 ≡ B.orbit B.t8 → ⊥
+nativeClosureSitesDifferent ()
+
+------------------------------------------------------------------------
+-- Two actual mirror half-orbits, each 5 macro edges / 6 native ticks.
+-- Excluded phases t1 and t7 are retained INTERMEDIATE phases, not
+-- deleted state information. The scheduler is selected, not a new
+-- intrinsic symmetry of the raw quotient.
+------------------------------------------------------------------------
+
+nativeMacroActive : B.T12 → Bool
+nativeMacroActive B.t0 = true
+nativeMacroActive B.t1 = false
+nativeMacroActive B.t2 = true
+nativeMacroActive B.t3 = true
+nativeMacroActive B.t4 = true
+nativeMacroActive B.t5 = true
+nativeMacroActive B.t6 = true
+nativeMacroActive B.t7 = false
+nativeMacroActive B.t8 = true
+nativeMacroActive B.t9 = true
+nativeMacroActive B.t10 = true
+nativeMacroActive B.t11 = true
+
+nativeMacroStep : B.T12 → B.T12
+nativeMacroStep B.t0 = B.t2
+nativeMacroStep B.t1 = B.t1
+nativeMacroStep B.t2 = B.t3
+nativeMacroStep B.t3 = B.t4
+nativeMacroStep B.t4 = B.t5
+nativeMacroStep B.t5 = B.t6
+nativeMacroStep B.t6 = B.t8
+nativeMacroStep B.t7 = B.t7
+nativeMacroStep B.t8 = B.t9
+nativeMacroStep B.t9 = B.t10
+nativeMacroStep B.t10 = B.t11
+nativeMacroStep B.t11 = B.t0
+
+nativeMacroBack : B.T12 → B.T12
+nativeMacroBack B.t0 = B.t11
+nativeMacroBack B.t1 = B.t1
+nativeMacroBack B.t2 = B.t0
+nativeMacroBack B.t3 = B.t2
+nativeMacroBack B.t4 = B.t3
+nativeMacroBack B.t5 = B.t4
+nativeMacroBack B.t6 = B.t5
+nativeMacroBack B.t7 = B.t7
+nativeMacroBack B.t8 = B.t6
+nativeMacroBack B.t9 = B.t8
+nativeMacroBack B.t10 = B.t9
+nativeMacroBack B.t11 = B.t10
+
+nativeMacroLength : B.T12 → Nat
+nativeMacroLength B.t0 = 2
+nativeMacroLength B.t1 = 0
+nativeMacroLength B.t2 = 1
+nativeMacroLength B.t3 = 1
+nativeMacroLength B.t4 = 1
+nativeMacroLength B.t5 = 1
+nativeMacroLength B.t6 = 2
+nativeMacroLength B.t7 = 0
+nativeMacroLength B.t8 = 1
+nativeMacroLength B.t9 = 1
+nativeMacroLength B.t10 = 1
+nativeMacroLength B.t11 = 1
+
+nativeMacroExpansion : ∀ t → iterate B.next (nativeMacroLength t) t ≡ nativeMacroStep t
+nativeMacroExpansion B.t0 = refl
+nativeMacroExpansion B.t1 = refl
+nativeMacroExpansion B.t2 = refl
+nativeMacroExpansion B.t3 = refl
+nativeMacroExpansion B.t4 = refl
+nativeMacroExpansion B.t5 = refl
+nativeMacroExpansion B.t6 = refl
+nativeMacroExpansion B.t7 = refl
+nativeMacroExpansion B.t8 = refl
+nativeMacroExpansion B.t9 = refl
+nativeMacroExpansion B.t10 = refl
+nativeMacroExpansion B.t11 = refl
+
+nativeMacroReverseExpansion : ∀ t →
+  iterate previous (nativeMacroLength (nativeMacroBack t)) t ≡ nativeMacroBack t
+nativeMacroReverseExpansion B.t0 = refl
+nativeMacroReverseExpansion B.t1 = refl
+nativeMacroReverseExpansion B.t2 = refl
+nativeMacroReverseExpansion B.t3 = refl
+nativeMacroReverseExpansion B.t4 = refl
+nativeMacroReverseExpansion B.t5 = refl
+nativeMacroReverseExpansion B.t6 = refl
+nativeMacroReverseExpansion B.t7 = refl
+nativeMacroReverseExpansion B.t8 = refl
+nativeMacroReverseExpansion B.t9 = refl
+nativeMacroReverseExpansion B.t10 = refl
+nativeMacroReverseExpansion B.t11 = refl
+
+nativeMacroUndo : ∀ t → nativeMacroBack (nativeMacroStep t) ≡ t
+nativeMacroUndo B.t0 = refl
+nativeMacroUndo B.t1 = refl
+nativeMacroUndo B.t2 = refl
+nativeMacroUndo B.t3 = refl
+nativeMacroUndo B.t4 = refl
+nativeMacroUndo B.t5 = refl
+nativeMacroUndo B.t6 = refl
+nativeMacroUndo B.t7 = refl
+nativeMacroUndo B.t8 = refl
+nativeMacroUndo B.t9 = refl
+nativeMacroUndo B.t10 = refl
+nativeMacroUndo B.t11 = refl
+
+nativeMacroRedo : ∀ t → nativeMacroStep (nativeMacroBack t) ≡ t
+nativeMacroRedo B.t0 = refl
+nativeMacroRedo B.t1 = refl
+nativeMacroRedo B.t2 = refl
+nativeMacroRedo B.t3 = refl
+nativeMacroRedo B.t4 = refl
+nativeMacroRedo B.t5 = refl
+nativeMacroRedo B.t6 = refl
+nativeMacroRedo B.t7 = refl
+nativeMacroRedo B.t8 = refl
+nativeMacroRedo B.t9 = refl
+nativeMacroRedo B.t10 = refl
+nativeMacroRedo B.t11 = refl
+
+nativeMacroActivePreserved : ∀ t → nativeMacroActive (nativeMacroStep t) ≡ nativeMacroActive t
+nativeMacroActivePreserved B.t0 = refl
+nativeMacroActivePreserved B.t1 = refl
+nativeMacroActivePreserved B.t2 = refl
+nativeMacroActivePreserved B.t3 = refl
+nativeMacroActivePreserved B.t4 = refl
+nativeMacroActivePreserved B.t5 = refl
+nativeMacroActivePreserved B.t6 = refl
+nativeMacroActivePreserved B.t7 = refl
+nativeMacroActivePreserved B.t8 = refl
+nativeMacroActivePreserved B.t9 = refl
+nativeMacroActivePreserved B.t10 = refl
+nativeMacroActivePreserved B.t11 = refl
+
+nativeMacroFiveMirror : ∀ t → nativeMacroActive t ≡ true →
+  iterate nativeMacroStep 5 t ≡ Mirror.shift6 t
+nativeMacroFiveMirror B.t0 _ = refl
+nativeMacroFiveMirror B.t1 ()
+nativeMacroFiveMirror B.t2 _ = refl
+nativeMacroFiveMirror B.t3 _ = refl
+nativeMacroFiveMirror B.t4 _ = refl
+nativeMacroFiveMirror B.t5 _ = refl
+nativeMacroFiveMirror B.t6 _ = refl
+nativeMacroFiveMirror B.t7 ()
+nativeMacroFiveMirror B.t8 _ = refl
+nativeMacroFiveMirror B.t9 _ = refl
+nativeMacroFiveMirror B.t10 _ = refl
+nativeMacroFiveMirror B.t11 _ = refl
+
+nativeMacroTen : ∀ t → iterate nativeMacroStep 10 t ≡ t
+nativeMacroTen B.t0 = refl
+nativeMacroTen B.t1 = refl
+nativeMacroTen B.t2 = refl
+nativeMacroTen B.t3 = refl
+nativeMacroTen B.t4 = refl
+nativeMacroTen B.t5 = refl
+nativeMacroTen B.t6 = refl
+nativeMacroTen B.t7 = refl
+nativeMacroTen B.t8 = refl
+nativeMacroTen B.t9 = refl
+nativeMacroTen B.t10 = refl
+nativeMacroTen B.t11 = refl
+
+nativeMirrorDifferent : ∀ t → Mirror.shift6 t ≡ t → ⊥
+nativeMirrorDifferent B.t0 ()
+nativeMirrorDifferent B.t1 ()
+nativeMirrorDifferent B.t2 ()
+nativeMirrorDifferent B.t3 ()
+nativeMirrorDifferent B.t4 ()
+nativeMirrorDifferent B.t5 ()
+nativeMirrorDifferent B.t6 ()
+nativeMirrorDifferent B.t7 ()
+nativeMirrorDifferent B.t8 ()
+nativeMirrorDifferent B.t9 ()
+nativeMirrorDifferent B.t10 ()
+nativeMirrorDifferent B.t11 ()
+
+nativeFiveNotFullReturn : ∀ t → nativeMacroActive t ≡ true →
+  B.configuration (iterate nativeMacroStep 5 t) ≡ B.configuration t → ⊥
+nativeFiveNotFullReturn t active eq =
+  nativeMirrorDifferent t (labelledConfigurationInjective
+    (trans (sym (cong B.configuration (nativeMacroFiveMirror t active))) eq))
+
+macroClassTrace : Nat → B.T12 → List Antipode.AntipodalClass9
+macroClassTrace zero t = siteClass (B.orbit t) ∷ []
+macroClassTrace (suc n) t = siteClass (B.orbit t) ∷ macroClassTrace n (nativeMacroStep t)
+
+attachedPentagramCycle : macroClassTrace 5 B.t2 ≡
+  Antipode.centre9 ∷ Antipode.firstAxis9 ∷ Antipode.sameSignDiagonal9 ∷
+  Antipode.secondAxis9 ∷ Antipode.oppositeSignDiagonal9 ∷ Antipode.centre9 ∷ []
+attachedPentagramCycle = refl
+
+mirrorPentagramCycle : macroClassTrace 5 B.t8 ≡
+  Antipode.centre9 ∷ Antipode.firstAxis9 ∷ Antipode.oppositeSignDiagonal9 ∷
+  Antipode.secondAxis9 ∷ Antipode.sameSignDiagonal9 ∷ Antipode.centre9 ∷ []
+mirrorPentagramCycle = refl
+
+-- The full address follows actual native steps, with their original count.
+macroAddressExpansion : ∀ t →
+  configurationAddress (iterate B.next (nativeMacroLength t) t) ≡
+  configurationAddress (nativeMacroStep t)
+macroAddressExpansion t = cong configurationAddress (nativeMacroExpansion t)
