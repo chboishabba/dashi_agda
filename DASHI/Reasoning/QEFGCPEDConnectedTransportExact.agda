@@ -3258,3 +3258,155 @@ activeRoleCountExact B.t8 = refl
 activeRoleCountExact B.t9 = refl
 activeRoleCountExact B.t10 = refl
 activeRoleCountExact B.t11 = refl
+
+
+------------------------------------------------------------------------
+-- Centre-anchored wheel: the 360-coordinate product is AMBIENT.
+-- Its actual macro-boundary relation is a graph over role × pointed
+-- state, not an independent product with the native phase.
+-- Johl Brown / DASHI original pointed chart and native C3 geometry.
+------------------------------------------------------------------------
+
+AmbientMacroCoordinate : Set
+AmbientMacroCoordinate = R.Role × (P.PointedNonary10 × B.T12)
+
+ambientCompatibility : AmbientMacroCoordinate → Set
+ambientCompatibility (r , (p , t)) = roleReopenPointed p r ≡ t
+
+ambientEmbed : R.Role × P.PointedNonary10 → AmbientMacroCoordinate
+ambientEmbed (r , p) = r , (p , roleReopenPointed p r)
+
+ambientForget : AmbientMacroCoordinate → R.Role × P.PointedNonary10
+ambientForget (r , (p , t)) = r , p
+
+ambientEmbedCompatible : ∀ x → ambientCompatibility (ambientEmbed x)
+ambientEmbedCompatible (r , p) = refl
+
+ambientForgetEmbed : ∀ x → ambientForget (ambientEmbed x) ≡ x
+ambientForgetEmbed (r , p) = refl
+
+ambientCompatibleReconstruction : ∀ x → ambientCompatibility x →
+  ambientEmbed (ambientForget x) ≡ x
+ambientCompatibleReconstruction (r , (p , t)) eq =
+  cong (λ u → r , (p , u)) eq
+
+ambientUniqueNative : ∀ r p t u →
+  ambientCompatibility (r , (p , t)) →
+  ambientCompatibility (r , (p , u)) → t ≡ u
+ambientUniqueNative r p t u a b = trans (sym a) b
+
+ambientNativeAdmitted : ∀ r p t →
+  ambientCompatibility (r , (p , t)) → roleMacroActive t r ≡ true
+ambientNativeAdmitted r p t eq =
+  trans (cong (λ u → roleMacroActive u r) (sym eq))
+    (trans (cong nativeMacroActive (rolePhaseReadback (pointedMacroPhase p) r))
+      (macroChartActive (pointedMacroChart p)))
+
+ambientPointedReadback : ∀ r p t →
+  ambientCompatibility (r , (p , t)) → rolePointedPhase t r ≡ p
+ambientPointedReadback r p t eq =
+  trans (cong (λ u → rolePointedPhase u r) (sym eq))
+    (rolePointedReverseReadback p r)
+
+nativeBoundaryCompatible : ∀ r t → roleMacroActive t r ≡ true →
+  ambientCompatibility (r , (rolePointedPhase t r , t))
+nativeBoundaryCompatible r t a = rolePointedReadback t r a
+
+-- Count the actual graph using the already-proved native phase rank.
+ambientNatEqual : Nat → Nat → Bool
+ambientNatEqual zero zero = true
+ambientNatEqual zero (suc b) = false
+ambientNatEqual (suc a) zero = false
+ambientNatEqual (suc a) (suc b) = ambientNatEqual a b
+
+ambientNatEqualSound : ∀ a b → ambientNatEqual a b ≡ true → a ≡ b
+ambientNatEqualSound zero zero _ = refl
+ambientNatEqualSound zero (suc b) ()
+ambientNatEqualSound (suc a) zero ()
+ambientNatEqualSound (suc a) (suc b) eq =
+  cong suc (ambientNatEqualSound a b eq)
+
+ambientNatEqualRefl : ∀ a → ambientNatEqual a a ≡ true
+ambientNatEqualRefl zero = refl
+ambientNatEqualRefl (suc a) = ambientNatEqualRefl a
+
+ambientAdmits : AmbientMacroCoordinate → Bool
+ambientAdmits (r , (p , t)) =
+  ambientNatEqual (phaseRankIndex (roleReopenPointed p r)) (phaseRankIndex t)
+
+ambientAdmitsSound : ∀ x → ambientAdmits x ≡ true → ambientCompatibility x
+ambientAdmitsSound (r , (p , t)) eq =
+  phaseRankInjective (ambientNatEqualSound
+    (phaseRankIndex (roleReopenPointed p r)) (phaseRankIndex t) eq)
+
+ambientAdmitsComplete : ∀ x → ambientCompatibility x → ambientAdmits x ≡ true
+ambientAdmitsComplete (r , (p , t)) eq rewrite eq =
+  ambientNatEqualRefl (phaseRankIndex t)
+
+ambientRoles : List R.Role
+ambientRoles = R.sign ∷ R.object ∷ R.interpretant ∷ []
+
+ambientPoints : List P.PointedNonary10
+ambientPoints = P.ordinary0 ∷ P.ordinary1 ∷ P.ordinary2 ∷ P.ordinary3 ∷ P.ordinary4 ∷ P.ordinary5 ∷ P.ordinary6 ∷ P.ordinary7 ∷ P.ordinary8 ∷ P.completionJ ∷ []
+
+ambientPhases : List B.T12
+ambientPhases = B.t0 ∷ B.t1 ∷ B.t2 ∷ B.t3 ∷ B.t4 ∷ B.t5 ∷ B.t6 ∷ B.t7 ∷ B.t8 ∷ B.t9 ∷ B.t10 ∷ B.t11 ∷ []
+
+ambientCountWhere : ∀ {X : Set} → (X → Nat) → List X → Nat
+ambientCountWhere f [] = 0
+ambientCountWhere f (x ∷ xs) = f x + ambientCountWhere f xs
+
+ambientCandidateCount : Nat
+ambientCandidateCount = ambientCountWhere (λ r →
+  ambientCountWhere (λ p → ambientCountWhere (λ t → 1) ambientPhases)
+    ambientPoints) ambientRoles
+
+ambientAcceptedCount : Nat
+ambientAcceptedCount = ambientCountWhere (λ r →
+  ambientCountWhere (λ p →
+    ambientCountWhere (λ t → boolCount (ambientAdmits (r , (p , t)))) ambientPhases)
+    ambientPoints) ambientRoles
+
+ambientCandidates360 : ambientCandidateCount ≡ 360
+ambientCandidates360 = refl
+
+ambientAccepted30 : ambientAcceptedCount ≡ 30
+ambientAccepted30 = refl
+
+-- Time weights belong to the existing native path, not semantic depth.
+-- Every five macro steps use six native ticks, every ten use twelve.
+pointedElapsed : Nat → P.PointedNonary10 → Nat
+pointedElapsed zero p = 0
+pointedElapsed (suc n) p = nativeMacroLength (pointedMacroPhase p) +
+  pointedElapsed n (pointedNativeAdvance p)
+
+pointedHalfElapsed : ∀ p → pointedElapsed 5 p ≡ 6
+pointedHalfElapsed P.ordinary0 = refl
+pointedHalfElapsed P.ordinary1 = refl
+pointedHalfElapsed P.ordinary2 = refl
+pointedHalfElapsed P.ordinary3 = refl
+pointedHalfElapsed P.ordinary4 = refl
+pointedHalfElapsed P.ordinary5 = refl
+pointedHalfElapsed P.ordinary6 = refl
+pointedHalfElapsed P.ordinary7 = refl
+pointedHalfElapsed P.ordinary8 = refl
+pointedHalfElapsed P.completionJ = refl
+
+pointedFullElapsed : ∀ p → pointedElapsed 10 p ≡ 12
+pointedFullElapsed P.ordinary0 = refl
+pointedFullElapsed P.ordinary1 = refl
+pointedFullElapsed P.ordinary2 = refl
+pointedFullElapsed P.ordinary3 = refl
+pointedFullElapsed P.ordinary4 = refl
+pointedFullElapsed P.ordinary5 = refl
+pointedFullElapsed P.ordinary6 = refl
+pointedFullElapsed P.ordinary7 = refl
+pointedFullElapsed P.ordinary8 = refl
+pointedFullElapsed P.completionJ = refl
+
+-- The same elapsed cost is observed in any role chart after reopening.
+rolePointedElapsedOne : ∀ r p →
+  roleMacroLength (roleReopenPointed p r) r ≡ pointedElapsed 1 p
+rolePointedElapsedOne r p =
+  trans (cong nativeMacroLength (rolePhaseReadback (pointedMacroPhase p) r))
+    (sym (+-identityʳ (nativeMacroLength (pointedMacroPhase p))))
