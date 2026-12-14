@@ -1,5 +1,7 @@
 module DASHI.Reasoning.ZizekPNFEverything where
 
+import DASHI.Reasoning.QEFGCPEDProceduralRelayExact
+
 import DASHI.Combinatorics.MemeDiagonal
 import DASHI.Dynamics.LogisticDecimalPNFBridge
 import DASHI.Dynamics.PNFOperatorLocalityResolution
