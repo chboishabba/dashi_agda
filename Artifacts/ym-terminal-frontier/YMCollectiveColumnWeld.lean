@@ -80,9 +80,9 @@ theorem powerResidual (x : ℝ) (hx : 0 ≤ x) (hu : x ≤ 1) (n : ℕ) :
 
 /-- Accumulate localized and original conditional pairing errors without
 multiplying the complete mark cap per update. -/
-theorem sweepTwoErrors (k a l B local total : ℝ)
-    (hlocal : local ≤ k*B*(a+l))
-    (hfull : total ≤ local+k*B*l) :
+theorem sweepTwoErrors (k a l B partialCost total : ℝ)
+    (hlocal : partialCost ≤ k*B*(a+l))
+    (hfull : total ≤ partialCost+k*B*l) :
     total ≤ k*B*(a+2*l) := by
   linarith
 
@@ -91,5 +91,41 @@ theorem gaussianParityLoss (d x c t : ℝ) (h : 0 < 2*d+x+t) :
     1-(1+(2*d-c)/(2*d+x+t))/2 = (x+t+c)/(2*(2*d+x+t)) := by
   field_simp
   <;> ring
+
+end DASHI.YM.CollectiveColumnWeld
+
+namespace DASHI.YM.CollectiveColumnWeld
+/- TG162. Polynomial part of Docs/physics/YMClayP408BridgeFilter20261214.md.
+   Chebyshev method after Gosset–Huang arXiv:1509.06360. -/
+def oddPair (x : ℝ) : ℕ → ℝ × ℝ
+  | 0 => (1,1)
+  | n+1 =>
+    let z := oddPair x n
+    ((2*x-1)*z.1 + 2*x*z.2, (2*x-1)*z.2 - 2*(1-x)*z.1)
+
+theorem oddEnergy (x : ℝ) (n : ℕ) :
+    (1-x)*(oddPair x n).1^2 + x*(oddPair x n).2^2 = 1 := by
+  induction n with
+  | zero => simp [oddPair]
+  | succ n ih =>
+    rw [oddPair]
+    change (1-x)*((2*x-1)*(oddPair x n).1 + 2*x*(oddPair x n).2)^2 +
+      x*((2*x-1)*(oddPair x n).2 - 2*(1-x)*(oddPair x n).1)^2 = 1
+    refine Eq.trans ?_ ih
+    ring
+
+theorem oddEndpoint (n : ℕ) : oddPair 1 n = (2*(n : ℝ)+1,1) := by
+  induction n with
+  | zero => simp [oddPair]
+  | succ n ih =>
+    rw [oddPair, ih, Nat.cast_succ]
+    apply Prod.ext <;> simp <;> ring
+
+theorem oddLoss (x : ℝ) (hx : 0 ≤ x) (n : ℕ) :
+    (1-x)*((oddPair x n).1/(2*(n : ℝ)+1))^2 ≤ 1/(2*(n : ℝ)+1)^2 := by
+  rw [div_pow, ← mul_div_assoc]
+  exact div_le_div_of_nonneg_right
+    (le_trans (le_add_of_nonneg_right (mul_nonneg hx (sq_nonneg (oddPair x n).2)))
+      (oddEnergy x n).le) (sq_nonneg _)
 
 end DASHI.YM.CollectiveColumnWeld

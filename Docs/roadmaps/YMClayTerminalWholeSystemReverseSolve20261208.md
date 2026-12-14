@@ -1412,3 +1412,8 @@ S --> G : separated pairing approximation
 G --> M
 @enduml
 ```
+
+
+### TG162 — exact interior lifts
+
+[Proof and sharpness control](../physics/YMClayP408BridgeFilter20261214.md). TG160–161 use all-time columns. With single-link projections the original BC5 bridge means instead admit exact local lifts with total conditional variance at most 324/n² times the raw second moment for odd n fitting a 19n-layer blank collar. Two cuts bracketing all marks absorb both TG115 mixed cumulant corrections into one coupled wall cubic under stencil clearance. A two-state nonlinear minimum shows the mesh power is sharp in that class and the cost ratio can lose another mass squared. **B2/L5 remains open** on the signed Wilson weights. Preserve the same Hamiltonian in B1/B3, TG141 OG5 source applicability A0.1, reconstruction A0.2/C1, G1 and V1/V2 scopes and both false flags.

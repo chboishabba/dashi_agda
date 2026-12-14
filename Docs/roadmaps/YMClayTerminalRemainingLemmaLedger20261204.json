@@ -3290,5 +3290,14 @@
     "validation": "Local Python and SymPy. Lean and Agda source only. No continuous Wilson integration.",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "bridgeFilterTG162": {
+    "owner": "Docs/physics/YMClayP408BridgeFilter20261214.md",
+    "status": "partialPaid",
+    "derived": "Exact signed endpoint lifts, single-link raw norm budget and preserved separated TG115 corrections",
+    "remaining": "B2/L5 actual Wilson relative physical margin. TG141 OG5 unchanged.",
+    "validation": "Local finite and symbolic checks only. Lean and Agda source unchecked.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }

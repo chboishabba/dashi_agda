@@ -1610,3 +1610,8 @@ At zero momentum the soft bound still costs spatial volume divided by M⁸ at bo
 ### TG157–159 — joint phases and physical time padding
 
 [Analytical owner](../physics/YMClayP408LocalActorCrossings20261214.md) · [Remaining lemmas](YMClayTerminalWholeSystemReverseSolve20261208.md#tg159--local-rotation-and-two-energy-cuts). A relative actor and uncut joint loss are derived for a microscopic triplet. A sharp spectral cutoff requires its boundary term. The two-offset bound retains the physical gap factor. The six-state example refutes promotion from uncut loss alone. B2/L5 remains open. Formal sources await kernel acceptance.
+
+
+### TG162 — exact interior lifts
+
+[Proof and sharpness control](../physics/YMClayP408BridgeFilter20261214.md). TG160–161 use all-time columns. With single-link projections the original BC5 bridge means instead admit exact local lifts with total conditional variance at most 324/n² times the raw second moment for odd n fitting a 19n-layer blank collar. Two cuts bracketing all marks absorb both TG115 mixed cumulant corrections into one coupled wall cubic under stencil clearance. A two-state nonlinear minimum shows the mesh power is sharp in that class and the cost ratio can lose another mass squared. **B2/L5 remains open** on the signed Wilson weights. Preserve the same Hamiltonian in B1/B3, TG141 OG5 source applicability A0.1, reconstruction A0.2/C1, G1 and V1/V2 scopes and both false flags.

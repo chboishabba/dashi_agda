@@ -71,3 +71,20 @@ geometric-telescope (suc n) x = trans
   (geometric-step x (geometric n x))
   (trans (cong (λ y → (1ℚ - x) + x * y) (geometric-telescope n x))
     (geometric-close x (power n x)))
+
+-- TG162, YMClayP408BridgeFilter20261214.md. Odd multiple-angle
+-- recurrence after the Chebyshev method of arXiv:1509.06360.
+private
+  twice : ℚ → ℚ
+  twice x = x + x
+
+  rot-a rot-b : ℚ → ℚ → ℚ → ℚ
+  rot-a x a b = (twice x - 1ℚ) * a + twice x * b
+  rot-b x a b = (twice x - 1ℚ) * b - twice (1ℚ - x) * a
+
+  weight : ℚ → ℚ → ℚ → ℚ
+  weight x a b = (1ℚ - x) * (a * a) + x * (b * b)
+
+odd-rotation : ∀ x a b →
+  weight x (rot-a x a b) (rot-b x a b) ≡ weight x a b
+odd-rotation x a b = Ring.solve-∀ x a b
