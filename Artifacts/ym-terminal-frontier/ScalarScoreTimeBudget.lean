@@ -2122,3 +2122,19 @@ theorem localizedEndpointBound (C localCov error : ℝ)
     (h : C-localCov ≤ error) : C ≤ localCov+error := by linarith
 
 end DASHI.YM.ScalarScoreTime
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- TG181 MB1: factorization of the thermal lower bound for p <= 1/2. -/
+theorem magneticBlockThermalFactor (p e : ℝ) :
+    p*(1-p)-(1-2*p)*e-e^2 = (p-e)*(1-p+e) := by ring
+
+/-- MB3 denominator-cleared relative saturation.
+The Schatten and polar-decomposition estimates are analytical inputs. -/
+theorem magneticBlockRelativeSaturation (u c : ℝ)
+    (hu : 0 ≤ u) (h : 1-u ≤ (1+u)*c) :
+    (1-u)/(1+u) ≤ c := by
+  apply (div_le_iff₀ (show 0 < 1+u by linarith)).2
+  simpa [mul_comm] using h
+
+end DASHI.YM.ScalarScoreTime
