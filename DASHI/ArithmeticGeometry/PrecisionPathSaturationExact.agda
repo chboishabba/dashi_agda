@@ -88,3 +88,56 @@ module ImageCharge
     trans (scale-sub (rho p) (rho (kA a)))
       (trans (cong (λ x → subH x (scaleH (rho (kA a)))) h)
         (sub-self (scaleH (rho (kA a)))))
+
+-- Primitive precision ladder: the RA224 correction is in the finite source
+-- image, and coefficient inclusion kills the reduction of c-torsion.
+-- Abstract algebraic implication with explicit laws; the actual syntomic
+-- coefficient triangles and primitive class identity are proved in the note.
+module PrimitiveFiniteReceiver
+  (A H B R T : Set)
+  (zeroH : H) (zeroR : R) (zeroT : T)
+  (addH : H → H → H) (addB : B → B → B)
+  (addR : R → R → R) (addT : T → T → T)
+  (h c : H → H) (rho : A → H)
+  (redA : A → B) (redH : H → R)
+  (source : B → R) (incl : R → T)
+  (red-add : (x y : H) → redH (addH x y) ≡ addR (redH x) (redH y))
+  (red-h : (z : H) → redH (h z) ≡ zeroR)
+  (red-right-zero : (x : R) → addR x zeroR ≡ x)
+  (target-right-zero : (x : T) → addT x zeroT ≡ x)
+  (natural-red : (a : A) → redH (rho a) ≡ source (redA a))
+  (source-add : (x y : B) → source (addB x y) ≡ addR (source x) (source y))
+  (incl-add : (x y : R) → incl (addR x y) ≡ addT (incl x) (incl y))
+  (torsion-killed : (u : H) → c u ≡ zeroH → incl (redH u) ≡ zeroT)
+  where
+
+  reduce-charge : (p z u : H) (a : A) →
+    addH p (h z) ≡ addH (rho a) u →
+    redH p ≡ addR (source (redA a)) (redH u)
+  reduce-charge p z u a e =
+    trans (sym (red-right-zero (redH p)))
+      (trans (cong (addR (redH p)) (sym (red-h z)))
+        (trans (sym (red-add p (h z)))
+          (trans (cong redH e)
+            (trans (red-add (rho a) u)
+              (cong (λ x → addR x (redH u)) (natural-red a))))))
+
+  finite-charge : (p z u : H) (a : A) →
+    addH p (h z) ≡ addH (rho a) u → c u ≡ zeroH →
+    incl (redH p) ≡ incl (source (redA a))
+  finite-charge p z u a e cu =
+    trans (cong incl (reduce-charge p z u a e))
+      (trans (incl-add (source (redA a)) (redH u))
+        (trans (cong (addT (incl (source (redA a)))) (torsion-killed u cu))
+          (target-right-zero (incl (source (redA a))))))
+
+  primitive-receiver : (p z u : H) (a : A) (s : B) (mark : R) →
+    addH p (h z) ≡ addH (rho a) u → c u ≡ zeroH →
+    mark ≡ addR (redH p) (source s) →
+    Σ B (λ b → incl mark ≡ incl (source b))
+  primitive-receiver p z u a s mark e cu m = addB (redA a) s ,
+    trans (cong incl m)
+      (trans (incl-add (redH p) (source s))
+        (trans (cong (λ x → addT x (incl (source s))) (finite-charge p z u a e cu))
+          (trans (sym (incl-add (source (redA a)) (source s)))
+            (cong incl (sym (source-add (redA a) s))))))
