@@ -296,13 +296,14 @@ Local OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 timeout 90s
 Python: 6043 exact symbolic/rational assertions PASS,
 including 512 rational six-unit-quaternion arrays, both
 signs on coherent arrays, all 15 pair cancellations, and
-the direction-sensitive pairing obstruction. Executed
-local git blob e4b5e0a0a10eb77d8ba7ccf053213e18701b3a4f.
-Commit 1299edac checker fetched text matched submitted
-text but connector reported blob
-ebd6f6f5c203742e337a95ae806602bf85652915; the blob
-discrepancy is unresolved, so exact committed-byte
-execution is NOT asserted. Visual proof rendered
+the direction-sensitive pairing obstruction. Initial local git blob
+e4b5e0a0a10eb77d8ba7ccf053213e18701b3a4f differed
+by one blank line from commit 1299edac's checker.
+Resolved by matching the extra newline and rerunning
+all 6043 checks successfully. Local executed Git blob
+ebd6f6f5c203742e337a95ae806602bf85652915 now matches
+both the committed reported blob and the independently
+computed Git SHA-1 of the fetched ASCII file. Visual proof rendered
 locally and inspected, committed blob
 d7c2826d147955659cbedea79fe853e1cb50534c matches local
 SVG. No OpenCV necessary. No Lean/Agda kernel executable
