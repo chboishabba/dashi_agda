@@ -1809,3 +1809,28 @@ theorem posteriorFacePair (z u v d : ℝ) :
       96*z^8*(u^2-d*v^2) := by ring
 
 end DASHI.YM.ScalarScoreTime
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- TG138 PS7. Loss accumulated under repeated conditional redraws. -/
+theorem slabRedrawLoss (x : ℝ) (hx : 0 ≤ x) (hu : x ≤ 1) (m : ℕ) :
+    (1-x^m)^2 ≤ (m : ℝ)*(1-x) := by
+  have step : ∀ n : ℕ, 1-x^n ≤ (n : ℝ)*(1-x) := by
+    intro n
+    induction n with
+    | zero => simp
+    | succ n ih =>
+      rw [pow_succ, Nat.cast_succ]
+      have hn : x^n ≤ 1 := pow_le_one₀ hx hu
+      have h := mul_le_mul_of_nonneg_right hn
+        (sub_nonneg.mpr hu)
+      nlinarith
+  have lo := pow_nonneg hx m
+  have hi : x^m ≤ 1 := pow_le_one₀ hx hu
+  nlinarith [step m, mul_nonneg lo (sub_nonneg.mpr hi)]
+
+/-- TG138 PS7. Independent posterior pair with subtraction retained. -/
+theorem slabSignedPair (a b c d : ℝ) :
+    (a-b)*(c-d) = a*c+b*d-a*d-b*c := by ring
+
+end DASHI.YM.ScalarScoreTime
