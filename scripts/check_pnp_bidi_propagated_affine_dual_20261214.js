@@ -76,4 +76,16 @@ function replay(sources,ret,prior,cardinality=false){
  }return out;
 }
 function actual(cardinality=false){const G=require('./check_pnp_bidi_partition_synthesis_20261214.js'),ret=require('./receipts/pnp_collective_retained_escape_20261214.json').results,prior=require('./receipts/pnp_bidi_signed_original_core_20261214.json').results,sources=[];G.wideCampaign({},0,(n,C,_,o)=>{if(n===192&&C.length===576&&o.seed<=370)sources.push({n,C,seed:o.seed});return {}});return replay(sources,ret,prior,cardinality)}
-module.exports={query,verify,campaign,replay,actual};if(require.main===module){let card=process.argv.includes('--cardinality');console.log(JSON.stringify({cardinality:card,tests:campaign(card),results:actual(card)}))}
+function cardinalityCampaign(){
+ let ck=(v,s)=>{if(!v)throw Error(s)},star=[];for(let i=1;i<6;i++)for(let j=i+1;j<6;j++)star.push([0,i,j]);let bank=star.map((_,j)=>j),raw=query(6,star,[],bank),card=query(6,star,[],bank,1e7,true,true);ck(raw.status==="OPEN"&&card.status==="CORE"&&verify(6,star,[],bank,card)&&!card.plus.length&&!card.minus.length,"cardinality obstruction");
+ // Select exactly one triple from each complementary pair. No two disjoint
+ // triples can cover the six original rows; search only for a separation
+ // fixture, not for a witness of either campaign source.
+ let pair=star.map(c=>[c,Array.from({length:6},(_,i)=>i).filter(i=>!c.includes(i))]),counter=null;
+ for(let a=0;a<2**pair.length&&!counter;a++){let C=pair.map((p,j)=>p[(a>>j)&1]),z=query(6,C,[],bank,1e7,true,true);if(z.status==="OPEN"){ck(C.every((c,i)=>C.every((d,j)=>i===j||c.some(r=>d.includes(r)))),"pair intersection");counter={C,z,mask:a}}}
+ ck(counter,"even cardinality-enhanced receiver incomplete");
+ let seed=369603,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n},uniform={sources:0,queries:0,subsets:0,cores:0,witness:0,open:0,openUnsat:0,newCores:0,globalChecks:0,caps:0};
+ for(let t=0;t<300;t++){let n=3*(2+rnd(3)),C=[];for(let j=0;j<3+rnd(9);j++){let a=new Set;while(a.size<3)a.add(rnd(n));C.push([...a])}if(t%4===0)for(let r=0;r<n;r+=3)C.push([r,r+1,r+2]);let m=C.length,Y=[];for(let x=0;x<2**m;x++){uniform.subsets++;let a=Array(n).fill(0),y=[];for(let j=0;j<m;j++)if(x>>j&1){y.push(j);for(let r of C[j])a[r]++}if(a.every(v=>v===1))Y.push(y)}for(let k=0;k<3;k++){let B=C.map((_,j)=>j).filter(()=>rnd(4)!==0),pins=B.filter(()=>rnd(5)===0),z=query(n,C,pins,B,1e7,true,true),old=query(n,C,pins,B),yes=Y.some(y=>pins.every(j=>y.includes(j))&&y.every(j=>B.includes(j)));uniform.queries++;ck(verify(n,C,pins,B,z)&&z.status!=="UNKNOWN","uniform replay");if(z.status==="CORE"){ck(!yes,"false uniform core");uniform.cores++;if(old.status==="OPEN")uniform.newCores++;for(let y of Y){uniform.globalChecks++;ck(!z.plus.every(j=>y.includes(j))||z.minus.some(j=>y.includes(j)),"false global uniform core")}}else if(z.status==="WITNESS"){ck(yes,"false uniform witness");uniform.witness++}else{uniform.open++;if(!yes)uniform.openUnsat++}ck(query(n,C,pins,B,z.work-1,true,true).status==="UNKNOWN","uniform cap");uniform.caps++}uniform.sources++}
+ return {fixture:{n:6,C:star,raw,cardinality:card},counter,uniform};
+}
+module.exports={query,verify,campaign,replay,actual,cardinalityCampaign};if(require.main===module){let card=process.argv.includes('--cardinality');console.log(JSON.stringify({cardinality:card,tests:campaign(card),results:actual(card),...(card?{cardinalityControls:cardinalityCampaign()}:{})}))}
