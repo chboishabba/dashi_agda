@@ -3219,5 +3219,15 @@
     "validation": "11837 locally executed exact rational/Q8 checks PASS; d3b80bc91f492c12b2120c2226c927ab87c177f8; no continuous integration/kernel",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "latestHyperfabricIncidentCurrentTG151": {
+    "entryHead": "2d140c41b13f80dae13e35f4f593e50d3623056e",
+    "owner": "Docs/physics/YMClayP408HyperfabricIncidentCurrent20261214.md",
+    "status": "partialPaid",
+    "derived": "Signed incident allocation and exact paired conditional staple mean current, local normalized moment and bounded contact transport for simple loop sums; original late projected Grams preserved",
+    "remaining": "Common normalized signed off-site current Gram and moving exterior or direct BC5/P.408; original whole-proof crosswalk unchanged",
+    "validation": "18554 executed exact rational/Q8 assertions plus 11837 TG150; 2735f1d689ec77b7f628ffb6b01e0443188cae37; no continuous integration/kernel",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }
