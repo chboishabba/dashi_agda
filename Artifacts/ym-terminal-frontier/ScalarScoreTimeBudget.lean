@@ -2004,3 +2004,27 @@ theorem contrastSlotScalar (d e r n c : ℝ) (h : e=r*d) :
     (-n*c*e)-r*(-n*c*d)=0 := by rw [h]; ring
 
 end DASHI.YM.ScalarScoreTime
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- TG170 GD6–7: the period-linear normalization cancels and the
+reference deficit must be paid with the correct signed correction. -/
+theorem terminalReferenceBudget (w g r₁ r₂ eps : ℝ)
+    (h : w = g + 2*r₁-r₂) (hw : w ≤ eps) :
+    g-eps ≤ r₂-2*r₁ := by
+  linarith
+
+/-- GD3: 78 independent first-shell singlet states in the reference.
+The Fock multiplicity and oscillator spectrum are analytical inputs. -/
+theorem terminalSingletWeight (z q : ℝ)
+    (hq : (1/576 : ℝ) ≤ q) (hz : 1+78*q ≤ z) :
+    (109/96 : ℝ) ≤ z := by
+  linarith
+
+theorem terminalSingletPurity (p z : ℝ) (hp : 0 ≤ p)
+    (hz : (109/96 : ℝ) ≤ z) (h : p*z ≤ 1) :
+    p ≤ (96/109 : ℝ) := by
+  have h' := mul_le_mul_of_nonneg_left hz hp
+  linarith
+
+end DASHI.YM.ScalarScoreTime

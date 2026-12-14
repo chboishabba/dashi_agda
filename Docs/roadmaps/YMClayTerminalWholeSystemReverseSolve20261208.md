@@ -1529,3 +1529,9 @@ F --> R : relative payment open
 R --> B
 @enduml
 ```
+
+### TG170 — terminal reference obstruction
+
+[Direct terminal proof, full singlet enclosure and tests](../physics/YMClayP408TerminalGaussianDeficit20261214.md). The selected sufficient two-period pressure bound cannot be obtained by matching the massless free transverse reference, even after linear gauge reduction, removal of the zero momentum and exact global SU2 colour-singlet projection. GD1–5 give an all-even-cube unprojected lower bound >3 and singlet lower bound >13/109 from 78 first-shell two-quantum singlets; the full continuum reference deficits have rational enclosures (5.829789,5.829790) and (1.1910037,1.1910038) respectively. GD6–7 quantify the actual signed nonlinear Wilson pressure correction required on the existing optional purity route: liminf(R_(2T)-2R_T)>1.19075 to reach 1/4097 at fixed physical aspect ratio. Reference-only/o(1) matched-pressure inference refuted; NOT the full Wilson Gauss projection, an actual compact-source estimate, a new mandatory condition on direct P.408, or a gap proof. The external v4 abstract rechecked 14 December still explicitly leaves the weak-coupling inequality open. B2/L5 remains OPEN; stop adding independent auxiliary requirements. TG141 OG5/all 60 historical rows unchanged, both flags false. 14,552 exact rational/integer assertions locally PASS, figure inspected, Lean/Agda scalar sources written, no kernel replay.
+
+Forward: actual transfer and existing same-spatial-box two-period criterion. Requirements: actual signed nonlinear Wilson interaction, not another perturbative or period-linear pressure approximation. Backward: common physical margin by the existing marked P.408 or admissible optional purity route. This is a refutation of an inference, not a new proof milestone.

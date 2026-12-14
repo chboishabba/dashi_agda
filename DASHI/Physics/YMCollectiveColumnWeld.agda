@@ -156,3 +156,14 @@ contrast-slot-crossing u v l r = Ring.solve-∀ u v l r
 contrast-slot-scalar : ∀ (n c r d : ℚ) →
   (0ℚ - n * c * (r * d)) - r * (0ℚ - n * c * d) ≡ 0ℚ
 contrast-slot-scalar n c r d = Ring.solve-∀ n c r d
+
+-- TG170 GD6, Docs/physics/YMClayP408TerminalGaussianDeficit20261214.md.
+-- Period-linear normalization cancels from the matched deficit.
+terminal-reference-normalization : ∀ (g t r s : ℚ) →
+  twice (t * g + r) - (twice t * g + s) ≡ twice r - s
+terminal-reference-normalization g t r s = Ring.solve-∀ g t r s
+
+-- Signed budget reallocation; the free-reference enclosure is analytical.
+terminal-reference-correction : ∀ (g r s : ℚ) →
+  g - (g + twice r - s) ≡ s - twice r
+terminal-reference-correction g r s = Ring.solve-∀ g r s

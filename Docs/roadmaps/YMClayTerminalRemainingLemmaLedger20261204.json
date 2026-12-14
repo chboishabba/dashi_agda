@@ -3347,5 +3347,16 @@
     "validation": "9936 exact rational assertions and 6295 numerical diagnostics PASS; executed blob 82246258bf91ce3d044f9c5fa07518ab4460beb7; source-written Lean/Agda only.",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "latestTerminalGaussianDeficitTG170": {
+    "entryHead": "428e3603d3ce6e31d03aefcf0ae41048dfc659be",
+    "owner": "Docs/physics/YMClayP408TerminalGaussianDeficit20261214.md",
+    "status": "partialPaid",
+    "derived": "Exact massless transverse and global colour-singlet reference finite-cube lower bounds and full continuum rational enclosures; signed nonlinear pressure correction required by existing optional purity threshold.",
+    "pruned": "Reference matching or vanishing two-period pressure correction alone supplies the terminal purity bound; removal of longitudinal, zero or isolated coloured modes fixes the reference obstruction.",
+    "remaining": "Actual nonperturbative Wilson physical attenuation B2/L5 or direct P.408. Optional purity route requires actual signed nonlinear correction; no additional mandatory lemma. Whole-proof OG5 unchanged.",
+    "validation": "14552 exact rational/integer assertions locally PASS; executed blob da8643e1772c9c2aa1427364bf2293531b2dc410; scalar Lean/Agda source only.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }
