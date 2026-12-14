@@ -120,6 +120,19 @@ function verifyExport(n,C,pack,states){
  }
  return pack.roots.every(z=>{let st=states.find(a=>a.index===z.index);return st&&verifyCore(n,C,st.pins,st.bank,{...z,status:"CORE"},pack.nodes)})
 }
+function compactRoots(pack){
+ return {format:"row-branch-positive-v1",nodes:pack.nodes.map(a=>[a.row,...a.children.flatMap(b=>[b.j,b.ref])]),roots:pack.roots};
+}
+
+function verifyCompact(n,C,pack,states){
+ if(pack.format!=="row-branch-positive-v1")return false;
+ const post=Array.from({length:n},()=>new Set()),D=[],m=C.length;for(let j=0;j<m;j++)for(let r of C[j])post[r].add(j);
+ for(let a of pack.nodes){if(!Array.isArray(a)||a.length%2!==1||!post[a[0]])return false;let E=new Set(post[a[0]]),used=new Set();
+  for(let i=1;i<a.length;i+=2){let j=a[i],ref=a[i+1],d=D[ref];if(!d||!post[a[0]].has(j)||!E.has(j)||used.has(j)||d.has(j))return false;used.add(j);E.delete(j);for(let h of d)if(!C[h].some(r=>C[j].includes(r)))E.add(h)}
+  D.push(E)
+ }
+ return pack.roots.every(z=>{let st=states.find(a=>a.index===z.index),E=D[z.proofId];if(!st||!E||E.size!==z.exterior.length||z.exterior.some(j=>!E.has(j)))return false;let P=new Set(st.pins),B=new Set(st.bank);return z.plus.every(j=>P.has(j))&&z.minus.every(j=>!B.has(j)&&Number.isInteger(j)&&j>=0&&j<m)&&z.exterior.every(j=>z.minus.includes(j)||z.plus.some(h=>h!==j&&C[h].some(r=>C[j].includes(r))))})
+}
 function actualReplay(sources,ret,prior,K,limit=25000000,queryCap=500000,modes=["row","row_global"]){
  let results=[],ck=(v,s)=>{if(!v)throw Error(s)};
  for(let {seed,n,C} of sources){let hash=2166136261;for(let a of C)for(let r of a)hash=Math.imul(hash^r,16777619)>>>0;ck(hash===[1802515415,2953556593][seed-369],"fingerprint");let carriers=ret.find(x=>x.seed===seed).closure.queue.map(x=>x.P),initial=[...new Set(carriers.flat())],states=[],index=0;
@@ -131,10 +144,10 @@ function actualReplay(sources,ret,prior,K,limit=25000000,queryCap=500000,modes=[
     if(z.status==="CORE"){ck(z.plus.every(j=>st.pins.includes(j))&&z.minus.every(j=>!st.bank.includes(j)),"scope");if(z.exterior)ck(verifyCore(n,C,st.pins,st.bank,z,ses.proof),"independent signed boundary transport")}
     if(z.status==="WITNESS"){let a=Array(n).fill(0);for(let j of z.chosen)for(let r of C[j])a[r]++;ck(a.every(v=>v===1)&&st.pins.every(j=>z.chosen.includes(j))&&z.chosen.every(j=>st.bank.includes(j)),"original witness")}
     T.details.push({index:st.index,...z})
-   }if(mode!=="original"){ck(ses.verify(),"actual named boundary proof");T.proofVerified=true;T.proofRecords=ses.proof.length;if(mode.startsWith("row")){let pack=exportRoots(ses.proof,T.details);ck(verifyExport(n,C,pack,states),"independent exported root proof");T.rootProof=pack;T.rootProofRecords=pack.nodes.length}}
+   }if(mode!=="original"){ck(ses.verify(),"actual named boundary proof");T.proofVerified=true;T.proofRecords=ses.proof.length;if(mode.startsWith("row")){let pack=exportRoots(ses.proof,T.details);ck(verifyExport(n,C,pack,states),"independent exported root proof");T.rootProof=compactRoots(pack);ck(verifyCompact(n,C,T.rootProof,states),"compact independent replay");T.rootProofRecords=pack.nodes.length}}
    T.stats=ses.stats();arms.push(T)
   }results.push({seed,fingerprint:hash,arms})
  }return results
 }
 function actual(){const G=require('./check_pnp_bidi_partition_synthesis_20261214.js'),ret=require('./receipts/pnp_collective_retained_escape_20261214.json').results,prior=require('./receipts/pnp_bidi_signed_original_core_20261214.json').results,sources=[];G.wideCampaign({},0,(n,C,_,o)=>{if(n===192&&C.length===576&&o.seed<=370)sources.push({n,C,seed:o.seed});return {}});return actualReplay(sources,ret,prior,{session})}
-module.exports={session,campaign,actualReplay,actual,verifyCore,exportRoots,verifyExport};if(require.main===module)console.log(JSON.stringify(process.argv.includes('--actual')?actual():campaign({session})));
+module.exports={session,campaign,actualReplay,actual,verifyCore,exportRoots,verifyExport,compactRoots,verifyCompact};if(require.main===module)console.log(JSON.stringify(process.argv.includes('--actual')?actual():campaign({session})));
