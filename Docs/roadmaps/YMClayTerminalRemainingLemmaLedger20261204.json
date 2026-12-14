@@ -3138,5 +3138,16 @@
     "remaining": "Normalized physical weight on the actual fixed-smear sequence. TG141 OG5 dependencies retained.",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "latestTerminalBandCutTG143": {
+    "entryHead": "41eb2c580d68f7cc846de033cf7069524c2a78c3",
+    "owner": "Docs/physics/YMClayP408TerminalBandCut20261214.md",
+    "status": "partialPaid",
+    "derived": "TB1–5 exact late-witness compact-band/bounded-contrast/BC5 equivalence, both orientations, explicit extreme-tail budget and optional deterministic gap barrier; TG142 measurement resolved at stated scope.",
+    "remaining": "Common actual Wilson forward floor on a hypothetical slow witness, or direct P.408 exclusion; A0.1/A0.2/C1/G1, conditional B1/B3, H04–06 and V01–04 as in OG5.",
+    "external": "Faizal–Shabir v1 5.32–5.44 logic defects; no source promotion or full FRD audit.",
+    "validation": "104646 exact rational assertions PASS; f771354d6cd7577a4971cae005039391e6dd1b3d; no Wilson integration or kernel",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }

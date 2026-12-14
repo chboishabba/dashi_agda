@@ -1550,3 +1550,7 @@ At zero momentum the soft bound still costs spatial volume divided by M⁸ at bo
 ### TG142 — Support and physical weight
 
 [Reflected projection and source audit](../physics/YMClayP408ReflectedResponse20261214.md) refine B01–03. The sharp short test recovers E with adequate padding. Nonzero far support on the stated continuous Wilson slice does not bound its fraction of D. B2/L5 remains open. TG141 OG5 controls the other rows. Both flags remain false.
+
+### TG143 — terminal compact-band cut and strict reserve
+
+[Analytical owner](../physics/YMClayP408TerminalBandCut20261214.md). TB1–5 re-audit TG142: exact reflected measurement supplied at sufficient padding; qualitative far support is not normalized weight. On actual late slow-witness calendar with original reference cap, extreme far tail is o(D), so common BC5 floor, bounded physical contrast floor and positive compact-band share (both spectral orientations) are interchangeable after weakening constants. Backward witness forces far share to zero; only forward original Wilson lower estimate or direct P.408 exclusion is missing dynamically. External v1 strict-reserve defect confirmed on printed pp.52–55; deterministic clock-relative barrier is an optional repaired scalar receiver, not a paid Wilson estimate. TG141 60-row A/C/G/H/V crosswalk retained. 104,646 exact rational assertions PASS, checker f771354d6cd7577a4971cae005039391e6dd1b3d; both flags false.
