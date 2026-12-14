@@ -33,6 +33,7 @@ import DASHI.Moonshine.C3FourierConjugationExact as Fourier
 import DASHI.Moonshine.Monster3BPhaseTransportExact as MonsterPhase
 import DASHI.Foundations.BalancedTernaryPointedDepthRefinementExact as Depth
 import Data.Vec as Vec
+import DASHI.Analysis.ZetaIrrationalFibreCommutingSquareBidiExact as Square
 import DASHI.Biology.SignedSSPFRACTRANWeaveExact as Signed
 import DASHI.Reasoning.TrialecticThreeCellHyperformSynthesisExact as Cell
 import DASHI.Reasoning.TrialecticGrothendieckThreeCellDescentExact as Groth
@@ -2748,3 +2749,204 @@ macroAddressExpansion : ∀ t →
   configurationAddress (iterate B.next (nativeMacroLength t) t) ≡
   configurationAddress (nativeMacroStep t)
 macroAddressExpansion t = cong configurationAddress (nativeMacroExpansion t)
+
+
+-- Instantiate the original Zeta StageCommutingSquare rather than adding
+-- a parallel abstract square API. Each observation retains full pair data.
+phaseAntipodeStageSquare : Square.StageCommutingSquare
+  A.Nine A.Nine PhasePair PhasePair
+phaseAntipodeStageSquare = record
+  { toCoarse = A.anti
+  ; toFine = pairPhases
+  ; observeCoarse = pairPhases
+  ; observeFine = conjugatePair
+  ; commute = pairAntipodeSquare }
+
+coordinateStageSquare : (a b : C3.C3Phase) →
+  Square.StageCommutingSquare PhasePair PhasePair PhasePair PhasePair
+coordinateStageSquare a b = record
+  { toCoarse = columnPhaseShift b
+  ; toFine = rowPhaseShift a
+  ; observeCoarse = rowPhaseShift a
+  ; observeFine = columnPhaseShift b
+  ; commute = coordinatePhaseSquare a b }
+
+macroAddressStageSquare : Square.StageCommutingSquare
+  B.T12 B.T12 B.T12 (V.TernaryAddress 3 2)
+macroAddressStageSquare = record
+  { toCoarse = λ t → iterate B.next (nativeMacroLength t) t
+  ; toFine = nativeMacroStep
+  ; observeCoarse = configurationAddress
+  ; observeFine = configurationAddress
+  ; commute = macroAddressExpansion }
+
+-- Both original halves visit the same five classes, but in mirror
+-- orders. Half is a temporal sheet marker, NOT strict spatial antipode.
+-- The ten active phase labels are exactly class x half. Inactive t1/t7
+-- are native expansion intermediates and are not admitted to this chart.
+macroHalf : B.T12 → O.Orientation2
+macroHalf B.t0 = O.counter
+macroHalf B.t1 = O.direct
+macroHalf B.t2 = O.direct
+macroHalf B.t3 = O.direct
+macroHalf B.t4 = O.direct
+macroHalf B.t5 = O.direct
+macroHalf B.t6 = O.direct
+macroHalf B.t7 = O.counter
+macroHalf B.t8 = O.counter
+macroHalf B.t9 = O.counter
+macroHalf B.t10 = O.counter
+macroHalf B.t11 = O.counter
+
+macroClass : B.T12 → Antipode.AntipodalClass9
+macroClass t = siteClass (B.orbit t)
+
+MacroChart : Set
+MacroChart = Antipode.AntipodalClass9 × O.Orientation2
+
+macroChart : B.T12 → MacroChart
+macroChart t = macroClass t , macroHalf t
+
+macroUnchart : MacroChart → B.T12
+macroUnchart (Antipode.centre9 , O.direct) = B.t2
+macroUnchart (Antipode.centre9 , O.counter) = B.t8
+macroUnchart (Antipode.firstAxis9 , O.direct) = B.t3
+macroUnchart (Antipode.firstAxis9 , O.counter) = B.t9
+macroUnchart (Antipode.sameSignDiagonal9 , O.direct) = B.t4
+macroUnchart (Antipode.sameSignDiagonal9 , O.counter) = B.t0
+macroUnchart (Antipode.secondAxis9 , O.direct) = B.t5
+macroUnchart (Antipode.secondAxis9 , O.counter) = B.t11
+macroUnchart (Antipode.oppositeSignDiagonal9 , O.direct) = B.t6
+macroUnchart (Antipode.oppositeSignDiagonal9 , O.counter) = B.t10
+
+macroChartActive : ∀ c → nativeMacroActive (macroUnchart c) ≡ true
+macroChartActive (Antipode.centre9 , O.direct) = refl
+macroChartActive (Antipode.centre9 , O.counter) = refl
+macroChartActive (Antipode.firstAxis9 , O.direct) = refl
+macroChartActive (Antipode.firstAxis9 , O.counter) = refl
+macroChartActive (Antipode.sameSignDiagonal9 , O.direct) = refl
+macroChartActive (Antipode.sameSignDiagonal9 , O.counter) = refl
+macroChartActive (Antipode.secondAxis9 , O.direct) = refl
+macroChartActive (Antipode.secondAxis9 , O.counter) = refl
+macroChartActive (Antipode.oppositeSignDiagonal9 , O.direct) = refl
+macroChartActive (Antipode.oppositeSignDiagonal9 , O.counter) = refl
+
+macroChartReadback : ∀ c → macroChart (macroUnchart c) ≡ c
+macroChartReadback (Antipode.centre9 , O.direct) = refl
+macroChartReadback (Antipode.centre9 , O.counter) = refl
+macroChartReadback (Antipode.firstAxis9 , O.direct) = refl
+macroChartReadback (Antipode.firstAxis9 , O.counter) = refl
+macroChartReadback (Antipode.sameSignDiagonal9 , O.direct) = refl
+macroChartReadback (Antipode.sameSignDiagonal9 , O.counter) = refl
+macroChartReadback (Antipode.secondAxis9 , O.direct) = refl
+macroChartReadback (Antipode.secondAxis9 , O.counter) = refl
+macroChartReadback (Antipode.oppositeSignDiagonal9 , O.direct) = refl
+macroChartReadback (Antipode.oppositeSignDiagonal9 , O.counter) = refl
+
+macroPhaseReadback : ∀ t → nativeMacroActive t ≡ true →
+  macroUnchart (macroChart t) ≡ t
+macroPhaseReadback B.t0 _ = refl
+macroPhaseReadback B.t1 ()
+macroPhaseReadback B.t2 _ = refl
+macroPhaseReadback B.t3 _ = refl
+macroPhaseReadback B.t4 _ = refl
+macroPhaseReadback B.t5 _ = refl
+macroPhaseReadback B.t6 _ = refl
+macroPhaseReadback B.t7 ()
+macroPhaseReadback B.t8 _ = refl
+macroPhaseReadback B.t9 _ = refl
+macroPhaseReadback B.t10 _ = refl
+macroPhaseReadback B.t11 _ = refl
+
+-- The original pointed codec is used only as a finite chart. classStage
+-- is the OLD label bijection and does not assign liturgical meaning to
+-- a phase or declare the mirror half to be strict antipodal orientation.
+macroChartPointed : MacroChart → P.PointedNonary10
+macroChartPointed (c , h) = A.encodePointed (A.classStage c , h)
+
+pointedMacroChart : P.PointedNonary10 → MacroChart
+pointedMacroChart p with A.decodePointed p
+... | s , h = A.stageClass s , h
+
+macroPointedReadback : ∀ c → pointedMacroChart (macroChartPointed c) ≡ c
+macroPointedReadback (c , h)
+  rewrite A.decodeEncodePointed (A.classStage c , h)
+        | A.classRoundTrip c = refl
+
+pointedMacroReadback : ∀ p → macroChartPointed (pointedMacroChart p) ≡ p
+pointedMacroReadback p with A.decodePointed p in eq
+... | s , h rewrite A.stageRoundTrip s =
+  trans (cong A.encodePointed (sym eq)) (A.encodeDecodePointed p)
+
+macroPointedPhase : B.T12 → P.PointedNonary10
+macroPointedPhase t = macroChartPointed (macroChart t)
+
+pointedMacroPhase : P.PointedNonary10 → B.T12
+pointedMacroPhase p = macroUnchart (pointedMacroChart p)
+
+pointedPhaseReopens : ∀ t → nativeMacroActive t ≡ true →
+  pointedMacroPhase (macroPointedPhase t) ≡ t
+pointedPhaseReopens t a = trans
+  (cong macroUnchart (macroPointedReadback (macroChart t)))
+  (macroPhaseReadback t a)
+
+phasePointedReopens : ∀ p → macroPointedPhase (pointedMacroPhase p) ≡ p
+phasePointedReopens p = trans
+  (cong macroChartPointed (macroChartReadback (pointedMacroChart p)))
+  (pointedMacroReadback p)
+
+-- The shared axial class has two different next diagonal classes.
+-- This is an actual obstruction to a global five-state scheduler, not
+-- the earlier synthetic reading-centre example.
+macroClassCannotAdvance : (f : Antipode.AntipodalClass9 → Antipode.AntipodalClass9) →
+  (∀ t → nativeMacroActive t ≡ true →
+    f (macroClass t) ≡ macroClass (nativeMacroStep t)) → ⊥
+macroClassCannotAdvance f comm = distinct
+  (trans (sym (comm B.t3 refl)) (comm B.t9 refl))
+  where
+  distinct : Antipode.sameSignDiagonal9 ≡ Antipode.oppositeSignDiagonal9 → ⊥
+  distinct ()
+
+mirrorConfiguration : B.Triple B.Site → B.Triple B.Site
+mirrorConfiguration (B.triple a b c) =
+  B.triple (Mirror.mirror a) (Mirror.mirror b) (Mirror.mirror c)
+
+nativeConfigurationMirror : ∀ t →
+  B.configuration (Mirror.shift6 t) ≡ mirrorConfiguration (B.configuration t)
+nativeConfigurationMirror B.t0 = refl
+nativeConfigurationMirror B.t1 = refl
+nativeConfigurationMirror B.t2 = refl
+nativeConfigurationMirror B.t3 = refl
+nativeConfigurationMirror B.t4 = refl
+nativeConfigurationMirror B.t5 = refl
+nativeConfigurationMirror B.t6 = refl
+nativeConfigurationMirror B.t7 = refl
+nativeConfigurationMirror B.t8 = refl
+nativeConfigurationMirror B.t9 = refl
+nativeConfigurationMirror B.t10 = refl
+nativeConfigurationMirror B.t11 = refl
+
+macroFiveConfigurationMirror : ∀ t → nativeMacroActive t ≡ true →
+  B.configuration (iterate nativeMacroStep 5 t) ≡ mirrorConfiguration (B.configuration t)
+macroFiveConfigurationMirror t a = trans
+  (cong B.configuration (nativeMacroFiveMirror t a))
+  (nativeConfigurationMirror t)
+
+-- On the actual ten-state pointed chart, the macro permutation has a
+-- genuine inverse. Its selected five-step observation alone is lossy.
+pointedNativeAdvance : P.PointedNonary10 → P.PointedNonary10
+pointedNativeAdvance p = macroPointedPhase (nativeMacroStep (pointedMacroPhase p))
+
+pointedNativeRetreat : P.PointedNonary10 → P.PointedNonary10
+pointedNativeRetreat p = macroPointedPhase (nativeMacroBack (pointedMacroPhase p))
+
+pointedNativeAdvanceActive : ∀ p → nativeMacroActive (nativeMacroStep (pointedMacroPhase p)) ≡ true
+pointedNativeAdvanceActive p = trans (nativeMacroActivePreserved (pointedMacroPhase p))
+  (macroChartActive (pointedMacroChart p))
+
+pointedNativeInverse : ∀ p → pointedNativeRetreat (pointedNativeAdvance p) ≡ p
+pointedNativeInverse p =
+  trans (cong (λ t → macroPointedPhase (nativeMacroBack t))
+    (pointedPhaseReopens (nativeMacroStep (pointedMacroPhase p)) (pointedNativeAdvanceActive p)))
+  (trans (cong macroPointedPhase (nativeMacroUndo (pointedMacroPhase p)))
+    (phasePointedReopens p))
