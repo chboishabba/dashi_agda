@@ -2950,3 +2950,222 @@ pointedNativeInverse p =
     (pointedPhaseReopens (nativeMacroStep (pointedMacroPhase p)) (pointedNativeAdvanceActive p)))
   (trans (cong macroPointedPhase (nativeMacroUndo (pointedMacroPhase p)))
     (phasePointedReopens p))
+
+
+nativeMacroBackActivePreserved : ∀ t →
+  nativeMacroActive (nativeMacroBack t) ≡ nativeMacroActive t
+nativeMacroBackActivePreserved t
+  with nativeMacroActivePreserved (nativeMacroBack t)
+... | eq rewrite nativeMacroRedo t = sym eq
+
+pointedNativeRetreatActive : ∀ p → nativeMacroActive (nativeMacroBack (pointedMacroPhase p)) ≡ true
+pointedNativeRetreatActive p = trans (nativeMacroBackActivePreserved (pointedMacroPhase p))
+  (macroChartActive (pointedMacroChart p))
+
+pointedNativeForwardInverse : ∀ p → pointedNativeAdvance (pointedNativeRetreat p) ≡ p
+pointedNativeForwardInverse p =
+  trans (cong (λ t → macroPointedPhase (nativeMacroStep t))
+    (pointedPhaseReopens (nativeMacroBack (pointedMacroPhase p)) (pointedNativeRetreatActive p)))
+  (trans (cong macroPointedPhase (nativeMacroRedo (pointedMacroPhase p)))
+    (phasePointedReopens p))
+
+actualCentrePointed : macroPointedPhase B.t2 ≡ P.ordinary0
+actualCentrePointed = refl
+
+actualMirrorCentrePointed : macroPointedPhase B.t8 ≡ P.completionJ
+actualMirrorCentrePointed = refl
+
+------------------------------------------------------------------------
+-- The chosen ten-phase transversal is NOT stable under C3 rotation.
+-- Transport its macro schedule along each existing role phase instead.
+-- The full twelve-phase carrier remains authoritative.
+------------------------------------------------------------------------
+
+rolePhaseUndo : B.T12 → R.Role → B.T12
+rolePhaseUndo t R.sign = t
+rolePhaseUndo t R.object = B.shift4 (B.shift4 t)
+rolePhaseUndo t R.interpretant = B.shift4 t
+
+rolePhaseUndoReadback : ∀ t r → rolePhaseUndo (rolePhase t r) r ≡ t
+rolePhaseUndoReadback t R.sign = refl
+rolePhaseUndoReadback t R.object = B.phase3 t
+rolePhaseUndoReadback t R.interpretant = B.phase3 t
+
+rolePhaseReadback : ∀ t r → rolePhase (rolePhaseUndo t r) r ≡ t
+rolePhaseReadback t R.sign = refl
+rolePhaseReadback t R.object = B.phase3 t
+rolePhaseReadback t R.interpretant = B.phase3 t
+
+rolePhaseInjective : ∀ r {t u} → rolePhase t r ≡ rolePhase u r → t ≡ u
+rolePhaseInjective r {t} {u} eq =
+  trans (sym (rolePhaseUndoReadback t r))
+    (trans (cong (λ x → rolePhaseUndo x r) eq) (rolePhaseUndoReadback u r))
+
+rolePhaseShift : ∀ t r → rolePhase (B.shift4 t) r ≡ rolePhase t (R.nextRole r)
+rolePhaseShift t R.sign = refl
+rolePhaseShift t R.object = refl
+rolePhaseShift t R.interpretant = B.phase3 t
+
+roleMacroActive : B.T12 → R.Role → Bool
+roleMacroActive t r = nativeMacroActive (rolePhase t r)
+
+roleMacroNext : B.T12 → R.Role → B.T12
+roleMacroNext t r = rolePhaseUndo (nativeMacroStep (rolePhase t r)) r
+
+roleMacroBack : B.T12 → R.Role → B.T12
+roleMacroBack t r = rolePhaseUndo (nativeMacroBack (rolePhase t r)) r
+
+roleMacroNextSquare : ∀ t r →
+  rolePhase (roleMacroNext t r) r ≡ nativeMacroStep (rolePhase t r)
+roleMacroNextSquare t r = rolePhaseReadback (nativeMacroStep (rolePhase t r)) r
+
+roleMacroBackSquare : ∀ t r →
+  rolePhase (roleMacroBack t r) r ≡ nativeMacroBack (rolePhase t r)
+roleMacroBackSquare t r = rolePhaseReadback (nativeMacroBack (rolePhase t r)) r
+
+roleMacroUndo : ∀ t r → roleMacroBack (roleMacroNext t r) r ≡ t
+roleMacroUndo t r = rolePhaseInjective r
+  (trans (roleMacroBackSquare (roleMacroNext t r) r)
+    (trans (cong nativeMacroBack (roleMacroNextSquare t r))
+      (nativeMacroUndo (rolePhase t r))))
+
+roleMacroRedo : ∀ t r → roleMacroNext (roleMacroBack t r) r ≡ t
+roleMacroRedo t r = rolePhaseInjective r
+  (trans (roleMacroNextSquare (roleMacroBack t r) r)
+    (trans (cong nativeMacroStep (roleMacroBackSquare t r))
+      (nativeMacroRedo (rolePhase t r))))
+
+roleMacroActiveSquare : ∀ t r →
+  roleMacroActive (B.shift4 t) r ≡ roleMacroActive t (R.nextRole r)
+roleMacroActiveSquare t r = cong nativeMacroActive (rolePhaseShift t r)
+
+roleMacroEquivariance : ∀ t r →
+  roleMacroNext (B.shift4 t) r ≡ B.shift4 (roleMacroNext t (R.nextRole r))
+roleMacroEquivariance t r = rolePhaseInjective r
+  (trans (roleMacroNextSquare (B.shift4 t) r)
+    (trans (cong nativeMacroStep (rolePhaseShift t r))
+      (trans (sym (roleMacroNextSquare t (R.nextRole r)))
+        (sym (rolePhaseShift (roleMacroNext t (R.nextRole r)) r)))))
+
+roleMacroLength : B.T12 → R.Role → Nat
+roleMacroLength t r = nativeMacroLength (rolePhase t r)
+
+-- Each role's retained chart is a literal path of the original common
+-- dynamics, including zero-length inactive and two-step composite cases.
+roleMacroExpansion : ∀ t r →
+  iterate B.next (roleMacroLength t r) t ≡ roleMacroNext t r
+roleMacroExpansion B.t0 R.sign = refl
+roleMacroExpansion B.t0 R.object = refl
+roleMacroExpansion B.t0 R.interpretant = refl
+roleMacroExpansion B.t1 R.sign = refl
+roleMacroExpansion B.t1 R.object = refl
+roleMacroExpansion B.t1 R.interpretant = refl
+roleMacroExpansion B.t2 R.sign = refl
+roleMacroExpansion B.t2 R.object = refl
+roleMacroExpansion B.t2 R.interpretant = refl
+roleMacroExpansion B.t3 R.sign = refl
+roleMacroExpansion B.t3 R.object = refl
+roleMacroExpansion B.t3 R.interpretant = refl
+roleMacroExpansion B.t4 R.sign = refl
+roleMacroExpansion B.t4 R.object = refl
+roleMacroExpansion B.t4 R.interpretant = refl
+roleMacroExpansion B.t5 R.sign = refl
+roleMacroExpansion B.t5 R.object = refl
+roleMacroExpansion B.t5 R.interpretant = refl
+roleMacroExpansion B.t6 R.sign = refl
+roleMacroExpansion B.t6 R.object = refl
+roleMacroExpansion B.t6 R.interpretant = refl
+roleMacroExpansion B.t7 R.sign = refl
+roleMacroExpansion B.t7 R.object = refl
+roleMacroExpansion B.t7 R.interpretant = refl
+roleMacroExpansion B.t8 R.sign = refl
+roleMacroExpansion B.t8 R.object = refl
+roleMacroExpansion B.t8 R.interpretant = refl
+roleMacroExpansion B.t9 R.sign = refl
+roleMacroExpansion B.t9 R.object = refl
+roleMacroExpansion B.t9 R.interpretant = refl
+roleMacroExpansion B.t10 R.sign = refl
+roleMacroExpansion B.t10 R.object = refl
+roleMacroExpansion B.t10 R.interpretant = refl
+roleMacroExpansion B.t11 R.sign = refl
+roleMacroExpansion B.t11 R.object = refl
+roleMacroExpansion B.t11 R.interpretant = refl
+
+roleMacroReverseExpansion : ∀ t r →
+  iterate previous (roleMacroLength (roleMacroBack t r) r) t ≡ roleMacroBack t r
+roleMacroReverseExpansion B.t0 R.sign = refl
+roleMacroReverseExpansion B.t0 R.object = refl
+roleMacroReverseExpansion B.t0 R.interpretant = refl
+roleMacroReverseExpansion B.t1 R.sign = refl
+roleMacroReverseExpansion B.t1 R.object = refl
+roleMacroReverseExpansion B.t1 R.interpretant = refl
+roleMacroReverseExpansion B.t2 R.sign = refl
+roleMacroReverseExpansion B.t2 R.object = refl
+roleMacroReverseExpansion B.t2 R.interpretant = refl
+roleMacroReverseExpansion B.t3 R.sign = refl
+roleMacroReverseExpansion B.t3 R.object = refl
+roleMacroReverseExpansion B.t3 R.interpretant = refl
+roleMacroReverseExpansion B.t4 R.sign = refl
+roleMacroReverseExpansion B.t4 R.object = refl
+roleMacroReverseExpansion B.t4 R.interpretant = refl
+roleMacroReverseExpansion B.t5 R.sign = refl
+roleMacroReverseExpansion B.t5 R.object = refl
+roleMacroReverseExpansion B.t5 R.interpretant = refl
+roleMacroReverseExpansion B.t6 R.sign = refl
+roleMacroReverseExpansion B.t6 R.object = refl
+roleMacroReverseExpansion B.t6 R.interpretant = refl
+roleMacroReverseExpansion B.t7 R.sign = refl
+roleMacroReverseExpansion B.t7 R.object = refl
+roleMacroReverseExpansion B.t7 R.interpretant = refl
+roleMacroReverseExpansion B.t8 R.sign = refl
+roleMacroReverseExpansion B.t8 R.object = refl
+roleMacroReverseExpansion B.t8 R.interpretant = refl
+roleMacroReverseExpansion B.t9 R.sign = refl
+roleMacroReverseExpansion B.t9 R.object = refl
+roleMacroReverseExpansion B.t9 R.interpretant = refl
+roleMacroReverseExpansion B.t10 R.sign = refl
+roleMacroReverseExpansion B.t10 R.object = refl
+roleMacroReverseExpansion B.t10 R.interpretant = refl
+roleMacroReverseExpansion B.t11 R.sign = refl
+roleMacroReverseExpansion B.t11 R.object = refl
+roleMacroReverseExpansion B.t11 R.interpretant = refl
+
+-- A chart observes a different subset of native phases, not a different
+-- physical orbit. The counterexample forbids treating a single selected
+-- chart as a C3-stable global subobject.
+singleMacroChartNotC3Stable :
+  nativeMacroActive (B.shift4 B.t3) ≡ nativeMacroActive B.t3 → ⊥
+singleMacroChartNotC3Stable ()
+
+roleMacroAddressSquare : ∀ r →
+  Square.StageCommutingSquare B.T12 B.T12 B.T12 (V.TernaryAddress 3 2)
+roleMacroAddressSquare r = record
+  { toCoarse = λ t → iterate B.next (roleMacroLength t r) t
+  ; toFine = λ t → roleMacroNext t r
+  ; observeCoarse = configurationAddress
+  ; observeFine = configurationAddress
+  ; commute = λ t → cong configurationAddress (roleMacroExpansion t r) }
+
+-- Recover the original phase from the actual role-specific pointed
+-- chart and the role. This chart does not carry arbitrary braid framing.
+rolePointedPhase : B.T12 → R.Role → P.PointedNonary10
+rolePointedPhase t r = macroPointedPhase (rolePhase t r)
+
+roleReopenPointed : P.PointedNonary10 → R.Role → B.T12
+roleReopenPointed p r = rolePhaseUndo (pointedMacroPhase p) r
+
+rolePointedReadback : ∀ t r → roleMacroActive t r ≡ true →
+  roleReopenPointed (rolePointedPhase t r) r ≡ t
+rolePointedReadback t r a =
+  trans (cong (λ x → rolePhaseUndo x r) (pointedPhaseReopens (rolePhase t r) a))
+    (rolePhaseUndoReadback t r)
+
+rolePointedReverseReadback : ∀ p r →
+  rolePointedPhase (roleReopenPointed p r) r ≡ p
+rolePointedReverseReadback p r =
+  trans (cong macroPointedPhase (rolePhaseReadback (pointedMacroPhase p) r))
+    (phasePointedReopens p)
+
+rolePointedShift : ∀ t r →
+  rolePointedPhase (B.shift4 t) r ≡ rolePointedPhase t (R.nextRole r)
+rolePointedShift t r = cong macroPointedPhase (rolePhaseShift t r)
