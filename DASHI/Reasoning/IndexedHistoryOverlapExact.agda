@@ -1514,3 +1514,140 @@ module BranchingMediatedCarry (Node Gate : Set)
     field
       section : Section
       allowedAt : (g : Gate) → Allowed g (sourceAt section g)
+
+
+------------------------------------------------------------------------
+-- 3-6-9 spiral: the source stage graph owns structural edges; actual
+-- admission is supplied on the SAME fine states. A macro is a dependent
+-- composition of three receipts, not a new bypass edge. The 4-beat
+-- temporal quotient is separately non-equivariant at overflow.
+------------------------------------------------------------------------
+
+module StageSpiralBidi
+    (Fibre : Stage012.StageAtlasZeroToTwelve → Set)
+    (Admits : ∀ {s t} → StageEdges.GuardedStage012Edge s t →
+      Fibre s → Fibre t → Set) where
+
+  State : Set
+  State = Σ Stage012.StageAtlasZeroToTwelve Fibre
+
+  data Action : Set where
+    edgeAction : ∀ {s t} → StageEdges.GuardedStage012Edge s t → Action
+
+  beforeStage : Action → Stage012.StageAtlasZeroToTwelve
+  beforeStage (edgeAction {s = s} e) = s
+
+  Actual : State → Action → State → Set
+  Actual before (edgeAction {s = s} {t = t} e) after =
+    Σ (Fibre s) (λ x → Σ (Fibre t) (λ y →
+      (before ≡ (s , x)) × ((after ≡ (t , y)) × Admits e x y)))
+
+  system : PromotionDependency.DependentActionSystem State Action
+  system = record
+    { Precondition = λ x a → proj₁ x ≡ beforeStage a
+    ; Postcondition = Actual
+    ; actionLabel = λ _ → "original stage edge with supplied fine admission" }
+
+  witness : ∀ {s t} (e : StageEdges.GuardedStage012Edge s t)
+    (x : Fibre s) (y : Fibre t) → Admits e x y →
+    PromotionDependency.AdmissibleAction system (s , x) (edgeAction e)
+  witness {s} {t} e x y ok = record
+    { precondition = refl
+    ; after = t , y
+    ; postcondition = x , (y , (refl , (refl , ok)))
+    ; dependencyReceipt = "indexed source, target and actual admission retained" }
+
+  -- These are the two BIDI seam variables: the actual reached states,
+  -- not just their stage labels or a coarse phase.
+  Requirements : State → Action → Action → Action → State → Set
+  Requirements x a b c z =
+    Σ (PromotionDependency.AdmissibleAction system x a) (λ p →
+      Σ (PromotionDependency.AdmissibleAction system
+        (PromotionDependency.after p) b) (λ q →
+      Σ (PromotionDependency.AdmissibleAction system
+        (PromotionDependency.after q) c) (λ r →
+          PromotionDependency.after r ≡ z)))
+
+  Macro : State → Action → Action → Action → State → Set
+  Macro x a b c z = PromotionReach.Executes system
+    (a OrdList.∷ b OrdList.∷ c OrdList.∷ OrdList.[]) x z
+
+  forward : ∀ {x a b c z} → Requirements x a b c z → Macro x a b c z
+  forward (p , (q , (r , refl))) =
+    PromotionReach.executesCons p (PromotionReach.executesCons q
+      (PromotionReach.executesCons r PromotionReach.executesNil))
+
+  backward : ∀ {x a b c z} → Macro x a b c z → Requirements x a b c z
+  backward (PromotionReach.executesCons p (PromotionReach.executesCons q
+    (PromotionReach.executesCons r PromotionReach.executesNil))) =
+    p , (q , (r , refl))
+
+  backwardForward : ∀ {x a b c z} (w : Requirements x a b c z) →
+    backward (forward w) ≡ w
+  backwardForward (p , (q , (r , refl))) = refl
+
+  forwardBackward : ∀ {x a b c z} (w : Macro x a b c z) →
+    forward (backward w) ≡ w
+  forwardBackward (PromotionReach.executesCons p (PromotionReach.executesCons q
+    (PromotionReach.executesCons r PromotionReach.executesNil))) = refl
+
+  threeToSix : State → State → Set
+  threeToSix x y = Macro x
+    (edgeAction StageEdges.exposeCounterframe)
+    (edgeAction StageEdges.preserveTetralemma)
+    (edgeAction StageEdges.branchAfterDecision) y
+
+  sixToNine : State → State → Set
+  sixToNine x y = Macro x
+    (edgeAction StageEdges.inspectSheetExchange)
+    (edgeAction StageEdges.isolateResidual)
+    (edgeAction StageEdges.retainResidualInSynthesis) y
+
+  sevenToTen : State → State → Set
+  sevenToTen x y = Macro x
+    (edgeAction StageEdges.isolateResidual)
+    (edgeAction StageEdges.retainResidualInSynthesis)
+    (edgeAction StageEdges.admitExternalCoordinate) y
+
+  threeToNineRequirements : State → State → Set
+  threeToNineRequirements x z = Σ State (λ y →
+    threeToSix x y × sixToNine y z)
+
+  threeToNine : State → State → Set
+  threeToNine x z = PromotionReach.Executes system
+    (edgeAction StageEdges.exposeCounterframe OrdList.∷
+     edgeAction StageEdges.preserveTetralemma OrdList.∷
+     edgeAction StageEdges.branchAfterDecision OrdList.∷
+     edgeAction StageEdges.inspectSheetExchange OrdList.∷
+     edgeAction StageEdges.isolateResidual OrdList.∷
+     edgeAction StageEdges.retainResidualInSynthesis OrdList.∷ OrdList.[]) x z
+
+  compose369 : ∀ {x z} → threeToNineRequirements x z → threeToNine x z
+  compose369 (y , (PromotionReach.executesCons p
+    (PromotionReach.executesCons q
+      (PromotionReach.executesCons r PromotionReach.executesNil)) , suffix)) =
+    PromotionReach.executesCons p (PromotionReach.executesCons q
+      (PromotionReach.executesCons r suffix))
+
+  reopen369 : ∀ {x z} → threeToNine x z → threeToNineRequirements x z
+  reopen369 (PromotionReach.executesCons p (PromotionReach.executesCons q
+    (PromotionReach.executesCons r suffix))) =
+    PromotionDependency.after r ,
+      (PromotionReach.executesCons p (PromotionReach.executesCons q
+        (PromotionReach.executesCons r PromotionReach.executesNil)) , suffix)
+
+  reopenCompose369 : ∀ {x z} (w : threeToNineRequirements x z) →
+    reopen369 (compose369 w) ≡ w
+  reopenCompose369 (y , (PromotionReach.executesCons p
+    (PromotionReach.executesCons q
+      (PromotionReach.executesCons r PromotionReach.executesNil)) , suffix)) = refl
+
+  composeReopen369 : ∀ {x z} (w : threeToNine x z) →
+    compose369 (reopen369 w) ≡ w
+  composeReopen369 (PromotionReach.executesCons p (PromotionReach.executesCons q
+    (PromotionReach.executesCons r suffix))) = refl
+
+  -- No identification of same stage with same fine state: a closed
+  -- execution must return to the actual original state.
+  ClosedExecution : OrdList.List Action → State → Set
+  ClosedExecution actions x = PromotionReach.Executes system actions x x
