@@ -56,14 +56,14 @@ function joint(G,K,st,cap=1000000){
  function out(ref){return {status:ref===null?"UNKNOWN":"CORE",ref,proof,T}}
  try{
   let M=new Map();for(let z of K.unique){pay();T.projectionChecks++;if(z.e&X)continue;let d=z.e&A;if(!d)return out(z.ref);insert(M,d,z.e,z.ref)}
-  while(true){T.rounds++;let kill=Array(G.m).fill(null);
+  while(true){T.rounds++;let kill=Array(G.m).fill(null),killMask=0n;
    for(let z of M.values()){
     let h=G.all;for(let j of ids(z.d)){pay();T.conflictIntersections++;h&=G.conf[j]&~bit(j);if(!h)break}
-    for(let j of ids(h&A)){pay();T.killWrites++;if(kill[j]===null)kill[j]=z.ref}
+    for(let j of ids(h&A)){pay();T.killWrites++;if(kill[j]===null){kill[j]=z.ref;killMask|=bit(j)}}
    }
-   let next=new Map(),changed=false;
+   if(!killMask)return out(null);let next=new Map(),changed=false;
    for(let z of M.values()){
-    let branches=[];for(let j of ids(z.d)){pay();T.domainChecks++;if(kill[j]!==null)branches.push({j,ref:kill[j]})}
+    pay();T.domainChecks++;let branches=ids(z.d&killMask).map(j=>({j,ref:kill[j]}));
     if(!branches.length){insert(next,z.d,z.e,z.ref);continue}
     changed=true;pay(branches.length);let e=discharge(G,z.e,branches,lookup),ref="local:"+proof.length;
     let d=e&A,removed=G.columns(branches.map(b=>b.j));ck(!(e&X)&&d===(z.d&~removed),"strict projected discharge");
