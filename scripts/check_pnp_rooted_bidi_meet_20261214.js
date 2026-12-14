@@ -87,18 +87,18 @@ function wideRootedCampaign(Bidi,cap=2000000){
  let S={n,C,post},seed=opt.seed,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n},order=C.map((_,i)=>i);
  for(let i=order.length-1;i>0;i--){let j=rnd(i+1);[order[i],order[j]]=[order[j],order[i]]}
  let paid=new Set(),X=[];for(let i of order)if(C[i].every(r=>!paid.has(r))){X.push(i);for(let r of C[i])paid.add(r)}
- function run(support,memo){
+ function run(support,memo,factor=false){
  let x=X.slice(),used=n+C.length*4+order.length,repairs=0,nodes=0,pruned=0,hits=0,status="UNKNOWN";
  while(x.length*3<n&&used<cap){
  let p=new Set(x.flatMap(i=>C[i]));used+=n+3*x.length;let h=Array.from({length:n},(_,i)=>i).find(i=>!p.has(i));
  if(used>cap){used=cap;break}
- let z=rootedMeet(S,x,h,cap-used,{support,memo});used+=z.work;nodes+=z.nodes;pruned+=z.pruned;hits+=z.hits;
+ let z=rootedMeet(S,x,h,cap-used,{support,memo,factor});used+=z.work;nodes+=z.nodes;pruned+=z.pruned;hits+=z.hits;
  if(z.status!=="POINT"){status=z.status;break}x=z.chosen;repairs++;
  }
  if(x.length*3===n){let p=Bidi.replay(S,x);if(p.some(i=>i<0))throw Error("witness");status="WITNESS"}
  return {status,best:x.length,work:used,repairs,nodes,pruned,hits};
  }
- data.push({n,degree:C.length*3/n,seed:opt.seed,initial:X.length,plain:run(false,false),memo:run(false,true),support:run(true,true)});return {};
+ data.push({n,degree:C.length*3/n,seed:opt.seed,initial:X.length,plain:run(false,false),memo:run(false,true),support:run(true,true),factor:run(true,true,true)});return {};
  });
  return data;
 }
