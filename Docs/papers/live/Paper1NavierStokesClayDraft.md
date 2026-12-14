@@ -1036,3 +1036,8 @@ On original energy-tree split x=b_L,y=b_R and positive weights a_L,a_R, exact ga
 ### Portfolio pass 76 — joint defect and sharp phase contraction (14 December 2026)
 
 Original pruning score telescopes S(P)=S_root+sum split gains. Conservation-constrained gain intervals from pass75 allow H15 lower/upper total-gain DP; common root cancels exactly in regret U_gain-L_gain. 300 exact pruning checks; no greedy optimality or actual mixed singular helicity closure. [Proof and source scope](https://github.com/chboishabba/dashi_agda/blob/a42710d18a386e74d1e16dea72b02bd44daa81cc/Docs/proofs/Portfolio76JointDefectSharpPhase20261214.md).
+
+
+### Portfolio pass 77 — released demand and cut-stable phase deficit (14 December 2026)
+
+For fixed candidate pruning P, shared split gains cancel exactly against any competitor Q. Exact interval-box worst-case regret is one H15 DP with lower weights on P split nodes, upper elsewhere, minus P lower gain. 300 exact controls over all128 corners; upper enclosure for actual correlated energy masses, no minimax or mixed diffuse singular helicity closure. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/38a752388f904cb068eb2575d43d6d9b813c4ecb/Docs/proofs/Portfolio77ReleasedDemandContrastStability20261214.md).

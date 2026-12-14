@@ -2091,3 +2091,8 @@ TG152 exact virial cancels same-side traces, not mixed exterior response. Condit
 ### Portfolio pass 76 — joint defect and sharp phase contraction (14 December 2026)
 
 TG158 actual joint ternary phase affinity improves from F<=M-|Z|²/(2M) to sharp F<=M-2|Z|²/(3M) (equality p/M=(2/3,1/6,1/6)). Apply per v fibre of actual A_k comparison; character deficit increased by 4/3, leakage/thermal pinching/offset cost unchanged. 1000 exact square-population controls. Actual physical compensator, joint masses, signed low-band interaction and common B2/L5 margin remain unpaid. Both Clay flags false. [Proof and source scope](https://github.com/chboishabba/dashi_agda/blob/a42710d18a386e74d1e16dea72b02bd44daa81cc/Docs/proofs/Portfolio76JointDefectSharpPhase20261214.md).
+
+
+### Portfolio pass 77 — released demand and cut-stable phase deficit (14 December 2026)
+
+TG159 actual local relative actor and uncut twist z>=q M/6. Pass76 sharp deficit gives G(S)<=(1-q²/54)M. On admitted total spectral cut Q, omitted marked mass ell=||(1-Q)SH||², joint square-root population reverse triangle gives sqrt(Delta_Q)>=(sqrt(Delta)-sqrt(3ell/2))_+. Thus ell<=q²M/324 implies G(S_Q)<=M_Q-q²M/216. No finer packet or padded D-relative inference; actual Wilson cut mass and contrast-weighted sector payment remain open. 500 finite controls, both Clay flags false. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/38a752388f904cb068eb2575d43d6d9b813c4ecb/Docs/proofs/Portfolio77ReleasedDemandContrastStability20261214.md).

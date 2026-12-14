@@ -734,3 +734,8 @@ Actual approximate inverse X on admitted finite square chart, R=I-gX. 3N(R)<1 ad
 ### Portfolio pass 76 — joint defect and sharp phase contraction (14 December 2026)
 
 Admitted chart inverse refinement X+=2X-XgX preserves symmetry and squares actual residual R+=R², both left/right. Existing Gevrey product norm yields 3N(R_j)<=(3N(R_0))^(2^j) under small residual guard. 300 exact noncommuting symmetric matrix controls; actual chart norms, signature and continuum dynamics separate. [Proof and source scope](https://github.com/chboishabba/dashi_agda/blob/a42710d18a386e74d1e16dea72b02bd44daa81cc/Docs/proofs/Portfolio76JointDefectSharpPhase20261214.md).
+
+
+### Portfolio pass 77 — released demand and cut-stable phase deficit (14 December 2026)
+
+Admitted finite symmetric g and symmetric approximate inverse X, R=I-gX, norm guard ||R||op<1 or admitted Neumann condition. Symmetric nonsingular path X(t)=g^-1(I-tR) certifies X has same inertia as g. 279 exact nonsingular matrix determinant controls, 21 singular inputs skipped; physical chart and continuum admission separate. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/38a752388f904cb068eb2575d43d6d9b813c4ecb/Docs/proofs/Portfolio77ReleasedDemandContrastStability20261214.md).

@@ -1062,3 +1062,8 @@ Actual #1598/#1597 17-edge guarded stage graph, exact C12 Fourier conjugation ov
 ### Portfolio pass 76 — joint defect and sharp phase contraction (14 December 2026)
 
 Actual #1597 independent polynomial rank r dual-line histograms invert via exact Z[zeta3] tensor butterflies, O(r3^r) ring inversion operations not O(r3^(2r)); acquisition and witness costs separate. Independently acquire13 actual line histograms of literal95-state donor using63 blocks;27 butterflies recover all27 exact bins of mass3^95. Actual #1598 integer [111] key has19 values, unscaled mod3 key9 fibres of3, scaled Euclidean map mod3 rank1/3 fibres of9. No identification of physical, modular, Monster or source cipher actions. Prior independent RH selected-W and FarExact open. [Proof and source scope](https://github.com/chboishabba/dashi_agda/blob/a42710d18a386e74d1e16dea72b02bd44daa81cc/Docs/proofs/Portfolio76JointDefectSharpPhase20261214.md).
+
+
+### Portfolio pass 77 — released demand and cut-stable phase deficit (14 December 2026)
+
+Fixed original coefficient chart and selected joint rank r, nonconstant phase coefficient edit matrix E rank d. Dual s annihilating E retains line histogram up to known constant shift; (3^(r-d)-1)/2 nonzero projective lines certified reusable. Actual95-state donor edit x0 in phase0 retains4/13 lines, other9 changed; exact separate63-block line convolutions. Witness reopening/source chart guards separate. Not native cache integration, authentic Monster source or physical phase. Prior independent RH selected-W/FarExact and JMD integer/modular boundary unchanged. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/38a752388f904cb068eb2575d43d6d9b813c4ecb/Docs/proofs/Portfolio77ReleasedDemandContrastStability20261214.md).
