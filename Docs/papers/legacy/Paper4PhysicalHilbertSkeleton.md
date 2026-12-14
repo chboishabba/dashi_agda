@@ -907,3 +907,9 @@ Literal A^T W A positive definite for W>0 and complete balanced injective map. I
 Fixed SPD cubic metric and old locks give KKT tangent v for a new original lock a. sigma=a^T v=v^T Gv; positive sigma yields exact p'=p+(delta/sigma)v and energy increment delta^2/sigma. 984 incremental checks agree with fresh KKT. No physical Hilbert admission.
 
 [Proof and source ledger](../../proofs/Portfolio82AdaptiveRealization20261214.md).
+
+### Portfolio pass 83 — indexed joint acquisition (14 December 2026 UTC)
+
+On fixed weighted balanced carrier, P maps covectors to G-Riesz tangent representatives, BP=0, PGP=P. Exact rank-one update after independent lock; 2160 fresh optimum comparisons and77760 operator checks, no physical Hilbert admission.
+
+[Proof and source ledger](../../proofs/Portfolio83IndexedAcquisition20261214.md).

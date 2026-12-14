@@ -834,3 +834,9 @@ Weighted protected repair retains original lock/refusal distinction and minimize
 Incremental protected read updates preserve the old tangent: zero sigma admits unchanged optimum only when new demand already agrees; otherwise original lock incompatibility. Positive sigma supplies exact minimum repair. No local net or transportable sector realization.
 
 [Proof and source ledger](../../proofs/Portfolio82AdaptiveRealization20261214.md).
+
+### Portfolio pass 83 — indexed joint acquisition (14 December 2026 UTC)
+
+Cached constrained inverse preserves all old protected reads, dependent lock refusal and strict positive energy increment at original coordinate scope. No local net or transportable sector realization.
+
+[Proof and source ledger](../../proofs/Portfolio83IndexedAcquisition20261214.md).

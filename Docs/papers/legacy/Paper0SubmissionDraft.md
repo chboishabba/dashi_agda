@@ -648,3 +648,9 @@ Original protected repair has a unique weighted optimum on the admitted balanced
 The original weighted protected optimum admits an exact incremental lock update via the constrained tangent and a positive scalar Schur payment. A zero tangent distinguishes redundant from inconsistent requirements. No physical margin follows.
 
 [Proof and source ledger](../../proofs/Portfolio82AdaptiveRealization20261214.md).
+
+### Portfolio pass 83 — indexed joint acquisition (14 December 2026 UTC)
+
+The fixed positive weighted protected repair now retains a constrained inverse P and exact rank-one tangent update P'=P-vv^T/sigma; independent locks reduce tangent rank, redundant locks leave P unchanged. Exact original-coordinate acceptance, not physical margin.
+
+[Proof and source ledger](../../proofs/Portfolio83IndexedAcquisition20261214.md).

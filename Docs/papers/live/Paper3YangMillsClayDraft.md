@@ -2126,3 +2126,9 @@ TG177 at b2ae4d60 integrates the actual fixed signed shell response as Tr T(Gamm
 TG178 optimal endpoint PSD split, TG179 electric character visits and TG180 conditional connected lower Casimir tail at aa3e0f55. Combined two-sided cut error <=(13n/100)50^(-k)/(1-1/50) at EV2/EC4/TB2 admitted scope. Exact revelation of a small remote correction need not be local; fixed local field and conditional tail payment retained. Actual neutral scalar propagation and common B2/L5 open; both flags false, no extra terminal.
 
 [Proof and source ledger](../../proofs/Portfolio82AdaptiveRealization20261214.md).
+
+### Portfolio pass 83 — indexed joint acquisition (14 December 2026 UTC)
+
+TG181–185 at 697cee41: complete magnetic return retained; fixed open patch neutral gap and auxiliary compact rotor characterwise gap do not give uniform original physical rate. Static center-sector covariance cancels; periodic winding induced mixed Hessian retains torque covariance. TG185 same leading beta/8-11 log L/(24 pi^2) quartic and finite-frequency kinetic terms cancel at matched slope; fixed-box remainder not uniform. Actual full marked nonlinear remainder, radial/nonconstant coupling and original B2/L5 common rate OPEN. Both flags false; no new terminal.
+
+[Proof and source ledger](../../proofs/Portfolio83IndexedAcquisition20261214.md).

@@ -769,3 +769,9 @@ The admitted finite-rank singular Schur direction maps remain unchanged. Positiv
 For a fixed admitted positive metric on the literal cubic repair chart, a new lock is lowered through the old constrained tangent with exact energy increment delta^2/sigma. This is not a positive definite replacement for the physical Lorentzian metric. Existing singular Schur kernel maps preserved.
 
 [Proof and source ledger](../../proofs/Portfolio82AdaptiveRealization20261214.md).
+
+### Portfolio pass 83 — indexed joint acquisition (14 December 2026 UTC)
+
+Cached constrained inverse on admitted SPD cubic chart gives exact rank-one lock update and PGP=P. This is not a positive definite replacement for the original Lorentzian metric or a continuum evolution. Existing finite-rank singular Schur witnesses retained.
+
+[Proof and source ledger](../../proofs/Portfolio83IndexedAcquisition20261214.md).

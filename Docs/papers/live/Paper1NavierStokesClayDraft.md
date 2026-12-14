@@ -1071,3 +1071,9 @@ Two-partition conserved fixed-comparator regret is exactly min-cost flow with si
 Finite history-complete experiment planning now admits an exact positive-cost adversarial-successor strategy or losing trap (802 systems). This is a selected resource/experiment receiver, not physical control or NS regularity. The two-partition conserved-regret result remains admitted only on its original gain carrier.
 
 [Proof and source ledger](../../proofs/Portfolio82AdaptiveRealization20261214.md).
+
+### Portfolio pass 83 — indexed joint acquisition (14 December 2026 UTC)
+
+Finite stochastic action kernels admit the coarsest stable consumer partition preserving original observations, availability, costs and transition block probabilities. This is a conditional resource/experiment receiver; no physical calibration, statistical coverage or NS regularity. Existing conserved-regret and physical gain boundaries preserved.
+
+[Proof and source ledger](../../proofs/Portfolio83IndexedAcquisition20261214.md).
