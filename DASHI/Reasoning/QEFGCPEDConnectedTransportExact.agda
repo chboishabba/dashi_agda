@@ -1029,3 +1029,113 @@ sameBareEndpointNotSameFraming = Framing.differentFraming
 framingCollision : Framing.forgetFraming Framing.untwisted ≡
   Framing.forgetFraming Framing.oneFullTurn
 framingCollision = Framing.sameEndpoint
+
+------------------------------------------------------------------------
+-- Actual local star data: retain one local site and the opposite endpoint
+-- for each incident edge. Ordered restriction depends on incidence.
+-- This does not require unequal role sites to be equal.
+------------------------------------------------------------------------
+
+record LocalFrame (v : R.Vertex) : Set where
+  field
+    localSite : B.Site
+    adjacentSite : (e : R.Edge) → R.DiagramIncidence v e → B.Site
+
+open LocalFrame public
+
+restrictLocal : ∀ {v e} → R.DiagramIncidence v e → LocalFrame v → B.Site × B.Site
+restrictLocal (R.atStart e) row = localSite row , adjacentSite row e (R.atStart e)
+restrictLocal (R.atEnd e) row = adjacentSite row e (R.atEnd e) , localSite row
+
+localFabric : H.TypedHyperfabric R.Vertex R.Edge
+localFabric = R.diagramFabric LocalFrame (λ _ → B.Site × B.Site) restrictLocal
+
+neighborAt : ∀ x {v e} → R.DiagramIncidence v e → B.Site
+neighborAt x (R.atStart e) = portSite (port x (R.edgeEnd e))
+neighborAt x (R.atEnd e) = portSite (port x (R.edgeStart e))
+
+localFrameAt : ∀ x v → LocalFrame v
+localFrameAt x v = record
+  { localSite = portSite (port x v)
+  ; adjacentSite = λ e m → neighborAt x m }
+
+localRestrictionsAgree : ∀ x {v e} (m : R.DiagramIncidence v e) →
+  restrictLocal m (localFrameAt x v) ≡ edgeSites x e
+localRestrictionsAgree x (R.atStart e) = refl
+localRestrictionsAgree x (R.atEnd e) = refl
+
+localSection : Clock → H.GlobalSection localFabric
+localSection x = record
+  { vertexValue = localFrameAt x
+  ; edgeValue = edgeSites x
+  ; compatible = localRestrictionsAgree x
+  ; sectionReceipt = "Ordered endpoint pairs agree at both ends; local sites are not identified." }
+
+readStar : H.GlobalSection localFabric → B.Triple B.Site
+readStar s = B.triple
+  (localSite (H.vertexValue s (R.vertex R.forward R.sign)))
+  (localSite (H.vertexValue s (R.vertex R.forward R.object)))
+  (localSite (H.vertexValue s (R.vertex R.forward R.interpretant)))
+
+starReadsConfiguration : ∀ x → readStar (localSection x) ≡ B.configuration (phase x)
+starReadsConfiguration x with B.configuration (phase x)
+... | B.triple a b c = refl
+
+starReadsPhase : ∀ x → readPhase (readStar (localSection x)) ≡ just (phase x)
+starReadsPhase x = trans (cong readPhase (starReadsConfiguration x)) (phaseReadback (phase x))
+
+-- Consecutive role edges move real data; orientation pairing is at the
+-- same site and is not a second physical strand.
+converseEdgeSameSite : ∀ x r →
+  edgeSites x (R.conversePair r) ≡
+  (readRole r (B.configuration (phase x)) , readRole r (B.configuration (phase x)))
+converseEdgeSameSite x r = refl
+
+signObjectEdgeChanges :
+  edgeSites initial (R.triangleEdge R.forward R.sign) ≡
+  edgeSites (atTick 5) (R.triangleEdge R.forward R.sign) → ⊥
+signObjectEdgeChanges ()
+
+-- A naive identity restriction on raw sites would wrongly identify
+-- distinct role positions. It cannot represent the original slice.
+identitySiteFabric : H.TypedHyperfabric R.Vertex R.Edge
+identitySiteFabric = R.diagramFabric (λ _ → B.Site) (λ _ → B.Site) (λ _ s → s)
+
+noIdentitySiteSection : (s : H.GlobalSection identitySiteFabric) →
+  H.vertexValue s (R.vertex R.forward R.sign) ≡ B.TL →
+  H.vertexValue s (R.vertex R.forward R.object) ≡ B.BR → ⊥
+noIdentitySiteSection s signAt objectAt = differentSites
+  (trans (sym signAt)
+    (trans (H.compatible s (R.atStart (R.triangleEdge R.forward R.sign)))
+      (trans (sym (H.compatible s (R.atEnd (R.triangleEdge R.forward R.sign))))
+        objectAt)))
+  where
+    differentSites : B.TL ≡ B.BR → ⊥
+    differentSites ()
+
+-- Recover the selected complete port from the actual star section plus
+-- the pointed stage coordinate and role. No independently asserted phase.
+restoreFromStar : P.PointedNonary10 → H.GlobalSection localFabric →
+  R.Role → Maybe Port
+restoreFromStar p s r with readPhase (readStar s)
+... | nothing = nothing
+... | just t = just (restorePort p t r)
+
+restoreFromStarReadback : ∀ p →
+  restoreFromStar (pointedCoordinate p) (localSection (portClock p))
+    (R.Vertex.role (vertex p)) ≡ just p
+restoreFromStarReadback p
+  rewrite starReadsPhase (portClock p) =
+  cong just (restorePortReadback p)
+
+restoreFromAddress : P.PointedNonary10 → V.TernaryAddress 3 2 → R.Role → Maybe Port
+restoreFromAddress p a r with addressPhase a
+... | nothing = nothing
+... | just t = just (restorePort p t r)
+
+restoreFromAddressReadback : ∀ p →
+  restoreFromAddress (pointedCoordinate p) (configurationAddress (phase (portClock p)))
+    (R.Vertex.role (vertex p)) ≡ just p
+restoreFromAddressReadback p
+  rewrite addressPhaseReadback (phase (portClock p)) =
+  cong just (restorePortReadback p)
