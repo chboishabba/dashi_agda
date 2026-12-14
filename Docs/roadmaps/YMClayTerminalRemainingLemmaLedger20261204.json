@@ -3279,5 +3279,16 @@
     "validation": "54198 locally executed exact rational assertions PASS; blob 96d25200358e2c5906cf0b8402d2ce5c4d26dc8e; no continuous integration/kernel",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "latestLocalActorTG159": {
+    "entryHead": "7a902b23b4359b92c60578c86aaf26c7bfa9664d",
+    "owner": "Docs/physics/YMClayP408LocalActorCrossings20261214.md",
+    "status": "partialPaid",
+    "derived": "Private-loop actor and uniform uncut character on the UV calendar, hard and smooth packet costs, trimmed two-offset contrast sandwich",
+    "pruned": "Uncut twist and conditional variance alone imply a uniform padded margin",
+    "remaining": "B2/L5 calibrated Wilson contrast share across all absolute bands and TG141 OG5 dependencies",
+    "validation": "Local Python and SymPy. Lean and Agda source only. No continuous Wilson integration.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }

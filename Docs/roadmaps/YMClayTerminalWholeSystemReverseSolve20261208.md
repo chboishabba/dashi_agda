@@ -1347,3 +1347,36 @@ The component dependencies below keep the physical estimate separate from the co
 ### TG156 — relative phase/energy fibres and actual marked occupation
 
 [Analytical owner](../physics/YMClayP408RelativePhaseOccupation20261214.md). PO1–9 use the user-supplied geometry/Monster viewers as inspiration (native addresses versus projected fibres, relative rather than independent C3 actions; no physical Monster identification), original hyperfabric owners, TG84–85, TG145 and TG155. Exact original BC5 D/E weights factor through geometric mean of the two original normalized occupations times the actual relative-energy sinh factors and unequal-pad tilt. Match energy packets by the permitted physical spatial charge, retain the native offset-boundary reopening fraction 1-|E_i-E_j|/Delta, and bound by the matched endpoint mark affinity. Normal charged multiplication yields exact deficit M−sum sqrt(m_q m_(q-c))=(1/2)sum (sqrt(m_q)−sqrt(m_(q-c)))²>=|z|²/(2M) for c!=0, z the actual marked character trace. The uncut z is a positive literal Wilson twisted-seam trace, with crude exp(-2 beta n_link) lower relative to uncut mark mass; energy-cut trace positivity not assumed. PO7 allocates the original positive folded row moment across packets before Holder, giving the complete mixed-row matched occupation/moment affinity with original width/padding factor. Common actually conserved spectator labels cancel on the independent diagnostic with active-relative/uncut energy, not a total-energy high cut. PO9 forces a relative marked phase-energy affinity if a high-high near-static share of slow D survives. Actual relative marked trace/moment upper, calibrated collective signed response and common B2/L5 remain OPEN or direct P.408; no new compulsory phase criterion. 54,198 locally executed exact rational assertions PASS, matching blob 96d25200358e2c5906cf0b8402d2ce5c4d26dc8e, rational radical enclosures; no continuous Wilson integration/kernel. All 60 historical rows retained; both flags false.
+
+### TG159 — local rotation and two energy cuts
+
+14 December 2026 · [Proof and two diagrams](../physics/YMClayP408LocalActorCrossings20261214.md) · [TG157](../physics/YMClayP408RelativeTwistLeakage20261214.md) · [TG158](../physics/YMClayP408JointPhasePinching20261214.md)
+
+1. **Derived on the stated microscopic calendar.** Private-loop rotation gives a gauge-compatible relative actor, positive uniform endpoint affinity and uniform uncut joint character loss. The energy-cut comparison now has a smooth collar estimate and an exact sharp-cut alternative using two independent shifts.
+2. **Pruned.** For the trimmed two-shift rule, the normalized observer tends to the original high-band share along any slow sequence at bounded physical ratios. Even a uniformly visible twist with zero leakage can coexist with a vanishing padded ratio. Further phase subdivisions by themselves cannot exclude that sequence.
+3. **P0 open.** Return to [TB1–5](../physics/YMClayP408TerminalBandCut20261214.md) and the [signed midpoint calculation](../physics/YMClayP408MidpointVirial20261214.md). For the actual calibrated fixed-smear Wilson family, prove D_far ≥ δ D for the transitions with b a |ΔE| ≥ η, with η,δ positive and common for the admitted group, or directly prove E ≥ δ_G D. Include low and mixed absolute energies, unequal pads and path insertions. These are sufficient routes to the same dynamical goal. A direct P.408 proof also suffices.
+4. **Acceptance.** Preserve the [TG141 OG5 crosswalk](../physics/YMClayP408OverlapLoopGram20261214.md). A0.1 applicability, A0.2/C1 same-family reconstruction, G1 group coverage, H04–06 synthesis and V01–04 review remain separate. B1/B3 remain at their conditional scope. No promotion from finite checks.
+
+The component view keeps the original normalization at both measurements.
+
+```plantuml
+@startuml
+title TG159 measurement dependencies
+package "Original Wilson family" {
+  [Transfer and slice mark] as K
+  [Uniform local moments] as UV
+}
+package "Measurements" {
+  [Local rotation] as W
+  [Two shifted energy grids] as B
+  [Padded contrast and acceleration] as D
+}
+K --> W
+UV --> W
+K --> B
+K --> D
+B --> D : estimates the same near pairs
+W --> [Uncut loss] : microscopic mark
+D --> [B2 and L5] : requires uniform lower bound
+@enduml
+```
