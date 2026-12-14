@@ -375,3 +375,8 @@ User-supplied architecture review: paths are pointwise syntheses of retained com
 
 [Proof and verification](../proofs/Portfolio64CubicProjectionRamifiedFFTPlaneSaturation20261213.md): aggregate atomic energy budget, conditional all-order spatial receiver, literal cubic coercive correction, full actual ramified finite Fourier recursion and equal projected rank-two plane absorption. Original specialist coherent return and physical metric retained, not promoted. Canonical arithmetic and PNP updated separately. No native/kernel/typeset acceptance.
 
+### Portfolio pass 80 — constructive compatibility (14 December 2026)
+
+Pass80: cross-paper constructive compatibility ledger; original cubic witnesses or cycle/balance obstruction, two-partition conservation flow/cut, finite-rank singular chart direction, named demand exclusion and conjunctive policy restriction. PNP historical75/75 locally per specialist ledger, full64 and C1 remain open; TG176 nonresonant reconstruction not physical margin. Canonical specialist ownership retained.
+
+[Proof and source ledger](../proofs/Portfolio80ConstructiveCompatibility20261214.md).

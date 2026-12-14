@@ -2335,3 +2335,9 @@ Original source requirements are protected through finite nullspace repair, scop
 Balanced cubic potentials expose cycle and balance requirements; guarded shortest observation words provide finite backward witnesses. Specialist ancestor reuse resolves15 additional historical PNP queries; selected pair bounds zero on29 remaining. No physical or polynomial endpoint.
 
 [Proof and source ledger](../../../proofs/Portfolio79BalancedPotentialCollectiveAcquisition20261214.md).
+
+### Portfolio pass 80 — constructive compatibility (14 December 2026)
+
+Original protected cubic reads now have constructive rational witnesses or signed cycle/balance annihilators (8962 exact fixtures). Two-partition conservation admits an original flow or cut certificate (700 fixtures). Specialist reports75/75 historical PNP conditioned refusals locally; final binaries not remotely replayed; full64/C1 open. TG176 pays scoped nonresonant mark reconstruction, not signed resonant physical attenuation. No physical or universal complexity promotion.
+
+[Proof and source ledger](../../../proofs/Portfolio80ConstructiveCompatibility20261214.md).

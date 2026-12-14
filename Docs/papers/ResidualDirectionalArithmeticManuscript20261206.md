@@ -227,3 +227,9 @@ For admitted finite deterministic directional actions, distinguish undefinedness
 Declared finite deterministic directional actions admit shortest separating words by reverse pair-graph reachability, preserving original action labels and definedness. No reel or relational admission.
 
 [Proof and source ledger](../proofs/Portfolio79BalancedPotentialCollectiveAcquisition20261214.md).
+
+### Portfolio pass 80 — constructive compatibility (14 December 2026)
+
+Conjunctive finite observer restrictions admit exactly demands constant on the connected components of the union of their fibres, not independent permission aggregation. Original partial actions and representative readback remain guarded; no reel semantic or relational admission.
+
+[Proof and source ledger](../proofs/Portfolio80ConstructiveCompatibility20261214.md).

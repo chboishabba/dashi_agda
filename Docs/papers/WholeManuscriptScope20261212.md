@@ -255,3 +255,9 @@ Pass78: original positive-boundary proof replay 48,880 nodes/29 roots; seed369 s
 Pass79: 30 recent PR records/10 heads. TG171 sharp optional scalar basin corrects initial/final threshold; B2/L5 open. Specialist PNP15 additional conditioned refusals,46/75 cumulative across policies,29 UNKNOWN. Actual91299 proof-node replay, all single and selected40-clause pair resource tests zero on29 states. Literal first-Tits full balanced potential graph K3,3,3, arbitrary locks via cycle consistency and two balance rows; exhaustive397593 exact ranks,130320/296010 size-six full rank. 400 guarded shortest-word fixtures/24482 ordered pairs and400 disjoint-resource regret fixtures. Finite-rank chart Schur inertia analytical only. No physical/Clay promotion, native/kernel/CI or typeset acceptance. Canonical specialist ownership, historical/collaborative scope unchanged; no exhaustive sibling inventory.
 
 [Proof and source ledger](../proofs/Portfolio79BalancedPotentialCollectiveAcquisition20261214.md).
+
+### Portfolio pass 80 — constructive compatibility (14 December 2026)
+
+Pass80: six inspected PR heads; PNP specialist ledger reports75/75 historical conditioned queries complete locally (final proof binaries not remotely replayed), reopened bank316->388 remains UNKNOWN at3M, no full64/C1 closure. TG176 scoped nonresonant reconstruction paid, signed resonant physical attenuation open. Exact rational protected witnesses/dual certificates8962 fixtures, original named demand exclusions1200, two-partition overlapping conservation700. GR singular Schur kernel and common-policy component criterion analytical. No native/kernel/CI/typeset or physical/complexity promotion. Canonical Paper11 and Pleccative specialist ownership retained; no exhaustive sibling inventory.
+
+[Proof and source ledger](../proofs/Portfolio80ConstructiveCompatibility20261214.md).
