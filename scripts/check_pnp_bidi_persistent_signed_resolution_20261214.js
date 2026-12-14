@@ -133,4 +133,30 @@ function campaign(K){
   ck(s.verifyProof(),"resolution replay");T.proofs++;T.learned+=s.stats().learned;T.resolutions+=s.stats().resolutions;T.sources++;
  }return T;
 }
-module.exports={originalCNF,coreClause,session,campaign};if(require.main===module)console.log(JSON.stringify(campaign({session})));
+function actualReplay(sources,ret,prior,refresh,weld,K,limit=25000000,queryCap=500000){
+ let results=[],ck=(v,s)=>{if(!v)throw Error(s)},same=(a,b)=>a.length===b.length&&a.every(x=>b.includes(x));
+ for(let {seed,n,C} of sources){let hash=2166136261;for(let a of C)for(let r of a)hash=Math.imul(hash^r,16777619)>>>0;ck(hash===[1802515415,2953556593][seed-369],"source fingerprint");
+  let carriers=ret.find(x=>x.seed===seed).closure.queue.map(x=>x.P),p=prior.find(x=>x.seed===seed),initial=[...new Set(carriers.flat())],states=new Map(),index=0;
+  for(let a of p.attempts){let pins=carriers[a.i].slice(),B=new Set(initial);for(let h of a.trail){if(h.status==="UNKNOWN")states.set(index,{pins:pins.slice(),bank:[...B],i:a.i,oldWork:h.work});for(let x of h.actions){if(x.kind==="release")pins=pins.filter(j=>j!==x.j);else B.add(x.j)}index++}}
+  let point=new Map(),bySchedule=new Map();for(let schedule of refresh){let q=schedule.results.find(x=>x.seed===seed);for(let d of q.details){let Y=d.lift?.point?.chosen;if(!Y)continue;bySchedule.set(schedule.opt.name+":"+d.index,Y);if(!point.has(d.index)||Y.length<point.get(d.index).length)point.set(d.index,Y)}}
+  let cores=[],seedWork=0,seen=new Set(),old=weld.find(x=>x.seed===seed);for(let q of old.unionResults){let st=states.get(q.index),Y=bySchedule.get(q.schedule+":"+q.index),bank=[...new Set(carriers[st.i].concat(Y))].sort((a,b)=>a-b);
+   ck(bank.length===q.bank&&q.status==="CORE","seed scope");let ses=S.mixedSession(n,C,100000),z=ses.solve(st.pins,bank,ses.left);seedWork+=ses.work;ck(z.status==="CORE"&&same(z.plus,q.plus)&&same(z.minus,q.minus),"rederive source seed");
+   let key=K.coreClause(z).sort((a,b)=>a-b).join(",");if(!seen.has(key)){seen.add(key);cores.push(z)}
+  }
+  let arms=[];
+  for(let seeded of [false,true]){
+   let ses=K.session(n,C,seeded?cores:[],limit),T={seeded,queries:0,core:0,witness:0,unknown:0,unrun:0,oldWork:0,details:[],proofVerified:false};
+   for(let [i,st] of states){
+    if(ses.left<10000){T.unrun++;continue}
+    let z=ses.solve(st.pins,st.bank,Math.min(queryCap,ses.left),point.get(i)??carriers[st.i]);T.queries++;T[z.status.toLowerCase()]++;T.oldWork+=st.oldWork;
+    if(z.status==="CORE")ck(z.plus.every(j=>st.pins.includes(j))&&z.minus.every(j=>!st.bank.includes(j)),"conditioned result scope");
+    if(z.status==="WITNESS"){let a=Array(n).fill(0);for(let j of z.chosen)for(let r of C[j])a[r]++;ck(a.every(v=>v===1)&&st.pins.every(j=>z.chosen.includes(j))&&z.chosen.every(j=>st.bank.includes(j)),"independent actual witness")}
+    T.details.push({index:i,pins:st.pins.length,bank:st.bank.length,...z});
+   }
+   ck(ses.verifyProof(),"actual independent resolution replay");T.proofVerified=true;T.stats=ses.stats();arms.push(T);
+  }
+  results.push({seed,fingerprint:hash,seedReceipts:old.unionResults.length,uniqueSeeds:cores.length,seedWork,arms});
+ }return results;
+}
+function actual(limit=25000000,queryCap=500000){const G=require('./check_pnp_bidi_partition_synthesis_20261214.js'),ret=require('./receipts/pnp_collective_retained_escape_20261214.json').results,prior=require('./receipts/pnp_bidi_signed_original_core_20261214.json').results,refresh=require('./receipts/pnp_bidi_binary_parity_refresh_20261214.json').results,weld=require('./receipts/pnp_bidi_rooted_parity_packing_weld_20261214.json').results,sources=[];G.wideCampaign({},0,(n,C,_,o)=>{if(n===192&&C.length===576&&o.seed<=370)sources.push({n,C,seed:o.seed});return {}});return actualReplay(sources,ret,prior,refresh,weld,{session,coreClause},limit,queryCap)}
+module.exports={originalCNF,coreClause,session,campaign,actualReplay,actual};if(require.main===module)console.log(JSON.stringify(process.argv.includes('--actual')?actual():campaign({session})));
