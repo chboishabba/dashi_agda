@@ -169,7 +169,10 @@ module PhaseFixture where
   a = F.triZero , hA
   b = F.triZero , hB
 
-  sameTerminal : proj₁ a ≡ proj₁ b
+  terminal : C.Prefix 2 → T
+  terminal = proj₁
+
+  sameTerminal : terminal a ≡ terminal b
   sameTerminal = refl
 
   previous : C.Prefix 2 → T
@@ -180,8 +183,8 @@ module PhaseFixture where
 
   -- The old observation remains a projection of the refined one.
   -- This is an actual original TOE strict-refinement certificate.
-  guide : Guide.ConsumerGuidedRefinement proj₁
-    (λ h → proj₁ h , previous h) previous
+  guide : Guide.ConsumerGuidedRefinement terminal
+    (λ h → terminal h , previous h) previous
   guide = Guide.consumerGuidedRefinement
     (Guide.strictProjectionRefinement proj₁ (λ _ → refl)
       a b sameTerminal (λ eq → differentOverlap (cong proj₂ eq)))
