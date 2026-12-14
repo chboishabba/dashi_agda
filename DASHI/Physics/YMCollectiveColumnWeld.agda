@@ -144,3 +144,15 @@ smooth-bulk-reallocation w m e d t p = Ring.solve-∀ w m e d t p
 collective-contact-central : ∀ (a b : ℚ) →
   (a - b) * (a - b) ≡ (a * a + b * b) - twice (a * b)
 collective-contact-central a b = Ring.solve-∀ a b
+
+-- TG169 CS4, Docs/physics/YMClayP408ContrastSlot20261214.md.
+-- Doubled crossing identity in the scalar specialization.
+contrast-slot-crossing : ∀ (u v l r : ℚ) →
+  twice (u * r - l * v) ≡
+    (l * (u - v) + (u - v) * r) + ((u + v) * r - l * (u + v))
+contrast-slot-crossing u v l r = Ring.solve-∀ u v l r
+
+-- CS2: common scalar derivative cancels in the normalized ratio.
+contrast-slot-scalar : ∀ (n c r d : ℚ) →
+  (0ℚ - n * c * (r * d)) - r * (0ℚ - n * c * d) ≡ 0ℚ
+contrast-slot-scalar n c r d = Ring.solve-∀ n c r d

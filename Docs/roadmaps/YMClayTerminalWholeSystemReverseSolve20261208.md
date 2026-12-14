@@ -1505,3 +1505,27 @@ N --> R
 C --> R : relative payment needed
 @enduml
 ```
+
+### TG169 — contrast slot relative response
+
+[Analytical proof, diagram and local checks](../physics/YMClayP408ContrastSlot20261214.md). CS1–8: commute the original spatial multiplication T through fixed literal slice mark H BEFORE splitting the signed source, giving [H,K]'=-{T,[H,K]}/2. Microscopic contrast words align entrywise. Exact insertion slots (with half endpoints) split the Y response into terms acting on Y itself and the mean crossing on only 2b-1 slots. Gaussian near-source allocation A=chi_nu(ad L)T has relative bound |R(A)|<=M_nu[4 sqrt(2)n r+4(2b-1)sqrt(r(1+r/4))], r=E/D, n=N/2, M_nu=exp(n²nu²/4) inf_c||T-cI||. No inverse D or raw mark norm for this bound. The split is of the joint derivative, NOT the isolated TG168 S_nu bulk; omitted [H,A] and [H,T-A] terms cancel only in the total. Exact diagonal allocation separates occupation covariance and gap drift; positive finite two-sector control has b²r->17/5 and R(A)/(b r)->-96/85 or the opposite sign. The actual near-source physical-clock/volume/occupation/crossing payment and complementary signed source are still OPEN, as are general fixed-smear admission and B2/L5. No electric or isotropic derivative inference. TG141 OG5 unchanged; 9,936 exact rational assertions and 6,295 numerical diagnostics passed locally, source-written Lean/Agda algebra only. Both flags false.
+
+Forward: original commuting mark and aligned microscopic contrasts. Requirements: actual signed occupation/crossing and complementary source relative to the physical witness, not a uniform raw score supremum or separate bulk identity. Backward: TG143 TB3 or direct P.408. Do not treat the two linear source allocations as independently differentiated laws.
+
+```plantuml
+@startuml
+title TG169 — same-contrast relative response
+[Original commuting mark] as H
+[Aligned microscopic contrast slots] as X
+[Near-source common and crossing response] as N
+[Complementary source response] as F
+[Actual signed physical ratio] as R
+[B2/L5 margin: open] as B
+H --> X
+X --> N
+X --> F
+N --> R : relative bound, clock cost open
+F --> R : relative payment open
+R --> B
+@enduml
+```

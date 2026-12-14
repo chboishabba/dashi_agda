@@ -1979,3 +1979,28 @@ theorem collectiveContactCentral (a b : ℝ) :
     (a-b)^2 = a^2+b^2-2*a*b := by ring
 
 end DASHI.YM.ScalarScoreTime
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- TG169 CS1: commute the original spatial score through the mark
+before separating its source. The analytic domains are in the owner. -/
+theorem contrastSlotCommute {A : Type*} [Ring A] (h k t : A)
+    (ht : h*t=t*h) :
+    h*(t*k+k*t)-(t*k+k*t)*h =
+      t*(h*k-k*h)+(h*k-k*h)*t := by
+  calc
+    _ = (h*t)*k+h*k*t-t*k*h-k*(t*h) := by noncomm_ring
+    _ = (t*h)*k+h*k*t-t*k*h-k*(h*t) := by rw [ht]
+    _ = _ := by noncomm_ring
+
+/-- CS4 doubled crossing identity, without division in a ring. -/
+theorem contrastSlotCrossing {A : Type*} [Ring A] (u v l r : A) :
+    (u*r-l*v)+(u*r-l*v) =
+      l*(u-v)+(u-v)*r+(u+v)*r-l*(u+v) := by
+  noncomm_ring
+
+/-- CS2: common scalar derivative cancels from the signed ratio. -/
+theorem contrastSlotScalar (d e r n c : ℝ) (h : e=r*d) :
+    (-n*c*e)-r*(-n*c*d)=0 := by rw [h]; ring
+
+end DASHI.YM.ScalarScoreTime

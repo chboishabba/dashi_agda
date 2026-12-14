@@ -3337,5 +3337,15 @@
     "validation": "38277 exact rational/symbolic assertions and 8435 numerical matrix diagnostics PASS; executed blob 3e50ce3668757c65abe462e481cda6f147cd8f90; source-written Lean/Agda only.",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "latestContrastSlotTG169": {
+    "entryHead": "df8f2db2a2de7ff92d8c63103de381a61bb8b500",
+    "owner": "Docs/physics/YMClayP408ContrastSlot20261214.md",
+    "status": "partialPaid",
+    "derived": "Original spatial slice-mark commuting contrast derivative, aligned slots, exact crossing response, near-source D-relative bound and diagonal occupation/drift obstruction.",
+    "remaining": "Actual signed near-source occupation/crossing physical-clock cost and complementary source relative to calibrated D; general fixed-smear admission and common B2/L5 or direct P.408. Whole-proof OG5 unchanged.",
+    "validation": "9936 exact rational assertions and 6295 numerical diagnostics PASS; executed blob 82246258bf91ce3d044f9c5fa07518ab4460beb7; source-written Lean/Agda only.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }
