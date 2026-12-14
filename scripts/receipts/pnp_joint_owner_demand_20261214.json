@@ -1,0 +1,1988 @@
+{
+  "sourceCommit": "e153c0c95c38e6cca16006554652653d803a0350",
+  "scope": "Matched all19 retained original carriers L8/L10, independent 1M logical caps per mode/query, prior acquisition excluded. Joint lookahead exact for selected window, not universal acquisition.",
+  "test": {
+    "fixtures": 450,
+    "subsets": 465008,
+    "queries": 3156,
+    "positive": 978,
+    "negative": 2178,
+    "caps": 3156,
+    "prunes": 25,
+    "branches": 316
+  },
+  "summary": [
+    {
+      "seed": 369,
+      "L": 8,
+      "modes": {
+        "base": {
+          "complete": 8,
+          "work": 2341380,
+          "nodes": 31491,
+          "prunes": 0,
+          "branches": 0
+        },
+        "joint2": {
+          "complete": 8,
+          "work": 2810676,
+          "nodes": 10138,
+          "prunes": 2037,
+          "branches": 21353
+        },
+        "joint3": {
+          "complete": 8,
+          "work": 2746704,
+          "nodes": 5836,
+          "prunes": 3302,
+          "branches": 24135
+        }
+      }
+    },
+    {
+      "seed": 369,
+      "L": 10,
+      "modes": {
+        "base": {
+          "complete": 0,
+          "work": 8000000,
+          "nodes": 90342,
+          "prunes": 0,
+          "branches": 0
+        },
+        "joint2": {
+          "complete": 0,
+          "work": 8000000,
+          "nodes": 30164,
+          "prunes": 4465,
+          "branches": 47752
+        },
+        "joint3": {
+          "complete": 0,
+          "work": 8000000,
+          "nodes": 16519,
+          "prunes": 8290,
+          "branches": 59588
+        }
+      }
+    },
+    {
+      "seed": 370,
+      "L": 8,
+      "modes": {
+        "base": {
+          "complete": 11,
+          "work": 3420640,
+          "nodes": 46272,
+          "prunes": 0,
+          "branches": 0
+        },
+        "joint2": {
+          "complete": 11,
+          "work": 4143445,
+          "nodes": 15494,
+          "prunes": 2855,
+          "branches": 30778
+        },
+        "joint3": {
+          "complete": 11,
+          "work": 4042119,
+          "nodes": 8645,
+          "prunes": 4691,
+          "branches": 35081
+        }
+      }
+    },
+    {
+      "seed": 370,
+      "L": 10,
+      "modes": {
+        "base": {
+          "complete": 0,
+          "work": 11000000,
+          "nodes": 126021,
+          "prunes": 0,
+          "branches": 0
+        },
+        "joint2": {
+          "complete": 0,
+          "work": 11000000,
+          "nodes": 43428,
+          "prunes": 6162,
+          "branches": 64920
+        },
+        "joint3": {
+          "complete": 0,
+          "work": 11000000,
+          "nodes": 23016,
+          "prunes": 11357,
+          "branches": 81975
+        }
+      }
+    }
+  ],
+  "results": [
+    {
+      "seed": 369,
+      "i": 0,
+      "L": 8,
+      "modes": {
+        "base": {
+          "status": "SCOPED_REFUSED",
+          "work": 295179,
+          "nodes": 3960,
+          "checks": 97391,
+          "memo": 0,
+          "deadRows": 3319,
+          "mandatoryPrunes": 19,
+          "maxRemoved": 8,
+          "bestDebt": 0,
+          "jointChecks": 0,
+          "jointPrunes": 0,
+          "jointBranches": 0
+        },
+        "joint2": {
+          "status": "SCOPED_REFUSED",
+          "work": 357940,
+          "nodes": 1337,
+          "checks": 72641,
+          "memo": 0,
+          "deadRows": 696,
+          "mandatoryPrunes": 19,
+          "maxRemoved": 8,
+          "bestDebt": 0,
+          "jointChecks": 26043,
+          "jointPrunes": 240,
+          "jointBranches": 2623
+        },
+        "joint3": {
+          "status": "SCOPED_REFUSED",
+          "work": 349398,
+          "nodes": 716,
+          "checks": 54671,
+          "memo": 0,
+          "deadRows": 118,
+          "mandatoryPrunes": 8,
+          "maxRemoved": 8,
+          "bestDebt": 0,
+          "jointChecks": 32685,
+          "jointPrunes": 409,
+          "jointBranches": 3048
+        }
+      }
+    },
+    {
+      "seed": 369,
+      "i": 1,
+      "L": 8,
+      "modes": {
+        "base": {
+          "status": "SCOPED_REFUSED",
+          "work": 323862,
+          "nodes": 4492,
+          "checks": 106518,
+          "memo": 0,
+          "deadRows": 3766,
+          "mandatoryPrunes": 20,
+          "maxRemoved": 8,
+          "bestDebt": 0,
+          "jointChecks": 0,
+          "jointPrunes": 0,
+          "jointBranches": 0
+        },
+        "joint2": {
+          "status": "SCOPED_REFUSED",
+          "work": 391366,
+          "nodes": 1418,
+          "checks": 76847,
+          "memo": 0,
+          "deadRows": 692,
+          "mandatoryPrunes": 20,
+          "maxRemoved": 8,
+          "bestDebt": 0,
+          "jointChecks": 29517,
+          "jointPrunes": 291,
+          "jointBranches": 3074
+        },
+        "joint3": {
+          "status": "SCOPED_REFUSED",
+          "work": 380809,
+          "nodes": 788,
+          "checks": 58899,
+          "memo": 0,
+          "deadRows": 129,
+          "mandatoryPrunes": 5,
+          "maxRemoved": 8,
+          "bestDebt": 0,
+          "jointChecks": 35656,
+          "jointPrunes": 458,
+          "jointBranches": 3382
+        }
+      }
+    },
+    {
+      "seed": 369,
+      "i": 2,
+      "L": 8,
+      "modes": {
+        "base": {
+          "status": "SCOPED_REFUSED",
+          "work": 300196,
+          "nodes": 4022,
+          "checks": 99490,
+          "memo": 0,
+          "deadRows": 3364,
+          "mandatoryPrunes": 20,
+          "maxRemoved": 8,
+          "bestDebt": 0,
+          "jointChecks": 0,
+          "jointPrunes": 0,
+          "jointBranches": 0
+        },
+        "joint2": {
+          "status": "SCOPED_REFUSED",
+          "work": 356720,
+          "nodes": 1243,
+          "checks": 72192,
+          "memo": 0,
+          "deadRows": 585,
+          "mandatoryPrunes": 20,
+          "maxRemoved": 8,
+          "bestDebt": 0,
+          "jointChecks": 26138,
+          "jointPrunes": 278,
+          "jointBranches": 2779
+        },
+        "joint3": {
+          "status": "SCOPED_REFUSED",
+          "work": 348442,
+          "nodes": 751,
+          "checks": 57950,
+          "memo": 0,
+          "deadRows": 131,
+          "mandatoryPrunes": 10,
+          "maxRemoved": 8,
+          "bestDebt": 0,
+          "jointChecks": 31270,
+          "jointPrunes": 431,
+          "jointBranches": 3098
+        }
+      }
+    },
+    {
+      "seed": 369,
+      "i": 3,
+      "L": 8,
+      "modes": {
+        "base": {
+          "status": "SCOPED_REFUSED",
+          "work": 297093,
+          "nodes": 3959,
+          "checks": 97792,
+          "memo": 0,
+          "deadRows": 3309,
+          "mandatoryPrunes": 21,
+          "maxRemoved": 8,
+          "bestDebt": 0,
+          "jointChecks": 0,
+          "jointPrunes": 0,
+          "jointBranches": 0
+        },
+        "joint2": {
+          "status": "SCOPED_REFUSED",
+          "work": 357472,
+          "nodes": 1373,
+          "checks": 72455,
+          "memo": 0,
+          "deadRows": 723,
+          "mandatoryPrunes": 21,
+          "maxRemoved": 8,
+          "bestDebt": 0,
+          "jointChecks": 25825,
+          "jointPrunes": 251,
+          "jointBranches": 2586
+        },
+        "joint3": {
+          "status": "SCOPED_REFUSED",
+          "work": 347868,
+          "nodes": 695,
+          "checks": 52721,
+          "memo": 0,
+          "deadRows": 106,
+          "mandatoryPrunes": 2,
+          "maxRemoved": 8,
+          "bestDebt": 0,
+          "jointChecks": 33071,
+          "jointPrunes": 408,
+          "jointBranches": 3002
+        }
+      }
+    },
+    {
+      "seed": 369,
+      "i": 4,
+      "L": 8,
+      "modes": {
+        "base": {
+          "status": "SCOPED_REFUSED",
+          "work": 288151,
+          "nodes": 3862,
+          "checks": 95338,
+          "memo": 0,
+          "deadRows": 3234,
+          "mandatoryPrunes": 18,
+          "maxRemoved": 8,
+          "bestDebt": 0,
+          "jointChecks": 0,
+          "jointPrunes": 0,
+          "jointBranches": 0
+        },
+        "joint2": {
+          "status": "SCOPED_REFUSED",
+          "work": 345444,
+          "nodes": 1255,
+          "checks": 70236,
+          "memo": 0,
+          "deadRows": 627,
+          "mandatoryPrunes": 18,
+          "maxRemoved": 8,
+          "bestDebt": 0,
+          "jointChecks": 25107,
+          "jointPrunes": 245,
+          "jointBranches": 2607
+        },
+        "joint3": {
+          "status": "SCOPED_REFUSED",
+          "work": 339300,
+          "nodes": 751,
+          "checks": 55519,
+          "memo": 0,
+          "deadRows": 164,
+          "mandatoryPrunes": 8,
+          "maxRemoved": 8,
+          "bestDebt": 0,
+          "jointChecks": 30679,
+          "jointPrunes": 402,
+          "jointBranches": 2929
+        }
+      }
+    },
+    {
+      "seed": 369,
+      "i": 5,
+      "L": 8,
+      "modes": {
+        "base": {
+          "status": "SCOPED_REFUSED",
+          "work": 272879,
+          "nodes": 3725,
+          "checks": 89513,
+          "memo": 0,
+          "deadRows": 3123,
+          "mandatoryPrunes": 12,
+          "maxRemoved": 8,
+          "bestDebt": 0,
+          "jointChecks": 0,
+          "jointPrunes": 0,
+          "jointBranches": 0
+        },
+        "joint2": {
+          "status": "SCOPED_REFUSED",
+          "work": 324648,
+          "nodes": 1078,
+          "checks": 64821,
+          "memo": 0,
+          "deadRows": 476,
+          "mandatoryPrunes": 12,
+          "maxRemoved": 8,
+          "bestDebt": 0,
+          "jointChecks": 24052,
+          "jointPrunes": 243,
+          "jointBranches": 2647
+        },
+        "joint3": {
+          "status": "SCOPED_REFUSED",
+          "work": 321952,
+          "nodes": 695,
+          "checks": 54838,
+          "memo": 0,
+          "deadRows": 118,
+          "mandatoryPrunes": 4,
+          "maxRemoved": 8,
+          "bestDebt": 0,
+          "jointChecks": 28213,
+          "jointPrunes": 401,
+          "jointBranches": 2922
+        }
+      }
+    },
+    {
+      "seed": 369,
+      "i": 6,
+      "L": 8,
+      "modes": {
+        "base": {
+          "status": "SCOPED_REFUSED",
+          "work": 297611,
+          "nodes": 3938,
+          "checks": 98554,
+          "memo": 0,
+          "deadRows": 3286,
+          "mandatoryPrunes": 27,
+          "maxRemoved": 8,
+          "bestDebt": 0,
+          "jointChecks": 0,
+          "jointPrunes": 0,
+          "jointBranches": 0
+        },
+        "joint2": {
+          "status": "SCOPED_REFUSED",
+          "work": 359995,
+          "nodes": 1339,
+          "checks": 74518,
+          "memo": 0,
+          "deadRows": 687,
+          "mandatoryPrunes": 27,
+          "maxRemoved": 8,
+          "bestDebt": 0,
+          "jointChecks": 25565,
+          "jointPrunes": 249,
+          "jointBranches": 2599
+        },
+        "joint3": {
+          "status": "SCOPED_REFUSED",
+          "work": 349513,
+          "nodes": 773,
+          "checks": 56854,
+          "memo": 0,
+          "deadRows": 167,
+          "mandatoryPrunes": 8,
+          "maxRemoved": 8,
+          "bestDebt": 0,
+          "jointChecks": 31862,
+          "jointPrunes": 403,
+          "jointBranches": 3000
+        }
+      }
+    },
+    {
+      "seed": 369,
+      "i": 7,
+      "L": 8,
+      "modes": {
+        "base": {
+          "status": "SCOPED_REFUSED",
+          "work": 266409,
+          "nodes": 3533,
+          "checks": 87695,
+          "memo": 0,
+          "deadRows": 2959,
+          "mandatoryPrunes": 9,
+          "maxRemoved": 8,
+          "bestDebt": 0,
+          "jointChecks": 0,
+          "jointPrunes": 0,
+          "jointBranches": 0
+        },
+        "joint2": {
+          "status": "SCOPED_REFUSED",
+          "work": 317091,
+          "nodes": 1095,
+          "checks": 64801,
+          "memo": 0,
+          "deadRows": 521,
+          "mandatoryPrunes": 9,
+          "maxRemoved": 8,
+          "bestDebt": 0,
+          "jointChecks": 22716,
+          "jointPrunes": 240,
+          "jointBranches": 2438
+        },
+        "joint3": {
+          "status": "SCOPED_REFUSED",
+          "work": 309422,
+          "nodes": 667,
+          "checks": 51965,
+          "memo": 0,
+          "deadRows": 119,
+          "mandatoryPrunes": 1,
+          "maxRemoved": 8,
+          "bestDebt": 0,
+          "jointChecks": 27338,
+          "jointPrunes": 390,
+          "jointBranches": 2754
+        }
+      }
+    },
+    {
+      "seed": 369,
+      "i": 0,
+      "L": 10,
+      "modes": {
+        "base": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 11276,
+          "checks": 343065,
+          "memo": 0,
+          "deadRows": 9279,
+          "mandatoryPrunes": 89,
+          "maxRemoved": 10,
+          "bestDebt": 0,
+          "jointChecks": 0,
+          "jointPrunes": 0,
+          "jointBranches": 0
+        },
+        "joint2": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 4050,
+          "checks": 234412,
+          "memo": 0,
+          "deadRows": 2334,
+          "mandatoryPrunes": 79,
+          "maxRemoved": 10,
+          "bestDebt": 0,
+          "jointChecks": 60317,
+          "jointPrunes": 518,
+          "jointBranches": 5611
+        },
+        "joint3": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 2075,
+          "checks": 170586,
+          "memo": 0,
+          "deadRows": 481,
+          "mandatoryPrunes": 23,
+          "maxRemoved": 10,
+          "bestDebt": 0,
+          "jointChecks": 87932,
+          "jointPrunes": 983,
+          "jointBranches": 7246
+        }
+      }
+    },
+    {
+      "seed": 369,
+      "i": 1,
+      "L": 10,
+      "modes": {
+        "base": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 11783,
+          "checks": 341637,
+          "memo": 0,
+          "deadRows": 9718,
+          "mandatoryPrunes": 43,
+          "maxRemoved": 10,
+          "bestDebt": 0,
+          "jointChecks": 0,
+          "jointPrunes": 0,
+          "jointBranches": 0
+        },
+        "joint2": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 3985,
+          "checks": 227321,
+          "memo": 0,
+          "deadRows": 2187,
+          "mandatoryPrunes": 41,
+          "maxRemoved": 10,
+          "bestDebt": 0,
+          "jointChecks": 63062,
+          "jointPrunes": 652,
+          "jointBranches": 6231
+        },
+        "joint3": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 2111,
+          "checks": 170859,
+          "memo": 0,
+          "deadRows": 410,
+          "mandatoryPrunes": 14,
+          "maxRemoved": 10,
+          "bestDebt": 0,
+          "jointChecks": 87311,
+          "jointPrunes": 1115,
+          "jointBranches": 7701
+        }
+      }
+    },
+    {
+      "seed": 369,
+      "i": 2,
+      "L": 10,
+      "modes": {
+        "base": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 11528,
+          "checks": 343471,
+          "memo": 0,
+          "deadRows": 9497,
+          "mandatoryPrunes": 84,
+          "maxRemoved": 10,
+          "bestDebt": 0,
+          "jointChecks": 0,
+          "jointPrunes": 0,
+          "jointBranches": 0
+        },
+        "joint2": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 3525,
+          "checks": 232572,
+          "memo": 0,
+          "deadRows": 1765,
+          "mandatoryPrunes": 71,
+          "maxRemoved": 10,
+          "bestDebt": 0,
+          "jointChecks": 61959,
+          "jointPrunes": 602,
+          "jointBranches": 6485
+        },
+        "joint3": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 2081,
+          "checks": 188896,
+          "memo": 0,
+          "deadRows": 367,
+          "mandatoryPrunes": 28,
+          "maxRemoved": 10,
+          "bestDebt": 0,
+          "jointChecks": 81521,
+          "jointPrunes": 1116,
+          "jointBranches": 7903
+        }
+      }
+    },
+    {
+      "seed": 369,
+      "i": 3,
+      "L": 10,
+      "modes": {
+        "base": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 11217,
+          "checks": 342374,
+          "memo": 0,
+          "deadRows": 9213,
+          "mandatoryPrunes": 96,
+          "maxRemoved": 10,
+          "bestDebt": 0,
+          "jointChecks": 0,
+          "jointPrunes": 0,
+          "jointBranches": 0
+        },
+        "joint2": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 3922,
+          "checks": 233806,
+          "memo": 0,
+          "deadRows": 2190,
+          "mandatoryPrunes": 84,
+          "maxRemoved": 10,
+          "bestDebt": 0,
+          "jointChecks": 60484,
+          "jointPrunes": 540,
+          "jointBranches": 5752
+        },
+        "joint3": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 2094,
+          "checks": 172445,
+          "memo": 0,
+          "deadRows": 488,
+          "mandatoryPrunes": 29,
+          "maxRemoved": 10,
+          "bestDebt": 0,
+          "jointChecks": 86983,
+          "jointPrunes": 985,
+          "jointBranches": 7171
+        }
+      }
+    },
+    {
+      "seed": 369,
+      "i": 4,
+      "L": 10,
+      "modes": {
+        "base": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 11263,
+          "checks": 343580,
+          "memo": 0,
+          "deadRows": 9270,
+          "mandatoryPrunes": 91,
+          "maxRemoved": 10,
+          "bestDebt": 0,
+          "jointChecks": 0,
+          "jointPrunes": 0,
+          "jointBranches": 0
+        },
+        "joint2": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 3747,
+          "checks": 235945,
+          "memo": 0,
+          "deadRows": 2034,
+          "mandatoryPrunes": 79,
+          "maxRemoved": 10,
+          "bestDebt": 0,
+          "jointChecks": 60050,
+          "jointPrunes": 542,
+          "jointBranches": 5930
+        },
+        "joint3": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 2093,
+          "checks": 182571,
+          "memo": 0,
+          "deadRows": 468,
+          "mandatoryPrunes": 25,
+          "maxRemoved": 10,
+          "bestDebt": 0,
+          "jointChecks": 83663,
+          "jointPrunes": 1035,
+          "jointBranches": 7409
+        }
+      }
+    },
+    {
+      "seed": 369,
+      "i": 5,
+      "L": 10,
+      "modes": {
+        "base": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 11068,
+          "checks": 343489,
+          "memo": 0,
+          "deadRows": 9115,
+          "mandatoryPrunes": 73,
+          "maxRemoved": 10,
+          "bestDebt": 0,
+          "jointChecks": 0,
+          "jointPrunes": 0,
+          "jointBranches": 0
+        },
+        "joint2": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 3615,
+          "checks": 237867,
+          "memo": 0,
+          "deadRows": 1921,
+          "mandatoryPrunes": 67,
+          "maxRemoved": 10,
+          "bestDebt": 0,
+          "jointChecks": 59372,
+          "jointPrunes": 567,
+          "jointBranches": 5962
+        },
+        "joint3": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 2008,
+          "checks": 186227,
+          "memo": 0,
+          "deadRows": 400,
+          "mandatoryPrunes": 13,
+          "maxRemoved": 10,
+          "bestDebt": 0,
+          "jointChecks": 82202,
+          "jointPrunes": 1055,
+          "jointBranches": 7403
+        }
+      }
+    },
+    {
+      "seed": 369,
+      "i": 6,
+      "L": 10,
+      "modes": {
+        "base": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 10861,
+          "checks": 344824,
+          "memo": 0,
+          "deadRows": 8930,
+          "mandatoryPrunes": 91,
+          "maxRemoved": 10,
+          "bestDebt": 0,
+          "jointChecks": 0,
+          "jointPrunes": 0,
+          "jointBranches": 0
+        },
+        "joint2": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 3707,
+          "checks": 240543,
+          "memo": 0,
+          "deadRows": 2045,
+          "mandatoryPrunes": 75,
+          "maxRemoved": 10,
+          "bestDebt": 0,
+          "jointChecks": 58405,
+          "jointPrunes": 495,
+          "jointBranches": 5657
+        },
+        "joint3": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 1991,
+          "checks": 178712,
+          "memo": 0,
+          "deadRows": 376,
+          "mandatoryPrunes": 23,
+          "maxRemoved": 10,
+          "bestDebt": 0,
+          "jointChecks": 85562,
+          "jointPrunes": 996,
+          "jointBranches": 7411
+        }
+      }
+    },
+    {
+      "seed": 369,
+      "i": 7,
+      "L": 10,
+      "modes": {
+        "base": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 11346,
+          "checks": 340121,
+          "memo": 0,
+          "deadRows": 9403,
+          "mandatoryPrunes": 32,
+          "maxRemoved": 10,
+          "bestDebt": 0,
+          "jointChecks": 0,
+          "jointPrunes": 0,
+          "jointBranches": 0
+        },
+        "joint2": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 3613,
+          "checks": 233791,
+          "memo": 0,
+          "deadRows": 1953,
+          "mandatoryPrunes": 23,
+          "maxRemoved": 10,
+          "bestDebt": 0,
+          "jointChecks": 60151,
+          "jointPrunes": 549,
+          "jointBranches": 6124
+        },
+        "joint3": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 2066,
+          "checks": 187163,
+          "memo": 0,
+          "deadRows": 476,
+          "mandatoryPrunes": 10,
+          "maxRemoved": 10,
+          "bestDebt": 0,
+          "jointChecks": 80935,
+          "jointPrunes": 1005,
+          "jointBranches": 7344
+        }
+      }
+    },
+    {
+      "seed": 370,
+      "i": 0,
+      "L": 8,
+      "modes": {
+        "base": {
+          "status": "SCOPED_REFUSED",
+          "work": 334839,
+          "nodes": 4528,
+          "checks": 110600,
+          "memo": 0,
+          "deadRows": 3790,
+          "mandatoryPrunes": 19,
+          "maxRemoved": 8,
+          "bestDebt": 0,
+          "jointChecks": 0,
+          "jointPrunes": 0,
+          "jointBranches": 0
+        },
+        "joint2": {
+          "status": "SCOPED_REFUSED",
+          "work": 400693,
+          "nodes": 1526,
+          "checks": 80473,
+          "memo": 0,
+          "deadRows": 788,
+          "mandatoryPrunes": 19,
+          "maxRemoved": 8,
+          "bestDebt": 0,
+          "jointChecks": 29566,
+          "jointPrunes": 278,
+          "jointBranches": 3002
+        },
+        "joint3": {
+          "status": "SCOPED_REFUSED",
+          "work": 390036,
+          "nodes": 834,
+          "checks": 60043,
+          "memo": 0,
+          "deadRows": 161,
+          "mandatoryPrunes": 2,
+          "maxRemoved": 8,
+          "bestDebt": 0,
+          "jointChecks": 36835,
+          "jointPrunes": 463,
+          "jointBranches": 3395
+        }
+      }
+    },
+    {
+      "seed": 370,
+      "i": 1,
+      "L": 8,
+      "modes": {
+        "base": {
+          "status": "SCOPED_REFUSED",
+          "work": 319966,
+          "nodes": 4232,
+          "checks": 106695,
+          "memo": 0,
+          "deadRows": 3533,
+          "mandatoryPrunes": 32,
+          "maxRemoved": 8,
+          "bestDebt": 0,
+          "jointChecks": 0,
+          "jointPrunes": 0,
+          "jointBranches": 0
+        },
+        "joint2": {
+          "status": "SCOPED_REFUSED",
+          "work": 386383,
+          "nodes": 1492,
+          "checks": 79856,
+          "memo": 0,
+          "deadRows": 793,
+          "mandatoryPrunes": 32,
+          "maxRemoved": 8,
+          "bestDebt": 0,
+          "jointChecks": 27752,
+          "jointPrunes": 231,
+          "jointBranches": 2740
+        },
+        "joint3": {
+          "status": "SCOPED_REFUSED",
+          "work": 375518,
+          "nodes": 789,
+          "checks": 57491,
+          "memo": 0,
+          "deadRows": 163,
+          "mandatoryPrunes": 7,
+          "maxRemoved": 8,
+          "bestDebt": 0,
+          "jointChecks": 35793,
+          "jointPrunes": 409,
+          "jointBranches": 3159
+        }
+      }
+    },
+    {
+      "seed": 370,
+      "i": 2,
+      "L": 8,
+      "modes": {
+        "base": {
+          "status": "SCOPED_REFUSED",
+          "work": 292938,
+          "nodes": 3957,
+          "checks": 96571,
+          "memo": 0,
+          "deadRows": 3309,
+          "mandatoryPrunes": 19,
+          "maxRemoved": 8,
+          "bestDebt": 0,
+          "jointChecks": 0,
+          "jointPrunes": 0,
+          "jointBranches": 0
+        },
+        "joint2": {
+          "status": "SCOPED_REFUSED",
+          "work": 353532,
+          "nodes": 1305,
+          "checks": 71321,
+          "memo": 0,
+          "deadRows": 657,
+          "mandatoryPrunes": 19,
+          "maxRemoved": 8,
+          "bestDebt": 0,
+          "jointChecks": 25994,
+          "jointPrunes": 249,
+          "jointBranches": 2652
+        },
+        "joint3": {
+          "status": "SCOPED_REFUSED",
+          "work": 346911,
+          "nodes": 733,
+          "checks": 54178,
+          "memo": 0,
+          "deadRows": 146,
+          "mandatoryPrunes": 7,
+          "maxRemoved": 8,
+          "bestDebt": 0,
+          "jointChecks": 32393,
+          "jointPrunes": 385,
+          "jointBranches": 2931
+        }
+      }
+    },
+    {
+      "seed": 370,
+      "i": 3,
+      "L": 8,
+      "modes": {
+        "base": {
+          "status": "SCOPED_REFUSED",
+          "work": 350750,
+          "nodes": 4897,
+          "checks": 115907,
+          "memo": 0,
+          "deadRows": 4098,
+          "mandatoryPrunes": 20,
+          "maxRemoved": 8,
+          "bestDebt": 0,
+          "jointChecks": 0,
+          "jointPrunes": 0,
+          "jointBranches": 0
+        },
+        "joint2": {
+          "status": "SCOPED_REFUSED",
+          "work": 423398,
+          "nodes": 1581,
+          "checks": 84123,
+          "memo": 0,
+          "deadRows": 782,
+          "mandatoryPrunes": 20,
+          "maxRemoved": 8,
+          "bestDebt": 0,
+          "jointChecks": 31741,
+          "jointPrunes": 324,
+          "jointBranches": 3316
+        },
+        "joint3": {
+          "status": "SCOPED_REFUSED",
+          "work": 408910,
+          "nodes": 898,
+          "checks": 63659,
+          "memo": 0,
+          "deadRows": 155,
+          "mandatoryPrunes": 4,
+          "maxRemoved": 8,
+          "bestDebt": 0,
+          "jointChecks": 38588,
+          "jointPrunes": 513,
+          "jointBranches": 3749
+        }
+      }
+    },
+    {
+      "seed": 370,
+      "i": 4,
+      "L": 8,
+      "modes": {
+        "base": {
+          "status": "SCOPED_REFUSED",
+          "work": 295402,
+          "nodes": 3887,
+          "checks": 98208,
+          "memo": 0,
+          "deadRows": 3261,
+          "mandatoryPrunes": 20,
+          "maxRemoved": 8,
+          "bestDebt": 0,
+          "jointChecks": 0,
+          "jointPrunes": 0,
+          "jointBranches": 0
+        },
+        "joint2": {
+          "status": "SCOPED_REFUSED",
+          "work": 362290,
+          "nodes": 1444,
+          "checks": 75634,
+          "memo": 0,
+          "deadRows": 818,
+          "mandatoryPrunes": 20,
+          "maxRemoved": 8,
+          "bestDebt": 0,
+          "jointChecks": 25688,
+          "jointPrunes": 223,
+          "jointBranches": 2443
+        },
+        "joint3": {
+          "status": "SCOPED_REFUSED",
+          "work": 351834,
+          "nodes": 739,
+          "checks": 54734,
+          "memo": 0,
+          "deadRows": 158,
+          "mandatoryPrunes": 3,
+          "maxRemoved": 8,
+          "bestDebt": 0,
+          "jointChecks": 33459,
+          "jointPrunes": 388,
+          "jointBranches": 2977
+        }
+      }
+    },
+    {
+      "seed": 370,
+      "i": 5,
+      "L": 8,
+      "modes": {
+        "base": {
+          "status": "SCOPED_REFUSED",
+          "work": 307957,
+          "nodes": 4084,
+          "checks": 101779,
+          "memo": 0,
+          "deadRows": 3401,
+          "mandatoryPrunes": 36,
+          "maxRemoved": 8,
+          "bestDebt": 0,
+          "jointChecks": 0,
+          "jointPrunes": 0,
+          "jointBranches": 0
+        },
+        "joint2": {
+          "status": "SCOPED_REFUSED",
+          "work": 375525,
+          "nodes": 1462,
+          "checks": 76731,
+          "memo": 0,
+          "deadRows": 779,
+          "mandatoryPrunes": 36,
+          "maxRemoved": 8,
+          "bestDebt": 0,
+          "jointChecks": 27057,
+          "jointPrunes": 241,
+          "jointBranches": 2622
+        },
+        "joint3": {
+          "status": "SCOPED_REFUSED",
+          "work": 369630,
+          "nodes": 780,
+          "checks": 55846,
+          "memo": 0,
+          "deadRows": 171,
+          "mandatoryPrunes": 11,
+          "maxRemoved": 8,
+          "bestDebt": 0,
+          "jointChecks": 35067,
+          "jointPrunes": 389,
+          "jointBranches": 2999
+        }
+      }
+    },
+    {
+      "seed": 370,
+      "i": 6,
+      "L": 8,
+      "modes": {
+        "base": {
+          "status": "SCOPED_REFUSED",
+          "work": 281667,
+          "nodes": 3697,
+          "checks": 93258,
+          "memo": 0,
+          "deadRows": 3097,
+          "mandatoryPrunes": 26,
+          "maxRemoved": 8,
+          "bestDebt": 0,
+          "jointChecks": 0,
+          "jointPrunes": 0,
+          "jointBranches": 0
+        },
+        "joint2": {
+          "status": "SCOPED_REFUSED",
+          "work": 339819,
+          "nodes": 1198,
+          "checks": 70101,
+          "memo": 0,
+          "deadRows": 598,
+          "mandatoryPrunes": 26,
+          "maxRemoved": 8,
+          "bestDebt": 0,
+          "jointChecks": 24358,
+          "jointPrunes": 223,
+          "jointBranches": 2499
+        },
+        "joint3": {
+          "status": "SCOPED_REFUSED",
+          "work": 332402,
+          "nodes": 679,
+          "checks": 54648,
+          "memo": 0,
+          "deadRows": 112,
+          "mandatoryPrunes": 8,
+          "maxRemoved": 8,
+          "bestDebt": 0,
+          "jointChecks": 30360,
+          "jointPrunes": 383,
+          "jointBranches": 2926
+        }
+      }
+    },
+    {
+      "seed": 370,
+      "i": 7,
+      "L": 8,
+      "modes": {
+        "base": {
+          "status": "SCOPED_REFUSED",
+          "work": 295731,
+          "nodes": 4067,
+          "checks": 97074,
+          "memo": 0,
+          "deadRows": 3399,
+          "mandatoryPrunes": 22,
+          "maxRemoved": 8,
+          "bestDebt": 0,
+          "jointChecks": 0,
+          "jointPrunes": 0,
+          "jointBranches": 0
+        },
+        "joint2": {
+          "status": "SCOPED_REFUSED",
+          "work": 360147,
+          "nodes": 1335,
+          "checks": 72632,
+          "memo": 0,
+          "deadRows": 667,
+          "mandatoryPrunes": 22,
+          "maxRemoved": 8,
+          "bestDebt": 0,
+          "jointChecks": 26313,
+          "jointPrunes": 260,
+          "jointBranches": 2732
+        },
+        "joint3": {
+          "status": "SCOPED_REFUSED",
+          "work": 353364,
+          "nodes": 766,
+          "checks": 57119,
+          "memo": 0,
+          "deadRows": 146,
+          "mandatoryPrunes": 9,
+          "maxRemoved": 8,
+          "bestDebt": 0,
+          "jointChecks": 32169,
+          "jointPrunes": 414,
+          "jointBranches": 3083
+        }
+      }
+    },
+    {
+      "seed": 370,
+      "i": 8,
+      "L": 8,
+      "modes": {
+        "base": {
+          "status": "SCOPED_REFUSED",
+          "work": 348902,
+          "nodes": 4981,
+          "checks": 114924,
+          "memo": 0,
+          "deadRows": 4181,
+          "mandatoryPrunes": 12,
+          "maxRemoved": 8,
+          "bestDebt": 0,
+          "jointChecks": 0,
+          "jointPrunes": 0,
+          "jointBranches": 0
+        },
+        "joint2": {
+          "status": "SCOPED_REFUSED",
+          "work": 425160,
+          "nodes": 1550,
+          "checks": 83604,
+          "memo": 0,
+          "deadRows": 750,
+          "mandatoryPrunes": 12,
+          "maxRemoved": 8,
+          "bestDebt": 0,
+          "jointChecks": 32354,
+          "jointPrunes": 324,
+          "jointBranches": 3431
+        },
+        "joint3": {
+          "status": "SCOPED_REFUSED",
+          "work": 418556,
+          "nodes": 935,
+          "checks": 66800,
+          "memo": 0,
+          "deadRows": 181,
+          "mandatoryPrunes": 3,
+          "maxRemoved": 8,
+          "bestDebt": 0,
+          "jointChecks": 38791,
+          "jointPrunes": 520,
+          "jointBranches": 3814
+        }
+      }
+    },
+    {
+      "seed": 370,
+      "i": 9,
+      "L": 8,
+      "modes": {
+        "base": {
+          "status": "SCOPED_REFUSED",
+          "work": 307263,
+          "nodes": 4149,
+          "checks": 102076,
+          "memo": 0,
+          "deadRows": 3458,
+          "mandatoryPrunes": 30,
+          "maxRemoved": 8,
+          "bestDebt": 0,
+          "jointChecks": 0,
+          "jointPrunes": 0,
+          "jointBranches": 0
+        },
+        "joint2": {
+          "status": "SCOPED_REFUSED",
+          "work": 372184,
+          "nodes": 1380,
+          "checks": 76206,
+          "memo": 0,
+          "deadRows": 689,
+          "mandatoryPrunes": 30,
+          "maxRemoved": 8,
+          "bestDebt": 0,
+          "jointChecks": 27080,
+          "jointPrunes": 256,
+          "jointBranches": 2769
+        },
+        "joint3": {
+          "status": "SCOPED_REFUSED",
+          "work": 363639,
+          "nodes": 801,
+          "checks": 58997,
+          "memo": 0,
+          "deadRows": 167,
+          "mandatoryPrunes": 8,
+          "maxRemoved": 8,
+          "bestDebt": 0,
+          "jointChecks": 33353,
+          "jointPrunes": 418,
+          "jointBranches": 3130
+        }
+      }
+    },
+    {
+      "seed": 370,
+      "i": 10,
+      "L": 8,
+      "modes": {
+        "base": {
+          "status": "SCOPED_REFUSED",
+          "work": 285225,
+          "nodes": 3793,
+          "checks": 93780,
+          "memo": 0,
+          "deadRows": 3177,
+          "mandatoryPrunes": 18,
+          "maxRemoved": 8,
+          "bestDebt": 0,
+          "jointChecks": 0,
+          "jointPrunes": 0,
+          "jointBranches": 0
+        },
+        "joint2": {
+          "status": "SCOPED_REFUSED",
+          "work": 344314,
+          "nodes": 1221,
+          "checks": 69827,
+          "memo": 0,
+          "deadRows": 605,
+          "mandatoryPrunes": 18,
+          "maxRemoved": 8,
+          "bestDebt": 0,
+          "jointChecks": 24828,
+          "jointPrunes": 246,
+          "jointBranches": 2572
+        },
+        "joint3": {
+          "status": "SCOPED_REFUSED",
+          "work": 331319,
+          "nodes": 691,
+          "checks": 53777,
+          "memo": 0,
+          "deadRows": 115,
+          "mandatoryPrunes": 8,
+          "maxRemoved": 8,
+          "bestDebt": 0,
+          "jointChecks": 29951,
+          "jointPrunes": 409,
+          "jointBranches": 2918
+        }
+      }
+    },
+    {
+      "seed": 370,
+      "i": 0,
+      "L": 10,
+      "modes": {
+        "base": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 11610,
+          "checks": 343095,
+          "memo": 0,
+          "deadRows": 9537,
+          "mandatoryPrunes": 82,
+          "maxRemoved": 10,
+          "bestDebt": 0,
+          "jointChecks": 0,
+          "jointPrunes": 0,
+          "jointBranches": 0
+        },
+        "joint2": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 4163,
+          "checks": 230381,
+          "memo": 0,
+          "deadRows": 2383,
+          "mandatoryPrunes": 82,
+          "maxRemoved": 10,
+          "bestDebt": 0,
+          "jointChecks": 62041,
+          "jointPrunes": 553,
+          "jointBranches": 5759
+        },
+        "joint3": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 2111,
+          "checks": 161570,
+          "memo": 0,
+          "deadRows": 476,
+          "mandatoryPrunes": 19,
+          "maxRemoved": 10,
+          "bestDebt": 0,
+          "jointChecks": 91417,
+          "jointPrunes": 1007,
+          "jointBranches": 7358
+        }
+      }
+    },
+    {
+      "seed": 370,
+      "i": 1,
+      "L": 10,
+      "modes": {
+        "base": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 11281,
+          "checks": 344208,
+          "memo": 0,
+          "deadRows": 9274,
+          "mandatoryPrunes": 81,
+          "maxRemoved": 10,
+          "bestDebt": 0,
+          "jointChecks": 0,
+          "jointPrunes": 0,
+          "jointBranches": 0
+        },
+        "joint2": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 4088,
+          "checks": 234859,
+          "memo": 0,
+          "deadRows": 2350,
+          "mandatoryPrunes": 77,
+          "maxRemoved": 10,
+          "bestDebt": 0,
+          "jointChecks": 60455,
+          "jointPrunes": 518,
+          "jointBranches": 5610
+        },
+        "joint3": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 2002,
+          "checks": 168356,
+          "memo": 0,
+          "deadRows": 393,
+          "mandatoryPrunes": 19,
+          "maxRemoved": 10,
+          "bestDebt": 0,
+          "jointChecks": 88868,
+          "jointPrunes": 1008,
+          "jointBranches": 7314
+        }
+      }
+    },
+    {
+      "seed": 370,
+      "i": 2,
+      "L": 10,
+      "modes": {
+        "base": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 11157,
+          "checks": 344128,
+          "memo": 0,
+          "deadRows": 9157,
+          "mandatoryPrunes": 84,
+          "maxRemoved": 10,
+          "bestDebt": 0,
+          "jointChecks": 0,
+          "jointPrunes": 0,
+          "jointBranches": 0
+        },
+        "joint2": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 3950,
+          "checks": 236805,
+          "memo": 0,
+          "deadRows": 2208,
+          "mandatoryPrunes": 79,
+          "maxRemoved": 10,
+          "bestDebt": 0,
+          "jointChecks": 60058,
+          "jointPrunes": 526,
+          "jointBranches": 5722
+        },
+        "joint3": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 2097,
+          "checks": 172250,
+          "memo": 0,
+          "deadRows": 457,
+          "mandatoryPrunes": 24,
+          "maxRemoved": 10,
+          "bestDebt": 0,
+          "jointChecks": 88034,
+          "jointPrunes": 986,
+          "jointBranches": 7307
+        }
+      }
+    },
+    {
+      "seed": 370,
+      "i": 3,
+      "L": 10,
+      "modes": {
+        "base": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 12239,
+          "checks": 341920,
+          "memo": 0,
+          "deadRows": 10068,
+          "mandatoryPrunes": 56,
+          "maxRemoved": 10,
+          "bestDebt": 0,
+          "jointChecks": 0,
+          "jointPrunes": 0,
+          "jointBranches": 0
+        },
+        "joint2": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 3956,
+          "checks": 225584,
+          "memo": 0,
+          "deadRows": 2062,
+          "mandatoryPrunes": 46,
+          "maxRemoved": 10,
+          "bestDebt": 0,
+          "jointChecks": 64943,
+          "jointPrunes": 714,
+          "jointBranches": 6722
+        },
+        "joint3": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 2203,
+          "checks": 170389,
+          "memo": 0,
+          "deadRows": 411,
+          "mandatoryPrunes": 11,
+          "maxRemoved": 10,
+          "bestDebt": 0,
+          "jointChecks": 88596,
+          "jointPrunes": 1189,
+          "jointBranches": 8115
+        }
+      }
+    },
+    {
+      "seed": 370,
+      "i": 4,
+      "L": 10,
+      "modes": {
+        "base": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 11251,
+          "checks": 343438,
+          "memo": 0,
+          "deadRows": 9270,
+          "mandatoryPrunes": 86,
+          "maxRemoved": 10,
+          "bestDebt": 0,
+          "jointChecks": 0,
+          "jointPrunes": 0,
+          "jointBranches": 0
+        },
+        "joint2": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 4020,
+          "checks": 234299,
+          "memo": 0,
+          "deadRows": 2331,
+          "mandatoryPrunes": 78,
+          "maxRemoved": 10,
+          "bestDebt": 0,
+          "jointChecks": 60666,
+          "jointPrunes": 520,
+          "jointBranches": 5523
+        },
+        "joint3": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 2037,
+          "checks": 169454,
+          "memo": 0,
+          "deadRows": 475,
+          "mandatoryPrunes": 30,
+          "maxRemoved": 10,
+          "bestDebt": 0,
+          "jointChecks": 88484,
+          "jointPrunes": 961,
+          "jointBranches": 7067
+        }
+      }
+    },
+    {
+      "seed": 370,
+      "i": 5,
+      "L": 10,
+      "modes": {
+        "base": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 11358,
+          "checks": 344027,
+          "memo": 0,
+          "deadRows": 9295,
+          "mandatoryPrunes": 118,
+          "maxRemoved": 10,
+          "bestDebt": 0,
+          "jointChecks": 0,
+          "jointPrunes": 0,
+          "jointBranches": 0
+        },
+        "joint2": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 4214,
+          "checks": 232271,
+          "memo": 0,
+          "deadRows": 2447,
+          "mandatoryPrunes": 87,
+          "maxRemoved": 10,
+          "bestDebt": 0,
+          "jointChecks": 61754,
+          "jointPrunes": 549,
+          "jointBranches": 5583
+        },
+        "joint3": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 2090,
+          "checks": 160982,
+          "memo": 0,
+          "deadRows": 516,
+          "mandatoryPrunes": 24,
+          "maxRemoved": 10,
+          "bestDebt": 0,
+          "jointChecks": 91800,
+          "jointPrunes": 957,
+          "jointBranches": 6959
+        }
+      }
+    },
+    {
+      "seed": 370,
+      "i": 6,
+      "L": 10,
+      "modes": {
+        "base": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 10628,
+          "checks": 344976,
+          "memo": 0,
+          "deadRows": 8754,
+          "mandatoryPrunes": 91,
+          "maxRemoved": 10,
+          "bestDebt": 0,
+          "jointChecks": 0,
+          "jointPrunes": 0,
+          "jointBranches": 0
+        },
+        "joint2": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 3659,
+          "checks": 241475,
+          "memo": 0,
+          "deadRows": 2039,
+          "mandatoryPrunes": 74,
+          "maxRemoved": 10,
+          "bestDebt": 0,
+          "jointChecks": 57700,
+          "jointPrunes": 468,
+          "jointBranches": 5554
+        },
+        "joint3": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 2000,
+          "checks": 184503,
+          "memo": 0,
+          "deadRows": 446,
+          "mandatoryPrunes": 27,
+          "maxRemoved": 10,
+          "bestDebt": 0,
+          "jointChecks": 82968,
+          "jointPrunes": 941,
+          "jointBranches": 7147
+        }
+      }
+    },
+    {
+      "seed": 370,
+      "i": 7,
+      "L": 10,
+      "modes": {
+        "base": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 11512,
+          "checks": 341675,
+          "memo": 0,
+          "deadRows": 9451,
+          "mandatoryPrunes": 83,
+          "maxRemoved": 10,
+          "bestDebt": 0,
+          "jointChecks": 0,
+          "jointPrunes": 0,
+          "jointBranches": 0
+        },
+        "joint2": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 4019,
+          "checks": 232388,
+          "memo": 0,
+          "deadRows": 2242,
+          "mandatoryPrunes": 63,
+          "maxRemoved": 10,
+          "bestDebt": 0,
+          "jointChecks": 61289,
+          "jointPrunes": 581,
+          "jointBranches": 5906
+        },
+        "joint3": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 2149,
+          "checks": 173603,
+          "memo": 0,
+          "deadRows": 492,
+          "mandatoryPrunes": 22,
+          "maxRemoved": 10,
+          "bestDebt": 0,
+          "jointChecks": 86556,
+          "jointPrunes": 1041,
+          "jointBranches": 7350
+        }
+      }
+    },
+    {
+      "seed": 370,
+      "i": 8,
+      "L": 10,
+      "modes": {
+        "base": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 12594,
+          "checks": 341750,
+          "memo": 0,
+          "deadRows": 10357,
+          "mandatoryPrunes": 59,
+          "maxRemoved": 10,
+          "bestDebt": 0,
+          "jointChecks": 0,
+          "jointPrunes": 0,
+          "jointBranches": 0
+        },
+        "joint2": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 3919,
+          "checks": 222993,
+          "memo": 0,
+          "deadRows": 1972,
+          "mandatoryPrunes": 50,
+          "maxRemoved": 10,
+          "bestDebt": 0,
+          "jointChecks": 66195,
+          "jointPrunes": 720,
+          "jointBranches": 7001
+        },
+        "joint3": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 2281,
+          "checks": 172741,
+          "memo": 0,
+          "deadRows": 430,
+          "mandatoryPrunes": 11,
+          "maxRemoved": 10,
+          "bestDebt": 0,
+          "jointChecks": 87830,
+          "jointPrunes": 1232,
+          "jointBranches": 8353
+        }
+      }
+    },
+    {
+      "seed": 370,
+      "i": 9,
+      "L": 10,
+      "modes": {
+        "base": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 11322,
+          "checks": 344525,
+          "memo": 0,
+          "deadRows": 9289,
+          "mandatoryPrunes": 105,
+          "maxRemoved": 10,
+          "bestDebt": 0,
+          "jointChecks": 0,
+          "jointPrunes": 0,
+          "jointBranches": 0
+        },
+        "joint2": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 3764,
+          "checks": 240405,
+          "memo": 0,
+          "deadRows": 2063,
+          "mandatoryPrunes": 100,
+          "maxRemoved": 10,
+          "bestDebt": 0,
+          "jointChecks": 58285,
+          "jointPrunes": 501,
+          "jointBranches": 5687
+        },
+        "joint3": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 2004,
+          "checks": 181772,
+          "memo": 0,
+          "deadRows": 376,
+          "mandatoryPrunes": 18,
+          "maxRemoved": 10,
+          "bestDebt": 0,
+          "jointChecks": 84352,
+          "jointPrunes": 1016,
+          "jointBranches": 7483
+        }
+      }
+    },
+    {
+      "seed": 370,
+      "i": 10,
+      "L": 10,
+      "modes": {
+        "base": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 11069,
+          "checks": 343271,
+          "memo": 0,
+          "deadRows": 9136,
+          "mandatoryPrunes": 59,
+          "maxRemoved": 10,
+          "bestDebt": 0,
+          "jointChecks": 0,
+          "jointPrunes": 0,
+          "jointBranches": 0
+        },
+        "joint2": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 3676,
+          "checks": 238108,
+          "memo": 0,
+          "deadRows": 2014,
+          "mandatoryPrunes": 51,
+          "maxRemoved": 10,
+          "bestDebt": 0,
+          "jointChecks": 58814,
+          "jointPrunes": 512,
+          "jointBranches": 5853
+        },
+        "joint3": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 2042,
+          "checks": 184751,
+          "memo": 0,
+          "deadRows": 412,
+          "mandatoryPrunes": 15,
+          "maxRemoved": 10,
+          "bestDebt": 0,
+          "jointChecks": 82486,
+          "jointPrunes": 1019,
+          "jointBranches": 7522
+        }
+      }
+    }
+  ]
+}
