@@ -2101,3 +2101,24 @@ theorem outerEndpointEnvelope (c₀ c₁ root : ℝ)
     c₁-c₀ ≤ (c₁-c₀+root)/2 := by linarith
 
 end DASHI.YM.ScalarScoreTime
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- TG180 LC2: the per-size connected-set ratio in the lower-tail bound.
+The analytic classwise Schatten estimate and counting are separate. -/
+theorem lowElectricConnectedRatio (l : ℕ) :
+    (200 / 10000 : ℝ)^l = (1 / 50 : ℝ)^l := by
+  norm_num
+
+/-- LC3: two exact positive bridge predictions differ even when the
+remote coefficient is very small. No sigma-field localization follows
+from uniform closeness of those predictions. -/
+theorem localPredictionLeakageNumerator (r z : ℝ) :
+    (r+z)*(1-r*z)-(r-z)*(1+r*z) = 2*z*(1-r^2) := by ring
+
+/-- LC4: an absolute covariance tail estimate can be consumed at the
+original signed endpoint without claiming a separate positive anchor. -/
+theorem localizedEndpointBound (C localCov error : ℝ)
+    (h : C-localCov ≤ error) : C ≤ localCov+error := by linarith
+
+end DASHI.YM.ScalarScoreTime
