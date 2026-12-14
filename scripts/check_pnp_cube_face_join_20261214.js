@@ -67,7 +67,8 @@ function cover(S,parents,cap=2000000,opt={},externalPay=()=>{}){
   for(let j=0;j<m;j++){let i=ids[j],b=1n<<BigInt(j),q=0n;bits.push(b);at.set(b,j);for(let r of C[i]){pay(W+RW);post[r]|=b;q|=1n<<BigInt(r)}mask.push(q)}
   let conflict=ids.map(i=>{let b=0n;for(let r of C[i]){pay(W);b|=post[r]}return b}),full=(1n<<BigInt(n))-1n,all=(1n<<BigInt(m))-1n;for(let r=0;r<n;r++)row[r]=1n<<BigInt(r);
   function count(x){let k=0;while(x){pay();let v=Number(x&0xffffffffn)>>>0;x>>=32n;v=v-((v>>>1)&0x55555555);v=(v&0x33333333)+((v>>>2)&0x33333333);k+=(((v+(v>>>4))&0x0f0f0f0f)*0x01010101)>>>24}return k}
-  let path=[],memo=new Set(),required=opt.required??full;ck(typeof required==='bigint'&&!(required&~full)&&required>=0n,'required original rows');
+  let path=[],memo=new Set(),required=opt.required??full,backing=null;ck(typeof required==='bigint'&&!(required&~full)&&required>=0n,'required original rows');
+  if(opt.defer){backing=Array(n).fill(0n);pay(n);for(let id of opt.defer){pay(ids.length);let j=ids.indexOf(id);ck(j>=0,"incumbent owner");for(let r of C[id]){pay(W);ck(!backing[r],"disjoint incumbent");backing[r]=bits[j]}}}
   function dfs(need,avail,paid=0n){
    pay(W+RW);nodes++;let t=path.length;best=Math.max(best,t);peak=Math.max(peak,t);
    let original=need,key=String(required===full?need:paid);if(memo.has(key))return false; // optional rows need full paid mask to determine availability.
@@ -76,9 +77,11 @@ function cover(S,parents,cap=2000000,opt={},externalPay=()=>{}){
     if(!need)return true;options=0n;d=Infinity;twos=[];let p=need;
     while(p){pay(W);let b=p&-p;p^=b;let r=Number(0); // map original row bit to ordinal below
      r=rowIndex.get(b);let q=post[r]&avail;if(!q){path.length=t;return false}
+     if(backing&&backing[r]&avail){if(q&(q-1n)){if(count(q)===2)twos.push(q)}continue}
      if(!(q&(q-1n))){options=q;d=1;break}
      let c=count(q);if(c===2)twos.push(q);if(c<d){d=c;options=q}
     }
+    if(d===Infinity&&backing){let p=need;while(p){pay(W+RW);let b=p&-p,r=rowIndex.get(b),j=at.get(backing[r]);ck(j!==undefined&&(avail&bits[j]),"retained incumbent completion");path.push(j);p&=~mask[j];avail&=~conflict[j]}return true}
     if(d!==1)break;
     let j=at.get(options);pay(W+RW);path.push(j);forced++;need&=~mask[j];paid|=mask[j];avail&=~conflict[j]
    }
