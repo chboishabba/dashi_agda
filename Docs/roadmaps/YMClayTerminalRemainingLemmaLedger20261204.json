@@ -3209,5 +3209,15 @@
     "validation": "1215 locally executed exact rational checks PASS; 73547b2ef04595458cf3ea429d397450c0598bd5; no continuous integration/kernel",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "latestHyperfabricLocalSwapTG150": {
+    "entryHead": "9b28438ab2dc2b8a4125b71d8c732ad7b6dcf8ce",
+    "owner": "Docs/physics/YMClayP408HyperfabricLocalSwap20261214.md",
+    "status": "partialPaid",
+    "derived": "Original hyperfabric mark-dependent local aligned temporal swap, explicit literal Wilson plaquette action bound and quantitative retained consumer local loss via existing all-set UV moments",
+    "remaining": "Relative physical-scale loss on ordered slow witnesses including coherent signed synthesis or direct BC5/P.408; unchanged whole-proof crosswalk",
+    "validation": "11837 locally executed exact rational/Q8 checks PASS; d3b80bc91f492c12b2120c2226c927ab87c177f8; no continuous integration/kernel",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }
