@@ -17,6 +17,7 @@ open import Relation.Binary.PropositionalEquality using (cong; trans)
 import DASHI.Foundations.SSPTritCarrier as S
 import DASHI.Codec.BalancedTritBitFibre as B
 import DASHI.Cognition.PNF.X369TernarySupportOrientationConsumerExact as O
+import DASHI.Cognition.PNF.X369IntegratedCausalCreditExact as IntegratedCredit
 
 bit : Bool → ℤ
 bit false = + 0
