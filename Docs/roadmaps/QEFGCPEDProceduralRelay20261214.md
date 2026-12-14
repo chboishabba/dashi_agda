@@ -516,3 +516,83 @@ its full historical suite has not been rerun in this round.
 No original QEF binding, eight-slot proofs, source Q-square, actual
 publication, delegated authority, selective disclosure/ZKP, native
 kernel acceptance or infinite admitted continuation claimed.
+
+
+## Authorized selective reopening and cumulative disclosure — 14 Dec 2026
+
+DASHI extension to the existing RecursiveWitness, not a recovered DuPont
+constraint, Redding source Q-square, cryptographic protocol or cultural grant.
+Reuse [ConsumerDescentMinimalObserverExact](../../DASHI/Core/ConsumerDescentMinimalObserverExact.agda),
+[ObserverRefinementLatticeExact](../../DASHI/Core/ObserverRefinementLatticeExact.agda),
+[SFMVerifiedClaimPresentation](../../DASHI/Reasoning/SFMVerifiedClaimPresentation.agda),
+[IndigenousAuthorityEnvelopeExact](../../DASHI/Governance/IndigenousAuthorityEnvelopeExact.agda)
+and [ZKPPrintingPressProtocol](../../DASHI/Computation/ZKPPrintingPressProtocol.agda).
+The source calibrations and original authors remain those in the prior ledger;
+deterministic information order is classical (Blackwell, 1953,
+DOI 10.1214/aoms/1177729032, as calibrated by the existing owner), not
+a statistical or computational zero-knowledge theorem.
+
+For a fixed recipient and use scope, P is the permitted information observer
+on actual retained witnesses (include relevant side information), D is
+the requested payload consumer composed with exact reopen, V is a proposed
+deterministic release. NoExtra V means equal P implies equal V.
+Sufficiency means equal V implies equal D. Thus a plan exists iff equal P
+implies equal D: compose the two implications, or choose V = D.
+This is least in the existing deterministic refinement order. The source
+retains the actual witness; no public exact codec or full residual is implied.
+A policy collision with differing required answers refutes every plan.
+Permission to use a witness, legitimacy of the policy and an actual check
+on the requested outcome are separate evidence.
+
+The joint transcript is safe under one fixed policy iff both components
+are safe under that SAME policy. Adaptive selection by earlier safe
+transcript is safe when every selectable next observer is safe under
+that policy. Different grants or audiences do not supply a combined
+grant. Previously disclosed information cannot be made unobserved
+by later policy changes. Include status, identifiers, side channels
+and relevant auxiliary knowledge in any deployed threat model.
+
+Native WithSelectiveReopening in the procedural relay implements these
+maps and impossibility witness, pairSafe, pairSafeLeft/Right, adaptiveSafe,
+demandExact, AuthorizedAnswer and AuthorizedBroker. The conservative broker
+requires both global demand safety and gate safety; its successful response
+requires actual MayObserve and Checked evidence for the actual outcome.
+safeResponseRequiresSafeStatus shows status is itself an observable.
+Refusal, unavailable evidence and an uninhabited policy remain distinct
+internally. Returning the same unavailable marker is a selected external
+response, not a proof that all failure reasons are identical. More general
+conditional-answer plans may be allowed on authorized subfibres; this
+conservative broker does not claim completeness for those plans.
+
+Concrete finite controls reuse the two original return programs, re-evaluated
+by exact Fraction arithmetic: 196883 -> 13865 -> 705 -> 30 and
+196883 -> 8378 -> 426 -> 30. Same terminal and complete selected ordered
+SSP phase, different actual histories. Raw unsalted content identifiers
+distinguish this two-candidate fibre; a content hash is not a hiding proof.
+Over F3, neither r nor x+r alone determines x on the complete nine-state
+carrier, but their joint view does. Non-identifiability in each isolated
+view is not a cumulative disclosure policy.
+
+[Checker](../../scripts/check_qef_selective_reopening.py) executed locally:
+3375 candidate plans (all 15 partitions of four states in each role),
+3375 joint-observer comparisons, 404 adaptive transcript cases,
+57600 grant/check inventories, arithmetic and cumulative leakage controls.
+Executed blob fbda8b002cb52432ea604a3484a7df47f10cdef5 matches commit
+59e8ff618ff089ac681f64dccf6757febb7a5e52. Prior situated-composition
+checker rerun locally: 729 source pairs, 19683 candidate unions,
+343 compatible, 256 scope combinations, five controls PASS.
+Native source commits f2b2ebc5917bccfe1a884e48674fa3c3856f64e3 and
+4a7a6a04acfa48f044902fee15e37c398e47ccfd; source-written, Agda
+unavailable locally, no CI or master merge. Full historical recursive
+arithmetic verifier suite not rerun here. The finite broker exhaustively
+scans supplied fixture worlds, not an efficient general policy solver
+or access-control service.
+
+Remaining: bind actual QEF evaluator/encoding and all eight predicates;
+source Q-square; actual permissions and collective governance receipts;
+a real proof/commitment system and verified selective disclosure protocol
+with completeness, soundness, privacy and composed-transcript threat model;
+implicit acquisition cost, nonlinear and infinite admitted continuation;
+native kernel and runtime acceptance. ZKP is not a substitute for
+situated authority or provenance. No external publication or permissions
+are inferred.
