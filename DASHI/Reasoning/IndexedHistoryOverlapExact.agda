@@ -1821,3 +1821,59 @@ module StageAdmissionWeld
             (PromotionReach.executesCons
               (Spiral.witness StageEdges.openCrossScaleRelation (Twelve.old11 t) t (refl , s))
               PromotionReach.executesNil)))
+
+
+    move : ∀ {A : Set} (P : A → Set) {x y : A} →
+      x ≡ y → P x → P y
+    move P refl p = p
+
+    back89 : ∀ {before} (y : Nine) →
+      Spiral.Actual before (Spiral.edgeAction StageEdges.retainResidualInSynthesis)
+        (Stage012.stage-9 , y) →
+      (before ≡ (Stage012.stage-8 , Nine.old8 y)) × E89 (Nine.old8 y) y
+    back89 y (x , (z , (p , (refl , (refl , e))))) = p , e
+
+    back910 : ∀ {before} (y : Ten) →
+      Spiral.Actual before (Spiral.edgeAction StageEdges.admitExternalCoordinate)
+        (Stage012.stage-10 , y) →
+      (before ≡ (Stage012.stage-9 , Ten.old9 y)) × E910 (Ten.old9 y) y
+    back910 y (x , (z , (p , (refl , (refl , e))))) = p , e
+
+    back1011 : ∀ {before} (y : Eleven) →
+      Spiral.Actual before (Spiral.edgeAction StageEdges.addFreshLocalUnit)
+        (Stage012.stage-11 , y) →
+      (before ≡ (Stage012.stage-10 , Eleven.old10 y)) × E1011 (Eleven.old10 y) y
+    back1011 y (x , (z , (p , (refl , (refl , e))))) = p , e
+
+    back1112 : ∀ {before} (y : Twelve) →
+      Spiral.Actual before (Spiral.edgeAction StageEdges.openCrossScaleRelation)
+        (Stage012.stage-12 , y) →
+      (before ≡ (Stage012.stage-11 , Twelve.old11 y)) × E1112 (Twelve.old11 y) y
+    back1112 y (x , (z , (p , (refl , (refl , e))))) = p , e
+
+    -- Backward acquisition uses the target-retained predecessor equality
+    -- to transport the actual preceding receipt, not its stage number.
+    backward : (t : Twelve) → Route t → Requirements t
+    backward t (PromotionReach.executesCons p
+      (PromotionReach.executesCons q
+        (PromotionReach.executesCons r
+          (PromotionReach.executesCons s PromotionReach.executesNil)))) =
+      let
+        d = back1112 t (PromotionDependency.postcondition s)
+        c = back1011 (Twelve.old11 t)
+          (move (Spiral.Actual (PromotionDependency.after q)
+            (Spiral.edgeAction StageEdges.addFreshLocalUnit))
+            (proj₁ d) (PromotionDependency.postcondition r))
+        b = back910 (Eleven.old10 (Twelve.old11 t))
+          (move (Spiral.Actual (PromotionDependency.after p)
+            (Spiral.edgeAction StageEdges.admitExternalCoordinate))
+            (proj₁ c) (PromotionDependency.postcondition q))
+        a = back89 (Ten.old9 (Eleven.old10 (Twelve.old11 t)))
+          (move (Spiral.Actual (Stage012.stage-8 , originalEight t)
+            (Spiral.edgeAction StageEdges.retainResidualInSynthesis))
+            (proj₁ b) (PromotionDependency.postcondition p))
+      in proj₂ a , (proj₂ b , (proj₂ c , proj₂ d))
+
+    backwardForward : (t : Twelve) (w : Requirements t) →
+      backward t (forward t w) ≡ w
+    backwardForward t (p , (q , (r , s))) = refl
