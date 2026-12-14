@@ -34,8 +34,8 @@ function actual(n,C,row,L=3,cap=25000000){
  try{for(let w of row.records)for(let P of w.allOptimal)admit(P,{window:[w.i,w.j]});T.seeds=queue.length;
  for(let i=0;i<queue.length;i++){let {P,origin}=queue[i],before=work,z=connected(n,C,P,L,pay);T.completed++;T.nodes+=z.nodes;T.checks+=z.checks;T.neutral+=z.neutral.length;let newStates=0;for(let a of z.neutral){pay();if(admit(a.chosen,{parent:i,removed:a.removed,added:a.added})){newStates++;T.newStates++;if(new Set(P.flatMap(j=>C[j])).size!==3*P.length)throw Error("packing");if(new Set(a.chosen.flatMap(j=>C[j])).size!==3*P.length)throw Error("neutral replay");let h=new Set(P.flatMap(j=>C[j]));if(a.chosen.some(j=>C[j].some(r=>!h.has(r))))T.changedHoles++}}
  records.push({i,P,origin,newStates,neutral:z.neutral.length,work:work-before,nodes:z.nodes,checks:z.checks});if(z.gain){let a=z.gain.chosen;if(a.length!==n/3||new Set(a.flatMap(j=>C[j])).size!==n)throw Error("gain replay");return {status:"WITNESS",work,T,records,...z.gain,predecessor:P}}
- }return {status:"SCOPED_REFUSED",work,T,records}
- }catch(e){if(e===stop)return {status:"UNKNOWN",work,T,records,queued:queue.length};throw e}
+ }return {status:"SCOPED_REFUSED",work,T,records,queue}
+ }catch(e){if(e===stop)return {status:"UNKNOWN",work,T,records,queued:queue.length,queue};throw e}
 }
 function run(){let results=[];G.wideCampaign({},0,(n,C,_,o)=>{if(n===192&&C.length===576&&o.seed<=370)results.push({seed:o.seed,...actual(n,C,old.find(r=>r.seed===o.seed))});return {}});return results}
 module.exports={connected,campaign,actual,run};if(require.main===module)console.log(JSON.stringify({tests:campaign(),results:run()}));
