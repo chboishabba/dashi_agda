@@ -141,3 +141,26 @@ module PrimitiveFiniteReceiver
         (trans (cong (λ x → addT x (incl (source s))) (finite-charge p z u a e cu))
           (trans (sym (incl-add (source (redA a)) (source s)))
             (cong incl (sym (source-add (redA a) s))))))
+
+-- At the finite Fontaine–Messing cutoff the divided Frobenius vanishes
+-- on the common filtration tail, so its comparison is negative identity.
+-- This supplies a boundary for every cycle of that tail's mapping fibre.
+module NegativeIdentityTail
+  (A B C : Set)
+  (zeroC : C) (zeroA : A)
+  (negA : A → A) (negB : B → B)
+  (subA : A → A → A)
+  (d : A → B) (e : C → A)
+  (d-neg : (b : A) → d (negA b) ≡ negB (d b))
+  (neg-negA : (b : A) → negA (negA b) ≡ b)
+  (neg-negB : (a : B) → negB (negB a) ≡ a)
+  (e-zero : e zeroC ≡ zeroA)
+  (sub-zero : (b : A) → subA b zeroA ≡ b)
+  where
+
+  tail-cycle-boundary : (a : B) (b : A) → negB a ≡ d b →
+    Σ A (λ x → Σ C (λ y → (d x ≡ a) × (subA (negA x) (e y) ≡ b)))
+  tail-cycle-boundary a b h =
+    negA b , zeroC ,
+    trans (d-neg b) (trans (cong negB (sym h)) (neg-negB a)) ,
+    trans (cong₂ subA (neg-negA b) e-zero) (sub-zero b)
