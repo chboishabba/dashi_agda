@@ -434,3 +434,8 @@ Cross-PR #1598 actual cyclic frame chart versus #1597 original guarded twelve-st
 ### Portfolio pass 76 — joint defect and sharp phase contraction (14 December 2026)
 
 Use actual #1597 joint polynomial rank and exact projective dual-line population. Inverse tensor radix-three transform over Z[zeta3] costs O(r3^r) ring operations after dual acquisition; actual95-state donor13 independent line histograms,27 butterflies, all27 bins match independent block convolution, mass3^95. Actual #1598 [111] integer key19 values; unscaled modulo3 key9 fibres of3; scaled Euclidean projection reduced modulo3 rank1/3 fibres of9. Distinct observations, no physical/reel/Monster identification. Prior conditional conductor acquisition unchanged. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/3c83bb0f78fd4446374d41586387e02cff3b2194/Docs/proofs/Portfolio76JointDefectSharpPhase20261214.md).
+
+
+### Portfolio pass 77 — released demand and cut-stable phase deficit (14 December 2026)
+
+On fixed actual coefficient chart and selected joint rank r, dual s annihilating the nonconstant edit matrix E retains its histogram up to known constant shift. Rank d of E certifies (3^(r-d)-1)/2 nonzero projective line reuses. Actual #1597 95-state polynomial edit x0 in phase0: four of13 line histograms unchanged, nine changed, verified via separate actual63-block convolutions. Original witness/measure/chart transport and native cache lifecycle remain separate. No physical, original reel or Monster promotion. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/1b6e6566d69b85a1c0f87333c064ae01150195ba/Docs/proofs/Portfolio77ReleasedDemandContrastStability20261214.md).
