@@ -1,4 +1,6 @@
 module DASHI.Unified.Everything where
+
+import DASHI.Reasoning.QEFGCPEDProceduralRelayExact
 import DASHI.Interop.ITIRMCPFullRegistryCoverageExact
 import DASHI.Interop.SLRFullWorkspaceCrateCoverageExact
 import DASHI.Interop.SLRPNFToAgdaPreflightProofJoinPipelineExact
