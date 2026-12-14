@@ -775,3 +775,123 @@ module DiagonalConsumer where
       (sym (shadowInvariant point Base.tri-mid))
       (λ eq → differentNorm (cong proj₂ eq)))
     differentNorm
+
+
+------------------------------------------------------------------------
+-- Joint phase populations: original C3 face reopening and quadratic
+-- axis algebra. Distinct pairwise witnesses cannot determine a joint
+-- phase relation. The finite Fourier receiver contracts actual source
+-- forms; native general matrix and finite-table acceptance separate.
+------------------------------------------------------------------------
+
+import DASHI.Reasoning.ZetaFaceReopeningExact as Face
+import Data.Rational.Tactic.RingSolver as Ring
+
+module JointPhaseSupport where
+
+  T : Set
+  T = Base.TriTruth
+
+  LocalSource : Set
+  LocalSource = T × T
+
+  Source : Set
+  Source = LocalSource × LocalSource
+
+  localPhase : LocalSource → T
+  localPhase (x , y) = F.triAdd x (Quad.square y)
+
+  localWitness : T → LocalSource
+  localWitness t = t , F.triZero
+
+  localExact : (t : T) → localPhase (localWitness t) ≡ t
+  localExact t = F.triAdd-identityʳ t
+
+  first second : Source → T
+  first x = localPhase (proj₁ x)
+  second x = localPhase (proj₂ x)
+
+  third : T → Source → T
+  third offset x = F.triAdd offset (F.triAdd (first x) (second x))
+
+  realize : T → T → Source
+  realize a b = localWitness a , localWitness b
+
+  thirdExact : (offset a b : T) →
+    third offset (realize a b) ≡ F.triAdd offset (F.triAdd a b)
+  thirdExact offset a b rewrite localExact a | localExact b = refl
+
+  pairAB : (a b : T) →
+    Σ Source (λ x → (first x ≡ a) × (second x ≡ b))
+  pairAB a b = realize a b , (localExact a , localExact b)
+
+  pairAC : (offset a c : T) →
+    Σ Source (λ x → (first x ≡ a) × (third offset x ≡ c))
+  pairAC offset a c = realize a b , (localExact a ,
+    trans (thirdExact offset a b)
+      (trans (cong (F.triAdd offset) (Syndrome.restoreTrit a (F.triAdd (F.triNeg offset) c)))
+        (Syndrome.restoreTrit offset c)))
+    where
+      b = F.triAdd (F.triNeg a) (F.triAdd (F.triNeg offset) c)
+
+  pairBC : (offset b c : T) →
+    Σ Source (λ x → (second x ≡ b) × (third offset x ≡ c))
+  pairBC offset b c = realize a b , (localExact b ,
+    trans (thirdExact offset a b)
+      (trans (cong (F.triAdd offset) (F.triAdd-comm a b))
+        (trans (cong (F.triAdd offset) (Syndrome.restoreTrit b (F.triAdd (F.triNeg offset) c)))
+          (Syndrome.restoreTrit offset c))))
+    where
+      a = F.triAdd (F.triNeg b) (F.triAdd (F.triNeg offset) c)
+
+  noShiftEqual : (a : T) → F.triAdd F.triZero a ≡ F.triAdd F.triOne a → ⊥
+  noShiftEqual Base.tri-low ()
+  noShiftEqual Base.tri-mid ()
+  noShiftEqual Base.tri-high ()
+
+  disjoint : (x y : Source) → first x ≡ first y → second x ≡ second y →
+    third F.triZero x ≡ third F.triOne y → ⊥
+  disjoint x y e f g rewrite e | f =
+    noShiftEqual (F.triAdd (first y) (second y)) g
+
+  -- The phase offset is retained as a constitutive condition of the
+  -- world, not erased by an observation of its first two outcomes.
+  World : Set
+  World = T × Source
+
+  observePair : World → T × T
+  observePair w = first (proj₂ w) , second (proj₂ w)
+
+  observeThird : World → T
+  observeThird w = third (proj₁ w) (proj₂ w)
+
+  w0 w1 : World
+  w0 = F.triZero , realize F.triZero F.triZero
+  w1 = F.triOne , realize F.triZero F.triZero
+
+  samePair : observePair w0 ≡ observePair w1
+  samePair = refl
+
+  differentThird : observeThird w0 ≡ observeThird w1 → ⊥
+  differentThird ()
+
+  guided : Guide.ConsumerGuidedRefinement observePair
+    (λ w → observePair w , observeThird w) observeThird
+  guided = Guide.consumerGuidedRefinement
+    (Guide.strictProjectionRefinement proj₁ (λ _ → refl) w0 w1
+      samePair (λ eq → differentThird (cong proj₂ eq))) differentThird
+
+  -- Reuse the original exact face decoder. Pairwise populations plus
+  -- the retained eight anchors determine the full phase table.
+  faceReopen : (f : Face.Cube) (a b c : Face.Phase) →
+    Face.reopen (Face.observe f) a b c ≡ f a b c
+  faceReopen = Face.reopenExact
+
+module PairedDualLine where
+  open Rat using (ℚ; _+_; _-_; _*_; 1ℚ)
+
+  -- Pairing opposite dual characters contributes 3 h0 - mass after
+  -- the requested phase rotation. No floating complex arithmetic.
+  pairExact : (h : Hist.Hist) →
+    Dual.three * Hist.h0 h - Syndrome.mass h ≡ Hist.u h
+  pairExact (Hist.hist a b c) = Ring.solve (a ∷ b ∷ c ∷ [])
