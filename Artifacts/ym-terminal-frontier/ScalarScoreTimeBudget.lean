@@ -1788,3 +1788,24 @@ theorem cutOutgoingContact (x y z : ℝ) :
       5*(x^2+y^2+z^2)-(x+y+z)^2 := by ring
 
 end DASHI.YM.ScalarScoreTime
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- TG135 RP2. Loss in the open-box quadratic comparison. -/
+theorem openBoxTaylorLoss (x y r : ℝ) (hr : 0 < r) :
+    (1-r)*x^2 - y^2/r ≤ (x+y)^2 := by
+  apply sub_nonneg.mp
+  have h : 0 ≤ (r*x+y)^2/r := div_nonneg (sq_nonneg _) hr.le
+  have he : (x+y)^2 - ((1-r)*x^2 - y^2/r) =
+      (r*x+y)^2/r + y^2 := by
+    field_simp
+    <;> ring
+  rw [he]
+  exact add_nonneg h (sq_nonneg _)
+
+/-- TG135 RP9. Signed posterior coefficient after the Haar contraction. -/
+theorem posteriorFacePair (z u v d : ℝ) :
+    2*12*((-2*z^4*u)^2-d*(-2*z^4*v)^2) =
+      96*z^8*(u^2-d*v^2) := by ring
+
+end DASHI.YM.ScalarScoreTime
