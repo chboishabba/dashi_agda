@@ -3515,5 +3515,16 @@
       "YangMillsClaySolved": false,
       "clayYangMillsPromoted": false
     }
+  },
+  "latestTemporalAnchorShellAS20261215": {
+    "entryHead": "e04d540e9a1b9e1d270d700a24d67cb9fe4e23d6",
+    "owner": "Docs/physics/YMClayP408TemporalAnchorShell20261215.md",
+    "proofHead": "f85f022bbf65b91f362edfe7e055e7a05af6f838",
+    "status": "partialPaid",
+    "derived": "AS1–7 actual conditional twisted temporal-only link windows, signed anchor shell projection and labeled score jets up to floor(a^-gamma), 0<gamma<1/2, at admitted complete-history scope; exact strong restoration remainder.",
+    "remaining": "Complete original interacting isotropic signed response and common witness-relative delta_G>0. B2/L5 sole active dynamical theorem, no compulsory new gate.",
+    "validation": "4083 exact finite controls, AS7 analytical only; source blobs verified; Lean unchecked.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }
