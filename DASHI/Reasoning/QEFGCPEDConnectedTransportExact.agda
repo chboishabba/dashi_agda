@@ -929,16 +929,10 @@ markShift B.t11 = refl
 ------------------------------------------------------------------------
 -- First joint return, with a bound proof rather than a sample of 60 ticks.
 ------------------------------------------------------------------------
-data Below : Nat → Nat → Set where
-  base : ∀ {n} → Below zero (suc n)
-  step : ∀ {n k} → Below n k → Below (suc n) (suc k)
-
-raise : ∀ {n k} → Below n k → Below n (suc k)
-raise base = base
-raise (step p) = step (raise p)
-
-notSelf : ∀ {n} → Below n n → ⊥
-notSelf (step p) = notSelf p
+-- Use the standard natural-number bound, not a second bounded carrier.
+strictSelf : ∀ {n} → n < n → ⊥
+strictSelf {zero} ()
+strictSelf {suc n} (s≤s p) = strictSelf p
 
 nextIndex : Nat → Nat
 nextIndex n with n ≟ 59
@@ -1012,14 +1006,14 @@ tickIndexStep (clock R.dismissal B.t9) = refl
 tickIndexStep (clock R.dismissal B.t10) = refl
 tickIndexStep (clock R.dismissal B.t11) = refl
 
-indexAtBound : ∀ n → Below n 60 → tickIndex (atTick n) ≡ n
-indexAtBound zero base = refl
-indexAtBound (suc n) (step p) =
+indexAtBound : ∀ n → n < 60 → tickIndex (atTick n) ≡ n
+indexAtBound zero _ = refl
+indexAtBound (suc n) (s≤s p) =
   trans (tickIndexStep (atTick n))
-    (trans (cong nextIndex (indexAtBound n (raise p)))
-      (nextIndexNotLast n (λ eq → notSelf (subst (λ k → Below k 59) eq p))))
+    (trans (cong nextIndex (indexAtBound n (≤-step p)))
+      (nextIndexNotLast n (λ eq → strictSelf (subst (λ k → k < 59) eq p))))
 
-firstJointReturn : ∀ n → Below n 60 → atTick n ≡ initial → n ≡ zero
+firstJointReturn : ∀ n → n < 60 → atTick n ≡ initial → n ≡ zero
 firstJointReturn n p eq = trans (sym (indexAtBound n p)) (cong tickIndex eq)
 
 -- Explicit typed boundary counterexample to using orientation as framing.
