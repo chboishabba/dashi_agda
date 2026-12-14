@@ -296,3 +296,151 @@ module GuardedAtlasHistory where
     H.vertexValue s O.right ≡ b → ⊥
   noMixedHistory s l r = differentCheckpoint (cong proj₁
     (trans (sym l) (trans (proj₂ (proj₂ (O.fromSection s))) (cong checkpoint5 r))))
+
+
+------------------------------------------------------------------------
+-- Collective overlap on actual coordinate identities.
+-- Every local stalk retains its own admitted payload; the common
+-- coordinate is an edge, not a newly invented fine object.
+------------------------------------------------------------------------
+module SharedCoordinates (Window Key Value : Set)
+    (Local : Window → Set)
+    (Present : Window → Key → Set)
+    (read : ∀ {w k} → Present w k → Local w → Value)
+    (owner : (k : Key) → Σ Window (λ w → Present w k)) where
+
+  fabric : H.TypedHyperfabric Window Key
+  fabric = record
+    { vertexStalk = Local
+    ; edgeStalk = λ _ → Value
+    ; incidence = Present
+    ; restrict = read
+    ; edgeProvenance = λ _ → "original shared coordinate" ∷ []
+    ; edgeSalience = λ _ → 1
+    ; fabricLabel = "collective indexed history overlap" }
+
+  Assignment : Set
+  Assignment = Σ ((w : Window) → Local w) (λ locals →
+    Σ (Key → Value) (λ global →
+      ∀ {w k} (i : Present w k) → read i (locals w) ≡ global k))
+
+  assemble : Assignment → H.GlobalSection fabric
+  assemble (locals , (global , matches)) = record
+    { vertexValue = locals
+    ; edgeValue = global
+    ; compatible = matches
+    ; sectionReceipt = "all original coordinate incidences agree" }
+
+  extract : H.GlobalSection fabric → Assignment
+  extract s = H.vertexValue s , (H.edgeValue s , H.compatible s)
+
+  localReadback : (a : Assignment) (w : Window) →
+    H.vertexValue (assemble a) w ≡ proj₁ a w
+  localReadback a w = refl
+
+  globalReadback : (a : Assignment) (k : Key) →
+    H.edgeValue (assemble a) k ≡ proj₁ (proj₂ a) k
+  globalReadback a k = refl
+
+  -- Coordinate coverage forces the common assignment pointwise,
+  -- without an extensional equality axiom for dependent functions.
+  commonUnique : (s t : H.GlobalSection fabric) →
+    ((w : Window) → H.vertexValue s w ≡ H.vertexValue t w) →
+    (k : Key) → H.edgeValue s k ≡ H.edgeValue t k
+  commonUnique s t same k with owner k
+  ... | w , i = trans (sym (H.compatible s i))
+    (trans (cong (read i) (same w)) (H.compatible t i))
+
+  -- Pairwise agreement for ONE simultaneous selection is sufficient;
+  -- separate pairwise existential witnesses are not.
+  fromJointAgreement : (locals : (w : Window) → Local w) →
+    (∀ {u v k} (i : Present u k) (j : Present v k) →
+      read i (locals u) ≡ read j (locals v)) →
+    H.GlobalSection fabric
+  fromJointAgreement locals agree = assemble (locals , (common , matches))
+    where
+      common : Key → Value
+      common k = read (proj₂ (owner k)) (locals (proj₁ (owner k)))
+
+      matches : ∀ {w k} (i : Present w k) →
+        read i (locals w) ≡ common k
+      matches {k = k} i = agree i (proj₂ (owner k))
+
+------------------------------------------------------------------------
+-- Three independent local history windows with full pairwise support,
+-- yet no global section. Each edge constraint is an actual incidence.
+-- The collective affine obstruction is x=y=z and x=z+1.
+------------------------------------------------------------------------
+module CollectiveCycle where
+
+  T : Set
+  T = Base.TriTruth
+
+  data Window : Set where ab bc ca : Window
+  data Key : Set where a b c : Key
+
+  data Present : Window → Key → Set where
+    abA : Present ab a
+    abB : Present ab b
+    bcB : Present bc b
+    bcC : Present bc c
+    caC : Present ca c
+    caA : Present ca a
+
+  read : ∀ {w k} → Present w k → T → T
+  read abA x = x
+  read abB x = x
+  read bcB x = x
+  read bcC x = x
+  read caC x = x
+  read caA x = F.triAdd x F.triOne
+
+  owner : (k : Key) → Σ Window (λ w → Present w k)
+  owner a = ab , abA
+  owner b = ab , abB
+  owner c = bc , bcC
+
+  module Joint = SharedCoordinates Window Key T (λ _ → T) Present read owner
+
+  -- Every incident restriction is onto; in particular every
+  -- one-coordinate overlap has full support in each local window.
+  onto : ∀ {w k} (i : Present w k) (x : T) →
+    Σ T (λ y → read i y ≡ x)
+  onto abA x = x , refl
+  onto abB x = x , refl
+  onto bcB x = x , refl
+  onto bcC x = x , refl
+  onto caC x = x , refl
+  onto caA Base.tri-low = Base.tri-high , refl
+  onto caA Base.tri-mid = Base.tri-low , refl
+  onto caA Base.tri-high = Base.tri-mid , refl
+
+  localPair : ∀ {u v k} (i : Present u k) (j : Present v k)
+    (x : T) → Σ T (λ y → read i x ≡ read j y)
+  localPair i j x with onto j (read i x)
+  ... | y , eq = y , sym eq
+
+  noUnitFixed : (x : T) → x ≡ F.triAdd x F.triOne → ⊥
+  noUnitFixed Base.tri-low ()
+  noUnitFixed Base.tri-mid ()
+  noUnitFixed Base.tri-high ()
+
+  noCollectiveSection : H.GlobalSection Joint.fabric → ⊥
+  noCollectiveSection s = noUnitFixed (H.vertexValue s ab)
+    (trans abToCa (trans caShift
+      (cong (λ x → F.triAdd x F.triOne) (sym abToCa))))
+    where
+      abToBc : H.vertexValue s ab ≡ H.vertexValue s bc
+      abToBc = trans (H.compatible s abB) (sym (H.compatible s bcB))
+
+      bcToCa : H.vertexValue s bc ≡ H.vertexValue s ca
+      bcToCa = trans (H.compatible s bcC) (sym (H.compatible s caC))
+
+      abToCa : H.vertexValue s ab ≡ H.vertexValue s ca
+      abToCa = trans abToBc bcToCa
+
+      -- a at ab agrees with the shifted a at ca, whereas
+      -- the other two overlaps already force ab=ca.
+      caShift : H.vertexValue s ca ≡ F.triAdd (H.vertexValue s ca) F.triOne
+      caShift = trans (sym abToCa)
+        (trans (H.compatible s abA) (sym (H.compatible s caA)))
