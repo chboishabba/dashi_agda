@@ -471,3 +471,107 @@ interiorGrowth n = refl
 
 -- No source binding, execution, publication, Monster semantic action,
 -- or kernel verification is asserted by this tranche.
+
+
+------------------------------------------------------------------------
+-- Recursive witness calculus: Johl Brown / DASHI extension, 14 Dec 2026.
+-- DuPont's original relay and Redding's converse proposal retain the
+-- attribution in Sources; TritWise's supplied numerical family remains
+-- distinct. Reuse Relay, SFM.ExactView and the original NextLink gate.
+-- A completed relay is not by itself a permission to enter another.
+------------------------------------------------------------------------
+
+module RecursiveWitness
+    {Term Encoding Payload Residual Protected : Set}
+    (C : Challenge Term Encoding)
+    (R : RelayPolicy Term Encoding)
+    (payloadOf : Term → Payload)
+    (codec : SFM.ExactView Payload (Encoding × Residual))
+    (protected : Payload → Protected)
+    (InvitationMatches : RelayPolicy.NextChallenge R → Term → Set) where
+
+  record Witness : Set where
+    field
+      term : Term
+      completed : Relay C R term dismissal
+      residual : Residual
+      exactEncoding : SFM.ExactView.encode codec (payloadOf term) ≡
+        (Challenge.encode C term , residual)
+
+  reopen : Witness → Payload
+  reopen w = SFM.ExactView.decode codec
+    (Challenge.encode C (Witness.term w) , Witness.residual w)
+
+  reopenExact : (w : Witness) → reopen w ≡ payloadOf (Witness.term w)
+  reopenExact w = trans
+    (cong (SFM.ExactView.decode codec) (sym (Witness.exactEncoding w)))
+    (SFM.ExactView.decodeAfterEncode codec (payloadOf (Witness.term w)))
+
+  accepted : (w : Witness) → Accepted C (Witness.term w)
+  accepted w = dismissalAccepted (Witness.completed w)
+
+  next : Witness → RelayPolicy.NextChallenge R
+  next w = proj₁ (dismissalNext (Witness.completed w))
+
+  source : Witness → Protected
+  source w = protected (payloadOf (Witness.term w))
+
+  sourceReopens : (w : Witness) → protected (reopen w) ≡ source w
+  sourceReopens w = cong protected (reopenExact w)
+
+  -- The parent already contains its original publication and NextLink
+  -- witnesses. Match that very next invitation to the new actual term,
+  -- while keeping the protected source read unchanged.
+  record Link (parent child : Witness) : Set where
+    field
+      nextMatches : InvitationMatches (next parent) (Witness.term child)
+      sourcePreserved : source parent ≡ source child
+
+  Requirements : Witness → Witness → Set
+  Requirements parent child =
+    InvitationMatches (next parent) (Witness.term child) ×
+    (source parent ≡ source child)
+
+  forward : ∀ {parent child} → Requirements parent child → Link parent child
+  forward (match , same) = record
+    { nextMatches = match ; sourcePreserved = same }
+
+  backward : ∀ {parent child} → Link parent child → Requirements parent child
+  backward link = Link.nextMatches link , Link.sourcePreserved link
+
+  backwardForward : ∀ {parent child} (r : Requirements parent child) →
+    backward (forward r) ≡ r
+  backwardForward (match , same) = refl
+
+  forwardBackward : ∀ {parent child} (link : Link parent child) →
+    forward (backward link) ≡ link
+  forwardBackward link = refl
+
+  -- Joint admission is a relation on the actual parent witnesses, not
+  -- only on their final encodings. Neither branch is erased.
+  Join : Witness → Witness → Witness → Set
+  Join left right child = Link left child × Link right child
+
+  joinSourcesAgree : ∀ {left right child} →
+    Join left right child → source left ≡ source right
+  joinSourcesAgree (l , r) =
+    trans (Link.sourcePreserved l) (sym (Link.sourcePreserved r))
+
+  incompatibleSourcesBlockJoin : ∀ {left right child} →
+    (source left ≡ source right → ⊥) → Join left right child → ⊥
+  incompatibleSourcesBlockJoin different j = different (joinSourcesAgree j)
+
+  -- Finite continuation retains every actual link, including repeated
+  -- encodings. The next invitation is a dependent requirement, not a
+  -- clock advance. No infinite continuation is assumed.
+  data Chain : Witness → Witness → Set where
+    retain : ∀ {w} → Chain w w
+    extend : ∀ {a b c} → Link a b → Chain b c → Chain a c
+
+  compose : ∀ {a b c} → Chain a b → Chain b c → Chain a c
+  compose retain right = right
+  compose (extend l rest) right = extend l (compose rest right)
+
+  chainSource : ∀ {a b} → Chain a b → source a ≡ source b
+  chainSource retain = refl
+  chainSource (extend l rest) = trans (Link.sourcePreserved l) (chainSource rest)
