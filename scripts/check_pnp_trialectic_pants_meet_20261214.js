@@ -867,5 +867,53 @@ function shellCountCampaign(){
   let opt={maxOutside:K,costBank,dualFrontier:true},z=bankMeet(S,L,R,C.map((_,i)=>i),1e7,opt);ck(z.status!=="UNKNOWN"&&(z.status==="WITNESS")===yes,"shell cardinality original oracle");ck(bankMeet(S,L,R,C.map((_,i)=>i),z.work-1,opt).status==="UNKNOWN","shell cardinality cap");T.sources++;T.caps++;T.positives+=Number(yes);T.exteriorPruned+=z.exteriorPruned
  }return T
 }
-module.exports={shellCountCampaign,coreDualCampaign,exteriorDual,dualExteriorCampaign,binaryRowImplications,binaryRowCampaign,boxClosureCampaign,integerGuardCampaign,integerPairCycles,integerCycleCampaign,pairConflictCores,pairCoreCampaign,bankProofCampaign,neutralMeet,neutralCampaign,signedCoreCampaign,prepare,pull,campaign,bankMeet,bankMeetCampaign,knownMeet,knownCampaign,boundaryQuotient,affinePull,affineCampaign,affineBank,affineBankCampaign,bankPullCampaign,directedMeet,directedCampaign,destinationReceipt,threeBankPullCampaign};
-if(require.main===module)console.log(JSON.stringify({conditioned:campaign(),bank:bankMeetCampaign(),bankProof:bankProofCampaign(),dualExterior:dualExteriorCampaign(),coreDual:coreDualCampaign(),shellCount:shellCountCampaign(),known:knownCampaign(),affine:affineCampaign(),affineBank:affineBankCampaign(),bankPull:bankPullCampaign(),directed:directedCampaign(),signedCores:signedCoreCampaign(),pairCores:pairCoreCampaign(),integerCycles:integerCycleCampaign(),integerGuards:integerGuardCampaign(),boxClosure:boxClosureCampaign(),binaryRows:binaryRowCampaign(),neutral:neutralCampaign(),three:threeBankPullCampaign()}));
+function shellAffineMeet(S,bank,cap=2000000,opt={},externalPay=()=>{}){
+ let work=0,stop=Symbol(),pay=(v=1)=>{if(v>cap-work)throw stop;externalPay(v);work+=v},rank=0,free=0,setup=0,prefixes=0,joins=0,guards=0,lifts=0,boolean=0,depths=0;
+ let result=(status,extra={})=>({status,work,rank,free,setup,prefixes,joins,guards,lifts,boolean,depths,...extra});
+ try{
+  let {n,C}=S,U=[...new Set(bank)],inside=new Set(U),N=U.length,K=opt.maxExtra??3,W=1+Math.ceil((n+N)/32),CW=1+Math.ceil(C.length/32),basis=new Map(),kernels=[];
+  ck(Number.isInteger(K)&&K>=0&&K<=3,"shell bounded depth");pay(n+C.length+N);
+  const add=(a,b)=>{pay(W);return add3(a,b)},sub=(a,b)=>{pay(W);return sub3(a,b)},mask=rows=>rows.reduce((a,r)=>{pay();return a|1n<<BigInt(r)},0n);
+  for(let j=0;j<N;j++){let id=U[j];ck(Number.isInteger(id)&&id>=0&&id<C.length,"shell column");let v=[mask(C[id]),0n],x=[1n<<BigInt(j),0n];for(;;){pay(W);let p=(v[0]|v[1])&-(v[0]|v[1]);if(!p){kernels.push(x);free++;break}let a=basis.get(p);if(!a){if(!(v[0]&p)){v=neg3(v);x=neg3(x)}basis.set(p,{v,x});rank++;break}if(v[0]&p){v=sub(v,a.v);x=sub(x,a.x)}else{v=add(v,a.v);x=add(x,a.x)}}}
+  if(free>(opt.maxFree??4))return result("UNKNOWN",{reason:"retained kernel cap"});
+  function reduce(v){let rem=z3,x=z3;for(;;){pay(W);let p=(v[0]|v[1])&-(v[0]|v[1]);if(!p)break;let a=basis.get(p);if(!a){if(v[0]&p){rem=[rem[0]|p,rem[1]];v=[v[0]^p,v[1]]}else{rem=[rem[0],rem[1]|p];v=[v[0],v[1]^p]}continue}if(v[0]&p){v=sub(v,a.v);x=add(x,a.x)}else{v=add(v,a.v);x=sub(x,a.x)}}return {rem,x}}
+  let row=Array.from({length:n},(_,r)=>reduce([1n<<BigInt(r),0n])),target={rem:z3,x:z3};
+  for(let a of row){target.rem=add(target.rem,a.rem);target.x=add(target.x,a.x)}
+  let phases=[target.x];for(let k of kernels){let m=phases.length;for(let i=0;i<m;i++)phases.push(add(phases[i],k))}
+  let A=[],remPost=new Map(),rowPost=Array(n).fill(0n),at=new Map();
+  for(let id=0;id<C.length;id++){pay();if(inside.has(id))continue;let rem=z3,x=z3;for(let r of C[id]){rem=add(rem,row[r].rem);x=add(x,row[r].x)}let bit=1n<<BigInt(A.length),a={id,rem,x,bit,mask:mask(C[id]),ord:A.length};A.push(a);at.set(bit,a);let key=key3(rem);pay(CW);remPost.set(key,(remPost.get(key)??0n)|bit);for(let r of C[id]){pay(CW);rowPost[r]|=bit}}
+  const all=(1n<<BigInt(A.length))-1n;
+  for(let a of A){pay(CW);a.after=all&~((a.bit<<1n)-1n);a.conflict=C[a.id].reduce((v,r)=>{pay(CW);return v|rowPost[r]},0n)}
+  // Four-coordinate projected guard tables. For a given target cheap
+  // coefficient block, the final exterior trace must avoid residue 2.
+  // These are necessary filters; full chart and original rank replay
+  // remain authoritative. No product of all Boolean cheap phases.
+  let groups=[],num=Math.min(Math.ceil(N/4),opt.guardGroups??12);
+  for(let g=0;g<num;g++){let shift=BigInt(4*g),len=Math.min(4,N-4*g),lo=(1n<<BigInt(len))-1n,post=Array.from({length:len},()=>[0n,0n,0n]);
+   for(let a of A)for(let b=0;b<len;b++){pay(CW);let bit=1n<<(shift+BigInt(b)),v=a.x[0]&bit?1:a.x[1]&bit?2:0;post[b][v]|=a.bit}
+   let T=new Map();for(let z=0;z<3**len;z++){let x=z,p=0,m=0,live=all;for(let b=0;b<len;b++){pay(CW);let c=x%3;x=Math.floor(x/3);if(c===1)p|=1<<b;if(c===2)m|=1<<b;live&=~post[b][(c+1)%3]}T.set(p|(m<<4),live)}
+   groups.push({shift,lo,T})
+  }
+  setup=work;
+  function count(v){let k=0;while(v){pay();let x=Number(v&0xffffffffn)>>>0;v>>=32n;x=x-((x>>>1)&0x55555555);x=(x&0x33333333)+((x>>>2)&0x33333333);k+=(((x+(x>>>4))&0x0f0f0f0f)*0x01010101)>>>24}return k}
+  function lift(x,rem,chosen){pay(W);lifts++;if(rem[0]||rem[1]||x[1])return null;boolean++;if(count(x[0])+chosen.length!==n/3)return null;let ids=chosen.map(a=>a.id);for(let j=0;j<N;j++){pay();if(x[0]>>BigInt(j)&1n)ids.push(U[j])}let z=Bidi.replay(S,ids,pay);ck(ids.length*3===n&&z.every(i=>i>=0),"shell exact original replay");return ids}
+  function final(x,rem,chosen,avail){pay(CW);let live=avail&(remPost.get(key3(rem))??0n);if(!live)return null;for(let g of groups){pay(CW);guards++;let k=Number((x[0]>>g.shift)&g.lo)|(Number((x[1]>>g.shift)&g.lo)<<4);live&=g.T.get(k);if(!live)return null}while(live){pay(CW);let b=live&-live;live^=b;let a=at.get(b);joins++;let z=lift(sub(x,a.x),sub(rem,a.rem),chosen.concat(a));if(z)return z}return null}
+  for(let x of phases){let z=lift(x,target.rem,[]);if(z)return result("WITNESS",{chosen:z,exterior:0})}
+  depths=1;if(K===0)return result("REFUSED");
+  for(let x of phases){let z=final(x,target.rem,[],all);if(z)return result("WITNESS",{chosen:z,exterior:1})}
+  depths=2;if(K===1)return result("REFUSED");
+  for(let a of A){pay(W);prefixes++;let rem=sub(target.rem,a.rem),avail=a.after&~a.conflict;for(let x of phases){let z=final(sub(x,a.x),rem,[a],avail);if(z)return result("WITNESS",{chosen:z,exterior:2})}}
+  depths=3;if(K===2)return result("REFUSED");
+  for(let a of A){let rem=sub(target.rem,a.rem),base=phases.map(x=>sub(x,a.x));let avail=a.after&~a.conflict;while(avail){pay(CW);let b=avail&-avail;avail^=b;let p=at.get(b);prefixes++;let rr=sub(rem,p.rem),rest=avail&~p.conflict;for(let x of base){let z=final(sub(x,p.x),rr,[a,p],rest);if(z)return result("WITNESS",{chosen:z,exterior:3})}}}
+  depths=4;return result("REFUSED");
+ }catch(e){if(e===stop)return result("UNKNOWN");throw e}
+}
+function shellAffineCampaign(){
+ let seed=369310,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n},T={sources:0,subsets:0,positive:0,caps:0,prefixes:0,guards:0,lifts:0,refused:0,kernelUnknown:0};
+ for(let t=0;t<500;t++){let n=3*(1+rnd(4)),m=1+rnd(12),C=Array.from({length:m},()=>{let a=new Set;while(a.size<3)a.add(rnd(n));return [...a]}),S=Bidi.source(n,C),bank=C.flatMap((_,i)=>rnd(2)?[i]:[]),inside=new Set(bank),K=rnd(4),yes=false;
+  for(let x=0;x<2**m;x++){T.subsets++;let mask=0n,ok=true,out=0;for(let i=0;i<m;i++)if(x>>i&1){let z=C[i].reduce((a,r)=>a|1n<<BigInt(r),0n);if(mask&z){ok=false;break}mask|=z;out+=Number(!inside.has(i))}if(ok&&out<=K&&mask===(1n<<BigInt(n))-1n)yes=true}
+  let opt={maxExtra:K,maxFree:4,guardGroups:3},z=shellAffineMeet(S,bank,1e7,opt);if(z.status==="UNKNOWN"){ck(z.reason==="retained kernel cap","unexpected shell cap");T.kernelUnknown++;continue}ck((z.status==="WITNESS")===yes,"affine shell original oracle");ck(shellAffineMeet(S,bank,z.work-1,opt).status==="UNKNOWN","affine shell cap");T.sources++;T.caps++;T.positive+=Number(yes);T.refused+=Number(!yes);T.prefixes+=z.prefixes;T.guards+=z.guards;T.lifts+=z.lifts
+ }return T
+}
+module.exports={shellAffineMeet,shellAffineCampaign,shellCountCampaign,coreDualCampaign,exteriorDual,dualExteriorCampaign,binaryRowImplications,binaryRowCampaign,boxClosureCampaign,integerGuardCampaign,integerPairCycles,integerCycleCampaign,pairConflictCores,pairCoreCampaign,bankProofCampaign,neutralMeet,neutralCampaign,signedCoreCampaign,prepare,pull,campaign,bankMeet,bankMeetCampaign,knownMeet,knownCampaign,boundaryQuotient,affinePull,affineCampaign,affineBank,affineBankCampaign,bankPullCampaign,directedMeet,directedCampaign,destinationReceipt,threeBankPullCampaign};
+if(require.main===module)console.log(JSON.stringify({conditioned:campaign(),bank:bankMeetCampaign(),bankProof:bankProofCampaign(),dualExterior:dualExteriorCampaign(),coreDual:coreDualCampaign(),shellCount:shellCountCampaign(),shellAffine:shellAffineCampaign(),known:knownCampaign(),affine:affineCampaign(),affineBank:affineBankCampaign(),bankPull:bankPullCampaign(),directed:directedCampaign(),signedCores:signedCoreCampaign(),pairCores:pairCoreCampaign(),integerCycles:integerCycleCampaign(),integerGuards:integerGuardCampaign(),boxClosure:boxClosureCampaign(),binaryRows:binaryRowCampaign(),neutral:neutralCampaign(),three:threeBankPullCampaign()}));
