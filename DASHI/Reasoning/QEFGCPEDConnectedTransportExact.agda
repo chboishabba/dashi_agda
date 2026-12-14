@@ -27,6 +27,7 @@ import DASHI.Reasoning.TypedHyperfabricCore as H
 import DASHI.Mathematics.CrossPollination.PolySignBoundaryPhaseHistoryExact as History
 import DASHI.Foundations.Base369TriTruthField as F
 import DASHI.Foundations.SSPTritCarrier as SSP
+import DASHI.Foundations.BalancedTernaryAntipodalOrbitExact as Antipode
 import DASHI.Biology.SignedSSPFRACTRANWeaveExact as Signed
 import DASHI.Reasoning.TrialecticThreeCellHyperformSynthesisExact as Cell
 import DASHI.Reasoning.TrialecticGrothendieckThreeCellDescentExact as Groth
@@ -1404,9 +1405,10 @@ siteDifferenceReverse a b = cong₂ _,_
   (differenceReverses (Chart.row (Chart.encode a)) (Chart.row (Chart.encode b)))
   (differenceReverses (Chart.column (Chart.encode a)) (Chart.column (Chart.encode b)))
 
--- The three nonidentity gate positions are the inner triangle itself.
--- Invitation opens the source, Dismissal retains the face/carry and next
--- challenge evidence is separate. These are selected execution positions.
+-- RETIRED as geometry: synthetic five-gate scheduler used only for the
+-- bounded arithmetic fixture. This maps control tags to site readouts;
+-- it is not an embedding, a geometric subdivision or the actual relay.
+-- See relayObservedRole and native orbit transport below for the correction.
 stageRole : R.Stage → R.Role
 stageRole R.invitation = R.sign
 stageRole R.psalmody = R.sign
@@ -1466,7 +1468,8 @@ openingKeepsSite t = refl
 handoffKeepsSite : ∀ t → stageSite t (A.advance R.dismissal) ≡ stageSite t R.dismissal
 handoffKeepsSite t = refl
 
--- Operational antipodal orientation is now consumed, not decorative.
+-- Synthetic scheduler only: operational orientation under the chosen fixture.
+-- Not intrinsic geometric or semantic selection; use the original donor rotation below.
 -- Direct runs the selected forward path; counter runs its reciprocal
 -- path on the image. This differs from the earlier independent chart
 -- lift, which advances both orientation fibres in the same direction.
@@ -1637,3 +1640,459 @@ pantsCarryReadback : ∀ d x f →
   recoverSpoken (Cell.structuredBoundary (Carry.retainedSource (pantsCarry d x f))) ≡ x
 pantsCarryReadback d x f = trans
   (readingReadback (readLeaves (routedLeaves x))) (readRoutedLeaves x)
+
+
+------------------------------------------------------------------------
+-- Geometry correction, 2026-12-14. Original owners precede December QEF:
+-- TrialecticAttachedTwoCellExact (5424f3c7), cyclic coherence (d4e5a91d),
+-- forward/reverse cocycle (89ef810a/de0ed65b), original 12 orbit
+-- (66a9e7e8). The QEF stage-to-site fixture above is NOT a spatial
+-- subdivision, evidence relay, or a semantic mediation law.
+--
+-- The actual geometry is the orbit of WHOLE ordered configurations.
+-- We reuse the actual donor rotation, site chart and T^3 cells.
+------------------------------------------------------------------------
+
+siteDistanceSquared : B.Site → B.Site → Nat
+siteDistanceSquared a b =
+  let x = Chart.encode a
+      y = Chart.encode b
+      gap = λ u v → (u ∸ v) + (v ∸ u)
+      r = gap (tritExponent (Chart.row x)) (tritExponent (Chart.row y))
+      c = gap (tritExponent (Chart.column x)) (tritExponent (Chart.column y))
+  in r * r + c * c
+
+configurationDistanceSquared : B.Triple B.Site → B.Triple B.Site → Nat
+configurationDistanceSquared (B.triple a b c) (B.triple x y z) =
+  siteDistanceSquared a x + (siteDistanceSquared b y + siteDistanceSquared c z)
+
+cyclicSum : ∀ a b c → a + (b + c) ≡ b + (c + a)
+cyclicSum a b c = trans (+-comm a (b + c)) (+-assoc b c a)
+
+-- All three chords in the actual ordered six-coordinate product have
+-- the same squared length. No assumption about planar noncollinearity.
+configurationEquilateral : ∀ x →
+  configurationDistanceSquared x (B.rotate x) ≡
+  configurationDistanceSquared (B.rotate x) (B.rotate (B.rotate x))
+configurationEquilateral (B.triple a b c) =
+  cyclicSum (siteDistanceSquared a b) (siteDistanceSquared b c) (siteDistanceSquared c a)
+
+configurationThirdChord : ∀ x →
+  configurationDistanceSquared x (B.rotate x) ≡
+  configurationDistanceSquared (B.rotate (B.rotate x)) x
+configurationThirdChord (B.triple a b c) =
+  sym (cyclicSum (siteDistanceSquared c a) (siteDistanceSquared a b) (siteDistanceSquared b c))
+
+phaseChordSquared : B.T12 → Nat
+phaseChordSquared t = configurationDistanceSquared
+  (B.configuration t) (B.configuration (B.shift4 t))
+
+phaseChordPositive : ∀ t → 0 < phaseChordSquared t
+phaseChordPositive B.t0 = s≤s z≤n
+phaseChordPositive B.t1 = s≤s z≤n
+phaseChordPositive B.t2 = s≤s z≤n
+phaseChordPositive B.t3 = s≤s z≤n
+phaseChordPositive B.t4 = s≤s z≤n
+phaseChordPositive B.t5 = s≤s z≤n
+phaseChordPositive B.t6 = s≤s z≤n
+phaseChordPositive B.t7 = s≤s z≤n
+phaseChordPositive B.t8 = s≤s z≤n
+phaseChordPositive B.t9 = s≤s z≤n
+phaseChordPositive B.t10 = s≤s z≤n
+phaseChordPositive B.t11 = s≤s z≤n
+
+-- Twice the absolute planar area, via the shoelace formula on the
+-- translated (0,1,2)^2 chart. Contrast it with the positive 6D chord.
+siteRow siteColumn : B.Site → Nat
+siteRow s = tritExponent (Chart.row (Chart.encode s))
+siteColumn s = tritExponent (Chart.column (Chart.encode s))
+
+planarTwiceArea : B.Triple B.Site → Nat
+planarTwiceArea (B.triple a b c) =
+  let p = siteRow a * siteColumn b + siteRow b * siteColumn c + siteRow c * siteColumn a
+      q = siteColumn a * siteRow b + siteColumn b * siteRow c + siteColumn c * siteRow a
+  in (p ∸ q) + (q ∸ p)
+
+phaseAreaAndChord : B.T12 → Nat × Nat
+phaseAreaAndChord t = planarTwiceArea (B.configuration t) , phaseChordSquared t
+
+expectedAreaAndChord : B.T12 → Nat × Nat
+expectedAreaAndChord B.t0 = 0 , 12
+expectedAreaAndChord B.t1 = 2 , 8
+expectedAreaAndChord B.t2 = 0 , 12
+expectedAreaAndChord B.t3 = 2 , 8
+expectedAreaAndChord B.t4 = 0 , 12
+expectedAreaAndChord B.t5 = 2 , 8
+expectedAreaAndChord B.t6 = 0 , 12
+expectedAreaAndChord B.t7 = 2 , 8
+expectedAreaAndChord B.t8 = 0 , 12
+expectedAreaAndChord B.t9 = 2 , 8
+expectedAreaAndChord B.t10 = 0 , 12
+expectedAreaAndChord B.t11 = 2 , 8
+actualAreaAndChord : ∀ t → phaseAreaAndChord t ≡ expectedAreaAndChord t
+actualAreaAndChord B.t0 = refl
+actualAreaAndChord B.t1 = refl
+actualAreaAndChord B.t2 = refl
+actualAreaAndChord B.t3 = refl
+actualAreaAndChord B.t4 = refl
+actualAreaAndChord B.t5 = refl
+actualAreaAndChord B.t6 = refl
+actualAreaAndChord B.t7 = refl
+actualAreaAndChord B.t8 = refl
+actualAreaAndChord B.t9 = refl
+actualAreaAndChord B.t10 = refl
+actualAreaAndChord B.t11 = refl
+
+-- The real triadic chart transport is +4 and -4 on the donor orbit.
+-- Existing cyclic dialectic rotation acts on the whole original state.
+configurationCell : B.Triple B.Site → Cell.CellDialectic
+configurationCell (B.triple a b c) = Cell.cell-dialectic (siteCell a) (siteCell b) (siteCell c)
+
+configurationCellRotation : ∀ x →
+  configurationCell (B.rotate x) ≡ Coh.rotateCell (configurationCell x)
+configurationCellRotation (B.triple a b c) = refl
+
+orbitChart : B.T12 → Cell.CellDialectic
+orbitChart t = configurationCell (B.configuration t)
+
+orbitChartForward : ∀ t →
+  orbitChart (B.shift4 t) ≡ Coh.rotateCell (orbitChart t)
+orbitChartForward t = trans (cong configurationCell (B.rotateConfiguration t))
+  (configurationCellRotation (B.configuration t))
+
+orbitChartConverse : ∀ t →
+  orbitChart (B.shift4 (B.shift4 t)) ≡ Coh.rotateCellTwice (orbitChart t)
+orbitChartConverse t = trans (orbitChartForward (B.shift4 t))
+  (cong Coh.rotateCell (orbitChartForward t))
+
+orbitChartClosure : ∀ t →
+  orbitChart (B.shift4 (B.shift4 (B.shift4 t))) ≡ orbitChart t
+orbitChartClosure t = cong orbitChart (B.phase3 t)
+
+-- The phase chord is NOT the continuous path. There is an actual
+-- four-step donor path, with every step a unit edge of the original grid.
+orbitUnitStep : ∀ t →
+  Fabric.HypervoxelAdjacent (siteCell (B.orbit t)) (siteCell (B.orbit (B.next t)))
+orbitUnitStep B.t0 = Fabric.adjacentY Fabric.negToZero
+orbitUnitStep B.t1 = Fabric.adjacentX Fabric.negToZero
+orbitUnitStep B.t2 = Fabric.adjacentX Fabric.zeroToPos
+orbitUnitStep B.t3 = Fabric.adjacentY Fabric.zeroToPos
+orbitUnitStep B.t4 = Fabric.adjacentX Fabric.posToZero
+orbitUnitStep B.t5 = Fabric.adjacentX Fabric.zeroToNeg
+orbitUnitStep B.t6 = Fabric.adjacentY Fabric.posToZero
+orbitUnitStep B.t7 = Fabric.adjacentX Fabric.negToZero
+orbitUnitStep B.t8 = Fabric.adjacentX Fabric.zeroToPos
+orbitUnitStep B.t9 = Fabric.adjacentY Fabric.zeroToNeg
+orbitUnitStep B.t10 = Fabric.adjacentX Fabric.posToZero
+orbitUnitStep B.t11 = Fabric.adjacentX Fabric.zeroToNeg
+
+fourNativeSteps : ∀ t → iterate B.next 4 t ≡ B.shift4 t
+fourNativeSteps B.t0 = refl
+fourNativeSteps B.t1 = refl
+fourNativeSteps B.t2 = refl
+fourNativeSteps B.t3 = refl
+fourNativeSteps B.t4 = refl
+fourNativeSteps B.t5 = refl
+fourNativeSteps B.t6 = refl
+fourNativeSteps B.t7 = refl
+fourNativeSteps B.t8 = refl
+fourNativeSteps B.t9 = refl
+fourNativeSteps B.t10 = refl
+fourNativeSteps B.t11 = refl
+fourNativeReverseSteps : ∀ t → iterate previous 4 t ≡ B.shift4 (B.shift4 t)
+fourNativeReverseSteps B.t0 = refl
+fourNativeReverseSteps B.t1 = refl
+fourNativeReverseSteps B.t2 = refl
+fourNativeReverseSteps B.t3 = refl
+fourNativeReverseSteps B.t4 = refl
+fourNativeReverseSteps B.t5 = refl
+fourNativeReverseSteps B.t6 = refl
+fourNativeReverseSteps B.t7 = refl
+fourNativeReverseSteps B.t8 = refl
+fourNativeReverseSteps B.t9 = refl
+fourNativeReverseSteps B.t10 = refl
+fourNativeReverseSteps B.t11 = refl
+
+shiftFourCommutesNext : ∀ t → B.shift4 (B.next t) ≡ B.next (B.shift4 t)
+shiftFourCommutesNext B.t0 = refl
+shiftFourCommutesNext B.t1 = refl
+shiftFourCommutesNext B.t2 = refl
+shiftFourCommutesNext B.t3 = refl
+shiftFourCommutesNext B.t4 = refl
+shiftFourCommutesNext B.t5 = refl
+shiftFourCommutesNext B.t6 = refl
+shiftFourCommutesNext B.t7 = refl
+shiftFourCommutesNext B.t8 = refl
+shiftFourCommutesNext B.t9 = refl
+shiftFourCommutesNext B.t10 = refl
+shiftFourCommutesNext B.t11 = refl
+
+rolePhase : B.T12 → R.Role → B.T12
+rolePhase t R.sign = t
+rolePhase t R.object = B.shift4 t
+rolePhase t R.interpretant = B.shift4 (B.shift4 t)
+
+rolePhaseSite : ∀ t r → readRole r (B.configuration t) ≡ B.orbit (rolePhase t r)
+rolePhaseSite t R.sign = refl
+rolePhaseSite t R.object = refl
+rolePhaseSite t R.interpretant = refl
+
+rolePhaseNext : ∀ t r → rolePhase (B.next t) r ≡ B.next (rolePhase t r)
+rolePhaseNext t R.sign = refl
+rolePhaseNext t R.object = shiftFourCommutesNext t
+rolePhaseNext t R.interpretant = trans
+  (cong B.shift4 (shiftFourCommutesNext t)) (shiftFourCommutesNext (B.shift4 t))
+
+allStrandsUnitStep : ∀ t r → Fabric.HypervoxelAdjacent
+  (siteCell (readRole r (B.configuration t)))
+  (siteCell (readRole r (B.configuration (B.next t))))
+allStrandsUnitStep t r
+  rewrite rolePhaseSite t r | rolePhaseSite (B.next t) r | rolePhaseNext t r =
+  orbitUnitStep (rolePhase t r)
+
+nativeSignedStep : B.T12 → R.Role → Signed.SignedMultiplicity × Signed.SignedMultiplicity
+nativeSignedStep t r = siteDifference
+  (readRole r (B.configuration t)) (readRole r (B.configuration (B.next t)))
+
+nativeSignedReverse : ∀ t r → siteDifference
+  (readRole r (B.configuration (B.next t))) (readRole r (B.configuration t)) ≡
+  (Signed.negateMultiplicity (proj₁ (nativeSignedStep t r)) ,
+   Signed.negateMultiplicity (proj₂ (nativeSignedStep t r)))
+nativeSignedReverse t r = siteDifferenceReverse
+  (readRole r (B.configuration t)) (readRole r (B.configuration (B.next t)))
+
+-- Only the three middle stage labels identify a relational role.
+-- Opening and handoff are evidence transitions, NOT new geometric sites.
+-- The existing R.Relay constructors own their admissibility.
+relayObservedRole : R.Stage → Maybe R.Role
+relayObservedRole R.invitation = nothing
+relayObservedRole R.psalmody = just R.sign
+relayObservedRole R.reading = just R.object
+relayObservedRole R.canticle = just R.interpretant
+relayObservedRole R.dismissal = nothing
+
+relayRoleSite : B.T12 → R.Stage → Maybe B.Site
+relayRoleSite t s with relayObservedRole s
+... | nothing = nothing
+... | just r = just (readRole r (B.configuration t))
+
+openingNoSpatialVertex : ∀ t → relayRoleSite t R.invitation ≡ nothing
+openingNoSpatialVertex t = refl
+
+handoffNoSpatialVertex : ∀ t → relayRoleSite t R.dismissal ≡ nothing
+handoffNoSpatialVertex t = refl
+
+roleFiveNotFixed : ∀ r → iterate R.nextRole 5 r ≡ r → ⊥
+roleFiveNotFixed R.sign ()
+roleFiveNotFixed R.object ()
+roleFiveNotFixed R.interpretant ()
+
+noUniformStageRoleAdvance : (f : R.Stage → R.Role) →
+  (∀ s → f (A.advance s) ≡ R.nextRole (f s)) → ⊥
+noUniformStageRoleAdvance f commute =
+  roleFiveNotFixed (f R.invitation)
+    (sym (iterateNaturality f A.advance R.nextRole commute 5 R.invitation))
+
+------------------------------------------------------------------------
+-- Actual antipodal quotient graph of native unit edges. Its adjacency is
+-- exactly K_{2,3}, not a C5. The partition is axes vs centre+diagonals.
+-- Every quotient edge has literal original grid witnesses; no invented
+-- intermediate vertices, and no claim that a shortest lift is canonical.
+------------------------------------------------------------------------
+
+siteClass : B.Site → Antipode.AntipodalClass9
+siteClass s = Antipode.classifyAntipodal9
+  (toSSP (Chart.row (Chart.encode s))) (toSSP (Chart.column (Chart.encode s)))
+
+classColour : Antipode.AntipodalClass9 → Bool
+classColour Antipode.centre9 = false
+classColour Antipode.firstAxis9 = true
+classColour Antipode.secondAxis9 = true
+classColour Antipode.sameSignDiagonal9 = false
+classColour Antipode.oppositeSignDiagonal9 = false
+
+flipColour : Bool → Bool
+flipColour true = false
+flipColour false = true
+
+nativeUnitFlips : ∀ a b → siteDistanceSquared a b ≡ 1 →
+  classColour (siteClass b) ≡ flipColour (classColour (siteClass a))
+nativeUnitFlips B.TL B.TL ()
+nativeUnitFlips B.TL B.TM eq = refl
+nativeUnitFlips B.TL B.TR ()
+nativeUnitFlips B.TL B.ML eq = refl
+nativeUnitFlips B.TL B.MM ()
+nativeUnitFlips B.TL B.MR ()
+nativeUnitFlips B.TL B.BL ()
+nativeUnitFlips B.TL B.BM ()
+nativeUnitFlips B.TL B.BR ()
+nativeUnitFlips B.TM B.TL eq = refl
+nativeUnitFlips B.TM B.TM ()
+nativeUnitFlips B.TM B.TR eq = refl
+nativeUnitFlips B.TM B.ML ()
+nativeUnitFlips B.TM B.MM eq = refl
+nativeUnitFlips B.TM B.MR ()
+nativeUnitFlips B.TM B.BL ()
+nativeUnitFlips B.TM B.BM ()
+nativeUnitFlips B.TM B.BR ()
+nativeUnitFlips B.TR B.TL ()
+nativeUnitFlips B.TR B.TM eq = refl
+nativeUnitFlips B.TR B.TR ()
+nativeUnitFlips B.TR B.ML ()
+nativeUnitFlips B.TR B.MM ()
+nativeUnitFlips B.TR B.MR eq = refl
+nativeUnitFlips B.TR B.BL ()
+nativeUnitFlips B.TR B.BM ()
+nativeUnitFlips B.TR B.BR ()
+nativeUnitFlips B.ML B.TL eq = refl
+nativeUnitFlips B.ML B.TM ()
+nativeUnitFlips B.ML B.TR ()
+nativeUnitFlips B.ML B.ML ()
+nativeUnitFlips B.ML B.MM eq = refl
+nativeUnitFlips B.ML B.MR ()
+nativeUnitFlips B.ML B.BL eq = refl
+nativeUnitFlips B.ML B.BM ()
+nativeUnitFlips B.ML B.BR ()
+nativeUnitFlips B.MM B.TL ()
+nativeUnitFlips B.MM B.TM eq = refl
+nativeUnitFlips B.MM B.TR ()
+nativeUnitFlips B.MM B.ML eq = refl
+nativeUnitFlips B.MM B.MM ()
+nativeUnitFlips B.MM B.MR eq = refl
+nativeUnitFlips B.MM B.BL ()
+nativeUnitFlips B.MM B.BM eq = refl
+nativeUnitFlips B.MM B.BR ()
+nativeUnitFlips B.MR B.TL ()
+nativeUnitFlips B.MR B.TM ()
+nativeUnitFlips B.MR B.TR eq = refl
+nativeUnitFlips B.MR B.ML ()
+nativeUnitFlips B.MR B.MM eq = refl
+nativeUnitFlips B.MR B.MR ()
+nativeUnitFlips B.MR B.BL ()
+nativeUnitFlips B.MR B.BM ()
+nativeUnitFlips B.MR B.BR eq = refl
+nativeUnitFlips B.BL B.TL ()
+nativeUnitFlips B.BL B.TM ()
+nativeUnitFlips B.BL B.TR ()
+nativeUnitFlips B.BL B.ML eq = refl
+nativeUnitFlips B.BL B.MM ()
+nativeUnitFlips B.BL B.MR ()
+nativeUnitFlips B.BL B.BL ()
+nativeUnitFlips B.BL B.BM eq = refl
+nativeUnitFlips B.BL B.BR ()
+nativeUnitFlips B.BM B.TL ()
+nativeUnitFlips B.BM B.TM ()
+nativeUnitFlips B.BM B.TR ()
+nativeUnitFlips B.BM B.ML ()
+nativeUnitFlips B.BM B.MM eq = refl
+nativeUnitFlips B.BM B.MR ()
+nativeUnitFlips B.BM B.BL eq = refl
+nativeUnitFlips B.BM B.BM ()
+nativeUnitFlips B.BM B.BR eq = refl
+nativeUnitFlips B.BR B.TL ()
+nativeUnitFlips B.BR B.TM ()
+nativeUnitFlips B.BR B.TR ()
+nativeUnitFlips B.BR B.ML ()
+nativeUnitFlips B.BR B.MM ()
+nativeUnitFlips B.BR B.MR eq = refl
+nativeUnitFlips B.BR B.BL ()
+nativeUnitFlips B.BR B.BM eq = refl
+nativeUnitFlips B.BR B.BR ()
+
+record UnitClassEdge (a b : Antipode.AntipodalClass9) : Set where
+  constructor unit-class-edge
+  field
+    startSite endSite : B.Site
+    startClass : siteClass startSite ≡ a
+    endClass : siteClass endSite ≡ b
+    unitDistance : siteDistanceSquared startSite endSite ≡ 1
+
+classEdgeColour : ∀ {a b} → UnitClassEdge a b →
+  classColour b ≡ flipColour (classColour a)
+classEdgeColour (unit-class-edge u v eu ev d) =
+  trans (sym (cong classColour ev))
+    (trans (nativeUnitFlips u v d) (cong flipColour (cong classColour eu)))
+
+classEdgeFromColour : ∀ a b →
+  classColour b ≡ flipColour (classColour a) → UnitClassEdge a b
+classEdgeFromColour Antipode.centre9 Antipode.centre9 ()
+classEdgeFromColour Antipode.centre9 Antipode.firstAxis9 eq =
+  unit-class-edge B.MM B.BM refl refl refl
+classEdgeFromColour Antipode.centre9 Antipode.secondAxis9 eq =
+  unit-class-edge B.MM B.MR refl refl refl
+classEdgeFromColour Antipode.centre9 Antipode.sameSignDiagonal9 ()
+classEdgeFromColour Antipode.centre9 Antipode.oppositeSignDiagonal9 ()
+classEdgeFromColour Antipode.firstAxis9 Antipode.centre9 eq =
+  unit-class-edge B.BM B.MM refl refl refl
+classEdgeFromColour Antipode.firstAxis9 Antipode.firstAxis9 ()
+classEdgeFromColour Antipode.firstAxis9 Antipode.secondAxis9 ()
+classEdgeFromColour Antipode.firstAxis9 Antipode.sameSignDiagonal9 eq =
+  unit-class-edge B.BM B.BR refl refl refl
+classEdgeFromColour Antipode.firstAxis9 Antipode.oppositeSignDiagonal9 eq =
+  unit-class-edge B.BM B.BL refl refl refl
+classEdgeFromColour Antipode.secondAxis9 Antipode.centre9 eq =
+  unit-class-edge B.MR B.MM refl refl refl
+classEdgeFromColour Antipode.secondAxis9 Antipode.firstAxis9 ()
+classEdgeFromColour Antipode.secondAxis9 Antipode.secondAxis9 ()
+classEdgeFromColour Antipode.secondAxis9 Antipode.sameSignDiagonal9 eq =
+  unit-class-edge B.MR B.BR refl refl refl
+classEdgeFromColour Antipode.secondAxis9 Antipode.oppositeSignDiagonal9 eq =
+  unit-class-edge B.MR B.TR refl refl refl
+classEdgeFromColour Antipode.sameSignDiagonal9 Antipode.centre9 ()
+classEdgeFromColour Antipode.sameSignDiagonal9 Antipode.firstAxis9 eq =
+  unit-class-edge B.BR B.BM refl refl refl
+classEdgeFromColour Antipode.sameSignDiagonal9 Antipode.secondAxis9 eq =
+  unit-class-edge B.BR B.MR refl refl refl
+classEdgeFromColour Antipode.sameSignDiagonal9 Antipode.sameSignDiagonal9 ()
+classEdgeFromColour Antipode.sameSignDiagonal9 Antipode.oppositeSignDiagonal9 ()
+classEdgeFromColour Antipode.oppositeSignDiagonal9 Antipode.centre9 ()
+classEdgeFromColour Antipode.oppositeSignDiagonal9 Antipode.firstAxis9 eq =
+  unit-class-edge B.BL B.BM refl refl refl
+classEdgeFromColour Antipode.oppositeSignDiagonal9 Antipode.secondAxis9 eq =
+  unit-class-edge B.BL B.ML refl refl refl
+classEdgeFromColour Antipode.oppositeSignDiagonal9 Antipode.sameSignDiagonal9 ()
+classEdgeFromColour Antipode.oppositeSignDiagonal9 Antipode.oppositeSignDiagonal9 ()
+
+data UnitClassPath : Nat → Antipode.AntipodalClass9 → Antipode.AntipodalClass9 → Set where
+  unitPathNil : ∀ {a} → UnitClassPath 0 a a
+  unitPathCons : ∀ {n a b c} → UnitClassEdge a b →
+    UnitClassPath n b c → UnitClassPath (suc n) a c
+
+iterateFlipShift : ∀ n b →
+  iterate flipColour n (flipColour b) ≡ flipColour (iterate flipColour n b)
+iterateFlipShift zero b = refl
+iterateFlipShift (suc n) b = cong flipColour (iterateFlipShift n b)
+
+unitPathColour : ∀ {n a b} → UnitClassPath n a b →
+  classColour b ≡ iterate flipColour n (classColour a)
+unitPathColour unitPathNil = refl
+unitPathColour (unitPathCons {n = n} {a = a} e p) =
+  trans (unitPathColour p)
+    (trans (cong (iterate flipColour n) (classEdgeColour e))
+      (iterateFlipShift n (classColour a)))
+
+flipFiveNotFixed : ∀ b → b ≡ iterate flipColour 5 b → ⊥
+flipFiveNotFixed true ()
+flipFiveNotFixed false ()
+
+noFiveEdgeClosedClassWalk : ∀ {a} → UnitClassPath 5 a a → ⊥
+noFiveEdgeClosedClassWalk {a} p = flipFiveNotFixed (classColour a) (unitPathColour p)
+
+-- Explicit old chosen assignment fails even before a closed walk.
+noPsalmodyReadingUnit : UnitClassEdge (A.stageClass R.psalmody)
+  (A.stageClass R.reading) → ⊥
+noPsalmodyReadingUnit e = impossible (classEdgeColour e)
+  where impossible : false ≡ true → ⊥
+        impossible ()
+
+noReadingCanticleUnit : UnitClassEdge (A.stageClass R.reading)
+  (A.stageClass R.canticle) → ⊥
+noReadingCanticleUnit e = impossible (classEdgeColour e)
+  where impossible : false ≡ true → ⊥
+        impossible ()
+
+noDismissalInvitationUnit : UnitClassEdge (A.stageClass R.dismissal)
+  (A.stageClass R.invitation) → ⊥
+noDismissalInvitationUnit e = impossible (classEdgeColour e)
+  where impossible : true ≡ false → ⊥
+        impossible ()
