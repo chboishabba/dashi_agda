@@ -200,3 +200,8 @@ On adjacent conductor E, q2(c+d)-q2(c)-q2(d)=2E(cd); baseline plus d=1,z,z² giv
 ### Portfolio pass 74 — collective phase and overlap geometry (14 December 2026)
 
 Actual adjacent conductor q(c)=c0²+2t c1 c2. Baseline q(c), q(c+1), q(c+z) recover c0,c2 and then c1 if c2!=0; otherwise fourth query q(c+z²). 300 literal Eisenstein-pair controls,222 three-query,78 fallback with injected degeneracy. Worst case four; no arbitrary-query lower bound, native or physical promotion. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/ceb7dde0c911aaeafc2089038787642ea985ed84/Docs/proofs/Portfolio74CollectivePhaseOverlapGeometry20261214.md).
+
+
+### Portfolio pass 75 — joint backward certificates and chronological geometry (14 December 2026)
+
+Actual #1598/#1597 17-edge guarded stage graph, exact C12 Fourier conjugation over Z[z]/(z^4-z²+1): all12 diagonal and132 off-diagonal entries nonzero. Diagonal-only retention is translation-average, creates absent 11→0 weight11/12. Full Fourier invertible; cyclic coordinate chart does not establish cyclic dynamics. 288 exact actual-graph inverse/twirl checks. Original Monster action, QEF source and physical/reel semantics remain separate. #1559 independent RH Gamma expansion through r^-6 with conditional r^-7 remainder retained, actual selected-W moments and signed FarExact open. [Proof and source scope](https://github.com/chboishabba/dashi_agda/blob/31b20f9e5b9ac3033732ca59dde62c6caf4a158c/Docs/proofs/Portfolio75JointBackwardChronologicalGeometry20261214.md).

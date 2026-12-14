@@ -1159,3 +1159,8 @@ On the admitted common Gevrey-2 Banach norm N, B=g0^-1(g1-g0), 3N(B)<1 implies N
 ### Portfolio pass 74 — collective phase and overlap geometry (14 December 2026)
 
 On admitted common chart, inverse nonlinear remainder g1^-1-g0^-1+g0^-1 Delta g0^-1=g0^-1 Delta g0^-1 Delta g1^-1, Delta=g1-g0. Common Gevrey-2 norm bounds remainder by81 N(g0^-1)^2 N(Delta)^2 N(g1^-1), using pass73 small-change admission if applicable. Actual chart and continuum evolution remain open. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/ceb7dde0c911aaeafc2089038787642ea985ed84/Docs/proofs/Portfolio74CollectivePhaseOverlapGeometry20261214.md).
+
+
+### Portfolio pass 75 — joint backward certificates and chronological geometry (14 December 2026)
+
+Actual approximate inverse X on admitted finite square chart, R=I-gX. 3N(R)<1 admits g^-1=X(I-R)^-1 and N(g^-1-X)<=3N(X)N(R)/(1-3N(R)) under existing complete Gevrey product norm. 300 exact noncommuting residual identities, analytical norm admission. Actual chart, physical nondegeneracy and continuum evolution remain open. [Proof and source scope](https://github.com/chboishabba/dashi_agda/blob/31b20f9e5b9ac3033732ca59dde62c6caf4a158c/Docs/proofs/Portfolio75JointBackwardChronologicalGeometry20261214.md).

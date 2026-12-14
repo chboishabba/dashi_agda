@@ -789,3 +789,8 @@ For feasible original correction k with Lk=d, positive residual metric M and S=L
 ### Portfolio pass 74 — collective phase and overlap geometry (14 December 2026)
 
 For original feasible target d in im L and admitted right inverse R on im L, repair approximate k by k'=k+R(d-Lk) before applying exact pass73 primal-dual gap. Distance of k to optimum <=||R(d-Lk)||_M+sqrt(gap). Original feasibility and acquisition cost of R remain explicit. 300 finite integer controls; no physical realization. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/ceb7dde0c911aaeafc2089038787642ea985ed84/Docs/proofs/Portfolio74CollectivePhaseOverlapGeometry20261214.md).
+
+
+### Portfolio pass 75 — joint backward certificates and chronological geometry (14 December 2026)
+
+Reuse #1578 actual compact separator panel and SeparatorGlueExact. For fixed v, P orthogonal projection onto im A_I, exact residual squared=||(I-P)(A_S v-b)||²+||A_I(u-u*)||² with A_I u*=P(b-A_S v). Coefficient-free QR residual may leave minimizer selection but remains in full acceptance; actual RHS/edited operator guards retained. 300 finite disjoint-coordinate controls; no native QR forward-error or physical realization. [Proof and source scope](https://github.com/chboishabba/dashi_agda/blob/31b20f9e5b9ac3033732ca59dde62c6caf4a158c/Docs/proofs/Portfolio75JointBackwardChronologicalGeometry20261214.md).

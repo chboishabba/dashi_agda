@@ -2081,3 +2081,8 @@ Actual TG120 TI3 occupation on the same normalized K gives Jensen cutoff-free D_
 ### Portfolio pass 74 — collective phase and overlap geometry (14 December 2026)
 
 TG141 actual overlap law and additive loop response now admit exact transported cost split C=C_static+C_dynamic: centered J'=J-mu I, C=sum_ik (lambda_i^b+lambda_k^b)^2(lambda_i^m+lambda_k^m)^2|J'_ik|²/Z; equal-energy cost is16 sum_equal lambda_i^(2L)|J'_ik|²/Z, including degeneracies. OG3 numerator vanishes there. For admitted zero-response nuisance features the exact Schur complement minimizes cost at fixed numerator; no invented spectral observable or automatic static removal. 300 finite spectral controls; actual physical lower margin, source/field and same-H acceptance open. TG141 reconciles60 historical dependency rows; both Clay flags false. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/ceb7dde0c911aaeafc2089038787642ea985ed84/Docs/proofs/Portfolio74CollectivePhaseOverlapGeometry20261214.md).
+
+
+### Portfolio pass 75 — joint backward certificates and chronological geometry (14 December 2026)
+
+TG152 exact virial cancels same-side traces, not mixed exterior response. Condition on original z,P,Q only: U=u+s/2,V=v+s/2 independent, means a,c, covariances Sigma_U,Sigma_V. Var(U^T H V)=tr(H Sigma_V H^T Sigma_U)+a^T H Sigma_V H^T a+c^T H^T Sigma_U H c. Conditional pin-mean fluctuations remain after z integrated. 300 finite exact controls; no physical cross sign, relative late margin, source/field or same-H acceptance. Both Clay flags false. [Proof and source scope](https://github.com/chboishabba/dashi_agda/blob/31b20f9e5b9ac3033732ca59dde62c6caf4a158c/Docs/proofs/Portfolio75JointBackwardChronologicalGeometry20261214.md).
