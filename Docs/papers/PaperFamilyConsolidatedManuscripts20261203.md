@@ -386,3 +386,9 @@ Pass80: cross-paper constructive compatibility ledger; original cubic witnesses 
 Pass81: optimal realization and retained proof geometry ledger. Weighted protected minimum, signed two-partition flow dual, bank replay, complete common policy optional answers; specialist graceful interruption and TG177 scope reconciled. No physical, native or uniform complexity endpoint. Canonical Paper11 and Pleccative owners retained.
 
 [Proof and source ledger](../proofs/Portfolio81OptimalRealization20261214.md).
+
+### Portfolio pass 82 — adaptive realization (14 December 2026)
+
+Pass82 adaptive realization ledger: incremental protected lock energy, complete history-state minimax, original weighted phase-cut lower bound and negative priced K6 test, TG180 conditional electric control and X369 weighted evidence. No physical or complexity endpoint; canonical Paper11 and Pleccative retained.
+
+[Proof and source ledger](../proofs/Portfolio82AdaptiveRealization20261214.md).

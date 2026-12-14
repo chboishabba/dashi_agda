@@ -239,3 +239,9 @@ Conjunctive finite observer restrictions admit exactly demands constant on the c
 Simultaneous complete policy components admit optional answers precisely with constant demand and actual grant/check on all members; source policy edges reconstruct obstruction paths. Incomplete acquisition is UNKNOWN. Original partial-action chart, definedness and reel semantic boundary remain guarded.
 
 [Proof and source ledger](../proofs/Portfolio81OptimalRealization20261214.md).
+
+### Portfolio pass 82 — adaptive realization (14 December 2026)
+
+History-complete finite guarded action graphs admit positive-cost minimax strategy or losing trap only with original nonempty successor supports. The same observation can conceal different future state transitions. Actual chart, history acquisition and original reel semantics remain guarded.
+
+[Proof and source ledger](../proofs/Portfolio82AdaptiveRealization20261214.md).

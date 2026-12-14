@@ -2347,3 +2347,9 @@ Original protected cubic reads now have constructive rational witnesses or signe
 Pass81 adds exact weighted cubic minimum repair (560 fixtures), two-partition signed regret (900 fixtures), bank-sensitive proof replay (4800 edits) and complete joint policy optional answer (57600 inventories). Specialist PNP graceful interruption retained but actual frontier pressure negative; TG177 signed shell endpoint resummation is exact but physical B2/L5 remains open. No physical or universal complexity promotion.
 
 [Proof and source ledger](../../../proofs/Portfolio81OptimalRealization20261214.md).
+
+### Portfolio pass 82 — adaptive realization (14 December 2026)
+
+Pass82 adds incremental protected lock optimum (984 exact fresh-solve comparisons) and history-complete robust finite planning (802 systems). Actual PNP weighted cut diagnostic is weaker than prior >=6; K6 priced phase-cut probe has zero additional exclusions, no full64/C1. TG180 conditional two-sided electric cut does not pay neutral scalar propagation. No physical or uniform complexity promotion.
+
+[Proof and source ledger](../../../proofs/Portfolio82AdaptiveRealization20261214.md).
