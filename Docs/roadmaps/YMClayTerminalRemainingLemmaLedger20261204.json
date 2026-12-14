@@ -3096,5 +3096,38 @@
     "validation": "3082 exact rational assertions PASS; checker 7dd608d77bc8e75333f7455e0fedfd8f64a56706; no Wilson integration/kernel",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "latestOverlapLoopGramTG141": {
+    "entryHead": "4ac566f86a6d4622c95f8aabe9e0db36a2d4b048",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408OverlapLoopGram20261214.md",
+    "derived": "OG1–5 actual complementary midpoint, additive mixed loop Gram and optimized two metrics; full remaining-lemma dependency audit.",
+    "remaining": "Actual witness-relative transported Gram lower bound or alternative physical P.408/BC5 exclusion; all terminal and verification scopes as in completionCut.",
+    "completionCut": {
+      "scope": "All 60 historical row IDs retained; active direct adopted-source route conditional on applicability/trust. See OG5 exact per-row cluster dependencies.",
+      "entryHead": "4ac566f86a6d4622c95f8aabe9e0db36a2d4b048",
+      "terminalA": "OPEN — literal selected same-family applicability and full required joint local fields/OS; direct donor scoped adapters exist",
+      "terminalB": "OPEN — B2/L5 sole selected dynamical payment, actual common physical rate; B1/B3 supplied at audited direct donor scope conditional on applicability and rate",
+      "terminalC": "OPEN — same-family local YM AF/OPE/metric/Ward/anomaly and nontriviality at required literal scope; reviewed clauses not automatic full-field acceptance",
+      "groups": "OPEN — each compact simple G/global form and physical constant; no universal G-independent numerical constant",
+      "synthesis": "Conditional H04–06 literal end-to-end consumers; instantiate actual verified inputs",
+      "verification": "OPEN — V01–03 exact transitive trust/kernel/regression and V04 independent review/promotion",
+      "historicalRowGroups": {
+        "S": "S01–07: actual group/source/clock/mark/RP applicability; direct scope supplied where audited",
+        "R": "R01–09: native or UV route requirements if needed for actual A/C/B, not extra direct-gap obligations",
+        "B": "B01–03 active physical producer; B04–05 scoped fixed-smear and same-H adapters",
+        "E": "E01–12: actual renormalized field, joint bounds/limits and covariance, pre-gap OS, conditional final reconstruction",
+        "C": "C01–09: actual same-family local-field normalization/AF/OPE/Ward/anomaly/noncollapse and conditional spectral consumer",
+        "H": "H01–06: conditional same-H, group, semantic literal synthesis",
+        "V": "V01–04: transitive trust, local kernel, regression, independent review",
+        "P": "P01–03 alternative published UV",
+        "N": "N01–03 alternative native UV",
+        "Q": "Q01–02 alternative physical slab/Poincare"
+      },
+      "next": "Only actual witness-relative signed lower bound m^T C^dagger m >= c_G D_j (or alternate P.408 exclusion) on selected dynamic route; source and field verification separate."
+    },
+    "validation": "4686 exact rational assertions PASS; checker 51d85c648439339d84598fa5c5f819e503584c07; no continuous Wilson integration/kernel",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }
