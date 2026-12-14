@@ -3537,5 +3537,16 @@
     "validation": "2560 exact integer and 7980 floating conditional quadrature checks, integrated residual <=2.88e-10; non-certified numerics; Lean scalar source unchecked.",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "latestCoherentStapleShapeCS20261215": {
+    "entryHead": "4fc70233045ad9ffca8c0b7b2fbde7ff7297fefa",
+    "owner": "Docs/physics/YMClayP408CoherentStapleShape20261215.md",
+    "proofHead": "42babb0d830d28676cd53091e409ca90b7a6b144",
+    "status": "partialPaid",
+    "derived": "Exact common-scale versus fixed-B bare coupling derivative, leading quantum shape covariance cancellation in common-scale channel and all three transverse axis score sum; local vacuum-subtracted residual O(beta^-3); fixed-time directional coefficient indefinite, both moving marks retained.",
+    "remaining": "Actual complete fixed-direction signed response and per-group common witness-relative positive margin; no extra compulsory gate.",
+    "validation": "6043 exact Python/SymPy assertions passed on final matching Git blob ebd6f6f5c203742e337a95ae806602bf85652915; inspected SVG d7c2826d147955659cbedea79fe853e1cb50534c; Lean scalar algebra source unchecked.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }
