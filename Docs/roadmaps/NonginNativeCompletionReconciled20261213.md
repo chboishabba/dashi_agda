@@ -2564,3 +2564,176 @@ master merge, HTML changes or other PR edits. Remaining: arbitrary
 cyclic and nonlinear joint guards, weighted connected separators,
 incremental changes of shared-ID topology, actual all-depth
 admission and native kernel acceptance.
+
+
+## 369 spiral BIDI: actual stage receipts and simultaneous cyclic mediation
+
+14 December 2026. Johl Brown / DASHI, ChatGPT-assisted. Entry
+5eeb5265c1dab6d685a41eec6edd60a68d60fdf8. User supplied the 0..12
+stage diagram and clarified the arithmetic partial completions
+6+0=6, 6+1=7, 6+2=8, 6+3=9 (systemic rebirth), and
+7+3=9+1. Preserve the original geometric/dialectical scope.
+Original source owners inspected:
+[StageValuationBundleAtlas](../../DASHI/Foundations/StageValuationBundleAtlas.agda),
+[StageAtlasZeroToTwelve](../../DASHI/Foundations/StageAtlasZeroToTwelve.agda),
+[StageZeroToTwelveTransitionCore](../../DASHI/Foundations/StageZeroToTwelveTransitionCore.agda),
+[StageQuotient](../../DASHI/Algebra/StageQuotient.agda),
+[StageTetralemmaArrestBridge](../../DASHI/Foundations/StageTetralemmaArrestBridge.agda),
+[LocalGlobalBundleGluingExact](../../DASHI/Interop/LocalGlobalBundleGluingExact.agda),
+[NestedModularTensorLift](../../DASHI/Foundations/NestedModularTensorLift.agda),
+[TlureyNumerologyStateSpace](../../DASHI/Cognition/TlureyNumerologyStateSpace.agda),
+[TypedDependencyCore](../../DASHI/Core/TypedDependencyCore.agda),
+[AdmissibleReachability](../../DASHI/Core/AdmissibleReachability.agda),
+[ProofCarryingRuleApplicationExact](../../DASHI/Core/ProofCarryingRuleApplicationExact.agda).
+Use the existing shared-ID branching and selected affine mediator
+owners above. Prior art: relational composition, path dynamic
+programming and Gaussian elimination are classical mathematics.
+No new historical, clinical, psychological or procedural authority.
+
+### L369.1 — distinguish spiral, quotient and actual edge
+
+The original 18-edge graph comprises the 12 successor edges and
+six extra edges 4->1, 5->3, 5->0, 6->6, 9->9, 10->1.
+The supplied diagram matches these returns. There is no direct
+7->9, 7->4, 4->3 or 5->1 edge in this owner. Do not import a
+different learning chart's phaseRealignment as an admitted stage
+edge. 7+3=9+1 is an ordinal equality and the selected structural
+three-edge path 7->8->9->10, not a bypass of 8 or 9.
+6+0/1/2/3 are prefix lengths 0/1/2/3 on the 6->7->8->9
+structural route, not assertions that the path is admitted.
+3->6->9 composes two three-edge paths across the SAME reached
+fine stage-6 state. 9->10->11->12 is another structural triple,
+with actual scale promotion and fresh-unit obligations retained.
+The existing CompressedStageTransition explicitly permits prior
+dialectics and memory reuse while refusing intermediate work
+absence. The four-beat temporal chart seed/counter/resonance/
+overflow has tones 0,1,2,0; its successor fails equivariance
+against rotateTri at overflow (original theorem), so the 4-beat
+clock, 3-tone quotient, closure anchors 3/6/9 and decimal carry
+cannot be identified. Stage 8 is a retained obstruction or
+refinement request in the original owner, not mandatory total
+collapse or automatic permission to continue. No general
+convergence or semantic claim follows from the diagram.
+
+### L369.2 — forward edge <-> requirements <-> backward edge
+
+Let actual receipt-bearing relations R_i be supplied on successive
+fine-state carriers, with waypoint requirements G_i, initial
+set S, and target set T. Forward sets F_0=S intersect G_0,
+F_(i+1)=G_(i+1) intersect image(R_i,F_i). Backward sets
+B_m=T intersect G_m, B_i=G_i intersect preimage(R_i,B_(i+1)).
+A waypoint is live iff in F_i intersect B_i: concatenate its
+actual prefix and suffix at the identical fine state. Conversely
+every admitted complete path yields both witnesses there.
+An actual receipt (x,y,r) at layer i lies on a complete path
+iff x and y belong to the corresponding live sets, since the
+prefix to x, this receipt, and suffix from y concatenate.
+Natural-number path counts propagate on the retained receipts:
+a second receipt with the same endpoints counts independently.
+No conflation of path counts, signed amplitudes or distinct
+endpoint counts. This is exact for a finite supplied relation
+inventory and fixed action word, with all consequential history
+included in state/requirements. It does not infer unknown
+receipts, close an unspecified action language, or establish
+polynomial acquisition from an implicit relation. Empty live
+sets certify no path only in the supplied complete inventory.
+A cycle closes at a fine state x only when an actual execution
+returns to x, not merely to the same stage label. A structural
+reset is another admitted action, not the logical inverse of
+a failed promotion. Do not automatically select a reset when
+one proposed route fails.
+
+Native StageSpiralBidi in IndexedHistoryOverlapExact uses the
+original Stage012 edge constructors and DependentActionSystem/
+Executes, with a supplied dependent Admits on original fine
+states. Requirements exposes three actual AdmissibleActions
+and endpoint equality; forward/backward and both inverse laws
+read back the exact same receipts. threeToSix, sixToNine,
+sevenToTen instantiate the original paths. compose369/reopen369
+and both inverses glue two three-edge witnesses at the actual
+shared stage-6 state, not a quotient. ClosedExecution requires
+return to identical fine state. This is source-written and
+conditional on supplied admission; valuation depth, actual
+memory, learning adapter, authority, and a proof-bearing
+source-specific interpretation remain obligations. Native commit
+2b98904c63d74f6194fbc06520ad647ad2456034, blob
+d4577de5ae106be529a6252bf058c785b9538f85.
+
+### L369.3 — finite cyclic selected affine constitution
+
+Generalize the previous selected branching DAG by removing its
+topological-order requirement. For every declared gate, impose
+the actual shared-ID equations y_x=A_x+B_x+C_x,
+y_y=A_y+B_y+C_y, y_z=f. All six input cells (including synthesis
+cells), faces and output cells retain their coordinate IDs.
+Repeated occurrences add modulo 3 to the SAME column. No
+equations are dropped because an output is also an input, or
+because two gates declare the same output. Add original affine
+demand rows. For the resulting explicit finite nonempty source
+inventory of N coordinates, Gaussian elimination gives either
+a compatible affine fibre of size 3^(N-rank A), parametrized
+bijectively by actual free coordinate IDs, or an original-row
+dual certificate lambda^T A=0, lambda^T b !=0. This characterizes
+exactly the coordinate global sections of this selected
+finite network: any solution gives each node and gate source by
+its retained reads; conversely each compatible section satisfies
+every original row. Full gate replay uses donor selected(edges(local)).
+This closes finite cyclic coordinate acquisition under the
+selected affine law, not arbitrary typed nonlinear gluing or
+native kernel acceptance. Dense reference implementation;
+no SCC-locality, performance improvement or implicit acquisition
+claim. For an actual admitted section additionally supply each
+gate's original Allowed witness. A simultaneous fixed point is
+not a temporal history or a proof that iteration converges.
+
+Selected single-cell feedback examples: one occurrence of Y in
+the three participant ports with fixed other contributions u
+gives y_xy=y_xy+u_xy, consistent iff u_xy=0, then nine choices
+of y_xy and face fixed. Two occurrences give y_xy=2y_xy+u_xy,
+a unique solution. Three occurrences give y_xy=0, again unique,
+with face fixed. These are original shared-ID coordinate
+effects, not phenomenological inevitabilities of stage 6 or 9.
+Even an empty system of admissible paths is distinct from a
+nonempty affine section whose observed response vanishes.
+
+### Executed reference checks and acceptance
+
+[Spiral BIDI checker](../../scripts/check_stage_spiral_bidi.py),
+commit 06a2c8b04a91d6f0e5a569d4d4a2f848d4202a89, locally executed
+and fetched blob 51701200ac8e1a6c7b9c1ac22f15bec00e6e2dba match.
+Original 18 edges, all ten possible three-successor structural
+starts, overflow seam; concrete supplied residual-sensitive
+6->9 and 7->10 fixtures, duplicate receipt count, exact stage-6
+seam for 3->9, six fixed-point loop fixtures. 240 random
+finite guarded paths, 62,216 complete receipt histories compared
+against exhaustive enumeration; exact live states, live receipt
+sets and counts. 81 selected single-cell feedback fibres
+(24 empty,54 unique,3 with nine); original-row negative duals.
+
+[Cyclic selected carry checker](../../scripts/check_cyclic_mediated_carry.py),
+commit 1bba2337ecbbc3006a31ee29c53d97c1de40263c, locally executed
+and fetched blob 45b013a066602ccb4a7af53abf373dff1c9b55e5 match.
+100 two-node mutually recursive shared-ID networks, 72,900
+exhaustive assignments compared by original local-law replay;
+296 exact compatible assignment reopens. Fibre counts across
+cases: 16 empty,53 unique,6 of size three,25 of size nine.
+An explicit contradictory demand on a cyclic gate requires
+actual gate and demand rows in the dual. Both scripts local
+OPENBLAS_NUM_THREADS=1 Python/Numpy, timeout 90s exit 0.
+Donor checker blobs verified 4840bdeab6eddc2eb0ec8373de881b8d54eea5b6
+and 0933f854b8771646529e476de03a45c7bd0155a3.
+No Agda executable, kernel, CI, subagents, master merge,
+HTML edits or other PR edits.
+
+Reconciled remaining max-cut: L369.1 source chart distinction
+closed; L369.2 fixed finite supplied receipt word closure
+derived/executed, native source only; L369.3 finite explicit
+selected affine cyclic coordinates derived/executed. OPEN:
+actual source-specific admission acquisition (especially 8->9,
+9->10, 10->11, 11->12), general nonlinear/nondeterministic
+implicit joint guard acquisition, weighted connected-separator
+and SCC-local contraction with topology edits, proof-bearing
+recursive scale lift and infinite compatible continuation,
+native global coordinate-section equivalence and kernel/runtime
+acceptance. No automatic stage-8 collapse, automatic reset,
+universal psychological or Clay promotion.
