@@ -2076,3 +2076,8 @@ Actual TG118 transported Gram G and overlap g, D=||X||², admit a fixed-coeffici
 ### Portfolio pass 73 — source-paid certified rejection (14 December 2026)
 
 Actual TG120 TI3 occupation on the same normalized K gives Jensen cutoff-free D_near(h_d)≤2H²(1-v^b)² min(1,4(1-v² Z_(m+2)/Z_m)/rho), m=2Tlen, v=exp(-a nu), Z_m=Tr K^m. This replaces a thermal split by an adjacent same-source trace ratio, not a uniform bound on it. Retained generated mark and late relative D remain unpaid. 300 exact rational occupation controls; TG120 specialist 1674 reported, not replayed. Both Clay flags false. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/864672459b2287c9a2990385ef0ac900120bc150/Docs/proofs/Portfolio73SourcePaidCertifiedRejection20261214.md).
+
+
+### Portfolio pass 74 — collective phase and overlap geometry (14 December 2026)
+
+TG141 actual overlap law and additive loop response now admit exact transported cost split C=C_static+C_dynamic: centered J'=J-mu I, C=sum_ik (lambda_i^b+lambda_k^b)^2(lambda_i^m+lambda_k^m)^2|J'_ik|²/Z; equal-energy cost is16 sum_equal lambda_i^(2L)|J'_ik|²/Z, including degeneracies. OG3 numerator vanishes there. For admitted zero-response nuisance features the exact Schur complement minimizes cost at fixed numerator; no invented spectral observable or automatic static removal. 300 finite spectral controls; actual physical lower margin, source/field and same-H acceptance open. TG141 reconciles60 historical dependency rows; both Clay flags false. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/ceb7dde0c911aaeafc2089038787642ea985ed84/Docs/proofs/Portfolio74CollectivePhaseOverlapGeometry20261214.md).

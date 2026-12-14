@@ -1021,3 +1021,8 @@ On the fixed original energy-address tree, a leaf mass/sign-mass change invalida
 ### Portfolio pass 73 — source-paid certified rejection (14 December 2026)
 
 On the original fixed weighted energy tree, signed-mass intervals yield lower/upper cell score bounds l=(max(0,|bhat|-e))²/a, u=(|bhat|+e)²/a for exact positive a. H15 leaf-budget maxima L_K,U_K certify a lower-optimal pruning's actual regret ≤U_K-L_K. 250 exact dyadic controls; unknown actual masses and mixed diffuse singular helicity remain open. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/864672459b2287c9a2990385ef0ac900120bc150/Docs/proofs/Portfolio73SourcePaidCertifiedRejection20261214.md).
+
+
+### Portfolio pass 74 — collective phase and overlap geometry (14 December 2026)
+
+On fixed original energy tree b_B=b_L+b_R, bottom-up intersection with child interval sums and downward sibling-difference propagation gives exact per-node projections of the additive interval model. Use these tightened bounds in pass73 H15 regret receiver. 300 integer finite tests; extra physical correlations and actual mixed singular energy acquisition remain open. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/ceb7dde0c911aaeafc2089038787642ea985ed84/Docs/proofs/Portfolio74CollectivePhaseOverlapGeometry20261214.md).

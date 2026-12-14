@@ -719,3 +719,8 @@ On a common admitted pullback chart, the resolvent identity gives N(g_new^-1-g_o
 ### Portfolio pass 73 — source-paid certified rejection (14 December 2026)
 
 On the admitted common Gevrey-2 Banach norm N, B=g0^-1(g1-g0), 3N(B)<1 implies N((I+B)^-1)≤1+N(B)/(1-3N(B)). Thus small original metric perturbation preserves invertibility and symmetric inertia along the segment, without assuming a new inverse bound in advance. Actual common-chart regularity and continuum evolution remain open. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/864672459b2287c9a2990385ef0ac900120bc150/Docs/proofs/Portfolio73SourcePaidCertifiedRejection20261214.md).
+
+
+### Portfolio pass 74 — collective phase and overlap geometry (14 December 2026)
+
+On admitted common chart, inverse nonlinear remainder g1^-1-g0^-1+g0^-1 Delta g0^-1=g0^-1 Delta g0^-1 Delta g1^-1, Delta=g1-g0. Common Gevrey-2 norm bounds remainder by81 N(g0^-1)^2 N(Delta)^2 N(g1^-1), using pass73 small-change admission if applicable. Actual chart and continuum evolution remain open. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/ceb7dde0c911aaeafc2089038787642ea985ed84/Docs/proofs/Portfolio74CollectivePhaseOverlapGeometry20261214.md).

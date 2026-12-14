@@ -907,3 +907,8 @@ For the actual feasible finite shared Gram S and mismatch d in im S, any dual mu
 ### Portfolio pass 73 — source-paid certified rejection (14 December 2026)
 
 For feasible original correction k with Lk=d, positive residual metric M and S=L M^-1 L*, exact primal-dual gap ||k||_M²-[2 Re<y,d>-<y,Sy>]=||k-M^-1 L*y||_M² bounds excess repair cost and squared distance to the minimum. No Gram inverse needed; feasibility and source replay remain separate. 300 integer Gram controls with dependent rows; no physical realization promotion. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/864672459b2287c9a2990385ef0ac900120bc150/Docs/proofs/Portfolio73SourcePaidCertifiedRejection20261214.md).
+
+
+### Portfolio pass 74 — collective phase and overlap geometry (14 December 2026)
+
+For original feasible target d in im L and admitted right inverse R on im L, repair approximate k by k'=k+R(d-Lk) before applying exact pass73 primal-dual gap. Distance of k to optimum <=||R(d-Lk)||_M+sqrt(gap). Original feasibility and acquisition cost of R remain explicit. 300 finite integer controls; no physical realization. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/ceb7dde0c911aaeafc2089038787642ea985ed84/Docs/proofs/Portfolio74CollectivePhaseOverlapGeometry20261214.md).
