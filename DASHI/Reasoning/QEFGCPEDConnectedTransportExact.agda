@@ -48,6 +48,10 @@ import DASHI.Foundations.Base369Ternary27HypervoxelStratificationExact as Strata
 import Data.Sum.Base as Sum
 import DASHI.Unified.HyperfabricPunctured27Projective13OrientationExact as CubeProjective
 import Base369 as Base
+import DASHI.Foundations.StageAtlasZeroToEleven as Atlas12
+import DASHI.Foundations.StageValuationBundleAtlas as Guard
+import DASHI.Foundations.P13UnitGroupC12Witness as P13
+import DASHI.Interop.PrimeLaneStage12ActionAdapter as Adapter
 import DASHI.Foundations.Base369MobiusTransport as Mobius
 import DASHI.Biology.HalfChartNineRingQuotientExact as Half
 import DASHI.Moonshine.Monster196884FibreInterferenceExact as MonsterFibre
@@ -4384,3 +4388,241 @@ cubeFlowThird = Fabric.adjacentX Fabric.posToZero
 
 cubeFlowFourth : Fabric.HypervoxelAdjacent cubeFlowY Fabric.origin
 cubeFlowFourth = Fabric.adjacentY Fabric.posToZero
+
+
+------------------------------------------------------------------------
+-- Stage atlas / p13 exponent chart. Original stage and p13 owners
+-- retain their separate semantic identity observations. This is a
+-- coordinate intertwiner, not a guarded transition automorphism.
+------------------------------------------------------------------------
+
+nativeAtlas : B.T12 → Atlas12.StageAtlasZeroToEleven
+nativeAtlas B.t0 = Atlas12.atlas-0
+nativeAtlas B.t1 = Atlas12.atlas-1
+nativeAtlas B.t2 = Atlas12.atlas-2
+nativeAtlas B.t3 = Atlas12.atlas-3
+nativeAtlas B.t4 = Atlas12.atlas-4
+nativeAtlas B.t5 = Atlas12.atlas-5
+nativeAtlas B.t6 = Atlas12.atlas-6
+nativeAtlas B.t7 = Atlas12.atlas-7
+nativeAtlas B.t8 = Atlas12.atlas-8
+nativeAtlas B.t9 = Atlas12.atlas-9
+nativeAtlas B.t10 = Atlas12.atlas-10
+nativeAtlas B.t11 = Atlas12.atlas-11
+
+atlasNative : Atlas12.StageAtlasZeroToEleven → B.T12
+atlasNative Atlas12.atlas-0 = B.t0
+atlasNative Atlas12.atlas-1 = B.t1
+atlasNative Atlas12.atlas-2 = B.t2
+atlasNative Atlas12.atlas-3 = B.t3
+atlasNative Atlas12.atlas-4 = B.t4
+atlasNative Atlas12.atlas-5 = B.t5
+atlasNative Atlas12.atlas-6 = B.t6
+atlasNative Atlas12.atlas-7 = B.t7
+atlasNative Atlas12.atlas-8 = B.t8
+atlasNative Atlas12.atlas-9 = B.t9
+atlasNative Atlas12.atlas-10 = B.t10
+atlasNative Atlas12.atlas-11 = B.t11
+
+nativeAtlasReopen : ∀ t → atlasNative (nativeAtlas t) ≡ t
+nativeAtlasReopen B.t0 = refl
+nativeAtlasReopen B.t1 = refl
+nativeAtlasReopen B.t2 = refl
+nativeAtlasReopen B.t3 = refl
+nativeAtlasReopen B.t4 = refl
+nativeAtlasReopen B.t5 = refl
+nativeAtlasReopen B.t6 = refl
+nativeAtlasReopen B.t7 = refl
+nativeAtlasReopen B.t8 = refl
+nativeAtlasReopen B.t9 = refl
+nativeAtlasReopen B.t10 = refl
+nativeAtlasReopen B.t11 = refl
+
+atlasNativeReopen : ∀ a → nativeAtlas (atlasNative a) ≡ a
+atlasNativeReopen Atlas12.atlas-0 = refl
+atlasNativeReopen Atlas12.atlas-1 = refl
+atlasNativeReopen Atlas12.atlas-2 = refl
+atlasNativeReopen Atlas12.atlas-3 = refl
+atlasNativeReopen Atlas12.atlas-4 = refl
+atlasNativeReopen Atlas12.atlas-5 = refl
+atlasNativeReopen Atlas12.atlas-6 = refl
+atlasNativeReopen Atlas12.atlas-7 = refl
+atlasNativeReopen Atlas12.atlas-8 = refl
+atlasNativeReopen Atlas12.atlas-9 = refl
+atlasNativeReopen Atlas12.atlas-10 = refl
+atlasNativeReopen Atlas12.atlas-11 = refl
+
+nativeAtlasIndex : ∀ t → Atlas12.toNat (nativeAtlas t) ≡ phaseRankIndex t
+nativeAtlasIndex B.t0 = refl
+nativeAtlasIndex B.t1 = refl
+nativeAtlasIndex B.t2 = refl
+nativeAtlasIndex B.t3 = refl
+nativeAtlasIndex B.t4 = refl
+nativeAtlasIndex B.t5 = refl
+nativeAtlasIndex B.t6 = refl
+nativeAtlasIndex B.t7 = refl
+nativeAtlasIndex B.t8 = refl
+nativeAtlasIndex B.t9 = refl
+nativeAtlasIndex B.t10 = refl
+nativeAtlasIndex B.t11 = refl
+
+nativeP13Exponent : B.T12 → P13.P13UnitClass
+nativeP13Exponent B.t0 = P13.p13-unit0
+nativeP13Exponent B.t1 = P13.p13-unit1
+nativeP13Exponent B.t2 = P13.p13-unit2
+nativeP13Exponent B.t3 = P13.p13-unit3
+nativeP13Exponent B.t4 = P13.p13-unit4
+nativeP13Exponent B.t5 = P13.p13-unit5
+nativeP13Exponent B.t6 = P13.p13-unit6
+nativeP13Exponent B.t7 = P13.p13-unit7
+nativeP13Exponent B.t8 = P13.p13-unit8
+nativeP13Exponent B.t9 = P13.p13-unit9
+nativeP13Exponent B.t10 = P13.p13-unit10
+nativeP13Exponent B.t11 = P13.p13-unit11
+
+p13ExponentNative : P13.P13UnitClass → B.T12
+p13ExponentNative P13.p13-unit0 = B.t0
+p13ExponentNative P13.p13-unit1 = B.t1
+p13ExponentNative P13.p13-unit2 = B.t2
+p13ExponentNative P13.p13-unit3 = B.t3
+p13ExponentNative P13.p13-unit4 = B.t4
+p13ExponentNative P13.p13-unit5 = B.t5
+p13ExponentNative P13.p13-unit6 = B.t6
+p13ExponentNative P13.p13-unit7 = B.t7
+p13ExponentNative P13.p13-unit8 = B.t8
+p13ExponentNative P13.p13-unit9 = B.t9
+p13ExponentNative P13.p13-unit10 = B.t10
+p13ExponentNative P13.p13-unit11 = B.t11
+
+nativeP13Reopen : ∀ t → p13ExponentNative (nativeP13Exponent t) ≡ t
+nativeP13Reopen B.t0 = refl
+nativeP13Reopen B.t1 = refl
+nativeP13Reopen B.t2 = refl
+nativeP13Reopen B.t3 = refl
+nativeP13Reopen B.t4 = refl
+nativeP13Reopen B.t5 = refl
+nativeP13Reopen B.t6 = refl
+nativeP13Reopen B.t7 = refl
+nativeP13Reopen B.t8 = refl
+nativeP13Reopen B.t9 = refl
+nativeP13Reopen B.t10 = refl
+nativeP13Reopen B.t11 = refl
+
+p13NativeReopen : ∀ u → nativeP13Exponent (p13ExponentNative u) ≡ u
+p13NativeReopen P13.p13-unit0 = refl
+p13NativeReopen P13.p13-unit1 = refl
+p13NativeReopen P13.p13-unit2 = refl
+p13NativeReopen P13.p13-unit3 = refl
+p13NativeReopen P13.p13-unit4 = refl
+p13NativeReopen P13.p13-unit5 = refl
+p13NativeReopen P13.p13-unit6 = refl
+p13NativeReopen P13.p13-unit7 = refl
+p13NativeReopen P13.p13-unit8 = refl
+p13NativeReopen P13.p13-unit9 = refl
+p13NativeReopen P13.p13-unit10 = refl
+p13NativeReopen P13.p13-unit11 = refl
+
+nativeP13Step : ∀ t → nativeP13Exponent (B.next t) ≡ P13.succP13UnitClass (nativeP13Exponent t)
+nativeP13Step B.t0 = refl
+nativeP13Step B.t1 = refl
+nativeP13Step B.t2 = refl
+nativeP13Step B.t3 = refl
+nativeP13Step B.t4 = refl
+nativeP13Step B.t5 = refl
+nativeP13Step B.t6 = refl
+nativeP13Step B.t7 = refl
+nativeP13Step B.t8 = refl
+nativeP13Step B.t9 = refl
+nativeP13Step B.t10 = refl
+nativeP13Step B.t11 = refl
+
+nativeP13Third : ∀ t → nativeP13Exponent (B.shift4 t) ≡
+  P13.composeP13UnitClass P13.p13UnitThirdTurnElement (nativeP13Exponent t)
+nativeP13Third B.t0 = refl
+nativeP13Third B.t1 = refl
+nativeP13Third B.t2 = refl
+nativeP13Third B.t3 = refl
+nativeP13Third B.t4 = refl
+nativeP13Third B.t5 = refl
+nativeP13Third B.t6 = refl
+nativeP13Third B.t7 = refl
+nativeP13Third B.t8 = refl
+nativeP13Third B.t9 = refl
+nativeP13Third B.t10 = refl
+nativeP13Third B.t11 = refl
+
+nativeP13Half : ∀ t → nativeP13Exponent (Mirror.shift6 t) ≡
+  P13.composeP13UnitClass P13.p13UnitHalfTurnElement (nativeP13Exponent t)
+nativeP13Half B.t0 = refl
+nativeP13Half B.t1 = refl
+nativeP13Half B.t2 = refl
+nativeP13Half B.t3 = refl
+nativeP13Half B.t4 = refl
+nativeP13Half B.t5 = refl
+nativeP13Half B.t6 = refl
+nativeP13Half B.t7 = refl
+nativeP13Half B.t8 = refl
+nativeP13Half B.t9 = refl
+nativeP13Half B.t10 = refl
+nativeP13Half B.t11 = refl
+
+atlasRoleShift : Atlas12.StageAtlasZeroToEleven → Atlas12.StageAtlasZeroToEleven
+atlasRoleShift a = nativeAtlas (B.shift4 (atlasNative a))
+
+atlasMirrorShift : Atlas12.StageAtlasZeroToEleven → Atlas12.StageAtlasZeroToEleven
+atlasMirrorShift a = nativeAtlas (Mirror.shift6 (atlasNative a))
+
+atlasRolePreservesResidue : ∀ a → Atlas12.residue-of (atlasRoleShift a) ≡ Atlas12.residue-of a
+atlasRolePreservesResidue Atlas12.atlas-0 = refl
+atlasRolePreservesResidue Atlas12.atlas-1 = refl
+atlasRolePreservesResidue Atlas12.atlas-2 = refl
+atlasRolePreservesResidue Atlas12.atlas-3 = refl
+atlasRolePreservesResidue Atlas12.atlas-4 = refl
+atlasRolePreservesResidue Atlas12.atlas-5 = refl
+atlasRolePreservesResidue Atlas12.atlas-6 = refl
+atlasRolePreservesResidue Atlas12.atlas-7 = refl
+atlasRolePreservesResidue Atlas12.atlas-8 = refl
+atlasRolePreservesResidue Atlas12.atlas-9 = refl
+atlasRolePreservesResidue Atlas12.atlas-10 = refl
+atlasRolePreservesResidue Atlas12.atlas-11 = refl
+
+atlasHexMirror : ∀ h b → nativeAtlas (nativeHexLift (Mobius.mobiusTransport h) b) ≡
+  atlasMirrorShift (nativeAtlas (nativeHexLift h b))
+atlasHexMirror h b =
+  trans (cong nativeAtlas (nativeMobiusMirror h b))
+    (cong (λ t → nativeAtlas (Mirror.shift6 t)) (sym (nativeAtlasReopen (nativeHexLift h b))))
+
+-- The existing p13 identity observation is stage 1, not the exponent
+-- index zero. An anchored rechart is an explicit change of coordinates.
+p13IdentityAnchoredAtlas : P13.P13UnitClass → Atlas12.StageAtlasZeroToEleven
+p13IdentityAnchoredAtlas u = nativeAtlas (B.next (p13ExponentNative u))
+
+p13AnchorMatchesOriginal : p13IdentityAnchoredAtlas P13.p13UnitIdentity ≡
+  Adapter.stageIdentityPoint Adapter.canonicalP13PrimeLaneStage12ActionAdapter
+p13AnchorMatchesOriginal = refl
+
+-- No guarded edge leaves atlas-11 within the 0..11 chart. The separate
+-- 0..12 owner has a guarded extension, not a cyclic reset.
+atlasElevenSink : ∀ {a} → Guard.GuardedStageEdge Atlas12.atlas-11 a → ⊥
+atlasElevenSink ()
+
+atlasSevenNineNotDirect : Guard.GuardedStageEdge Atlas12.atlas-7 Atlas12.atlas-9 → ⊥
+atlasSevenNineNotDirect ()
+
+atlasRoleNotGuardAutomorphism :
+  (∀ {a b} → Guard.GuardedStageEdge a b →
+    Guard.GuardedStageEdge (atlasRoleShift a) (atlasRoleShift b)) → ⊥
+atlasRoleNotGuardAutomorphism lift = atlasElevenSink (lift Guard.isolateResidual)
+
+atlasMirrorNotGuardAutomorphism :
+  (∀ {a b} → Guard.GuardedStageEdge a b →
+    Guard.GuardedStageEdge (atlasMirrorShift a) (atlasMirrorShift b)) → ⊥
+atlasMirrorNotGuardAutomorphism lift = atlasElevenSink (lift Guard.branchAfterDecision)
+
+-- The omitted macro positions are omitted only by native boundary
+-- projection, not by the atlas's original admission topology.
+atlasOneNativeIntermediate : nativeMacroActive (atlasNative Atlas12.atlas-1) ≡ false
+atlasOneNativeIntermediate = refl
+
+atlasSevenNativeIntermediate : nativeMacroActive (atlasNative Atlas12.atlas-7) ≡ false
+atlasSevenNativeIntermediate = refl
