@@ -502,6 +502,43 @@ module ConsumerPolynomial where
   inactiveBlendFactor Base.tri-mid = refl
   inactiveBlendFactor Base.tri-high = refl
 
+-- Exact finite selector matching the three disjoint masks of
+-- x369_ternary_selected_ports.chooseWord. This is a lowering law for
+-- an already specified finite activation table, not a new GELU fit.
+module FiniteActivationSelection where
+  open F3 using (triAdd; triMul; triNeg; triOne)
+
+  negativeMask : Base.TriTruth → Base.TriTruth
+  negativeMask x = triNeg (triMul x (triAdd x (triNeg triOne)))
+
+  zeroMask : Base.TriTruth → Base.TriTruth
+  zeroMask x = triAdd triOne (triNeg (triMul x x))
+
+  positiveMask : Base.TriTruth → Base.TriTruth
+  positiveMask x = triNeg (triMul x (triAdd x triOne))
+
+  select : Base.TriTruth → Base.TriTruth → Base.TriTruth →
+    Base.TriTruth → Base.TriTruth
+  select x n z p =
+    triAdd (triMul (negativeMask x) n)
+      (triAdd (triMul (zeroMask x) z) (triMul (positiveMask x) p))
+
+  selectNegative : ∀ n z p → select Base.tri-high n z p ≡ n
+  selectNegative n z p
+    rewrite F3.triMul-identityˡ n | F3.triMul-zeroˡ z
+          | F3.triMul-zeroˡ p | F3.triAdd-identityʳ n = refl
+
+  selectZero : ∀ n z p → select Base.tri-low n z p ≡ z
+  selectZero n z p
+    rewrite F3.triMul-zeroˡ n | F3.triMul-identityˡ z
+          | F3.triMul-zeroˡ p | F3.triAdd-identityʳ z
+          | F3.triAdd-identityˡ z = refl
+
+  selectPositive : ∀ n z p → select Base.tri-mid n z p ≡ p
+  selectPositive n z p
+    rewrite F3.triMul-zeroˡ n | F3.triMul-zeroˡ z
+          | F3.triMul-identityˡ p | F3.triAdd-identityˡ p = refl
+
 -- The GPU evaluates cumulative loss as total observations minus hits.
 -- Counts belong to evidence metadata, never to the learned trit carrier.
 module CreditHitComplement where
@@ -522,6 +559,15 @@ module CreditHitComplement where
   count : List Bool → Nat
   count [] = zero
   count (_ ∷ xs) = suc (count xs)
+
+  open import Data.List.Base using (_++_)
+
+  -- Actual cumulative disjoint-range loss: append original hit/miss
+  -- observations, not two copies of the old prefix.
+  missesAppend : ∀ xs ys → misses (xs ++ ys) ≡ misses xs + misses ys
+  missesAppend [] ys = refl
+  missesAppend (true ∷ xs) ys = missesAppend xs ys
+  missesAppend (false ∷ xs) ys = cong suc (missesAppend xs ys)
 
   hitMissTotal : ∀ xs → hits xs + misses xs ≡ count xs
   hitMissTotal [] = refl
