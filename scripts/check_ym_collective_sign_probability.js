@@ -61,7 +61,11 @@ function checkProbability(){
   }
  }
  // Coherent rank-one score Gram: unit diagonal does not bound operator norm.
- for(let n=1;n<=32;n++){check(n*n===n*n);check(n>=1);}
+ for(let n=1;n<=32;n++){
+  const x=Array(n).fill(1n),G=x.map(a=>x.map(b=>a*b));
+  check(G.every((row,i)=>row[i]===1n));
+  check(G.every(row=>row.reduce((a,b)=>a+b,0n)===BigInt(n)));
+ }
  return checks;
 }
 console.log('PASS: '+checkProbability()+' exact rational/integer assertions');
