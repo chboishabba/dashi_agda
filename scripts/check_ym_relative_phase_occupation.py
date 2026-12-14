@@ -192,4 +192,22 @@ for seed in range(24):
                 check(D==w*(r-1/r)**2)
                 check(E==w*(r-1/r)**4)
 
+# Positive configuration-kernel twist: a cyclic permutation with real,
+# commuting positive symmetric transfer and a phase-invariant mark square.
+for seed in range(16):
+    N=6; t=F(seed+1,20); K=tuple(tuple(t*F(i==j)+(1-t)/N for j in range(N)) for i in range(N))
+    rot=[(i//3)*3+(i+1)%3 for i in range(N)]
+    U=tuple(tuple(F(j==rot[i]) for j in range(N)) for i in range(N))
+    check(mm(K,U)==mm(U,K))
+    h2=[F((i//3+1)**2) for i in range(N)]
+    lower=min(K[rot[i]][j]/K[i][j] for i,j in product(range(N),repeat=2))
+    for period in (4,6,12):
+        T=mp(K,period); z0=sum(T[i][i] for i in range(N)); M=sum(T[i][i]*h2[i] for i in range(N))/z0
+        z=sum(T[rot[i]][i]*h2[i] for i in range(N))/z0
+        check(0<lower*M<=z<=M)
+        P0=tuple(tuple((F(i==j)+U[i][j]+mm(U,U)[i][j])/3 for j in range(N)) for i in range(N))
+        PT=mm(P0,T);m0=sum(PT[i][i]*h2[i] for i in range(N))/z0
+        check(3*m0==M+2*z)
+        check(all(T[rot[i]][j]>=lower*T[i][j] for i,j in product(range(N),repeat=2)))
+
 print(f'{checks} exact rational assertions PASS')
