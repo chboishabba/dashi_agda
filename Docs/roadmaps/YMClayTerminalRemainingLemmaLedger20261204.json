@@ -3149,5 +3149,15 @@
     "validation": "104646 exact rational assertions PASS; f771354d6cd7577a4971cae005039391e6dd1b3d; no Wilson integration or kernel",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "latestReflectionParityTG144": {
+    "entryHead": "e446ca98de5bfa9862a0bdba5a39e39e5356b51e",
+    "owner": "Docs/physics/YMClayP408ReflectionParity20261214.md",
+    "status": "partialPaid",
+    "derived": "Exact reflected parity, even dual selection, same-parity leakage, two monotone pad tilts and skew half-norm",
+    "remaining": "Actual common witness-relative physical mismatch or direct P.408 exclusion; A0.1/A0.2/C1/G1, B1/B3 conditional, H04–06 and V01–04 as OG5",
+    "validation": "28665 exact rational assertions PASS; db91c68df4c20ec1710507e151583c8eaa07b1c5; no continuous integration or kernel",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }
