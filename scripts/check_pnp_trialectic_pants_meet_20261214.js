@@ -497,7 +497,7 @@ function pairConflictCores(S,L,R,need,pay=()=>{}){
  }
  return {status:cores.length?"REFUSED":"POINT",cores};
 }
-function integerPairCycles(S,L,R,pay=()=>{}){
+function integerPairCycles(S,L,R,pay=()=>{},opt={}){
  const a=Bidi.replay(S,L,pay),b=Bidi.replay(S,R,pay),left=new Set(L),U=[...new Set(L.concat(R))],id=new Map(U.map((v,i)=>[v,i])),ground=U.length,g=Array.from({length:ground+1},()=>[]),edges=[],normals=[],seen=new Set(),W=1+Math.ceil(S.n/32);
  const bit=r=>1n<<BigInt(r);
  function append(p,m){pay(W);ck(!(p&m),"integer cycle simple signs");if(!p&&!m)return;let k=(p|m)&-(p|m);if(m&k)[p,m]=[m,p];let key=p+":"+m;if(seen.has(key))return;seen.add(key);let plus=[],minus=[];for(let r=0;r<S.n;r++){pay(W);if(p&bit(r))plus.push(r);if(m&bit(r))minus.push(r)}normals.push({p,m,plus,minus,target:plus.length-minus.length})}
@@ -512,18 +512,36 @@ function integerPairCycles(S,L,R,pay=()=>{}){
  }
  for(let e of edges){pay();if(!tree.has(e))path(e,true)}let basis=normals.length;
  for(let e of edges){pay();path(e,false)}
- // Direct original incidence check: each normal annihilates every origin.
+ const cycleCount=normals.length;
+ for(let z of normals){z.low=z.target;z.high=z.target}
+ // Exact integer box projection: a ground path fixes a potential;
+ // on free components every pair of translated intervals must meet.
+ let guardSeen=new Set(),bounds=U.map(v=>left.has(v)?[0,1]:[-1,0]).concat([[0,0]]);
+ function guard(p,m,u,v){pay(W);let lo=bounds[u][0]-bounds[v][1],hi=bounds[u][1]-bounds[v][0],plus=[],minus=[];
+  let k=(p|m)&-(p|m);if(m&k){[p,m]=[m,p];[lo,hi]=[-hi,-lo]}
+  for(let r=0;r<S.n;r++){pay(W);if(p&bit(r))plus.push(r);if(m&bit(r))minus.push(r)}
+  let t=plus.length-minus.length,low=t-hi,high=t-lo,key=p+":"+m+":"+low+":"+high;if(guardSeen.has(key))return;guardSeen.add(key);normals.push({p,m,plus,minus,target:t,low,high})
+ }
+ function bfs(root,maxDepth=Infinity){let d=new Int32Array(g.length).fill(-1),P=Array(g.length).fill(0n),M=Array(g.length).fill(0n),Q=[root];pay(g.length);d[root]=0;
+  for(let k=0;k<Q.length;k++){let u=Q[k];pay();if(d[u]>=maxDepth)continue;for(let x of g[u]){pay(W);let v=x.to;if(d[v]>=0)continue;d[v]=d[u]+1;P[v]=P[u];M[v]=M[u];if(x.sign===1)P[v]|=bit(x.e.r);else M[v]|=bit(x.e.r);Q.push(v)}}
+  return {Q,P,M,d};
+ }
+ if(opt.guards){let fixed=bfs(ground),covered=new Set(fixed.Q);for(let v of fixed.Q)if(v!==ground)guard(fixed.P[v],fixed.M[v],ground,v);
+  for(let u=0;u<ground;u++){pay();if(covered.has(u))continue;let z=bfs(u);for(let v of z.Q)if(v>u)guard(z.P[v],z.M[v],u,v)}
+  if(opt.shortGuards)for(let u=0;u<ground;u++){let z=bfs(u,opt.shortGuards);for(let v of z.Q)if(v>u&&v!==ground&&z.d[v]>=2)guard(z.P[v],z.M[v],u,v)}
+ }
+ // Direct original incidence check: each cycle normal annihilates every origin.
  let byRow=Array.from({length:S.n},()=>[]);for(let k=0;k<normals.length;k++){let z=normals[k];for(let r of z.plus){pay();byRow[r].push([k,1])}for(let r of z.minus){pay();byRow[r].push([k,-1])}}
  function signature(rows){let a=new Map;for(let r of rows)for(let [k,v] of byRow[r]){pay();a.set(k,(a.get(k)??0)+v)}return [...a].filter(([k,v])=>{pay();return v!==0})}
- for(let i of U)ck(!signature(S.C[i]).length,"integer normal annihilates original pair");
- return {basis,normals,signature};
+ for(let i of U)ck(!signature(S.C[i]).some(([k])=>k<cycleCount),"integer normal annihilates original pair");
+ return {basis,cycleCount,guards:normals.length-cycleCount,normals,signature};
 }
 function directedMeet(S,L,R,cap=200000,opt={},externalPay=()=>{}){
- let work=0,stop=Symbol(),pay=(v=1)=>{if(v>cap-work)throw stop;externalPay(v);work+=v},nodes=0,queries=0,cores=0,zeroRefusals=0,cacheHits=0,peak=0,dim=0,missing=0,packedBounds=0,depths=0,learned=0,coreReuse=0,coreTests=0,coreEmpty=0,batchCores=0,integerBasis=0,integerNormals=0,integerRefusals=0,integerDemands=0;
- const result=(status,extra={})=>({status,work,nodes,queries,cores,zeroRefusals,cacheHits,peak,dim,missing,packedBounds,depths,learned,coreReuse,coreTests,coreEmpty,batchCores,integerBasis,integerNormals,integerRefusals,integerDemands,...extra});
+ let work=0,stop=Symbol(),pay=(v=1)=>{if(v>cap-work)throw stop;externalPay(v);work+=v},nodes=0,queries=0,cores=0,zeroRefusals=0,cacheHits=0,peak=0,dim=0,missing=0,packedBounds=0,depths=0,learned=0,coreReuse=0,coreTests=0,coreEmpty=0,batchCores=0,integerBasis=0,integerNormals=0,integerRefusals=0,integerDemands=0,integerGuards=0;
+ const result=(status,extra={})=>({status,work,nodes,queries,cores,zeroRefusals,cacheHits,peak,dim,missing,packedBounds,depths,learned,coreReuse,coreTests,coreEmpty,batchCores,integerBasis,integerNormals,integerRefusals,integerDemands,integerGuards,...extra});
  try{
   let Q=boundaryQuotient(S,L,R,pay),U=new Set(Q.U),F=prepare(S,L,R,pay),K=opt.maxExtra??10,W=1+Math.ceil((S.n+Q.dim)/32);ck(Number.isSafeInteger(K)&&K>=0,"boundary size");dim=Q.dim;missing=Q.missing.length;
-  let I=opt.integerCycles?integerPairCycles(S,L,R,pay):null,ir=I?I.normals.map(z=>z.target):null,ip=I?I.normals.map(()=>[0n,0n,0n,0n,0n,0n]):null;if(I){integerBasis=I.basis;integerNormals=I.normals.length;ck(I.basis===Q.dim,'integer and ternary cokernel rank agreement')}
+  let I=opt.integerCycles?integerPairCycles(S,L,R,pay,{guards:opt.integerGuards,shortGuards:opt.shortGuards}):null,ir=I?I.normals.map(z=>z.low):null,width=I?I.normals.map(z=>z.high-z.low):null,ip=I?I.normals.map(()=>[0n,0n,0n,0n,0n,0n]):null;if(I){integerBasis=I.basis;integerNormals=I.cycleCount;integerGuards=I.guards;ck(I.basis===Q.dim,'integer and ternary cokernel rank agreement')}
   let Cands=[],post=Array(Q.dim).fill(0n),rowPost=Array(S.n).fill(0n),bits=Array.from({length:Q.dim},(_,i)=>1n<<BigInt(i)),ord=new Map(bits.map((x,i)=>[x,i])),missingMask=Q.missing.reduce((a,r)=>a|1n<<BigInt(r),0n),at=new Map(),CW=1+Math.ceil(S.C.length/32);
   for(let i of new Set(opt.outside??S.C.map((_,i)=>i))){pay();if(U.has(i))continue;let s=Q.signature(S.C[i]),mask=S.C[i].reduce((a,r)=>a|1n<<BigInt(r),0n),z=F.blockers(i),bit=1n<<BigInt(Cands.length),v={id:i,s,mask,z,bit};Cands.push(v);at.set(bit,v);if(I){v.is=I.signature(S.C[i]);for(let [k,c] of v.is){pay(CW);ck(Math.abs(c)<=3,'triple signed coefficient');ip[k][(c>0?0:3)+Math.abs(c)-1]|=bit}}
    let m=s[0]|s[1];while(m){pay(W+CW);let b=m&-m;m^=b;post[ord.get(b)]|=bit}
@@ -544,7 +562,7 @@ function directedMeet(S,L,R,cap=200000,opt={},externalPay=()=>{}){
    let absent=missingMask&~selectedMask,opts=null,min=Infinity,demands=[];
    function demand(mask){pay(CW);let v=mask&avail;if(!v)return false;let d=count(v);if(d<min){opts=v;min=d}demands.push({v,d});return true}
    if(absent){if(count(absent)>3*left)return false;for(let r of Q.missing){pay(W);if(absent>>BigInt(r)&1n&&!demand(rowPost[r]))return false}}
-   let nonzero=0;if(I){for(let k=0;k<ir.length;k++){pay();let b=ir[k];if(!b)continue;nonzero++;integerDemands++;let p=ip[k],o=b>0?0:3,v=(p[o]|p[o+1]|p[o+2])&avail;pay(CW);if(!v){integerRefusals++;return false}let max=(p[o+2]&avail)?3:(p[o+1]&avail)?2:1;if(Math.abs(b)>left*max||!demand(v)){integerRefusals++;return false}}}
+   let nonzero=0;if(I){for(let k=0;k<ir.length;k++){pay();let b=ir[k]>0?ir[k]:Math.min(0,ir[k]+width[k]);if(!b)continue;nonzero++;integerDemands++;let p=ip[k],o=b>0?0:3,v=(p[o]|p[o+1]|p[o+2])&avail;pay(CW);if(!v){integerRefusals++;return false}let max=(p[o+2]&avail)?3:(p[o+1]&avail)?2:1;if(Math.abs(b)>left*max||!demand(v)){integerRefusals++;return false}}}
    let active=0;if(opt.signedCores){active=activeCores(avail,demand);if(active<0)return false}
    if(!absent&&(I?nonzero===0:(eq3(target,z3)||opt.signedCores&&active===0))){
     let need=Array.from({length:S.n},(_,r)=>Number(!(selectedMask>>BigInt(r)&1n)));pay(S.n);queries++;let z=knownMeet(S,L,R,need,pay);
@@ -563,7 +581,7 @@ function directedMeet(S,L,R,cap=200000,opt={},externalPay=()=>{}){
    demands.sort((a,b)=>{pay();return a.d-b.d});let taken=0n,lower=0;
    for(let d of demands){pay(CW);if(!(taken&d.v)){taken|=d.v;lower++;if(lower>left){packedBounds++;return false}}}
    if(path.length&&opt.matchBound!==false){let a=new Set(),b=new Set();for(let v of path){pay();for(let i of v.z.a)a.add(i);for(let j of v.z.b)b.add(j)}if(F.bound([...a],[...b])+path.length+left<S.n/3)return false}
-   let ordered=[];while(opts){pay(CW);let bit=opts&-opts;opts^=bit;let v=at.get(bit),t=sub3(target,v.s),d=count(t[0]|t[1]),h=count(v.mask&absent);if(I){d=0;for(let [k,c] of v.is){pay();d+=Math.abs(ir[k]-c)-Math.abs(ir[k])}}ordered.push({v,t,score:d-4*h+v.loss})}
+   let ordered=[];while(opts){pay(CW);let bit=opts&-opts;opts^=bit;let v=at.get(bit),t=sub3(target,v.s),d=count(t[0]|t[1]),h=count(v.mask&absent);if(I){d=0;for(let [k,c] of v.is){pay();let a=ir[k],b=a-c,w=width[k];d+=Math.max(0,b,-b-w)-Math.max(0,a,-a-w)}}ordered.push({v,t,score:d-4*h+v.loss})}
    ordered.sort((a,b)=>{pay();return a.score-b.score||a.v.id-b.v.id});
    for(let q of ordered){add(q.v);if(dfs(q.t,left-1,avail&~q.v.conflict))return true;remove(q.v)}
    if(memo.size>=(opt.memoStates??65536))throw stop;memo.add(key);return false
@@ -687,5 +705,15 @@ function integerCycleCampaign(){
   let z=directedMeet(S,L,R,1e7,{maxExtra:K,deepen:true,signedCores:true,integerCycles:true,matchBound:false});ck(z.status!=="UNKNOWN"&&(z.status==="WITNESS")===yes,"integer directed original oracle");T.queries++;T.positive+=Number(yes);T.demands+=z.integerDemands;T.refusals+=z.integerRefusals;ck(directedMeet(S,L,R,z.work-1,{maxExtra:K,deepen:true,signedCores:true,integerCycles:true,matchBound:false}).status==="UNKNOWN","integer directed cap");T.caps++;T.sources++
  }return T
 }
-module.exports={integerPairCycles,integerCycleCampaign,pairConflictCores,pairCoreCampaign,bankProofCampaign,neutralMeet,neutralCampaign,signedCoreCampaign,prepare,pull,campaign,bankMeet,bankMeetCampaign,knownMeet,knownCampaign,boundaryQuotient,affinePull,affineCampaign,affineBank,affineBankCampaign,bankPullCampaign,directedMeet,directedCampaign,destinationReceipt,threeBankPullCampaign};
-if(require.main===module)console.log(JSON.stringify({conditioned:campaign(),bank:bankMeetCampaign(),bankProof:bankProofCampaign(),known:knownCampaign(),affine:affineCampaign(),affineBank:affineBankCampaign(),bankPull:bankPullCampaign(),directed:directedCampaign(),signedCores:signedCoreCampaign(),pairCores:pairCoreCampaign(),integerCycles:integerCycleCampaign(),neutral:neutralCampaign(),three:threeBankPullCampaign()}));
+function integerGuardCampaign(){
+ let seed=369652,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n},T={sources:0,subsets:0,queries:0,positive:0,caps:0,patterns:0,patternPositive:0,guards:0,cycles:0,refusals:0};
+ for(let t=0;t<400;t++){let n=3*(1+rnd(3)),m=1+rnd(11),C=Array.from({length:m},()=>{let a=new Set();while(a.size<3)a.add(rnd(n));return [...a]}),S=Bidi.source(n,C);
+  function pack(){let a=[],rows=new Set;for(let i=0;i<m;i++)if(rnd(2)&&C[i].every(r=>!rows.has(r))){a.push(i);for(let r of C[i])rows.add(r)}return a}
+  let L=pack(),R=pack(),U=new Set(L.concat(R)),K=rnd(6),yes=false,I=integerPairCycles(S,L,R,()=>{},{guards:true,shortGuards:2});T.guards+=I.guards;T.cycles+=I.cycleCount;
+  for(let x=0;x<2**m;x++){T.subsets++;let p=0n,ok=true,outside=0;for(let i=0;i<m;i++)if(x>>i&1){let mask=C[i].reduce((a,r)=>a|1n<<BigInt(r),0n);if(p&mask){ok=false;break}p|=mask;outside+=Number(!U.has(i))}if(ok&&outside<=K&&p===(1n<<BigInt(n))-1n)yes=true}
+  for(let p=0;p<2**n;p++){let need=Array.from({length:n},(_,r)=>(p>>r)&1),z=knownMeet(S,L,R,need),ok=I.normals.every(v=>{let w=v.plus.reduce((a,r)=>a+1-need[r],0)-v.minus.reduce((a,r)=>a+1-need[r],0);return w>=v.low&&w<=v.high});ck(ok===(z.status==="POINT"),"integer box exact Boolean projection");T.patterns++;T.patternPositive+=Number(ok)}
+  let opt={maxExtra:K,deepen:true,signedCores:true,integerCycles:true,integerGuards:true,shortGuards:2,matchBound:false},z=directedMeet(S,L,R,1e7,opt);ck(z.status!=="UNKNOWN"&&(z.status==="WITNESS")===yes,"guard directed original oracle");T.queries++;T.positive+=Number(yes);T.refusals+=z.integerRefusals;ck(directedMeet(S,L,R,z.work-1,opt).status==="UNKNOWN","guard cap");T.caps++;T.sources++
+ }return T
+}
+module.exports={integerGuardCampaign,integerPairCycles,integerCycleCampaign,pairConflictCores,pairCoreCampaign,bankProofCampaign,neutralMeet,neutralCampaign,signedCoreCampaign,prepare,pull,campaign,bankMeet,bankMeetCampaign,knownMeet,knownCampaign,boundaryQuotient,affinePull,affineCampaign,affineBank,affineBankCampaign,bankPullCampaign,directedMeet,directedCampaign,destinationReceipt,threeBankPullCampaign};
+if(require.main===module)console.log(JSON.stringify({conditioned:campaign(),bank:bankMeetCampaign(),bankProof:bankProofCampaign(),known:knownCampaign(),affine:affineCampaign(),affineBank:affineBankCampaign(),bankPull:bankPullCampaign(),directed:directedCampaign(),signedCores:signedCoreCampaign(),pairCores:pairCoreCampaign(),integerCycles:integerCycleCampaign(),integerGuards:integerGuardCampaign(),neutral:neutralCampaign(),three:threeBankPullCampaign()}));
