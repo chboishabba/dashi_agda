@@ -10,6 +10,7 @@ module DASHI.Reasoning.QEFGCPEDConnectedTransportExact where
 
 open import DASHI.Core.Prelude
 open import Agda.Builtin.Maybe using (Maybe; just; nothing)
+open import Relation.Nullary using (yes; no)
 import DASHI.Reasoning.QEFGCPEDProceduralRelayExact as R
 import DASHI.Reasoning.QEFGCPEDAntipodalFiveWeldExact as A
 import DASHI.Foundations.C3NineSiteAlternatingOrbitExact as B
@@ -672,3 +673,359 @@ historyStepReadback n = History.incrementsRoundTrip F.triZero History.constantUn
 -- Neither phase nor a labelled endpoint reconstructs arbitrary framing;
 -- use Framing.sameEndpoint / differentFraming, and original history
 -- incrementsRoundTrip for path readback. No publication claim follows.
+
+------------------------------------------------------------------------
+-- The literal unordered occupancy quotient and its missing role mark.
+------------------------------------------------------------------------
+
+or : Bool → Bool → Bool
+or true _ = true
+or false b = b
+
+occupied : B.Triple B.Site → B.Site → Bool
+occupied (B.triple a b c) s = or (B.siteEq s a) (or (B.siteEq s b) (B.siteEq s c))
+
+occupancy : B.T12 → B.Site → Bool
+occupancy t = occupied (B.configuration t)
+
+occupancyByShape : Shape → B.Site → Bool
+occupancyByShape shape0 = occupancy B.t0
+occupancyByShape shape1 = occupancy B.t1
+occupancyByShape shape2 = occupancy B.t2
+occupancyByShape shape3 = occupancy B.t3
+
+occupancyFactors : ∀ t s → occupancy t s ≡ occupancyByShape (shape t) s
+occupancyFactors B.t0 B.TL = refl
+occupancyFactors B.t0 B.TM = refl
+occupancyFactors B.t0 B.TR = refl
+occupancyFactors B.t0 B.ML = refl
+occupancyFactors B.t0 B.MM = refl
+occupancyFactors B.t0 B.MR = refl
+occupancyFactors B.t0 B.BL = refl
+occupancyFactors B.t0 B.BM = refl
+occupancyFactors B.t0 B.BR = refl
+occupancyFactors B.t1 B.TL = refl
+occupancyFactors B.t1 B.TM = refl
+occupancyFactors B.t1 B.TR = refl
+occupancyFactors B.t1 B.ML = refl
+occupancyFactors B.t1 B.MM = refl
+occupancyFactors B.t1 B.MR = refl
+occupancyFactors B.t1 B.BL = refl
+occupancyFactors B.t1 B.BM = refl
+occupancyFactors B.t1 B.BR = refl
+occupancyFactors B.t2 B.TL = refl
+occupancyFactors B.t2 B.TM = refl
+occupancyFactors B.t2 B.TR = refl
+occupancyFactors B.t2 B.ML = refl
+occupancyFactors B.t2 B.MM = refl
+occupancyFactors B.t2 B.MR = refl
+occupancyFactors B.t2 B.BL = refl
+occupancyFactors B.t2 B.BM = refl
+occupancyFactors B.t2 B.BR = refl
+occupancyFactors B.t3 B.TL = refl
+occupancyFactors B.t3 B.TM = refl
+occupancyFactors B.t3 B.TR = refl
+occupancyFactors B.t3 B.ML = refl
+occupancyFactors B.t3 B.MM = refl
+occupancyFactors B.t3 B.MR = refl
+occupancyFactors B.t3 B.BL = refl
+occupancyFactors B.t3 B.BM = refl
+occupancyFactors B.t3 B.BR = refl
+occupancyFactors B.t4 B.TL = refl
+occupancyFactors B.t4 B.TM = refl
+occupancyFactors B.t4 B.TR = refl
+occupancyFactors B.t4 B.ML = refl
+occupancyFactors B.t4 B.MM = refl
+occupancyFactors B.t4 B.MR = refl
+occupancyFactors B.t4 B.BL = refl
+occupancyFactors B.t4 B.BM = refl
+occupancyFactors B.t4 B.BR = refl
+occupancyFactors B.t5 B.TL = refl
+occupancyFactors B.t5 B.TM = refl
+occupancyFactors B.t5 B.TR = refl
+occupancyFactors B.t5 B.ML = refl
+occupancyFactors B.t5 B.MM = refl
+occupancyFactors B.t5 B.MR = refl
+occupancyFactors B.t5 B.BL = refl
+occupancyFactors B.t5 B.BM = refl
+occupancyFactors B.t5 B.BR = refl
+occupancyFactors B.t6 B.TL = refl
+occupancyFactors B.t6 B.TM = refl
+occupancyFactors B.t6 B.TR = refl
+occupancyFactors B.t6 B.ML = refl
+occupancyFactors B.t6 B.MM = refl
+occupancyFactors B.t6 B.MR = refl
+occupancyFactors B.t6 B.BL = refl
+occupancyFactors B.t6 B.BM = refl
+occupancyFactors B.t6 B.BR = refl
+occupancyFactors B.t7 B.TL = refl
+occupancyFactors B.t7 B.TM = refl
+occupancyFactors B.t7 B.TR = refl
+occupancyFactors B.t7 B.ML = refl
+occupancyFactors B.t7 B.MM = refl
+occupancyFactors B.t7 B.MR = refl
+occupancyFactors B.t7 B.BL = refl
+occupancyFactors B.t7 B.BM = refl
+occupancyFactors B.t7 B.BR = refl
+occupancyFactors B.t8 B.TL = refl
+occupancyFactors B.t8 B.TM = refl
+occupancyFactors B.t8 B.TR = refl
+occupancyFactors B.t8 B.ML = refl
+occupancyFactors B.t8 B.MM = refl
+occupancyFactors B.t8 B.MR = refl
+occupancyFactors B.t8 B.BL = refl
+occupancyFactors B.t8 B.BM = refl
+occupancyFactors B.t8 B.BR = refl
+occupancyFactors B.t9 B.TL = refl
+occupancyFactors B.t9 B.TM = refl
+occupancyFactors B.t9 B.TR = refl
+occupancyFactors B.t9 B.ML = refl
+occupancyFactors B.t9 B.MM = refl
+occupancyFactors B.t9 B.MR = refl
+occupancyFactors B.t9 B.BL = refl
+occupancyFactors B.t9 B.BM = refl
+occupancyFactors B.t9 B.BR = refl
+occupancyFactors B.t10 B.TL = refl
+occupancyFactors B.t10 B.TM = refl
+occupancyFactors B.t10 B.TR = refl
+occupancyFactors B.t10 B.ML = refl
+occupancyFactors B.t10 B.MM = refl
+occupancyFactors B.t10 B.MR = refl
+occupancyFactors B.t10 B.BL = refl
+occupancyFactors B.t10 B.BM = refl
+occupancyFactors B.t10 B.BR = refl
+occupancyFactors B.t11 B.TL = refl
+occupancyFactors B.t11 B.TM = refl
+occupancyFactors B.t11 B.TR = refl
+occupancyFactors B.t11 B.ML = refl
+occupancyFactors B.t11 B.MM = refl
+occupancyFactors B.t11 B.MR = refl
+occupancyFactors B.t11 B.BL = refl
+occupancyFactors B.t11 B.BM = refl
+occupancyFactors B.t11 B.BR = refl
+
+signature : B.T12 → Bool × (Bool × Bool)
+signature t = occupancy t B.TL , (occupancy t B.TR , occupancy t B.MR)
+
+decodeShape : Bool × (Bool × Bool) → Shape
+decodeShape (true , _) = shape0
+decodeShape (false , (true , _)) = shape2
+decodeShape (false , (false , true)) = shape1
+decodeShape (false , (false , false)) = shape3
+
+shapeSignatureReadback : ∀ t → decodeShape (signature t) ≡ shape t
+shapeSignatureReadback B.t0 = refl
+shapeSignatureReadback B.t1 = refl
+shapeSignatureReadback B.t2 = refl
+shapeSignatureReadback B.t3 = refl
+shapeSignatureReadback B.t4 = refl
+shapeSignatureReadback B.t5 = refl
+shapeSignatureReadback B.t6 = refl
+shapeSignatureReadback B.t7 = refl
+shapeSignatureReadback B.t8 = refl
+shapeSignatureReadback B.t9 = refl
+shapeSignatureReadback B.t10 = refl
+shapeSignatureReadback B.t11 = refl
+
+sameOccupancySameShape : ∀ {t u} →
+  (∀ s → occupancy t s ≡ occupancy u s) → shape t ≡ shape u
+sameOccupancySameShape {t} {u} eq =
+  trans (sym (shapeSignatureReadback t))
+    (trans (cong decodeShape
+      (cong₂ _,_ (eq B.TL) (cong₂ _,_ (eq B.TR) (eq B.MR))))
+      (shapeSignatureReadback u))
+
+sameShapeSameOccupancy : ∀ {t u} → shape t ≡ shape u →
+  ∀ s → occupancy t s ≡ occupancy u s
+sameShapeSameOccupancy {t} {u} eq s =
+  trans (occupancyFactors t s)
+    (trans (cong (λ q → occupancyByShape q s) eq)
+      (sym (occupancyFactors u s)))
+
+roleMark : B.T12 → R.Role
+roleMark B.t0 = R.sign
+roleMark B.t1 = R.sign
+roleMark B.t2 = R.sign
+roleMark B.t3 = R.sign
+roleMark B.t4 = R.object
+roleMark B.t5 = R.object
+roleMark B.t6 = R.object
+roleMark B.t7 = R.object
+roleMark B.t8 = R.interpretant
+roleMark B.t9 = R.interpretant
+roleMark B.t10 = R.interpretant
+roleMark B.t11 = R.interpretant
+
+restorePhase : Shape → R.Role → B.T12
+restorePhase shape0 R.sign = B.t0
+restorePhase shape0 R.object = B.t4
+restorePhase shape0 R.interpretant = B.t8
+restorePhase shape1 R.sign = B.t1
+restorePhase shape1 R.object = B.t5
+restorePhase shape1 R.interpretant = B.t9
+restorePhase shape2 R.sign = B.t2
+restorePhase shape2 R.object = B.t6
+restorePhase shape2 R.interpretant = B.t10
+restorePhase shape3 R.sign = B.t3
+restorePhase shape3 R.object = B.t7
+restorePhase shape3 R.interpretant = B.t11
+
+markedPhaseReadback : ∀ t → restorePhase (shape t) (roleMark t) ≡ t
+markedPhaseReadback B.t0 = refl
+markedPhaseReadback B.t1 = refl
+markedPhaseReadback B.t2 = refl
+markedPhaseReadback B.t3 = refl
+markedPhaseReadback B.t4 = refl
+markedPhaseReadback B.t5 = refl
+markedPhaseReadback B.t6 = refl
+markedPhaseReadback B.t7 = refl
+markedPhaseReadback B.t8 = refl
+markedPhaseReadback B.t9 = refl
+markedPhaseReadback B.t10 = refl
+markedPhaseReadback B.t11 = refl
+
+shapeRestore : ∀ q r → shape (restorePhase q r) ≡ q
+shapeRestore shape0 R.sign = refl
+shapeRestore shape0 R.object = refl
+shapeRestore shape0 R.interpretant = refl
+shapeRestore shape1 R.sign = refl
+shapeRestore shape1 R.object = refl
+shapeRestore shape1 R.interpretant = refl
+shapeRestore shape2 R.sign = refl
+shapeRestore shape2 R.object = refl
+shapeRestore shape2 R.interpretant = refl
+shapeRestore shape3 R.sign = refl
+shapeRestore shape3 R.object = refl
+shapeRestore shape3 R.interpretant = refl
+
+roleRestore : ∀ q r → roleMark (restorePhase q r) ≡ r
+roleRestore shape0 R.sign = refl
+roleRestore shape0 R.object = refl
+roleRestore shape0 R.interpretant = refl
+roleRestore shape1 R.sign = refl
+roleRestore shape1 R.object = refl
+roleRestore shape1 R.interpretant = refl
+roleRestore shape2 R.sign = refl
+roleRestore shape2 R.object = refl
+roleRestore shape2 R.interpretant = refl
+roleRestore shape3 R.sign = refl
+roleRestore shape3 R.object = refl
+roleRestore shape3 R.interpretant = refl
+
+markShift : ∀ t → roleMark (B.shift4 t) ≡ R.nextRole (roleMark t)
+markShift B.t0 = refl
+markShift B.t1 = refl
+markShift B.t2 = refl
+markShift B.t3 = refl
+markShift B.t4 = refl
+markShift B.t5 = refl
+markShift B.t6 = refl
+markShift B.t7 = refl
+markShift B.t8 = refl
+markShift B.t9 = refl
+markShift B.t10 = refl
+markShift B.t11 = refl
+
+------------------------------------------------------------------------
+-- First joint return, with a bound proof rather than a sample of 60 ticks.
+------------------------------------------------------------------------
+data Below : Nat → Nat → Set where
+  base : ∀ {n} → Below zero (suc n)
+  step : ∀ {n k} → Below n k → Below (suc n) (suc k)
+
+raise : ∀ {n k} → Below n k → Below n (suc k)
+raise base = base
+raise (step p) = step (raise p)
+
+notSelf : ∀ {n} → Below n n → ⊥
+notSelf (step p) = notSelf p
+
+nextIndex : Nat → Nat
+nextIndex n with n ≟ 59
+... | yes _ = zero
+... | no _ = suc n
+
+nextIndexNotLast : ∀ n → (n ≡ 59 → ⊥) → nextIndex n ≡ suc n
+nextIndexNotLast n neq with n ≟ 59
+... | yes eq = ⊥-elim (neq eq)
+... | no _ = refl
+
+tickIndexStep : ∀ x → tickIndex (tick x) ≡ nextIndex (tickIndex x)
+tickIndexStep (clock R.invitation B.t0) = refl
+tickIndexStep (clock R.invitation B.t1) = refl
+tickIndexStep (clock R.invitation B.t2) = refl
+tickIndexStep (clock R.invitation B.t3) = refl
+tickIndexStep (clock R.invitation B.t4) = refl
+tickIndexStep (clock R.invitation B.t5) = refl
+tickIndexStep (clock R.invitation B.t6) = refl
+tickIndexStep (clock R.invitation B.t7) = refl
+tickIndexStep (clock R.invitation B.t8) = refl
+tickIndexStep (clock R.invitation B.t9) = refl
+tickIndexStep (clock R.invitation B.t10) = refl
+tickIndexStep (clock R.invitation B.t11) = refl
+tickIndexStep (clock R.psalmody B.t0) = refl
+tickIndexStep (clock R.psalmody B.t1) = refl
+tickIndexStep (clock R.psalmody B.t2) = refl
+tickIndexStep (clock R.psalmody B.t3) = refl
+tickIndexStep (clock R.psalmody B.t4) = refl
+tickIndexStep (clock R.psalmody B.t5) = refl
+tickIndexStep (clock R.psalmody B.t6) = refl
+tickIndexStep (clock R.psalmody B.t7) = refl
+tickIndexStep (clock R.psalmody B.t8) = refl
+tickIndexStep (clock R.psalmody B.t9) = refl
+tickIndexStep (clock R.psalmody B.t10) = refl
+tickIndexStep (clock R.psalmody B.t11) = refl
+tickIndexStep (clock R.reading B.t0) = refl
+tickIndexStep (clock R.reading B.t1) = refl
+tickIndexStep (clock R.reading B.t2) = refl
+tickIndexStep (clock R.reading B.t3) = refl
+tickIndexStep (clock R.reading B.t4) = refl
+tickIndexStep (clock R.reading B.t5) = refl
+tickIndexStep (clock R.reading B.t6) = refl
+tickIndexStep (clock R.reading B.t7) = refl
+tickIndexStep (clock R.reading B.t8) = refl
+tickIndexStep (clock R.reading B.t9) = refl
+tickIndexStep (clock R.reading B.t10) = refl
+tickIndexStep (clock R.reading B.t11) = refl
+tickIndexStep (clock R.canticle B.t0) = refl
+tickIndexStep (clock R.canticle B.t1) = refl
+tickIndexStep (clock R.canticle B.t2) = refl
+tickIndexStep (clock R.canticle B.t3) = refl
+tickIndexStep (clock R.canticle B.t4) = refl
+tickIndexStep (clock R.canticle B.t5) = refl
+tickIndexStep (clock R.canticle B.t6) = refl
+tickIndexStep (clock R.canticle B.t7) = refl
+tickIndexStep (clock R.canticle B.t8) = refl
+tickIndexStep (clock R.canticle B.t9) = refl
+tickIndexStep (clock R.canticle B.t10) = refl
+tickIndexStep (clock R.canticle B.t11) = refl
+tickIndexStep (clock R.dismissal B.t0) = refl
+tickIndexStep (clock R.dismissal B.t1) = refl
+tickIndexStep (clock R.dismissal B.t2) = refl
+tickIndexStep (clock R.dismissal B.t3) = refl
+tickIndexStep (clock R.dismissal B.t4) = refl
+tickIndexStep (clock R.dismissal B.t5) = refl
+tickIndexStep (clock R.dismissal B.t6) = refl
+tickIndexStep (clock R.dismissal B.t7) = refl
+tickIndexStep (clock R.dismissal B.t8) = refl
+tickIndexStep (clock R.dismissal B.t9) = refl
+tickIndexStep (clock R.dismissal B.t10) = refl
+tickIndexStep (clock R.dismissal B.t11) = refl
+
+indexAtBound : ∀ n → Below n 60 → tickIndex (atTick n) ≡ n
+indexAtBound zero base = refl
+indexAtBound (suc n) (step p) =
+  trans (tickIndexStep (atTick n))
+    (trans (cong nextIndex (indexAtBound n (raise p)))
+      (nextIndexNotLast n (λ eq → notSelf (subst (λ k → Below k 59) eq p))))
+
+firstJointReturn : ∀ n → Below n 60 → atTick n ≡ initial → n ≡ zero
+firstJointReturn n p eq = trans (sym (indexAtBound n p)) (cong tickIndex eq)
+
+-- Explicit typed boundary counterexample to using orientation as framing.
+sameBareEndpointNotSameFraming : Framing.untwisted ≡ Framing.oneFullTurn → ⊥
+sameBareEndpointNotSameFraming = Framing.differentFraming
+
+framingCollision : Framing.forgetFraming Framing.untwisted ≡
+  Framing.forgetFraming Framing.oneFullTurn
+framingCollision = Framing.sameEndpoint
