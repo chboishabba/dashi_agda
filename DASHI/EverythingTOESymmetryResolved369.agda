@@ -11755,3 +11755,7 @@ import DASHI.Unified.Physics
 -- No geometric exterior pi1 / Monster 3B / physical TOE promotion.
 -- Historical DASHI.Unifier placeholders are not imported.
 -- No ESD code, or any DASHI.Unified source, was edited.
+
+-- Chronological history/overlap specialization of original typed fabric
+-- and coherent resolution tower; source-written, kernel acceptance separate.
+import DASHI.Reasoning.IndexedHistoryOverlapExact
