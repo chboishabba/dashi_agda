@@ -256,6 +256,28 @@ nextRole sign = object
 nextRole object = interpretant
 nextRole interpretant = sign
 
+-- Redding Plate XIX (PR 1, b36d3f30): S -> I -> O -> S is
+-- converse traversal, not merely the other drawing of S -> O -> I -> S.
+-- Inversion here is of the role permutation, not arbitrary semantics.
+previousRole : Role → Role
+previousRole sign = interpretant
+previousRole object = sign
+previousRole interpretant = object
+
+orientedNext : Orientation → Role → Role
+orientedNext forward = nextRole
+orientedNext converse = previousRole
+
+converseAfterForward : ∀ r → orientedNext converse (orientedNext forward r) ≡ r
+converseAfterForward sign = refl
+converseAfterForward object = refl
+converseAfterForward interpretant = refl
+
+forwardAfterConverse : ∀ r → orientedNext forward (orientedNext converse r) ≡ r
+forwardAfterConverse sign = refl
+forwardAfterConverse object = refl
+forwardAfterConverse interpretant = refl
+
 data Edge : Set where
   triangleEdge : Orientation → Role → Edge
   conversePair : Role → Edge
@@ -265,7 +287,7 @@ edgeStart (triangleEdge side r) = vertex side r
 edgeStart (conversePair r) = vertex forward r
 
 edgeEnd : Edge → Vertex
-edgeEnd (triangleEdge side r) = vertex side (nextRole r)
+edgeEnd (triangleEdge side r) = vertex side (orientedNext side r)
 edgeEnd (conversePair r) = vertex converse r
 
 pairIsOpposite : ∀ r → edgeEnd (conversePair r) ≡ opposite (edgeStart (conversePair r))
