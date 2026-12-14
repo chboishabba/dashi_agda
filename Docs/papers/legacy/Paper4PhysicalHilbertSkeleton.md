@@ -895,3 +895,9 @@ Literal six-dimensional cubic kernel is exactly X_ij=a_i-b_j,Y_jk=b_j-c_k,Z_ki=c
 Arbitrary rational locked displacement returns exact balanced potentials or original-lock annihilator on the six-dimensional carrier. 8962 exact fixtures; not minimum norm or physical Hilbert admission.
 
 [Proof and source ledger](../../proofs/Portfolio80ConstructiveCompatibility20261214.md).
+
+### Portfolio pass 81 — optimal realization (14 December 2026)
+
+Literal A^T W A positive definite for W>0 and complete balanced injective map. Independent lock rows give invertible KKT and unique exact rational optimum. 560 fixtures/430 strict tangent checks; not physical Hilbert admission.
+
+[Proof and source ledger](../../proofs/Portfolio81OptimalRealization20261214.md).

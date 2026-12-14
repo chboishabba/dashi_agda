@@ -636,3 +636,9 @@ Original balanced graph potential repair separates cycle and group-balance compa
 Original balanced repair now has a constructive protected-read witness or signed original-lock annihilator; simultaneous observer restrictions use connected components of the union of fibre equivalences. No physical margin follows.
 
 [Proof and source ledger](../../proofs/Portfolio80ConstructiveCompatibility20261214.md).
+
+### Portfolio pass 81 — optimal realization (14 December 2026)
+
+Original protected repair has a unique weighted optimum on the admitted balanced kernel, with exact energy split along feasible perturbations. Bank-sensitive proof guards preserve inventory-relative replay, not physical margin.
+
+[Proof and source ledger](../../proofs/Portfolio81OptimalRealization20261214.md).

@@ -822,3 +822,9 @@ Original cubic kernel has complete balanced graph potential chart. Cycle inconsi
 Cycle/group-balance incompatibility yields original-coordinate duals annihilating the balanced kernel. 3259 cycle and228 balance refusals in finite fixtures. Local net and localized sectors remain open.
 
 [Proof and source ledger](../../proofs/Portfolio80ConstructiveCompatibility20261214.md).
+
+### Portfolio pass 81 — optimal realization (14 December 2026)
+
+Weighted protected repair retains original lock/refusal distinction and minimizes energy only on admitted balanced tangent. No local net or localized transportable sector realization.
+
+[Proof and source ledger](../../proofs/Portfolio81OptimalRealization20261214.md).

@@ -1059,3 +1059,9 @@ Disjoint certified conservation groups permit exact independent signed capacity 
 For two certified partition families of the same gains, original coordinates become bipartite capacity edges. Exact feasibility or min-cut refusal, 700 exhaustive controls (476 admitted/224 refused). Fixed-comparator regret reduces to min-cost flow, not executed; physical conservation and mixed helicity remain open.
 
 [Proof and source ledger](../../proofs/Portfolio80ConstructiveCompatibility20261214.md).
+
+### Portfolio pass 81 — optimal realization (14 December 2026)
+
+Two-partition conserved fixed-comparator regret is exactly min-cost flow with signed costs and residual dual potentials. 900 finite fixtures,609 admitted,291 infeasible,30177 allocations; no physical gain admission or mixed helicity closure.
+
+[Proof and source ledger](../../proofs/Portfolio81OptimalRealization20261214.md).

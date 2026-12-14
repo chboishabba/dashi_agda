@@ -757,3 +757,9 @@ Finite-rank metric updates admit exact inertia via the two Schur complements of 
 For admitted invertible g,C, the kernel of g+U C U^T is isomorphic to the kernel of S=C^-1+U^T g^-1 U via y -> -g^-1 U y, inverse x -> C U^T x. Conditional classical Schur complement, no continuum claim.
 
 [Proof and source ledger](../../proofs/Portfolio80ConstructiveCompatibility20261214.md).
+
+### Portfolio pass 81 — optimal realization (14 December 2026)
+
+The admitted finite-rank singular Schur direction maps remain unchanged. Positive definite weighted repair yields unique constrained optimum and strict tangent energy split on the literal cubic chart, not a Lorentzian norm or continuum metric claim.
+
+[Proof and source ledger](../../proofs/Portfolio81OptimalRealization20261214.md).

@@ -2114,3 +2114,9 @@ TG171 finishes the existing optional scalar basin: defect boundary approximately
 TG176 at f018468a reconstructs nonresonant relative-energy packet returns with complete two-energy marks, original Z, both pads and explicit reopening of resonances. Stated mesh-first error o(sqrt(D)), no absolute-energy cutoff required. Signed resonant response and common B2/L5 rate open; both flags false.
 
 [Proof and source ledger](../../proofs/Portfolio80ConstructiveCompatibility20261214.md).
+
+### Portfolio pass 81 — optimal realization (14 December 2026)
+
+TG177 at b2ae4d60 integrates the actual fixed signed shell response as Tr T(Gamma_I(beta)-Gamma_I(0)), preserving negative anchor credit and both moving marks. No shell-count/global-score multiplier; actual physical signed endpoint estimate and B2/L5 open, both flags false.
+
+[Proof and source ledger](../../proofs/Portfolio81OptimalRealization20261214.md).
