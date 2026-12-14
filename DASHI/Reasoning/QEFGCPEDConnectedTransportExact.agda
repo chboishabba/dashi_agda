@@ -44,6 +44,9 @@ import DASHI.Reasoning.RelationalBranchCobordismGeometry as Pants
 import DASHI.Reasoning.TypedHyperfabricPantsGluingBridgeExact as Seam
 import DASHI.Foundations.Base369Ternary27HypervoxelFabricGeometryExact as Fabric
 import Base369 as Base
+import DASHI.Foundations.Base369MobiusTransport as Mobius
+import DASHI.Biology.HalfChartNineRingQuotientExact as Half
+import DASHI.Moonshine.Monster196884FibreInterferenceExact as MonsterFibre
 import DASHI.Programmes.FRACDASHNumericInterpreterTargetExact as FRACTRAN
 
 
@@ -3410,3 +3413,313 @@ rolePointedElapsedOne : ∀ r p →
 rolePointedElapsedOne r p =
   trans (cong nativeMacroLength (rolePhaseReadback (pointedMacroPhase p) r))
     (sym (+-identityʳ (nativeMacroLength (pointedMacroPhase p))))
+
+
+------------------------------------------------------------------------
+-- Native dodecagon and retained decagon boundary coordinates.
+-- These are temporal polygon charts, not spatial embeddings of the
+-- antipodal origin. Johl Brown / DASHI original orbit, Möbius transport
+-- and HalfChartNineRingQuotientExact. New explicit comparison only.
+------------------------------------------------------------------------
+
+nativeHexLift : Base.HexTruth → Bool → B.T12
+nativeHexLift Base.hex-0 false = B.t0
+nativeHexLift Base.hex-0 true = B.t1
+nativeHexLift Base.hex-1 false = B.t2
+nativeHexLift Base.hex-1 true = B.t3
+nativeHexLift Base.hex-2 false = B.t4
+nativeHexLift Base.hex-2 true = B.t5
+nativeHexLift Base.hex-3 false = B.t6
+nativeHexLift Base.hex-3 true = B.t7
+nativeHexLift Base.hex-4 false = B.t8
+nativeHexLift Base.hex-4 true = B.t9
+nativeHexLift Base.hex-5 false = B.t10
+nativeHexLift Base.hex-5 true = B.t11
+
+nativeHexChart : B.T12 → Base.HexTruth × Bool
+nativeHexChart B.t0 = Base.hex-0 , false
+nativeHexChart B.t1 = Base.hex-0 , true
+nativeHexChart B.t2 = Base.hex-1 , false
+nativeHexChart B.t3 = Base.hex-1 , true
+nativeHexChart B.t4 = Base.hex-2 , false
+nativeHexChart B.t5 = Base.hex-2 , true
+nativeHexChart B.t6 = Base.hex-3 , false
+nativeHexChart B.t7 = Base.hex-3 , true
+nativeHexChart B.t8 = Base.hex-4 , false
+nativeHexChart B.t9 = Base.hex-4 , true
+nativeHexChart B.t10 = Base.hex-5 , false
+nativeHexChart B.t11 = Base.hex-5 , true
+
+nativeHexChartReadback : ∀ h b → nativeHexChart (nativeHexLift h b) ≡ (h , b)
+nativeHexChartReadback Base.hex-0 false = refl
+nativeHexChartReadback Base.hex-0 true = refl
+nativeHexChartReadback Base.hex-1 false = refl
+nativeHexChartReadback Base.hex-1 true = refl
+nativeHexChartReadback Base.hex-2 false = refl
+nativeHexChartReadback Base.hex-2 true = refl
+nativeHexChartReadback Base.hex-3 false = refl
+nativeHexChartReadback Base.hex-3 true = refl
+nativeHexChartReadback Base.hex-4 false = refl
+nativeHexChartReadback Base.hex-4 true = refl
+nativeHexChartReadback Base.hex-5 false = refl
+nativeHexChartReadback Base.hex-5 true = refl
+
+nativeHexLiftReadback : ∀ t →
+  nativeHexLift (proj₁ (nativeHexChart t)) (proj₂ (nativeHexChart t)) ≡ t
+nativeHexLiftReadback B.t0 = refl
+nativeHexLiftReadback B.t1 = refl
+nativeHexLiftReadback B.t2 = refl
+nativeHexLiftReadback B.t3 = refl
+nativeHexLiftReadback B.t4 = refl
+nativeHexLiftReadback B.t5 = refl
+nativeHexLiftReadback B.t6 = refl
+nativeHexLiftReadback B.t7 = refl
+nativeHexLiftReadback B.t8 = refl
+nativeHexLiftReadback B.t9 = refl
+nativeHexLiftReadback B.t10 = refl
+nativeHexLiftReadback B.t11 = refl
+
+-- The original finite Möbius +3 on HexTruth really is the native +6
+-- temporal reflection under this chart, on BOTH native parity sheets.
+nativeMobiusMirror : ∀ h b →
+  nativeHexLift (Mobius.mobiusTransport h) b ≡ Mirror.shift6 (nativeHexLift h b)
+nativeMobiusMirror Base.hex-0 false = refl
+nativeMobiusMirror Base.hex-0 true = refl
+nativeMobiusMirror Base.hex-1 false = refl
+nativeMobiusMirror Base.hex-1 true = refl
+nativeMobiusMirror Base.hex-2 false = refl
+nativeMobiusMirror Base.hex-2 true = refl
+nativeMobiusMirror Base.hex-3 false = refl
+nativeMobiusMirror Base.hex-3 true = refl
+nativeMobiusMirror Base.hex-4 false = refl
+nativeMobiusMirror Base.hex-4 true = refl
+nativeMobiusMirror Base.hex-5 false = refl
+nativeMobiusMirror Base.hex-5 true = refl
+
+nativeHexAdvance : Base.HexTruth → Base.HexTruth
+nativeHexAdvance h = Base.fromHexIndex (Base.hex-index h + 1)
+
+nativeHexTwoTicks : ∀ h b →
+  nativeHexLift (nativeHexAdvance h) b ≡ iterate B.next 2 (nativeHexLift h b)
+nativeHexTwoTicks Base.hex-0 false = refl
+nativeHexTwoTicks Base.hex-0 true = refl
+nativeHexTwoTicks Base.hex-1 false = refl
+nativeHexTwoTicks Base.hex-1 true = refl
+nativeHexTwoTicks Base.hex-2 false = refl
+nativeHexTwoTicks Base.hex-2 true = refl
+nativeHexTwoTicks Base.hex-3 false = refl
+nativeHexTwoTicks Base.hex-3 true = refl
+nativeHexTwoTicks Base.hex-4 false = refl
+nativeHexTwoTicks Base.hex-4 true = refl
+nativeHexTwoTicks Base.hex-5 false = refl
+nativeHexTwoTicks Base.hex-5 true = refl
+
+nativeHexRoleShift : ∀ h b →
+  nativeHexLift (nativeHexAdvance (nativeHexAdvance h)) b ≡ B.shift4 (nativeHexLift h b)
+nativeHexRoleShift Base.hex-0 false = refl
+nativeHexRoleShift Base.hex-0 true = refl
+nativeHexRoleShift Base.hex-1 false = refl
+nativeHexRoleShift Base.hex-1 true = refl
+nativeHexRoleShift Base.hex-2 false = refl
+nativeHexRoleShift Base.hex-2 true = refl
+nativeHexRoleShift Base.hex-3 false = refl
+nativeHexRoleShift Base.hex-3 true = refl
+nativeHexRoleShift Base.hex-4 false = refl
+nativeHexRoleShift Base.hex-4 true = refl
+nativeHexRoleShift Base.hex-5 false = refl
+nativeHexRoleShift Base.hex-5 true = refl
+
+nativePolygonParity : B.T12 → Bool
+nativePolygonParity t = proj₂ (nativeHexChart t)
+
+nativeMirrorPreservesParity : ∀ t →
+  nativePolygonParity (Mirror.shift6 t) ≡ nativePolygonParity t
+nativeMirrorPreservesParity B.t0 = refl
+nativeMirrorPreservesParity B.t1 = refl
+nativeMirrorPreservesParity B.t2 = refl
+nativeMirrorPreservesParity B.t3 = refl
+nativeMirrorPreservesParity B.t4 = refl
+nativeMirrorPreservesParity B.t5 = refl
+nativeMirrorPreservesParity B.t6 = refl
+nativeMirrorPreservesParity B.t7 = refl
+nativeMirrorPreservesParity B.t8 = refl
+nativeMirrorPreservesParity B.t9 = refl
+nativeMirrorPreservesParity B.t10 = refl
+nativeMirrorPreservesParity B.t11 = refl
+
+-- Reuse the ORIGINAL unfolded half-chart from the Monster arithmetic
+-- donor. Its chronological seam glues the two centre visits only.
+halfChartNativePhase : Half.Unfolded10 → B.T12
+halfChartNativePhase Half.d0 = B.t2
+halfChartNativePhase Half.d1 = B.t3
+halfChartNativePhase Half.d2 = B.t4
+halfChartNativePhase Half.d3 = B.t5
+halfChartNativePhase Half.d4 = B.t6
+halfChartNativePhase Half.r0 = B.t8
+halfChartNativePhase Half.r1 = B.t9
+halfChartNativePhase Half.r2 = B.t10
+halfChartNativePhase Half.r3 = B.t11
+halfChartNativePhase Half.r4 = B.t0
+
+nativeHalfChart : B.T12 → Maybe Half.Unfolded10
+nativeHalfChart B.t0 = just Half.r4
+nativeHalfChart B.t1 = nothing
+nativeHalfChart B.t2 = just Half.d0
+nativeHalfChart B.t3 = just Half.d1
+nativeHalfChart B.t4 = just Half.d2
+nativeHalfChart B.t5 = just Half.d3
+nativeHalfChart B.t6 = just Half.d4
+nativeHalfChart B.t7 = nothing
+nativeHalfChart B.t8 = just Half.r0
+nativeHalfChart B.t9 = just Half.r1
+nativeHalfChart B.t10 = just Half.r2
+nativeHalfChart B.t11 = just Half.r3
+
+halfChartNativeReadback : ∀ h → nativeHalfChart (halfChartNativePhase h) ≡ just h
+halfChartNativeReadback Half.d0 = refl
+halfChartNativeReadback Half.d1 = refl
+halfChartNativeReadback Half.d2 = refl
+halfChartNativeReadback Half.d3 = refl
+halfChartNativeReadback Half.d4 = refl
+halfChartNativeReadback Half.r0 = refl
+halfChartNativeReadback Half.r1 = refl
+halfChartNativeReadback Half.r2 = refl
+halfChartNativeReadback Half.r3 = refl
+halfChartNativeReadback Half.r4 = refl
+
+halfChartNativeActive : ∀ h → nativeMacroActive (halfChartNativePhase h) ≡ true
+halfChartNativeActive Half.d0 = refl
+halfChartNativeActive Half.d1 = refl
+halfChartNativeActive Half.d2 = refl
+halfChartNativeActive Half.d3 = refl
+halfChartNativeActive Half.d4 = refl
+halfChartNativeActive Half.r0 = refl
+halfChartNativeActive Half.r1 = refl
+halfChartNativeActive Half.r2 = refl
+halfChartNativeActive Half.r3 = refl
+halfChartNativeActive Half.r4 = refl
+
+nativeHalfChartReadback : ∀ t → nativeMacroActive t ≡ true →
+  Σ Half.Unfolded10 (λ h → halfChartNativePhase h ≡ t)
+nativeHalfChartReadback B.t0 _ = Half.r4 , refl
+nativeHalfChartReadback B.t1 ()
+nativeHalfChartReadback B.t2 _ = Half.d0 , refl
+nativeHalfChartReadback B.t3 _ = Half.d1 , refl
+nativeHalfChartReadback B.t4 _ = Half.d2 , refl
+nativeHalfChartReadback B.t5 _ = Half.d3 , refl
+nativeHalfChartReadback B.t6 _ = Half.d4 , refl
+nativeHalfChartReadback B.t7 ()
+nativeHalfChartReadback B.t8 _ = Half.r0 , refl
+nativeHalfChartReadback B.t9 _ = Half.r1 , refl
+nativeHalfChartReadback B.t10 _ = Half.r2 , refl
+nativeHalfChartReadback B.t11 _ = Half.r3 , refl
+
+halfChartMirror : Half.Unfolded10 → Half.Unfolded10
+halfChartMirror Half.d0 = Half.r0
+halfChartMirror Half.d1 = Half.r1
+halfChartMirror Half.d2 = Half.r2
+halfChartMirror Half.d3 = Half.r3
+halfChartMirror Half.d4 = Half.r4
+halfChartMirror Half.r0 = Half.d0
+halfChartMirror Half.r1 = Half.d1
+halfChartMirror Half.r2 = Half.d2
+halfChartMirror Half.r3 = Half.d3
+halfChartMirror Half.r4 = Half.d4
+
+halfChartNativeMirror : ∀ h →
+  halfChartNativePhase (halfChartMirror h) ≡ Mirror.shift6 (halfChartNativePhase h)
+halfChartNativeMirror Half.d0 = refl
+halfChartNativeMirror Half.d1 = refl
+halfChartNativeMirror Half.d2 = refl
+halfChartNativeMirror Half.d3 = refl
+halfChartNativeMirror Half.d4 = refl
+halfChartNativeMirror Half.r0 = refl
+halfChartNativeMirror Half.r1 = refl
+halfChartNativeMirror Half.r2 = refl
+halfChartNativeMirror Half.r3 = refl
+halfChartNativeMirror Half.r4 = refl
+
+halfChartMacroStep : Half.Unfolded10 → Half.Unfolded10
+halfChartMacroStep Half.d0 = Half.d1
+halfChartMacroStep Half.d1 = Half.d2
+halfChartMacroStep Half.d2 = Half.d3
+halfChartMacroStep Half.d3 = Half.d4
+halfChartMacroStep Half.d4 = Half.r0
+halfChartMacroStep Half.r0 = Half.r1
+halfChartMacroStep Half.r1 = Half.r2
+halfChartMacroStep Half.r2 = Half.r3
+halfChartMacroStep Half.r3 = Half.r4
+halfChartMacroStep Half.r4 = Half.d0
+
+halfChartMacroSquare : ∀ h →
+  halfChartNativePhase (halfChartMacroStep h) ≡ nativeMacroStep (halfChartNativePhase h)
+halfChartMacroSquare Half.d0 = refl
+halfChartMacroSquare Half.d1 = refl
+halfChartMacroSquare Half.d2 = refl
+halfChartMacroSquare Half.d3 = refl
+halfChartMacroSquare Half.d4 = refl
+halfChartMacroSquare Half.r0 = refl
+halfChartMacroSquare Half.r1 = refl
+halfChartMacroSquare Half.r2 = refl
+halfChartMacroSquare Half.r3 = refl
+halfChartMacroSquare Half.r4 = refl
+
+halfChartPointed : Half.Unfolded10 → P.PointedNonary10
+halfChartPointed h = macroPointedPhase (halfChartNativePhase h)
+
+halfChartPointedReopen : ∀ h →
+  pointedMacroPhase (halfChartPointed h) ≡ halfChartNativePhase h
+halfChartPointedReopen h = pointedPhaseReopens (halfChartNativePhase h) (halfChartNativeActive h)
+
+-- A uniform concave decagon alternates tip and valley in macro ORDER.
+-- This is NOT the native parity of the contracted dodecagon.
+uniformMacroParity : Half.Unfolded10 → Bool
+uniformMacroParity Half.d0 = false
+uniformMacroParity Half.d1 = true
+uniformMacroParity Half.d2 = false
+uniformMacroParity Half.d3 = true
+uniformMacroParity Half.d4 = false
+uniformMacroParity Half.r0 = true
+uniformMacroParity Half.r1 = false
+uniformMacroParity Half.r2 = true
+uniformMacroParity Half.r3 = false
+uniformMacroParity Half.r4 = true
+
+uniformMacroMirrorFlipsParity : ∀ h →
+  uniformMacroParity (halfChartMirror h) ≡ flipColour (uniformMacroParity h)
+uniformMacroMirrorFlipsParity Half.d0 = refl
+uniformMacroMirrorFlipsParity Half.d1 = refl
+uniformMacroMirrorFlipsParity Half.d2 = refl
+uniformMacroMirrorFlipsParity Half.d3 = refl
+uniformMacroMirrorFlipsParity Half.d4 = refl
+uniformMacroMirrorFlipsParity Half.r0 = refl
+uniformMacroMirrorFlipsParity Half.r1 = refl
+uniformMacroMirrorFlipsParity Half.r2 = refl
+uniformMacroMirrorFlipsParity Half.r3 = refl
+uniformMacroMirrorFlipsParity Half.r4 = refl
+
+uniformMacroParityNotNative : ∀ h →
+  uniformMacroParity (halfChartMirror h) ≡ uniformMacroParity h → ⊥
+uniformMacroParityNotNative Half.d0 ()
+uniformMacroParityNotNative Half.d1 ()
+uniformMacroParityNotNative Half.d2 ()
+uniformMacroParityNotNative Half.d3 ()
+uniformMacroParityNotNative Half.d4 ()
+uniformMacroParityNotNative Half.r0 ()
+uniformMacroParityNotNative Half.r1 ()
+uniformMacroParityNotNative Half.r2 ()
+uniformMacroParityNotNative Half.r3 ()
+uniformMacroParityNotNative Half.r4 ()
+
+-- The exact 10-to-9 original seam and the original 196884 arithmetic
+-- remain donor facts. The boundary chart does not build a Monster action.
+halfChartCentreGluing : Half.quotient Half.d0 ≡ Half.quotient Half.r0
+halfChartCentreGluing = Half.baseEndpointsGlue
+
+halfChartCentreNativeDistinct : halfChartNativePhase Half.d0 ≡ halfChartNativePhase Half.r0 → ⊥
+halfChartCentreNativeDistinct ()
+
+halfChartMonsterDimension :
+  Half.unfoldedCount * MonsterFibre.finePhaseFieldCount +
+  MonsterFibre.coarseSectorDimension ≡ 196884
+halfChartMonsterDimension = MonsterFibre.fibreInterferenceTotalIs196884
