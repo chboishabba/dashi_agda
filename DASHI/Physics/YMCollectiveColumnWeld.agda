@@ -1,0 +1,42 @@
+{-# OPTIONS --safe #-}
+module DASHI.Physics.YMCollectiveColumnWeld where
+
+-- Johl Brown / DASHI, ChatGPT-assisted, 14 December 2026.
+-- TG160, Docs/physics/YMClayP408CollectiveColumnWeld20261214.md.
+-- Finite algebra for reopening a hybrid prefix. No conditional measure
+-- or physical mass-gap theorem is claimed by this module.
+
+open import Agda.Builtin.Nat using (Nat; zero; suc)
+open import Relation.Binary.PropositionalEquality using (_≡_; cong; trans)
+open import Data.Rational.Base using (ℚ; 0ℚ; _+_; _-_; _*_)
+import Data.Rational.Tactic.RingSolver as Ring
+
+walk-diff : Nat → (Nat → ℚ) → ℚ
+walk-diff zero f = 0ℚ
+walk-diff (suc n) f =
+  (f (suc zero) - f zero) + walk-diff n (λ j → f (suc j))
+
+private
+  zero-step : ∀ x → 0ℚ ≡ x - x
+  zero-step x = Ring.solve-∀ x
+
+  join-step : ∀ x y z → (y - x) + (z - y) ≡ z - x
+  join-step x y z = Ring.solve-∀ x y z
+
+walk-diff-telescope : ∀ n f → walk-diff n f ≡ f n - f zero
+walk-diff-telescope zero f = zero-step (f zero)
+walk-diff-telescope (suc n) f = trans
+  (cong (λ x → (f (suc zero) - f zero) + x)
+    (walk-diff-telescope n (λ j → f (suc j))))
+  (join-step (f zero) (f (suc zero)) (f (suc n)))
+
+-- Exact nonnegative square slack in the pointwise hybrid budget.
+hybrid-square-slack : ∀ a b →
+  ((a * a + b * b) + (a * a + b * b)) - ((a - b) * (a - b))
+    ≡ (a + b) * (a + b)
+hybrid-square-slack a b = Ring.solve-∀ a b
+
+-- Do not discard either mixed sign in the original Gram.
+signed-cross : ∀ a b c d →
+  (a - b) * (c - d) ≡ a * c - a * d - b * c + b * d
+signed-cross a b c d = Ring.solve-∀ a b c d

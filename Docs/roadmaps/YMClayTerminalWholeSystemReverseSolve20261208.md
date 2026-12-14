@@ -1380,3 +1380,13 @@ W --> [Uncut loss] : microscopic mark
 D --> [B2 and L5] : requires uniform lower bound
 @enduml
 ```
+
+
+### TG160 — collective column elimination and the signed midpoint
+
+[Analytical proof and visual walkthrough](../physics/YMClayP408CollectiveColumnWeld20261214.md). Entry d0367a96; same terminal TG143 TB3, TG159 phase-only route stays pruned. Reuse original P.408 transverse.1–3, TG112 and TG113 GH1. Conditional independence of a nonincident family given the full original exterior permits an ordered block martingale and same-first-prefix hybrid pair. CW4 pays E|Cov(F,G|Q)| by alpha times the two complete private L2 norms plus 64 sqrt(min(1,m exp(-K))) times the two complete L4 norms, alpha=exp(-K exp(-R)); inherited R=8b(4JW+1)/theta. There is no m factor in the ordinary variance term. CW5 common-local-exterior hybrid telescoping gives 2m||F||infty Psi(K_loc) for a collective generated mark. Under the admitted original moment and forest geometry, polynomial caps, R<=q log(1/a)+O(1), q<1, and actual positive physical blanks, both errors vanish mesh-first without the older TG112 worst-exterior slope assumption. No product exterior or uniform arbitrary-state L2 claim.
+
+CW6–8 apply the result to the complete original TG145/152/154 two-step velocity, acceleration, mixed row and signed remainder, with both temporal arcs and one Z. Localized exterior functions can retain the actual reflection planes; all mixed signs and the physical clock survive. CW9 gives the analogous private soft form for actual admitted L4 marks, not an unrestricted operator claim. **Derived at this scope:** whole selected family's private response, local exterior mark support and signed Gram replacement. **Open P0:** actual coherent propagation through retained near-time and spatial interactions on the original calibrated fixed-smear family, giving E>=delta_G D or equivalent compact-band floor, or direct P.408. Do not iterate the raw Wilson forest theorem through a generated marginal or promote a private contraction to a physical mass gap. Preserve all TG141/TG143 acceptance rows and prior no-go controls. 7,502 local exact assertions PASS; checker blob 01fa242da496bc4ff80e3b9356d65111b1d9881d; rendered and inspected SVG. Lean and Agda finite algebra source-written, no kernel run or continuous Wilson integration, independent acceptance, CI or master merge. Both flags false.
+
+The next execution sequence remains: acquire the retained coherent signed Gram from the existing generated response and physical separator owners; test relative lower margin on the original padded witness, including the low and mixed absolute bands; synchronize the accepted same-source constructor and independent verification. No new compulsory phase or private-column gate.
+
