@@ -70,4 +70,22 @@ function campaign(K){
   }ck(ses.verify(),"independent boundary proof");T.proofs+=ses.proof.length;for(let k of ["memoHits","crossQueryHits","components"])T[k]+=ses.stats()[k];T.sources++;
  }return T;
 }
-module.exports={session,campaign};if(require.main===module)console.log(JSON.stringify(campaign({session})));
+const S=require('./check_pnp_bidi_signed_original_core_20261214.js');
+function actualReplay(sources,ret,prior,K,limit=25000000,queryCap=500000){
+ let results=[],ck=(v,s)=>{if(!v)throw Error(s)};
+ for(let {seed,n,C} of sources){let hash=2166136261;for(let a of C)for(let r of a)hash=Math.imul(hash^r,16777619)>>>0;ck(hash===[1802515415,2953556593][seed-369],"fingerprint");let carriers=ret.find(x=>x.seed===seed).closure.queue.map(x=>x.P),initial=[...new Set(carriers.flat())],states=[],index=0;
+  for(let a of prior.find(x=>x.seed===seed).attempts){let P=carriers[a.i].slice(),B=new Set(initial);for(let h of a.trail){if(h.status==="UNKNOWN")states.push({index,pins:P.slice(),bank:[...B]});for(let x of h.actions){if(x.kind==="release")P=P.filter(j=>j!==x.j);else B.add(x.j)}index++}}
+  let arms=[];
+  for(let mode of ["original","positive","memo","split"]){
+   let ses=mode==="original"?S.mixedSession(n,C,limit):K.session(n,C,limit,{memo:mode!=="positive",split:mode==="split"}),T={mode,queries:0,core:0,witness:0,unknown:0,details:[]};
+   for(let st of states){let z=ses.solve(st.pins,st.bank,Math.min(queryCap,ses.left));T.queries++;T[z.status.toLowerCase()]++;
+    if(z.status==="CORE"){ck(z.plus.every(j=>st.pins.includes(j))&&z.minus.every(j=>!st.bank.includes(j)),"scope");if(z.exterior)ck(z.exterior.every(j=>!st.pins.includes(j)&&(st.pins.some(h=>C[h].some(r=>C[j].includes(r)))||!st.bank.includes(j))),"boundary transport")}
+    if(z.status==="WITNESS"){let a=Array(n).fill(0);for(let j of z.chosen)for(let r of C[j])a[r]++;ck(a.every(v=>v===1)&&st.pins.every(j=>z.chosen.includes(j))&&z.chosen.every(j=>st.bank.includes(j)),"original witness")}
+    T.details.push({index:st.index,...z})
+   }if(mode!=="original"){ck(ses.verify(),"actual named boundary proof");T.proofVerified=true;T.proofRecords=ses.proof.length}
+   T.stats=ses.stats();arms.push(T)
+  }results.push({seed,fingerprint:hash,arms})
+ }return results
+}
+function actual(){const G=require('./check_pnp_bidi_partition_synthesis_20261214.js'),ret=require('./receipts/pnp_collective_retained_escape_20261214.json').results,prior=require('./receipts/pnp_bidi_signed_original_core_20261214.json').results,sources=[];G.wideCampaign({},0,(n,C,_,o)=>{if(n===192&&C.length===576&&o.seed<=370)sources.push({n,C,seed:o.seed});return {}});return actualReplay(sources,ret,prior,{session})}
+module.exports={session,campaign,actualReplay,actual};if(require.main===module)console.log(JSON.stringify(process.argv.includes('--actual')?actual():campaign({session})));
