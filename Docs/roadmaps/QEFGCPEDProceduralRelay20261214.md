@@ -426,3 +426,93 @@ by the fixture); incremental general nonlinear acquisition and
 infinite admitted continuation; native kernel/runtime acceptance.
 No CI, subagents, master merge, Clay or Monster representation
 promotion. No changes to other branches.
+
+
+## Differentiated recursive witness composition — 14 Dec 2026
+
+Cross-pollination with universal inhabitation PR #1597 (audited head
+0c8d4489c991ba4b80a17b1cd9a8deff890adbdf). The original same-root
+RecursiveWitness.Link equates the chosen protected source read; retain it
+for that specialization. For genuinely distinct histories, replacing
+entire source equality with overlap agreement and exact inherited union
+is essential. No implication from source equality to permission.
+
+### Native source and BIDI cut
+
+[ProceduralRelayExact](../../DASHI/Reasoning/QEFGCPEDProceduralRelayExact.agda),
+WithSituatedComposition, extends the actual RecursiveWitness.Witness and
+reopen. Original source IDs index dependent optional values. The union
+plan is inhabited iff shared IDs agree: mergeRetainsLeft,
+mergeRetainsRight, mergeNoFabricated supply the forward construction;
+retainsImplyOverlap supplies backward necessity. exactUnionUnique
+establishes pointwise uniqueness without function extensionality.
+An actual SituatedJoin retains each original next invitation, both
+parent source restrictions, no fabricated inherited row, both scope-
+specific MayRelay witnesses, and independent collective evidence on the
+actual triple and scope. joinOverlap and joinExactUnion recover the
+requirements; blockedOverlap, blockedLeftUse, blockedRightUse and
+blockedCollective consume actual refutations. SituatedChain retains each
+hop and scope; chainRetains preserves source facts, not transitive use
+permission. Missing permission evidence remains unpaid, not a proof of
+refusal. This is conservative inherited-source composition; fresh
+evidence needs a separate typed introduction. No confidentiality or
+authorization enforcement follows from a raw codec.
+
+### Prior philosophy and source attribution
+
+* [IrigarayLabialRelationalCarrierExact](../../DASHI/Core/IrigarayLabialRelationalCarrierExact.agda):
+  Luce Irigaray, This Sex Which Is Not One (English 1985,
+  ISBN 9780801493317); reciprocal contact and refusal of forced unitary
+  classification motivate retaining distinct origins and constitutive
+  relations. The union theorem is DASHI mathematics, not Irigaray's.
+* [IndigenousKnowledgeStoryTwoEyedSeeingBidiExact](../../DASHI/Culture/IndigenousKnowledgeStoryTwoEyedSeeingBidiExact.agda):
+  Cheryl Bartlett, Murdena Marshall and Albert Marshall (2012),
+  DOI 10.1007/s13412-012-0086-8; Mi'kmaw Two-Eyed Seeing, distinct
+  provenance and authority despite convergence. Robin Wall Kimmerer,
+  Braiding Sweetgrass (2013), and Tyson Yunkaporta, Sand Talk (2019),
+  inherited source calibrations; reciprocity and situated obligations
+  are not reducible to a common result. No cultural permission inferred.
+* [KnowledgeContentAuthoritySeparationExact](../../DASHI/Core/KnowledgeContentAuthoritySeparationExact.agda)
+  and [FirstNationsOwnedEvidenceContractExact](../../DASHI/Governance/FirstNationsOwnedEvidenceContractExact.agda):
+  knowledge, practical ability and situated authorization differ.
+  CARE (Carroll et al., 2020, DOI 10.5334/dsj-2020-043),
+  FNIGC OCAP and Local Contexts retain distinct governance scope.
+* [KantZizekTranscendentalIllusionBridge](../../DASHI/Reasoning/KantZizekTranscendentalIllusionBridge.agda)
+  and [LacanZizekIdeologyBridge](../../DASHI/Reasoning/LacanZizekIdeologyBridge.agda):
+  a shared verification procedure can coordinate without serving as
+  an ultimate guarantor. A hash, successful evaluator or self-output
+  is not an externally authoritative verdict. These are bounded
+  philosophical comparisons, not diagnoses.
+* [IntersectionalNonFactorability](../../DASHI/Core/IntersectionalNonFactorability.agda):
+  Kimberle Crenshaw (1991), Mapping the Margins, DOI 10.2307/1229039;
+  [EpistemicPowerCrossDomainCapstoneExact](../../DASHI/Governance/EpistemicPowerCrossDomainCapstoneExact.agda)
+  retains differences in authority, capacity and outcome despite equal
+  participation or representation. Do not infer agency from presence
+  in the parent inventory. Iris Marion Young, Justice and the Politics
+  of Difference (1990), and Structural Injustice and the Politics of
+  Difference (2008), motivate differentiated participation; no
+  empirical conclusion follows from the finite controls.
+* [TrialecticAttachedTwoCellExact](../../DASHI/Reasoning/TrialecticAttachedTwoCellExact.agda):
+  independent collective evidence is not the Cech triple overlap nor
+  implied by successful dyads. The current abstract FaceEvidence
+  remains an application-supplied condition.
+* DuPont, Redding, TritWise, Peirce and Conway retain the earlier source
+  ledger. This is a new DASHI cross-module extension, not a newly
+  recovered claim of those authors. No ESD files changed.
+
+### Executed and remaining acceptance
+
+Native source commit 151dfc8900dac638516da702e6ac031a7859abca.
+[Finite checker](../../scripts/check_qef_situated_composition.py),
+commit b945ad8b4bb704b0f030afa28b37523e269c32b5, executed local Git
+blob 3e1d197887d709bef74f245f99f9164493dee10a matches remote.
+729 source pairs, 19,683 candidate unions independently enumerated,
+343 compatible pairs, 256 finite scope/face/invitation combinations,
+five explicit controls PASS. These are synthetic complete policy
+inventories, not actual cultural grants. The existing arithmetic
+checker now imports merge_inherited and rejects extra unsupported
+protected facts (commit 8dfd9378aa5a39ed3846e4bdefd463ca372831ef);
+its full historical suite has not been rerun in this round.
+No original QEF binding, eight-slot proofs, source Q-square, actual
+publication, delegated authority, selective disclosure/ZKP, native
+kernel acceptance or infinite admitted continuation claimed.
