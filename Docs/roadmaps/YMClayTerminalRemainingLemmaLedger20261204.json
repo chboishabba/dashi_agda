@@ -3076,5 +3076,15 @@
     "validation": "64 bridge derivatives, 49 Dirichlet comparisons, 32 rational posteriors, 192 heat controls, 256 redraw matrix comparisons, 128 mixed Gram trials and TG129–137 regressions passed. Scalar Lean source only. No kernel replay or independent acceptance.",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "latestGeometricBidiCutTG139": {
+    "entryHead": "c504ff1bea5b655206bab0b8de28ed638bfda10e",
+    "status": "proofDesignOnly",
+    "owner": "Docs/physics/YMClayP408GeometricBidiCut20261214.md",
+    "derived": "GB1–5 visible two-channel frame on TG138 scope; compose with TG116 physical dual; exact relative holonomy polarization and witness-only certificate design.",
+    "remaining": "Construct a bounded-cost physical signed test on at least one visible channel, or direct SY2/BC5/P.408 exclusion. B2/L5 OPEN; group/source/acceptance boundaries unchanged.",
+    "validation": "3057 checks PASS (657 exact rational, 2400 numerical matrix diagnostics), checker c43ec76f426a13067dc4ee7d9aa0af8e1891b2ef; no Wilson integration/kernel",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }
