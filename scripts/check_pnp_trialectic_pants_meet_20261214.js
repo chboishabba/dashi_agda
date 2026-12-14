@@ -499,8 +499,9 @@ function pairConflictCores(S,L,R,need,pay=()=>{}){
 }
 function integerPairCycles(S,L,R,pay=()=>{},opt={}){
  const a=Bidi.replay(S,L,pay),b=Bidi.replay(S,R,pay),left=new Set(L),U=[...new Set(L.concat(R))],id=new Map(U.map((v,i)=>[v,i])),ground=U.length,g=Array.from({length:ground+1},()=>[]),edges=[],normals=[],seen=new Set(),W=1+Math.ceil(S.n/32);
- const bit=r=>1n<<BigInt(r);
- function append(p,m){pay(W);ck(!(p&m),"integer cycle simple signs");if(!p&&!m)return;let k=(p|m)&-(p|m);if(m&k)[p,m]=[m,p];let key=p+":"+m;if(seen.has(key))return;seen.add(key);let plus=[],minus=[];for(let r=0;r<S.n;r++){pay(W);if(p&bit(r))plus.push(r);if(m&bit(r))minus.push(r)}normals.push({p,m,plus,minus,target:plus.length-minus.length})}
+ const bit=r=>1n<<BigInt(r),rowId=new Map(Array.from({length:S.n},(_,r)=>[bit(r),r]));pay(S.n);
+ function rows(p){let a=[];while(p){pay(W);let b=p&-p;p^=b;a.push(rowId.get(b))}return a}
+ function append(p,m){pay(W);ck(!(p&m),"integer cycle simple signs");if(!p&&!m)return;let k=(p|m)&-(p|m);if(m&k)[p,m]=[m,p];let key=p+":"+m;if(seen.has(key))return;seen.add(key);let plus=rows(p),minus=rows(m);normals.push({p,m,plus,minus,target:plus.length-minus.length})}
  for(let r=0;r<S.n;r++){pay(W);let l=a[r],h=b[r];if(l===h)h=-1;if(l<0&&h>=0&&left.has(h)){l=h;h=-1}
   let u=l<0?ground:id.get(l),v=h<0?ground:id.get(h);
   if(u===ground&&v===ground){append(bit(r),0n);continue}
@@ -519,8 +520,8 @@ function integerPairCycles(S,L,R,pay=()=>{},opt={}){
  let guardSeen=new Set(),bounds=U.map(v=>left.has(v)?[0,1]:[-1,0]).concat([[0,0]]);
  function guard(p,m,u,v){pay(W);let lo=bounds[u][0]-bounds[v][1],hi=bounds[u][1]-bounds[v][0],plus=[],minus=[];
   let k=(p|m)&-(p|m);if(m&k){[p,m]=[m,p];[lo,hi]=[-hi,-lo]}
-  for(let r=0;r<S.n;r++){pay(W);if(p&bit(r))plus.push(r);if(m&bit(r))minus.push(r)}
-  let t=plus.length-minus.length,low=t-hi,high=t-lo,key=p+":"+m+":"+low+":"+high;if(guardSeen.has(key))return;guardSeen.add(key);normals.push({p,m,plus,minus,target:t,low,high})
+  plus=rows(p);minus=rows(m);
+  let t=plus.length-minus.length,low=t-hi,high=t-lo;if(low<=-minus.length&&high>=plus.length)return;let key=p+":"+m+":"+low+":"+high;if(guardSeen.has(key))return;guardSeen.add(key);normals.push({p,m,plus,minus,target:t,low,high})
  }
  function bfs(root,maxDepth=Infinity){let d=new Int32Array(g.length).fill(-1),P=Array(g.length).fill(0n),M=Array(g.length).fill(0n),Q=[root];pay(g.length);d[root]=0;
   for(let k=0;k<Q.length;k++){let u=Q[k];pay();if(d[u]>=maxDepth)continue;for(let x of g[u]){pay(W);let v=x.to;if(d[v]>=0)continue;d[v]=d[u]+1;P[v]=P[u];M[v]=M[u];if(x.sign===1)P[v]|=bit(x.e.r);else M[v]|=bit(x.e.r);Q.push(v)}}
@@ -536,9 +537,23 @@ function integerPairCycles(S,L,R,pay=()=>{},opt={}){
  for(let i of U)ck(!signature(S.C[i]).some(([k])=>k<cycleCount),"integer normal annihilates original pair");
  return {basis,cycleCount,guards:normals.length-cycleCount,normals,signature};
 }
+function binaryRowImplications(S,I,pay=()=>{}){
+ const n=S.n,W=1+Math.ceil(n/32),bit=r=>1n<<BigInt(r),g=Array.from({length:2*n},()=>new Set()),units=[];let clauses=0;
+ function edge(a,b){pay();g[a].add(b)}
+ for(let z of I.normals){pay();let a=z.plus.map(r=>[r,1]).concat(z.minus.map(r=>[r,-1]));if(a.length>2||!a.length)continue;
+  for(let t=0;t<(1<<a.length);t++){pay();let v=a.reduce((x,[r,c],j)=>x+c*((t>>j)&1),0);if(v>=z.low&&v<=z.high)continue;clauses++;let p=2*a[0][0]+(t&1);if(a.length===1){units.push(p^1);edge(p,p^1)}else{let q=2*a[1][0]+((t>>1)&1);edge(p,q^1);edge(q,p^1)}}
+ }
+ let reach=Array.from({length:2*n},()=>[0n,0n]),base=[0n,0n];for(let p=0;p<2*n;p++){pay(W);let Q=[p],seen=new Set([p]);for(let k=0;k<Q.length;k++){let q=Q[k];pay(W);reach[p][q&1]|=bit(q>>1);for(let z of g[q]){pay();if(!seen.has(z)){seen.add(z);Q.push(z)}}}
+  if(reach[p][0]&reach[p][1])units.push(p^1)
+ }
+ for(let p of units){pay(W);base[0]|=reach[p][0];base[1]|=reach[p][1]}
+ const rowAt=new Map(Array.from({length:n},(_,r)=>[bit(r),r]));pay(n);
+ function close(one,zero){let a=zero|base[0],b=one|base[1];for(let v=0;v<2;v++){let p=v?one:zero;while(p){pay(W);let k=p&-p;p^=k;let r=rowAt.get(k),q=reach[2*r+v];a|=q[0];b|=q[1]}}return a&b?null:{one:b,zero:a}}
+ return {clauses,close,reach};
+}
 function directedMeet(S,L,R,cap=200000,opt={},externalPay=()=>{}){
- let work=0,stop=Symbol(),pay=(v=1)=>{if(v>cap-work)throw stop;externalPay(v);work+=v},nodes=0,queries=0,cores=0,zeroRefusals=0,cacheHits=0,peak=0,dim=0,missing=0,packedBounds=0,depths=0,learned=0,coreReuse=0,coreTests=0,coreEmpty=0,batchCores=0,integerBasis=0,integerNormals=0,integerRefusals=0,integerDemands=0,integerGuards=0,boxPasses=0,boxForced=0,boxForbidden=0,boxPruned=0,boxRefusals=0;
- const result=(status,extra={})=>({status,work,nodes,queries,cores,zeroRefusals,cacheHits,peak,dim,missing,packedBounds,depths,learned,coreReuse,coreTests,coreEmpty,batchCores,integerBasis,integerNormals,integerRefusals,integerDemands,integerGuards,boxPasses,boxForced,boxForbidden,boxPruned,boxRefusals,...extra});
+ let work=0,stop=Symbol(),pay=(v=1)=>{if(v>cap-work)throw stop;externalPay(v);work+=v},nodes=0,queries=0,cores=0,zeroRefusals=0,cacheHits=0,peak=0,dim=0,missing=0,packedBounds=0,depths=0,learned=0,coreReuse=0,coreTests=0,coreEmpty=0,batchCores=0,integerBasis=0,integerNormals=0,integerRefusals=0,integerDemands=0,integerGuards=0,boxPasses=0,boxForced=0,boxForbidden=0,boxPruned=0,boxRefusals=0,binaryRowClauses=0,binaryRowPruned=0,binaryRowPasses=0,binaryRowForced=0,binaryRowRefusals=0;
+ const result=(status,extra={})=>({status,work,nodes,queries,cores,zeroRefusals,cacheHits,peak,dim,missing,packedBounds,depths,learned,coreReuse,coreTests,coreEmpty,batchCores,integerBasis,integerNormals,integerRefusals,integerDemands,integerGuards,boxPasses,boxForced,boxForbidden,boxPruned,boxRefusals,binaryRowClauses,binaryRowPruned,binaryRowPasses,binaryRowForced,binaryRowRefusals,...extra});
  try{
   let Q=boundaryQuotient(S,L,R,pay),U=new Set(Q.U),F=prepare(S,L,R,pay),K=opt.maxExtra??10,W=1+Math.ceil((S.n+Q.dim)/32);ck(Number.isSafeInteger(K)&&K>=0,"boundary size");dim=Q.dim;missing=Q.missing.length;
   let I=opt.integerCycles?integerPairCycles(S,L,R,pay,{guards:opt.integerGuards,shortGuards:opt.shortGuards}):null,ir=I?I.normals.map(z=>z.low):null,width=I?I.normals.map(z=>z.high-z.low):null,ip=I?I.normals.map(()=>[0n,0n,0n,0n,0n,0n]):null;if(I){integerBasis=I.basis;integerNormals=I.cycleCount;integerGuards=I.guards;ck(I.basis===Q.dim,'integer and ternary cokernel rank agreement')}
@@ -580,9 +595,24 @@ function directedMeet(S,L,R,cap=200000,opt={},externalPay=()=>{}){
    }
    return {avail,need:one&~selectedMask};
   }
-  let ordRow=new Map(Array.from({length:S.n},(_,r)=>[1n<<BigInt(r),r]));pay(S.n);
+  let ordRow=null,BR=null;if(opt.boxClosure||opt.binaryRowPull){ordRow=new Map(Array.from({length:S.n},(_,r)=>[1n<<BigInt(r),r]));pay(S.n)}if(opt.binaryRowPull){ck(I&&opt.integerGuards,'binary row pull requires integer guards');BR=binaryRowImplications(S,I,pay);binaryRowClauses=BR.clauses}
+  function binaryPull(avail,initial=false){
+   let changed=true,need=0n;while(changed){binaryRowPasses++;changed=false;let zero=0n;
+    for(let r=0;r<S.n;r++){pay(CW);let b=1n<<BigInt(r);if(!(selectedMask&b)&&!(rowPost[r]&avail))zero|=b}
+    let z=BR.close(selectedMask,zero);if(!z)return null;need=z.one&~selectedMask;
+    let p=z.zero;while(p){pay(CW);let b=p&-p;p^=b;let bad=avail&rowPost[ordRow.get(b)];if(bad){binaryRowPruned+=count(bad);avail&=~bad;changed=true}}
+    p=need;while(p){pay(CW);let b=p&-p;p^=b;if(!(rowPost[ordRow.get(b)]&avail))return null}
+    if(initial&&opt.binaryCandidatePull){let p=avail;
+     while(p){pay(CW);let b=p&-p;p^=b;if(!(avail&b))continue;let v=at.get(b),t=BR.close(z.one|v.mask,z.zero),ok=!!t;
+      if(t){let live=avail&~v.conflict,r=t.zero;while(r){pay(CW);let k=r&-r;r^=k;live&=~rowPost[ordRow.get(k)]}
+       r=t.one&~(selectedMask|v.mask);while(r){pay(CW);let k=r&-r;r^=k;if(!(rowPost[ordRow.get(k)]&live)){ok=false;break}}}
+      if(!ok){pay(CW);avail&=~b;binaryRowPruned++;changed=true}
+     }
+    }
+   }binaryRowForced+=count(need);return {avail,need};
+  }
   function dfs(target,left,avail){pay(W+CW);nodes++;peak=Math.max(peak,path.length);let key=selectedMask+":"+left;if(memo.has(key)){cacheHits++;return false}
-   let forcedRows=0n;if(opt.boxClosure){ck(I&&opt.integerGuards,'box closure requires exact integer guards');let z=boxClosure(avail);if(!z){boxRefusals++;return false}avail=z.avail;forcedRows=z.need;if(count(forcedRows)>3*left){boxRefusals++;return false}}
+   let forcedRows=0n;if(BR){let z=binaryPull(avail,path.length===0);if(!z){binaryRowRefusals++;return false}avail=z.avail;forcedRows=z.need;if(count(forcedRows)>3*left){binaryRowRefusals++;return false}}if(opt.boxClosure){ck(I&&opt.integerGuards,'box closure requires exact integer guards');let z=boxClosure(avail);if(!z){boxRefusals++;return false}avail=z.avail;forcedRows|=z.need;if(count(forcedRows)>3*left){boxRefusals++;return false}}
    let absent=missingMask&~selectedMask,opts=null,min=Infinity,demands=[];
    function demand(mask){pay(CW);let v=mask&avail;if(!v)return false;let d=count(v);if(d<min){opts=v;min=d}demands.push({v,d});return true}
    while(forcedRows){pay(CW);let b=forcedRows&-forcedRows;forcedRows^=b;if(!demand(rowPost[ordRow.get(b)])){boxRefusals++;return false}}
@@ -749,5 +779,14 @@ function boxClosureCampaign(){
   let opt={maxExtra:K,deepen:true,integerCycles:true,integerGuards:true,boxClosure:true,matchBound:false},z=directedMeet(S,L,R,1e7,opt);ck(z.status!=="UNKNOWN"&&(z.status==="WITNESS")===yes,"signed box closure original oracle");T.queries++;T.positive+=Number(yes);T.passes+=z.boxPasses;T.forced+=z.boxForced;T.forbidden+=z.boxForbidden;T.pruned+=z.boxPruned;T.refusals+=z.boxRefusals;ck(directedMeet(S,L,R,z.work-1,opt).status==="UNKNOWN","box closure cap");T.caps++;T.sources++
  }return T
 }
-module.exports={boxClosureCampaign,integerGuardCampaign,integerPairCycles,integerCycleCampaign,pairConflictCores,pairCoreCampaign,bankProofCampaign,neutralMeet,neutralCampaign,signedCoreCampaign,prepare,pull,campaign,bankMeet,bankMeetCampaign,knownMeet,knownCampaign,boundaryQuotient,affinePull,affineCampaign,affineBank,affineBankCampaign,bankPullCampaign,directedMeet,directedCampaign,destinationReceipt,threeBankPullCampaign};
-if(require.main===module)console.log(JSON.stringify({conditioned:campaign(),bank:bankMeetCampaign(),bankProof:bankProofCampaign(),known:knownCampaign(),affine:affineCampaign(),affineBank:affineBankCampaign(),bankPull:bankPullCampaign(),directed:directedCampaign(),signedCores:signedCoreCampaign(),pairCores:pairCoreCampaign(),integerCycles:integerCycleCampaign(),integerGuards:integerGuardCampaign(),boxClosure:boxClosureCampaign(),neutral:neutralCampaign(),three:threeBankPullCampaign()}));
+function binaryRowCampaign(){
+ let seed=369849,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n},T={sources:0,subsets:0,queries:0,positive:0,caps:0,clauses:0,passes:0,forced:0,pruned:0,refusals:0};
+ for(let t=0;t<500;t++){let n=3*(1+rnd(3)),m=1+rnd(12),C=Array.from({length:m},()=>{let a=new Set();while(a.size<3)a.add(rnd(n));return [...a]}),S=Bidi.source(n,C);
+  function pack(){let a=[],rows=new Set;for(let i=0;i<m;i++)if(rnd(2)&&C[i].every(r=>!rows.has(r))){a.push(i);for(let r of C[i])rows.add(r)}return a}
+  let L=pack(),R=pack(),U=new Set(L.concat(R)),K=rnd(6),yes=false;
+  for(let x=0;x<2**m;x++){T.subsets++;let p=0n,ok=true,outside=0;for(let i=0;i<m;i++)if(x>>i&1){let mask=C[i].reduce((a,r)=>a|1n<<BigInt(r),0n);if(p&mask){ok=false;break}p|=mask;outside+=Number(!U.has(i))}if(ok&&outside<=K&&p===(1n<<BigInt(n))-1n)yes=true}
+  let opt={maxExtra:K,deepen:true,integerCycles:true,integerGuards:true,shortGuards:2,binaryRowPull:true,binaryCandidatePull:true,matchBound:false},z=directedMeet(S,L,R,1e7,opt);ck(z.status!=="UNKNOWN"&&(z.status==="WITNESS")===yes,"binary row pull original oracle");T.queries++;T.positive+=Number(yes);T.clauses+=z.binaryRowClauses;T.passes+=z.binaryRowPasses;T.forced+=z.binaryRowForced;T.pruned+=z.binaryRowPruned;T.refusals+=z.binaryRowRefusals;ck(directedMeet(S,L,R,z.work-1,opt).status==="UNKNOWN","binary row cap");T.caps++;T.sources++
+ }return T
+}
+module.exports={binaryRowImplications,binaryRowCampaign,boxClosureCampaign,integerGuardCampaign,integerPairCycles,integerCycleCampaign,pairConflictCores,pairCoreCampaign,bankProofCampaign,neutralMeet,neutralCampaign,signedCoreCampaign,prepare,pull,campaign,bankMeet,bankMeetCampaign,knownMeet,knownCampaign,boundaryQuotient,affinePull,affineCampaign,affineBank,affineBankCampaign,bankPullCampaign,directedMeet,directedCampaign,destinationReceipt,threeBankPullCampaign};
+if(require.main===module)console.log(JSON.stringify({conditioned:campaign(),bank:bankMeetCampaign(),bankProof:bankProofCampaign(),known:knownCampaign(),affine:affineCampaign(),affineBank:affineBankCampaign(),bankPull:bankPullCampaign(),directed:directedCampaign(),signedCores:signedCoreCampaign(),pairCores:pairCoreCampaign(),integerCycles:integerCycleCampaign(),integerGuards:integerGuardCampaign(),boxClosure:boxClosureCampaign(),binaryRows:binaryRowCampaign(),neutral:neutralCampaign(),three:threeBankPullCampaign()}));
