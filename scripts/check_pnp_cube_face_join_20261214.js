@@ -60,8 +60,8 @@ function guarded(p,U,weight=null,cap=2000000,opt={},externalPay=()=>{}){
 // rows are kept in the same exact-one relation, not dropped.
 // Dynamic signed degree-two faces are reopened as whole components.
 function cover(S,parents,cap=2000000,opt={},externalPay=()=>{}){
- let work=0,stop=Symbol(),pay=(v=1)=>{if(v>cap-work)throw stop;externalPay(v);work+=v},nodes=0,phase=0,forced=0,peak=0,joins=0,best=0;
- const result=(status,extra={})=>({status,work,nodes,phase,forced,peak,joins,best,...extra});
+ let work=0,stop=Symbol(),pay=(v=1)=>{if(v>cap-work)throw stop;externalPay(v);work+=v},nodes=0,phase=0,forced=0,peak=0,joins=0,best=0,phaseTests=0,phaseForced=0,phaseReject=0;
+ const result=(status,extra={})=>({status,work,nodes,phase,forced,peak,joins,best,phaseTests,phaseForced,phaseReject,...extra});
  try{
   let {n,C}=S,ids=[...new Set(parents.flat())],m=ids.length,W=1+Math.ceil(m/32),RW=1+Math.ceil(n/32),post=Array(n).fill(0n),row=Array(n).fill(0n),mask=[],bits=[],at=new Map();pay(n+m);
   for(let j=0;j<m;j++){let i=ids[j],b=1n<<BigInt(j),q=0n;bits.push(b);at.set(b,j);for(let r of C[i]){pay(W+RW);post[r]|=b;q|=1n<<BigInt(r)}mask.push(q)}
@@ -86,6 +86,19 @@ function cover(S,parents,cap=2000000,opt={},externalPay=()=>{}){
     let j=at.get(options);pay(W+RW);path.push(j);forced++;need&=~mask[j];paid|=mask[j];avail&=~conflict[j]
    }
    let mid=path.length;best=Math.max(best,mid);
+   // Optional collective backward test of entire complement phases.
+   // A phase must be internally disjoint and leave support for every
+   // still-required original row. Only forced phases are committed.
+   if(opt.phasePull&&twos.length){
+    let graph=new Map();for(let q of twos){pay(W);let a=q&-q,b=q^a,i=at.get(a),j=at.get(b);if(!graph.has(i))graph.set(i,[]);if(!graph.has(j))graph.set(j,[]);graph.get(i).push(j);graph.get(j).push(i)}
+    let color=new Map();for(let root of graph.keys()){pay();if(color.has(root))continue;let Q=[root],P=[[],[]],odd=false;color.set(root,0);
+     for(let k=0;k<Q.length;k++){let u=Q[k],c=color.get(u);pay();P[c].push(u);for(let v of graph.get(u)){pay();if(color.has(v)){if(color.get(v)===c)odd=true}else{color.set(v,c^1);Q.push(v)}}}
+     if(odd){phaseReject++;path.length=t;return false}
+     function assess(a){phaseTests++;let q=need,v=avail,p=paid;for(let j of a){pay(W+RW);if(!(v&bits[j]))return null;q&=~mask[j];p|=mask[j];v&=~conflict[j]}
+      let rest=q;while(rest){pay(W+RW);let b=rest&-rest;rest^=b;if(!(post[rowIndex.get(b)]&v))return null}return {q,v,p,a}}
+     let u=assess(P[0]),v=assess(P[1]);if(!u||!v){if(!u&&!v){phaseReject++;path.length=t;return false}let z=u??v;phaseForced++;joins++;path.push(...z.a);if(dfs(z.q,z.v,z.p))return true;path.length=t;return false}
+    }
+   }
    if(opt.phase!==false&&d===2){
     // Only degree-two original rows define complement edges. This
     // is the exact 2-face of the 27-cell, not an affine hull.
