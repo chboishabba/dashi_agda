@@ -660,3 +660,9 @@ The fixed positive weighted protected repair now retains a constrained inverse P
 A zero detector residual need not remove the original source obstruction. The exact kernel of lA/cA -> lI/cI is (ker rho intersect lA)/(ker rho intersect cA); one common source correction, not independent detector witnesses, is required. Finite integer presentation receiver only.
 
 [Proof and source ledger](../../proofs/Portfolio84IntegralObstruction20261215.md).
+
+### Portfolio pass 85 — actual shtuka programme / TOE crosswalk (15 December 2026)
+
+Actual Brox CP093-N1 native derived tensor comparison is scalar-cleared, not an exact inverse. Typed comparison receipt separates exact original reopening; correlated fixed routing can require more clearing than direct multiway map. No physical margin or absolute base.
+
+[Proof and source ledger](../../proofs/Portfolio85ShtukaTOECrosswalk20261215.md).

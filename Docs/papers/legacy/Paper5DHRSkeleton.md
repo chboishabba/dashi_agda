@@ -846,3 +846,9 @@ Cached constrained inverse preserves all old protected reads, dependent lock ref
 Separate detector corrections do not guarantee a simultaneous original lift. The finite common-unknown integer presentation test preserves source relations; no localized transportable sector or physical net realization.
 
 [Proof and source ledger](../../proofs/Portfolio84IntegralObstruction20261215.md).
+
+### Portfolio pass 85 — actual shtuka programme / TOE crosswalk (15 December 2026)
+
+CP087-O actual derived precision transition retains nonzero low extension even if separate homology maps erase it; full original paths and source-owned phase remain essential. No local net or transportable sector realization.
+
+[Proof and source ledger](../../proofs/Portfolio85ShtukaTOECrosswalk20261215.md).

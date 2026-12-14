@@ -2138,3 +2138,9 @@ TG181–185 at 697cee41: complete magnetic return retained; fixed open patch neu
 At a46f46a8 conditional winding innovation Gram is bounded by (d/(1-d))^2 times eligible remaining conditional covariance under TG186. Fast antipodal chart parity has quadratic diagonal odd-tilt cost but potentially linear mixed-parity term. Explicit plaquette remainder, Jacobian and complement/between-mean Gram retained. Neither screening nor local bounds pay actual neutral radial/nonconstant B2/L5. Both flags false; no new terminal.
 
 [Proof and source ledger](../../proofs/Portfolio84IntegralObstruction20261215.md).
+
+### Portfolio pass 85 — actual shtuka programme / TOE crosswalk (15 December 2026)
+
+At 1273d304 RP1–6 rooted long bad-component tail, exceptional Gram with between-component payment, bounded tree chart moments; SPG1–5 score sub-Gram and sequential affinity conditional on actual source/orbit/score match. Good-shell collective sum, transverse Jacobian and marked radial/nonconstant B2/L5 open. Arithmetic CP093 scalar clearing is not a Wilson attenuation theorem. Both flags false.
+
+[Proof and source ledger](../../proofs/Portfolio85ShtukaTOECrosswalk20261215.md).

@@ -919,3 +919,9 @@ On fixed weighted balanced carrier, P maps covectors to G-Riesz tangent represen
 Integral source/image obstruction exact sequence and constructive lattice witnesses retain original residual after a projected correction. No identification with physical Hilbert admission; cached constrained inverse remains fixed-SPD scope.
 
 [Proof and source ledger](../../proofs/Portfolio84IntegralObstruction20261215.md).
+
+### Portfolio pass 85 — actual shtuka programme / TOE crosswalk (15 December 2026)
+
+CP093-N1's two-sided scalar comparison is not exact state reopening or physical Hilbert admission. New typed scalar receipt composes ordered budgets, retaining original exact reopening separately; native and kernel acceptance open.
+
+[Proof and source ledger](../../proofs/Portfolio85ShtukaTOECrosswalk20261215.md).

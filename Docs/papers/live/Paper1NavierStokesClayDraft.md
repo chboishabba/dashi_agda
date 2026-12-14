@@ -1083,3 +1083,9 @@ Finite stochastic action kernels admit the coarsest stable consumer partition pr
 The marked source/image kernel gives a general nonpromotion guard for projected conserved quantities: detector nullity does not pay an original residual. No new NS physical regularity or calibrated gain claim.
 
 [Proof and source ledger](../../proofs/Portfolio84IntegralObstruction20261215.md).
+
+### Portfolio pass 85 — actual shtuka programme / TOE crosswalk (15 December 2026)
+
+CP093-N1/N2 integral tensor clearing and correlated routing are source-attributed arithmetic comparison donors only; no physical gain/NS regularity transfer. Actual collective source/marked budget remains required.
+
+[Proof and source ledger](../../proofs/Portfolio85ShtukaTOECrosswalk20261215.md).

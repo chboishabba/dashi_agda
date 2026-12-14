@@ -781,3 +781,9 @@ Cached constrained inverse on admitted SPD cubic chart gives exact rank-one lock
 Original source/image residual kernel and integer witness/refusal certificates apply to supplied integral presentations, not automatically to Lorentzian geometry or physical metric realization. Existing Schur and cached positive tangent guards preserved.
 
 [Proof and source ledger](../../proofs/Portfolio84IntegralObstruction20261215.md).
+
+### Portfolio pass 85 — actual shtuka programme / TOE crosswalk (15 December 2026)
+
+CP087-O actual monic overlap retains off-diagonal derived extension invisible in separate Tor maps. New compositional carry is an arithmetic specialization of retained fine path data, not Lorentzian geometry or a physical identification.
+
+[Proof and source ledger](../../proofs/Portfolio85ShtukaTOECrosswalk20261215.md).
