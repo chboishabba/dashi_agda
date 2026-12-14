@@ -1103,3 +1103,9 @@ Finite guarded action graphs support exact robust planning only on history-compl
 Exact finite stochastic consumer quotient and indexed guarded realization preserve original transition block masses, source IDs and costs. No authenticated Monster action, Griess realization, actual authority, calibration or native acceptance.
 
 [Proof and source ledger](../../proofs/Portfolio83IndexedAcquisition20261214.md).
+
+### Portfolio pass 84 — integral obstruction transport (15 December 2026)
+
+Integral signed source/image obstruction transport uses actual c rho(A), not cH. Exact integer lattice witness or annihilator and common-correction guard;1300 finite abelian chain fixtures. No authenticated Monster/Griess or actual syntomic realization.
+
+[Proof and source ledger](../../proofs/Portfolio84IntegralObstruction20261215.md).

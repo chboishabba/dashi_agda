@@ -1210,3 +1210,9 @@ Constrained tangent incremental weighted repair pays exact new read by delta^2/s
 Exact cached tangent inverse P'=P-vv^T/sigma and strict lock energy payment on admitted fixed SPD chart; does not replace original Lorentzian metric. Actual coupled Einstein–Israel source and evolution remain distinct.
 
 [Proof and source ledger](../../proofs/Portfolio83IndexedAcquisition20261214.md).
+
+### Portfolio pass 84 — integral obstruction transport (15 December 2026)
+
+The original source kernel may survive a projected correction; finite integral lattice receiver is conditional on supplied presentation. No replacement of original Lorentzian geometry, source or actual coupled evolution.
+
+[Proof and source ledger](../../proofs/Portfolio84IntegralObstruction20261215.md).

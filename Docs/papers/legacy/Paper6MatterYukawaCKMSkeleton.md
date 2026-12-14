@@ -963,3 +963,9 @@ Exact incremental protected lock realization on the fixed weighted balanced kern
 Fixed weighted balanced kernel now has cached constrained inverse update: 80 all-lock sequences,2160 exact fresh KKT comparisons,480 independent updates and1680 redundant/inconsistent alternative controls. No native or calibrated kinetic/Yukawa/CKM promotion.
 
 [Proof and source ledger](../../proofs/Portfolio83IndexedAcquisition20261214.md).
+
+### Portfolio pass 84 — integral obstruction transport (15 December 2026)
+
+Exact integer presentation membership gives original correction or modular/free annihilator; projected agreement is not source correction. No calibrated kinetic/Yukawa/CKM or physical claim.
+
+[Proof and source ledger](../../proofs/Portfolio84IntegralObstruction20261215.md).

@@ -887,3 +887,9 @@ Actual phase-cut predecessor and weighted row min-cut relaxation; seed370 prior 
 Exact syndrome suffix bound and original guarded predecessor lift tested on independently rank-grown seed370 bank185/rank122/quotient7. 3000 capped sections,2183 guard skips, predecessor nodes14958->7383; matched1000 indexed guard evaluations139502->5127. Actual full64/C1 open, no all-in speedup.
 
 [Proof and source ledger](../../proofs/Portfolio83IndexedAcquisition20261214.md).
+
+### Portfolio pass 84 — integral obstruction transport (15 December 2026)
+
+Unique original GF2 parity predecessor tested on independently grown185 bank, full column rank; all1000 matched predecessor checks agree. Complete cardinality1/2/3 omitted scopes 38/6808/699964 disjoint syndrome-paying sections all overlap upon lift. No full64, C1 open; bank-specific >=4, not prior fixed-pair bound.
+
+[Proof and source ledger](../../proofs/Portfolio84IntegralObstruction20261215.md).

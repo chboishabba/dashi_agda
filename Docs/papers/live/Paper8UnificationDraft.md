@@ -1231,3 +1231,9 @@ For a complete sufficient finite history-state graph, positive-cost adversarial 
 Coarsest finite stochastic consumer quotient preserves original labels, availability, cost and block transition probabilities;700 systems/21174 trace checks. Actual recurrent output/transition collisions and original ordered page read guards from X369 retained. No actual stochastic calibration or privacy.
 
 [Proof and source ledger](../../proofs/Portfolio83IndexedAcquisition20261214.md).
+
+### Portfolio pass 84 — integral obstruction transport (15 December 2026)
+
+Marked integral residual exact sequence and constructive lift/refusal receiver expose detector incompleteness. Image-corrected residual r=l p-c a lies in ker rho; its class modulo ker rho intersect cA is independent of correction. Common correction must pay all actual restrictions simultaneously.
+
+[Proof and source ledger](../../proofs/Portfolio84IntegralObstruction20261215.md).

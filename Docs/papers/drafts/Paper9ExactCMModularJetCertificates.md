@@ -2773,3 +2773,9 @@ Finite guarded history-state minimax acquisition preserves all actual successor 
 Explicit finite action-conditioned stochastic quotient preserves ordered future block reads only on supplied transition probability mass, not merely same support. Original guarded chart, arithmetic source acquisition and RH/CM backend boundaries retained.
 
 [Proof and source ledger](../../proofs/Portfolio83IndexedAcquisition20261214.md).
+
+### Portfolio pass 84 — integral obstruction transport (15 December 2026)
+
+Arithmetic donor CP093/T17/RA224 selected Hodge detector vanishes with torsion representative and inverse-W primitive, not genuine syntomic. Exact source kernel and integer presentation receiver; actual higher-weight preceding image, Frobenius and filtration, norm/degree and absolute base open. No RH/abc or CM backend promotion.
+
+[Proof and source ledger](../../proofs/Portfolio84IntegralObstruction20261215.md).
