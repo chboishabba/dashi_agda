@@ -78,7 +78,7 @@ def check(d):
     assert x==walk[0] and len(set(walk))==60
     prev_stage={v:k for k,v in advance.items()}; prev_time={v:k for k,v in nxt.items()}
     vertices=list(product(range(2),range(3)))
-    edges=[((o,r),(o,(r+1)%3)) for o,r in vertices]+[((0,r),(1,r)) for r in range(3)]
+    edges=[((o,r),(o,(r+(1 if o==0 else 2))%3)) for o,r in vertices]+[((0,r),(1,r)) for r in range(3)]
     for s,t in product(STAGES,TIMES):
         k=index[s,t]
         ok("clock CRT/successor",walk[k]==(s,t) and index[advance[s],nxt[t]]==(k+1)%60)
