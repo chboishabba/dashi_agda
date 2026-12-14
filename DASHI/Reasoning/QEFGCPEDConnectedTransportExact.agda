@@ -2096,3 +2096,185 @@ noDismissalInvitationUnit : UnitClassEdge (A.stageClass R.dismissal)
 noDismissalInvitationUnit e = impossible (classEdgeColour e)
   where impossible : true ≡ false → ⊥
         impossible ()
+
+
+------------------------------------------------------------------------
+-- Native full-configuration FRACTRAN admission. Six coordinate pairs
+-- of complementary valuations (total 2), one phase pair (total 11),
+-- and one internal marker. No stageRole assignment or semantic tokens.
+-- The original 15 SSP lanes suffice without adding a geometric vertex.
+------------------------------------------------------------------------
+
+complementGuardExact : ∀ {a b c d : Nat} →
+  a + c ≡ b + d → a ≤ b → c ≤ d → a ≡ b
+complementGuardExact {a} {b} {c} {d} sums ab cd =
+  ≤-antisym ab (+-cancelʳ-≤ d b a
+    (subst (λ n → n ≤ a + d) sums (+-mono-≤ ≤-refl cd)))
+
+tritComplement : BT.Trit → Nat
+tritComplement BT.neg = 2
+tritComplement BT.zero = 1
+tritComplement BT.pos = 0
+
+tritPairSum : ∀ a → tritExponent a + tritComplement a ≡ 2
+tritPairSum BT.neg = refl
+tritPairSum BT.zero = refl
+tritPairSum BT.pos = refl
+
+tritExponentInjective : ∀ {a b} → tritExponent a ≡ tritExponent b → a ≡ b
+tritExponentInjective {BT.neg} {BT.neg} eq = refl
+tritExponentInjective {BT.neg} {BT.zero} ()
+tritExponentInjective {BT.neg} {BT.pos} ()
+tritExponentInjective {BT.zero} {BT.neg} ()
+tritExponentInjective {BT.zero} {BT.zero} eq = refl
+tritExponentInjective {BT.zero} {BT.pos} ()
+tritExponentInjective {BT.pos} {BT.neg} ()
+tritExponentInjective {BT.pos} {BT.zero} ()
+tritExponentInjective {BT.pos} {BT.pos} eq = refl
+
+TritPairGuard : BT.Trit → BT.Trit → Set
+TritPairGuard a b = (tritExponent a ≤ tritExponent b) ×
+  (tritComplement a ≤ tritComplement b)
+
+tritPairExact : ∀ {a b} → TritPairGuard a b → a ≡ b
+tritPairExact {a} {b} (lo , hi) =
+  tritExponentInjective (complementGuardExact
+    (trans (tritPairSum a) (sym (tritPairSum b))) lo hi)
+
+phaseRankIndex : B.T12 → Nat
+phaseRankIndex B.t0 = 0
+phaseRankIndex B.t1 = 1
+phaseRankIndex B.t2 = 2
+phaseRankIndex B.t3 = 3
+phaseRankIndex B.t4 = 4
+phaseRankIndex B.t5 = 5
+phaseRankIndex B.t6 = 6
+phaseRankIndex B.t7 = 7
+phaseRankIndex B.t8 = 8
+phaseRankIndex B.t9 = 9
+phaseRankIndex B.t10 = 10
+phaseRankIndex B.t11 = 11
+
+phaseFromIndex : Nat → Maybe B.T12
+phaseFromIndex 0 = just B.t0
+phaseFromIndex 1 = just B.t1
+phaseFromIndex 2 = just B.t2
+phaseFromIndex 3 = just B.t3
+phaseFromIndex 4 = just B.t4
+phaseFromIndex 5 = just B.t5
+phaseFromIndex 6 = just B.t6
+phaseFromIndex 7 = just B.t7
+phaseFromIndex 8 = just B.t8
+phaseFromIndex 9 = just B.t9
+phaseFromIndex 10 = just B.t10
+phaseFromIndex 11 = just B.t11
+phaseFromIndex _ = nothing
+
+phaseIndexReadback : ∀ t → phaseFromIndex (phaseRankIndex t) ≡ just t
+phaseIndexReadback B.t0 = refl
+phaseIndexReadback B.t1 = refl
+phaseIndexReadback B.t2 = refl
+phaseIndexReadback B.t3 = refl
+phaseIndexReadback B.t4 = refl
+phaseIndexReadback B.t5 = refl
+phaseIndexReadback B.t6 = refl
+phaseIndexReadback B.t7 = refl
+phaseIndexReadback B.t8 = refl
+phaseIndexReadback B.t9 = refl
+phaseIndexReadback B.t10 = refl
+phaseIndexReadback B.t11 = refl
+
+phaseRankInjective : ∀ {t u} → phaseRankIndex t ≡ phaseRankIndex u → t ≡ u
+phaseRankInjective {t} {u} eq = justInjective
+  (trans (sym (phaseIndexReadback t)) (trans (cong phaseFromIndex eq) (phaseIndexReadback u)))
+
+phaseComplement : B.T12 → Nat
+phaseComplement t = 11 ∸ phaseRankIndex t
+
+phasePairSum : ∀ t → phaseRankIndex t + phaseComplement t ≡ 11
+phasePairSum B.t0 = refl
+phasePairSum B.t1 = refl
+phasePairSum B.t2 = refl
+phasePairSum B.t3 = refl
+phasePairSum B.t4 = refl
+phasePairSum B.t5 = refl
+phasePairSum B.t6 = refl
+phasePairSum B.t7 = refl
+phasePairSum B.t8 = refl
+phasePairSum B.t9 = refl
+phasePairSum B.t10 = refl
+phasePairSum B.t11 = refl
+
+PhasePairGuard : B.T12 → B.T12 → Set
+PhasePairGuard t u = (phaseRankIndex t ≤ phaseRankIndex u) ×
+  (phaseComplement t ≤ phaseComplement u)
+
+phasePairExact : ∀ {t u} → PhasePairGuard t u → t ≡ u
+phasePairExact {t} {u} (lo , hi) =
+  phaseRankInjective (complementGuardExact
+    (trans (phasePairSum t) (sym (phasePairSum u))) lo hi)
+
+SitePairGuard : B.Site → B.Site → Set
+SitePairGuard a b =
+  TritPairGuard (Chart.row (Chart.encode a)) (Chart.row (Chart.encode b)) ×
+  TritPairGuard (Chart.column (Chart.encode a)) (Chart.column (Chart.encode b))
+
+sitePairGuardExact : ∀ {a b} → SitePairGuard a b → a ≡ b
+sitePairGuardExact (r , c) =
+  Chart.chartInjective (cong₂ Chart.point (tritPairExact r) (tritPairExact c))
+
+ConfigPairGuard : B.Triple B.Site → B.Triple B.Site → Set
+ConfigPairGuard (B.triple a b c) (B.triple x y z) =
+  SitePairGuard a x × (SitePairGuard b y × SitePairGuard c z)
+
+configPairGuardExact : ∀ {a b} → ConfigPairGuard a b → a ≡ b
+configPairGuardExact {B.triple a b c} {B.triple x y z} (p , (q , r))
+  rewrite sitePairGuardExact {a} {x} p | sitePairGuardExact {b} {y} q |
+    sitePairGuardExact {c} {z} r = refl
+
+-- Actual entry rule consumes ALL six signed coordinate pairs and phase
+-- pair. Within the fixed-sum domain, divisibility cannot admit a wrong
+-- configuration, even if the original sites happen to repeat.
+nativeEntryExact : ∀ {t u x} →
+  PhasePairGuard t u × ConfigPairGuard (B.configuration t) x →
+  (t ≡ u) × (B.configuration t ≡ x)
+nativeEntryExact (p , q) = phasePairExact p , configPairGuardExact q
+
+-- Native phase marker is derived from the actual 12-row table. The
+-- first-applicable exit proof uses original FRACDASH semantics.
+data NativeMacroControl : Set where
+  nativeBoundary : B.T12 → NativeMacroControl
+  nativeIntermediate : Nat → NativeMacroControl
+
+nativeMarkerRank : B.T12 → Nat
+nativeMarkerRank t = suc (phaseRankIndex t)
+
+nativeMarkerRules : List B.T12
+nativeMarkerRules = B.t11 ∷ B.t10 ∷ B.t9 ∷ B.t8 ∷ B.t7 ∷ B.t6 ∷ B.t5 ∷ B.t4 ∷ B.t3 ∷ B.t2 ∷ B.t1 ∷ B.t0 ∷ []
+
+nativeMarkerApplies : NativeMacroControl → B.T12 → Set
+nativeMarkerApplies (nativeBoundary _) _ = ⊥
+nativeMarkerApplies (nativeIntermediate n) t = nativeMarkerRank t ≤ n
+
+nativeMarkerApply : NativeMacroControl → B.T12 → NativeMacroControl
+nativeMarkerApply _ t = nativeBoundary (B.next t)
+
+nativeMarkerExitSelects : ∀ t →
+  FRACTRAN.FirstApplicableStep nativeMarkerApplies nativeMarkerApply nativeMarkerRules
+    (nativeIntermediate (nativeMarkerRank t)) (nativeBoundary (B.next t))
+nativeMarkerExitSelects B.t0 = FRACTRAN.skip-head (notMarkerFit (s≤s (s≤s (z≤n)))) (FRACTRAN.skip-head (notMarkerFit (s≤s (s≤s (z≤n)))) (FRACTRAN.skip-head (notMarkerFit (s≤s (s≤s (z≤n)))) (FRACTRAN.skip-head (notMarkerFit (s≤s (s≤s (z≤n)))) (FRACTRAN.skip-head (notMarkerFit (s≤s (s≤s (z≤n)))) (FRACTRAN.skip-head (notMarkerFit (s≤s (s≤s (z≤n)))) (FRACTRAN.skip-head (notMarkerFit (s≤s (s≤s (z≤n)))) (FRACTRAN.skip-head (notMarkerFit (s≤s (s≤s (z≤n)))) (FRACTRAN.skip-head (notMarkerFit (s≤s (s≤s (z≤n)))) (FRACTRAN.skip-head (notMarkerFit (s≤s (s≤s (z≤n)))) (FRACTRAN.skip-head (notMarkerFit (s≤s (s≤s (z≤n)))) (FRACTRAN.choose-head ≤-refl)))))))))))
+nativeMarkerExitSelects B.t1 = FRACTRAN.skip-head (notMarkerFit (s≤s (s≤s (s≤s (z≤n))))) (FRACTRAN.skip-head (notMarkerFit (s≤s (s≤s (s≤s (z≤n))))) (FRACTRAN.skip-head (notMarkerFit (s≤s (s≤s (s≤s (z≤n))))) (FRACTRAN.skip-head (notMarkerFit (s≤s (s≤s (s≤s (z≤n))))) (FRACTRAN.skip-head (notMarkerFit (s≤s (s≤s (s≤s (z≤n))))) (FRACTRAN.skip-head (notMarkerFit (s≤s (s≤s (s≤s (z≤n))))) (FRACTRAN.skip-head (notMarkerFit (s≤s (s≤s (s≤s (z≤n))))) (FRACTRAN.skip-head (notMarkerFit (s≤s (s≤s (s≤s (z≤n))))) (FRACTRAN.skip-head (notMarkerFit (s≤s (s≤s (s≤s (z≤n))))) (FRACTRAN.skip-head (notMarkerFit (s≤s (s≤s (s≤s (z≤n))))) (FRACTRAN.choose-head ≤-refl))))))))))
+nativeMarkerExitSelects B.t2 = FRACTRAN.skip-head (notMarkerFit (s≤s (s≤s (s≤s (s≤s (z≤n)))))) (FRACTRAN.skip-head (notMarkerFit (s≤s (s≤s (s≤s (s≤s (z≤n)))))) (FRACTRAN.skip-head (notMarkerFit (s≤s (s≤s (s≤s (s≤s (z≤n)))))) (FRACTRAN.skip-head (notMarkerFit (s≤s (s≤s (s≤s (s≤s (z≤n)))))) (FRACTRAN.skip-head (notMarkerFit (s≤s (s≤s (s≤s (s≤s (z≤n)))))) (FRACTRAN.skip-head (notMarkerFit (s≤s (s≤s (s≤s (s≤s (z≤n)))))) (FRACTRAN.skip-head (notMarkerFit (s≤s (s≤s (s≤s (s≤s (z≤n)))))) (FRACTRAN.skip-head (notMarkerFit (s≤s (s≤s (s≤s (s≤s (z≤n)))))) (FRACTRAN.skip-head (notMarkerFit (s≤s (s≤s (s≤s (s≤s (z≤n)))))) (FRACTRAN.choose-head ≤-refl)))))))))
+nativeMarkerExitSelects B.t3 = FRACTRAN.skip-head (notMarkerFit (s≤s (s≤s (s≤s (s≤s (s≤s (z≤n))))))) (FRACTRAN.skip-head (notMarkerFit (s≤s (s≤s (s≤s (s≤s (s≤s (z≤n))))))) (FRACTRAN.skip-head (notMarkerFit (s≤s (s≤s (s≤s (s≤s (s≤s (z≤n))))))) (FRACTRAN.skip-head (notMarkerFit (s≤s (s≤s (s≤s (s≤s (s≤s (z≤n))))))) (FRACTRAN.skip-head (notMarkerFit (s≤s (s≤s (s≤s (s≤s (s≤s (z≤n))))))) (FRACTRAN.skip-head (notMarkerFit (s≤s (s≤s (s≤s (s≤s (s≤s (z≤n))))))) (FRACTRAN.skip-head (notMarkerFit (s≤s (s≤s (s≤s (s≤s (s≤s (z≤n))))))) (FRACTRAN.skip-head (notMarkerFit (s≤s (s≤s (s≤s (s≤s (s≤s (z≤n))))))) (FRACTRAN.choose-head ≤-refl))))))))
+nativeMarkerExitSelects B.t4 = FRACTRAN.skip-head (notMarkerFit (s≤s (s≤s (s≤s (s≤s (s≤s (s≤s (z≤n)))))))) (FRACTRAN.skip-head (notMarkerFit (s≤s (s≤s (s≤s (s≤s (s≤s (s≤s (z≤n)))))))) (FRACTRAN.skip-head (notMarkerFit (s≤s (s≤s (s≤s (s≤s (s≤s (s≤s (z≤n)))))))) (FRACTRAN.skip-head (notMarkerFit (s≤s (s≤s (s≤s (s≤s (s≤s (s≤s (z≤n)))))))) (FRACTRAN.skip-head (notMarkerFit (s≤s (s≤s (s≤s (s≤s (s≤s (s≤s (z≤n)))))))) (FRACTRAN.skip-head (notMarkerFit (s≤s (s≤s (s≤s (s≤s (s≤s (s≤s (z≤n)))))))) (FRACTRAN.skip-head (notMarkerFit (s≤s (s≤s (s≤s (s≤s (s≤s (s≤s (z≤n)))))))) (FRACTRAN.choose-head ≤-refl)))))))
+nativeMarkerExitSelects B.t5 = FRACTRAN.skip-head (notMarkerFit (s≤s (s≤s (s≤s (s≤s (s≤s (s≤s (s≤s (z≤n))))))))) (FRACTRAN.skip-head (notMarkerFit (s≤s (s≤s (s≤s (s≤s (s≤s (s≤s (s≤s (z≤n))))))))) (FRACTRAN.skip-head (notMarkerFit (s≤s (s≤s (s≤s (s≤s (s≤s (s≤s (s≤s (z≤n))))))))) (FRACTRAN.skip-head (notMarkerFit (s≤s (s≤s (s≤s (s≤s (s≤s (s≤s (s≤s (z≤n))))))))) (FRACTRAN.skip-head (notMarkerFit (s≤s (s≤s (s≤s (s≤s (s≤s (s≤s (s≤s (z≤n))))))))) (FRACTRAN.skip-head (notMarkerFit (s≤s (s≤s (s≤s (s≤s (s≤s (s≤s (s≤s (z≤n))))))))) (FRACTRAN.choose-head ≤-refl))))))
+nativeMarkerExitSelects B.t6 = FRACTRAN.skip-head (notMarkerFit (s≤s (s≤s (s≤s (s≤s (s≤s (s≤s (s≤s (s≤s (z≤n)))))))))) (FRACTRAN.skip-head (notMarkerFit (s≤s (s≤s (s≤s (s≤s (s≤s (s≤s (s≤s (s≤s (z≤n)))))))))) (FRACTRAN.skip-head (notMarkerFit (s≤s (s≤s (s≤s (s≤s (s≤s (s≤s (s≤s (s≤s (z≤n)))))))))) (FRACTRAN.skip-head (notMarkerFit (s≤s (s≤s (s≤s (s≤s (s≤s (s≤s (s≤s (s≤s (z≤n)))))))))) (FRACTRAN.skip-head (notMarkerFit (s≤s (s≤s (s≤s (s≤s (s≤s (s≤s (s≤s (s≤s (z≤n)))))))))) (FRACTRAN.choose-head ≤-refl)))))
+nativeMarkerExitSelects B.t7 = FRACTRAN.skip-head (notMarkerFit (s≤s (s≤s (s≤s (s≤s (s≤s (s≤s (s≤s (s≤s (s≤s (z≤n))))))))))) (FRACTRAN.skip-head (notMarkerFit (s≤s (s≤s (s≤s (s≤s (s≤s (s≤s (s≤s (s≤s (s≤s (z≤n))))))))))) (FRACTRAN.skip-head (notMarkerFit (s≤s (s≤s (s≤s (s≤s (s≤s (s≤s (s≤s (s≤s (s≤s (z≤n))))))))))) (FRACTRAN.skip-head (notMarkerFit (s≤s (s≤s (s≤s (s≤s (s≤s (s≤s (s≤s (s≤s (s≤s (z≤n))))))))))) (FRACTRAN.choose-head ≤-refl))))
+nativeMarkerExitSelects B.t8 = FRACTRAN.skip-head (notMarkerFit (s≤s (s≤s (s≤s (s≤s (s≤s (s≤s (s≤s (s≤s (s≤s (s≤s (z≤n)))))))))))) (FRACTRAN.skip-head (notMarkerFit (s≤s (s≤s (s≤s (s≤s (s≤s (s≤s (s≤s (s≤s (s≤s (s≤s (z≤n)))))))))))) (FRACTRAN.skip-head (notMarkerFit (s≤s (s≤s (s≤s (s≤s (s≤s (s≤s (s≤s (s≤s (s≤s (s≤s (z≤n)))))))))))) (FRACTRAN.choose-head ≤-refl)))
+nativeMarkerExitSelects B.t9 = FRACTRAN.skip-head (notMarkerFit (s≤s (s≤s (s≤s (s≤s (s≤s (s≤s (s≤s (s≤s (s≤s (s≤s (s≤s (z≤n))))))))))))) (FRACTRAN.skip-head (notMarkerFit (s≤s (s≤s (s≤s (s≤s (s≤s (s≤s (s≤s (s≤s (s≤s (s≤s (s≤s (z≤n))))))))))))) (FRACTRAN.choose-head ≤-refl))
+nativeMarkerExitSelects B.t10 = FRACTRAN.skip-head (notMarkerFit (s≤s (s≤s (s≤s (s≤s (s≤s (s≤s (s≤s (s≤s (s≤s (s≤s (s≤s (s≤s (z≤n)))))))))))))) (FRACTRAN.choose-head ≤-refl)
+nativeMarkerExitSelects B.t11 = FRACTRAN.choose-head ≤-refl
+
+-- Source-level guard and priority results above. Actual integer fractions
+-- and complete forward/reverse trajectories checked by check_qef_geometry.py.
+-- No assertion of arbitrary-integer admission or full protocol execution.
