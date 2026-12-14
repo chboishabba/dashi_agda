@@ -2864,19 +2864,24 @@ macroPhaseReadback B.t11 _ = refl
 macroChartPointed : MacroChart → P.PointedNonary10
 macroChartPointed (c , h) = A.encodePointed (A.classStage c , h)
 
+macroChartFromStage : A.OrientedStage → MacroChart
+macroChartFromStage (s , h) = A.stageClass s , h
+
 pointedMacroChart : P.PointedNonary10 → MacroChart
-pointedMacroChart p with A.decodePointed p
-... | s , h = A.stageClass s , h
+pointedMacroChart p = macroChartFromStage (A.decodePointed p)
 
 macroPointedReadback : ∀ c → pointedMacroChart (macroChartPointed c) ≡ c
 macroPointedReadback (c , h)
   rewrite A.decodeEncodePointed (A.classStage c , h)
         | A.classRoundTrip c = refl
 
+macroChartStageReadback : ∀ x →
+  macroChartPointed (macroChartFromStage x) ≡ A.encodePointed x
+macroChartStageReadback (s , h) rewrite A.stageRoundTrip s = refl
+
 pointedMacroReadback : ∀ p → macroChartPointed (pointedMacroChart p) ≡ p
-pointedMacroReadback p with A.decodePointed p in eq
-... | s , h rewrite A.stageRoundTrip s =
-  trans (cong A.encodePointed (sym eq)) (A.encodeDecodePointed p)
+pointedMacroReadback p = trans (macroChartStageReadback (A.decodePointed p))
+  (A.encodeDecodePointed p)
 
 macroPointedPhase : B.T12 → P.PointedNonary10
 macroPointedPhase t = macroChartPointed (macroChart t)
@@ -2954,9 +2959,18 @@ pointedNativeInverse p =
 
 nativeMacroBackActivePreserved : ∀ t →
   nativeMacroActive (nativeMacroBack t) ≡ nativeMacroActive t
-nativeMacroBackActivePreserved t
-  with nativeMacroActivePreserved (nativeMacroBack t)
-... | eq rewrite nativeMacroRedo t = sym eq
+nativeMacroBackActivePreserved B.t0 = refl
+nativeMacroBackActivePreserved B.t1 = refl
+nativeMacroBackActivePreserved B.t2 = refl
+nativeMacroBackActivePreserved B.t3 = refl
+nativeMacroBackActivePreserved B.t4 = refl
+nativeMacroBackActivePreserved B.t5 = refl
+nativeMacroBackActivePreserved B.t6 = refl
+nativeMacroBackActivePreserved B.t7 = refl
+nativeMacroBackActivePreserved B.t8 = refl
+nativeMacroBackActivePreserved B.t9 = refl
+nativeMacroBackActivePreserved B.t10 = refl
+nativeMacroBackActivePreserved B.t11 = refl
 
 pointedNativeRetreatActive : ∀ p → nativeMacroActive (nativeMacroBack (pointedMacroPhase p)) ≡ true
 pointedNativeRetreatActive p = trans (nativeMacroBackActivePreserved (pointedMacroPhase p))
@@ -3169,3 +3183,78 @@ rolePointedReverseReadback p r =
 rolePointedShift : ∀ t r →
   rolePointedPhase (B.shift4 t) r ≡ rolePointedPhase t (R.nextRole r)
 rolePointedShift t r = cong macroPointedPhase (rolePhaseShift t r)
+
+
+pointedNativeTen : ∀ p → iterate pointedNativeAdvance 10 p ≡ p
+pointedNativeTen P.ordinary0 = refl
+pointedNativeTen P.ordinary1 = refl
+pointedNativeTen P.ordinary2 = refl
+pointedNativeTen P.ordinary3 = refl
+pointedNativeTen P.ordinary4 = refl
+pointedNativeTen P.ordinary5 = refl
+pointedNativeTen P.ordinary6 = refl
+pointedNativeTen P.ordinary7 = refl
+pointedNativeTen P.ordinary8 = refl
+pointedNativeTen P.completionJ = refl
+
+pointedNativeFiveNotIdentity : ∀ p → iterate pointedNativeAdvance 5 p ≡ p → ⊥
+pointedNativeFiveNotIdentity P.ordinary0 ()
+pointedNativeFiveNotIdentity P.ordinary1 ()
+pointedNativeFiveNotIdentity P.ordinary2 ()
+pointedNativeFiveNotIdentity P.ordinary3 ()
+pointedNativeFiveNotIdentity P.ordinary4 ()
+pointedNativeFiveNotIdentity P.ordinary5 ()
+pointedNativeFiveNotIdentity P.ordinary6 ()
+pointedNativeFiveNotIdentity P.ordinary7 ()
+pointedNativeFiveNotIdentity P.ordinary8 ()
+pointedNativeFiveNotIdentity P.completionJ ()
+
+-- A single shared macro duration cannot realize all three charts.
+-- At native t0 Sign skips t1 while Object advances one native step.
+noCommonMacroDurationAtZero :
+  roleMacroLength B.t0 R.sign ≡ roleMacroLength B.t0 R.object → ⊥
+noCommonMacroDurationAtZero ()
+
+sameAxialSiteDifferentHalf : B.orbit B.t3 ≡ B.orbit B.t9
+sameAxialSiteDifferentHalf = refl
+
+halfDistinguishedAtSameSite : macroHalf B.t3 ≡ macroHalf B.t9 → ⊥
+halfDistinguishedAtSameSite ()
+
+-- Count the actual charts present at each native phase (not product
+-- cardinality guessing). Even phases: all three; odd: exactly two.
+boolCount : Bool → Nat
+boolCount false = 0
+boolCount true = 1
+
+activeRoleCount : B.T12 → Nat
+activeRoleCount t = boolCount (roleMacroActive t R.sign) +
+  (boolCount (roleMacroActive t R.object) + boolCount (roleMacroActive t R.interpretant))
+
+expectedActiveRoleCount : B.T12 → Nat
+expectedActiveRoleCount B.t0 = 3
+expectedActiveRoleCount B.t1 = 2
+expectedActiveRoleCount B.t2 = 3
+expectedActiveRoleCount B.t3 = 2
+expectedActiveRoleCount B.t4 = 3
+expectedActiveRoleCount B.t5 = 2
+expectedActiveRoleCount B.t6 = 3
+expectedActiveRoleCount B.t7 = 2
+expectedActiveRoleCount B.t8 = 3
+expectedActiveRoleCount B.t9 = 2
+expectedActiveRoleCount B.t10 = 3
+expectedActiveRoleCount B.t11 = 2
+
+activeRoleCountExact : ∀ t → activeRoleCount t ≡ expectedActiveRoleCount t
+activeRoleCountExact B.t0 = refl
+activeRoleCountExact B.t1 = refl
+activeRoleCountExact B.t2 = refl
+activeRoleCountExact B.t3 = refl
+activeRoleCountExact B.t4 = refl
+activeRoleCountExact B.t5 = refl
+activeRoleCountExact B.t6 = refl
+activeRoleCountExact B.t7 = refl
+activeRoleCountExact B.t8 = refl
+activeRoleCountExact B.t9 = refl
+activeRoleCountExact B.t10 = refl
+activeRoleCountExact B.t11 = refl
