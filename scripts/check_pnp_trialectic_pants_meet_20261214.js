@@ -139,6 +139,9 @@ function bankMeet(S,L,R,third,cap=200000,opt={},externalPay=()=>{}){
   ck(n%3===0,"uniform source");Bidi.replay(S,L,pay);Bidi.replay(S,R,pay);
   let a=new Set(L),b=new Set(R.filter(i=>!a.has(i))),U=[...new Set([...L,...R,...third])],post=Array.from({length:n},()=>[]),active=new Uint8Array(m),live=new Uint8Array(n).fill(1),kind=new Uint8Array(m),left=0,right=0,extra=0;pay(n+m+U.length);
   for(let i of U){pay();ck(i>=0&&i<m,"original bank id");active[i]=1;kind[i]=a.has(i)?1:b.has(i)?2:3;if(kind[i]===1)left++;else if(kind[i]===2)right++;else extra++;for(let r of C[i]){pay();post[r].push(i)}}
+  let omitted=null,failure=0n,coreRows=0,W=1+Math.ceil(m/32);if(opt.omittedProof){omitted=Array.from({length:n},()=>[]);pay(n+m);for(let i=0;i<m;i++){pay();if(kind[i])continue;for(let r of C[i]){pay();omitted[r].push(i)}}}
+  function outsideRow(r){if(!omitted)return 0n;let mask=0n;coreRows++;for(let i of omitted[r]){pay(W);if(C[i].every(q=>{pay();return live[q]}))mask|=1n<<BigInt(i)}return mask}
+  function outsideCore(rows){let mask=0n;for(let r=0;r<n;r++){pay(W);if(rows>>BigInt(r)&1n)mask|=outsideRow(r)}return mask}
   let deg=Int32Array.from(post,q=>q.length),buckets=Array.from({length:Math.max(0,...post.map(p=>p.length))+1},()=>new Set()),chosen=[],trail=[],remaining=n;for(let r=0;r<n;r++){pay();buckets[deg[r]].add(r)}
   function remove(i){pay();if(!active[i])return;active[i]=0;trail.push(i);if(kind[i]===1)left--;else if(kind[i]===2)right--;else extra--;for(let r of C[i]){pay();if(live[r])buckets[deg[r]].delete(r);deg[r]--;if(live[r])buckets[deg[r]].add(r)}}
   function select(i){ck(active[i],"boundary choice");pay();chosen.push(i);for(let r of C[i]){pay();ck(live[r],"boundary disjoint");live[r]=0;buckets[deg[r]].delete(r);remaining--;trail.push(-r-1)}for(let r of C[i])for(let j of post[r])remove(j)}
@@ -146,44 +149,44 @@ function bankMeet(S,L,R,third,cap=200000,opt={},externalPay=()=>{}){
   function pair(){
    let LL=L.filter(i=>{pay();return active[i]}),RR=R.filter(i=>{pay();return active[i]&&!a.has(i)});pairQueries++;
    let k=knownMeet(S,LL,RR,Array.from(live),pay);if(k.status==="POINT"){pairExits++;return {witness:chosen.concat(k.chosen),leftPath:k.leftPath,rightPath:k.rightPath,meetPath:chosen.slice()}}
-   if(!extra){pairRefusals++;return {dead:true}}
-   let z=Bidi.join(S,LL,RR,pay);if(3*(z.X.length+extra)<remaining){pairRefusals++;return {dead:true}}
+   if(!extra){pairRefusals++;return {dead:true,core:omitted?outsideCore(k.core):0n}}
+   let z=Bidi.join(S,LL,RR,pay);if(!omitted&&3*(z.X.length+extra)<remaining){pairRefusals++;return {dead:true}}
    return {open:true}
   }
-  function dfs(){pay();nodes++;let t=trail.length,c=chosen.length;
+  function dfs(){pay();nodes++;let t=trail.length,c=chosen.length,proof=0n;
    let row=-1,d=0;
    for(;;){
     best=Math.max(best,chosen.length);
     if(!remaining)return {witness:chosen.slice(),leftPath:[],rightPath:[],meetPath:chosen.slice()};
     for(d=0;d<buckets.length;d++){pay();if(buckets[d].size){row=buckets[d].values().next().value;break}}
-    if(!d||3*(left+right+extra)<remaining){undo(t,c);return null}
+    if(!d||!omitted&&3*(left+right+extra)<remaining){if(!d&&omitted)proof|=outsideRow(row);undo(t,c);failure=proof;return null}
     if(d!==1)break;
-    let i=post[row].find(j=>{pay();return active[j]});ck(i!==undefined,"boundary unit");forced++;select(i)
+    let i=post[row].find(j=>{pay();return active[j]});ck(i!==undefined,"boundary unit");if(omitted)proof|=outsideRow(row);forced++;select(i)
    }
    // Query the whole remaining pair only if its cardinality bound
    // could be productive, or if it is the exact terminal carrier.
    if(!extra||(extra<=(opt.pairThreshold??8)&&3*(left+right)>=remaining)){
-    let z=pair();if(z.witness)return z;if(z.dead){undo(t,c);return null}
+    let z=pair();if(z.witness)return z;if(z.dead){proof|=z.core??0n;undo(t,c);failure=proof;return null}
    }
    // Select the most constrained original row. Prefer, among equal
    // degrees, a row whose supply includes fewer third-bank choices.
    if(d===2&&opt.phase!==false){
     let start=post[row].find(i=>{pay();return active[i]}),color=new Map([[start,0]]),Q=[start],parts=[[],[]],odd=false;
-    for(let j=0;j<Q.length;j++){let i=Q[j],v=color.get(i);pay();parts[v].push(i);for(let r of C[i]){pay();if(!live[r]||deg[r]!==2)continue;for(let k of post[r]){pay();if(!active[k]||k===i)continue;if(color.has(k)){if(color.get(k)===v)odd=true}else{color.set(k,v^1);Q.push(k)}}}}
-    if(odd){undo(t,c);return null}
+    for(let j=0;j<Q.length;j++){let i=Q[j],v=color.get(i);pay();parts[v].push(i);for(let r of C[i]){pay();if(!live[r]||deg[r]!==2)continue;if(omitted)proof|=outsideRow(r);for(let k of post[r]){pay();if(!active[k]||k===i)continue;if(color.has(k)){if(color.get(k)===v)odd=true}else{color.set(k,v^1);Q.push(k)}}}}
+    if(odd){undo(t,c);failure=proof;return null}
     let choices=parts.filter(part=>{let rows=new Set();for(let i of part)for(let r of C[i]){pay();if(rows.has(r))return false;rows.add(r)}return true});
     choices.sort((a,b)=>{pay();return b.length-a.length});let mid=trail.length,cm=chosen.length;
-    for(let part of choices){branches++;phaseBranches++;phaseColumns+=part.length;for(let i of part){ck(active[i],"collective phase");select(i)}let z=dfs();if(z)return z;undo(mid,cm)}
-    undo(t,c);return null
+    for(let part of choices){branches++;phaseBranches++;phaseColumns+=part.length;for(let i of part){ck(active[i],"collective phase");select(i)}let z=dfs();if(z)return z;proof|=failure;undo(mid,cm)}
+    undo(t,c);failure=proof;return null
    }
    let rr=row,minExtra=Infinity;
    for(let r of buckets[d]){pay();let count=0;for(let i of post[r]){pay();if(active[i]&&kind[i]===3)count++}if(count<minExtra){minExtra=count;rr=r}if(!count)break}
    let options=post[rr].filter(i=>{pay();return active[i]});options.sort((i,j)=>{pay();return Number(kind[i]===3)-Number(kind[j]===3)||i-j});
-   let mid=trail.length,cm=chosen.length;
-   for(let i of options){branches++;select(i);let z=dfs();if(z)return z;undo(mid,cm)}
-   undo(t,c);return null
+   let mid=trail.length,cm=chosen.length;if(omitted)proof|=outsideRow(rr);
+   for(let i of options){branches++;select(i);let z=dfs();if(z)return z;proof|=failure;undo(mid,cm)}
+   undo(t,c);failure=proof;return null
   }
-  let z=dfs();if(!z)return result("REFUSED");
+  let z=dfs();if(!z){if(omitted)for(let i of U){pay(W);ck(!(failure>>BigInt(i)&1n),"phase proof outside bank")}return result("REFUSED",omitted?{core:failure,coreRows}: {})}
   let out=z.witness,rr=Bidi.replay(S,out,pay);ck(out.length*3===n&&rr.every(i=>i>=0),"original meet full replay");
   // Original split retained: the path may commit either origin or
   // third-bank columns. It is not a privileged fixed exterior.
@@ -612,5 +615,15 @@ function signedCoreCampaign(){
  }
  return T;
 }
-module.exports={neutralMeet,neutralCampaign,signedCoreCampaign,prepare,pull,campaign,bankMeet,bankMeetCampaign,knownMeet,knownCampaign,boundaryQuotient,affinePull,affineCampaign,affineBank,affineBankCampaign,bankPullCampaign,directedMeet,directedCampaign,destinationReceipt,threeBankPullCampaign};
-if(require.main===module)console.log(JSON.stringify({conditioned:campaign(),bank:bankMeetCampaign(),known:knownCampaign(),affine:affineCampaign(),affineBank:affineBankCampaign(),bankPull:bankPullCampaign(),directed:directedCampaign(),signedCores:signedCoreCampaign(),neutral:neutralCampaign(),three:threeBankPullCampaign()}));
+function bankProofCampaign(){
+ let seed=369041,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n},T={sources:0,subsets:0,cores:0,empty:0,witnesses:0,phaseBranches:0,caps:0,coreRows:0};
+ for(let t=0;t<600;t++){let n=3*(1+rnd(4)),m=1+rnd(13),C=Array.from({length:m},()=>{let a=new Set();while(a.size<3)a.add(rnd(n));return [...a]}),S=Bidi.source(n,C);
+  function packing(){let a=[],rows=new Set();for(let i=0;i<m;i++)if(rnd(3)===0&&C[i].every(r=>!rows.has(r))){a.push(i);for(let r of C[i])rows.add(r)}return a}
+  let L=packing(),R=packing(),D=C.map((_,i)=>i).filter(()=>rnd(3)===0),U=new Set(L.concat(R,D)),H=[],bank=false;
+  for(let a=0;a<2**m;a++){T.subsets++;let rows=new Set(),ok=true,inside=true;for(let j=0;j<m;j++)if(a>>j&1){if(!U.has(j))inside=false;for(let r of C[j]){if(rows.has(r))ok=false;rows.add(r)}}if(ok&&rows.size===n){H.push(BigInt(a));if(inside)bank=true}}
+  let z=bankMeet(S,L,R,D,1e7,{omittedProof:true});ck(z.status!=="UNKNOWN"&&(z.status==="WITNESS")===bank,"phase proof bank oracle");if(z.status==="REFUSED"){ck(z.core!==undefined&&H.every(x=>Boolean(x&z.core)),"phase proof original omitted implication");T.cores++;T.empty+=Number(z.core===0n);T.coreRows+=z.coreRows}else T.witnesses++;
+  ck(bankMeet(S,L,R,D,z.work-1,{omittedProof:true}).status==="UNKNOWN","phase proof cap");T.caps++;T.phaseBranches+=z.phaseBranches;T.sources++;
+ }return T;
+}
+module.exports={bankProofCampaign,neutralMeet,neutralCampaign,signedCoreCampaign,prepare,pull,campaign,bankMeet,bankMeetCampaign,knownMeet,knownCampaign,boundaryQuotient,affinePull,affineCampaign,affineBank,affineBankCampaign,bankPullCampaign,directedMeet,directedCampaign,destinationReceipt,threeBankPullCampaign};
+if(require.main===module)console.log(JSON.stringify({conditioned:campaign(),bank:bankMeetCampaign(),bankProof:bankProofCampaign(),known:knownCampaign(),affine:affineCampaign(),affineBank:affineBankCampaign(),bankPull:bankPullCampaign(),directed:directedCampaign(),signedCores:signedCoreCampaign(),neutral:neutralCampaign(),three:threeBankPullCampaign()}));
