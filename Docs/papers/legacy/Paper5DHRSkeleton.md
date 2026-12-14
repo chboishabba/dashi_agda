@@ -828,3 +828,9 @@ Cycle/group-balance incompatibility yields original-coordinate duals annihilatin
 Weighted protected repair retains original lock/refusal distinction and minimizes energy only on admitted balanced tangent. No local net or localized transportable sector realization.
 
 [Proof and source ledger](../../proofs/Portfolio81OptimalRealization20261214.md).
+
+### Portfolio pass 82 — adaptive realization (14 December 2026)
+
+Incremental protected read updates preserve the old tangent: zero sigma admits unchanged optimum only when new demand already agrees; otherwise original lock incompatibility. Positive sigma supplies exact minimum repair. No local net or transportable sector realization.
+
+[Proof and source ledger](../../proofs/Portfolio82AdaptiveRealization20261214.md).

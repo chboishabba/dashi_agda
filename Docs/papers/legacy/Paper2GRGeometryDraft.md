@@ -763,3 +763,9 @@ For admitted invertible g,C, the kernel of g+U C U^T is isomorphic to the kernel
 The admitted finite-rank singular Schur direction maps remain unchanged. Positive definite weighted repair yields unique constrained optimum and strict tangent energy split on the literal cubic chart, not a Lorentzian norm or continuum metric claim.
 
 [Proof and source ledger](../../proofs/Portfolio81OptimalRealization20261214.md).
+
+### Portfolio pass 82 — adaptive realization (14 December 2026)
+
+For a fixed admitted positive metric on the literal cubic repair chart, a new lock is lowered through the old constrained tangent with exact energy increment delta^2/sigma. This is not a positive definite replacement for the physical Lorentzian metric. Existing singular Schur kernel maps preserved.
+
+[Proof and source ledger](../../proofs/Portfolio82AdaptiveRealization20261214.md).

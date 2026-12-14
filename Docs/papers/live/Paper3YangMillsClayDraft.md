@@ -2120,3 +2120,9 @@ TG176 at f018468a reconstructs nonresonant relative-energy packet returns with c
 TG177 at b2ae4d60 integrates the actual fixed signed shell response as Tr T(Gamma_I(beta)-Gamma_I(0)), preserving negative anchor credit and both moving marks. No shell-count/global-score multiplier; actual physical signed endpoint estimate and B2/L5 open, both flags false.
 
 [Proof and source ledger](../../proofs/Portfolio81OptimalRealization20261214.md).
+
+### Portfolio pass 82 — adaptive realization (14 December 2026)
+
+TG178 optimal endpoint PSD split, TG179 electric character visits and TG180 conditional connected lower Casimir tail at aa3e0f55. Combined two-sided cut error <=(13n/100)50^(-k)/(1-1/50) at EV2/EC4/TB2 admitted scope. Exact revelation of a small remote correction need not be local; fixed local field and conditional tail payment retained. Actual neutral scalar propagation and common B2/L5 open; both flags false, no extra terminal.
+
+[Proof and source ledger](../../proofs/Portfolio82AdaptiveRealization20261214.md).

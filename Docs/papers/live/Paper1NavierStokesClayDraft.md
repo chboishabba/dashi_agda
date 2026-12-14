@@ -1065,3 +1065,9 @@ For two certified partition families of the same gains, original coordinates bec
 Two-partition conserved fixed-comparator regret is exactly min-cost flow with signed costs and residual dual potentials. 900 finite fixtures,609 admitted,291 infeasible,30177 allocations; no physical gain admission or mixed helicity closure.
 
 [Proof and source ledger](../../proofs/Portfolio81OptimalRealization20261214.md).
+
+### Portfolio pass 82 — adaptive realization (14 December 2026)
+
+Finite history-complete experiment planning now admits an exact positive-cost adversarial-successor strategy or losing trap (802 systems). This is a selected resource/experiment receiver, not physical control or NS regularity. The two-partition conserved-regret result remains admitted only on its original gain carrier.
+
+[Proof and source ledger](../../proofs/Portfolio82AdaptiveRealization20261214.md).

@@ -642,3 +642,9 @@ Original balanced repair now has a constructive protected-read witness or signed
 Original protected repair has a unique weighted optimum on the admitted balanced kernel, with exact energy split along feasible perturbations. Bank-sensitive proof guards preserve inventory-relative replay, not physical margin.
 
 [Proof and source ledger](../../proofs/Portfolio81OptimalRealization20261214.md).
+
+### Portfolio pass 82 — adaptive realization (14 December 2026)
+
+The original weighted protected optimum admits an exact incremental lock update via the constrained tangent and a positive scalar Schur payment. A zero tangent distinguishes redundant from inconsistent requirements. No physical margin follows.
+
+[Proof and source ledger](../../proofs/Portfolio82AdaptiveRealization20261214.md).
