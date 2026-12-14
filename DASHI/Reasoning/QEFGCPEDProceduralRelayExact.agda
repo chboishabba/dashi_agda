@@ -13,6 +13,7 @@ import DASHI.Core.AttributedSourceCore as Attribution
 import DASHI.Reasoning.TypedMemeCompiler as Meme
 import DASHI.Reasoning.SFMVerifiedClaimPresentation as SFM
 import DASHI.Core.ConsumerDescentMinimalObserverExact as Descent
+import DASHI.Core.SequentialRelationalExperimentPlannerExact as Relational
 import DASHI.Reasoning.TypedHyperfabricCore as Hyper
 import DASHI.Moonshine.OggSSPMonster3BSelectedGF729WeldExact as Field
 import DASHI.Moonshine.Monster3BAtlasGF729LeanReceiptExact as FieldLean
@@ -1021,3 +1022,97 @@ module RecursiveWitness
       dominates other w o success =
         trans (maximal w (conditionalSuccessRequiresFibre other w o success))
           (cong just (proj₂ (proj₂ (ConditionalBroker.sound other w o success))))
+
+
+    -- Existing relational world planner, specialized to retained relay
+    -- witnesses. DASHI extension: public experiment planning and selective
+    -- disclosure share the same declared policy and live-world fibre.
+    -- This is a support-level statement, not probabilistic noninterference
+    -- or authorization to perform a physical intervention.
+    module WithRelationalExperiments {Experiment Observation : Set}
+      (system : Relational.RelationalExperimentSystem Witness Experiment Observation)
+      where
+
+      Predicts : Witness → Experiment → Observation → Set
+      Predicts = Relational.predicts system
+
+      Closed : (Witness → Set) → Set
+      Closed live = ∀ x y → live x → live y → demand x ≡ demand y
+
+      Refined : (Witness → Set) → Experiment → Observation → Witness → Set
+      Refined = Relational.RefineByOutcome system
+
+      -- All realizable outcome fibres close iff no demand-disagreeing
+      -- pair of live witnesses has a common predicted observation.
+      OneShotCloses : (Witness → Set) → Experiment → Set
+      OneShotCloses live e = (o : Observation) → Closed (Refined live e o)
+
+      SharedOutcomeAgreement : (Witness → Set) → Experiment → Set
+      SharedOutcomeAgreement live e =
+        (x y : Witness) (o : Observation) →
+        live x → live y → Predicts x e o → Predicts y e o →
+        demand x ≡ demand y
+
+      oneShotToAgreement : ∀ {live e} →
+        OneShotCloses live e → SharedOutcomeAgreement live e
+      oneShotToAgreement closes x y o lx ly px py =
+        closes o x y (lx , px) (ly , py)
+
+      agreementToOneShot : ∀ {live e} →
+        SharedOutcomeAgreement live e → OneShotCloses live e
+      agreementToOneShot agree o x y lx ly =
+        agree x y o (proj₁ lx) (proj₁ ly) (proj₂ lx) (proj₂ ly)
+
+      oneShotPlan : ∀ {live e} → OneShotCloses live e →
+        Relational.SequentialRelationalPlan system demand live
+      oneShotPlan {e = e} closes =
+        Relational.runThen e (λ o possible →
+          Relational.closeRelationalConsumer (closes o))
+
+      -- A conclusion on a refined fibre needs an actual compatible
+      -- witness to avoid vacuous closure on an impossible outcome.
+      realisedConclusion : ∀ {live e o} →
+        Relational.RelationalOutcomePossible system live e o →
+        Closed (Refined live e o) →
+        Σ Outcome (λ value → (w : Witness) →
+          Refined live e o w → demand w ≡ value)
+      realisedConclusion (w , receipt) closes =
+        demand w , λ v lv → closes v w lv receipt
+
+      -- Each declared public experiment has the same outcome support
+      -- on policy-equivalent worlds. Real observations may be set-valued.
+      Total : Set
+      Total = (w : Witness) (e : Experiment) →
+        Σ Observation (Predicts w e)
+
+      PolicySupport : Set
+      PolicySupport = (x y : Witness) (e : Experiment) (o : Observation) →
+        permittedView x ≡ permittedView y →
+        Predicts x e o → Predicts y e o
+
+      -- An adaptive, guaranteed consumer-closing plan cannot separate a
+      -- protected distinction using only policy-support-safe probes.
+      -- The proof follows one common possible observation at every node.
+      publicPlanRequiresDescent :
+        Total → PolicySupport → ∀ {live} →
+        Relational.SequentialRelationalPlan system demand live →
+        (x y : Witness) → live x → live y →
+        permittedView x ≡ permittedView y → demand x ≡ demand y
+      publicPlanRequiresDescent total support
+        (Relational.closeRelationalConsumer closes) x y lx ly same =
+        closes x y lx ly
+      publicPlanRequiresDescent total support
+        (Relational.runThen e next) x y lx ly same
+        with total x e
+      ... | o , px =
+        publicPlanRequiresDescent total support
+          (next o (x , lx , px)) x y
+          (lx , px) (ly , support x y e o same px) same
+
+      blockedPublicPlan : Total → PolicySupport → ∀ {live} →
+        (x y : Witness) → live x → live y →
+        permittedView x ≡ permittedView y →
+        (demand x ≡ demand y → ⊥) →
+        Relational.SequentialRelationalPlan system demand live → ⊥
+      blockedPublicPlan total support x y lx ly same different plan =
+        different (publicPlanRequiresDescent total support plan x y lx ly same)
