@@ -895,3 +895,63 @@ module PairedDualLine where
   pairExact : (h : Hist.Hist) →
     Dual.three * Hist.h0 h - Syndrome.mass h ≡ Hist.u h
   pairExact (Hist.hist a b c) = Ring.solve (a ∷ b ∷ c ∷ [])
+
+
+------------------------------------------------------------------------
+-- Present nuclear observation is not future-complete under the
+-- original Yijing trigram exchange. Reopen using actual line reads.
+-- This is a finite symbolic operator theorem, not divination authority.
+------------------------------------------------------------------------
+
+import DASHI.Biology.DASHIYijingRelationalOperatorsExact as YijingOps
+import DASHI.Biology.DASHIYijingTernaryDivinationExact as YijingCarrier
+import DASHI.Biology.TriadicKernelLiftQuotientExact as YijingTrit
+
+module NuclearFutureObservation where
+
+  Hex : Set
+  Hex = YijingCarrier.TernaryHexagram
+
+  observe : Hex → Hex × Hex
+  observe x = YijingOps.nuclearHexagram x ,
+    YijingOps.nuclearHexagram (YijingOps.exchangeTrigrams x)
+
+  reopen : Hex × Hex → Hex
+  reopen (u , v) =
+    YijingOps.lineAt YijingOps.lineThree v Vec.∷
+    YijingOps.lineAt YijingOps.lineOne u Vec.∷
+    YijingOps.lineAt YijingOps.lineTwo u Vec.∷
+    YijingOps.lineAt YijingOps.lineThree u Vec.∷
+    YijingOps.lineAt YijingOps.lineSix u Vec.∷
+    YijingOps.lineAt YijingOps.lineTwo v Vec.∷ Vec.[]
+
+  reopenExact : (x : Hex) → reopen (observe x) ≡ x
+  reopenExact (a Vec.∷ b Vec.∷ c Vec.∷ d Vec.∷ e Vec.∷ f Vec.∷ Vec.[]) = refl
+
+  futureInjective : (x y : Hex) → observe x ≡ observe y → x ≡ y
+  futureInjective x y eq =
+    trans (sym (reopenExact x)) (trans (cong reopen eq) (reopenExact y))
+
+  x0 x1 : Hex
+  x0 = YijingTrit.negativeTrit Vec.∷ YijingTrit.negativeTrit Vec.∷
+    YijingTrit.negativeTrit Vec.∷ YijingTrit.negativeTrit Vec.∷
+    YijingTrit.negativeTrit Vec.∷ YijingTrit.negativeTrit Vec.∷ Vec.[]
+  x1 = YijingTrit.positiveTrit Vec.∷ YijingTrit.negativeTrit Vec.∷
+    YijingTrit.negativeTrit Vec.∷ YijingTrit.negativeTrit Vec.∷
+    YijingTrit.negativeTrit Vec.∷ YijingTrit.negativeTrit Vec.∷ Vec.[]
+
+  samePresent : YijingOps.nuclearHexagram x0 ≡ YijingOps.nuclearHexagram x1
+  samePresent = refl
+
+  differentFuture :
+    YijingOps.nuclearHexagram (YijingOps.exchangeTrigrams x0) ≡
+    YijingOps.nuclearHexagram (YijingOps.exchangeTrigrams x1) → ⊥
+  differentFuture ()
+
+  futureRefinement : Guide.ConsumerGuidedRefinement
+    YijingOps.nuclearHexagram observe
+    (λ x → YijingOps.nuclearHexagram (YijingOps.exchangeTrigrams x))
+  futureRefinement = Guide.consumerGuidedRefinement
+    (Guide.strictProjectionRefinement proj₁ (λ _ → refl)
+      x0 x1 samePresent (λ eq → differentFuture (cong proj₂ eq)))
+    differentFuture
