@@ -1,0 +1,22 @@
+@startuml
+title Original primitive syntomic proof flow
+skinparam monochrome true
+rectangle "Original monic overlap\nBoth root maps" as O
+rectangle "Three bar levels\nOrdinary complete intersections" as B
+rectangle "Finite divided-power producer\nFiltration and divided Frobenius" as F
+rectangle "Source cycles at h" as S
+rectangle "Shared original source witness\nCycle and precision equations" as R
+rectangle "Primitive demand at M" as T
+rectangle "Member: reopen residual" as W
+rectangle "Nonmember: sufficient nonvanishing\nOnly with normalized mark" as X
+rectangle "Hodge-only quotient\nKilled by 25" as H
+O --> B
+B --> F
+F --> R
+S <--> R
+R <--> T
+R --> W
+R --> X
+O ..> H : omit Frobenius
+H ..> R : not a replacement
+@enduml
