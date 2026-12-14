@@ -58,6 +58,11 @@ def counts(A,b,c,cap=27):
 def phase(A,b,c,x):return tuple((np.einsum('i,kij,j->k',x,A,x)+b@x+c)%3)
 
 
+def observer_rank(A,b):
+    m,n=b.shape
+    return rank(np.vstack((A.reshape(m*n,n),b)))
+
+
 def reopen(A,b,c,target,cap=27):
     target=tuple(target);m,n=b.shape
     if not counts(A,b,c,cap)[0].get(target):return None
@@ -131,22 +136,32 @@ def explicit(A,b,c):
 
 
 def main():
-    rng=np.random.default_rng(369);cases=points=witnesses=0
+    rng=np.random.default_rng(369);cases=points=witnesses=kernel_checks=0
     for n in range(0,5):
         for _ in range(40):
             m=int(rng.integers(1,4));A=rng.integers(0,3,(m,n,n));A=(A+A.transpose(0,2,1))%3
             b=rng.integers(0,3,(m,n));c=rng.integers(0,3,m)
             h,_,_=counts(A,b,c);ref=explicit(A,b,c);assert h==ref
             h2,w,_=block_counts(A,b,c);assert h2==ref and set(w)==set(ref)
-            cases+=1;points+=3**n;witnesses+=len(w)
-    print('PASS',cases,'joint systems;',points,'explicit points;',witnesses,'joint witnesses',flush=True)
+            coeff=[np.array(t,dtype=np.int64) for t in product(range(3),repeat=n)]
+            vals={tuple(t):phase(A,b,c,t) for t in coeff}
+            actual={tuple(v) for v in coeff if all(vals[tuple(t)]==vals[tuple((t+v)%3)] for t in coeff)}
+            predicted={tuple(v) for v in coeff if not np.any(A@v%3) and not np.any(b@v%3)}
+            assert actual==predicted and len(actual)==3**(n-observer_rank(A,b))
+            cases+=1;points+=3**n;witnesses+=len(w);kernel_checks+=len(coeff)
+    print('PASS',cases,'joint systems;',points,'explicit points;',witnesses,'joint witnesses;',kernel_checks,'common-kernel checks',flush=True)
     # Original rank-nine carrier: two independent nonlinear phases, third
     # either their sum or sum+1. All pair marginals are identical.
     n=9;A=np.zeros((3,n,n),dtype=np.int64);b=np.zeros((3,n),dtype=np.int64);c=np.zeros(3,dtype=np.int64)
     A[0,1,1]=A[1,4,4]=1;b[0,0]=b[1,3]=1;A[2]=A[0]+A[1];b[2]=b[0]+b[1]
     h,lines,r=counts(A,b,c,9);assert r==2 and lines==4 and len(h)==9
     assert all(v==3**7 and p[2]==(p[0]+p[1])%3 for p,v in h.items())
-    c[2]=1;g,_,_=counts(A,b,c,9);assert not set(h)&set(g)
+    assert observer_rank(A,b)==4 and h==explicit(A,b,c)
+    c[2]=1;g,_,_=counts(A,b,c,9);assert not set(h)&set(g) and g==explicit(A,b,c)
+    # Full mixed Fourier direction: a+b-c is constant 0 vs -1.
+    def mixed(H):
+        return tuple(sum(v for p,v in H.items() if (p[0]+p[1]-p[2])%3==t) for t in range(3))
+    assert mixed(h)==(3**9,0,0) and mixed(g)==(0,0,3**9)
     for i,j in [(0,1),(0,2),(1,2)]:
         for a,bv in product(range(3),repeat=2):assert sum(v for p,v in h.items() if (p[i],p[j])==(a,bv))==sum(v for p,v in g.items() if (p[i],p[j])==(a,bv))==3**7
     try:counts(A,b,c,8)
@@ -159,6 +174,7 @@ def main():
     for i in range(n):A[i%3,i,i]=1
     for i in range(0,n-1,3):A[(i+1)%3,i,i+1]=A[(i+1)%3,i+1,i]=2
     h,w,blocks=block_counts(A,b,c);g,lines,r=counts(A,b,c);assert h==g and len(h)==27 and r==3
+    assert observer_rank(A,b)==95
     for p,x in w.items():
         states=np.concatenate(([0],x,[0]));u=np.diff(states)%3
         assert len(u)==96 and np.array_equal((states[:-1]+u)%3,states[1:]) and phase(A,b,c,x)==p
