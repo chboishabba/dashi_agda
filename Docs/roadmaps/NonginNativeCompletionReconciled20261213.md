@@ -2167,3 +2167,125 @@ Clay promotion. Remaining: promoted stage admission with actual
 cross-scale trace, explicit consumer-dependent zero-mode/signed
 phase and nonlinear closure, source-row dual reopening and
 incremental acquisition, kernel acceptance.
+
+
+## Guarded cross-scale future observations and actual weighted macro traces
+
+14 December 2026. Johl Brown / DASHI, ChatGPT-assisted. Entry
+6ba958cfe7927d33855b4ddcee5a9a7e9eefa96e. User supplied the recursive
+geometry and symbolic-composition summaries, including direct 78-card
+versus composed lenses and the selected 24-macro example. This tranche
+advances the mathematical branch, not the HTML. Reuse original
+[TypedDependencyCore](../../DASHI/Core/TypedDependencyCore.agda),
+[AdmissibleReachability](../../DASHI/Core/AdmissibleReachability.agda),
+[FutureObservationLanguageQuotientExact](../../DASHI/Core/FutureObservationLanguageQuotientExact.agda),
+the existing Clocked/CompositionalOrdinal in IndexedHistoryOverlapExact,
+and the prior affine quadratic future closure. Original stage roles,
+ten-state carrier and Tarot authority boundaries remain unchanged.
+Latest [QEF/GCPED #1598](https://github.com/chboishabba/dashi_agda/pull/1598)
+head 1d06aadd9ddba8224d01089bd88d1cb37424d4d8, actual controlling
+roadmap and original HalfChartNineRingQuotientExact chronological
+order read. Johl Brown/DASHI original geometry, DuPont source relay,
+Redding converse preserved separately. Classical Gaussian elimination,
+affine pullback and finite transition partition refinement are prior
+mathematics. No new source QEF predicates or historical interpretations.
+
+### Exact guard-aware quadratic future closure
+
+Finite list of tagged full F3 coefficient charts X_s of dimensions n_s.
+Deterministic labelled action g:s->t is the rectangular affine map
+Mx+c restricted to a declared affine domain G=(R x=d). Tags and
+present query values are observable. These are assumptions on an
+already acquired chart and its actual action; no inference of guard
+from ordinal, Tarot, or geometry. For a word w, its domain of
+definition D_w in the starting chart is empty or affine, by induction.
+For a suffix domain D=(E y=f), preceding action g gives
+D'=G intersect {x:E M x=f-E c}. Canonical augmented RREF keys each
+nonempty domain, separate by chart. Empty domains supply identically
+zero features and may be omitted. Pull the quadratic q through the
+same map:
+A'=M^T A M, b'=M^T(b+2 A c), e'=c^T A c+b^T c+e.
+Unlike equality-only total-action closure, constants MUST be kept:
+masking different constants changes the function on a proper domain.
+
+For every original query at the destination of a word, retain its
+masked pullback 1_Dw(x) q(w x), together with the definedness feature
+1_Dw(x) (the constant-one query). Equality of these features for all
+words is precisely equality of deterministic future observation
+languages, with chart tags observable. Undefined is distinct from
+defined zero. For every (source chart, canonical domain) maintain a
+basis of full quadratic coefficient vectors. Pulling through an action
+is linear within each fixed domain and maps it to one new domain.
+Therefore expanding only newly independent basis rows yields closure:
+dependent rows and all their future pulls remain in the generated span
+by linearity. Every admitted row retains an actual query and action
+word. Basis equality implies all future feature equality; the converse
+holds because basis features themselves are actual future observations.
+This realizes the original future-equivalence kernel, not a replacement
+definition. Empty chart inventories, invalid guards and nondeterministic
+actions require their own acceptance boundary.
+
+For a chart of dimension n the per-domain coefficient dimension is
+(n+1)(n+2)/2. The number of possible nonempty affine domains is
+sum_{k=0}^n 3^(n-k) [n choose k]_3. Thus finite stabilization and a
+bound by the number of reached domain keys times the quadratic
+dimension, summed across charts. This bound can be very large; no
+general polynomial bound in source dimension or unknown guard
+acquisition is asserted. The reference stores full symmetric matrices
+redundantly, uses exact GF3 arithmetic, and does not quotient
+polynomials vanishing on a domain; the resulting basis may have
+unnecessary rows but is still future-complete. State enumeration is
+only the small-test independent oracle, not the symbolic acquisition.
+
+### Promotion witness and geometric trace
+
+Native GuardedPromotionFixture uses original DependentActionSystem,
+AdmissibleAction, Executes and FutureObservation. Two source states
+ready(0,0) and ready(0,1) have identical current visible value.
+The declared guard requires residual one. An actual admitted action
+on the latter yields carried(0,1,1); on the former the action has no
+precondition witness. The original future-language equivalence is
+refuted by that actual one-action observation. Reopen source pair
+exactly from the promoted target. This is an illustrative guard, not
+a source-authored stage-24 gate. The future observer in the numerical
+specimen retains chart tags; native counterexample needs only the
+visible value because admission itself separates the states.
+
+The actual QEF Sign active order is 2,3,4,5,6,8,9,10,11,0, with
+Object/Interpretant offsets 4/8 on the same T12. For a start boundary,
+direction sign and n=10q+r macro advances, elapsed native ticks =
+12q plus the sum of the first r signed circular gaps. Every
+intermediate native phase retained. For Sign from t2 forward, n=24
+gives 28 steps and t6, 29 visits including seed. The path is not an
+admission proof. A single forward and reverse full traversal starting
+at t2 have equal endpoints, exact native visit histograms and hence
+equal Fourier coefficients, but distinct ordered paths. Any fixed
+pointwise projection to a nine-site carrier also has equal histograms.
+This separates zero mode, full population, ordered path and actual
+admissibility. Full geometry/action and source face/relay witnesses
+remain independent. No claim that the stage label determines all of
+these.
+
+### Acceptance
+
+New [reference checker](../../scripts/check_guarded_affine_stage.py)
+commit 1a0c947973624b8769533c8eddc25092c063c59d; executed local and
+fetched Git blob 5a5e6824be8f2a9c39c378fe77ec6c466fbbc91b match.
+Local Python/Numpy OPENBLAS_NUM_THREADS=1 timeout 90s exit 0:
+100 seeded guarded affine systems with chart dimensions 1 and 2,
+1200 tagged states, 1273 actual masked features; exact partitions
+against independent explicit deterministic refinement and every
+retained query-word checked. Promotion control dimensions 2 and 3,
+36 states and nine future classes, exact hidden-guard collision.
+6060 role/start/direction/ordinal traces (3*10*2*101), exact
+native elapsed counts and terminal phases; full forward/reverse
+population collision. Source commit 1d8c0efe59c2ef9303d6c0cf5eee49f32408e6ee
+in existing IndexedHistoryOverlapExact on the original import roots.
+No Agda/Lean kernel execution, CI, subagents, master merge, HTML
+edit or other PR edits. Native proof source only, symbolic receiver
+analytical/reference executed. Remaining: actual stage-specific
+promotion guard acquisition, arbitrary nonlinear or nondeterministic
+transitions, unbounded changing charts, affordable domain-key
+discovery, source-row dual reopening, incremental and connected
+separator acquisition, kernel acceptance. No external relay,
+physical, philosophical or Clay theorem promoted.
