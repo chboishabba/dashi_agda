@@ -85,3 +85,61 @@ Stage successor A is an order-five chart permutation, not protocol permission. S
 **Exact obstruction:** both reading orientations have the same raw ternary state (0,0), but advancing yields (1,-1) and (-1,1). Thus no function on the collapsed nine states implements the lifted successor. Moreover every antipode-equivariant raw map fixes the unique antipodal fixed point (0,0), so none induces a five-cycle moving the centre. The pointed completion distinguishes the two reading orientations without adding a spurious bit to the original dependent depth-two codec. The original nine-state codec still reconstructs its own raw states. This does not imply a five-cycle acts by field multiplication on GF(9); nonzero antipodal classes have size four, not five. Nor does it establish an action on a Monster representation or automatic evidence-gated progression.
 
 Reference replay: 35 stage-law checks, 60 oriented-law checks, all 10 pointed states, 9 raw states, 1 fixed point, explicit collapsed-centre collision and no-equivariant-lift control. Source-written Agda proofs, no kernel acceptance. Run node scripts/check_qef_gcped_antipodal_five.mjs. The original procedural renderer remains a separate schematic; the new checker emits the stage chart for future rendering. First weld commit a2c34797ed87ddc15d5946e437df40be045887da, Git UTC 2026-12-14T01:49:21Z; first reference checker 9f075eb193dd0da53d96d4e80a0fa620e8f80a61. No original donor chronology reassigned. Attached JMD - Dashi and Physics Insights.pdf could not be parsed (missing trailer/xref; alternate reader exposed zero pages); no claims taken from it.
+
+## Connected ring, star and original braid — 14 December 2026
+
+Owner: [QEFGCPEDConnectedTransportExact](../../DASHI/Reasoning/QEFGCPEDConnectedTransportExact.agda). Reproduction: [Python reference and renderer](../../scripts/check_qef_gcped_connected_transport.py). This is the source-specific weld requested by the user, not a parallel foundation. All four existing TOE/SFM aggregates import it.
+
+### Source and architectural reuse
+
+- Johl Brown / DASHI: original antipodal-five, 369 rank/depth, original selected nine-site alternating orbit and three-strand geometry (see [nine-site source and attribution](../../docs/c3-nine-site-borromean-hopf-maxcut.md), [pointed depth](PointedAntipodalDepthWeightedSynthesisP020261207.md)). The old braid is the literal donor, not merely a visual resemblance.
+- James Michael DuPont: supplied five-stage QEF_GCPED image and procedural proposal; JD Redding: converse triangle. The equal-tick synchronization, role assignment and edge restrictions are new DASHI synthesis; no source-author endorsement inferred.
+- Paper 1, [Paper 10](../papers/drafts/Paper10SignedCyclotomicMonsterDraft.md) and [directional manuscript](../papers/ResidualDirectionalArithmeticManuscript20261206.md) already contain the underlying reconstruction and phase-history discipline. Manuscript PR #1567 inspected at 85389dec0fff5d0bd30da6d1ede824d8bf1b8a68. [Paper 1](../papers/drafts/PaperDraftWorkingFolder/Paper1_Manuscript.md) owns the carrier exposition. No competing manuscript introduced.
+- Classical Chinese remainder theorem, Artin braid theory (Emil Artin, Theory of Braids, Annals of Mathematics 48 (1947), DOI 10.2307/1969218), finite group Fourier theory (Terras, DOI 10.1017/CBO9780511626265), and Serre orbit/stabilizer retain classical attribution. Original field and sheaf/hypergraph donor attribution retained in the existing QEF atlas. Source-image ambiguity, actual QEF predicate meanings, source evaluator and external relay authority remain separate.
+
+### Model, forward and reverse edges
+
+| Carrier | Forward | Retained distinction | Reverse |
+|---|---|---|---|
+| Joint clock | advance original Stage and T12 once | both clock labels | untick, tickIndex/atTick |
+| Labelled donor triple | forget role labels | four occupancy shapes + three phase-block marks | restorePhase, exact two-sided shape/mark readback |
+| Three nine-site coordinates | pack six trits into original G.X6 (three rows, three columns) | every trit | unpack |
+| Rank-3 depth-2 hypervoxel | refine with row block then column block | coarse address + fine block | fromAddress, rejoinAddress, phase decoder |
+| Pointed stage and star | one shared orientation, not two conflicting copies | stage point, role, labelled configuration | restoreFromStar/restoreFromAddress |
+| Star incidence | local site and adjacent endpoint, directed pair restriction | order of pair and incidence | reconstruct all labelled sites from direct star vertices; recover donor phase |
+| History | original phase increments and anchor | all boundary phases, framing separately | original History.incrementsRoundTrip |
+
+The 60 state clock table uses the literal old stage and T12 order, with inverse table and successor law for all 60 pairs. Standard natural-number bounded induction proves firstJointReturn (if n<60 and atTick n=initial then n=0). jointPeriod gives return at 60 for every pair. Five ticks restore the stage but not the donor configuration; twelve ticks restore the configuration but not the stage. No stage-only successor intertwiner into T12 exists (five steps of T12 have no fixed point). This is a selected scheduling convention; a nonuniform cadence is another implementation choice, not ruled out. Clock return is not actual relay permission.
+
+The original twelve labelled configurations are injective via readPhase and occupy exactly four unordered site sets. The precise pointwise occupancy equivalence is proved both ways; the three phase-block marks reopen the labelled configuration (the mark is a chart index named by the roles, not an assertion about their semantics). Under donor shift4, the role reads rotate and the mark cycles. A complete coordinate chart is 9^3=3^6=729; the donor orbit occupies only 12 of those tuples. It is a coordinate bijection to the existing field carrier, not identification of coordinate componentwise multiplication or the selected orbit with a field/group. The rank-three depth-two original address is reconstructed exactly; this is the finite radix/adic address seam, not an analytic isomorphism with a completed p-adic field.
+
+At each joint clock state, localFrameAt and localSection give actual ordered restrictions on the existing six-vertex/nine-edge star. Source and target restrictions agree on the ordered pair; distinct roles are not identified. The alternative identity-site restriction is refuted at the initial Sign/Object edge (TL != BR). The pair of opposite orientations of a role occupies the same site; orientation is independent metadata, not a second physical strand. 60 clock pairs times 3 roles times 2 orientations gives 360 ports. Pointed stage coordinate plus actual star section/address and selected role reopens each port. This is the connected ring/star interface, not a new physical action.
+
+The original History.charge with unit increment is a selected explicit example: five ticks have nonzero phase, sixty zero, and increments remain recoverable from the full boundary history. Original framing counterexample is imported: equal bare endpoints with different full-turn counts. No inference of actual source holonomy, an orientation-to-mirror identification, or actual self-posting. Repeating the original braid on the joint clock preserves its piecewise-linear separation; the existing standard Borromean closure applies to one original 12-step traversal, not automatically to a 60-step closure as the same link. No new link identification is claimed.
+
+### Introspective and test round
+
+Model -> visualize -> inspect -> formalize -> verify. The locally rendered explanatory diagram was opened and inspected; text positions were adjusted to reduce overlaps. It depicts the ring carrying a relational slice, the six-trit address at tick 0, actual donor configurations at ticks 0,5,12,60 and the complete 5x12 first-hit table. It is not a braid crossing diagram. The committed Python renderer follows the same model; the locally viewed rendering was made from extracted donor values, not from a full repo checkout.
+
+Local Python equivalent reference using literal extracted tables: 6,884 grouped assertions (729 coordinate/depth, 729 phase admission, 729 field reverse, 144 occupancy, 12 role mark/rotation, 60 clock table/successor, 3,540 smaller-period controls, 360 port readbacks, 540 ordered local restrictions, 36 exact rational segment-pair clearance, 5 negative controls). Minimum squared clearance 1. Separate connector-side replay on actual fetched donor and weld declarations: 6,116 grouped assertions, including 60 table entries, 3,540 smaller-period controls, 729 coordinate readbacks, 729 phase admissions, 144 occupancy pairs, 12 marks, 540 local restriction models and 360 port checks. No postulates or explicit holes in the new owner; no kernel claim. These are finite reference checks, not execution of Agda proof terms. The checked-in Python script is a reproducible reference; the equivalent Python functions ran locally, and its exact committed file has not been executed from a full checkout. No manual CI.
+
+Reproduce from a checkout: `python scripts/check_qef_gcped_connected_transport.py --svg /tmp/qef-connected.svg`. Optional matplotlib only for rendering; checker uses standard library and exact Fraction arithmetic. Existing source-level proof acceptance remains pending. No Lean duplicate is required for this Agda-owned finite seam; no independent Lean kernel acceptance claimed.
+
+### Max-cut and next decision
+
+| Item | Status |
+|---|---|
+| Selected joint clock and exact first return | source-written, finite reference passed |
+| Occupancy/role loss and inverse | source-written, finite reference passed |
+| Original six-coordinate to rank/depth chart | source-written, finite reference passed |
+| Actual ordered star gluing and negative identity glue | source-written, finite reference passed |
+| Pointed shared orientation and readback from star/address | source-written, finite reference passed |
+| Original braid clearance | independent exact rational reference replay passed |
+| Native Agda acceptance | open, not promoted |
+| Original eight predicates and actual evaluator/encoder | source-dependent, unchanged |
+| External ritual scheduling and actual relay execution | source-dependent, unchanged |
+| Actual QEF topological/framing or physical authority | not established; original donors retain scope |
+
+P0 for this lane is to avoid replacing these exact selected transports with another generic architecture. Next only if the original source binding supplies actual stage actions or a concrete defect appears in kernel/native validation. The change is isolated from all Clay endpoints and ESD surfaces. Quality gates: bidirectional readback, negative controls, actual donor reuse, clear plain-language visual, parent-linked documentation, attribution and explicit authority separation. These are practical quality/risk controls informed by the user's ITIL/ISO/NIST guidance, not a conformity or certification assessment.
+
+First implementation: 20bf9fc7b39e610629f41b58f3043bd9383c89f6 (Git UTC 2026-12-14T01:59:39Z); checker 4513016d71fbb69bd5933508ea710b5de8810974 (Git UTC 2026-12-14T02:03:04Z). No donor chronology reassigned.
