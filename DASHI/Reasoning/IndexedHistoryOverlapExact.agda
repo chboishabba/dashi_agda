@@ -1167,3 +1167,182 @@ module GuardedPromotionFixture where
   promotionReadback : (x r : T) →
     reopenSource (target (ready x r)) ≡ ready x r
   promotionReadback x r = refl
+
+
+------------------------------------------------------------------------
+-- Johl Brown / DASHI, ChatGPT-assisted, 14 December 2026.
+-- Coordinate receiver for the selected row/column sum + independent
+-- face-tag law in QEFGCPEDConnectedTransportExact (#1598,
+-- 1d06aadd9ddba8224d01089bd88d1cb37424d4d8).
+-- Do not import that unmerged branch. Reuse the common original T18,
+-- Grothendieck, boundary-anchored mediation and carry owners here.
+-- The chosen law is not a general semantic face law.
+------------------------------------------------------------------------
+import DASHI.Reasoning.TrialecticThreeCellHyperformSynthesisExact as CarryCell
+import DASHI.Reasoning.TrialecticGrothendieckThreeCellDescentExact as CarryGroth
+import DASHI.Reasoning.TrialecticGrothendieckBoundaryAnchoredMediationExact as CarryAnchor
+import DASHI.Reasoning.TrialecticThreeCellCarryDepthExact as CarryDepth
+import DASHI.Reasoning.TrialecticBoundaryFaceNonfactorabilityExact as CarryFace
+import DASHI.Foundations.Base369Ternary27HypervoxelFabricGeometryExact as CarryCube
+import DASHI.Foundations.SSPTritCarrier as CarrySSP
+
+module SelectedMediatedCarryFibre where
+
+  T : Set
+  T = CarrySSP.SSPTrit
+
+  C : Set
+  C = CarryCell.TrialecticBasis3Cell
+
+  fromSSP : T → Base.TriTruth
+  fromSSP CarrySSP.sspNegOne = Base.tri-high
+  fromSSP CarrySSP.sspZero = Base.tri-low
+  fromSSP CarrySSP.sspPosOne = Base.tri-mid
+
+  toSSP : Base.TriTruth → T
+  toSSP Base.tri-low = CarrySSP.sspZero
+  toSSP Base.tri-mid = CarrySSP.sspPosOne
+  toSSP Base.tri-high = CarrySSP.sspNegOne
+
+  fromTo : (x : Base.TriTruth) → fromSSP (toSSP x) ≡ x
+  fromTo Base.tri-low = refl
+  fromTo Base.tri-mid = refl
+  fromTo Base.tri-high = refl
+
+  toFrom : (x : T) → toSSP (fromSSP x) ≡ x
+  toFrom CarrySSP.sspNegOne = refl
+  toFrom CarrySSP.sspZero = refl
+  toFrom CarrySSP.sspPosOne = refl
+
+  subtotal : T → T → Base.TriTruth
+  subtotal a b = F.triAdd (fromSSP a) (fromSSP b)
+
+  sum3 : T → T → T → T
+  sum3 a b c = toSSP (F.triAdd (subtotal a b) (fromSSP c))
+
+  missing : T → T → T → T
+  missing a b s = toSSP (F.triAdd (F.triNeg (subtotal a b)) (fromSSP s))
+
+  recoverMissing : (a b c : T) → missing a b (sum3 a b c) ≡ c
+  recoverMissing a b c
+    rewrite fromTo (F.triAdd (subtotal a b) (fromSSP c))
+          | Syndrome.cancelTrit (subtotal a b) (fromSSP c)
+          | toFrom c = refl
+
+  restoreSum : (a b s : T) → sum3 a b (missing a b s) ≡ s
+  restoreSum a b s
+    rewrite fromTo (F.triAdd (F.triNeg (subtotal a b)) (fromSSP s))
+          | Syndrome.restoreTrit (subtotal a b) (fromSSP s)
+          | toFrom s = refl
+
+  tag : CarryFace.TriadicFaceRelation → T
+  tag CarryFace.reciprocalFace = CarrySSP.sspPosOne
+  tag CarryFace.underdeterminedFace = CarrySSP.sspZero
+  tag CarryFace.coerciveFace = CarrySSP.sspNegOne
+
+  untag : T → CarryFace.TriadicFaceRelation
+  untag CarrySSP.sspPosOne = CarryFace.reciprocalFace
+  untag CarrySSP.sspZero = CarryFace.underdeterminedFace
+  untag CarrySSP.sspNegOne = CarryFace.coerciveFace
+
+  untagTag : (f : CarryFace.TriadicFaceRelation) → untag (tag f) ≡ f
+  untagTag CarryFace.reciprocalFace = refl
+  untagTag CarryFace.underdeterminedFace = refl
+  untagTag CarryFace.coerciveFace = refl
+
+  tagUntag : (t : T) → tag (untag t) ≡ t
+  tagUntag CarrySSP.sspPosOne = refl
+  tagUntag CarrySSP.sspZero = refl
+  tagUntag CarrySSP.sspNegOne = refl
+
+  Source : Set
+  Source = CarryCell.StructuredBoundaryCoordinates × CarryFace.TriadicFaceRelation
+
+  record Residual16 : Set where
+    constructor residual16
+    field
+      a b : C
+      cz : T
+      sab sbc sca : C
+
+  project : Source → C
+  project (CarryCell.structured-boundary-coordinates a b c sab sbc sca , f) =
+    CarryCube.ternary27Point
+      (sum3 (CarryCube.x a) (CarryCube.x b) (CarryCube.x c))
+      (sum3 (CarryCube.y a) (CarryCube.y b) (CarryCube.y c))
+      (tag f)
+
+  pack : Source → C × Residual16
+  pack src@(CarryCell.structured-boundary-coordinates a b c sab sbc sca , f) =
+    project src , residual16 a b (CarryCube.z c) sab sbc sca
+
+  reopen : C × Residual16 → Source
+  reopen (CarryCube.ternary27Point sx sy sf , residual16 a b cz sab sbc sca) =
+    CarryCell.structured-boundary-coordinates a b
+      (CarryCube.ternary27Point
+        (missing (CarryCube.x a) (CarryCube.x b) sx)
+        (missing (CarryCube.y a) (CarryCube.y b) sy) cz)
+      sab sbc sca , untag sf
+
+  reopenExact : (src : Source) → reopen (pack src) ≡ src
+  reopenExact (CarryCell.structured-boundary-coordinates a b
+      (CarryCube.ternary27Point cx cy cz) sab sbc sca , f)
+    rewrite recoverMissing (CarryCube.x a) (CarryCube.x b) cx
+          | recoverMissing (CarryCube.y a) (CarryCube.y b) cy
+          | untagTag f = refl
+
+  packExact : (p : C × Residual16) → pack (reopen p) ≡ p
+  packExact (CarryCube.ternary27Point sx sy sf , residual16 a b cz sab sbc sca)
+    rewrite restoreSum (CarryCube.x a) (CarryCube.x b) sx
+          | restoreSum (CarryCube.y a) (CarryCube.y b) sy
+          | tagUntag sf = refl
+
+  exactChart : Tower.FibreEquivalence Source (C × Residual16)
+  exactChart = Tower.fibreEquivalence pack reopen reopenExact packExact
+
+  sourceCoordinates : CarryCell.StructuredTrialecticState → Source
+  sourceCoordinates s = CarryCell.compatibleBoundaryToCoordinates
+    (CarryCell.structuredBoundary s) , CarryCell.triadicFace s
+
+  sourceState : Source → CarryCell.StructuredTrialecticState
+  sourceState (b , f) = CarryCell.structured-trialectic-state
+    (CarryCell.coordinatesToCompatibleBoundary b) f
+
+  stateReadback : (s : CarryCell.StructuredTrialecticState) →
+    sourceState (sourceCoordinates s) ≡ s
+  stateReadback (CarryCell.structured-trialectic-state b f)
+    rewrite CarryCell.boundaryCoordinatesRoundTrip b = refl
+
+  -- The coordinate version of the selected #1598 law. Actual supplied
+  -- mediation and all three edge identities remain in the original
+  -- boundary-anchored gluing witness, not in a Boolean inferred from y.
+  law : CarryGroth.FaceMediationLaw
+  law b f y = y ≡ project (CarryCell.compatibleBoundaryToCoordinates b , f)
+
+  Section : Set₁
+  Section = CarryGroth.GrothendieckFaceMediatedSection law
+
+  carry : (d : Nat) (s : Section) →
+    CarryDepth.TrialecticCellCarryStep d
+      (CarryGroth.mediatedStructuredState s)
+      (CarryAnchor.toBoundaryAnchoredSecondOrderCellGluing s)
+  carry d s = CarryDepth.promoteWithFaceGluing d
+    (CarryGroth.mediatedStructuredState s)
+    (CarryAnchor.toBoundaryAnchoredSecondOrderCellGluing s)
+
+  residual : Section → Residual16
+  residual s = proj₂ (pack (sourceCoordinates (CarryGroth.mediatedStructuredState s)))
+
+  reopenCarry : (d : Nat) (s : Section) →
+    reopen (CarryDepth.nextDepthCell (carry d s) , residual s) ≡
+      sourceCoordinates (CarryDepth.retainedSource (carry d s))
+  reopenCarry d s =
+    trans (cong (λ y → reopen (y , residual s)) (CarryGroth.faceMediation s))
+      (reopenExact (sourceCoordinates (CarryGroth.mediatedStructuredState s)))
+
+  reopenWholeState : (d : Nat) (s : Section) →
+    sourceState (reopen (CarryDepth.nextDepthCell (carry d s) , residual s)) ≡
+      CarryDepth.retainedSource (carry d s)
+  reopenWholeState d s =
+    trans (cong sourceState (reopenCarry d s))
+      (stateReadback (CarryDepth.retainedSource (carry d s)))
