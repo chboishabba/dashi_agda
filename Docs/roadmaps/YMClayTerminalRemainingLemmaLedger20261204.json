@@ -3229,5 +3229,15 @@
     "validation": "18554 executed exact rational/Q8 assertions plus 11837 TG150; 2735f1d689ec77b7f628ffb6b01e0443188cae37; no continuous integration/kernel",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "latestMidpointVirialTG152": {
+    "entryHead": "4b0faa72b36614e2768a30d1c5f4cf82cfc15c3f",
+    "owner": "Docs/physics/YMClayP408MidpointVirial20261214.md",
+    "status": "partialPaid",
+    "derived": "Middle Ward cancellation, mixed exterior kinetic term and exact simple SU2 loop insertion by zonal multipliers",
+    "remaining": "B2/L5 combined signed Gram at late pins or direct P.408. OG5 scope unchanged.",
+    "validation": "SymPy, eight continuous S3 fixtures, reflected star and 32 zonal controls. 9912d05565c8a1babea7ad0c25b54dbc77027e84. No kernel or full Wilson integration.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }
