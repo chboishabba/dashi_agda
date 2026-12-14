@@ -1,0 +1,317 @@
+module DASHI.Reasoning.QEFGCPEDProceduralRelayExact where
+
+-- Source: DuPont, Redding and TritWise, supplied December 2026 X thread.
+-- See QEFGCPEDSourceAtlasExact and Docs/roadmaps/QEFGCPEDProceduralRelay20261214.md.
+-- DASHI extension: typed protocol, exact-view converse, procedural topology,
+-- selected quote observation, and candidate decimal continuation.
+-- No claim that the unpublished source predicates or operator have been recovered.
+
+open import DASHI.Core.Prelude
+open import Agda.Builtin.Maybe using (Maybe; just; nothing)
+import DASHI.Reasoning.QEFGCPEDSourceAtlasExact as Sources
+import DASHI.Reasoning.TypedMemeCompiler as Meme
+import DASHI.Reasoning.SFMVerifiedClaimPresentation as SFM
+import DASHI.Reasoning.TypedHyperfabricCore as Hyper
+import DASHI.Unified.Relate369HyperfabricPantsTOEExact as Pants
+import DASHI.Moonshine.OggSSPMonster3BSelectedGF729WeldExact as Field
+import DASHI.Moonshine.Monster3BAtlasGF729LeanReceiptExact as FieldLean
+import DASHI.Moonshine.Monster3BFiniteHeisenbergGeneratorsExact as G
+import DASHI.Mathematics.Complexity.CodedFiniteStandardMachineExact as Coded
+import DASHI.Mathematics.Complexity.PNotEqualsNPFiniteSelfSpecializingCodeExact as Code
+import DASHI.Mathematics.Complexity.PNotEqualsNPCodedQuoteSensitiveKleeneExact as Quote
+import DASHI.Mathematics.Complexity.PNotEqualsNPLiteralCookQuotationSelfInputNoGoExact
+import DASHI.Foundations.CanonicalProvenancePromotion as Provenance
+import DASHI.Interop.KantRuntimeObservationExact as Kant
+import DASHI.Algebra.Trit as Trit
+
+------------------------------------------------------------------------
+-- Eight slots, not eight invented predicates. One evaluator. Partial
+-- evaluation is represented explicitly; failure is not a fixed point.
+------------------------------------------------------------------------
+
+data Slot : Set where
+  c1 c2 c3 c4 c5 c6 c7 c8 : Slot
+
+slots : List Slot
+slots = c1 ∷ c2 ∷ c3 ∷ c4 ∷ c5 ∷ c6 ∷ c7 ∷ c8 ∷ []
+
+record Challenge (Term Encoding : Set) : Set₁ where
+  field
+    evaluate : Term → Maybe Encoding
+    encode : Term → Encoding
+    constraint : Slot → Term → Set
+
+record SelfEvaluation {Term Encoding : Set}
+  (C : Challenge Term Encoding) (p : Term) : Set where
+  field
+    returnsEncoding : Challenge.evaluate C p ≡ just (Challenge.encode C p)
+
+record Accepted {Term Encoding : Set}
+  (C : Challenge Term Encoding) (p : Term) : Set where
+  field
+    selfEvaluation : SelfEvaluation C p
+    everyConstraint : (i : Slot) → Challenge.constraint C i p
+
+-- No assumption that an arbitrary program terminates or satisfies the slots.
+nothingNotJust : ∀ {A : Set} {x : A} → nothing ≡ just x → ⊥
+nothingNotJust ()
+
+failedEvaluationCannotAccept : ∀ {Term Encoding}
+  {C : Challenge Term Encoding} {p : Term} →
+  Challenge.evaluate C p ≡ nothing → Accepted C p → ⊥
+failedEvaluationCannotAccept failed accepted =
+  nothingNotJust (trans (sym failed)
+    (SelfEvaluation.returnsEncoding (Accepted.selfEvaluation accepted)))
+
+-- The actual source evaluator must be bound, not inferred from a donor.
+record SourceBinding (Term Encoding : Set) : Set₁ where
+  field
+    challenge : Challenge Term Encoding
+    evaluatorReference encodingReference : String
+    constraintReference : Slot → String
+    sourceSpecificationReceipt : Set
+    receipt : sourceSpecificationReceipt
+
+------------------------------------------------------------------------
+-- Reuse actual quote-sensitive construction. This is an observation of
+-- quotation, not a proof of literal full serialization or all eight slots.
+------------------------------------------------------------------------
+
+QuoteTerm : Set
+QuoteTerm = Code.Program Coded.CodedFiniteStandardTM
+
+quoteEval : QuoteTerm → Maybe Quote.CodedQuoteObservation
+quoteEval p = Code.run1 Quote.codedQuoteSensitiveSemantics p tt
+
+quoteEncode : QuoteTerm → Quote.CodedQuoteObservation
+quoteEncode = Quote.observeQuotedProgram
+
+quoteWitness : (machine : Coded.CodedFiniteStandardTM) →
+  quoteEval (Quote.codedQuoteSensitiveFixedPoint machine) ≡
+  just (quoteEncode (Quote.codedQuoteSensitiveFixedPoint machine))
+quoteWitness = Quote.codedFixedPointObservesOwnQuotation
+
+quoteChallenge : (Slot → QuoteTerm → Set) →
+  Challenge QuoteTerm Quote.CodedQuoteObservation
+quoteChallenge predicates = record
+  { evaluate = quoteEval ; encode = quoteEncode ; constraint = predicates }
+
+quoteCandidate : (predicates : Slot → QuoteTerm → Set) →
+  (machine : Coded.CodedFiniteStandardTM) →
+  SelfEvaluation (quoteChallenge predicates) (Quote.codedQuoteSensitiveFixedPoint machine)
+quoteCandidate predicates machine = record { returnsEncoding = quoteWitness machine }
+
+quoteAcceptsOnlyWithSlots : (predicates : Slot → QuoteTerm → Set) →
+  (machine : Coded.CodedFiniteStandardTM) →
+  ((i : Slot) → predicates i (Quote.codedQuoteSensitiveFixedPoint machine)) →
+  Accepted (quoteChallenge predicates) (Quote.codedQuoteSensitiveFixedPoint machine)
+quoteAcceptsOnlyWithSlots predicates machine allSlots = record
+  { selfEvaluation = quoteCandidate predicates machine ; everyConstraint = allSlots }
+
+------------------------------------------------------------------------
+-- Five stages, exact labels and stage-indexed transitions. Reading observes
+-- the result; canticle requires all slots and independent check evidence;
+-- dismissal requires separate publication and next-challenge link evidence.
+-- These are DASHI transition assignments, not asserted source definitions.
+------------------------------------------------------------------------
+
+data Stage : Set where
+  invitation psalmody reading canticle dismissal : Stage
+
+stageOrder : List Stage
+stageOrder = invitation ∷ psalmody ∷ reading ∷ canticle ∷ dismissal ∷ []
+
+stageLabel : Stage → String
+stageLabel invitation = "I. INVITATION"
+stageLabel psalmody = "II. PSALMODY - SIGN"
+stageLabel reading = "III. READING - OBJECT"
+stageLabel canticle = "IV. CANTICLE - INTERPRETANT"
+stageLabel dismissal = "V. DISMISSAL - RELAY"
+
+stageDescription : Stage → String
+stageDescription invitation = "Call to participate"
+stageDescription psalmody = "Poetic response as sign"
+stageDescription reading = "Text / witness as object"
+stageDescription canticle = "Communal song as living interpretant"
+stageDescription dismissal = "Send forth as relay"
+
+record RelayPolicy (Term Encoding : Set) : Set₁ where
+  field
+    IndependentlyChecked : Term → Encoding → Set
+    Published : Term → Encoding → Set
+    NextChallenge : Set
+    NextLink : Term → Encoding → NextChallenge → Set
+
+data Relay {Term Encoding : Set} (C : Challenge Term Encoding)
+  (R : RelayPolicy Term Encoding) (p : Term) : Stage → Set where
+  invite : Relay C R p invitation
+  produce : Relay C R p invitation → Relay C R p psalmody
+  readWitness : Relay C R p psalmody → SelfEvaluation C p → Relay C R p reading
+  interpret : Relay C R p reading →
+    ((i : Slot) → Challenge.constraint C i p) →
+    RelayPolicy.IndependentlyChecked R p (Challenge.encode C p) →
+    Relay C R p canticle
+  sendForth : Relay C R p canticle →
+    RelayPolicy.Published R p (Challenge.encode C p) →
+    (next : RelayPolicy.NextChallenge R) →
+    RelayPolicy.NextLink R p (Challenge.encode C p) next →
+    Relay C R p dismissal
+
+readingEvidence : ∀ {Term Encoding C R p} →
+  Relay {Term} {Encoding} C R p reading → SelfEvaluation C p
+readingEvidence (readWitness _ evidence) = evidence
+
+canticleAccepted : ∀ {Term Encoding C R p} →
+  Relay {Term} {Encoding} C R p canticle → Accepted C p
+canticleAccepted (interpret readingState allSlots _) = record
+  { selfEvaluation = readingEvidence readingState ; everyConstraint = allSlots }
+
+dismissalAccepted : ∀ {Term Encoding C R p} →
+  Relay {Term} {Encoding} C R p dismissal → Accepted C p
+dismissalAccepted (sendForth canticleState _ _ _) = canticleAccepted canticleState
+
+dismissalPublication : ∀ {Term Encoding C R p} →
+  Relay {Term} {Encoding} C R p dismissal →
+  RelayPolicy.Published R p (Challenge.encode C p)
+dismissalPublication (sendForth _ publication _ _) = publication
+
+dismissalNext : ∀ {Term Encoding C R p} →
+  Relay {Term} {Encoding} C R p dismissal →
+  Σ (RelayPolicy.NextChallenge R) (RelayPolicy.NextLink R p (Challenge.encode C p))
+dismissalNext (sendForth _ _ next link) = next , link
+
+-- Bind runtime and provenance donor receipts separately; do not infer one
+-- from the other or from the symbolic stage transition.
+record ObservedRelay : Set where
+  field
+    runtimeObservation : Kant.RelayObservationReceipt
+    canonicalReceipt : Provenance.Receipt
+
+------------------------------------------------------------------------
+-- Procedural diagram: source forward triangle, proposed converse overlay.
+-- Redding supplies the request for a converse; DASHI assigns the typed maps.
+------------------------------------------------------------------------
+
+data Role : Set where
+  sign object interpretant : Role
+
+data Orientation : Set where
+  forward converse : Orientation
+
+record Vertex : Set where
+  constructor vertex
+  field
+    orientation : Orientation
+    role : Role
+
+flip : Orientation → Orientation
+flip forward = converse
+flip converse = forward
+
+opposite : Vertex → Vertex
+opposite (vertex side r) = vertex (flip side) r
+
+oppositeTwice : ∀ v → opposite (opposite v) ≡ v
+oppositeTwice (vertex forward r) = refl
+oppositeTwice (vertex converse r) = refl
+
+triangle : Orientation → List Vertex
+triangle side = vertex side sign ∷ vertex side object ∷ vertex side interpretant ∷ []
+
+-- Exact reconstruction uses existing SFM views, including a retained
+-- residual when a projected sign is insufficient. No invertibility is
+-- attributed to Peirce's semiotic relation itself.
+reconstruct : ∀ {Payload View} (codec : SFM.ExactView Payload View) (p : Payload) →
+  SFM.ExactView.decode codec (SFM.ExactView.encode codec p) ≡ p
+reconstruct = SFM.ExactView.decodeAfterEncode
+
+record ConverseWeld (Vehicle Object Interpretant Context View Residual : Set) : Set₁ where
+  field
+    event : Meme.SignEvent Vehicle Object Interpretant Context
+    exactView : SFM.ExactView Object (View × Residual)
+    evidenceTheory : Meme.EvidenceTheoryAdjunction View Object
+
+converseRecoversObject : ∀ {V O I C View Residual}
+  (w : ConverseWeld V O I C View Residual) →
+  SFM.ExactView.decode (ConverseWeld.exactView w)
+    (SFM.ExactView.encode (ConverseWeld.exactView w)
+      (Meme.SignEvent.object (ConverseWeld.event w))) ≡
+  Meme.SignEvent.object (ConverseWeld.event w)
+converseRecoversObject w = reconstruct (ConverseWeld.exactView w) (Meme.SignEvent.object (ConverseWeld.event w))
+
+-- Local/global geometry remains the actual Hyper.GlobalSection interface.
+-- A drawing is not a global-section witness.
+record DiagramSection {V E : Set} (fabric : Hyper.TypedHyperfabric V E) : Set₁ where
+  field
+    section : Hyper.GlobalSection fabric
+    presentation : SFM.SchematicView String String
+
+------------------------------------------------------------------------
+-- GF729: use actual signed-trit field coordinates and donor matrices;
+-- preserve exact-executable versus kernel/source-only boundary.
+------------------------------------------------------------------------
+
+GF729Coordinates : Set
+GF729Coordinates = G.X6
+
+selectedPrimitive : GF729Coordinates
+selectedPrimitive = Field.selectedFieldDelta
+
+selectedPrimitiveOrder : Nat
+selectedPrimitiveOrder = Field.selectedDeltaMultiplicativeOrder
+
+selectedPrimitiveOrderIs728 : selectedPrimitiveOrder ≡ 728
+selectedPrimitiveOrderIs728 = refl
+
+selectedOrbitReceipt : Field.SelectedGF729WeldBoundary
+selectedOrbitReceipt = Field.canonicalBoundary
+
+selectedLeanReceipt : FieldLean.Monster3BGF729LeanReceiptBoundary
+selectedLeanReceipt = FieldLean.canonicalBoundary
+
+-- Conventional S/K reading of visible glyphs, not a source-identified
+-- untyped reducer. Classical combinatory logic: Schönfinkel (1924), Curry.
+K : ∀ {A B : Set} → A → B → A
+K a b = a
+
+S : ∀ {A B C : Set} → (A → B → C) → (A → B) → A → C
+S f g a = f a (g a)
+
+K-law : ∀ {A B : Set} (a : A) (b : B) → K a b ≡ a
+K-law a b = refl
+
+S-law : ∀ {A B C : Set} (f : A → B → C) (g : A → B) (a : A) →
+  S f g a ≡ f a (g a)
+S-law f g a = refl
+
+------------------------------------------------------------------------
+-- TritWise: four source terms, exact finite matches. Triangular growth is
+-- a DASHI candidate continuation, not an inference of authorial intention.
+-- Decimal digit lists avoid huge unary natural numerals.
+------------------------------------------------------------------------
+
+zeroCount : Nat → Nat
+zeroCount zero = zero
+zeroCount (suc n) = suc n + zeroCount n
+
+zeroTail : Nat → List Nat
+zeroTail zero = 4 ∷ 3 ∷ []
+zeroTail (suc n) = 0 ∷ zeroTail n
+
+family : Nat → List Nat
+family n = 4 ∷ 2 ∷ zeroTail (zeroCount n)
+
+term0 : family 0 ≡ 4 ∷ 2 ∷ 4 ∷ 3 ∷ []
+term0 = refl
+term1 : family 1 ≡ 4 ∷ 2 ∷ 0 ∷ 4 ∷ 3 ∷ []
+term1 = refl
+term2 : family 2 ≡ 4 ∷ 2 ∷ 0 ∷ 0 ∷ 0 ∷ 4 ∷ 3 ∷ []
+term2 = refl
+term3 : family 3 ≡ 4 ∷ 2 ∷ 0 ∷ 0 ∷ 0 ∷ 0 ∷ 0 ∷ 0 ∷ 4 ∷ 3 ∷ []
+term3 = refl
+
+interiorGrowth : ∀ n → zeroCount (suc n) ≡ suc n + zeroCount n
+interiorGrowth n = refl
+
+-- No source binding, execution, publication, Monster semantic action,
+-- or kernel verification is asserted by this tranche.
