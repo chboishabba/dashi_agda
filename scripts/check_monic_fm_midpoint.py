@@ -247,6 +247,8 @@ class OddCancel:
         self.B=Cancel(lambda j,F:C.encode(diff(O,g,C.decode(F))),ds,paired,self.mod,n+O.N)
     def clean(self,F):return self.B.clean(F)
     def ispair(self,k):return self.B.ispair(k)
+    def valid_packet_key(self,k):
+        return nondegenerate(self.C.O,k[0],k[2])
     def include(self,j,F):return self.C.decode(self.B.include(j,self.C.parity_unpack(F)))
     def project(self,j,F):return self.C.parity_pack(self.C.odd(self.B.project(j,self.C.encode(F))))
     def pstar(self,j,F):return self.C.encode_star(self.B.pstar(j,self.C.odd(F)))
@@ -306,7 +308,7 @@ class EqPullback:
         return clean(X.S,scale(add(E.SC.reverse_star(lstar(D.reverse_star(y))),lstar(y),-1),pow(2,-1,X.h)))
 
 
-def odd_receiver(X,tensor_phase=False):
+def odd_receiver(X,tensor_phase=False,packet_persistent=False):
     from check_monic_fm_grade_pushforward import GradeMixed,pair
     E=EquivariantMixed(X)
     class Receiver(GradeMixed):
@@ -316,6 +318,9 @@ def odd_receiver(X,tensor_phase=False):
         def solve(self,mark,**limits):
             rhs=clean(E.T,scale(mark,E.c))
             if E.TC.reverse(rhs)!=clean(E.T,scale(rhs,-1)):raise ValueError('included mark is not odd')
+            if packet_persistent:
+                from check_monic_fm_packet_persistent import PacketCoordinates
+                limits['coordinate_map']=PacketCoordinates(E.M,{'x':(self.S,E.G),'u':(self.T,E.h)})
             out=super().solve(mark,**limits)
             if out['status']=='MEMBER':
                 W=out['original_witness'];a={k:v for (o,k),v in W.items() if o=='x'}

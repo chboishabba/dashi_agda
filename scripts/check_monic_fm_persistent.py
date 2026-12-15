@@ -122,11 +122,16 @@ class PersistentFibre:
 
 
 def acquire(column,row,rhs,mod,h,*,max_rows=64,max_rounds=12,max_nnz=100000,
-            seed_rows=1,batch=4,checkpoint=None,identity=None):
+            seed_rows=1,batch=4,checkpoint=None,identity=None,coordinate_map=None):
     """Same original mixed FM receiver. Incremental fibre + original row charge.
     For resume, identity must bind chart, coefficients, mark and operator code.
     A checkpoint is not an acceptance certificate: both outcomes replay.
     """
+    if coordinate_map is not None:
+        from check_monic_fm_packet_persistent import acquire_packets
+        return acquire_packets(acquire,column,row,rhs,mod,h,coordinate_map,
+                               max_rows=max_rows,max_rounds=max_rounds,max_nnz=max_nnz,
+                               seed_rows=seed_rows,batch=batch,checkpoint=checkpoint,identity=identity)
     from pathlib import Path
     rhs=tidy(rhs,mod)
     if not h or mod%h or any(v%(mod//h) for v in rhs.values()):raise ValueError('invalid marked RHS')
