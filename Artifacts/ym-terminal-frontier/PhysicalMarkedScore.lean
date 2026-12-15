@@ -65,4 +65,22 @@ theorem centerExchange (f1 f2 g1 g2 a : ℝ) :
 theorem pairedScoreCentering (a1 a2 aq a : ℝ) :
     (a1+a2-2*aq)+(aq-a)=a1+a2-aq-a := by ring
 
+/-- RP10: scalar duality budget after differentiating the original
+partial-shared replica pair. Continuous disintegration and topology
+are in the analytical owner; this is not the physical gap. -/
+theorem movingCenterLocalityBudget (d t c BF BA eps : ℝ)
+    (h : d = t-c) (ht : |t| ≤ 8*BF*BA*eps)
+    (hc : |c| ≤ 4*BF*BA*eps) :
+    |d| ≤ 12*BF*BA*eps := by
+  rw [h]
+  calc
+    |t-c| ≤ |t| + |c| := abs_sub_le _ _
+    _ ≤ 12*BF*BA*eps := by linarith
+
+theorem partialSharedPairScore (a1 a2 ar a : ℝ) :
+    (a1+a2-2*ar)+(ar-a)=a1+a2-ar-a := by ring
+
+theorem movingMarkProduct (f g df dg : ℝ) :
+    df*g+f*dg = g*df+dg*f := by ring
+
 end DASHI.YM.PhysicalMarkedScore
