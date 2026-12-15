@@ -218,6 +218,31 @@ module FixedConsumerTrial (Key Value Result : Set) where
   adaptiveReadSufficiency old new (read k next) (same , tail)
     rewrite same = adaptiveReadSufficiency old new (next (new k)) tail
 
+  -- The persisted receipt retains the values on the whole adaptive
+  -- path, not merely the result. A successful reuse preserves the
+  -- dependency trace itself, so the new receipt can be reopened again.
+  observations : ∀ {n} → (Key → Value) → QueryProgram n → List (Key × Value)
+  observations env (finish _) = []
+  observations env (read k next) =
+    (k , env k) ∷ observations env (next (env k))
+
+  adaptiveTraceSufficiency : ∀ {n} (old new : Key → Value)
+    (program : QueryProgram n) →
+    ReadsAgree old new program →
+    observations old program ≡ observations new program
+  adaptiveTraceSufficiency old new (finish _) agreement = refl
+  adaptiveTraceSufficiency old new (read k next) (same , tail)
+    rewrite same | adaptiveTraceSufficiency old new (next (new k)) tail = refl
+
+  generationReuse : ∀ {n} (old middle new : Key → Value)
+    (program : QueryProgram n) →
+    ReadsAgree old middle program →
+    ReadsAgree middle new program →
+    evaluate old program ≡ evaluate new program
+  generationReuse old middle new program first second
+    rewrite adaptiveReadSufficiency old middle program first =
+      adaptiveReadSufficiency middle new program second
+
 module RankReadExample where
   open FixedConsumerTrial Bit Bit Bit
 
