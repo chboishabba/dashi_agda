@@ -116,3 +116,99 @@ module SharedPositiveOptima
     Σ Rotation (λ r → act r (pullA a) ≡ pullB b)
   agreeAfterPullback pullA pullB optimalA optimalB preserveA preserveB a b pa pb =
     uniqueUpToRotation (pullA a) (pullB b) (preserveA a pa) (preserveB b pb)
+
+
+-- 15 December: concrete signed three-coordinate JEPA regression.
+-- The positive-pair spectral calculation is independently checked by
+-- scripts/check_jepa_consumer_cut.py. This is the original finite
+-- action/consumer receiver, not a proof of the real-valued spectrum.
+open import Agda.Builtin.Nat using (Nat; zero; suc)
+
+module SignedFutureCut where
+  record State : Set where
+    constructor state
+    field
+      a b c : Bool
+
+  open State
+
+  swap : State → State
+  swap (state x y z) = state z y x
+
+  read : State → Bool
+  read = c
+
+  spectral : State → Bool × Bool
+  spectral s = a s , b s
+
+  retained : State → Bool × Bool
+  retained s = a s , c s
+
+  next : Bool × Bool → Bool × Bool
+  next (x , z) = z , x
+
+  forwardSquare : (s : State) → retained (swap s) ≡ next (retained s)
+  forwardSquare (state x y z) = refl
+
+  currentRead : (s : State) → read s ≡ proj₂ (retained s)
+  currentRead s = refl
+
+  backwardCurrent : (s : State) → read (swap s) ≡ a s
+  backwardCurrent (state x y z) = refl
+
+  different : true ≡ false → ⊥
+  different ()
+
+  spectralCollision : spectral (state true true true) ≡
+                      spectral (state true true false)
+  spectralCollision = refl
+
+  spectralLosesRead : read (state true true true) ≡
+                      read (state true true false) → ⊥
+  spectralLosesRead = different
+
+  delayedCollision : read (state true true true) ≡
+                     read (state false true true)
+  delayedCollision = refl
+
+  delayedLosesRead : read (swap (state true true true)) ≡
+                     read (swap (state false true true)) → ⊥
+  delayedLosesRead = different
+
+  futureAt : Nat → State → Bool
+  futureAt zero s = read s
+  futureAt (suc n) s = futureAt n (swap s)
+
+  pairCong : ∀ {x y z w : Bool} → x ≡ y → z ≡ w →
+             (x , z) ≡ (y , w)
+  pairCong refl refl = refl
+
+  swapPreserves : ∀ {s t : State} → retained s ≡ retained t →
+                  retained (swap s) ≡ retained (swap t)
+  swapPreserves {s} {t} p =
+    trans (forwardSquare s) (trans (F.cong next p) (sym (forwardSquare t)))
+
+  allFuture : (n : Nat) → ∀ {s t : State} → retained s ≡ retained t →
+              futureAt n s ≡ futureAt n t
+  allFuture zero p = F.cong proj₂ p
+  allFuture (suc n) p = allFuture n (swapPreserves p)
+
+  backwardTwo : (s t : State) →
+                read s ≡ read t → read (swap s) ≡ read (swap t) →
+                retained s ≡ retained t
+  backwardTwo (state x y z) (state u v w) now later = pairCong later now
+
+  -- Necessity: any sufficient carrier must separate both signs, not b.
+  least : ∀ {Z : Set} (q : State → Z)
+          (decode : Z → Bool) (advance : Z → Z) →
+          ((s : State) → decode (q s) ≡ read s) →
+          ((s : State) → q (swap s) ≡ advance (q s)) →
+          (s t : State) → q s ≡ q t → retained s ≡ retained t
+  least q decode advance paysRead paysStep s t p =
+    backwardTwo s t
+      (trans (sym (paysRead s)) (trans (F.cong decode p) (paysRead t)))
+      (trans (sym (paysRead (swap s)))
+        (trans (F.cong decode
+          (trans (paysStep s)
+            (trans (F.cong advance p) (sym (paysStep t)))))
+          (paysRead (swap t))))
