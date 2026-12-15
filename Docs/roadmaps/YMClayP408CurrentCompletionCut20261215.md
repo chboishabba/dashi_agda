@@ -631,3 +631,25 @@ is not proved; the invariant part cannot be deleted.
 146216 exact assertions and 153 floating diagnostics PASS,
 executed checker blob b700a38769ba543454d4497da3bf5fc7386673fa.
 Scalar Lean source unchecked; L5.b/c OPEN, both Clay flags false.
+
+
+### PM34–36: LHC/CMS source-coherent replica affine charge (entry 8e113711)
+
+[Existing PM owner](../physics/YMClayP408PhysicalMarkedScore20261215.md):
+CMSCoarseObservableContactBidiExact, photonuclear defect-channel
+and LHCb source-coherence donors motivate the signed consumer,
+not import experimental proof. On the literal original complete
+two-copy Wilson law, unordered raw link pairs have a sign action
+with even two-/four-link Walsh interactions. Exact positive
+satisfied-constraint expansion and affine F2 row-space selection
+sharpen ordinary geometric connectivity. The complete defining
+SU2 stress difference has odd supports of size at most seven.
+On each actual consistent affine fibre, all non-stress-visible
+cosets cancel exactly; the signed coset product evaluates the
+whole PM18 covariance including the PM32 invariant part after
+recombination. No independent angular/affine projection
+commutation asserted. Physical row-space suppression or
+weighted signed coset control not proved. 526147 exact local
+assertions PASS, executed checker blob
+cb687cfb322ce7e137a96984efb7277fc2e982b7.
+Lean scalar source unchecked; L5.b/c OPEN; both Clay flags false.

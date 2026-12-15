@@ -2197,3 +2197,236 @@ diagnostics. These are not continuous equilibrium
 sampling or certified numerical enclosures. Lean scalar
 source written, local Lean/Agda unavailable. No CI,
 master mutation or independent acceptance.
+
+
+## PM34–36. LHC/CMS source-coherent signed consumer and full replica affine charge
+
+15 December 2026. Entry 8e113711, mergeable on inspection.
+Reopen the original repository donors
+Physics/Foundations/CMSCoarseObservableContactBidiExact,
+CoarseObservableFactorisationBidiExact,
+Docs/archive/domain-notes/CMSPhotonuclearBridge.md,
+Docs/PenguinDecaySourceCoherenceLaw.md and
+Physics/Closure/ColliderChiSquareScopeMatrixExact.
+The frozen CMS-SMP-20-003 below-Z t43/t44 numerical
+comparison is bounded empirical contact, not a proof of
+the pure Yang-Mills gap or an accepted strict-pass receipt.
+The LHCb source-coherence law prevents cross-lane
+normalization and the photonuclear notes motivate a
+defect-channel consumer, not a QCD theorem import.
+No direct researcher correspondence asserted.
+Mathematical donors: existing
+[NativeReplicaConnectedCancellation](YMClayNativeReplicaConnectedCancellation20261202.md),
+[NativeReplicaConnectivityAB](YMClayNativeReplicaConnectivityAB20261202.md),
+TG146/TG151, PM17, PM28–33; standard Walsh characters,
+finite-field linear algebra and positive satisfied-
+constraint expansion (random-cluster-type representation).
+Wilson/Luscher/Balaban, JMD, reviewers and prior donor
+attribution preserved. New application: full original
+replica charge row-space selection, sharper than mere
+geometric connectivity, and consumer-relative quotient
+on its actual signed affine fibres. No physical gap claim.
+
+### PM34. Full original forward pair geometry, all raw links
+
+Take two independent copies of the entire original finite
+Wilson law with the same source, s,beta, period, and Haar
+reference. For every raw link e condition on its unordered
+pair of group values, choosing a measurable ordering, for
+example lexicographic ordering in a faithful compact
+matrix embedding. On ties use a redundant independent
+uniform orientation. Reference-Haar conditional signs
+are independent uniform bits; the Gibbs density changes
+their conditional joint law. Work in the original raw
+coordinates, with no common-exterior, simultaneous-gauge
+or angular-chart assumption. The conditional unordered
+readout itself need not be gauge invariant under independent
+replica gauges. Integrating its literal marginal gives
+back the original gauge-invariant observable expectation.
+
+Write the two actual representation matrices as
+M_e+sigma_e D_e and M_e-sigma_e D_e where M_e and D_e
+are their half-sum and half-difference for the chosen
+ordering, sigma_e in {-1,+1}. Reversed links use
+adjoints. The expressions at either sign are the actual
+original group matrices, not independently varied matrices.
+A nonaliased Wilson plaquette is multilinear in its four
+matrices or adjoints. The pair sum of its two traces has
+only even Walsh characters, of degrees 0,2,4:
+odd terms cancel because every sign is reversed in the
+second copy. Thus the complete conditional sign density is
+proportional to exp(sum_(H) J_H chi_H(sigma)), where H
+ranges over even two- or four-link subsets of original
+plaquettes; combine repeated H if desired. Coefficients
+J_H are real and depend on the actual unordered pairs
+and couplings. No ferromagnetic sign assumed. The constant
+is retained in the conditional partition/marginal.
+
+For defining SU2 the complete PM17 compensated stress
+is a sum of expressions 2B_e(B_e-z_e)-|r_e|^2+z_e^2
+times deterministic coefficients. Each z_e term is a
+plaquette trace; each staple term has three raw links.
+Products in z_e^2 involve at most two incident faces
+sharing e, hence at most seven distinct raw links;
+the squared staple term has at most six. Thus the
+complete difference Delta K=K(q)-K(r) has only odd
+Walsh supports T with |T|<=7. This is a local support
+bound, not a bound on the number of modes or their
+coefficients in a growing volume. The complete
+Delta W=W(q)-W(r) has only odd supports S (possibly
+large), by global replica exchange. These are actual
+original PM18 moving-mark products at fixed s, with
+R_s,epsilon and all calibrations held at their original
+values. No positivity of the individual Walsh coefficients.
+
+### PM35. Exact affine charge selection, not connectedness alone
+
+For each even nonempty H write, exactly,
+
+ exp(J_H chi_H)=exp(-|J_H|)
+ [1+(exp(2|J_H|)-1) 1_(chi_H=sign J_H)].
+
+Discard J_H=0 terms. Expand the product over activated
+rows A. For fixed unordered pairs, the activation
+weight is proportional to
+
+ product_(H in A)(exp(2|J_H|)-1) * 2^(-rank A)
+
+for consistent affine rows, and zero otherwise.
+Indeed uniform signs have probability 2^(-rank A)
+to meet the consistent constraints; the common
+exp(-sum |J_H|) cancels from the conditional
+activation law. Equivalently given the signs the
+rows activate independently only if satisfied, with
+probability 1-exp(-2|J_H|). No unconditional
+independent-activation or sign assumption.
+
+Identify sigma_e=(-1)^x_e and masks H with row vectors
+over F2. The active constraints are A x=b, with b_H=0
+for J_H>0 and 1 for J_H<0. At fixed consistent A,
+the actual conditional signs are uniform on x0+ker A.
+Consequently for any charge U,
+
+ E chi_U = (-1)^(U dot x0) if U in row(A), else 0.
+
+Proof: average on ker A, pairing with a kernel vector
+having nonzero dot product with U whenever U is not
+in its annihilator row(A). Every row is even, so odd
+single-replica differences have zero conditional mean.
+However their product can survive. The exact contribution
+of Delta W times Delta K is
+
+ sum_(S,T odd) w_S k_T
+       1_(S xor T in row(A)) (-1)^((S xor T) dot x0).
+
+Ordinary active hypergraph connectivity is only a
+necessary condition for some charges. Row-span is
+strictly sharper: a connected four-link constraint
+H={1,2,3,4} alone cannot transmit U={1,2}, although
+U has even parity and lies wholly inside the one
+connected component. The parity rule within every
+component follows because each active row is even
+and supported within one component, but even
+component parity need not imply row-span membership.
+Frustrated inconsistent active sets have zero weight;
+consistent negative rows retain their actual signs.
+This is not the same expansion as the previous
+plaquette-factor minimum in the native replica owner;
+no comparison of their activation probabilities assumed.
+
+The precise CMS-style weighted consumer quotient on
+this fibre is the quotient of F2^E by row(A).
+Choose one solution x0 and one representative per
+coset C. Define
+
+ W_C=sum_(S in C) w_S (-1)^(S dot x0),
+ K_C=sum_(T in C) k_T (-1)^(T dot x0).
+
+On x=x0+y the restriction of each character is its
+displayed phase times chi_C(y); distinct cosets give
+orthonormal characters on ker A. Hence
+
+ E[Delta W Delta K | unordered,A]=sum_C W_C K_C,
+ E[|Delta W|^2 | unordered,A]=sum_C |W_C|^2.
+
+Changing x0 inside the fibre multiplies both aggregates
+in a coset by the same sign, leaving their product and
+norm unchanged. The exact minimal character-subspace
+consumer projection retains only the cosets with
+K_C nonzero (or their complete joint inventory for
+multiple declared stress consumers). Other cosets
+contribute exactly zero. A further scalar projection
+onto K itself is possible for a single scalar pairing;
+no claim of global minimal dimension or efficient
+acquisition of an arbitrary exponentially large W.
+Sparse K supports do not bound the sizes of the W
+cosets or the signed aggregate.
+
+### PM36. Backward: consume on the complete physical carrier
+
+The independent pair covariance identity gives, at
+each actual s on PM18's last-passage interval,
+
+ Cov_s(W,K)=(1/2) E_(unordered,A) sum_C W_C K_C.
+
+The complete original unconditional marginal of
+unordered pairs, including the full sign partition,
+is essential. Thus the actual crossing is
+
+ integral_(s1,s2)
+ E_(unordered,A) sum_C W_C K_C /
+              [8s(E_s+epsilon)] ds = log 2.
+
+This is a full-source alternative evaluation of PM29
+and PM32, INCLUDING their invariant product after
+recombination, not an independent second subtraction
+or a bound on that product separately. The angular
+and affine projections are not asserted to commute.
+PM27 screening remains a superpolynomial error if
+applied to the complete product before disintegration,
+with its existing caps and mesh-first denominator;
+screening can alter the separate Fourier supports,
+so use the unscreened exact representation plus that
+error if needed. No varying regularizer or new law.
+
+The sharp necessary forward charge for each pair
+(S,T) is now actual incidence row-span, rather than
+ordinary connectivity. Backward visible tests are
+only the coset-aggregated stress supports (local T
+odd, |T|<=7 at defining SU2 scope). The signed
+aggregate in those cosets must still be bounded
+relative to the actual late physical denominator.
+For example, the direct absolute upper envelope
+sum_(S,T)|w_S k_T| Pr_A(S xor T in row(A)|unordered)
+is exact as an upper bound but need not be small,
+and can discard the very cancellations being sought.
+At weak coupling there is no established physical
+row-span suppression, no estimate on the weighted
+coset amplitudes after the physical calibration, and
+no positive strict reserve. The earlier ordinary
+connectivity bound does not pay this residual.
+No independent new compulsory gate; PM18 and direct
+TG143/P.408 remain alternatives. Sign expansion
+PM34–35 works for any faithful unitary Wilson
+representation; the explicit stress support proof
+here is defining SU2 only. No continuum, dense-family
+or all-group promotion. L5.b/c OPEN; both Clay flags
+false.
+
+Local execution:
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 timeout 90s
+python scripts/check_ym_replica_affine_charge.py
+526147 exact rational/integer assertions PASS.
+Executed Git blob cb687cfb322ce7e137a96984efb7277fc2e982b7.
+Two literal SU2 plaquettes sharing a raw link, Q8
+orientation fixtures, exact Walsh coefficients of the
+two-copy action and partial two-face compensated star;
+signed two-/four-row Gibbs fixtures with frustration,
+every character moment under the positive expansion,
+affine rank and coset aggregation/norm checks.
+The local star fixture is not a full equilibrium test
+or proof of a uniform physical bound. Analytical
+support bound covers all original stars by their
+incidence. Lean scalar source written; no local
+Lean/Agda executable. No CI, master mutation or
+independent proof acceptance.

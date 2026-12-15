@@ -259,4 +259,16 @@ theorem orbitStressPeakJet (k0 k1 l1 k2 l2 c s : ℝ) :
     = -(k1+4*k2)*(1-c)+(l1+2*l2)*s
        +2*k2*(1-c)^2-2*l2*(1-c)*s := by ring
 
+
+
+/-- PM34: scalar four-slot even replica expansion. The
+noncommuting multilinear Wilson extension and affine
+conditional integration are analytical, not kernel claims. -/
+theorem replicaFourSlotEven
+    (a b c d p q r t : ℝ) :
+    (a+p)*(b+q)*(c+r)*(d+t) +
+      (a-p)*(b-q)*(c-r)*(d-t) =
+    2*(a*b*c*d+p*q*c*d+p*b*r*d+p*b*c*t+
+      a*q*r*d+a*q*c*t+a*b*r*t+p*q*r*t) := by ring
+
 end DASHI.YM.PhysicalMarkedScore
