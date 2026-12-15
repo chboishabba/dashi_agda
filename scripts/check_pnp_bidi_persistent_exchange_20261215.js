@@ -10,11 +10,63 @@ function engine(){
   for(let j=0;j<C.length;j++)if(!Xset.has(j))for(const r of C[j])post[r].push(j);
   return {C,n,X,M,owner,post,holes:(bit(n)-1n)^covered,release:C.map(c=>mask(c.map(r=>owner[r]).filter(j=>j>=0)))};
  }
+
+ // Backward edge: solve the entire residual original exact-cover carrier,
+ // including still-retainable incumbent columns, from the paid row set.
+ // Failed branches produce a signed row guard independent of the prefix tiling.
+ function backward(C,n,P,cap,priority=[]){
+  const M=C.map(mask),post=Array.from({length:n},()=>[]),all=bit(n)-1n,pr=new Set(priority);
+  for(let j=0;j<C.length;j++)for(const r of C[j])post[r].push(j);
+  const proofs=[],T={nodes:0,scans:0,edges:0};let open=false;
+  function go(Q){
+   if(T.nodes>=cap){open=true;return {kind:"unknown"};}
+   T.nodes++;
+   const U=all&~Q;if(!U)return {kind:"witness",K:[]};
+   let r=-1,choices=null;
+   for(const a of ids(U)){
+    const p=[];for(const j of post[a]){T.scans++;if(!(M[j]&Q))p.push(j);}
+    if(choices===null||p.length<choices.length){r=a;choices=p;}if(!p.length)break;
+   }
+   const selected=new Map();
+   choices.sort((a,b)=>Number(!pr.has(a))-Number(!pr.has(b))||a-b);
+   for(const j of choices){
+    const z=go(Q|M[j]);if(z.kind==="unknown")return z;
+    if(z.kind==="witness")return {kind:"witness",K:[j,...z.K]};
+    const g=proofs[z.id],pos=BigInt("0x"+g.pos),neg=BigInt("0x"+g.neg);
+    if(sub(pos,Q)&&!(neg&Q))return z;
+    selected.set(j,z.id);
+   }
+   let pos=0n,neg=bit(r);const steps=[];
+   for(const j of post[r]){
+    if(M[j]&Q){const b=(M[j]&Q)&-(M[j]&Q);pos|=b;steps.push({j,kind:"hit",row:[...ids(b)][0]});}
+    else{const id=selected.get(j),g=proofs[id];ck(g,"backward child");const a=BigInt("0x"+g.pos),b=BigInt("0x"+g.neg);ck(!(b&M[j]),"backward negative");pos|=a&~M[j];neg|=b;steps.push({j,kind:"child",id});}
+   }
+   ck(sub(pos,Q)&&!(neg&Q),"backward guard");const id=proofs.length;T.edges+=steps.length;proofs.push({r,steps,pos:pos.toString(16),neg:neg.toString(16)});return {kind:"refused",id};
+  }
+  const result=go(P);return {result,proofs,T};
+ }
+ // Independent set-based replay of the backward original-row obstruction.
+ function replayBackward(C,n,out){
+  const S=C.map(c=>new Set(c)),post=Array.from({length:n},(_,r)=>C.flatMap((c,j)=>c.includes(r)?[j]:[]));
+  const add=(a,b)=>{for(const x of b)a.add(x)},dis=(a,b)=>[...a].every(x=>!b.has(x)),same=(a,b)=>a.size===b.size&&[...a].every(x=>b.has(x)),parse=s=>new Set(ids(BigInt("0x"+s)));
+  const G=[];let edges=0;
+  for(const q of out.proofs){
+   ck(Number.isInteger(q.r)&&q.r>=0&&q.r<n,"backward pivot");const pos=new Set(),neg=new Set([q.r]),choices=new Set(post[q.r]);
+   for(const e of q.steps){
+    ck(choices.delete(e.j),"backward payer");edges++;
+    if(e.kind==="hit"){ck(S[e.j].has(e.row),"backward blocker");pos.add(e.row);}
+    else{ck(e.kind==="child"&&Number.isInteger(e.id)&&e.id>=0&&e.id<G.length,"backward DAG");const g=G[e.id];ck(dis(g.neg,S[e.j]),"backward disjoint");add(pos,[...g.pos].filter(r=>!S[e.j].has(r)));add(neg,g.neg);}
+   }
+   ck(!choices.size&&dis(pos,neg)&&same(pos,parse(q.pos))&&same(neg,parse(q.neg)),"backward guard identity");G.push({pos,neg});
+  }
+  ck(out.result.kind==="refused"&&Number.isInteger(out.result.id)&&G[out.result.id],"backward root");return {g:G[out.result.id],guards:G.length,edges};
+ }
+
  function solve(C,n,X,R,opts={}){
   const s=source(C,n,X),depth=opts.depth??n/3,cap=opts.nodes??100000,mode=opts.mode??"guard",scan=opts.scan??24;
   ck(Number.isInteger(depth)&&depth>=0&&depth<=n/3,"depth");
   const Rset=new Set(R),proofs=[],exact=new Map(),buckets=Array.from({length:n},()=>[]),anchors=Array.from({length:n+1},()=>[]);
-  const T={nodes:0,choices:0,proofEdges:0,guards:0,exactHits:0,guardHits:0,guardChecks:0,guardWords:0,maxDepth:0,cap,depth,imported:0,importEdges:0,eligibleImported:0,importHits:0,backjumps:0};
+  const T={nodes:0,choices:0,proofEdges:0,guards:0,exactHits:0,guardHits:0,guardChecks:0,guardWords:0,maxDepth:0,cap,depth,imported:0,importEdges:0,eligibleImported:0,importHits:0,backjumps:0,meetCalls:0,meetNodes:0,meetScans:0,meetEdges:0,meetRefusals:0,meetWitnesses:0};
   const seed=opts.seed??369,hash=j=>Math.imul((j+1)^seed,0x9e3779b1)>>>0;
   function index(r,entry){
    if(mode==="guard")buckets[r].push(entry);
@@ -51,6 +103,24 @@ function engine(){
     const b=mode==="guard"?buckets[r]:anchors[r];for(let k=b.length-1;k>=0&&k>=b.length-scan;k--){
      const g=b[k];T.guardChecks++;
      if(g.limit>=depth&&sub(g.pos,P)&&!(g.neg&P)&&sub(g.rel,D)){T.guardHits++;if(g.id<T.imported)T.importHits++;return {kind:"refused",id:g.id};}
+    }
+   }
+   // Only an independently replayable full backward refusal or original
+   // full cover can cross this interface; capped backward work is not a cut.
+   const interval=opts.meetEvery??0,meetCap=opts.meetCap??0,total=opts.meetTotal??0;
+   if(depth===n/3&&interval>0&&Y.length>=(opts.meetMin??1)&&Y.length%interval===0&&T.meetNodes<total){
+    T.meetCalls++;const q=backward(C,n,P,Math.min(meetCap,total-T.meetNodes),R);
+    T.meetNodes+=q.T.nodes;T.meetScans+=q.T.scans;T.meetEdges+=q.T.edges;
+    if(q.result.kind==="witness"){
+     const W=Y.concat(q.result.K),ext=W.filter(j=>!X.includes(j));ck(W.length===n/3&&new Set(W.flatMap(j=>C[j])).size===n,"meet witness");T.meetWitnesses++;return {kind:"witness",W,Y:ext};
+    }
+    if(q.result.kind==="refused"){
+     const v=replayBackward(C,n,q),g=q.proofs[q.result.id],pos=BigInt("0x"+g.pos),neg=BigInt("0x"+g.neg);
+     ck(sub(pos,P)&&!(neg&P),"meet carrier");const id=proofs.length,r=g.r;
+     const entry={id,pos,neg,rel:0n,limit:n/3};
+     proofs.push({kind:"endpoint",r,steps:[],pos:g.pos,neg:g.neg,rel:"0",limit:n/3,state:P.toString(16),endpoint:q});
+     T.guards++;T.guardWords+=pop(pos)+pop(neg);T.meetRefusals++;
+     if(mode!=="none")exact.set(P,entry);index(r,entry);return {kind:"refused",id};
     }
    }
    let pivot=-1,choices=null;
@@ -107,6 +177,12 @@ function engine(){
   const parsed=h=>new Set(ids(BigInt("0x"+h))),G=[];let edges=0;
   for(let i=0;i<out.proofs.length;i++){
    const p=out.proofs[i],r=p.r;ck(Number.isInteger(r)&&r>=0&&r<n,"pivot");
+   if(p.kind==="endpoint"){
+    const v=replayBackward(C,n,p.endpoint),g=v.g,P=parsed(p.state);
+    ck(p.limit===n/3&&p.rel==="0"&&same(g.pos,parsed(p.pos))&&same(g.neg,parsed(p.neg))&&p.endpoint.proofs[p.endpoint.result.id].r===r,"endpoint guard");
+    ck([...P].every(r=>r>=0&&r<n)&&P.size%3===0&&[...g.pos].every(r=>P.has(r))&&disjoint(g.neg,P),"endpoint checkpoint");
+    G.push({pos:g.pos,neg:g.neg,rel:new Set(),limit:n/3});edges+=v.edges;continue;
+   }
    const pos=new Set(),neg=new Set([r]),rel=new Set(owner[r]<0?[]:[owner[r]]),choices=new Set(post[r]);let limit=n/3;
    for(const e of p.steps){
     ck(choices.delete(e.j),"branch coverage");edges++;
@@ -131,6 +207,6 @@ function engine(){
   }else ck(out.status==="UNKNOWN"&&a.kind==="unknown","unknown");
   return {guards:G.length,edges};
  }
- return {solve,replay};
+ return {solve,replay,backward,replayBackward};
 }
 module.exports=engine();
