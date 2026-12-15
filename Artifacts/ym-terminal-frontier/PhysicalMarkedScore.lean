@@ -83,4 +83,20 @@ theorem partialSharedPairScore (a1 a2 ar a : ℝ) :
 theorem movingMarkProduct (f g df dg : ℝ) :
     df*g+f*dg = g*df+dg*f := by ring
 
+/-- Scalar complete star Ward compensation, with B total staple
+strength, t squared resultant norm and z radial projection.
+The Haar and full incidence arguments are analytical PM10. -/
+theorem compensatedStarWard (B t z : ℝ) :
+    (B-z)^2+(B^2-t)+(t-z^2-3*z)+3*B =
+      (2*B+3)*(B-z) := by ring
+
+theorem temporalCompensation (u v : ℝ) :
+    u+v+2*(-(u+v)/2)=0 := by ring
+
+theorem starEnergyUpper (B t z : ℝ) (h : z^2 ≤ t) :
+    (B-z)^2+(B^2-t) ≤ 2*B*(B-z) := by nlinarith
+
+theorem homogeneousContactCancellation (D E r c : ℝ)
+    (h : E=r*D) : c*E-r*(c*D)=0 := by rw [h]; ring
+
 end DASHI.YM.PhysicalMarkedScore

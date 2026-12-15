@@ -420,3 +420,174 @@ caught; restored the consistent unnormalized assertion and reran
 the exact published checker. Lean scalar ring identity appended
 to existing PM owner, kernel unchecked. B2/L5 remains OPEN;
 both Clay flags false.
+
+
+## PM10. Direction-compensated full nonlinear Wilson stress
+
+Continuation at a6461483. Reuse original
+YMClayTerminalCenteredStapleWard20261207.md P.46 (A.1–2 and B.1),
+BA65/93, CA1–6, PM1–9, RP7–11 and TG177/TG143.
+Classical compact Haar integration by parts, representation Casimir
+and original Wilson action are prior art. Heatbath sampling follows
+the original SU2 conditional exponential law (Creutz; Kennedy and
+Pendleton, DOI 10.1016/0370-2693(85)91632-6, already credited in P.44).
+New source-specific calculation: direction-compensated whole-lattice
+signed Ward response. Not another local saddle expansion, no claim
+that the relative staple Ward identity itself is new.
+
+Use unit quaternion metric on SU2, unscaled Haar derivatives
+and full original periodic S=sum_p c_p(1-t_p), c_p=s for spatial
+and beta for temporal. At a nonaliased link e write r_e=sum_p c_p v_ep
+where all six oriented staples v_ep are unit quaternions in the
+literal link frame t_p=U_e dot v_ep. Set B_e=sum_p c_p (4s+2beta
+on a spatial link, 6beta on a temporal one), z_e=U_e dot r_e,
+X_e=B_e-z_e, P_e=sum_(p<q)c_p c_q(1-v_ep dot v_eq).
+All fields are gauge invariant scalars after contraction.
+
+Exactly, |r_e|²=B_e²-2P_e, |grad_e S|²=|r_e|²-z_e²,
+Delta_e S=3z_e. For h_e=|grad_e S|²-Delta_e S, P.46 in
+unscaled weighted-star coordinates reads
+
+    Q_e=X_e²+2P_e=(2B_e+3)X_e-3B_e-h_e.           (PM10a)
+
+There is no large-beta or aligned-staple assumption. Further
+
+    0<=Q_e<=2B_e X_e,   0<=Q_e/(2B_e+3)<=X_e.   (PM10b)
+
+Indeed |r_e|²>=z_e² implies 2P_e<=2B_e X_e-X_e².
+On BA65/93's strong path, X_e is the sum of the six actual
+weighted incident deficits. All fixed Lp norms of X_e and
+Q_e/(2B_e+3) are bounded independently of volume and coupling.
+The isolated X_e²/(2B_e+3) term is O_p(beta^-1) for s>=sqrt(beta).
+This is a pointwise budget on the full relative-staple interaction,
+not a physical estimate on its extensive centered covariance.
+
+Let u(t) be arbitrary deterministic real periodic slice weights.
+For spatial links at t put a_e=u(t); for temporal links from
+t to t+1 put a_e=-(u(t)+u(t+1))/2. Choose w_e=a_e/(2B_e+3).
+The original plaquette incidence gives sum_(e in p) a_e=4u(t)
+for spatial p at t, and zero for every temporal p. Thus summing
+PM10a gives the pointwise full nonlinear cancellation
+
+    4s sum_(p spatial) u(t_p)(1-t_p)
+      = sum_e w_e(Q_e+h_e+3B_e).                (PM10c)
+
+This works throughout s>0, not merely at s=beta. For comparison,
+the uncompensated choice a_e gives Delta_a S=12s A_u, where
+A_u=sum_(p spatial)u(t_p)t_p; the compensated choice is applied
+to the full nonlinear Ward identity, NOT to Delta S alone.
+For a guarded single slice the weighted force-square expression
+sum_e a_e |grad_e S|² has only spatial links on that slice and
+temporal links in its two adjoining intervals. In the expansion
+into original staple gradients all single-face temporal squares
+cancel; the single-face spatial term is 4s² sum u(1-t_p²),
+and every actual pair product is retained. PM10c absorbs also
+the linear contributions of the full pair dispersion, with
+the exact different star strengths in both directions.
+
+The two Haar integrations by parts give E[h_e W]=E[Delta_e W]
+for any smooth real W, and E h_e=0, on the complete original
+periodic law. No factorization or stationarity substitution.
+Define K_u=sum_e w_e Q_e. Taking the connected marked pairing
+of PM10c yields
+
+    4s Cov(W,A_u) =
+       -Cov(W,K_u)-E[sum_e w_e Delta_e W].       (PM10d)
+
+The deterministic 3B_e term cancels. In particular for a blank
+slice guard with all weighted links outside the mark supports
+the last term is exactly zero. For a single spatial loop
+representation with Casimir c_R and each link traversed once,
+Delta_e mark=-c_R mark on its link inventory. For sums of same
+representation and same-length loops the total spatial Laplacian
+is -c_R ell times the mark. With u=1, two disjoint separated
+slice marks of this class have total compensated Laplacian
+-c W, c=2 c_R ell/(2B_spatial+3), the same for each actual
+placement of the BC5 second and fourth signed differences.
+Constants c_R=3 and 8 for fundamental and adjoint SU2.
+This statement covers real same-length single-loop slice marks,
+not arbitrary repeated links or temporally extended words.
+For other words keep the literal Delta_w W term.
+
+## PM11. Original signed ratio, actual endpoint and scope
+
+Let W_D,W_E be the original raw signed products at the literal
+periodic BC5 placements, with means D,E; all normalization is
+one original law. For constant u=1, d_s D=Cov(W_D,A_u), and
+similarly E. On D>0 set R=E/D and W_R=W_E-R W_D at the
+instantaneous coupling. E W_R=0. In the homogeneous slice
+mark scope above the full contact term cancels from the ratio:
+
+    d_s R = - Cov(W_R,K_1)/(4s D).              (PM11)
+
+The same conclusion holds for a blank-slice source variation
+on its guard without a homogeneous-loop assumption. Here
+d_s denotes the full spatial derivative when u=1 and the
+literal direction of the coupling variation for other u;
+the scalar R in W_R is held fixed in the covariance.
+The reduction retains all signed cross interactions, the
+full original non-Abelian exterior, and the original score
+normalization. For Q-localized marks from RP10–11, either use
+the raw original marks in this identity or transport the exact
+joint pairing using the established relative error bounds.
+Do not apply a Haar Laplacian to a merely measurable conditional
+mark as if it were the original loop.
+
+This identifies an exact nonlinear interaction for the
+existing L5 response. It does NOT bound its signed expectation
+on the hypothetical slow physical witness. The per-row PM10b
+bound cannot be summed as a physical relative estimate.
+No positive per-G constant, favourable sign on a crossing
+strip, or uniform continuum bound proved. A strict ratio
+barrier needs the actual signed covariance (and an admitted
+anchor if using restoration); direct isotropic P.408 remains
+an OR route. No new compulsory theorem. Both Clay flags false.
+
+## PM12. Executed original continuous finite-lattice diagnostic
+
+Local Python/NumPy checker
+[check_ym_directional_force_response.py](../../scripts/check_ym_directional_force_response.py).
+Final exact-run blob 3d7bea80731b881ead800d18a43684d76d85aa3f:
+40,000 exact assertions and 145 floating field checks, all pass.
+Includes complete 4D periodic link/plaquette incidence, arbitrary
+slice weights by linearity, Q8 noncommuting Casimir jets and
+weighted star identities; full continuous noncommuting field
+force/gradient checks, gauge invariance, actual connected force
+split and all temporal linear cancellation. Maximum floating
+central difference gradient error 1.922e-9; not an enclosure.
+
+A genuinely interacting periodic four-dimensional continuous
+SU2 diagnostic was executed at s=beta=2.4, not a synthetic
+positive transfer. The eight direction/parity update classes
+are nonincident; each heatbath update uses the original
+six-staple conditional Haar density with rejection sampling.
+No plaquette independence or gauge-fixed approximation.
+The 16 x 4^3 direct signed-product diagnostic used 400 burn
+sweeps, 900 samples, b=2 and central lag 5, seed 408.
+Mean spatial trace 0.6334612 and normalized force difference
+0.6336081, descriptive block errors 0.0002536 and 0.0006954.
+Fundamental D estimate -2.4063e-5 (block SE 8.1655e-6);
+adjoint -3.5266e-5 (SE 1.5243e-5). The noisy negative D
+estimates cannot be interpreted as physical ratios.
+
+The 12 x 4^3 reflected half-bridge diagnostic uses literal
+fixed boundary spatial slices, u=v=1, b=2, two independent
+inner chains per retained boundary, 24 outer boundaries,
+50 inner burn and 80 retained sweeps per chain. Cross-products
+of the estimated conditional means avoid the squared noisy
+mean bias under exact independent stationary inner sampling;
+finite burn/mixing not certified. Fundamental D estimate
+-1.0397e-5, adjoint -1.5761e-5; descriptive outer block SE
+8.0933e-6 and 1.3974e-5. Thus neither numerical route resolved
+the positive denominator. No ratio/sign/rate is reported,
+and no confidence coverage inferred from these descriptive
+block errors. Initial complete diagnostics ran on blob
+440a22922d598cb8d7f138916d4c13d6d8ac7c1f; final source
+adds deterministic checks without changing the diagnostic
+kernels. Final direct diagnostic replay reproduced the
+reported values. These are finite non-certified numerical
+experiments, not continuous equilibrium verification in
+the mathematical sense or a uniform continuum estimate.
+Preserve the failed diagnostic rather than promoting it.
+Scalar Lean algebra source appended, kernel unchecked.
+No CI/master mutation or independent acceptance.

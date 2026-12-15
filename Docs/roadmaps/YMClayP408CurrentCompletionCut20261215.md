@@ -360,3 +360,31 @@ marks; continuous neutral signed response and B2/L5 remain
 OPEN. Both Clay flags false; scalar Lean source unchecked,
 no continuous integration, CI/master mutation or independent
 acceptance.
+
+
+## 14. 15 December — PM10–12 complete directional nonlinear stress
+
+[Existing PM owner](../physics/YMClayP408PhysicalMarkedScore20261215.md)
+extended at a6461483, reuse P.46 rather than new staple theory.
+Literal direction-compensated Ward weights u(t)/(2B_e+3) on spatial
+links and -(u(t)+u(t+1))/(2(2B_e+3)) on temporal links cancel all
+temporal linear deficits in the FULL nonlinear star expression
+X_e²+2P_e on arbitrary s>0. Actual pointwise 0<=
+(X_e²+2P_e)/(2B_e+3)<=X_e, with uniform fixed moments on admitted
+strong path. Complete original spatial score pairing =
+-[Cov(W,K_u)+E Delta_w W]/(4s). In same-representation same-length
+separated spatial loop scope, homogeneous Casimir contact cancels
+from d_s(E/D), giving exact -Cov(W_E-(E/D)W_D,K_1)/(4sD).
+Blank-slice contact also vanishes on actual guard. No differentiation
+of a merely measurable localized quotient mark. Full nonlinear
+continuous interaction retained; no sign or uniform physical
+margin inferred from the per-row bound. L5.b/c OPEN, one selected
+dynamical theorem B2/L5, no new mandatory gate or route. Final
+exact checker 40,000 rational assertions and 145 floating field
+checks PASS, blob 3d7bea80731b881ead800d18a43684d76d85aa3f.
+Actual continuous SU2 16x4^3 signed correlator and 12x4^3
+conditional reflected bridge diagnostics at beta=s=2.4 did NOT
+resolve D; preserve failure and do not report ratios or infer
+equilibrium/mixing. Existing scalar Lean source kernel unchecked.
+No CI/master mutation or independent acceptance; both Clay
+flags false.
