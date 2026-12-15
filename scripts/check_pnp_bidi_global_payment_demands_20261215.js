@@ -1,6 +1,6 @@
 "use strict";
 // Source-global guard-to-payment demand bridge. Classical clause resolution; no uniform C1 claim.
-function engine(W,ordinary=null,Hall=null){
+function engine(W,ordinary=null,Hall=null,Phase=null){
  const ck=(x,m)=>{if(!x)throw Error(m)},bit=j=>1n<<BigInt(j),mask=a=>a.reduce((v,j)=>v|bit(j),0n),ids=function*(b){while(b){const t=b&-b;yield t.toString(2).length-1;b^=t;}},pop=b=>{let n=0;while(b){b&=b-1n;n++;}return n;},hex=x=>BigInt("0x"+x);
  function supports(C,X,g){
   const inc=new Set(X),neg=new Set(ids(hex(g.neg))),eligible=C.map((_,j)=>j).filter(j=>(g.kind==="endpoint"||g.kind==="welded"||!inc.has(j))&&C[j].every(r=>!neg.has(r)));
@@ -8,7 +8,7 @@ function engine(W,ordinary=null,Hall=null){
  }
  function session(C,n,X,inventory,F,resume=null){
   F.replay(C,n,X,{status:"UNKNOWN",result:{kind:"unknown"},proofs:inventory,T:{depth:n/3}});
-  const G=W.geometry(n,C),P=W.base(G),guards=[],hall=[],learned=[],known=new Set(P.D.values()),canonical=new Map([...P.D].map(([ref,e])=>[e,ref]));
+  const G=W.geometry(n,C),P=W.base(G),guards=[],hall=[],phase=[],learned=[],known=new Set(P.D.values()),canonical=new Map([...P.D].map(([ref,e])=>[e,ref]));
   // Restore only completed proof nodes, independently checked against
   // the original incidence and the fixed forward guard inventory.
   if(resume){
@@ -20,6 +20,7 @@ function engine(W,ordinary=null,Hall=null){
     P.D.set(a.ref,E);guards.push(a);known.add(E);canonical.set(E,a.ref);
    }
    for(const a of resume.demand.hall||[]){const E=mask(Hall.demand(C,n,a));P.D.set(a.ref,E);hall.push(a);known.add(E);canonical.set(E,a.ref);}
+   for(const a of resume.demand.phase||[]){ck(Phase,"phase receiver");const E=mask(Phase.verify(C,n,a.cert));P.D.set(a.ref,E);phase.push(a);known.add(E);canonical.set(E,a.ref);}
    for(const a of resume.demand.learned){
     const E=W.add(G,P,a.ref,a.base,a.branches);learned.push(a);known.add(E);canonical.set(E,a.ref);
    }
@@ -66,19 +67,29 @@ function engine(W,ordinary=null,Hall=null){
      }
     }
    }
+   let pz=null;
+   if(Phase&&opts.phase===true&&!hroot&&hz?.status!=="WITNESS"&&(opts.nodes??10000)>0&&(opts.work??1)>0){
+    pz=Phase.acquire(C,n,pins,bank,{width:opts.phaseWidth??12,work:opts.phaseWork??300000});
+    if(pz.status==="REFUSED"){
+     const E=mask(Phase.verify(C,n,pz.cert));ck(!(E&v),"phase root scope");
+     if(!canonical.has(E)){const ref="p:"+phase.length;phase.push({ref,cert:pz.cert});P.D.set(ref,E);known.add(E);canonical.set(E,ref);}
+     hroot={ref:canonical.get(E),exterior:[...ids(E)]};
+    }
+   }
+   T.phaseWork=pz?.T.work??0;T.phasePairs=pz?.T.pairRows??0;T.phaseCount=pz?.T.phaseCount??0;T.phaseProjections=pz?.T.projections??0;T.phaseRefusals=Number(pz?.status==="REFUSED");T.phaseWitnesses=Number(pz?.status==="WITNESS");
    T.hallWork=hz?.T.work??0;T.hallCharts=hz?.T.charts??0;T.hallDeficits=hz?.T.deficits??0;T.hallWitnesses=Number(hz?.status==="WITNESS");T.hallArcScans=hz?.T.arcScans??0;
    W.dedup(P);
    const paid=pins.reduce((a,j)=>a|G.mask[j],0n);
    // Cross-source-state reuse is checked before a new conditioned search.
    // The cap bounds the number of clause candidates, not their bit cost.
    let hit=null;
-   if(!hroot&&hz?.status!=="WITNESS"&&(opts.nodes??10000)>0&&(opts.work??1)>0&&opts.cross!==false){
+   if(!hroot&&hz?.status!=="WITNESS"&&pz?.status!=="WITNESS"&&(opts.nodes??10000)>0&&(opts.work??1)>0&&opts.cross!==false){
     const candidates=P.unique.slice().sort((a,b)=>pop(a.e)-pop(b.e));
     for(const a of candidates.slice(0,opts.crossLimit??256)){
      T.crossChecks++;const q=cross(a.e,paid);if(q){hit={...q,ref:a.ref,exterior:[...ids(a.e)]};T.crossHits++;break;}
     }
    }
-   const z=hz?.status==="WITNESS"?{status:"WITNESS",chosen:hz.W,completed:[],T:{nodes:1,work:0}}:hroot?{status:"CORE",...hroot,completed:[],T:{nodes:1,work:0}}:hit?{status:"CORE",ref:hit.ref,exterior:hit.exterior,completed:[],T:{nodes:1,work:0,watchHits:0,setupChecks:0,proofNodes:0}}:W.run(G,P,st,opts.work??Math.max(0,(opts.nodes??10000)*1500),{nodeLimit:opts.nodes??10000,retainCompleted:true,width:opts.width??12,watchLimit:opts.watchLimit??2048,extraLimit:opts.extraLimit??96,learnLimit:opts.learnLimit??10000,reverse:opts.reverse??false});
+   const z=pz?.status==="WITNESS"?{status:"WITNESS",chosen:pz.W,completed:[],T:{nodes:1,work:0}}:hz?.status==="WITNESS"?{status:"WITNESS",chosen:hz.W,completed:[],T:{nodes:1,work:0}}:hroot?{status:"CORE",...hroot,completed:[],T:{nodes:1,work:0}}:hit?{status:"CORE",ref:hit.ref,exterior:hit.exterior,completed:[],T:{nodes:1,work:0,watchHits:0,setupChecks:0,proofNodes:0}}:W.run(G,P,st,opts.work??Math.max(0,(opts.nodes??10000)*1500),{nodeLimit:opts.nodes??10000,retainCompleted:true,width:opts.width??12,watchLimit:opts.watchLimit??2048,extraLimit:opts.extraLimit??96,learnLimit:opts.learnLimit??10000,reverse:opts.reverse??false});
    const aliases=new Map(),rename=r=>{if(!r.startsWith("w:"))return r;const a=aliases.get(r);ck(a,"local proof order");return a;};
    for(const p of z.completed||[]){
     const a={ref:"d:"+learned.length,base:rename(p.base),branches:p.branches.map(b=>({j:b.j,ref:rename(b.ref)}))};
@@ -88,10 +99,10 @@ function engine(W,ordinary=null,Hall=null){
    }
    const status=z.status==="CORE"?"REFUSED":z.status;
    const crossing=status==="REFUSED"?(hit||cross(P.D.get(rename(z.ref)),paid)):null;
-   const out={status,pins:pins.slice(),bank:bank.slice(),proof:status==="WITNESS"?{kind:"witness",W:z.chosen}:{kind:"demand"},demand:{guards:guards.slice(),hall:hall.slice(),learned:learned.slice(),root:z.ref===undefined?null:rename(z.ref),exterior:z.exterior??null},crossing,T:{...z.T,...T,retainedAfter:learned.length,escapeScans:0,escapeSupportChecks:0,escapeRowChecks:0}};
+   const out={status,pins:pins.slice(),bank:bank.slice(),proof:status==="WITNESS"?{kind:"witness",W:z.chosen}:{kind:"demand"},demand:{guards:guards.slice(),hall:hall.slice(),phase:phase.slice(),learned:learned.slice(),root:z.ref===undefined?null:rename(z.ref),exterior:z.exterior??null},crossing,T:{...z.T,...T,retainedAfter:learned.length,escapeScans:0,escapeSupportChecks:0,escapeRowChecks:0}};
    return out;
   }
-  function checkpoint(){return {status:"UNKNOWN",pins:[],bank:C.map((_,j)=>j),proof:{kind:"demand"},demand:{guards:guards.slice(),hall:hall.slice(),learned:learned.slice(),root:null,exterior:null},crossing:null};}
+  function checkpoint(){return {status:"UNKNOWN",pins:[],bank:C.map((_,j)=>j),proof:{kind:"demand"},demand:{guards:guards.slice(),hall:hall.slice(),phase:phase.slice(),learned:learned.slice(),root:null,exterior:null},crossing:null};}
   return {solve,checkpoint};
  }
  function replay(C,n,X,inventory,F,out){
@@ -119,6 +130,11 @@ function engine(W,ordinary=null,Hall=null){
    ck(a.ref==="h:"+i&&L.size===a.S.length&&R.size===a.T.length&&[...L,...R].every(r=>Number.isInteger(r)&&r>=0&&r<n)&&[...L].every(r=>!R.has(r))&&2*L.size>R.size,"Hall signed charge");
    const E=new Set();for(let j=0;j<C.length;j++){let w=0;for(const r of C[j]){incidences++;w+=L.has(r)?2:R.has(r)?-1:0;}if(w>0)E.add(j);}
    D.set(a.ref,E);checks++;
+  }
+  for(let i=0;i<(out.demand.phase||[]).length;i++){
+   const a=out.demand.phase[i];ck(a.ref==="p:"+i&&Phase,"phase proof receiver");
+   const E=new Set(Phase.verify(C,n,a.cert));D.set(a.ref,E);checks++;
+   incidences+=C.reduce((s,a)=>s+a.length,0);
   }
   for(let i=0;i<out.demand.learned.length;i++){
    const a=out.demand.learned[i];ck(a.ref==="d:"+i,"learned order");const base=get(a.base),E=new Set(base),seen=new Set();
