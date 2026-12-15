@@ -1,0 +1,9 @@
+{
+  "sources": 250,
+  "subsets": 628868,
+  "comparisons": 500,
+  "returned": 54,
+  "hallDeficits": 186,
+  "hallWitnesses": 103,
+  "crossings": 221
+}
