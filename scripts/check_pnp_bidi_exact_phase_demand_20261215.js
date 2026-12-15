@@ -12,7 +12,159 @@ function engine(){
  }
  // bit value b: a selected original column has b xor sign = 1.
  function form(g,r){const M=new Map();for(const j of g.post[r]){const p=g.phase[j],a=M.get(p)||[0,0];a[g.sign[j]^1]++;M.set(p,a);}return M;}
+ function exact(C,n,pins,bank,opt={}){
+ const cap=opt.work??1000000,nodeCap=opt.nodes??10000,proofCap=opt.proofLimit??150000,stop=Symbol();
+ const T={work:0,phaseCount:0,pairRows:0,phaseColumns:0,rows:0,projections:0,arcs:0,checks:0,unsupported:0,exactNodes:0,exactUnits:0,exactBranches:0,exactLearned:0,exactReuse:0,exactResolutions:0,exactProofNodes:0,exactMaxDepth:0,normalUnits:0,normalRows:0,maxWidth:0};
+ const pay=(a=1)=>{if(a>cap-T.work)throw stop;T.work+=a;},out=(status,e={})=>({status,T,...e});
+ const bit=i=>1n<<BigInt(i),ids=function*(v){while(v){const h=v&-v;yield h.toString(2).length-1;v^=h;}};
+ try{
+  pay(n+bank.length+3*pins.length);const P=new Set(pins.flatMap(j=>C[j])),V=[...new Set(pins.concat(bank.filter(j=>C[j].every(r=>!P.has(r)))))].sort((a,b)=>a-b);
+  pay(6*V.length+n);const g=geometry(C,n,V);T.phaseCount=g.count;T.pairRows=g.pairRows.length;T.phaseColumns=V.length;
+  if(g.odd)return out("REFUSED",{cert:{kind:"odd",V,rows:g.pairRows}});
+  const words=1+Math.ceil(2*g.count/32),proof=[],cubes=[],known=new Map(),learned=[],constraints=[],occ=Array.from({length:g.count},()=>[]);
+  const values=new Int8Array(g.count).fill(-1),trail=[],reasons=new Int32Array(g.count).fill(-1);let assigned=0n,solution=null;
+  const add=(node,cube)=>{
+   pay(words);const k=known.get(cube);if(k!==undefined)return k;
+   if(proof.length>=proofCap)throw stop;const id=proof.length;proof.push(node);cubes.push(cube);known.set(cube,id);T.exactProofNodes++;return id;
+  };
+  const rowProof=(r,cube)=>add({kind:"row",r,cube:cube.toString(16)},cube);
+  function resolve(a,b,p){
+   pay(words);const x=bit(2*p),y=x<<1n,A=cubes[a],B=cubes[b];
+   ck((!!(A&x)&&!!(B&y))|| (!!(A&y)&&!!(B&x)),"resolution pivot");
+   ck((A&(x|y))!==(x|y)&&(B&(x|y))!==(x|y),"consistent premise");
+   const Q=(A|B)&~(x|y);T.exactResolutions++;
+   return add({kind:"resolve",a,b,p},Q);
+  }
+  function con(r,lits,kind){const i=constraints.length;constraints.push({r,lits,kind});for(const l of lits)occ[l>>1].push(i);}
+  // Subtract the pointwise minimum. The remaining positive coefficient
+  // is either forbidden (>1 or no remaining payment) or an exact-one literal.
+  for(let r=0;r<n;r++){
+   const f=form(g,r);pay(1+f.size);let base=0;const deltas=[];
+   for(const [p,a] of f){base+=Math.min(...a);if(a[0]!==a[1])deltas.push({l:2*p+Number(a[1]>a[0]),d:Math.abs(a[0]-a[1])});}
+   T.rows++;
+   if(base>1){const root=rowProof(r,0n);return finish(root);}
+   const one=[];for(const {l,d} of deltas){if(base===1||d>1){con(r,[l],"unit");T.normalUnits++;}else one.push(l);}
+   if(base===0){if(!one.length){const root=rowProof(r,0n);return finish(root);}con(r,one,"one");T.normalRows++;T.maxWidth=Math.max(T.maxWidth,one.length);}
+  }
+  function set(l,reason,queue,queued){
+   const p=l>>1,b=l&1;ck(values[p]<0,"assign");values[p]=b;reasons[p]=reason;assigned|=bit(l);trail.push(l);
+   if(reason>=0)T.exactUnits++;
+   for(const i of occ[p])if(!queued.has(i)){queued.add(i);queue.push(i);}
+  }
+  function undo(k){while(trail.length>k){const l=trail.pop(),p=l>>1;assigned&=~bit(l);values[p]=-1;reasons[p]=-1;}}
+  const state=l=>values[l>>1]<0?-1:Number(values[l>>1]===(l&1));
+  function propagate(initial){
+   const queue=initial.slice(),queued=new Set(queue);let h=0;
+   for(;;){
+    while(h<queue.length){
+     const i=queue[h++],c=constraints[i];queued.delete(i);pay(1+c.lits.length);
+     if(c.kind==="unit"){
+      const l=c.lits[0],s=state(l);if(s===1)return rowProof(c.r,bit(l));
+      if(s===-1)set(l^1,rowProof(c.r,bit(l)),queue,queued);
+      continue;
+     }
+     let yes=-1,unknown=[],falseMask=0n;
+     for(const l of c.lits){const s=state(l);if(s===1){if(yes>=0)return rowProof(c.r,bit(yes)|bit(l));yes=l;}else if(s===-1)unknown.push(l);else falseMask|=bit(l^1);}
+     if(yes>=0){for(const l of unknown)set(l^1,rowProof(c.r,bit(yes)|bit(l)),queue,queued);}
+     else if(!unknown.length)return rowProof(c.r,falseMask);
+     else if(unknown.length===1){const l=unknown[0];set(l,rowProof(c.r,falseMask|bit(l^1)),queue,queued);}
+    }
+    // Learned cubes are original row consequences; reuse a conflict or
+    // force the sole missing literal's opposite. Scan cap is incomplete
+    // optimization only; exact row constraints remain authoritative.
+    let changed=false;
+    for(let i=learned.length-1;i>=0&&i>=learned.length-(opt.learnScan??32);i--){
+     const id=learned[i],cube=cubes[id];pay(words);
+     let missing=-1,ok=true;
+     for(const l of ids(cube&~assigned)){pay();if(state(l)===0||missing>=0){ok=false;break;}missing=l;}
+     if(!ok)continue;
+     if(missing<0){T.exactReuse++;return id;}
+     set(missing^1,id,queue,queued);T.exactReuse++;changed=true;break;
+    }
+    if(!changed)return -1;
+   }
+  }
+  function analyze(id){
+   // Resolve forced assignments back to decisions. Each antecedent was
+   // present before its consequent, so reverse trail order is sufficient.
+   for(let i=trail.length-1;i>=0;i--){pay();const l=trail[i],p=l>>1,ref=reasons[p];if(ref>=0&&(cubes[id]&bit(l)))id=resolve(id,ref,p);}
+   if(!learned.includes(id)){learned.push(id);T.exactLearned++;}
+   return id;
+  }
+  function choose(){
+   let best=null;
+   for(const c of constraints){pay(1+c.lits.length);if(c.kind!=="one"||c.lits.some(l=>state(l)===1))continue;
+    const a=c.lits.filter(l=>state(l)===-1);ck(a.length>=2,"propagated row");
+    if(best===null||a.length<best.length)best=a;if(best.length===2)break;
+   }
+   if(best===null)return -1;
+   // Prefer the payer which participates in more original normal rows;
+   // deterministic optional order hash changes only acquisition.
+   const hash=l=>Math.imul((l+1)^(opt.seed??369),0x9e3779b1)>>>0;
+   best.sort((a,b)=>occ[b>>1].length-occ[a>>1].length||hash(a)-hash(b));return best[0];
+  }
+  function go(queue,depth){
+   if(T.exactNodes>=nodeCap)throw stop;T.exactNodes++;T.exactMaxDepth=Math.max(T.exactMaxDepth,depth);
+   const k=trail.length,conf=propagate(queue);
+   if(conf>=0){const id=analyze(conf);undo(k);return id;}
+   const l=choose();
+   if(l<0){
+    // Unassigned phases occur only in already-paid or invariant rows.
+    const W=V.filter(j=>((values[g.phase[j]]<0?0:values[g.phase[j]])^g.sign[j])===1);
+    pay(n+3*W.length);T.checks+=W.length;
+    ck(W.length===n/3&&new Set(W.flatMap(j=>C[j])).size===n&&pins.every(j=>W.includes(j)),"exact phase original witness");solution=W;undo(k);return -1;
+   }
+   T.exactBranches++;const p=l>>1,bound=trail.length;
+   for(const b of [l,l^1]){
+    const q=[],seen=new Set();set(b,-1,q,seen);const id=go(q,depth+1);undo(bound);
+    if(id<0){undo(k);return -1;}
+    if(!(cubes[id]&bit(b))){undo(k);return id;}
+    if(b===l){var a=id;}else{const z=resolve(a,id,p);undo(k);return z;}
+   }throw Error("branch");
+  }
+  function finish(root){
+   ck(cubes[root]===0n,"root phase conflict");
+   const needed=new Set(),rows=new Set(g.pairRows),stack=[root];
+   while(stack.length){const i=stack.pop();if(needed.has(i))continue;needed.add(i);const p=proof[i];if(p.kind==="row")rows.add(p.r);else stack.push(p.a,p.b);}
+   const ordered=[...needed].sort((a,b)=>a-b),map=new Map(ordered.map((i,j)=>[i,j]));
+   const dag=ordered.map(i=>{const p=proof[i];return p.kind==="row"?p:{...p,a:map.get(p.a),b:map.get(p.b)};});
+   return out("REFUSED",{cert:{kind:"integral",V,rows:[...rows],proof:dag,root:map.get(root)}});
+  }
+  const root=go(constraints.map((_,i)=>i),0);return root<0?out("WITNESS",{W:solution}):finish(root);
+ }catch(e){if(e===stop)return out("UNKNOWN",{reason:"cap"});throw e;}
+}
+ function verifyIntegral(C,n,cert){
+ const V=new Set(cert.V),rows=new Set(cert.rows);
+ ck(V.size===cert.V.length&&rows.size===cert.rows.length&&[...V].every(j=>Number.isInteger(j)&&j>=0&&j<C.length)&&[...rows].every(r=>Number.isInteger(r)&&r>=0&&r<n),"integral phase scope");
+ // Reconstruct the original subsystem using only cited rows. Pair rows
+ // are all retained, so phase coordinates are canonically reproducible.
+ const post=Array.from({length:n},(_,r)=>cert.V.filter(j=>C[j].includes(r))),links=new Map(cert.V.map(j=>[j,[]])),phase=new Map(),sign=new Map();
+ for(const r of rows)if(post[r].length===2){const [a,b]=post[r];links.get(a).push(b);links.get(b).push(a);}
+ let count=0;for(const j of cert.V)if(!phase.has(j)){phase.set(j,count);sign.set(j,0);const q=[j];for(let i=0;i<q.length;i++)for(const h of links.get(q[i])){if(!phase.has(h)){phase.set(h,count);sign.set(h,1-sign.get(q[i]));q.push(h);}else ck(sign.get(h)!==sign.get(q[i]),"integral odd component");}count++;}
+ const bit=l=>1n<<BigInt(l),ids=function*(v){while(v){const h=v&-v;yield h.toString(2).length-1;v^=h;}};
+ const D=[];ck(Array.isArray(cert.proof)&&cert.proof.length>0,"integral proof");
+ for(const p of cert.proof){
+  let cube;
+  if(p.kind==="row"){
+   ck(rows.has(p.r)&&typeof p.cube==="string"&&/^[0-9a-f]+$/.test(p.cube),"integral row");
+   cube=BigInt("0x"+p.cube);const fixed=new Map(),f=new Map();
+   for(const j of post[p.r]){const k=phase.get(j),b=1-sign.get(j),a=f.get(k)||[0,0];a[b]++;f.set(k,a);}
+   for(const l of ids(cube)){const k=l>>1;ck(k<count&&f.has(k)&&!fixed.has(k),"integral row literal");fixed.set(k,l&1);}
+   let sums=new Set([0]);for(const [k,a] of f){const s=new Set();for(const x of sums)for(const b of [0,1])if(!fixed.has(k)||fixed.get(k)===b)s.add(x+a[b]);sums=s;}
+   ck(!sums.has(1),"integral row contradiction");
+  }else{
+   ck(p.kind==="resolve"&&Number.isInteger(p.a)&&Number.isInteger(p.b)&&p.a>=0&&p.b>=0&&p.a<D.length&&p.b<D.length&&Number.isInteger(p.p)&&p.p>=0&&p.p<count,"integral resolution order");
+   const A=D[p.a],B=D[p.b],x=bit(2*p.p),y=x<<1n;
+   ck((!!(A&x)&&!!(B&y))|| (!!(A&y)&&!!(B&x)),"integral complementary pivot");
+   cube=(A|B)&~(x|y);const seen=new Set();for(const l of ids(cube)){ck(!seen.has(l>>1),"integral consistent cube");seen.add(l>>1);}
+  }
+  D.push(cube);
+ }
+ ck(Number.isInteger(cert.root)&&cert.root>=0&&cert.root<D.length&&D[cert.root]===0n,"integral root");
+ return C.flatMap((a,j)=>!V.has(j)&&a.some(r=>rows.has(r))?[j]:[]);
+}
  function acquire(C,n,pins,bank,opt={}){
+  if(opt.exact===true)return exact(C,n,pins,bank,opt);
   const T={work:0,phaseCount:0,pairRows:0,phaseColumns:0,rows:0,projections:0,arcs:0,checks:0,unsupported:0},cap=opt.work??300000,stop=Symbol(),pay=(a=1)=>{if(a>cap-T.work)throw stop;T.work+=a;},out=(status,e={})=>({status,T,...e});
   try{
    const P=new Set(pins.flatMap(j=>C[j])),V=[...new Set(pins.concat(bank.filter(j=>C[j].every(r=>!P.has(r)))))].sort((a,b)=>a-b);pay(n+6*V.length);
@@ -59,6 +211,7 @@ function engine(){
  // Independent proof checker: reconstruct only the named original row
  // subsystem; use parity paths and explicit attainable-sum sets, not SCC.
  function verify(C,n,cert){
+  if(cert.kind==="integral")return verifyIntegral(C,n,cert);
   const V=new Set(cert.V),rows=new Set(cert.rows);ck(V.size===cert.V.length&&rows.size===cert.rows.length&&[...V].every(j=>Number.isInteger(j)&&j>=0&&j<C.length)&&[...rows].every(r=>Number.isInteger(r)&&r>=0&&r<n),"phase scope");
   const post=Array.from({length:n},(_,r)=>cert.V.filter(j=>C[j].includes(r))),phase=new Map(),sign=new Map(),links=new Map(cert.V.map(j=>[j,[]]));
   for(const r of rows)if(post[r].length===2){const [a,b]=post[r];links.get(a).push(b);links.get(b).push(a);}
