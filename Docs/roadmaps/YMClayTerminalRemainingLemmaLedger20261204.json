@@ -3737,5 +3737,16 @@
     "selectedOpenDynamicalTheoremCount": 1,
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "sharpPolarIncrement20261216": {
+    "entryHead": "ac49c94adadf35bce93316e76fd557fa1ab5ae11",
+    "owner": "Docs/physics/YMClayP408SharpPolarIncrement20261216.md",
+    "checker": "scripts/check_ym_sharp_polar_increment.py",
+    "status": "partialAnalytical",
+    "derived": "SP1–8 closes the missing power of beta in PI6 on the admitted defining-SU2 calendar. Delta(c) and thermal log curvature have order ||c||_2^2/beta^2 at isotropy. Upper bounds for the polar skew, ordered contacts and time-dependent increments.",
+    "remaining": "Low homogeneous commutator and normalized bridge motion on late witnesses, with B2/L5 open.",
+    "selectedOpenDynamicalTheoremCount": 1,
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }

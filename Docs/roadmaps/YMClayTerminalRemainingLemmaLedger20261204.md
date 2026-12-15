@@ -1723,3 +1723,8 @@ B2/L5 open. Next estimate the marked finite-frequency remainder of the original 
 ### Separated spatial score insertions · 16 December 2026
 
 [SBd1–11](../physics/YMClayP408SeparatedScoreBands20261216.md) · Partial analytical result for B01–03. A bounded change of basis places both bulk score derivatives in adjacent energy bins while retaining the virtual return and mark terms. The static error estimate requires the stated Schatten caps. Local tests on finite positive transfers verify the identities and show both signs for the single blank term. B2/L5 remains open. Both flags false.
+
+
+### Sharp polar increment · 16 December 2026
+
+[SP1–8](../physics/YMClayP408SharpPolarIncrement20261216.md) · The PI6 missing β power is paid analytically in defining SU(2) under the original UV moment scope. The same-order thermal curvature and signed temporal increment upper bound are microscopic. Neither implies the homogeneous marked margin. B01–03 jointly remain open. Local symbolic and finite numerical controls only. Both flags false.

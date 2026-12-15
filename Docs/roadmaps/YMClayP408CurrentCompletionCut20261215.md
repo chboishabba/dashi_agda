@@ -1211,3 +1211,8 @@ No continuum, kernel, CI or physical gap. Both Clay flags false.
 ### Separated spatial score insertions · 16 December 2026
 
 [SBd1–11](../physics/YMClayP408SeparatedScoreBands20261216.md) · The separated two-score time sum is evaluated for homogeneous restoration. High jumps have an explicit single return and mark contacts, with no assumption on minimum level spacing. SBd11 controls one side of the variance term on stable supports. The signed combination with population acceleration and outside levels remains open. No BC5 lower bound, kernel check or acceptance. OG5 unchanged.
+
+
+### Sharp polar increment · 16 December 2026
+
+[SP1–8](../physics/YMClayP408SharpPolarIncrement20261216.md) · The defining-SU(2) collective increment now matches P.205 for every spatial coefficient vector at isotropy. The polar skew has the same upper order, with improved weighted contacts. The time sum leaves the homogeneous mode and the normalized low-frequency marked response unpaid. This is partial progress within B2/L5. No change to OG5, group coverage or acceptance.

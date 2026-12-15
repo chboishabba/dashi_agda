@@ -4874,3 +4874,8 @@ A gapped periodic two-state control refutes the inference that uniform exponenti
 ### Separated spatial score insertions · 16 December 2026
 
 [SBd1–11](../../physics/YMClayP408SeparatedScoreBands20261216.md) · For the homogeneous spatial response, split the periodic transfer at a half row and rotate every factor with a common bounded unitary. Through second order the separated bulk insertions then change log transfer energy by less than 2/N for an N-row period. The removed transitions contribute to a single second-order insertion and to the marked derivatives. Both normalized squares survive. Exact arc sums avoid enumerating insertion times. The remaining signed response has no proved physical margin.
+
+
+### Sharp polar increment · 16 December 2026
+
+[SP1–8](../../physics/YMClayP408SharpPolarIncrement20261216.md) · On the admitted periodic defining-SU(2) Wilson calendar the one-row increment Δ(c) of an arbitrary signed spatial plaquette sum has sharp order ||c||₂²/β² at isotropy. Recombining the first-order spin shifts into a differential commutator recovers the missing power of β in PI6. The thermal logarithm curvature is between Δ/3 and 2Δ. Its scalar part cancels in the marked response. The signed time sum controls nonzero frequencies and leaves the homogeneous physical margin open.

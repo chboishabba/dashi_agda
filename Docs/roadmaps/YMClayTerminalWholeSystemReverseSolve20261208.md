@@ -1638,3 +1638,8 @@ B2/L5 open. Next estimate the marked finite-frequency remainder of the original 
 ### Separated spatial score insertions · 16 December 2026
 
 [SBd1–11](../physics/YMClayP408SeparatedScoreBands20261216.md) · After RMS11, sum separated insertions on each periodic blank using SBd5. Keep the single return (10), marked contacts (11) and both subtractions in (6) together. Next control the outside-level contribution with the actual population acceleration. This is a calculation within B2/L5. A0.1, A0.2/C1, conditional same-H B1/B3, G1 and V1/V2 remain at their existing scopes.
+
+
+### Sharp polar increment · 16 December 2026
+
+[SP1–8](../physics/YMClayP408SharpPolarIncrement20261216.md) · Replace the PI6 collective upper cost by C ||c||₂²/[β(1+s)] on the BA93 defining-SU(2) calendar. SP4 improves the two CC12 magnetic orders. SP5–7 combine the virtual levels with population motion in the same differentiated bridge. Evaluate the low triangle in (15) jointly with the remaining terms of (13). SP8 cannot divide out the zero frequency. Retain A0.1, A0.2/C1, conditional B1/B3, G1 and V1/V2 scopes.
