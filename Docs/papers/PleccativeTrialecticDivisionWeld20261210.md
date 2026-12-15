@@ -445,3 +445,9 @@ On fixed actual coefficient chart and selected joint rank r, dual s annihilating
 Mixed-depth common decimal transport X+9uX has exact orbit period 3^D and spectral phase histogram B+<9B> modulo 3^N, with uniform multiplicity 3^D/order(9B). The retained character condition 9B=0 is a joint conductor constraint, not the intersection of separate marginal character-survival conditions. This connects the original phase/conductor receiver to a concrete arithmetic common-history negative control; the (1,-1) frequency of (1,1) modulo 27 survives while both individual frequencies cancel. No identification with original reel division, guarded stage semantics, native implementation or absolute Frobenius. Existing original attribution and conductor distinctions retained.
 
 [Cross-portfolio proof and exact test scope](https://github.com/chboishabba/dashi_agda/blob/29a220be5cf9815e28d0dfbc418492bb6cce9cd9/Docs/proofs/Portfolio88JointDecimalSpectralTransport20261215.md).
+
+### Portfolio pass 90 companion — optimal retained defects and original demand compression (15 December 2026)
+
+Actual wild cyclotomic reductions A_m=F3[t]/(t^e), e=2*3^(m-1), and i(t)=T^q, q=3^k, have sharp minimum linear Frobenius retraction defect rank e-ceil(e/q). Monomial retraction attains the bound; original normalized relative trace incurs one extra direction iff q does not divide e. The result is an explicit retained-direction budget on a genuine arithmetic carrier, not equivalence with pleccative reel division, an integral filtered comparison or an absolute base. The choice of uniformizer chart is part of the admission. Finite checker covers 16 wild depth pairs and 32 exact matrix ranks; no native or kernel acceptance.
+
+[Cross-portfolio proof and scope](https://github.com/chboishabba/dashi_agda/blob/466e7601d5f8ccb9e2a9acefd35bcada9a42fcf0/Docs/proofs/Portfolio90RetainedDefectAffineDemand20261215.md).
