@@ -19,7 +19,9 @@ def vp(n, p=5):
 
 def cutoff(N, weight=2):
     if N < 1 or not 0 <= weight <= 3: raise ValueError('scope: p=5, weight <=3')
-    return (4*(N+weight)+2)//3
+    # d-v_5(d!) can decrease at powers of five; scan to a proven envelope.
+    bound=(4*(N+weight)+2)//3
+    return 1+max(d for d in range(bound) if d-vp(factorial(d))<N+weight)
 
 
 def add(A,B,s=1):
