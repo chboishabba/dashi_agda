@@ -451,3 +451,9 @@ Mixed-depth common decimal transport X+9uX has exact orbit period 3^D and spectr
 Actual wild cyclotomic reductions A_m=F3[t]/(t^e), e=2*3^(m-1), and i(t)=T^q, q=3^k, have sharp minimum linear Frobenius retraction defect rank e-ceil(e/q). Monomial retraction attains the bound; original normalized relative trace incurs one extra direction iff q does not divide e. The result is an explicit retained-direction budget on a genuine arithmetic carrier, not equivalence with pleccative reel division, an integral filtered comparison or an absolute base. The choice of uniformizer chart is part of the admission. Finite checker covers 16 wild depth pairs and 32 exact matrix ranks; no native or kernel acceptance.
 
 [Cross-portfolio proof and scope](https://github.com/chboishabba/dashi_agda/blob/466e7601d5f8ccb9e2a9acefd35bcada9a42fcf0/Docs/proofs/Portfolio90RetainedDefectAffineDemand20261215.md).
+
+### Portfolio pass 95 — dual original 369 pants arithmetic (15 December 2026)
+
+Reuse actual pass92 original Base369 oriented pants and parity-equivariant coordinate w=(z-z^-1)/2. On A=F3[w]/w^e, B=F3[W]/W^(qe), i(w)=W^q, top-coefficient pairing gives <x,y>_B=sum_r <x_r,y_(q-1-r)>_A. Thus I_r*=R_(q-1-r); the dual of R_0 is shifted inclusion I_(q-1), not i. The original orientation flip and digit complement j -> e-1-j gives exact reflected support of D*, rank e-ceil(e/q), including partial final q-blocks. This is a perfect algebraic pairing between complementary parity spaces, not a positive norm or proof of original reel/filtered syntomic equivalence. Preserve original reel guards, carry and actual modulus-five phase packet ownership. Exact finite checker passes; no native/kernel acceptance.
+
+[Cross-portfolio proof and scope](https://github.com/chboishabba/dashi_agda/blob/3dfc2ad649993f307c7571341e5843968a6a30de/Docs/proofs/Portfolio95DualPantsArithmetic20261215.md).
