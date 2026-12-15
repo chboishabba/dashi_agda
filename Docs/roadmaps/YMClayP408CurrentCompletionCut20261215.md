@@ -1089,3 +1089,16 @@ executed blob 3b801fe1f9551e08636b5d99730ccefb3648f44f.
 Same-F OPE kernel and full physical source scope unchanged.
 No continuous Wilson qualification, kernel or CI; both flags false.
 
+
+## GB11 — isotropic clock audit
+
+[Analytical owner](../physics/YMClayP408IsotropicStripClock20261215.md).
+TG142 uses beta_space~exp(-beta_time)/2 and fixed b=2, not
+isotropic physical clock. Exact same finite Z2 strip at equal
+couplings gives P-Q E/D~t^-4 at tested pads 0,1,2, but an
+excited near-degenerate pair survives. No inference from isotropy
+alone to a uniform physical margin. Actual late marked far share
+or original sufficient P.408 exclusion remains open. D uses pi_ell,
+TG142 reflected attainment is not full overlap residual equality.
+49 exact assertions PASS, blob 0ae47248cb9cc817f226d33b29953b9ab9844bfe.
+No continuum, all-group or kernel/CI qualification. Both flags false.

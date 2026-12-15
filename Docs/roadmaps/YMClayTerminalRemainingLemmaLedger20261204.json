@@ -3553,6 +3553,12 @@
       "result": "Positive resolvent recovers Q_phys; regularization cannot close its uniform lower bound. TG141 complementary arc is transported Y, so even complete J does not imply physical lower bound. Actual weighted Gram retained; TG142 already has exact reflected attainment. No new observer programme.",
       "checks": 1146,
       "blob": "3b801fe1f9551e08636b5d99730ccefb3648f44f"
+    },
+    "latestIsotropicClockGB11": {
+      "entryHead": "0bf563a32b7aa16dd71970952f49395ab0044fa7",
+      "result": "TG142 anisotropic trajectory excluded by equal coupling and fixed physical clock. Same finite Z2 strip isotropic substitution yields E/D~t^-4 for P-Q at b=2,p=0,1,2, but near-degenerate excited pair persists. Actual marked far share or alternative original P408 exclusion remains open; no new compulsory observer.",
+      "checks": 49,
+      "blob": "0ae47248cb9cc817f226d33b29953b9ab9844bfe"
     }
   },
   "latestTemporalAnchorShellAS20261215": {
