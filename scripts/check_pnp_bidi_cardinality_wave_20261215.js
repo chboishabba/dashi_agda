@@ -27,7 +27,7 @@ function engine(){
   try{
    pay(n+C.length+bank.length);const g=chart(C,n,bank,pins,pay);if(g.inconsistent)return out("COUNT",{count:"0",kind:"affine"});
    const {rank:r,k,columns}=g;T.rank=r;if(k>columns.length)return out("COUNT",{count:"0",kind:"capacity"});
-   if(r>(opt.rankLimit??12))return out("UNKNOWN",{reason:"rank cap"});
+   if(r>Math.min(33,opt.rankLimit??12))return out("UNKNOWN",{reason:"rank cap"});
    const y=Array(r).fill(0);let total=zero();const M=3**r;
    for(let code=0;code<M;code++){
     pay(1+r);let t=code,first=0,charge=0;for(let i=0;i<r;i++){y[i]=t%3;t=Math.floor(t/3);charge+=y[i];if(!first&&y[i])first=y[i];}
@@ -63,10 +63,14 @@ function engine(){
  // Count-guided BIDI acquisition; no target given. All count queries
  // obey aggregate cap. Refusal returns a complete certified count query.
  function acquire(C,n,bank=range(C.length),pins=[],opt={}){
-  let work=0,queries=0,P=pins.slice(),B=bank.slice(),cap=opt.work??2000000;const proof=[];
+  let work=0,queries=0,P=pins.slice(),B=bank.slice(),cap=opt.work??2000000;
   function query(B,P){const z=count(C,n,B,P,{...opt,work:Math.max(0,cap-work)});work+=z.T.work;queries++;return z;}
   const first=query(B,P);if(first.status==="UNKNOWN")return {status:"UNKNOWN",work,queries};
-  if(first.count==="0")return {status:"REFUSED",cert:{bank:B,pins:P,query:first},work,queries};
+  if(first.count==="0"){
+   const v=replay(C,n,B,P,first,{work:opt.replayWork??2000000});
+   if(v.status!=="VERIFIED")return {status:"UNKNOWN",reason:"negative replay cap",work,queries,replay:v};
+   return {status:"REFUSED",cert:{bank:B,pins:P,query:first},work,queries,replay:v};
+  }
   while(P.length<n/3){
    const paid=new Set(P.flatMap(j=>C[j])),r=range(n).find(r=>!paid.has(r));let found=false;
    for(const j of B.filter(j=>C[j].includes(r)&&C[j].every(r=>!paid.has(r)))){
@@ -75,7 +79,13 @@ function engine(){
   }
   ck(P.length===n/3&&new Set(P.flatMap(j=>C[j])).size===n,"original witness");return {status:"WITNESS",W:P,work,queries};
  }
- return {count,replay,acquire,chart};
+ function verifyReturn(C,n,cert,opt={}){
+  ck(cert.query.status==="COUNT"&&cert.query.count==="0","zero count premise");
+  const v=replay(C,n,cert.bank,cert.pins,cert.query,opt);if(v.status!=="VERIFIED")return {status:"UNKNOWN",replay:v};
+  const g=chart(C,n,cert.bank,cert.pins,()=>{}),B=new Set(cert.pins.concat(g.V));
+  return {status:"VERIFIED",E:range(C.length).filter(j=>!B.has(j)),replay:v};
+ }
+ return {count,replay,acquire,chart,verifyReturn};
 }
 function controls(E){
  let seed=369917,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n};const T={sources:0,queries:0,subsets:0,positive:0,zero:0,wave:0,affine:0,modes:0,paired:0,replay:0,acquired:0,refused:0,caps:0};
