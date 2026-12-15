@@ -87,7 +87,7 @@ function charge(s,z,q){
 // Reuse the row-normal discipline of the existing signed dual and row-affine
 // receivers. We inspect RREF normals supported in a one-hot row; this is
 // not the full projected row annihilator.
-function affine(s,z,p,T){
+function affine(s,z,p,T,projected=true){
   const bit=j=>1n<<BigInt(j),idx=b=>b.toString(2).length-1;
   const m=s.C.length,R=bit(m),mask=R-1n;
   const add=(a,b,sign)=>{
@@ -116,14 +116,14 @@ function affine(s,z,p,T){
       a=add(a,base.get(k),p===2?1:(a.x&k?2:1));
     }
   }
-  const keys=[...base.keys()].sort((a,b)=>a>b?-1:a<b?1:0),done=[];
+  const keys=[...base.keys()].sort((a,b)=>a>b?-1:a<b?1:0),done=[],forms=new Map();
   for(const k of keys){
     let a=base.get(k);
     for(const [l,b] of done){
       T.affinePivots++;
       if((a.x|a.y)&l)a=add(a,b,p===2?1:(a.x&l?2:1));
     }
-    done.push([k,a]);
+    done.push([k,a]);forms.set(k,a);
     const support=(a.x|a.y)&mask,b=rhs(a);
     // The normal is entirely contained in an original row, so exactly one
     // original payer is chosen there. No assumption of affine integrality.
@@ -134,12 +134,41 @@ function affine(s,z,p,T){
       if(removed.length)return {kind:"affine-contract",p,lambda:lambda(a),row:r,removed};
     }
   }
+
+  if(!projected)return null;
+  // Eliminate free forms with local payer coefficients and original row provenance.
+  const checks=[],deleted=new Set();
+  for(const r of z.U){
+    const K=new Map();
+    for(const j of z.post[r]){
+      const k=bit(j),a=forms.get(k);
+      // Pivot: x_j + free = rhs. Nonpivot: x_j - x_j = 0.
+      let f=a?{x:a.x^k,y:a.y,u:a.u,v:a.v}:{x:p===2?k:0n,y:p===3?k:0n,u:0n,v:0n};
+      let local={x:k,y:0n,u:0n,v:0n};
+      while(true){
+        T.projectedPivots++;
+        const free=(f.x|f.y)&mask,h=free&-free;
+        if(!h){
+          const b=rhs(f),removed=z.post[r].filter(j=>(local.x&bit(j)?1:local.y&bit(j)?2:0)!==b);
+          if(removed.some(j=>!deleted.has(j))){
+            checks.push({row:r,lambda:lambda(f),removed});
+            for(const j of removed)deleted.add(j);
+          }
+          break;
+        }
+        if(!K.has(h)){K.set(h,{f:norm(f,h),local:f.x&h?local:norm(local,0n)});break;}
+        const q=K.get(h),sign=p===2?1:(f.x&h?2:1);
+        f=add(f,q.f,sign);local=add(local,q.local,sign);
+      }
+    }
+  }
+  if(deleted.size)return {kind:"projected-contract",p,checks,removed:z.A.filter(j=>deleted.has(j))};
   return null;
 }
 
 function solve(C,n,cuts,opts={}){
   const s=prepare(C,n,cuts,opts.bank),pins=opts.pins||[],cap=opts.nodes??1000,limit=opts.trials??64;
-  const T={nodes:0,trials:0,priceTerms:0,rowScans:0,dualLeaves:0,emptyLeaves:0,branches:0,priceRemoved:0,affineRemoved:0,affineRefusals:0,affinePivots:0,affineWordOps:0,affineRowChecks:0,contractions:0};
+  const T={nodes:0,trials:0,priceTerms:0,rowScans:0,dualLeaves:0,emptyLeaves:0,branches:0,priceRemoved:0,affineRemoved:0,affineRefusals:0,affinePivots:0,affineWordOps:0,affineRowChecks:0,projectedPivots:0,projectedRemoved:0,contractions:0};
   function go(J,E=new Set()){
     if(T.nodes>=cap)return {kind:"unknown"};
     T.nodes++;const z=state(s,J,E);
@@ -161,10 +190,10 @@ function solve(C,n,cuts,opts={}){
         }
       }
       for(const p of [2,3]){
-        const a=affine(s,z,p,T);
+        const a=affine(s,z,p,T,opts.projected!==false);
         if(!a)continue;
         if(a.kind==="affine-refusal"){T.affineRefusals++;return a;}
-        T.affineRemoved+=a.removed.length;T.contractions++;
+        T.affineRemoved+=a.removed.length;if(a.kind==="projected-contract")T.projectedRemoved+=a.removed.length;T.contractions++;
         return {...a,child:go(J,new Set([...E,...a.removed]))};
       }
     }
@@ -181,7 +210,7 @@ function solve(C,n,cuts,opts={}){
 function status(p){
   if(p.kind==="unknown")return "UNKNOWN";
   if(p.kind==="witness")return "WITNESS";
-  if(p.kind==="price-contract"||p.kind==="affine-contract")return status(p.child);
+  if(p.kind==="price-contract"||p.kind==="affine-contract"||p.kind==="projected-contract")return status(p.child);
   if(p.kind==="branch"){const last=p.children.at(-1);return last?status(last.proof):"UNKNOWN";}
   return "REFUSED_GIVEN_CUTS";
 }
@@ -216,6 +245,22 @@ function replay(C,n,cuts,opts,out){
       if(B<0n)throw Error("negative contraction budget");
       const R=A.filter(j=>gaps.get(j)>B);
       if(!R.length||R.length!==p.removed.length||R.some((j,i)=>j!==p.removed[i]))throw Error("price contraction");
+      return visit(J,p.child,new Set([...E,...R]));
+    }
+    if(p.kind==="projected-contract"){
+      const prime=p.p,deleted=new Set();
+      if(![2,3].includes(prime)||!p.checks.length)throw Error("projected prime");
+      for(const q of p.checks){
+        if(!U.has(q.row)||q.lambda.length!==n||q.lambda.some((v,r)=>!Number.isInteger(v)||v<0||v>=prime||(!U.has(r)&&v)))throw Error("projected normal");
+        const b=[...U].reduce((v,r)=>(v+q.lambda[r])%prime,0);
+        const coeff=j=>[...S[j]].reduce((v,r)=>(v+q.lambda[r])%prime,0);
+        if(A.some(j=>!S[j].has(q.row)&&coeff(j)))throw Error("projected support");
+        const R=A.filter(j=>S[j].has(q.row)&&coeff(j)!==b);
+        if(!R.length||R.length!==q.removed.length||R.some((j,i)=>j!==q.removed[i]))throw Error("projected exclusions");
+        for(const j of R)deleted.add(j);
+      }
+      const R=A.filter(j=>deleted.has(j));
+      if(!R.length||R.length!==p.removed.length||R.some((j,i)=>j!==p.removed[i]))throw Error("projected union");
       return visit(J,p.child,new Set([...E,...R]));
     }
     if(p.kind==="affine-refusal"||p.kind==="affine-contract"){
