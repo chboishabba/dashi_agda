@@ -151,4 +151,18 @@ theorem phase_union_inverse_six {R : Type*} [Ring R] (k : R)
     (1-k)*(1+k+k^2+k^3+k^4+k^5) = 1-k^6 := by noncomm_ring
     _ = 1 := by simp [hk]
 
+/-- Double the odd witness before dividing by the unit 2.
+The transported reversal has an actual cutoff boundary dh; omitting
+it is not justified by oddness of the original mark. -/
+theorem odd_mixed_cutoff_charge {A : Type*} [AddCommGroup A]
+    (rx du trx tdu rtx dh m : A)
+    (h₁ : rx + du = m) (h₂ : trx + tdu = -m)
+    (h₃ : rtx + dh = trx) :
+    (rx - rtx) + (du - tdu - dh) = m + m := by
+  calc
+    (rx - rtx) + (du - tdu - dh) =
+        (rx + du) - ((rtx + dh) + tdu) := by abel
+    _ = m - (-m) := by rw [h₁, h₃, h₂]
+    _ = m + m := by abel
+
 end DASHI.ArithmeticGeometry
