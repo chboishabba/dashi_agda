@@ -1276,3 +1276,10 @@ Actual finite étale Frobenius fixed-space inversion, beyond diagnostic stage ph
 Actual global cyclotomic tower produces all prime-local observers. Non-split decimal phase extension and wild Frobenius no-retraction show why retained derived directions are necessary. No universal base or physical identity.
 
 [Proof and verification](../../proofs/Portfolio89CyclotomicCarrier20261215.md).
+
+
+### Portfolio90 — nonabelian common arithmetic carrier (15 December 2026)
+
+Actual nonabelian common arithmetic tower, joint observations reconstruct conjugacy not individual action. Explicit mod3 hidden invariant and Bockstein explain failure of naive integral descent. Global derived/physical identification separate.
+
+[Proof and verification](../../proofs/Portfolio90NonabelianKummerCarrier20261215.md).

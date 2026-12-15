@@ -1148,3 +1148,10 @@ Actual GF(3^9) Frobenius orbit length nine and sixth iterate three 3-cycles reco
 Actual 3-power cyclotomic group coordinates sign × phase × decimal fibre are non-split, with explicit carry. At ramified prime 3 Frobenius rank and retained trace defect replace the étale orbit assumption. No Monster promotion.
 
 [Proof and verification](../../proofs/Portfolio89CyclotomicCarrier20261215.md).
+
+
+### Portfolio90 — nonabelian common arithmetic carrier (15 December 2026)
+
+Original signed C3 phase becomes retained direction of nonsplit mod3 standard S3 module, explicit Bockstein and precision vanishing. This is actual arithmetic representation geometry, not Monster same-object promotion.
+
+[Proof and verification](../../proofs/Portfolio90NonabelianKummerCarrier20261215.md).

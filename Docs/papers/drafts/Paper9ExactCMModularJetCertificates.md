@@ -2818,3 +2818,10 @@ Actual prime quotient fixed-space ranks recover splitting degrees and integer Eu
 Actual arithmetic Frobenius at p!=3, factor-degree histogram, decimal carry, p=3 nonreduced ring, exact no-equivariant-retraction and normalized trace defect. Independent marked FM and absolute base remain open.
 
 [Proof and verification](../../proofs/Portfolio89CyclotomicCarrier20261215.md).
+
+
+### Portfolio90 — nonabelian common arithmetic carrier (15 December 2026)
+
+Actual X^3-2 Kummer/cyclotomic field, prime classes and good/bad Euler factors for original standard Artin representation; p7/p43 collision and integral H^1(C3,V)=Z/3. Not general Langlands, full FM or native external theorem transport.
+
+[Proof and verification](../../proofs/Portfolio90NonabelianKummerCarrier20261215.md).

@@ -2404,3 +2404,10 @@ Original finite arithmetic Frobenius is a second same-object local realization o
 One genuine cyclotomic tower now realizes common local arithmetic/spectral observations with precise compatibility and no-retraction boundaries. Original physical and computational endpoints remain independent.
 
 [Proof and verification](../../../proofs/Portfolio89CyclotomicCarrier20261215.md).
+
+
+### Portfolio90 — nonabelian common arithmetic carrier (15 December 2026)
+
+Common nonabelian global carrier now has original prime Frobenius and inertia observables plus integral hidden-fibre obstruction. Exact conjugacy reconstruction is weaker than an original action/history or physical realization.
+
+[Proof and verification](../../../proofs/Portfolio90NonabelianKummerCarrier20261215.md).

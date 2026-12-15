@@ -1,4 +1,5 @@
 module DASHI.Unified.Everything where
+import DASHI.Unified.CubicKummerIntegralResidualExact
 import DASHI.Interop.ITIRMCPFullRegistryCoverageExact
 import DASHI.Interop.SLRFullWorkspaceCrateCoverageExact
 import DASHI.Interop.SLRPNFToAgdaPreflightProofJoinPipelineExact

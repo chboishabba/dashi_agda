@@ -911,3 +911,10 @@ Pass89 actual cyclotomic global carrier K_n=Q(zeta_(3^n)), all prime-local reduc
 [Proof and verification](../proofs/Portfolio89CyclotomicCarrier20261215.md).
 
 Pass89 constructive follow-up: exact ternary digit lift of the decimal exponent from u in 1+9Z_3, n-2 digit stages rather than enumeration. 109209 BigInt assertions, 3280 exhaustive finite histories plus 200 deeper prime-Frobenius targets. [Proof](../proofs/Portfolio89CyclotomicCarrier20261215.md#8-constructive-common-exponent-acquisition-without-enumeration). No original guarded-word or complexity promotion.
+
+
+### Portfolio90 — nonabelian common arithmetic carrier (15 December 2026)
+
+Pass90 actual L_n=Q(zeta_(3^n),cuberoot2) nonabelian common carrier, exact affine semidirect composition, conjugacy recovered by cyclotomic label plus standard trace, p7/p43 regular spectral collision, complete local standard Euler factors at2/3, actual H^1(C3,V)=Z/3 Bockstein and nonsplit mod3 standard extension, fixed classes vanish under precision restriction. 807516 exact V8 +115 independent SymPy factorization checks. No full filtered FM/AP199, absolute base, native kernel or Clay promotion.
+
+[Proof and verification](../proofs/Portfolio90NonabelianKummerCarrier20261215.md).
