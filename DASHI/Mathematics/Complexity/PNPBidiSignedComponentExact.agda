@@ -113,3 +113,35 @@ frontierUpdate : ∀ {Row : Set}
 frontierUpdate affected decide before after unchanged r with decide r
 ... | inj₁ hit = after r , refl
 ... | inj₂ miss = before r , unchanged r miss
+
+
+-- A known backward endpoint supplies a forward move at every defect.
+-- This is conditional witness extraction, not an acquisition oracle.
+deficitPayer : ∀ {Col : Set} (W Live E : Col → Set) →
+  Hit W E →
+  ((j : Col) → E j → Live j → ⊥) →
+  Σ Col (λ j → W j × (E j × (Live j → ⊥)))
+deficitPayer W Live E (j , (w , e)) unpaid =
+  j , (w , (e , unpaid j e))
+
+surplusRelease : ∀ {Col : Set} (W : Col → Set) (j k : Col) →
+  (W j ⊎ (W j → ⊥)) →
+  (W j → W k → ⊥) →
+  (W j → ⊥) ⊎ (W k → ⊥)
+surplusRelease W j k (inj₁ w) apart = inj₂ (apart w)
+surplusRelease W j k (inj₂ nw) apart = inj₁ nw
+
+-- The same previously checked child guard can be consumed before
+-- choosing the original payer, if the original transition implies it.
+prospectiveRefusal : ∀ {Col : Set}
+  (Complete : (Col → Set) → Set)
+  (parent child : Guard Col) (j : Col) →
+  Refuses Complete child →
+  ((W : Col → Set) → Complete W → Holds W parent →
+    W j → Holds W child) →
+  (W : Col → Set) → Complete W → Holds W parent → W j → ⊥
+prospectiveRefusal Complete parent child j refuse transport W c h w =
+  refuse W c (transport W c h w)
+
+-- A guard watch is only an index.  A prospective refusal requires
+-- an actual proof of the child's whole support, never just its watch.
