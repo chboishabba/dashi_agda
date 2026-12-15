@@ -131,8 +131,8 @@ function engine(Phase){
    if(T.nodes>=cap)throw stop;T.nodes++;charge(1);T.maxRelease=Math.max(T.maxRelease,pop(D));T.maxIntroduced=Math.max(T.maxIntroduced,pop(A));
    let best=null,defect=0;
    // Original current count from fixed added columns and remaining anchor.
-   for(let r=0;r<n;r++){
-    charge(1+owners[r].length);const live=owners[r].filter(j=>!(D&bit(j))),count=live.length+Number(!!(P&bit(r)));
+   for(const r of opt.frontier===true?ids(U|S):Array.from({length:n},(_,r)=>r)){
+    T.frontierRows++;charge(1+owners[r].length);const live=owners[r].filter(j=>!(D&bit(j))),count=live.length+Number(!!(P&bit(r)));
     if(count===1)continue;defect+=Math.abs(count-1);
     let q;
     if(count>1){ck(!(P&bit(r)),"added disjoint from retained");q={kind:"remove",r,js:live};}
