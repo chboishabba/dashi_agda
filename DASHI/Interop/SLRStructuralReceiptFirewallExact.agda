@@ -5,6 +5,9 @@ open import Agda.Builtin.Bool using (Bool; true; false)
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import Agda.Builtin.List using (List; []; _∷_)
 open import Data.List.Base using (_++_)
+open import Data.List.Membership.Propositional using (_∈_)
+open import Data.List.Relation.Unary.Any using (here; there)
+open import Data.Product using (_×_; _,_; proj₁; proj₂)
 open import Relation.Binary.PropositionalEquality using (cong)
 open import Data.Empty using (⊥)
 
@@ -377,3 +380,102 @@ firstBeforeScopeErasesVisible :
   scopedCatalogueRows (λ x → x) (firstCatalogueRow (false ∷ true ∷ []))
   ≡ []
 firstBeforeScopeErasesVisible = refl
+
+
+------------------------------------------------------------------------
+-- Integrated registered-work / factory boundary (SLR 0cd757fa ...).
+-- Retain the original indexed work and exact paired residual/proposition
+-- relation. Membership is the backward condition, not the product of
+-- independent marginal observations.
+------------------------------------------------------------------------
+
+scopedMembershipSound :
+  ∀ {A : Set} {x : A} (visible : A → Bool) (xs : List A) →
+  x ∈ scopedCatalogueRows visible xs →
+  (x ∈ xs) × (visible x ≡ true)
+scopedMembershipSound visible [] ()
+scopedMembershipSound visible (y ∷ ys) member with visible y in seen
+... | false =
+  there (proj₁ (scopedMembershipSound visible ys member)) ,
+  proj₂ (scopedMembershipSound visible ys member)
+... | true with member
+...   | here refl = here refl , seen
+...   | there rest =
+  there (proj₁ (scopedMembershipSound visible ys rest)) ,
+  proj₂ (scopedMembershipSound visible ys rest)
+
+scopedMembershipComplete :
+  ∀ {A : Set} {x : A} {xs : List A} (visible : A → Bool) →
+  x ∈ xs → visible x ≡ true →
+  x ∈ scopedCatalogueRows visible xs
+scopedMembershipComplete {xs = []} visible () yes
+scopedMembershipComplete {xs = y ∷ ys} visible (here refl) yes
+  rewrite yes = here refl
+scopedMembershipComplete {xs = y ∷ ys} visible (there rest) yes
+  with visible y
+... | true = there (scopedMembershipComplete visible rest yes)
+... | false = scopedMembershipComplete visible rest yes
+
+-- A two-row diagonal is an exact finite counterexample to replacing the
+-- target relation by the Cartesian product of its two projections.
+pairedTarget : Bool × Bool → Bool
+pairedTarget (false , false) = true
+pairedTarget (true , true) = true
+pairedTarget (false , true) = false
+pairedTarget (true , false) = false
+
+crossedPairExcluded :
+  scopedCatalogueRows pairedTarget
+    ((false , false) ∷ (false , true) ∷ (true , false) ∷ (true , true) ∷ [])
+  ≡ (false , false) ∷ (true , true) ∷ []
+crossedPairExcluded = refl
+
+-- Mathematical product identity does not identify an application.
+record SelectedApplication (Coordinate : Set) : Set where
+  constructor selectedApplication
+  field
+    checkedProduct candidateProduct workRef readsetRef demandRef : Coordinate
+
+changedWorkCannotReplay :
+  ∀ {C : Set} {a b : SelectedApplication C} →
+  (SelectedApplication.workRef a ≡ SelectedApplication.workRef b → ⊥) →
+  a ≡ b → ⊥
+changedWorkCannotReplay different same = different (cong SelectedApplication.workRef same)
+
+changedReadsetCannotReplay :
+  ∀ {C : Set} {a b : SelectedApplication C} →
+  (SelectedApplication.readsetRef a ≡ SelectedApplication.readsetRef b → ⊥) →
+  a ≡ b → ⊥
+changedReadsetCannotReplay different same =
+  different (cong SelectedApplication.readsetRef same)
+
+sameProductDifferentWork :
+  SelectedApplication.checkedProduct (selectedApplication false false false false false)
+  ≡ SelectedApplication.checkedProduct (selectedApplication false false true false false)
+sameProductDifferentWork = refl
+
+sameProductDoesNotPayForeignWork :
+  selectedApplication false false false false false ≡
+  selectedApplication false false true false false → ⊥
+sameProductDoesNotPayForeignWork =
+  changedWorkCannotReplay (λ ())
+
+-- Ready is an orientation/admission state, never the dispatch state. The
+-- existing journal owns the Pending attempt, proposal and admission match.
+data FactoryPhase : Set where
+  factoryReady factoryPending factoryOther : FactoryPhase
+
+data RegisteredDispatch : FactoryPhase → Bool → Bool → Bool → Set where
+  registeredDispatchExact : RegisteredDispatch factoryPending true true true
+
+readyDispatchNoPath :
+  ∀ (k p a : Bool) → RegisteredDispatch factoryReady k p a → ⊥
+readyDispatchNoPath k p a ()
+
+dispatchRequiresExactAdmission :
+  ∀ {phase k p a} → RegisteredDispatch phase k p a → a ≡ true
+dispatchRequiresExactAdmission registeredDispatchExact = refl
+
+dispatchRequiresExactPending :
+  ∀ {phase k p a} → RegisteredDispatch phase k p a → phase ≡ factoryPending
+dispatchRequiresExactPending registeredDispatchExact = refl
