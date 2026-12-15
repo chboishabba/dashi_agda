@@ -30,12 +30,14 @@ function engine(){
     const id=proofs.length;proofs.push(p);
     if(p.limit<depth)continue;
     T.eligibleImported++;
-    index(p.r,{id,pos:BigInt("0x"+p.pos),neg:BigInt("0x"+p.neg),rel:BigInt("0x"+p.rel),limit:p.limit});
+    const entry={id,pos:BigInt("0x"+p.pos),neg:BigInt("0x"+p.neg),rel:BigInt("0x"+p.rel),limit:p.limit};
+    if(mode!=="none"&&p.state!==undefined)exact.set(BigInt("0x"+p.state),entry);
+    index(p.r,entry);
    }
   }
   function store(P,r,steps,g){
    ck(!(g.pos&g.neg),"guard clash");const id=proofs.length;
-   proofs.push({r,steps,pos:g.pos.toString(16),neg:g.neg.toString(16),rel:g.rel.toString(16),limit:g.limit});
+   proofs.push({r,steps,pos:g.pos.toString(16),neg:g.neg.toString(16),rel:g.rel.toString(16),limit:g.limit,state:P.toString(16)});
    T.guards++;T.guardWords+=pop(g.pos)+pop(g.neg)+pop(g.rel);T.proofEdges+=steps.length;
    const entry={id,...g};if(mode!=="none")exact.set(P,entry);index(r,entry);
    return {kind:"refused",id};
@@ -44,7 +46,7 @@ function engine(){
    if(T.nodes>=cap)return {kind:"unknown"};
    T.nodes++;T.maxDepth=Math.max(T.maxDepth,Y.length);
    if(!U){const W=X.filter(j=>!(D&bit(j))).concat(Y);ck(W.length===n/3&&new Set(W.flatMap(j=>C[j])).size===n,"witness");return {kind:"witness",W,Y:Y.slice()};}
-   const hit=exact.get(P);if(hit){T.exactHits++;return {kind:"refused",id:hit.id};}
+   const hit=exact.get(P);if(hit){T.exactHits++;if(hit.id<T.imported)T.importHits++;return {kind:"refused",id:hit.id};}
    if(mode==="guard"||mode==="anchor")for(const r of mode==="guard"?ids(U):[n,...ids(P)]){
     const b=mode==="guard"?buckets[r]:anchors[r];for(let k=b.length-1;k>=0&&k>=b.length-scan;k--){
      const g=b[k];T.guardChecks++;
@@ -119,7 +121,7 @@ function engine(){
     }
    }
    ck(!choices.size&&disjoint(pos,neg),"guard totality");
-   ck(same(pos,parsed(p.pos))&&same(neg,parsed(p.neg))&&same(rel,parsed(p.rel))&&p.limit===limit,"guard identity");G.push({pos,neg,rel,limit});
+   ck(same(pos,parsed(p.pos))&&same(neg,parsed(p.neg))&&same(rel,parsed(p.rel))&&p.limit===limit,"guard identity");if(p.state!==undefined){const P=parsed(p.state),D=new Set([...P].map(r=>owner[r]).filter(j=>j>=0));ck([...P].every(r=>r>=0&&r<n)&&P.size%3===0&&[...pos].every(r=>P.has(r))&&disjoint(neg,P)&&[...rel].every(j=>D.has(j)),"checkpoint state guard");}G.push({pos,neg,rel,limit});
   }
   const a=out.result;
   if(out.status==="REFUSED_AT_DEPTH"){ck(a.kind==="refused"&&G[a.id]&&G[a.id].pos.size===0&&G[a.id].rel.size===0&&G[a.id].limit>=depth,"root guard");}
