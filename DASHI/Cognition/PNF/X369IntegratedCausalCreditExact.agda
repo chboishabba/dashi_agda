@@ -18,6 +18,11 @@ import Data.Nat as N
 import Data.Nat.Properties as NP
 import DASHI.Cognition.PNF.X369InputIndexedFutureConsumerExact as Future
 import DASHI.Core.ConsumerIndexedResidualRefinementExact as Residual
+import DASHI.Core.ObserverRefinementLatticeExact as Observer
+import DASHI.Core.ObserverFactorizedRefinementExact as Factorized
+import DASHI.Core.SectionedProjectionProvenanceBridgeExact as Sectioned
+import DASHI.Core.PredicatePullbackLatticeExact as Pred
+
 
 -- The backward acquisition relation is an exact additive counting
 -- measure, indexed by immutable source group, causal state and target.
@@ -312,3 +317,46 @@ futureWeightedWinnerReversal :
   (N.suc (N.suc N.zero) N.+ N.zero) N.≤
   (N.zero N.+ N.suc (N.suc (N.suc (N.suc (N.suc N.zero)))))
 futureWeightedWinnerReversal = N.s≤s (N.s≤s N.z≤n)
+
+
+-- Actual joint token/history quotient interface for native reset-two credit.
+-- Use the original geometric pair and predicate owners, not a new
+-- derivative, section or factorization definition. The concrete F3
+-- chart and its original coefficient preimage are mirrored in Lean.
+module FutureCreditFibre
+  (Coefficient TokenChart HistoryChart : Set)
+  (token : Coefficient → TokenChart)
+  (history : Coefficient → HistoryChart) where
+
+  joint : Coefficient → TokenChart × HistoryChart
+  joint = Observer.pairObserver token history
+
+  tokenSquare : Factorized.FactorizedRefinement token joint
+  tokenSquare = Factorized.pairObserverFactorsToLeft token history
+
+  historySquare : Factorized.FactorizedRefinement history joint
+  historySquare = Factorized.pairObserverFactorsToRight token history
+
+  -- Actual original coefficient loss is obtained by pulling back the
+  -- complete joint consumer; a coarse representative alone cannot
+  -- supply the lost history coefficient.
+  originalLoss : (TokenChart × HistoryChart → N.ℕ) → Coefficient → N.ℕ
+  originalLoss = Sectioned.pullbackObservable joint
+
+  lossAdditive : (left right : TokenChart × HistoryChart → N.ℕ)
+    (c : Coefficient) →
+    originalLoss (λ q → left q N.+ right q) c ≡
+      originalLoss left c N.+ originalLoss right c
+  lossAdditive left right c = refl
+
+  pullJointRequirements : (p q : Pred.Predicate (TokenChart × HistoryChart))
+    (c : Coefficient) →
+    Pred.pullbackPredicate joint (Pred._⊓p_ p q) c ≡
+      Pred._⊓p_ (Pred.pullbackPredicate joint p)
+        (Pred.pullbackPredicate joint q) c
+  pullJointRequirements = Pred.pullbackPreservesMeet joint
+
+  strictFromOriginalWitness : (x y : Coefficient) →
+    token x ≡ token y → (history x ≡ history y → ⊥) →
+    Observer.StrictRefinement token joint
+  strictFromOriginalWitness = Observer.strictPairRefinement token history
