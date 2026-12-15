@@ -76,6 +76,7 @@ function run(G,P,st,cap=6000000,opt={}){
   if(root.chosen){let chosen=st.pins.concat(root.chosen);out={status:"WITNESS",chosen}}
   else {ck(!(root.e&V),"root scope");out={status:"CORE",ref:root.ref,exterior:ids(root.e),proof:extract(root.ref),compatibleAdmissions:ids(root.e&~G.carrier(st).F)}}
  }catch(e){if(e!==stop)throw e;out={status:"UNKNOWN"}}
+ if(opt.retainCompleted)out.completed=proof.slice();
  T.generatedProofBytes=JSON.stringify(proof).length;T.retainedProofBytes=JSON.stringify(out.proof??[]).length;T.watchSlots=slots.size;
  return {...out,T}
 }
