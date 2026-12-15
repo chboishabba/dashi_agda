@@ -189,3 +189,80 @@ deltaRotationTransport (phase2 , phase2) = refl
 hiddenFixedUnderRotation : K.rotate originalHidden ≡ originalHidden
 hiddenFixedUnderRotation = refl
 
+
+------------------------------------------------------------------------
+-- Closed original INTEGRAL matrix identities, not only reduced trits.
+-- The integer constructors and arithmetic are original stdlib values.
+-- No new abstract matrix law or postulates.
+------------------------------------------------------------------------
+open import Data.Integer using (ℤ; +_; _+_; _-_; _*_)
+
+data IntMatrix2 : Set where
+  intMatrix2 : ℤ → ℤ → ℤ → ℤ → IntMatrix2
+
+minusOne minusTwo minusThree : ℤ
+minusOne = (+ 0) - (+ 1)
+minusTwo = (+ 0) - (+ 2)
+minusThree = (+ 0) - (+ 3)
+
+matMul : IntMatrix2 → IntMatrix2 → IntMatrix2
+matMul (intMatrix2 a b c d) (intMatrix2 e f g h) =
+  intMatrix2 (a * e + b * g) (a * f + b * h)
+             (c * e + d * g) (c * f + d * h)
+
+matDet : IntMatrix2 → ℤ
+matDet (intMatrix2 a b c d) = a * d - b * c
+
+originalT originalS originalDelta originalG changeUIntegral crossedJ : IntMatrix2
+originalT = intMatrix2 (+ 0) minusOne (+ 1) minusOne
+originalS = intMatrix2 (+ 1) (+ 0) (+ 1) minusOne
+originalDelta = intMatrix2 minusOne minusOne (+ 1) minusTwo
+originalG = intMatrix2 (+ 2) minusOne minusOne (+ 2)
+changeUIntegral = intMatrix2 minusOne (+ 1) (+ 0) minusOne
+crossedJ = intMatrix2 (+ 1) minusOne (+ 0) minusOne
+
+originalGramIsUnimodularDifference :
+  matMul changeUIntegral originalDelta ≡ originalG
+originalGramIsUnimodularDifference = refl
+
+originalCrossedReflectionIntegral :
+  matMul originalDelta originalS ≡ matMul crossedJ originalDelta
+originalCrossedReflectionIntegral = refl
+
+originalRotationCommutesWithDifference :
+  matMul originalDelta originalT ≡ matMul originalT originalDelta
+originalRotationCommutesWithDifference = refl
+
+originalGramDiscriminantThree : matDet originalG ≡ (+ 3)
+originalGramDiscriminantThree = refl
+
+originalDifferenceIndexThree : matDet originalDelta ≡ (+ 3)
+originalDifferenceIndexThree = refl
+
+originalChangeUUnimodular : matDet changeUIntegral ≡ (+ 1)
+originalChangeUUnimodular = refl
+
+data IntVector2 : Set where
+  intVector2 : ℤ → ℤ → IntVector2
+
+applyInt : IntMatrix2 → IntVector2 → IntVector2
+applyInt (intMatrix2 a b c d) (intVector2 x y) =
+  intVector2 (a * x + b * y) (c * x + d * y)
+
+originalHiddenNumerator : IntVector2
+originalHiddenNumerator = intVector2 (+ 1) (+ 2)
+
+originalDeltaHiddenBockstein :
+  applyInt originalDelta originalHiddenNumerator ≡
+    intVector2 minusThree minusThree
+originalDeltaHiddenBockstein = refl
+
+originalGramHiddenCovector :
+  applyInt originalG originalHiddenNumerator ≡
+    intVector2 (+ 0) (+ 3)
+originalGramHiddenCovector = refl
+
+originalBocksteinCovector :
+  applyInt changeUIntegral (intVector2 minusOne minusOne) ≡
+    intVector2 (+ 0) (+ 1)
+originalBocksteinCovector = refl
