@@ -11,7 +11,7 @@ class PacketSink:
     def __init__(self,P,owner,native,scale,keep):
         if scale*native%P.m:raise ValueError('incompatible coefficient inclusion')
         self.P=P;self.owner=owner;self.native=native;self.scale=scale;self.keep=keep
-        self.out={};self.direct=0;self.fallback=0
+        self.out={};self.direct=0;self.fallback=0;self.native_pending={}
 
     def add(self,k,v):
         t=(self.out.get(k,0)+v)%self.P.m
@@ -22,7 +22,12 @@ class PacketSink:
         if not v%self.native or not self.keep(k):return
         key,sign=self.P.representative((self.owner,k))
         if key is None:return
-        for z,c in self.P.layout(key).items():self.add(z,self.scale*v*sign*c)
+        if getattr(self.P,'adaptive',False):
+            t=(self.native_pending.get(key,0)+self.scale*v*sign)%self.P.m
+            if t:self.native_pending[key]=t
+            else:self.native_pending.pop(key,None)
+        else:
+            for z,c in self.P.layout(key).items():self.add(z,self.scale*v*sign*c)
 
     def sparse(self,F,c=1):
         for k,v in F.items():self.raw(k,c*v)
@@ -38,7 +43,7 @@ class PacketSink:
             required={k:r for k,r in expected.items() if pow(r,power,self.native)}
             A=P.anchor(centre)
             if (len(family)==len(required) and dict(family)==required and A is not None
-                and all(self.keep(k) for k in expected) and P.block(A)):
+                and all(self.keep(k) for k in expected) and getattr(P,'can_fuse',lambda a:True)(A) and P.block(A)):
                 # The input may use the opposite mirror family. Transport
                 # q->-q and the ORIGINAL signed orbit before evaluating.
                 mirror,s=P.mirror(centre)
@@ -57,6 +62,12 @@ class PacketSink:
         self.fallback+=1
         for k,q in family:self.raw(k,c*pow(q,power,self.native))
 
+    def finish(self):
+        if self.native_pending:
+            self.out=axpy(self.out,self.P.row(self.native_pending),1,self.P.m)
+            self.native_pending={}
+        return self.out
+
 
 def terminal_istar(C,j,F,P,owner,scale):
     """q Ps = q (1 - ds Hs), since q Hs=0 for the original Cancel.
@@ -74,7 +85,7 @@ def terminal_istar(C,j,F,P,owner,scale):
         if can is not None:sink.raw(can,v)
     P.direct_families=getattr(P,'direct_families',0)+sink.direct
     P.fallback_families=getattr(P,'fallback_families',0)+sink.fallback
-    return sink.out
+    return sink.finish()
 
 
 def check():
@@ -118,7 +129,8 @@ def terminal_check():
     # It exercises the exact terminal identity, not the original FM charts.
     from check_monic_fm_packet_residual import Chart,Cancel
     from random import Random
-    rng=Random(369);checks=0
+    from check_monic_fm_adaptive import AdaptiveCoordinates
+    rng=Random(369);checks=adaptive_checks=0
     for m in (5,25,125):
         for sign in (1,-1):
             class C0(Chart):
@@ -128,7 +140,7 @@ def terminal_check():
                 def __init__(self):self.C=C0(sign);self.mod=m
                 def ispair(self,k):return k[2][1][1]==2
                 def can_term(self,row):return None
-            C=C1();P=PacketCoordinates(m,{'x':(C,5)})
+            C=C1();P=PacketCoordinates(m,{'x':(C,5)});A=AdaptiveCoordinates(m,{'x':(C,5)})
             low=(1,0,((),(0,2),(0,0)));high=(1,1,low[2])
             family=tuple(((1,0,((),(q,0),(0,0))),q) for q in range(-2,3))
             for power in range(6):
@@ -153,6 +165,13 @@ def terminal_check():
                         key,sgn=P.representative(('x',k))
                         if key is not None:want=axpy(want,P.layout(key),sgn*value,m)
                     assert terminal_istar(C,1,f,P,'x',1)==want;checks+=1
-    print('PASS',checks,'terminal retained transpose identity fixtures')
+                    native={}
+                    for k,value in full.items():
+                        if C.ispair(k):continue
+                        key,sgn=P.representative(('x',k))
+                        if key is not None:native=axpy(native,{key:sgn},value,m)
+                    got=terminal_istar(C,1,f,A,'x',1)
+                    assert got==A.row(native);adaptive_checks+=1
+    print('PASS',checks,'terminal retained transpose identity fixtures;',adaptive_checks,'adaptive terminal fixtures')
 
 if __name__=='__main__':check();terminal_check()

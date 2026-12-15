@@ -112,7 +112,10 @@ def acquire_packets(acquire,column,row,rhs,mod,h,coordinates,direct_packet_row=N
     def packet_row(k):
         return coordinates.row(row(k)) if direct_packet_row is None else direct_packet_row(k,coordinates)
     if limits.get('identity') is not None:
-        limits['identity']=['direct-terminal-v1' if direct_packet_row else 'moment-residual-v1',limits['identity']]
+        mode='direct-terminal-v1' if direct_packet_row else 'moment-residual-v1'
+        if getattr(coordinates,'adaptive',False):mode='adaptive-'+mode
+        limits['identity']=[mode,limits['identity']]
+    if getattr(coordinates,'adaptive',False):limits['restore_coordinates']=coordinates.restore
     out=acquire(packet_column,packet_row,rhs,mod,h,packet_metrics=True,**limits)
     if out['status']=='MEMBER':
         w=coordinates.decode(out['witness']);res=tidy(rhs,mod)
@@ -132,6 +135,7 @@ def acquire_packets(acquire,column,row,rhs,mod,h,coordinates,direct_packet_row=N
     out['fallback_blocks_built']=coordinates.fallback_blocks
     out['direct_families']=getattr(coordinates,'direct_families',0)
     out['fallback_families']=getattr(coordinates,'fallback_families',0)
+    if getattr(coordinates,'adaptive',False):out['adaptive_profile']=coordinates.report()
     return out
 
 def check():

@@ -276,3 +276,14 @@ module MidpointWitnessReplay
           (trans (assoc (cT (r x)) (cT (d (j x))) (d u))
             (trans (cong (λ y → addT y (d u)) (sym (c-add (r x) (d (j x)))))
               (trans (cong (λ y → addT (cT y) (d u)) (sym defect)) witness)))))
+
+-- Exact reuse of the original lifted pullback on an odd functional.
+-- The additive sign law is a property of the admitted original linear map.
+module OddPullReuse
+  (A B : Set) (pull : A → B) (rev negA : A → A) (negB : B → B)
+  (pull-neg : (a : A) → pull (negA a) ≡ negB (pull a))
+  where
+
+  odd-reuse : (a : A) → rev a ≡ negA a →
+    pull (rev a) ≡ negB (pull a)
+  odd-reuse a h = trans (cong pull h) (pull-neg a)

@@ -113,6 +113,36 @@ def face_check():
     assert checks and nonempty
 
 
+def adaptive_batch_check():
+    from check_monic_fm_midpoint import EquivariantMixed,EqPullback
+    rng=Random(369);checks=0
+    for M,G,h in ((5,5,5),(25,25,5)):
+        X=Mixed(M,G,h);E=EquivariantMixed(X)
+        B=EqPullback(E,True,True);A=EqPullback(E,False)
+        for row in sample_rows(E.T,h,1,6,rng):
+            b=E.TC.encode_star({row:1});mirror=E.TC.reverse_star(b)
+            for v in (b,clean(E.T,add(b,mirror)),clean(E.T,add(b,mirror,-1))):
+                F={(1,k):w for k,w in v.items()}
+                assert B.transpose(F)==A.transpose(F);checks+=1
+            if M!=h:
+                F={(1,k):h*w%M for k,w in b.items()}
+                assert B.transpose(F)==A.transpose(F);checks+=1
+        assert B.batch_stats.get('odd_reuse',0)
+        print('PASS original mixed batch',M,G,h,B.batch_stats,flush=True)
+    X=Mixed(5,5,5);Y=odd_receiver(X,adaptive_packet=True);C=Y.T;O=X.T
+    for n,s,I,a in shapes(O,X.h,0):
+        if n!=0:continue
+        A=O.chart(X.h,n);e=list(A.z);e[C.C.t]=1
+        k=(n,s,(I,tuple(e),a));l,sg=C.C.mirror_key(k);k=min(k,l)
+        if C.ispair(k) or (k==l and sg==1) or not C.valid_packet_key(k):continue
+        mark=diff(O,X.h,C.include(0,{k:1}))
+        if not mark:continue
+        out=Y.solve(mark,max_rows=12,max_rounds=8,max_nnz=20000)
+        assert out['status']=='MEMBER' and out['original_witness'];break
+    else:raise AssertionError('missing original adaptive boundary')
+    print('PASS',checks,'complete mixed transpose comparisons and original adaptive MEMBER',flush=True)
+
+
 if __name__=='__main__':
-    start=monotonic();original_gate();tensor_check();activated_terminal_check();mixed_check();derivative_check();face_check()
+    start=monotonic();original_gate();tensor_check();activated_terminal_check();mixed_check();derivative_check();face_check();adaptive_batch_check()
     print('PASS original finite qualification; seconds',round(monotonic()-start,3),flush=True)

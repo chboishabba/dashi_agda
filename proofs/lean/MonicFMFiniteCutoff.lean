@@ -245,4 +245,23 @@ theorem centered_endpoint_parent (a b delta q g : ℤ)
 theorem centered_endpoint_exponent_charge (e eps sigma k : ℤ) :
     sigma*(e+eps)*k = sigma*e*k+sigma*eps*k := by ring
 
+/-- Exact parity reuses the first lifted restriction, with no dropped charge. -/
+theorem batched_odd_restriction {R : Type*} [Ring R] (r s b t : R)
+    (h : t*b = -b) :
+    r*b+s*r*t*b = r*b-s*(r*b) := by
+  calc
+    r*b+s*r*t*b = r*b+s*r*(t*b) := by noncomm_ring
+    _ = r*b-s*(r*b) := by rw [h]; noncomm_ring
+
+theorem batched_even_restriction {R : Type*} [Ring R] (r s b t : R)
+    (h : t*b = b) :
+    r*b+s*r*t*b = r*b+s*(r*b) := by
+  calc
+    r*b+s*r*t*b = r*b+s*r*(t*b) := by noncomm_ring
+    _ = r*b+s*(r*b) := by rw [h]; noncomm_ring
+
+/-- Source reduction before coefficient inclusion. -/
+theorem coefficient_inclusion_reuse (c h b k : ℤ) :
+    c*(b+h*k)-c*b = (c*h)*k := by ring
+
 end DASHI.ArithmeticGeometry

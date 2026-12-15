@@ -281,13 +281,17 @@ class EquivariantMixed:
 
 
 class EqPullback:
-    def __init__(self,E,tensor_phase=False):
+    def __init__(self,E,tensor_phase=False,batch_mixed=False):
         from check_monic_fm_pullback import MixedPullback
         self.E=E;self.P=MixedPullback(E.X,phase_pin=tensor_phase)
+        self.batch_mixed=batch_mixed;self.batch_stats={}
         if tensor_phase:
             from check_monic_fm_phase_tensor import CenteredRhoPullback
             self.P.H=CenteredRhoPullback(E.X.H)
     def transpose(self,F):
+        if self.batch_mixed:
+            from check_monic_fm_mixed_batch import transpose
+            return transpose(self.E,self.P,F,self.batch_stats)
         E=self.E;X=E.X
         a={k:v for (s,k),v in F.items() if s==0};b={k:v for (s,k),v in F.items() if s==1}
         raw=self.P.transpose({(1,k):v for k,v in b.items()})
@@ -310,13 +314,15 @@ class EqPullback:
         return clean(X.S,scale(add(E.SC.reverse_star(lstar(D.reverse_star(y))),lstar(y),-1),pow(2,-1,X.h)))
 
 
-def odd_receiver(X,tensor_phase=False,packet_persistent=False,direct_packet=False):
+def odd_receiver(X,tensor_phase=False,packet_persistent=False,direct_packet=False,adaptive_packet=False,batch_mixed=False):
+    if adaptive_packet:tensor_phase=packet_persistent=direct_packet=batch_mixed=True
+    if batch_mixed:tensor_phase=True
     if direct_packet and not (tensor_phase and packet_persistent):raise ValueError('direct packet needs tensor and packet modes')
     from check_monic_fm_grade_pushforward import GradeMixed,pair
     E=EquivariantMixed(X)
     class Receiver(GradeMixed):
         def __init__(self):
-            super().__init__(E);self.old=EqPullback(E,tensor_phase)
+            super().__init__(E);self.old=EqPullback(E,tensor_phase,batch_mixed)
             self.S=OddCancel(E.S,E.G,E.M,tensor_phase);self.T=OddCancel(E.T,E.h,E.M,tensor_phase)
         def packet_row(self,row,P):
             from check_monic_fm_direct_packet import terminal_istar
@@ -332,7 +338,10 @@ def odd_receiver(X,tensor_phase=False,packet_persistent=False,direct_packet=Fals
             if E.TC.reverse(rhs)!=clean(E.T,scale(rhs,-1)):raise ValueError('included mark is not odd')
             if packet_persistent:
                 from check_monic_fm_packet_persistent import PacketCoordinates
-                limits['coordinate_map']=PacketCoordinates(E.M,{'x':(self.S,E.G),'u':(self.T,E.h)})
+                if adaptive_packet:
+                    from check_monic_fm_adaptive import AdaptiveCoordinates
+                    limits['coordinate_map']=AdaptiveCoordinates(E.M,{'x':(self.S,E.G),'u':(self.T,E.h)})
+                else:limits['coordinate_map']=PacketCoordinates(E.M,{'x':(self.S,E.G),'u':(self.T,E.h)})
             if direct_packet:limits['direct_packet_row']=self.packet_row
             out=super().solve(mark,**limits)
             if out['status']=='MEMBER':
@@ -350,6 +359,7 @@ def odd_receiver(X,tensor_phase=False,packet_persistent=False,direct_packet=Fals
                 replay=MixedPullback(X) if tensor_phase else self.old.P
                 if replay.transpose(cert) or not pair(cert,{(1,k):E.c*v for k,v in mark.items()},E.M):raise ArithmeticError('old mixed separator replay failed')
                 out['original_certificate']=cert
+            if batch_mixed:out['batch_profile']=self.old.batch_stats.copy()
             return out
     return Receiver()
 

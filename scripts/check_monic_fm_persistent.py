@@ -122,7 +122,7 @@ class PersistentFibre:
 
 
 def acquire(column,row,rhs,mod,h,*,max_rows=64,max_rounds=12,max_nnz=100000,
-            seed_rows=1,batch=4,checkpoint=None,identity=None,coordinate_map=None,packet_metrics=False,direct_packet_row=None):
+            seed_rows=1,batch=4,checkpoint=None,identity=None,coordinate_map=None,packet_metrics=False,direct_packet_row=None,restore_coordinates=None):
     """Same original mixed FM receiver. Incremental fibre + original row charge.
     For resume, identity must bind chart, coefficients, mark and operator code.
     A checkpoint is not an acceptance certificate: both outcomes replay.
@@ -145,6 +145,7 @@ def acquire(column,row,rhs,mod,h,*,max_rows=64,max_rounds=12,max_nnz=100000,
             labels=F.labels;pending=F.pending
             if len(labels)!=len(F.original) or len(set(labels))!=len(labels):raise ValueError('invalid checkpoint labels')
             if any(b!=rhs.get(r,0) for r,(_,b) in zip(labels,F.original)):raise ValueError('stale RHS')
+            if restore_coordinates is not None:restore_coordinates(F.original)
     def save():
         if checkpoint is not None:F.save(checkpoint,[identity,mod,h,repr(sorted(rhs.items(),key=repr))],labels,pending)
     def report(status,**extra):
