@@ -1,6 +1,6 @@
 "use strict";
 // Source-global guard-to-payment demand bridge. Classical clause resolution; no uniform C1 claim.
-function engine(W){
+function engine(W,ordinary=null){
  const ck=(x,m)=>{if(!x)throw Error(m)},bit=j=>1n<<BigInt(j),mask=a=>a.reduce((v,j)=>v|bit(j),0n),ids=function*(b){while(b){const t=b&-b;yield t.toString(2).length-1;b^=t;}},pop=b=>{let n=0;while(b){b&=b-1n;n++;}return n;},hex=x=>BigInt("0x"+x);
  function supports(C,X,g){
   const inc=new Set(X),neg=new Set(ids(hex(g.neg))),eligible=C.map((_,j)=>j).filter(j=>(g.kind==="endpoint"||g.kind==="welded"||!inc.has(j))&&C[j].every(r=>!neg.has(r)));
@@ -10,9 +10,21 @@ function engine(W){
   F.replay(C,n,X,{status:"UNKNOWN",result:{kind:"unknown"},proofs:inventory,T:{depth:n/3}});
   const G=W.geometry(n,C),P=W.base(G),guards=[],learned=[],known=new Set(P.D.values());
   let specs=null;
+  // A global demand must hit at least one column. If every one of its
+  // columns crosses P, no exact cover can contain a tiling of P.
+  function cross(E,P){
+   let pos=0n,neg=0n;const pairs=[];
+   for(const j of ids(E)){
+    const a=G.mask[j]&P,b=G.mask[j]&~P;if(!a||!b)return null;
+    const choose=(m,old)=>[...ids((m&old)||m)][0],p=choose(a,pos),q=choose(b,neg);
+    pos|=bit(p);neg|=bit(q);pairs.push({j,p,q});
+   }
+   if(!neg){const r=[...ids((bit(n)-1n)&~P)][0];if(r===undefined)return null;neg=bit(r);}
+   return {pos:pos.toString(16),neg:neg.toString(16),pairs};
+  }
   function solve(opts={}){
    const pins=opts.pins||[],bank=opts.bank||C.map((_,j)=>j),st={pins,bank},v=G.carrier(st).V;
-   const T={guardCandidates:0,supportChoices:0,guardRowChecks:0,guardDemands:0,guardDuplicates:0,guardWidthSum:0,retainedBefore:learned.length};
+   const T={guardCandidates:0,supportChoices:0,guardRowChecks:0,guardDemands:0,guardDuplicates:0,guardWidthSum:0,retainedBefore:learned.length,crossChecks:0,crossHits:0};
    // Bound source-global demand compilation separately from watched search.
    if(!specs)specs=inventory.flatMap((g,k)=>g.limit>=n/3?[{k,S:supports(C,X,g)}]:[]).filter(a=>a.S.every(s=>s.length)).sort((a,b)=>a.S.length-b.S.length||a.k-b.k);
    for(const {k,S} of specs.slice(0,opts.guardLimit??128)){
@@ -29,19 +41,31 @@ function engine(W){
     const ref="g:"+guards.length;guards.push({ref,guard:k,rows});P.D.set(ref,E);known.add(E);T.guardDemands++;T.guardWidthSum+=pop(E);
    }
    W.dedup(P);
-   const z=W.run(G,P,st,opts.work??Math.max(0,(opts.nodes??10000)*1500),{nodeLimit:opts.nodes??10000,retainCompleted:true,width:opts.width??12,watchLimit:opts.watchLimit??2048,extraLimit:opts.extraLimit??96,learnLimit:opts.learnLimit??10000,reverse:opts.reverse??false});
+   const paid=pins.reduce((a,j)=>a|G.mask[j],0n);
+   // Cross-source-state reuse is checked before a new conditioned search.
+   // The cap bounds the number of clause candidates, not their bit cost.
+   let hit=null;
+   if((opts.nodes??10000)>0&&(opts.work??1)>0&&opts.cross!==false){
+    const candidates=P.unique.slice().sort((a,b)=>pop(a.e)-pop(b.e));
+    for(const a of candidates.slice(0,opts.crossLimit??256)){
+     T.crossChecks++;const q=cross(a.e,paid);if(q){hit={...q,ref:a.ref,exterior:[...ids(a.e)]};T.crossHits++;break;}
+    }
+   }
+   const z=hit?{status:"CORE",ref:hit.ref,exterior:hit.exterior,completed:[],T:{nodes:1,work:0,watchHits:0,setupChecks:0,proofNodes:0}}:W.run(G,P,st,opts.work??Math.max(0,(opts.nodes??10000)*1500),{nodeLimit:opts.nodes??10000,retainCompleted:true,width:opts.width??12,watchLimit:opts.watchLimit??2048,extraLimit:opts.extraLimit??96,learnLimit:opts.learnLimit??10000,reverse:opts.reverse??false});
    const offset=learned.length,rename=r=>r.startsWith("w:")?"d:"+(offset+Number(r.slice(2))):r;
    for(const p of z.completed||[]){
     const a={ref:rename(p.ref),base:rename(p.base),branches:p.branches.map(b=>({j:b.j,ref:rename(b.ref)}))};
     const E=W.add(G,P,a.ref,a.base,a.branches);learned.push(a);known.add(E);
    }
    const status=z.status==="CORE"?"REFUSED":z.status;
-   const out={status,pins:pins.slice(),bank:bank.slice(),proof:status==="WITNESS"?{kind:"witness",W:z.chosen}:{kind:"demand"},demand:{guards:guards.slice(),learned:learned.slice(),root:z.ref===undefined?null:rename(z.ref),exterior:z.exterior??null},T:{...z.T,...T,retainedAfter:learned.length,escapeScans:0,escapeSupportChecks:0,escapeRowChecks:0}};
+   const crossing=status==="REFUSED"?(hit||cross(P.D.get(rename(z.ref)),paid)):null;
+   const out={status,pins:pins.slice(),bank:bank.slice(),proof:status==="WITNESS"?{kind:"witness",W:z.chosen}:{kind:"demand"},demand:{guards:guards.slice(),learned:learned.slice(),root:z.ref===undefined?null:rename(z.ref),exterior:z.exterior??null},crossing,T:{...z.T,...T,retainedAfter:learned.length,escapeScans:0,escapeSupportChecks:0,escapeRowChecks:0}};
    return out;
   }
   return {solve};
  }
  function replay(C,n,X,inventory,F,out){
+  if(!out.demand){ck(ordinary,"ordinary endpoint verifier");return ordinary.replay(C,n,X,inventory,F,out);}
   F.replay(C,n,X,{status:"UNKNOWN",result:{kind:"unknown"},proofs:inventory,T:{depth:n/3}});
   const post=Array.from({length:n},(_,r)=>new Set(C.flatMap((c,j)=>c.includes(r)?[j]:[]))),D=new Map(post.map((s,r)=>["row:"+r,s]));
   const same=(a,b)=>a.size===b.size&&[...a].every(j=>b.has(j)),conflict=(j,k)=>C[j].some(r=>C[k].includes(r));
@@ -74,9 +98,30 @@ function engine(W){
   }else if(out.status==="WITNESS"){
    const W=out.proof.W;ck(Array.isArray(W)&&W.length===n/3&&new Set(W).size===W.length&&W.every(j=>bank.has(j))&&[...pins].every(j=>W.includes(j))&&new Set(W.flatMap(j=>C[j])).size===n,"original witness");
   }else ck(out.status==="UNKNOWN"&&out.demand.root===null,"unknown");
-  return {checks,cuts:0,incidences,clauses:D.size};
+  let crossing=null;
+  if(out.crossing){
+   ck(out.status==="REFUSED","cross status");
+   const E=get(out.demand.root),q=out.crossing,pos=new Set(),neg=new Set(),seen=new Set();
+   for(const a of q.pairs){
+    ck(E.has(a.j)&&!seen.has(a.j)&&C[a.j].includes(a.p)&&C[a.j].includes(a.q)&&paid.has(a.p)&&!paid.has(a.q),"cross original row");
+    seen.add(a.j);pos.add(a.p);neg.add(a.q);
+   }
+   ck(same(seen,E),"cross demand coverage");
+   if(!neg.size){const a=[...ids(hex(q.neg))];ck(a.length===1&&a[0]<n&&!paid.has(a[0]),"empty demand scope");neg.add(a[0]);}
+   ck(same(pos,new Set(ids(hex(q.pos))))&&same(neg,new Set(ids(hex(q.neg)))),"cross guard identity");
+   crossing={pos:q.pos,neg:q.neg};checks+=q.pairs.length;
+  }
+  return {checks,cuts:0,incidences,clauses:D.size,crossing};
  }
- function solve(C,n,X,inventory,F,opts={}){return session(C,n,X,inventory,F).solve(opts)}
- return {session,solve,replay};
+ // A forward campaign uses one immutable earlier proof prefix. Keep the
+ // positive demand bank across its different conditioned calls.
+ let cached=null;
+ function solve(C,n,X,inventory,F,opts={}){
+  if(!cached||cached.C!==C||cached.X!==X||cached.inventory!==inventory){
+   cached={C,X,inventory,S:session(C,n,X,inventory,F)};
+  }
+  return cached.S.solve(opts);
+ }
+ return {session,solve,replay,demandReceiver:true};
 }
 module.exports={engine};
