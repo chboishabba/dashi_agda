@@ -8,6 +8,74 @@ row, negative control or source scope. One selected dynamical
 theorem remains. This is a dependency/phase audit, not a new
 attenuation proof. Both Clay flags false.
 
+## Current controlling cut after RP7–11 / PM7–9 (15 December)
+
+Re-audited actual entry head 8ca55fdb856887dd05b5e98edafd310f4370bc57
+(921 commits, mergeable). Earlier P.30 [P.114–118](../physics/YMClayTerminalCentralFluxResidual20261207.md)
+already supplies exact finite-center topology, partial-shared replicas,
+local quotient marks and center conditional Hessian at isotropy. RP7–9
+extend the strong restoration scope and differentiate the private
+sector. [RP10–11](../physics/YMClayP408RootedChartPayment20261215.md)
+extend locality to the moving conditional marks and entire spatial
+score on the original quotient marginal. Do not count P.30 as a
+missing theorem or claim its original mechanism anew. PM7–9 pay
+the even relative-moment cancellation, not the favorable sign.
+
+| Current component | Disposition |
+| --- | --- |
+| P.30 / RP7–11, contractible finite-center class | Derived at admitted source/strong-path scope; moving-mark and full-score localization now included |
+| PM1–9 and TG143 | Actual physical score geometry, even displacement and folded moments supplied; pressure-only sign inference refuted |
+| L5.a | Combined center/private/remote payment supplied at stated scopes; actual witness instantiation and any additional chosen replacement error still guarded |
+| L5.b | OPEN: combined continuous retained physical margin, including near/contact, nonlinear and untouched exterior |
+| L5.c | OPEN quantifier of L5: common per-G rate on original ordered physical calendar |
+| Separate radial, global transverse chart, renormalized determinant, absolute-energy pressure bounds | OPTIONAL route-specific estimates, not mandatory |
+| B2/L5 | ONE selected dynamical theorem, OPEN |
+
+**Exact residual on the direct quotient endpoint (admitted contractible
+class).** Write the literal BC5/SY2 signed linear combinations of
+original separated covariances as D_j and E_j. In each placement replace
+F,G by f=E_beta[F|R_F], g=E_beta[G|R_G] on the SAME original quotient
+marginal, with mesoscopic collars. Call the resulting combinations
+D_j^loc,E_j^loc. RP7–11 give D_j-D_j^loc=o(D_j),
+E_j-E_j^loc=o(D_j) in the mesh-first order at each fixed j.
+No assumption of an independent adjoint Wilson law or positivity of
+individual signed terms. The exact remaining sufficient inequality is
+
+    E_j^loc - delta_G D_j^loc >= -o(D_j),
+
+for a common delta_G>0 on each actual sufficiently slow visible witness,
+along an admitted unbounded late subsequence. Equivalently use the
+original E_j>=delta_G D_j-o(D_j), or any existing TB3/P.408 OR route.
+If using restoration, RP11 gives the complete strong-path derivative
+as Cov((f-Ef)(g-Eg), A_loc) + Cov(f',g)+Cov(f,g') in each placement,
+plus the paid joint error. A_loc is the sum of original local
+conditional plaquette scores. The local moving derivatives retain
+contact covariances. The continuous signed response itself is not
+bounded, and the weak interval is not asserted paid by this new
+quotient construction. Using the isotropic endpoint avoids needing
+a separately proved weak-path quotient continuation.
+
+**Next implementation target:** obtain the strict collective
+neutral margin on that original marginal/actual mark and feed it
+directly into TB3. No further local center, staple, pressure or
+spectral-moment refinements unless they materially pay that
+inequality. Keep winding/noncontractible or other unadmitted words
+on their original owners; dense-word/group/source applicability
+is not inferred from this subset. A0.1, A0.2/C1, G1, H04–06,
+V01–04 remain as in section 5. No independent acceptance or kernel
+verification. Both Clay flags false.
+
+Audit cross-check: master targeted P.30/P.52 and R559 searches;
+#1536 884f78d4 and #1557 95620f78 merged; #1444 b0e53e2e
+open with explicit scientific obligations; #1290 abdc0452
+and #1366 4a59483b explicitly normalize/non-promote, not
+a new physical floor. No already-supplied L5 floor found in
+these inspected owners; not an exhaustive transitive audit.
+RP10–11 checker 23,144 exact rational assertions, local and
+committed blob b3410b0a40213bee7c18df1aba17f701c7c5f585.
+Analytical owner update d32aee4e; scalar Lean extension
+10903de9 unchecked. No CI/master mutation.
+
 ## 1. Authority and audit
 
 Reopened the actual branch bodies of
