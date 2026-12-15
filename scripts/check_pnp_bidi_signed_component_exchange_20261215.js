@@ -24,13 +24,38 @@ function engine(Phase){
   return [a,d,p,U,S];
  }
  function guarded(C,n,Y,opt={}){
- const source=geometry(C,n,Y),{H,M,post,owners,B,conflicts}=source,cap=opt.nodes??10000,workCap=opt.work??2000000,cores=opt.cores??[],E=cores.map(c=>Phase.verify(C,n,c)).concat(externalDemands(C,n,opt.external)),proof=[],G=[],stateCache=new Map(),canonical=new Map(),buckets=new Map(),prospective=new Map(),stop=Symbol(),words=1+Math.ceil(C.length/32),T={nodes:0,work:0,choices:0,forced:0,forward:0,backward:0,demandBranches:0,demandChecks:0,cacheHits:0,proofNodes:0,maxRelease:0,maxIntroduced:0,bestDefect:n,cap,workCap,frontierUpdates:0,frontierRows:0,blockerWordChecks:0,guardChecks:0,guardHits:0,backjumps:0,guardAliases:0,guardWords:0,negativeElisions:0,imported:0,prospectiveChecks:0,prospectiveHits:0,prospectiveRowCuts:0,prospectiveForced:0,prospectiveLookups:0,prospectiveIndexEntries:0,prospectiveBudgetStops:0};
+ const source=geometry(C,n,Y),{H,M,post,owners,B,conflicts}=source,cap=opt.nodes??10000,workCap=opt.work??2000000,cores=opt.cores??[],E=cores.map(c=>Phase.verify(C,n,c)).concat(externalDemands(C,n,opt.external)),proof=[],G=[],stateCache=new Map(),canonical=new Map(),buckets=new Map(),prospective=new Map(),watched=new Map(),where=[],ready=new Set(),stop=Symbol(),words=1+Math.ceil(C.length/32),T={nodes:0,work:0,choices:0,forced:0,forward:0,backward:0,demandBranches:0,demandChecks:0,cacheHits:0,proofNodes:0,maxRelease:0,maxIntroduced:0,bestDefect:n,cap,workCap,frontierUpdates:0,frontierRows:0,blockerWordChecks:0,guardChecks:0,guardHits:0,backjumps:0,guardAliases:0,guardWords:0,negativeElisions:0,imported:0,prospectiveChecks:0,prospectiveHits:0,prospectiveRowCuts:0,prospectiveForced:0,prospectiveLookups:0,prospectiveIndexEntries:0,prospectiveBudgetStops:0,watchMoves:0,watchChecks:0,watchReadyHits:0,watchSyncs:0,watchAdmissions:0,watchIgnored:0};
  const charge=(a=1)=>{if(a>workCap-T.work)throw stop;T.work+=a;},holds=(g,A,D)=>!(g.pos&~A)&&!(g.neg&~D);
+ let WA=0n,WD=0n;
+ const shift=BigInt(C.length);
+ function rewatch(id){
+  charge(words);T.watchChecks++;
+  const old=where[id];if(old===-1)ready.delete(id);else if(old!==undefined)watched.get(old).delete(id);
+  const g=G[id],missing=(g.pos&~WA)|((g.neg&~WD)<<shift);
+  if(!missing){where[id]=-1;ready.add(id);return;}
+  // A single missing requirement suffices to keep the obstruction
+  // dormant. Prefer a sparse bucket among its unmet requirements.
+  let k=-1,size=Infinity;
+  for(const j of ids(missing)){charge();const n=watched.get(j)?.size??0;if(n<size){k=j;size=n;if(!n)break;}}
+  where[id]=k;if(!watched.has(k))watched.set(k,new Set());watched.get(k).add(id);T.watchMoves++;
+ }
+ function sync(A,D){
+  if(opt.watched!==true||A===WA&&D===WD)return;
+  const activated=(A&~WA)|((D&~WD)<<shift);WA=A;WD=D;T.watchSyncs++;
+  // Backtracking may deactivate a ready conflict; a dormant watch
+  // cannot become true merely by deactivation.
+  for(const id of [...ready])rewatch(id);
+  for(const k of ids(activated))for(const id of [...(watched.get(k)||[])])rewatch(id);
+ }
  const hint=new Set(opt.hint??[]),hash=j=>Math.imul((j+1)^(opt.seed??369),0x9e3779b1)>>>0;
  function index(i){const g=G[i],key=hex(g.pos)+":"+hex(g.neg);if(!canonical.has(key))canonical.set(key,i);
   let best=-1,size=Infinity;for(const j of ids(g.pos|(g.neg<<BigInt(C.length)))){const k=buckets.get(j)?.length??0;if(k<size){size=k;best=j;}}
   if(!buckets.has(best))buckets.set(best,[]);buckets.get(best).push(i);
-  if(opt.prospective===true){
+  if(opt.watched===true){
+   const width=pop(g.pos)+pop(g.neg);
+   if(T.watchAdmissions<(opt.watchLimit??4096)&&width<=(opt.watchWidth??32)){T.watchAdmissions++;rewatch(i);}else T.watchIgnored++;
+  }
+  if(opt.prospective===true&&opt.watched!==true){
    // Any newly activated guard must mention at least one new literal.
    // Index every support literal, not just the ordinary reuse anchor.
    for(const j of ids(g.pos|(g.neg<<BigInt(C.length)))){if(!prospective.has(j))prospective.set(j,[]);prospective.get(j).push(i);T.prospectiveIndexEntries++;}
@@ -38,7 +63,7 @@ function engine(Phase){
  }
  if(opt.inventory?.length){
   replayGuarded(C,n,Y,{status:"UNKNOWN",root:null,cores,proof:opt.inventory,external:opt.external,T:{}});
-  for(const p of opt.inventory){const i=proof.length;proof.push(p);G.push({pos:BigInt("0x"+p.pos),neg:BigInt("0x"+p.neg)});index(i);}T.imported=proof.length;
+  for(const p of opt.inventory){const i=proof.length;proof.push(p);G.push({pos:BigInt("0x"+p.pos),neg:BigInt("0x"+p.neg)});try{index(i);}catch(e){if(e!==stop)throw e;T.imported=proof.length;return {status:"UNKNOWN",root:null,cores,proof,guarded:true,external:opt.external,T};}}T.imported=proof.length;
  }
  function find(A,D){
   if(opt.reuse===false)return -1;
@@ -47,9 +72,9 @@ function engine(Phase){
  }
  function anticipate(A,D,kind,j,budget){
   const a=kind==="remove"?A:A|bit(j),d=kind==="remove"?D|bit(j):D|B[j];
-  const keys=[...ids((a&~A)|((d&~D)<<BigInt(C.length)))],seen=new Set();
+  const keys=[...ids((a&~A)|((d&~D)<<shift))],seen=new Set();
   T.prospectiveLookups++;
-  for(const k of keys){const bucket=prospective.get(k)||[];
+  for(const k of keys){const bucket=opt.watched===true?[...(watched.get(k)||[])]:prospective.get(k)||[];
    for(let i=bucket.length-1;i>=0&&i>=bucket.length-(opt.prospectiveScan??8);i--){
     const id=bucket[i];if(seen.has(id))continue;
     if(budget.left<=0){T.prospectiveBudgetStops++;return -1;}budget.left--;seen.add(id);
@@ -60,7 +85,7 @@ function engine(Phase){
  }
  function pull(g,kind,j){return kind==="remove"?{pos:g.pos,neg:g.neg&~bit(j)}:{pos:g.pos&~bit(j),neg:g.neg&~B[j]};}
  function store(A,D,key,label,steps,pos,neg){
-  let covered=0n;for(const j of ids(pos)){charge();covered|=B[j];}
+  sync(A,D);let covered=0n;for(const j of ids(pos)){charge();covered|=B[j];}
   T.negativeElisions+=pop(neg&covered);neg&=~covered;
   const g={pos,neg};ck(holds(g,A,D),"guard scope");charge(words);
   const k=hex(pos)+":"+hex(neg),old=canonical.get(k);if(old!==undefined){stateCache.set(key,old);T.guardAliases++;return old;}
@@ -69,11 +94,11 @@ function engine(Phase){
  let W=null;
  function visit(A,D,P,U,S){
   const key=hex(A)+":"+hex(D);if(stateCache.has(key)){T.cacheHits++;return stateCache.get(key);}
-  if(T.nodes>=cap)throw stop;T.nodes++;charge();const old=find(A,D);if(old>=0)return old;
+  if(T.nodes>=cap)throw stop;T.nodes++;charge();sync(A,D);if(opt.watched===true&&ready.size){T.watchReadyHits++;return ready.values().next().value;}const old=find(A,D);if(old>=0)return old;
   T.maxRelease=Math.max(T.maxRelease,pop(D));T.maxIntroduced=Math.max(T.maxIntroduced,pop(A));
   let best=null,defect=0;const budget={left:opt.prospectiveTotal??64},tested=new Map();
   const rank=q=>{
-   if(opt.prospective!==true||!q.js.length)return q;
+   if((opt.prospective!==true&&opt.watched!==true)||!q.js.length)return q;
    // Only pay lookahead on rows competitive with the current pivot.
    if(best&&q.js.length>(best.live??best.js.length)+(opt.prospectiveSlack??1))return q;
    q.pruned=new Map();for(const j of q.js){const k=q.kind+':'+j;let z=tested.get(k);if(z===undefined){z=anticipate(A,D,q.kind,j,budget);tested.set(k,z);}if(z>=0)q.pruned.set(j,z);}
