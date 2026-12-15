@@ -97,6 +97,22 @@ def derivative_check():
     print('PASS derivative rows',checks,nonempty,flush=True)
 
 
+def face_check():
+    rng=Random(369);checks=nonempty=0
+    for M,N,g in ((1,1,5),(5,1,5),(25,2,25)):
+        O=chart(M,N);C=Midpoint(O,g);P=Pullback(O);T=PhaseTensor(O)
+        for d in (0,1):
+            for row in sample_rows(O,g,d+1,16,rng):
+                F={row:1};raw=P.dstar(g,d,C.encode_star(F))
+                raw_face={k:v for k,v in raw.items() if k[0]==row[0]+1 and k[1]==row[1]}
+                want=C.decode_star(raw_face);got=T.face.star(g,d,F)
+                assert got==want,(M,N,g,row,got,want)
+                assert clean(O,add(T.other_star(g,d,F),T.star(g,g,d,F,'phi')))==C.decode_star(raw)
+                checks+=2;nonempty+=bool(got)
+        print('PASS face checkpoint',M,N,g,checks,nonempty,flush=True)
+    assert checks and nonempty
+
+
 if __name__=='__main__':
-    start=monotonic();original_gate();tensor_check();activated_terminal_check();mixed_check();derivative_check()
+    start=monotonic();original_gate();tensor_check();activated_terminal_check();mixed_check();derivative_check();face_check()
     print('PASS original finite qualification; seconds',round(monotonic()-start,3),flush=True)

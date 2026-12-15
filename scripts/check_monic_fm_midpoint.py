@@ -242,7 +242,7 @@ class OddCancel:
         if tensor_phase:
             from check_monic_fm_phase_tensor import PhaseTensor
             T=PhaseTensor(O);self.tensor=T
-            self.other_ds=lambda j,F:clean(O,add(C.decode_star(P.dstar(g,j,C.encode_star(F))),T.derivative_star(g,j,F)))
+            self.other_ds=lambda j,F:T.other_star(g,j,F)
             self.can_term=lambda row:(row[0],0,row[2]) if row[1]==1 and grade(row[2])>=O.w else None
             ds=lambda j,F:clean(O,add(self.other_ds(j,F),T.star(g,g,j,F,'phi')))
         else:ds=lambda j,F:C.decode_star(P.dstar(g,j,C.encode_star(F)))
@@ -347,7 +347,7 @@ def odd_receiver(X,tensor_phase=False,packet_persistent=False,direct_packet=Fals
                 cert=out['original_certificate'];b={k:v for (s,k),v in cert.items() if s==1}
                 cert=add(cert,{(0,k):v for k,v in self.old.Jstar(b).items()})
                 from check_monic_fm_pullback import MixedPullback
-                replay=MixedPullback(X) if direct_packet else self.old.P
+                replay=MixedPullback(X) if tensor_phase else self.old.P
                 if replay.transpose(cert) or not pair(cert,{(1,k):E.c*v for k,v in mark.items()},E.M):raise ArithmeticError('old mixed separator replay failed')
                 out['original_certificate']=cert
             return out

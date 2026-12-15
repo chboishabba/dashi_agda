@@ -228,4 +228,21 @@ theorem phase_even_endpoint_charge {R : Type*} [CommRing R]
   · ring
   constructor <;> ring
 
+/-- Original endpoint evaluation separates the root power from its phase.
+No division by the ramified prime is used. -/
+theorem centered_endpoint_relation {R : Type*} [CommRing R]
+    (Z S : R) (g : ℕ) :
+    (Z*S)^g-Z^g = Z^g*(S^g-1) := by
+  rw [mul_pow]
+  ring
+
+/-- The backward phase parent is determined by the original exponent
+congruence. A selected integer representative preserves its carry. -/
+theorem centered_endpoint_parent (a b delta q g : ℤ)
+    (h : a+delta=b+q*g) : a=b-delta+q*g := by omega
+
+/-- Integer exponent charge transports through a root exponent split. -/
+theorem centered_endpoint_exponent_charge (e eps sigma k : ℤ) :
+    sigma*(e+eps)*k = sigma*e*k+sigma*eps*k := by ring
+
 end DASHI.ArithmeticGeometry

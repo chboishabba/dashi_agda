@@ -1,6 +1,6 @@
 """Centered logarithmic phase tensor packets on the ORIGINAL monic bar.
 DASHI midpoint, antipodal-five moments, phase pin, original root replay.
-Phi, precision and centered de Rham: endpoint faces keep original rows.
+Phi, precision, centered de Rham and direct centered bar-face rows.
 No independent division of low-filtration factors. No claim of AP199 decision.
 """
 from copy import copy
@@ -11,6 +11,7 @@ from check_monic_fm_fibres import shapes, clean, nondegenerate, grade
 from check_monic_fm_pullback import Pullback, monomial_fibre
 from check_monic_fm_log_phase import phase_pull, balanced_carry
 from check_monic_fm_phase_transport import phase_derivative_parents
+from check_monic_fm_face_tensor import FaceTensor
 
 class PhaseTensor:
     def __init__(self,O):
@@ -19,6 +20,7 @@ class PhaseTensor:
             raise ValueError('requires independent constant monic base')
         if O.J>6 or O.w!=2:raise ValueError('weight2 J<=6 scope')
         self.root_candidates=0;self.root_confirmed=0;self.carry_stats={};self.root_pullback=Pullback(O)
+        self.face=FaceTensor(O)
 
     def strip(self,k):
         I,e,a=k;t=self.t
@@ -95,6 +97,10 @@ class PhaseTensor:
         R={}
         for k,v in F.items():R=add(R,self.derivative_row(g,d,k),v)
         return clean(self.O,R)
+
+    def other_star(self,g,d,F):
+        """All centered non-Frobenius differential contributions."""
+        return clean(self.O,add(self.face.star(g,d,F),self.derivative_star(g,d,F)))
 
     @lru_cache(maxsize=32)
     def source_shapes(self,g,d):return tuple(shapes(self.O,g,d))
@@ -182,7 +188,7 @@ def check():
     from check_monic_fm_pullback import all_keys
     from check_monic_fm_midpoint import Midpoint,odd_receiver
     from check_monic_fm_grade_pushforward import pair
-    O=chart(1,1);P=Pullback(O);Q=Pullback(O,include_phi=False,include_d=False);T=PhaseTensor(O)
+    O=chart(1,1);P=Pullback(O);T=PhaseTensor(O)
     checks=0
     for g,h in ((5,1),(5,5)):
         C=Midpoint(O,g);D=Midpoint(O,h)
@@ -191,7 +197,7 @@ def check():
                 n,s,(I,e,a)=raw;ee=list(e);ee[T.t]=balanced_carry(e[T.t],g)[0];row=(n,s,(I,tuple(ee),a))
                 F={row:1}
                 expect=C.decode_star(P.dstar(g,d,C.encode_star(F)))
-                got=clean(O,add(add(C.decode_star(Q.dstar(g,d,C.encode_star(F))),T.derivative_star(g,d,F)),T.star(g,g,d,F,'phi')))
+                got=clean(O,add(T.other_star(g,d,F),T.star(g,g,d,F,'phi')))
                 assert expect==got,(g,d,row,expect,got);checks+=1
             for raw in all_keys(O,h,d):
                 n,s,(I,e,a)=raw;ee=list(e);ee[T.t]=balanced_carry(e[T.t],h)[0];row=(n,s,(I,tuple(ee),a))
