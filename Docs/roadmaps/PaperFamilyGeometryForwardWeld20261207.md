@@ -906,6 +906,8 @@ Pass87 arithmetic supplement (after concurrent pass88): 23920 exact checks, 1412
 
 ### Portfolio89 — actual cyclotomic common carrier (15 December 2026)
 
-Pass89 actual cyclotomic global carrier K_n=Q(zeta_(3^n)), all prime-local reductions, exact sign/phase/decimal carry, shared exponent and non-split extension. At 3 original mod3 ramified tower has no Frobenius-equivariant retraction, and exact normalized trace defect. Arithmetic original bounded FM replay and two-generator phase repair recovered; AP199 UNKNOWN_RESOURCE. 42125 V8 and 29605 independent local SymPy checks. No absolute base or endpoint promotion.
+Pass89 actual cyclotomic global carrier K_n=Q(zeta_(3^n)), all prime-local reductions, exact sign/phase/decimal carry, shared exponent and non-split extension. At 3 original mod3 ramified tower has no Frobenius-equivariant retraction, and exact normalized trace defect. Arithmetic original bounded FM replay and two-generator phase repair recovered; diagnostic UNKNOWN_RESOURCE; AP199 undecided. 42125 V8 and 29605 independent local SymPy checks. No absolute base or endpoint promotion.
 
 [Proof and verification](../proofs/Portfolio89CyclotomicCarrier20261215.md).
+
+Pass89 constructive follow-up: exact ternary digit lift of the decimal exponent from u in 1+9Z_3, n-2 digit stages rather than enumeration. 109209 BigInt assertions, 3280 exhaustive finite histories plus 200 deeper prime-Frobenius targets. [Proof](../proofs/Portfolio89CyclotomicCarrier20261215.md#8-constructive-common-exponent-acquisition-without-enumeration). No original guarded-word or complexity promotion.
