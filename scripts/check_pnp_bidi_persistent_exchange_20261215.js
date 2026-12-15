@@ -11,13 +11,48 @@ function engine(){
   return {C,n,X,M,owner,post,holes:(bit(n)-1n)^covered,release:C.map(c=>mask(c.map(r=>owner[r]).filter(j=>j>=0)))};
  }
 
+
+ // Given the child requirements, minimize additional paid-row blockers
+ // for this original pivot's hit branches. Exact subset DP for <=16
+ // uncovered payers; greedy valid cover otherwise. No proof is weakened
+ // without explicitly replacing the hit certificates.
+ function minimizeHits(P,M,steps,base,T,enabled=true){
+  const hits=steps.filter(e=>e.kind==="hit");let old=base;
+  for(const e of hits)old|=bit(e.row);
+  if(!enabled||!hits.length)return old;
+  const left=hits.filter(e=>!(M[e.j]&base)),coverage=new Map();
+  for(let i=0;i<left.length;i++)for(const r of ids(M[left[i].j]&P)){
+   coverage.set(r,(coverage.get(r)||0n)|bit(i));
+  }
+  const goal=bit(left.length)-1n;let chosen=0n,covered=0n;
+  if(left.length<=16){
+   const states=new Map([[0n,0n]]);
+   for(const [r,cover] of coverage){
+    for(const [s,a] of [...states]){
+     T.hitDP++;const q=s|cover,b=a|bit(r),prior=states.get(q);
+     if(prior===undefined||pop(b)<pop(prior))states.set(q,b);
+    }
+   }
+   chosen=states.get(goal);ck(chosen!==undefined,"hit cover");
+  }else{
+   while(covered!==goal){
+    let best=-1,weight=0;
+    for(const [r,v] of coverage){T.hitDP++;const k=pop(v&~covered);if(k>weight){best=r;weight=k;}}
+    ck(best>=0,"greedy hit cover");chosen|=bit(best);covered|=coverage.get(best);
+   }
+  }
+  const avail=base|chosen;let result=base;
+  for(const e of hits){const b=M[e.j]&P&avail;ck(b,"replacement hit");e.row=[...ids(b&-b)][0];result|=bit(e.row);}
+  T.hitRowsSaved+=pop(old)-pop(result);return result;
+ }
+
  // Backward edge: solve the entire residual original exact-cover carrier,
  // including still-retainable incumbent columns, from the paid row set.
  // Failed branches produce a signed row guard independent of the prefix tiling.
- function backward(C,n,P,cap,priority=[]){
+ function backward(C,n,P,cap,priority=[],minimize=true){
   const M=C.map(mask),post=Array.from({length:n},()=>[]),all=bit(n)-1n,pr=new Set(priority);
   for(let j=0;j<C.length;j++)for(const r of C[j])post[r].push(j);
-  const proofs=[],T={nodes:0,scans:0,edges:0};let open=false;
+  const proofs=[],T={nodes:0,scans:0,edges:0,hitDP:0,hitRowsSaved:0};let open=false;
   function go(Q){
    if(T.nodes>=cap){open=true;return {kind:"unknown"};}
    T.nodes++;
@@ -41,6 +76,8 @@ function engine(){
     if(M[j]&Q){const b=(M[j]&Q)&-(M[j]&Q);pos|=b;steps.push({j,kind:"hit",row:[...ids(b)][0]});}
     else{const id=selected.get(j),g=proofs[id];ck(g,"backward child");const a=BigInt("0x"+g.pos),b=BigInt("0x"+g.neg);ck(!(b&M[j]),"backward negative");pos|=a&~M[j];neg|=b;steps.push({j,kind:"child",id});}
    }
+   let base=0n;for(const e of steps)if(e.kind==="child")base|=BigInt("0x"+proofs[e.id].pos)&~M[e.j];
+   pos=minimizeHits(Q,M,steps,base,T,minimize);
    ck(sub(pos,Q)&&!(neg&Q),"backward guard");const id=proofs.length;T.edges+=steps.length;proofs.push({r,steps,pos:pos.toString(16),neg:neg.toString(16)});return {kind:"refused",id};
   }
   const result=go(P);return {result,proofs,T};
@@ -66,7 +103,7 @@ function engine(){
   const s=source(C,n,X),depth=opts.depth??n/3,cap=opts.nodes??100000,mode=opts.mode??"guard",scan=opts.scan??24;
   ck(Number.isInteger(depth)&&depth>=0&&depth<=n/3,"depth");
   const Rset=new Set(R),proofs=[],exact=new Map(),buckets=Array.from({length:n},()=>[]),anchors=Array.from({length:n+1},()=>[]);
-  const T={nodes:0,choices:0,proofEdges:0,guards:0,exactHits:0,guardHits:0,guardChecks:0,guardWords:0,maxDepth:0,cap,depth,imported:0,importEdges:0,eligibleImported:0,importHits:0,backjumps:0,meetCalls:0,meetNodes:0,meetScans:0,meetEdges:0,meetRefusals:0,meetWitnesses:0};
+  const T={nodes:0,choices:0,proofEdges:0,guards:0,exactHits:0,guardHits:0,guardChecks:0,guardWords:0,maxDepth:0,cap,depth,imported:0,importEdges:0,eligibleImported:0,importHits:0,backjumps:0,meetCalls:0,meetNodes:0,meetScans:0,meetEdges:0,meetRefusals:0,meetWitnesses:0,hitDP:0,hitRowsSaved:0,meetHitDP:0,meetHitRowsSaved:0};
   const seed=opts.seed??369,hash=j=>Math.imul((j+1)^seed,0x9e3779b1)>>>0;
   function index(r,entry){
    if(mode==="guard")buckets[r].push(entry);
@@ -109,8 +146,8 @@ function engine(){
    // full cover can cross this interface; capped backward work is not a cut.
    const interval=opts.meetEvery??0,meetCap=opts.meetCap??0,total=opts.meetTotal??0;
    if(depth===n/3&&interval>0&&Y.length>=(opts.meetMin??1)&&Y.length%interval===0&&T.meetNodes<total){
-    T.meetCalls++;const q=backward(C,n,P,Math.min(meetCap,total-T.meetNodes),R);
-    T.meetNodes+=q.T.nodes;T.meetScans+=q.T.scans;T.meetEdges+=q.T.edges;
+    T.meetCalls++;const q=backward(C,n,P,Math.min(meetCap,total-T.meetNodes),R,opts.minimize!==false);
+    T.meetNodes+=q.T.nodes;T.meetScans+=q.T.scans;T.meetEdges+=q.T.edges;T.meetHitDP+=q.T.hitDP;T.meetHitRowsSaved+=q.T.hitRowsSaved;
     if(q.result.kind==="witness"){
      const W=Y.concat(q.result.K),ext=W.filter(j=>!X.includes(j));ck(W.length===n/3&&new Set(W.flatMap(j=>C[j])).size===n,"meet witness");T.meetWitnesses++;return {kind:"witness",W,Y:ext};
     }
@@ -161,6 +198,8 @@ function engine(){
      ck(!(q&s.M[j]),"child negative");pos|=p&~s.M[j];neg|=q;rel|=d&~s.release[j];limit=Math.min(limit,g.limit);steps.push({j,kind:"child",id});
     }
    }
+   let base=0n;for(const e of steps)if(e.kind==="child")base|=BigInt("0x"+proofs[e.id].pos)&~s.M[e.j];
+   pos=minimizeHits(P,s.M,steps,base,T,opts.minimize!==false);
    ck(sub(pos,P)&&!(neg&P)&&sub(rel,D),"guard transport");
    return store(P,pivot,steps,{pos,neg,rel,limit});
   }
