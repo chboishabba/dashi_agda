@@ -226,3 +226,26 @@ module PersistentRowPayment
           (trans (cong (λ t → add (mul t x) (mul k r)) hk)
             (trans (cong (λ t → add t (mul k r)) (zero-mul x))
               (zero-add (mul k r)))))))
+
+-- Unit ambiguity in the integral syntomic comparison is immaterial for
+-- the marked image consumer. These are explicit inverse witnesses.
+module UnitMarkedConsumer
+  (S T : Set)
+  (f : S → T)
+  (scaleS unscaleS : S → S)
+  (scaleT unscaleT : T → T)
+  (f-scale : (x : S) → f (scaleS x) ≡ scaleT (f x))
+  (f-unscale : (x : S) → f (unscaleS x) ≡ unscaleT (f x))
+  (unscale-scale : (y : T) → unscaleT (scaleT y) ≡ y)
+  where
+
+  scale-witness : (m : T) → Σ S (λ x → f x ≡ m) →
+    Σ S (λ x → f x ≡ scaleT m)
+  scale-witness m (x , h) =
+    scaleS x , trans (f-scale x) (cong scaleT h)
+
+  unscale-witness : (m : T) → Σ S (λ x → f x ≡ scaleT m) →
+    Σ S (λ x → f x ≡ m)
+  unscale-witness m (x , h) =
+    unscaleS x , trans (f-unscale x)
+      (trans (cong unscaleT h) (unscale-scale m))

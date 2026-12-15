@@ -1,0 +1,27 @@
+"""Bounded original marked acquisition on disclosed unit-one diagnostic.
+No substitution of these constants for AP199's actual signed periods.
+"""
+from pathlib import Path
+from time import monotonic
+from hashlib import sha256
+import json
+from check_monic_fm_fibres import Mixed,diff
+from check_monic_fm_grade_pushforward import GradeMixed
+
+
+def run(M=125,G=25,h=5,rounds=3,rows=8,checkpoint=None):
+    t=monotonic();X=Mixed(M,G,h);Y=GradeMixed(X)
+    files=['check_monic_fm_'+s+'.py' for s in ('bar','fibres','pullback','carry_packets','grade_pushforward','acquire','persistent')]
+    identity=sha256(repr((M,G,h,32,tuple((s,sha256(Path(__file__).with_name(s).read_bytes()).hexdigest()) for s in files))).encode()).hexdigest()
+    mark=X.H.primitive_candidate(h,32)
+    assert mark and not diff(X.H,h,mark)
+    print('marked terms',len(mark),'reduced rhs terms',len(Y.rhs(mark)),flush=True)
+    out=Y.solve(mark,max_rows=rows,max_rounds=rounds,max_nnz=20000,seed_rows=1,batch=2,checkpoint=checkpoint,identity=identity)
+    summary={k:v for k,v in out.items() if k in ('status','rounds','rows','columns','pivot_terms','elimination_ops','reason','mark_pair')}
+    summary.update(seconds=round(monotonic()-t,3),original_witness_terms=len(out.get('original_witness',{})),original_certificate_terms=len(out.get('original_certificate',{})))
+    print(json.dumps(summary,sort_keys=True),flush=True)
+    return out
+if __name__=='__main__':
+    import argparse
+    p=argparse.ArgumentParser();p.add_argument('--rounds',type=int,default=3);p.add_argument('--rows',type=int,default=8);p.add_argument('--checkpoint',default=None)
+    a=p.parse_args();run(rounds=a.rounds,rows=a.rows,checkpoint=a.checkpoint)

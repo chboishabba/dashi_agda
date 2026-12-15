@@ -102,4 +102,28 @@ theorem periodic_divided_lift_obstruction (x : ℤ) :
     (25*x) % 125 ≠ 120 := by
   omega
 
+/-- A unit changes neither membership in the image nor its constructive witness. -/
+theorem marked_unit_image {R M N : Type*} [CommRing R]
+    [AddCommGroup M] [AddCommGroup N] [Module R M] [Module R N]
+    (f : M →ₗ[R] N) (u : Rˣ) (m : N) :
+    (∃ x, f x = m) ↔ (∃ x, f x = (u : R) • m) := by
+  constructor
+  · rintro ⟨x, hx⟩
+    exact ⟨(u : R) • x, by rw [map_smul, hx]⟩
+  · rintro ⟨x, hx⟩
+    refine ⟨(↑(u⁻¹) : R) • x, ?_⟩
+    rw [map_smul, hx, smul_smul]
+    have hu : (↑(u⁻¹) : R) * (u : R) = 1 :=
+      congrArg (fun v : Rˣ => (v : R)) (inv_mul_cancel u)
+    rw [hu, one_smul]
+
+/-- The old phase lift and the new two-generator lift have equal augmentation,
+because f times gamma-four is five times gamma-five. -/
+theorem phase_fifth_payment {R : Type*} [CommRing R]
+    (f a g4 g5 : R) (h : f*g4 = 5*g5) :
+    f*(5*a+24*g4) = f*(5*a)+120*g5 := by
+  calc
+    f*(5*a+24*g4) = f*(5*a)+24*(f*g4) := by ring
+    _ = f*(5*a)+120*g5 := by rw [h]; ring
+
 end DASHI.ArithmeticGeometry
