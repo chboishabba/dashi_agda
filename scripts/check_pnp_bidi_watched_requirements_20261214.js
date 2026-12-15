@@ -45,6 +45,7 @@ function run(G,P,st,cap=6000000,opt={}){
  }
  let extra=[];
  function go(q,a,x,parentV,depth){
+  if(T.nodes>=(opt.nodeLimit??Infinity))throw stop;
   pay();T.nodes++;T.maxDepth=Math.max(T.maxDepth,depth);
   let v=a|x,hit=checkWatches(parentV,v);if(hit)return hit;
   if(!q)return {chosen:[]};
