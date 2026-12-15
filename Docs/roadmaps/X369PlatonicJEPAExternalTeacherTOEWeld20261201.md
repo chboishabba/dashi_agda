@@ -266,3 +266,66 @@ acceptance unrun. Source theorem/benchmark authors and original
 Kornienko/JMD/DASHI attribution unchanged. Main frontier is actual
 pretrained operator inheritance and minimum hardware-sized network,
 not parallel indicator development.
+
+
+## 15 December — signed future-consumer spectral cut
+
+The source [JEPA carrier](../../DASHI/Cognition/PNF/X369PlatonicTeacherCarrierExact.agda)
+now contains the concrete SignedFutureCut, not a new generic inverse.
+Reuse [the finite future compiler](../../DASHI/Core/CertifiedFiniteFutureQuotientCompilerExact.agda)
+for general deterministic finite refinement. The existing spectral-positive
+chart oracle in LeechTransformer #5 solves whitened MSE, not consumer
+admission. Its positive eigengap is insufficient for the latter.
+
+Exact [SymPy regression](../../scripts/check_jepa_consumer_cut.py):
+uniform eight-state sign cube (a,b,c), normalized positive operator
+K=(11^T + (1/5)aa^T + (2/5)bb^T + (1/20)cc^T)/8 (1 is the all-ones vector).
+Strictly positive symmetric stochastic; eigenvalues 1, 2/5, 1/5, 1/20,
+and four zeros. Task reads c; action exchanges a,c. The top two
+nonconstant modes b,a have gap 3/20 but merge task-distinct states.
+Read c alone fails one step later. Backward row closure starts at c,
+acquires a, then stabilizes. Forward chart (a,c) exchanges its two
+coordinates. Equality of the first two observations is necessary and
+sufficient for equality of all future reads; b is immaterial.
+For whitened linear charts containing the demanded row span, rank 2 is
+minimal. This is not a lower bound on arbitrary nonlinear real encodings.
+At rank 2 the unconstrained trace is 3/5; the required trace is 1/4.
+The whitened MSE rises by 7/10 (14/5 to 7/2), not an optimization bug.
+
+General linear receiver: for exact admitted actions T_i and consumer
+rows C, close row span W under right multiplication by each T_i,
+starting at C. Each strict iteration increases dimension; stabilized W
+contains every row C T_word. Every sufficient linear chart must contain W
+if linear readout and exact linear transition are required. Conversely a
+basis of W admits linear readout and action matrices by row expansion.
+For centered whitened finite graph, if W is already expressed in
+orthonormal nonconstant coordinates, with projector P_W, the best
+rank-k chart containing W has W plus the top k-dim(W) directions of
+(I-P_W) K (I-P_W) on its complement, by trace additivity and Ky Fan.
+Refuse rank below dim(W). Extra directions need a separate forward
+invariance check: constrained spectral optimality alone does not certify
+their recurrent closure. Nonlinear source action/consumer requires the
+existing finite future compiler or an actual residual/closure certificate,
+not an extrapolation from this linear calculation. MP is a proposal
+signal only; it cannot exclude a necessary direction.
+
+BIDI requirements: forward = original source action and retained
+commuting square; backward = demanded consumer and its action pullbacks;
+meet = exact signed row closure (or finite future equivalence).
+Preconditions: fixed source revision, actual action and consumer,
+positive-pair ledger and supported marginal, no target leakage.
+Postconditions: pay both current and future observations; report
+spectral surcharge, refused budgets and unresolved action residuals.
+
+P0 max-cut: (1) source-written concrete forward/backward/least proof and
+exact fixture verified (64 ordered pairs; 8 spectral collisions and 16
+delayed collisions; rank 1 to 2); kernel unpaid. (2) General constrained
+spectral row closure derived at the mathematical scope above; formal
+matrix instantiation unpaid, reuse existing observability and anchored
+spectral owners. (3) Actual native SLR source-bound signed acquisition,
+LILA resident future-action training and persistent credit binding open;
+no new Python product path. (4) Independent donor-absent heldout
+multimodal control, collapse/transfer and resource acceptance open.
+No general JEPA solution or robotics result. Classical Walsh characters,
+linear observability and Ky Fan credited separately from Balestriero /
+LeCun and the existing DASHI integration. No CI or kernel run.
