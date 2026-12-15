@@ -1,4 +1,9 @@
 # X369 × full indexed Base369 hyperfabric — geometry-forward terminal max-cut
+
+## 15 December — controlling hybrid cognition synchronization
+
+The [controlling hybrid cognition roadmap](https://github.com/chboishabba/dashi_agda/blob/ee753e8128d2fc8afd0618eb0f604fc3e8fe0072/Docs/roadmaps/X369PlatonicJEPAExternalTeacherTOEWeld20261201.md) now governs H1–H6. This formal owner pays H5 actual causal transition, future consumer and credit/refinement attachment using the existing [integrated causal owner](../../DASHI/Cognition/PNF/X369IntegratedCausalCreditExact.agda). Keep fixed-model future equivalence distinct from training-state sufficiency, include action availability/refusal, require original loss preservation or reopening before changing chart. No new abstract inverse theorem. Native and kernel checks remain distinct; other physical/Clay endpoints not prerequisites.
+
 Date: 28 November 2026. Owner: DASHI Agda PR #1550.
 Partner: chboishabba/LeechTransformer PR #5; original H05/H07 TOE owner PR #1291.
 **Kernel checking deferred by explicit instruction.** These are proof bodies written to run, not typechecked theorems.
