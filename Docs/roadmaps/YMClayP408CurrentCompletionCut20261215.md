@@ -721,3 +721,25 @@ surviving invariant interaction and physical denominator budget open.
 f7ef6b8a99c46643fdaf4338faa7f247b092c8e6.
 No kernel/CI or complete physical prediction.
 L5.b/c OPEN; both Clay flags false.
+
+
+### PM46–48: SI/source metric and actual gauge-orbit susceptibility
+
+[Analytical owner](../physics/YMClayP408SIGaugeOrbit20261215.md).
+Source complex kinetic normalization gives h=sqrt(2Z)vH t,
+mW^2=gL^2 h^2/4, lambda_SM=C/Z^2; PM40 comparison Z=1/2.
+SI conversion exact, physical kinetic and UV coefficients not supplied.
+Partial heavy scale derivatives and Robin quartic divergence through
+log order derived (quadratic, linear, log; not full beta function).
+Actual flat pure-gauge two-copy star has dominant-character margin
+-2beta-8s, robust on a positive gauge-orbit cap; raw dominant-pivot
+coverage cannot be inferred from small curvature.
+Actual field comparison |h-B R^2/2|<=R sqrt(B C) and independent
+gauge orbit Haar chord integration give two-sided B^-3/2 annealed
+susceptibility under stated weighted-deficit moment scope, exact
+flat-star case. Not uniform exponential suppression, not a physical
+relative bound on the signed product; gauge-quotient curvature
+response and exterior collective term remain. 434 local checks PASS,
+executed blob 8db5c073e8c17a9146f7d7b5d0934de3b1893601.
+No physical UV match, kernel/CI or Clay promotion.
+L5.b/c OPEN; both Clay flags false.
