@@ -4864,3 +4864,8 @@ A gapped periodic two-state control refutes the inference that uniform exponenti
 ### Odd slab response · 16 December 2026
 
 [OSR1–9](../../physics/YMClayP408OddSlabResponse20261216.md) · For disjoint whole marks the odd replica channel contracts across a temporal-only slab even with the interacting exterior retained. At isotropy a mixed plaquette difference cancels the one-link staples. For defining SU(2) this gives a bound C b exp(−c P min(1,ξ²/β²)) on the marked score transform with P interior faces. The physical likelihood concentrates exponentially far from the anchor. The estimate degenerates at zero frequency. The signed physical response and the relative midpoint bound remain open.
+
+
+### Marked radial stress · 16 December 2026
+
+[RMS1–11](../../physics/YMClayP408RadialMarkedStress20261216.md) · In defining SU(2) a link of label n adds a marked correction n(n+2)/(2B+3)−r ∂ᵣ log(Iₙ₊₁(r)/I₁(r)) to the radial staple insertion, where B is the incident coupling sum and r the staple norm. For finite spin sums with polynomial sum of component sup norms, disjoint translated supports and the PM16 guards, endpoint conditioning removes the PM20 Casimir ceiling. The second Ward derivative cancels the apparent independent contact gain. The signed separated response remains open.

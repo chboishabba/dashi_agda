@@ -1628,3 +1628,8 @@ B2/L5 open. Next estimate the marked finite-frequency remainder of the original 
 ### Odd slab response · 16 December 2026
 
 [OSR1–9](../physics/YMClayP408OddSlabResponse20261216.md) · Use the existing cell.det route for literal separated words. A vanishing total physical width of omitted slabs suffices to suppress every proper activation subset in the signed mixed difference. Complete restoration can still carry order-one mass. At isotropy pursue the connected OSR9 adjacent-loop insertion with both periodic returns. No new necessary condition. Preserve A0.1, A0.2/C1, conditional same-H B1/B3, G1 and V1/V2 at existing scopes.
+
+
+### Marked radial stress · 16 December 2026
+
+[RMS1–11](../physics/YMClayP408RadialMarkedStress20261216.md) · Apply RMS4 before PM18 transport. The physical endpoint loses superpolynomially little on discarding high spin cost under the component-sum and separation guards. PM16 and SC5 absorb the retained backwards growth. RMS9–11 exhaust local double contacts. Pursue the separated, normalized two-score pairing. Retain A0.1, A0.2/C1, conditional same-H B1/B3, G1 and V1/V2 scopes.

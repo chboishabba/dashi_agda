@@ -1201,3 +1201,8 @@ No continuum, kernel, CI or physical gap. Both Clay flags false.
 ### Odd slab response · 16 December 2026
 
 [OSR1–9](../physics/YMClayP408OddSlabResponse20261216.md) · The odd slab estimate retains the interacting exterior and permits arbitrary common imaginary score tilt. The actual isotropic score law admits a central-band reduction, with an exponentially rare anchor region typical at full coupling. This blocks inference from low anchor orders. Next estimate the signed exterior pairing of the OSR9 staple polynomials across both returns. B2/L5 remains the sole selected dynamical theorem. No BC5 margin, kernel check, independent acceptance or change to OG5.
+
+
+### Marked radial stress · 16 December 2026
+
+[RMS1–11](../physics/YMClayP408RadialMarkedStress20261216.md) · Defining SU(2) at PM16–20 scope admits endpoint high-spin truncation without a separate Casimir ceiling under polynomial component-sum caps. This does not follow from a polynomial cap on the combined observable alone. The local mixed Ward contact including the adjoint cancels in the complete blank curvature. Estimate the separated connected response with the two normalized squares retained. B2/L5 remains the single open dynamical theorem. OG5 unchanged.

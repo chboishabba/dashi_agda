@@ -3715,5 +3715,16 @@
     "selectedOpenDynamicalTheoremCount": 1,
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "radialMarkedStress20261216": {
+    "entryHead": "9c447276a79e190acaad3d39d48f97b563f677af",
+    "owner": "Docs/physics/YMClayP408RadialMarkedStress20261216.md",
+    "checker": "scripts/check_ym_radial_marked_stress.py",
+    "status": "partialAnalytical",
+    "derived": "RMS1–11 defining-SU2 radial marked stress and exact mixed contact cancellation. PM20 endpoint Casimir cutoff removed for finite sums with polynomial component sup-norm sum and original separated translated guards.",
+    "remaining": "Signed interacting exterior response on late witnesses. B2/L5 open.",
+    "selectedOpenDynamicalTheoremCount": 1,
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }
