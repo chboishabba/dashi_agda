@@ -185,3 +185,74 @@ module CandidateAgreement
   candidateEdgeAgreement edge membership =
     transportAgreement (HF.restrict (PNF.fabric carrier) membership)
       sourceCandidateRealization (HF.compatible section membership)
+
+------------------------------------------------------------------------
+-- Exact adaptive-read restriction for a single fixed executable consumer.
+-- Unlike static linear tail bounds, this also covers nonlinear branching:
+-- an unchanged read on the OLD adaptive path forces the same continuation.
+-- A changed base model/program is NOT admitted by this certificate.
+------------------------------------------------------------------------
+module FixedConsumerTrial (Key Value Result : Set) where
+
+  data QueryProgram : Nat → Set where
+    finish : ∀ {n} → Result → QueryProgram n
+    read : ∀ {n} → Key → (Value → QueryProgram n) → QueryProgram (suc n)
+
+  evaluate : ∀ {n} → (Key → Value) → QueryProgram n → Result
+  evaluate env (finish result) = result
+  evaluate env (read k next) = evaluate env (next (env k))
+
+  ReadsAgree : ∀ {n} → (Key → Value) → (Key → Value) →
+    QueryProgram n → Set
+  ReadsAgree old new (finish _) = Unit
+  ReadsAgree old new (read k next) =
+    (old k ≡ new k) × ReadsAgree old new (next (old k))
+
+  -- No equality of unopened coordinates is required. The query program,
+  -- original prompt, policy mode and all non-rank dependencies are fixed.
+  adaptiveReadSufficiency : ∀ {n} (old new : Key → Value)
+    (program : QueryProgram n) →
+    ReadsAgree old new program →
+    evaluate old program ≡ evaluate new program
+  adaptiveReadSufficiency old new (finish _) agreement = refl
+  adaptiveReadSufficiency old new (read k next) (same , tail)
+    rewrite same = adaptiveReadSufficiency old new (next (new k)) tail
+
+module RankReadExample where
+  open FixedConsumerTrial Bit Bit Bit
+
+  oldRank newRank : Bit → Bit
+  oldRank low = low
+  oldRank high = low
+  newRank low = low
+  newRank high = high
+
+  selectedTrial : QueryProgram (suc zero)
+  selectedTrial = read low (λ v → finish v)
+
+  retainedAgreement : ReadsAgree oldRank newRank selectedTrial
+  retainedAgreement = refl , tick
+
+  unchangedTrialDespiteUnopenedChange :
+    evaluate oldRank selectedTrial ≡ evaluate newRank selectedTrial
+  unchangedTrialDespiteUnopenedChange =
+    adaptiveReadSufficiency oldRank newRank selectedTrial retainedAgreement
+
+------------------------------------------------------------------------
+-- Causal source attachment: entire parser region, not merely a selected
+-- token span, must precede the target on the original coordinate carrier.
+------------------------------------------------------------------------
+open import Data.Nat using (_≤_)
+open import Data.Nat.Properties using (≤-trans)
+
+record CausalSourceCut (supportEnd regionEnd consumedEnd targetStart : Nat) : Set where
+  field
+    supportInRegion : supportEnd ≤ regionEnd
+    regionConsumed : regionEnd ≤ consumedEnd
+    consumedBeforeTarget : consumedEnd ≤ targetStart
+
+supportPrecedesTarget : ∀ {s r c t} → CausalSourceCut s r c t → s ≤ t
+supportPrecedesTarget cut =
+  ≤-trans (CausalSourceCut.supportInRegion cut)
+    (≤-trans (CausalSourceCut.regionConsumed cut)
+      (CausalSourceCut.consumedBeforeTarget cut))
