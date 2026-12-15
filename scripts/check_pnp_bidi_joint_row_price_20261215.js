@@ -11,11 +11,11 @@ function prepare(C,n,cuts,bank=C.map((_,j)=>j)){
   const D=cuts.map(c=>{if(!Number.isSafeInteger(c.min)||c.min<0||c.min>n/3||c.bank.some(j=>!valid(j)))throw Error("cut");return {V:new Set(c.bank),min:c.min};});
   return {C,n,D,bank:bank.slice()};
 }
-function state(s,J){
+function state(s,J,E=new Set()){
   const paid=new Set(),chosen=new Set();
   for(const j of J){if(chosen.has(j)||!s.bank.includes(j)||s.C[j].some(r=>paid.has(r)))throw Error("pins");chosen.add(j);s.C[j].forEach(r=>paid.add(r));}
   const U=Array.from({length:s.n},(_,r)=>r).filter(r=>!paid.has(r));
-  const A=s.bank.filter(j=>!s.C[j].some(r=>paid.has(r)));
+  const A=s.bank.filter(j=>!E.has(j)&&!s.C[j].some(r=>paid.has(r)));
   const post=Array.from({length:s.n},()=>[]);
   for(const j of A)for(const r of s.C[j])post[r].push(j);
   const d=s.D.map(c=>Math.max(0,c.min-J.filter(j=>!c.V.has(j)).length));
@@ -78,12 +78,71 @@ function propose(s,z,T,limit){
   }
   return best;
 }
+
+function charge(s,z,q){
+  const B=q.lhs-q.rhs;
+  return {B,removed:z.A.filter(j=>s.C[j].reduce((v,r)=>v+q.u[r],0)-3*q.p[j]>B)};
+}
+// Classical GF(2)/GF(3) elimination with original row provenance.
+// Reuse the row-normal discipline of the existing signed dual and row-affine
+// receivers. We inspect RREF normals supported in a one-hot row; this is
+// not the full projected row annihilator.
+function affine(s,z,p,T){
+  const bit=j=>1n<<BigInt(j),idx=b=>b.toString(2).length-1;
+  const m=s.C.length,R=bit(m),mask=R-1n;
+  const add=(a,b,sign)=>{
+    T.affineWordOps+=4;
+    if(p===2)return {x:a.x^b.x,y:0n,u:a.u^b.u,v:0n};
+    function sum(x,y,z,w){
+      if(sign===2)[z,w]=[w,z];
+      const e=~(x|y),f=~(z|w);
+      return [(x&f)|(e&z)|(y&w),(y&f)|(e&w)|(x&z)];
+    }
+    const [x,y]=sum(a.x,a.y,b.x,b.y),[u,v]=sum(a.u,a.v,b.u,b.v);
+    return {x,y,u,v};
+  };
+  const norm=(a,k)=>a.x&k?a:{x:a.y,y:a.x,u:a.v,v:a.u};
+  const lambda=a=>Array.from({length:s.n},(_,r)=>a.u&bit(r)?1:a.v&bit(r)?2:0);
+  const rhs=a=>a.x&R?1:a.y&R?2:0;
+  const base=new Map(),post=z.post.map(q=>q.reduce((v,j)=>v|bit(j),0n));
+  for(const r of z.U){
+    let a={x:post[r]|R,y:0n,u:bit(r),v:0n};
+    while(true){
+      T.affinePivots++;
+      const v=(a.x|a.y)&mask,k=v&-v;
+      if(!k){if(rhs(a))return {kind:"affine-refusal",p,lambda:lambda(a)};break;}
+      if(!base.has(k)){base.set(k,norm(a,k));break;}
+      // subtract pivot-normalized row, coefficient 1 or 2.
+      a=add(a,base.get(k),p===2?1:(a.x&k?2:1));
+    }
+  }
+  const keys=[...base.keys()].sort((a,b)=>a>b?-1:a<b?1:0),done=[];
+  for(const k of keys){
+    let a=base.get(k);
+    for(const [l,b] of done){
+      T.affinePivots++;
+      if((a.x|a.y)&l)a=add(a,b,p===2?1:(a.x&l?2:1));
+    }
+    done.push([k,a]);
+    const support=(a.x|a.y)&mask,b=rhs(a);
+    // The normal is entirely contained in an original row, so exactly one
+    // original payer is chosen there. No assumption of affine integrality.
+    for(const r of s.C[idx(k)]){
+      T.affineRowChecks++;
+      if(support&~post[r])continue;
+      const removed=z.post[r].filter(j=>(a.x&bit(j)?1:a.y&bit(j)?2:0)!==b);
+      if(removed.length)return {kind:"affine-contract",p,lambda:lambda(a),row:r,removed};
+    }
+  }
+  return null;
+}
+
 function solve(C,n,cuts,opts={}){
   const s=prepare(C,n,cuts,opts.bank),pins=opts.pins||[],cap=opts.nodes??1000,limit=opts.trials??64;
-  const T={nodes:0,trials:0,priceTerms:0,rowScans:0,dualLeaves:0,emptyLeaves:0,branches:0};
-  function go(J){
+  const T={nodes:0,trials:0,priceTerms:0,rowScans:0,dualLeaves:0,emptyLeaves:0,branches:0,priceRemoved:0,affineRemoved:0,affineRefusals:0,affinePivots:0,affineWordOps:0,affineRowChecks:0,contractions:0};
+  function go(J,E=new Set()){
     if(T.nodes>=cap)return {kind:"unknown"};
-    T.nodes++;const z=state(s,J);
+    T.nodes++;const z=state(s,J,E);
     if(!z.U.length){
       if(z.d.some(Boolean)){const i=z.d.findIndex(Boolean);return {kind:"demand",i};}
       return {kind:"witness",W:J.slice()};
@@ -92,12 +151,29 @@ function solve(C,n,cuts,opts={}){
     if(!z.post[row].length){T.emptyLeaves++;return {kind:"empty",row};}
     const q=propose(s,z,T,limit);
     if(q&&q.margin>0){T.dualLeaves++;return {kind:"dual",a:q.a,u:q.u};}
+    if(opts.integral!==false){
+      if(q){
+        const x=charge(s,z,q);
+        if(x.removed.length){
+          T.priceRemoved+=x.removed.length;T.contractions++;
+          return {kind:"price-contract",a:q.a,u:q.u,removed:x.removed,
+            child:go(J,new Set([...E,...x.removed]))};
+        }
+      }
+      for(const p of [2,3]){
+        const a=affine(s,z,p,T);
+        if(!a)continue;
+        if(a.kind==="affine-refusal"){T.affineRefusals++;return a;}
+        T.affineRemoved+=a.removed.length;T.contractions++;
+        return {...a,child:go(J,new Set([...E,...a.removed]))};
+      }
+    }
     // The row split covers every possible original continuation.
     // Price is a heuristic only, never used as an uncertified exclusion.
     const rank=j=>q?q.p[j]:z.d.reduce((v,d,i)=>v+(d&&!s.D[i].V.has(j)?1:0),0);
     const choices=z.post[row].slice().sort((j,k)=>rank(k)-rank(j)||j-k);
     T.branches++;const children=[];
-    for(const j of choices){const proof=go(J.concat(j));children.push({j,proof});const st=status(proof);if(st!=="REFUSED_GIVEN_CUTS")break;}
+    for(const j of choices){const proof=go(J.concat(j),E);children.push({j,proof});const st=status(proof);if(st!=="REFUSED_GIVEN_CUTS")break;}
     return {kind:"branch",row,children};
   }
   const proof=go(pins);return {status:status(proof),proof,T};
@@ -105,6 +181,7 @@ function solve(C,n,cuts,opts={}){
 function status(p){
   if(p.kind==="unknown")return "UNKNOWN";
   if(p.kind==="witness")return "WITNESS";
+  if(p.kind==="price-contract"||p.kind==="affine-contract")return status(p.child);
   if(p.kind==="branch"){const last=p.children.at(-1);return last?status(last.proof):"UNKNOWN";}
   return "REFUSED_GIVEN_CUTS";
 }
@@ -112,11 +189,11 @@ function status(p){
 function replay(C,n,cuts,opts,out){
   const s=prepare(C,n,cuts,opts.bank),bank=new Set(s.bank),S=C.map(c=>new Set(c)),D=s.D;
   let checked=0;
-  function visit(J,p){
+  function visit(J,p,E=new Set()){
     checked++;const occupied=new Set();
     for(const j of J){if(!bank.has(j))throw Error("outside bank");for(const r of S[j]){if(occupied.has(r))throw Error("overlap");occupied.add(r);}}
     const U=new Set(Array.from({length:n},(_,r)=>r).filter(r=>!occupied.has(r)));
-    const A=[...bank].filter(j=>[...S[j]].every(r=>U.has(r)));
+    const A=[...bank].filter(j=>!E.has(j)&&[...S[j]].every(r=>U.has(r)));
     const d=D.map(c=>Math.max(0,c.min-J.filter(j=>!c.V.has(j)).length));
     if(p.kind==="unknown")return "UNKNOWN";
     if(p.kind==="witness"){
@@ -125,19 +202,39 @@ function replay(C,n,cuts,opts,out){
     }
     if(p.kind==="demand"){if(!Number.isInteger(p.i)||p.i<0||p.i>=d.length||U.size||!d[p.i])throw Error("bad terminal demand");return "REFUSED_GIVEN_CUTS";}
     if(p.kind==="empty"){if(!U.has(p.row)||A.some(j=>S[j].has(p.row)))throw Error("bad empty");return "REFUSED_GIVEN_CUTS";}
-    if(p.kind==="dual"){
+    if(p.kind==="dual"||p.kind==="price-contract"){
       if(p.a.length!==D.length||p.u.length!==n||[...p.a,...p.u].some(x=>!Number.isSafeInteger(x)||x<0))throw Error("bad dual");
       const a=p.a.map(BigInt),u=p.u.map(BigInt);
+      const gaps=new Map();
       for(const j of A){
         let price=0n;for(let i=0;i<D.length;i++)if(!D[i].V.has(j))price+=a[i];
-        if([...S[j]].reduce((v,r)=>v+u[r],0n)<3n*price)throw Error("dual column");
+        const gap=[...S[j]].reduce((v,r)=>v+u[r],0n)-3n*price;
+        if(gap<0n)throw Error("dual column");gaps.set(j,gap);
       }
-      if([...U].reduce((v,r)=>v+u[r],0n)>=3n*d.reduce((v,x,i)=>v+BigInt(x)*a[i],0n))throw Error("dual margin");
-      return "REFUSED_GIVEN_CUTS";
+      const B=[...U].reduce((v,r)=>v+u[r],0n)-3n*d.reduce((v,x,i)=>v+BigInt(x)*a[i],0n);
+      if(p.kind==="dual"){if(B>=0n)throw Error("dual margin");return "REFUSED_GIVEN_CUTS";}
+      if(B<0n)throw Error("negative contraction budget");
+      const R=A.filter(j=>gaps.get(j)>B);
+      if(!R.length||R.length!==p.removed.length||R.some((j,i)=>j!==p.removed[i]))throw Error("price contraction");
+      return visit(J,p.child,new Set([...E,...R]));
+    }
+    if(p.kind==="affine-refusal"||p.kind==="affine-contract"){
+      const prime=p.p;
+      if(![2,3].includes(prime)||p.lambda.length!==n||p.lambda.some((v,r)=>!Number.isInteger(v)||v<0||v>=prime||(!U.has(r)&&v)))throw Error("affine normal");
+      const b=[...U].reduce((v,r)=>(v+p.lambda[r])%prime,0);
+      const coeff=j=>[...S[j]].reduce((v,r)=>(v+p.lambda[r])%prime,0);
+      if(p.kind==="affine-refusal"){
+        if(!b||A.some(j=>coeff(j)))throw Error("affine refusal");
+        return "REFUSED_GIVEN_CUTS";
+      }
+      if(!U.has(p.row)||A.some(j=>!S[j].has(p.row)&&coeff(j)))throw Error("affine row support");
+      const R=A.filter(j=>S[j].has(p.row)&&coeff(j)!==b);
+      if(!R.length||R.length!==p.removed.length||R.some((j,i)=>j!==p.removed[i]))throw Error("affine contraction");
+      return visit(J,p.child,new Set([...E,...R]));
     }
     if(p.kind!=="branch"||!U.has(p.row)||!p.children.length)throw Error("bad split");
     const choices=new Set(A.filter(j=>S[j].has(p.row)));let last="REFUSED_GIVEN_CUTS";
-    for(const {j,proof} of p.children){if(last!=="REFUSED_GIVEN_CUTS"||!choices.delete(j))throw Error("bad child");last=visit(J.concat(j),proof);}
+    for(const {j,proof} of p.children){if(last!=="REFUSED_GIVEN_CUTS"||!choices.delete(j))throw Error("bad child");last=visit(J.concat(j),proof,E);}
     if(last==="REFUSED_GIVEN_CUTS"&&choices.size)throw Error("incomplete refusal");
     return last;
   }
@@ -174,7 +271,7 @@ function controls(){
   }
   return T;
 }
-return {prepare,state,prices,propose,solve,replay,controls};
+return {prepare,state,prices,propose,charge,affine,solve,replay,controls};
 }
 const E=engine();
 if(typeof module!=="undefined")module.exports=E;
