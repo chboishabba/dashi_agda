@@ -4,7 +4,6 @@ module DASHI.Unified.PrimitiveOrbitPhasePowerExact where
 -- power-action attachment to the existing C3 owner. Not a proof of the
 -- full orbit enumeration, analytic zeta, or an absolute arithmetic base.
 open import Agda.Builtin.Equality using (_≡_; refl)
-open import Agda.Builtin.Nat using (Nat; zero; suc)
 open import Data.Empty using (⊥)
 import DASHI.Algebra.TriadicDepthOneCharacters as P
 open P using (C3Phase; phase0; phase1; phase2; multiplyPhase)
@@ -69,6 +68,12 @@ cubeIsUnit phase2 = refl
 -- observed unit alone can recover every original phase.
 noCubeDecoder : (decode : C3Phase → C3Phase) →
   ((a : C3Phase) → decode (cube a) ≡ a) → ⊥
-noCubeDecoder decode law with law phase1 | law phase2
-... | refl | ()
+noCubeDecoder decode law = distinct (join (reverse (law phase1)) (law phase2))
+  where
+    reverse : ∀ {A : Set} {x y : A} → x ≡ y → y ≡ x
+    reverse refl = refl
+    join : ∀ {A : Set} {x y z : A} → x ≡ y → y ≡ z → x ≡ z
+    join refl q = q
+    distinct : phase1 ≡ phase2 → ⊥
+    distinct ()
 

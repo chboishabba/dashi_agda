@@ -899,3 +899,6 @@ Pass86: official released Alpoge–Anonymous–Claude/Sutherland 41 statement ve
 Pass87 official 41-statement verification, exact external rational ABC degree inequality on actual primitive lattice, original stage incidence with diagnostic C3 edge phases and primitive-orbit/trace Möbius inversion, prime-power congruences and transient nonreconstruction. 6908 exact checks, 164 graphs. Actual filtered FM/primitive, same-object arithmetic base, independent degree mechanism, physical B2/L5 and PNP C1 remain separately gated. Agda source only; no kernel/CI/TeX/master/specialist mutation.
 
 [Proof and source ledger](../proofs/Portfolio87CommonCarrierPrimitiveOrbits20261215.md).
+
+
+Pass87 arithmetic supplement (after concurrent pass88): 23920 exact checks, 1412 squarefree and 422 non-squarefree refusals. Actual Frobenius fixed-space inversion recovers local splitting-degree histogram and determinant including characteristic-dividing cycle lengths; original p13 and GF3^9, S3 local Artin. [Proof](../proofs/Portfolio87CommonCarrierPrimitiveOrbits20261215.md#5-actual-arithmetic-carrier-frobenius-fixed-space-nullities-recover-local-splitting). No global/physical promotion.
