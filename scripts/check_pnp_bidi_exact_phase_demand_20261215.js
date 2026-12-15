@@ -14,9 +14,10 @@ function engine(){
  function form(g,r){const M=new Map();for(const j of g.post[r]){const p=g.phase[j],a=M.get(p)||[0,0];a[g.sign[j]^1]++;M.set(p,a);}return M;}
  function exact(C,n,pins,bank,opt={}){
  const cap=opt.work??1000000,nodeCap=opt.nodes??10000,proofCap=opt.proofLimit??150000,stop=Symbol();
- const T={work:0,phaseCount:0,pairRows:0,phaseColumns:0,rows:0,projections:0,arcs:0,checks:0,unsupported:0,exactNodes:0,exactUnits:0,exactBranches:0,exactLearned:0,exactReuse:0,exactResolutions:0,exactProofNodes:0,exactMaxDepth:0,normalUnits:0,normalRows:0,maxWidth:0};
+ const T={work:0,phaseCount:0,pairRows:0,phaseColumns:0,rows:0,projections:0,arcs:0,checks:0,unsupported:0,exactNodes:0,exactUnits:0,exactBranches:0,exactLearned:0,exactReuse:0,exactResolutions:0,exactProofNodes:0,exactMaxDepth:0,normalUnits:0,normalRows:0,maxWidth:0,partialCandidates:0,partialExported:0,partialProofNodes:0,partialDemandWidth:0};
  const pay=(a=1)=>{if(a>cap-T.work)throw stop;T.work+=a;},out=(status,e={})=>({status,T,...e});
  const bit=i=>1n<<BigInt(i),ids=function*(v){while(v){const h=v&-v;yield h.toString(2).length-1;v^=h;}};
+ let partial=()=>[];
  try{
   pay(n+bank.length+3*pins.length);const P=new Set(pins.flatMap(j=>C[j])),V=[...new Set(pins.concat(bank.filter(j=>C[j].every(r=>!P.has(r)))))].sort((a,b)=>a-b);
   pay(6*V.length+n);const g=geometry(C,n,V);T.phaseCount=g.count;T.pairRows=g.pairRows.length;T.phaseColumns=V.length;
@@ -84,11 +85,12 @@ function engine(){
     if(!changed)return -1;
    }
   }
+  function remember(id){if(!learned.includes(id)){learned.push(id);T.exactLearned++;}}
   function analyze(id){
    // Resolve forced assignments back to decisions. Each antecedent was
    // present before its consequent, so reverse trail order is sufficient.
    for(let i=trail.length-1;i>=0;i--){pay();const l=trail[i],p=l>>1,ref=reasons[p];if(ref>=0&&(cubes[id]&bit(l)))id=resolve(id,ref,p);}
-   if(!learned.includes(id)){learned.push(id);T.exactLearned++;}
+   remember(id);
    return id;
   }
   function choose(){
@@ -119,19 +121,61 @@ function engine(){
     const q=[],seen=new Set();set(b,-1,q,seen);const id=go(q,depth+1);undo(bound);
     if(id<0){undo(k);return -1;}
     if(!(cubes[id]&bit(b))){undo(k);return id;}
-    if(b===l){var a=id;}else{const z=resolve(a,id,p);undo(k);return z;}
+    if(b===l){var a=id;}else{const z=resolve(a,id,p);remember(z);undo(k);return z;}
    }throw Error("branch");
   }
-  function finish(root){
-   ck(cubes[root]===0n,"root phase conflict");
+  function packet(root,kind){
    const needed=new Set(),rows=new Set(g.pairRows),stack=[root];
    while(stack.length){const i=stack.pop();if(needed.has(i))continue;needed.add(i);const p=proof[i];if(p.kind==="row")rows.add(p.r);else stack.push(p.a,p.b);}
    const ordered=[...needed].sort((a,b)=>a-b),map=new Map(ordered.map((i,j)=>[i,j]));
    const dag=ordered.map(i=>{const p=proof[i];return p.kind==="row"?p:{...p,a:map.get(p.a),b:map.get(p.b)};});
-   return out("REFUSED",{cert:{kind:"integral",V,rows:[...rows],proof:dag,root:map.get(root)}});
+   const cert={kind,V,rows:[...rows],proof:dag,root:map.get(root)};
+   if(kind==="integral-cube"){
+    // Full-cover avoidance of the outside proof-row bank preserves
+    // every phase equation. Translate NOT(the forbidden phase cube)
+    // into an OR of original payments, using any original representative.
+    const E=new Set(C.flatMap((a,j)=>!live.has(j)&&a.some(r=>rows.has(r))?[j]:[]));cert.lifts=[];
+    for(const l of ids(cubes[root])){
+     let best=null;
+     for(const j of members[l>>1]){
+      const b=(l&1)^g.sign[j];
+      for(const r of b?C[j]:[-1]){
+       const add=b?fullPost[r].filter(k=>k!==j):[j];
+       const score=add.filter(k=>!E.has(k)).length;
+       if(best===null||score<best.score)best={j,r,add,score};
+      }
+     }
+     ck(best,"phase lift");cert.lifts.push({l,j:best.j,row:best.r});for(const j of best.add)E.add(j);
+    }
+    cert.width=E.size;
+   }
+   return cert;
   }
+  const live=new Set(V),members=Array.from({length:g.count},()=>[]),fullPost=Array.from({length:n},()=>[]);
+  for(const j of V)members[g.phase[j]].push(j);
+  for(let j=0;j<C.length;j++)for(const r of C[j])fullPost[r].push(j);
+  // Separate, explicit export budget. The already completed derivations
+  // remain valid after acquisition stops; never export unfinished root.
+  partial=()=>{
+   if(!opt.retainCubes)return [];
+   const max=opt.cubeLimit??16,proofMax=opt.cubeProofLimit??2000,candidateMax=opt.cubeCandidates??64,wordMax=opt.cubeExportWork??200000;
+   const choices=[];let work=0;
+   for(let i=learned.length-1;i>=0&&T.partialCandidates<candidateMax;i--){
+    const id=learned[i];if(!cubes[id])continue;T.partialCandidates++;
+    // Reserve an upper bound for proof traversal and source incidence
+    // scans before attempting a packet. Capped work is not reused.
+    const cost=proof.length+3*C.length+n+g.count+6*V.length;
+    if(work+cost>wordMax)break;work+=cost;
+    const cert=packet(id,"integral-cube");if(cert.proof.length>proofMax)continue;choices.push(cert);
+   }
+   choices.sort((a,b)=>a.width-b.width||a.proof.length-b.proof.length);
+   const out=[],seen=new Set();
+   for(const cert of choices){if(out.length>=max)break;const E=verifyIntegral(C,n,cert),key=E.join(",");if(seen.has(key))continue;seen.add(key);out.push(cert);T.partialProofNodes+=cert.proof.length;T.partialDemandWidth+=cert.width;}
+   T.partialExported=out.length;T.partialExportWork=work;return out;
+  };
+  function finish(root){ck(cubes[root]===0n,"root phase conflict");return out("REFUSED",{cert:packet(root,"integral")});}
   const root=go(constraints.map((_,i)=>i),0);return root<0?out("WITNESS",{W:solution}):finish(root);
- }catch(e){if(e===stop)return out("UNKNOWN",{reason:"cap"});throw e;}
+ }catch(e){if(e===stop)return out("UNKNOWN",{reason:"cap",partial:partial()});throw e;}
 }
  function verifyIntegral(C,n,cert){
  const V=new Set(cert.V),rows=new Set(cert.rows);
@@ -160,8 +204,19 @@ function engine(){
   }
   D.push(cube);
  }
- ck(Number.isInteger(cert.root)&&cert.root>=0&&cert.root<D.length&&D[cert.root]===0n,"integral root");
- return C.flatMap((a,j)=>!V.has(j)&&a.some(r=>rows.has(r))?[j]:[]);
+ ck(Number.isInteger(cert.root)&&cert.root>=0&&cert.root<D.length,"integral root");
+ const E=new Set(C.flatMap((a,j)=>!V.has(j)&&a.some(r=>rows.has(r))?[j]:[]));
+ if(cert.kind==="integral-cube"){
+  const root=[...ids(D[cert.root])];ck(root.length>0&&Array.isArray(cert.lifts)&&cert.lifts.length===root.length,"integral cube lifts");
+  for(let i=0;i<root.length;i++){
+   const a=cert.lifts[i],l=root[i],j=a.j;
+   ck(a.l===l&&V.has(j)&&phase.get(j)===(l>>1),"phase representative");
+   if((l&1)^sign.get(j)){ck(C[j].includes(a.row),"alternative original row");for(let k=0;k<C.length;k++)if(k!==j&&C[k].includes(a.row))E.add(k);}
+   else{ck(a.row===-1,"negative representative");E.add(j);}
+  }
+  ck(E.size===cert.width,"integral cube demand width");
+ }else ck(cert.kind==="integral"&&D[cert.root]===0n,"empty integral root");
+ return [...E].sort((a,b)=>a-b);
 }
  function acquire(C,n,pins,bank,opt={}){
   if(opt.exact===true)return exact(C,n,pins,bank,opt);
@@ -211,7 +266,7 @@ function engine(){
  // Independent proof checker: reconstruct only the named original row
  // subsystem; use parity paths and explicit attainable-sum sets, not SCC.
  function verify(C,n,cert){
-  if(cert.kind==="integral")return verifyIntegral(C,n,cert);
+  if(cert.kind==="integral"||cert.kind==="integral-cube")return verifyIntegral(C,n,cert);
   const V=new Set(cert.V),rows=new Set(cert.rows);ck(V.size===cert.V.length&&rows.size===cert.rows.length&&[...V].every(j=>Number.isInteger(j)&&j>=0&&j<C.length)&&[...rows].every(r=>Number.isInteger(r)&&r>=0&&r<n),"phase scope");
   const post=Array.from({length:n},(_,r)=>cert.V.filter(j=>C[j].includes(r))),phase=new Map(),sign=new Map(),links=new Map(cert.V.map(j=>[j,[]]));
   for(const r of rows)if(post[r].length===2){const [a,b]=post[r];links.get(a).push(b);links.get(b).push(a);}
