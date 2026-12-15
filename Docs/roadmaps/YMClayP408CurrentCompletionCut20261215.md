@@ -612,3 +612,22 @@ flags false; defining SU2 and existing finite-span guards only.
 59,023 exact local checks and 280 floating diagnostics PASS,
 checker blob 2a6b0552ca55b662500bd980068c2bc91783d727.
 Scalar Lean source unchecked. No new compulsory row.
+
+
+### PM31–33: Drell–Yan TRBD exact stress consumer (entry cb94e7f2)
+
+[Existing PM owner](../physics/YMClayP408PhysicalMarkedScore20261215.md):
+the full SU2 compensated pair stress has exactly the five-mode
+angular support (at most four nonconstant modes), including
+all exterior stars. The existing DrellYanRatioCancellationBoundaryExact,
+DrellYanStrictLogLinearSubspaceReceipt and
+CoarseObservableFactorisationBidiExact motivate retaining only
+the original Gibbs-weighted consumer moments, not importing
+collider phenomenology. Exact two-block covariance Gram,
+conditional projection and signed peak jet budget derived.
+The physical integral now retains the invariant product plus
+four weighted moments. Their strict integrated upper reserve
+is not proved; the invariant part cannot be deleted.
+146216 exact assertions and 153 floating diagnostics PASS,
+executed checker blob b700a38769ba543454d4497da3bf5fc7386673fa.
+Scalar Lean source unchecked; L5.b/c OPEN, both Clay flags false.

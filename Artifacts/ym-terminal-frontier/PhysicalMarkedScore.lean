@@ -249,4 +249,14 @@ theorem pairedQuadraticHarmonic (a b d c s : ℝ)
       (a+b)/2+(a-b)/2*(c*c-s*s)+d*(2*c*s)/2 := by
   nlinarith [congrArg (fun x : ℝ => ((a+b)/2)*x) h]
 
+
+
+/-- PM33: signed peak-jet regrouping. The SU2 five-mode
+degree and conditional Gibbs integration are analytical. -/
+theorem orbitStressPeakJet (k0 k1 l1 k2 l2 c s : ℝ) :
+    (k0+k1*c+l1*s+k2*(2*c*c-1)+l2*(2*c*s))
+      -(k0+k1+k2)
+    = -(k1+4*k2)*(1-c)+(l1+2*l2)*s
+       +2*k2*(1-c)^2-2*l2*(1-c)*s := by ring
+
 end DASHI.YM.PhysicalMarkedScore

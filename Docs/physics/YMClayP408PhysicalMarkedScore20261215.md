@@ -1982,3 +1982,218 @@ diagnostics are not certified enclosures or continuous
 Wilson equilibrium sampling. Scalar Lean identities
 source-written; Lean/Agda unavailable on local PATH.
 No CI, master mutation or independent acceptance.
+
+
+## PM31–33. Drell–Yan TRBD weld: exact stress-visible angular quotient
+
+15 December 2026. Entry cb94e7f2. Continue PM28–30, PM17–20,
+TG115 BW4, TG116 WT1–6 and original TG143/P.408. Reuse the
+repository's DrellYanRatioCancellationBoundaryExact,
+DrellYanStrictLogLinearSubspaceReceipt and
+Physics/Foundations/CoarseObservableFactorisationBidiExact:
+the shared mathematical principle is exact consumer-relative
+projection in the correct metric, with separate residual and
+normalization obligations. See also
+Physics/YangMills/YMClayCMSDrellYanEmpiricalContactBoundaryExact
+for the empirical firewall. No collider result or PDF
+factorization is imported as a pure-gauge theorem. Ordinary
+conditional expectation, weighted regression, Fourier analysis
+and compact Haar Ward identities are prior mathematics.
+Preserve Wilson/Luscher/Balaban, JMD, donor and reviewer
+attribution. New source-specific application: the full SU2
+compensated stress has a uniformly five-dimensional angular
+consumer space on the actual PM28 pair orbit, regardless
+of mark complexity; exact conditional projection and
+explicit concentration hierarchy for its nonconstant response.
+
+### PM31. Forward: exact degree of the complete stress consumer
+
+Use the actual defining SU2 PM28 orbit with two distinct
+frozen complements. For each copy, every affected plaquette
+contains exactly two rotating links, and each link on the
+selected layer is linear in cos(theta),sin(theta).
+Thus z_e=sum incident weighted traces is of degree <=2.
+For e on the layer, its weighted staple r_e is linear
+in the rotating link coordinates; for e outside the layer,
+r_e is of degree <=2, including all exterior stars.
+PM17 has no residual normal or Casimir correction in
+defining SU2, so
+
+ Q_e=2 B_e (B_e-z_e)-|r_e|^2+z_e^2.
+
+It follows that the complete K=sum_e a_e Q_e/(2B_e+3)
+has degree <=4 on each copy and hence on their difference.
+The denominators are deterministic at each fixed s,beta.
+The simultaneous theta -> theta+pi negation of the selected
+layer in each copy preserves all original plaquette traces.
+For e on the layer its staple changes sign; for other
+e every affected staple contains two changed links and
+is unchanged. Thus Q_e is pi-periodic. The original
+rooted frame translations and fixed auxiliary alignment
+preserve these degree and parity claims.
+
+Phase-center at the PM28 action maximum theta0, and set
+t=2(theta-theta0) modulo 2 pi. With rho=sqrt(B^2+C^2),
+the actual pushforward orbit measure is
+
+ dnu_rho(t)=exp(rho cos t) dt/(2 pi I_0(rho)).
+
+For rho=0 any phase may be chosen. Write k=Delta K,
+w(t)=[Delta W(theta)+Delta W(theta+pi)]/2 on the
+two preimages of t; the latter average is necessary
+even if the transported mark is not center-neutral.
+Then
+
+ k=k0+k1 cos t+l1 sin t+k2 cos 2t+l2 sin 2t.    (PM31)
+
+No uniform limit or approximation has entered. These five
+basis functions are a consumer space for the entire
+compensated stress, not for the complete mark or a physical
+transfer eigenspace. Each separate exterior star satisfies
+the same degree bound. Higher harmonics of Delta W need
+not be small.
+
+### PM32. Shared requirements: exact original weighted projection
+
+For each orbit let E denote nu_rho expectation. Put
+b_n=I_n(rho)/I_0(rho), including b_0=1. Define the centered
+four-vector
+
+ h=(cos t-b1, cos 2t-b2, sin t, sin 2t).
+
+The two cosine and the two sine blocks of Gamma=E[h h^T]
+are orthogonal by evenness of the ACTUAL orbit density.
+With i,j in {1,2}, their exact entries are respectively
+
+ Gamma_c(i,j)=(b_|i-j|+b_(i+j))/2-b_i b_j,
+ Gamma_s(i,j)=(b_|i-j|-b_(i+j))/2.
+
+Every finite rho gives a strictly positive density on the
+circle, hence both blocks are positive definite (a zero
+linear combination of the centered trigonometric modes
+would be identically zero). Set m=E[(w-Ew)h] and
+c=(k1,k2,l1,l2). Then the complete PM29 covariance product
+satisfies EXACTLY
+
+ E[F|orbit]=(Ew Ek+c^T m)/2.                    (PM32a)
+
+This includes the invariant product Ew Ek, not just the
+conditional covariance. The optimal weighted mark receiver
+is Ew+h^T Gamma^(-1)m. Its centered squared norm is
+m^T Gamma^(-1)m <= Var(w), with the discarded norm paid
+by orthogonal Pythagoras. No inverse needed to evaluate
+c^T m; exact acquisition may use the four moments directly.
+Do not replace Gamma by uniform Fourier orthogonality:
+the Gibbs density mixes same-parity frequencies, including
+high mark harmonics into these moments. This is precisely
+the DY TRBD correction: the metric is source-determined,
+not a fitted subtraction or assumed small complement.
+The unweighted odd part under theta->theta+pi is invisible
+because k is invariant and the density gives both preimages
+equal weight. No new physical Markov kernel.
+
+For smooth periodic w, the two sine score moments also
+have the exact Ward transport at rho>0:
+
+ rho E[w sin t]=E[w'],
+ rho E[w sin 2t]=2 E[w' cos t-w sin t].
+
+The first identity follows by integrating d(w exp(rho cos t)),
+the second by applying the first to w cos t. These involve
+the actual moving mark's orbit derivative, not a new
+uncontrolled derivative of the physical normalization. At
+rho=0 retain the original moments, do not divide by rho.
+
+### PM33. Backward: exact signed jet budget, no unjustified reserve
+
+Write xi=1-cos t. The exact nonconstant stress relative
+to the orbit peak is
+
+ k-k(0)=-(k1+4k2) xi+(l1+2l2) sin t
+           +2 k2 xi^2-2 l2 xi sin t.             (PM33a)
+
+This combines signed coefficients BEFORE bounding.
+The first two coefficients are the second and first
+peak derivatives, respectively (with the xi coefficient
+as displayed). In particular, they need not separately
+equal the corresponding action derivatives; the signed
+compensated stress is not the log density.
+
+For p=1,2,3,4 put
+
+ C_p=max(4^p,
+    2^p exp(1/2) pi^(2p+1) Gamma(p+1/2)/2^(2p+3/2)).
+
+The same PM30 Gaussian comparison gives
+E xi^p <= C_p/(1+rho)^p. Indeed rho<=1 follows
+from xi<=2; for rho>=1 use 2t^2/pi^2<=xi<=t^2/2
+on [-pi,pi], extend the numerator integral to the
+real line and restrict the denominator to
+|t|<=1/sqrt(rho). Also exact angular integration
+by parts gives E sin^2 t=b1/rho for rho>0, hence
+E sin^2 t<=min(1,1/rho)<=2/(1+rho), with rho=0
+handled by the uniform distribution.
+
+Subtracting an arbitrary constant does not change
+variance, and Var(k)<=E|k-k(0)|^2. The triangle
+inequality and sin^2 t<=2xi yield the full bound
+
+ sqrt(Var(k)) <=
+ |k1+4k2| sqrt(C_2)/(1+rho)
+ +|l1+2l2| sqrt(2/(1+rho))
+ +2|k2| sqrt(C_4)/(1+rho)^2
+ +2|l2| sqrt(2 C_3)/(1+rho)^(3/2).               (PM33b)
+
+Call the right side J. This pays the conditional
+angular covariance in the exact sense
+
+ |c^T m|<=sqrt(Var(w)) min(J,sqrt(c^T Gamma c)).
+
+In the displayed inequality the exact sqrt(c^T Gamma c)
+equals sqrt(Var(k)), so the min is redundant analytically;
+J is useful as an explicit peak-jet envelope without
+subtracting nearly equal Bessel ratios. Retaining the
+signed c^T m is stronger than either unsigned estimate.
+
+The exact physical PM18 crossing, after the PM27 error
+if desired, now has the complete quotient expression
+
+ integral_(s1,s2)
+ E_orbit[Ew Ek+c^T m]/[8s(E_s+epsilon)] ds = log 2.
+
+Use the full original orbit marginal, not a separately
+normalized peak law. Both the invariant product and
+the four weighted mark moments must be retained.
+At fixed positive mesh-first endpoint denominator the
+old PM27 screen still costs o_mesh(1) by conditional L1
+contraction. No derivative of the orbit projection or
+screen occurs. No assumption that rho is uniformly large,
+that its stress jets are bounded after physical calibration,
+or that Ew Ek vanishes. PM33b is a genuine conditional
+bound but its integrated physical relative size has not
+been established. An arbitrary constant k with w constant
+on a given orbit has all four centered moments zero but
+nonzero invariant product. Therefore angular concentration
+or zero residual variance alone is not a strict reserve,
+just as ratio agreement alone does not certify absolute
+components in the original DY owner. This is not a
+counterexample to Wilson mass gap. No new compulsory
+criterion, no collider authority imported, no group or
+dense-word scope expansion. L5.b/c OPEN; both Clay
+flags false.
+
+Local OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 timeout 90s
+python scripts/check_ym_orbit_stress_projection.py:
+146216 exact rational/symbolic assertions and 153 floating
+von Mises diagnostics PASS. Executed Git blob
+b700a38769ba543454d4497da3bf5fc7386673fa.
+Literal side-three four-dimensional Wilson plaquettes
+and all local stress stars, three distinct layer/coupling
+fixtures with two independent prescribed exteriors,
+exact five-mode interpolation verified at independent
+rational angles, exact positive finite weighted projections,
+signed peak jet identity and numerical angular Ward/moment
+diagnostics. These are not continuous equilibrium
+sampling or certified numerical enclosures. Lean scalar
+source written, local Lean/Agda unavailable. No CI,
+master mutation or independent acceptance.
