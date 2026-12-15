@@ -193,3 +193,36 @@ module PrecisionSourceCharge
               (trans (cong (λ y → addT (rho1 (P x)) (addT y (rho1 (h2 (d1 x))))) (rho-chain (h1 x)))
                 (assocT (rho1 (P x)) (e0 (rho0 (h1 x))) (rho1 (h2 (d1 x)))))))
         (cancelT (addT (rho1 (P x)) (e0 (rho0 (h1 x)))) (rho1 (h2 (d1 x)))))
+
+-- Ordinary periodic multiplication has a relation-valued curvature in the
+-- PD envelope. The relation direction cannot be discarded before reduction.
+module PeriodicConormalPayment
+  (R : Set) (zero : R)
+  (mul sub : R → R → R)
+  (sub-self : (x : R) → sub x x ≡ zero)
+  where
+
+  uncurve : (a b z f : R) → mul a b ≡ mul z f →
+    sub (mul a b) (mul z f) ≡ zero
+  uncurve a b z f h =
+    trans (cong (λ x → sub x (mul z f)) h) (sub-self (mul z f))
+
+-- Keep the annihilator of a nonunit original row after a pivot update.
+module PersistentRowPayment
+  (R : Set) (zero : R)
+  (add mul : R → R → R)
+  (dist : (k x y : R) → mul k (add x y) ≡ add (mul k x) (mul k y))
+  (assoc : (k v x : R) → mul k (mul v x) ≡ mul (mul k v) x)
+  (zero-mul : (x : R) → mul zero x ≡ zero)
+  (zero-add : (x : R) → add zero x ≡ x)
+  where
+
+  annihilator-tail : (k v x r b : R) → mul k v ≡ zero →
+    add (mul v x) r ≡ b → mul k r ≡ mul k b
+  annihilator-tail k v x r b hk hr =
+    sym (trans (cong (mul k) (sym hr))
+      (trans (dist k (mul v x) r)
+        (trans (cong (λ t → add t (mul k r)) (assoc k v x))
+          (trans (cong (λ t → add (mul t x) (mul k r)) hk)
+            (trans (cong (λ t → add t (mul k r)) (zero-mul x))
+              (zero-add (mul k r)))))))

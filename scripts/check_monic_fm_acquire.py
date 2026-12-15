@@ -56,55 +56,9 @@ def solve_mod(equations,mod,p=5,cap=500000):
     return out
 
 
-def acquire(column,row,rhs,mod,h,*,max_rows=64,max_rounds=12,max_nnz=100000,seed_rows=1,batch=4):
-    """Solve retained rows; replay original witness; reopen violated rows only.
-    row(r) must be the COMPLETE reverse incidence of original column().
-    A separator supported on acquired rows is checked against that incidence.
-    """
-    rhs=tidy(rhs,mod);support={};cached={};history=[];pending=list(rhs)[:seed_rows]
-    c=mod//h
-    def report(status,**extra):
-        return dict(status=status,rounds=history,rows=len(support),columns=len(cached),**extra)
-    try:
-        for turn in range(max_rounds):
-            for r in pending:
-                if r in support:continue
-                if len(support)>=max_rows:raise Resource('row cap')
-                support[r]=tidy(row(r),mod)
-            nnz=sum(len(a) for a in support.values())
-            if nnz>max_nnz:raise Resource('incidence cap')
-            E=[(a,rhs.get(r,0)) for r,a in support.items()]
-            w=solve_mod(E,mod,cap=max_nnz)
-            hist={'rows':len(support),'incidences':nnz,'projected_variables':len(set(k for a in support.values() for k in a))}
-            history.append(hist)
-            if w is None:
-                # Exact finite character separation. h may have several p-layers.
-                dual={}
-                for r,a in support.items():
-                    for k,v in a.items():dual.setdefault(k,{})[r]=v
-                mark={r:rhs[r] for r in support if r in rhs}
-                b=None;level=c
-                while level<mod and b is None:
-                    b=solve_mod([(a,0) for a in dual.values()]+[(mark,level)],mod,cap=max_nnz)
-                    level*=5
-                assert b is not None
-                # Re-pair with all pulled columns and replay those original columns.
-                assert all(pair(a,b,mod)==0 for a in dual.values()) and pair(rhs,b,mod)!=0
-                for k,a in dual.items():
-                    if k not in cached:cached[k]=tidy(column(*k),mod)
-                    assert pair(cached[k],b,mod)==0
-                return report('NONMEMBER',certificate=b,mark_pair=pair(rhs,b,mod))
-            residual=rhs.copy()
-            for k,v in w.items():
-                if k not in cached:cached[k]=tidy(column(*k),mod)
-                residual=tidy(add(residual,cached[k],-v),mod)
-            assert not any(r in support for r in residual)
-            hist.update(witness_terms=len(w),residual_rows=len(residual))
-            if not residual:return report('MEMBER',witness=w)
-            # Deterministic order: prefer remaining marked rows, then other residuals.
-            pending=sorted(residual,key=lambda r:(r not in rhs,repr(r)))[:batch]
-        return report('UNKNOWN_RESOURCE',reason='round cap',pending=pending)
-    except Resource as e:return report('UNKNOWN_RESOURCE',reason=str(e),pending=pending)
+# The receiver contract is unchanged. Persist the solved affine fibre and
+# original row charges instead of re-eliminating the accumulated equations.
+from check_monic_fm_persistent import acquire
 
 
 def check():

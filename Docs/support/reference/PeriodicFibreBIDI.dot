@@ -1,0 +1,24 @@
+digraph BIDI {
+ graph [rankdir=TB, bgcolor="white", pad="0.23", nodesep="0.28", ranksep="0.35", labelloc=t, label="Original arithmetic: remove only what the marked proof can reconstruct", fontname="DejaVu Sans", fontsize=18];
+ node [shape=box, style="rounded,filled", fillcolor="#eff6ff", color="#64748b", fontcolor="#172033", fontname="DejaVu Sans", fontsize=11, margin="0.19,0.12"];
+ edge [fontname="DejaVu Sans", fontsize=10, color="#475569", arrowsize=.7];
+ orig [label="Original monic overlap and Frobenius fibre\nBoth precision endpoints, all original constraints"];
+ periodic [label="Periodic overlap: a = Z(T−1), b = Z^(g−1)ΣT^j\nOrdinary bar comparison is exact"];
+ defect [label="Divided-power envelope: ab = Z^g f_T\nNot zero! Keep the relation direction e_T\ndy = b e − Z^g e_T restores d² = 0", fillcolor="#fef3c7", color="#a16207"];
+ gate [label="Still required: filtered de Rham + divided Frobenius\nDo not replace the original producer yet", fillcolor="#fee2e2", color="#a44d4d"];
+ source [label="Forward source columns\nReuse existing grade contraction"];
+ backward [label="Backward marked row\nPull only its contributing exponent fibres"];
+ packets [label="Carry packets\nDiscard entire certified zero residue classes\nKeep surviving ranges and their valuations"];
+ retain [label="Shared retained affine fibre\nAdd a row without restarting elimination\nKeep nonunit pivots and original row charges", fillcolor="#dcfce7", color="#2b8057"];
+ member [label="Witness: reconstruct and replay\nEvery original requirement", fillcolor="#dcfce7", color="#2b8057"];
+ sep [label="Separator: replay original row charge\nComplete reverse incidence + forward check", fillcolor="#dcfce7", color="#2b8057"];
+ resume [label="Unresolved: save pivots + frontier\nReopen failed requirements next run", fillcolor="#fef3c7", color="#a16207"];
+ orig -> periodic -> defect -> gate;
+ orig -> source; orig -> backward;
+ {rank=same;source;backward;}
+ backward -> packets; packets -> retain; source -> retain [dir=both];
+ retain -> member [label="all rows paid"]; retain -> sep [label="contradiction"]; retain -> resume [label="resource cap"];
+ {rank=same;member;sep;resume;}
+ resume -> retain [style=dashed,label="resume",constraint=false];
+ gate -> retain [style=dashed,arrowhead=tee,label="not yet admitted"];
+}

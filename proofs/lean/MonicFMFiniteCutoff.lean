@@ -62,4 +62,37 @@ theorem grade_precision_charge {R : Type*} [Ring R] (r ds dt h : R)
   rw [← comm]
   noncomm_ring
 
+
+/-- Ordinary monic divided difference: the periodic resolution's factor. -/
+def periodicQ {R : Type*} [CommRing R] (x z : R) : ℕ → R
+  | 0 => 0
+  | n+1 => x * periodicQ x z n + z^n
+
+theorem periodicQ_factor {R : Type*} [CommRing R] (x z : R) (n : ℕ) :
+    (x-z) * periodicQ x z n = x^n-z^n := by
+  induction n with
+  | zero => simp [periodicQ]
+  | succ n ih =>
+    calc
+      (x-z) * periodicQ x z (n+1) =
+          x*((x-z)*periodicQ x z n)+(x-z)*z^n := by
+            simp only [periodicQ]
+            ring
+      _ = x^(n+1)-z^(n+1) := by
+            rw [ih, pow_succ, pow_succ]
+            ring
+
+/-- The relation term must be retained before imposing the ordinary quotient. -/
+theorem periodic_conormal_curvature {R : Type*} [CommRing R]
+    (z t : R) (n : ℕ) :
+    (z*t-z)*periodicQ (z*t) z n-z^n*(t^n-1)=0 := by
+  rw [periodicQ_factor, mul_pow]
+  ring
+
+/-- A nonunit pivot forces its tail annihilator even if its coefficient
+vanishes at the next layer. This is the persistent row-payment identity. -/
+theorem persistent_pivot_annihilator {R : Type*} [CommRing R]
+    (k v x r b : R) (hk : k*v=0) (hr : v*x+r=b) : k*r=k*b := by
+  rw [← hr, mul_add, ← mul_assoc, hk, zero_mul, zero_add]
+
 end DASHI.ArithmeticGeometry

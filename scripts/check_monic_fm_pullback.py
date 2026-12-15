@@ -7,6 +7,7 @@ from functools import lru_cache
 from itertools import product
 from random import Random
 from check_monic_fm_bar import add
+from check_monic_fm_carry_packets import carry_packets, valuation
 from check_monic_fm_fibres import (Mixed, shapes, grade, nondegenerate, clean, diff,
                                    restrict, lift, chart, rank)
 
@@ -36,12 +37,14 @@ def exponent_fibre(V, rhs, upper, lower):
     yield from visit(tuple(range(n)),tuple(rhs),{})
 
 
-def monomial_fibre(B,V,upper,lower,shift,pd,target):
+def monomial_fibre(B,V,upper,lower,shift,pd,target,coefficient=1,stats=None):
     """Pull a target normal monomial back through triangular monomial carries.
     Enumerates possible carries, then solves bounded exponent fibres. Coefficients
     can cancel: caller checks the ORIGINAL column on every resulting candidate.
     """
     _,out,ap=target
+    if not coefficient%B.out:return
+    initial_budget=B.N-valuation(coefficient)
     if any(x<y for x,y in zip(ap,pd)):return
     rhs=[]
     for u in B.u:
@@ -49,24 +52,26 @@ def monomial_fibre(B,V,upper,lower,shift,pd,target):
         rhs.append(next(iter(u.items())))
     lo=[shift[i]+sum(V[j][i]*lower[j] for j in range(len(V))) for i in range(B.n)]
     hi=[shift[i]+sum(V[j][i]*upper[j] for j in range(len(V))) for i in range(B.n)]
-    def walk(i,extra,wanted):
+    def walk(i,extra,wanted,budget):
         if i<0:
             yield from exponent_fibre(V,wanted,upper,lower);return
         j=ap[i]-pd[i];m=B.m[i]
         start=max(j,0,-(-(lo[i]+extra[i]-out[i])//m))
         stop=(hi[i]+extra[i]-out[i])//m
         u,uc=rhs[i]
-        for t in range(start,stop+1):
-            if not uc and t>j:continue
-            w=list(wanted);w[i]=out[i]+m*t-extra[i]-shift[i]
-            new=[a+(t-j)*b for a,b in zip(extra,u)]
-            yield from walk(i-1,new,w)
-    yield from walk(B.n-1,[0]*B.n,[0]*B.n)
+        # Exact p-adic packet pruning before opening the bounded affine fibre.
+        # lower is a certified lower bound for the valuation of every member.
+        for packet,lower_val in carry_packets(start,stop,j,pd[i],uc,budget,stats=stats):
+            for t in packet:
+                w=list(wanted);w[i]=out[i]+m*t-extra[i]-shift[i]
+                new=[a+(t-j)*b for a,b in zip(extra,u)]
+                yield from walk(i-1,new,w,budget-lower_val)
+    yield from walk(B.n-1,[0]*B.n,[0]*B.n,initial_budget)
 
 
 class Pullback:
     """Sparse transpose by original exponent/PD fibres; never scans basis e."""
-    def __init__(self,O):self.O=O;self.confirmed=0;self.candidates=0
+    def __init__(self,O):self.O=O;self.confirmed=0;self.candidates=0;self.carry_stats={}
     @lru_cache(maxsize=8192)
     def terms(self,g,n,s,I,a,kind,arg):
         O=self.O;A=O.chart(g,n);k=(I,A.z,a)
@@ -86,14 +91,14 @@ class Pullback:
         upper=tuple(m-1 for m in A.m);lower=(0,)*A.n
         for (K,e,b),v in F:
             if K==target[0] and v%B.out:
-                yield from monomial_fibre(B,V,upper,lower,e,b,target)
+                yield from monomial_fibre(B,V,upper,lower,e,b,target,v,self.carry_stats)
         if kind=='d':
             # d(x^e gamma_a(f) dx_I) = x^e d(fixed)+ sum e_j x^(e-e_j) fixed.
             for j in range(A.n):
                 if j in I or tuple(sorted((j,)+I))!=target[0]:continue
                 low=list(lower);low[j]=1
                 shift=tuple(-int(k==j) for k in range(A.n))
-                yield from monomial_fibre(B,V,upper,low,shift,a,target)
+                yield from monomial_fibre(B,V,upper,low,shift,a,target,stats=self.carry_stats)
         elif kind=='phi' and I==target[0] and a==target[2]:
             # The -can term of the FM map, independent of Frobenius.
             yield target[1]
