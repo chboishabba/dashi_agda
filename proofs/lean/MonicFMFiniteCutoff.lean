@@ -186,4 +186,27 @@ theorem midpoint_separator_charge {R : Type*} [Ring R]
     (a+b*j₂)*ds+b*r = a*ds+b*(r+dt*j₁+j₂*ds)-b*dt*j₁ := by noncomm_ring
     _ = 0 := by rw [← h, hs, hb]; simp
 
+/-- Original five signed carry nodes have a monic annihilating polynomial.
+No division by a nonunit or analytic GELU over the coefficient ring. -/
+theorem five_carry_node_polynomial {R : Type*} [CommRing R] (q : R) :
+    (q+2)*(q+1)*q*(q-1)*(q-2) = q^5-5*q^3+4*q := by ring
+
+theorem five_carry_power_recurrence {R : Type*} [CommRing R]
+    (q : R) (j : ℕ) (h : q^5-5*q^3+4*q = 0) :
+    q^(j+5)-5*q^(j+3)+4*q^(j+1) = 0 := by
+  calc
+    q^(j+5)-5*q^(j+3)+4*q^(j+1) = q^j*(q^5-5*q^3+4*q) := by
+      simp only [pow_add]; ring
+    _ = 0 := by rw [h, mul_zero]
+
+/-- Degree three detects the antisymmetric retained residual. -/
+theorem five_carry_cubic_residual {R : Type*} [CommRing R]
+    (u v x y : R) :
+    -8*u-v+x+8*y = (-2*u-v+x+2*y)-6*u+6*y := by ring
+
+/-- Degree four detects the symmetric retained residual. -/
+theorem five_carry_quartic_residual {R : Type*} [CommRing R]
+    (u v x y : R) :
+    16*u+v+x+16*y = (4*u+v+x+4*y)+12*u+12*y := by ring
+
 end DASHI.ArithmeticGeometry
