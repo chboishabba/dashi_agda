@@ -1073,3 +1073,19 @@ boundary match remain open. 453 local checks PASS, executed
 blob 67cbfb5dd86ab2f2276eaaa7b91987dc19d901da.
 No full equilibrium, physical UV matching or kernel/CI.
 L5.b/c OPEN; both Clay flags false.
+
+## GB9–10: resolvent positivity and actual overlap representation boundary
+
+[Analytical owner](../physics/YMClayP408OverlapResolvent20261215.md).
+The positive regularized dual has N_eta=<AX,(S²+eta)^-1 AX>,
+P_eta=||Sz_eta||²<=N_eta, and both tend to ||CX||². It is
+not an independent lower estimate. Literal TG140 adjoints give
+TG141 transported Y and weighted representation Gram; full J
+recovery cannot make r large. TG142 already gives exact reflected
+attainment at sufficient pads. No new complete-observer programme.
+Physical common margin or original OR route remains sole selected
+B2/L5 dynamical payment. 1146 exact rational assertions PASS,
+executed blob 3b801fe1f9551e08636b5d99730ccefb3648f44f.
+Same-F OPE kernel and full physical source scope unchanged.
+No continuous Wilson qualification, kernel or CI; both flags false.
+

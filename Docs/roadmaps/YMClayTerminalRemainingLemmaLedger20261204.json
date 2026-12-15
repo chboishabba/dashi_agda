@@ -3546,6 +3546,13 @@
       "GB3": "actual L,R commute; proposed A B X not sign/cost certificate; reuse TG140 exact projected overlap test, missing physical relative visibility or alternative",
       "checks": 340,
       "blob": "f8abcbe826e74da69161aa43640819f7cf2346ba"
+    },
+    "latestOverlapResolventGB9to10": {
+      "entryHead": "cc3e8e92f71490a86343b34c99e7f3d4d9bcf06c",
+      "scope": "exact spectral resolvent and literal overlap coefficient formula; finite rooted invariant information, not coercivity",
+      "result": "Positive resolvent recovers Q_phys; regularization cannot close its uniform lower bound. TG141 complementary arc is transported Y, so even complete J does not imply physical lower bound. Actual weighted Gram retained; TG142 already has exact reflected attainment. No new observer programme.",
+      "checks": 1146,
+      "blob": "3b801fe1f9551e08636b5d99730ccefb3648f44f"
     }
   },
   "latestTemporalAnchorShellAS20261215": {
