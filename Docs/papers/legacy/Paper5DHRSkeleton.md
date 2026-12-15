@@ -882,3 +882,9 @@ The exact arithmetic socle form pairs complementary parity spaces and branch suf
 The original Kummer modular standard representation has indecomposable trivial-to-sign extension (already Portfolio90); the mod-three scalar Gram loses the fixed line. Portfolio96's exact determinant pairing identifies its contragredient as a sign twist and two probes reconstruct both coordinates. This is finite modular representation duality, not DHR superselection-sector reconstruction, braid statistics or a tensor equivalence with the original physical category.
 
 [Source and exact acceptance ledger](../../proofs/Portfolio96ChargedKummerDual20261215.md).
+
+### Portfolio pass 97 — integral Kummer/discriminant cohomology (15 December 2026)
+
+On the actual integral Kummer standard lattice, cyclic H¹ and A2 weight/root discriminant are isomorphic by Δ^-1; the Bockstein class maps to the fundamental weight with self-linking 2/3. The cohomological S3 normalizer uses J=-S T^-1, rendering H¹ and the discriminant S3-equivariant; naive reflection would give a false sign action. This is classical finite group cohomology and modular representation data, not DHR category equivalence, localisation or physical superselection completion.
+
+[Exact source proof and acceptance](../../proofs/Portfolio97IntegralDiscriminant20261215.md).

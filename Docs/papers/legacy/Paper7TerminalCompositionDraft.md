@@ -929,3 +929,9 @@ The original arithmetic inclusion and coefficient extraction have reflected dual
 Portfolio96 proves a precise counterexample and repair for terminal duality: original A2 integral Gram becomes singular at the ramified residue, while a two-probe sign-valued dual recovers every reduced vector. The charged tensor with the original cyclotomic socle is invariant only under diagonal sign reversal. Therefore backward terminal consumers require the original variance/charge and representation maps, not only an equal dimension or matched address. Retain all original Clay endpoint flags and original witness/refusal obligations.
 
 [Source and exact acceptance ledger](../../proofs/Portfolio96ChargedKummerDual20261215.md).
+
+### Portfolio pass 97 — integral Kummer/discriminant cohomology (15 December 2026)
+
+The original forward cubic difference Δ=T-I and root Gram G agree up to U in SL2(Z), and the backward dual Δ^-1 sends the original H¹ class to the actual A2 weight/root discriminant. Exact S3 compatibility requires J=-S T^-1 on the source cohomology and S on weights. This is a fully paid BIDI prototype on one integral carrier, illustrating why a reverse consumer must transport both the source action and residual denominator. It does not pay PNP C1 acquisition or YM/NS physical dynamical estimates.
+
+[Exact source proof and acceptance](../../proofs/Portfolio97IntegralDiscriminant20261215.md).

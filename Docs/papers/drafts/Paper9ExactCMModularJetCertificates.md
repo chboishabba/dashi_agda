@@ -2879,3 +2879,9 @@ Pass95 original arithmetic acceptance: 270 complete sampled original row compari
 Actual Kummer integral A2 has det Gram=3, so mod-three hidden invariant is also a Gram radical. The complete scalar-invariant S3 bilinear inventory is three singular forms, while the sign-character determinant form is perfect. Combined only as a constructed comparison with the original odd cyclotomic socle, its diagonal tensor pairing is perfect and S3 invariant. This does not identify the genuine Kummer Galois module with the Fontaine–Messing p5 complex. Portfolios91/93/94 actual charged odd lift, packet pivots, original FM high-cutoff/full-row replay and AP199 remain separate; 270 sampled original rows and a positive original boundary replay now pass at arithmetic da941bf7, while the bounded marked run remains UNKNOWN_RESOURCE.
 
 [Source and exact acceptance ledger](../../proofs/Portfolio96ChargedKummerDual20261215.md).
+
+### Portfolio pass 97 — integral Kummer/discriminant cohomology (15 December 2026)
+
+The integral Kummer representation now has an explicitly computed root/weight discriminant, not only a mod3 non-splitting witness. In original coordinates G=[2,-1;-1,2], Δ=T-I, U=[-1,1;0,-1], G=UΔ, and Φ:H¹(C3,V)→V#/V is [x]↦[Δ^-1x]. The actual Bockstein b=(-1,-1) goes to (1,2)/3; linking self-value 2/3. The correct original S3 conjugation is J=-S T^-1 on H¹, so naive reflection would invalidate a claimed comparison. Characteristic-three root-discriminant data are not the Fontaine–Messing p5 filtered PD complex. The latest original production-row qualification remains 270 comparisons + one original MEMBER at its sampled scope; bounded marked M125/G25/h5 UNKNOWN_RESOURCE; AP199, full periodic filtered comparison and independent degree open.
+
+[Exact source proof and acceptance](../../proofs/Portfolio97IntegralDiscriminant20261215.md).

@@ -1119,3 +1119,9 @@ The actual arithmetic donor provides exact forward/adjoint branch matching: incl
 Original Kummer A2 Gram is positive definite over the reals yet singular after reduction modulo three. The nondegenerate repair is a sign-covariant alternating form, not a positive energy. This exact finite negative control illustrates why an algebraic BIDI witness cannot replace original NS coercivity, fluid-scale inequalities or an actual positive (L^2) pairing. Source-level formalization does not affect NS completion status.
 
 [Source and exact acceptance ledger](../../proofs/Portfolio96ChargedKummerDual20261215.md).
+
+### Portfolio pass 97 — integral Kummer/discriminant cohomology (15 December 2026)
+
+The new integer A2 identity G=U(T-I) demonstrates a genuine nontrivial quotient whose root Gram becomes singular modulo3 although the rational lattice dual retains perfect Q/Z discriminant linking. Its cyclic cohomology reflection is crossed by T^-1 and cannot be modelled as naive source reflection. This is a finite arithmetic countercontrol on observer completeness, not NS Helmholtz coercivity, a fluid energy norm or a bound on an original PDE solution.
+
+[Exact source proof and acceptance](../../proofs/Portfolio97IntegralDiscriminant20261215.md).

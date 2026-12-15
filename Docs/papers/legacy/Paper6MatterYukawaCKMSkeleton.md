@@ -1005,3 +1005,9 @@ Actual dual readback on the truncated cyclotomic algebra reflects both orientati
 The actual S3/Kummer reduction at p3 has one hidden invariant line, and no perfect scalar S3-invariant bilinear form. The determinant pairing is perfect only as a sign-valued form; tensoring with the original cyclotomic odd socle cancels this charge under diagonal orientation reversal. This finite algebraic construction does not assign particle generations, fermionic masses, Yukawa textures or CKM phases without original source representations and observed calibration.
 
 [Source and exact acceptance ledger](../../proofs/Portfolio96ChargedKummerDual20261215.md).
+
+### Portfolio pass 97 — integral Kummer/discriminant cohomology (15 December 2026)
+
+The original cubic-root S3 lattice has discriminant order3, and its H¹ Bockstein generator is exactly the fractional fundamental weight (1,2)/3 through the integral Δ^-1 map. The threefold normalizer action only agrees with the lattice weight action after the crossed cocycle reflection J=-S T^-1. This mathematical representation result is not a three-generation matter mechanism, Yukawa selection rule, calibrated CKM phase or physical model.
+
+[Exact source proof and acceptance](../../proofs/Portfolio97IntegralDiscriminant20261215.md).

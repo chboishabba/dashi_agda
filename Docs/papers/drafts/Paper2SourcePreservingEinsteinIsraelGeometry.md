@@ -1252,3 +1252,9 @@ A backward map for original source transport must be dual under the admitted sou
 The previous perfect cyclotomic backward receiver cannot be transplanted to the actual Kummer integral lattice without accounting for its determinant-three cokernel. The mod-three scalar Gram is rank one, while two sign-valued determinant probes recover both Kummer coordinates exactly. Retaining the original orientation character is necessary for an S3-consistent backward observer in this arithmetic instance; no original Einstein–Israel junction/flux compatibility follows without its own metric and source maps.
 
 [Source and exact acceptance ledger](../../proofs/Portfolio96ChargedKummerDual20261215.md).
+
+### Portfolio pass 97 — integral Kummer/discriminant cohomology (15 December 2026)
+
+A source-preserving reverse map on the actual Kummer example requires its integral index-three correction: A2 Gram = U(τ-I), so its observer's hidden class lifts to an actual fundamental weight with one-third denominator. The cohomological reflection is crossed by -Sτ^-1, which is conjugate via the exact Δ^-1 receiver to ordinary S on the weight lattice. This supplies a precise audit example for original junction source gluing, not a derived Israel condition or a metric matching theorem.
+
+[Exact source proof and acceptance](../../proofs/Portfolio97IntegralDiscriminant20261215.md).

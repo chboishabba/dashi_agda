@@ -1337,3 +1337,9 @@ Pass95 original arithmetic acceptance: 270 complete sampled original row compari
 Direct weld of the original owners: Portfolio90 CubicKummerIntegralResidualExact has the mod-three indecomposable A2 standard lattice with actions tau(q,h)=(q,h-q) and sigma(q,h)=(-q,h); Portfolio92/95 Base369CyclotomicPantsRefinementExact has e=2*3^(m-1), complement j↔e-1-j, inversion w↦-w and perfect socle. Over F3 the Kummer Gram reduces to 2qr (rank one). Its missing h coordinate is read by the determinant omega((q,h),(r,j))=hr-qj, which is perfect and reflection-odd. All 81 bilinear scalar forms classify to only 0/G/2G (singular); sign-valued forms are 0/±omega. The constructed tensor V3⊗A_m carries an exact perfect pairing omega⊗socle invariant under simultaneous Kummer reflection and cyclotomic inversion: the two signs cancel. This is an auxiliary comparison S3 module; original arithmetic chain/base/filtration matching not yet constructed.
 
 [Source and exact acceptance ledger](../../proofs/Portfolio96ChargedKummerDual20261215.md).
+
+### Portfolio pass 97 — integral Kummer/discriminant cohomology (15 December 2026)
+
+The actual nonabelian Kummer root lattice V, not a generic hyperfabric count, satisfies G=U(τ-I) with detU=1. Hence the original cyclic H¹=V/(τ-I)V is the actual discriminant V#/V under [x]↦[(τ-I)^-1x]; the hidden mod3 invariant v=(1,2) gives Bockstein b=(-1,-1), mapped to the fundamental weight v/3, whose linking self-pairing is 2/3 in Q/Z. The S3 action is compatible only using the crossed cohomology reflection J=-Sτ^-1; the integral identity (τ-I)S=J(τ-I) proves exact intertwining. This is a source-backed one-trit Kummer obstruction, distinct from the original 369 cyclotomic monomial addresses e=2·3^(m-1), from Portfolio96's mod3 determinant pairing and from any actual Fontaine–Messing p5 carrier.
+
+[Exact source proof and acceptance](../../proofs/Portfolio97IntegralDiscriminant20261215.md).

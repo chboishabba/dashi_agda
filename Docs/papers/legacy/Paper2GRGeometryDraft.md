@@ -817,3 +817,9 @@ Original 369 pants indexing now carries a reflection involution on oriented mono
 On the actual Kummer standard root lattice the index-three discriminant is detectable at the ramified residue, where the metric Gram acquires a hidden radical. An orientation-sign-valued alternating dual remains perfect; the original cyclotomic socle is independently odd under root inversion. A diagonal sign-cancelling tensor is algebraically constructed, not a GR metric, connection, Einstein equation or Lorentzian source identification.
 
 [Source and exact acceptance ledger](../../proofs/Portfolio96ChargedKummerDual20261215.md).
+
+### Portfolio pass 97 — integral Kummer/discriminant cohomology (15 December 2026)
+
+The original Kummer integral Gram and cubic difference operator factor as G=U(T-I), with U unimodular and root/weight discriminant Z/3. The Bockstein generator maps to a genuine fractional fundamental weight (1,2)/3, and the induced H¹ reflection is J=-S T^-1 rather than naive S. The rational discriminant linking form is not an Einstein metric, space-time orientation, tetrad or physical gauge connection; no GR equations or global source maps are inferred.
+
+[Exact source proof and acceptance](../../proofs/Portfolio97IntegralDiscriminant20261215.md).

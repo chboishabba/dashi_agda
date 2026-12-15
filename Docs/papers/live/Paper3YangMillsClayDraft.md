@@ -2174,3 +2174,9 @@ Portfolio95 gives an exact negative control on using a matching branch label as 
 The actual latest YM #1589 PM16 proves a strongly scoped nonlinear block-column estimate on the small-coupling interval s<=1/(256m), not strict isotropic physical attenuation at the final coupling. The new Portfolio96 Kummer source independently shows a trap: an apparently natural original scalar Gram can lose a radical at p3 even while a sign-valued perfect pairing survives. That alternating pairing cannot replace the positive same-H Wilson spectral receiver or prove a strict signed-stress inequality. B2/L5 remains open, both Clay flags false; do not create a new gate.
 
 [Source and exact acceptance ledger](../../proofs/Portfolio96ChargedKummerDual20261215.md).
+
+### Portfolio pass 97 — integral Kummer/discriminant cohomology (15 December 2026)
+
+The latest specialist #1589 PM17–18 extends original full directional nonlinear stress to faithful reducible unitary representations with explicit normal/Casimir correction, and cancels moving-mark contact for admitted finite Peter–Weyl spans via terminal-backward link Laplacian transport. This does not establish strict physical signed stress or an isotropic mass gap; B2/L5 remains OPEN and both Clay flags false. Independently Portfolio97 proves H¹(C3,A2)=A2#/A2 via an integral unimodular matrix and crossed group reflection. Its Q/Z discriminant pairing and 1/3 weight are arithmetic, not Wilson positivity or the original P.408 signed covariance.
+
+[Exact source proof and acceptance](../../proofs/Portfolio97IntegralDiscriminant20261215.md).

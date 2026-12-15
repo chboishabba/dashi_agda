@@ -1206,3 +1206,9 @@ Pass95 original arithmetic acceptance: 270 complete sampled original row compari
 The original binary-oriented 369 pants module supplies exact j↔e-1-j monomial duals. The distinct actual nonabelian cubic Kummer carrier has root lattice A2 with discriminant3; its scalar Gram loses one mod3 direction and its perfect determinant pairing carries S3 sign. Their diagonal charge cancellation constructs a finite perfect tensor, not an S3→Monster or Moonshine identification, not a common Galois/Monster representation, and not a new primitive arithmetic or spectral theorem.
 
 [Source and exact acceptance ledger](../../proofs/Portfolio96ChargedKummerDual20261215.md).
+
+### Portfolio pass 97 — integral Kummer/discriminant cohomology (15 December 2026)
+
+A newly exact source-specific nonabelian Kummer bridge shows the root lattice H¹(C3,V) equals its A2 weight/root discriminant Z/3 via Δ^-1, with a 2/3 linking invariant and crossed S3 normalizer action. This is a genuine integral arithmetic class, unlike a matching count of ternary phases. It does not identify the Kummer cohomology with a Monster representation, Moonshine module, original 369 cyclotomic monomial sector or the p5 syntomic complex.
+
+[Exact source proof and acceptance](../../proofs/Portfolio97IntegralDiscriminant20261215.md).

@@ -696,3 +696,9 @@ Portfolio92 already supplies the actual Base369 oriented pants append/split inte
 The original root-lattice and cyclotomic proof owners now have an explicit negative-and-positive test for BIDI projection. Integral A2 has determinant-three Gram form, whose mod-three radical is exactly the already owned Kummer hidden invariant line. No nonzero scalar-valued S3-invariant bilinear form on the reduced two-dimensional standard lattice is perfect; the sign-valued determinant is. The constructed diagonal tensor with the original inverted cyclotomic socle cancels both reflection signs and is perfect, but is only a typed arithmetic comparison, not a global cohomological descent or physical Hilbert structure.
 
 [Source and exact acceptance ledger](../../proofs/Portfolio96ChargedKummerDual20261215.md).
+
+### Portfolio pass 97 — integral Kummer/discriminant cohomology (15 December 2026)
+
+The original cubic Kummer H¹ source and its A2 root lattice now have an explicit integral weld G=U(T-I), U in SL2(Z). Thus H¹(C3,V)=V/(T-I)V and the root/weight discriminant V#/V are the same Z/3 via x↦(T-I)^-1x. The original Bockstein class (-1,-1) maps to (1,2)/3 with linking self-pairing 2/3 mod Z. The cohomological reflection uses the crossed cocycle J=-S T^-1; naive S reverses the quotient label and would break equivariance. This is a source-specific exact arithmetic boundary, not a new global absolute-base, cohomological field comparison or Clay acceptance.
+
+[Exact source proof and acceptance](../../proofs/Portfolio97IntegralDiscriminant20261215.md).

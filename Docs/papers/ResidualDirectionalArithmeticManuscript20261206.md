@@ -307,3 +307,9 @@ Pass92 connects original 369 pants refinement to the actual odd uniformizer coor
 The original nonabelian Kummer carrier illustrates why a retained quotient can hide a genuine dual coordinate: the integral root lattice Gram has index three, and its reduction is 2qr, blind to h. An alternating determinant charge omega=hr-qj recovers h and q with two original probes, but changes sign under S3 reflection. The original 369 cyclotomic socle also changes sign under w↦-w; their explicitly constructed diagonal tensor pairs perfectly. Preserve this charge in any directional/Fourier/Shtuka proposed comparison, rather than promoting an analogy between mod3 Kummer and mod5 FM.
 
 [Source and exact acceptance ledger](../proofs/Portfolio96ChargedKummerDual20261215.md).
+
+### Portfolio pass 97 — integral Kummer/discriminant cohomology (15 December 2026)
+
+The directional missing-coordinate obstruction on the original Kummer A2 lattice is now an integral cyclic cohomology class: Δ=T-I and G=UΔ with integral unimodular U. The exact dual Δ^-1 identifies H¹(C3,V) with V#/V and maps original Bockstein b=(-1,-1) to fundamental weight (1,2)/3, whose self-linking is 2/3. Reflection must be transported as J=-Sτ^-1 on original cocycles to match S on the weight lattice, not treated as an ordinary sign flip of the q coordinate. This is an exact source-specific arithmetic direction, not an infinite-depth scalar Fourier norm or a general physical-energy statement.
+
+[Exact source proof and acceptance](../proofs/Portfolio97IntegralDiscriminant20261215.md).
