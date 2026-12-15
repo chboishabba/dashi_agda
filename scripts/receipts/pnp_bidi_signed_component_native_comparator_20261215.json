@@ -1,0 +1,21 @@
+{
+  "seed": 370,
+  "fingerprint": 2953556593,
+  "rows": 192,
+  "columns": 576,
+  "method": "Existing libz3 SAT-tactic comparator, full original exact-one CNF (at least one original column per row; pairwise at-most-one). Source regenerated via existing wideCampaign algorithm, no generator phase labels. Local container execution, not native product or user workstation.",
+  "timeoutMs": 12000,
+  "result": "UNKNOWN",
+  "reason": "timeout",
+  "seconds": 12.003529439999966,
+  "stats": {
+    "rlimitCount": 6503761,
+    "satBackjumps": 87343,
+    "satConflicts": 87343,
+    "satDecisions": 114818,
+    "satRestarts": 6703,
+    "satPropagations2ary": 5327737,
+    "satPropagationsNary": 2345019
+  },
+  "witness": null
+}
