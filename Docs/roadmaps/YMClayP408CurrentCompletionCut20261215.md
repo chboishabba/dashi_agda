@@ -765,3 +765,28 @@ moment extension. 1745 local checks PASS, executed checker blob
 8ddbc5896e0c0c34deea4d33a441a9b5ab57ac8b.
 No complete physical matching, kernel or CI. L5.b/c OPEN.
 Both Clay flags false.
+
+
+### PM52–54: original cubic matching and reflected signed physical return
+
+[Analytical owner](../physics/YMClayP408ReflectedChordBidi20261215.md).
+Original cubic coefficients 2,8 and heavy squares 8 give tree
+subtraction -17/4 already paid in relaxed C=.75; no double
+count. Euclidean composite-channel derivative kernel and
+induced kinetic return; partial unretuned natural-scale
+one-loop potential strictly increasing in t^2 on the branch,
+so quantum vacuum and boundary matching must be solved together.
+Correct leading neutral rho coefficient 8/25.
+PM53 actual reflected half-local sign response equals
+<f,J_I> in original physical endpoint norm, after integrating
+opposite halves and assembling signed returns. Whole half-local
+covariance pairs f against conditional mark-score covariance
+plus centered exterior score times f. Cut collar, overlap and
+full signed collective response retained. Relative norm bounds
+remain unproved; no positive backward slow-band reserve
+assumed. PM54 fixed positive transfer with growing pads refutes
+raw Lipschitz-to-D bound as a consequence of bridge norm alone.
+668 local exact/numerical checks PASS, executed blob
+32e17659b898504800e72f50211c488ea4eb9a68.
+No continuous Wilson integration, kernel, CI or full physical
+matching. L5.b/c OPEN; both Clay flags false.
