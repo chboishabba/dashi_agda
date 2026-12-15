@@ -268,3 +268,47 @@ module OriginalWeldRefusal
   transitionCollisionRefuses studentStep u x y same distinct weld =
     distinct (eqTrans (weld u x)
       (eqTrans (Future.cong (studentStep u) same) (eqSym (weld u y))))
+
+
+-- Future targets are labels on an already computed causal state, not
+-- inputs to that state. The native future credit owner uses a signed
+-- history readout and a later source-frame coordinate. This abstraction
+-- proves the prefix obstruction independently of the particular readout.
+module FutureTargetBoundary
+  (Input State Target : Set)
+  (step : Input → State → State)
+  (read : State → Target) where
+
+  runPrefix : List Input → State → State
+  runPrefix [] s = s
+  runPrefix (u ∷ us) s = runPrefix us (step u s)
+
+  predictPrefix : List Input → State → Target
+  predictPrefix us s = read (runPrefix us s)
+
+  prefixPrediction : (us vs : List Input) (s t : State) →
+    us ≡ vs → s ≡ t → predictPrefix us s ≡ predictPrefix vs t
+  prefixPrediction us .us s .s refl refl = refl
+
+  eqSym : ∀ {A : Set} {x y : A} → x ≡ y → y ≡ x
+  eqSym refl = refl
+
+  eqTrans : ∀ {A : Set} {x y z : A} → x ≡ y → y ≡ z → x ≡ z
+  eqTrans refl q = q
+
+  -- No deterministic coefficient member can pay both different hard
+  -- labels of one causal prefix, even with a larger hidden carrier.
+  differentHardTargetsRefuse :
+    (us vs : List Input) (s t : State) (a b : Target) →
+    us ≡ vs → s ≡ t → (a ≡ b → ⊥) →
+    predictPrefix us s ≡ a → predictPrefix vs t ≡ b → ⊥
+  differentHardTargetsRefuse us vs s t a b samePrefix sameState distinct ha hb =
+    distinct (eqTrans (eqSym ha)
+      (eqTrans (prefixPrediction us vs s t samePrefix sameState) hb))
+
+-- The original two-window weighted fixture reverses the first
+-- window's minimum. Retaining only winners is not persistent credit.
+futureWeightedWinnerReversal :
+  (N.suc (N.suc N.zero) N.+ N.zero) N.≤
+  (N.zero N.+ N.suc (N.suc (N.suc (N.suc (N.suc N.zero)))))
+futureWeightedWinnerReversal = N.s≤s (N.s≤s N.z≤n)
