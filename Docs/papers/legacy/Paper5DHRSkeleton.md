@@ -852,3 +852,9 @@ Separate detector corrections do not guarantee a simultaneous original lift. The
 CP087-O actual derived precision transition retains nonzero low extension even if separate homology maps erase it; full original paths and source-owned phase remain essential. No local net or transportable sector realization.
 
 [Proof and source ledger](../../proofs/Portfolio85ShtukaTOECrosswalk20261215.md).
+
+### Portfolio pass 86 — released rank geometry and original parity payment (15 December 2026)
+
+Original joint incidence and derived filtration defects remain required. Iterated polynomial Frobenius on retained monic PD relation preserves normalized order-five obstruction; no local net/sector realization.
+
+[Proof and source ledger](../../proofs/Portfolio86RankFrobeniusParity20261215.md).

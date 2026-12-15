@@ -925,3 +925,9 @@ Integral source/image obstruction exact sequence and constructive lattice witnes
 CP093-N1's two-sided scalar comparison is not exact state reopening or physical Hilbert admission. New typed scalar receipt composes ordered budgets, retaining original exact reopening separately; native and kernel acceptance open.
 
 [Proof and source ledger](../../proofs/Portfolio85ShtukaTOECrosswalk20261215.md).
+
+### Portfolio pass 86 — released rank geometry and original parity payment (15 December 2026)
+
+Explicit odd-characteristic rank defect on seven graph subspaces, sharp under supplied coordinate assumptions. No physical Hilbert realization or identification with released abstract rank system.
+
+[Proof and source ledger](../../proofs/Portfolio86RankFrobeniusParity20261215.md).

@@ -2144,3 +2144,9 @@ At a46f46a8 conditional winding innovation Gram is bounded by (d/(1-d))^2 times 
 At 1273d304 RP1–6 rooted long bad-component tail, exceptional Gram with between-component payment, bounded tree chart moments; SPG1–5 score sub-Gram and sequential affinity conditional on actual source/orbit/score match. Good-shell collective sum, transverse Jacobian and marked radial/nonconstant B2/L5 open. Arithmetic CP093 scalar clearing is not a Wilson attenuation theorem. Both flags false.
 
 [Proof and source ledger](../../proofs/Portfolio85ShtukaTOECrosswalk20261215.md).
+
+### Portfolio pass 86 — released rank geometry and original parity payment (15 December 2026)
+
+At 3724c7fa current completion cut freezes one selected same-source L5 payment or sufficient direct P.408 alternative (OR not AND). Temporal anchor growing jets small, full high-order interacting remainder unpaid; coherent staple common-scale cancellation not physical directional score; marked score bound conditional on pressure curvature. Actual collective signed physical margin remains open, both flags false.
+
+[Proof and source ledger](../../proofs/Portfolio86RankFrobeniusParity20261215.md).

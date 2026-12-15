@@ -1089,3 +1089,9 @@ The marked source/image kernel gives a general nonpromotion guard for projected 
 CP093-N1/N2 integral tensor clearing and correlated routing are source-attributed arithmetic comparison donors only; no physical gain/NS regularity transfer. Actual collective source/marked budget remains required.
 
 [Proof and source ledger](../../proofs/Portfolio85ShtukaTOECrosswalk20261215.md).
+
+### Portfolio pass 86 — released rank geometry and original parity payment (15 December 2026)
+
+Released arithmetic rank/entropy/degree laws are source-attributed structural donors only. Joint graph incidence requires quantitative collective payment; no transfer to physical conserved gain or NS regularity.
+
+[Proof and source ledger](../../proofs/Portfolio86RankFrobeniusParity20261215.md).

@@ -787,3 +787,9 @@ Original source/image residual kernel and integer witness/refusal certificates a
 CP087-O actual monic overlap retains off-diagonal derived extension invisible in separate Tor maps. New compositional carry is an arithmetic specialization of retained fine path data, not Lorentzian geometry or a physical identification.
 
 [Proof and source ledger](../../proofs/Portfolio85ShtukaTOECrosswalk20261215.md).
+
+### Portfolio pass 86 — released rank geometry and original parity payment (15 December 2026)
+
+Explicit seven-subspace graph defect budget detects failure of joint incidence despite local graph projections; actual Lorentzian source and metric admission remain separate.
+
+[Proof and source ledger](../../proofs/Portfolio86RankFrobeniusParity20261215.md).

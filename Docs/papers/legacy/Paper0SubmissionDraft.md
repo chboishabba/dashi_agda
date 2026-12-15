@@ -666,3 +666,9 @@ A zero detector residual need not remove the original source obstruction. The ex
 Actual Brox CP093-N1 native derived tensor comparison is scalar-cleared, not an exact inverse. Typed comparison receipt separates exact original reopening; correlated fixed routing can require more clearing than direct multiway map. No physical margin or absolute base.
 
 [Proof and source ledger](../../proofs/Portfolio85ShtukaTOECrosswalk20261215.md).
+
+### Portfolio pass 86 — released rank geometry and original parity payment (15 December 2026)
+
+Pass86 distinguishes released Alpöge–Anonymous–Claude rank/filtration and independent degree from our finite source comparisons. Quantitative graph-chart Fano defect budget requires rank payment at odd characteristic; not a full characteristic-independent realization.
+
+[Proof and source ledger](../../proofs/Portfolio86RankFrobeniusParity20261215.md).

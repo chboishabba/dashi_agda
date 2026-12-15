@@ -975,3 +975,9 @@ Exact integer presentation membership gives original correction or modular/free 
 Actual CP093 integral graded tensor clearing and CP087-O off-diagonal extension are source-attributed arithmetic donors. Scalar-cleared inverse and exact original realization remain separate. No calibrated kinetic/Yukawa/CKM promotion.
 
 [Proof and source ledger](../../proofs/Portfolio85ShtukaTOECrosswalk20261215.md).
+
+### Portfolio pass 86 — released rank geometry and original parity payment (15 December 2026)
+
+Seven-subspace characteristic-dependent graph rank budget and integral divided-power Frobenius obstruction retain actual coefficient assumptions. No calibrated physical kinetic/Yukawa/CKM promotion.
+
+[Proof and source ledger](../../proofs/Portfolio86RankFrobeniusParity20261215.md).
