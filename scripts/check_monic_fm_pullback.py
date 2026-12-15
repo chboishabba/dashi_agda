@@ -101,7 +101,7 @@ def pinned_monomial_fibre(B,V,upper,lower,shift,pd,target,coefficient,stats,t):
 
 class Pullback:
     """Sparse transpose by original exponent/PD fibres; never scans basis e."""
-    def __init__(self,O,phase_pin=False,include_phi=True):self.O=O;self.confirmed=0;self.candidates=0;self.carry_stats={};self.phase_pin=phase_pin;self.include_phi=include_phi
+    def __init__(self,O,phase_pin=False,include_phi=True,include_d=True):self.O=O;self.confirmed=0;self.candidates=0;self.carry_stats={};self.phase_pin=phase_pin;self.include_phi=include_phi;self.include_d=include_d
     @lru_cache(maxsize=8192)
     def terms(self,g,n,s,I,a,kind,arg):
         O=self.O;A=O.chart(g,n);k=(I,A.z,a)
@@ -145,7 +145,7 @@ class Pullback:
         O=self.O;t,b,target=row;C=set()
         for n,s,I,a in self.shapes(g,degree):
             kinds=[]
-            if n==t and s==b and len(I)+1==len(target[0]):kinds.append(('d',0))
+            if self.include_d and n==t and s==b and len(I)+1==len(target[0]):kinds.append(('d',0))
             if self.include_phi and n==t and s==0 and b==1 and len(I)==len(target[0]):kinds.append(('phi',0))
             if n==t+1 and s==b and len(I)==len(target[0]):kinds.extend(('face',j) for j in range(n+1))
             for kind,arg in kinds:

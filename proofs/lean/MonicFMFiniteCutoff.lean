@@ -217,4 +217,15 @@ theorem retained_terminal_transpose {R : Type*} [Ring R]
       Q * (F - D₁ * H₁ * F) := by
   simp only [mul_sub, ← mul_assoc, h, zero_mul, sub_zero]
 
+/-- The centered endpoint difference sees an even five-child residual.
+E and Ei are the two truncated PD exponentials 1 +/- L + Q. -/
+theorem phase_even_endpoint_charge {R : Type*} [CommRing R]
+    (L Q : R) :
+    (1+L+Q)-(1-L+Q)=2*L ∧
+    (-2*(1+L+Q)-3)-(2*(1-L+Q)+3) = -10-4*Q ∧
+    (4*(1+L+Q)-9)-(4*(1-L+Q)-9)=8*L := by
+  constructor
+  · ring
+  constructor <;> ring
+
 end DASHI.ArithmeticGeometry

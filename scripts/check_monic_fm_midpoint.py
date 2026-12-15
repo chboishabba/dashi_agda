@@ -235,14 +235,14 @@ class OddCancel:
         from check_monic_fm_pullback import Pullback
         from check_monic_fm_fibres import grade
         self.C=Midpoint(O,g);C=self.C;self.mod=5**O.N
-        P=Pullback(O,phase_pin=tensor_phase,include_phi=not tensor_phase);n=0;t=M
+        P=Pullback(O,phase_pin=tensor_phase,include_phi=not tensor_phase,include_d=not tensor_phase);n=0;t=M
         while t>1 and t%5==0:n+=1;t//=5
         assert t==1 and all(m==M for m in O.m) and O.J<=6
         paired=lambda k:phase_order(O,k)>=3 or (grade(k[2])>=O.w and any(rootgrade(g,k,M,O.r,O.V,O.v)))
         if tensor_phase:
             from check_monic_fm_phase_tensor import PhaseTensor
             T=PhaseTensor(O);self.tensor=T
-            self.other_ds=lambda j,F:C.decode_star(P.dstar(g,j,C.encode_star(F)))
+            self.other_ds=lambda j,F:clean(O,add(C.decode_star(P.dstar(g,j,C.encode_star(F))),T.derivative_star(g,j,F)))
             self.can_term=lambda row:(row[0],0,row[2]) if row[1]==1 and grade(row[2])>=O.w else None
             ds=lambda j,F:clean(O,add(self.other_ds(j,F),T.star(g,g,j,F,'phi')))
         else:ds=lambda j,F:C.decode_star(P.dstar(g,j,C.encode_star(F)))

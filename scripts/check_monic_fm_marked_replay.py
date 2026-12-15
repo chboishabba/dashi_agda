@@ -24,7 +24,7 @@ def run(M=125,G=25,h=5,rounds=3,rows=8,checkpoint=None,phase_tail=False,odd_witn
     files=['check_monic_fm_'+s+'.py' for s in ('bar','fibres','pullback','carry_packets','grade_pushforward','acquire','persistent')]
     if phase_tail or midpoint_odd:files.append("check_monic_fm_log_phase.py")
     if midpoint_odd:files.append("check_monic_fm_midpoint.py")
-    if tensor_phase:files.append('check_monic_fm_phase_tensor.py')
+    if tensor_phase:files.extend(('check_monic_fm_phase_tensor.py','check_monic_fm_phase_transport.py'))
     if packet_persistent:files.extend(('check_monic_fm_packet_persistent.py','check_monic_fm_packet_residual.py'))
     if direct_packet:files.append('check_monic_fm_direct_packet.py')
     if odd_witness:files.append('check_monic_fm_odd_witness.py')
