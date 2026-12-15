@@ -111,7 +111,7 @@ def acquire_packets(acquire,column,row,rhs,mod,h,coordinates,**limits):
         return out
     def packet_row(k):return coordinates.row(row(k))
     if limits.get('identity') is not None:
-        limits['identity']=('moment-residual-v1',limits['identity'])
+        limits['identity']=['moment-residual-v1',limits['identity']]
     out=acquire(packet_column,packet_row,rhs,mod,h,**limits)
     if out['status']=='MEMBER':
         w=coordinates.decode(out['witness']);res=tidy(rhs,mod)
@@ -193,4 +193,34 @@ def check():
                 if bad:assert final['mark_pair'];checks+=1
     print('PASS',checks,'packet coordinate, pairing and persistent replay checks')
 
-if __name__=='__main__':check()
+def check_actual():
+    """Original centered tensor/packet integration gate, not a fixture."""
+    from check_monic_fm_fibres import Mixed,shapes,diff
+    from check_monic_fm_midpoint import odd_receiver
+    X=Mixed(5,5,5);Y=odd_receiver(X,tensor_phase=True,packet_persistent=True)
+    C=Y.T;O=X.T;P=PacketCoordinates(X.M,{'x':(Y.S,X.G),'u':(Y.T,X.h)})
+    checks=0
+    for n,s,I,a in shapes(O,X.h,0):
+        A=O.chart(X.h,n);e=list(A.z);e[C.C.t]=1
+        if n:e[-1]=1
+        key,_=P.representative(('u',(n,s,(I,tuple(e),a))))
+        if key is None or C.ispair(key[1]) or not C.valid_packet_key(key[1]):continue
+        for z in P.layout(key):
+            col={}
+            for k,v in P.column(z).items():col=axpy(col,Y.column(*k),v,X.M)
+            for row,b in list(col.items())[:3]:
+                assert P.row(Y.row(row)).get(z,0)%X.M==b%X.M;checks+=1
+        mark=diff(O,X.h,C.include(0,{key[1]:1}))
+        if not mark:continue
+        out=Y.solve(mark,max_rows=12,max_rounds=8,max_nnz=20000)
+        assert out['status']=='MEMBER' and out['original_witness']
+        break
+    else:raise AssertionError('no produced boundary')
+    assert checks
+    print('PASS',checks,'actual centered packet pairings and produced-boundary MEMBER')
+
+if __name__=='__main__':
+    import sys
+    check()
+    if '--actual' in sys.argv:check_actual()
+
