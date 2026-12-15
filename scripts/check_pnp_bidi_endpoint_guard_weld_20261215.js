@@ -15,7 +15,7 @@ function engine(){
   const stats={imported:inventory.length,fullDepth:0,impossible:0,duplicates:0,subsumedSupports:0,supports:0,incidences:0};
   for(let k=0;k<inventory.length;k++){
    const g=inventory[k];if(g.limit<n/3)continue;stats.fullDepth++;
-   const neg=hex(g.neg),base=g.kind==="endpoint"?C.map((_,j)=>j):ext,eligible=mask(base)&~mask(base.filter(j=>M[j]&neg));
+   const neg=hex(g.neg),base=(g.kind==="endpoint"||g.kind==="welded")?C.map((_,j)=>j):ext,eligible=mask(base)&~mask(base.filter(j=>M[j]&neg));
    let supports=[...ids(hex(g.pos))].map(r=>post[r]&eligible);
    for(const j of ids(hex(g.rel)))supports.push(C[j].reduce((v,r)=>v|post[r],0n)&eligible);
    if(supports.some(x=>!x)){stats.impossible++;continue;}
@@ -133,12 +133,12 @@ function engine(){
   function guard(k,W){
    ck(Number.isInteger(k)&&k>=0&&k<inventory.length,"guard id");const g=inventory[k];ck(g.limit>=n/3,"guard depth");
    const negative=new Set(ids(hex(g.neg))),paid=new Set(),released=new Set();
-   for(const j of W)if((g.kind==="endpoint"||!I.has(j))&&[...S[j]].every(r=>!negative.has(r)))for(const r of S[j]){paid.add(r);if(owner[r]>=0)released.add(owner[r]);}
+   for(const j of W)if(((g.kind==="endpoint"||g.kind==="welded")||!I.has(j))&&[...S[j]].every(r=>!negative.has(r)))for(const r of S[j]){paid.add(r);if(owner[r]>=0)released.add(owner[r]);}
    return [...ids(hex(g.pos))].every(r=>paid.has(r))&&[...ids(hex(g.rel))].every(j=>released.has(j));
   }
   function rawSupports(k){
    ck(Number.isInteger(k)&&k>=0&&k<inventory.length,"implied guard id");const g=inventory[k];ck(g.limit>=n/3,"implied depth");
-   const neg=new Set(ids(hex(g.neg))),eligible=C.map((_,j)=>j).filter(j=>(g.kind==="endpoint"||!I.has(j))&&[...S[j]].every(r=>!neg.has(r)));
+   const neg=new Set(ids(hex(g.neg))),eligible=C.map((_,j)=>j).filter(j=>((g.kind==="endpoint"||g.kind==="welded")||!I.has(j))&&[...S[j]].every(r=>!neg.has(r)));
    const supports=[...ids(hex(g.pos))].map(r=>new Set(eligible.filter(j=>S[j].has(r))));
    for(const o of ids(hex(g.rel)))supports.push(new Set(eligible.filter(j=>[...S[j]].some(r=>S[o].has(r)))));
    return supports;
