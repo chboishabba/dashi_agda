@@ -10,7 +10,7 @@ function controls(E){
    if(out.status==="UNKNOWN"||(out.status==="WITNESS")!==W.some(w=>w.filter(j=>!X.includes(j)).length<=depth))throw Error("oracle");
    if(depth===1&&mode==="guard")inventory=out.proofs;
    if(depth===n/3&&mode==="anchor")inventory=out.proofs;
-   T.comparisons++;T.guards+=v.guards;T.edges+=v.edges;for(const k of ["exactHits","guardHits","eligibleImports","importHits","backjumps"])T[k]+=out.T[k];T.imports+=out.T.imported;
+   T.comparisons++;T.guards+=v.guards;T.edges+=v.edges;for(const k of ["exactHits","guardHits","importHits","backjumps"])T[k]+=out.T[k];T.imports+=out.T.imported;T.eligibleImports+=out.T.eligibleImported;
    if(out.proofs.length&&T.tamperRejected===0){let bad=JSON.parse(JSON.stringify(out));bad.proofs[0].limit++;let rejected=false;try{E.replay(C,n,X,bad)}catch(e){rejected=true}if(!rejected)throw Error("tamper");T.tamperRejected++;}
   }
   const q=E.solve(C,n,X,[],{nodes:0});E.replay(C,n,X,q);if(q.status!=="UNKNOWN")throw Error("cap");T.zeroCaps++;T.sources++;
