@@ -1193,3 +1193,10 @@ Pass94: original retained projection kills one terminal transpose homotopy branc
 The actual oriented pants monomial chart has dual involution j -> e-1-j, distinct from cyclic antipode or inversion of the root. The socle pairing is perfect with reflected suffix; same retained branch pairs to zero when q>1. No identification with Monster representation duality or physical phase.
 
 [Proof and scope](../../proofs/Portfolio95DualPantsArithmetic20261215.md).
+
+
+### Portfolio95 — original arithmetic qualification (15 December 2026)
+
+Pass95 original arithmetic acceptance: 270 complete sampled original row comparisons and produced-boundary MEMBER on concurrent derivative version; actual pass94 marked diagnostic UNKNOWN_RESOURCE, 39 incidences/40 pivots/143 residual, 16 moment/23 residual terms, zero direct families, 83.722s at one round. Baseline attempt timed out; no measured speedup. Native vs packet storage must be selected by actual consumer support; full marked negative, filtered comparison, AP199 and intrinsic degree remain open.
+
+[Proof and verification](../../proofs/Portfolio95OriginalFMQualification20261215.md).

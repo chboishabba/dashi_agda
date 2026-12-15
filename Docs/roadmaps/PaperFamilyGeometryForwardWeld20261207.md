@@ -947,3 +947,10 @@ Pass93: actual midpoint odd solver now has invertible signed moment/residual coo
 Pass94: original retained projection kills one terminal transpose homotopy branch; direct five-child polynomial families now feed persistent moment/residual pivots without the intermediate expanded terminal row, with signed and partial-family guards and legacy full negative replay. 16,758 new local direct-route assertions plus 48,051 regressions; original full FM row/mark gate source only. Inner homotopy and mixed precision remain sparse, no runtime/AP199/Clay promotion.
 
 [Proof and verification](../proofs/Portfolio94DirectTerminalPacket20261215.md).
+
+
+### Portfolio95 — original arithmetic qualification (15 December 2026)
+
+Pass95 original arithmetic acceptance: 270 complete sampled original row comparisons and produced-boundary MEMBER on concurrent derivative version; actual pass94 marked diagnostic UNKNOWN_RESOURCE, 39 incidences/40 pivots/143 residual, 16 moment/23 residual terms, zero direct families, 83.722s at one round. Baseline attempt timed out; no measured speedup. Native vs packet storage must be selected by actual consumer support; full marked negative, filtered comparison, AP199 and intrinsic degree remain open.
+
+[Proof and verification](../proofs/Portfolio95OriginalFMQualification20261215.md).

@@ -2449,3 +2449,10 @@ Pass94: original retained projection kills one terminal transpose homotopy branc
 The original Base369 geometric forward refinement is already implemented in pass92. Pass95 attaches its backward dual to the actual wild cyclotomic algebra: j -> e-1-j flips orientation and complements all original ternary digits. Perfect top-coefficient pairing exchanges packet suffixes r and q-1-r; i*=R_(q-1) and R_0*=I_(q-1). The reflected defect adjoint and residual readback are exact; a same-label branch does not suffice. The original modulus-five phase packet receiver progressed in pass93/94 but full FM integration and independent degree remain open. The arithmetic pairing is not a positive physical norm or a proof of universal acquisition.
 
 [Proof and scope](../../../proofs/Portfolio95DualPantsArithmetic20261215.md).
+
+
+### Portfolio95 — original arithmetic qualification (15 December 2026)
+
+Pass95 original arithmetic acceptance: 270 complete sampled original row comparisons and produced-boundary MEMBER on concurrent derivative version; actual pass94 marked diagnostic UNKNOWN_RESOURCE, 39 incidences/40 pivots/143 residual, 16 moment/23 residual terms, zero direct families, 83.722s at one round. Baseline attempt timed out; no measured speedup. Native vs packet storage must be selected by actual consumer support; full marked negative, filtered comparison, AP199 and intrinsic degree remain open.
+
+[Proof and verification](../../../proofs/Portfolio95OriginalFMQualification20261215.md).

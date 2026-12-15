@@ -2866,3 +2866,10 @@ Pass94: original retained projection kills one terminal transpose homotopy branc
 On the actual wild ring in pass92's odd coordinate, the socle pairing is perfect, with complementary parity and exact branch adjoints. F^k* has reflected retained support; the defect adjoint D*(w^l)=W^(qe-e+l) when q does not divide e-1-l, zero otherwise. Pass93/94 original modulus-five phase packet persistence and terminal transpose are separate source owners, standalone-tested, original full FM integration unexecuted; characteristic-three pairing does not pay them. No AP199 or independent degree.
 
 [Proof and scope](../../proofs/Portfolio95DualPantsArithmetic20261215.md).
+
+
+### Portfolio95 — original arithmetic qualification (15 December 2026)
+
+Pass95 original arithmetic acceptance: 270 complete sampled original row comparisons and produced-boundary MEMBER on concurrent derivative version; actual pass94 marked diagnostic UNKNOWN_RESOURCE, 39 incidences/40 pivots/143 residual, 16 moment/23 residual terms, zero direct families, 83.722s at one round. Baseline attempt timed out; no measured speedup. Native vs packet storage must be selected by actual consumer support; full marked negative, filtered comparison, AP199 and intrinsic degree remain open.
+
+[Proof and verification](../../proofs/Portfolio95OriginalFMQualification20261215.md).

@@ -1324,3 +1324,10 @@ Pass94: original retained projection kills one terminal transpose homotopy branc
 Pass92 now constructs the actual original Base369 oriented pants append/split map, with w=(z-z^-1)/2 and parity-equivariant arithmetic retraction. Pass95 completes the backward dual: monomial address j -> e-1-j is orientation flip and ternary digit complement; on packets r -> q-1-r. The top coefficient gives a perfect source pairing, i*=R_(q-1), R_0*=I_(q-1). The exact defect adjoint has rank e-ceil(e/q) and reflected support. Distinguish this from cyclic phase and primitive unit labels. Pass93/94 actual arithmetic packet implementation still awaits full original FM integration and independent degree.
 
 [Proof and scope](../../proofs/Portfolio95DualPantsArithmetic20261215.md).
+
+
+### Portfolio95 — original arithmetic qualification (15 December 2026)
+
+Pass95 original arithmetic acceptance: 270 complete sampled original row comparisons and produced-boundary MEMBER on concurrent derivative version; actual pass94 marked diagnostic UNKNOWN_RESOURCE, 39 incidences/40 pivots/143 residual, 16 moment/23 residual terms, zero direct families, 83.722s at one round. Baseline attempt timed out; no measured speedup. Native vs packet storage must be selected by actual consumer support; full marked negative, filtered comparison, AP199 and intrinsic degree remain open.
+
+[Proof and verification](../../proofs/Portfolio95OriginalFMQualification20261215.md).
