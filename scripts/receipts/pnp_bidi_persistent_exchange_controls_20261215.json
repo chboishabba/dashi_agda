@@ -7,7 +7,7 @@
   "exactHits": 6,
   "guardHits": 270,
   "imports": 663,
-  "eligibleImports": null,
+  "eligibleImports": 511,
   "importHits": 250,
   "tamperRejected": 1,
   "backjumps": 0,
