@@ -698,3 +698,26 @@ local checks PASS, executed blob
 ec25ea206667a8f5e899779b9bc1d0b231c10548.
 No kernel, full physical interval enclosure or continuum
 bound. L5.b/c OPEN; both Clay flags false.
+
+
+### PM43–45: actual scalar threshold / independent boundary curvature / signed dominant pivot
+
+[Analytical owner](../physics/YMClayP408BoundaryMatchingReturn20261215.md).
+Actual restricted original heavy zero-mode MS-bar threshold calculated,
+including quadratic and quartic coefficients, no scale chosen by data.
+The boundary insertion in the original Robin form has a divergent
+partial quartic at formal large momentum; full matching and loop
+cancellations unproved. An allowed boundary invariant squared about
+the original endpoint leaves the entire classical background and
+first variation unchanged but changes the Hessian. Thus neither
+original orbit nor common GR stress at that background fixes the
+physical quartic. UV matching and actual common quantum action open.
+PM45 conditional original Wilson dominant-character elimination
+retains all signed XOR-shifted interactions and a quantitatively
+bounded remainder. Exact conditional covariance and full conditional
+comparison on a nonincident dominated colour; physical coverage,
+surviving invariant interaction and physical denominator budget open.
+10813 local checks PASS, executed blob
+f7ef6b8a99c46643fdaf4338faa7f247b092c8e6.
+No kernel/CI or complete physical prediction.
+L5.b/c OPEN; both Clay flags false.
