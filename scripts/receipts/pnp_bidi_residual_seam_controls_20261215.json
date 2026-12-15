@@ -530,11 +530,16 @@
       "weldQuotientHits": 0,
       "weldComponentSplits": 0,
       "weldSeparatorCuts": 1,
-      "weldSeparatorProfiles": 8
+      "weldSeparatorProfiles": 8,
+      "weldLocalReplays": 13,
+      "weldQuotientReplays": 0,
+      "weldSeparatorJoins": 128
     },
     "replay": {
       "guards": 1,
-      "edges": 1
+      "edges": 1,
+      "nestedLocal": 13,
+      "nestedQuotients": 0
     },
     "returnedStatus": "REFUSED",
     "returnedT": {
@@ -646,5 +651,10 @@
       "distinctReachableCarrierLowerBound": "18446744073709551616",
       "enumerated": null
     }
-  ]
+  ],
+  "regression": {
+    "guard": 2800,
+    "weld": 2250,
+    "closed": 2213
+  }
 }
