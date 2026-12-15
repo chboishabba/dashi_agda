@@ -101,7 +101,7 @@ class PacketCoordinates:
         for k,v in w.items():out=axpy(out,self.column(k),v,self.m)
         return out
 
-def acquire_packets(acquire,column,row,rhs,mod,h,coordinates,**limits):
+def acquire_packets(acquire,column,row,rhs,mod,h,coordinates,direct_packet_row=None,**limits):
     # Solve A B y = b. B is an invertible change of source coordinates.
     # Existing Howell pivots, annihilator rows and row charges are unchanged.
     def packet_column(*key):
@@ -109,9 +109,10 @@ def acquire_packets(acquire,column,row,rhs,mod,h,coordinates,**limits):
         for k,v in coordinates.column(key).items():
             out=axpy(out,column(*k),v,mod)
         return out
-    def packet_row(k):return coordinates.row(row(k))
+    def packet_row(k):
+        return coordinates.row(row(k)) if direct_packet_row is None else direct_packet_row(k,coordinates)
     if limits.get('identity') is not None:
-        limits['identity']=['moment-residual-v1',limits['identity']]
+        limits['identity']=['direct-terminal-v1' if direct_packet_row else 'moment-residual-v1',limits['identity']]
     out=acquire(packet_column,packet_row,rhs,mod,h,packet_metrics=True,**limits)
     if out['status']=='MEMBER':
         w=coordinates.decode(out['witness']);res=tidy(rhs,mod)
@@ -129,6 +130,8 @@ def acquire_packets(acquire,column,row,rhs,mod,h,coordinates,**limits):
     out['packet_blocks_built']=coordinates.packet_blocks
     out['self_blocks_built']=coordinates.self_blocks
     out['fallback_blocks_built']=coordinates.fallback_blocks
+    out['direct_families']=getattr(coordinates,'direct_families',0)
+    out['fallback_families']=getattr(coordinates,'fallback_families',0)
     return out
 
 def check():
