@@ -103,7 +103,7 @@ function engine(){
   const s=source(C,n,X),depth=opts.depth??n/3,cap=opts.nodes??100000,mode=opts.mode??"guard",scan=opts.scan??24;
   ck(Number.isInteger(depth)&&depth>=0&&depth<=n/3,"depth");
   const Rset=new Set(R),proofs=[],exact=new Map(),buckets=Array.from({length:n},()=>[]),anchors=Array.from({length:n+1},()=>[]);
-  const T={nodes:0,choices:0,proofEdges:0,guards:0,exactHits:0,guardHits:0,guardChecks:0,guardWords:0,maxDepth:0,cap,depth,imported:0,importEdges:0,eligibleImported:0,importHits:0,backjumps:0,meetCalls:0,meetNodes:0,meetScans:0,meetEdges:0,meetRefusals:0,meetWitnesses:0,hitDP:0,hitRowsSaved:0,meetHitDP:0,meetHitRowsSaved:0,weldCalls:0,weldNodes:0,weldRefusals:0,weldWitnesses:0,weldCuts:0,weldChecks:0,weldScans:0,weldQuotientHits:0,weldComponentSplits:0,weldSeparatorCuts:0,weldSeparatorProfiles:0};
+  const T={nodes:0,choices:0,proofEdges:0,guards:0,exactHits:0,guardHits:0,guardChecks:0,guardWords:0,maxDepth:0,cap,depth,imported:0,importEdges:0,eligibleImported:0,importHits:0,backjumps:0,meetCalls:0,meetNodes:0,meetScans:0,meetEdges:0,meetRefusals:0,meetWitnesses:0,hitDP:0,hitRowsSaved:0,meetHitDP:0,meetHitRowsSaved:0,weldCalls:0,weldNodes:0,weldRefusals:0,weldWitnesses:0,weldCuts:0,weldChecks:0,weldScans:0,weldQuotientHits:0,weldComponentSplits:0,weldSeparatorCuts:0,weldSeparatorProfiles:0,weldComponentScans:0,weldComponentIncidences:0,weldSeparatorChecks:0,weldSeparatorJoins:0,weldSeparatorSupportChecks:0,weldQuotientChecks:0,weldLocalReplays:0,weldQuotientReplays:0};
   const seed=opts.seed??369,hash=j=>Math.imul((j+1)^seed,0x9e3779b1)>>>0;
   function index(r,entry){
    if(mode==="guard")buckets[r].push(entry);
@@ -157,8 +157,8 @@ function engine(){
    if(WELD&&depth===n/3&&we>0&&Y.length>=(opts.weldMin??1)&&Y.length%we===0&&T.weldNodes<wt&&T.weldCalls<(opts.weldCalls??Infinity)){
     T.weldCalls++;
     const q=WELD.solve(C,n,X,prior,facade(prior),{pins:Y,nodes:Math.min(opts.weldCap??64,wt-T.weldNodes),escape:true,escapeOnly:true,escapeSplit:true,escapeLimit:opts.weldLimit??32,preferIncumbent:true,quotient:opts.weldQuotient===true,factor:opts.weldFactor===true,separator:opts.weldSeparator===true,separatorWidth:opts.weldSeparatorWidth??1,separatorMaxRows:opts.weldSeparatorMaxRows??42,separatorCandidates:opts.weldSeparatorCandidates??8,separatorTries:opts.weldSeparatorTries??12});
-    T.weldNodes+=q.T.nodes;T.weldQuotientHits+=q.T.quotientHits||0;T.weldComponentSplits+=q.T.componentSplits||0;T.weldSeparatorCuts+=q.T.separatorCuts||0;T.weldSeparatorProfiles+=q.T.separatorProfiles||0;T.weldScans+=q.T.escapeScans+q.T.escapeSupportChecks+q.T.escapeRowChecks;
-    const v=WELD.replay(C,n,X,prior,facade(prior),q);T.weldCuts+=v.cuts;T.weldChecks+=v.checks;
+    T.weldNodes+=q.T.nodes;T.weldQuotientHits+=q.T.quotientHits||0;T.weldComponentSplits+=q.T.componentSplits||0;T.weldSeparatorCuts+=q.T.separatorCuts||0;T.weldSeparatorProfiles+=q.T.separatorProfiles||0;T.weldComponentScans+=q.T.componentScans||0;T.weldComponentIncidences+=q.T.componentIncidences||0;T.weldSeparatorChecks+=q.T.separatorChecks||0;T.weldSeparatorJoins+=q.T.separatorJoins||0;T.weldSeparatorSupportChecks+=q.T.separatorSupportChecks||0;T.weldQuotientChecks+=q.T.quotientChecks||0;T.weldScans+=q.T.escapeScans+q.T.escapeSupportChecks+q.T.escapeRowChecks;
+    const v=WELD.replay(C,n,X,prior,facade(prior),q);T.weldCuts+=v.cuts;T.weldChecks+=v.checks;T.weldLocalReplays+=v.componentReplays||0;T.weldQuotientReplays+=v.quotientReplays||0;
     if(q.status==="WITNESS"){
      let p=q.proof;while(p.kind==="branch"||p.kind==="escape-split")p=p.children.at(-1).proof;
      const W=p.W,ext=W.filter(j=>!X.includes(j));ck(W.length===n/3&&new Set(W.flatMap(j=>C[j])).size===n,"weld witness");T.weldWitnesses++;return {kind:"witness",W,Y:ext};
@@ -241,7 +241,7 @@ function engine(){
   for(const j of X)for(const r of C[j])owner[r]=j;
   const release=C.map(c=>new Set(c.map(r=>owner[r]).filter(j=>j>=0))),post=Array.from({length:n},(_,r)=>C.flatMap((c,j)=>!inc.has(j)&&c.includes(r)?[j]:[]));
   const union=(a,b)=>{for(const x of b)a.add(x)},minus=(a,b)=>[...a].filter(x=>!b.has(x)),same=(a,b)=>a.size===b.size&&[...a].every(x=>b.has(x)),disjoint=(a,b)=>[...a].every(x=>!b.has(x));
-  const parsed=h=>new Set(ids(BigInt("0x"+h))),G=[];let edges=0;
+  const parsed=h=>new Set(ids(BigInt("0x"+h))),G=[];let edges=0,nestedLocal=0,nestedQuotients=0;
   for(let i=0;i<out.proofs.length;i++){
    const p=out.proofs[i],r=p.r;ck(Number.isInteger(r)&&r>=0&&r<n,"pivot");
    if(p.kind==="welded"){
@@ -254,7 +254,7 @@ function engine(){
     const v=receiver.replay(C,n,X,prefix,{replay:(c,m,x,o)=>{
      ck(c===C&&m===n&&x===X&&o.proofs===prefix&&o.status==="UNKNOWN","weld validated prefix");return {guards:prefix.length,edges:0};
     }},q);
-    G.push({pos,neg,rel:new Set(),limit:n/3});edges+=v.checks+v.cuts;continue;
+    G.push({pos,neg,rel:new Set(),limit:n/3});edges+=v.checks+v.cuts;nestedLocal+=v.componentReplays||0;nestedQuotients+=v.quotientReplays||0;continue;
    }
    if(p.kind==="endpoint"){
     const v=replayBackward(C,n,p.endpoint),g=v.g,P=parsed(p.state);
@@ -284,7 +284,7 @@ function engine(){
    ck(a.kind==="witness"&&a.W.length===n/3&&new Set(a.W).size===a.W.length&&new Set(a.W.flatMap(j=>C[j])).size===n,"original witness");
    ck(a.Y.length<=depth&&a.Y.every(j=>!inc.has(j))&&new Set(a.Y).size===a.Y.length&&a.Y.every(j=>a.W.includes(j))&&a.W.every(j=>inc.has(j)||a.Y.includes(j)),"exchange depth");
   }else ck(out.status==="UNKNOWN"&&a.kind==="unknown","unknown");
-  return {guards:G.length,edges};
+  return {guards:G.length,edges,nestedLocal,nestedQuotients};
  }
  return {solve,replay,backward,replayBackward};
 }
