@@ -790,3 +790,26 @@ raw Lipschitz-to-D bound as a consequence of bridge norm alone.
 32e17659b898504800e72f50211c488ea4eb9a68.
 No continuous Wilson integration, kernel, CI or full physical
 matching. L5.b/c OPEN; both Clay flags false.
+
+
+### PM55–57: complete cut Ward return / prefix acquisition / coupled scalar inverse
+
+[Analytical owner](../physics/YMClayP408CutWardReturn20261215.md).
+Actual cut spatial stars have one temporal staple on each half;
+split half spatial score and common B, mixed tangent term -2 S+ dot S-.
+Exact original Haar Ward integration cancels the mixed quadratic
+return together with half score Laplacians for cut-independent marks:
+Cov(W,Q/(2B+3))=Cov(W,X). Sum cut incidence gives linear spatial
+and adjacent temporal plaquette score, not zero; all half-local
+collective terms and actual normalization retained. Correlated
+full-prefix sign martingale acquisition exactly avoids overlaps
+using suffix-integrated odds and signed increments, not raw hybrid
+paths. Clearance gives exact transport but no automatic relative
+contraction; any beta^-p, p>0 would pay a common relative
+last-passage coefficient, still open. Partial scalar inverse
+Taylor target deltaA=-.50571548498, deltaC=-.73545147125
+and distinct local-curvature target; neither is independent
+physical matching. 1618 local checks PASS, executed blob
+469a8af74cd6b7e46af044a2f64f21e566c02f33.
+No full Wilson equilibrium, physical UV match or kernel/CI.
+L5.b/c OPEN; both Clay flags false.
