@@ -220,3 +220,197 @@ algebra/incidence controls, not compact continuous integration,
 cluster probability measurements or kernel acceptance.
 Lean arithmetic receiver source only. No CI, master mutation
 or independent acceptance.
+
+
+## RP7. Actual full center fibre: connected-surface exchange
+
+Continuation at 8d4797b5. Use BA65/93's all-set moments on the
+original full anisotropic law, CT4 and TG177; no identification with
+the TG185 antipodal fast-coordinate sign. The classical SO(3) x Z2
+formulation belongs to Mack/Petkova and Tomboulis; see the discussion
+in arXiv:hep-lat/0108004 (Center vortices on SU(2) lattices).
+The new application here is a two-conditional-replica exchange of
+exact connected disagreement surfaces and its physical score budget.
+Keep original Wilson/Balaban and all prior provenance.
+
+For SU(2) let Q be the complete adjoint link field, on the literal
+periodic torus. Choose measurable lifts Uhat_e of Q_e; the original
+links are sigma_e Uhat_e with sigma_e in Z2. Haar disintegrates with
+uniform finite centre fibres. At fixed Q the exact sign law is
+proportional to exp(sum_p w_p t_p(Q) (delta sigma)_p), where t_p
+is the original normalized trace of the lifted plaquette and w_p
+is s or beta. No positivity of t_p and no independence of the
+signs is assumed. Equivalently push forward the sign variables
+to c=delta sigma: the counting multiplicity of every element
+of im delta is |ker delta|, a common constant. Work on that exact
+image, not on independently variable plaquette signs.
+
+This argument also applies analytically to any admitted compact
+connected simple G with finite centre Z(G), faithful unitary rho,
+and Q the complete G/Z(G) link field: conditional plaquette
+centre variables c in im delta have the same multiplicity, with
+weight exp(sum_p w_p Re tr rho(c_p Uhat_p)/dim rho).
+Centreless groups have a trivial fibre. No general representation
+identification or extra group coverage of the rest of L5 follows.
+
+Draw two conditional replicas at the SAME Q; let c1,c2 denote
+their centre plaquette fields and d=c1 c2^(-1). The support of d
+is the relative disagreement surface, not the negative-plaquette
+set of either separate sample. Since delta d=1 on every cube,
+join two supported plaquettes if they belong to the same cube.
+Each connected component separately satisfies the cube equation:
+all supported faces of any one cube are joined. The graph degree
+is <=20 (four incident cubes, five other faces apiece) on the
+nonaliased four-dimensional torus.
+
+Any such component with fewer than Lmin=min_i L_i faces defines
+an exact 2-cochain, even for finite abelian centre coefficients.
+Indeed its cocycle evaluates trivially on each coordinate 2-torus:
+choose a translate in one of the two complementary directions
+which misses all its faces. Such a translate exists since there
+are at least Lmin distinct choices. These six coordinate tori
+generate H_2 of the torus; H_1 is free, so the evaluations
+detect H^2 with these coefficients by the universal coefficient
+theorem. Thus its class vanishes. Keep all nonexact components
+as exceptional; never independently swap a topological sector.
+
+Let F,G be real original marks which, at fixed Q, depend only on
+centre plaquette variables in deterministic face inventories I_F,
+I_G. In particular this holds for functions of finitely many
+contractible Wilson-loop holonomies with specified spanning
+2-chains contained in their respective separated time windows:
+central multiplication of the links along a loop evaluates
+delta sigma on its spanning chain. Products and finite sums with
+polynomial inventory and mark caps are allowed. It does not
+automatically hold for winding marks or arbitrary admitted words.
+Let m<=Lmin be a positive integer such that no component of
+size <m can meet both inventories (e.g. m<=their graph distance).
+Good means every disagreement component has size <m.
+
+On Good exchange between c1,c2 every entire component meeting
+I_F, retaining all other plaquettes. Both resulting cochains
+remain in im delta because each exchanged component is exact.
+The map is an involution: disagreement support, components,
+and the selection by I_F do not change. In general centre
+coefficients the relative value is inverted on exchanged faces,
+not deleted. Both original conditional weights have an unchanged
+PRODUCT, since on each plaquette the two original trace values
+are merely exchanged. The full score sum A1+A2 is unchanged,
+for any deterministic plaquette coefficients in A. The F values
+are exchanged, while both G values are unchanged, including
+nonlinear functions of the indicated holonomies. Thus the
+signed product (F1-F2)(G1-G2) changes sign and cancels exactly
+on Good at each Q. No reconstruction of a particular link lift
+is needed, and all original winding/gauge multiplicities survive
+in the conditional pushforward.
+
+## RP8. Quantitative physical payment from the existing all-set estimate
+
+For SU(2) on a disagreement plaquette the two normalized traces
+are opposite, so at least one has deficit 1-Re tr >=1.
+For a nontrivial finite centre of general faithful G put
+epsilon_G=min_(z!=1)||rho(z)-I||_rho>0. The two original
+plaquette matrices differ in normalized chord norm by at least
+epsilon_G; by the triangle inequality one has deficit >=
+epsilon_G^2/8. Denote either lower bound by c_G>0.
+
+On BA65/93's calendar, for sqrt(beta)<=s<=beta, all w_p>=s.
+For any distinct deterministic face set I the probability under
+either original marginal that all its faces have deficit >=c_G
+is at most exp(-lambda |I|), lambda=theta c_G s-J_*.
+This uses the inherited moment estimate directly, not a new
+conditional moment assertion. In the paired law the marginals
+are exactly the original law. For I contained in disagreement,
+assign each p to a replica with large deficit. For a fixed
+assignment, Cauchy bounds its probability by
+exp(-lambda |I|/2), even though the unconditional replicas are
+correlated through Q. Union over the 2^|I| assignments gives
+
+    Pr(I subset disagreement) <= (2 exp(-lambda/2))^|I|.
+
+Rooted connected-set counting RP1 with cube adjacency therefore
+gives, for P the number of original plaquettes,
+
+    Pr(Bad) <= P * 20^(2m-2) * (2 exp(-lambda/2))^m.     (RP7)
+
+The proof uses an m-set inside any component of size >=m.
+If the two physical mark fillings have positive separated
+time windows and every side has a positive physical size,
+choose m of order a^(-kappa), 0<kappa<1, below the graph
+separation and Lmin. At fixed physical period and polynomial
+geometry this probability is O(a^K) for every K uniformly on
+sqrt(beta)<=s<=beta as beta->infinity. In fact a fixed
+s sufficiently large already suffices in RP7. No suppression
+of every local defect is needed.
+
+Conditional covariance has the exact replica representation
+Cov_s(F,G|Q)=E_pair[(F1-F2)(G1-G2)/2|Q]. By exchange on Good,
+
+    E_Q |Cov_s(F,G|Q)|
+       <= (1/2) E_pair[|(F1-F2)(G1-G2)| 1_Bad].          (RP8)
+
+For literal fixed marks with polynomial sup caps, this is at most
+2||F||inf||G||inf Pr(Bad); polynomial finite higher moments work
+by Holder on the original replica marginals. At finite cutoff
+differentiating the conditional pair law gives score
+A1+A2-2 A_Q, A_Q=E_s[A|Q], and differentiating the Q marginal
+gives A_Q-E_s A. Both are invariant under the same exchange.
+Consequently the entire derivative of E_Q Cov_s(F,G|Q) is
+
+    (1/2) E_pair[(F1-F2)(G1-G2)
+          (A1+A2-A_Q-E_s A) 1_Bad].                     (RP9)
+
+Here A is the complete original spatial score and F,G are held
+fixed. The conditional derivative itself also cancels on Good
+before taking its conditional absolute value (use its conditional
+score A1+A2-2 A_Q). The bound for either averaged derivative
+is 8||F||inf||G||inf||A||inf Pr(Bad). There is no independent
+mark normalization or moving conditional mean omitted. Any
+explicitly coupling-dependent raw mark needs its literal
+additional derivative; the cancellation also applies to that
+term if its differentiated marks satisfy the same face guard.
+
+Use the actual separated reflected marks in each signed BC5/
+TG177 placement separately with its original support and period.
+All admitted polynomial calibration factors are permitted.
+For these contractible-loop marks the complete centre-private
+term and its strong-path restoration derivative are thus
+superpolynomially small mesh-first, hence o(D_j) on the fixed-j
+slow witness with positive inner D_j lower limit. Integration over
+the strong interval costs only beta=O(log(1/a)). This removes
+a whole conditional interacting centre-sign sector, not only
+the static winding mixture or a fixed collection of singletons.
+
+## RP9. Weld to the existing physical response, remaining source
+
+Exact total covariance on the same original law is
+Cov_s(F,G)=E_Q Cov_s(F,G|Q)+Cov_s(E_s[F|Q],E_s[G|Q]).
+RP8–9 pay the first term and its complete derivative in the
+above scope; the second retains the full interacting quotient
+law and BOTH moving conditional marks. It is not the pure
+adjoint Wilson measure with signs discarded. No claim that
+the residual quotient law obeys BA93's other grid estimates,
+or that Q equals any existing retained chart. In particular
+the original retained continuous nonconstant modes and their
+signed neutral interaction are not controlled by this exchange.
+Do not combine the weak-s BA93 cut with this different Q by
+an unproved identification. This is an optional actual
+strong-path forward payment to existing TG177/PM/P.408, not
+an additional compulsory terminal. B2/L5 remains OPEN and
+both Clay flags false.
+
+Testing: local Python exact cubical bit-cochain and rational
+[checker](../../scripts/check_ym_center_surface_exchange.py),
+13,803 assertions PASS. Executed and uploaded blob
+3e6497bb13cdff3adde2f18b51a8055c2eda20b9. Full periodic cubical
+incidences, random exact disagreements, componentwise cube
+closure, exact GF(2) lifting and nontrivial winding sheet;
+six fixed Q8 backgrounds on a restricted four-link centre
+inventory with exact paired weights, involution, score sum,
+mark exchange, conditional covariance and tangent cancellation.
+This is not full conditional enumeration of the large lattice
+or numerical integration of continuous Wilson law; the topology,
+all-set transfer, general finite-centre extension and physical
+limit are analytical. Scalar Lean source appended in the
+existing PM module; kernel unchecked. No CI/master mutation
+or independent acceptance.

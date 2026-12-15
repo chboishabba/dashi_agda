@@ -265,3 +265,30 @@ rational assertions executed, checker blob
 written, kernel unchecked. No CI/master mutation, continuous
 Wilson integration or independent acceptance. B2/L5 sole
 selected dynamical producer remains OPEN, both Clay flags false.
+
+
+## 13. 15 December — RP7–9 collective centre-surface exchange
+
+[Extend the rooted source owner](../physics/YMClayP408RootedChartPayment20261215.md)
+at 8d4797b5. On the actual original conditional G/Z(G) link
+field, use two centre lifts and exchange entire exact connected
+plaquette disagreement components. The support is a closed
+cubical two-cochain; components smaller than shortest torus
+side are exact, and no small component can meet both separated
+mark filling inventories. Both replica Wilson weights and full
+score sum are invariant. BA65/93 gives a superpolynomial
+exceptional probability on sqrt(beta)<=s<=beta by original
+marginal Cauchy and cube adjacency counting. For separated
+contractible-loop marks this pays the complete centre-private
+covariance and its strong-path derivative o(D_j) on the admitted
+ordered slow calendar, including both conditional score
+normalizations. No sign-independence, winding-mark coverage,
+weak-s extension or identification of this quotient with the
+existing retained grid. General finite-centre argument analytical;
+SU2 finite cochain tests 13,803 exact assertions, executed
+checker blob 3e6497bb13cdff3adde2f18b51a8055c2eda20b9.
+Retain the full original interacting quotient and both moving
+marks; continuous neutral signed response and B2/L5 remain
+OPEN. Both Clay flags false; scalar Lean source unchecked,
+no continuous integration, CI/master mutation or independent
+acceptance.

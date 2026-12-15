@@ -56,4 +56,13 @@ theorem evenRemainderFactor (c s : ℝ) (hc : 1 ≤ c)
     (h : c^2-s^2=1) : 2*(c-1) ≤ s^2 := by
   nlinarith [sq_nonneg (c-1)]
 
+/-- Exchanging one marked slot cancels the signed pair with its
+unchanged full score sum.  The actual centre-cochain involution
+and its probability estimate are analytical RP7–9. -/
+theorem centerExchange (f1 f2 g1 g2 a : ℝ) :
+    (f1-f2)*(g1-g2)*a + (f2-f1)*(g1-g2)*a = 0 := by ring
+
+theorem pairedScoreCentering (a1 a2 aq a : ℝ) :
+    (a1+a2-2*aq)+(aq-a)=a1+a2-aq-a := by ring
+
 end DASHI.YM.PhysicalMarkedScore
