@@ -24,7 +24,7 @@ function engine(Phase){
   return [a,d,p,U,S];
  }
  function guarded(C,n,Y,opt={}){
- const source=geometry(C,n,Y),{H,M,post,owners,B,conflicts}=source,cap=opt.nodes??10000,workCap=opt.work??2000000,cores=opt.cores??[],E=cores.map(c=>Phase.verify(C,n,c)).concat(externalDemands(C,n,opt.external)),proof=[],G=[],stateCache=new Map(),canonical=new Map(),buckets=new Map(),prospective=new Map(),watched=new Map(),where=[],ready=new Set(),stop=Symbol(),words=1+Math.ceil(C.length/32),T={nodes:0,work:0,choices:0,forced:0,forward:0,backward:0,demandBranches:0,demandChecks:0,cacheHits:0,proofNodes:0,maxRelease:0,maxIntroduced:0,bestDefect:n,cap,workCap,frontierUpdates:0,frontierRows:0,blockerWordChecks:0,guardChecks:0,guardHits:0,backjumps:0,guardAliases:0,guardWords:0,negativeElisions:0,imported:0,prospectiveChecks:0,prospectiveHits:0,prospectiveRowCuts:0,prospectiveForced:0,prospectiveLookups:0,prospectiveIndexEntries:0,prospectiveBudgetStops:0,watchMoves:0,watchChecks:0,watchReadyHits:0,watchSyncs:0,watchAdmissions:0,watchIgnored:0};
+ const source=geometry(C,n,Y),{H,M,post,owners,B,conflicts}=source,cap=opt.nodes??10000,workCap=opt.work??2000000,cores=opt.cores??[],E=cores.map(c=>Phase.verify(C,n,c)).concat(externalDemands(C,n,opt.external)),proof=[],G=[],stateCache=new Map(),canonical=new Map(),buckets=new Map(),prospective=new Map(),watched=new Map(),where=[],ready=new Set(),stop=Symbol(),words=1+Math.ceil(C.length/32),T={nodes:0,work:0,choices:0,forced:0,forward:0,backward:0,demandBranches:0,demandChecks:0,cacheHits:0,proofNodes:0,maxRelease:0,maxIntroduced:0,bestDefect:n,cap,workCap,frontierUpdates:0,frontierRows:0,blockerWordChecks:0,guardChecks:0,guardHits:0,backjumps:0,guardAliases:0,guardWords:0,negativeElisions:0,imported:0,prospectiveChecks:0,prospectiveHits:0,prospectiveRowCuts:0,prospectiveForced:0,prospectiveLookups:0,prospectiveIndexEntries:0,prospectiveBudgetStops:0,watchMoves:0,watchChecks:0,watchReadyHits:0,watchSyncs:0,watchAdmissions:0,watchIgnored:0,componentCalls:0,componentIncidences:0,componentRows:0,componentRefusals:0,componentCrossings:0};
  const charge=(a=1)=>{if(a>workCap-T.work)throw stop;T.work+=a;},holds=(g,A,D)=>!(g.pos&~A)&&!(g.neg&~D);
  let WA=0n,WD=0n;
  const shift=BigInt(C.length);
@@ -91,6 +91,30 @@ function engine(Phase){
   const k=hex(pos)+":"+hex(neg),old=canonical.get(k);if(old!==undefined){stateCache.set(key,old);T.guardAliases++;return old;}
   const id=proof.length;proof.push({...label,steps,pos:hex(pos),neg:hex(neg)});G.push(g);index(id);stateCache.set(key,id);T.proofNodes++;T.guardWords+=pop(pos)+pop(neg);return id;
  }
+ function componentGuard(A,D,P,key){
+  // The residual carrier retains every original column compatible with
+  // the introduced columns and not explicitly excluded. All exact
+  // completions must partition each of its connected row components.
+  const unpaid=((1n<<BigInt(n))-1n)&~P,remaining=new Set(ids(unpaid));
+  T.componentCalls++;
+  while(remaining.size){
+   const q=[remaining.values().next().value],rowSet=new Set(q),seen=new Set();remaining.delete(q[0]);
+   for(let i=0;i<q.length;i++){const r=q[i];charge();T.componentRows++;
+    for(const j of post[r]){charge();T.componentIncidences++;if(seen.has(j)||(D&bit(j))||(P&M[j]))continue;
+     seen.add(j);for(const s of C[j])if(!rowSet.has(s)){rowSet.add(s);remaining.delete(s);q.push(s);}
+    }
+   }
+   if(q.length%3===0)continue;
+   const S=mask(q),cross=new Set();for(const r of q)for(const j of post[r]){charge();cross.add(j);}
+   const steps=[];let pos=0n,neg=0n;
+   for(const j of cross){charge(words);if((M[j]&S)===M[j])continue;
+    T.componentCrossings++;const h=conflicts[j]&A;
+    if(h){const b=[...ids((h&pos)||h)][0];pos|=bit(b);steps.push({j,kind:"hit",a:b});}
+    else{ck(!!(D&bit(j)),"crossing excluded");neg|=bit(j);steps.push({j,kind:"excluded"});}
+   }
+   T.componentRefusals++;return store(A,D,key,{kind:"component",rows:q},steps,pos,neg);
+  }return -1;
+ }
  let W=null;
  function visit(A,D,P,U,S){
   const key=hex(A)+":"+hex(D);if(stateCache.has(key)){T.cacheHits++;return stateCache.get(key);}
@@ -120,6 +144,7 @@ function engine(Phase){
     if(js.length<best.js.length){best={kind:"demand",ref:i,js,all:E[i]};if(js.length<=1)break;}
    }
   }
+  if(opt.component===true&&best.js.length>1&&pop(A)>=(opt.componentMin??0)&&T.nodes%(opt.componentEvery??1)===0){const z=componentGuard(A,D,P,key);if(z>=0)return z;}
   if(best.pruned?.size&&(best.live??best.js.length)===1)T.prospectiveForced++;
   if(best.js.length===1)T.forced++;
   if(best.kind==="remove")T.backward++;else if(best.kind==="add")T.forward++;else T.demandBranches++;
@@ -153,6 +178,11 @@ function engine(Phase){
   let all;
   if(p.kind==="remove"){ck(Number.isInteger(p.r)&&p.r>=0&&p.r<n&&p.steps.length===2&&p.steps.every(s=>s.kind==="child"&&H.has(s.j)&&C[s.j].includes(p.r)),"original overlap pair");all=p.steps.map(s=>s.j);ck(new Set(all).size===2,"different overlap payers");}
   else if(p.kind==="add"){ck(Number.isInteger(p.r)&&p.r>=0&&p.r<n,"original row");all=C.flatMap((a,j)=>a.includes(p.r)?[j]:[]);}
+  else if(p.kind==="component"){
+   ck(Array.isArray(p.rows)&&p.rows.length%3!==0&&new Set(p.rows).size===p.rows.length&&p.rows.every(r=>Number.isInteger(r)&&r>=0&&r<n),"component charge rows");
+   const S=new Set(p.rows);all=C.flatMap((a,j)=>{const d=a.filter(r=>S.has(r)).length;return d===1||d===2?[j]:[];});
+   ck(p.steps.every(s=>s.kind==="hit"||s.kind==="excluded"),"component crossing proof");
+  }
   else {ck(p.kind==="demand"&&Number.isInteger(p.ref)&&p.ref>=0&&p.ref<E.length,"original demand");all=E[p.ref];}
   ck(Array.isArray(p.steps)&&p.steps.length===all.length&&eq(new Set(p.steps.map(s=>s.j)),new Set(all)),"complete payer coverage");
   for(const s of p.steps){alternatives++;const j=s.j;
