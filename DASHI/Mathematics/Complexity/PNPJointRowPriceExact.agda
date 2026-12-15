@@ -1,0 +1,51 @@
+{-# OPTIONS --safe #-}
+module DASHI.Mathematics.Complexity.PNPJointRowPriceExact where
+
+open import DASHI.Core.Prelude using
+  (Nat; zero; suc; _+_; _≤_; z≤n; s≤s; ≤-trans; +-mono-≤;
+   List; []; _∷_; _≡_; subst; ⊥)
+
+-- All scores are already scaled by three. The executable owner reconstructs
+-- them from the entire bank-demand vector on each original column.
+-- The row-cover conservation equality is supplied by an original exact cover,
+-- not assumed for an arbitrary partial packing.
+record Payment : Set where
+  constructor payment
+  field
+    score rowA rowB rowC : Nat
+    pays : score ≤ (rowA + rowB) + rowC
+
+open Payment
+
+scoreTotal : List Payment → Nat
+scoreTotal [] = 0
+scoreTotal (p ∷ ps) = score p + scoreTotal ps
+
+rowTotal : List Payment → Nat
+rowTotal [] = 0
+rowTotal (p ∷ ps) = ((rowA p + rowB p) + rowC p) + rowTotal ps
+
+sumPayment : (ps : List Payment) → scoreTotal ps ≤ rowTotal ps
+sumPayment [] = z≤n
+sumPayment (p ∷ ps) = +-mono-≤ (pays p) (sumPayment ps)
+
+noSucSelf : (n : Nat) → suc n ≤ n → ⊥
+noSucSelf zero ()
+noSucSelf (suc n) (s≤s q) = noSucSelf n q
+
+-- For an exact cover, every original residual row occurs precisely once.
+-- A strict integer dual margin therefore refutes any such realization.
+strictMarginRefutes :
+  (ps : List Payment) (budget demand : Nat) →
+  rowTotal ps ≡ budget →
+  demand ≤ scoreTotal ps →
+  suc budget ≤ demand →
+  ⊥
+strictMarginRefutes ps budget demand conservation paid strict =
+  noSucSelf budget
+    (≤-trans strict
+      (≤-trans paid (subst (λ x → scoreTotal ps ≤ x)
+                           conservation (sumPayment ps))))
+
+-- This closes the finite arithmetic receiver only. Discovery of affordable
+-- productive prices, proof acquisition, and the Clay endpoint are not implied.
