@@ -229,17 +229,22 @@ def check():
 
 class OddCancel:
     """Same finite pivot cancellation in a centered signed-orbit basis."""
-    def __init__(self,O,g,M):
+    def __init__(self,O,g,M,tensor_phase=False):
         from check_monic_fm_grade_pushforward import Cancel,rootgrade
         from check_monic_fm_log_phase import phase_order
         from check_monic_fm_pullback import Pullback
         from check_monic_fm_fibres import grade
         self.C=Midpoint(O,g);C=self.C;self.mod=5**O.N
-        P=Pullback(O);n=0;t=M
+        P=Pullback(O,phase_pin=tensor_phase,include_phi=not tensor_phase);n=0;t=M
         while t>1 and t%5==0:n+=1;t//=5
         assert t==1 and all(m==M for m in O.m) and O.J<=6
         paired=lambda k:phase_order(O,k)>=3 or (grade(k[2])>=O.w and any(rootgrade(g,k,M,O.r,O.V,O.v)))
-        self.B=Cancel(lambda j,F:C.encode(diff(O,g,C.decode(F))),lambda j,F:C.decode_star(P.dstar(g,j,C.encode_star(F))),paired,self.mod,n+O.N)
+        if tensor_phase:
+            from check_monic_fm_phase_tensor import PhaseTensor
+            T=PhaseTensor(O)
+            ds=lambda j,F:clean(O,add(C.decode_star(P.dstar(g,j,C.encode_star(F))),T.star(g,g,j,F,'phi')))
+        else:ds=lambda j,F:C.decode_star(P.dstar(g,j,C.encode_star(F)))
+        self.B=Cancel(lambda j,F:C.encode(diff(O,g,C.decode(F))),ds,paired,self.mod,n+O.N)
     def clean(self,F):return self.B.clean(F)
     def ispair(self,k):return self.B.ispair(k)
     def include(self,j,F):return self.C.decode(self.B.include(j,self.C.parity_unpack(F)))
@@ -272,9 +277,12 @@ class EquivariantMixed:
 
 
 class EqPullback:
-    def __init__(self,E):
+    def __init__(self,E,tensor_phase=False):
         from check_monic_fm_pullback import MixedPullback
-        self.E=E;self.P=MixedPullback(E.X)
+        self.E=E;self.P=MixedPullback(E.X,phase_pin=tensor_phase)
+        if tensor_phase:
+            from check_monic_fm_phase_tensor import CenteredRhoPullback
+            self.P.H=CenteredRhoPullback(E.X.H)
     def transpose(self,F):
         E=self.E;X=E.X
         a={k:v for (s,k),v in F.items() if s==0};b={k:v for (s,k),v in F.items() if s==1}
@@ -298,13 +306,13 @@ class EqPullback:
         return clean(X.S,scale(add(E.SC.reverse_star(lstar(D.reverse_star(y))),lstar(y),-1),pow(2,-1,X.h)))
 
 
-def odd_receiver(X):
+def odd_receiver(X,tensor_phase=False):
     from check_monic_fm_grade_pushforward import GradeMixed,pair
     E=EquivariantMixed(X)
     class Receiver(GradeMixed):
         def __init__(self):
-            super().__init__(E);self.old=EqPullback(E)
-            self.S=OddCancel(E.S,E.G,E.M);self.T=OddCancel(E.T,E.h,E.M)
+            super().__init__(E);self.old=EqPullback(E,tensor_phase)
+            self.S=OddCancel(E.S,E.G,E.M,tensor_phase);self.T=OddCancel(E.T,E.h,E.M,tensor_phase)
         def solve(self,mark,**limits):
             rhs=clean(E.T,scale(mark,E.c))
             if E.TC.reverse(rhs)!=clean(E.T,scale(rhs,-1)):raise ValueError('included mark is not odd')

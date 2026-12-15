@@ -9,11 +9,12 @@ from check_monic_fm_fibres import Mixed,diff
 from check_monic_fm_grade_pushforward import GradeMixed
 
 
-def run(M=125,G=25,h=5,rounds=3,rows=8,checkpoint=None,phase_tail=False,odd_witness=False,midpoint_odd=False):
+def run(M=125,G=25,h=5,rounds=3,rows=8,checkpoint=None,phase_tail=False,odd_witness=False,midpoint_odd=False,tensor_phase=False):
     t=monotonic();X=Mixed(M,G,h)
+    if tensor_phase:midpoint_odd=True
     if midpoint_odd:
         from check_monic_fm_midpoint import odd_receiver
-        Y=odd_receiver(X)
+        Y=odd_receiver(X,tensor_phase=tensor_phase)
     elif phase_tail:
         from check_monic_fm_log_phase import PhaseMixed
         Y=PhaseMixed(X)
@@ -21,6 +22,7 @@ def run(M=125,G=25,h=5,rounds=3,rows=8,checkpoint=None,phase_tail=False,odd_witn
     files=['check_monic_fm_'+s+'.py' for s in ('bar','fibres','pullback','carry_packets','grade_pushforward','acquire','persistent')]
     if phase_tail or midpoint_odd:files.append("check_monic_fm_log_phase.py")
     if midpoint_odd:files.append("check_monic_fm_midpoint.py")
+    if tensor_phase:files.append('check_monic_fm_phase_tensor.py')
     if odd_witness:files.append('check_monic_fm_odd_witness.py')
     identity=sha256(repr((M,G,h,32,tuple((s,sha256(Path(__file__).with_name(s).read_bytes()).hexdigest()) for s in files))).encode()).hexdigest()
     mark=X.H.primitive_candidate(h,32)
@@ -40,4 +42,5 @@ if __name__=='__main__':
     p.add_argument('--phase-tail',action='store_true')
     p.add_argument('--odd-witness',action='store_true')
     p.add_argument('--midpoint-odd',action='store_true')
-    a=p.parse_args();run(rounds=a.rounds,rows=a.rows,checkpoint=a.checkpoint,phase_tail=a.phase_tail,odd_witness=a.odd_witness,midpoint_odd=a.midpoint_odd)
+    p.add_argument('--tensor-phase',action='store_true')
+    a=p.parse_args();run(rounds=a.rounds,rows=a.rows,checkpoint=a.checkpoint,phase_tail=a.phase_tail,odd_witness=a.odd_witness,midpoint_odd=a.midpoint_odd,tensor_phase=a.tensor_phase)
