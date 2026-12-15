@@ -75,17 +75,21 @@ function engine(W){
  function contractPackets(n,k,packets,opt={}){
   ck(Number.isSafeInteger(n)&&n>=0&&Number.isSafeInteger(k)&&k>=0&&Array.isArray(packets),"packet scope");
   const R={one:[1n,0n],zero:[0n,0n],add:([a,b],[c,d])=>[a+c,b+d],mul:([a,b],[c,d])=>[a*c-b*d,a*d+b*c-b*d],isZero:([a,b])=>a===0n&&b===0n};
-  let denominator=1n;const initial=[];
+  let denominator=1n,setup=0;const initial=[],cap=opt.work??2000000,stop=Symbol();
+  const pay=v=>{if(v>cap-setup)throw stop;setup+=v;};
+  try{pay(1+n+packets.length);
   for(const f of packets){
+   pay(1+f.scope.length+f.terms.length);
    ck(Array.isArray(f.scope)&&f.scope.every((i,j)=>Number.isInteger(i)&&i>=0&&i<n&&(!j||f.scope[j-1]<i)),"packet axes");
    const d=BigInt(f.denominator);ck(d>0n,"packet denominator");denominator*=d;
-   const D=new Map();for(const t of f.terms){ck(typeof t.charge==="string"&&t.charge.length===f.scope.length&&/^[012]*$/.test(t.charge)&&Number.isSafeInteger(t.degree)&&t.degree>=0,"packet term");
+   const D=new Map();for(const t of f.terms){pay(1+f.scope.length);ck(typeof t.charge==="string"&&t.charge.length===f.scope.length&&/^[012]*$/.test(t.charge)&&Number.isSafeInteger(t.degree)&&t.degree>=0,"packet term");
     if(t.degree>k)continue;const key=t.charge+":"+t.degree,v=t.value.map(BigInt);ck(v.length===2,"Eisenstein pair");
-    const z=R.add(D.get(key)??R.zero,v);if(R.isZero(z))D.delete(key);else D.set(key,z);
+    const z=R.add(D.get(key)??R.zero,v);if(R.isZero(z))D.delete(key);else D.set(key,z);if(D.size>(opt.termLimit??100000))throw stop;
    }initial.push({S:f.scope,D});
   }
-  const q=run(n,k,range(n),initial,opt,{},R);if(q.status!=="VALUE")return q;
+  const q=run(n,k,range(n),initial,{...opt,work:cap-setup},{},R);q.T.work+=setup;if(q.status!=="VALUE")return q;
   return {status:"VALUE",numerator:q.value.map(String),denominator:denominator.toString(),T:q.T};
+  }catch(e){if(e===stop)return {status:"UNKNOWN",reason:"packet setup cap",T:{work:setup}};throw e;}
  }
  // Independent original row frontier count. Uses exact integer
  // payments (no modular characters), partitions columns by their first
