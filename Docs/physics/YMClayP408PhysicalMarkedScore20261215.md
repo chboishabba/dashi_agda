@@ -1057,3 +1057,114 @@ an empirical sign test, or verification of the analytical
 coupling theorem. Scalar Lean receiver source written,
 kernel unchecked. No CI or master mutation; no independent
 acceptance. Both Clay flags remain false.
+
+
+## PM17–18. All-representation compensated stress and reverse contact transport
+
+15 December 2026. Entry 2ac05635. Extend P.46 A.1, PM10–16 and
+the original P.408/TG143 receiver. Prior compact Haar Ward identities,
+Peter–Weyl, Casimir calculus and Wilson/Balaban mathematics retain
+their provenance. New source-specific synthesis: weighted normal and
+Casimir correction with nonnegative local budget, plus exact terminal
+mark transport on the original coupled path. No mass-gap claim.
+
+**PM17.** Use the actual faithful unitary representation rho, normalized
+real Frobenius inner product and its induced Lie metric. The full original
+weighted star r=sum c_p v_p, B=sum c_p, z=<rho(U),r>, X=B-z has tangent
+projection T and residual normal N=r-z rho(U)-T. The based plaquette
+orientation is chosen so that <rho(U),v_p>=Re tr_rho P_p.
+Put P=sum_(p<q)c_p c_q(1-<v_p,v_q>). Then exactly
+
+    ||grad_e S||^2=||T||^2,
+    Q0=X^2+2P+||N||^2=2 B X-||grad_e S||^2.
+
+The matrix Casimir C=-sum v_a^2 in an induced orthonormal Lie basis
+is positive semidefinite, commutes with rho and has normalized trace
+d=dim G. No irreducibility assumption. Put Lambda=||C||op and
+Z_e=sum c_p Re tr_rho[C(I-P_p)]. The Hermitian part of I-P_p is
+positive semidefinite, so 0<=Z_e<=Lambda X. The literal link Laplacian
+is Delta_e S=d B-Z_e. Thus with h_e=||grad_e S||^2-Delta_e S,
+
+    Q_e=Q0+Lambda X-Z_e,
+    0<=Q_e<=(2 B+Lambda)X,
+    Q_e+h_e+d B=(2 B+Lambda)X.                   (PM17)
+
+For irreducible rho, C=d I and the correction Lambda X-Z_e vanishes.
+For defining SU2, the residual normal also vanishes, recovering PM10.
+All six actual weighted staples and their noncommuting products remain.
+
+For the PM10 direction a_e (spatial u(t), temporal
+-(u(t)+u(t+1))/2) put w_e=a_e/(2 B_e+Lambda),
+K_u=sum w_e Q_e, L_u=sum w_e Delta_e. The complete plaquette incidence
+is 4u(t) on spatial and zero on temporal plaquettes. Haar Ward gives
+
+    4s Cov_s(W,A_u)=-Cov_s(W,K_u)-E_s[L_u W].     (PM17a)
+
+The last term is exact for a smooth original W; no sign assumed for
+the signed stress K_u or its covariance. No independent star law.
+
+**PM18.** Take u=1 and transport the literal endpoint mark H_beta
+backwards in s on the finite Peter–Weyl span of its original raw
+link support, not on an independently normalized model. Let
+
+    dH_s/ds = L_1(s) H_s/(4s),  H_s|_(s=beta)=H_beta.
+
+The link Laplacians commute, the coefficients are deterministic,
+and translation, reflection and gauge action commute with this
+transport. It is exact on finite character/spin-network spans,
+including repeated-link words and mixed Casimirs. Time-extended
+marks require the original BC5 disjoint-support and reflected
+transfer admission. This signed heat equation is NOT a bounded
+backwards evolution on arbitrary L2; never assume that.
+
+For two disjoint reflected placements of H_s, the link product
+rule has no mixed derivative since their link supports are
+disjoint. Each original signed product W_s (D,E,M) obeys
+W'_s=L_1 W_s/(4s). Therefore its full derivative on the original
+law cancels the Ward contact identically:
+
+    d_s E_s W_s = -Cov_s(W_s,K_1)/(4s).           (PM18a)
+
+The terminal mark is unchanged; the constant epsilon=D_beta/16
+now works for R=(E+epsilon)/(M+epsilon), M=D+E/4:
+
+    (log R)'=-Cov_s(W_E-R W_M,K_1)/(4s(E+epsilon)).
+
+No varying scalar regularizer or common Casimir/length restriction
+is needed on this moving finite-span mark route. All reflected
+positivity assumptions and original signed placements remain.
+
+For s_min=a^k0 and beta comparable to log(1/a), the integrated
+absolute coefficient of each spatial Laplacian is at most
+log(beta/s_min)/(16 beta), and that of a temporal Laplacian at most
+log(beta/s_min)/(48 beta). Thus if the sum of absolute individual
+link Casimir eigenvalues on each component is uniformly bounded,
+and the sum of component sup norms has the original polynomial
+cap, the transported mark has the same polynomial cap (constant
+may depend on k0). The original BA94/AS anchor applies when its
+actual separated support, calibration and uniform cap admissions
+hold; the raw small-s differentiation comparison at s_min uses
+the mark frozen at H_smin. Growing Casimir/support complexity
+requires its own cap: no extension to arbitrary dense calibrated
+words or a global backwards heat equation is implied. PM16's
+stronger weak-spatial interval remains at its stated SU2 scope.
+
+If a positive endpoint witness and those original anchor and
+positivity guards hold, the last passage from 1/2 to 1/4 again has
+the exact signed stress integral log 2. Existing slow-slot
+compression may be used only with its original support/cap
+guards, including these transported marks. The surviving
+collective integral still needs strict exclusion on the physical
+calendar, or the direct isotropic P.408 alternative. Neither
+normal positivity nor contact cancellation establishes its sign.
+
+Evidence: local Python/SymPy checker
+[check_ym_general_compensated_stress.py](../../scripts/check_ym_general_compensated_stress.py),
+915 exact assertions PASS, executed Git blob
+df41fbc7cb7e01b714997b6b4642e91d91702fab. Four actual compact-matrix
+representation fixtures (defining SU2/SU3 and each plus a trivial
+summand), rational weighted six-staple projections, exact Casimir
+and incidence checks on side-three periodic 4D graph, symbolic
+mixed-contact cancellation. These are not full continuous Wilson
+equilibrium, an isotropic bound, or a kernel proof. Scalar Lean
+identities source-written, kernel unchecked. Both Clay flags false.

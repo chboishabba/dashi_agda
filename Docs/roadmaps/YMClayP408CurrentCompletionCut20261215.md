@@ -520,3 +520,19 @@ and finite-kernel checks PASS, executed blob
 bccad372b1cf3059ff1a97b4fdbdab1e83c8ea66. Scalar Lean unchecked;
 no CI/master mutation, new continuous simulation, or independent
 acceptance. Both Clay flags false.
+
+
+### PM17–18 supplement (15 December, entry 2ac05635)
+
+The existing [PM17–18 owner](../physics/YMClayP408PhysicalMarkedScore20261215.md)
+extends the original signed Ward route to faithful reducible unitary
+representations using exact full normal/Casimir stress, and cancels
+moving mark contacts on finite Peter–Weyl spans via terminal-value
+transport. No independent star carrier or new compulsory gate.
+The original literal endpoint is unchanged. Backwards transport
+requires the stated separated support, positivity and polynomial
+cap guards; general growing calibrated words are not promoted.
+915 local exact algebra assertions passed; scalar Lean source
+written, kernel unchecked. The surviving signed collective
+physical margin and its uniformity remain L5.b/c OPEN. Both
+Clay flags false; no change to separate A/C or acceptance scopes.

@@ -154,4 +154,31 @@ theorem weakCrossingExcluded (D E eps : ℝ)
     (hD : D ≤ eps) (hE : 0 ≤ E) :
     (D+E/4+eps)/2 ≤ E+eps := by linarith
 
+
+
+/-- PM17 weighted complete compact-group stress. Geometric normal
+projection and the representation Casimir bound are analytical. -/
+theorem completeCasimirWard (B X force Z dim lam Q0 h : ℝ)
+    (hq : Q0 = 2*B*X-force)
+    (hh : h = force-dim*B+Z) :
+    (Q0+lam*X-Z)+h+dim*B=(2*B+lam)*X := by
+  rw [hq, hh]
+  ring
+
+theorem completeCasimirStressBudget (B X force Z lam Q0 : ℝ)
+    (hq : Q0 = 2*B*X-force) (h0 : 0 ≤ Q0)
+    (hf : 0 ≤ force) (hz : 0 ≤ Z) (hz1 : Z ≤ lam*X) :
+    0 ≤ Q0+lam*X-Z ∧ Q0+lam*X-Z ≤ (2*B+lam)*X := by
+  constructor
+  · linarith
+  · rw [hq]
+    linarith
+
+/-- PM18 scalar product-contact cancellation with different Casimirs.
+The disjoint-link product rule and moving finite-span transport are
+analytical; no uniform physical attenuation follows. -/
+theorem movingDistinctContact (f g lf lg wf wg k : ℝ) :
+    -k*(wf*lf*f*g+wg*lg*f*g) +
+      k*(wf*lf*f*g+wg*lg*g*f) = 0 := by ring
+
 end DASHI.YM.PhysicalMarkedScore
