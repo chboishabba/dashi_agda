@@ -103,7 +103,7 @@ function engine(){
   const s=source(C,n,X),depth=opts.depth??n/3,cap=opts.nodes??100000,mode=opts.mode??"guard",scan=opts.scan??24;
   ck(Number.isInteger(depth)&&depth>=0&&depth<=n/3,"depth");
   const Rset=new Set(R),proofs=[],exact=new Map(),buckets=Array.from({length:n},()=>[]),anchors=Array.from({length:n+1},()=>[]);
-  const T={nodes:0,choices:0,proofEdges:0,guards:0,exactHits:0,guardHits:0,guardChecks:0,guardWords:0,maxDepth:0,cap,depth,imported:0,importEdges:0,eligibleImported:0,importHits:0,backjumps:0,meetCalls:0,meetNodes:0,meetScans:0,meetEdges:0,meetRefusals:0,meetWitnesses:0,hitDP:0,hitRowsSaved:0,meetHitDP:0,meetHitRowsSaved:0,weldCalls:0,weldNodes:0,weldRefusals:0,weldWitnesses:0,weldCuts:0,weldChecks:0,weldScans:0,weldQuotientHits:0,weldComponentSplits:0,weldSeparatorCuts:0,weldSeparatorProfiles:0,weldComponentScans:0,weldComponentIncidences:0,weldSeparatorChecks:0,weldSeparatorJoins:0,weldSeparatorSupportChecks:0,weldQuotientChecks:0,weldLocalReplays:0,weldQuotientReplays:0};
+  const T={nodes:0,choices:0,proofEdges:0,guards:0,exactHits:0,guardHits:0,guardChecks:0,guardWords:0,maxDepth:0,cap,depth,imported:0,importEdges:0,eligibleImported:0,importHits:0,backjumps:0,meetCalls:0,meetNodes:0,meetScans:0,meetEdges:0,meetRefusals:0,meetWitnesses:0,hitDP:0,hitRowsSaved:0,meetHitDP:0,meetHitRowsSaved:0,weldCalls:0,weldNodes:0,weldRefusals:0,weldWitnesses:0,weldCuts:0,weldChecks:0,weldScans:0,weldQuotientHits:0,weldComponentSplits:0,weldSeparatorCuts:0,weldSeparatorProfiles:0,weldComponentScans:0,weldComponentIncidences:0,weldSeparatorChecks:0,weldSeparatorJoins:0,weldSeparatorSupportChecks:0,weldQuotientChecks:0,weldLocalReplays:0,weldQuotientReplays:0,weldDemandChecks:0,weldDemandCrossings:0,weldDemandWork:0,weldDemandRowChecks:0,weldDemandProofs:0};
   const seed=opts.seed??369,hash=j=>Math.imul((j+1)^seed,0x9e3779b1)>>>0;
   function index(r,entry){
    if(mode==="guard")buckets[r].push(entry);
@@ -156,17 +156,18 @@ function engine(){
    const we=opts.weldEvery??0,wt=opts.weldTotal??0;
    if(WELD&&depth===n/3&&we>0&&Y.length>=(opts.weldMin??1)&&Y.length%we===0&&T.weldNodes<wt&&T.weldCalls<(opts.weldCalls??Infinity)){
     T.weldCalls++;
-    const q=WELD.solve(C,n,X,prior,facade(prior),{pins:Y,nodes:Math.min(opts.weldCap??64,wt-T.weldNodes),escape:true,escapeOnly:true,escapeSplit:true,escapeLimit:opts.weldLimit??32,preferIncumbent:true,quotient:opts.weldQuotient===true,factor:opts.weldFactor===true,separator:opts.weldSeparator===true,separatorWidth:opts.weldSeparatorWidth??1,separatorMaxRows:opts.weldSeparatorMaxRows??42,separatorCandidates:opts.weldSeparatorCandidates??8,separatorTries:opts.weldSeparatorTries??12});
-    T.weldNodes+=q.T.nodes;T.weldQuotientHits+=q.T.quotientHits||0;T.weldComponentSplits+=q.T.componentSplits||0;T.weldSeparatorCuts+=q.T.separatorCuts||0;T.weldSeparatorProfiles+=q.T.separatorProfiles||0;T.weldComponentScans+=q.T.componentScans||0;T.weldComponentIncidences+=q.T.componentIncidences||0;T.weldSeparatorChecks+=q.T.separatorChecks||0;T.weldSeparatorJoins+=q.T.separatorJoins||0;T.weldSeparatorSupportChecks+=q.T.separatorSupportChecks||0;T.weldQuotientChecks+=q.T.quotientChecks||0;T.weldScans+=q.T.escapeScans+q.T.escapeSupportChecks+q.T.escapeRowChecks;
+    const q=WELD.solve(C,n,X,prior,facade(prior),{pins:Y,nodes:Math.min(opts.weldCap??64,wt-T.weldNodes),escape:true,escapeOnly:true,escapeSplit:true,escapeLimit:opts.weldLimit??32,preferIncumbent:true,quotient:opts.weldQuotient===true,factor:opts.weldFactor===true,separator:opts.weldSeparator===true,separatorWidth:opts.weldSeparatorWidth??1,separatorMaxRows:opts.weldSeparatorMaxRows??42,separatorCandidates:opts.weldSeparatorCandidates??8,separatorTries:opts.weldSeparatorTries??12,guardLimit:opts.weldDemandGuards??128,crossLimit:opts.weldDemandCrossLimit??256,work:opts.weldDemandWork});
+    T.weldNodes+=q.T.nodes;T.weldDemandChecks+=q.T.crossChecks||0;T.weldDemandWork+=q.T.work||0;T.weldDemandRowChecks+=q.T.guardRowChecks||0;T.weldDemandProofs+=q.demand?q.demand.learned.length:0;T.weldQuotientHits+=q.T.quotientHits||0;T.weldComponentSplits+=q.T.componentSplits||0;T.weldSeparatorCuts+=q.T.separatorCuts||0;T.weldSeparatorProfiles+=q.T.separatorProfiles||0;T.weldComponentScans+=q.T.componentScans||0;T.weldComponentIncidences+=q.T.componentIncidences||0;T.weldSeparatorChecks+=q.T.separatorChecks||0;T.weldSeparatorJoins+=q.T.separatorJoins||0;T.weldSeparatorSupportChecks+=q.T.separatorSupportChecks||0;T.weldQuotientChecks+=q.T.quotientChecks||0;T.weldScans+=q.T.escapeScans+q.T.escapeSupportChecks+q.T.escapeRowChecks;
     const v=WELD.replay(C,n,X,prior,facade(prior),q);T.weldCuts+=v.cuts;T.weldChecks+=v.checks;T.weldLocalReplays+=v.componentReplays||0;T.weldQuotientReplays+=v.quotientReplays||0;
     if(q.status==="WITNESS"){
      let p=q.proof;while(p.kind==="branch"||p.kind==="escape-split")p=p.children.at(-1).proof;
      const W=p.W,ext=W.filter(j=>!X.includes(j));ck(W.length===n/3&&new Set(W.flatMap(j=>C[j])).size===n,"weld witness");T.weldWitnesses++;return {kind:"witness",W,Y:ext};
     }
     if(q.status==="REFUSED"){
-     const id=proofs.length,r=[...ids(U)][0],neg=(bit(n)-1n)^P,entry={id,pos:P,neg,rel:0n,limit:n/3};
-     proofs.push({kind:"welded",r,steps:[],pos:P.toString(16),neg:neg.toString(16),rel:"0",limit:n/3,state:P.toString(16),baseCount:priorCount,endpoint:q});
-     T.guards++;T.guardWords+=n;T.weldRefusals++;
+     const id=proofs.length,pos=v.crossing?BigInt("0x"+v.crossing.pos):P,neg=v.crossing?BigInt("0x"+v.crossing.neg):(bit(n)-1n)^P,r=[...ids(neg)][0],entry={id,pos,neg,rel:0n,limit:n/3};
+     ck(sub(pos,P)&&!(neg&P),"weld crossing carrier");
+     proofs.push({kind:"welded",scope:v.crossing?"crossing":"exact",r,steps:[],pos:pos.toString(16),neg:neg.toString(16),rel:"0",limit:n/3,state:P.toString(16),baseCount:priorCount,endpoint:q});
+     T.guards++;T.guardWords+=pop(pos)+pop(neg);T.weldRefusals++;if(v.crossing)T.weldDemandCrossings++;
      if(mode!=="none")exact.set(P,entry);index(r,entry);return {kind:"refused",id};
     }
    }
@@ -245,15 +246,20 @@ function engine(){
   for(let i=0;i<out.proofs.length;i++){
    const p=out.proofs[i],r=p.r;ck(Number.isInteger(r)&&r>=0&&r<n,"pivot");
    if(p.kind==="welded"){
-    const receiver=Weld||(typeof require==="function"?require("./check_pnp_bidi_endpoint_guard_weld_20261215.js"):null);
+    const q=p.endpoint;
+    const ordinary=()=>require("./check_pnp_bidi_endpoint_guard_weld_20261215.js");
+    const receiver=q.demand?(Weld?.demandReceiver?Weld:typeof require==="function"?require("./check_pnp_bidi_global_payment_demands_20261215.js").engine(require("./check_pnp_bidi_watched_requirements_20261214.js"),ordinary()):null):Weld||(typeof require==="function"?ordinary():null);
     ck(receiver&&Number.isInteger(p.baseCount)&&p.baseCount>=0&&p.baseCount<=i,"weld prior DAG");
     const prefix=out.proofs.slice(0,p.baseCount),P=parsed(p.state),neg=parsed(p.neg),pos=parsed(p.pos);
-    ck(p.limit===n/3&&p.rel==="0"&&same(P,pos)&&P.size%3===0&&P.size+neg.size===n&&disjoint(P,neg)&&[...P,...neg].every(r=>r>=0&&r<n)&&neg.has(r),"weld exact carrier");
-    const q=p.endpoint;ck(q.status==="REFUSED"&&Array.isArray(q.pins)&&q.pins.every(j=>!inc.has(j)),"weld original pins");
+    ck(p.limit===n/3&&p.rel==="0"&&P.size%3===0&&[...P,...pos,...neg].every(r=>r>=0&&r<n)&&neg.has(r)&&[...pos].every(r=>P.has(r))&&disjoint(P,neg),"weld carrier");
+    if(p.scope!=="crossing")ck(same(P,pos)&&P.size+neg.size===n,"weld exact carrier");
+    if(q.demand)ck(Array.isArray(q.bank)&&q.bank.length===C.length&&new Set(q.bank).size===C.length&&q.bank.every(j=>Number.isInteger(j)&&j>=0&&j<C.length),"unrestricted demand bank");
+    ck(q.status==="REFUSED"&&Array.isArray(q.pins)&&q.pins.every(j=>!inc.has(j)),"weld original pins");
     const paid=q.pins.flatMap(j=>C[j]);ck(paid.length===P.size&&same(new Set(paid),P),"weld paid rows");
     const v=receiver.replay(C,n,X,prefix,{replay:(c,m,x,o)=>{
      ck(c===C&&m===n&&x===X&&o.proofs===prefix&&o.status==="UNKNOWN","weld validated prefix");return {guards:prefix.length,edges:0};
     }},q);
+    if(p.scope==="crossing")ck(v.crossing&&same(pos,parsed(v.crossing.pos))&&same(neg,parsed(v.crossing.neg)),"weld crossing proof");
     G.push({pos,neg,rel:new Set(),limit:n/3});edges+=v.checks+v.cuts;nestedLocal+=v.componentReplays||0;nestedQuotients+=v.quotientReplays||0;continue;
    }
    if(p.kind==="endpoint"){
