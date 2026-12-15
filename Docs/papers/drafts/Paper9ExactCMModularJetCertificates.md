@@ -2811,3 +2811,10 @@ The decimal subgroup 1+9Z_3 gives exact mixed-depth orbit and character readout 
 Actual prime quotient fixed-space ranks recover splitting degrees and integer Euler denominator, including characteristic-dividing cycle lengths. Original p13 2+2 and GF(3^9) 9-cycle; S3 cubic standard local Artin factor P/(1-t), bad-prime and global analytic attachment separate. Exact independent factors and determinant reference: 23,920 checks, 1,412 squarefree cases and 422 non-squarefree refusals.
 
 [Proof and verification](../../proofs/Portfolio87CommonCarrierPrimitiveOrbits20261215.md#5-actual-arithmetic-carrier-frobenius-fixed-space-nullities-recover-local-splitting).
+
+
+### Portfolio89 — actual cyclotomic common carrier (15 December 2026)
+
+Actual arithmetic Frobenius at p!=3, factor-degree histogram, decimal carry, p=3 nonreduced ring, exact no-equivariant-retraction and normalized trace defect. Independent marked FM and absolute base remain open.
+
+[Proof and verification](../../proofs/Portfolio89CyclotomicCarrier20261215.md).

@@ -2397,3 +2397,10 @@ Carrier-first TOE gains a precisely bounded instance: one common ternary decimal
 Original finite arithmetic Frobenius is a second same-object local realization of common discrete/orbit/spectral geometry, beyond labelled stage-graph examples. It determines splitting invariants, not the original higher carrier. Separate physical and global derived admissions.
 
 [Proof and verification](../../../proofs/Portfolio87CommonCarrierPrimitiveOrbits20261215.md#5-actual-arithmetic-carrier-frobenius-fixed-space-nullities-recover-local-splitting).
+
+
+### Portfolio89 — actual cyclotomic common carrier (15 December 2026)
+
+One genuine cyclotomic tower now realizes common local arithmetic/spectral observations with precise compatibility and no-retraction boundaries. Original physical and computational endpoints remain independent.
+
+[Proof and verification](../../../proofs/Portfolio89CyclotomicCarrier20261215.md).

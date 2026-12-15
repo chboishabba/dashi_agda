@@ -1269,3 +1269,10 @@ Extend original signed SSP, zero/zeta phase and indexed stage without a new carr
 Actual finite étale Frobenius fixed-space inversion, beyond diagnostic stage phases, recovers local splitting-degree histogram. Original p13 biquadratic and GF(3^9) donors matched; global arithmetic realization and original filtered comparison remain open.
 
 [Proof and verification](../../proofs/Portfolio87CommonCarrierPrimitiveOrbits20261215.md#5-actual-arithmetic-carrier-frobenius-fixed-space-nullities-recover-local-splitting).
+
+
+### Portfolio89 — actual cyclotomic common carrier (15 December 2026)
+
+Actual global cyclotomic tower produces all prime-local observers. Non-split decimal phase extension and wild Frobenius no-retraction show why retained derived directions are necessary. No universal base or physical identity.
+
+[Proof and verification](../../proofs/Portfolio89CyclotomicCarrier20261215.md).

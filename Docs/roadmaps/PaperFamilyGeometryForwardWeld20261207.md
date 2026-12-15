@@ -902,3 +902,10 @@ Pass87 official 41-statement verification, exact external rational ABC degree in
 
 
 Pass87 arithmetic supplement (after concurrent pass88): 23920 exact checks, 1412 squarefree and 422 non-squarefree refusals. Actual Frobenius fixed-space inversion recovers local splitting-degree histogram and determinant including characteristic-dividing cycle lengths; original p13 and GF3^9, S3 local Artin. [Proof](../proofs/Portfolio87CommonCarrierPrimitiveOrbits20261215.md#5-actual-arithmetic-carrier-frobenius-fixed-space-nullities-recover-local-splitting). No global/physical promotion.
+
+
+### Portfolio89 — actual cyclotomic common carrier (15 December 2026)
+
+Pass89 actual cyclotomic global carrier K_n=Q(zeta_(3^n)), all prime-local reductions, exact sign/phase/decimal carry, shared exponent and non-split extension. At 3 original mod3 ramified tower has no Frobenius-equivariant retraction, and exact normalized trace defect. Arithmetic original bounded FM replay and two-generator phase repair recovered; AP199 UNKNOWN_RESOURCE. 42125 V8 and 29605 independent local SymPy checks. No absolute base or endpoint promotion.
+
+[Proof and verification](../proofs/Portfolio89CyclotomicCarrier20261215.md).

@@ -1141,3 +1141,10 @@ For M=3^N the exact uniform orbit phase histogram is the coset B+<9B>, each resi
 Actual GF(3^9) Frobenius orbit length nine and sixth iterate three 3-cycles recovered from fixed-space dimensions even in characteristic three. Distinguish phase repetition from actual arithmetic Frobenius; no authentic Monster action or global arithmetic identity.
 
 [Proof and verification](../../proofs/Portfolio87CommonCarrierPrimitiveOrbits20261215.md#5-actual-arithmetic-carrier-frobenius-fixed-space-nullities-recover-local-splitting).
+
+
+### Portfolio89 — actual cyclotomic common carrier (15 December 2026)
+
+Actual 3-power cyclotomic group coordinates sign × phase × decimal fibre are non-split, with explicit carry. At ramified prime 3 Frobenius rank and retained trace defect replace the étale orbit assumption. No Monster promotion.
+
+[Proof and verification](../../proofs/Portfolio89CyclotomicCarrier20261215.md).
