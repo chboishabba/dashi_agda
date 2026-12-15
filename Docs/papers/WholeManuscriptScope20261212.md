@@ -1,5 +1,10 @@
 # Whole-manuscript scope and source reconciliation — pass 55
 
+## 15 December — controlling hybrid cognition synchronization
+
+The [controlling hybrid cognition roadmap](https://github.com/chboishabba/dashi_agda/blob/ee753e8128d2fc8afd0618eb0f604fc3e8fe0072/Docs/roadmaps/X369PlatonicJEPAExternalTeacherTOEWeld20261201.md) reconciles the actual language, embodied, PNF, geometric and packed native owners with [Paper 8](live/Paper8UnificationDraft.md), [Paper 9](drafts/Paper9ExactCMModularJetCertificates.md) and [Paper 10](drafts/Paper10SignedCyclotomicMonsterDraft.md). Pass 96–97 charged duality is a donor for hidden distinctions, not a cognitive/cohomology identification. No separate portfolio pass or new theorem claim: H1–H5 execution implementation, H6 independent acceptance; no other manuscript endpoint promotion or dependency on Clay completion.
+
+
 ### Portfolio pass 67 — 13 December 2026
 
 Pass67: complete energy-clock allocation, Gevrey product receiver, exact cubic correction norm, cyclotomic trace Parseval, constructive actual cycle witnesses and conditional retained floor. Current specialist owner and LILA host/physical distinction preserved. Historical/coauthored scope unchanged.
