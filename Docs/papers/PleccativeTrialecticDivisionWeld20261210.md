@@ -439,3 +439,9 @@ Use actual #1597 joint polynomial rank and exact projective dual-line population
 ### Portfolio pass 77 — released demand and cut-stable phase deficit (14 December 2026)
 
 On fixed actual coefficient chart and selected joint rank r, dual s annihilating the nonconstant edit matrix E retains its histogram up to known constant shift. Rank d of E certifies (3^(r-d)-1)/2 nonzero projective line reuses. Actual #1597 95-state polynomial edit x0 in phase0: four of13 line histograms unchanged, nine changed, verified via separate actual63-block convolutions. Original witness/measure/chart transport and native cache lifecycle remain separate. No physical, original reel or Monster promotion. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/1b6e6566d69b85a1c0f87333c064ae01150195ba/Docs/proofs/Portfolio77ReleasedDemandContrastStability20261214.md).
+
+### Portfolio pass 88 — joint arithmetic shadows (15 December 2026)
+
+Mixed-depth common decimal transport X+9uX has exact orbit period 3^D and spectral phase histogram B+<9B> modulo 3^N, with uniform multiplicity 3^D/order(9B). The retained character condition 9B=0 is a joint conductor constraint, not the intersection of separate marginal character-survival conditions. This connects the original phase/conductor receiver to a concrete arithmetic common-history negative control; the (1,-1) frequency of (1,1) modulo 27 survives while both individual frequencies cancel. No identification with original reel division, guarded stage semantics, native implementation or absolute Frobenius. Existing original attribution and conductor distinctions retained.
+
+[Cross-portfolio proof and exact test scope](https://github.com/chboishabba/dashi_agda/blob/29a220be5cf9815e28d0dfbc418492bb6cce9cd9/Docs/proofs/Portfolio88JointDecimalSpectralTransport20261215.md).
