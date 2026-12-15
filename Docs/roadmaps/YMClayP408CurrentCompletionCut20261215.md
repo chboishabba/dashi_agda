@@ -1102,3 +1102,19 @@ or original sufficient P.408 exclusion remains open. D uses pi_ell,
 TG142 reflected attainment is not full overlap residual equality.
 49 exact assertions PASS, blob 0ae47248cb9cc817f226d33b29953b9ab9844bfe.
 No continuum, all-group or kernel/CI qualification. Both flags false.
+
+## GB12 — exact vacuum-pinning scope and simultaneous-pad countercontrol
+
+[Analytical owner](../physics/YMClayP408VacuumPadSelection20261215.md).
+One-sided fixed-other-pad Perron selection supplied at fixed cutoff
+with explicit relative reference ratio, not uniform ordered-limit
+control. Equal growing pads select maximum visible eigenvalue product
+(minimum sum of endpoint energies), not necessarily the vacuum.
+Four-state strictly positive transfer has a uniform vacuum gap but
+collapsing joint-pad relative contrast along a varying near-degenerate
+excited pair. Not an original Wilson counterexample. Keep the actual
+mesh-first folded P.408 law and same-H vacuum correspondence; no new
+mandatory purification, all-pairs floor or observer programme.
+1104 exact rational assertions PASS, executed blob
+2856b549b47547a9aba1cd8657e42a55a5324d99.
+B2/L5 open; both Clay flags false. No kernel, CI or physical gap.

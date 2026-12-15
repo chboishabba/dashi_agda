@@ -3559,6 +3559,13 @@
       "result": "TG142 anisotropic trajectory excluded by equal coupling and fixed physical clock. Same finite Z2 strip isotropic substitution yields E/D~t^-4 for P-Q at b=2,p=0,1,2, but near-degenerate excited pair persists. Actual marked far share or alternative original P408 exclusion remains open; no new compulsory observer.",
       "checks": 49,
       "blob": "0ae47248cb9cc817f226d33b29953b9ab9844bfe"
+    },
+    "latestVacuumPadGB12": {
+      "entryHead": "debb26f640a120ac18495d9223702d5b13eddb9f",
+      "scope": "fixed-cutoff Perron selection and finite positive transfer countercontrol, not original Wilson gap",
+      "result": "One-sided fixed-other-pad limit pins vacuum with explicit nonuniform reference ratio. Simultaneous equal pads maximize visible eigenvalue product, not necessarily a vacuum transition; positive four-state uniformly vacuum-gapped family has E/D tending to zero. Preserve mesh-first original folded calendar and same-H receiver, no new purification gate. B2/L5 unchanged.",
+      "checks": 1104,
+      "blob": "2856b549b47547a9aba1cd8657e42a55a5324d99"
     }
   },
   "latestTemporalAnchorShellAS20261215": {
