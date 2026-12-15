@@ -32,7 +32,7 @@ function engine(){
   return {C,n,X,M,post,conflict,G,index,stats,release};
  }
  function solve(C,n,X,inventory,F,opts={}){
-  const s=prepare(C,n,X,inventory,F),cap=opts.nodes??10000,T={nodes:0,rowScans:0,guardChecks:0,supportChecks:0,guardDeleted:0,guardRefusals:0,empty:0,branches:0,maxDepth:0,unit:0,escapeScans:0,escapeSupportChecks:0,escapeRowChecks:0,escapeDeleted:0,escapeRefusals:0,escapePasses:0,escapeSplits:0,escapeSplitBranches:0,quotientHits:0,quotientExact:0,quotientDominance:0,quotientChecks:0,quotientStores:0,quotientDropped:0,componentScans:0,componentIncidences:0,componentSplits:0,componentResidueRefusals:0,componentNodes:0,componentMemoHits:0,componentProofs:0,separatorChecks:0,separatorCuts:0,separatorProfiles:0,separatorJoins:0,separatorWitnesses:0,separatorRefusals:0,separatorUnknown:0};
+  const s=prepare(C,n,X,inventory,F),cap=opts.nodes??10000,T={nodes:0,rowScans:0,guardChecks:0,supportChecks:0,guardDeleted:0,guardRefusals:0,empty:0,branches:0,maxDepth:0,unit:0,escapeScans:0,escapeSupportChecks:0,escapeRowChecks:0,escapeDeleted:0,escapeRefusals:0,escapePasses:0,escapeSplits:0,escapeSplitBranches:0,quotientHits:0,quotientExact:0,quotientDominance:0,quotientChecks:0,quotientStores:0,quotientDropped:0,componentScans:0,componentIncidences:0,componentSplits:0,componentResidueRefusals:0,componentNodes:0,componentMemoHits:0,componentProofs:0,separatorChecks:0,separatorCuts:0,separatorProfiles:0,separatorJoins:0,separatorWitnesses:0,separatorRefusals:0,separatorUnknown:0,separatorSupportChecks:0,separatorUnsupported:0,separatorDeferred:0,separatorAcquired:0,separatorResidueProfiles:0};
   const seed=opts.seed??369,hash=j=>Math.imul((j+1)^seed,0x9e3779b1)>>>0;
   // The backward requirements are all original rows exactly once. A forward
   // guard becomes a forbidden simultaneous support of its requirements.
@@ -199,29 +199,56 @@ function engine(){
     const ps=[];
     for(let i=0;i<2**seams.length;i++){
      let B=0n;for(let t=0;t<seams.length;t++)if(i>>t&1)B|=bit(seams[t]);
-     let V=0n;for(const j of ids(b.A))if(sub(s.M[j],b.U|B))V|=bit(j);
-     const p=local(b.U|B,V);T.separatorProfiles++;ps.push({B:B.toString(16),proof:p});
+     const residue=pop(b.U|B)%3!==0;
+     if(residue)T.separatorResidueProfiles++;
+     T.separatorProfiles++;ps.push({B:B.toString(16),proof:{kind:residue?"local-total-residue":"unknown"}});
     }
     profiles.push({rows:[...ids(b.U)],profiles:ps});
    }
-   function join(allow){
-    let D=new Map([[0n,[]]]);
-    for(const b of profiles){
+   // Two directions on the SAME seam mask. Prefix acquires disjoint
+   // payments, suffix supplies the missing exact endpoint payment.
+   function messages(allow){
+    const F=[new Map([[0n,[]]])],B=Array.from({length:profiles.length+1},()=>new Set());
+    B[profiles.length].add(0n);
+    for(let k=0;k<profiles.length;k++){
      const N=new Map();
-     for(const [a,trace] of D)for(let i=0;i<b.profiles.length;i++){
-      const p=b.profiles[i],B=hex(p.B);T.separatorJoins++;
-      if((a&B)||!allow(localStatus(p.proof)))continue;
-      const k=a|B;if(!N.has(k))N.set(k,trace.concat(i));
+     for(const [a,trace] of F[k])for(let i=0;i<profiles[k].profiles.length;i++){
+      const p=profiles[k].profiles[i],b=hex(p.B);T.separatorJoins++;
+      if((a&b)||!allow(localStatus(p.proof)))continue;
+      const h=a|b;if(!N.has(h))N.set(h,trace.concat(i));
      }
-     D=N;
+     F.push(N);
     }
-    return D.get(seam);
+    for(let k=profiles.length-1;k>=0;k--)for(const a of B[k+1])for(const p of profiles[k].profiles){
+     const b=hex(p.B);T.separatorJoins++;
+     if(!(a&b)&&allow(localStatus(p.proof)))B[k].add(a|b);
+    }
+    const support=profiles.map((g,k)=>g.profiles.flatMap((p,i)=>{
+     if(!allow(localStatus(p.proof)))return [];
+     const b=hex(p.B);
+     for(const a of F[k].keys()){T.separatorSupportChecks++;if(!(a&b)&&B[k+1].has(seam^(a|b)))return [i];}
+     return [];
+    }));
+    return {trace:F.at(-1).get(seam),support};
    }
-   const witness=join(z=>z==="WITNESS"),possible=witness||join(z=>z!=="REFUSED");
-   const z=witness?"WITNESS":possible?"UNKNOWN":"REFUSED";
-   const out={kind:"separator",seam:seams,groups:profiles,status:z};
+   // Group order preserves the local proof DAG's postorder. An unsupported
+   // profile can never gain possible support as unknowns become resolved.
+   // Keep it UNKNOWN, never promote absence of acquisition to refusal.
+   let possible=messages(z=>z!=="REFUSED"),known=messages(z=>z==="WITNESS");
+   for(let k=0;k<profiles.length&&possible.trace&&!known.trace;k++)for(let i=0;i<profiles[k].profiles.length&&possible.trace&&!known.trace;i++){
+    const p=profiles[k].profiles[i];
+    if(p.proof.kind!=="unknown"||!possible.support[k].includes(i))continue;
+    const b=groups[k],B=hex(p.B);let V=0n;for(const j of ids(b.A))if(sub(s.M[j],b.U|B))V|=bit(j);
+    p.proof=local(b.U|B,V);T.separatorAcquired++;
+    possible=messages(z=>z!=="REFUSED");known=messages(z=>z==="WITNESS");
+   }
+   for(let k=0;k<profiles.length;k++)for(let i=0;i<profiles[k].profiles.length;i++)if(profiles[k].profiles[i].proof.kind==="unknown"){
+    T.separatorDeferred++;if(!possible.support[k].includes(i))T.separatorUnsupported++;
+   }
+   const witness=known.trace,z=witness?"WITNESS":possible.trace?"UNKNOWN":"REFUSED";
+   const out={kind:"separator",seam:seams,groups:profiles,status:z,possibleSupport:possible.support,definiteSupport:known.support};
    if(witness){out.join=witness;out.K=witness.flatMap((i,j)=>localWitness(profiles[j].profiles[i].proof));T.separatorWitnesses++;}
-   else if(possible)T.separatorUnknown++;else T.separatorRefusals++;
+   else if(possible.trace)T.separatorUnknown++;else T.separatorRefusals++;
    return out;
   }
   function inner(U,A,P,W,which){
@@ -311,6 +338,7 @@ function engine(){
    else if(p.kind==="local-ref"){
     const g=verifiedLocal.get(p.id);ck(g&&setEq(U,g.U)&&setEq(A,g.A),"local quotient");z="REFUSED";
    }else if(p.kind==="local-witness"){ck(!U.size&&p.K.length===0,"local terminal");z="WITNESS";}
+   else if(p.kind==="local-total-residue"){ck(U.size%3!==0,"local total residue");z="REFUSED";}
    else if(p.kind==="local-residue"){
     const rows=new Set(p.rows);ck(rows.size===p.rows.length&&rows.size%3!==0&&partition(U,A).some(b=>setEq(rows,b.rows)),"component residue");z="REFUSED";
    }else if(p.kind==="local-empty"){ck(U.has(p.row)&&![...A].some(j=>S[j].has(p.row)),"local empty");z="REFUSED";}
@@ -368,7 +396,19 @@ function engine(){
     }
     return states.some(a=>setEq(a,seam));
    }
+   // Independent support replay: condition each candidate profile,
+   // then re-evaluate the finite join. No use of prefix/suffix tables.
+   const support=allow=>relations.map((r,k)=>r.flatMap((b,i)=>{
+    if(!allow(b.z))return [];
+    let states=[new Set()];
+    for(let t=0;t<relations.length;t++){
+     const next=new Map();for(const a of states)for(const q of t===k?[b]:relations[t])if(allow(q.z)&&[...q.B].every(x=>!a.has(x))){
+      const v=new Set([...a,...q.B]);next.set([...v].sort((x,y)=>x-y).join(","),v);
+     }states=[...next.values()];
+    }return states.some(a=>setEq(a,seam))?[i]:[];
+   }));
    const definite=feasible(z=>z==="WITNESS"),possible=definite||feasible(z=>z!=="REFUSED"),z=definite?"WITNESS":possible?"UNKNOWN":"REFUSED";ck(z===p.status,"seam join status");
+   ck(JSON.stringify(p.possibleSupport)===JSON.stringify(support(z=>z!=="REFUSED"))&&JSON.stringify(p.definiteSupport)===JSON.stringify(support(z=>z==="WITNESS")),"seam bidi support");
    let K=[];
    if(z==="WITNESS"){
     ck(Array.isArray(p.join)&&p.join.length===relations.length,"seam trace");
