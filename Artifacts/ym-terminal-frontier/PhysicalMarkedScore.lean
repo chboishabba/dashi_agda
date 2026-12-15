@@ -212,4 +212,27 @@ angular mean linearization. Not a physical transfer loss. -/
 theorem angularFourierLoss (c : ℝ) :
     1-(c+1)/2=(1-c)/2 := by ring
 
+
+
+/-- PM25: a coherent two-quarter-turn orbit retains the cross term.
+Here g is any upper bound on the two actual gains.
+The conditional SU2 orbit and Haar comparison are analytical. -/
+theorem coherentQuarterTurnBound (g B C L M : ℝ)
+    (hp : -L+C-B+M ≤ g) (hn : -L+C-B-M ≤ g) :
+    C-B-L+|M| ≤ g := by
+  rcases le_total 0 M with h | h
+  · rw [abs_of_nonneg h]
+    linarith
+  · rw [abs_of_nonpos h]
+    linarith
+
+/-- Signed raw stress difference remains paid by the same
+positive regularizer; this scalar lemma is not a physical gap. -/
+theorem screenedRelativeError (e eps p b : ℝ)
+    (he : 0 ≤ e) (hp : 0 ≤ p) (hb : 0 ≤ b)
+    (h : 0 < eps) :
+    (p*b)/(e+eps) ≤ (p*b)/eps := by
+  apply div_le_div_of_nonneg_left (mul_nonneg hp hb) h
+  linarith
+
 end DASHI.YM.PhysicalMarkedScore

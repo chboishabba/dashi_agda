@@ -568,3 +568,25 @@ no new compulsory row, and no bound on the remaining signed
 stress integral. L5.b/c remain OPEN. 2175 exact local tests
 PASS, blob 5fc12e6a778c238df5bffd87193a54f592a4f119,
 scalar Lean source unchecked. Both Clay flags false.
+
+
+### PM25–27: actual coherent angular escape payment (entry c0e7cc27)
+
+[Existing PM owner](../physics/YMClayP408PhysicalMarkedScore20261215.md):
+conditional original parallel-link layer is a coupled S3 spin
+graph with frozen SO(4) connections and all original faces.
+Coherent plane rotations give an exact quadratic-trigonometric
+action gain. Haar change of variables and a 17-coordinate
+covering bound give a uniform original-law superpolynomial
+screen for gain >a^(-1/2), on the fixed-physical mesh-first
+calendar; the PM23 macroscopic helix lies in this screen
+throughout the PM19 strong remainder. PM27 pays the screened
+part of the literal signed PM18 integral relative to its
+original positive D_beta denominator, after Ward cancellation.
+The complement's complete centered stress integral still
+equals log2+o_mesh(1); no strict upper reserve on it proved.
+This is partial actual signed L5.b payment, not a new gate,
+uniform mass gap, or all-group/dense-word promotion.
+59,821 exact local assertions PASS, blob
+5dec4b48d21b7939ef0c664260515c420b66fdef.
+Lean scalar source unchecked. L5.b/c OPEN, both Clay flags false.

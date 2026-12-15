@@ -1495,3 +1495,267 @@ periodic sizes. Not a continuous equilibrium or continuum
 gap test. Scalar Lean source added, no local Lean/Agda
 executable found. No CI, master mutation or independent
 acceptance. No additional compulsory theorem.
+
+
+## PM25–27. Original coherent angular escape: a paid sector of the signed physical integral
+
+15 December 2026, entry c0e7cc27, mergeable on inspection.
+Continue PM19–24, TG102 HR1, TG149–151, TG177 OS1–5, TG184–186,
+P.98 RB1–4 and the actual PM18/P.408 crossing. Classical
+quaternion rotation, maximal-tree gauge choice, Haar change
+of variables, exponential Markov inequality and finite
+covering arguments are prior mathematics. Wilson DOI
+10.1103/PhysRevD.10.2445; Luescher DOI 10.1007/BF01614090.
+Preserve original Balaban/JMD/donor/reviewer provenance.
+New DASHI application: an exterior-uniform, gauge-invariant
+screen for large coherent action-improving angular orbits
+on literal parallel-link hyperplanes, with a direct
+mesh-first relative payment of their ORIGINAL signed
+moving-mark stress integral. No physical gap claim.
+
+### PM25. Complete coupled forward geometry on one parallel-link layer
+
+Defining SU2, nonaliased periodic lattice; fix spatial
+direction i and a starting coordinate x_i=l. Freeze the
+complete original complement of the parallel i-links in
+this layer, including all temporal links. Write their
+unit quaternions q_x. Each incident plaquette contains
+two such links, both starting in the SAME layer. For an
+orthogonal direction j (including time), if a=U_j(x),
+b=U_j(x+ei), its real trace is exactly
+
+ Re(q_x b q_(x+ej)^* a^*) = q_x dot O_xy q_y,
+ O_xy q = a q b^*, y=x+ej.
+
+Thus O_xy is a real orientation-preserving orthogonal
+connection. The entire nonconstant conditional log
+weight is A(q)=sum_(xy) c_xy q_x dot O_xy q_y, with
+c_xy=s for spatial j and beta for temporal j.
+All incident faces and closing seams are included.
+There is no independent-link, aligned exterior or
+Gaussian assumption. Distinct i layers are conditionally
+independent given the non-i links, though that fact is
+not needed for the following probability bound.
+
+In each hyperplane perpendicular to i choose the same
+deterministic transverse-coordinate spanning tree,
+built only from non-i links. Use its rooted frame to
+express the two ends of each q_x. Conditional product
+Haar is unchanged by these fixed left/right translations.
+Under arbitrary gauge transformation the framed q_x in
+one layer are transformed by one common SO(4) matrix
+(the two residual root SU2 transformations); framed
+O_xy transform by conjugation with that matrix. No
+tree links or non-tree closure holonomies are deleted
+from the original law.
+
+For an actual transverse spatial axis j, side L_j and
+integer m=1,...,L_j-1 define in the framed coordinates
+
+ h_x = cos(2 pi m x_j/L_j) e0 + sin(2 pi m x_j/L_j) e1,
+ v=e2.
+
+For any common O in SO(4) and theta in the circle,
+let T_(O,theta) rotate q_x through theta in the oriented
+plane (O h_x,O v), acting identically on its orthogonal
+complement. This is a simultaneous one-parameter
+orthogonal rotation on the whole layer, with the
+exterior fixed. Every fixed T is a product-Haar
+preserving bijection. The rotation family is invariant
+under the actual root-gauge conjugations because O
+ranges over SO(4). Hence the gain supremum
+
+ G_(i,l,j,m)(q)=max_(O,theta) [A(T_(O,theta)q)-A(q)]
+
+is a nonnegative gauge-invariant function of the
+original raw configuration. Maxima exist by compactness.
+The original conditional law is not replaced by an
+orbit-normalized law.
+
+For O fixed decompose q_x=r_x+p_x into its residual
+and plane components, and let J_x be the positive
+quarter-turn of p_x in the plane. Keep every actual
+connection. Define B,C,D,L,M by summing c_xy times,
+respectively,
+
+ p_x dot O_xy p_y;
+ J_x p_x dot O_xy J_y p_y;
+ p_x dot O_xy J_y p_y + J_x p_x dot O_xy p_y;
+ p_x dot O_xy r_y + r_x dot O_xy p_y;
+ J_x p_x dot O_xy r_y + r_x dot O_xy J_y p_y.
+
+Then EXACTLY
+
+ A(T_(O,theta)q)-A(q)
+   = (cos theta-1)L + sin theta M
+       + sin^2(theta)(C-B) + sin(theta)cos(theta)D.       (PM25a)
+
+This is a complete coherent nonlinear orbit difference,
+not an expansion in small plaquette deficits. In
+particular the two quarter-turns give
+
+ G >= C-B-L+|M|,       G >= -2L                          (PM25b)
+
+(the second uses theta=pi). No sign of C-B, L or M
+separately is assumed; the actual noncommuting exterior
+is retained in every coefficient.
+
+### PM26. Uniform original-law angular escape screening
+
+For any fixed candidate T and literal normalized
+conditional law mu(dq)=exp(A(q))dq/Z_ext, Haar
+change of variables gives EXACTLY
+
+ E_mu exp(A(Tq)-A(q)) = 1.
+
+Consequently mu(A(Tq)-A(q)>=t)<=exp(-t) for
+t>=0. No independence or weak-spatial comparison is
+needed and the exterior can be arbitrary.
+
+To take the supremum, use a deterministic delta-net
+on SO(4) in Frobenius norm and on the angle circle
+in circular distance. SO(4) lies in the 16-dimensional
+matrix cube, so representatives of occupied grid cells
+give at most (C/delta)^16 net points; the circle adds
+one power. For two candidates within delta, each
+rotated quaternion differs by at most 3 delta:
+conjugation by O costs at most 2||O-O'||op,
+and the angle change at most its circular distance.
+Hence each complete bond difference changes by <=6
+delta and the summed gain by <=6 beta M_l delta
+when 0<=s<=beta, where M_l counts the incident faces
+on this layer. Take delta=1/[1+6 beta M_l].
+The same deterministic net works for every exterior
+in its actual rooted frame. Conditional union bound:
+
+ Pr(G_(i,l,j,m)>=t | exterior)
+   <= min(1, e [C(1+beta M_l)]^17 exp(-t)).              (PM26)
+
+Integrate against the actual exterior marginal.
+Union over all spatial i, layers l, transverse
+spatial j and m as above. On the fixed physical
+box/period mesh-first calendar the number of candidates
+outside SO(4)/theta and each M_l grow polynomially
+in 1/a, beta comparable to log(1/a). Put T_a=a^(-1/2)
+in dimensionless reference units. For the event
+Bad_a(s) that ANY of these gains exceeds T_a,
+
+ sup_(0<=s<=beta) Pr_s(Bad_a(s))
+   <= poly(1/a,beta) exp(-a^(-1/2)) = O(a^K)
+
+for every fixed K. This is an actual original
+normalized Wilson probability estimate, uniformly
+throughout the restoration, even at isotropy. On
+the complement PM25b and the full +/- theta
+inequality from PM25a hold with G<=T_a, for EVERY
+admitted orbit. The construction does not assert
+smallness of all action fluctuations or all
+collective angular changes.
+
+The PM23 static helix is now genuinely addressed
+on the original measure: for transverse links
+identity and q_x=h_x (m=1) on a full i-layer,
+theta=pi/2 sends every q_x to v, keeps the temporal
+and other transverse terms fixed and improves the
+actual j-face log weight by
+
+ gain = s N_l [1-cos(2 pi/L_j)],
+
+where N_l is the number of vertices in the layer
+(one forward j-face each). On the fixed positive
+physical widths and period N_l is comparable to
+a^(-3), L_j to a^(-1). Thus for the full PM19
+restoration s>=s_* comparable to 1/beta this gain
+is at least c/(a beta), eventually >T_a.
+The helix and all gauge-equivalent configurations
+with this gain are in Bad_a. More generally the
+screen includes any configuration with a sufficiently
+large gain, regardless of whether it is close to a
+helix in raw link coordinates; no assertion about
+the size of a neighborhood in the marked law is
+required. This does not exclude every smooth curved
+configuration or identify the probability of the
+physical soft spectral packet with that of a helix.
+
+### PM27. Direct physical backward consumption, not auxiliary contraction
+
+Use the actual PM18/20 regularized ratio on its
+admitted positive endpoint, both reflected arcs,
+original finite-span transported mark and support
+guards. Fix the late index and physical period
+first, so D_beta has positive inner-limit lower
+bound, epsilon=D_beta/16, and E_s,D_s>=0 on the
+admitted reflected source. Write
+
+ R_s=(E_s+epsilon)/(D_s+E_s/4+epsilon),
+ W_s=W_E-R_s W_M,
+ K_s=PM17 compensated signed stress.
+
+Here R_s<=4, and E_s+epsilon>=epsilon. All raw
+marked products have polynomial sup caps by PM20
+where its component-cap and Casimir guards hold.
+PM17 gives the elementary full stress cap
+|K_s|<=sum_e |a_e| X_e<=C beta (#links)
+for u=1, since X_e<=2B_e. Thus the exact centered
+integrand admits the relative estimate
+
+ | E_s[1_Bad W_s (K_s-E_s[K_s])] |
+     <= 2 ||W_s||inf ||K_s||inf Pr_s(Bad_a(s)).
+
+At fixed positive endpoint lower bound the integral
+of this error divided by 4s(E_s+epsilon), over ANY
+subinterval of [s_*,beta], is O(a^K) for every fixed K:
+the prefactor is polynomial, and log(beta/s_*) is
+O(log(2+beta)). This is a signed physical-denominator
+payment before the late-period limit, not a raw
+unweighted probability substituted for a marked norm.
+If a different admissible calendar has only a
+polynomial inverse denominator, the same argument
+works; no arbitrary exponentially small mesh-first
+denominator or diagonal limit exchange is assumed.
+
+In particular on the literal last passage [s1,s2]
+from 1/2 to 1/4 the complete PM18 integral equals log2.
+It now equals, up to o_mesh(1),
+
+ integral_(s1,s2)
+ E_s[1_(Bad^c) W_s (K_s-E_s[K_s])] /
+                      [4s(E_s+epsilon)] ds = log2+o_mesh(1).
+
+Do not condition and renormalize the good law;
+the original mean stress E_s[K_s] is retained.
+Do not differentiate the event or claim Ward on a
+restricted law: restriction is AFTER the exact
+original signed Ward assembly. Both moving marks,
+all untreated plaquettes and all coherent
+connections remain. This pays a defined actual
+part of L5.b's existing integral. It is stronger
+than PM23's auxiliary obstruction alone, but does
+NOT bound the remaining non-large-escape sector
+below log2 by any positive common reserve. In
+particular PM25b is an upper bound on action
+improvement, not a lower bound on physical
+contrast. No assumption that the true slow
+witness is concentrated on helices or on the
+excluded set. The complete remaining collective
+response and common L5.c constant remain OPEN.
+No new mandatory gate; direct TG143/P.408 OR
+routes remain. Defining SU2 only; all-group anchor
+and dense-family/acceptance guards unchanged.
+Both Clay flags false.
+
+Evidence: local single-thread Python/SymPy
+[checker](../../scripts/check_ym_coherent_angular_escape.py),
+59,821 exact assertions PASS, executed Git blob
+5dec4b48d21b7939ef0c664260515c420b66fdef.
+Literal quaternion plaquette/connection identity,
+noncommuting connection orbit Fourier coefficients,
+root-gauge covariance, finite signed-coordinate
+Haar-permutation weight identities with frozen
+quaternion connections, and exact algebraic helix
+quarter-turn controls. The finite Q8 permutation
+experiment is not continuous SU2 equilibrium
+sampling; the Haar change-of-variables and covering
+bounds are analytical. Scalar Lean identities
+source-written, kernel unavailable locally.
+No CI, master mutation or independent acceptance.
