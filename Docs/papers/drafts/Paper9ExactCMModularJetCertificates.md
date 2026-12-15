@@ -2791,3 +2791,10 @@ Directly inspected Brox actual root-stack, monic overlap, phase and arithmetic b
 Brox CP096–102 directly reconciled with released Lean source. CP102 Witt moment and marked Smith/volume bounds do not identify actual C1 with absolute base or pay auxiliary family. Original arithmetic 41476aa8 monic corrected periodic PD model still lacks filtered comparison. Iterated normalized Frobenius on f_T retains gamma_5 class of order five for every r at visible cutoff; no naive factorwise divided lift. Actual FM replay, Q_h and independent degree/primary trace remain open. External 41 statements verified per Sutherland, not our proof.
 
 [Proof and source ledger](../../proofs/Portfolio86RankFrobeniusParity20261215.md).
+
+
+### Portfolio pass 87 — common carrier and exact external arithmetic constraints (15 December 2026)
+
+Official December rational ABC theorem supplies deg(M)>=-log K_n-epsilon_n log R on the original primitive logarithmic lattice, with exact tower constant; independent marked syntomic derivation remains open. Actual Artin determinant on inertia invariants and Dedekind ERH are separate source-pinned external endpoints, not general Langlands.
+
+[Proof and source ledger](../../proofs/Portfolio87CommonCarrierPrimitiveOrbits20261215.md).

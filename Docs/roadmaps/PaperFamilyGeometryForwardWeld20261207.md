@@ -892,3 +892,10 @@ Pass85 direct external source crosswalk: Brox main9603129d actual AKS1–8, CP08
 Pass86: official released Alpoge–Anonymous–Claude/Sutherland 41 statement verification and direct pinned mirror M64137/M35644/M32461/M33392/M65603/M55384, Brox CP096–102 source-attributed. Exact graph-chart Fano budget (1600 odd/400 even fixtures, sharp) not global asymptotic flag obstruction. Arithmetic41476aa8 corrected monic periodic PD model, iterated normalized phi^r(f_T)/5^r retains gamma_5 order-five quotient class for all r at J>=6, visible unnormalized iff N>r;1125 chart checks. Actual FM replay, filtered comparison, primitive and independent degree open. PNP8b91b0cc collective implication/meet still no64; independent B185 parity weight join all68002497 four-sets matched, min weight68 vs60, independent count and392 incidence provenance checks; >=5 outside specified bank, not source-global impossibility. YM3724c7fa one selected L5 relative or direct P.408 OR, temporal anchor jets small but high-order remainder and actual physical signed directional response unpaid; both flags false. No CI/kernel/native/TeX/master or specialist mutation.
 
 [Proof and source ledger](../proofs/Portfolio86RankFrobeniusParity20261215.md).
+
+
+### Portfolio pass 87 — common carrier and exact external arithmetic constraints (15 December 2026)
+
+Pass87 official 41-statement verification, exact external rational ABC degree inequality on actual primitive lattice, original stage incidence with diagnostic C3 edge phases and primitive-orbit/trace Möbius inversion, prime-power congruences and transient nonreconstruction. 6908 exact checks, 164 graphs. Actual filtered FM/primitive, same-object arithmetic base, independent degree mechanism, physical B2/L5 and PNP C1 remain separately gated. Agda source only; no kernel/CI/TeX/master/specialist mutation.
+
+[Proof and source ledger](../proofs/Portfolio87CommonCarrierPrimitiveOrbits20261215.md).

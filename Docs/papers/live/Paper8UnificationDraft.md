@@ -1249,3 +1249,10 @@ Brox CP087-P/O and CP093-N/P give an actual arithmetic root phase, monic derived
 Direct released M64137/M35644/M32461/M33392/M65603/M55384 inspection establishes the source-owned entropy/rank, prime-local defect and additive degree architecture. New sharp graph-chart Fano rank sum budget r-2d+l_D+l_E+l_F+h_D+h_E+h_F>=d in odd characteristic with stated invertible projections. Characteristic-specific rank information cannot be discarded; no general Gaussian flag limit or identification of original released M with TOE.
 
 [Proof and source ledger](../../proofs/Portfolio86RankFrobeniusParity20261215.md).
+
+
+### Portfolio pass 87 — common carrier and exact external arithmetic constraints (15 December 2026)
+
+Common latent carrier now has exact finite phase-resolved closed-word trace and primitive-orbit inversion, plus explicit transient nonreconstruction. External verified ABC/Roth/Artin/ERH become backward constraints; same-object arithmetic realization remains independent.
+
+[Proof and source ledger](../../proofs/Portfolio87CommonCarrierPrimitiveOrbits20261215.md).

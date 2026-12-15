@@ -1121,3 +1121,10 @@ CP087-O actual cyclic group-algebra extension has exact integer carry and strict
 Exact graph-chart Fano rank defect payment (2000 finite fixtures) and PD Frobenius iteration obstruction on original arithmetic relation are source-attributed specializations; separate characteristic-two and odd-characteristic carriers, no authenticated Monster/Griess or physical representation claim.
 
 [Proof and source ledger](../../proofs/Portfolio86RankFrobeniusParity20261215.md).
+
+
+### Portfolio pass 87 — common carrier and exact external arithmetic constraints (15 December 2026)
+
+Phase-labelled primitive orbit inversion n P_n=sum mu(k) psi_k T_(n/k), prime-power difference and wild C3 unit collapse; independent exact finite stage-graph trace and cyclotomic matrix comparisons. No Monster or arithmetic Frobenius identification.
+
+[Proof and source ledger](../../proofs/Portfolio87CommonCarrierPrimitiveOrbits20261215.md).

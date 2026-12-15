@@ -2377,3 +2377,10 @@ Pass85 directly inspects Brox's actual CP087-P/O and CP093-N/P root-stack and de
 Pass86 directly inspects released rank/entropy/degree source, quantifies the seven-subspace odd-characteristic graph obstruction, classifies iterated integral PD relation defects and closes the four-omitted original parity-weight scope on the separate B185 bank. Actual full64/C1, FM filtered syntomic producer and strict degree, YM sole selected L5 physical margin remain open.
 
 [Proof and source ledger](../../../proofs/Portfolio86RankFrobeniusParity20261215.md).
+
+
+### Portfolio pass 87 — common carrier and exact external arithmetic constraints (15 December 2026)
+
+Common latent carrier BIDI: released external arithmetic endpoints constrain the original realization; exact graph discrete/wave trace and orbit inversion retain phases but cannot reconstruct transient states. Physical same-object and original strict margins remain separate.
+
+[Proof and source ledger](../../../proofs/Portfolio87CommonCarrierPrimitiveOrbits20261215.md).

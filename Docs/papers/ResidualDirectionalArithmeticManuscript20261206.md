@@ -269,3 +269,10 @@ CP087-O exact canonical extension carry C_G,h(u)=-sum floor(i/h)u_i transports t
 The actual released arithmetic rank/entropy/degree interface retains common prime-local defects and consistent additive rule functionals. Odd-characteristic graph-chart Fano budget and normalized iterated PD Frobenius defect give exact failure controls for unguarded phase transport. No identification of distinct prime/ternary carriers or reel semantic promotion.
 
 [Proof and source ledger](../proofs/Portfolio86RankFrobeniusParity20261215.md).
+
+
+### Portfolio pass 87 — common carrier and exact external arithmetic constraints (15 December 2026)
+
+Exact phase power composition and prime-power ghost difference; C3 cube collapses all phases to unit, not scalar zero. DC plus cyclotomic moment reopens the trace histogram, not the original graph.
+
+[Proof and source ledger](../proofs/Portfolio87CommonCarrierPrimitiveOrbits20261215.md).
