@@ -139,3 +139,12 @@ Referee receipt supplied by maintainer: `0afb4fd938` passed focused `agda --safe
 
 ### Changelog
 2026-11-04: Tightened Phase 5 same-object witness chain and typed ITIR registry backing. Kept runtime source fidelity and kernel acceptance open pending independent referee. No Python/Rust/ESD changes.
+
+
+### 15 December — scoped catalogue and independent current qualification
+
+Source owner: [SLRStructuralReceiptFirewallExact](../DASHI/Interop/SLRStructuralReceiptFirewallExact.agda). Native consumer: [SLR #85](https://github.com/chboishabba/slr/pull/85), code through d6d9e4ca47e9ea17400c4eb60ce3757033ebf9ce. Preserve JMD/James Michael DuPont attribution for the reusable computation programme and DASHI/Johl Brown for the mathematical consumer-geometry owner; original theorem/checker contributors stay separate.
+
+The finite-list proof establishes that inserting any invisible row anywhere preserves the scoped projection; applying any deterministic page observer to that projection preserves its result. This is an unbounded list-length theorem, not a timing or database access-control theorem. The native query scopes consumer and exact route before pagination; current qualification admits only a fully matching issued binding on fresh orientation. The actual write plan refuses torn pairs, requires absent evidence for cold admission and requires fresh orientation. The implementation still needs caller authorization, explicit cross-consumer disclosure, actual independent observation production, modern selected application publication by #80's domain owner and consolidated native acceptance.
+
+Independent reference run (Python finite transition model and SQLite logical page comparison, not the SLR production store): 2,048 combinations of predicates; 2,042 hold, 4 warm, 2 cold. 1,280 whole logical page transcript comparisons with foreign and wrong-route rows inserted; all equal. Unscoped pre-pagination negative control exposes a foreign row. The Agda source is written, not kernel-checked in this environment. Do not promote these tests to runtime conformance or authorization.
