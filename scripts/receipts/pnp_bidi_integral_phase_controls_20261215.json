@@ -1,0 +1,126 @@
+{
+  "T": {
+    "sources": 400,
+    "subsets": 1861324,
+    "queries": 1200,
+    "refusals": 979,
+    "witnesses": 221,
+    "nodes": 402,
+    "branches": 78,
+    "proofs": 2591,
+    "resolutions": 256,
+    "globalChecks": 659,
+    "capChecks": 1200,
+    "tamper": 1
+  },
+  "strict": {
+    "n": 6,
+    "C": [
+      [
+        1,
+        5,
+        3
+      ],
+      [
+        0,
+        1,
+        4
+      ],
+      [
+        5,
+        4,
+        0
+      ],
+      [
+        4,
+        2,
+        5
+      ],
+      [
+        2,
+        4,
+        1
+      ],
+      [
+        2,
+        5,
+        1
+      ]
+    ],
+    "bank": [
+      0,
+      1,
+      2,
+      5
+    ],
+    "pins": [],
+    "cert": {
+      "kind": "integral",
+      "V": [
+        0,
+        1,
+        2,
+        5
+      ],
+      "rows": [
+        0,
+        4,
+        2,
+        3,
+        5
+      ],
+      "proof": [
+        {
+          "kind": "row",
+          "r": 2,
+          "cube": "10"
+        },
+        {
+          "kind": "row",
+          "r": 3,
+          "cube": "1"
+        },
+        {
+          "kind": "row",
+          "r": 5,
+          "cube": "22"
+        },
+        {
+          "kind": "resolve",
+          "a": 2,
+          "b": 1,
+          "p": 0
+        },
+        {
+          "kind": "resolve",
+          "a": 3,
+          "b": 0,
+          "p": 2
+        }
+      ],
+      "root": 4
+    },
+    "T": {
+      "work": 84,
+      "phaseCount": 3,
+      "pairRows": 2,
+      "phaseColumns": 4,
+      "rows": 6,
+      "projections": 0,
+      "arcs": 0,
+      "checks": 0,
+      "unsupported": 0,
+      "exactNodes": 1,
+      "exactUnits": 2,
+      "exactBranches": 0,
+      "exactLearned": 1,
+      "exactReuse": 0,
+      "exactResolutions": 2,
+      "exactProofNodes": 5,
+      "exactMaxDepth": 0,
+      "normalUnits": 0,
+      "normalRows": 4,
+      "maxWidth": 3
+    }
+  }
+}
