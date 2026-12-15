@@ -138,9 +138,50 @@ data StructuralEvidence (Witness : Set) : Set where
   unresolved : StructuralEvidence Witness
   observed : Witness → StructuralEvidence Witness
 
+import DASHI.Core.PossibilityAccessibilitySupport as Axes
+
+-- The original source owner supplies the candidate's vertex and stalk
+-- realization. A compatible section alone cannot choose an unrelated
+-- candidate. These obligations are deliberately not inferred from counts,
+-- MP outliers or existence of an arbitrary global section.
 record SemanticSectionAttachment
   {Vertex Edge Candidate : Set}
-  (carrier : PNF.PNFEvidenceHyperformalism Vertex Edge Candidate) : Set₁ where
+  (carrier : PNF.PNFEvidenceHyperformalism Vertex Edge Candidate)
+  (candidateVertex : Candidate → Vertex)
+  (candidateValue : (c : Candidate) →
+    HF.vertexStalk (PNF.fabric carrier) (candidateVertex c)) : Set₁ where
   field
     section : HF.GlobalSection (PNF.fabric carrier)
     selectedCandidate : Candidate
+    sourceCandidateRealization :
+      HF.vertexValue section (candidateVertex selectedCandidate)
+      ≡ candidateValue selectedCandidate
+    candidateAxes :
+      Axes.CandidateAxisWitness (PNF.accessibility carrier) selectedCandidate
+
+-- The witness is only as authoritative as the producer-owned candidate
+-- coordinates and axes. It does not grant world identity or H9 authority.
+-- Every incident edge must agree with the selected candidate realization.
+module CandidateAgreement
+  {Vertex Edge Candidate : Set}
+  {carrier : PNF.PNFEvidenceHyperformalism Vertex Edge Candidate}
+  {candidateVertex : Candidate → Vertex}
+  {candidateValue : (c : Candidate) →
+    HF.vertexStalk (PNF.fabric carrier) (candidateVertex c)}
+  (attachment : SemanticSectionAttachment carrier candidateVertex candidateValue)
+  where
+
+  open SemanticSectionAttachment attachment
+
+  transportAgreement : {A B : Set} (f : A → B) {x y : A} {z : B} →
+    x ≡ y → f x ≡ z → f y ≡ z
+  transportAgreement f refl proof = proof
+
+  candidateEdgeAgreement : (edge : Edge) →
+    (membership : HF.incidence (PNF.fabric carrier)
+      (candidateVertex selectedCandidate) edge) →
+    HF.restrict (PNF.fabric carrier) membership (candidateValue selectedCandidate)
+    ≡ HF.edgeValue section edge
+  candidateEdgeAgreement edge membership =
+    transportAgreement (HF.restrict (PNF.fabric carrier) membership)
+      sourceCandidateRealization (HF.compatible section membership)
