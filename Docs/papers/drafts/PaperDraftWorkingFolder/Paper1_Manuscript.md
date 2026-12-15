@@ -2371,3 +2371,9 @@ Pass84 incorporates the selected Hodge detector nullity, exact source-kernel quo
 Pass85 directly inspects Brox's actual CP087-P/O and CP093-N/P root-stack and derived monic overlap programme, retaining attribution and hypothetical absolute-base boundary. Exact compositional extension carry and correlated scalar tensor-routing budget tested; typed scalar-cleared comparison receipt is not exact reopening. Actual finite primitive Nygaard/Frobenius producer and independent strict degree, PNP productive full64/C1 and YM physical B2/L5 remain open.
 
 [Proof and source ledger](../../../proofs/Portfolio85ShtukaTOECrosswalk20261215.md).
+
+### Portfolio pass 86 — released rank geometry and original parity payment (15 December 2026)
+
+Pass86 directly inspects released rank/entropy/degree source, quantifies the seven-subspace odd-characteristic graph obstruction, classifies iterated integral PD relation defects and closes the four-omitted original parity-weight scope on the separate B185 bank. Actual full64/C1, FM filtered syntomic producer and strict degree, YM sole selected L5 physical margin remain open.
+
+[Proof and source ledger](../../../proofs/Portfolio86RankFrobeniusParity20261215.md).

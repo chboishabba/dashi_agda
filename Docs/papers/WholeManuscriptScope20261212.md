@@ -291,3 +291,9 @@ Pass84: 30 updated PR records/nine heads plus attached arithmetic report confirm
 Pass85: directly opened Brox main9603129d CP087-P/O, CP093-N/P, AKS1–8, RA223–225 and T17; source-attributed actual derived monic overlap carry (3200 vectors/compositions), correlated root tensor routing (400 inventories,68 strict overhead), typed Agda scalar comparison receiver. Attached primitive arithmetic branch4ff68da actual Nygaard/Frobenius producer and independent strict degree OPEN, no absolute base. PNP f172be36 local affine supports not joint cover, YM1273d304 rooted chart and score conditional scopes, both Clay flags false. No native/kernel/CI/typeset/actual syntomic/physical promotion.
 
 [Proof and source ledger](../proofs/Portfolio85ShtukaTOECrosswalk20261215.md).
+
+### Portfolio pass 86 — released rank geometry and original parity payment (15 December 2026)
+
+Pass86: direct released source mirror and official Sutherland report, Brox48a3794f CP096–102. Exact graph rank budget2000 fixtures; iterated PD obstruction1125 charts; original B185 four-exterior scope68002497 parity matches, min retained68 vs needed60, all refused. Arithmetic41476aa8 actual filtered FM producer and original primitive open, YM3724c7fa sole L5 payment open, PNP8b91b0cc C1 open. No native/kernel/CI/typeset or endpoint promotion, canonical ownership retained.
+
+[Proof and source ledger](../proofs/Portfolio86RankFrobeniusParity20261215.md).

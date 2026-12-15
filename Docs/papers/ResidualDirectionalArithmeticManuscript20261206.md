@@ -263,3 +263,9 @@ For actual rho:A->H, I=rho(A), l=L2 and c=kl, kernel of lA/cA -> lI/cI is (ker r
 CP087-O exact canonical extension carry C_G,h(u)=-sum floor(i/h)u_i transports the original augmentation ideal and norm component through strict refinements; CP093 native graded tensor carries compose, with independently optimized fixed binary routing costs. The arithmetic root grade and 369 phase are separate typed instances; no original reel semantic or global arithmetic base promotion.
 
 [Proof and source ledger](../proofs/Portfolio85ShtukaTOECrosswalk20261215.md).
+
+### Portfolio pass 86 — released rank geometry and original parity payment (15 December 2026)
+
+The actual released arithmetic rank/entropy/degree interface retains common prime-local defects and consistent additive rule functionals. Odd-characteristic graph-chart Fano budget and normalized iterated PD Frobenius defect give exact failure controls for unguarded phase transport. No identification of distinct prime/ternary carriers or reel semantic promotion.
+
+[Proof and source ledger](../proofs/Portfolio86RankFrobeniusParity20261215.md).

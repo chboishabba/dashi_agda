@@ -410,3 +410,9 @@ Pass84 integral obstruction ledger: selected Hodge detector zero, exact source-k
 Pass85 direct Brox actual shtuka programme source crosswalk, exact low overlap extension carry, correlated root tensor routing, typed scalar comparison and primitive source producer boundary. Canonical Paper11, Pleccative and arithmetic owners retained; no absolute-base, full64, physical or complexity endpoint.
 
 [Proof and source ledger](../proofs/Portfolio85ShtukaTOECrosswalk20261215.md).
+
+### Portfolio pass 86 — released rank geometry and original parity payment (15 December 2026)
+
+Pass86 released rank/degree crosswalk, sharp graph-chart Fano budget, actual PD Frobenius iteration obstruction and complete fourth exterior parity-weight scope. Original arithmetic/PNP/YM endpoints distinct; canonical Paper11/Pleccative/arithmetic owners retained.
+
+[Proof and source ledger](../proofs/Portfolio86RankFrobeniusParity20261215.md).
