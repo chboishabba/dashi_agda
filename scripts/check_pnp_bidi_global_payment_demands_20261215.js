@@ -8,7 +8,7 @@ function engine(W,ordinary=null){
  }
  function session(C,n,X,inventory,F){
   F.replay(C,n,X,{status:"UNKNOWN",result:{kind:"unknown"},proofs:inventory,T:{depth:n/3}});
-  const G=W.geometry(n,C),P=W.base(G),guards=[],learned=[],known=new Set(P.D.values());
+  const G=W.geometry(n,C),P=W.base(G),guards=[],learned=[],known=new Set(P.D.values()),canonical=new Map([...P.D].map(([ref,e])=>[e,ref]));
   let specs=null;
   // A global demand must hit at least one column. If every one of its
   // columns crosses P, no exact cover can contain a tiling of P.
@@ -24,7 +24,7 @@ function engine(W,ordinary=null){
   }
   function solve(opts={}){
    const pins=opts.pins||[],bank=opts.bank||C.map((_,j)=>j),st={pins,bank},v=G.carrier(st).V;
-   const T={guardCandidates:0,supportChoices:0,guardRowChecks:0,guardDemands:0,guardDuplicates:0,guardWidthSum:0,retainedBefore:learned.length,crossChecks:0,crossHits:0};
+   const T={guardCandidates:0,supportChoices:0,guardRowChecks:0,guardDemands:0,guardDuplicates:0,guardWidthSum:0,retainedBefore:learned.length,crossChecks:0,crossHits:0,learnedAliases:0};
    // Bound source-global demand compilation separately from watched search.
    if(!specs)specs=inventory.flatMap((g,k)=>g.limit>=n/3?[{k,S:supports(C,X,g)}]:[]).filter(a=>a.S.every(s=>s.length)).sort((a,b)=>a.S.length-b.S.length||a.k-b.k);
    for(const {k,S} of specs.slice(0,opts.guardLimit??128)){
@@ -38,7 +38,7 @@ function engine(W,ordinary=null){
      ck(best>=0,"guard payer");rows.push(best);E|=G.post[best]&~b;
     }
     if(known.has(E)){T.guardDuplicates++;continue;}
-    const ref="g:"+guards.length;guards.push({ref,guard:k,rows});P.D.set(ref,E);known.add(E);T.guardDemands++;T.guardWidthSum+=pop(E);
+    const ref="g:"+guards.length;guards.push({ref,guard:k,rows});P.D.set(ref,E);known.add(E);canonical.set(E,ref);T.guardDemands++;T.guardWidthSum+=pop(E);
    }
    W.dedup(P);
    const paid=pins.reduce((a,j)=>a|G.mask[j],0n);
@@ -52,10 +52,12 @@ function engine(W,ordinary=null){
     }
    }
    const z=hit?{status:"CORE",ref:hit.ref,exterior:hit.exterior,completed:[],T:{nodes:1,work:0,watchHits:0,setupChecks:0,proofNodes:0}}:W.run(G,P,st,opts.work??Math.max(0,(opts.nodes??10000)*1500),{nodeLimit:opts.nodes??10000,retainCompleted:true,width:opts.width??12,watchLimit:opts.watchLimit??2048,extraLimit:opts.extraLimit??96,learnLimit:opts.learnLimit??10000,reverse:opts.reverse??false});
-   const offset=learned.length,rename=r=>r.startsWith("w:")?"d:"+(offset+Number(r.slice(2))):r;
+   const aliases=new Map(),rename=r=>{if(!r.startsWith("w:"))return r;const a=aliases.get(r);ck(a,"local proof order");return a;};
    for(const p of z.completed||[]){
-    const a={ref:rename(p.ref),base:rename(p.base),branches:p.branches.map(b=>({j:b.j,ref:rename(b.ref)}))};
-    const E=W.add(G,P,a.ref,a.base,a.branches);learned.push(a);known.add(E);
+    const a={ref:"d:"+learned.length,base:rename(p.base),branches:p.branches.map(b=>({j:b.j,ref:rename(b.ref)}))};
+    const E=W.add(G,P,a.ref,a.base,a.branches);
+    if(canonical.has(E)){aliases.set(p.ref,canonical.get(E));P.D.delete(a.ref);T.learnedAliases++;}
+    else{learned.push(a);known.add(E);canonical.set(E,a.ref);aliases.set(p.ref,a.ref);}
    }
    const status=z.status==="CORE"?"REFUSED":z.status;
    const crossing=status==="REFUSED"?(hit||cross(P.D.get(rename(z.ref)),paid)):null;
