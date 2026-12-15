@@ -925,3 +925,8 @@ Pass90 actual L_n=Q(zeta_(3^n),cuberoot2) nonabelian common carrier, exact affin
 Pass91 actual arithmetic branch 42ddbd77: isolated original PD phase-parent congruence wired through source/target/high-cutoff mixed transpose, original replay retained; charged odd original witness reconstruction with cutoff homotopy. 39,179 local inverse and 50,850 abstract charge assertions (16,368 naive failures); original row/reversal integration tests source only, no actual marked rerun/AP199 result. Full log transform, odd acquisition and filtered comparison remain open.
 
 [Proof and verification](../proofs/Portfolio91ChargedOddArithmetic20261215.md).
+
+
+### Portfolio92 — original 369 pants Frobenius and parity (15 December 2026)
+
+Actual binary-oriented pants append realizes cyclotomic monomial inclusion; the odd coordinate w=(z-z^-1)/2 makes inversion and Frobenius compatible. Exact residual channel multiplication with radix carry and sharp minimum rank defect, equally distributed between even and odd sectors at k<=m-1. 22294 finite exact reference checks. Geometric GELU mirror averaging supplies equivariant-map construction, not an arithmetic activation or new Clay endpoint. [Proof and verification](../proofs/Portfolio92PantsFrobeniusParity20261215.md).

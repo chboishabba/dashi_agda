@@ -1296,3 +1296,8 @@ Pass89 supplies a concrete global cyclotomic tower and digit-lift exponent acqui
 Actual antipodal-five arithmetic phase-parent acquisition and charged odd witness supplement: a contractible discarded tail can still contribute the indispensable reversal charge. Original mixed cutoff witness replay required; no strict odd half-rank assumption.
 
 [Proof and verification](../../proofs/Portfolio91ChargedOddArithmetic20261215.md).
+
+
+### Portfolio92 — original 369 pants Frobenius and parity (15 December 2026)
+
+Actual binary-oriented pants append realizes cyclotomic monomial inclusion; the odd coordinate w=(z-z^-1)/2 makes inversion and Frobenius compatible. Exact residual channel multiplication with radix carry and sharp minimum rank defect, equally distributed between even and odd sectors at k<=m-1. 22294 finite exact reference checks. Geometric GELU mirror averaging supplies equivariant-map construction, not an arithmetic activation or new Clay endpoint. [Proof and verification](../../proofs/Portfolio92PantsFrobeniusParity20261215.md).

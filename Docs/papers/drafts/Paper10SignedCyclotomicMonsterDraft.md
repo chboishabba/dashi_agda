@@ -1168,3 +1168,8 @@ Wild cyclotomic Frobenius kills monomial directions; the optimal linear reopenin
 Signed phase reversal must preserve mixed precision and cutoff boundary charge; actual p5 arithmetic source uses original PD maps, not an identification with C3 or Monster. Finite algebraic charge negative control.
 
 [Proof and verification](../../proofs/Portfolio91ChargedOddArithmetic20261215.md).
+
+
+### Portfolio92 — original 369 pants Frobenius and parity (15 December 2026)
+
+Actual binary-oriented pants append realizes cyclotomic monomial inclusion; the odd coordinate w=(z-z^-1)/2 makes inversion and Frobenius compatible. Exact residual channel multiplication with radix carry and sharp minimum rank defect, equally distributed between even and odd sectors at k<=m-1. 22294 finite exact reference checks. Geometric GELU mirror averaging supplies equivariant-map construction, not an arithmetic activation or new Clay endpoint. [Proof and verification](../../proofs/Portfolio92PantsFrobeniusParity20261215.md).
