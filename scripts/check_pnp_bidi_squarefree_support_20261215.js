@@ -143,7 +143,20 @@ function engine(W,E){
      }
      M.set(key,result);T.meetStates++;return result>=0;
     }
-    const yes=go(0,F.map(f=>f.a));if(opt.proof)meetProof={entries:[...M],envelope:!!env};return finish(yes?1n:0n);
+    const initial=F.map(f=>f.a),yes=go(0,initial);
+    if(opt.proof){
+     // A positive existential certificate needs only the successful
+     // original payer path. A refusal retains complete branch coverage.
+     let entries;
+     if(yes){entries=[];let roots=initial;
+      for(let t=0;t<=rows.length;t++){
+       pay(1+roots.length);const A=roots.filter(a=>a!==O).sort((a,b)=>a-b),key=t+":"+A.join(","),i=M.get(key);ck(Number.isInteger(i)&&i>=0,"positive meet path");
+       entries.push([key,i]);if(t===rows.length)break;
+       const v=rows[t];roots=A.map((a,j)=>at(a,v)[j===i?1:0]);
+      }
+     }else entries=[...M];
+     T.meetExported=entries.length;meetProof={entries,envelope:!!env};
+    }return finish(yes?1n:0n);
    }
    while(alive.size){
     if(opt.semijoin&&T.order.length>=(opt.semijoinMin??0)&&T.order.length%(opt.semijoinEvery??8)===0&&narrow())return finish(0n);
