@@ -227,9 +227,13 @@ support. By construction on the actual normalized retained law,
 An analogous test exists for the shape response. Adding a
 constant makes W_bad nonnegative without changing any
 covariances; a small centered classical perturbation can
-also make the classical and generated covariance signs
-opposite (e.g. subtract epsilon*(U-EU), since U has
-positive variance). There is no finite universal constant
+also make the combined classical and generated covariance
+signs opposite: subtract epsilon times the centered
+C_main=U+M d_s+4M' d, whose variance is positive by remote-link
+variation. Cov(W_bad,C_main)=0, Cov(W_bad,Y)>0, so the
+classical covariance becomes strictly negative while the
+generated covariance stays positive for sufficiently small
+positive epsilon. There is no finite universal constant
 bounding the generated covariance by the sum of absolute
 classical score covariances, even on this regular support.
 This proves a defect in a shortcut based solely on local
