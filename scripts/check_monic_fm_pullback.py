@@ -69,9 +69,39 @@ def monomial_fibre(B,V,upper,lower,shift,pd,target,coefficient=1,stats=None):
     yield from walk(B.n-1,[0]*B.n,[0]*B.n,initial_budget)
 
 
+def phase_exponents(k,shift,target,modulus,lo,hi):
+    """All bounded solutions k*a+shift=target (mod modulus)."""
+    from math import gcd
+    if modulus<=0 or k<=0: raise ValueError('positive modulus and scale required')
+    d=gcd(k,modulus); b=(target-shift)%modulus
+    if b%d:return range(0)
+    period=modulus//d
+    a=0 if period==1 else (b//d)*pow(k//d,-1,period)%period
+    first=a+((lo-a+period-1)//period)*period
+    return range(first,hi+1,period)
+
+
+def isolated_phase_axis(A,B,V,t):
+    # Only isolate a genuine independent phase coordinate. No other
+    # relation carry or source variable may affect the target phase.
+    if not (0<=t<len(V) and t<B.n):return False
+    return (V[t][t]>0 and all(not x for i,x in enumerate(V[t]) if i!=t)
+            and all(not v[t] for i,v in enumerate(V) if i!=t)
+            and B.u[t]=={B.z:1}
+            and all(not e[t] for u in B.u for e in u))
+
+
+def pinned_monomial_fibre(B,V,upper,lower,shift,pd,target,coefficient,stats,t):
+    # The already-normalized PD term contributes shift[t]; source exponent
+    # parents are exact congruence solutions, not log-basis coefficients.
+    for a in phase_exponents(V[t][t],shift[t],target[1][t],B.m[t],lower[t],upper[t]):
+        lo=list(lower);hi=list(upper);lo[t]=hi[t]=a
+        yield from monomial_fibre(B,V,tuple(hi),tuple(lo),shift,pd,target,coefficient,stats)
+
+
 class Pullback:
     """Sparse transpose by original exponent/PD fibres; never scans basis e."""
-    def __init__(self,O):self.O=O;self.confirmed=0;self.candidates=0;self.carry_stats={}
+    def __init__(self,O,phase_pin=False):self.O=O;self.confirmed=0;self.candidates=0;self.carry_stats={};self.phase_pin=phase_pin
     @lru_cache(maxsize=8192)
     def terms(self,g,n,s,I,a,kind,arg):
         O=self.O;A=O.chart(g,n);k=(I,A.z,a)
@@ -91,7 +121,11 @@ class Pullback:
         upper=tuple(m-1 for m in A.m);lower=(0,)*A.n
         for (K,e,b),v in F:
             if K==target[0] and v%B.out:
-                yield from monomial_fibre(B,V,upper,lower,e,b,target,v,self.carry_stats)
+                t=len(self.O.m)
+                if self.phase_pin and kind in ('phi','rho') and isolated_phase_axis(A,B,V,t):
+                    yield from pinned_monomial_fibre(B,V,upper,lower,e,b,target,v,self.carry_stats,t)
+                else:
+                    yield from monomial_fibre(B,V,upper,lower,e,b,target,v,self.carry_stats)
         if kind=='d':
             # d(x^e gamma_a(f) dx_I) = x^e d(fixed)+ sum e_j x^(e-e_j) fixed.
             for j in range(A.n):
@@ -150,7 +184,7 @@ class Pullback:
 
 
 class MixedPullback:
-    def __init__(self,X):self.X=X;self.S=Pullback(X.S);self.H=Pullback(X.H);self.T=Pullback(X.T)
+    def __init__(self,X,phase_pin=False):self.X=X;self.S=Pullback(X.S,phase_pin);self.H=Pullback(X.H,phase_pin);self.T=Pullback(X.T,phase_pin)
     @lru_cache(maxsize=4096)
     def row(self,row):
         X=self.X;side,k=row

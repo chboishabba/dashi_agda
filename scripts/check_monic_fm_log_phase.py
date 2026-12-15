@@ -8,7 +8,7 @@ from math import prod
 from check_monic_fm_bar import add, scale
 from check_monic_fm_fibres import diff, shapes, Mixed, nondegenerate
 from check_monic_fm_grade_pushforward import GradeMixed, Cancel, rootgrade
-from check_monic_fm_pullback import Pullback
+from check_monic_fm_pullback import Pullback, MixedPullback
 
 @lru_cache(None)
 def stir(n,j,signed):
@@ -33,7 +33,7 @@ def make(O,g,M):
     n=0;t=M
     while t>1 and t%5==0:n+=1;t//=5
     assert t==1
-    P=Pullback(O)
+    P=Pullback(O,phase_pin=True)
     def paired(k):
         return phase_order(O,k)>=3 or (sum(k[2][2])+len(k[2][0])>=O.w and any(rootgrade(g,k,M,O.r,O.V,O.v)))
     return Cancel(lambda j,F:diff(O,g,F),lambda j,F:P.dstar(g,j,F),paired,5**O.N,n+O.N)
@@ -42,6 +42,7 @@ class PhaseMixed(GradeMixed):
     """Reuse the original witness, source-charge and separator replay unchanged."""
     def __init__(self,X):
         super().__init__(X)
+        self.old=MixedPullback(X,phase_pin=True)
         self.S=make(X.S,X.G,X.M);self.T=make(X.T,X.h,X.M)
 
 def ranks(O,g,d,M):

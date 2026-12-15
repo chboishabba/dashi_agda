@@ -9,7 +9,7 @@ from check_monic_fm_fibres import Mixed,diff
 from check_monic_fm_grade_pushforward import GradeMixed
 
 
-def run(M=125,G=25,h=5,rounds=3,rows=8,checkpoint=None,phase_tail=False):
+def run(M=125,G=25,h=5,rounds=3,rows=8,checkpoint=None,phase_tail=False,odd_witness=False):
     t=monotonic();X=Mixed(M,G,h)
     if phase_tail:
         from check_monic_fm_log_phase import PhaseMixed
@@ -17,11 +17,15 @@ def run(M=125,G=25,h=5,rounds=3,rows=8,checkpoint=None,phase_tail=False):
     else:Y=GradeMixed(X)
     files=['check_monic_fm_'+s+'.py' for s in ('bar','fibres','pullback','carry_packets','grade_pushforward','acquire','persistent')]
     if phase_tail:files.append("check_monic_fm_log_phase.py")
+    if odd_witness:files.append('check_monic_fm_odd_witness.py')
     identity=sha256(repr((M,G,h,32,tuple((s,sha256(Path(__file__).with_name(s).read_bytes()).hexdigest()) for s in files))).encode()).hexdigest()
     mark=X.H.primitive_candidate(h,32)
     assert mark and not diff(X.H,h,mark)
     print('marked terms',len(mark),'reduced rhs terms',len(Y.rhs(mark)),flush=True)
     out=Y.solve(mark,max_rows=rows,max_rounds=rounds,max_nnz=20000,seed_rows=1,batch=2,checkpoint=checkpoint,identity=identity)
+    if odd_witness and out['status']=='MEMBER':
+        from check_monic_fm_odd_witness import odd_original_witness
+        out['odd_original_witness']=odd_original_witness(X,mark,out['original_witness'])
     summary={k:v for k,v in out.items() if k in ('status','rounds','rows','columns','pivot_terms','elimination_ops','reason','mark_pair')}
     summary.update(seconds=round(monotonic()-t,3),original_witness_terms=len(out.get('original_witness',{})),original_certificate_terms=len(out.get('original_certificate',{})))
     print(json.dumps(summary,sort_keys=True),flush=True)
@@ -30,4 +34,5 @@ if __name__=='__main__':
     import argparse
     p=argparse.ArgumentParser();p.add_argument('--rounds',type=int,default=3);p.add_argument('--rows',type=int,default=8);p.add_argument('--checkpoint',default=None)
     p.add_argument('--phase-tail',action='store_true')
-    a=p.parse_args();run(rounds=a.rounds,rows=a.rows,checkpoint=a.checkpoint,phase_tail=a.phase_tail)
+    p.add_argument('--odd-witness',action='store_true')
+    a=p.parse_args();run(rounds=a.rounds,rows=a.rows,checkpoint=a.checkpoint,phase_tail=a.phase_tail,odd_witness=a.odd_witness)
