@@ -3514,6 +3514,20 @@
     "completionFlags": {
       "YangMillsClaySolved": false,
       "clayYangMillsPromoted": false
+    },
+    "latestConsolidatedAudit": {
+      "entryHead": "c3721446c3f4e0103895c31592d9e3dc8ffe24a4",
+      "scope": "P66/P67/P77/P96/TG140/TG143/PM10–16, pinned LeadingTrace/CombinedAcceptance and portfolio e3ea16c4; targeted not exhaustive",
+      "suppliedReuse": [
+        "P.66 actual noncollapsed trace band/reflection-boundary norm",
+        "P.67 bounded exterior strip and remote-only suppression",
+        "P.77 full invariant-mass annulus equivalence and UV countercontrols",
+        "PM10–16 full original nonlinear Ward and guarded regularized crossing, restricted weak-spatial full attenuation"
+      ],
+      "optionalNormDisposition": "P96.1 exact same-period M=C+I; selected sharp-time raw norm impossible if matching separated UV law; physical-clock countercontrol refutes automatic late relative norm bound even with positive gap. No claim against uniform absolute bound or actual Wilson mass gap.",
+      "remaining": "ONE B2/L5 actual isotropic signed physical margin or sufficient existing OR route; PM crossing strict stress exclusion only if selected; per-G ordered uniformity part of L5.",
+      "validation": "290 exact and 8 floating diagnostics, blob 48acc5e22c758fabe6baabf82fba0f7cff042c88; prior PM14–16 exact checkers replayed; no formal kernel claim.",
+      "bothClayFlagsFalse": true
     }
   },
   "latestTemporalAnchorShellAS20261215": {
@@ -3610,6 +3624,15 @@
     "derived": "PM16 full interacting periodic defining-SU2 column comparison on s<=1/(256 ceil(2beta+3)), weighted row budget <=108/256, translated signed BC5 moments superpolynomial at fixed physical period, excludes PM15 last crossing there.",
     "remaining": "Complete signed stress on the complementary interval or direct isotropic L5 margin remains open; general dense-word/group applicability still guarded.",
     "validation": "49926 exact local rational/symbolic assertions, executed blob bccad372b1cf3059ff1a97b4fdbdab1e83c8ea66; scalar Lean unchecked.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestPeriodicNormAudit20261215": {
+    "entryHead": "c3721446c3f4e0103895c31592d9e3dc8ffe24a4",
+    "owner": "Docs/physics/YMClayTerminalRetainedStrataSignedResponse20261207.md",
+    "checker": "scripts/check_ym_periodic_norm_innovation.py",
+    "status": "optionalRouteScopeCorrection",
+    "selectedOpenDynamicalTheoremCount": 1,
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
   }

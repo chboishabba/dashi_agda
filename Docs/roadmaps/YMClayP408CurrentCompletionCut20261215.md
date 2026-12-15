@@ -8,7 +8,58 @@ row, negative control or source scope. One selected dynamical
 theorem remains. This is a dependency/phase audit, not a new
 attenuation proof. Both Clay flags false.
 
-## Current controlling cut after RP7–11 / PM7–9 (15 December)
+## Current authoritative reconciliation — after PM16 (15 December)
+
+Entry #1589 c3721446 (930 commits, mergeable). Actual re-audit of
+P.66 P.291–294, P.67 P.295–299, P.77 P.342–345, P.96–97, TG140,
+TG143, PM10–16, #1567 e3ea16c4 and pinned October CombinedAcceptance.
+The [same-period norm audit](../physics/YMClayTerminalRetainedStrataSignedResponse20261207.md)
+adds the exact three-pin identity M=C+I and a physical-clock translated
+multiplication countercontrol with positive absolute gap and polynomial
+calibration. It also proves the sharp-time raw norm obstruction where
+the selected leading trace and separated smear correspondence hold.
+This is a correction of the optional cube mark interface, not new
+dynamical attenuation. P.66 bounded reflection norm and P.67 exterior
+prediction are already supplied; do not require their reproof or infer
+a uniform short-INTERIOR norm by forgetting the joint endpoint
+innovation. P.77 already transfers the full low-invariant-mass
+obstruction to a fixed nonzero-momentum annulus on the same physical
+Poincare actor. Zero spatial momentum is not an independent mandatory
+problem. Its strict light-cone excess remains an OR route, not an
+additional theorem.
+
+| Current controlling component | Disposition |
+| --- | --- |
+| B1 physical calibrated source and spectral receiver | Supplied at reviewed scope; exact source and dense-family applicability guarded |
+| L5.a center/private/remote, moving mark, exact nonlinear Ward and regularized receiver | Supplied at stated scopes; no extra replacement theorem if using full original law |
+| PM16 full interacting weak-spatial interval | Derived for defining SU2 and admitted translated marks; s<=1/(256 ceil(2beta+3)) |
+| L5.b original continuous collective signed physical margin (or direct isotropic alternative) | OPEN, no verified strict sign on remaining interval |
+| L5.c one common per-G constant on actual ordered witness | OPEN quantifier of L5 |
+| B2 (rows B01–03) | ONE selected dynamical theorem, OPEN |
+| Optional cube BP, short-interior norm, stationary-order, RG reserve, radial/nonconstant charts, purity and annular alternatives | NOT independent mandatory gates |
+| A0.1, A0.2/C1, G1, H04–06, V01–04 | Retain separate same-family correspondence, coverage, synthesis, review and trust scopes |
+
+**Exact active direct target:** on the literal original late slow
+witness and ordered limits prove E_j-delta_G D_j >= -o(D_j)
+for common delta_G>0 along an admitted unbounded late subsequence,
+or contradict the witness using any already supplied TB3/P.408
+OR receiver. If using PM14–16, the last passage lies in
+(s_*,beta] and the actual retained signed stress integral equals
+log 2+o_mesh(1); strict upper exclusion on those actual slow
+endpoints remains unproved. The physical-cube alternative
+would require actual tuned BP and a valid mark/order comparison,
+not an unproved classical L2 bound inferred from OS. P96.1 is an
+exact optional comparison, not another necessary max-cut row.
+
+Testing: 290 exact rational assertions and 8 floating physical-clock
+diagnostics executed and readback-verified, checker blob
+48acc5e22c758fabe6baabf82fba0f7cff042c88.
+Replayed PM14–15 4683 and PM16 49926 exact assertions, matching
+their committed hashes. Targeted audit, not exhaustive transitive
+verification; no new kernel proof, CI/master mutation or independent
+acceptance. Both Clay flags false.
+
+## Historical controlling cut after RP7–11 / PM7–9 (15 December)
 
 Re-audited actual entry head 8ca55fdb856887dd05b5e98edafd310f4370bc57
 (921 commits, mergeable). Earlier P.30 [P.114–118](../physics/YMClayTerminalCentralFluxResidual20261207.md)
