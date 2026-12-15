@@ -805,3 +805,9 @@ One common parameter inhabits multiple observer depths without independent trans
 A chart-dependent minimum-rank reopening differs from the original normalized trace on actual arithmetic rings. This gives an explicit source-choice negative control: optimal rechart does not imply equivalence of original geometry. No finite-to-continuum Lorentzian promotion.
 
 [Proof and scope](../../proofs/Portfolio90RetainedDefectAffineDemand20261215.md).
+
+### Portfolio pass 95 — dual original 369 pants arithmetic (15 December 2026)
+
+Original 369 pants indexing now carries a reflection involution on oriented monomial addresses, and the actual arithmetic socle pairs complementary branches. The involution is not the arithmetic coordinate inversion or cyclic antipode. Do not replace original Lorentzian metric, signature or boundary geometry by this bilinear arithmetic form.
+
+[Proof and scope](../../proofs/Portfolio95DualPantsArithmetic20261215.md).

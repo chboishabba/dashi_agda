@@ -993,3 +993,9 @@ The shared-history guard detects individually admissible component transports wi
 A chart-optimal reopening need not equal the original natural trace, and their defect ranks can differ. Retain original bases and metric before optimizing transport; no calibrated kinetic/Yukawa/CKM claim.
 
 [Proof and scope](../../proofs/Portfolio90RetainedDefectAffineDemand20261215.md).
+
+### Portfolio pass 95 — dual original 369 pants arithmetic (15 December 2026)
+
+Actual dual readback on the truncated cyclotomic algebra reflects both orientation and ternary address, with opposite parity pairing. Retain original physical Hermitian pairing and basis identification before applying a corresponding dual rule; no matter parameter or calibration follows.
+
+[Proof and scope](../../proofs/Portfolio95DualPantsArithmetic20261215.md).

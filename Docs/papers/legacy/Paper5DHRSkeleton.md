@@ -870,3 +870,9 @@ Simultaneous mixed-depth ternary transport has period 3^max d_i and joint annihi
 Actual arithmetic wild Frobenius has an unavoidable multi-depth retraction defect of rank e-ceil(e/q). The normalized trace is not always rank optimal. This is a comparison of explicit arithmetic maps, not a sector reconstruction or faithful tensor functor.
 
 [Proof and scope](../../proofs/Portfolio90RetainedDefectAffineDemand20261215.md).
+
+### Portfolio pass 95 — dual original 369 pants arithmetic (15 December 2026)
+
+The exact arithmetic socle form pairs complementary parity spaces and branch suffixes. This provides a finite countercontrol against identifying labels with their duals, not a DHR sector or tensor-category duality theorem.
+
+[Proof and scope](../../proofs/Portfolio95DualPantsArithmetic20261215.md).

@@ -2162,3 +2162,9 @@ A joint arithmetic character can survive separate marginal cancellation: a finit
 #1589 d9c7c71e PM10–12 gives original directional compensated nonlinear Ward stress and, on homogeneous-loop or blank-contact guard D>0, R'=-Cov(W_R,K)/(4sD). Preserve signed c=<PW_R,Pk> with centered k; residual A,B give R' in [(-c-sqrt(AB))/(4sD),(-c+sqrt(AB))/(4sD)]. Original relative bounds and signed response remain open, no mandatory new gate. Continuous direct and reflected diagnostics did not resolve D, no ratio inferred. Both Clay flags false.
 
 [Proof and scope](../../proofs/Portfolio90RetainedDefectAffineDemand20261215.md).
+
+### Portfolio pass 95 — dual original 369 pants arithmetic (15 December 2026)
+
+Portfolio95 gives an exact negative control on using a matching branch label as an adjoint: in the actual arithmetic source the zero-suffix image is isotropic under its socle pairing, and dual readback requires the complementary suffix. PM10–12 signed Wilson covariance and the positive physical Hilbert receiver require their own actual same-law geometry; no mass-gap estimate or new compulsory gate. Both Clay flags false.
+
+[Proof and scope](../../proofs/Portfolio95DualPantsArithmetic20261215.md).

@@ -917,3 +917,9 @@ For nested cyclic requirements u_i mod 3^d_i, one maximum-depth witness supplies
 On an admitted common affine interface b=a+Gx, a replayed refusal cylinder b_J=c is empty if inconsistent, otherwise equivalent to rank(G_J) independent original literals. This preserves the original proof and chart guard; no general acquisition bound. Original same-source physical margins remain separate.
 
 [Proof and scope](../../proofs/Portfolio90RetainedDefectAffineDemand20261215.md).
+
+### Portfolio pass 95 — dual original 369 pants arithmetic (15 December 2026)
+
+The original arithmetic inclusion and coefficient extraction have reflected dual branches, so a label-preserving backwards map is not sufficient. The exact defect adjoint support supplies a source-specific finite model of BIDI matching; original PNP refusal replay and physical terminal conditions remain separate.
+
+[Proof and scope](../../proofs/Portfolio95DualPantsArithmetic20261215.md).

@@ -92,3 +92,50 @@ reopenReclose ((s , ds) , d) rewrite splitAppend ds d = refl
 recloseReopen : ∀ {n} (a : OrientedAddress (suc n)) →
   reclose (reopen a) ≡ a
 recloseReopen (s , ds) rewrite appendSplit ds = refl
+
+-- Portfolio95: dual monomial address for the actual socle pairing.
+-- The dual label is not arithmetic inversion or a circle antipode.
+flipOrientation : P.NonzeroTrit → P.NonzeroTrit
+flipOrientation P.negativeNonzero = P.positiveNonzero
+flipOrientation P.positiveNonzero = P.negativeNonzero
+
+flipOrientationTwice : (s : P.NonzeroTrit) → flipOrientation (flipOrientation s) ≡ s
+flipOrientationTwice P.negativeNonzero = refl
+flipOrientationTwice P.positiveNonzero = refl
+
+dualDigit : U.Digit369 → U.Digit369
+dualDigit U.digit3 = U.digit9
+dualDigit U.digit6 = U.digit6
+dualDigit U.digit9 = U.digit3
+
+dualDigitTwice : (d : U.Digit369) → dualDigit (dualDigit d) ≡ d
+dualDigitTwice U.digit3 = refl
+dualDigitTwice U.digit6 = refl
+dualDigitTwice U.digit9 = refl
+
+dualDigits : ∀ {n} → U.Address n → U.Address n
+dualDigits vnil = vnil
+dualDigits (d vcons ds) = dualDigit d vcons dualDigits ds
+
+dualDigitsTwice : ∀ {n} (ds : U.Address n) → dualDigits (dualDigits ds) ≡ ds
+dualDigitsTwice vnil = refl
+dualDigitsTwice (d vcons ds) rewrite dualDigitTwice d | dualDigitsTwice ds = refl
+
+dualAppend : ∀ {n} (ds : U.Address n) (d : U.Digit369) →
+  dualDigits (C.appendDigit ds d) ≡ C.appendDigit (dualDigits ds) (dualDigit d)
+dualAppend vnil d = refl
+dualAppend (x vcons xs) d rewrite dualAppend xs d = refl
+
+dualAddress : ∀ {n} → OrientedAddress n → OrientedAddress n
+dualAddress (s , ds) = flipOrientation s , dualDigits ds
+
+dualAddressTwice : ∀ {n} (a : OrientedAddress n) → dualAddress (dualAddress a) ≡ a
+dualAddressTwice (s , ds) rewrite flipOrientationTwice s | dualDigitsTwice ds = refl
+
+dualReclose : ∀ {n} (a : OrientedAddress n) (d : U.Digit369) →
+  dualAddress (reclose (a , d)) ≡ reclose (dualAddress a , dualDigit d)
+dualReclose (s , ds) d rewrite dualAppend ds d = refl
+
+dualZeroRefine : ∀ {n} (a : OrientedAddress n) →
+  dualAddress (refineZero a) ≡ reclose (dualAddress a , U.digit9)
+dualZeroRefine (s , ds) rewrite dualAppend ds U.digit3 = refl

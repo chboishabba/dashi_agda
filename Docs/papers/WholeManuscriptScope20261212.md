@@ -309,3 +309,9 @@ Pass88: all 15 portfolio identities reopened; fourteen editable Markdown bodies 
 Pass90: source audit of latest 35 PR records and seven heads, actual pass89 cyclotomic/digit lift, original #1548 paid-row/lazy interface, #1589 PM10–12 signed nonlinear stress. Fourteen editable portfolio bodies updated, historical YM source audit left unchanged. Sharp multi-depth wild defect rank, affine refusal-cylinder compression, conditional signed pairing. Exact checker:16 wild matrix fixtures/32 rank checks,1000 affine fixtures/120880 assignments,751 inconsistent,63 strict reductions. No new kernel/native/CI/typeset or Clay promotion; canonical specialist ownership retained, sibling inventory not exhaustive.
 
 [Proof and scope](../proofs/Portfolio90RetainedDefectAffineDemand20261215.md).
+
+### Portfolio pass 95 — 15 December 2026
+
+Pass95: verified current portfolio through pass94, pass92 actual oriented pants append/split and odd-coordinate Frobenius; pass93/94 actual arithmetic phase packets and direct terminal receiver with full original FM integration unexecuted. New original dual pants address complement and exact socle pairing/shifted adjoints, reflected Frobenius defect support. 15 depth pairs,9438 address checks,88572 dual basis checks,2340 packet adjoint checks,180 defect adjoint checks,30 negative controls. Fourteen editable portfolio bodies and two TeX counterparts updated; historical/collaborative ownership unchanged, specialists separate. No native/kernel/CI/typeset, absolute base, AP199, physical or Clay promotion.
+
+[Proof and scope](../proofs/Portfolio95DualPantsArithmetic20261215.md).

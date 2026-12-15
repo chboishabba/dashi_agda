@@ -2443,3 +2443,9 @@ Pass93: actual midpoint odd solver now has invertible signed moment/residual coo
 Pass94: original retained projection kills one terminal transpose homotopy branch; direct five-child polynomial families now feed persistent moment/residual pivots without the intermediate expanded terminal row, with signed and partial-family guards and legacy full negative replay. 16,758 new local direct-route assertions plus 48,051 regressions; original full FM row/mark gate source only. Inner homotopy and mixed precision remain sparse, no runtime/AP199/Clay promotion.
 
 [Proof and verification](../../../proofs/Portfolio94DirectTerminalPacket20261215.md).
+
+### Portfolio pass 95 — dual original 369 pants arithmetic (15 December 2026)
+
+The original Base369 geometric forward refinement is already implemented in pass92. Pass95 attaches its backward dual to the actual wild cyclotomic algebra: j -> e-1-j flips orientation and complements all original ternary digits. Perfect top-coefficient pairing exchanges packet suffixes r and q-1-r; i*=R_(q-1) and R_0*=I_(q-1). The reflected defect adjoint and residual readback are exact; a same-label branch does not suffice. The original modulus-five phase packet receiver progressed in pass93/94 but full FM integration and independent degree remain open. The arithmetic pairing is not a positive physical norm or a proof of universal acquisition.
+
+[Proof and scope](../../../proofs/Portfolio95DualPantsArithmetic20261215.md).

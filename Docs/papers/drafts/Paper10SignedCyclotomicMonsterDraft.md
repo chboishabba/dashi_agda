@@ -1187,3 +1187,9 @@ Pass93: actual midpoint odd solver now has invertible signed moment/residual coo
 Pass94: original retained projection kills one terminal transpose homotopy branch; direct five-child polynomial families now feed persistent moment/residual pivots without the intermediate expanded terminal row, with signed and partial-family guards and legacy full negative replay. 16,758 new local direct-route assertions plus 48,051 regressions; original full FM row/mark gate source only. Inner homotopy and mixed precision remain sparse, no runtime/AP199/Clay promotion.
 
 [Proof and verification](../../proofs/Portfolio94DirectTerminalPacket20261215.md).
+
+### Portfolio pass 95 — dual original 369 pants arithmetic (15 December 2026)
+
+The actual oriented pants monomial chart has dual involution j -> e-1-j, distinct from cyclic antipode or inversion of the root. The socle pairing is perfect with reflected suffix; same retained branch pairs to zero when q>1. No identification with Monster representation duality or physical phase.
+
+[Proof and scope](../../proofs/Portfolio95DualPantsArithmetic20261215.md).

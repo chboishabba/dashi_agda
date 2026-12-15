@@ -2860,3 +2860,9 @@ Pass93: actual midpoint odd solver now has invertible signed moment/residual coo
 Pass94: original retained projection kills one terminal transpose homotopy branch; direct five-child polynomial families now feed persistent moment/residual pivots without the intermediate expanded terminal row, with signed and partial-family guards and legacy full negative replay. 16,758 new local direct-route assertions plus 48,051 regressions; original full FM row/mark gate source only. Inner homotopy and mixed precision remain sparse, no runtime/AP199/Clay promotion.
 
 [Proof and verification](../../proofs/Portfolio94DirectTerminalPacket20261215.md).
+
+### Portfolio pass 95 — dual original 369 pants arithmetic (15 December 2026)
+
+On the actual wild ring in pass92's odd coordinate, the socle pairing is perfect, with complementary parity and exact branch adjoints. F^k* has reflected retained support; the defect adjoint D*(w^l)=W^(qe-e+l) when q does not divide e-1-l, zero otherwise. Pass93/94 original modulus-five phase packet persistence and terminal transpose are separate source owners, standalone-tested, original full FM integration unexecuted; characteristic-three pairing does not pay them. No AP199 or independent degree.
+
+[Proof and scope](../../proofs/Portfolio95DualPantsArithmetic20261215.md).

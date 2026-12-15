@@ -684,3 +684,9 @@ With individual period exponents d_i and D=max d_i, independently valid products
 Sharp retained-defect budget on actual ramified cyclotomic rings: every linear retraction has Frobenius commutator rank at least e-ceil(e/q), attained by the monomial chart. Original normalized trace can cost one extra direction. Rank payment is not a strict physical margin; retain original signed scale and norm guards.
 
 [Proof and scope](../../proofs/Portfolio90RetainedDefectAffineDemand20261215.md).
+
+### Portfolio pass 95 — dual original 369 pants arithmetic (15 December 2026)
+
+Portfolio92 already supplies the actual Base369 oriented pants append/split intertwiner; Portfolio95 adds a perfect original socle pairing on the wild arithmetic reductions. Its dual branch is reflected, not the identically labelled forward branch. This is an exact arithmetic countercontrol against unshifted backward readback, not a positive physical Hilbert pairing.
+
+[Proof and scope](../../proofs/Portfolio95DualPantsArithmetic20261215.md).

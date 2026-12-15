@@ -295,3 +295,9 @@ Frobenius nullity inversion recovers actual cycle multiplicities via divisor tot
 The optimal wild Frobenius defect has explicit nonmultiple monomial directions, with exact dimension e-ceil(e/q). The original normalized trace may pay one extra direction; chart-optimal reopening and original natural transport are distinct. Pass89 digit lift also recovers an admitted decimal exponent in n-2 stages, not arbitrary guarded words or original reel semantics.
 
 [Proof and scope](../proofs/Portfolio90RetainedDefectAffineDemand20261215.md).
+
+### Portfolio pass 95 — dual original 369 pants arithmetic (15 December 2026)
+
+Pass92 connects original 369 pants refinement to the actual odd uniformizer coordinate. Pass95 identifies the complementary backward monomial address j -> e-1-j; packet readback is dual to reflected shifted inclusion, not same-label inclusion. Even and odd subspaces pair perfectly across parity via the top coefficient. This is exact original arithmetic, not a claim about general reel dynamics or a positive energy norm.
+
+[Proof and scope](../proofs/Portfolio95DualPantsArithmetic20261215.md).

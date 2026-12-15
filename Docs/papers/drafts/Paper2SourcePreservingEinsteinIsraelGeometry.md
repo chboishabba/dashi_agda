@@ -1240,3 +1240,9 @@ Joint arithmetic observations obey a maximum-depth residue test rather than Cart
 The arithmetic retraction example separates a supplied source-natural map from a chart-optimized map. Exact defect-rank savings are not metric, Hessian or boundary-flux estimates. Retain actual coupled source, chart norms and independent Lorentzian admission.
 
 [Proof and scope](../../proofs/Portfolio90RetainedDefectAffineDemand20261215.md).
+
+### Portfolio pass 95 — dual original 369 pants arithmetic (15 December 2026)
+
+A backward map for original source transport must be dual under the admitted source pairing. The exact arithmetic example has i*=R_(q-1) and R_0*=I_(q-1), not the unshifted zero branch; hence independently chosen chart labels do not certify physical adjointness. Einstein/Israel metric and junction-flux payments remain unchanged.
+
+[Proof and scope](../../proofs/Portfolio95DualPantsArithmetic20261215.md).

@@ -1107,3 +1107,9 @@ Marginal arithmetic Fourier cancellation does not exclude a joint mode: 9 sum_i 
 The conditional signed-pairing projection receiver preserves <w,k>=<Pw,Pk>+<w-Pw,k-Pk> on the same source. Any retained estimate needs the joint residual product, not separate marginal cancellation. No new mixed-helicity energy or original same-subsequence defect bound. A/B open.
 
 [Proof and scope](../../proofs/Portfolio90RetainedDefectAffineDemand20261215.md).
+
+### Portfolio pass 95 — dual original 369 pants arithmetic (15 December 2026)
+
+The actual arithmetic donor provides exact forward/adjoint branch matching: inclusion along zero suffix has dual extraction on the all-two suffix, while its optimal retraction has dual shifted inclusion. Any physical projection/adjoint needs its own positive inner product and original scale; no NS energy or same-subsequence bound follows from the arithmetic pairing.
+
+[Proof and scope](../../proofs/Portfolio95DualPantsArithmetic20261215.md).

@@ -943,3 +943,9 @@ Finite Fourier inversion recovers the complete uniform decimal orbit measure but
 Orthogonal projection splits the actual signed pairing into retained and complementary pairings, with sharp scalar residual interval on supplied L2 geometry. This is conditional on original same-space admission; does not construct a physical Hilbert space or self-adjoint dynamics.
 
 [Proof and scope](../../proofs/Portfolio90RetainedDefectAffineDemand20261215.md).
+
+### Portfolio pass 95 — dual original 369 pants arithmetic (15 December 2026)
+
+On the actual truncated cyclotomic algebra, the socle pairing is perfect but not a positive Hilbert inner product; even and odd components pair crosswise. The exact dual of a branch inclusion is the reflected extraction. This sharp example distinguishes algebraic nondegeneracy, physical positivity and independent source-adjoint admission.
+
+[Proof and scope](../../proofs/Portfolio95DualPantsArithmetic20261215.md).
