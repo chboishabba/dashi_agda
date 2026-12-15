@@ -2390,3 +2390,10 @@ Common latent carrier BIDI: released external arithmetic endpoints constrain the
 Carrier-first TOE gains a precisely bounded instance: one common ternary decimal action produces several individually lossy observers, with exact joint residue compatibility and a mixed-depth Fourier annihilator. A zero aggregate can retain structured nonzero histories. The backward arrow uses exact externally verified arithmetic endpoints (pass87) as constraints, not proof that every endpoint descends from DASHI. Arithmetic, algebra, geometry, computation and physics as realizations of one recursively refined relational carrier remain a research hypothesis. Physical same-object and strict collective margin, genuine arithmetic base and resource bounds remain independent.
 
 [Proof and source ledger](../../../proofs/Portfolio88JointDecimalSpectralTransport20261215.md).
+
+
+### Portfolio87 supplement — actual arithmetic Frobenius (15 December 2026)
+
+Original finite arithmetic Frobenius is a second same-object local realization of common discrete/orbit/spectral geometry, beyond labelled stage-graph examples. It determines splitting invariants, not the original higher carrier. Separate physical and global derived admissions.
+
+[Proof and verification](../../../proofs/Portfolio87CommonCarrierPrimitiveOrbits20261215.md#5-actual-arithmetic-carrier-frobenius-fixed-space-nullities-recover-local-splitting).

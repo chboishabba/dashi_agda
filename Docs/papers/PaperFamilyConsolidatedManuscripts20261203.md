@@ -422,3 +422,10 @@ Pass86 released rank/degree crosswalk, sharp graph-chart Fano budget, actual PD 
 Pass88: all 15 portfolio identities reopened; fourteen editable Markdown bodies receive source-specific pass88, historical Eriksson–Balaban audit retained unchanged. Joint decimal action: exact orbit size 3^D, shared-history nested residue criterion, joint spectral annihilator and phase histogram. Reference 363 fixtures/9683 orbit states/24203 backward/14520 exact frequency comparisons and two negative controls. Guarded chronology, marked arithmetic base, Wilson physical margin and PNP whole-machine polynomial closure remain separate. Canonical specialist #1548 and #1590 retain separate ownership; no copied fork. External attribution and prior source acceptance boundaries retained. No native/kernel/CI, physical/Clay or typeset promotion.
 
 [Proof and scope](../proofs/Portfolio88JointDecimalSpectralTransport20261215.md).
+
+
+### Portfolio87 supplement — actual arithmetic Frobenius (15 December 2026)
+
+Pass87 arithmetic supplement after concurrent pass88: actual local Frobenius splitting, fixed-space inversion, original p13 and GF(3^9) donors, S3 cubic Artin denominator. 23,920 checks, 1,412 squarefree / 422 refused. No global absolute base, native kernel or physical/Clay promotion.
+
+[Proof and verification](../proofs/Portfolio87CommonCarrierPrimitiveOrbits20261215.md#5-actual-arithmetic-carrier-frobenius-fixed-space-nullities-recover-local-splitting).

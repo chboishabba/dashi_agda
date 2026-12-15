@@ -282,3 +282,10 @@ Exact phase power composition and prime-power ghost difference; C3 cube collapse
 On mixed-depth residue coordinates X+9uX, full frequency B has exact histogram B+<9B>, whereas separate marginals can erase a joint invariant. Backward residue reconstruction requires one u, not independent witnesses; chronology requires an additional logarithm and original guards. No original reel semantics or arithmetic base promotion.
 
 [Proof and source ledger](../proofs/Portfolio88JointDecimalSpectralTransport20261215.md).
+
+
+### Portfolio87 supplement — actual arithmetic Frobenius (15 December 2026)
+
+Frobenius nullity inversion recovers actual cycle multiplicities via divisor totients, not the field or history; preserve prime, phase, time and zero-mode distinctions.
+
+[Proof and verification](../proofs/Portfolio87CommonCarrierPrimitiveOrbits20261215.md#5-actual-arithmetic-carrier-frobenius-fixed-space-nullities-recover-local-splitting).

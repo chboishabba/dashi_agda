@@ -1262,3 +1262,10 @@ Common latent carrier now has exact finite phase-resolved closed-word trace and 
 Extend original signed SSP, zero/zeta phase and indexed stage without a new carrier. Common decimal action on mixed-depth coordinates has orbit X+9uX with u mod 3^D, D=max_i (n_i-v_i-2)_+. Joint compatibility is equivalent to one deepest residue satisfying all reduced requirements; marginal product compatibility fraction 3^(D-sum d_i). Its exact Fourier character is the initial phase when 9B=0 modulo 3^N, zero otherwise. This is a joint shadow/reopening example with hidden common direction; actual guard words, global arithmetic descent and same-object realization remain open. Pass87 external endpoints constrain the construction, not prove it.
 
 [Proof and source ledger](../../proofs/Portfolio88JointDecimalSpectralTransport20261215.md).
+
+
+### Portfolio87 supplement — actual arithmetic Frobenius (15 December 2026)
+
+Actual finite étale Frobenius fixed-space inversion, beyond diagnostic stage phases, recovers local splitting-degree histogram. Original p13 biquadratic and GF(3^9) donors matched; global arithmetic realization and original filtered comparison remain open.
+
+[Proof and verification](../../proofs/Portfolio87CommonCarrierPrimitiveOrbits20261215.md#5-actual-arithmetic-carrier-frobenius-fixed-space-nullities-recover-local-splitting).

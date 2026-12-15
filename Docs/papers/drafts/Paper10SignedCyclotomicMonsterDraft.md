@@ -1134,3 +1134,10 @@ Phase-labelled primitive orbit inversion n P_n=sum mu(k) psi_k T_(n/k), prime-po
 For M=3^N the exact uniform orbit phase histogram is the coset B+<9B>, each residue repeated 3^D/order(9B). Individual phase cancellation can conceal a surviving cross-coordinate character (1,-1). Finite cyclotomic readout, guarded chronology, authentic Monster source and arithmetic Frobenius are not interchangeable.
 
 [Proof and source ledger](../../proofs/Portfolio88JointDecimalSpectralTransport20261215.md).
+
+
+### Portfolio87 supplement — actual arithmetic Frobenius (15 December 2026)
+
+Actual GF(3^9) Frobenius orbit length nine and sixth iterate three 3-cycles recovered from fixed-space dimensions even in characteristic three. Distinguish phase repetition from actual arithmetic Frobenius; no authentic Monster action or global arithmetic identity.
+
+[Proof and verification](../../proofs/Portfolio87CommonCarrierPrimitiveOrbits20261215.md#5-actual-arithmetic-carrier-frobenius-fixed-space-nullities-recover-local-splitting).
