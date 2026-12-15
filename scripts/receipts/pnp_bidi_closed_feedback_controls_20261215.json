@@ -1,0 +1,109 @@
+{
+  "sources": 500,
+  "comparisons": 1500,
+  "subsets": 2294088,
+  "escapeDeleted": 54,
+  "escapeRefusals": 457,
+  "escapeSplits": 0,
+  "escapeSplitBranches": 0,
+  "feedbackSources": 350,
+  "feedbackSubsets": 808080,
+  "feedbackComparisons": 713,
+  "weldCalls": 246,
+  "weldNodes": 853,
+  "weldRefusals": 13,
+  "weldWitnesses": 232,
+  "weldCuts": 74,
+  "feedbackGuards": 13,
+  "feedbackCuts": 6,
+  "tamperRejected": 1,
+  "zeroCaps": 350,
+  "strict": {
+    "n": 9,
+    "columns": 52,
+    "guard": {
+      "pos": "6",
+      "neg": "1"
+    },
+    "domains": [
+      15,
+      15
+    ],
+    "status": "WITNESS",
+    "T": {
+      "nodes": 5,
+      "rowScans": 27,
+      "guardChecks": 0,
+      "supportChecks": 0,
+      "guardDeleted": 0,
+      "guardRefusals": 0,
+      "empty": 0,
+      "branches": 3,
+      "maxDepth": 3,
+      "unit": 2,
+      "escapeScans": 4,
+      "escapeSupportChecks": 5,
+      "escapeRowChecks": 14,
+      "escapeDeleted": 0,
+      "escapeRefusals": 0,
+      "escapePasses": 4,
+      "escapeSplits": 1,
+      "escapeSplitBranches": 1
+    },
+    "replay": {
+      "checks": 5,
+      "cuts": 0
+    },
+    "tamperRejected": true
+  },
+  "reduction": {
+    "sources": 150,
+    "sourceSubsets": 2646,
+    "endpointSubsets": 2609664,
+    "lifts": 339,
+    "lowers": 339,
+    "audits": 150,
+    "large": [
+      {
+        "sourceRows": 12,
+        "sourceColumns": 4,
+        "rows": 39,
+        "columns": 25,
+        "incumbent": 12,
+        "requiredIntroduced": 13,
+        "forcedSwitch": 9,
+        "connected": 21
+      },
+      {
+        "sourceRows": 48,
+        "sourceColumns": 16,
+        "rows": 147,
+        "columns": 97,
+        "incumbent": 48,
+        "requiredIntroduced": 49,
+        "forcedSwitch": 33,
+        "connected": 81
+      },
+      {
+        "sourceRows": 192,
+        "sourceColumns": 64,
+        "rows": 579,
+        "columns": 385,
+        "incumbent": 192,
+        "requiredIntroduced": 193,
+        "forcedSwitch": 129,
+        "connected": 321
+      },
+      {
+        "sourceRows": 768,
+        "sourceColumns": 256,
+        "rows": 2307,
+        "columns": 1537,
+        "incumbent": 768,
+        "requiredIntroduced": 769,
+        "forcedSwitch": 513,
+        "connected": 1281
+      }
+    ]
+  }
+}
