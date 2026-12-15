@@ -49,3 +49,22 @@ strictMarginRefutes ps budget demand conservation paid strict =
 
 -- This closes the finite arithmetic receiver only. Discovery of affordable
 -- productive prices, proof acquisition, and the Clay endpoint are not implied.
+
+-- Selected charge plus the remaining nonnegative charges and scaled demand
+-- excess is the exact residual budget. Retain the original conservation
+-- equality; it must be established by the incidence receiver.
+leftLeSum : (a b : Nat) → a ≤ a + b
+leftLeSum zero b = z≤n
+leftLeSum (suc a) b = s≤s (leftLeSum a b)
+
+selectedChargeBound :
+  (g rest budget : Nat) → g + rest ≡ budget → g ≤ budget
+selectedChargeBound g rest budget conserved =
+  subst (λ n → g ≤ n) conserved (leftLeSum g rest)
+
+unaffordableRefutes :
+  (g rest budget : Nat) → g + rest ≡ budget →
+  suc budget ≤ g → ⊥
+unaffordableRefutes g rest budget conserved expensive =
+  noSucSelf budget
+    (≤-trans expensive (selectedChargeBound g rest budget conserved))
