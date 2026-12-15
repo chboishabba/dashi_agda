@@ -90,12 +90,18 @@ function engine(W,ordinary=null,Hall=null,Phase=null,Modular=null){
      candidate.sort((a,b)=>a.live-b.live||a.width-b.width||a.ref.localeCompare(b.ref));
      premises=candidate.slice(0,opts.phaseDemandLimit??64).map(a=>({ref:a.ref,columns:[...ids(a.E)]}));
     }
-    pz=Phase.acquire(C,n,pins,bank,{width:opts.phaseWidth??12,work:opts.phaseWork??300000,exact:opts.phaseExact===true,nodes:opts.phaseNodes??opts.nodes??10000,proofLimit:opts.phaseProofLimit??150000,learnScan:opts.phaseLearnScan??32,seed:opts.phaseSeed??369,retainCubes:opts.phaseRetainCubes===true,cubeLimit:opts.phaseCubeLimit??16,cubeProofLimit:opts.phaseCubeProofLimit??2000,cubeCandidates:opts.phaseCubeCandidates??64,cubeExportWork:opts.phaseCubeExportWork??200000,demands:premises});
-    T.phasePartialDemands=0;T.phasePartialAliases=0;
+    pz=Phase.acquire(C,n,pins,bank,{width:opts.phaseWidth??12,work:opts.phaseWork??300000,exact:opts.phaseExact===true,nodes:opts.phaseNodes??opts.nodes??10000,proofLimit:opts.phaseProofLimit??150000,learnScan:opts.phaseLearnScan??32,seed:opts.phaseSeed??369,retainCubes:opts.phaseRetainCubes===true,cubeLimit:opts.phaseCubeLimit??16,cubeProofLimit:opts.phaseCubeProofLimit??2000,cubeCandidates:opts.phaseCubeCandidates??64,cubeExportWork:opts.phaseCubeExportWork??200000,demands:premises,prioritizeDependent:opts.phasePrioritizeDependent===true});
+    T.phasePartialDemands=0;T.phasePartialAliases=0;T.phasePartialSubsumed=0;T.phasePartialSubsumptionChecks=0;T.phasePartialDependencyAdmissions=0;
     for(const cert of pz.partial||[]){
      const E=mask(Phase.verify(C,n,cert,k=>{ck(P.D.has(k),"earlier phase premise");return [...ids(P.D.get(k))];}));
-     if(canonical.has(E)){T.phasePartialAliases++;continue;}
+     if(canonical.has(E)){T.phasePartialAliases++;if(!(E&v))hroot={ref:canonical.get(E),exterior:[...ids(E)]};continue;}
+     if(opts.phasePartialSubsumption===true){
+      let prior=null;const cap=opts.phaseSubsumptionLimit??20000;
+      for(const [ref,Q] of P.D){if(T.phasePartialSubsumptionChecks>=cap)break;T.phasePartialSubsumptionChecks++;if(!(Q&~E)){prior={ref,E:Q};break;}}
+      if(prior){T.phasePartialSubsumed++;if(!(prior.E&v))hroot={ref:prior.ref,exterior:[...ids(prior.E)]};continue;}
+     }
      const ref="p:"+phase.length;phase.push({ref,cert});order.push(ref);P.D.set(ref,E);known.add(E);canonical.set(E,ref);T.phasePartialDemands++;
+     if(cert.proof?.some(p=>p.kind==="demand"))T.phasePartialDependencyAdmissions++;
      if(!(E&v))hroot={ref,exterior:[...ids(E)]};
     }
     if(pz.status==="REFUSED"){
@@ -114,7 +120,7 @@ function engine(W,ordinary=null,Hall=null,Phase=null,Modular=null){
     }
    }
    T.modularWork=mz?.T.work??0;T.modularPivots=mz?.T.pivots??0;T.modularEvenPivots=mz?.T.evenPivots??0;T.modularRefusals=Number(mz?.status==="REFUSED");T.modularWitnesses=Number(mz?.status==="WITNESS");T.modularCaps=Number(mz?.reason==="cap");
-   T.phaseExternalDemands=pz?.T.externalDemands??0;T.phaseExternalUnits=pz?.T.externalUnits??0;T.phaseExternalConflicts=pz?.T.externalConflicts??0;T.phaseExternalProofs=pz?.T.externalProofs??0;T.phasePartialExportWork=pz?.T.partialExportWork??0;T.phasePartialProofNodes=pz?.T.partialProofNodes??0;T.phaseExactNodes=pz?.T.exactNodes??0;T.phaseExactBranches=pz?.T.exactBranches??0;T.phaseExactLearned=pz?.T.exactLearned??0;T.phaseExactReuse=pz?.T.exactReuse??0;T.phaseExactResolutions=pz?.T.exactResolutions??0;T.phaseExactProofNodes=pz?.T.exactProofNodes??0;T.phaseExactUnits=pz?.T.exactUnits??0;T.phaseWork=pz?.T.work??0;T.phasePairs=pz?.T.pairRows??0;T.phaseCount=pz?.T.phaseCount??0;T.phaseProjections=pz?.T.projections??0;T.phaseRefusals=Number(pz?.status==="REFUSED");T.phaseWitnesses=Number(pz?.status==="WITNESS");
+   T.phasePartialDependentCandidates=pz?.T.partialDependentCandidates??0;T.phasePartialDependentExported=pz?.T.partialDependentExported??0;T.phasePartialExportCap=pz?.T.partialExportCap??0;T.phaseExternalDemands=pz?.T.externalDemands??0;T.phaseExternalUnits=pz?.T.externalUnits??0;T.phaseExternalConflicts=pz?.T.externalConflicts??0;T.phaseExternalProofs=pz?.T.externalProofs??0;T.phasePartialExportWork=pz?.T.partialExportWork??0;T.phasePartialProofNodes=pz?.T.partialProofNodes??0;T.phaseExactNodes=pz?.T.exactNodes??0;T.phaseExactBranches=pz?.T.exactBranches??0;T.phaseExactLearned=pz?.T.exactLearned??0;T.phaseExactReuse=pz?.T.exactReuse??0;T.phaseExactResolutions=pz?.T.exactResolutions??0;T.phaseExactProofNodes=pz?.T.exactProofNodes??0;T.phaseExactUnits=pz?.T.exactUnits??0;T.phaseWork=pz?.T.work??0;T.phasePairs=pz?.T.pairRows??0;T.phaseCount=pz?.T.phaseCount??0;T.phaseProjections=pz?.T.projections??0;T.phaseRefusals=Number(pz?.status==="REFUSED");T.phaseWitnesses=Number(pz?.status==="WITNESS");
    T.hallWork=hz?.T.work??0;T.hallCharts=hz?.T.charts??0;T.hallDeficits=hz?.T.deficits??0;T.hallWitnesses=Number(hz?.status==="WITNESS");T.hallArcScans=hz?.T.arcScans??0;
    W.dedup(P);
    const paid=pins.reduce((a,j)=>a|G.mask[j],0n);
