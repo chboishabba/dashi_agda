@@ -2583,3 +2583,23 @@ physical matching. 1618 local checks PASS, executed blob
 469a8af74cd6b7e46af044a2f64f21e566c02f33.
 No full Wilson equilibrium, physical UV match or kernel/CI.
 L5.b/c OPEN; both Clay flags false.
+
+
+### PM58–60: temporal relative pressure / same-cut prefix weld / heavy vector source
+
+[Analytical owner](YMClayP408TemporalPressureGaugeReturn20261215.md).
+Actual SU2 log-beta electric Bessel score and polar relative transfer
+give temporal PM4 pressure envelope on literal padded marked kernels.
+Exact central-cut spatial plus adjacent temporal insertion; sign and
+normalized 2B+3 accounting corrected. Full spatial multiplication norm
+volume extensive and relative electric score unbounded; no generic
+small full-space operator norm. Same-cut paired conditional martingale
+replaces conditional covariance inside full half response, not added
+again; factor 1/2 and exterior retained once. Original parity-even
+heavy vector mass jets and partial Landau MS-bar threshold computed:
+illustrative A=+.00463125, C=-.00347921, insufficient; actual fermion
+mass/Yukawa and independent UV matching unpaid. 932 local checks PASS,
+executed blob 6102e8687ee80cb921992b66580fc544d2791d9b.
+Physical relative pressure and complete signed collective response
+remain open; no new mandatory gate. L5.b/c OPEN, both Clay flags false.
+No kernel, CI, physical UV or continuous Wilson qualification.
