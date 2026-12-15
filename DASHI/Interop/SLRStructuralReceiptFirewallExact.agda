@@ -513,12 +513,14 @@ allSelected (s ∷ ss) with selectionEligible s
 allSelectedMember :
   ∀ {s ss} → s ∈ ss → allSelected ss ≡ true → s ≡ selectionCurrent
 allSelectedMember {ss = []} ()
-allSelectedMember {ss = y ∷ ys} member paid with selectionEligible y in observed
-... | false with paid
-...   | ()
-... | true with member
-...   | here refl = selectionEligibleExact observed
-...   | there rest = allSelectedMember rest paid
+allSelectedMember {ss = ownerUnavailable ∷ ys} member ()
+allSelectedMember {ss = revisionUntracked ∷ ys} member ()
+allSelectedMember {ss = headAbsent ∷ ys} member ()
+allSelectedMember {ss = reviewNotCurrent ∷ ys} member ()
+allSelectedMember {ss = revisionReplaced ∷ ys} member ()
+allSelectedMember {ss = selectionCurrent ∷ ys} (here refl) paid = refl
+allSelectedMember {ss = selectionCurrent ∷ ys} (there rest) paid =
+  allSelectedMember rest paid
 
 -- The operation/work carrier is not quotiented by demand lookup.
 record WorkIncidence (Operation Work Demand : Set) : Set where
