@@ -3548,5 +3548,15 @@
     "validation": "6043 exact Python/SymPy assertions passed on final matching Git blob ebd6f6f5c203742e337a95ae806602bf85652915; inspected SVG d7c2826d147955659cbedea79fe853e1cb50534c; Lean scalar algebra source unchecked.",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "latestCollectiveShapeAbsorptionCA20261215": {
+    "entryHead": "3d21e1be34a0950b79b0a99de8121936a8e232a3",
+    "owner": "Docs/physics/YMClayP408CollectiveShapeAbsorption20261215.md",
+    "status": "partialPaid",
+    "derived": "Exact coherent generated-score absorption with common multiplier m(B), energy-relative local error, actual-marginal obstruction to universal signed covariance domination.",
+    "remaining": "Complete physical fixed-smear signed response and per-G common positive witness-relative margin remain OPEN; no extra compulsory gate.",
+    "validation": "4112 exact local Python/SymPy checks, committed/executed blob c37a4339e3395b38594eee0bca56a0ba2e6cd7d2; formal scalar source unchecked.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }
