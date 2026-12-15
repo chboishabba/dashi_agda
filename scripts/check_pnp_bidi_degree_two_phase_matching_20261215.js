@@ -115,7 +115,28 @@ function engine(){
   if(z.kind==="chart"){ck(g.impossible,"original phase refusal");return;}
   ck(z.kind==="matching"&&!g.impossible,"matching scope");return replayFactors(g.k,g.F,{status:"REFUSED",barrier:z.barrier});
  }
- return {factors,replayFactors,solve,replay,chart};
+ // Original proof return: a cover contained in V would satisfy the
+ // exact contracted source. Preserve every excluded original payer.
+ // Optional bounded reopening shrinks this demand without assuming
+ // recognition is monotone under enlarging the carrier.
+ function acquire(C,n,bank,pins,opt={}){
+  const P=new Set(pins.flatMap(j=>C[j])),V=bank.filter(j=>pins.includes(j)||C[j].every(r=>!P.has(r))),T={queries:0,work:0,reopened:0};
+  const cap=opt.work??10000000;
+  function query(B){const q=solve(C,n,B,[],{work:Math.max(0,cap-T.work)});T.queries++;T.work+=q.T.chartWork+(q.T.matching?.work??0);replay(C,n,B,[],q);return q;}
+  let B=V.slice(),q=query(B);
+  if(q.status!=="REFUSED")return {...q,returnWork:T};
+  for(const j of C.map((_,j)=>j).filter(j=>!B.includes(j)).slice(0,opt.reopen??0)){
+   if(T.work>=cap)break;const A=B.concat(j),z=query(A);if(z.status==="REFUSED"){B=A;q=z;T.reopened++;}
+  }
+  const cert={bank:B,proof:q},E=C.map((_,j)=>j).filter(j=>!B.includes(j));
+  return {status:"REFUSED",cert,E,returnWork:T};
+ }
+ function verifyReturn(C,n,cert){
+  ck(cert.proof.status==="REFUSED","return refusal");
+  replay(C,n,cert.bank,[],cert.proof);
+  return C.map((_,j)=>j).filter(j=>!cert.bank.includes(j));
+ }
+ return {factors,replayFactors,solve,replay,chart,acquire,verifyReturn};
 }
 function controls(E){
  const ck=(x,m)=>{if(!x)throw Error(m)};let seed=369531,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n};
