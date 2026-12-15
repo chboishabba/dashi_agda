@@ -876,3 +876,9 @@ Actual arithmetic wild Frobenius has an unavoidable multi-depth retraction defec
 The exact arithmetic socle form pairs complementary parity spaces and branch suffixes. This provides a finite countercontrol against identifying labels with their duals, not a DHR sector or tensor-category duality theorem.
 
 [Proof and scope](../../proofs/Portfolio95DualPantsArithmetic20261215.md).
+
+### Portfolio pass 96 — charged Kummer/369 duality (15 December 2026)
+
+The original Kummer modular standard representation has indecomposable trivial-to-sign extension (already Portfolio90); the mod-three scalar Gram loses the fixed line. Portfolio96's exact determinant pairing identifies its contragredient as a sign twist and two probes reconstruct both coordinates. This is finite modular representation duality, not DHR superselection-sector reconstruction, braid statistics or a tensor equivalence with the original physical category.
+
+[Source and exact acceptance ledger](../../proofs/Portfolio96ChargedKummerDual20261215.md).

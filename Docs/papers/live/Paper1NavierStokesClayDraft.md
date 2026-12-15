@@ -1113,3 +1113,9 @@ The conditional signed-pairing projection receiver preserves <w,k>=<Pw,Pk>+<w-Pw
 The actual arithmetic donor provides exact forward/adjoint branch matching: inclusion along zero suffix has dual extraction on the all-two suffix, while its optimal retraction has dual shifted inclusion. Any physical projection/adjoint needs its own positive inner product and original scale; no NS energy or same-subsequence bound follows from the arithmetic pairing.
 
 [Proof and scope](../../proofs/Portfolio95DualPantsArithmetic20261215.md).
+
+### Portfolio pass 96 — charged Kummer/369 duality (15 December 2026)
+
+Original Kummer A2 Gram is positive definite over the reals yet singular after reduction modulo three. The nondegenerate repair is a sign-covariant alternating form, not a positive energy. This exact finite negative control illustrates why an algebraic BIDI witness cannot replace original NS coercivity, fluid-scale inequalities or an actual positive (L^2) pairing. Source-level formalization does not affect NS completion status.
+
+[Source and exact acceptance ledger](../../proofs/Portfolio96ChargedKummerDual20261215.md).

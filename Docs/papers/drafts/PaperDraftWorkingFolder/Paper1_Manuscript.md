@@ -2456,3 +2456,9 @@ The original Base369 geometric forward refinement is already implemented in pass
 Pass95 original arithmetic acceptance: 270 complete sampled original row comparisons and produced-boundary MEMBER on concurrent derivative version; actual pass94 marked diagnostic UNKNOWN_RESOURCE, 39 incidences/40 pivots/143 residual, 16 moment/23 residual terms, zero direct families, 83.722s at one round. Baseline attempt timed out; no measured speedup. Native vs packet storage must be selected by actual consumer support; full marked negative, filtered comparison, AP199 and intrinsic degree remain open.
 
 [Proof and verification](../../../proofs/Portfolio95OriginalFMQualification20261215.md).
+
+### Portfolio pass 96 — charged Kummer/369 duality (15 December 2026)
+
+The actual original Kummer A2 integral lattice, not merely a ternary cardinality analogy, supplies a new obstruction/repair pair. Its invariant Gram has discriminant three and reduces to rank one; original invisible h is recovered by omega((q,h),(r,j))=hr-qj. This is perfect sign-valued S3 duality, not perfect scalar S3 duality. The original Base369 ramified cyclotomic socle is itself sign-odd under w↦-w, so omega⊗socle is a perfect pairing invariant under simultaneous reflection on the constructed tensor V3⊗A_m. This auxiliary comparison does not identify arithmetic cohomology, syntomic FM filtered complexes, infinite TOE source or physical Hilbert data. The actual phase-packet receiver now passes 270 sampled original-row comparisons and an original positive boundary replay at arithmetic da941bf7, but its bounded genuine marked run remains UNKNOWN_RESOURCE.
+
+[Source and exact acceptance ledger](../../../proofs/Portfolio96ChargedKummerDual20261215.md).

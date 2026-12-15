@@ -923,3 +923,9 @@ On an admitted common affine interface b=a+Gx, a replayed refusal cylinder b_J=c
 The original arithmetic inclusion and coefficient extraction have reflected dual branches, so a label-preserving backwards map is not sufficient. The exact defect adjoint support supplies a source-specific finite model of BIDI matching; original PNP refusal replay and physical terminal conditions remain separate.
 
 [Proof and scope](../../proofs/Portfolio95DualPantsArithmetic20261215.md).
+
+### Portfolio pass 96 — charged Kummer/369 duality (15 December 2026)
+
+Portfolio96 proves a precise counterexample and repair for terminal duality: original A2 integral Gram becomes singular at the ramified residue, while a two-probe sign-valued dual recovers every reduced vector. The charged tensor with the original cyclotomic socle is invariant only under diagonal sign reversal. Therefore backward terminal consumers require the original variance/charge and representation maps, not only an equal dimension or matched address. Retain all original Clay endpoint flags and original witness/refusal obligations.
+
+[Source and exact acceptance ledger](../../proofs/Portfolio96ChargedKummerDual20261215.md).

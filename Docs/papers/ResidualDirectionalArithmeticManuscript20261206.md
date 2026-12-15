@@ -301,3 +301,9 @@ The optimal wild Frobenius defect has explicit nonmultiple monomial directions, 
 Pass92 connects original 369 pants refinement to the actual odd uniformizer coordinate. Pass95 identifies the complementary backward monomial address j -> e-1-j; packet readback is dual to reflected shifted inclusion, not same-label inclusion. Even and odd subspaces pair perfectly across parity via the top coefficient. This is exact original arithmetic, not a claim about general reel dynamics or a positive energy norm.
 
 [Proof and scope](../proofs/Portfolio95DualPantsArithmetic20261215.md).
+
+### Portfolio pass 96 — charged Kummer/369 duality (15 December 2026)
+
+The original nonabelian Kummer carrier illustrates why a retained quotient can hide a genuine dual coordinate: the integral root lattice Gram has index three, and its reduction is 2qr, blind to h. An alternating determinant charge omega=hr-qj recovers h and q with two original probes, but changes sign under S3 reflection. The original 369 cyclotomic socle also changes sign under w↦-w; their explicitly constructed diagonal tensor pairs perfectly. Preserve this charge in any directional/Fourier/Shtuka proposed comparison, rather than promoting an analogy between mod3 Kummer and mod5 FM.
+
+[Source and exact acceptance ledger](../proofs/Portfolio96ChargedKummerDual20261215.md).

@@ -2168,3 +2168,9 @@ A joint arithmetic character can survive separate marginal cancellation: a finit
 Portfolio95 gives an exact negative control on using a matching branch label as an adjoint: in the actual arithmetic source the zero-suffix image is isotropic under its socle pairing, and dual readback requires the complementary suffix. PM10–12 signed Wilson covariance and the positive physical Hilbert receiver require their own actual same-law geometry; no mass-gap estimate or new compulsory gate. Both Clay flags false.
 
 [Proof and scope](../../proofs/Portfolio95DualPantsArithmetic20261215.md).
+
+### Portfolio pass 96 — charged Kummer/369 duality (15 December 2026)
+
+The actual latest YM #1589 PM16 proves a strongly scoped nonlinear block-column estimate on the small-coupling interval s<=1/(256m), not strict isotropic physical attenuation at the final coupling. The new Portfolio96 Kummer source independently shows a trap: an apparently natural original scalar Gram can lose a radical at p3 even while a sign-valued perfect pairing survives. That alternating pairing cannot replace the positive same-H Wilson spectral receiver or prove a strict signed-stress inequality. B2/L5 remains open, both Clay flags false; do not create a new gate.
+
+[Source and exact acceptance ledger](../../proofs/Portfolio96ChargedKummerDual20261215.md).

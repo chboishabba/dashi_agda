@@ -999,3 +999,9 @@ A chart-optimal reopening need not equal the original natural trace, and their d
 Actual dual readback on the truncated cyclotomic algebra reflects both orientation and ternary address, with opposite parity pairing. Retain original physical Hermitian pairing and basis identification before applying a corresponding dual rule; no matter parameter or calibration follows.
 
 [Proof and scope](../../proofs/Portfolio95DualPantsArithmetic20261215.md).
+
+### Portfolio pass 96 — charged Kummer/369 duality (15 December 2026)
+
+The actual S3/Kummer reduction at p3 has one hidden invariant line, and no perfect scalar S3-invariant bilinear form. The determinant pairing is perfect only as a sign-valued form; tensoring with the original cyclotomic odd socle cancels this charge under diagonal orientation reversal. This finite algebraic construction does not assign particle generations, fermionic masses, Yukawa textures or CKM phases without original source representations and observed calibration.
+
+[Source and exact acceptance ledger](../../proofs/Portfolio96ChargedKummerDual20261215.md).

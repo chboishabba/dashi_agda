@@ -1200,3 +1200,9 @@ The actual oriented pants monomial chart has dual involution j -> e-1-j, distinc
 Pass95 original arithmetic acceptance: 270 complete sampled original row comparisons and produced-boundary MEMBER on concurrent derivative version; actual pass94 marked diagnostic UNKNOWN_RESOURCE, 39 incidences/40 pivots/143 residual, 16 moment/23 residual terms, zero direct families, 83.722s at one round. Baseline attempt timed out; no measured speedup. Native vs packet storage must be selected by actual consumer support; full marked negative, filtered comparison, AP199 and intrinsic degree remain open.
 
 [Proof and verification](../../proofs/Portfolio95OriginalFMQualification20261215.md).
+
+### Portfolio pass 96 — charged Kummer/369 duality (15 December 2026)
+
+The original binary-oriented 369 pants module supplies exact j↔e-1-j monomial duals. The distinct actual nonabelian cubic Kummer carrier has root lattice A2 with discriminant3; its scalar Gram loses one mod3 direction and its perfect determinant pairing carries S3 sign. Their diagonal charge cancellation constructs a finite perfect tensor, not an S3→Monster or Moonshine identification, not a common Galois/Monster representation, and not a new primitive arithmetic or spectral theorem.
+
+[Source and exact acceptance ledger](../../proofs/Portfolio96ChargedKummerDual20261215.md).

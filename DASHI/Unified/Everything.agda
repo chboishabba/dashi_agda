@@ -1,6 +1,7 @@
 module DASHI.Unified.Everything where
 import DASHI.Foundations.Base369CyclotomicPantsRefinementExact
 import DASHI.Unified.CubicKummerIntegralResidualExact
+import DASHI.Unified.CubicKummerChargedDualExact
 import DASHI.Interop.ITIRMCPFullRegistryCoverageExact
 import DASHI.Interop.SLRFullWorkspaceCrateCoverageExact
 import DASHI.Interop.SLRPNFToAgdaPreflightProofJoinPipelineExact

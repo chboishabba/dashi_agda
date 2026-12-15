@@ -949,3 +949,9 @@ Orthogonal projection splits the actual signed pairing into retained and complem
 On the actual truncated cyclotomic algebra, the socle pairing is perfect but not a positive Hilbert inner product; even and odd components pair crosswise. The exact dual of a branch inclusion is the reflected extraction. This sharp example distinguishes algebraic nondegeneracy, physical positivity and independent source-adjoint admission.
 
 [Proof and scope](../../proofs/Portfolio95DualPantsArithmetic20261215.md).
+
+### Portfolio pass 96 — charged Kummer/369 duality (15 December 2026)
+
+A2 gives an exact change-of-coefficient obstruction: integral positive Gram determinant three, reduction mod three rank one; the original hidden invariant lies in its radical. Every S3-invariant F3-valued bilinear form is singular, whereas the determinant-valued sign form is perfect and alternating. Combining it with the existing cyclotomic socle form yields a perfect invariant tensor only under simultaneous sign reversal. Perfect non-positive duality remains categorically separate from a physical Hilbert norm, reflection positivity and a spectral gap.
+
+[Source and exact acceptance ledger](../../proofs/Portfolio96ChargedKummerDual20261215.md).

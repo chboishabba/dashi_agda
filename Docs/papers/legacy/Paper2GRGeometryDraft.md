@@ -811,3 +811,9 @@ A chart-dependent minimum-rank reopening differs from the original normalized tr
 Original 369 pants indexing now carries a reflection involution on oriented monomial addresses, and the actual arithmetic socle pairs complementary branches. The involution is not the arithmetic coordinate inversion or cyclic antipode. Do not replace original Lorentzian metric, signature or boundary geometry by this bilinear arithmetic form.
 
 [Proof and scope](../../proofs/Portfolio95DualPantsArithmetic20261215.md).
+
+### Portfolio pass 96 — charged Kummer/369 duality (15 December 2026)
+
+On the actual Kummer standard root lattice the index-three discriminant is detectable at the ramified residue, where the metric Gram acquires a hidden radical. An orientation-sign-valued alternating dual remains perfect; the original cyclotomic socle is independently odd under root inversion. A diagonal sign-cancelling tensor is algebraically constructed, not a GR metric, connection, Einstein equation or Lorentzian source identification.
+
+[Source and exact acceptance ledger](../../proofs/Portfolio96ChargedKummerDual20261215.md).

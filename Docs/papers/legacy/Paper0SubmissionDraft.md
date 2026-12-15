@@ -690,3 +690,9 @@ Sharp retained-defect budget on actual ramified cyclotomic rings: every linear r
 Portfolio92 already supplies the actual Base369 oriented pants append/split intertwiner; Portfolio95 adds a perfect original socle pairing on the wild arithmetic reductions. Its dual branch is reflected, not the identically labelled forward branch. This is an exact arithmetic countercontrol against unshifted backward readback, not a positive physical Hilbert pairing.
 
 [Proof and scope](../../proofs/Portfolio95DualPantsArithmetic20261215.md).
+
+### Portfolio pass 96 — charged Kummer/369 duality (15 December 2026)
+
+The original root-lattice and cyclotomic proof owners now have an explicit negative-and-positive test for BIDI projection. Integral A2 has determinant-three Gram form, whose mod-three radical is exactly the already owned Kummer hidden invariant line. No nonzero scalar-valued S3-invariant bilinear form on the reduced two-dimensional standard lattice is perfect; the sign-valued determinant is. The constructed diagonal tensor with the original inverted cyclotomic socle cancels both reflection signs and is perfect, but is only a typed arithmetic comparison, not a global cohomological descent or physical Hilbert structure.
+
+[Source and exact acceptance ledger](../../proofs/Portfolio96ChargedKummerDual20261215.md).

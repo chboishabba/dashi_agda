@@ -2873,3 +2873,9 @@ On the actual wild ring in pass92's odd coordinate, the socle pairing is perfect
 Pass95 original arithmetic acceptance: 270 complete sampled original row comparisons and produced-boundary MEMBER on concurrent derivative version; actual pass94 marked diagnostic UNKNOWN_RESOURCE, 39 incidences/40 pivots/143 residual, 16 moment/23 residual terms, zero direct families, 83.722s at one round. Baseline attempt timed out; no measured speedup. Native vs packet storage must be selected by actual consumer support; full marked negative, filtered comparison, AP199 and intrinsic degree remain open.
 
 [Proof and verification](../../proofs/Portfolio95OriginalFMQualification20261215.md).
+
+### Portfolio pass 96 — charged Kummer/369 duality (15 December 2026)
+
+Actual Kummer integral A2 has det Gram=3, so mod-three hidden invariant is also a Gram radical. The complete scalar-invariant S3 bilinear inventory is three singular forms, while the sign-character determinant form is perfect. Combined only as a constructed comparison with the original odd cyclotomic socle, its diagonal tensor pairing is perfect and S3 invariant. This does not identify the genuine Kummer Galois module with the Fontaine–Messing p5 complex. Portfolios91/93/94 actual charged odd lift, packet pivots, original FM high-cutoff/full-row replay and AP199 remain separate; 270 sampled original rows and a positive original boundary replay now pass at arithmetic da941bf7, while the bounded marked run remains UNKNOWN_RESOURCE.
+
+[Source and exact acceptance ledger](../../proofs/Portfolio96ChargedKummerDual20261215.md).

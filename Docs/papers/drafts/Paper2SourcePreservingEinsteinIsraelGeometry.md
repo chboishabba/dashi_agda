@@ -1246,3 +1246,9 @@ The arithmetic retraction example separates a supplied source-natural map from a
 A backward map for original source transport must be dual under the admitted source pairing. The exact arithmetic example has i*=R_(q-1) and R_0*=I_(q-1), not the unshifted zero branch; hence independently chosen chart labels do not certify physical adjointness. Einstein/Israel metric and junction-flux payments remain unchanged.
 
 [Proof and scope](../../proofs/Portfolio95DualPantsArithmetic20261215.md).
+
+### Portfolio pass 96 — charged Kummer/369 duality (15 December 2026)
+
+The previous perfect cyclotomic backward receiver cannot be transplanted to the actual Kummer integral lattice without accounting for its determinant-three cokernel. The mod-three scalar Gram is rank one, while two sign-valued determinant probes recover both Kummer coordinates exactly. Retaining the original orientation character is necessary for an S3-consistent backward observer in this arithmetic instance; no original Einstein–Israel junction/flux compatibility follows without its own metric and source maps.
+
+[Source and exact acceptance ledger](../../proofs/Portfolio96ChargedKummerDual20261215.md).
