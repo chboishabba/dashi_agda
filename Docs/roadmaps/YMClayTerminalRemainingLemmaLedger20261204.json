@@ -3558,5 +3558,15 @@
     "validation": "4112 exact local Python/SymPy checks, committed/executed blob c37a4339e3395b38594eee0bca56a0ba2e6cd7d2; formal scalar source unchecked.",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "latestPhysicalMarkedScorePM20261215": {
+    "entryHead": "fefdb1543e8d25bc54ec1df0abaf7035873322f0",
+    "owner": "Docs/physics/YMClayP408PhysicalMarkedScore20261215.md",
+    "status": "partialPaid",
+    "derived": "Actual marked BC5 displaced-cut relative stability, exact physical one-slice full-score tangent, finite-period pressure envelope on the original normalized marked vectors, folded late-witness control at fixed physical displacements.",
+    "remaining": "Favorable complete interacting signed physical response and common ordered-limit margin remain OPEN; no separate compulsory pressure gate.",
+    "validation": "1515 exact local Python/SymPy assertions; executed/committed blob 8181d002b7e86a8095ad287438b9d56b2f0d271f; Lean scalar source unchecked.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }
