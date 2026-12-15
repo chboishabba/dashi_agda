@@ -8,10 +8,23 @@ function engine(Phase){
   const H=mask(Y),M=C.map(mask),post=Array.from({length:n},()=>[]),owners=Array.from({length:n},()=>[]);
   for(let j=0;j<C.length;j++)for(const r of C[j]){post[r].push(j);if(H&bit(j))owners[r].push(j);}
   const B=C.map(a=>mask([...new Set(a.flatMap(r=>owners[r]))]));
-  return {H,M,post,owners,B};
+  const conflicts=C.map((a,j)=>mask([...new Set(a.flatMap(r=>post[r]))].filter(k=>k!==j)));
+  let U=0n,S=0n;for(let r=0;r<n;r++){if(!owners[r].length)U|=bit(r);else if(owners[r].length>1)S|=bit(r);}
+  return {H,M,post,owners,B,conflicts,U,S};
+ }
+ function frontier(G,A,D,P,U,S,j,kind,charge,T){
+  const d=kind==="remove"?D|bit(j):D|G.B[j],p=kind==="remove"?P:P|G.M[j],a=kind==="remove"?A:A|bit(j);
+  let rows=kind==="remove"?0n:G.M[j];
+  for(const k of ids(d&~D)){charge();rows|=G.M[k];}
+  for(const r of ids(rows)){
+   charge(1+G.owners[r].length);T.frontierUpdates++;
+   const count=G.owners[r].filter(k=>!(d&bit(k))).length+Number(!!(p&bit(r)));
+   U&=~bit(r);S&=~bit(r);if(count===0)U|=bit(r);else if(count>1)S|=bit(r);
+  }
+  return [a,d,p,U,S];
  }
  function guarded(C,n,Y,opt={}){
- const {H,M,post,owners,B}=geometry(C,n,Y),cap=opt.nodes??10000,workCap=opt.work??2000000,cores=opt.cores??[],E=cores.map(c=>Phase.verify(C,n,c)).concat(externalDemands(C,n,opt.external)),proof=[],G=[],stateCache=new Map(),canonical=new Map(),buckets=new Map(),stop=Symbol(),words=1+Math.ceil(C.length/32),T={nodes:0,work:0,choices:0,forced:0,forward:0,backward:0,demandBranches:0,demandChecks:0,cacheHits:0,proofNodes:0,maxRelease:0,maxIntroduced:0,bestDefect:n,cap,workCap,guardChecks:0,guardHits:0,backjumps:0,guardAliases:0,guardWords:0,negativeElisions:0,imported:0};
+ const source=geometry(C,n,Y),{H,M,post,owners,B,conflicts}=source,cap=opt.nodes??10000,workCap=opt.work??2000000,cores=opt.cores??[],E=cores.map(c=>Phase.verify(C,n,c)).concat(externalDemands(C,n,opt.external)),proof=[],G=[],stateCache=new Map(),canonical=new Map(),buckets=new Map(),stop=Symbol(),words=1+Math.ceil(C.length/32),T={nodes:0,work:0,choices:0,forced:0,forward:0,backward:0,demandBranches:0,demandChecks:0,cacheHits:0,proofNodes:0,maxRelease:0,maxIntroduced:0,bestDefect:n,cap,workCap,frontierUpdates:0,frontierRows:0,blockerWordChecks:0,guardChecks:0,guardHits:0,backjumps:0,guardAliases:0,guardWords:0,negativeElisions:0,imported:0};
  const charge=(a=1)=>{if(a>workCap-T.work)throw stop;T.work+=a;},holds=(g,A,D)=>!(g.pos&~A)&&!(g.neg&~D);
  const hint=new Set(opt.hint??[]),hash=j=>Math.imul((j+1)^(opt.seed??369),0x9e3779b1)>>>0;
  function index(i){const g=G[i],key=hex(g.pos)+":"+hex(g.neg);if(!canonical.has(key))canonical.set(key,i);
@@ -36,13 +49,13 @@ function engine(Phase){
   const id=proof.length;proof.push({...label,steps,pos:hex(pos),neg:hex(neg)});G.push(g);index(id);stateCache.set(key,id);T.proofNodes++;T.guardWords+=pop(pos)+pop(neg);return id;
  }
  let W=null;
- function visit(A,D,P){
+ function visit(A,D,P,U,S){
   const key=hex(A)+":"+hex(D);if(stateCache.has(key)){T.cacheHits++;return stateCache.get(key);}
   if(T.nodes>=cap)throw stop;T.nodes++;charge();const old=find(A,D);if(old>=0)return old;
   T.maxRelease=Math.max(T.maxRelease,pop(D));T.maxIntroduced=Math.max(T.maxIntroduced,pop(A));
   let best=null,defect=0;
-  for(let r=0;r<n;r++){
-   charge(1+owners[r].length);const live=owners[r].filter(j=>!(D&bit(j))),count=live.length+Number(!!(P&bit(r)));
+  for(const r of opt.frontier===true?ids(U|S):Array.from({length:n},(_,r)=>r)){
+   T.frontierRows++;charge(1+owners[r].length);const live=owners[r].filter(j=>!(D&bit(j))),count=live.length+Number(!!(P&bit(r)));
    if(count===1)continue;defect+=Math.abs(count-1);
    let q;
    if(count>1){ck(!(P&bit(r)),"added disjoint");q={kind:"remove",r,js:live.slice(0,2),all:live.slice(0,2)};}
@@ -62,20 +75,21 @@ function engine(Phase){
   best.js.sort((a,b)=>best.kind==="remove"?hash(a)-hash(b):pop(B[a]&~D)-pop(B[b]&~D)||Number(!hint.has(a))-Number(!hint.has(b))||hash(a)-hash(b));
   const steps=[];let pos=0n,neg=0n;
   for(const j of best.js){T.choices++;charge(words);
-   const z=best.kind==="remove"?visit(A,D|bit(j),P):visit(A|bit(j),D|B[j],P|M[j]);if(z===-1)return -1;
+   const z=opt.frontier===true?visit(...frontier(source,A,D,P,U,S,j,best.kind,charge,T)):best.kind==="remove"?visit(A,D|bit(j),P,U,S):visit(A|bit(j),D|B[j],P|M[j],U,S);if(z===-1)return -1;
    if(holds(G[z],A,D)){T.backjumps++;stateCache.set(key,z);return z;}
    const g=pull(G[z],best.kind,j);ck(holds(g,A,D),"pulled guard");pos|=g.pos;neg|=g.neg;steps.push({j,kind:"child",id:z});
   }
   const chosen=new Set(best.js);
   for(const j of best.all)if(!chosen.has(j)){
    charge(words);let blockers=0n;
-   for(const a of ids(A)){charge();if(a!==j&&(M[a]&M[j]))blockers|=bit(a);}
+   if(opt.frontier===true){charge(words);T.blockerWordChecks++;blockers=conflicts[j]&A;}
+   else for(const a of ids(A)){charge();if(a!==j&&(M[a]&M[j]))blockers|=bit(a);}
    if(blockers){const a=[...ids((blockers&pos)||blockers)][0];pos|=bit(a);steps.push({j,kind:"hit",a});}
    else {ck((H&bit(j))&&(D&bit(j)),"excluded anchor");neg|=bit(j);steps.push({j,kind:"excluded"});}
   }
   const {js,all,...label}=best;return store(A,D,key,label,steps,pos,neg);
  }
- try{const root=visit(0n,0n,0n);return W?{status:"WITNESS",W,cores,proof,guarded:true,external:opt.external,T}:{status:"REFUSED",root,cores,proof,guarded:true,external:opt.external,T};}
+ try{const root=visit(0n,0n,0n,source.U,source.S);return W?{status:"WITNESS",W,cores,proof,guarded:true,external:opt.external,T}:{status:"REFUSED",root,cores,proof,guarded:true,external:opt.external,T};}
  catch(e){if(e!==stop)throw e;return {status:"UNKNOWN",root:null,cores,proof,guarded:true,external:opt.external,T};}
 }
  function replayGuarded(C,n,Y,out){
@@ -108,11 +122,11 @@ function engine(Phase){
 }
  function solve(C,n,Y,opt={}){
   if(opt.guarded===true)return guarded(C,n,Y,opt);
-  const {H,M,post,owners,B}=geometry(C,n,Y),cap=opt.nodes??10000,workCap=opt.work??2000000,cores=opt.cores??[],E=cores.map(c=>Phase.verify(C,n,c)).concat(externalDemands(C,n,opt.external)),proof=[],cache=new Map(),stop=Symbol(),words=1+Math.ceil(C.length/32),T={nodes:0,work:0,choices:0,forced:0,forward:0,backward:0,demandBranches:0,demandChecks:0,cacheHits:0,proofNodes:0,maxRelease:0,maxIntroduced:0,bestDefect:n,cap,workCap};
+  const source=geometry(C,n,Y),{H,M,post,owners,B,conflicts}=source,cap=opt.nodes??10000,workCap=opt.work??2000000,cores=opt.cores??[],E=cores.map(c=>Phase.verify(C,n,c)).concat(externalDemands(C,n,opt.external)),proof=[],cache=new Map(),stop=Symbol(),words=1+Math.ceil(C.length/32),T={nodes:0,work:0,choices:0,forced:0,forward:0,backward:0,demandBranches:0,demandChecks:0,cacheHits:0,proofNodes:0,maxRelease:0,maxIntroduced:0,bestDefect:n,cap,workCap,frontierUpdates:0,frontierRows:0,blockerWordChecks:0};
   const charge=(a=1)=>{if(a>workCap-T.work)throw stop;T.work+=a;};
   const store=(A,D,k,node)=>{charge(words);const i=proof.length;proof.push({A:hex(A),D:hex(D),...node});cache.set(k,i);T.proofNodes++;return i;};
   let W=null;
-  function visit(A,D,P){
+  function visit(A,D,P,U,S){
    const key=hex(A)+":"+hex(D);if(cache.has(key)){T.cacheHits++;return cache.get(key);}
    if(T.nodes>=cap)throw stop;T.nodes++;charge(1);T.maxRelease=Math.max(T.maxRelease,pop(D));T.maxIntroduced=Math.max(T.maxIntroduced,pop(A));
    let best=null,defect=0;
@@ -144,10 +158,10 @@ function engine(Phase){
    // Prefer few new releases, then the existing alternative anchor hint.
    const hint=opt.hintSet??new Set(opt.hint??[]),hash=j=>Math.imul((j+1)^(opt.seed??369),0x9e3779b1)>>>0;
    best.js.sort((a,b)=>best.kind==="remove"?hash(a)-hash(b):pop(B[a]&~D)-pop(B[b]&~D)||Number(!hint.has(a))-Number(!hint.has(b))||hash(a)-hash(b));
-   for(const j of best.js){T.choices++;charge(words);const z=best.kind==="remove"?visit(A,D|bit(j),P):visit(A|bit(j),D|B[j],P|M[j]);if(z===-1)return -1;children.push({j,id:z});}
+   for(const j of best.js){T.choices++;charge(words);const z=opt.frontier===true?visit(...frontier(source,A,D,P,U,S,j,best.kind,charge,T)):best.kind==="remove"?visit(A,D|bit(j),P,U,S):visit(A|bit(j),D|B[j],P|M[j],U,S);if(z===-1)return -1;children.push({j,id:z});}
    const {js,...label}=best;return store(A,D,key,{...label,children});
   }
-  try{const root=visit(0n,0n,0n);return W?{status:"WITNESS",W,cores,proof,external:opt.external,T}:{status:"REFUSED",root,cores,proof,external:opt.external,T};}
+  try{const root=visit(0n,0n,0n,source.U,source.S);return W?{status:"WITNESS",W,cores,proof,external:opt.external,T}:{status:"REFUSED",root,cores,proof,external:opt.external,T};}
   catch(e){if(e!==stop)throw e;return {status:"UNKNOWN",root:null,cores,proof,external:opt.external,T};}
  }
  // Independent replay checks original sets, not masks or search order.
@@ -213,8 +227,15 @@ function engine(Phase){
   return external.certs.map(cert=>Phase.verify(C,n,cert,ref=>{ck(M.has(ref),"signed earlier premise");return M.get(ref);}));
  }
  function phaseBridge(C,n,Y,base,opts={}){
-  const selected=opts.chosen??base.proof.map((p,i)=>({i,width:pop(BigInt("0x"+p.pos))+pop(BigInt("0x"+p.neg))})).sort((a,b)=>a.width-b.width||b.i-a.i).slice(0,opts.limit??64).map(x=>x.i);
-  const D=admit(C,n,Y,base,selected),M=new Map(D.map(a=>[a.ref,a])),pins=opts.pins??[],bank=opts.bank??C.map((_,j)=>j);
+  const pins=opts.pins??[],bank=opts.bank??C.map((_,j)=>j),paid=new Set(pins.flatMap(j=>C[j])),P=new Set(pins),V=new Set(pins.concat(bank.filter(j=>C[j].every(r=>!paid.has(r)))));
+  const candidates=base.proof.map((p,i)=>{
+   const negative=[...ids(BigInt("0x"+p.pos))],positive=[...ids(BigInt("0x"+p.neg))],width=negative.length+positive.length;
+   const tautology=negative.some(j=>!V.has(j))||positive.some(j=>P.has(j));
+   const live=negative.filter(j=>!P.has(j)).length+positive.filter(j=>V.has(j)).length;
+   return {i,width,tautology,live};
+  });
+  const selected=opts.chosen??candidates.filter(a=>!opts.relevant||!a.tautology).sort((a,b)=>(opts.relevant?a.live-b.live:0)||a.width-b.width||b.i-a.i).slice(0,opts.limit??64).map(x=>x.i);
+  const D=admit(C,n,Y,base,selected),M=new Map(D.map(a=>[a.ref,a]));
   const q=Phase.acquire(C,n,pins,bank,{...opts,exact:true,demands:D});
   const certs=[q.cert,...(q.partial||[])].filter(Boolean),payments=certs.map(cert=>Phase.verify(C,n,cert,ref=>{ck(M.has(ref),"signed earlier premise");return M.get(ref);}));
   if(q.status==="WITNESS")ck(q.W.length===n/3&&new Set(q.W).size===q.W.length&&new Set(q.W.flatMap(j=>C[j])).size===n&&pins.every(j=>q.W.includes(j))&&q.W.every(j=>bank.includes(j)),"phase witness");
