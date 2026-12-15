@@ -126,4 +126,29 @@ theorem phase_fifth_payment {R : Type*} [CommRing R]
     f*(5*a+24*g4) = f*(5*a)+24*(f*g4) := by ring
     _ = f*(5*a)+120*g5 := by rw [h]; ring
 
+/-- The five-adic Frobenius address shift at depth three. The last digit
+is the original carry, not a new ternary arithmetic. -/
+theorem signed_phase_carry_three (a b c : ℤ) :
+    5 * (a + 5*b + 25*c) = (5*a + 25*b) + 125*c := by ring
+
+theorem signed_phase_carry_three_neg (a b c : ℤ) :
+    5 * (-a + 5*(-b) + 25*(-c)) = -(5*a + 25*b) + 125*(-c) := by ring
+
+/-- Twice the odd projector on an actual involution. Division by two is
+permitted over the 5-adic coefficients; the statement needs no division. -/
+theorem phase_odd_projector_twice {R : Type*} [Ring R] (t : R)
+    (ht : t*t = 1) : (1-t)*(1-t) = (1+1)*(1-t) := by
+  calc
+    (1-t)*(1-t) = (1+1)*(1-t) + (t*t-1) := by noncomm_ring
+    _ = (1+1)*(1-t) := by simp [ht]
+
+/-- Six steps suffice for the union of a three-step root-grade block and
+a three-digit 5-adic filtration block, once nilpotence is established. -/
+theorem phase_union_inverse_six {R : Type*} [Ring R] (k : R)
+    (hk : k^6 = 0) :
+    (1-k)*(1+k+k^2+k^3+k^4+k^5) = 1 := by
+  calc
+    (1-k)*(1+k+k^2+k^3+k^4+k^5) = 1-k^6 := by noncomm_ring
+    _ = 1 := by simp [hk]
+
 end DASHI.ArithmeticGeometry
