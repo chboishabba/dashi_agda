@@ -653,3 +653,25 @@ weighted signed coset control not proved. 526147 exact local
 assertions PASS, executed checker blob
 cb687cfb322ce7e137a96984efb7277fc2e982b7.
 Lean scalar source unchecked; L5.b/c OPEN; both Clay flags false.
+
+
+### PM37–39: collider estimate / actual signed affine return
+
+[Analytical owner](../physics/YMClayP408ColliderSignedReturn20261215.md).
+Original CMS t43/t44 full covariance replay: frozen reduced chi2
+2.1565191176; one-/two-parameter normalization/log-slope diagnostics
+2.2302433614/2.3286400146 after parameter deductions; correlated
+alternating holdouts, slope fails one direction. Frozen receipt unchanged.
+Original Higgs Gram/Hessian conditional comparison: fixed H0 gives
+upward D^(-1/3) mass mean, not the earlier post-hoc downward D^(1/3);
+the latter requires a D^4 Hessian determinant change in this comparison.
+Physical pole residual bracket and measurement-scale target explicit,
+no physical Higgs or color gap promotion. PM39 actual partial-affine
+quotient groups signed same-class interactions, exact independent
+reference and multisite signed return; disjoint net charges cancel in
+correction numerator; rank-independent pivotal row probability tanh|J|.
+Full PM18 integral retains reference and signed return with exact
+normalization; strict physical reserve still open. 2207 local checks
+PASS (mixed exact/floating), checker blob
+3a8188a8c599ef812a77036e767dddd3d976c104. No kernel/CI.
+L5.b/c OPEN; both Clay flags false.

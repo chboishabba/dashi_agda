@@ -271,4 +271,12 @@ theorem replicaFourSlotEven
     2*(a*b*c*d+p*q*c*d+p*b*r*d+p*b*c*t+
       a*q*r*d+a*q*c*t+a*b*r*t+p*q*r*t) := by ring
 
+
+
+/-- PM39: the signed product-reference covariance cancels whenever
+the common-coordinate factor is one. The physical affine
+disintegration and normalized return are analytical. -/
+theorem affineChargeReturnFactor (a b c : ℝ) :
+    a*b-(a*c)*(b*c)=a*b*(1-c*c) := by ring
+
 end DASHI.YM.PhysicalMarkedScore

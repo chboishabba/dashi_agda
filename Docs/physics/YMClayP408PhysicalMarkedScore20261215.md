@@ -2430,3 +2430,18 @@ support bound covers all original stars by their
 incidence. Lean scalar source written; no local
 Lean/Agda executable. No CI, master mutation or
 independent proof acceptance.
+
+
+## PM37–39. Collider estimate and actual signed affine return
+
+See [original CMS/Higgs BIDI and signed affine return](YMClayP408ColliderSignedReturn20261215.md).
+The frozen CMS estimate is unchanged; conditional covariance holdouts
+diagnose simple normalization/slope responses without a new fit promotion.
+The existing Higgs Gram/Hessian comparison requires a determinant-direction
+correction and an independently computed physical pole residual.
+For the actual PM36 sign law, partial outside activation and signed
+coset aggregation give the exact reference-plus-return formula PM39;
+disjoint net charge combinations cancel from the correction numerator
+and an independent pivotal row has conditional probability tanh|J|.
+The full original physical crossing still needs a strict bound on the
+reference plus signed return; no new compulsory gate. Both Clay flags false.
