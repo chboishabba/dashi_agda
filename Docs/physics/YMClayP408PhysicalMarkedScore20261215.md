@@ -2603,3 +2603,26 @@ executed blob 6102e8687ee80cb921992b66580fc544d2791d9b.
 Physical relative pressure and complete signed collective response
 remain open; no new mandatory gate. L5.b/c OPEN, both Clay flags false.
 No kernel, CI, physical UV or continuous Wilson qualification.
+
+
+### PM61–63: joint cut pressure / signed spectral response / literal cubic matching
+
+[Analytical owner](YMClayP408JointCutCubicReturn20261215.md).
+Original central pad lengths and combined pressure envelope explicit;
+coherent one-cut variation of spatial weight and both temporal
+slabs gives exact derivative and joint finite-step pressure bound.
+Signed velocity/acceleration reduced densities and exact squared
+spectral-width/double-commutator/regularizer decomposition on
+actual padded domains. No uniform relative pressure or sign claim;
+full half-local/exterior return retained once. Updated partial
+scalar+vector inverse A=-.51034673624,C=-.73197225697.
+Literal first-Tits cubic Hessian rank-two characteristic factors
+and conditional single-cubic heavy spectrum. At same MS-bar
+matching scale, affine heavy Hermitian mass squares below scale
+give nonnegative fermion quartic even for noncommuting matrices;
+nonaffine Yukawa countercontrol retained. Actual physical 5D
+fermion masses, source-normalized overlaps and independent
+boundary match remain open. 453 local checks PASS, executed
+blob 67cbfb5dd86ab2f2276eaaa7b91987dc19d901da.
+No full equilibrium, physical UV matching or kernel/CI.
+L5.b/c OPEN; both Clay flags false.
