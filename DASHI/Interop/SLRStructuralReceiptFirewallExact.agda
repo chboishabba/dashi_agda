@@ -479,3 +479,117 @@ dispatchRequiresExactAdmission registeredDispatchExact = refl
 dispatchRequiresExactPending :
   ∀ {phase k p a} → RegisteredDispatch phase k p a → phase ≡ factoryPending
 dispatchRequiresExactPending registeredDispatchExact = refl
+
+
+------------------------------------------------------------------------
+-- SLR #93: recurrent incidence, independent acquisition, strict selection.
+-- A mathematical product can be retained while a specific application and
+-- its context become inadmissible. No theorem or output history is erased.
+------------------------------------------------------------------------
+
+data SelectionObservation : Set where
+  ownerUnavailable revisionUntracked headAbsent reviewNotCurrent
+    revisionReplaced selectionCurrent : SelectionObservation
+
+selectionEligible : SelectionObservation → Bool
+selectionEligible selectionCurrent = true
+selectionEligible _ = false
+
+selectionEligibleExact :
+  ∀ {s} → selectionEligible s ≡ true → s ≡ selectionCurrent
+selectionEligibleExact {ownerUnavailable} ()
+selectionEligibleExact {revisionUntracked} ()
+selectionEligibleExact {headAbsent} ()
+selectionEligibleExact {reviewNotCurrent} ()
+selectionEligibleExact {revisionReplaced} ()
+selectionEligibleExact {selectionCurrent} refl = refl
+
+allSelected : List SelectionObservation → Bool
+allSelected [] = true
+allSelected (s ∷ ss) with selectionEligible s
+... | false = false
+... | true = allSelected ss
+
+allSelectedMember :
+  ∀ {s ss} → s ∈ ss → allSelected ss ≡ true → s ≡ selectionCurrent
+allSelectedMember {ss = []} ()
+allSelectedMember {ss = y ∷ ys} member paid with selectionEligible y in observed
+... | false with paid
+...   | ()
+... | true with member
+...   | here refl = selectionEligibleExact observed
+...   | there rest = allSelectedMember rest paid
+
+-- The operation/work carrier is not quotiented by demand lookup.
+record WorkIncidence (Operation Work Demand : Set) : Set where
+  constructor workIncidence
+  field
+    operation : Operation
+    work : Work
+    demand : Demand
+
+sameDemandDistinctIncidence :
+  WorkIncidence.demand (workIncidence false false true)
+  ≡ WorkIncidence.demand (workIncidence true true true)
+sameDemandDistinctIncidence = refl
+
+demandLookupDoesNotIdentifyWork :
+  workIncidence false false true ≡ workIncidence true true true → ⊥
+demandLookupDoesNotIdentifyWork ()
+
+-- Strict review history and work-local preparation are distinct from product
+-- identity. Returning to the same selected revision need not replay a prior
+-- preparation when the original reviewed transition changed.
+record SelectionContext (C : Set) : Set where
+  constructor selectionContext
+  field
+    selectedRevision selectedTransition checkedReadset : C
+
+changedSelectionTransitionCannotReplay :
+  ∀ {C : Set} {a b : SelectionContext C} →
+  (SelectionContext.selectedTransition a ≡ SelectionContext.selectedTransition b → ⊥) →
+  a ≡ b → ⊥
+changedSelectionTransitionCannotReplay different same =
+  different (cong SelectionContext.selectedTransition same)
+
+-- Product discovery, artifact restoration and protected fence must factor
+-- through the live consumer projection before returning any donor.
+-- This is logical filtering, not timing or database access-control proof.
+sameConsumerProductProjection :
+  ∀ {A : Set} (sameConsumer : A → Bool) (before after : List A) (foreign : A) →
+  sameConsumer foreign ≡ false →
+  scopedCatalogueRows sameConsumer (before ++ (foreign ∷ after)) ≡
+  scopedCatalogueRows sameConsumer (before ++ after)
+sameConsumerProductProjection = foreignCatalogueInsertionInvisible
+
+-- A successful pinned Git query may establish absence of the canonical
+-- architecture document. Presence is not a proof of validity.
+data ArchitectureTreeObservation : Set where
+  architectureAbsent architecturePresent architectureQueryFailed : ArchitectureTreeObservation
+
+data ArchitectureMissingEvidence : ArchitectureTreeObservation → Set where
+  exactAbsentPath : ArchitectureMissingEvidence architectureAbsent
+
+presentNotMissingEvidence :
+  ArchitectureMissingEvidence architecturePresent → ⊥
+presentNotMissingEvidence ()
+
+failedQueryNotMissingEvidence :
+  ArchitectureMissingEvidence architectureQueryFailed → ⊥
+failedQueryNotMissingEvidence ()
+
+-- Evidence-independent requests are candidates; they cannot enter the
+-- existing strict qualification gate before independent issuance.
+data IssuanceState : Set where
+  unissued uniqueIssued ambiguousIssued : IssuanceState
+
+data CurrentIssuanceAdmissible : IssuanceState → Bool → Set where
+  issuedCurrentExact : CurrentIssuanceAdmissible uniqueIssued true
+
+unissuedNoPayment :
+  ∀ exact → CurrentIssuanceAdmissible unissued exact → ⊥
+unissuedNoPayment exact ()
+
+ambiguousIssuanceNoPayment :
+  ∀ exact → CurrentIssuanceAdmissible ambiguousIssued exact → ⊥
+ambiguousIssuanceNoPayment exact ()
