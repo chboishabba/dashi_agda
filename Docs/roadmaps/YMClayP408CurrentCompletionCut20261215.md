@@ -1163,3 +1163,18 @@ remain open. GB14 sufficient alpha corrected as not equal-exponent
 optimizer. 296 exact assertions, 252 numerical diagnostics PASS,
 blob 18dfda95bfe113f2bfcbaa25e670afcce78cd8bc. No new gate, kernel,
 CI or physical gap. Both flags false.
+
+## GB16 — exact angular multiplier and signed-product boundary
+
+[Owner](../physics/YMClayP408AngularMultiplier20261215.md).
+Pinned SectionData gives fixed total angular degree, not a numerical
+traversal multiplicity or a uniform calibrated coefficient norm.
+Exact Bessel ODE proves positive multiplier; corrected second
+asymptotic coefficient n²(n²-2)/8. Relative auxiliary Haar phase
+L² bound 32 d_Q²/(s² M), exact restored temporal shift and total
+charge product rule. Positive multiplier does not imply signed
+physical expectation bound; explicit zero-mean control. Complete
+conditional plus exterior physical signed payment open, no new gate.
+598 exact assertions, 174 numerical diagnostics PASS; executed blob
+acae5fa0610e2268315800d0e01ae262300114ef. No kernel, CI or physical
+gap. Both flags false.

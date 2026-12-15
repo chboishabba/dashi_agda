@@ -3589,6 +3589,14 @@
       "exactChecks": 296,
       "numericalDiagnostics": 252,
       "blob": "18dfda95bfe113f2bfcbaa25e670afcce78cd8bc"
+    },
+    "latestAngularMultiplierGB16": {
+      "entryHead": "07b6d0f21c4a1354251d76235605e3d96755dd7f",
+      "scope": "fixed-degree exact conditional angular operator on auxiliary Haar phase; not physical coercivity",
+      "result": "Actual SectionData fixed polynomial degree cap, positive Bessel multiplier by ODE, corrected fixed-n expansion, temporal translation covariance and product cross-charge. Relative auxiliary L2 norm bound 32 d_Q²/(s² M); no signed expectation/physical D relative bound, exterior unpaid. Zero-mean control refutes such inference from multiplier alone. No new gate.",
+      "exactChecks": 598,
+      "numericalDiagnostics": 174,
+      "blob": "acae5fa0610e2268315800d0e01ae262300114ef"
     }
   },
   "latestTemporalAnchorShellAS20261215": {
