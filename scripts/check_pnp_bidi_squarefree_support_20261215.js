@@ -6,7 +6,7 @@ function engine(W,E){
  // Exact original full-row coefficient quotient: x_r^2=0.
  // Weighted zero-suppressed decision DAG over square-free monomials.
  function count(C,n,B=range(C.length),P=[],opt={}){
-  const cap=opt.work??2000000,limit=opt.nodeLimit??100000,stop=Symbol(),T={work:0,rank:null,order:[],nodes:0,terminalNodes:0,addCalls:0,joinCalls:0,splitCalls:0,memoHits:0,overlapCuts:0,eliminated:0,maxScope:0,completed:false,allocated:0,peakNodes:0,compactions:0,lastLive:0,reclaimed:0,semijoinCalls:0,semijoinHits:0,semijoinPasses:0,semijoinCuts:0,semijoinRequired:0};
+  const cap=opt.work??2000000,limit=opt.nodeLimit??100000,stop=Symbol(),T={work:0,rank:null,order:[],nodes:0,terminalNodes:0,addCalls:0,joinCalls:0,splitCalls:0,memoHits:0,overlapCuts:0,eliminated:0,maxScope:0,completed:false,allocated:0,peakNodes:0,compactions:0,lastLive:0,reclaimed:0,semijoinCalls:0,semijoinHits:0,semijoinPasses:0,semijoinCuts:0,semijoinRequired:0,meetCalls:0,meetStates:0,meetHits:0,meetBranches:0,meetForced:0,meetZero:0};
   function pay(v=1){if(v>cap-T.work)throw stop;T.work+=v;}
   const out=(status,e={})=>({status,T,...e});
   const decision=opt.decision===true;ck(!opt.semijoin||decision,'support-only projection');
@@ -18,7 +18,7 @@ function engine(W,E){
    // changes sharing and pivot preference, never the represented family.
    const ord=opt.rowOrder??U;
    ck(ord.length===U.length&&new Set(ord).size===U.length&&ord.every(r=>idx.has(r)),"row order");
-   const pos=new Map(ord.map((r,i)=>[r,i])),N=[],terms=new Map(),unique=new Map(),adds=new Map(),joins=new Map(),splits=new Map(),filters=new Map(),cuts=[];
+   const pos=new Map(ord.map((r,i)=>[r,i])),N=[],terms=new Map(),unique=new Map(),adds=new Map(),joins=new Map(),splits=new Map(),filters=new Map(),cuts=[];let meetProof=null;
    function push(v){pay();if(N.length>=limit)throw stop;N.push(v);T.nodes=N.length;T.allocated++;T.peakNodes=Math.max(T.peakNodes,T.nodes);return N.length-1;}
    function terminal(v){pay();if(decision&&v>0n)v=1n;const k=v.toString();if(terms.has(k))return terms.get(k);const j=push({v:Infinity,c:v});terms.set(k,j);T.terminalNodes++;return j;}
    const Z=terminal(0n),O=terminal(1n);
@@ -44,7 +44,7 @@ function engine(W,E){
    function monomial(S){let a=O;for(let i=S.length-1;i>=0;i--)a=node(S[i],Z,a);return a;}
    function finish(count){
     const q=out(decision?"DECISION":"COUNT",{kind:"coefficient",...(decision?{exists:count!==0n}:{count:count.toString()})});
-    if(opt.proof){pay(N.length+adds.size+joins.size+splits.size+filters.size+cuts.length);q.proof={decision,rowOrder:ord,filters:[...filters],cuts,nodes:N.map(a=>a.v===Infinity?["t",a.c.toString()]:["n",a.v,a.l,a.h]),adds:[...adds],joins:[...joins],splits:[...splits]};}
+    if(opt.proof){pay(N.length+adds.size+joins.size+splits.size+filters.size+cuts.length+(meetProof?.entries.length??0));q.proof={decision,rowOrder:ord,filters:[...filters],cuts,meet:meetProof,nodes:N.map(a=>a.v===Infinity?["t",a.c.toString()]:["n",a.v,a.l,a.h]),adds:[...adds],joins:[...joins],splits:[...splits]};}
     T.completed=true;return q;
    }
    let F=g.V.map(j=>{const S=C[j].map(r=>pos.get(r)).sort((a,b)=>a-b);return {S,a:plus(O,monomial(S))};});
@@ -86,8 +86,33 @@ function engine(W,E){
      }
     }return false;
    }
+   // Query the final backward demand directly against a multiset of
+   // immutable forward roots. Never construct their joint product.
+   function terminalMeet(){
+    const rows=[...alive].sort((a,b)=>a-b),M=new Map();
+    function go(t,roots){
+     pay(1+roots.length);T.meetCalls++;
+     if(roots.includes(Z)){T.meetZero++;return false;}
+     const A=roots.filter(a=>a!==O).sort((a,b)=>a-b),key=t+":"+A.join(",");
+     if(M.has(key)){T.meetHits++;return M.get(key)>=0;}
+     if(t===rows.length){ck(!A.length,"terminal demand exhausted");M.set(key,0);T.meetStates++;return true;}
+     const v=rows[t],L=[],H=[];
+     for(const a of A){pay();ck(N[a].v>=v,"remaining demand order");const [l,h]=at(a,v);L.push(l);H.push(h);}
+     const forced=L.flatMap((a,i)=>a===Z?[i]:[]);if(forced.length===1)T.meetForced++;
+     const seen=new Set();let result=-1;
+     for(let i=0;i<A.length;i++){
+      pay();if(H[i]===Z||forced.length>1||forced.length===1&&forced[0]!==i||seen.has(A[i]))continue;
+      seen.add(A[i]);T.meetBranches++;
+      const B=L.slice();B[i]=H[i];
+      if(go(t+1,B)){result=i;break;}
+     }
+     M.set(key,result);T.meetStates++;return result>=0;
+    }
+    const yes=go(0,F.map(f=>f.a));if(opt.proof)meetProof={entries:[...M]};return finish(yes?1n:0n);
+   }
    while(alive.size){
     if(opt.semijoin&&T.order.length>=(opt.semijoinMin??0)&&T.order.length%(opt.semijoinEvery??8)===0&&narrow())return finish(0n);
+    if(decision&&opt.meetAfter!==undefined&&T.order.length>=opt.meetAfter)return terminalMeet();
     const post=new Map([...alive].map(v=>[v,[]]));for(const f of F)for(const v of f.S){pay();post.get(v).push(f);}
     let v=-1,best=null;
     for(const r of alive){const a=post.get(r),s=new Set();for(const f of a){pay(1+f.S.length);for(const t of f.S)s.add(t);}
@@ -183,6 +208,28 @@ function engine(W,E){
     if(scope.length)F.push({S:scope,a:H});else scalar=join(scalar,H);
    }
    if(applyCuts(q.T.order.length))return verified();
+   if(p.meet){
+    ck(decision&&ci===cuts.length&&Array.isArray(p.meet.entries),"terminal demand scope");
+    const rows=[...alive].map(r=>pos.get(r)).sort((a,b)=>a-b),M=new Map(),seen=new Map();
+    for(const a of p.meet.entries){pay();ck(Array.isArray(a)&&a.length===2&&typeof a[0]==="string"&&Number.isInteger(a[1])&&a[1]>=-1&&!M.has(a[0]),"meet entry");M.set(a[0],a[1]);}
+    // Separate verifier follows the proof: a positive entry needs one
+    // original payer; a negative entry needs every possible payer.
+    function check(t,roots){
+     pay(1+roots.length);if(roots.includes(Z))return false;
+     const A=roots.filter(a=>a!==O).sort((a,b)=>a-b),k=t+":"+A.join(",");
+     if(seen.has(k))return seen.get(k);
+     const z=M.get(k);ck(Number.isInteger(z),"missing demand state");
+     if(t===rows.length){ck(A.length===0&&z===0,"terminal demand");seen.set(k,true);return true;}
+     const v=rows[t],L=[],H=[];
+     for(const a of A){pay();ck(N[a].v>=v,"residual original axis");const [l,h]=at(a,v);L.push(l);H.push(h);}
+     const zero=L.flatMap((a,i)=>a===Z?[i]:[]),allowed=i=>i>=0&&i<A.length&&H[i]!==Z&&(zero.length===0||zero.length===1&&zero[0]===i);
+     function branch(i){const B=L.slice();B[i]=H[i];return check(t+1,B);}
+     if(z>=0){ck(allowed(z)&&branch(z),"positive original payer");}
+     else{const used=new Set();for(let i=0;i<A.length;i++){pay();if(!allowed(i)||used.has(A[i]))continue;used.add(A[i]);ck(!branch(i),"unpaid backward branch");}}
+     seen.set(k,z>=0);T.checkedMeet=(T.checkedMeet??0)+1;return z>=0;
+    }
+    ck(check(0,F.map(f=>f.a))===q.exists,"terminal decision");return verified();
+   }
    ck(ci===cuts.length&&alive.size===0&&F.length===0&&N[scalar].v===Infinity&&(decision?Boolean(N[scalar].c)===q.exists:N[scalar].c.toString()===q.count),"completed symbolic count");
    return verified();
   }catch(e){if(e===stop)return {status:"UNKNOWN",...T};throw e;}
@@ -251,3 +298,16 @@ function decisionControls(S,E){
  }return {T,strict};
 }
 module.exports.decisionControls=decisionControls;
+
+function meetControls(S){
+ let seed=369991,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n};const ck=(x,m)=>{if(!x)throw Error(m)},T={sources:0,subsets:0,queries:0,positive:0,negative:0,meetProofs:0,states:0,checks:0,tamper:0,caps:0};
+ for(let t=0;t<160;t++){
+ const n=3*(1+rnd(4)),C=Array.from({length:5+rnd(8)},()=>{let a=new Set();while(a.size<3)a.add(rnd(n));return [...a]});if(t%3===0)for(let r=0;r<n;r+=3)C.push([r,r+1,r+2]);const B=C.map((_,j)=>j),Ws=[];for(let b=0;b<2**C.length;b++){T.subsets++;const w=B.filter(j=>b>>j&1);if(w.length===n/3&&new Set(w.flatMap(j=>C[j])).size===n)Ws.push(w);}
+ for(let i=0;i<3;i++){const bank=B.filter(()=>rnd(5)!==0),pins=i&&bank.length?[bank[rnd(bank.length)]]:[],yes=Ws.some(w=>pins.every(j=>w.includes(j))&&w.every(j=>bank.includes(j)));
+ for(const meetAfter of [0,3,6]){const q=S.count(C,n,bank,pins,{decision:true,meetAfter,proof:true,work:10000000});ck(q.status==="DECISION"&&q.exists===yes,"terminal meet oracle");const v=S.replaySymbolic(C,n,bank,pins,q,{work:10000000});ck(v.status==="VERIFIED","terminal meet replay");T.queries++;T.positive+=yes;T.negative+=!yes;T.meetProofs+=!!q.proof?.meet;T.states+=q.T.meetStates??0;T.checks+=v.checkedMeet??0;
+ if(q.proof?.meet&&T.tamper===0&&q.proof.meet.entries.length){const bad=JSON.parse(JSON.stringify(q));bad.proof.meet.entries=[];let reject=false;try{S.replaySymbolic(C,n,bank,pins,bad)}catch(e){reject=true;}ck(reject,"missing demand state");T.tamper++;}
+ }}
+ ck(S.count(C,n,B,[],{decision:true,meetAfter:0,work:0}).status==="UNKNOWN","cap");T.caps++;T.sources++;
+ }return T;
+}
+module.exports.meetControls=meetControls;
