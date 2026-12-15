@@ -87,6 +87,38 @@ function charge(s,z,q){
 // Reuse the row-normal discipline of the existing signed dual and row-affine
 // receivers. We inspect RREF normals supported in a one-hot row; this is
 // not the full projected row annihilator.
+
+function coupledCharge(s,z,q,T){
+  const B=BigInt(q.lhs)-BigInt(q.rhs),gap=new Map(z.A.map(j=>[j,s.C[j].reduce((v,r)=>v+BigInt(q.u[r]),0n)-3n*BigInt(q.p[j])]));
+  if(B<0n)throw Error("coupled budget");
+  const minimum=(row,ban)=>{
+    let v=null;
+    for(const k of z.post[row]){
+      T.coupledScans++;
+      if(ban&&s.C[k].some(r=>ban.has(r)))continue;
+      const g=gap.get(k);if(v===null||g<v)v=g;
+    }
+    return v;
+  };
+  // Every residual selected column pays exactly three rows.
+  let lower=0n;
+  for(const r of z.U){const g=minimum(r,null);if(g===null)return {refuse:true,removed:[]};lower+=g;}
+  if(lower>3n*B)return {refuse:true,removed:[]};
+  // Only try conditioned row bounds when nonzero charge is present.
+  if(![...gap.values()].some(g=>g>0n))return {refuse:false,removed:[]};
+  const removed=[];
+  for(const j of z.A){
+    const ban=new Set(s.C[j]);let b=3n*gap.get(j),empty=false;
+    for(const r of z.U)if(!ban.has(r)){
+      const g=minimum(r,ban);
+      if(g===null){empty=true;break;}
+      b+=g;if(b>3n*B)break;
+    }
+    if(empty||b>3n*B)removed.push(j);
+  }
+  return {refuse:false,removed};
+}
+
 function affine(s,z,p,T,projected=true){
   const bit=j=>1n<<BigInt(j),idx=b=>b.toString(2).length-1;
   const m=s.C.length,R=bit(m),mask=R-1n;
@@ -168,7 +200,7 @@ function affine(s,z,p,T,projected=true){
 
 function solve(C,n,cuts,opts={}){
   const s=prepare(C,n,cuts,opts.bank),pins=opts.pins||[],cap=opts.nodes??1000,limit=opts.trials??64;
-  const T={nodes:0,trials:0,priceTerms:0,rowScans:0,dualLeaves:0,emptyLeaves:0,branches:0,priceRemoved:0,affineRemoved:0,affineRefusals:0,affinePivots:0,affineWordOps:0,affineRowChecks:0,projectedPivots:0,projectedRemoved:0,contractions:0};
+  const T={nodes:0,trials:0,priceTerms:0,rowScans:0,dualLeaves:0,emptyLeaves:0,branches:0,priceRemoved:0,affineRemoved:0,affineRefusals:0,affinePivots:0,affineWordOps:0,affineRowChecks:0,projectedPivots:0,projectedRemoved:0,coupledScans:0,coupledRemoved:0,coupledRefusals:0,contractions:0};
   function go(J,E=new Set()){
     if(T.nodes>=cap)return {kind:"unknown"};
     T.nodes++;const z=state(s,J,E);
@@ -188,6 +220,11 @@ function solve(C,n,cuts,opts={}){
           return {kind:"price-contract",a:q.a,u:q.u,removed:x.removed,
             child:go(J,new Set([...E,...x.removed]))};
         }
+      }
+      if(q&&opts.coupled!==false){
+        const a=coupledCharge(s,z,q,T);
+        if(a.refuse){T.coupledRefusals++;return {kind:"coupled-refusal",a:q.a,u:q.u};}
+        if(a.removed.length){T.coupledRemoved+=a.removed.length;T.contractions++;return {kind:"coupled-contract",a:q.a,u:q.u,removed:a.removed,child:go(J,new Set([...E,...a.removed]))};}
       }
       for(const p of [2,3]){
         const a=affine(s,z,p,T,opts.projected!==false);
@@ -210,7 +247,7 @@ function solve(C,n,cuts,opts={}){
 function status(p){
   if(p.kind==="unknown")return "UNKNOWN";
   if(p.kind==="witness")return "WITNESS";
-  if(p.kind==="price-contract"||p.kind==="affine-contract"||p.kind==="projected-contract")return status(p.child);
+  if(p.kind==="price-contract"||p.kind==="affine-contract"||p.kind==="projected-contract"||p.kind==="coupled-contract")return status(p.child);
   if(p.kind==="branch"){const last=p.children.at(-1);return last?status(last.proof):"UNKNOWN";}
   return "REFUSED_GIVEN_CUTS";
 }
@@ -231,7 +268,7 @@ function replay(C,n,cuts,opts,out){
     }
     if(p.kind==="demand"){if(!Number.isInteger(p.i)||p.i<0||p.i>=d.length||U.size||!d[p.i])throw Error("bad terminal demand");return "REFUSED_GIVEN_CUTS";}
     if(p.kind==="empty"){if(!U.has(p.row)||A.some(j=>S[j].has(p.row)))throw Error("bad empty");return "REFUSED_GIVEN_CUTS";}
-    if(p.kind==="dual"||p.kind==="price-contract"){
+    if(["dual","price-contract","coupled-refusal","coupled-contract"].includes(p.kind)){
       if(p.a.length!==D.length||p.u.length!==n||[...p.a,...p.u].some(x=>!Number.isSafeInteger(x)||x<0))throw Error("bad dual");
       const a=p.a.map(BigInt),u=p.u.map(BigInt);
       const gaps=new Map();
@@ -243,6 +280,29 @@ function replay(C,n,cuts,opts,out){
       const B=[...U].reduce((v,r)=>v+u[r],0n)-3n*d.reduce((v,x,i)=>v+BigInt(x)*a[i],0n);
       if(p.kind==="dual"){if(B>=0n)throw Error("dual margin");return "REFUSED_GIVEN_CUTS";}
       if(B<0n)throw Error("negative contraction budget");
+      if(p.kind.startsWith("coupled")){
+        // Independently construct the compatible residual carrier, then
+        // sum row minima. No call to the acquisition algorithm.
+        const lower=(available,rows)=>{
+          let total=0n;
+          for(const r of rows){
+            const payers=available.filter(j=>S[j].has(r));
+            if(!payers.length)return null;
+            total+=payers.reduce((v,j)=>gaps.get(j)<v?gaps.get(j):v,gaps.get(payers[0]));
+          }
+          return total;
+        };
+        const L=lower(A,U);
+        if(p.kind==="coupled-refusal"){if(L!==null&&L<=3n*B)throw Error("coupled refusal");return "REFUSED_GIVEN_CUTS";}
+        if(L===null||L>3n*B)throw Error("coupled root");
+        const R=A.filter(j=>{
+          const remain=A.filter(k=>[...S[k]].every(r=>!S[j].has(r)));
+          const L=lower(remain,[...U].filter(r=>!S[j].has(r)));
+          return L===null||3n*gaps.get(j)+L>3n*B;
+        });
+        if(!R.length||R.length!==p.removed.length||R.some((j,i)=>j!==p.removed[i]))throw Error("coupled contraction");
+        return visit(J,p.child,new Set([...E,...R]));
+      }
       const R=A.filter(j=>gaps.get(j)>B);
       if(!R.length||R.length!==p.removed.length||R.some((j,i)=>j!==p.removed[i]))throw Error("price contraction");
       return visit(J,p.child,new Set([...E,...R]));
@@ -316,7 +376,7 @@ function controls(){
   }
   return T;
 }
-return {prepare,state,prices,propose,charge,affine,solve,replay,controls};
+return {prepare,state,prices,propose,charge,coupledCharge,affine,solve,replay,controls};
 }
 const E=engine();
 if(typeof module!=="undefined")module.exports=E;
