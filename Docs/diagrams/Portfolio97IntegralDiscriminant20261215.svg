@@ -3,7 +3,7 @@
 <desc id="d">Top row shows the original cubic rotation difference Delta, original Gram G and the exact unimodular equality G=U Delta. Middle shows the quotient H1 is the weight discriminant, and its explicit Bockstein generator maps to the fundamental weight (1,2)/3 with self-pairing two thirds. Bottom explains that S3 cohomology reflection J=-S T inverse differs from ordinary lattice reflection S. No direct Fontaine Messing or physical identification follows.</desc>
 <rect width="1100" height="560" fill="#f8fafc"/>
 <text x="38" y="41" font-family="sans-serif" font-size="25" font-weight="bold" fill="#0f172a">The original Kummer obstruction has an integral address</text>
-<text x="38" y="65" font-family="sans-serif" font-size="15" fill="#475569">Actual A₂ root lattice → exact unimodular change → fundamental weight, with the crossed reflection preserved</text>
+<text x="38" y="65" font-family="sans-serif" font-size="15" fill="#475569">Actual A2 root lattice to exact unimodular change to fundamental weight; reflection preserved</text>
 <rect x="35" y="98" width="290" height="126" rx="13" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
 <text x="52" y="125" font-family="sans-serif" font-size="17" font-weight="bold" fill="#0f172a">Original rotation difference</text>
 <text x="52" y="154" font-family="monospace" font-size="19" fill="#334155">Δ = T − I</text>
@@ -25,8 +25,8 @@
 <rect x="160" y="271" width="780" height="128" rx="15" fill="#ffffff" stroke="#0d9488" stroke-width="2.1"/>
 <text x="182" y="300" font-family="sans-serif" font-size="18" font-weight="bold" fill="#0f172a">An exact identification, not just two groups of size 3</text>
 <text x="182" y="334" font-family="monospace" font-size="24" fill="#0f766e">H¹(C₃,V) ≅ V#/V ≅ ℤ/3</text>
-<text x="182" y="364" font-family="sans-serif" font-size="16" fill="#334155">Bockstein (−1,−1) → weight (1,2)/3 → linking self-value 2/3</text>
-<text x="182" y="387" font-family="sans-serif" font-size="13" fill="#64748b">The quotient needs the original one-third integral precision.</text>
+<text x="182" y="364" font-family="sans-serif" font-size="16" fill="#334155">Bockstein (-1,-1) maps to weight (1,2)/3; linking self-value 2/3</text>
+<text x="182" y="387" font-family="sans-serif" font-size="13" fill="#64748b">The hidden ternary choice becomes a recoverable fractional weight.</text>
 <rect x="35" y="425" width="1029" height="109" rx="12" fill="#fff7ed" stroke="#fdba74"/>
 <text x="53" y="451" font-family="sans-serif" font-size="17" font-weight="bold" fill="#9a3412">Important backward-action guard</text>
 <text x="53" y="479" font-family="monospace" font-size="17" fill="#7c2d12">H¹ reflection: J = −S · T⁻¹     (not naive S)</text>
