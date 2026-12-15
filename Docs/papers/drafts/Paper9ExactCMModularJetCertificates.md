@@ -2843,3 +2843,6 @@ Actual p5 FM mixed transpose consumes isolated phase exponent parent guard. Odd 
 ### Portfolio92 — original 369 pants Frobenius and parity (15 December 2026)
 
 Actual binary-oriented pants append realizes cyclotomic monomial inclusion; the odd coordinate w=(z-z^-1)/2 makes inversion and Frobenius compatible. Exact residual channel multiplication with radix carry and sharp minimum rank defect, equally distributed between even and odd sectors at k<=m-1. 22294 finite exact reference checks. Geometric GELU mirror averaging supplies equivariant-map construction, not an arithmetic activation or new Clay endpoint. [Proof and verification](../../proofs/Portfolio92PantsFrobeniusParity20261215.md).
+
+
+Pass92 arithmetic follow-up: actual concurrent midpoint odd receiver is already source-reported tested (original produced-boundary MEMBER; diagnostic UNKNOWN_RESOURCE); new opt-in tensor-phase factors original centered phi/rho into root and signed phase packets, acquires root once per family, preserves combined divided precision and charged transpose. 28,458 independent scalar fixture checks; actual full direct-row and mixed integration tests unexecuted here. Additional 505 local SymPy geometry checks. No AP199/filtered comparison/absolute base promotion.
