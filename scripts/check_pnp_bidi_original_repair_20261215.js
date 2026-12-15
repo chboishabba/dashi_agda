@@ -39,8 +39,8 @@ function packingRepair(C,n,X,R,opt={}){
  for(let r=0;r<n;r++)hole(r);
  const mark=new Int32Array(C.length);let epoch=0;
  function blockers(j){const B=[];for(const r of C[j]){const k=own[r];if(k>=0&&!B.includes(k))B.push(k);}return B;}
- function snapshot(){const a=S.slice().sort((a,b)=>a-b),key=a.join(",");if(S.length>T.best){T.best=S.length;best.length=0;known.clear();allBest.clear();}if(S.length===T.best&&!allBest.has(key)){allBest.add(key);T.distinctBest++;if(best.length<limit){best.push(a);known.add(key);}else if(rnd(3)===0){const k=rnd(best.length);known.delete(best[k].join(","));best[k]=a;known.add(key);}}}
- function result(){snapshot();if(S.length===n/3){const W=S.slice().sort((a,b)=>a-b);ck(new Set(W.flatMap(j=>C[j])).size===n,"witness");return {status:"WITNESS",W,anchors:best,T};}return {status:"UNKNOWN",anchors:best,T};}
+ function snapshot(){const a=S.slice().sort((a,b)=>a-b),key=a.join(",");if(S.length>T.best){T.best=S.length;T.distinctBest=0;best.length=0;known.clear();allBest.clear();}if(S.length===T.best&&!allBest.has(key)){allBest.add(key);T.distinctBest++;if(best.length<limit){best.push(a);known.add(key);}else if(rnd(3)===0){const k=rnd(best.length);known.delete(best[k].join(","));best[k]=a;known.add(key);}}}
+ function result(){snapshot();T.returned=best.length;if(S.length===n/3){const W=S.slice().sort((a,b)=>a-b);ck(new Set(W.flatMap(j=>C[j])).size===n,"witness");return {status:"WITNESS",W,anchors:best,T};}return {status:"UNKNOWN",anchors:best,T};}
  function disjoint(a,b){return !C[a].some(r=>C[b].includes(r));}
  reset(X);
  for(;T.moves<T.cap;T.moves++){
