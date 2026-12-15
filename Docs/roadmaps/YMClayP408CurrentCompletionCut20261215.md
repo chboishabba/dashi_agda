@@ -1178,3 +1178,21 @@ conditional plus exterior physical signed payment open, no new gate.
 598 exact assertions, 174 numerical diagnostics PASS; executed blob
 acae5fa0610e2268315800d0e01ae262300114ef. No kernel, CI or physical
 gap. Both flags false.
+
+
+## GB17 — joint physical score IBP and retained exterior obstruction
+
+[Owner](../physics/YMClayP408GB17JointQuotientResponse20261215.md).
+Original conditional physical score decomposes orthogonally;
+exact periodic fibre transport and fixed-cutoff full Wilson
+weighted Poisson weak identity preserve the complete signed
+response. Conditional singleton ANOVA retains the actual product.
+A positive-transfer two-state retained spin with arbitrarily
+concentrated independent angles and literal SY1 filters has
+Q>0, collapsing spectral E/D=1/[m(m-1)], and either response
+sign on specified late calendars. Abstract countercontrol, not
+Wilson counterexample. No new gate or independent angular work;
+actual joint physical signed payment or existing B2/L5 OR
+receiver remains open. 480 exact local rational assertions PASS,
+checker blob 147b4aae4371117db8be09ccac3495b074c809e4.
+No continuum, kernel, CI or physical gap. Both Clay flags false.
