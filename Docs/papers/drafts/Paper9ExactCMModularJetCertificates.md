@@ -2798,3 +2798,9 @@ Brox CP096–102 directly reconciled with released Lean source. CP102 Witt momen
 Official December rational ABC theorem supplies deg(M)>=-log K_n-epsilon_n log R on the original primitive logarithmic lattice, with exact tower constant; independent marked syntomic derivation remains open. Actual Artin determinant on inertia invariants and Dedekind ERH are separate source-pinned external endpoints, not general Langlands.
 
 [Proof and source ledger](../../proofs/Portfolio87CommonCarrierPrimitiveOrbits20261215.md).
+
+### Portfolio pass 88 — joint arithmetic shadows (15 December 2026)
+
+The decimal subgroup 1+9Z_3 gives exact mixed-depth orbit and character readout on prime-local charts. It does not identify multiplication by ten with absolute Frobenius. External verified ABC degree consequence in pass87 supersedes a blanket claim that no quantitative bound is known; independent marked syntomic derivation, filtered FM comparison, primitive normalization and all-place base remain open. Selected Bishop golden-ratio convergence is not effective universal Roth.
+
+[Proof and source ledger](../../proofs/Portfolio88JointDecimalSpectralTransport20261215.md).

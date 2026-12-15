@@ -2384,3 +2384,9 @@ Pass86 directly inspects released rank/entropy/degree source, quantifies the sev
 Common latent carrier BIDI: released external arithmetic endpoints constrain the original realization; exact graph discrete/wave trace and orbit inversion retain phases but cannot reconstruct transient states. Physical same-object and original strict margins remain separate.
 
 [Proof and source ledger](../../../proofs/Portfolio87CommonCarrierPrimitiveOrbits20261215.md).
+
+### Portfolio pass 88 — joint arithmetic shadows (15 December 2026)
+
+Carrier-first TOE gains a precisely bounded instance: one common ternary decimal action produces several individually lossy observers, with exact joint residue compatibility and a mixed-depth Fourier annihilator. A zero aggregate can retain structured nonzero histories. The backward arrow uses exact externally verified arithmetic endpoints (pass87) as constraints, not proof that every endpoint descends from DASHI. Arithmetic, algebra, geometry, computation and physics as realizations of one recursively refined relational carrier remain a research hypothesis. Physical same-object and strict collective margin, genuine arithmetic base and resource bounds remain independent.
+
+[Proof and source ledger](../../../proofs/Portfolio88JointDecimalSpectralTransport20261215.md).

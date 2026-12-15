@@ -931,3 +931,9 @@ CP093-N1's two-sided scalar comparison is not exact state reopening or physical 
 Explicit odd-characteristic rank defect on seven graph subspaces, sharp under supplied coordinate assumptions. No physical Hilbert realization or identification with released abstract rank system.
 
 [Proof and source ledger](../../proofs/Portfolio86RankFrobeniusParity20261215.md).
+
+### Portfolio pass 88 — joint arithmetic shadows (15 December 2026)
+
+Finite Fourier inversion recovers the complete uniform decimal orbit measure but not chronological words or the underlying guarded carrier. Observable recovery is not actual Hilbert/local algebra reconstruction; physical positive energy, self-adjoint domains and same-H dynamics remain separate.
+
+[Proof and source ledger](../../proofs/Portfolio88JointDecimalSpectralTransport20261215.md).

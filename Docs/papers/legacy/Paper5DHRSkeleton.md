@@ -858,3 +858,9 @@ CP087-O actual derived precision transition retains nonzero low extension even i
 Original joint incidence and derived filtration defects remain required. Iterated polynomial Frobenius on retained monic PD relation preserves normalized order-five obstruction; no local net/sector realization.
 
 [Proof and source ledger](../../proofs/Portfolio86RankFrobeniusParity20261215.md).
+
+### Portfolio pass 88 — joint arithmetic shadows (15 December 2026)
+
+Simultaneous mixed-depth ternary transport has period 3^max d_i and joint annihilator defined by the sum of weighted dual coordinates, not independent marginal kernels. A finite prime-register comparison only, not localized transportable sectors, tensor functor or physical net.
+
+[Proof and source ledger](../../proofs/Portfolio88JointDecimalSpectralTransport20261215.md).

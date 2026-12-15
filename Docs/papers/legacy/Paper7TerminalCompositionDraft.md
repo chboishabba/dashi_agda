@@ -905,3 +905,9 @@ On supplied correlated free-line residual tuples, direct root tensor clearing is
 Pass86 actual independent185-bank parity plus total cardinality exactly detects original cover. Complete four-omitted join: 76,245 pairs, 68,002,497 syndrome matches, minimum retained weight68 vs needed60; independent count/provenance replay. Prior sizes0–3 refused, hence >=5 outside this bank, not fixed two-origin bound or C1. Released M65603 additive rule consistency is an external donor, not supplied by this finite join.
 
 [Proof and source ledger](../../proofs/Portfolio86RankFrobeniusParity20261215.md).
+
+### Portfolio pass 88 — joint arithmetic shadows (15 December 2026)
+
+For nested cyclic requirements u_i mod 3^d_i, one maximum-depth witness supplies all others iff their residues agree on overlaps. A constructive special case of common requirements, not unrestricted global compatibility. Chronological exponent acquisition, arbitrary guards, physical strict margins and C1/C2 remain separate.
+
+[Proof and source ledger](../../proofs/Portfolio88JointDecimalSpectralTransport20261215.md).

@@ -454,3 +454,9 @@ Historical YM source-intake authority unchanged, collaborative ESD text unchange
 ### Portfolio pass 71 — TOE-first, 14 December 2026
 
 [Proof and source ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio71TOEFirstBoundaryDemand20261214.md): no parallel acquisition framework. Use original #1291 H12/H15 and residual owners. Connected original Boolean row-span seam, optimal weighted energy tree, H06 conditional Gevrey chart bound, finite shared Gram, actual WT dual test tail and conductor collision. 1234 executed fixtures; existing physical/complexity boundaries preserved. Historical intake and collaborative authority unchanged; no exhaustive sibling inventory, kernel/native/CI or TeX build.
+
+### Portfolio pass 88 — 15 December 2026
+
+Pass88: all 15 portfolio identities reopened; fourteen editable Markdown bodies receive source-specific pass88, historical Eriksson–Balaban audit retained unchanged. Joint decimal action: exact orbit size 3^D, shared-history nested residue criterion, joint spectral annihilator and phase histogram. Reference 363 fixtures/9683 orbit states/24203 backward/14520 exact frequency comparisons and two negative controls. Guarded chronology, marked arithmetic base, Wilson physical margin and PNP whole-machine polynomial closure remain separate. Canonical specialist #1548 and #1590 retain separate ownership; no copied fork. External attribution and prior source acceptance boundaries retained. No native/kernel/CI, physical/Clay or typeset promotion.
+
+[Proof and scope](../proofs/Portfolio88JointDecimalSpectralTransport20261215.md).

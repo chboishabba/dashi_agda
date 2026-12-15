@@ -1128,3 +1128,9 @@ Exact graph-chart Fano rank defect payment (2000 finite fixtures) and PD Frobeni
 Phase-labelled primitive orbit inversion n P_n=sum mu(k) psi_k T_(n/k), prime-power difference and wild C3 unit collapse; independent exact finite stage-graph trace and cyclotomic matrix comparisons. No Monster or arithmetic Frobenius identification.
 
 [Proof and source ledger](../../proofs/Portfolio87CommonCarrierPrimitiveOrbits20261215.md).
+
+### Portfolio pass 88 — joint arithmetic shadows (15 December 2026)
+
+For M=3^N the exact uniform orbit phase histogram is the coset B+<9B>, each residue repeated 3^D/order(9B). Individual phase cancellation can conceal a surviving cross-coordinate character (1,-1). Finite cyclotomic readout, guarded chronology, authentic Monster source and arithmetic Frobenius are not interchangeable.
+
+[Proof and source ledger](../../proofs/Portfolio88JointDecimalSpectralTransport20261215.md).

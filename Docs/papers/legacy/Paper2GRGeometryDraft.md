@@ -793,3 +793,9 @@ CP087-O actual monic overlap retains off-diagonal derived extension invisible in
 Explicit seven-subspace graph defect budget detects failure of joint incidence despite local graph projections; actual Lorentzian source and metric admission remain separate.
 
 [Proof and source ledger](../../proofs/Portfolio86RankFrobeniusParity20261215.md).
+
+### Portfolio pass 88 — joint arithmetic shadows (15 December 2026)
+
+One common parameter inhabits multiple observer depths without independent transport. The nested residue intersection test is exact on an unguarded arithmetic chart, not DCHoTT-to-continuum Lorentzian equivalence.
+
+[Proof and source ledger](../../proofs/Portfolio88JointDecimalSpectralTransport20261215.md).

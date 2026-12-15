@@ -2150,3 +2150,9 @@ At 1273d304 RP1–6 rooted long bad-component tail, exceptional Gram with betwee
 At 3724c7fa current completion cut freezes one selected same-source L5 payment or sufficient direct P.408 alternative (OR not AND). Temporal anchor growing jets small, full high-order interacting remainder unpaid; coherent staple common-scale cancellation not physical directional score; marked score bound conditional on pressure curvature. Actual collective signed physical margin remains open, both flags false.
 
 [Proof and source ledger](../../proofs/Portfolio86RankFrobeniusParity20261215.md).
+
+### Portfolio pass 88 — joint arithmetic shadows (15 December 2026)
+
+A joint arithmetic character can survive separate marginal cancellation: a finite negative control against independent channel reasoning, not a Wilson phase or transfer-generator identification. #1589 inspected head 8ca55fdb (mergeable); retain original signed marked collective response and physical same-H B2/L5 or sufficient direct P.408 route. No physical estimate or flag promotion.
+
+[Proof and source ledger](../../proofs/Portfolio88JointDecimalSpectralTransport20261215.md).

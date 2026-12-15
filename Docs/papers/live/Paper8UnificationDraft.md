@@ -1256,3 +1256,9 @@ Direct released M64137/M35644/M32461/M33392/M65603/M55384 inspection establishes
 Common latent carrier now has exact finite phase-resolved closed-word trace and primitive-orbit inversion, plus explicit transient nonreconstruction. External verified ABC/Roth/Artin/ERH become backward constraints; same-object arithmetic realization remains independent.
 
 [Proof and source ledger](../../proofs/Portfolio87CommonCarrierPrimitiveOrbits20261215.md).
+
+### Portfolio pass 88 — joint arithmetic shadows (15 December 2026)
+
+Extend original signed SSP, zero/zeta phase and indexed stage without a new carrier. Common decimal action on mixed-depth coordinates has orbit X+9uX with u mod 3^D, D=max_i (n_i-v_i-2)_+. Joint compatibility is equivalent to one deepest residue satisfying all reduced requirements; marginal product compatibility fraction 3^(D-sum d_i). Its exact Fourier character is the initial phase when 9B=0 modulo 3^N, zero otherwise. This is a joint shadow/reopening example with hidden common direction; actual guard words, global arithmetic descent and same-object realization remain open. Pass87 external endpoints constrain the construction, not prove it.
+
+[Proof and source ledger](../../proofs/Portfolio88JointDecimalSpectralTransport20261215.md).

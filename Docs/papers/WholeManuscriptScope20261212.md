@@ -297,3 +297,9 @@ Pass85: directly opened Brox main9603129d CP087-P/O, CP093-N/P, AKS1–8, RA223�
 Pass86: direct released source mirror and official Sutherland report, Brox48a3794f CP096–102. Exact graph rank budget2000 fixtures; iterated PD obstruction1125 charts; original B185 four-exterior scope68002497 parity matches, min retained68 vs needed60, all refused. Arithmetic41476aa8 actual filtered FM producer and original primitive open, YM3724c7fa sole L5 payment open, PNP8b91b0cc C1 open. No native/kernel/CI/typeset or endpoint promotion, canonical ownership retained.
 
 [Proof and source ledger](../proofs/Portfolio86RankFrobeniusParity20261215.md).
+
+### Portfolio pass 88 — 15 December 2026
+
+Pass88: all 15 portfolio identities reopened; fourteen editable Markdown bodies receive source-specific pass88, historical Eriksson–Balaban audit retained unchanged. Joint decimal action: exact orbit size 3^D, shared-history nested residue criterion, joint spectral annihilator and phase histogram. Reference 363 fixtures/9683 orbit states/24203 backward/14520 exact frequency comparisons and two negative controls. Guarded chronology, marked arithmetic base, Wilson physical margin and PNP whole-machine polynomial closure remain separate. Canonical specialist #1548 and #1590 retain separate ownership; no copied fork. External attribution and prior source acceptance boundaries retained. No native/kernel/CI, physical/Clay or typeset promotion.
+
+[Proof and scope](../proofs/Portfolio88JointDecimalSpectralTransport20261215.md).

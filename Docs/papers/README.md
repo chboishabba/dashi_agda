@@ -211,3 +211,9 @@ remain separate.
 - [Pleccative canonical manuscript](https://github.com/chboishabba/dashi_agda/blob/dd103b2cc0187c6c310dffcb89dd7fbce8e351f0/Docs/papers/PleccativeTrialecticDivisionWeld20261210.md): exact dual conductor fibres, every nontrivial conductor-k target lifts to 81 conductor-(k+1) characters; trivial target has one trivial and 80 conductor1 lifts. No canonical choice, kernel or original reel parity.
 
 Both specialist manuscript bodies were updated on their own branches, not copied into the portfolio. No merge or master mutation. Collaborative ESD remains read-only in this pass; other manuscript discovery is incomplete.
+
+### Portfolio pass 88 — 15 December 2026
+
+Pass88: all 15 portfolio identities reopened; fourteen editable Markdown bodies receive source-specific pass88, historical Eriksson–Balaban audit retained unchanged. Joint decimal action: exact orbit size 3^D, shared-history nested residue criterion, joint spectral annihilator and phase histogram. Reference 363 fixtures/9683 orbit states/24203 backward/14520 exact frequency comparisons and two negative controls. Guarded chronology, marked arithmetic base, Wilson physical margin and PNP whole-machine polynomial closure remain separate. Canonical specialist #1548 and #1590 retain separate ownership; no copied fork. External attribution and prior source acceptance boundaries retained. No native/kernel/CI, physical/Clay or typeset promotion.
+
+[Proof and scope](../proofs/Portfolio88JointDecimalSpectralTransport20261215.md).

@@ -672,3 +672,9 @@ Actual Brox CP093-N1 native derived tensor comparison is scalar-cleared, not an 
 Pass86 distinguishes released Alpöge–Anonymous–Claude rank/filtration and independent degree from our finite source comparisons. Quantitative graph-chart Fano defect budget requires rank payment at odd characteristic; not a full characteristic-independent realization.
 
 [Proof and source ledger](../../proofs/Portfolio86RankFrobeniusParity20261215.md).
+
+### Portfolio pass 88 — joint arithmetic shadows (15 December 2026)
+
+With individual period exponents d_i and D=max d_i, independently valid products contain 3^(sum d_i-D) times as many states as the actual joint decimal orbit. Strict scalar margin cannot substitute for this compatibility guard; the finite count is not physical absorption.
+
+[Proof and source ledger](../../proofs/Portfolio88JointDecimalSpectralTransport20261215.md).

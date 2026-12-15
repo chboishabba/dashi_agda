@@ -1095,3 +1095,9 @@ CP093-N1/N2 integral tensor clearing and correlated routing are source-attribute
 Released arithmetic rank/entropy/degree laws are source-attributed structural donors only. Joint graph incidence requires quantitative collective payment; no transfer to physical conserved gain or NS regularity.
 
 [Proof and source ledger](../../proofs/Portfolio86RankFrobeniusParity20261215.md).
+
+### Portfolio pass 88 — joint arithmetic shadows (15 December 2026)
+
+Marginal arithmetic Fourier cancellation does not exclude a joint mode: 9 sum_i k_i x_i 3^(N-n_i)=0 mod 3^N is a collective condition. This is not the fluid Fourier multiplier or mixed-helicity estimate. Original same-Leray-subsequence high-shell defect and signed nonlinear critical source remain the necessary payments.
+
+[Proof and source ledger](../../proofs/Portfolio88JointDecimalSpectralTransport20261215.md).

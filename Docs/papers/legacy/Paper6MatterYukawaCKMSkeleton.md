@@ -981,3 +981,9 @@ Actual CP093 integral graded tensor clearing and CP087-O off-diagonal extension 
 Seven-subspace characteristic-dependent graph rank budget and integral divided-power Frobenius obstruction retain actual coefficient assumptions. No calibrated physical kinetic/Yukawa/CKM promotion.
 
 [Proof and source ledger](../../proofs/Portfolio86RankFrobeniusParity20261215.md).
+
+### Portfolio pass 88 — joint arithmetic shadows (15 December 2026)
+
+The shared-history guard detects individually admissible component transports with no joint lift: (1,1) to (1,10) modulo 27. Negative control on independent phase readouts, not actual Yukawa/CKM or calibrated kinetic geometry.
+
+[Proof and source ledger](../../proofs/Portfolio88JointDecimalSpectralTransport20261215.md).

@@ -1228,3 +1228,9 @@ The actual CP087-O arithmetic derived transition demonstrates extension informat
 Released arithmetic degree and explicit graph rank defects are external comparison and finite algebraic specialization respectively. No transfer to original Lorentzian or coupled Einstein–Israel source; retained original geometry and marked response required.
 
 [Proof and source ledger](../../proofs/Portfolio86RankFrobeniusParity20261215.md).
+
+### Portfolio pass 88 — joint arithmetic shadows (15 December 2026)
+
+Joint arithmetic observations obey a maximum-depth residue test rather than Cartesian-product realization. This is a finite compatibility donor only; original normal-graph energy, signed boundary flux, metric signature and coupled Einstein–Israel evolution require their own same-source proof.
+
+[Proof and source ledger](../../proofs/Portfolio88JointDecimalSpectralTransport20261215.md).

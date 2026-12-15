@@ -276,3 +276,9 @@ The actual released arithmetic rank/entropy/degree interface retains common prim
 Exact phase power composition and prime-power ghost difference; C3 cube collapses all phases to unit, not scalar zero. DC plus cyclotomic moment reopens the trace histogram, not the original graph.
 
 [Proof and source ledger](../proofs/Portfolio87CommonCarrierPrimitiveOrbits20261215.md).
+
+### Portfolio pass 88 — joint arithmetic shadows (15 December 2026)
+
+On mixed-depth residue coordinates X+9uX, full frequency B has exact histogram B+<9B>, whereas separate marginals can erase a joint invariant. Backward residue reconstruction requires one u, not independent witnesses; chronology requires an additional logarithm and original guards. No original reel semantics or arithmetic base promotion.
+
+[Proof and source ledger](../proofs/Portfolio88JointDecimalSpectralTransport20261215.md).
