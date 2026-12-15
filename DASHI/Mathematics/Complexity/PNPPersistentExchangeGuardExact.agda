@@ -1,7 +1,7 @@
 {-# OPTIONS --safe #-}
 module DASHI.Mathematics.Complexity.PNPPersistentExchangeGuardExact where
 
-open import DASHI.Core.Prelude using (_×_; _,_; proj₁; proj₂; _⊎_; inj₁; inj₂; ⊥; ⊥-elim)
+open import DASHI.Core.Prelude using (Σ; _×_; _,_; proj₁; proj₂; _⊎_; inj₁; inj₂; ⊥; ⊥-elim)
 
 -- Original paid rows and released owners are intentionally different sorts.
 -- A guard requires positive paid rows, negative paid rows, and releases.
@@ -77,3 +77,48 @@ reuseRefutation : ∀ {Row Owner} (g : Guard Row Owner) (s : Carrier Row Owner)
   (Holds g (advance s c) → ⊥) → Holds (pull g c) s → ⊥
 reuseRefutation g s c disjoint refuse h =
   refuse (transport g s c disjoint h)
+
+-- Full endpoint -> eligible exterior prefix -> original guard.
+-- An eligible selected column is exterior and avoids every negative row.
+-- No inference from a depth-limited guard to an unrestricted endpoint.
+record EndpointSelection (Row Owner Col : Set) (g : Guard Row Owner) : Set₁ where
+  field
+    column : Col → Column Row Owner
+    selected exterior : Col → Set
+
+  Eligible : Col → Set
+  Eligible j = selected j × (exterior j ×
+    ((r : Row) → Guard.negative g r → Column.rows (column j) r → ⊥))
+
+  rowSupport : Row → Set
+  rowSupport r = Σ Col (λ j → Eligible j × Column.rows (column j) r)
+
+  ownerSupport : Owner → Set
+  ownerSupport o = Σ Col (λ j → Eligible j × Column.blockers (column j) o)
+
+  prefixCarrier : Carrier Row Owner
+  prefixCarrier = record { paid = rowSupport ; released = ownerSupport }
+
+  -- This is the exact compact endpoint support family receiver:
+  -- if every positive row and released owner has an eligible selected
+  -- payer, their union realizes the original signed guard.
+  supportHolds :
+    ((r : Row) → Guard.positive g r → rowSupport r) →
+    ((o : Owner) → Guard.owners g o → ownerSupport o) →
+    Holds g prefixCarrier
+  supportHolds rows owners = record
+    { positivePaid = rows
+    ; negativeUnpaid = negative
+    ; ownersReleased = owners
+    }
+    where
+    negative : (r : Row) → Guard.negative g r → rowSupport r → ⊥
+    negative r q (j , ((_ , (_ , avoids)) , hit)) = avoids r q hit
+
+  endpointNogood :
+    (Holds g prefixCarrier → ⊥) →
+    ((r : Row) → Guard.positive g r → rowSupport r) →
+    ((o : Owner) → Guard.owners g o → ownerSupport o) →
+    ⊥
+  endpointNogood refuse rows owners = refuse (supportHolds rows owners)
+
