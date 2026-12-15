@@ -70,8 +70,10 @@ function engine(){
    }
    return {kind:"branch",row,cuts:q.cert,children};
   }
-  const proof=go(bit(n)-1n,bit(C.length)-1n,0n,[],s.G.map((_,k)=>k));
-  return {status:status(proof),proof,T,compiled:s.stats};
+  const pins=opts.pins||[];let U=bit(n)-1n,A=bit(C.length)-1n,P=0n;
+  for(const j of pins){ck(Number.isInteger(j)&&j>=0&&j<C.length&&(A&bit(j)),"pins");U&=~s.M[j];A&=~s.conflict[j];P|=bit(j);}
+  const proof=go(U,A,P,pins.slice(),s.G.map((_,k)=>k));
+  return {status:status(proof),proof,T,compiled:s.stats,pins:pins.slice()};
  }
  function status(p){if(p.kind==="witness")return "WITNESS";if(p.kind==="unknown")return "UNKNOWN";if(p.kind==="branch")return p.children.length?status(p.children.at(-1).proof):"UNKNOWN";return "REFUSED";}
  // Independent original set replay. No compiled support or acquisition code
@@ -100,7 +102,9 @@ function engine(){
    for(const {j,proof} of p.children){ck(z==="REFUSED"&&choices.delete(j),"branch coverage");z=visit(new Set([...U].filter(r=>!S[j].has(r))),new Set([...live].filter(k=>[...S[k]].every(r=>!S[j].has(r)))),W.concat(j),proof);}
    if(z==="REFUSED")ck(!choices.size,"incomplete branch");return z;
   }
-  const got=visit(new Set(Array.from({length:n},(_,r)=>r)),new Set(C.map((_,j)=>j)),[],out.proof);ck(got===out.status,"status");return {checks,cuts};
+  let U=new Set(Array.from({length:n},(_,r)=>r)),A=new Set(C.map((_,j)=>j));const pins=out.pins||[];
+  for(const j of pins){ck(A.has(j),"initial pin");U=new Set([...U].filter(r=>!S[j].has(r)));A=new Set([...A].filter(k=>[...S[k]].every(r=>!S[j].has(r))));}
+  const got=visit(U,A,pins,out.proof);ck(got===out.status,"status");return {checks,cuts};
  }
  return {prepare,solve,replay};
 }
