@@ -12,18 +12,32 @@ function engine(Phase){
  function solve(C,n,Y,opt={}){
   const {M,A,post,B}=source(C,n,Y),radius=opt.radius??Y.length,cap=opt.nodes??10000,callCap=opt.calls??cap,cores=[],domains=post.map((E,r)=>({ref:"r:"+r,E})),proof=[],memo=new Map(),known=new Set(domains.map(d=>mask(d.E))),seen=new Set();
   ck(Number.isInteger(radius)&&radius>=0&&radius<=Y.length,"radius");
-  const T={nodes:0,cap,radius,phaseCalls:0,phaseWork:0,phaseNodes:0,phaseProofNodes:0,phaseUnknown:0,cores:0,coreAliases:0,coreChecks:0,blockerChecks:0,dominanceChecks:0,branches:0,radiusPrunes:0,proofNodes:0,memoHits:0,maxRelease:0,open:0,bestUnpaid:n};
+  const T={nodes:0,cap,radius,phaseCalls:0,phaseWork:0,phaseNodes:0,phaseProofNodes:0,phaseUnknown:0,cores:0,coreAliases:0,coreChecks:0,blockerChecks:0,dominanceChecks:0,branches:0,radiusPrunes:0,proofNodes:0,memoHits:0,maxRelease:0,open:0,bestUnpaid:n,quotientChecks:0,quotientBefore:0,quotientAfter:0,jointChecks:0,jointJoins:0,jointRefusals:0,jointBranches:0};
   const bank=C.map((_,j)=>j);
   for(const cert of opt.inventory||[]){const E=Phase.verify(C,n,cert),b=mask(E);if(!known.has(b)){const ref="c:"+cores.length;cores.push(cert);domains.push({ref,E});known.add(b);}}
   function add(cert){const E=Phase.verify(C,n,cert),b=mask(E);if(known.has(b)){T.coreAliases++;return domains.find(d=>mask(d.E)===b);}const ref="c:"+cores.length;cores.push(cert);const d={ref,E};domains.push(d);known.add(b);T.cores++;return d;}
   // D denotes released anchor columns; all other anchor columns must
   // occur in a candidate. Removed columns may be reselected by the
   // exact receiver. Hence every witness has actual release <= |D|.
-  function branches(d,D){
-   const pending=new Set();for(const j of d.E){T.blockerChecks++;const q=B[j]&~D;if(!q)return null;if(pop(D|q)<=radius)pending.add(q);else T.radiusPrunes++;}
-   const a=[...pending].sort((x,y)=>pop(x)-pop(y)|| (x<y?-1:x>y?1:0)),out=[];
-   for(const q of a){let redundant=false;for(const p of out){T.dominanceChecks++;if(!(p&~q)){redundant=true;break;}}if(!redundant)out.push(q);}
+  function antichain(pending,account){
+   const a=[...new Set(pending)].sort((x,y)=>pop(x)-pop(y)||(x<y?-1:x>y?1:0)),out=[];
+   for(const q of a){let redundant=false;for(const p of out){account();if(!(p&~q)){redundant=true;break;}}if(!redundant)out.push(q);}
    return out;
+  }
+  function branches(d,D){
+   if(opt.quotient!==false&&!d.blockers){
+    T.quotientBefore+=d.E.length;d.blockers=antichain(d.E.map(j=>B[j]),()=>T.quotientChecks++);T.quotientAfter+=d.blockers.length;
+   }
+   const pending=new Set();for(const b of (d.blockers??d.E.map(j=>B[j]))){T.blockerChecks++;const q=b&~D;if(!q)return null;if(pop(D|q)<=radius)pending.add(q);else T.radiusPrunes++;}
+   return antichain(pending,()=>T.dominanceChecks++);
+  }
+  // A joint release must satisfy BOTH original necessary payments.
+  // Minimal unions exactly represent the upward-closed meet of their
+  // blocker relations. This is not independent scalar capacity.
+  function joint(left,right,D){
+   const pending=new Set();
+   for(const a of left)for(const b of right){T.jointChecks++;const q=a|b;if(pop(D|q)<=radius)pending.add(q);else T.radiusPrunes++;}
+   return antichain(pending,()=>T.dominanceChecks++);
   }
   function store(D,node){const i=proof.length;proof.push({D:hex(D),...node});memo.set(D,i);T.proofNodes++;return {id:i};}
   let W=null;
@@ -40,13 +54,23 @@ function engine(Phase){
     return open?{unknown:true}:store(D,{kind:"overlap",pair:conflict,children});
    }
    T.bestUnpaid=Math.min(T.bestUnpaid,n-pop(paid));
-   let best=null,choices=null;
+   let best=null,choices=null;const candidates=[];
    // A previously verified necessary payment can supply an exact
    // release split without reacquiring any phase proof.
    for(const d of domains){
     T.coreChecks++;const a=branches(d,D);if(a===null)continue;
     if(choices===null||a.length<choices.length||a.length===choices.length&&a.reduce((s,q)=>s+pop(q),0)<choices.reduce((s,q)=>s+pop(q),0)){best=d;choices=a;}
+    if(opt.joint===true&&a.length&&(a.length<=(opt.jointWidth??24)))candidates.push({d,a});
     if(!a.length)break;
+   }
+   let refs=null;
+   if(opt.joint===true&&choices?.length>1){
+    candidates.sort((a,b)=>a.a.length-b.a.length);const top=candidates.slice(0,opt.jointCandidates??6);
+    for(let i=0;i<top.length;i++)for(let k=i+1;k<top.length;k++){
+     if(top[i].a.length*top[k].a.length>(opt.jointProduct??256))continue;
+     const a=joint(top[i].a,top[k].a,D);T.jointJoins++;
+     if(a.length<choices.length){choices=a;refs=[top[i].d.ref,top[k].d.ref];if(!a.length){T.jointRefusals++;break;}}
+    }
    }
    if(!best){
     if(T.phaseCalls>=callCap){T.open++;return {unknown:true};}
@@ -61,7 +85,8 @@ function engine(Phase){
    for(const q of choices){
     T.branches++;const z=visit(D|q);if(W)return z;if(z.unknown)open=true;else children.push(z.id);
    }
-   return open?{unknown:true}:store(D,{kind:"demand",ref:best.ref,children});
+   if(refs)T.jointBranches+=choices.length;
+   return open?{unknown:true}:store(D,refs?{kind:"joint",refs,children}:{kind:"demand",ref:best.ref,children});
   }
   const z=visit(0n);
   if(W){ck(W.length===n/3&&new Set(W).size===W.length&&new Set(W.flatMap(j=>C[j])).size===n&&Y.filter(j=>!W.includes(j)).length<=radius,"original witness");return {status:"WITNESS",W,cores,proof,T};}
@@ -81,8 +106,12 @@ function engine(Phase){
     ck(p.pair.length===2&&p.pair[0]!==p.pair[1]&&p.pair.every(j=>anchor.has(j)&&!released.has(j))&&C[p.pair[0]].some(r=>C[p.pair[1]].includes(r)),"original overlap");
     for(const j of p.pair)ck(cover(new Set([...released,j])),"overlap alternatives");
    }else{
-    ck(p.kind==="demand"&&D.has(p.ref),"original necessary demand");
-    for(const j of D.get(p.ref)){const b=Y.filter(k=>k!==j&&C[k].some(r=>C[j].includes(r)));ck(b.some(k=>!released.has(k)),"demand not blocked");ck(cover(new Set([...released,...b])),"all release alternatives");}
+    const refs=p.kind==="joint"?p.refs:[p.ref];ck((p.kind==="demand"||p.kind==="joint")&&Array.isArray(refs)&&refs.length===(p.kind==="joint"?2:1)&&new Set(refs).size===refs.length&&refs.every(r=>D.has(r)),"original necessary demand");
+    const families=refs.map(ref=>[...D.get(ref)].map(j=>{
+     const b=Y.filter(k=>k!==j&&C[k].some(r=>C[j].includes(r)));ck(b.some(k=>!released.has(k)),"demand not blocked");return b;
+    }));
+    if(families.length===1){for(const b of families[0])ck(cover(new Set([...released,...b])),"all release alternatives");}
+    else for(const a of families[0])for(const b of families[1])ck(cover(new Set([...released,...a,...b])),"all joint release alternatives");
    }
    certs.push(released);
   }
