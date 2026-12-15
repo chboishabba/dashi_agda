@@ -3592,5 +3592,15 @@
     "validation": "23144 exact local rational checks, committed/executed blob b3410b0a40213bee7c18df1aba17f701c7c5f585; analytical update d32aee4e; scalar Lean 10903de9 unchecked",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "latestWardRegularizedCrossingPM20261215": {
+    "entryHead": "970bf7255a7ce6455573f9ca0e0ae83cfd7b4884",
+    "owner": "Docs/physics/YMClayP408PhysicalMarkedScore20261215.md",
+    "status": "partialPaid",
+    "derived": "PM14–15 exact homogeneous Casimir compensation for the existing witness-scale regularized SC1–9 receiver; varying epsilon carries same contact, fixed microscopic length anchor and full signed slow stress compression on admitted calendar.",
+    "remaining": "Actual favorable Wilson collective stress bound or direct isotropic L5 margin, per-G ordered limit and dense-word applicability remain open.",
+    "validation": "4683 exact local Python/SymPy assertions; executed blob 3fb3baed71e6099b05892edaed93d09c8c96794f; scalar Lean unchecked.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }

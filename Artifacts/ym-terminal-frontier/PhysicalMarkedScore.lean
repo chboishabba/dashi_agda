@@ -104,4 +104,35 @@ and the physical bound remain separate analytical obligations. -/
 theorem conditionalRatioNumerator (R a b da db c e : ℝ) :
     (e + db) - R*(c + da) = (e-R*c)+(db-R*da) := by ring
 
+
+/-- PM14: the constant regularizer leaves this contact. -/
+theorem fixedRegularizerContact (E M R eps h : ℝ)
+    (hr : E + eps = R * (M + eps)) :
+    h*E-R*(h*M)=h*eps*(R-1) := by
+  have hbase : E - R*M = eps*(R-1) := by
+    calc
+      E-R*M = (E+eps)-R*M-eps := by ring
+      _ = eps*(R-1) := by rw [hr]; ring
+  calc
+    h*E-R*(h*M)=h*(E-R*M) := by ring
+    _ = h*eps*(R-1) := by rw [hbase]; ring
+
+/-- Let epsilon' carry the common contact factor. -/
+theorem varyingRegularizerContact (E M R eps h : ℝ)
+    (hr : E + eps = R * (M + eps)) :
+    (h*E+h*eps)-R*(h*M+h*eps)=0 := by
+  calc
+    (h*E+h*eps)-R*(h*M+h*eps)
+      = h*((E+eps)-R*(M+eps)) := by ring
+    _ = 0 := by rw [hr, sub_self, mul_zero]
+
+theorem wardRegularizedNumerator (E M R eps h kE kM : ℝ)
+    (hr : E + eps = R * (M + eps)) :
+    (-kE+h*E+h*eps)-R*(-kM+h*M+h*eps)=-(kE-R*kM) := by
+  have hc := varyingRegularizerContact E M R eps h hr
+  calc
+    (-kE+h*E+h*eps)-R*(-kM+h*M+h*eps)
+      = -(kE-R*kM)+((h*E+h*eps)-R*(h*M+h*eps)) := by ring
+    _ = -(kE-R*kM) := by rw [hc, add_zero]
+
 end DASHI.YM.PhysicalMarkedScore

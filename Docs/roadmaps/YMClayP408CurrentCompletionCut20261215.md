@@ -408,3 +408,32 @@ dominated; no signed physical margin inferred. No additional
 mandatory gate; B2/L5 OPEN, both Clay flags false. Scalar
 Lean source unchecked; no CI/master mutation/independent
 acceptance.
+
+
+## 16. 15 December — PM14–15 nonlinear stress on the original regularized crossing
+
+[Extend PM10–13](../physics/YMClayP408PhysicalMarkedScore20261215.md)
+at 970bf725 (928 commits, mergeable on entry). PM11's exact homogeneous
+Casimir cancellation for E/D does not cancel the fixed epsilon contact
+in the actual SC1 receiver (E+epsilon)/(M+epsilon), M=D+E/4.
+Use epsilon'=h(s)epsilon, h=C_R ell/[2s(8s+4beta+3)], with the SAME
+endpoint epsilon_beta=D_beta/16. The exact signed derivative is
+(log R)'=-Cov(W_E-R W_M,K_1)/[4s(E+epsilon_s)].
+For admitted fixed-length homogeneous microscopic SU2 loop marks
+and beta comparable to log(1/a), cut off at s_min=a^k0; epsilon_s
+stays comparable to epsilon_beta, BA94 plus raw polynomial score
+bound restores R_smin->1, no division by intermediate D_s.
+Apply existing SC1–9 four-slot compression to the full centered
+nonlinear stress with literal finite-stencil guards. Error remains
+superpolynomial on the original SC7 calendar, including 1/s and
+inverse regularizer. A slow endpoint below 13/60 forces the
+combined retained signed stress integral log 2+o_mesh(1) on the
+existing last passage; its strict upper exclusion remains OPEN.
+This is a scoped compatibility repair, not a new mandatory
+criterion or claim that this mark class is dense. Growing-length
+or nonhomogeneous words retain their original routes; no inference
+from intermediate crossings alone. Direct isotropic TB3/P.408
+remains sufficient. 4683 exact local Python/SymPy assertions PASS,
+executed blob 3fb3baed71e6099b05892edaed93d09c8c96794f; no new
+continuous sampling. Scalar Lean source unchecked. B2/L5 sole
+selected dynamical theorem OPEN, both Clay flags false.

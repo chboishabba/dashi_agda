@@ -678,3 +678,164 @@ rate. Preserve exact analytic evaluation and the failed
 diagnostic. L5.b/c remain OPEN, both Clay flags false.
 No added compulsory gate, CI, master mutation or kernel
 acceptance.
+
+
+## PM14. Weld the nonlinear Ward stress to the actual regularized crossing
+
+15 December 2026. Continue PM10–13 at 970bf725. Reuse
+[P.46](YMClayTerminalCenteredStapleWard20261207.md),
+[TG127 SC1–9](YMClayP408ShiftedScore20261214.md),
+[BA94](YMClayP408ContinuousBlockWeld20261211.md),
+and [TG143](YMClayP408TerminalBandCut20261214.md).
+Original Wilson/Haar Schwinger–Dyson, Casimir calculus and
+elementary scalar integrating factors are prior mathematics;
+retain JMD, donor and reviewer provenance. New deduction:
+the exact compensated Ward response on the EXISTING
+witness-scale regularized receiver, with its actual slow
+grid and without dividing by D_s along the restoration.
+This is not the missing dynamical sign.
+
+Use the PM10 homogeneous mark guard: fixed-in-s real spatial
+slice loop sums with a common representation Casimir C_R and
+a common microscopic link length ell, no repeated links;
+the reflected factors have disjoint time supports. Direct
+sums or smearing coefficients are allowed only within the
+same Laplacian eigenvalue. Do not assume this for arbitrary
+time-extended, mixed-representation, growing-length or
+noncontractible donor words. For the original fixed
+finite period write D_s,E_s for the literal BC5 signed
+products and M_s=D_s+E_s/4. All means use the same original
+normalization. The positive transfer supplies D_s,E_s>=0.
+Let W_D,W_E,W_M=W_D+W_E/4 be the raw product observables,
+and put C(s)=2 C_R ell/(8s+4beta+3). By PM10d, for
+P=D,E,M,
+
+    P' = -Cov_s(W_P,K_1)/(4s) + h(s) P,
+    h(s)=C(s)/(4s),   s>0.                         (PM14a)
+
+All original nonlinear stress terms are in K_1. The contact
+in PM11 cancels for the unregularized E/D, but does NOT
+cancel for the SC1 regularizer with constant epsilon>0.
+In fact with R=(E+epsilon)/(M+epsilon) and W=W_E-R W_M,
+
+    (E+epsilon) (log R)' =
+      -Cov(W,K_1)/(4s) + h(s) epsilon (R-1).        (PM14b)
+
+The last term is negative for R<1, not a favorable error
+that may be omitted. No intermediate uniform positive D
+is available. Fix this by letting the scalar regularizer
+satisfy epsilon'=h epsilon while keeping its endpoint
+epsilon_beta=D_beta/16, where D_beta is fixed at the
+endpoint of the same physical witness. This is an integrating
+factor, not a change of the physical Wilson law, marks, or
+clock. Set k=4beta+3. Explicitly
+
+    epsilon_s = epsilon_beta
+      [s(8beta+k)/(beta(8s+k))]^(C_R ell/(2k)).
+
+Indeed h(s)=C_R ell/(2k)(1/s-8/(8s+k)).
+The actual R_s now obeys the exact identity
+
+    (log R_s)' =
+      -Cov_s(W_E-R_s W_M,K_1)/(4s(E_s+epsilon_s)).
+                                                               (PM14c)
+
+The contact and scalar regularizer derivative cancel together:
+E-R M=epsilon(R-1), not zero. Equivalently, multiply BOTH
+physical moments by the same deterministic integrating
+factor and use a constant regularizer in those variables.
+R_s remains between 0 and 4; neither E_s nor D_s is ever
+inverted. The endpoint R_beta is unchanged, hence the same
+threshold R_beta>=1/4 implies E_beta>=13 D_beta/60.
+
+## PM15. Original anchor, slow retained stress and exact remaining crossing
+
+For fixed physical period and j, assume the BA91/94 calibrated
+literal mark/blank admission and the positive inner-limit
+endpoint D_beta of the hypothetical slow witness. Assume also
+ell and C_R bounded in mesh, and beta comparable to log(1/a).
+Choose s_min=a^k0 (units fixed by the mesh reference), with
+fixed k0 sufficiently large to beat the polynomial raw product
+and total score caps. The original raw differentiation bound
+|P'|<=2||W_P||inf||A||inf and BA94 anchor imply D_smin,E_smin=o(1).
+On [s_min,beta] the above explicit integrating factor has
+a uniform positive lower bound relative to epsilon_beta:
+its logarithmic loss is O(C_R ell log(1/a)/beta)=O(1).
+Thus R_smin->1 at fixed physical period, and epsilon_s has
+a polynomially bounded inverse there. No claim at s=0 with
+the varying epsilon, and no assumption that a crossing lies
+in the strong half of the path. For ell growing with mesh the
+lower bound on epsilon can fail; keep PM14c exact but do not
+claim this anchor/filter application without a separate
+budget. The original fixed-epsilon SC1–9 or direct endpoint
+remain available for other words.
+
+In the literal SC1 three-cut allocation write W=F G_s, with
+G_s=(1-R_s/4)(G_-+G_+-2G_0)-R_s G_0. Its mean is
+epsilon_s(R_s-1), not zero. Split K_1 into K_I+K_J
+by link-star stencil, with a sufficient enlarged common blank
+in the two arcs as in SC2. Choose I,J so that each entire
+stress stencil assigned to I avoids the partner G supports
+by at least the SC2 distance, and vice versa for J and F.
+Each star is finite range. Subtract the actual means separately:
+
+    Cov_s(F G_s,K_1) =
+       <F (K_I-E_s K_I),G_s>
+      +<F,G_s (K_J-E_s K_J)>.
+
+Apply the existing SC3–6 slow map B_s to the FOUR actual
+slots after differentiation, not to individually smoothed
+contact factors. Write Z_K(s) for the sum of the resulting
+two inner products. The same SC5 polynomial error estimate
+holds with K in place of A: PM10b gives |K_1|<=sum_e X_e
+<=C beta times the number of links, and the same polynomial
+cap holds for either subsum. The centering and stencil guards
+are essential. On SC7's original log-scale grid, discarded
+error is superpolynomial, including integration divided by
+4s(E+epsilon_s), since 1/s<=a^(-k0), inverse epsilon_s is
+polynomially bounded at fixed physical period, and the path
+length is beta. No derivative of B_s or its spectral
+projections is taken. No change to the SC8–9 invariance
+budget for its output. Near-mark nonlinear stress remains
+inside each complete product slot.
+
+A sufficiently slow endpoint with E_beta/D_beta<13/60
+forces a last passage R=1/2 to R=1/4 in [s_min,beta].
+Equation PM14c implies on that passage
+
+    integral Z_K(s) / [4s(E_s+epsilon_s)] ds
+        = log 2 + o_mesh(1).                       (PM15)
+
+The exact uncompressed integral is log 2. This is the
+surviving signed stress budget on a hypothetical slow
+endpoint, with the actual witness scale and no intermediate
+D_s lower bound. A sufficient strict upper bound below
+log 2 (uniform on these admitted slow endpoint passages)
+would contradict it. One may alternatively use the existing
+direct isotropic endpoint. Requiring absence of all interior
+crossings on arbitrary paths is stronger than necessary;
+retain the earlier P.408 recovery countercontrol. Neither
+SC8–9 auxiliary near-invariance nor the per-star PM10b
+energy inequality proves the needed bound on this combined
+signed stress. Do not assert a positive margin from this
+necessary identity or separately bound absolute values of
+the two slots without paying the physical scale.
+
+This pays the regularizer/contact/slow-map compatibility
+for the guarded microscopic homogeneous SU2 class. It
+does not prove the physical L5.b/c theorem, dense-word
+admission, or group coverage. No additional compulsory
+gate. Direct original P.408/TB3 remains the primary OR
+target, both Clay flags false.
+
+Verification: local single-thread Python/SymPy
+[checker](../../scripts/check_ym_ward_regularized_crossing.py),
+4683 exact symbolic/rational assertions PASS, executed
+Git blob 3fb3baed71e6099b05892edaed93d09c8c96794f.
+Checks cover the explicit integrating factor derivative,
+both fixed and varying regularizer identities, exact split
+score centering and endpoint threshold. Finite algebra
+only, not continuous Wilson equilibrium, slow-grid numerical
+sampling or a proof of the stress estimate. Extend the
+existing scalar Lean owner without a kernel replay.
+No CI, master mutation or independent acceptance.
