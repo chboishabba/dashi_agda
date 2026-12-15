@@ -164,3 +164,32 @@ module NegativeIdentityTail
     negA b , zeroC ,
     trans (d-neg b) (trans (cong negB (sym h)) (neg-negB a)) ,
     trans (cong₂ subA (neg-negA b) e-zero) (sub-zero b)
+
+-- Grade-wise contraction must transport the source-cycle defect when the
+-- original precision map does not preserve the chosen splitting.
+-- The polynomial/PD grading and nilpotent inverse are proved in the note.
+module PrecisionSourceCharge
+  (S0 S1 S2 T0 T1 : Set)
+  (addS : S1 → S1 → S1)
+  (addT subT : T1 → T1 → T1)
+  (d0 : S0 → S1) (d1 : S1 → S2) (e0 : T0 → T1)
+  (h1 : S1 → S0) (h2 : S2 → S1)
+  (P : S1 → S1) (rho0 : S0 → T0) (rho1 : S1 → T1)
+  (split : (x : S1) → x ≡ addS (P x) (addS (d0 (h1 x)) (h2 (d1 x))))
+  (rho-add : (x y : S1) → rho1 (addS x y) ≡ addT (rho1 x) (rho1 y))
+  (rho-chain : (x : S0) → rho1 (d0 x) ≡ e0 (rho0 x))
+  (assocT : (x y z : T1) → addT x (addT y z) ≡ addT (addT x y) z)
+  (cancelT : (x y : T1) → subT (addT x y) y ≡ x)
+  where
+
+  corrected-precision : (x : S1) →
+    subT (rho1 x) (rho1 (h2 (d1 x))) ≡
+    addT (rho1 (P x)) (e0 (rho0 (h1 x)))
+  corrected-precision x =
+    trans (cong (λ y → subT y (rho1 (h2 (d1 x)))) (cong rho1 (split x)))
+      (trans (cong (λ y → subT y (rho1 (h2 (d1 x))))
+          (trans (rho-add (P x) (addS (d0 (h1 x)) (h2 (d1 x))))
+            (trans (cong (addT (rho1 (P x))) (rho-add (d0 (h1 x)) (h2 (d1 x))))
+              (trans (cong (λ y → addT (rho1 (P x)) (addT y (rho1 (h2 (d1 x))))) (rho-chain (h1 x)))
+                (assocT (rho1 (P x)) (e0 (rho0 (h1 x))) (rho1 (h2 (d1 x)))))))
+        (cancelT (addT (rho1 (P x)) (e0 (rho0 (h1 x)))) (rho1 (h2 (d1 x)))))
