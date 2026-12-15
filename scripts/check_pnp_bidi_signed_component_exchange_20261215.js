@@ -24,12 +24,17 @@ function engine(Phase){
   return [a,d,p,U,S];
  }
  function guarded(C,n,Y,opt={}){
- const source=geometry(C,n,Y),{H,M,post,owners,B,conflicts}=source,cap=opt.nodes??10000,workCap=opt.work??2000000,cores=opt.cores??[],E=cores.map(c=>Phase.verify(C,n,c)).concat(externalDemands(C,n,opt.external)),proof=[],G=[],stateCache=new Map(),canonical=new Map(),buckets=new Map(),stop=Symbol(),words=1+Math.ceil(C.length/32),T={nodes:0,work:0,choices:0,forced:0,forward:0,backward:0,demandBranches:0,demandChecks:0,cacheHits:0,proofNodes:0,maxRelease:0,maxIntroduced:0,bestDefect:n,cap,workCap,frontierUpdates:0,frontierRows:0,blockerWordChecks:0,guardChecks:0,guardHits:0,backjumps:0,guardAliases:0,guardWords:0,negativeElisions:0,imported:0};
+ const source=geometry(C,n,Y),{H,M,post,owners,B,conflicts}=source,cap=opt.nodes??10000,workCap=opt.work??2000000,cores=opt.cores??[],E=cores.map(c=>Phase.verify(C,n,c)).concat(externalDemands(C,n,opt.external)),proof=[],G=[],stateCache=new Map(),canonical=new Map(),buckets=new Map(),prospective=new Map(),stop=Symbol(),words=1+Math.ceil(C.length/32),T={nodes:0,work:0,choices:0,forced:0,forward:0,backward:0,demandBranches:0,demandChecks:0,cacheHits:0,proofNodes:0,maxRelease:0,maxIntroduced:0,bestDefect:n,cap,workCap,frontierUpdates:0,frontierRows:0,blockerWordChecks:0,guardChecks:0,guardHits:0,backjumps:0,guardAliases:0,guardWords:0,negativeElisions:0,imported:0,prospectiveChecks:0,prospectiveHits:0,prospectiveRowCuts:0,prospectiveForced:0,prospectiveLookups:0,prospectiveIndexEntries:0,prospectiveBudgetStops:0};
  const charge=(a=1)=>{if(a>workCap-T.work)throw stop;T.work+=a;},holds=(g,A,D)=>!(g.pos&~A)&&!(g.neg&~D);
  const hint=new Set(opt.hint??[]),hash=j=>Math.imul((j+1)^(opt.seed??369),0x9e3779b1)>>>0;
  function index(i){const g=G[i],key=hex(g.pos)+":"+hex(g.neg);if(!canonical.has(key))canonical.set(key,i);
   let best=-1,size=Infinity;for(const j of ids(g.pos|(g.neg<<BigInt(C.length)))){const k=buckets.get(j)?.length??0;if(k<size){size=k;best=j;}}
   if(!buckets.has(best))buckets.set(best,[]);buckets.get(best).push(i);
+  if(opt.prospective===true){
+   // Any newly activated guard must mention at least one new literal.
+   // Index every support literal, not just the ordinary reuse anchor.
+   for(const j of ids(g.pos|(g.neg<<BigInt(C.length)))){if(!prospective.has(j))prospective.set(j,[]);prospective.get(j).push(i);T.prospectiveIndexEntries++;}
+  }
  }
  if(opt.inventory?.length){
   replayGuarded(C,n,Y,{status:"UNKNOWN",root:null,cores,proof:opt.inventory,external:opt.external,T:{}});
@@ -39,6 +44,19 @@ function engine(Phase){
   if(opt.reuse===false)return -1;
   const keys=[-1,...ids(A|(D<<BigInt(C.length)))];let scans=0;
   for(const k of keys){const b=buckets.get(k)||[];for(let i=b.length-1;i>=0&&i>=b.length-(opt.scan??4);i--){if(scans++>=(opt.scanTotal??64))return -1;charge(words);T.guardChecks++;if(holds(G[b[i]],A,D)){T.guardHits++;return b[i];}}}return -1;
+ }
+ function anticipate(A,D,kind,j,budget){
+  const a=kind==="remove"?A:A|bit(j),d=kind==="remove"?D|bit(j):D|B[j];
+  const keys=[...ids((a&~A)|((d&~D)<<BigInt(C.length)))],seen=new Set();
+  T.prospectiveLookups++;
+  for(const k of keys){const bucket=prospective.get(k)||[];
+   for(let i=bucket.length-1;i>=0&&i>=bucket.length-(opt.prospectiveScan??8);i--){
+    const id=bucket[i];if(seen.has(id))continue;
+    if(budget.left<=0){T.prospectiveBudgetStops++;return -1;}budget.left--;seen.add(id);
+    charge(words);T.prospectiveChecks++;
+    if(holds(G[id],a,d)){T.prospectiveHits++;return id;}
+   }
+  }return -1;
  }
  function pull(g,kind,j){return kind==="remove"?{pos:g.pos,neg:g.neg&~bit(j)}:{pos:g.pos&~bit(j),neg:g.neg&~B[j]};}
  function store(A,D,key,label,steps,pos,neg){
@@ -53,14 +71,21 @@ function engine(Phase){
   const key=hex(A)+":"+hex(D);if(stateCache.has(key)){T.cacheHits++;return stateCache.get(key);}
   if(T.nodes>=cap)throw stop;T.nodes++;charge();const old=find(A,D);if(old>=0)return old;
   T.maxRelease=Math.max(T.maxRelease,pop(D));T.maxIntroduced=Math.max(T.maxIntroduced,pop(A));
-  let best=null,defect=0;
+  let best=null,defect=0;const budget={left:opt.prospectiveTotal??64},tested=new Map();
+  const rank=q=>{
+   if(opt.prospective!==true||!q.js.length)return q;
+   // Only pay lookahead on rows competitive with the current pivot.
+   if(best&&q.js.length>(best.live??best.js.length)+(opt.prospectiveSlack??1))return q;
+   q.pruned=new Map();for(const j of q.js){const k=q.kind+':'+j;let z=tested.get(k);if(z===undefined){z=anticipate(A,D,q.kind,j,budget);tested.set(k,z);}if(z>=0)q.pruned.set(j,z);}
+   q.live=q.js.length-q.pruned.size;if(q.pruned.size)T.prospectiveRowCuts++;return q;
+  };
   for(const r of opt.frontier===true?ids(U|S):Array.from({length:n},(_,r)=>r)){
    T.frontierRows++;charge(1+owners[r].length);const live=owners[r].filter(j=>!(D&bit(j))),count=live.length+Number(!!(P&bit(r)));
    if(count===1)continue;defect+=Math.abs(count-1);
    let q;
    if(count>1){ck(!(P&bit(r)),"added disjoint");q={kind:"remove",r,js:live.slice(0,2),all:live.slice(0,2)};}
    else{const js=[];for(const j of post[r]){charge();if(!(H&bit(j))&&!(P&M[j]))js.push(j);}q={kind:"add",r,js,all:post[r]};}
-   if(!best||q.js.length<best.js.length)best=q;
+   q=rank(q);if(!best||(q.live??q.js.length)<(best.live??best.js.length))best=q;
   }
   T.bestDefect=Math.min(T.bestDefect,defect);
   if(!defect){W=[...ids((H&~D)|A)];ck(W.length===n/3&&new Set(W.flatMap(j=>C[j])).size===n,"witness");return -1;}
@@ -70,12 +95,14 @@ function engine(Phase){
     if(js.length<best.js.length){best={kind:"demand",ref:i,js,all:E[i]};if(js.length<=1)break;}
    }
   }
+  if(best.pruned?.size&&(best.live??best.js.length)===1)T.prospectiveForced++;
   if(best.js.length===1)T.forced++;
   if(best.kind==="remove")T.backward++;else if(best.kind==="add")T.forward++;else T.demandBranches++;
   best.js.sort((a,b)=>best.kind==="remove"?hash(a)-hash(b):pop(B[a]&~D)-pop(B[b]&~D)||Number(!hint.has(a))-Number(!hint.has(b))||hash(a)-hash(b));
   const steps=[];let pos=0n,neg=0n;
   for(const j of best.js){T.choices++;charge(words);
-   const z=opt.frontier===true?visit(...frontier(source,A,D,P,U,S,j,best.kind,charge,T)):best.kind==="remove"?visit(A,D|bit(j),P,U,S):visit(A|bit(j),D|B[j],P|M[j],U,S);if(z===-1)return -1;
+   const prior=best.pruned?.get(j);
+   const z=prior!==undefined?prior:opt.frontier===true?visit(...frontier(source,A,D,P,U,S,j,best.kind,charge,T)):best.kind==="remove"?visit(A,D|bit(j),P,U,S):visit(A|bit(j),D|B[j],P|M[j],U,S);if(z===-1)return -1;
    if(holds(G[z],A,D)){T.backjumps++;stateCache.set(key,z);return z;}
    const g=pull(G[z],best.kind,j);ck(holds(g,A,D),"pulled guard");pos|=g.pos;neg|=g.neg;steps.push({j,kind:"child",id:z});
   }
@@ -87,7 +114,7 @@ function engine(Phase){
    if(blockers){const a=[...ids((blockers&pos)||blockers)][0];pos|=bit(a);steps.push({j,kind:"hit",a});}
    else {ck((H&bit(j))&&(D&bit(j)),"excluded anchor");neg|=bit(j);steps.push({j,kind:"excluded"});}
   }
-  const {js,all,...label}=best;return store(A,D,key,label,steps,pos,neg);
+  const {js,all,live,pruned,...label}=best;return store(A,D,key,label,steps,pos,neg);
  }
  try{const root=visit(0n,0n,0n,source.U,source.S);return W?{status:"WITNESS",W,cores,proof,guarded:true,external:opt.external,T}:{status:"REFUSED",root,cores,proof,guarded:true,external:opt.external,T};}
  catch(e){if(e!==stop)throw e;return {status:"UNKNOWN",root:null,cores,proof,guarded:true,external:opt.external,T};}
