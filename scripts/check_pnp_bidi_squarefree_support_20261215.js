@@ -3,10 +3,44 @@
 // Original full-row square-free quotient only; not an arbitrary signed wave reduction.
 function engine(W,E){
  const ck=(v,m)=>{if(!v)throw Error(m)},range=n=>Array.from({length:n},(_,i)=>i);
+
+ // Immutable support envelopes. The required/forbidden query is exact
+ // for one root, but does not assert joint sufficiency over all roots.
+ function envelope(N,Z,O,pay){
+  const may=[],must=[];
+  for(let i=0;i<N.length;i++){
+   pay();const a=N[i];if(a.v===Infinity){may.push(0n);must.push(0n);}
+   else{const bit=1n<<BigInt(a.v),h=must[a.h]|bit;may.push(may[a.l]|may[a.h]|bit);must.push(a.l===Z?h:must[a.l]&h);}
+  }
+  function fits(root,R,F,T){
+   const memo=new Map();
+   function go(a,Q){
+    pay();if(T)T.meetFitCalls++;
+    if(a===Z||(Q&~may[a])||(F&must[a]))return false;
+    if(a===O)return Q===0n;
+    if(memo.has(a))return memo.get(a);
+    const {v,l,h}=N[a],bit=1n<<BigInt(v);
+    // Any surviving call to a common node has exactly the same
+    // required suffix: earlier required coordinates were paid.
+    let yes;if(Q&bit)yes=!(F&bit)&&go(h,Q&~bit);
+    else if(F&bit)yes=go(l,Q);else yes=go(l,Q)||go(h,Q);
+    memo.set(a,yes);return yes;
+   }return go(root,R);
+  }
+  function refuse(A,U,T){
+   let union=0n,repeated=0n,fixed=0n;
+   for(const a of A){pay();if(must[a]&fixed){if(T)T.meetMandatoryRefusals++;return true;}fixed|=must[a];repeated|=union&may[a];union|=may[a];}
+   if(U&~union){if(T)T.meetMissingRefusals++;return true;}
+   const unique=union&~repeated;
+   for(const a of A){pay();const R=unique&may[a],F=fixed&~must[a];if((R||F&may[a])&&!fits(a,R,F,T)){if(T)T.meetLocalRefusals++;return true;}}
+   return false;
+  }
+  return {refuse};
+ }
  // Exact original full-row coefficient quotient: x_r^2=0.
  // Weighted zero-suppressed decision DAG over square-free monomials.
  function count(C,n,B=range(C.length),P=[],opt={}){
-  const cap=opt.work??2000000,limit=opt.nodeLimit??100000,stop=Symbol(),T={work:0,rank:null,order:[],nodes:0,terminalNodes:0,addCalls:0,joinCalls:0,splitCalls:0,memoHits:0,overlapCuts:0,eliminated:0,maxScope:0,completed:false,allocated:0,peakNodes:0,compactions:0,lastLive:0,reclaimed:0,semijoinCalls:0,semijoinHits:0,semijoinPasses:0,semijoinCuts:0,semijoinRequired:0,meetCalls:0,meetStates:0,meetHits:0,meetBranches:0,meetForced:0,meetZero:0};
+  const cap=opt.work??2000000,limit=opt.nodeLimit??100000,stop=Symbol(),T={work:0,rank:null,order:[],nodes:0,terminalNodes:0,addCalls:0,joinCalls:0,splitCalls:0,memoHits:0,overlapCuts:0,eliminated:0,maxScope:0,completed:false,allocated:0,peakNodes:0,compactions:0,lastLive:0,reclaimed:0,semijoinCalls:0,semijoinHits:0,semijoinPasses:0,semijoinCuts:0,semijoinRequired:0,meetCalls:0,meetStates:0,meetHits:0,meetBranches:0,meetForced:0,meetZero:0,meetFitCalls:0,meetMandatoryRefusals:0,meetMissingRefusals:0,meetLocalRefusals:0};
   function pay(v=1){if(v>cap-T.work)throw stop;T.work+=v;}
   const out=(status,e={})=>({status,T,...e});
   const decision=opt.decision===true;ck(!opt.semijoin||decision,'support-only projection');
@@ -89,13 +123,14 @@ function engine(W,E){
    // Query the final backward demand directly against a multiset of
    // immutable forward roots. Never construct their joint product.
    function terminalMeet(){
-    const rows=[...alive].sort((a,b)=>a-b),M=new Map();
+    const rows=[...alive].sort((a,b)=>a-b),M=new Map(),env=opt.meetEnvelope?envelope(N,Z,O,pay):null,U=Array(rows.length+1).fill(0n);for(let t=rows.length-1;t>=0;t--)U[t]=U[t+1]|(1n<<BigInt(rows[t]));
     function go(t,roots){
      pay(1+roots.length);T.meetCalls++;
      if(roots.includes(Z)){T.meetZero++;return false;}
      const A=roots.filter(a=>a!==O).sort((a,b)=>a-b),key=t+":"+A.join(",");
      if(M.has(key)){T.meetHits++;return M.get(key)>=0;}
      if(t===rows.length){ck(!A.length,"terminal demand exhausted");M.set(key,0);T.meetStates++;return true;}
+     if(env&&env.refuse(A,U[t],T)){M.set(key,-2);T.meetStates++;return false;}
      const v=rows[t],L=[],H=[];
      for(const a of A){pay();ck(N[a].v>=v,"remaining demand order");const [l,h]=at(a,v);L.push(l);H.push(h);}
      const forced=L.flatMap((a,i)=>a===Z?[i]:[]);if(forced.length===1)T.meetForced++;
@@ -108,7 +143,7 @@ function engine(W,E){
      }
      M.set(key,result);T.meetStates++;return result>=0;
     }
-    const yes=go(0,F.map(f=>f.a));if(opt.proof)meetProof={entries:[...M]};return finish(yes?1n:0n);
+    const yes=go(0,F.map(f=>f.a));if(opt.proof)meetProof={entries:[...M],envelope:!!env};return finish(yes?1n:0n);
    }
    while(alive.size){
     if(opt.semijoin&&T.order.length>=(opt.semijoinMin??0)&&T.order.length%(opt.semijoinEvery??8)===0&&narrow())return finish(0n);
@@ -210,8 +245,8 @@ function engine(W,E){
    if(applyCuts(q.T.order.length))return verified();
    if(p.meet){
     ck(decision&&ci===cuts.length&&Array.isArray(p.meet.entries),"terminal demand scope");
-    const rows=[...alive].map(r=>pos.get(r)).sort((a,b)=>a-b),M=new Map(),seen=new Map();
-    for(const a of p.meet.entries){pay();ck(Array.isArray(a)&&a.length===2&&typeof a[0]==="string"&&Number.isInteger(a[1])&&a[1]>=-1&&!M.has(a[0]),"meet entry");M.set(a[0],a[1]);}
+    const rows=[...alive].map(r=>pos.get(r)).sort((a,b)=>a-b),M=new Map(),seen=new Map(),env=p.meet.envelope?envelope(N,Z,O,pay):null,U=Array(rows.length+1).fill(0n);for(let t=rows.length-1;t>=0;t--)U[t]=U[t+1]|(1n<<BigInt(rows[t]));
+    for(const a of p.meet.entries){pay();ck(Array.isArray(a)&&a.length===2&&typeof a[0]==="string"&&Number.isInteger(a[1])&&a[1]>=-2&&!M.has(a[0]),"meet entry");M.set(a[0],a[1]);}
     // Separate verifier follows the proof: a positive entry needs one
     // original payer; a negative entry needs every possible payer.
     function check(t,roots){
@@ -220,6 +255,7 @@ function engine(W,E){
      if(seen.has(k))return seen.get(k);
      const z=M.get(k);ck(Number.isInteger(z),"missing demand state");
      if(t===rows.length){ck(A.length===0&&z===0,"terminal demand");seen.set(k,true);return true;}
+     if(z===-2){ck(env&&env.refuse(A,U[t],null),"backward envelope refusal");seen.set(k,false);T.checkedEnvelope=(T.checkedEnvelope??0)+1;return false;}
      const v=rows[t],L=[],H=[];
      for(const a of A){pay();ck(N[a].v>=v,"residual original axis");const [l,h]=at(a,v);L.push(l);H.push(h);}
      const zero=L.flatMap((a,i)=>a===Z?[i]:[]),allowed=i=>i>=0&&i<A.length&&H[i]!==Z&&(zero.length===0||zero.length===1&&zero[0]===i);
@@ -311,3 +347,14 @@ function meetControls(S){
  }return T;
 }
 module.exports.meetControls=meetControls;
+
+function envelopeControls(S){
+ let seed=369992,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n};const ck=(x,m)=>{if(!x)throw Error(m)},T={sources:0,subsets:0,queries:0,positive:0,negative:0,proofs:0,missing:0,mandatory:0,local:0,fitCalls:0,checked:0,tamper:0};
+ for(let t=0;t<180;t++){const n=3*(1+rnd(4)),C=Array.from({length:5+rnd(8)},()=>{let a=new Set();while(a.size<3)a.add(rnd(n));return [...a]});if(t%3===0)for(let r=0;r<n;r+=3)C.push([r,r+1,r+2]);const B=C.map((_,j)=>j),Ws=[];for(let b=0;b<2**C.length;b++){T.subsets++;const w=B.filter(j=>b>>j&1);if(w.length===n/3&&new Set(w.flatMap(j=>C[j])).size===n)Ws.push(w);}
+ for(let i=0;i<3;i++){const bank=B.filter(()=>rnd(5)!==0),pins=i&&bank.length?[bank[rnd(bank.length)]]:[],yes=Ws.some(w=>pins.every(j=>w.includes(j))&&w.every(j=>bank.includes(j)));
+ for(const meetAfter of [0,4]){const q=S.count(C,n,bank,pins,{decision:true,meetAfter,meetEnvelope:true,proof:true,work:10000000});ck(q.status==="DECISION"&&q.exists===yes,"envelope oracle");const v=S.replaySymbolic(C,n,bank,pins,q,{work:10000000});ck(v.status==="VERIFIED","envelope replay");T.queries++;T.positive+=yes;T.negative+=!yes;T.proofs+=!!q.proof?.meet;T.missing+=q.T.meetMissingRefusals??0;T.mandatory+=q.T.meetMandatoryRefusals??0;T.local+=q.T.meetLocalRefusals??0;T.fitCalls+=q.T.meetFitCalls??0;T.checked+=v.checkedEnvelope??0;
+ if(q.proof?.meet&&yes&&!T.tamper){let z=JSON.parse(JSON.stringify(q));z.exists=false;z.proof.meet.entries[z.proof.meet.entries.length-1][1]=-2;let reject=false;try{S.replaySymbolic(C,n,bank,pins,z)}catch(e){reject=true;}ck(reject,"fabricated backward refusal");T.tamper++;}
+ }}T.sources++;
+ }return T;
+}
+module.exports.envelopeControls=envelopeControls;
