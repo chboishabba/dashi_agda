@@ -743,3 +743,25 @@ response and exterior collective term remain. 434 local checks PASS,
 executed blob 8db5c073e8c17a9146f7d7b5d0934de3b1893601.
 No physical UV match, kernel/CI or Clay promotion.
 L5.b/c OPEN; both Clay flags false.
+
+
+### PM49–51: original SI geometry / weak Schur / running / signed curvature chord
+
+[Analytical owner](../physics/YMClayP408GeometryChordReturn20261215.md).
+Verified original conditional b0 is radius, interval pi*b0, geometric
+KK scale 197326980 GeV. Literal source-trace neutral Gram and
+finite light Schur pole give conditional rho=1.000193854 at t=.0246.
+Illustrative one-loop SM-only running from matched lambda=3 gives
+IR .8632075; backward tree proxy .129 gives UV .0581941, no
+independent physical match. PM51 exact common flat stress template
+cancels on the two-copy single-link exchange including all 19
+affected original stars. Remaining K1 bounded by R times
+sum sqrt(2 B_f X_f), exact zero on fully flat touched stars.
+Joint gauge-averaged F1 K1 susceptibility bounded by
+2 sqrt(228) L_e sqrt(H_e) M_2(C) B^-2; actual coefficient
+cost sqrt(B), not coupling-independent B^-5/2.
+No witness-relative L_e or exterior term estimate, no anisotropic
+moment extension. 1745 local checks PASS, executed checker blob
+8ddbc5896e0c0c34deea4d33a441a9b5ab57ac8b.
+No complete physical matching, kernel or CI. L5.b/c OPEN.
+Both Clay flags false.
