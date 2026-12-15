@@ -1,0 +1,50 @@
+import Mathlib
+
+/-! Scalar identities for PM1–5 on the original marked physical carrier.
+The actual transfer spectral and finite-period pressure proofs are in
+Docs/physics/YMClayP408PhysicalMarkedScore20261215.md.
+No physical mass-gap premise is discharged by this module. -/
+set_option autoImplicit false
+namespace DASHI.YM.PhysicalMarkedScore
+
+theorem shiftedPair (x a b : ℝ) (h : a*b = 1) :
+    (a*x)*(b*x) = x^2 := by
+  calc
+    (a*x)*(b*x) = (a*b)*x^2 := by ring
+    _ = x^2 := by rw [h, one_mul]
+
+theorem shiftedAcceleration (I0 I1 I2 : ℝ) :
+    (I0-I1)-(I1-I2)=I0-2*I1+I2 := by ring
+
+theorem centeredScore (raw Abar D : ℝ) :
+    raw-Abar*D = raw-D*Abar := by ring
+
+theorem centeredRatio (D E R dD dE : ℝ) (hD : D ≠ 0)
+    (hR : R=E/D) :
+    (dE*D-E*dD)/D^2=(dE-R*dD)/D := by
+  rw [hR]
+  field_simp
+  <;> ring
+
+theorem scorePairDifference (x xm xp B : ℝ) :
+    xp*B*xm-x*B*x=(xp-x)*B*xm+x*B*(xm-x) := by ring
+
+theorem pressureBudget (h z2 M ep em epBound emBound score2 : ℝ)
+    (hh : 0 < h)
+    (h1 : epBound ≤ ep*M) (h2 : emBound ≤ em*M)
+    (hs : h^2*score2 ≤ epBound+emBound-2*z2) :
+    score2 ≤ ((ep+em)*M-2*z2)/h^2 := by
+  apply (le_div_iff₀ (sq_pos_of_pos hh)).2
+  nlinarith only [hs,h1,h2]
+
+theorem velocityRelativeBudget (D E R alpha d2 : ℝ)
+    (hD : 0 < D) (hR : R=E/D)
+    (h : d2 ≤ alpha^2*E) :
+    d2/D ≤ alpha^2*R := by
+  rw [hR, ← mul_div_assoc]
+  exact div_le_div_of_nonneg_right h hD.le
+
+theorem noDivisionByAcceleration (D E : ℝ) (hD : 0 < D)
+    (hE : E=0) : E/D=0 := by rw [hE, zero_div]
+
+end DASHI.YM.PhysicalMarkedScore
