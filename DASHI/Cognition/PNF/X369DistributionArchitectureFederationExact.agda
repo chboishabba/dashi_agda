@@ -94,3 +94,53 @@ pooledNotFutureSufficient :
 pooledNotFutureSufficient =
   F.futureSeparationRefutesCodec stepSlot readSlot pooled low high
     collision (tick ∷ []) separation
+
+------------------------------------------------------------------------
+-- Autoregressive continuation: explicit committed/speculative reuse.
+-- This is a finite transition identity, not a claim of semantic coherence.
+------------------------------------------------------------------------
+open import Agda.Builtin.Nat using (Nat; zero; suc)
+import DASHI.Cognition.PNF.PNFEvidenceHyperformalism as PNF
+import DASHI.Reasoning.TypedHyperfabricCore as HF
+
+module Trajectory (State Token : Set)
+  (advance : State → Token → State)
+  (readout : State → Token) where
+
+  replay : State → List Token → State
+  replay s [] = s
+  replay s (y ∷ ys) = replay (advance s y) ys
+
+  future : Nat → State → List Token
+  future zero s = []
+  future (suc n) s = readout s ∷ future n (advance s (readout s))
+
+  endpoint : Nat → State → State
+  endpoint zero s = s
+  endpoint (suc n) s = endpoint n (advance s (readout s))
+
+  futureReplay : (n : Nat) (s : State) →
+    replay s (future n s) ≡ endpoint n s
+  futureReplay zero s = refl
+  futureReplay (suc n) s = futureReplay n (advance s (readout s))
+
+  candidatePath : Nat → State → Token → List Token
+  candidatePath n s y = y ∷ future n (advance s y)
+
+  candidateEndpoint : (n : Nat) (s : State) (y : Token) →
+    replay s (candidatePath n s y) ≡ endpoint n (advance s y)
+  candidateEndpoint n s y = futureReplay n (advance s y)
+
+-- A structural support observation is not a refutation of an unobserved
+-- candidate. A semantic promotion requires a compatible section of the
+-- canonical PNF fabric rather than equality of lexical support scores.
+data StructuralEvidence (Witness : Set) : Set where
+  unresolved : StructuralEvidence Witness
+  observed : Witness → StructuralEvidence Witness
+
+record SemanticSectionAttachment
+  {Vertex Edge Candidate : Set}
+  (carrier : PNF.PNFEvidenceHyperformalism Vertex Edge Candidate) : Set₁ where
+  field
+    section : HF.GlobalSection (PNF.fabric carrier)
+    selectedCandidate : Candidate
