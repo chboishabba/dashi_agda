@@ -11,7 +11,7 @@ function engine(Phase){
   return {H,M,post,owners,B};
  }
  function guarded(C,n,Y,opt={}){
- const {H,M,post,owners,B}=geometry(C,n,Y),cap=opt.nodes??10000,workCap=opt.work??2000000,cores=opt.cores??[],E=cores.map(c=>Phase.verify(C,n,c)),proof=[],G=[],stateCache=new Map(),canonical=new Map(),buckets=new Map(),stop=Symbol(),words=1+Math.ceil(C.length/32),T={nodes:0,work:0,choices:0,forced:0,forward:0,backward:0,demandBranches:0,demandChecks:0,cacheHits:0,proofNodes:0,maxRelease:0,maxIntroduced:0,bestDefect:n,cap,workCap,guardChecks:0,guardHits:0,backjumps:0,guardAliases:0,guardWords:0,negativeElisions:0,imported:0};
+ const {H,M,post,owners,B}=geometry(C,n,Y),cap=opt.nodes??10000,workCap=opt.work??2000000,cores=opt.cores??[],E=cores.map(c=>Phase.verify(C,n,c)).concat(externalDemands(C,n,opt.external)),proof=[],G=[],stateCache=new Map(),canonical=new Map(),buckets=new Map(),stop=Symbol(),words=1+Math.ceil(C.length/32),T={nodes:0,work:0,choices:0,forced:0,forward:0,backward:0,demandBranches:0,demandChecks:0,cacheHits:0,proofNodes:0,maxRelease:0,maxIntroduced:0,bestDefect:n,cap,workCap,guardChecks:0,guardHits:0,backjumps:0,guardAliases:0,guardWords:0,negativeElisions:0,imported:0};
  const charge=(a=1)=>{if(a>workCap-T.work)throw stop;T.work+=a;},holds=(g,A,D)=>!(g.pos&~A)&&!(g.neg&~D);
  const hint=new Set(opt.hint??[]),hash=j=>Math.imul((j+1)^(opt.seed??369),0x9e3779b1)>>>0;
  function index(i){const g=G[i],key=hex(g.pos)+":"+hex(g.neg);if(!canonical.has(key))canonical.set(key,i);
@@ -19,7 +19,7 @@ function engine(Phase){
   if(!buckets.has(best))buckets.set(best,[]);buckets.get(best).push(i);
  }
  if(opt.inventory?.length){
-  replayGuarded(C,n,Y,{status:"UNKNOWN",root:null,cores,proof:opt.inventory,T:{}});
+  replayGuarded(C,n,Y,{status:"UNKNOWN",root:null,cores,proof:opt.inventory,external:opt.external,T:{}});
   for(const p of opt.inventory){const i=proof.length;proof.push(p);G.push({pos:BigInt("0x"+p.pos),neg:BigInt("0x"+p.neg)});index(i);}T.imported=proof.length;
  }
  function find(A,D){
@@ -75,11 +75,11 @@ function engine(Phase){
   }
   const {js,all,...label}=best;return store(A,D,key,label,steps,pos,neg);
  }
- try{const root=visit(0n,0n,0n);return W?{status:"WITNESS",W,cores,proof,guarded:true,T}:{status:"REFUSED",root,cores,proof,guarded:true,T};}
- catch(e){if(e!==stop)throw e;return {status:"UNKNOWN",root:null,cores,proof,guarded:true,T};}
+ try{const root=visit(0n,0n,0n);return W?{status:"WITNESS",W,cores,proof,guarded:true,external:opt.external,T}:{status:"REFUSED",root,cores,proof,guarded:true,external:opt.external,T};}
+ catch(e){if(e!==stop)throw e;return {status:"UNKNOWN",root:null,cores,proof,guarded:true,external:opt.external,T};}
 }
  function replayGuarded(C,n,Y,out){
- geometry(C,n,Y);const H=new Set(Y),E=out.cores.map(c=>Phase.verify(C,n,c)),DAG=[],valid=j=>Number.isInteger(j)&&j>=0&&j<C.length,eq=(a,b)=>a.size===b.size&&[...a].every(j=>b.has(j)),conflict=(j,k)=>j!==k&&C[j].some(r=>C[k].includes(r));
+ geometry(C,n,Y);const H=new Set(Y),E=out.cores.map(c=>Phase.verify(C,n,c)).concat(externalDemands(C,n,out.external)),DAG=[],valid=j=>Number.isInteger(j)&&j>=0&&j<C.length,eq=(a,b)=>a.size===b.size&&[...a].every(j=>b.has(j)),conflict=(j,k)=>j!==k&&C[j].some(r=>C[k].includes(r));
  const parse=h=>{ck(typeof h==="string"&&/^[0-9a-f]+$/.test(h),"guard mask");return new Set(ids(BigInt("0x"+h)));};
  let alternatives=0;
  for(const p of out.proof){
@@ -108,7 +108,7 @@ function engine(Phase){
 }
  function solve(C,n,Y,opt={}){
   if(opt.guarded===true)return guarded(C,n,Y,opt);
-  const {H,M,post,owners,B}=geometry(C,n,Y),cap=opt.nodes??10000,workCap=opt.work??2000000,cores=opt.cores??[],E=cores.map(c=>Phase.verify(C,n,c)),proof=[],cache=new Map(),stop=Symbol(),words=1+Math.ceil(C.length/32),T={nodes:0,work:0,choices:0,forced:0,forward:0,backward:0,demandBranches:0,demandChecks:0,cacheHits:0,proofNodes:0,maxRelease:0,maxIntroduced:0,bestDefect:n,cap,workCap};
+  const {H,M,post,owners,B}=geometry(C,n,Y),cap=opt.nodes??10000,workCap=opt.work??2000000,cores=opt.cores??[],E=cores.map(c=>Phase.verify(C,n,c)).concat(externalDemands(C,n,opt.external)),proof=[],cache=new Map(),stop=Symbol(),words=1+Math.ceil(C.length/32),T={nodes:0,work:0,choices:0,forced:0,forward:0,backward:0,demandBranches:0,demandChecks:0,cacheHits:0,proofNodes:0,maxRelease:0,maxIntroduced:0,bestDefect:n,cap,workCap};
   const charge=(a=1)=>{if(a>workCap-T.work)throw stop;T.work+=a;};
   const store=(A,D,k,node)=>{charge(words);const i=proof.length;proof.push({A:hex(A),D:hex(D),...node});cache.set(k,i);T.proofNodes++;return i;};
   let W=null;
@@ -147,13 +147,13 @@ function engine(Phase){
    for(const j of best.js){T.choices++;charge(words);const z=best.kind==="remove"?visit(A,D|bit(j),P):visit(A|bit(j),D|B[j],P|M[j]);if(z===-1)return -1;children.push({j,id:z});}
    const {js,...label}=best;return store(A,D,key,{...label,children});
   }
-  try{const root=visit(0n,0n,0n);return W?{status:"WITNESS",W,cores,proof,T}:{status:"REFUSED",root,cores,proof,T};}
-  catch(e){if(e!==stop)throw e;return {status:"UNKNOWN",root:null,cores,proof,T};}
+  try{const root=visit(0n,0n,0n);return W?{status:"WITNESS",W,cores,proof,external:opt.external,T}:{status:"REFUSED",root,cores,proof,external:opt.external,T};}
+  catch(e){if(e!==stop)throw e;return {status:"UNKNOWN",root:null,cores,proof,external:opt.external,T};}
  }
  // Independent replay checks original sets, not masks or search order.
  function replay(C,n,Y,out){
   if(out.guarded===true)return replayGuarded(C,n,Y,out);
-  geometry(C,n,Y);const H=new Set(Y),E=out.cores.map(c=>Phase.verify(C,n,c)),DAG=[],valid=j=>Number.isInteger(j)&&j>=0&&j<C.length,eq=(a,b)=>a.size===b.size&&[...a].every(j=>b.has(j));
+  geometry(C,n,Y);const H=new Set(Y),E=out.cores.map(c=>Phase.verify(C,n,c)).concat(externalDemands(C,n,out.external)),DAG=[],valid=j=>Number.isInteger(j)&&j>=0&&j<C.length,eq=(a,b)=>a.size===b.size&&[...a].every(j=>b.has(j));
   let alternatives=0;
   for(const p of out.proof){
    ck(typeof p.A==="string"&&typeof p.D==="string"&&/^[0-9a-f]+$/.test(p.A)&&/^[0-9a-f]+$/.test(p.D),"state");
@@ -194,6 +194,32 @@ function engine(Phase){
   ck(Z.length===n/3&&new Set(Z.flatMap(j=>C[j])).size===n,"neutral deletion");
   return {pieces,active:active.length,W:Z};
  }
- return {solve,replay,component};
+
+ // A signed obstruction is already a global mixed-polarity clause.
+ // Do not widen its negative literals into row-alternative unions.
+ function admit(C,n,Y,out,chosen=null){
+  ck(out.guarded===true&&!out.external,"base signed proof bank");
+  replayGuarded(C,n,Y,out);
+  const ids0=chosen??out.proof.map((_,i)=>i);
+  ck(Array.isArray(ids0)&&new Set(ids0).size===ids0.length&&ids0.every(i=>Number.isInteger(i)&&i>=0&&i<out.proof.length),"signed proof selection");
+  return ids0.map(i=>{const p=out.proof[i];return {ref:"sg:"+i,positive:[...ids(BigInt("0x"+p.neg))],negative:[...ids(BigInt("0x"+p.pos))]};});
+ }
+ // Explicit acyclic packet: base signed proof -> restricted exact phase
+ // proof -> original necessary payment -> either exchange consumer.
+ function externalDemands(C,n,external){
+  if(!external)return [];
+  const D=admit(C,n,external.anchor,external.base,external.chosen),M=new Map(D.map(a=>[a.ref,a]));
+  ck(Array.isArray(external.certs),"phase return certificates");
+  return external.certs.map(cert=>Phase.verify(C,n,cert,ref=>{ck(M.has(ref),"signed earlier premise");return M.get(ref);}));
+ }
+ function phaseBridge(C,n,Y,base,opts={}){
+  const selected=opts.chosen??base.proof.map((p,i)=>({i,width:pop(BigInt("0x"+p.pos))+pop(BigInt("0x"+p.neg))})).sort((a,b)=>a.width-b.width||b.i-a.i).slice(0,opts.limit??64).map(x=>x.i);
+  const D=admit(C,n,Y,base,selected),M=new Map(D.map(a=>[a.ref,a])),pins=opts.pins??[],bank=opts.bank??C.map((_,j)=>j);
+  const q=Phase.acquire(C,n,pins,bank,{...opts,exact:true,demands:D});
+  const certs=[q.cert,...(q.partial||[])].filter(Boolean),payments=certs.map(cert=>Phase.verify(C,n,cert,ref=>{ck(M.has(ref),"signed earlier premise");return M.get(ref);}));
+  if(q.status==="WITNESS")ck(q.W.length===n/3&&new Set(q.W).size===q.W.length&&new Set(q.W.flatMap(j=>C[j])).size===n&&pins.every(j=>q.W.includes(j))&&q.W.every(j=>bank.includes(j)),"phase witness");
+  return {status:q.status,q,payments,external:{anchor:Y,base,chosen:selected,certs},dependencies:certs.reduce((s,a)=>s+(a.proof||[]).filter(p=>p.kind==="demand"&&p.ref.startsWith("sg:")).length,0)};
+ }
+ return {solve,replay,component,admit,phaseBridge,externalDemands};
 }
 module.exports={engine};
