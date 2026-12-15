@@ -68,3 +68,30 @@ unaffordableRefutes :
 unaffordableRefutes g rest budget conserved expensive =
   noSucSelf budget
     (≤-trans expensive (selectedChargeBound g rest budget conserved))
+
+-- A selected original triple contributes the same nonnegative charge to
+-- all three rows. Each certified row minimum is bounded by that charge.
+tripleMinimum : (a b c g : Nat) →
+  a ≤ g → b ≤ g → c ≤ g → (a + b) + c ≤ (g + g) + g
+tripleMinimum a b c g pa pb pc = +-mono-≤ (+-mono-≤ pa pb) pc
+
+minimumPayment : (a b c g : Nat) →
+  a ≤ g → b ≤ g → c ≤ g → Payment
+minimumPayment a b c g pa pb pc =
+  payment ((a + b) + c) g g g (tripleMinimum a b c g pa pb pc)
+
+-- Fixed selected column plus the certified residual lower bound cannot
+-- exceed the scaled budget. All original-row accounting remains explicit.
+selfLe : (n : Nat) → n ≤ n
+selfLe zero = z≤n
+selfLe (suc n) = s≤s (selfLe n)
+
+conditionedMinimumRefutes :
+  (ps : List Payment) (fixed budget : Nat) →
+  fixed + rowTotal ps ≤ budget →
+  suc budget ≤ fixed + scoreTotal ps →
+  ⊥
+conditionedMinimumRefutes ps fixed budget fits strict =
+  noSucSelf budget
+    (≤-trans strict (≤-trans (+-mono-≤ (selfLe fixed)
+      (sumPayment ps)) fits))
