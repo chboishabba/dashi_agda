@@ -590,3 +590,25 @@ uniform mass gap, or all-group/dense-word promotion.
 59,821 exact local assertions PASS, blob
 5dec4b48d21b7939ef0c664260515c420b66fdef.
 Lean scalar source unchecked. L5.b/c OPEN, both Clay flags false.
+
+
+### PM28–30: exact paired-layer signed orbit integration (entry 18a041c1)
+
+[Existing PM owner](../physics/YMClayP408PhysicalMarkedScore20261215.md):
+rotate paired Stiefel frames of TWO independent complete original
+histories (including different frozen exteriors), with reference
+Haar preserved. The full pair Wilson action has exactly second
+angular harmonic. Conditional angular integration of
+(W_1-W_2)(K_1-K_2)/2 gives the complete original covariance,
+cancelling sine and odd cosine terms before estimating anything.
+The surviving even cosine coefficients have exact Bessel
+multipliers and an explicit peak-correction bound.
+PM27 screen remains paid by L1 contraction; no normalization
+or differentiation of its complement. This is exact signed
+partial integration, not strict exclusion: the orbit-invariant
+peak response and signed even coefficient sum remain uncontrolled
+relative to the physical denominator. L5.b/c OPEN, both Clay
+flags false; defining SU2 and existing finite-span guards only.
+59,023 exact local checks and 280 floating diagnostics PASS,
+checker blob 2a6b0552ca55b662500bd980068c2bc91783d727.
+Scalar Lean source unchecked. No new compulsory row.

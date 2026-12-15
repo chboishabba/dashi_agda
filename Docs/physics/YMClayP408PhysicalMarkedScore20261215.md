@@ -1759,3 +1759,226 @@ sampling; the Haar change-of-variables and covering
 bounds are analytical. Scalar Lean identities
 source-written, kernel unavailable locally.
 No CI, master mutation or independent acceptance.
+
+
+## PM28–30. Exact paired-layer angular integration of the original signed covariance
+
+15 December 2026. Entry 18a041c1, mergeable on inspection.
+Continue PM18/20, PM25–27, TG149–151 and the actual TG143/P.408
+receiver. Standard Stiefel-frame Haar disintegration, Fourier
+integration, modified Bessel functions and replica covariance
+identity are prior mathematics. Preserve Wilson DOI
+10.1103/PhysRevD.10.2445, Luscher DOI 10.1007/BF01614090,
+Balaban, JMD, donor and reviewer provenance. New DASHI
+application: a common-angle two-replica rotation on an actual
+parallel-link layer, including DIFFERENT frozen exteriors,
+and exact integration of the full signed physical covariance
+on its orbit. No gap claim or new compulsory criterion.
+
+### PM28. Full original pair geometry, not a same-exterior covariance
+
+Use defining SU2 and the PM25 nonaliased periodic parallel
+layer. Take TWO independent copies of the complete original
+Wilson law at the same s,beta. Freeze their respective
+complements, not a common exterior. Use any fixed rooted
+frame of the non-i links in each copy as in PM25. If a
+gauge-equivariant coupled chart is desired, align the second
+frame by an auxiliary independent Haar SO(4) rotation O.
+Under independent changes T1,T2 of the two root frames this
+alignment transforms as O -> T1 O T2^(-1); Haar invariance
+gives the same augmented law. The computations below hold
+for each fixed alignment and the original complement.
+
+For each paired unit quaternion q,r at a layer site, write
+d=q dot r, alpha=sqrt((1+d)/2), gamma=sqrt((1-d)/2),
+u=(q+r)/(2 alpha), v=(q-r)/(2 gamma). Except at the
+Haar-null collinear sets, (u,v) is an orthonormal 2-frame
+and q=alpha u+gamma v, r=alpha u-gamma v. Under product
+Haar the conditional frame given d is the invariant
+probability on the Stiefel manifold V_2(R^4), by simultaneous
+SO(4) invariance and transitivity. Its right SO(2) frame
+rotation preserves that law; this follows also by realizing
+the frame as the first two columns of a Haar SO(4) matrix.
+Apply the same angle theta to all frames in the layer:
+
+ u_theta=cos(theta)u+sin(theta)v,
+ v_theta=-sin(theta)u+cos(theta)v.
+
+Reconstruct the two quaternions with the same alpha,gamma
+and return to their respective original link frames.
+This is a group action on the pair layer, preserving the
+complete reference product Haar, with the frozen exteriors
+unchanged. The collinear sets may be left fixed. No
+independence of the interacting layer spins is asserted.
+
+Each affected plaquette is bilinear in two layer links,
+as in PM25, with its own actual frozen SO(4) connection.
+Each rotated link is linear in cos(theta),sin(theta).
+Consequently the COMPLETE two-copy log action is exactly
+
+ A_pair(theta)=A0+B cos(2 theta)+C sin(2 theta).
+
+This does not need equal exteriors, alignments, or regular
+field approximation. If rho=sqrt(B^2+C^2)>0 choose theta0
+with (cos(2 theta0),sin(2 theta0))=(B,C)/rho. Then in
+phi=theta-theta0 the action is A0+rho cos(2 phi).
+At rho=0 choose an arbitrary origin; angular law is uniform.
+
+### PM29. Integrate the complete signed physical product
+
+Let mu_pair be the actual product of the two complete
+normalized Wilson laws. For an integrable pair observable F,
+define its orbit average P_s F by
+
+ P_s F(x) =
+   integral F(T_theta x) exp(A_pair(T_theta x)) dtheta /
+   integral exp(A_pair(T_theta x)) dtheta,
+
+where the integrals are over the full circle. This is
+invariant along each orbit and is the conditional
+expectation onto the invariant sigma-field for the actual
+Gibbs pair measure. Proof: for any bounded invariant G,
+integrate G P_s F against mu_pair, first average its density
+over the reference-Haar-preserving rotations T_theta,
+then use the displayed ratio and change variables back.
+The integral equals E_mu_pair[G F]. This proves the
+conditional expectation assertion without a separately
+normalized physical source or independent-layer hypothesis.
+
+At fixed s, use the actual PM18 W=W_E-R_s W_M and
+compensated stress K=K_s. Set
+
+ F=(W(q)-W(r)) (K(q)-K(r))/2.
+
+All exterior variables in these expressions belong to
+their respective copies. Then E_mu_pair F=Cov_s(W,K)
+EXACTLY, with no outer conditional-covariance remainder.
+
+For the PM18/20 admitted finite Peter-Weyl marks on SU2,
+F restricted to the orbit is a real finite trigonometric
+polynomial. Matrix coefficients are polynomials in the
+unit quaternion coordinates; the PM17 SU2 stress is also
+polynomial at fixed s,beta. Its degree may grow with the
+mark inventory. Expand in the origin at maximum action:
+
+ F(theta0+phi)=a0+sum_(n>=1)(a_n cos(n phi)+b_n sin(n phi)).
+
+Write I_k for the modified Bessel function of integer order,
+with I_k(rho)=(1/(2pi)) integral exp(rho cos t) cos(k t) dt.
+The exact actual conditional signed response is
+
+ P_s F = a0 + sum_(k>=1) a_(2k) I_k(rho)/I_0(rho).   (PM29)
+
+Every sine coefficient and every odd-frequency cosine
+coefficient cancels exactly, including contributions
+from the cross terms of the complete product F. This
+cancellation does not apply to separately taking absolute
+values of W or K before their product. No assumption
+that the marks themselves are center-neutral is required
+for the cancellation of odd frequencies; the density is
+pi-periodic. The a_(2k) are signed. Positivity of their
+Bessel multipliers is not positivity of the covariance.
+
+For rho=0 the formula is just a0. The expression is
+independent of which maximizing angle modulo pi is chosen.
+Under changing the base point of an orbit, the phase-
+centered even coefficients and rho are invariant.
+
+### PM30. Exact thermal correction and physical receiver
+
+The even peak value is
+ F_peak=(F(theta0)+F(theta0+pi))/2=a0+sum_(k>=1)a_(2k).
+For rho>=0 the nonnegative Bessel coefficients satisfy
+
+ 0<=1-I_k(rho)/I_0(rho)
+    <= k^2(1-I_1(rho)/I_0(rho))
+    <= 32 k^2/(1+rho).                              (PM30a)
+
+The first inequality uses I_k>=0 from the ordinary
+power series and I_k<=I_0 from the integral. The middle
+inequality follows pointwise from
+1-cos(kt)<=k^2(1-cos t). For the last bound, rho<=1 is
+immediate. For rho>=1, on [-pi,pi] use
+1-cos t>=2 t^2/pi^2 and 1-cos t<=t^2/2.
+The numerator integral for 1-I_1/I_0 is at most
+e^rho integral_R (t^2/2) exp(-2rho t^2/pi^2) dt.
+The denominator is at least 2 e^(rho-1/2)/sqrt(rho)
+by restricting to |t|<=1/sqrt(rho). Their ratio is
+at most e^(1/2) sqrt(pi) pi^3/(8*2^(3/2)*rho),
+which is <16/rho and hence <=32/(1+rho).
+Therefore the precise conditional error is bounded by
+
+ |P_s F-F_peak|
+   <= (1-I_1(rho)/I_0(rho)) sum_(k>=1) k^2 |a_(2k)|.
+                                                            (PM30b)
+
+One can retain the signed coefficients with their exact
+multipliers instead of charging this upper error. No
+uniform bound on the weighted coefficient sum at physical
+scale is asserted.
+
+There is also a uniform conditional angular gain law:
+with D_ang=rho(1-cos(2 phi)), for 0<=t<1,
+
+ E[exp(t D_ang)|orbit]
+   = exp(t rho) I_0((1-t)rho)/I_0(rho).
+
+The same elementary Gaussian comparison gives
+c/sqrt(1+rho)<=exp(-rho)I_0(rho)<=C/sqrt(1+rho),
+hence E exp(t D_ang)<=C'/sqrt(1-t), uniformly in rho.
+This improves the gain bound for this adaptive pair
+orbit without a covering net, but is NOT a claim
+about gain under all possible adaptive rotations.
+
+Apply PM29 on the actual PM18 last-passage interval,
+with exactly the original scalar epsilon=D_beta/16.
+No derivative of the orbit projection is taken; it is
+used pointwise in s AFTER assembling the signed Ward
+identity. Thus
+
+ integral_(s1,s2) E_mu_pair[P_s F]/
+                [4s(E_s+epsilon)] ds = log 2.
+
+The existing PM27 screen can be retained by first
+removing the pairs on which either copy lies in Bad_a.
+Its error, even after applying P_s, is superpolynomial
+on the same fixed-p mesh-first guard, by conditional
+expectation contraction in L1 and the PM27 caps.
+Do not assume Bad_a is constant on this new orbit.
+The unscreened polynomial formula is equivalent to
+the screened integral up to its existing o_mesh(1).
+No change of physical denominator, source, or period.
+
+Forward: original pair Haar action, actual full two-copy
+Wilson interaction, exact coherent angular integration.
+Shared: cancellation of all non-even-cosine harmonics
+of the full signed covariance, and an exact Bessel-
+weighted residual, with conditional peak correction.
+Backward: same strict upper reserve below log2 or
+direct TG143/P.408 OR route. No sign or physical-relative
+bound for the surviving even coefficients has been proved.
+In particular, large rho suppresses angular fluctuations
+but does not suppress F_peak. Small rho is not necessarily
+rare, and the invariant covariance cannot be discarded.
+The common per-group strict L5.b/c estimate is still OPEN.
+The construction is defining SU2 only, not all-group
+coverage, and the existing finite-span/smear admissions
+are retained. Both Clay flags false.
+
+Local execution:
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 timeout 90s
+python scripts/check_ym_paired_layer_orbit.py
+59,023 exact rational assertions and 280 floating
+Fourier diagnostics PASS. Executed Git blob
+2a6b0552ca55b662500bd980068c2bc91783d727.
+Actual periodic side-three four-dimensional SU2
+quaternion plaquette and full compensated stress algebra,
+two independently specified frozen exteriors, exact
+frame rotation/group identities, finite orbit
+normalization, and independent angular quadrature versus
+scaled Bessel ratios. The fixture marks are finite
+algebra controls, not calibrated BC5 data; numerical
+diagnostics are not certified enclosures or continuous
+Wilson equilibrium sampling. Scalar Lean identities
+source-written; Lean/Agda unavailable on local PATH.
+No CI, master mutation or independent acceptance.

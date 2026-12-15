@@ -235,4 +235,18 @@ theorem screenedRelativeError (e eps p b : ℝ)
   apply div_le_div_of_nonneg_left (mul_nonneg hp hb) h
   linarith
 
+
+
+/-- PM29: keep the complete two-copy signed covariance product.
+The measure-theoretic expectation identity is analytical. -/
+theorem pairedSignedProduct (w1 w2 k1 k2 : ℝ) :
+    (w1-w2)*(k1-k2) = w1*k1+w2*k2-w1*k2-w2*k1 := by ring
+
+/-- PM28: quadratic dependence on the shared angle. -/
+theorem pairedQuadraticHarmonic (a b d c s : ℝ)
+    (h : c*c+s*s=1) :
+    a*c*c+b*s*s+d*c*s =
+      (a+b)/2+(a-b)/2*(c*c-s*s)+d*(2*c*s)/2 := by
+  nlinarith [congrArg (fun x : ℝ => ((a+b)/2)*x) h]
+
 end DASHI.YM.PhysicalMarkedScore
