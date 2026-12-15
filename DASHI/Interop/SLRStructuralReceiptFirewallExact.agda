@@ -3,6 +3,9 @@ module DASHI.Interop.SLRStructuralReceiptFirewallExact where
 
 open import Agda.Builtin.Bool using (Bool; true; false)
 open import Agda.Builtin.Equality using (_≡_; refl)
+open import Agda.Builtin.List using (List; []; _∷_)
+open import Data.List.Base using (_++_)
+open import Relation.Binary.PropositionalEquality using (cong)
 open import Data.Empty using (⊥)
 
 import DASHI.Interop.SLRPostgresWorldPersistenceExact as PG
@@ -266,3 +269,90 @@ incompleteMacroChainNoPath n l (macroPresetExpansionAdmissible _ () _)
 leakedLiteralMacroTokenNoPath : (n e : Bool) →
   MacroPresetExpansionAdmissible (macroPresetExpansionReceipt n e true) → ⊥
 leakedLiteralMacroTokenNoPath n e (macroPresetExpansionAdmissible _ _ ())
+
+
+------------------------------------------------------------------------
+-- SLR #85 scoped retained-work catalogue and current qualification.
+-- JMD computational reuse: retain an original checked artifact; DASHI
+-- consumer geometry: only the current scoped observation can pay a demand.
+-- This is an exact finite-list model of the query order, not SQL execution,
+-- caller authorization, timing noninterference, or a proof of Rust code.
+------------------------------------------------------------------------
+
+-- The actual Rust query filters consumer AND statement route before LIMIT,
+-- ORDER BY and the cursor. The already ordered row list is the carrier.
+scopedCatalogueRows : ∀ {A : Set} → (A → Bool) → List A → List A
+scopedCatalogueRows visible [] = []
+scopedCatalogueRows visible (x ∷ xs) with visible x
+... | true = x ∷ scopedCatalogueRows visible xs
+... | false = scopedCatalogueRows visible xs
+
+-- Inserting any invisible row anywhere in the original ordered list cannot
+-- change its visible projection. No bound on prefix or suffix length.
+foreignCatalogueInsertionInvisible :
+  ∀ {A : Set} (visible : A → Bool) (before after : List A) (foreign : A) →
+  visible foreign ≡ false →
+  scopedCatalogueRows visible (before ++ (foreign ∷ after)) ≡
+  scopedCatalogueRows visible (before ++ after)
+foreignCatalogueInsertionInvisible visible [] after foreign hidden
+  rewrite hidden = refl
+foreignCatalogueInsertionInvisible visible (x ∷ xs) after foreign hidden
+  with visible x
+... | true = cong (λ rest → x ∷ rest)
+  (foreignCatalogueInsertionInvisible visible xs after foreign hidden)
+... | false = foreignCatalogueInsertionInvisible visible xs after foreign hidden
+
+-- This covers the logical page, examined count, refusal IDs and next cursor
+-- whenever all of them are computed exclusively from the scoped projection.
+-- The runtime must independently establish that factorisation.
+foreignCatalogueInsertionPreservesPage :
+  ∀ {A Page : Set} (visible : A → Bool) (page : List A → Page)
+    (before after : List A) (foreign : A) →
+  visible foreign ≡ false →
+  page (scopedCatalogueRows visible (before ++ (foreign ∷ after))) ≡
+  page (scopedCatalogueRows visible (before ++ after))
+foreignCatalogueInsertionPreservesPage visible page before after foreign hidden =
+  cong page (foreignCatalogueInsertionInvisible visible before after foreign hidden)
+
+-- Actual orientation/admission topology: two absent rows may be admitted
+-- only on fresh orientation; two present rows reopen; a torn pair is held.
+-- The final Bool is the conjunction of current snapshot, independent receipt,
+-- exact domain/locator/identity, route and transaction success. It is not
+-- supplied by a historical donor.
+data QualificationPlan : Set where
+  qualificationHold qualificationReopen qualificationAdmit : QualificationPlan
+
+qualificationPlan : Bool → Bool → Bool → Bool → QualificationPlan
+qualificationPlan false false true true = qualificationAdmit
+qualificationPlan true true _ true = qualificationReopen
+qualificationPlan _ _ _ _ = qualificationHold
+
+qualificationWriteNeedsFreshOrientation :
+  ∀ (evidence payment fresh valid : Bool) →
+  qualificationPlan evidence payment fresh valid ≡ qualificationAdmit →
+  fresh ≡ true
+qualificationWriteNeedsFreshOrientation false false true true refl = refl
+qualificationWriteNeedsFreshOrientation false false false false ()
+qualificationWriteNeedsFreshOrientation false false false true ()
+qualificationWriteNeedsFreshOrientation false false true false ()
+qualificationWriteNeedsFreshOrientation false true fresh valid ()
+qualificationWriteNeedsFreshOrientation true false fresh valid ()
+qualificationWriteNeedsFreshOrientation true true fresh false ()
+qualificationWriteNeedsFreshOrientation true true fresh true ()
+
+qualificationTornEvidenceHeld :
+  ∀ (fresh valid : Bool) → qualificationPlan true false fresh valid ≡ qualificationHold
+qualificationTornEvidenceHeld fresh valid = refl
+
+qualificationTornPaymentHeld :
+  ∀ (fresh valid : Bool) → qualificationPlan false true fresh valid ≡ qualificationHold
+qualificationTornPaymentHeld fresh valid = refl
+
+qualificationAdmitNeedsAbsentEvidence :
+  ∀ (evidence payment fresh valid : Bool) →
+  qualificationPlan evidence payment fresh valid ≡ qualificationAdmit →
+  evidence ≡ false
+qualificationAdmitNeedsAbsentEvidence false payment fresh valid proof = refl
+qualificationAdmitNeedsAbsentEvidence true false fresh valid ()
+qualificationAdmitNeedsAbsentEvidence true true fresh false ()
+qualificationAdmitNeedsAbsentEvidence true true fresh true ()
