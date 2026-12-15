@@ -6,9 +6,23 @@ function engine(W,ordinary=null){
   const inc=new Set(X),neg=new Set(ids(hex(g.neg))),eligible=C.map((_,j)=>j).filter(j=>(g.kind==="endpoint"||g.kind==="welded"||!inc.has(j))&&C[j].every(r=>!neg.has(r)));
   return [...[...ids(hex(g.pos))].map(r=>eligible.filter(j=>C[j].includes(r))),...[...ids(hex(g.rel))].map(o=>eligible.filter(j=>C[j].some(r=>C[o].includes(r))))];
  }
- function session(C,n,X,inventory,F){
+ function session(C,n,X,inventory,F,resume=null){
   F.replay(C,n,X,{status:"UNKNOWN",result:{kind:"unknown"},proofs:inventory,T:{depth:n/3}});
   const G=W.geometry(n,C),P=W.base(G),guards=[],learned=[],known=new Set(P.D.values()),canonical=new Map([...P.D].map(([ref,e])=>[e,ref]));
+  // Restore only completed proof nodes, independently checked against
+  // the original incidence and the fixed forward guard inventory.
+  if(resume){
+   ck(resume.status==="UNKNOWN"&&resume.demand.root===null,"checkpoint status");
+   replay(C,n,X,inventory,F,resume);
+   for(const a of resume.demand.guards){
+    let E=0n;const S=supports(C,X,inventory[a.guard]);
+    for(let t=0;t<S.length;t++)E|=G.post[a.rows[t]]&~mask(S[t]);
+    P.D.set(a.ref,E);guards.push(a);known.add(E);canonical.set(E,a.ref);
+   }
+   for(const a of resume.demand.learned){
+    const E=W.add(G,P,a.ref,a.base,a.branches);learned.push(a);known.add(E);canonical.set(E,a.ref);
+   }
+  }
   let specs=null;
   // A global demand must hit at least one column. If every one of its
   // columns crosses P, no exact cover can contain a tiling of P.
@@ -64,7 +78,8 @@ function engine(W,ordinary=null){
    const out={status,pins:pins.slice(),bank:bank.slice(),proof:status==="WITNESS"?{kind:"witness",W:z.chosen}:{kind:"demand"},demand:{guards:guards.slice(),learned:learned.slice(),root:z.ref===undefined?null:rename(z.ref),exterior:z.exterior??null},crossing,T:{...z.T,...T,retainedAfter:learned.length,escapeScans:0,escapeSupportChecks:0,escapeRowChecks:0}};
    return out;
   }
-  return {solve};
+  function checkpoint(){return {status:"UNKNOWN",pins:[],bank:C.map((_,j)=>j),proof:{kind:"demand"},demand:{guards:guards.slice(),learned:learned.slice(),root:null,exterior:null},crossing:null};}
+  return {solve,checkpoint};
  }
  function replay(C,n,X,inventory,F,out){
   if(!out.demand){ck(ordinary,"ordinary endpoint verifier");return ordinary.replay(C,n,X,inventory,F,out);}
