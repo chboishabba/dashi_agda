@@ -839,3 +839,221 @@ only, not continuous Wilson equilibrium, slow-grid numerical
 sampling or a proof of the stress estimate. Extend the
 existing scalar Lean owner without a kernel replay.
 No CI, master mutation or independent acceptance.
+
+
+## PM16. Full interacting weak-spatial interval: improved original column comparison
+
+15 December 2026. Entry 2b7f181d. Reuse the 9 December
+"full conditional spatial interaction: exact column comparison
+and isotropic obstruction" in
+[original P.408](YMClayTerminalFixedSmearUrsellCylinder20261208.md),
+including its holonomy.1, column.full.1–4 and stationary
+coupled-update proof. The previous one-step coefficient
+tanh(beta) restricts the spatial coupling to O(exp(-2 beta)).
+Here the exact defining SU2 character spectrum gives a
+uniformly contracting block of O(beta) rows even in the
+actual arbitrarily frozen spatial exterior. This is a
+full interacting correlation estimate in a larger restricted
+anisotropic interval, not an isotropic mass gap or a new
+terminal. Prior mathematics: compact Peter–Weyl convolution,
+Haar Ward identities, Bessel Turan inequalities (Baricz,
+doi:10.1017/S000497271000002X; also classical integer-order
+log concavity), Birkhoff cross-ratio and Dobrushin comparison.
+Retain all original Wilson, Luscher, Balaban, JMD, donor
+and reviewer attribution. Hao Shen arXiv:2611.39042
+(28 November 2026), Thms 1.1–1.3, treats distinct semi-strong
+orientation patterns in free boxes; do not assert a priority
+claim for anisotropic mass-gap results or import his theorem
+on our three large temporal orientations.
+
+### A. Uniform bare temporal block
+
+At beta>0 the normalized defining SU2 convolution k_beta
+has Peter–Weyl eigenvalues lambda_n=I_(n+1)(beta)/I_1(beta),
+n=0,1,..., with multiplicity (n+1)^2. This follows from
+the character sin((n+1)theta)/sin(theta), Haar density
+proportional to sin^2(theta), and the Bessel recurrence.
+For x the real quaternion coordinate, the single-link
+Ward identity beta E(1-x^2)=3 E x and 1-x^2<=2(1-x)
+give lambda_1=E x<=2beta/(2beta+3). Strict positivity of
+I_n and the integer-order Turan inequality imply
+lambda_n <= lambda_1^n. For m=ceil(2beta+3), r=lambda_1^m
+is at most exp(-3)<1/20. Absolute convergence of the
+character expansion and |chi_n|<=n+1 give
+
+    ||k_beta^{*m}-1||_inf
+       <= sum_(n>=1) (n+1)^2 r^n
+       = (1+r)/(1-r)^3-1 < 1/4.
+
+The beta=0 kernel is already constant. All left/right
+temporal transports in an open segment can be absorbed
+into successive Haar coordinate changes; they remain
+as endpoint transports. Thus the same [3/4,5/4] bound
+holds for the m-step temporal kernel between ANY pair
+of endpoint values and for all original frozen temporal
+link fields. No assumption about periodic holonomy.
+
+### B. Full conditional column with exterior spatial fields
+
+Fix all original temporal links Q_T and all other spatial
+columns. The conditional target spatial column is the
+actual twisted nearest-neighbour temporal chain with
+one-time spatial weights, each involving four original
+spatial plaquettes. In the normalized trace convention
+their weights lie between exp(-4s) and exp(4s). This
+includes all exterior staples, not just a low-field chart.
+For a length-m open segment the block kernel, excluding
+endpoint weights, is therefore between
+(3/4) exp(-4s(m-1)) and (5/4) exp(4s(m-1)).
+Endpoint weights can be included in a positive right
+message. The ratio of upper to lower block bounds is
+at most (5/3) exp(8sm). When
+
+    0 <= s <= s_* := 1/(256 m),
+
+this is less than 3 (use exp(1/32)<=32/31).
+Any two forward block-transition rows, after multiplication
+by the SAME arbitrary positive future bridge message and
+normalization, have crossed log-ratio oscillation at most
+twice the logarithm of that ratio. The sharp exponential
+tilt bound of column.full.1 gives total variation at most
+1/2. The reverse transition has the identical bound.
+No restriction on the future message or on pinned endpoints.
+
+For a changed left endpoint of a bridge with right endpoint
+fixed, sequentially couple the skeleton at spacings m by
+maximal block-transition couplings, and then conditionally
+sample the original intermediate segment in both copies.
+At distance d>=1 from the changed endpoint the mismatch
+probability is at most (1/2)^floor(d/m): when the preceding
+skeleton endpoint agrees, the next one can be coupled
+identically and the entire interior law is the same.
+The last shorter segment requires no contraction; its
+preceding endpoint bound suffices because the right endpoint
+is fixed. This also covers bridges of length <m. Reverse the
+construction for the changed right endpoint, then glue the
+two couplings through the intermediate bridge law. Cutting
+an unpinned cycle at a prescribed time yields the two changed
+endpoints of the same open chain, with the actual twist.
+The resulting single coupling simultaneously gives the
+two directed arc bounds; it is not just a collection of
+one-site total variation estimates.
+
+Changing one spatial link in another column at time r
+modifies one site weight of the target column. The marginal
+at r has total variation at most tanh(s) per common spatial
+plaquette, by the original log-weight oscillation <=4s.
+Condition on the coupled values at r, and use the above
+bridge coupling when they differ. With cyclic distance in
+the two directed arcs d and N-d the mismatch kernel is
+
+    K_m(t,r)=1 for t=r;
+    K_m(t,r)=2^(-floor(d/m))+2^(-floor((N-d)/m)) otherwise.
+
+Pins cut the free segments and only reduce the same bound.
+For a changed pinned endpoint of the target column use
+the corresponding directed bound directly. For several
+changes telescope and glue the actual conditional couplings.
+No assumption of independence of the differing sites.
+
+### C. Strict weighted comparison on the literal periodic law
+
+Reuse the original column update and pin-forcing argument.
+Choose gamma=log(4/3)/m. Each directed sum with weight
+exp(gamma d) is at most
+
+    sum_(k>=0) m (4/3)^(k+1) (1/2)^k = 4m.
+
+There are 12 spatial co-plaquette incidences per spatial
+link, counting multiplicities. Thus the original complete
+weighted influence matrix C has row budget
+
+    q_gamma <=12 tanh(s)(1+8m)
+            <=108/256 < 1/2.
+
+This includes every other spatial column and every time,
+with no volume or period factor. For the exponential
+weight w_i=exp(-gamma dist_cyclic(t_i,time(S_G))) on free
+sites, Cw<=q_gamma w. Each changed same-column pinned
+endpoint costs <=(4/3) w_i, hence their two directed costs
+are <=4w_i. Other-column pinned forcing costs at most
+q_gamma w_i (use w=1 on pins). The exact random-column
+coupled-update comparison from column.full.2 applies:
+both marginals remain their own actual pinned Wilson laws,
+and the weighted mismatch transient contracts by
+1-(1-q_gamma)/B per update for B free columns.
+This yields mismatch <=(4+q_gamma)/(1-q_gamma) w_i <=9w_i.
+No assertion about the actual sampler mixing time as B
+grows is needed.
+
+For separated bounded real marks F,G with deterministic
+spatial link supports S_F,S_G, caps B_F,B_G and shortest
+cyclic temporal separation d, the full conditional
+comparison therefore gives
+
+    |Cov(F,G | Q_T)| <=18 B_F B_G |S_F| exp(-gamma d).
+
+Complex marks can split real/imaginary parts or use the
+same absolute oscillation bound. Restore the ORIGINAL
+marginal of Q_T. For the literal gauge-invariant translated
+marks in P.408/BC5, conditional mean terms from Q_T
+cancel under the zero-sum placement filter by holonomy.1:
+time-translated frozen temporal configurations are related
+by a periodic site gauge change, with their holonomies
+conjugate, and no change of normalized conditional means.
+This statement is only for the admitted translated
+gauge-invariant marks, not arbitrary functions of Q_T.
+The complete signed BC5 moments D_s,E_s thus obey the
+sum of the above bounds over all actual placements. Both
+blanks remain present. This is a bound on the full
+interacting signed moments, not just their private part.
+
+### D. BIDI payment on the existing PM14–15 crossing
+
+On the fixed-physical-period mesh-first calendar,
+beta comparable to log(1/a), and positive physical
+separations of all placements, gamma d is bounded below
+by a constant times 1/(a(1+beta)). It beats every
+polynomial mark cap and support cardinality. Uniformly
+for 0<=s<=s_*, both complete D_s,E_s are O(a^K) for
+every fixed K (constants depend on fixed period/marks).
+This strengthens the PM15 polynomially small anchor to
+a complete interacting interval of inverse-logarithmic
+width. For its guarded homogeneous fixed microscopic
+length class, use the SAME epsilon_beta=D_beta/16 and
+epsilon_s from PM14, on [s_min,s_*]. Its lower bound
+relative to epsilon_beta was proved in PM15. Therefore
+R_s=1+O(a^K) for every fixed K on the admitted positive
+endpoint witness calendar. In particular no last passage
+from 1/2 to 1/4 can start there for sufficiently small a.
+The exact signed Ward integral over [s_min,s_*] is
+log(R_smin/R_s*)=o_mesh(1); do not infer an absolute
+integral bound or pointwise stress sign. The existing
+SC5–6 compression can also be used on this interval at
+its original guards. A hypothetical slow endpoint now
+requires the same log 2+o_mesh(1) signed crossing
+entirely in (s_*,beta], where the above strict comparison
+is not available. The isotropic endpoint and common
+physical constant remain unproved.
+
+No new regularizer, no new mandatory criterion, no
+change to BA94/TG143 or the original dense-word and
+all-group admissions. This is scoped to the defining
+SU2 temporal character kernel and the admitted translated
+gauge-invariant mark geometry. In particular do not
+multiply the weak-spatial estimate by an extrapolation
+factor and claim strong-path attenuation. Strong
+collective stress L5.b/c remains OPEN.
+
+Verification: local single-thread Python/SymPy
+[checker](../../scripts/check_ym_block_column_wedge.py),
+49,926 exact rational/symbolic assertions PASS, executed
+Git blob bccad372b1cf3059ff1a97b4fdbdab1e83c8ea66.
+Checks cover the character-tail majorant, block ratio
+constant, cyclic weighted row budgets, finite positive
+kernels with arbitrary future weights, and pin forcing.
+The finite checks are NOT continuous Wilson equilibrium,
+an empirical sign test, or verification of the analytical
+coupling theorem. Scalar Lean receiver source written,
+kernel unchecked. No CI or master mutation; no independent
+acceptance. Both Clay flags remain false.

@@ -437,3 +437,35 @@ remains sufficient. 4683 exact local Python/SymPy assertions PASS,
 executed blob 3fb3baed71e6099b05892edaed93d09c8c96794f; no new
 continuous sampling. Scalar Lean source unchecked. B2/L5 sole
 selected dynamical theorem OPEN, both Clay flags false.
+
+
+## 17. 15 December — PM16 full interacting block-column interval
+
+[Extend the same physical marked-score owner](../physics/YMClayP408PhysicalMarkedScore20261215.md)
+at 2b7f181d (929 commits, mergeable on entry).
+Reuse the 9 December original column.full.1–4 comparison and
+holonomy.1, not an auxiliary Hamiltonian. Exact defining SU2
+temporal character eigenvalues lambda_n=I_(n+1)/I_1, Haar Ward
+bound lambda_1<=2beta/(2beta+3), classical Bessel Turan inequality,
+m=ceil(2beta+3) give ||k_beta^{*m}-1||inf<1/4. Arbitrary actual
+exterior spatial weights on an m-block have kernel ratio at most
+(5/3)exp(8sm)<3 for s<=s_*=1/(256m). Uniform future-message
+contraction 1/2, forward/reverse simultaneous bridge couplings
+and literal spatial incidence yield full weighted row budget
+q<=108/256<1/2 for gamma=log(4/3)/m. With pins, full conditional
+covariance <=18 B_F B_G |S_F|exp(-gamma d). Holonomy.1 cancels
+the common frozen temporal mean under the original translated
+gauge-invariant signed placement filters. Both complete BC5
+moments superpolynomial on the fixed-period mesh-first calendar
+throughout [0,s_*]. Hence PM14–15 guarded regularized R_s stays
+1+o_mesh(1) on [s_min,s_*], and its signed stress integral there
+is o_mesh(1). Any last crossing lies wholly in (s_*,beta].
+Improves the prior exponentially small spatial window to O(1/beta)
+without replacing original temporal or spatial interactions.
+No inference at isotropy: strict collective stress on the
+remaining interval and per-G physical margin remain OPEN.
+No additional compulsory gate. 49,926 local exact arithmetic
+and finite-kernel checks PASS, executed blob
+bccad372b1cf3059ff1a97b4fdbdab1e83c8ea66. Scalar Lean unchecked;
+no CI/master mutation, new continuous simulation, or independent
+acceptance. Both Clay flags false.

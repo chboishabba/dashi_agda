@@ -3602,5 +3602,15 @@
     "validation": "4683 exact local Python/SymPy assertions; executed blob 3fb3baed71e6099b05892edaed93d09c8c96794f; scalar Lean unchecked.",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "latestBlockColumnWedgePM20261215": {
+    "entryHead": "2b7f181dffffb27d6a6f31b7f0e7f0d405f50a3d",
+    "owner": "Docs/physics/YMClayP408PhysicalMarkedScore20261215.md",
+    "status": "partialPaid",
+    "derived": "PM16 full interacting periodic defining-SU2 column comparison on s<=1/(256 ceil(2beta+3)), weighted row budget <=108/256, translated signed BC5 moments superpolynomial at fixed physical period, excludes PM15 last crossing there.",
+    "remaining": "Complete signed stress on the complementary interval or direct isotropic L5 margin remains open; general dense-word/group applicability still guarded.",
+    "validation": "49926 exact local rational/symbolic assertions, executed blob bccad372b1cf3059ff1a97b4fdbdab1e83c8ea66; scalar Lean unchecked.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }

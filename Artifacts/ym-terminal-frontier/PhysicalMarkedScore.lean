@@ -135,4 +135,23 @@ theorem wardRegularizedNumerator (E M R eps h kE kM : ℝ)
       = -(kE-R*kM)+((h*E+h*eps)-R*(h*M+h*eps)) := by ring
     _ = -(kE-R*kM) := by rw [hc, add_zero]
 
+
+/-- PM16 scalar comparison constants. The continuous block coupling
+    and character spectrum are established in the analytical owner. -/
+theorem blockColumnRowBudget (m s : ℝ)
+    (hm : 1 ≤ m) (hs : 0 ≤ s) (hsm : s*m ≤ 1/256) :
+    12*s*(1+8*m) ≤ 108/256 := by
+  have h1 : s ≤ s*m := by nlinarith [mul_nonneg hs (sub_nonneg.mpr hm)]
+  nlinarith
+
+theorem blockColumnStrict (q : ℝ) (hq : q ≤ 108/256) :
+    q < 1/2 := by linarith
+
+theorem blockColumnPinBudget (q : ℝ) (hq : q ≤ 108/256) :
+    4+q ≤ 9*(1-q) := by linarith
+
+theorem weakCrossingExcluded (D E eps : ℝ)
+    (hD : D ≤ eps) (hE : 0 ≤ E) :
+    (D+E/4+eps)/2 ≤ E+eps := by linarith
+
 end DASHI.YM.PhysicalMarkedScore
