@@ -1149,3 +1149,17 @@ continuous collective signed response. Direct endpoint alternative
 unchanged. 1091 exact rational assertions PASS, executed blob
 695c635db28c43b16fd6c8de1f99cf30d55dcda3. No new gate, kernel,
 CI or physical gap. Both flags false.
+
+## GB15 — actual continuous centralizer-column conditional return
+
+[Owner](../physics/YMClayP408ContinuousColumnReturn20261215.md).
+SY1 signed mark transforms by centre characters, flat kernel retained.
+Original temporal-gauge seam centralizer circles preserve temporal
+plaquettes, one nonincident spatial column class has exact Bessel
+conditional product and signed derivative. BA93 pays bad amplitudes;
+good conditional derivative <=16/(s² M) weighted Fourier degree.
+Exterior covariance and calibrated witness-relative signed estimate
+remain open. GB14 sufficient alpha corrected as not equal-exponent
+optimizer. 296 exact assertions, 252 numerical diagnostics PASS,
+blob 18dfda95bfe113f2bfcbaa25e670afcce78cd8bc. No new gate, kernel,
+CI or physical gap. Both flags false.
