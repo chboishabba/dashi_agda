@@ -92,33 +92,58 @@ function engine(Phase){
   if(W){ck(W.length===n/3&&new Set(W).size===W.length&&new Set(W.flatMap(j=>C[j])).size===n&&Y.filter(j=>!W.includes(j)).length<=radius,"original witness");return {status:"WITNESS",W,cores,proof,T};}
   return {status:z.unknown?"UNKNOWN":"REFUSED_AT_RADIUS",root:z.id??null,cores,proof,T};
  }
- function replay(C,n,Y,out){
+ function replay(C,n,Y,out,opt={}){
   const {A}=source(C,n,Y),radius=out.T.radius;ck(Number.isInteger(radius)&&radius>=0&&radius<=Y.length,"radius");
   const row=Array.from({length:n},(_,r)=>new Set(C.flatMap((a,j)=>a.includes(r)?[j]:[]))),D=new Map(row.map((a,r)=>["r:"+r,a])),anchor=new Set(Y),certs=[];
   for(let i=0;i<out.cores.length;i++){const E=Phase.verify(C,n,out.cores[i]);D.set("c:"+i,new Set(E));}
+  let alternatives=0,originalAlternatives=0,dominanceChecks=0,childChecks=0,pairChecks=0,radiusSkips=0;
   function subset(a,b){return [...a].every(x=>b.has(x));}
-  let alternatives=0;
+  // Independent set implementation; no producer masks, ordering,
+  // quotient tables or previously claimed antichains are trusted.
+  function minimal(family){
+   const out=[];for(const a of family.slice().sort((a,b)=>a.size-b.size)){
+    let dominated=false;for(const b of out){dominanceChecks++;if(subset(b,a)){dominated=true;break;}}
+    if(!dominated)out.push(a);
+   }return out;
+  }
+  const blocker=C.map((a,j)=>new Set(Y.filter(k=>k!==j&&C[k].some(r=>a.includes(r))))),cache=new Map();
+  function family(ref){
+   if(!cache.has(ref)){const a=[...D.get(ref)].map(j=>blocker[j]);cache.set(ref,opt.raw===true?a:minimal(a));}
+   return cache.get(ref);
+  }
   for(const p of out.proof){
    ck(typeof p.D==="string"&&/^[0-9a-f]+$/.test(p.D),"release state");const released=new Set(ids(BigInt("0x"+p.D)));ck(subset(released,anchor)&&released.size<=radius,"release scope");
    const children=p.children.map(i=>{ck(Number.isInteger(i)&&i>=0&&i<certs.length,"proof child");const s=certs[i];ck(subset(released,s)&&s.size>released.size,"strict release");return s;});
-   const cover=q=>{alternatives++;return q.size>radius||children.some(s=>subset(s,q));};
+   const cover=q=>{alternatives++;if(q.size>radius){radiusSkips++;return true;}return children.some(s=>{childChecks++;return subset(s,q);});};
    if(p.kind==="overlap"){
     ck(p.pair.length===2&&p.pair[0]!==p.pair[1]&&p.pair.every(j=>anchor.has(j)&&!released.has(j))&&C[p.pair[0]].some(r=>C[p.pair[1]].includes(r)),"original overlap");
     for(const j of p.pair)ck(cover(new Set([...released,j])),"overlap alternatives");
    }else{
     const refs=p.kind==="joint"?p.refs:[p.ref];ck((p.kind==="demand"||p.kind==="joint")&&Array.isArray(refs)&&refs.length===(p.kind==="joint"?2:1)&&new Set(refs).size===refs.length&&refs.every(r=>D.has(r)),"original necessary demand");
-    const families=refs.map(ref=>[...D.get(ref)].map(j=>{
-     const b=Y.filter(k=>k!==j&&C[k].some(r=>C[j].includes(r)));ck(b.some(k=>!released.has(k)),"demand not blocked");return b;
-    }));
+    originalAlternatives+=refs.reduce((s,r)=>s*D.get(r).size,1);
+    const families=refs.map(ref=>{
+     const a=family(ref).map(b=>new Set([...b].filter(k=>!released.has(k))));
+     ck(a.every(b=>b.size>0),"demand not blocked");
+     if(opt.raw===true)return a;
+     const feasible=a.filter(b=>{if(released.size+b.size>radius){radiusSkips++;return false;}return true;});
+     return minimal(feasible);
+    });
     if(families.length===1){for(const b of families[0])ck(cover(new Set([...released,...b])),"all release alternatives");}
-    else for(const a of families[0])for(const b of families[1])ck(cover(new Set([...released,...a,...b])),"all joint release alternatives");
+    else if(opt.raw===true){for(const a of families[0])for(const b of families[1]){pairChecks++;ck(cover(new Set([...released,...a,...b])),"all joint release alternatives");}}
+    else{
+     const unions=[];
+     for(const a of families[0])for(const b of families[1]){
+      pairChecks++;const q=new Set([...a,...b]);if(released.size+q.size>radius){radiusSkips++;continue;}unions.push(q);
+     }
+     for(const q of minimal(unions))ck(cover(new Set([...released,...q])),"all minimal joint release alternatives");
+    }
    }
    certs.push(released);
   }
   if(out.status==="WITNESS"){const W=out.W;ck(W.length===n/3&&new Set(W).size===W.length&&W.every(j=>Number.isInteger(j)&&j>=0&&j<C.length)&&new Set(W.flatMap(j=>C[j])).size===n&&Y.filter(j=>!W.includes(j)).length<=radius,"witness replay");}
   else if(out.status==="REFUSED_AT_RADIUS")ck(Number.isInteger(out.root)&&out.root>=0&&out.root<certs.length&&!certs[out.root].size,"root");
   else ck(out.status==="UNKNOWN"&&out.root===null,"unknown scope");
-  return {cores:out.cores.length,nodes:certs.length,alternatives};
+  return {cores:out.cores.length,nodes:certs.length,alternatives,originalAlternatives,dominanceChecks,childChecks,pairChecks,radiusSkips};
  }
  return {solve,replay};
 }
