@@ -51,3 +51,27 @@ The adjacent-square six-loop geometry from TG137 has an exact quaternion readout
 Selected L5 has ONE unproved dynamical payment: common witness-relative physical attenuation or alternate direct Q/soft-forward route. On this bidi realization the work packages are (i) actual same-source admitted U,V and GB1 visibility, supplied on stated defining SU2/padding/ordered calendar; (ii) geometric production of GB3 on the surviving visible response, OPEN (or direct physical exclusion of that witness); (iii) transfer of the common constants to each admitted compact simple G and literal calibrated fixed-smear family, OPEN beyond supplied scope. The split is a sufficient design, not independent compulsory B0/B1 gap gates. If low response is negligible do not solve it; if not, a direct B0 certificate suffices. All group/source A0.1, A0.2/C1, TG94 B1/B3 scoped adapters, G1 and independent/kernel acceptance remain distinct. No new positive physical estimate proved, both Clay flags false.
 
 Local checker OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 timeout 90s: 3,057 checks PASS (657 exact rational checks and 2,400 floating-point noncommuting matrix diagnostics). Executed blob c43ec76f426a13067dc4ee7d9aa0af8e1891b2ef. These are checks of the frame/dual algebra and quaternion polarization, not continuous Wilson integration or exact certification of the numerical controls. No Lean/Agda kernel replay or manual CI/master mutation. This is a proof design and algebraic weld, not a physical theorem promotion.
+
+
+## GB6–8 follow-up — same-F OPE adapter and exact parity obstruction
+
+[Analytical owner](YMClayP408GB3SameWitness20261215.md).
+Entry f4dc1d7f mergeable. Correct the earlier A/C witness-mismatch
+wording: the pinned Accepted.source already supplies hpublic :
+(YangMills.hierarchy F Q).Properties o.per, whose .ope field is
+exactly the existing OPECheck.from_source input. The same-F OPE
+join requires no additional diagonal subsequence. Source-written
+adapter in Artifacts/ym-terminal-frontier/DonorSameWitnessOPE.lean
+awaits actual pinned donor Lean replay; full physical semantic,
+all-field OS and same-family short-distance scope remain open.
+No use of independent existential OPE.constructed.
+Actual L,R commute; parity changes sector rather than annihilating
+L²-R². Proposed z=(L-R)B X can even give negative numerator with
+positive channel >D/2 (exact finite control). TG140 OD2–4 already
+provides the nonnegative actual two-pin conditional residual test;
+missing lower visibility ||E[(A_ext^*-B_ext^*)f|J]||²>=delta_G D
+or other original L5 OR route. No new compulsory criterion.
+340 exact local assertions PASS, executed blob
+f8abcbe826e74da69161aa43640819f7cf2346ba.
+No kernel, CI, physical gap or acceptance; both Clay flags false.
+

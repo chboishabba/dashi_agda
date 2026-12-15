@@ -9,6 +9,30 @@ theorem remains. This is a dependency/phase audit, not a new
 attenuation proof. Both Clay flags false.
 
 
+
+## GB6–8 follow-up — same-F OPE adapter and exact parity obstruction
+
+[Analytical owner](../physics/YMClayP408GB3SameWitness20261215.md).
+Entry f4dc1d7f mergeable. Correct the earlier A/C witness-mismatch
+wording: the pinned Accepted.source already supplies hpublic :
+(YangMills.hierarchy F Q).Properties o.per, whose .ope field is
+exactly the existing OPECheck.from_source input. The same-F OPE
+join requires no additional diagonal subsequence. Source-written
+adapter in Artifacts/ym-terminal-frontier/DonorSameWitnessOPE.lean
+awaits actual pinned donor Lean replay; full physical semantic,
+all-field OS and same-family short-distance scope remain open.
+No use of independent existential OPE.constructed.
+Actual L,R commute; parity changes sector rather than annihilating
+L²-R². Proposed z=(L-R)B X can even give negative numerator with
+positive channel >D/2 (exact finite control). TG140 OD2–4 already
+provides the nonnegative actual two-pin conditional residual test;
+missing lower visibility ||E[(A_ext^*-B_ext^*)f|J]||²>=delta_G D
+or other original L5 OR route. No new compulsory criterion.
+340 exact local assertions PASS, executed blob
+f8abcbe826e74da69161aa43640819f7cf2346ba.
+No kernel, CI, physical gap or acceptance; both Clay flags false.
+
+
 ## AUTHORITATIVE 15 December re-audit after PM61–63 (entry a6df2be3)
 
 This section supersedes older mandatory-work interpretations and stale

@@ -3491,7 +3491,7 @@
       {
         "id": "A0.2/C1",
         "status": "openFullCorrespondence",
-        "deliverable": "Actual renormalized joint local-field/OS/AF/OPE/stress/Ward/noncollapse on SAME F; donor scalar bridge and separate OPE existential not sufficient without correspondence"
+        "deliverable": "Actual joint local-field/OS/AF/OPE/stress/Ward/noncollapse on SAME F. Existing Accepted.source hpublic.ope -> OPECheck.from_source gives source-signature same-F OPE adapter; kernel and full physical scope still pending."
       },
       {
         "id": "G1",
@@ -3528,7 +3528,7 @@
         "PM4/58/61 original spatial-electric padded pressure forms; PM62 signed reduced density/double commutator with domain guards"
       ],
       "remaining": "B2/L5 sole selected dynamical producer: actual common physical floor or existing OR route. If restoration, complete signed half/exterior plus both linear cut responses strict last-passage exclusion below log2; per-G ordered uniformity. A0.1,A0.2/C1,G1 and actual H/V acceptance distinct.",
-      "donorScope": "Pinned CombinedAcceptance selected scalar OS only; separate OPE endpoint does not identify its existential F. Light/Decay/Vacuum no positive spectral interval. Need same-family full field/OS/OPE/metric/noncollapse applicability or proof; no fresh transitive/kernel acceptance.",
+      "donorScope": "CombinedAcceptance scalar OS only. Separate OPE existential cannot be spliced, but the existing same-F source Properties.ope and from_source adapter join directly (GB8, source-written, kernel pending); full field/semantic/trust correspondence open.",
       "offCriticalPath": [
         "Higgs pole",
         "KK radius and radion",
@@ -3538,6 +3538,14 @@
       ],
       "validation": "Readback and 60 original rows/counts/false flags preserved; no new kernel, equilibrium, independent acceptance or analytical proof.",
       "bothClayFlagsFalse": true
+    },
+    "latestSameWitnessGB6to8": {
+      "entryHead": "f4dc1d7fb3fce53039456cc45f86b15f46638cc4",
+      "scope": "source signatures and finite exact controls; no kernel or physical gap",
+      "OPE": "Accepted.source yields hpublic.ope on same F/Q; existing OPECheck.from_source supplies CommonOPE. Draft adapter written; pinned kernel verification pending. No fresh diagonal selection; full semantic/all-field scope open.",
+      "GB3": "actual L,R commute; proposed A B X not sign/cost certificate; reuse TG140 exact projected overlap test, missing physical relative visibility or alternative",
+      "checks": 340,
+      "blob": "f8abcbe826e74da69161aa43640819f7cf2346ba"
     }
   },
   "latestTemporalAnchorShellAS20261215": {
