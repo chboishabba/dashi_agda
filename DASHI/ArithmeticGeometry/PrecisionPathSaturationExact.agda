@@ -249,3 +249,30 @@ module UnitMarkedConsumer
   unscale-witness m (x , h) =
     unscaleS x , trans (f-unscale x)
       (trans (cong unscaleT h) (unscale-scale m))
+
+-- Restore the original positive witness after the midpoint lift was
+-- made reversal-equivariant. On a source cycle the lift difference
+-- has the explicit boundary dJ; the coefficient inclusion is retained.
+module MidpointWitnessReplay
+  (S U T : Set)
+  (r rEq : S → T) (j : S → U) (d : U → T)
+  (addU : U → U → U) (addT : T → T → T)
+  (cU : U → U) (cT : T → T)
+  (d-add : (u v : U) → d (addU u v) ≡ addT (d u) (d v))
+  (d-c : (u : U) → d (cU u) ≡ cT (d u))
+  (c-add : (a b : T) → cT (addT a b) ≡ addT (cT a) (cT b))
+  (assoc : (a b c : T) → addT a (addT b c) ≡ addT (addT a b) c)
+  (comm : (a b : T) → addT a b ≡ addT b a)
+  where
+
+  replay : (x : S) (u : U) (m : T) →
+    rEq x ≡ addT (r x) (d (j x)) →
+    addT (cT (rEq x)) (d u) ≡ m →
+    addT (cT (r x)) (d (addU u (cU (j x)))) ≡ m
+  replay x u m defect witness =
+    trans (cong (addT (cT (r x))) (d-add u (cU (j x))))
+      (trans (cong (λ y → addT (cT (r x)) (addT (d u) y)) (d-c (j x)))
+        (trans (cong (addT (cT (r x))) (comm (d u) (cT (d (j x)))))
+          (trans (assoc (cT (r x)) (cT (d (j x))) (d u))
+            (trans (cong (λ y → addT y (d u)) (sym (c-add (r x) (d (j x)))))
+              (trans (cong (λ y → addT (cT y) (d u)) (sym defect)) witness)))))

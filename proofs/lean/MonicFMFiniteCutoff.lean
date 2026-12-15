@@ -165,4 +165,25 @@ theorem odd_mixed_cutoff_charge {A : Type*} [AddCommGroup A]
     _ = m - (-m) := by rw [h₁, h₃, h₂]
     _ = m + m := by abel
 
+/-- The two independent five-child residuals are invisible to all three
+retained moments. Their coefficients remain available to other consumers. -/
+theorem phase_moment_residual {R : Type*} [CommRing R] (u v : R) :
+    u + (-3*u-v) + (3*u+3*v) + (-u-3*v) + v = 0 ∧
+    -2*u - (-3*u-v) + (-u-3*v) + 2*v = 0 ∧
+    4*u + (-3*u-v) + (-u-3*v) + 4*v = 0 := by
+  constructor
+  · ring
+  constructor <;> ring
+
+/-- Exact original negative-certificate transport. This is the
+source-cycle charge of the midpoint equivariant lift. -/
+theorem midpoint_separator_charge {R : Type*} [Ring R]
+    (a b r req ds dt j₁ j₂ : R)
+    (h : req = r + dt*j₁ + j₂*ds)
+    (hb : b*dt=0) (hs : a*ds+b*req=0) :
+    (a+b*j₂)*ds+b*r=0 := by
+  calc
+    (a+b*j₂)*ds+b*r = a*ds+b*(r+dt*j₁+j₂*ds)-b*dt*j₁ := by noncomm_ring
+    _ = 0 := by rw [← h, hs, hb]; simp
+
 end DASHI.ArithmeticGeometry
