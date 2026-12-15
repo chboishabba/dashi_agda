@@ -23,10 +23,14 @@ supportAdd : (a b : Nat) →
 supportAdd zero b = refl
 supportAdd (suc a) b = refl
 
+mulZero : (a : Nat) → a * zero ≡ zero
+mulZero zero = refl
+mulZero (suc a) = mulZero a
+
 supportMul : (a b : Nat) →
   positive (a * b) ≡ andB (positive a) (positive b)
 supportMul zero b = refl
-supportMul (suc a) zero = supportMul a zero
+supportMul (suc a) zero rewrite mulZero a = refl
 supportMul (suc a) (suc b) = refl
 
 record Compatible {Row : Set}
