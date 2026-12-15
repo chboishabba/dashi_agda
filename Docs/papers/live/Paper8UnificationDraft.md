@@ -1311,3 +1311,10 @@ Pass92 arithmetic follow-up: actual concurrent midpoint odd receiver is already 
 Pass93: actual midpoint odd solver now has invertible signed moment/residual coordinate persistence through original Howell elimination, original primal/dual replay and JSON-safe checkpoint identity. Higher signed carry powers close under five-node monic recurrence; cubic/quartic jointly recover both residuals. 64,638 executed fixture/code assertions, including actual byte-matched local Python packet and persistent solver; full original FM gates unexecuted. Independent --packet-persistent and --tensor-phase modes, original/pivot profiles; no AP199, runtime or endpoint promotion.
 
 [Proof and verification](../../proofs/Portfolio93PersistentPhasePackets20261215.md).
+
+
+### Portfolio94 — direct terminal signed packet transport (15 December 2026)
+
+Pass94: original retained projection kills one terminal transpose homotopy branch; direct five-child polynomial families now feed persistent moment/residual pivots without the intermediate expanded terminal row, with signed and partial-family guards and legacy full negative replay. 16,758 new local direct-route assertions plus 48,051 regressions; original full FM row/mark gate source only. Inner homotopy and mixed precision remain sparse, no runtime/AP199/Clay promotion.
+
+[Proof and verification](../../proofs/Portfolio94DirectTerminalPacket20261215.md).
