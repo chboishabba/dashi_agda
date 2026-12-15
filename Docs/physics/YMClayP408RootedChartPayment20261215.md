@@ -414,3 +414,203 @@ all-set transfer, general finite-centre extension and physical
 limit are analytical. Scalar Lean source appended in the
 existing PM module; kernel unchecked. No CI/master mutation
 or independent acceptance.
+
+
+## RP10. Reuse P.30: strong-path localization of the actual moving quotient marks
+
+15 December 2026, entry 8ca55fdb. Re-audit
+[the earlier P.30 owner](YMClayTerminalCentralFluxResidual20261207.md),
+P.114–118, and [P.52](YMClayTerminalRetainedCollarLocalization20261207.md).
+P.30 already supplies partial-shared quotient replicas, exact component
+exchange, localized conditional means and the central conditional
+coupling Hessian at the admitted isotropic point. RP7–9 transport the
+separated center-private response to the admitted strong anisotropic
+calendar and differentiate it. The following is the new derivative
+weld, not a re-claim of P.30. Preserve P.30 JMD, donor, cochain,
+Mack/Petkova, Kovacs/Tomboulis and reviewer provenance.
+
+Use RP7's original finite compact Wilson law mu_s proportional to
+exp(s A) mu_0, sqrt(beta)<=s<=beta, with the literal raw mark F
+held fixed, bounded by B_F. Write B_A=||A||inf. Let Q be the full
+G/Z(G) link field, R a deterministic restriction containing the links
+of F and a graph collar of its contractible filling inventory X.
+Let m>=1 be smaller than the shortest torus side and the face
+distance from X to any face whose quotient legs are not all in R.
+Choose m of order a^(-kappa), 0<kappa<1, at fixed positive physical
+separations; all mark, geometry and score caps polynomial in 1/a.
+The original coupling calendar and BA65/93 moment hypotheses remain
+essential. All derivatives below hold R, Q, the lattice and raw mark
+fixed. Define f_s=E_s[F|Q], f_R,s=E_s[F|R], and g_s=f_s-f_R,s.
+
+Draw two ORIGINAL replicas independently conditional on R, with
+possibly different full quotient fields Q1,Q2. Their unconditional
+marginals are each mu_s, not independent in general. Condition
+further on Q1,Q2; the centre flux variables have the original
+conditional laws of P.114. Their difference remains globally exact.
+On shared faces the same section lifts and coefficients apply.
+If a disagreement component meeting X reaches outside the shared
+collar, its connected prefix contains m supported shared faces.
+If it remains inside but has at least m faces, it likewise contains
+a connected m-set in the shared collar. Exclude the event Bad that
+ANY connected m-set of disagreement faces is contained in the
+shared region. By RP8/P.116, Pr_s(Bad)<=epsilon_a where
+
+    epsilon_a = min(1, P * 20^(2m-2) * (2 exp(-lambda/2))^m),
+    lambda = theta c_G s-J_*.
+
+The bound counts only faces on which the two quotient backgrounds
+agree; there is no roughness inference where they differ. On Good
+every component touching X lies in the shared collar, has <m faces,
+and is exact by P.115/RP7. Switch all of those components. The two
+full quotient arrays remain unchanged, the F values are exchanged,
+and the entire original paired weight and A1+A2 are invariant.
+Bad and Good are invariant under the switch. This is precisely the
+partial-shared exchange of P.115–117 on the strong-path moment
+calendar; no independent center or quotient factors are assumed.
+
+For any bounded real test G(Q) held fixed during differentiation,
+write B_G=||G||inf and
+
+    T_s(G)=E_s[g_s G(Q)]
+          = (1/2) E_pair[(F1-F2)(G(Q1)-G(Q2))].
+
+The identity is P.117's tower/polarization, valid also for arbitrary
+measurable G. The switch cancels the signed product on Good at
+each s. The pair law relative to its s=0 version has density
+proportional to exp(s(A1+A2))/(Z_s Z_R,s), with the normalization
+constants understood as ratios to s=0; Z_R,s=E_0[exp(s A)|R].
+Its logarithmic derivative is exactly
+
+    A1+A2-E_s[A|R]-E_s A.
+
+All four terms are invariant under the switch: R is unchanged and
+the full original score sum is preserved. Thus
+
+    |T_s(G)| <= 2 B_F B_G epsilon_a,
+    |d_s T_s(G)| <= 8 B_F B_G B_A epsilon_a.
+
+On the original single-copy Q marginal, differentiation gives
+
+    d_s T_s(G)
+      = E_s[g'_s G] + E_s[g_s G (A_Q-E_s A)],
+    A_Q=E_s[A|Q],
+    g'_s=Cov_s(F,A|Q)-Cov_s(F,A|R).
+
+There is no independent normalization or derivative of G.
+Use the dual sign test for g_s, and separately for g'_s, freezing
+that test at the s at which the derivative is evaluated. Since
+|A_Q-E_s A|<=2 B_A, the combined bounds give
+
+    ||g_s||_1 <= 2 B_F epsilon_a,
+    ||g'_s||_1 <= 12 B_F B_A epsilon_a.             (RP10)
+
+This is locality of the actual MOVING conditional mark on the
+strong restoration interval, not only of its static value at
+isotropy. With ||g_s||inf<=2B_F and
+||g'_s||inf<=4B_F B_A by conditional covariance, interpolation
+gives superpolynomial Lp errors for any fixed finite p. Complex
+marks can use real/imaginary parts or the conjugate-phase dual.
+Every quantity uses the original interacting measure. No uniform
+worst-background localization is claimed.
+
+The argument extends to every fixed finite derivative order n:
+conditional and marginal exponential normalizer derivatives are
+conditional cumulant polynomials, uniformly bounded by C_n times
+(1+B_A)^n. All logarithmic pair-density derivatives are functions
+of the unchanged R, the full score sum and the global normalizer.
+Hence every derivative of the pair density is exchange-invariant
+on Good, giving |T_s^(n)(G)| <= C_n B_F B_G (1+B_A)^n epsilon_a.
+Leibniz on the single-copy marginal and induction with the dual
+sign test give ||g_s^(n)||_1 <= C'_n B_F (1+B_A)^n epsilon_a.
+This is fixed n, not a growing-order or analytic continuation
+claim. No new mandatory gate.
+
+## RP11. Localize the whole signed quotient derivative without a pressure bill
+
+Use the actual separated contractible F,G of RP8–9, with their
+fixed deterministic collars R_F,R_G; choose m so collars are
+strictly interior to the relevant reflection halves whenever
+a reflected pairing is used. Set f=E_s[F|R_F], g=E_s[G|R_G].
+At each spatial plaquette p use its literal normalized trace
+a_p and a collar R_p of the same mesoscopic radius, and write
+
+    A_loc = sum_p E_s[a_p|R_p].
+
+The exact full quotient score is A_Q=sum_p E_s[a_p|Q].
+RP10 gives ||A_Q-A_loc||_1<=sum_p 2||a_p||inf epsilon_a
+with a uniform rooted/collar bound; polynomial face count is paid.
+This is an approximation of the score on the SAME marginal,
+not a replacement of the marginal by the product of local actions.
+It also extends P.118's center Hessian row estimate to the strong
+path wherever the stated geometry and original moment bounds hold.
+
+By RP8–9 and RP10, for every fixed K>0 on the admitted calendar,
+
+    Cov_s(F,G) = Cov_s(f,g) + O(a^K),
+    d_s Cov_s(F,G)
+      = Cov_s((f-E_s f)(g-E_s g), A_loc)
+        + Cov_s(f',g)+Cov_s(f,g') + O(a^K).        (RP11)
+
+Indeed differentiate the exact total covariance before making
+any substitution. The quotient marginal's score is A_Q-E_s A.
+The two moving terms are E_s[F|Q]' and E_s[G|Q]'. Replace each
+mark, moving mark and the score by its localized representative
+using RP10 and the polynomial sup bounds on the other factors.
+No derivative of an unspecified error term is taken. The sign
+of the three displayed terms is kept until complete assembly.
+For F or G with explicit raw coupling dependence, retain its
+literal derivative and require the same support/cap guard.
+
+One may restrict the moving local derivative further to contact
+scores: choose A_near as the sum of plaquette scores within m
+of X, A_far the rest, and enlarge R_F so that all near
+dependencies and its buffer are contained. Then
+
+    Cov_s(F,A_far|R_F)
+     = E_s[Cov_s(F,A_far|Q)|R_F]
+       + Cov_s(E_s[F|Q],E_s[A_far|Q]|R_F).
+
+The first term is superpolynomial in averaged absolute value
+by P.116/RP8 summed over remote faces. The second is bounded
+in L1 by 2||A_far||inf ||E_s[F|Q]-E_s[F|R_F]||_1.
+Thus f'=Cov_s(F,A_near|R_F)+O_L1(a^K) for each K.
+The same applies to g. Short/contact nonlinear effects remain
+inside these literal conditional covariances. Their sign is
+not prescribed.
+
+Apply RP11 separately to all actual signed BC5 or P.408
+placements, with literal H/H*, both original blank arcs and
+the same period and partition. Keep the filter coefficients
+fixed in a coupling derivative (or use the existing quotient
+rule on the complete D,E). At fixed j the backward witness has
+a positive mesh-first D_j and all calibration caps are
+polynomial. The full joint error therefore is o(D_j); strong
+interval integration costs only O(beta). The original weak
+interval remains on its BA93/94 representation, not silently
+replaced by this quotient. No equality of the quotient with
+the BA93 retained grid is asserted.
+
+This completes the local center-induced marked/score
+representation and its first derivative on the strong path
+for the admitted contractible class. It does NOT prove
+attenuation of the localized continuous quotient variables.
+The shared continuous marginal still contains all induced
+interactions, winding/background geometry and neutral long modes.
+In particular no independent positive mass term, sign of the
+remaining signed covariance or common per-group physical
+constant is established. L5.b/c remain OPEN; RP10–11 are a
+scoped L5.a payment. All-group source applicability and
+general path/winding words remain guarded; no new required
+terminal.
+
+Verification: [exact checker](../../scripts/check_ym_center_moving_locality.py)
+local single-thread Python timeout 90s: 23,144 rational
+assertions PASS. Executed and committed blob
+b3410b0a40213bee7c18df1aba17f701c7c5f585, read back exactly.
+The finite fixtures test the partial-shared pair derivative,
+good switch, adverse coupled sector, dual tests and exact
+product rule, not continuous Wilson integration. P.30/RP7
+own the actual cubical exchange; higher-order bounds are
+analytical and the scalar Lean receiver remains unchecked.
+No CI/master mutation or independent acceptance.
+Both Clay flags false.
