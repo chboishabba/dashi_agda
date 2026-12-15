@@ -3,6 +3,7 @@ Brox CP087-O / RA220; standard matrix factorization and normalized bar.
 This is a module comparison, NOT a substitute for the filtered FM producer.
 """
 from itertools import product
+from math import comb, factorial
 from random import Random
 from sympy import symbols, expand, rem, Poly
 
@@ -84,5 +85,14 @@ def check():
         # identities certify the polynomial semilinear chain lift on y.
         assert expand(a*b-Z**g*f)==0;checks+=1
     print('PASS',checks,'periodic/bar, homotopy, curvature and Frobenius identities')
+    # A second, integral obstruction: phi(f_T) belongs to 5R but not
+    # 5 f_T R at the actual target cutoff J=6, modulus 125. The coefficient
+    # of gamma_5(f_T) in phi(f_T) is 5!, whereas multiplication by 5 f_T
+    # reaches that coefficient only as 25 times a gamma_4 coefficient.
+    phi_pd=[comb(5,j)*factorial(j) for j in range(1,6)]
+    assert all(c%5==0 for c in phi_pd)
+    assert phi_pd[-1]==120 and phi_pd[-1]%25!=0
+    assert not any(25*t%125==120 for t in range(125))
+    print('PASS 3 integral divided-Frobenius obstruction controls')
 
 if __name__=='__main__':check()

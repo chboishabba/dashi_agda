@@ -95,4 +95,11 @@ theorem persistent_pivot_annihilator {R : Type*} [CommRing R]
     (k v x r b : R) (hk : k*v=0) (hr : v*x+r=b) : k*r=k*b := by
   rw [← hr, mul_add, ← mul_assoc, hk, zero_mul, zero_add]
 
+/-- At the actual J=6, mod-125 PD target, the gamma-five coefficient of
+phi(f_T) is 120; every gamma-five coefficient of 5*f_T*w is a multiple
+of 25. The naive factorwise divided lift cannot commute with d. -/
+theorem periodic_divided_lift_obstruction (x : ℤ) :
+    (25*x) % 125 ≠ 120 := by
+  omega
+
 end DASHI.ArithmeticGeometry
