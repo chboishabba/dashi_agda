@@ -1,0 +1,688 @@
+{
+  "seed": 370,
+  "fingerprint": 2953556593,
+  "results": [
+    {
+      "mode": "raw-frontier",
+      "status": "UNKNOWN",
+      "T": {
+        "nodes": 47519,
+        "work": 20000000,
+        "choices": 47518,
+        "forced": 27991,
+        "forward": 47517,
+        "backward": 1,
+        "demandBranches": 0,
+        "demandChecks": 0,
+        "cacheHits": 0,
+        "proofNodes": 47482,
+        "maxRelease": 60,
+        "maxIntroduced": 51,
+        "bestDefect": 2,
+        "cap": 80000,
+        "workCap": 20000000,
+        "frontierUpdates": 238381,
+        "frontierRows": 1604885,
+        "blockerWordChecks": 0
+      },
+      "replay": {
+        "nodes": 47482,
+        "alternatives": 47469,
+        "cores": 0
+      }
+    },
+    {
+      "mode": "guard-frontier",
+      "status": "UNKNOWN",
+      "T": {
+        "nodes": 28396,
+        "work": 19999999,
+        "choices": 28396,
+        "forced": 16257,
+        "forward": 28395,
+        "backward": 1,
+        "demandBranches": 0,
+        "demandChecks": 0,
+        "cacheHits": 0,
+        "proofNodes": 22796,
+        "maxRelease": 60,
+        "maxIntroduced": 51,
+        "bestDefect": 2,
+        "cap": 80000,
+        "workCap": 20000000,
+        "frontierUpdates": 143526,
+        "frontierRows": 929303,
+        "blockerWordChecks": 209201,
+        "guardChecks": 0,
+        "guardHits": 0,
+        "backjumps": 2215,
+        "guardAliases": 3344,
+        "guardWords": 434097,
+        "negativeElisions": 0,
+        "imported": 0
+      },
+      "replay": {
+        "nodes": 22796,
+        "alternatives": 205164,
+        "cores": 0
+      }
+    },
+    {
+      "mode": "reuse-frontier",
+      "status": "UNKNOWN",
+      "T": {
+        "nodes": 17902,
+        "work": 19999995,
+        "choices": 17901,
+        "forced": 9913,
+        "forward": 17372,
+        "backward": 1,
+        "demandBranches": 0,
+        "demandChecks": 0,
+        "cacheHits": 0,
+        "proofNodes": 13647,
+        "maxRelease": 58,
+        "maxIntroduced": 50,
+        "bestDefect": 2,
+        "cap": 80000,
+        "workCap": 20000000,
+        "frontierUpdates": 90826,
+        "frontierRows": 544460,
+        "blockerWordChecks": 127205,
+        "guardChecks": 422766,
+        "guardHits": 528,
+        "backjumps": 1378,
+        "guardAliases": 2313,
+        "guardWords": 264278,
+        "negativeElisions": 0,
+        "imported": 1024
+      },
+      "replay": {
+        "nodes": 14671,
+        "alternatives": 132039,
+        "cores": 0
+      }
+    }
+  ],
+  "targeted": [
+    {
+      "ref": "sg:53",
+      "pins": 6,
+      "excluded": 0,
+      "status": "REFUSED",
+      "dependencies": 0,
+      "work": 4332,
+      "external": 0
+    },
+    {
+      "ref": "sg:54",
+      "pins": 6,
+      "excluded": 0,
+      "status": "REFUSED",
+      "dependencies": 0,
+      "work": 4171,
+      "external": 0
+    },
+    {
+      "ref": "sg:201",
+      "pins": 6,
+      "excluded": 0,
+      "status": "REFUSED",
+      "dependencies": 0,
+      "work": 4600,
+      "external": 0
+    },
+    {
+      "ref": "sg:345",
+      "pins": 6,
+      "excluded": 0,
+      "status": "REFUSED",
+      "dependencies": 0,
+      "work": 3906,
+      "external": 0
+    },
+    {
+      "ref": "sg:498",
+      "pins": 6,
+      "excluded": 0,
+      "status": "REFUSED",
+      "dependencies": 0,
+      "work": 4889,
+      "external": 0
+    },
+    {
+      "ref": "sg:551",
+      "pins": 6,
+      "excluded": 0,
+      "status": "REFUSED",
+      "dependencies": 0,
+      "work": 5153,
+      "external": 0
+    },
+    {
+      "ref": "sg:610",
+      "pins": 6,
+      "excluded": 0,
+      "status": "REFUSED",
+      "dependencies": 0,
+      "work": 4631,
+      "external": 0
+    },
+    {
+      "ref": "sg:646",
+      "pins": 6,
+      "excluded": 0,
+      "status": "REFUSED",
+      "dependencies": 0,
+      "work": 4595,
+      "external": 0
+    },
+    {
+      "ref": "sg:1003",
+      "pins": 6,
+      "excluded": 0,
+      "status": "REFUSED",
+      "dependencies": 0,
+      "work": 4583,
+      "external": 0
+    },
+    {
+      "ref": "sg:8",
+      "pins": 7,
+      "excluded": 0,
+      "status": "REFUSED",
+      "dependencies": 0,
+      "work": 4332,
+      "external": 0
+    },
+    {
+      "ref": "sg:41",
+      "pins": 7,
+      "excluded": 0,
+      "status": "REFUSED",
+      "dependencies": 0,
+      "work": 4467,
+      "external": 0
+    },
+    {
+      "ref": "sg:48",
+      "pins": 7,
+      "excluded": 0,
+      "status": "REFUSED",
+      "dependencies": 0,
+      "work": 4336,
+      "external": 0
+    },
+    {
+      "ref": "sg:98",
+      "pins": 7,
+      "excluded": 0,
+      "status": "REFUSED",
+      "dependencies": 0,
+      "work": 4447,
+      "external": 0
+    },
+    {
+      "ref": "sg:106",
+      "pins": 7,
+      "excluded": 0,
+      "status": "REFUSED",
+      "dependencies": 0,
+      "work": 3648,
+      "external": 0
+    },
+    {
+      "ref": "sg:118",
+      "pins": 7,
+      "excluded": 0,
+      "status": "REFUSED",
+      "dependencies": 0,
+      "work": 4508,
+      "external": 0
+    },
+    {
+      "ref": "sg:123",
+      "pins": 7,
+      "excluded": 0,
+      "status": "REFUSED",
+      "dependencies": 0,
+      "work": 3931,
+      "external": 0
+    },
+    {
+      "ref": "sg:174",
+      "pins": 7,
+      "excluded": 0,
+      "status": "REFUSED",
+      "dependencies": 0,
+      "work": 4708,
+      "external": 0
+    },
+    {
+      "ref": "sg:249",
+      "pins": 7,
+      "excluded": 0,
+      "status": "REFUSED",
+      "dependencies": 0,
+      "work": 5008,
+      "external": 0
+    },
+    {
+      "ref": "sg:267",
+      "pins": 7,
+      "excluded": 0,
+      "status": "REFUSED",
+      "dependencies": 0,
+      "work": 3847,
+      "external": 0
+    },
+    {
+      "ref": "sg:268",
+      "pins": 7,
+      "excluded": 0,
+      "status": "REFUSED",
+      "dependencies": 0,
+      "work": 3790,
+      "external": 0
+    },
+    {
+      "ref": "sg:275",
+      "pins": 7,
+      "excluded": 0,
+      "status": "REFUSED",
+      "dependencies": 0,
+      "work": 4313,
+      "external": 0
+    },
+    {
+      "ref": "sg:316",
+      "pins": 7,
+      "excluded": 0,
+      "status": "REFUSED",
+      "dependencies": 0,
+      "work": 4134,
+      "external": 0
+    },
+    {
+      "ref": "sg:332",
+      "pins": 7,
+      "excluded": 0,
+      "status": "REFUSED",
+      "dependencies": 0,
+      "work": 3681,
+      "external": 0
+    },
+    {
+      "ref": "sg:343",
+      "pins": 7,
+      "excluded": 0,
+      "status": "REFUSED",
+      "dependencies": 0,
+      "work": 4447,
+      "external": 0
+    },
+    {
+      "ref": "sg:346",
+      "pins": 7,
+      "excluded": 0,
+      "status": "REFUSED",
+      "dependencies": 0,
+      "work": 3661,
+      "external": 0
+    },
+    {
+      "ref": "sg:363",
+      "pins": 7,
+      "excluded": 0,
+      "status": "REFUSED",
+      "dependencies": 0,
+      "work": 4916,
+      "external": 0
+    },
+    {
+      "ref": "sg:369",
+      "pins": 7,
+      "excluded": 0,
+      "status": "REFUSED",
+      "dependencies": 0,
+      "work": 3672,
+      "external": 0
+    },
+    {
+      "ref": "sg:374",
+      "pins": 7,
+      "excluded": 0,
+      "status": "REFUSED",
+      "dependencies": 0,
+      "work": 4331,
+      "external": 0
+    },
+    {
+      "ref": "sg:385",
+      "pins": 7,
+      "excluded": 0,
+      "status": "REFUSED",
+      "dependencies": 0,
+      "work": 4298,
+      "external": 0
+    },
+    {
+      "ref": "sg:420",
+      "pins": 7,
+      "excluded": 0,
+      "status": "REFUSED",
+      "dependencies": 0,
+      "work": 4631,
+      "external": 0
+    },
+    {
+      "ref": "sg:421",
+      "pins": 7,
+      "excluded": 0,
+      "status": "REFUSED",
+      "dependencies": 0,
+      "work": 3798,
+      "external": 0
+    },
+    {
+      "ref": "sg:425",
+      "pins": 7,
+      "excluded": 0,
+      "status": "REFUSED",
+      "dependencies": 0,
+      "work": 4950,
+      "external": 0
+    },
+    {
+      "ref": "sg:441",
+      "pins": 7,
+      "excluded": 0,
+      "status": "REFUSED",
+      "dependencies": 0,
+      "work": 3863,
+      "external": 0
+    },
+    {
+      "ref": "sg:444",
+      "pins": 7,
+      "excluded": 0,
+      "status": "REFUSED",
+      "dependencies": 0,
+      "work": 3907,
+      "external": 0
+    },
+    {
+      "ref": "sg:446",
+      "pins": 7,
+      "excluded": 0,
+      "status": "REFUSED",
+      "dependencies": 0,
+      "work": 3923,
+      "external": 0
+    },
+    {
+      "ref": "sg:453",
+      "pins": 7,
+      "excluded": 0,
+      "status": "REFUSED",
+      "dependencies": 0,
+      "work": 3867,
+      "external": 0
+    },
+    {
+      "ref": "sg:461",
+      "pins": 7,
+      "excluded": 0,
+      "status": "REFUSED",
+      "dependencies": 0,
+      "work": 4418,
+      "external": 0
+    },
+    {
+      "ref": "sg:465",
+      "pins": 7,
+      "excluded": 0,
+      "status": "REFUSED",
+      "dependencies": 0,
+      "work": 3915,
+      "external": 0
+    },
+    {
+      "ref": "sg:469",
+      "pins": 7,
+      "excluded": 0,
+      "status": "REFUSED",
+      "dependencies": 0,
+      "work": 3916,
+      "external": 0
+    },
+    {
+      "ref": "sg:475",
+      "pins": 7,
+      "excluded": 0,
+      "status": "REFUSED",
+      "dependencies": 0,
+      "work": 4402,
+      "external": 0
+    },
+    {
+      "ref": "sg:503",
+      "pins": 7,
+      "excluded": 0,
+      "status": "REFUSED",
+      "dependencies": 0,
+      "work": 3915,
+      "external": 0
+    },
+    {
+      "ref": "sg:506",
+      "pins": 7,
+      "excluded": 0,
+      "status": "REFUSED",
+      "dependencies": 0,
+      "work": 3855,
+      "external": 0
+    },
+    {
+      "ref": "sg:507",
+      "pins": 7,
+      "excluded": 0,
+      "status": "REFUSED",
+      "dependencies": 0,
+      "work": 4634,
+      "external": 0
+    },
+    {
+      "ref": "sg:518",
+      "pins": 7,
+      "excluded": 0,
+      "status": "REFUSED",
+      "dependencies": 0,
+      "work": 3892,
+      "external": 0
+    },
+    {
+      "ref": "sg:520",
+      "pins": 7,
+      "excluded": 0,
+      "status": "REFUSED",
+      "dependencies": 0,
+      "work": 4858,
+      "external": 0
+    },
+    {
+      "ref": "sg:524",
+      "pins": 7,
+      "excluded": 0,
+      "status": "REFUSED",
+      "dependencies": 0,
+      "work": 4317,
+      "external": 0
+    },
+    {
+      "ref": "sg:526",
+      "pins": 7,
+      "excluded": 0,
+      "status": "REFUSED",
+      "dependencies": 0,
+      "work": 3923,
+      "external": 0
+    },
+    {
+      "ref": "sg:534",
+      "pins": 7,
+      "excluded": 0,
+      "status": "REFUSED",
+      "dependencies": 0,
+      "work": 3718,
+      "external": 0
+    },
+    {
+      "ref": "sg:540",
+      "pins": 7,
+      "excluded": 0,
+      "status": "REFUSED",
+      "dependencies": 0,
+      "work": 4630,
+      "external": 0
+    },
+    {
+      "ref": "sg:542",
+      "pins": 7,
+      "excluded": 0,
+      "status": "REFUSED",
+      "dependencies": 0,
+      "work": 4633,
+      "external": 0
+    },
+    {
+      "ref": "sg:548",
+      "pins": 7,
+      "excluded": 0,
+      "status": "REFUSED",
+      "dependencies": 0,
+      "work": 3853,
+      "external": 0
+    },
+    {
+      "ref": "sg:567",
+      "pins": 7,
+      "excluded": 0,
+      "status": "REFUSED",
+      "dependencies": 0,
+      "work": 4289,
+      "external": 0
+    },
+    {
+      "ref": "sg:590",
+      "pins": 7,
+      "excluded": 0,
+      "status": "REFUSED",
+      "dependencies": 0,
+      "work": 3674,
+      "external": 0
+    },
+    {
+      "ref": "sg:605",
+      "pins": 7,
+      "excluded": 0,
+      "status": "REFUSED",
+      "dependencies": 0,
+      "work": 3887,
+      "external": 0
+    },
+    {
+      "ref": "sg:614",
+      "pins": 7,
+      "excluded": 0,
+      "status": "REFUSED",
+      "dependencies": 0,
+      "work": 4495,
+      "external": 0
+    },
+    {
+      "ref": "sg:616",
+      "pins": 7,
+      "excluded": 0,
+      "status": "REFUSED",
+      "dependencies": 0,
+      "work": 4475,
+      "external": 0
+    },
+    {
+      "ref": "sg:617",
+      "pins": 7,
+      "excluded": 0,
+      "status": "REFUSED",
+      "dependencies": 0,
+      "work": 4470,
+      "external": 0
+    },
+    {
+      "ref": "sg:634",
+      "pins": 7,
+      "excluded": 0,
+      "status": "REFUSED",
+      "dependencies": 0,
+      "work": 3820,
+      "external": 0
+    },
+    {
+      "ref": "sg:643",
+      "pins": 7,
+      "excluded": 0,
+      "status": "REFUSED",
+      "dependencies": 0,
+      "work": 3907,
+      "external": 0
+    },
+    {
+      "ref": "sg:685",
+      "pins": 7,
+      "excluded": 0,
+      "status": "REFUSED",
+      "dependencies": 0,
+      "work": 3889,
+      "external": 0
+    },
+    {
+      "ref": "sg:696",
+      "pins": 7,
+      "excluded": 0,
+      "status": "REFUSED",
+      "dependencies": 0,
+      "work": 3960,
+      "external": 0
+    },
+    {
+      "ref": "sg:707",
+      "pins": 7,
+      "excluded": 0,
+      "status": "REFUSED",
+      "dependencies": 0,
+      "work": 4639,
+      "external": 0
+    },
+    {
+      "ref": "sg:736",
+      "pins": 7,
+      "excluded": 0,
+      "status": "REFUSED",
+      "dependencies": 0,
+      "work": 3909,
+      "external": 0
+    },
+    {
+      "ref": "sg:778",
+      "pins": 7,
+      "excluded": 0,
+      "status": "REFUSED",
+      "dependencies": 0,
+      "work": 4616,
+      "external": 0
+    }
+  ],
+  "returned": null,
+  "witness": null,
+  "scope": "Same original work cap, larger node cap to expose frontier savings. Targeted proof queries use already verified guard supports only; no generator labels."
+}
