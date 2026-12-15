@@ -933,3 +933,10 @@ Actual binary-oriented pants append realizes cyclotomic monomial inclusion; the 
 
 
 Pass92 arithmetic follow-up: actual concurrent midpoint odd receiver is already source-reported tested (original produced-boundary MEMBER; diagnostic UNKNOWN_RESOURCE); new opt-in tensor-phase factors original centered phi/rho into root and signed phase packets, acquires root once per family, preserves combined divided precision and charged transpose. 28,458 independent scalar fixture checks; actual full direct-row and mixed integration tests unexecuted here. Additional 505 local SymPy geometry checks. No AP199/filtered comparison/absolute base promotion.
+
+
+### Portfolio93 — persistent signed phase packets (15 December 2026)
+
+Pass93: actual midpoint odd solver now has invertible signed moment/residual coordinate persistence through original Howell elimination, original primal/dual replay and JSON-safe checkpoint identity. Higher signed carry powers close under five-node monic recurrence; cubic/quartic jointly recover both residuals. 64,638 executed fixture/code assertions, including actual byte-matched local Python packet and persistent solver; full original FM gates unexecuted. Independent --packet-persistent and --tensor-phase modes, original/pivot profiles; no AP199, runtime or endpoint promotion.
+
+[Proof and verification](../proofs/Portfolio93PersistentPhasePackets20261215.md).

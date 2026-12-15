@@ -1173,3 +1173,10 @@ Signed phase reversal must preserve mixed precision and cutoff boundary charge; 
 ### Portfolio92 — original 369 pants Frobenius and parity (15 December 2026)
 
 Actual binary-oriented pants append realizes cyclotomic monomial inclusion; the odd coordinate w=(z-z^-1)/2 makes inversion and Frobenius compatible. Exact residual channel multiplication with radix carry and sharp minimum rank defect, equally distributed between even and odd sectors at k<=m-1. 22294 finite exact reference checks. Geometric GELU mirror averaging supplies equivariant-map construction, not an arithmetic activation or new Clay endpoint. [Proof and verification](../../proofs/Portfolio92PantsFrobeniusParity20261215.md).
+
+
+### Portfolio93 — persistent signed phase packets (15 December 2026)
+
+Pass93: actual midpoint odd solver now has invertible signed moment/residual coordinate persistence through original Howell elimination, original primal/dual replay and JSON-safe checkpoint identity. Higher signed carry powers close under five-node monic recurrence; cubic/quartic jointly recover both residuals. 64,638 executed fixture/code assertions, including actual byte-matched local Python packet and persistent solver; full original FM gates unexecuted. Independent --packet-persistent and --tensor-phase modes, original/pivot profiles; no AP199, runtime or endpoint promotion.
+
+[Proof and verification](../../proofs/Portfolio93PersistentPhasePackets20261215.md).
