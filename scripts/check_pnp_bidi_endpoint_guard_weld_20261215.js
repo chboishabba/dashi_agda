@@ -32,7 +32,7 @@ function engine(){
   return {C,n,X,M,post,conflict,G,index,stats,release};
  }
  function solve(C,n,X,inventory,F,opts={}){
-  const s=prepare(C,n,X,inventory,F),cap=opts.nodes??10000,T={nodes:0,rowScans:0,guardChecks:0,supportChecks:0,guardDeleted:0,guardRefusals:0,empty:0,branches:0,maxDepth:0,unit:0,escapeScans:0,escapeSupportChecks:0,escapeRowChecks:0,escapeDeleted:0,escapeRefusals:0,escapePasses:0,escapeSplits:0,escapeSplitBranches:0,quotientHits:0,quotientExact:0,quotientDominance:0,quotientChecks:0,quotientStores:0,quotientDropped:0,componentScans:0,componentIncidences:0,componentSplits:0,componentResidueRefusals:0,componentNodes:0,componentMemoHits:0,componentProofs:0};
+  const s=prepare(C,n,X,inventory,F),cap=opts.nodes??10000,T={nodes:0,rowScans:0,guardChecks:0,supportChecks:0,guardDeleted:0,guardRefusals:0,empty:0,branches:0,maxDepth:0,unit:0,escapeScans:0,escapeSupportChecks:0,escapeRowChecks:0,escapeDeleted:0,escapeRefusals:0,escapePasses:0,escapeSplits:0,escapeSplitBranches:0,quotientHits:0,quotientExact:0,quotientDominance:0,quotientChecks:0,quotientStores:0,quotientDropped:0,componentScans:0,componentIncidences:0,componentSplits:0,componentResidueRefusals:0,componentNodes:0,componentMemoHits:0,componentProofs:0,separatorChecks:0,separatorCuts:0,separatorProfiles:0,separatorJoins:0,separatorWitnesses:0,separatorRefusals:0,separatorUnknown:0};
   const seed=opts.seed??369,hash=j=>Math.imul((j+1)^seed,0x9e3779b1)>>>0;
   // The backward requirements are all original rows exactly once. A forward
   // guard becomes a forbidden simultaneous support of its requirements.
@@ -173,6 +173,57 @@ function engine(){
   }
   function localStatus(p){return p.kind==="unknown"?"UNKNOWN":p.kind==="local-witness"?"WITNESS":p.status||"REFUSED";}
   function localWitness(p){return p.K;}
+
+  // Exact bounded seam profile: original column groups, interior payment
+  // and a Boolean set of seam rows paid by each group. No guessed tiling.
+  function chooseSeparator(U,A){
+   if(pop(U)>(opts.separatorMaxRows??42)||pop(U)<6)return null;
+   const rows=[...ids(U)].sort((a,b)=>pop(s.post[b]&A)-pop(s.post[a]&A)||a-b).slice(0,opts.separatorCandidates??8);
+   let best=null,tries=0,limit=opts.separatorTries??12;
+   function test(S){
+    if(tries>=limit)return;tries++;T.separatorChecks++;
+    const p=components(U&~S,A);if(p.length<2)return;
+    const largest=Math.max(...p.map(b=>pop(b.U)));
+    if(!best||largest<best.largest||(largest===best.largest&&pop(S)<pop(best.S)))best={S,p,largest};
+   }
+   for(const r of rows)test(bit(r));
+   if(!best&&(opts.separatorWidth??1)>=2)for(let i=0;i<rows.length;i++)for(let j=i+1;j<rows.length;j++)test(bit(rows[i])|bit(rows[j]));
+   return best;
+  }
+  function separatorSolve(U,A,sep){
+   T.separatorCuts++;const seam=sep.S,groups=sep.p.map(b=>({U:b.U,A:b.A}));
+   const used=groups.reduce((v,b)=>v|b.A,0n),seamOnly=A&~used;
+   if(seamOnly)groups.push({U:0n,A:seamOnly});
+   const seams=[...ids(seam)],profiles=[];
+   for(const b of groups){
+    const ps=[];
+    for(let i=0;i<2**seams.length;i++){
+     let B=0n;for(let t=0;t<seams.length;t++)if(i>>t&1)B|=bit(seams[t]);
+     let V=0n;for(const j of ids(b.A))if(sub(s.M[j],b.U|B))V|=bit(j);
+     const p=local(b.U|B,V);T.separatorProfiles++;ps.push({B:B.toString(16),proof:p});
+    }
+    profiles.push({rows:[...ids(b.U)],profiles:ps});
+   }
+   function join(allow){
+    let D=new Map([[0n,[]]]);
+    for(const b of profiles){
+     const N=new Map();
+     for(const [a,trace] of D)for(let i=0;i<b.profiles.length;i++){
+      const p=b.profiles[i],B=hex(p.B);T.separatorJoins++;
+      if((a&B)||!allow(localStatus(p.proof)))continue;
+      const k=a|B;if(!N.has(k))N.set(k,trace.concat(i));
+     }
+     D=N;
+    }
+    return D.get(seam);
+   }
+   const witness=join(z=>z==="WITNESS"),possible=witness||join(z=>z!=="REFUSED");
+   const z=witness?"WITNESS":possible?"UNKNOWN":"REFUSED";
+   const out={kind:"separator",seam:seams,groups:profiles,status:z};
+   if(witness){out.join=witness;out.K=witness.flatMap((i,j)=>localWitness(profiles[j].profiles[i].proof));T.separatorWitnesses++;}
+   else if(possible)T.separatorUnknown++;else T.separatorRefusals++;
+   return out;
+  }
   function inner(U,A,P,W,which){
    if(!U){ck(W.length===n/3&&new Set(W.flatMap(j=>C[j])).size===n,"original endpoint");return {kind:"witness",W};}
    const q=pull(P,A,opts.escapeOnly?[]:which);
@@ -189,6 +240,14 @@ function engine(){
      const p=local(U,A),z=localStatus(p);
      const out={kind:"component",cuts:q.cert,proof:p,status:z};
      if(z==="WITNESS"){out.W=W.concat(localWitness(p));ck(out.W.length===n/3&&new Set(out.W.flatMap(j=>C[j])).size===n,"factor witness");}
+     return out;
+    }
+   }
+   if(opts.separator&&kmin>1){
+    const sep=chooseSeparator(U,A);
+    if(sep){
+     const p=separatorSolve(U,A,sep),out={kind:"separator",cuts:q.cert,proof:p,status:p.status};
+     if(p.status==="WITNESS"){out.W=W.concat(p.K);ck(out.W.length===n/3&&new Set(out.W.flatMap(j=>C[j])).size===n,"seam witness");}
      return out;
     }
    }
@@ -214,7 +273,7 @@ function engine(){
   const proof=go(U,A,P,pins.slice(),s.G.map((_,k)=>k));
   return {status:status(proof),proof,T,compiled:s.stats,pins:pins.slice()};
  }
- function status(p){if(p.kind==="witness")return "WITNESS";if(p.kind==="unknown")return "UNKNOWN";if(p.kind==="component")return p.status;if(p.kind==="branch"||p.kind==="escape-split")return p.children.length?status(p.children.at(-1).proof):"UNKNOWN";return "REFUSED";}
+ function status(p){if(p.kind==="witness")return "WITNESS";if(p.kind==="unknown")return "UNKNOWN";if(p.kind==="component"||p.kind==="separator")return p.status;if(p.kind==="branch"||p.kind==="escape-split")return p.children.length?status(p.children.at(-1).proof):"UNKNOWN";return "REFUSED";}
  // Independent original set replay. No compiled support or acquisition code
  // is reused; witness requires full original row replay.
  function replay(C,n,X,inventory,F,out){
@@ -270,6 +329,57 @@ function engine(){
    if(p.localId!==undefined){ck(z==="REFUSED"&&Number.isInteger(p.localId)&&p.localId===verifiedLocal.size,"local proof order");verifiedLocal.set(p.localId,{U:new Set(U),A:new Set(A)});}
    return {z,K};
   }
+
+  function checkSeparator(U,A,p){
+   ck(p.kind==="separator","separator kind");
+   const seam=new Set(p.seam);ck(seam.size===p.seam.length&&seam.size>0&&seam.size<=2&&setSub(seam,U),"seam rows");
+   const remaining=new Set([...U].filter(r=>!seam.has(r))),parts=[];
+   while(remaining.size){
+    const r=remaining.values().next().value,rows=new Set([r]),bank=new Set(),queue=[r];remaining.delete(r);
+    for(let i=0;i<queue.length;i++)for(const j of A)if(S[j].has(queue[i])&&!bank.has(j)){
+     bank.add(j);for(const x of S[j]){ck(U.has(x),"seam carrier");if(remaining.delete(x)){rows.add(x);queue.push(x);}}
+    }
+    parts.push({rows,bank});
+   }
+   ck(parts.length>=2,"separator split");const used=new Set(parts.flatMap(b=>[...b.bank]));ck(parts.reduce((v,b)=>v+b.bank.size,0)===used.size,"disjoint factor bank");
+   const seamBank=new Set([...A].filter(j=>!used.has(j)));
+   if(seamBank.size){ck([...seamBank].every(j=>setSub(S[j],seam)),"seam-only bank");parts.push({rows:new Set(),bank:seamBank});}
+   ck(parts.length===p.groups.length,"factor groups");
+   const allMasks=[];for(let i=0;i<2**seam.size;i++)allMasks.push(new Set([...seam].filter((_,j)=>i>>j&1)));
+   const relations=[];
+   for(const b of p.groups){
+    const rows=new Set(b.rows),idx=parts.findIndex(a=>setEq(a.rows,rows));ck(idx>=0&&rows.size===b.rows.length,"factor row scope");const a=parts.splice(idx,1)[0];
+    const outstanding=allMasks.slice(),rel=[];
+    for(const e of b.profiles){
+     const B=new Set(ids(hex(e.B))),i=outstanding.findIndex(v=>setEq(v,B));ck(i>=0,"complete seam profile");outstanding.splice(i,1);
+     const R=new Set([...rows,...B]),V=new Set([...a.bank].filter(j=>setSub(S[j],R)));
+     const q=checkLocal(R,V,e.proof);rel.push({B,z:q.z,K:q.K});
+    }
+    ck(!outstanding.length,"missing seam profile");relations.push(rel);
+   }
+   function feasible(allow){
+    let states=[new Set()];
+    for(const r of relations){
+     const next=new Map();
+     for(const a of states)for(const b of r)if(allow(b.z)&&[...b.B].every(x=>!a.has(x))){
+      const q=new Set([...a,...b.B]),k=[...q].sort((x,y)=>x-y).join(",");next.set(k,q);
+     }
+     states=[...next.values()];
+    }
+    return states.some(a=>setEq(a,seam));
+   }
+   const definite=feasible(z=>z==="WITNESS"),possible=definite||feasible(z=>z!=="REFUSED"),z=definite?"WITNESS":possible?"UNKNOWN":"REFUSED";ck(z===p.status,"seam join status");
+   let K=[];
+   if(z==="WITNESS"){
+    ck(Array.isArray(p.join)&&p.join.length===relations.length,"seam trace");
+    const paid=new Set();for(let i=0;i<relations.length;i++){
+     const b=relations[i][p.join[i]];ck(b&&b.z==="WITNESS"&&[...b.B].every(r=>!paid.has(r)),"seam trace profile");
+     for(const r of b.B)paid.add(r);K.push(...b.K);
+    }
+    ck(setEq(paid,seam)&&p.K.length===K.length&&p.K.every((j,i)=>j===K[i])&&K.length*3===U.size&&setEq(new Set(K.flatMap(j=>C[j])),U)&&K.every(j=>A.has(j)),"seam original witness");
+   }
+   return {z,K};
+  }
   function visit(U,A,W,p){
    checks++;
    let z;
@@ -283,10 +393,10 @@ function engine(){
    if(p.kind==="unknown")return "UNKNOWN";
    if(p.kind==="witness"){ck(U.size===0&&p.W.length===W.length&&p.W.every((j,i)=>j===W[i])&&W.length===n/3&&new Set(W.flatMap(j=>C[j])).size===n,"witness replay");return "WITNESS";}
    if(p.kind==="guard"){ck(guard(p.guard,W),"guard leaf");return "REFUSED";}
-   ck(["component","escape-guard","escape-split"].includes(p.kind)||(["empty","branch"].includes(p.kind)&&U.has(p.row)),"original row");
+   ck(["component","separator","escape-guard","escape-split"].includes(p.kind)||(["empty","branch"].includes(p.kind)&&U.has(p.row)),"original row");
    const live=new Set(A);
    for(const e of p.cuts){ck(e.removed.length>0&&new Set(e.removed).size===e.removed.length,"empty cut");for(const j of e.removed){ck(live.has(j)&&(e.kind==="escape"?implied(e.guard,W.concat(j),U,live):guard(e.guard,W.concat(j))),"conditional endpoint cut");cuts++;}for(const j of e.removed)live.delete(j);}
-   if(p.kind==="component"){const a=checkLocal(U,live,p.proof);ck(a.z===p.status,"component status");if(a.z==="WITNESS"){const K=W.concat(a.K);ck(p.W.length===K.length&&p.W.every((j,i)=>j===K[i])&&K.length===n/3&&new Set(K.flatMap(j=>C[j])).size===n,"original product witness");}return a.z;}
+   if(p.kind==="component"||p.kind==="separator"){const a=p.kind==="component"?checkLocal(U,live,p.proof):checkSeparator(U,live,p.proof);ck(a.z===p.status,"component status");if(a.z==="WITNESS"){const K=W.concat(a.K);ck(p.W.length===K.length&&p.W.every((j,i)=>j===K[i])&&K.length===n/3&&new Set(K.flatMap(j=>C[j])).size===n,"original product witness");}return a.z;}
    if(p.kind==="escape-guard"){ck(implied(p.guard,W,U,live),"escape guard");return "REFUSED";}
    if(p.kind==="escape-split"){
     const supports=rawSupports(p.guard),remaining=supports.filter(s=>!unavoidable(s,W,U,live)).map(s=>new Set([...s].filter(j=>live.has(j))));
