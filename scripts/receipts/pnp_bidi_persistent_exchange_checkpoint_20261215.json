@@ -1,0 +1,123 @@
+{
+  "seed": 370,
+  "fingerprint": 2953556593,
+  "scope": "Full admissible exchange depth, proof inventories independently replayed. Node caps not fixed machine work. UNKNOWN remains UNKNOWN.",
+  "results": [
+    {
+      "label": "full-depth first",
+      "status": "UNKNOWN",
+      "T": {
+        "nodes": 12000,
+        "choices": 2720321,
+        "proofEdges": 87872,
+        "guards": 10984,
+        "exactHits": 0,
+        "guardHits": 0,
+        "guardChecks": 0,
+        "guardWords": 418809,
+        "maxDepth": 52,
+        "cap": 12000,
+        "depth": 64,
+        "imported": 0,
+        "importEdges": 0,
+        "eligibleImported": 0,
+        "importHits": 0,
+        "backjumps": 981
+      },
+      "replay": {
+        "guards": 10984,
+        "edges": 87872
+      },
+      "result": {
+        "kind": "unknown"
+      }
+    },
+    {
+      "label": "full-depth same-order checkpoint",
+      "status": "UNKNOWN",
+      "T": {
+        "nodes": 12000,
+        "choices": 2815993,
+        "proofEdges": 87904,
+        "guards": 10988,
+        "exactHits": 8,
+        "guardHits": 0,
+        "guardChecks": 0,
+        "guardWords": 423731,
+        "maxDepth": 51,
+        "cap": 12000,
+        "depth": 64,
+        "imported": 10984,
+        "importEdges": 87872,
+        "eligibleImported": 10984,
+        "importHits": 8,
+        "backjumps": 965
+      },
+      "replay": {
+        "guards": 21972,
+        "edges": 175776
+      },
+      "result": {
+        "kind": "unknown"
+      }
+    },
+    {
+      "label": "full-depth cold equal cumulative node cap",
+      "status": "UNKNOWN",
+      "T": {
+        "nodes": 24000,
+        "choices": 5537745,
+        "proofEdges": 176136,
+        "guards": 22017,
+        "exactHits": 0,
+        "guardHits": 0,
+        "guardChecks": 0,
+        "guardWords": 844093,
+        "maxDepth": 52,
+        "cap": 24000,
+        "depth": 64,
+        "imported": 0,
+        "importEdges": 0,
+        "eligibleImported": 0,
+        "importHits": 0,
+        "backjumps": 1951
+      },
+      "replay": {
+        "guards": 22017,
+        "edges": 176136
+      },
+      "result": {
+        "kind": "unknown"
+      }
+    },
+    {
+      "label": "full-depth changed-order checkpoint",
+      "status": "UNKNOWN",
+      "T": {
+        "nodes": 12000,
+        "choices": 2262599,
+        "proofEdges": 71783,
+        "guards": 8967,
+        "exactHits": 0,
+        "guardHits": 2104,
+        "guardChecks": 2442512,
+        "guardWords": 431023,
+        "maxDepth": 47,
+        "cap": 12000,
+        "depth": 64,
+        "imported": 10984,
+        "importEdges": 87872,
+        "eligibleImported": 10984,
+        "importHits": 8,
+        "backjumps": 891
+      },
+      "replay": {
+        "guards": 19951,
+        "edges": 159655
+      },
+      "result": {
+        "kind": "unknown"
+      }
+    }
+  ]
+}
