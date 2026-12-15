@@ -3566,6 +3566,14 @@
       "result": "One-sided fixed-other-pad limit pins vacuum with explicit nonuniform reference ratio. Simultaneous equal pads maximize visible eigenvalue product, not necessarily a vacuum transition; positive four-state uniformly vacuum-gapped family has E/D tending to zero. Preserve mesh-first original folded calendar and same-H receiver, no new purification gate. B2/L5 unchanged.",
       "checks": 1104,
       "blob": "2856b549b47547a9aba1cd8657e42a55a5324d99"
+    },
+    "latestSignedQColumnCentreGB13": {
+      "entryHead": "0040354084c859304f3da9c159b804f4cc9992e0",
+      "scope": "SU2 original spatial-column center action; inherited BA93 moment and fixed physical mesh-first calendar; strong spatial interval only",
+      "paid": "Exact full center orbit conditional flux law, good-orbit max lift TV and signed Q derivative errors superpolynomial under BA91/93. No independent center signs, no truncation of continuous quotient.",
+      "remaining": "Actual continuous collective quotient signed response and full restoration/endpoint physical bound open. Weak interval not paid by this step. No new compulsory centre programme or all-group extension.",
+      "checks": 9371,
+      "blob": "5b748053b0f922a7d37ccf0be7790a9bcb0e4665"
     }
   },
   "latestTemporalAnchorShellAS20261215": {

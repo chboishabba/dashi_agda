@@ -1118,3 +1118,23 @@ mandatory purification, all-pairs floor or observer programme.
 1104 exact rational assertions PASS, executed blob
 2856b549b47547a9aba1cd8657e42a55a5324d99.
 B2/L5 open; both Clay flags false. No kernel, CI or physical gap.
+
+
+## GB13 — original SU2 signed Q center-column sector
+
+[Analytical owner](../physics/YMClayP408SignedQColumnCentre20261215.md).
+On actual 4D periodic Wilson law, time-constant spatial link centre
+flips preserve every temporal plaquette. Spatial flux distribution
+is on im(delta) with original complete temporal column scores.
+Inherited BA93 all-distinct weighted moment pays bad orbits;
+on good orbits unique maximizing flux, nonmaximal flux correction
+bounded by (1+exp(-sM))^Np-1. Exact normalized original orbit/max
+lift comparison pays complete signed Q and its coupling derivative
+errors superpolynomially for sqrt(beta)<=s<=beta on fixed-p
+mesh-first calendar, with BA91 polynomial marks. Continuous
+maximized-column score and complete normalized collective response
+retained; no sign/physical rate proved, weak interval not paid.
+SU2 only; no compulsory centre programme or new receiver.
+9371 exact local assertions PASS, executed blob
+5b748053b0f922a7d37ccf0be7790a9bcb0e4665.
+No full equilibrium, kernels, CI or physical gap. Both flags false.
