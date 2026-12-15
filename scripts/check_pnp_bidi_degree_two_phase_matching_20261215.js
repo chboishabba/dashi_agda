@@ -72,6 +72,51 @@ function engine(){
   if(z.status==="WITNESS"){ck(Array.isArray(z.x)&&z.x.length===k&&z.x.every(b=>b===0||b===1)&&F.every(a=>a.filter(([p,b])=>z.x[p]===b).length===1),"factor witness");return;}
   const g=graph(k,F);ck(g&&z.status==="REFUSED","factor refusal scope");const b=barrier(g.N,g.edges,z.barrier);ck(b.odd>z.barrier.length,"Tutte odd component inequality");return b;
  }
+
+ function exceptions(k,F){
+  const d=Array(k).fill(0);for(const a of F)for(const [p] of a)d[p]++;
+  return range(k).filter(p=>d[p]>2);
+ }
+ // Exact restriction by exceptional phase choices, then original
+ // signed exact-one unit closure. No new phase identifications.
+ function restrict(k,F,X,b,pay=()=>{}){
+  const x=Array(k).fill(-1);for(let i=0;i<X.length;i++)x[X[i]]=Number(b>>BigInt(i)&1n);
+  for(;;){let changed=false;const G=[];
+   for(const a of F){pay(1+a.length);const yes=a.filter(([p,v])=>x[p]===v).length,L=a.filter(([p])=>x[p]<0);
+    if(yes>1||yes===0&&!L.length)return {impossible:true};
+    if(yes===1||L.length===1){
+     for(const [p,v] of L){x[p]=yes===1?v^1:v;changed=true;}
+    }else G.push(L);
+   }
+   if(!changed)return {x,F:G};
+  }
+ }
+ function parameter(k,F,opt={}){
+  const X=exceptions(k,F),cap=opt.work??10000000,T={work:0,exceptional:X.length,leaves:0,unitRefusals:0,matchingRefusals:0,matchingWork:0},proof=[],stop=Symbol(),pay=(a=1)=>{if(a>cap-T.work)throw stop;T.work+=a;};
+  const out=(status,e={})=>({status,T,...e});
+  if(X.length>(opt.exceptionLimit??16))return out("UNKNOWN",{reason:"exception cap"});
+  try{
+   pay(k+F.reduce((s,a)=>s+1+a.length,0));
+   for(let b=0n;b<(1n<<BigInt(X.length));b++){
+    pay(1+X.length);T.leaves++;const g=restrict(k,F,X,b,pay);
+    if(g.impossible){T.unitRefusals++;proof.push({kind:"unit"});continue;}
+    const z=factors(k,g.F,{work:cap-T.work});pay(z.T.work);T.matchingWork+=z.T.work;
+    if(z.status==="UNKNOWN")return out("UNKNOWN",{reason:z.reason});
+    if(z.status==="REFUSED"){T.matchingRefusals++;proof.push({kind:"matching",barrier:z.barrier});continue;}
+    const x=g.x.map((a,p)=>a<0?z.x[p]:a);ck(F.every(a=>a.filter(([p,v])=>x[p]===v).length===1),"parameter witness");return out("WITNESS",{x});
+   }return out("REFUSED",{proof});
+  }catch(e){if(e===stop)return out("UNKNOWN",{reason:"cap"});throw e;}
+ }
+ function replayParameter(k,F,z){
+  if(z.status==="UNKNOWN")return;
+  if(z.status==="WITNESS"){replayFactors(k,F,z);return;}
+  const X=exceptions(k,F);ck(z.status==="REFUSED"&&Array.isArray(z.proof)&&BigInt(z.proof.length)===(1n<<BigInt(X.length)),"all exceptional assignments");
+  for(let i=0;i<z.proof.length;i++){
+   const g=restrict(k,F,X,BigInt(i)),p=z.proof[i];
+   if(p.kind==="unit")ck(g.impossible,"unit refusal");
+   else {ck(!g.impossible&&p.kind==="matching","matching leaf");replayFactors(k,g.F,{status:"REFUSED",barrier:p.barrier});}
+  }
+ }
  // Original live two-payer geometry + deterministic exact signed row
  // simplification. Keep complete occurrence incidence for reopening.
  function chart(C,n,bank,pins,pay=()=>{}){
@@ -101,9 +146,9 @@ function engine(){
   try{
    pay(n+C.length+bank.length);const g=chart(C,n,bank,pins,pay);
    if(g.impossible)return {status:"REFUSED",kind:"chart",T};
-   const z=factors(g.k,g.F,{work:cap-T.chartWork});T.matching=z.T;T.phases=g.k;T.factors=g.F.length;
+   const z=opt.parameter===true?parameter(g.k,g.F,{...opt,work:cap-T.chartWork}):factors(g.k,g.F,{work:cap-T.chartWork});T.matching=z.T;T.phases=g.k;T.factors=g.F.length;
    if(z.status==="UNKNOWN")return {...z,T};
-   if(z.status==="REFUSED")return {status:"REFUSED",kind:"matching",barrier:z.barrier,T};
+   if(z.status==="REFUSED")return opt.parameter===true?{status:"REFUSED",kind:"parameter",proof:z.proof,T}:{status:"REFUSED",kind:"matching",barrier:z.barrier,T};
    const W=g.V.filter(j=>((g.x[g.phase[j]]<0?z.x[g.phase[j]]:g.x[g.phase[j]])^g.sign[j])===1);
    ck(W.length===n/3&&new Set(W.flatMap(j=>C[j])).size===n&&pins.every(j=>W.includes(j)),"original endpoint");return {status:"WITNESS",W,T};
   }catch(e){if(e===stop)return {status:"UNKNOWN",reason:"chart cap",T};throw e;}
@@ -113,6 +158,7 @@ function engine(){
   if(z.status==="WITNESS"){ck(z.W.length===n/3&&new Set(z.W).size===z.W.length&&z.W.every(j=>bank.includes(j))&&pins.every(j=>z.W.includes(j))&&new Set(z.W.flatMap(j=>C[j])).size===n,"original witness");return;}
   const g=chart(C,n,bank,pins);ck(z.status==="REFUSED","status");
   if(z.kind==="chart"){ck(g.impossible,"original phase refusal");return;}
+  if(z.kind==="parameter"){ck(!g.impossible,"parameter chart");return replayParameter(g.k,g.F,{status:"REFUSED",proof:z.proof});}
   ck(z.kind==="matching"&&!g.impossible,"matching scope");return replayFactors(g.k,g.F,{status:"REFUSED",barrier:z.barrier});
  }
  // Original proof return: a cover contained in V would satisfy the
@@ -120,9 +166,10 @@ function engine(){
  // Optional bounded reopening shrinks this demand without assuming
  // recognition is monotone under enlarging the carrier.
  function acquire(C,n,bank,pins,opt={}){
+  ck(new Set(bank).size===bank.length&&bank.every(j=>Number.isInteger(j)&&j>=0&&j<C.length)&&new Set(pins).size===pins.length&&pins.every(j=>bank.includes(j))&&new Set(pins.flatMap(j=>C[j])).size===3*pins.length,"query scope");
   const P=new Set(pins.flatMap(j=>C[j])),V=bank.filter(j=>pins.includes(j)||C[j].every(r=>!P.has(r))),T={queries:0,work:0,reopened:0};
   const cap=opt.work??10000000;
-  function query(B){const q=solve(C,n,B,[],{work:Math.max(0,cap-T.work)});T.queries++;T.work+=q.T.chartWork+(q.T.matching?.work??0);replay(C,n,B,[],q);return q;}
+  function query(B){const q=solve(C,n,B,[],{...opt,work:Math.max(0,cap-T.work)});T.queries++;T.work+=q.T.chartWork+(q.T.matching?.work??0);replay(C,n,B,[],q);return q;}
   let B=V.slice(),q=query(B);
   if(q.status!=="REFUSED")return {...q,returnWork:T};
   for(const j of C.map((_,j)=>j).filter(j=>!B.includes(j)).slice(0,opt.reopen??0)){
@@ -136,7 +183,7 @@ function engine(){
   replay(C,n,cert.bank,[],cert.proof);
   return C.map((_,j)=>j).filter(j=>!cert.bank.includes(j));
  }
- return {factors,replayFactors,solve,replay,chart,acquire,verifyReturn};
+ return {factors,replayFactors,solve,replay,chart,acquire,verifyReturn,parameter,replayParameter,exceptions};
 }
 function controls(E){
  const ck=(x,m)=>{if(!x)throw Error(m)};let seed=369531,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n};
