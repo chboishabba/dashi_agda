@@ -324,8 +324,12 @@ data QualificationPlan : Set where
 
 qualificationPlan : Bool → Bool → Bool → Bool → QualificationPlan
 qualificationPlan false false true true = qualificationAdmit
+qualificationPlan false false false _ = qualificationHold
+qualificationPlan false false true false = qualificationHold
+qualificationPlan false true _ _ = qualificationHold
+qualificationPlan true false _ _ = qualificationHold
 qualificationPlan true true _ true = qualificationReopen
-qualificationPlan _ _ _ _ = qualificationHold
+qualificationPlan true true _ false = qualificationHold
 
 qualificationWriteNeedsFreshOrientation :
   ∀ (evidence payment fresh valid : Bool) →
@@ -356,3 +360,20 @@ qualificationAdmitNeedsAbsentEvidence false payment fresh valid proof = refl
 qualificationAdmitNeedsAbsentEvidence true false fresh valid ()
 qualificationAdmitNeedsAbsentEvidence true true fresh false ()
 qualificationAdmitNeedsAbsentEvidence true true fresh true ()
+
+
+-- Concrete negative control for the previous wrong order: a hidden first
+-- row consumes the single page slot if the limit is applied before scope.
+firstCatalogueRow : ∀ {A : Set} → List A → List A
+firstCatalogueRow [] = []
+firstCatalogueRow (x ∷ xs) = x ∷ []
+
+scopeBeforeFirstRetainsVisible :
+  firstCatalogueRow (scopedCatalogueRows (λ x → x) (false ∷ true ∷ []))
+  ≡ true ∷ []
+scopeBeforeFirstRetainsVisible = refl
+
+firstBeforeScopeErasesVisible :
+  scopedCatalogueRows (λ x → x) (firstCatalogueRow (false ∷ true ∷ []))
+  ≡ []
+firstBeforeScopeErasesVisible = refl
