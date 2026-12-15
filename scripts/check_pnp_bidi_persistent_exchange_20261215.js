@@ -103,7 +103,7 @@ function engine(){
   const s=source(C,n,X),depth=opts.depth??n/3,cap=opts.nodes??100000,mode=opts.mode??"guard",scan=opts.scan??24;
   ck(Number.isInteger(depth)&&depth>=0&&depth<=n/3,"depth");
   const Rset=new Set(R),proofs=[],exact=new Map(),buckets=Array.from({length:n},()=>[]),anchors=Array.from({length:n+1},()=>[]);
-  const T={nodes:0,choices:0,proofEdges:0,guards:0,exactHits:0,guardHits:0,guardChecks:0,guardWords:0,maxDepth:0,cap,depth,imported:0,importEdges:0,eligibleImported:0,importHits:0,backjumps:0,meetCalls:0,meetNodes:0,meetScans:0,meetEdges:0,meetRefusals:0,meetWitnesses:0,hitDP:0,hitRowsSaved:0,meetHitDP:0,meetHitRowsSaved:0};
+  const T={nodes:0,choices:0,proofEdges:0,guards:0,exactHits:0,guardHits:0,guardChecks:0,guardWords:0,maxDepth:0,cap,depth,imported:0,importEdges:0,eligibleImported:0,importHits:0,backjumps:0,meetCalls:0,meetNodes:0,meetScans:0,meetEdges:0,meetRefusals:0,meetWitnesses:0,hitDP:0,hitRowsSaved:0,meetHitDP:0,meetHitRowsSaved:0,weldCalls:0,weldNodes:0,weldRefusals:0,weldWitnesses:0,weldCuts:0,weldChecks:0,weldScans:0};
   const seed=opts.seed??369,hash=j=>Math.imul((j+1)^seed,0x9e3779b1)>>>0;
   function index(r,entry){
    if(mode==="guard")buckets[r].push(entry);
@@ -113,7 +113,7 @@ function engine(){
    }
   }
   if(opts.inventory){
-   const v=replay(C,n,X,{status:"UNKNOWN",result:{kind:"unknown"},proofs:opts.inventory,T:{depth}});
+   const v=replay(C,n,X,{status:"UNKNOWN",result:{kind:"unknown"},proofs:opts.inventory,T:{depth}},opts.endpointWeld);
    T.imported=v.guards;T.importEdges=v.edges;
    for(const p of opts.inventory){
     const id=proofs.length;proofs.push(p);
@@ -124,6 +124,14 @@ function engine(){
     index(p.r,entry);
    }
   }
+  // Fixed validated prefix: new mixed proofs can refer only to this earlier
+  // inventory. The outer DAG checker verifies it once, before replaying the
+  // conditioned endpoint proof, without recursively rechecking all ancestors.
+  const WELD=opts.endpointWeld,prior=proofs.slice(),priorCount=prior.length;
+  const facade=prefix=>({replay:(c,m,x,o)=>{
+   ck(c===C&&m===n&&x===X&&o.proofs===prefix&&o.status==="UNKNOWN","validated prefix identity");
+   return {guards:prefix.length,edges:0};
+  }});
   function store(P,r,steps,g){
    ck(!(g.pos&g.neg),"guard clash");const id=proofs.length;
    proofs.push({r,steps,pos:g.pos.toString(16),neg:g.neg.toString(16),rel:g.rel.toString(16),limit:g.limit,state:P.toString(16)});
@@ -140,6 +148,26 @@ function engine(){
     const b=mode==="guard"?buckets[r]:anchors[r];for(let k=b.length-1;k>=0&&k>=b.length-scan;k--){
      const g=b[k];T.guardChecks++;
      if(g.limit>=depth&&sub(g.pos,P)&&!(g.neg&P)&&sub(g.rel,D)){T.guardHits++;if(g.id<T.imported)T.importHits++;return {kind:"refused",id:g.id};}
+    }
+   }
+   // The backward endpoint consumes the retained forward inventory itself.
+   // A complete conditioned endpoint refusal transfers to any exterior
+   // tiling of the same paid rows, by the exact residual equivalence.
+   const we=opts.weldEvery??0,wt=opts.weldTotal??0;
+   if(WELD&&depth===n/3&&we>0&&Y.length>=(opts.weldMin??1)&&Y.length%we===0&&T.weldNodes<wt&&T.weldCalls<(opts.weldCalls??Infinity)){
+    T.weldCalls++;
+    const q=WELD.solve(C,n,X,prior,facade(prior),{pins:Y,nodes:Math.min(opts.weldCap??64,wt-T.weldNodes),escape:true,escapeOnly:true,escapeSplit:true,escapeLimit:opts.weldLimit??32,preferIncumbent:true});
+    T.weldNodes+=q.T.nodes;T.weldScans+=q.T.escapeScans+q.T.escapeSupportChecks+q.T.escapeRowChecks;
+    const v=WELD.replay(C,n,X,prior,facade(prior),q);T.weldCuts+=v.cuts;T.weldChecks+=v.checks;
+    if(q.status==="WITNESS"){
+     let p=q.proof;while(p.kind==="branch"||p.kind==="escape-split")p=p.children.at(-1).proof;
+     const W=p.W,ext=W.filter(j=>!X.includes(j));ck(W.length===n/3&&new Set(W.flatMap(j=>C[j])).size===n,"weld witness");T.weldWitnesses++;return {kind:"witness",W,Y:ext};
+    }
+    if(q.status==="REFUSED"){
+     const id=proofs.length,r=[...ids(U)][0],neg=(bit(n)-1n)^P,entry={id,pos:P,neg,rel:0n,limit:n/3};
+     proofs.push({kind:"welded",r,steps:[],pos:P.toString(16),neg:neg.toString(16),rel:"0",limit:n/3,state:P.toString(16),baseCount:priorCount,endpoint:q});
+     T.guards++;T.guardWords+=n;T.weldRefusals++;
+     if(mode!=="none")exact.set(P,entry);index(r,entry);return {kind:"refused",id};
     }
    }
    // Only an independently replayable full backward refusal or original
@@ -207,7 +235,7 @@ function engine(){
   return {status:result.kind==="witness"?"WITNESS":result.kind==="refused"?"REFUSED_AT_DEPTH":"UNKNOWN",result,proofs,T};
  }
  // Set-based checker verifies the guard derivation DAG without search or bitset operations.
- function replay(C,n,X,out){
+ function replay(C,n,X,out,Weld){
   const depth=out.T.depth;ck(Number.isInteger(depth)&&depth>=0&&depth<=n/3,"depth");
   source(C,n,X);const S=C.map(c=>new Set(c)),owner=Array(n).fill(-1),inc=new Set(X);
   for(const j of X)for(const r of C[j])owner[r]=j;
@@ -216,6 +244,18 @@ function engine(){
   const parsed=h=>new Set(ids(BigInt("0x"+h))),G=[];let edges=0;
   for(let i=0;i<out.proofs.length;i++){
    const p=out.proofs[i],r=p.r;ck(Number.isInteger(r)&&r>=0&&r<n,"pivot");
+   if(p.kind==="welded"){
+    const receiver=Weld||(typeof require==="function"?require("./check_pnp_bidi_endpoint_guard_weld_20261215.js"):null);
+    ck(receiver&&Number.isInteger(p.baseCount)&&p.baseCount>=0&&p.baseCount<=i,"weld prior DAG");
+    const prefix=out.proofs.slice(0,p.baseCount),P=parsed(p.state),neg=parsed(p.neg),pos=parsed(p.pos);
+    ck(p.limit===n/3&&p.rel==="0"&&same(P,pos)&&P.size%3===0&&P.size+neg.size===n&&disjoint(P,neg)&&[...P,...neg].every(r=>r>=0&&r<n)&&neg.has(r),"weld exact carrier");
+    const q=p.endpoint;ck(q.status==="REFUSED"&&Array.isArray(q.pins)&&q.pins.every(j=>!inc.has(j)),"weld original pins");
+    const paid=q.pins.flatMap(j=>C[j]);ck(paid.length===P.size&&same(new Set(paid),P),"weld paid rows");
+    const v=receiver.replay(C,n,X,prefix,{replay:(c,m,x,o)=>{
+     ck(c===C&&m===n&&x===X&&o.proofs===prefix&&o.status==="UNKNOWN","weld validated prefix");return {guards:prefix.length,edges:0};
+    }},q);
+    G.push({pos,neg,rel:new Set(),limit:n/3});edges+=v.checks+v.cuts;continue;
+   }
    if(p.kind==="endpoint"){
     const v=replayBackward(C,n,p.endpoint),g=v.g,P=parsed(p.state);
     ck(p.limit===n/3&&p.rel==="0"&&same(g.pos,parsed(p.pos))&&same(g.neg,parsed(p.neg))&&p.endpoint.proofs[p.endpoint.result.id].r===r,"endpoint guard");
