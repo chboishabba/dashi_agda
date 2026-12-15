@@ -1138,3 +1138,14 @@ SU2 only; no compulsory centre programme or new receiver.
 9371 exact local assertions PASS, executed blob
 5b748053b0f922a7d37ccf0be7790a9bcb0e4665.
 No full equilibrium, kernels, CI or physical gap. Both flags false.
+
+## GB14 — optimized centre-sector threshold (optional GB13 refinement)
+
+[GB14 owner](../physics/YMClayP408SignedQColumnCentre20261215.md#gb14--optimized-fixed-threshold-and-single-full-law-acceptance).
+Any fixed s0>J_*/theta suffices under inherited BA93 and BA91; exact
+full-law acceptance with tied flux correction gives TV<=B0+B1.
+Centre error paid on [s0,beta], not the entire weak interval or
+continuous collective signed response. Direct endpoint alternative
+unchanged. 1091 exact rational assertions PASS, executed blob
+695c635db28c43b16fd6c8de1f99cf30d55dcda3. No new gate, kernel,
+CI or physical gap. Both flags false.

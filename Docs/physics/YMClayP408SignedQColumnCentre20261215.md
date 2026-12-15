@@ -151,3 +151,67 @@ test finite algebra and incidence, not original continuous Wilson
 equilibrium, the inherited moment theorem or the physical signed
 quotient estimate. No formal kernel, CI or independent acceptance.
 Both Clay flags false.
+
+
+## GB14 — optimized fixed threshold and single full-law acceptance
+
+15 December 2026. Entry 59582220 mergeable on inspection. Johl
+Brown / DASHI, ChatGPT-assisted. Reuse GB13 and inherited BA91/93;
+standard exponential Markov and elementary acceptance/mixture
+identity. Original source/donor and prior mathematical attribution
+unchanged. The 12-edge 6-face test cube in GB13 is the open cube
+boundary, not the entire periodic spatial torus.
+
+For any fixed 0<alpha<1 define good orbits by existence of a lift
+with all T_P>=alpha M. Markov and union give
+ B0<=min(1,Np exp(-M[theta s(1-alpha)-J_*])).
+On a good orbit the unique maximizing flux costs a penalty
+>=2 alpha M per negative face for other fluxes; hence
+ B1<=(1+exp(-2 alpha s M))^Np-1.
+For any fixed s0>J_*/theta (J_*>=0), choose
+ alpha=(1-J_*/(theta s0))/2.
+Uniformly for s>=s0, theta s(1-alpha)-J_* >=
+(theta s0-J_*)/2>0 and 2 alpha s>=s0-J_*/theta>0.
+This improves the sufficient fixed lower threshold of GB13
+from 2 J_*/theta to J_*/theta (strict inequality; not a critical
+coupling or a necessary threshold). Both errors remain
+superpolynomial at fixed p with polynomial Np, M~p/a,
+beta~log(1/a). At s<=J_*/theta this moment/Markov argument
+does not give a positive bad-orbit exponent for any alpha>0;
+no no-go for a different argument. In particular no extension
+to the shrinking PM16/19 weak-spatial anchor follows.
+
+Sharper full-law comparison: let k(O) be the number of
+maximizing FLUXES (not raw transforms; each flux has the
+same number of preimages), and S_s(O)=sum_sigma exp(s(A_sigma-A_*)).
+Accept a raw configuration with probability
+ a(U)=1_{A_sp(U)=A_*(O)}/k(O).
+The exact conditional acceptance probability is 1/S_s(O)=r_s.
+The accepted orbit law is the maximized quotient of GB13;
+the conditional accepted raw lift is uniform among all
+maximizers, with the kernel preimages preserved. Thus, with
+ z=E_mu a=E_nu r_s>0, the accepted probability is exactly
+ mu_s^star=a mu_s/z. If z<1 let mu_rej=(1-a)mu_s/(1-z).
+The probability mixture mu_s=z mu_s^star+(1-z)mu_rej gives
+ TV(mu_s,mu_s^star)<=1-z<=B0+B1, including tied frustrated
+orbits (where loss is bounded by 1). At z=1 the laws coincide.
+No split marginal/lift TV or denominator needed. Therefore
+ |Q-Q^star|<=2 B_Q (B0+B1),
+ |partial_s Q-partial_s Q^star|<=6 B_Q M Np (B0+B1).
+Retain fixed original marks, same base, and all continuous
+quotient terms; derivative formula only at fixed mesh and
+s>0, not differentiation of a mesh-dependent bound.
+For fixed p, integral of this error over [s0,beta] is
+superpolynomial by BA91 and logarithmic beta. This reduces
+the unprocessed lower interval for this optional centre payment
+to a bounded interval [s_*,s0]; it does not pay continuous
+collective response even on [s0,beta]. B2/L5 unchanged;
+no compulsory centre or weak-interval programme. A direct
+endpoint proof does not need the restoration interval.
+1091 exact rational assertions PASS in
+scripts/check_ym_centre_threshold_acceptance.py, executed blob
+695c635db28c43b16fd6c8de1f99cf30d55dcda3. 96 finite weighted
+orbit controls include tied maxima, equal raw preimages and
+mixture, signed covariance and optimized threshold checks.
+No continuous equilibrium, kernel, CI or physical gap.
+Both Clay flags false.

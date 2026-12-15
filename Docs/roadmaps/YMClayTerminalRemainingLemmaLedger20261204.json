@@ -3574,6 +3574,13 @@
       "remaining": "Actual continuous collective quotient signed response and full restoration/endpoint physical bound open. Weak interval not paid by this step. No new compulsory centre programme or all-group extension.",
       "checks": 9371,
       "blob": "5b748053b0f922a7d37ccf0be7790a9bcb0e4665"
+    },
+    "latestCentreThresholdGB14": {
+      "entryHead": "59582220d53a450b296b239c89399a9999066e6a",
+      "scope": "SU2 inherited BA91/93, fixed physical mesh-first",
+      "result": "Optimized good-column cutoff admits any fixed s0>J_*/theta; full-law acceptance with reciprocal maximizing-flux multiplicity yields TV<=B0+B1. Bounded lower interval still unpaid, continuous collective signed response open on entire path; no mandatory centre programme.",
+      "checks": 1091,
+      "blob": "695c635db28c43b16fd6c8de1f99cf30d55dcda3"
     }
   },
   "latestTemporalAnchorShellAS20261215": {
