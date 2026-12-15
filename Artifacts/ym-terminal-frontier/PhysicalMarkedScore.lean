@@ -99,4 +99,9 @@ theorem starEnergyUpper (B t z : ℝ) (h : z^2 ≤ t) :
 theorem homogeneousContactCancellation (D E r c : ℝ)
     (h : E=r*D) : c*E-r*(c*D)=0 := by rw [h]; ring
 
+/-- PM13 moving-product ratio numerator; conditional integration
+and the physical bound remain separate analytical obligations. -/
+theorem conditionalRatioNumerator (R a b da db c e : ℝ) :
+    (e + db) - R*(c + da) = (e-R*c)+(db-R*da) := by ring
+
 end DASHI.YM.PhysicalMarkedScore

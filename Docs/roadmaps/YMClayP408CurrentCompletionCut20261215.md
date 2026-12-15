@@ -388,3 +388,23 @@ resolve D; preserve failure and do not report ratios or infer
 equilibrium/mixing. Existing scalar Lean source kernel unchecked.
 No CI/master mutation or independent acceptance; both Clay
 flags false.
+
+
+## 15. 15 December — PM13 exact conditional original-midpoint evaluation
+
+Continue [PM10–13](../physics/YMClayP408PhysicalMarkedScore20261215.md)
+at d9c7c71e. Reuse one literal independent spatial link colour:
+separated slice products factor conditionally, retain both
+moving marks and complete conditioned score. Exact fundamental
+and adjoint Bessel moments include the transverse derivative
+and zero-staple limit. The six-colour average has a rigorous
+equilibrium variance upper bound for the raw signed product,
+not for mixing/ratio. Correct PM12 direct lag-five proxy to
+actual periodic midpoint (original bridge was midpoint).
+206 floating continuous quadrature/field checks PASS; exact
+executed source blob 7cfa3ca36f95c1e9f83b61faaec9689d9a43176e.
+Actual 12x4^3 finite diagnostic at beta=s=2.4 remains noise
+dominated; no signed physical margin inferred. No additional
+mandatory gate; B2/L5 OPEN, both Clay flags false. Scalar
+Lean source unchecked; no CI/master mutation/independent
+acceptance.

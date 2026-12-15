@@ -591,3 +591,90 @@ the mathematical sense or a uniform continuum estimate.
 Preserve the failed diagnostic rather than promoting it.
 Scalar Lean algebra source appended, kernel unchecked.
 No CI/master mutation or independent acceptance.
+
+
+## PM13. Exact original-colour moving-mark and midpoint integration
+
+Continue PM10–12 at d9c7c71e. Reuse original nonincident colour
+conditioning, P.44, P.46, CA6 and TG177. Standard SU2 one-link
+conditional Haar moments, Bessel identities, Rao–Blackwellization
+and differentiation of a normalized conditional law are prior
+mathematics. Retain original Wilson/Balaban, JMD, donor and
+reviewer provenance. This is an exact source evaluation method
+for the existing response, not an additional required theorem.
+
+Fix ONE spatial direction and parity colour C. Every plaquette
+contains at most one C link, and the full original conditional
+law given the exterior is a product of literal six-staple
+densities proportional to exp(U_e dot r_e). Each conditional
+spatial slice mark f_t=E[H_t|outside C] depends only on the
+exterior, and f_t'=Cov(H_t,A|outside C) is its complete moving
+derivative; retain the temporal staples in r_e. For separated
+distinct slices t,t+k their C links are disjoint, so
+E[H_t H_(t+k)|outside C]=f_t f_(t+k) exactly. No assertion
+of independence of the exterior or of different colours.
+For N=2L, L>2b and even b, let C(k) be the original
+time-averaged two-point function (not necessarily centered;
+the constant cancels). The actual midpoint D uses weights
+(0,1,-2,1,0), E uses (1,-4,6,-4,1) at L+jb, j=-2..2.
+Conditional evaluation of their same signed products gives
+F_D,F_E, with exactly E F_D=D, E F_E=E. The complete spatial
+derivative is Cov(F,A_C)+E F', A_C=E[A|outside C]; F' uses
+both moving factors f'_t f_(t+k)+f_t f'_(t+k). In particular,
+R'= [Cov(F_E-R F_D,A_C)+E(F_E'-R F_D')]/D at D>0,
+with the original instantaneous R held fixed. This is the
+same PM11 response by conditioning the original law, not
+an estimate of its favourable sign.
+
+For a literal plaquette trace x=U dot v with unit exterior
+staple v, let t=|r|, n=r/t, z=n dot v, m=I2(t)/I1(t),
+q=m/t. Then E[x]=m z, E[x^2]=q+(1-4q)z^2 and the adjoint
+normalized trace mean is (4 E[x^2]-1)/3. For r'=r_s
+the four spatial staples, t'=n dot r', z'=(r' dot v-z t')/t,
+m'=1-3m/t-m^2 as a derivative with respect to t, q'=(m'-q)/t.
+Thus the coupling derivatives are explicit including the
+angular term. At r=0 use E[x]=0, E[x^2]=1/4, coupling
+derivatives r' dot v/4 and 0. These are exact analytic
+conditional expectations, numerical Bessel evaluation is
+not a rigorous enclosure. In particular no need to sample
+the eliminated colour or discard its moving score contacts.
+
+For any fixed colour conditional product W_C=E[W|outside C],
+Var(W_C)<=Var(W). For the average of the six spatial colour
+estimators Var(mean_C W_C)<=mean_C Var(W_C)<=Var(W) by
+pointwise Jensen on the centered estimators. No independence
+of the six estimators is assumed. This is a variance bound
+under the exact original equilibrium law, not a bound on
+the autocorrelation time or the Monte Carlo error of the
+ratio/derivative. For the latter use full conditional score
+and moving mark formula, not a product of separately
+averaged colours.
+
+PM12's direct lag-five diagnostic was NOT the BC5 periodic
+midpoint on N=16. Its force identity remains valid but its
+D/E columns were signed correlation proxies only. The
+reflected bridge diagnostic used the correct midpoint.
+Correct that description here; retain both original records.
+
+Local checker scripts/check_ym_marked_conditional_response.py
+blob 7cfa3ca36f95c1e9f83b61faaec9689d9a43176e, executed
+206 continuous one-link quadrature / full-field checks,
+maximum reported quadrature/finite-difference discrepancy
+4.673e-11 (not interval verified); tests zero staple,
+transverse angular derivative, original exterior invariance,
+all six spatial colours and full signed response derivative.
+Actual 12x4^3 periodic continuous SU2, s=beta=2.4, u=v=1,
+b=2, seed 408, 200 burn and 300 retained sweeps, on the same
+existing heatbath implementation. Raw fundamental D
+-4.3019e-5 (descriptive block SE 4.1612e-5), conditioned
+-1.0050e-5 (SE 2.6910e-5). Raw adjoint D -5.5514e-5
+(SE 8.1965e-5), conditioned -2.6422e-6 (SE 4.4379e-5).
+Fundamental E conditioned 2.7965e-5 (SE 1.0765e-4),
+adjoint E 7.9926e-6 (SE 1.7456e-4). No denominator resolved;
+no ratio or favourable sign reported. The derivative
+estimates also remain noise-dominated. These observations
+neither certify mixing nor support an asymptotic physical
+rate. Preserve exact analytic evaluation and the failed
+diagnostic. L5.b/c remain OPEN, both Clay flags false.
+No added compulsory gate, CI, master mutation or kernel
+acceptance.
