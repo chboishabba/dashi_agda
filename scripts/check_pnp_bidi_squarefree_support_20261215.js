@@ -6,7 +6,7 @@ function engine(W,E){
  // Exact original full-row coefficient quotient: x_r^2=0.
  // Weighted zero-suppressed decision DAG over square-free monomials.
  function count(C,n,B=range(C.length),P=[],opt={}){
-  const cap=opt.work??2000000,limit=opt.nodeLimit??100000,stop=Symbol(),T={work:0,rank:null,order:[],nodes:0,terminalNodes:0,addCalls:0,joinCalls:0,splitCalls:0,memoHits:0,overlapCuts:0,eliminated:0,maxScope:0,completed:false};
+  const cap=opt.work??2000000,limit=opt.nodeLimit??100000,stop=Symbol(),T={work:0,rank:null,order:[],nodes:0,terminalNodes:0,addCalls:0,joinCalls:0,splitCalls:0,memoHits:0,overlapCuts:0,eliminated:0,maxScope:0,completed:false,allocated:0,peakNodes:0,compactions:0,lastLive:0,reclaimed:0};
   function pay(v=1){if(v>cap-T.work)throw stop;T.work+=v;}
   const out=(status,e={})=>({status,T,...e});
   try{
@@ -18,7 +18,7 @@ function engine(W,E){
    const ord=opt.rowOrder??U;
    ck(ord.length===U.length&&new Set(ord).size===U.length&&ord.every(r=>idx.has(r)),"row order");
    const pos=new Map(ord.map((r,i)=>[r,i])),N=[],terms=new Map(),unique=new Map(),adds=new Map(),joins=new Map(),splits=new Map();
-   function push(v){pay();if(N.length>=limit)throw stop;N.push(v);T.nodes=N.length;return N.length-1;}
+   function push(v){pay();if(N.length>=limit)throw stop;N.push(v);T.nodes=N.length;T.allocated++;T.peakNodes=Math.max(T.peakNodes,T.nodes);return N.length-1;}
    function terminal(v){pay();const k=v.toString();if(terms.has(k))return terms.get(k);const j=push({v:Infinity,c:v});terms.set(k,j);T.terminalNodes++;return j;}
    const Z=terminal(0n),O=terminal(1n);
    function node(v,l,h){pay();if(h===Z)return l;ck(N[l].v>v&&N[h].v>v,"ordered DAG");const k=v+":"+l+":"+h;if(unique.has(k))return unique.get(k);const j=push({v,l,h});unique.set(k,j);return j;}
@@ -32,12 +32,26 @@ function engine(W,E){
     let z;if(N[a].v>v)z=[a,Z];else if(N[a].v===v)z=[N[a].l,N[a].h];else{const [l,h]=split(N[a].l,v),[s,t]=split(N[a].h,v);z=[node(N[a].v,l,s),node(N[a].v,h,t)];}splits.set(k,z);return z;}
    function monomial(S){let a=O;for(let i=S.length-1;i>=0;i--)a=node(S[i],Z,a);return a;}
    function finish(count){
-    T.completed=true;const q=out("COUNT",{kind:"coefficient",count:count.toString()});
+    const q=out("COUNT",{kind:"coefficient",count:count.toString()});
     if(opt.proof){pay(N.length+adds.size+joins.size+splits.size);q.proof={rowOrder:ord,nodes:N.map(a=>a.v===Infinity?["t",a.c.toString()]:["n",a.v,a.l,a.h]),adds:[...adds],joins:[...joins],splits:[...splits]};}
-    return q;
+    T.completed=true;return q;
    }
    let F=g.V.map(j=>{const S=C[j].map(r=>pos.get(r)).sort((a,b)=>a-b);return {S,a:plus(O,monomial(S))};});
    const alive=new Set(range(U.length));let scalar=O;
+   function compact(){
+    // Between complete buckets only. Every in-flight operation has
+    // finished. Retain the exact root DAGs, clear stale memo identities.
+    const keep=new Set([Z,O]),todo=F.map(f=>f.a).concat(scalar);
+    while(todo.length){pay();const a=todo.pop();if(keep.has(a))continue;keep.add(a);if(N[a].v!==Infinity)todo.push(N[a].l,N[a].h);}
+    T.lastLive=keep.size;
+    if(keep.size*4>=N.length*3)return;
+    const old=N.slice(),remap=new Map();pay(old.length);N.length=0;terms.clear();unique.clear();adds.clear();joins.clear();splits.clear();
+    for(let i=0;i<old.length;i++)if(keep.has(i)){const a=old[i],j=a.v===Infinity?terminal(a.c):node(a.v,remap.get(a.l),remap.get(a.h));remap.set(i,j);}
+    ck(remap.get(Z)===Z&&remap.get(O)===O,"constants");
+    for(const f of F){pay();f.a=remap.get(f.a);}scalar=remap.get(scalar);
+    T.compactions++;T.reclaimed+=old.length-N.length;
+   }
+
    while(alive.size){
     const post=new Map([...alive].map(v=>[v,[]]));for(const f of F)for(const v of f.S){pay();post.get(v).push(f);}
     let v=-1,best=null;
@@ -53,6 +67,7 @@ function engine(W,E){
     for(const f of a){const [l,h]=split(f.a,v);H=plus(join(H,l),join(L,h));L=join(L,l);}
     if(H===Z)return finish(0n);
     if(S.length)F.push({S,a:H});else scalar=join(scalar,H);
+    if(opt.compact&&!opt.proof&&N.length>=(opt.compactThreshold??Math.floor(limit/3)))compact();
    }
    ck(F.length===0&&N[scalar].v===Infinity,"closed original rows");
    return finish(N[scalar].c);
