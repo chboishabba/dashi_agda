@@ -14,7 +14,7 @@ function engine(){
   const s=source(C,n,X),depth=opts.depth??n/3,cap=opts.nodes??100000,mode=opts.mode??"guard",scan=opts.scan??24;
   ck(Number.isInteger(depth)&&depth>=0&&depth<=n/3,"depth");
   const Rset=new Set(R),proofs=[],exact=new Map(),buckets=Array.from({length:n},()=>[]),anchors=Array.from({length:n+1},()=>[]);
-  const T={nodes:0,choices:0,proofEdges:0,guards:0,exactHits:0,guardHits:0,guardChecks:0,guardWords:0,maxDepth:0,cap,depth,imported:0,importEdges:0,eligibleImported:0,importHits:0};
+  const T={nodes:0,choices:0,proofEdges:0,guards:0,exactHits:0,guardHits:0,guardChecks:0,guardWords:0,maxDepth:0,cap,depth,imported:0,importEdges:0,eligibleImported:0,importHits:0,backjumps:0};
   const seed=opts.seed??369,hash=j=>Math.imul((j+1)^seed,0x9e3779b1)>>>0;
   function index(r,entry){
    if(mode==="guard")buckets[r].push(entry);
@@ -64,6 +64,16 @@ function engine(){
    for(const q of ordered){
     const out=visit(q.next,P|s.M[q.j],D|q.d,Y.concat(q.j));
     if(out.kind!=="refused")return out;
+    // A child guard may already refute the parent without using the
+    // chosen payment. Then the complete child derivation is a parent proof.
+    if(opts.backjump!==false){
+     const g=proofs[out.id],pos=BigInt("0x"+g.pos),neg=BigInt("0x"+g.neg),rel=BigInt("0x"+g.rel);
+     if(g.limit>=depth&&sub(pos,P)&&!(neg&P)&&sub(rel,D)){
+      T.backjumps++;
+      if(mode!=="none")exact.set(P,{id:out.id,pos,neg,rel,limit:g.limit});
+      return out;
+     }
+    }
     selected.set(q.j,out.id);
    }
    let pos=0n,neg=bit(pivot),rel=s.owner[pivot]<0?0n:bit(s.owner[pivot]),limit=n/3;const steps=[];
