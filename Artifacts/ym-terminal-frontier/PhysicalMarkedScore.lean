@@ -181,4 +181,19 @@ theorem movingDistinctContact (f g lf lg wf wg k : ℝ) :
     -k*(wf*lf*f*g+wg*lg*f*g) +
       k*(wf*lf*f*g+wg*lg*g*f) = 0 := by ring
 
+
+
+/-- PM20: temporal Casimir damping cannot increase the
+backward scalar exponent. -/
+theorem backwardCasimirBudget (csp ct isp it : ℝ)
+    (hct : 0 ≤ ct) (hit : 0 ≤ it) :
+    csp*isp-ct*it ≤ csp*isp := by
+  linarith [mul_nonneg hct hit]
+
+/-- PM21: if the resultant pairing is at most one,
+the four spatial deficits cost at least three.
+Quaternion realization and conditional law are analytical. -/
+theorem cancellingStapleDeficit (z : ℝ) (hz : z ≤ 1) :
+    3 ≤ 4-z := by linarith
+
 end DASHI.YM.PhysicalMarkedScore

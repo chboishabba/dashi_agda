@@ -536,3 +536,19 @@ cap guards; general growing calibrated words are not promoted.
 written, kernel unchecked. The surviving signed collective
 physical margin and its uniformity remain L5.b/c OPEN. Both
 Clay flags false; no change to separate A/C or acceptance scopes.
+
+
+### PM19–21 (entry 02b3a862)
+
+[Existing PM owner](../physics/YMClayP408PhysicalMarkedScore20261215.md):
+all-group original interacting weak-spatial interval via heat
+minorization of the actual Wilson convolution; reverse PM18
+transport begins at its proved endpoint s_*, allowing spatial
+Casimir budget O(beta^2/log beta) with polynomial component caps
+and original support guards. Explicit original SU2 frozen
+exterior proves worst-case column influence near one per
+opposite neighbour at isotropy. Do not require worst-boundary
+contraction there: annealed witness-relative collective
+exclusion is the actual B2/L5.b/c target. No dense-word
+promotion, no new compulsory gate. 1624 exact local checks
+PASS, scalar Lean source unchecked. Both Clay flags false.

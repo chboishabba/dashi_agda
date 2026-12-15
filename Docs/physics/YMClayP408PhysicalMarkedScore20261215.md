@@ -1168,3 +1168,179 @@ and incidence checks on side-three periodic 4D graph, symbolic
 mixed-contact cancellation. These are not full continuous Wilson
 equilibrium, an isotropic bound, or a kernel proof. Scalar Lean
 identities source-written, kernel unchecked. Both Clay flags false.
+
+
+## PM19–21. All-group column anchor, later backward transport, and a strong-path obstruction
+
+15 December 2026, entry 02b3a862. Extend PM16–18 on the original
+Wilson/BA91/94 and P.408/TG143 calendar. Classical compact heat
+kernel Gaussian bounds and long-time convergence (e.g. Choulli,
+Kayser, Ouhabaz, doi:10.1017/S0004972715000611), binomial
+convolution, conditional bridge coupling and Haar invariance are
+prior mathematics. Preserve Wilson/Balaban, JMD and donor/reviewer
+provenance. The new source-specific applications are the general
+group block anchor, reverse transport initiated at that anchor,
+and an actual frozen-exterior obstruction to worst-case comparison.
+No additional mandatory theorem or physical gap is claimed.
+
+### PM19. All-group original interacting weak interval
+
+Fix a compact connected G with a faithful finite-dimensional
+unitary representation, its normalized trace deficit d_rho and
+an invariant Riemannian metric. Faithfulness and the injective
+differential give a unique zero of d_rho at identity and quadratic
+comparison with squared geodesic distance (local Taylor and
+compactness away from identity). Thus Z_beta is comparable to
+beta^(-dim G/2) for beta>=1. The normalized central Wilson density
+k_beta has sup <=C_G beta^(dim G/2). The standard compact Gaussian
+heat upper bound p_t(g)<=C t^(-dim G/2) exp(-dist(1,g)^2/(C't))
+for 0<t<=1 (Haar probability convention) yields, by choosing
+tau>0 sufficiently small, k_beta>=theta p_(tau/beta) pointwise
+for fixed 0<theta<1. Define q=(k_beta-theta p)/(1-theta).
+It is a nonnegative central probability density with sup
+<=C_G beta^(dim G/2). The heat kernel is used only for this
+comparison, not as the physical transfer.
+
+Central convolution commutes, so k_beta^(*m) is the exact
+binomial mixture of p_(j tau/beta)*q^(*(m-j)), with the zero
+powers interpreted as delta identity. Choose T so ||p_t-1||inf
+<=1/8 for t>=T, using compact connected heat convergence.
+For j>=theta m/2 and m>=2T beta/(theta tau), the mixture term
+has sup deviation <=1/8 by convolution contraction. Each
+remaining term has sup deviation <=C_G beta^(dim G/2)+1,
+since at least one factor is p or q, both with this sup cap.
+Its binomial probability is <=exp(-theta m/8) by the usual
+Chernoff lower tail. Choosing m=ceil(C_G beta) sufficiently
+large makes the total bad contribution <=1/8 uniformly beta>=1.
+Therefore 3/4<=k_beta^(*m)<=5/4.
+
+Open temporal transports at fixed actual temporal links are
+absorbed by Haar coordinate changes, with closing twists
+retained as in PM16. The four spatial trace weights per
+column site still lie in [exp(-4s),exp(4s)] for the normalized
+faithful trace. Thus PM16 B–C, including the two-directed
+bridge coupling, the arbitrary future message bound and
+the literal column-update proof, apply with this m.
+For s_* =1/(256m), gamma=log(4/3)/m, the same full row budget
+12 tanh(s)(1+8m)<=108/256<1/2 holds. Conditional covariance
+bound 18 B_F B_G |S_F| exp(-gamma d) follows on the original
+frozen temporal law and original periodic graph. Restore
+the actual temporal marginal using the existing holonomy.1
+translation identity for the admitted gauge-invariant
+translated marks, not for arbitrary time-dependent functions
+of the temporal links. With polynomial mark and support caps,
+beta comparable to log(1/a), and positive physical blanks,
+the complete signed D_s,E_s are superpolynomially small
+throughout 0<=s<=s_* in the mesh-first order. This is an
+all-group extension of the interacting anchor only.
+
+### PM20. Reverse transport from the last proved anchor
+
+Use PM18 with u=1 but only on [s_*,beta], as required by
+the actual backward crossing. On a simultaneous link
+Laplacian eigencomponent with nonnegative summed spatial
+and temporal Casimir values C_sp,C_t, the backward multiplier is
+
+ exp(C_sp I_sp(s) - C_t I_t(s)),
+ I_sp(s)=int_s^beta dr/[4r(8r+4beta+Lambda)],
+ I_t(s)=log(beta/s)/[4(12beta+Lambda)].
+
+The temporal contribution is damping, not an additional
+amplification. I_sp(s)<=log(beta/s_*)/(16beta)
+=O_G(log(2+beta)/beta) on this interval. In particular
+C_sp<=C beta^2/log(2+beta) costs at most exp(O_G(beta)),
+hence a polynomial in 1/a on the admitted logarithmic
+calendar. If the sum of endpoint eigencomponent sup caps
+and the support cardinality are polynomial, the transported
+mark has the same type of cap uniformly on this interval.
+The exact primitive for I_sp is
+log(r/(8r+4beta+Lambda))/(4(4beta+Lambda)).
+Components with temporal damping may satisfy the exact
+exponent budget even without this sufficient spatial cap.
+No bound on arbitrary infinite expansions or macroscopic
+growing Casimir words follows.
+
+Apply PM19 at s_* with H_s* frozen at its actual transported
+value, with original translated support/positivity guards.
+For an admitted positive mesh-first endpoint D_beta,
+epsilon=D_beta/16, this yields R_s*=1+o(1).
+No tiny polynomial s_min, no backwards transport to zero,
+and no common microscopic Casimir are required.
+The exact PM18 covariance identity therefore forces the
+same last passage from 1/2 to 1/4 wholly in (s_*,beta]
+on a sufficiently soft endpoint. Its integral is log 2.
+This broadens the admitted mark class on this route;
+it does not exclude the crossing.
+
+### PM21. Reverse-solve against the actual worst-case column obstruction
+
+Defining SU2, nonaliased original periodic 3+1 lattice
+(side >=3), fix all temporal links to identity and freeze
+all other spatial columns. The selected column's original
+temporal factor is the nearest-neighbour central convolution
+on its actual cyclic history. Each time has four spatial
+staples. The four opposite parallel links are distinct,
+and can realize arbitrary four unit quaternions as staples
+by setting the connecting transverse links to identity.
+Choose the exterior at every time other than r to give
+staples 1,-1,i,-i, so their total field is zero. At r,
+three fixed unit quaternions are
+1, -1/2+(sqrt(3)/2)i, -1/2-(sqrt(3)/2)i;
+they sum to zero. The remaining staple can be changed
+from +1 to -1 by changing ONE opposite parallel link.
+The other selected-column fields do not change. This
+uses only legitimate frozen raw links of the original
+Wilson action, not independent plaquette variables.
+The conditional column has spatial weight exp(+-s Re q_r).
+
+Without this single site field the exact periodic column
+law has Haar marginal at r: simultaneous left translation
+of all entries preserves all nearest-neighbour factors.
+Therefore in the two exteriors the actual conditional
+marginal at r is exactly proportional to exp(+-s Re q)
+against Haar. Its TV distance tends to one as s->infty.
+For example under the positive law the mass of Re q<=0
+is <= C s^(3/2) exp(-s) for s>=1, by the compact SU2
+Laplace lower bound on the normalizer; reflection gives
+the negative law. TV >=1-2 C s^(3/2) exp(-s).
+The full-column TV is at least the one-site TV.
+Every one of the four distinct opposite-link neighbours
+admits this construction separately. All conditional
+densities and these TV values are continuous at finite
+s,beta; the full-support original exterior law gives
+the same essential-supremum obstruction by approximation.
+Consequently a worst-case site-influence row sum with
+these four entries cannot be <1 at isotropy beta->infty,
+even using the full temporal column. This is not a
+counterexample to actual Wilson clustering or the gap.
+
+The obstructing exteriors themselves are energetically
+unusual: if the spatial staple resultant has norm <=1,
+then the four original spatial deficits sum to at least 3
+for every target link. Under the inherited strong-path
+all-set exponential moment the corresponding original-law
+event costs <=C exp(-c s). This is not a bound on its
+normalized marked tilt or on the collective response of
+the good complement. In particular the backward endpoint
+demands exclusion only on the actual visible slow
+witness, not contraction for these arbitrary frozen
+exteriors. Do not impose a worst-boundary comparison at
+strong coupling as an independent requirement. The
+source-specific missing estimate is still the complete
+annealed signed interaction at physical scale, including
+the coherent good exterior and the mark-relative rare
+payment (if using an exterior split). No sign or
+uniform L5 margin follows from PM19–21.
+
+Testing: local single-thread Python/SymPy checker
+[check_ym_collective_column_bidi.py](../../scripts/check_ym_collective_column_bidi.py),
+1624 exact assertions PASS, Git blob
+71cc14c1651241b0a77827a379045b209036dc82. Finite cyclic
+convolution controls, periodic column marginal and tilt,
+literal opposite-link incidence on a nonaliased 4D torus,
+exact SU2 quaternion fields, primitive and row constants.
+The heat-kernel comparison and continuous strong-path
+obstruction are analytical, not numerical equilibrium
+verification. Lean scalar source only (kernel unavailable
+locally). No CI, master mutation or independent acceptance.
+B2/L5.b/c OPEN, both Clay flags false.
