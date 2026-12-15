@@ -1,0 +1,11 @@
+{
+  "sources": 200,
+  "queries": 1200,
+  "permutations": 1838,
+  "witnesses": 401,
+  "refusals": 799,
+  "globalChecks": 7837,
+  "cubeReduced": 692,
+  "zeroCaps": 200,
+  "tamper": 1
+}
