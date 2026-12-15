@@ -11,7 +11,7 @@ from check_monic_fm_grade_pushforward import GradeMixed
 
 def run(M=125,G=25,h=5,rounds=3,rows=8,checkpoint=None,phase_tail=False,odd_witness=False,midpoint_odd=False,tensor_phase=False,packet_persistent=False):
     t=monotonic();X=Mixed(M,G,h)
-    if packet_persistent:tensor_phase=True
+    if packet_persistent:midpoint_odd=True
     if tensor_phase:midpoint_odd=True
     if midpoint_odd:
         from check_monic_fm_midpoint import odd_receiver
@@ -34,7 +34,7 @@ def run(M=125,G=25,h=5,rounds=3,rows=8,checkpoint=None,phase_tail=False,odd_witn
     if odd_witness and out['status']=='MEMBER':
         from check_monic_fm_odd_witness import odd_original_witness
         out['odd_original_witness']=odd_original_witness(X,mark,out['original_witness'])
-    summary={k:v for k,v in out.items() if k in ('status','rounds','rows','columns','pivot_terms','elimination_ops','reason','mark_pair','packet_blocks_built','self_blocks_built','fallback_blocks_built')}
+    summary={k:v for k,v in out.items() if k in ('status','rounds','rows','columns','pivot_terms','elimination_ops','reason','mark_pair','packet_blocks_built','self_blocks_built','fallback_blocks_built','packet_profile')}
     summary.update(seconds=round(monotonic()-t,3),original_witness_terms=len(out.get('original_witness',{})),original_certificate_terms=len(out.get('original_certificate',{})))
     print(json.dumps(summary,sort_keys=True),flush=True)
     return out

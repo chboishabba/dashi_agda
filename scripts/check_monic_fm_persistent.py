@@ -122,7 +122,7 @@ class PersistentFibre:
 
 
 def acquire(column,row,rhs,mod,h,*,max_rows=64,max_rounds=12,max_nnz=100000,
-            seed_rows=1,batch=4,checkpoint=None,identity=None,coordinate_map=None):
+            seed_rows=1,batch=4,checkpoint=None,identity=None,coordinate_map=None,packet_metrics=False):
     """Same original mixed FM receiver. Incremental fibre + original row charge.
     For resume, identity must bind chart, coefficients, mark and operator code.
     A checkpoint is not an acceptance certificate: both outcomes replay.
@@ -146,6 +146,22 @@ def acquire(column,row,rhs,mod,h,*,max_rows=64,max_rounds=12,max_nnz=100000,
     def save():
         if checkpoint is not None:F.save(checkpoint,[identity,mod,h,repr(sorted(rhs.items(),key=repr))],labels,pending)
     def report(status,**extra):
+        if packet_metrics:
+            def profile(rows):
+                counts=dict(moment_terms=0,residual_terms=0,raw_terms=0,
+                            moment_only_rows=0,residual_rows=0,raw_rows=0)
+                for a in rows:
+                    kinds=set()
+                    for k in a:
+                        kind=('moment' if k[0]=='packet' and k[2].startswith('M') else
+                              'residual' if k[0]=='packet' else 'raw')
+                        counts[kind+'_terms']+=1;kinds.add(kind)
+                    if kinds=={'moment'}:counts['moment_only_rows']+=1
+                    if 'residual' in kinds:counts['residual_rows']+=1
+                    if 'raw' in kinds:counts['raw_rows']+=1
+                return counts
+            extra['packet_profile']={'original':profile(a for a,b in F.original),
+                                     'pivots':profile(a for a,b,t in F.pivots.values())}
         save();return dict(status=status,rounds=history,rows=len(labels),columns=len(cached),
                            pivot_terms=F.terms(),elimination_ops=F.ops,**extra)
     for turn in range(max_rounds):

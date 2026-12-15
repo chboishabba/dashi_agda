@@ -112,7 +112,7 @@ def acquire_packets(acquire,column,row,rhs,mod,h,coordinates,**limits):
     def packet_row(k):return coordinates.row(row(k))
     if limits.get('identity') is not None:
         limits['identity']=['moment-residual-v1',limits['identity']]
-    out=acquire(packet_column,packet_row,rhs,mod,h,**limits)
+    out=acquire(packet_column,packet_row,rhs,mod,h,packet_metrics=True,**limits)
     if out['status']=='MEMBER':
         w=coordinates.decode(out['witness']);res=tidy(rhs,mod)
         for k,v in w.items():res=axpy(res,column(*k),-v,mod)
@@ -193,11 +193,11 @@ def check():
                 if bad:assert final['mark_pair'];checks+=1
     print('PASS',checks,'packet coordinate, pairing and persistent replay checks')
 
-def check_actual():
+def check_actual(tensor_phase=False):
     """Original centered tensor/packet integration gate, not a fixture."""
     from check_monic_fm_fibres import Mixed,shapes,diff
     from check_monic_fm_midpoint import odd_receiver
-    X=Mixed(5,5,5);Y=odd_receiver(X,tensor_phase=True,packet_persistent=True)
+    X=Mixed(5,5,5);Y=odd_receiver(X,tensor_phase=tensor_phase,packet_persistent=True)
     C=Y.T;O=X.T;P=PacketCoordinates(X.M,{'x':(Y.S,X.G),'u':(Y.T,X.h)})
     checks=0
     for n,s,I,a in shapes(O,X.h,0):
@@ -222,5 +222,5 @@ def check_actual():
 if __name__=='__main__':
     import sys
     check()
-    if '--actual' in sys.argv:check_actual()
+    if '--actual' in sys.argv:check_actual('--tensor' in sys.argv)
 
