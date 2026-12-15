@@ -3568,5 +3568,29 @@
     "validation": "1515 exact local Python/SymPy assertions; executed/committed blob 8181d002b7e86a8095ad287438b9d56b2f0d271f; Lean scalar source unchecked.",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "latestCenterQuotientCompletionCut20261215": {
+    "entryHead": "8ca55fdb856887dd05b5e98edafd310f4370bc57",
+    "authority": "Docs/roadmaps/YMClayP408CurrentCompletionCut20261215.md",
+    "authorityCommit": "110ce7db8090f41155250e9ab5c5ebb921d5727b",
+    "reused": [
+      "P.30 P114–118 partial-shared central flux topology/locality/Hessian",
+      "RP7–9 strong-path private covariance and derivative",
+      "PM7–9 even relative score and folded moments",
+      "TG143 TB2–3"
+    ],
+    "newSourcePayment": "RP10–11 partial-shared replica derivative cancellation localizes moving conditional means and original complete spatial score on admitted strong path; polynomial caps and mesh-first fixed-j witness give combined o(D_j) error.",
+    "status": "partialPaid",
+    "primaryRemaining": "For every sufficiently slow admitted physical witness, on original quotient-localized signed combinations (or original direct endpoint), E_j^loc - delta_G D_j^loc >= -o(D_j) with common delta_G>0 per G on an admitted unbounded late subsequence. Continuous retained signed physical margin and ordered-limit uniformity OPEN.",
+    "selectedOpenDynamicalTheoremCount": 1,
+    "optional": [
+      "separate radial/kinetic/determinant control",
+      "global chart replacement",
+      "absolute-energy pressure bounds"
+    ],
+    "scope": "contractible-loop filling and strong-path original moment assumptions; no weak-path quotient extension or winding/general words inferred",
+    "validation": "23144 exact local rational checks, committed/executed blob b3410b0a40213bee7c18df1aba17f701c7c5f585; analytical update d32aee4e; scalar Lean 10903de9 unchecked",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }
