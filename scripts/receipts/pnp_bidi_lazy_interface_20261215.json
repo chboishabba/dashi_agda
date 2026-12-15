@@ -1,0 +1,260 @@
+{
+  "entry": "f312aca41c1e443c54f40a2c95bba64d2de16ebe",
+  "sourceFingerprint": 2953556593,
+  "seed": 370,
+  "scope": "Fixed earliest-row column split, full and conditioned original banks; not full original-input or kernel cost. Historical frontier not reopened this tranche. 22 SAT-backed boundary arms at cuts8,24,40, caps 200 queries/20k local nodes per query, nominal10M Z3 resources/4-6s wall between queries, concurrent; earlier baseline code before gate additions executes identical non-factor clauses (no learnedClauses counter). Local calls do not enforce separate wall guard. All UNKNOWN. Six paired arms cuts24,40,64, cap2000 outer nodes/1000 local nodes per query/5s outer wall. All UNKNOWN. No new64 or independently certified root refusal.",
+  "controls": {
+    "sources": 120,
+    "subsets": 25013,
+    "comparisons": 720,
+    "witness": 246,
+    "unsatUnverified": 474,
+    "partialControls": 729,
+    "globalImplications": 11,
+    "extra": {
+      "sources": 200,
+      "subsets": 20068,
+      "queries": 800,
+      "refusals": 768,
+      "factorValuations": 52632,
+      "factorRefusals": 25490,
+      "strictExtra": 4738,
+      "mutations": 2
+    },
+    "paired": {
+      "sources": 160,
+      "subsets": 30964,
+      "comparisons": 160,
+      "witness": 52,
+      "refused": 108,
+      "nodes": 166,
+      "checks": 98,
+      "queries": 234,
+      "witnessReuse": 3,
+      "zeroCaps": 160
+    }
+  },
+  "satBacked": {
+    "runs": 22,
+    "masterCalls": 2104,
+    "cuts": 2089,
+    "proofNodes": 7531,
+    "localChecks": 3299584,
+    "replayChecks": 18543,
+    "cutLiterals": 37184,
+    "scope": "Counts across repeated policies; cutLiterals counts the signed cylinder even in factor mode, not actual gate encoding size.",
+    "full24": {
+      "boundary": 117,
+      "left": 166,
+      "right": 410,
+      "parityRows": 0,
+      "point": {
+        "cuts": 200,
+        "literals": 23400,
+        "proofNodes": 200
+      },
+      "signed": {
+        "cuts": 200,
+        "literals": 1108,
+        "proofNodes": 477
+      },
+      "support": {
+        "cuts": 200,
+        "literals": 1313,
+        "proofNodes": 555
+      },
+      "factor": {
+        "cuts": 163,
+        "learnedClauses": 3328,
+        "proofNodes": 619
+      }
+    },
+    "conditioned24": {
+      "boundary": 58,
+      "left": 60,
+      "right": 243,
+      "noaffine": {
+        "cuts": 80,
+        "literals": 248
+      },
+      "factor": {
+        "cuts": 20,
+        "learnedClauses": 231
+      }
+    },
+    "full40": {
+      "boundary": 121,
+      "signed": {
+        "cuts": 200,
+        "literals": 2144
+      },
+      "factor": {
+        "cuts": 196,
+        "learnedClauses": 10882
+      }
+    },
+    "conditioned40": {
+      "boundary": 73,
+      "signed": {
+        "cuts": 200,
+        "literals": 1035
+      },
+      "factor": {
+        "cuts": 191,
+        "learnedClauses": 3804
+      }
+    }
+  },
+  "actualExample": {
+    "row": 132,
+    "postings": [
+      [
+        550,
+        [
+          104
+        ]
+      ],
+      [
+        56,
+        [
+          75,
+          106
+        ]
+      ],
+      [
+        67,
+        [
+          50,
+          78
+        ]
+      ],
+      [
+        119,
+        [
+          90,
+          112
+        ]
+      ],
+      [
+        142,
+        [
+          15,
+          143
+        ]
+      ],
+      [
+        304,
+        [
+          163,
+          184
+        ]
+      ],
+      [
+        324,
+        [
+          120,
+          141
+        ]
+      ],
+      [
+        376,
+        [
+          3,
+          184
+        ]
+      ],
+      [
+        520,
+        [
+          164,
+          173
+        ]
+      ]
+    ],
+    "support": [
+      3,
+      15,
+      50,
+      75,
+      78,
+      90,
+      104,
+      106,
+      112,
+      120,
+      141,
+      143,
+      163,
+      164,
+      173,
+      184
+    ],
+    "need": [],
+    "block": [
+      3,
+      50,
+      90,
+      104,
+      106,
+      141,
+      143,
+      163,
+      173
+    ],
+    "cylinder": 128,
+    "factored": 3645,
+    "total": 65536,
+    "note": "Relevant Boolean valuations, not counts of realizable right packings."
+  },
+  "paired": {
+    "runs": 6,
+    "outerNodes": 1589,
+    "calls": 1428,
+    "localNodes": 86951,
+    "localChecks": 13498777,
+    "replayChecks": 296592,
+    "witnessReuse": 1002,
+    "refusalReuse": 167,
+    "full24": {
+      "boundary": 117,
+      "bestAgreed": 104,
+      "maxFixed": 69
+    },
+    "full40": {
+      "boundary": 121,
+      "bestAgreed": 103,
+      "maxFixed": 79
+    },
+    "full64": {
+      "boundary": 112,
+      "bestAgreed": 96,
+      "maxFixed": 67
+    },
+    "conditioned24": {
+      "boundary": 58,
+      "bestAgreed": 42
+    },
+    "conditioned40": {
+      "boundary": 73,
+      "bestAgreed": 58
+    },
+    "conditioned64": {
+      "boundary": 76,
+      "bestAgreed": 63,
+      "outerNodes": 1309,
+      "witnessReuse": 745,
+      "refusalReuse": 166
+    },
+    "scope": "Agreement means complementary row bits, not a disjoint packing or original 64 witness. No matched cost speedup."
+  },
+  "blobs": {
+    "lazy": "9beed2a62a129ae2cc3412c4a561adc9e98a734a",
+    "tests": "a5cf492c083aff2c5d88148335c949e85d40fed2",
+    "agda": "025a9c11d29fbb04699c580d791e37a343911c60",
+    "visual": "0393190fad03a93b75d223f6be2c0cd28af02112",
+    "paired": "ff78cc5ae0ffc3ceb2aa2868b694f8d6c815449a"
+  },
+  "C1": "OPEN",
+  "C2": "PARTIAL",
+  "kernel": "not run"
+}
