@@ -12,13 +12,18 @@ function engine(Phase){
  function solve(C,n,Y,opt={}){
   const {M,A,post,B}=source(C,n,Y),radius=opt.radius??Y.length,cap=opt.nodes??10000,callCap=opt.calls??cap,cores=[],domains=post.map((E,r)=>({ref:"r:"+r,E})),proof=[],memo=new Map(),known=new Set(domains.map(d=>mask(d.E))),seen=new Set();
   ck(Number.isInteger(radius)&&radius>=0&&radius<=Y.length,"radius");
-  const T={nodes:0,cap,radius,phaseCalls:0,phaseWork:0,phaseNodes:0,phaseProofNodes:0,phaseUnknown:0,cores:0,coreAliases:0,coreChecks:0,blockerChecks:0,dominanceChecks:0,branches:0,radiusPrunes:0,proofNodes:0,memoHits:0,maxRelease:0,open:0,bestUnpaid:n,quotientChecks:0,quotientBefore:0,quotientAfter:0,jointChecks:0,jointJoins:0,jointRefusals:0,jointBranches:0};
-  const bank=C.map((_,j)=>j);
+  const T={nodes:0,cap,radius,phaseCalls:0,phaseWork:0,phaseNodes:0,phaseProofNodes:0,phaseUnknown:0,cores:0,coreAliases:0,coreChecks:0,blockerChecks:0,dominanceChecks:0,branches:0,radiusPrunes:0,proofNodes:0,memoHits:0,maxRelease:0,open:0,bestUnpaid:n,quotientChecks:0,quotientBefore:0,quotientAfter:0,jointChecks:0,jointJoins:0,jointRefusals:0,jointBranches:0,transportChecks:0,transported:0,priorReplayNodes:0};
+  const bank=C.map((_,j)=>j),prior=opt.radiusInventory??[],old=[];
+  for(const a of prior){
+   ck(a.certificate.status==="REFUSED_AT_RADIUS"&&!(a.certificate.prior||[]).length,"base radius certificate");
+   const v=replay(C,n,a.anchor,a.certificate);T.priorReplayNodes+=v.nodes;
+   const m=mask(a.anchor);old.push({m,diff:pop(m&~A),radius:a.certificate.T.radius});
+  }
   for(const cert of opt.inventory||[]){const E=Phase.verify(C,n,cert),b=mask(E);if(!known.has(b)){const ref="c:"+cores.length;cores.push(cert);domains.push({ref,E});known.add(b);}}
   function add(cert){const E=Phase.verify(C,n,cert),b=mask(E);if(known.has(b)){T.coreAliases++;return domains.find(d=>mask(d.E)===b);}const ref="c:"+cores.length;cores.push(cert);const d={ref,E};domains.push(d);known.add(b);T.cores++;return d;}
-  // D denotes released anchor columns; all other anchor columns must
-  // occur in a candidate. Removed columns may be reselected by the
-  // exact receiver. Hence every witness has actual release <= |D|.
+  // A query pins Y minus D, allowing re-selection of released columns.
+  // A negative search node instead excludes all actual release sets R
+  // containing D with |R| <= radius. Keep these two scopes distinct.
   function antichain(pending,account){
    const a=[...new Set(pending)].sort((x,y)=>pop(x)-pop(y)||(x<y?-1:x>y?1:0)),out=[];
    for(const q of a){let redundant=false;for(const p of out){account();if(!(p&~q)){redundant=true;break;}}if(!redundant)out.push(q);}
@@ -46,6 +51,7 @@ function engine(Phase){
    if(T.nodes>=cap){T.open++;return {unknown:true};}
    if(seen.has(D)){T.open++;return {unknown:true};}seen.add(D);
    T.nodes++;T.maxRelease=Math.max(T.maxRelease,pop(D));
+   for(let i=0;i<old.length;i++){const a=old[i];T.transportChecks++;if(a.diff+radius-pop(D&~a.m)<=a.radius){T.transported++;return store(D,{kind:"transport",prior:i,children:[]});}}
    const K=[...ids(A&~D)];let paid=0n,conflict=null;
    for(const j of K){if(paid&M[j]){conflict=[K.find(k=>k!==j&&!!(M[k]&M[j])),j];break;}paid|=M[j];}
    if(conflict){
@@ -89,11 +95,13 @@ function engine(Phase){
    return open?{unknown:true}:store(D,refs?{kind:"joint",refs,children}:{kind:"demand",ref:best.ref,children});
   }
   const z=visit(0n);
-  if(W){ck(W.length===n/3&&new Set(W).size===W.length&&new Set(W.flatMap(j=>C[j])).size===n&&Y.filter(j=>!W.includes(j)).length<=radius,"original witness");return {status:"WITNESS",W,cores,proof,T};}
-  return {status:z.unknown?"UNKNOWN":"REFUSED_AT_RADIUS",root:z.id??null,cores,proof,T};
+  if(W){ck(W.length===n/3&&new Set(W).size===W.length&&new Set(W.flatMap(j=>C[j])).size===n&&Y.filter(j=>!W.includes(j)).length<=radius,"original witness");return {status:"WITNESS",W,cores,proof,T,...(prior.length?{prior}:{})};}
+  return {status:z.unknown?"UNKNOWN":"REFUSED_AT_RADIUS",root:z.id??null,cores,proof,T,...(prior.length?{prior}:{})};
  }
  function replay(C,n,Y,out,opt={}){
   const {A}=source(C,n,Y),radius=out.T.radius;ck(Number.isInteger(radius)&&radius>=0&&radius<=Y.length,"radius");
+  const prior=out.prior??[];let priorReplayNodes=0,transported=0;
+  for(const a of prior){ck(a.certificate.status==="REFUSED_AT_RADIUS"&&!(a.certificate.prior||[]).length,"base radius certificate");priorReplayNodes+=replay(C,n,a.anchor,a.certificate,opt).nodes;}
   const row=Array.from({length:n},(_,r)=>new Set(C.flatMap((a,j)=>a.includes(r)?[j]:[]))),D=new Map(row.map((a,r)=>["r:"+r,a])),anchor=new Set(Y),certs=[];
   for(let i=0;i<out.cores.length;i++){const E=Phase.verify(C,n,out.cores[i]);D.set("c:"+i,new Set(E));}
   let alternatives=0,originalAlternatives=0,dominanceChecks=0,childChecks=0,pairChecks=0,radiusSkips=0;
@@ -115,7 +123,11 @@ function engine(Phase){
    ck(typeof p.D==="string"&&/^[0-9a-f]+$/.test(p.D),"release state");const released=new Set(ids(BigInt("0x"+p.D)));ck(subset(released,anchor)&&released.size<=radius,"release scope");
    const children=p.children.map(i=>{ck(Number.isInteger(i)&&i>=0&&i<certs.length,"proof child");const s=certs[i];ck(subset(released,s)&&s.size>released.size,"strict release");return s;});
    const cover=q=>{alternatives++;if(q.size>radius){radiusSkips++;return true;}return children.some(s=>{childChecks++;return subset(s,q);});};
-   if(p.kind==="overlap"){
+   if(p.kind==="transport"){
+    ck(Number.isInteger(p.prior)&&p.prior>=0&&p.prior<prior.length&&!children.length,"radius transport reference");
+    const a=prior[p.prior],old=new Set(a.anchor),diff=a.anchor.filter(j=>!anchor.has(j)).length,forcedOutside=[...released].filter(j=>!old.has(j)).length;
+    ck(diff+radius-forcedOutside<=a.certificate.T.radius,"radius transport bound");transported++;
+   }else if(p.kind==="overlap"){
     ck(p.pair.length===2&&p.pair[0]!==p.pair[1]&&p.pair.every(j=>anchor.has(j)&&!released.has(j))&&C[p.pair[0]].some(r=>C[p.pair[1]].includes(r)),"original overlap");
     for(const j of p.pair)ck(cover(new Set([...released,j])),"overlap alternatives");
    }else{
@@ -143,7 +155,7 @@ function engine(Phase){
   if(out.status==="WITNESS"){const W=out.W;ck(W.length===n/3&&new Set(W).size===W.length&&W.every(j=>Number.isInteger(j)&&j>=0&&j<C.length)&&new Set(W.flatMap(j=>C[j])).size===n&&Y.filter(j=>!W.includes(j)).length<=radius,"witness replay");}
   else if(out.status==="REFUSED_AT_RADIUS")ck(Number.isInteger(out.root)&&out.root>=0&&out.root<certs.length&&!certs[out.root].size,"root");
   else ck(out.status==="UNKNOWN"&&out.root===null,"unknown scope");
-  return {cores:out.cores.length,nodes:certs.length,alternatives,originalAlternatives,dominanceChecks,childChecks,pairChecks,radiusSkips};
+  return {cores:out.cores.length,nodes:certs.length,alternatives,originalAlternatives,dominanceChecks,childChecks,pairChecks,radiusSkips,priorReplayNodes,transported};
  }
  return {solve,replay};
 }
