@@ -1155,3 +1155,9 @@ Actual 3-power cyclotomic group coordinates sign × phase × decimal fibre are n
 Original signed C3 phase becomes retained direction of nonsplit mod3 standard S3 module, explicit Bockstein and precision vanishing. This is actual arithmetic representation geometry, not Monster same-object promotion.
 
 [Proof and verification](../../proofs/Portfolio90NonabelianKummerCarrier20261215.md).
+
+### Portfolio pass 90 — optimal retained defects and original demand compression (15 December 2026)
+
+Wild cyclotomic Frobenius kills monomial directions; the optimal linear reopening defect has rank e-ceil(e/q) with explicit nonmultiple monomial basis. The source-natural trace can pay one additional independent direction. No identification of these characteristic-three modes with authentic Monster action or original guarded dynamics.
+
+[Proof and scope](../../proofs/Portfolio90RetainedDefectAffineDemand20261215.md).

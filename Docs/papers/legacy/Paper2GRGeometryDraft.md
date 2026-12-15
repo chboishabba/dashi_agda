@@ -799,3 +799,9 @@ Explicit seven-subspace graph defect budget detects failure of joint incidence d
 One common parameter inhabits multiple observer depths without independent transport. The nested residue intersection test is exact on an unguarded arithmetic chart, not DCHoTT-to-continuum Lorentzian equivalence.
 
 [Proof and source ledger](../../proofs/Portfolio88JointDecimalSpectralTransport20261215.md).
+
+### Portfolio pass 90 — optimal retained defects and original demand compression (15 December 2026)
+
+A chart-dependent minimum-rank reopening differs from the original normalized trace on actual arithmetic rings. This gives an explicit source-choice negative control: optimal rechart does not imply equivalence of original geometry. No finite-to-continuum Lorentzian promotion.
+
+[Proof and scope](../../proofs/Portfolio90RetainedDefectAffineDemand20261215.md).

@@ -678,3 +678,9 @@ Pass86 distinguishes released Alpöge–Anonymous–Claude rank/filtration and i
 With individual period exponents d_i and D=max d_i, independently valid products contain 3^(sum d_i-D) times as many states as the actual joint decimal orbit. Strict scalar margin cannot substitute for this compatibility guard; the finite count is not physical absorption.
 
 [Proof and source ledger](../../proofs/Portfolio88JointDecimalSpectralTransport20261215.md).
+
+### Portfolio pass 90 — optimal retained defects and original demand compression (15 December 2026)
+
+Sharp retained-defect budget on actual ramified cyclotomic rings: every linear retraction has Frobenius commutator rank at least e-ceil(e/q), attained by the monomial chart. Original normalized trace can cost one extra direction. Rank payment is not a strict physical margin; retain original signed scale and norm guards.
+
+[Proof and scope](../../proofs/Portfolio90RetainedDefectAffineDemand20261215.md).

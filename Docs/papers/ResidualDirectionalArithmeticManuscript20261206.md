@@ -289,3 +289,9 @@ On mixed-depth residue coordinates X+9uX, full frequency B has exact histogram B
 Frobenius nullity inversion recovers actual cycle multiplicities via divisor totients, not the field or history; preserve prime, phase, time and zero-mode distinctions.
 
 [Proof and verification](../proofs/Portfolio87CommonCarrierPrimitiveOrbits20261215.md#5-actual-arithmetic-carrier-frobenius-fixed-space-nullities-recover-local-splitting).
+
+### Portfolio pass 90 — optimal retained defects and original demand compression (15 December 2026)
+
+The optimal wild Frobenius defect has explicit nonmultiple monomial directions, with exact dimension e-ceil(e/q). The original normalized trace may pay one extra direction; chart-optimal reopening and original natural transport are distinct. Pass89 digit lift also recovers an admitted decimal exponent in n-2 stages, not arbitrary guarded words or original reel semantics.
+
+[Proof and scope](../proofs/Portfolio90RetainedDefectAffineDemand20261215.md).

@@ -429,3 +429,9 @@ Pass88: all 15 portfolio identities reopened; fourteen editable Markdown bodies 
 Pass87 arithmetic supplement after concurrent pass88: actual local Frobenius splitting, fixed-space inversion, original p13 and GF(3^9) donors, S3 cubic Artin denominator. 23,920 checks, 1,412 squarefree / 422 refused. No global absolute base, native kernel or physical/Clay promotion.
 
 [Proof and verification](../proofs/Portfolio87CommonCarrierPrimitiveOrbits20261215.md#5-actual-arithmetic-carrier-frobenius-fixed-space-nullities-recover-local-splitting).
+
+### Portfolio pass 90 — 15 December 2026
+
+Pass90: source audit of latest 35 PR records and seven heads, actual pass89 cyclotomic/digit lift, original #1548 paid-row/lazy interface, #1589 PM10–12 signed nonlinear stress. Fourteen editable portfolio bodies updated, historical YM source audit left unchanged. Sharp multi-depth wild defect rank, affine refusal-cylinder compression, conditional signed pairing. Exact checker:16 wild matrix fixtures/32 rank checks,1000 affine fixtures/120880 assignments,751 inconsistent,63 strict reductions. No new kernel/native/CI/typeset or Clay promotion; canonical specialist ownership retained, sibling inventory not exhaustive.
+
+[Proof and scope](../proofs/Portfolio90RetainedDefectAffineDemand20261215.md).

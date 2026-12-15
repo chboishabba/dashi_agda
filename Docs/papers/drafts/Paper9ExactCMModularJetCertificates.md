@@ -2825,3 +2825,9 @@ Actual arithmetic Frobenius at p!=3, factor-degree histogram, decimal carry, p=3
 Actual X^3-2 Kummer/cyclotomic field, prime classes and good/bad Euler factors for original standard Artin representation; p7/p43 collision and integral H^1(C3,V)=Z/3. Not general Langlands, full FM or native external theorem transport.
 
 [Proof and verification](../../proofs/Portfolio90NonabelianKummerCarrier20261215.md).
+
+### Portfolio pass 90 — optimal retained defects and original demand compression (15 December 2026)
+
+On the actual ramified cyclotomic tower, rank(R F^k-F^k R) has sharp lower bound e-ceil(e/q); normalized trace has rank exactly that plus 1 when q does not divide e. Uniformizer-chart optimum is not canonical integral trace or arithmetic degree. The pass89 digit-lift replaces exponent enumeration on admitted charts; the p=5 marked syntomic and filtered comparison remain independent.
+
+[Proof and scope](../../proofs/Portfolio90RetainedDefectAffineDemand20261215.md).

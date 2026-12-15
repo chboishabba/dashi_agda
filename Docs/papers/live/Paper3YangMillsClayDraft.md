@@ -2156,3 +2156,9 @@ At 3724c7fa current completion cut freezes one selected same-source L5 payment o
 A joint arithmetic character can survive separate marginal cancellation: a finite negative control against independent channel reasoning, not a Wilson phase or transfer-generator identification. #1589 inspected head 8ca55fdb (mergeable); retain original signed marked collective response and physical same-H B2/L5 or sufficient direct P.408 route. No physical estimate or flag promotion.
 
 [Proof and source ledger](../../proofs/Portfolio88JointDecimalSpectralTransport20261215.md).
+
+### Portfolio pass 90 — optimal retained defects and original demand compression (15 December 2026)
+
+#1589 d9c7c71e PM10–12 gives original directional compensated nonlinear Ward stress and, on homogeneous-loop or blank-contact guard D>0, R'=-Cov(W_R,K)/(4sD). Preserve signed c=<PW_R,Pk> with centered k; residual A,B give R' in [(-c-sqrt(AB))/(4sD),(-c+sqrt(AB))/(4sD)]. Original relative bounds and signed response remain open, no mandatory new gate. Continuous direct and reflected diagnostics did not resolve D, no ratio inferred. Both Clay flags false.
+
+[Proof and scope](../../proofs/Portfolio90RetainedDefectAffineDemand20261215.md).

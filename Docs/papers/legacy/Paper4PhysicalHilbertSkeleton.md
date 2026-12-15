@@ -937,3 +937,9 @@ Explicit odd-characteristic rank defect on seven graph subspaces, sharp under su
 Finite Fourier inversion recovers the complete uniform decimal orbit measure but not chronological words or the underlying guarded carrier. Observable recovery is not actual Hilbert/local algebra reconstruction; physical positive energy, self-adjoint domains and same-H dynamics remain separate.
 
 [Proof and source ledger](../../proofs/Portfolio88JointDecimalSpectralTransport20261215.md).
+
+### Portfolio pass 90 — optimal retained defects and original demand compression (15 December 2026)
+
+Orthogonal projection splits the actual signed pairing into retained and complementary pairings, with sharp scalar residual interval on supplied L2 geometry. This is conditional on original same-space admission; does not construct a physical Hilbert space or self-adjoint dynamics.
+
+[Proof and scope](../../proofs/Portfolio90RetainedDefectAffineDemand20261215.md).

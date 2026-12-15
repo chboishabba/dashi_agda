@@ -1283,3 +1283,9 @@ Actual global cyclotomic tower produces all prime-local observers. Non-split dec
 Actual nonabelian common arithmetic tower, joint observations reconstruct conjugacy not individual action. Explicit mod3 hidden invariant and Bockstein explain failure of naive integral descent. Global derived/physical identification separate.
 
 [Proof and verification](../../proofs/Portfolio90NonabelianKummerCarrier20261215.md).
+
+### Portfolio pass 90 — optimal retained defects and original demand compression (15 December 2026)
+
+Pass89 supplies a concrete global cyclotomic tower and digit-lift exponent acquisition. Pass90 proves sharp minimum Frobenius retraction defect rank e-ceil(e/q) for q=3^k and e=2*3^(m-1), realized by a monomial retraction; the original normalized trace incurs one extra direction iff q does not divide e. This quantifies retained extension information on actual ramified arithmetic, not a generic zero-mode analogy. No absolute arithmetic base or derived filtered comparison.
+
+[Proof and scope](../../proofs/Portfolio90RetainedDefectAffineDemand20261215.md).

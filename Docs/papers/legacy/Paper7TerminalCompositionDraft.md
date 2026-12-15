@@ -911,3 +911,9 @@ Pass86 actual independent185-bank parity plus total cardinality exactly detects 
 For nested cyclic requirements u_i mod 3^d_i, one maximum-depth witness supplies all others iff their residues agree on overlaps. A constructive special case of common requirements, not unrestricted global compatibility. Chronological exponent acquisition, arbitrary guards, physical strict margins and C1/C2 remain separate.
 
 [Proof and source ledger](../../proofs/Portfolio88JointDecimalSpectralTransport20261215.md).
+
+### Portfolio pass 90 — optimal retained defects and original demand compression (15 December 2026)
+
+On an admitted common affine interface b=a+Gx, a replayed refusal cylinder b_J=c is empty if inconsistent, otherwise equivalent to rank(G_J) independent original literals. This preserves the original proof and chart guard; no general acquisition bound. Original same-source physical margins remain separate.
+
+[Proof and scope](../../proofs/Portfolio90RetainedDefectAffineDemand20261215.md).

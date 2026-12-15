@@ -1101,3 +1101,9 @@ Released arithmetic rank/entropy/degree laws are source-attributed structural do
 Marginal arithmetic Fourier cancellation does not exclude a joint mode: 9 sum_i k_i x_i 3^(N-n_i)=0 mod 3^N is a collective condition. This is not the fluid Fourier multiplier or mixed-helicity estimate. Original same-Leray-subsequence high-shell defect and signed nonlinear critical source remain the necessary payments.
 
 [Proof and source ledger](../../proofs/Portfolio88JointDecimalSpectralTransport20261215.md).
+
+### Portfolio pass 90 — optimal retained defects and original demand compression (15 December 2026)
+
+The conditional signed-pairing projection receiver preserves <w,k>=<Pw,Pk>+<w-Pw,k-Pk> on the same source. Any retained estimate needs the joint residual product, not separate marginal cancellation. No new mixed-helicity energy or original same-subsequence defect bound. A/B open.
+
+[Proof and scope](../../proofs/Portfolio90RetainedDefectAffineDemand20261215.md).

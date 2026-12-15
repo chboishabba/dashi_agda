@@ -1234,3 +1234,9 @@ Released arithmetic degree and explicit graph rank defects are external comparis
 Joint arithmetic observations obey a maximum-depth residue test rather than Cartesian-product realization. This is a finite compatibility donor only; original normal-graph energy, signed boundary flux, metric signature and coupled Einstein–Israel evolution require their own same-source proof.
 
 [Proof and source ledger](../../proofs/Portfolio88JointDecimalSpectralTransport20261215.md).
+
+### Portfolio pass 90 — optimal retained defects and original demand compression (15 December 2026)
+
+The arithmetic retraction example separates a supplied source-natural map from a chart-optimized map. Exact defect-rank savings are not metric, Hessian or boundary-flux estimates. Retain actual coupled source, chart norms and independent Lorentzian admission.
+
+[Proof and scope](../../proofs/Portfolio90RetainedDefectAffineDemand20261215.md).

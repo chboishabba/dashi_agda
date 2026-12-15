@@ -987,3 +987,9 @@ Seven-subspace characteristic-dependent graph rank budget and integral divided-p
 The shared-history guard detects individually admissible component transports with no joint lift: (1,1) to (1,10) modulo 27. Negative control on independent phase readouts, not actual Yukawa/CKM or calibrated kinetic geometry.
 
 [Proof and source ledger](../../proofs/Portfolio88JointDecimalSpectralTransport20261215.md).
+
+### Portfolio pass 90 — optimal retained defects and original demand compression (15 December 2026)
+
+A chart-optimal reopening need not equal the original natural trace, and their defect ranks can differ. Retain original bases and metric before optimizing transport; no calibrated kinetic/Yukawa/CKM claim.
+
+[Proof and scope](../../proofs/Portfolio90RetainedDefectAffineDemand20261215.md).

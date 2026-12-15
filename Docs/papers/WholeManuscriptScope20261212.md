@@ -303,3 +303,9 @@ Pass86: direct released source mirror and official Sutherland report, Brox48a379
 Pass88: all 15 portfolio identities reopened; fourteen editable Markdown bodies receive source-specific pass88, historical Eriksson–Balaban audit retained unchanged. Joint decimal action: exact orbit size 3^D, shared-history nested residue criterion, joint spectral annihilator and phase histogram. Reference 363 fixtures/9683 orbit states/24203 backward/14520 exact frequency comparisons and two negative controls. Guarded chronology, marked arithmetic base, Wilson physical margin and PNP whole-machine polynomial closure remain separate. Canonical specialist #1548 and #1590 retain separate ownership; no copied fork. External attribution and prior source acceptance boundaries retained. No native/kernel/CI, physical/Clay or typeset promotion.
 
 [Proof and scope](../proofs/Portfolio88JointDecimalSpectralTransport20261215.md).
+
+### Portfolio pass 90 — 15 December 2026
+
+Pass90: source audit of latest 35 PR records and seven heads, actual pass89 cyclotomic/digit lift, original #1548 paid-row/lazy interface, #1589 PM10–12 signed nonlinear stress. Fourteen editable portfolio bodies updated, historical YM source audit left unchanged. Sharp multi-depth wild defect rank, affine refusal-cylinder compression, conditional signed pairing. Exact checker:16 wild matrix fixtures/32 rank checks,1000 affine fixtures/120880 assignments,751 inconsistent,63 strict reductions. No new kernel/native/CI/typeset or Clay promotion; canonical specialist ownership retained, sibling inventory not exhaustive.
+
+[Proof and scope](../proofs/Portfolio90RetainedDefectAffineDemand20261215.md).
