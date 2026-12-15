@@ -29,8 +29,9 @@ function engine(){
    if(proof.length>=proofCap)throw stop;const id=proof.length;proof.push(node);cubes.push(cube);dependent.push(node.kind==="demand"||(node.kind==="resolve"&&(dependent[node.a]||dependent[node.b])));known.set(cube,id);T.exactProofNodes++;return id;
   };
   const rowProof=(r,cube)=>add({kind:"row",r,cube:cube.toString(16)},cube);
-  const premises=new Map((opt.demands||[]).map(a=>[a.ref,new Set(a.columns)]));
-  const premise=ref=>{const E=premises.get(ref);ck(E,"phase premise");return [...E];};
+  const premises=new Map((opt.demands||[]).map(a=>[a.ref,Array.isArray(a.columns)?{positive:a.columns,negative:[]}:{positive:a.positive,negative:a.negative}]));
+  for(const a of premises.values())ck(Array.isArray(a.positive)&&Array.isArray(a.negative)&&new Set(a.positive).size===a.positive.length&&new Set(a.negative).size===a.negative.length&&[...a.positive,...a.negative].every(j=>Number.isInteger(j)&&j>=0&&j<C.length),"signed original premise");
+  const premise=ref=>{const E=premises.get(ref);ck(E,"phase premise");return E;};
   const demandProof=(ref,cube)=>{T.externalProofs++;return add({kind:"demand",ref,cube:cube.toString(16)},cube);};
   const live=new Set(V);
   function resolve(a,b,p){
@@ -55,8 +56,8 @@ function engine(){
   // on the live phase variables. Excluded original payers are preserved
   // when the proof is later lifted back to a global payment clause.
   for(const [ref,E] of premises){
-   pay(1+E.size);const L=new Set();let tautology=false;
-   for(const j of E)if(live.has(j)){const l=2*g.phase[j]+(g.sign[j]^1);if(L.has(l^1))tautology=true;L.add(l);}
+   pay(1+E.positive.length+E.negative.length);const L=new Set();let tautology=E.negative.some(j=>!live.has(j));
+   for(const [a,b] of [[E.positive,1],[E.negative,0]])for(const j of a)if(live.has(j)){const l=2*g.phase[j]+(g.sign[j]^b);if(L.has(l^1))tautology=true;L.add(l);}
    if(tautology){T.externalTautologies++;continue;}
    T.externalDemands++;if(!L.size){const root=demandProof(ref,0n);return finish(root);}
    con(ref,[...L],"any");
@@ -156,7 +157,7 @@ function engine(){
     // Full-cover avoidance of the outside proof-row bank preserves
     // every phase equation. Translate NOT(the forbidden phase cube)
     // into an OR of original payments, using any original representative.
-    account(C.length+3*C.length);const E=new Set(C.flatMap((a,j)=>!live.has(j)&&a.some(r=>rows.has(r))?[j]:[]));cert.lifts=[];for(const ref of refs)for(const j of premise(ref)){account();if(!live.has(j))E.add(j);}
+    account(C.length+3*C.length);const E=new Set(C.flatMap((a,j)=>!live.has(j)&&a.some(r=>rows.has(r))?[j]:[]));cert.lifts=[];for(const ref of refs)for(const j of premise(ref).positive){account();if(!live.has(j))E.add(j);}
     for(const l of ids(cubes[root])){
      let best=null;
      for(const j of members[l>>1]){
@@ -228,10 +229,14 @@ function engine(){
    ck(!sums.has(1),"integral row contradiction");
   }else if(p.kind==="demand"){
    ck(typeof resolveDemand==="function"&&typeof p.ref==="string"&&typeof p.cube==="string"&&/^[0-9a-f]+$/.test(p.cube),"integral demand premise");
-   const E=resolveDemand(p.ref);ck(Array.isArray(E)&&new Set(E).size===E.length&&E.every(j=>Number.isInteger(j)&&j>=0&&j<C.length),"original verified demand");
+   const raw=resolveDemand(p.ref),E=Array.isArray(raw)?{positive:raw,negative:[]}:raw;
+   ck(E&&Array.isArray(E.positive)&&Array.isArray(E.negative)&&new Set(E.positive).size===E.positive.length&&new Set(E.negative).size===E.negative.length&&[...E.positive,...E.negative].every(j=>Number.isInteger(j)&&j>=0&&j<C.length),"original verified signed demand");
    cube=BigInt("0x"+p.cube);const seen=new Set();
    for(const l of ids(cube)){ck((l>>1)<count&&!seen.has(l>>1),"demand literal scope");seen.add(l>>1);}
-   for(const j of E){if(!V.has(j))outside.add(j);else{const l=2*phase.get(j)+(sign.get(j)^1);ck(!!(cube&bit(l^1)),"demand not excluded");}}
+   for(const j of E.positive){if(!V.has(j))outside.add(j);else{const l=2*phase.get(j)+(sign.get(j)^1);ck(!!(cube&bit(l^1)),"positive demand not excluded");}}
+   // A negative literal outside V would make the restricted clause true;
+   // it cannot be used as an impossible signed premise in this chart.
+   for(const j of E.negative){ck(V.has(j),"negative outside live bank");const l=2*phase.get(j)+sign.get(j);ck(!!(cube&bit(l^1)),"negative demand not excluded");}
   }else{
    ck(p.kind==="resolve"&&Number.isInteger(p.a)&&Number.isInteger(p.b)&&p.a>=0&&p.b>=0&&p.a<D.length&&p.b<D.length&&Number.isInteger(p.p)&&p.p>=0&&p.p<count,"integral resolution order");
    const A=D[p.a],B=D[p.b],x=bit(2*p.p),y=x<<1n;
