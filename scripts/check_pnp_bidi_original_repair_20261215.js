@@ -9,11 +9,12 @@ function repair(C,n,X,R,opts={}){
  function reset(Y){active.fill(0);count.fill(0);weight.fill(1);bad.length=0;index.fill(-1);for(const j of Y){active[j]=1;for(const r of C[j])count[r]++;}for(let r=0;r<n;r++)update(r);}
  function flip(j){const d=active[j]?-1:1;active[j]^=1;for(const r of C[j]){count[r]+=d;update(r);}T.flips++;}
  function cost(j){let d=active[j]?-1:1,v=0;for(const r of C[j])v+=weight[r]*(Math.abs(count[r]+d-1)-Math.abs(count[r]-1));return v;}
+ let bestAnchor=null;
  const period=opts.period??100000;
  while(T.moves<T.cap){
   if(T.moves%period===0){reset(T.restarts%2?R:X);T.restarts++;}
   if(bad.length===0){let W=C.map((_,j)=>j).filter(j=>active[j]);if(W.length!==n/3||new Set(W.flatMap(j=>C[j])).size!==n)throw Error("original replay");return {status:"WITNESS",W,T};}
-  const defect=bad.reduce((v,r)=>v+Math.abs(count[r]-1),0);T.bestDefect=Math.min(T.bestDefect,defect);
+  const defect=bad.reduce((v,r)=>v+Math.abs(count[r]-1),0);if(defect<T.bestDefect||bestAnchor===null){T.bestDefect=defect;bestAnchor=C.map((_,j)=>j).filter(j=>active[j]);}
   const r=bad[rnd(bad.length)],candidates=post[r].filter(j=>count[r]===0?!active[j]:!!active[j]);
   let min=Infinity,best=[];
   for(const j of candidates){const q=cost(j);if(q<min){min=q;best=[j];}else if(q===min)best.push(j);}
@@ -21,6 +22,7 @@ function repair(C,n,X,R,opts={}){
   else {const q=rnd(100)<8?candidates:best;flip(q[rnd(q.length)]);}
   T.moves++;
  }
- return {status:"UNKNOWN",T};
+ if(!bad.length&&T.moves>0){const W=C.map((_,j)=>j).filter(j=>active[j]);if(W.length!==n/3||new Set(W.flatMap(j=>C[j])).size!==n)throw Error("original replay");return {status:"WITNESS",W,T};}
+ return {status:"UNKNOWN",T,...(opts.retainAnchor?{anchor:bestAnchor}: {})};
 }
 module.exports={repair};
