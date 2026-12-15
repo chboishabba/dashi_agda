@@ -1,0 +1,117 @@
+{
+  "entry": "8b91b0cc264428d558a3b7898d34a4d30cc2d8c6",
+  "seed": 370,
+  "sourceFingerprint": 2953556593,
+  "inventory": 2191,
+  "additionalAbsorptionClauses": 877,
+  "additionalMeet49Included": false,
+  "scope": "Original archived source and independently replayed prior transport/absorption logs. Final sample full root plus smallest inherited scope (153 live,29 pins); conditioned root plus all nine inherited scopes. Three modes per scope: base inventory factored, augmented inventory factored, augmented monolithic. 50 search nodes/2s per call; preprocessing and independent replay not bounded by node cap; earlier broader full campaign timed out, incomplete counts not retained. Not a whole-machine clock.",
+  "full": {
+    "scopes": 2,
+    "perArm": {
+      "UNKNOWN": 2,
+      "nodes": 100,
+      "replayedRecords": 34
+    },
+    "root": {
+      "live": 576,
+      "coreBase": 2185,
+      "coreAugmented": 3033,
+      "signedLiterals": 805,
+      "components": 1
+    }
+  },
+  "conditioned": {
+    "scopes": 10,
+    "perArm": {
+      "UNKNOWN": 7,
+      "REFUSED": 3,
+      "nodes": 352
+    },
+    "replayedRecords": {
+      "base": 183,
+      "augmented": 179,
+      "monolithic": 179
+    },
+    "root": {
+      "live": 303,
+      "coreBase": 1069,
+      "coreAugmented": 1486,
+      "signedLiterals": 462,
+      "components": 1
+    }
+  },
+  "all": {
+    "runs": 36,
+    "nodes": 1356,
+    "replayedRefusalRecords": 643,
+    "refused": 9,
+    "unknown": 27,
+    "witnesses": 0,
+    "splitScopes": 0
+  },
+  "controls": {
+    "sources": 250,
+    "subsets": 162664,
+    "comparisons": 500,
+    "witnessComparisons": 176,
+    "refusalComparisons": 324,
+    "refusalRecords": 16,
+    "splitComparisons": 3,
+    "zeroSearchCaps": 500,
+    "mutationsRejected": [
+      "promote capped root",
+      "invent separated components"
+    ]
+  },
+  "cycle": {
+    "rows": [
+      6,
+      12,
+      24,
+      48,
+      96,
+      192
+    ],
+    "coreDomains": [
+      6,
+      12,
+      24,
+      48,
+      96,
+      192
+    ],
+    "allWidth3": true,
+    "componentsEach": 1,
+    "searchNodes": [
+      2,
+      4,
+      8,
+      16,
+      32,
+      64
+    ],
+    "binaryConsequencesChecked": [
+      24,
+      96,
+      384,
+      1536,
+      6144,
+      24576
+    ],
+    "splitControl": {
+      "rows": 18,
+      "components": 2,
+      "largest": 9,
+      "nodes": 6
+    }
+  },
+  "blobs": {
+    "receiver": "ad07ffee082ee40831e771505200b6f14f506d4d",
+    "barrier": "1e5bae95a26a861ec83af76dcac8e38792f53b45",
+    "visual": "4807145203682424596a37af85ba0969bfada45e"
+  },
+  "formal": "sourceWritten, no kernel",
+  "C1": "OPEN",
+  "C2": "PARTIAL"
+}
