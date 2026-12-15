@@ -1161,3 +1161,10 @@ Original signed C3 phase becomes retained direction of nonsplit mod3 standard S3
 Wild cyclotomic Frobenius kills monomial directions; the optimal linear reopening defect has rank e-ceil(e/q) with explicit nonmultiple monomial basis. The source-natural trace can pay one additional independent direction. No identification of these characteristic-three modes with authentic Monster action or original guarded dynamics.
 
 [Proof and scope](../../proofs/Portfolio90RetainedDefectAffineDemand20261215.md).
+
+
+### Portfolio91 — actual charged arithmetic descent (15 December 2026)
+
+Signed phase reversal must preserve mixed precision and cutoff boundary charge; actual p5 arithmetic source uses original PD maps, not an identification with C3 or Monster. Finite algebraic charge negative control.
+
+[Proof and verification](../../proofs/Portfolio91ChargedOddArithmetic20261215.md).

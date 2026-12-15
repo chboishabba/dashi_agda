@@ -2831,3 +2831,10 @@ Actual X^3-2 Kummer/cyclotomic field, prime classes and good/bad Euler factors f
 On the actual ramified cyclotomic tower, rank(R F^k-F^k R) has sharp lower bound e-ceil(e/q); normalized trace has rank exactly that plus 1 when q does not divide e. Uniformizer-chart optimum is not canonical integral trace or arithmetic degree. The pass89 digit-lift replaces exponent enumeration on admitted charts; the p=5 marked syntomic and filtered comparison remain independent.
 
 [Proof and scope](../../proofs/Portfolio90RetainedDefectAffineDemand20261215.md).
+
+
+### Portfolio91 — actual charged arithmetic descent (15 December 2026)
+
+Actual p5 FM mixed transpose consumes isolated phase exponent parent guard. Odd original witness requires c rho H_tail(tau L-L tau)x; original integration tests pending. Independent arithmetic degree and AP199 remain open.
+
+[Proof and verification](../../proofs/Portfolio91ChargedOddArithmetic20261215.md).

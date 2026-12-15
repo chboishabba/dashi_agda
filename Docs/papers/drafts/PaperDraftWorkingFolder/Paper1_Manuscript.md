@@ -2417,3 +2417,10 @@ Common nonabelian global carrier now has original prime Frobenius and inertia ob
 The common-carrier realization now has a sharp multi-depth defect rank on the literal global cyclotomic tower's wild reductions. Minimum e-ceil(e/q) is attained by a chart-specific receiver; original normalized trace has rank greater by one iff q does not divide e. The common requirements architecture gains exact affine refusal-cylinder compression, guarded by the original proof and chart. Actual Yang–Mills signed stress has a conditional retained/residual pairing interval. These are three precise realizations of the retained-information principle, not a theorem that their original physical, arithmetic and computational carriers coincide.
 
 [Proof and scope](../../../proofs/Portfolio90RetainedDefectAffineDemand20261215.md).
+
+
+### Portfolio91 — actual charged arithmetic descent (15 December 2026)
+
+The common carrier programme now attaches actual mixed arithmetic phase parents and cutoff-charge descent. No strict splitting inferred from an involution, no physical/Clay endpoint promoted.
+
+[Proof and verification](../../../proofs/Portfolio91ChargedOddArithmetic20261215.md).

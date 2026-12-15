@@ -918,3 +918,10 @@ Pass89 constructive follow-up: exact ternary digit lift of the decimal exponent 
 Pass90 actual L_n=Q(zeta_(3^n),cuberoot2) nonabelian common carrier, exact affine semidirect composition, conjugacy recovered by cyclotomic label plus standard trace, p7/p43 regular spectral collision, complete local standard Euler factors at2/3, actual H^1(C3,V)=Z/3 Bockstein and nonsplit mod3 standard extension, fixed classes vanish under precision restriction. 807516 exact V8 +115 independent SymPy factorization checks. No full filtered FM/AP199, absolute base, native kernel or Clay promotion.
 
 [Proof and verification](../proofs/Portfolio90NonabelianKummerCarrier20261215.md).
+
+
+### Portfolio91 — actual charged arithmetic descent (15 December 2026)
+
+Pass91 actual arithmetic branch 42ddbd77: isolated original PD phase-parent congruence wired through source/target/high-cutoff mixed transpose, original replay retained; charged odd original witness reconstruction with cutoff homotopy. 39,179 local inverse and 50,850 abstract charge assertions (16,368 naive failures); original row/reversal integration tests source only, no actual marked rerun/AP199 result. Full log transform, odd acquisition and filtered comparison remain open.
+
+[Proof and verification](../proofs/Portfolio91ChargedOddArithmetic20261215.md).
