@@ -3704,5 +3704,16 @@
     "selectedOpenDynamicalTheoremCount": 1,
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "oddSlabResponse20261216": {
+    "entryHead": "4e9af63988731badb148f8bbc866bd6b4cf254ab",
+    "owner": "Docs/physics/YMClayP408OddSlabResponse20261216.md",
+    "checker": "scripts/check_ym_odd_slab_response.py",
+    "status": "partialAnalytical",
+    "derived": "OSR1–9 odd slab with strong exterior, finite-type score smoothing, physical likelihood separation and defining-SU2 staple polynomial insertion.",
+    "remaining": "Actual signed exterior interaction at physical scale. B2/L5 remains open.",
+    "selectedOpenDynamicalTheoremCount": 1,
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }

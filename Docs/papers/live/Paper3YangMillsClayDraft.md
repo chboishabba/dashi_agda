@@ -4859,3 +4859,8 @@ A gapped periodic two-state control refutes the inference that uniform exponenti
 ### TG185 — periodic nonconstant modes and the homogeneous clock
 
 [FT1–7](../../physics/YMClayP408PeriodicFastToron20261214.md) compute the constrained fast determinant on a local chart of the four-dimensional periodic SU(2) Wilson law. Excluding the full spatially constant time block gives negative flat-holonomy curvature at every temporal frequency for L≥8. The static noncommuting quartic and the quadratic fixed-frequency electric term both carry β/8−11 log L/(24π²) at leading logarithmic order, with adjoint-angle normalization and bounded aspect. The off-shell longitudinal determinant is retained. At matched slope the leading bare coefficients cancel against the Gaussian correction. CT3's positive rotor gap cannot be carried to the original clock by keeping a bare quartic or a bare kinetic term. FT2's local Laplace error is controlled only at fixed box.
+
+
+### Odd slab response · 16 December 2026
+
+[OSR1–9](../../physics/YMClayP408OddSlabResponse20261216.md) · For disjoint whole marks the odd replica channel contracts across a temporal-only slab even with the interacting exterior retained. At isotropy a mixed plaquette difference cancels the one-link staples. For defining SU(2) this gives a bound C b exp(−c P min(1,ξ²/β²)) on the marked score transform with P interior faces. The physical likelihood concentrates exponentially far from the anchor. The estimate degenerates at zero frequency. The signed physical response and the relative midpoint bound remain open.

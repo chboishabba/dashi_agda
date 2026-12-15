@@ -1196,3 +1196,8 @@ actual joint physical signed payment or existing B2/L5 OR
 receiver remains open. 480 exact local rational assertions PASS,
 checker blob 147b4aae4371117db8be09ccac3495b074c809e4.
 No continuum, kernel, CI or physical gap. Both Clay flags false.
+
+
+### Odd slab response · 16 December 2026
+
+[OSR1–9](../physics/YMClayP408OddSlabResponse20261216.md) · The odd slab estimate retains the interacting exterior and permits arbitrary common imaginary score tilt. The actual isotropic score law admits a central-band reduction, with an exponentially rare anchor region typical at full coupling. This blocks inference from low anchor orders. Next estimate the signed exterior pairing of the OSR9 staple polynomials across both returns. B2/L5 remains the sole selected dynamical theorem. No BC5 margin, kernel check, independent acceptance or change to OG5.
