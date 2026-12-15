@@ -243,3 +243,25 @@ source readback, not continuous integration or kernel replay.
 ## 11. 15 December — PM1–6 actual physical marked score and displaced-cut pressure envelope
 
 [Analytical owner](../physics/YMClayP408PhysicalMarkedScore20261215.md), entry fefdb154, proof fb56383d. Stop local staple refinements and arbitrary W comparison. On the literal BC5 half-bridge marked vector X_l at displaced cuts, X_-b/2-X_b/2=Y and <X_l,X_-l>=D exactly. Relative displacement ||X_l-X||/sqrt(D)<=2|l|/b sqrt(E/D) for |l|<=b/2. On the actual full periodic raw score product, shifting both cuts while leaving literal marks fixed inserts the complete original spatial-slice score B=A-psi_N' as d_(s_l)D=Re<X_l,B X_-l>, with the analogous E on its actual pad guard; no moving mark discarded. Relative cut-score variation uses actual ||B X_l||/sqrt(D), not raw mark sup. Exact thermal pressure sandwich for z=T^(1/2)z^sharp: ||Bz||²<=((exp(c_+)+exp(c_-))||z^sharp||²-2||z||²)/h² with c_±=psi_N(s±h)-psi_N(s)∓h psi_N', T=K exp(-psi_N), same N and Z. No unbounded inverse on arbitrary states. TB2 folded tail pays every fixed physical displacement on slow witnesses at its admitted scope; no growing-period shift or all-s restoration inference. Separate finite-volume Perron compressed-score bound removes m4 from a finite-difference eigenbranch drift estimate, not a thermal band substitution. These are bounds on the actual physical marked response and complete original slice score. Physical-scale uniformity of the pressure/shortened-pad budget and favorable sign of complete interacting response NOT established; L5.b/c OPEN, no added compulsory gate. 1515 exact local Python/SymPy assertions PASS; executed/committed blob 8181d002b7e86a8095ad287438b9d56b2f0d271f; initial nonpositive finite fixture repaired. Lean scalar source a6883f60 unchecked. No CI, master mutation or independent acceptance; both Clay flags false.
+
+
+## 12. 15 December — PM7–9 even marked response and restoration barrier
+
+Extend the existing [PM owner](../physics/YMClayP408PhysicalMarkedScore20261215.md)
+at entry 3724c7fa, no new compulsory theorem. Exact even/odd
+pairing for the complete original marked slice score: q_l-q_0 =
+2 Re<U,Bx>+<U,BU>-<V,BV>, with V=-Y/(2 sqrt(D)) at half
+cell. TB2 already pays the full second folded f-moment using
+2 v^(j-2) F_*/D, hence the even amplitude is quadratic at
+bounded score on the admitted late witness. The physical full
+score-weighted bound remains unpaid; no sign inferred. A positive
+two-state PM3 restoration with fixed literal mark, score O(a),
+uniform shortened moments and gapped anchor ends with arbitrarily
+small positive visible physical gap as an independent parameter
+varies; uniform pressure alone cannot force the favourable sign.
+This is not a compact-simple Wilson counterexample. 2040 exact
+rational assertions executed, checker blob
+930a0d1ee8970fd73244ee1f920ced60889c236d. Lean scalar source
+written, kernel unchecked. No CI/master mutation, continuous
+Wilson integration or independent acceptance. B2/L5 sole
+selected dynamical producer remains OPEN, both Clay flags false.

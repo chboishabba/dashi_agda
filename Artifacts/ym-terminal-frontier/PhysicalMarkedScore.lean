@@ -47,4 +47,13 @@ theorem velocityRelativeBudget (D E R alpha d2 : ℝ)
 theorem noDivisionByAcceleration (D E : ℝ) (hD : 0 < D)
     (hE : E=0) : E/D=0 := by rw [hE, zero_div]
 
+/-- Scalar expansion underlying the real symmetric bilinear PM7 identity. -/
+theorem evenSignedPair (x U V B : ℝ) :
+    (x+U+V)*B*(x+U-V)-x*B*x =
+      2*U*B*x+U*B*U-V*B*V := by ring
+
+theorem evenRemainderFactor (c s : ℝ) (hc : 1 ≤ c)
+    (h : c^2-s^2=1) : 2*(c-1) ≤ s^2 := by
+  nlinarith [sq_nonneg (c-1)]
+
 end DASHI.YM.PhysicalMarkedScore

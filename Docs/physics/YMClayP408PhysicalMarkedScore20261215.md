@@ -311,3 +311,112 @@ private response results remain unchanged. This is
 partial progress on the marked response itself, not
 the missing favorable sign or a proof of uniformity.
 B2/L5.b/c OPEN; no new mandatory gate, both Clay flags false.
+
+
+## PM7–8. Exact even signed cut response and full folded tail
+
+Continuation at 3724c7fa; reuse TG143 TB2, TG127 SC7 and TG177 OS4.
+On the PM1 physical HS carrier let L act by log(lambda_i/lambda_j).
+Use x=X/sqrt(D), y=Y/sqrt(D), R=||y||², and for |l|<=b/2 let
+alpha=2|l|/b, U=(x_l+x_-l)/2-x, V=(x_l-x_-l)/2.
+These are literal padded signed combinations. With B the complete
+self-adjoint centered score and q_l=Re<x_l,B x_-l>,
+
+    q_l=q_-l,
+    q_l-q_0=2 Re<U,Bx>+<U,BU>-<V,BV>.                (PM7)
+
+The odd terms cancel before a norm is taken. In spectral coordinates
+U=(cosh(l L)-I)x, V=sinh(l L)x. At l=b/2, V=-y/2, so the final signed
+term is exactly minus one quarter of the original central acceleration
+score, not an independent approximation.
+
+Write m2=int f(y0)^2 d rho for the original normalized folded TB2
+measure (y0 is the scalar folded coordinate, distinct from y above).
+By cosh(alpha t)-1<=alpha²(cosh t-1)<=alpha² sinh²(t)/2
+and |sinh(alpha t)|<=alpha |sinh t|,
+
+    ||U||² <= alpha^4 m2/64,   ||V||² <= alpha² R/4.
+    m2 <= f(v0)^2 + 2 v0^(j-2) F_*/D, j>=2.          (PM8)
+
+For the last bound split at v0 and use f(y0)^2<=y0^(-2).
+For the same late witness v0<r the extra term tends to zero. This
+pays the full folded second moment at the admitted ordered-limit
+scope, without an absolute-energy hypothesis or a discarded band.
+The actual signed score difference has the bound
+
+    |q_l-q_0| <= 2||Bx||||U||+||BU||||U||+||BV||||V||.
+
+For a bounded score this is at most
+||B||[alpha² sqrt(m2)/4+alpha^4 m2/64+alpha² R/4].
+For a full spatial score do not insert a mesh-independent ||B||;
+PM4 applies to the padded combinations on their actual guard, but
+their physical-scale weighted bounds remain unpaid. In particular
+this is quadratic in a small relative spectral width for bounded
+score on the admitted slow calendar, not a proof of uniform signed
+restoration. PM7 is exact on the original mark and leaves all
+contacts outside the blank guard in TG177/SC2.
+
+## PM9. Restoration countercontrol with a fixed mark and small score
+
+Strengthen the existing abstract TG177/PM6 controls specifically
+against attempts to infer a favourable sign from uniform score
+bounds, shortened-pad control and a gapped anchor.
+
+Let a=1/n, 0<d<=1, e=a*d/2, s in [0,1], t=exp(a*(s-1)),
+and K_s=[[t,e],[e,1/t]]. This is a strictly positive-entry
+positive definite transfer (det=1-e²), with the exact PM3 path
+K_s=exp(s A/2)K_0 exp(s A/2), A=a diag(1,-1).
+The fixed literal multiplication mark H=diag(1,-1) has a nonzero
+offdiagonal in the eigenbasis since e>0. Use both orientations,
+any admitted original pads, and the common periodic normalization.
+
+With lambda+>lambda->0 its entire velocity support is the two
+offdiagonal entries. Hence for any even b,
+
+    E/D = (tr K_s^b)^2/(det K_s)^b - 4
+        = (1-(lambda-/lambda+)^b)^2/(lambda-/lambda+)^b.
+
+The determinant is fixed while the trace strictly decreases to 2
+on [0,1]; thus the eigenvalue ratio increases and E/D strictly
+decreases. This is an actual fixed-mark positive transfer path,
+not a choice of arbitrary score test. The finite-period centered
+score satisfies ||B||<=2a at every N and s. For T of PM3,
+||T^(-1)||<=2^(1/N)*lambda+/lambda-, so all actual shortened
+moments are bounded by that factor times ||z||². On each fixed
+positive physical period N a, this factor is 1+O(a), uniformly
+in d and s. Pressure chords obey c_±<=2a h by |psi_N'|<=a,
+also for all real s where this model is defined. With h=1/a,
+PM4 itself is O(a²)||z||² uniformly on the path; direct B gives
+the same scale without needing an extended chord.
+
+At b=2n and fixed d>0 the actual positive continuum gap of this
+finite-dimensional model is
+lim (log(lambda+/lambda-))/a = 2 sqrt((1-s)^2+d²/4).
+The anchor is >=2, the endpoint is d, and the endpoint E/D tends
+to 4 sinh²(d). For fixed d>0 the normalized marked amplitude at
+each finite physical period has a nonzero limit (K_s powers
+converge to the exponential of [[s-1,d/2],[d/2,1-s]], and H
+has nonzero transition). Thus this is not just a vanishing
+denominator example: the uniform abstract controls permit an
+arbitrarily small positive visible rate as d varies. This does
+not exhibit an accumulation within one fixed compact-simple
+Wilson theory and is NOT a Wilson counterexample.
+
+Therefore even paying a uniform PM3/4 score envelope is not
+sufficient to pay the signed crossing. A genuinely Wilson
+collective dynamical input is necessary; do not spend a further
+round trying to deduce the sign from abstract pressure alone.
+Retain the existing SC7 signed crossing and B2/L5 OR routes.
+
+Local Python/SymPy [checker](../../scripts/check_ym_marked_even_restoration.py)
+2040 exact assertions PASS, executed Git blob
+930a0d1ee8970fd73244ee1f920ced60889c236d. Rational transfer
+samples, both marked placements, exact trace quotient and monotonic
+restoration, full folded second moment and signed even pair.
+The continuum limit of the two-state control and pressure
+bounds are analytical; not continuous Wilson integration.
+During byte-check a mixed normalized/unnormalized assertion was
+caught; restored the consistent unnormalized assertion and reran
+the exact published checker. Lean scalar ring identity appended
+to existing PM owner, kernel unchecked. B2/L5 remains OPEN;
+both Clay flags false.
