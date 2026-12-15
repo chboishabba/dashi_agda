@@ -552,3 +552,19 @@ contraction there: annealed witness-relative collective
 exclusion is the actual B2/L5.b/c target. No dense-word
 promotion, no new compulsory gate. 1624 exact local checks
 PASS, scalar Lean source unchecked. Both Clay flags false.
+
+
+### PM22–24: regular angular response (entry 8eee03b0)
+
+[Existing PM owner](../physics/YMClayP408PhysicalMarkedScore20261215.md)
+now gives the exact aligned SU2 conditional-column rotation Ward
+identity, reversible stochastic angular susceptibility with all
+temporal interactions retained, and nonflat regular helical
+fixed directions of the nonlinear conditional mean-direction
+map. PM21's rare-exterior obstruction is not the only barrier:
+regular mean-direction transport alone also cannot establish
+a common physical margin. No physical slow vector identified,
+no new compulsory row, and no bound on the remaining signed
+stress integral. L5.b/c remain OPEN. 2175 exact local tests
+PASS, blob 5fc12e6a778c238df5bffd87193a54f592a4f119,
+scalar Lean source unchecked. Both Clay flags false.

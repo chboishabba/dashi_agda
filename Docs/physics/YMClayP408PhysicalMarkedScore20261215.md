@@ -1344,3 +1344,154 @@ obstruction are analytical, not numerical equilibrium
 verification. Lean scalar source only (kernel unavailable
 locally). No CI, master mutation or independent acceptance.
 B2/L5.b/c OPEN, both Clay flags false.
+
+
+## PM22–24. Exact regular angular column response and coherent nonlinear fixed directions
+
+15 December 2026. Entry 8eee03b0, mergeable on inspection.
+Continue PM19–21, TG112–113, TG160, STS1–4, TG177, P.46,
+and original TG143/P.408. Classical compact rotation Ward identity,
+ferromagnetic Ising sign expansion, covariance differentiation and
+reversible Dirichlet forms are prior mathematics. Wilson/Luscher,
+Balaban, JMD, donor, reviewer and hyperfabric source attributions
+remain unchanged. New application: exact normalized angular
+susceptibility on the literal frozen Wilson column with aligned
+fields, and a nonflat helical fixed direction of the nonlinear
+conditional mean map on a regular original exterior. No new gap
+criterion or physical attenuation claim.
+
+### PM22. Exact collective angular response including all temporal rows
+
+Defining SU2 in unit quaternion coordinates. Fix the actual
+temporal links to identity and all other spatial columns. On a
+cyclic nonaliased column of length N, suppose the resultant of
+the four spatial staples times s is B_t n, B_t>0, with one common
+unit quaternion n. No restriction on beta>=0 or variation of B_t.
+The actual conditional density is proportional to
+
+ exp(beta sum_t q_t dot q_(t+1) + sum_t B_t n dot q_t)
+
+against product S3 Haar. This is the complete column conditional
+of the original Wilson law, not a product or Gaussian chain.
+Choose n as coordinate 0 and transverse coordinate a=1,2,3.
+Write m_t=E q_t^0 and C_tu=E[q_t^a q_u^a]. Transverse means vanish
+by residual O(3) invariance; C is the same for each transverse
+direction and cross-directions vanish. A simultaneous rotation
+of every quaternion in the (0,a) plane preserves the entire
+temporal action and Haar. Its generator has X q^a=q^0,
+X q^0=-q^a. Integrate X of q_t^a times the unnormalized density:
+
+ m_t = sum_u B_u C_tu.                              (PM22a)
+
+All C_tu>=0: fix the other three components at every time and
+the absolute values of the a components. The remaining signs
+have the exact zero-field ferromagnetic Ising cyclic weight
+exp(sum beta |q_t^a q_(t+1)^a| sigma_t sigma_(t+1)).
+The elementary tanh bond expansion makes every two-sign
+correlation nonnegative. Average over the literal original
+conditional magnitudes. Also C_tt>0 by full support. Hence
+m_t>0. C is symmetric PSD by the covariance identity.
+
+Perturb each field direction by an infinitesimal transverse
+vector h_u at fixed B_u. The derivative of the conditional
+MEAN DIRECTION at t is exactly sum_u P_tu h_u, where
+
+ P_tu = B_u C_tu / m_t.
+
+PM22a gives P 1=1, P>=0 and detailed balance with unnormalized
+positive weight pi_t=B_t m_t: pi_t P_tu=B_t B_u C_tu.
+The symmetric conjugate of P is diag(sqrt(B_t/m_t)) C
+diag(sqrt(B_t/m_t)), hence PSD. The exact response form is
+
+ <h,(I-P)h>_pi
+   = (1/2) sum_tu B_t B_u C_tu |h_t-h_u|^2.          (PM22b)
+
+This gives a nonnegative, fully coupled angular difference
+budget without bounding separate covariance entries. It removes
+only a common angular direction and does not remove the
+full conditional magnitude or generated exterior interaction.
+It is an auxiliary angular susceptibility, NOT the physical
+transfer or its slow relative-energy spectral projection.
+The aligned-field restriction is exact; no claim that arbitrary
+regular original exteriors satisfy it or that their marked
+probability concentrates here.
+
+### PM23. Exact nonlinear fixed directions on the regular exterior
+
+At time-independent fields the mean vector is m(B)n,
+where B is the norm of the spatial resultant times s, and m(B)>0
+for B>0 by PM22. Thus the conditional mean DIRECTION map for
+a spatial link in direction i, with transverse links and
+temporal links fixed to identity, is exactly
+
+ Phi_x = (sum_(j!=i) (q_(x+ej)+q_(x-ej))) /
+                 |sum_(j!=i) (q_(x+ej)+q_(x-ej))|.
+
+The spatial sum has four distinct opposite parallel links.
+All temporal couplings and the cyclic closing term remain in
+the conditional integral. No assumption of independent columns.
+This formula concerns a conditional mean evaluated at a frozen
+exterior, not a simultaneous update of the full interacting law.
+
+For a static helical field on the spatial torus of side L>=3
+take q_x=exp(i k x_j), j!=i, k=2 pi/L, where i in the exponent
+is the quaternion imaginary unit (not the spatial index).
+The other transverse coordinate does not vary. The four
+opposite links sum to 2(1+cos k) q_x, with positive coefficient.
+Consequently Phi_x=q_x exactly at every x, for every s>0 and
+beta>=0. The i,j plaquette trace is cos k, so the field is
+not flat for k nonzero. All temporal plaquettes and other
+spatial plaquettes have zero deficit. For L comparable to
+1/a at fixed physical spatial width the nonzero normalized
+deficit is 1-cos k=O(a^2), weighted beta deficit O(beta a^2).
+This is a regular original exterior by the local deficit
+criterion; it is not an equilibrium configuration distribution,
+and its existence does not prove a slow physical witness.
+
+Linearization at the aligned identity array for static
+transverse angular perturbations is exactly the four-neighbour
+average, with Fourier multiplier (cos k1+cos k2)/2.
+The first nonconstant spatial mode therefore has loss
+(1-cos(2 pi/L))/2=O(a^2). This is a different obstruction
+from PM21's rare cancelling staples: even on regular frozen
+exteriors the normalized mean-direction map need not contract
+all nonconstant curvature directions. In particular rare-event
+removal cannot by itself turn this map into a strict
+macroscopic contraction. The helical direction is not
+identified with an actual slow spectral vector; no inference
+from this auxiliary iteration to physical time.
+
+### PM24. BIDI disposition: retain the actual coherent reaction
+
+Backward: TG143/P.408 needs a strict common physical margin
+on the original late marked witness, not a worst-case or
+mean-direction contraction on frozen exteriors.
+Forward: PM22 supplies the exact conserved common angular
+direction, reversible nonnegative difference form and PM23
+the exact nonflat regular mean-direction fixed points.
+Therefore any attempt to use this angular consumer alone
+to exclude a slowly varying mode must retain the complement
+of that consumer: actual magnitude, mixed noncommuting
+orientations, exterior likelihood and the complete signed
+moving marked covariance. These are not new independent
+max-cut rows. They already belong to the single L5.b/c
+physical response. No identification of this P with GB1's
+observation, L-R or the original transfer K. In particular
+a positive auxiliary Dirichlet form is not the missing sign.
+The original PM18 signed stress integral is not bounded
+by PM22b without an additional source-specific connection.
+Neither the helical control nor the ferromagnetic conditional
+sign law provides that connection. Both Clay flags false.
+
+Local exact testing: OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+timeout 90s python scripts/check_ym_aligned_column_angular.py,
+2175 assertions PASS, executed Git blob
+5fc12e6a778c238df5bffd87193a54f592a4f119.
+Actual continuous S3 Haar polynomial Ward coefficients through
+degree four on two and three cyclic sites, positive finite
+conditional Ising sign controls, rational reversible
+covariance controls, exact algebraic helical fields at five
+periodic sizes. Not a continuous equilibrium or continuum
+gap test. Scalar Lean source added, no local Lean/Agda
+executable found. No CI, master mutation or independent
+acceptance. No additional compulsory theorem.

@@ -196,4 +196,20 @@ Quaternion realization and conditional law are analytical. -/
 theorem cancellingStapleDeficit (z : ℝ) (hz : z ≤ 1) :
     3 ≤ 4-z := by linarith
 
+
+
+/-- PM22: symmetric transverse covariance yields balanced angular
+response weights. Continuous conditional Ward and sign identities
+are analytical, not supplied by this scalar lemma. -/
+theorem angularDetailedBalance (b c m n v : ℝ)
+    (hm : m ≠ 0) (hn : n ≠ 0) :
+    (b*m)*(c*v/m) = (c*n)*(b*v/n) := by
+  field_simp
+  <;> ring
+
+/-- The scalar spatial Fourier loss of the static four-neighbour
+angular mean linearization. Not a physical transfer loss. -/
+theorem angularFourierLoss (c : ℝ) :
+    1-(c+1)/2=(1-c)/2 := by ring
+
 end DASHI.YM.PhysicalMarkedScore
