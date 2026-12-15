@@ -209,4 +209,12 @@ theorem five_carry_quartic_residual {R : Type*} [CommRing R]
     (u v x y : R) :
     16*u+v+x+16*y = (4*u+v+x+4*y)+12*u+12*y := by ring
 
+/-- Terminal retained projection kills the paired homotopy image.
+The actual paired support hypothesis is supplied by the Cancel receiver. -/
+theorem retained_terminal_transpose {R : Type*} [Ring R]
+    (Q H₀ D₀ D₁ H₁ F : R) (h : Q * H₀ = 0) :
+    Q * (F - H₀ * D₀ * F - D₁ * H₁ * F) =
+      Q * (F - D₁ * H₁ * F) := by
+  simp only [mul_sub, ← mul_assoc, h, zero_mul, sub_zero]
+
 end DASHI.ArithmeticGeometry
