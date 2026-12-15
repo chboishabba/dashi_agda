@@ -3726,5 +3726,16 @@
     "selectedOpenDynamicalTheoremCount": 1,
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "separatedScoreBands20261216": {
+    "entryHead": "269873d73c6191c27a9e660c89397c7f102a1fbf",
+    "owner": "Docs/physics/YMClayP408SeparatedScoreBands20261216.md",
+    "checker": "scripts/check_ym_separated_score_bands.py",
+    "status": "partialAnalytical",
+    "derived": "SBd1–11 bounded rotations for the full homogeneous spatial derivative. Separated blank jumps below 2/N through second order, with explicit virtual return and marked contacts. Exact arc sums and a scoped static approximation.",
+    "remaining": "Signed normalized return, population acceleration and mark motion on actual slow witnesses. B2/L5 remains open.",
+    "selectedOpenDynamicalTheoremCount": 1,
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }

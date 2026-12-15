@@ -1633,3 +1633,8 @@ B2/L5 open. Next estimate the marked finite-frequency remainder of the original 
 ### Marked radial stress · 16 December 2026
 
 [RMS1–11](../physics/YMClayP408RadialMarkedStress20261216.md) · Apply RMS4 before PM18 transport. The physical endpoint loses superpolynomially little on discarding high spin cost under the component-sum and separation guards. PM16 and SC5 absorb the retained backwards growth. RMS9–11 exhaust local double contacts. Pursue the separated, normalized two-score pairing. Retain A0.1, A0.2/C1, conditional same-H B1/B3, G1 and V1/V2 scopes.
+
+
+### Separated spatial score insertions · 16 December 2026
+
+[SBd1–11](../physics/YMClayP408SeparatedScoreBands20261216.md) · After RMS11, sum separated insertions on each periodic blank using SBd5. Keep the single return (10), marked contacts (11) and both subtractions in (6) together. Next control the outside-level contribution with the actual population acceleration. This is a calculation within B2/L5. A0.1, A0.2/C1, conditional same-H B1/B3, G1 and V1/V2 remain at their existing scopes.

@@ -1718,3 +1718,8 @@ B2/L5 open. Next estimate the marked finite-frequency remainder of the original 
 ### Marked radial stress · 16 December 2026
 
 [RMS1–11](../physics/YMClayP408RadialMarkedStress20261216.md) · Partial B2/L5 result for defining SU(2). RMS4 removes the PM20 spatial Casimir ceiling for separated translated finite-spin sums with polynomial component sup-norm sum. RMS2 and RMS9–11 compute marked radial and mixed force contacts. No strict physical inequality. B01–03 jointly remain open. Local symbolic and quadrature controls only. Both Clay flags false.
+
+
+### Separated spatial score insertions · 16 December 2026
+
+[SBd1–11](../physics/YMClayP408SeparatedScoreBands20261216.md) · Partial analytical result for B01–03. A bounded change of basis places both bulk score derivatives in adjacent energy bins while retaining the virtual return and mark terms. The static error estimate requires the stated Schatten caps. Local tests on finite positive transfers verify the identities and show both signs for the single blank term. B2/L5 remains open. Both flags false.

@@ -4869,3 +4869,8 @@ A gapped periodic two-state control refutes the inference that uniform exponenti
 ### Marked radial stress · 16 December 2026
 
 [RMS1–11](../../physics/YMClayP408RadialMarkedStress20261216.md) · In defining SU(2) a link of label n adds a marked correction n(n+2)/(2B+3)−r ∂ᵣ log(Iₙ₊₁(r)/I₁(r)) to the radial staple insertion, where B is the incident coupling sum and r the staple norm. For finite spin sums with polynomial sum of component sup norms, disjoint translated supports and the PM16 guards, endpoint conditioning removes the PM20 Casimir ceiling. The second Ward derivative cancels the apparent independent contact gain. The signed separated response remains open.
+
+
+### Separated spatial score insertions · 16 December 2026
+
+[SBd1–11](../../physics/YMClayP408SeparatedScoreBands20261216.md) · For the homogeneous spatial response, split the periodic transfer at a half row and rotate every factor with a common bounded unitary. Through second order the separated bulk insertions then change log transfer energy by less than 2/N for an N-row period. The removed transitions contribute to a single second-order insertion and to the marked derivatives. Both normalized squares survive. Exact arc sums avoid enumerating insertion times. The remaining signed response has no proved physical margin.

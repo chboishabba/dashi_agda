@@ -1206,3 +1206,8 @@ No continuum, kernel, CI or physical gap. Both Clay flags false.
 ### Marked radial stress · 16 December 2026
 
 [RMS1–11](../physics/YMClayP408RadialMarkedStress20261216.md) · Defining SU(2) at PM16–20 scope admits endpoint high-spin truncation without a separate Casimir ceiling under polynomial component-sum caps. This does not follow from a polynomial cap on the combined observable alone. The local mixed Ward contact including the adjoint cancels in the complete blank curvature. Estimate the separated connected response with the two normalized squares retained. B2/L5 remains the single open dynamical theorem. OG5 unchanged.
+
+
+### Separated spatial score insertions · 16 December 2026
+
+[SBd1–11](../physics/YMClayP408SeparatedScoreBands20261216.md) · The separated two-score time sum is evaluated for homogeneous restoration. High jumps have an explicit single return and mark contacts, with no assumption on minimum level spacing. SBd11 controls one side of the variance term on stable supports. The signed combination with population acceleration and outside levels remains open. No BC5 lower bound, kernel check or acceptance. OG5 unchanged.
