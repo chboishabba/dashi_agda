@@ -10,7 +10,104 @@ function engine(Phase){
   const B=C.map(a=>mask([...new Set(a.flatMap(r=>owners[r]))]));
   return {H,M,post,owners,B};
  }
+ function guarded(C,n,Y,opt={}){
+ const {H,M,post,owners,B}=geometry(C,n,Y),cap=opt.nodes??10000,workCap=opt.work??2000000,cores=opt.cores??[],E=cores.map(c=>Phase.verify(C,n,c)),proof=[],G=[],stateCache=new Map(),canonical=new Map(),buckets=new Map(),stop=Symbol(),words=1+Math.ceil(C.length/32),T={nodes:0,work:0,choices:0,forced:0,forward:0,backward:0,demandBranches:0,demandChecks:0,cacheHits:0,proofNodes:0,maxRelease:0,maxIntroduced:0,bestDefect:n,cap,workCap,guardChecks:0,guardHits:0,backjumps:0,guardAliases:0,guardWords:0,negativeElisions:0,imported:0};
+ const charge=(a=1)=>{if(a>workCap-T.work)throw stop;T.work+=a;},holds=(g,A,D)=>!(g.pos&~A)&&!(g.neg&~D);
+ const hint=new Set(opt.hint??[]),hash=j=>Math.imul((j+1)^(opt.seed??369),0x9e3779b1)>>>0;
+ function index(i){const g=G[i],key=hex(g.pos)+":"+hex(g.neg);if(!canonical.has(key))canonical.set(key,i);
+  let best=-1,size=Infinity;for(const j of ids(g.pos|(g.neg<<BigInt(C.length)))){const k=buckets.get(j)?.length??0;if(k<size){size=k;best=j;}}
+  if(!buckets.has(best))buckets.set(best,[]);buckets.get(best).push(i);
+ }
+ if(opt.inventory?.length){
+  replayGuarded(C,n,Y,{status:"UNKNOWN",root:null,cores,proof:opt.inventory,T:{}});
+  for(const p of opt.inventory){const i=proof.length;proof.push(p);G.push({pos:BigInt("0x"+p.pos),neg:BigInt("0x"+p.neg)});index(i);}T.imported=proof.length;
+ }
+ function find(A,D){
+  if(opt.reuse===false)return -1;
+  const keys=[-1,...ids(A|(D<<BigInt(C.length)))];let scans=0;
+  for(const k of keys){const b=buckets.get(k)||[];for(let i=b.length-1;i>=0&&i>=b.length-(opt.scan??4);i--){if(scans++>=(opt.scanTotal??64))return -1;charge(words);T.guardChecks++;if(holds(G[b[i]],A,D)){T.guardHits++;return b[i];}}}return -1;
+ }
+ function pull(g,kind,j){return kind==="remove"?{pos:g.pos,neg:g.neg&~bit(j)}:{pos:g.pos&~bit(j),neg:g.neg&~B[j]};}
+ function store(A,D,key,label,steps,pos,neg){
+  let covered=0n;for(const j of ids(pos)){charge();covered|=B[j];}
+  T.negativeElisions+=pop(neg&covered);neg&=~covered;
+  const g={pos,neg};ck(holds(g,A,D),"guard scope");charge(words);
+  const k=hex(pos)+":"+hex(neg),old=canonical.get(k);if(old!==undefined){stateCache.set(key,old);T.guardAliases++;return old;}
+  const id=proof.length;proof.push({...label,steps,pos:hex(pos),neg:hex(neg)});G.push(g);index(id);stateCache.set(key,id);T.proofNodes++;T.guardWords+=pop(pos)+pop(neg);return id;
+ }
+ let W=null;
+ function visit(A,D,P){
+  const key=hex(A)+":"+hex(D);if(stateCache.has(key)){T.cacheHits++;return stateCache.get(key);}
+  if(T.nodes>=cap)throw stop;T.nodes++;charge();const old=find(A,D);if(old>=0)return old;
+  T.maxRelease=Math.max(T.maxRelease,pop(D));T.maxIntroduced=Math.max(T.maxIntroduced,pop(A));
+  let best=null,defect=0;
+  for(let r=0;r<n;r++){
+   charge(1+owners[r].length);const live=owners[r].filter(j=>!(D&bit(j))),count=live.length+Number(!!(P&bit(r)));
+   if(count===1)continue;defect+=Math.abs(count-1);
+   let q;
+   if(count>1){ck(!(P&bit(r)),"added disjoint");q={kind:"remove",r,js:live.slice(0,2),all:live.slice(0,2)};}
+   else{const js=[];for(const j of post[r]){charge();if(!(H&bit(j))&&!(P&M[j]))js.push(j);}q={kind:"add",r,js,all:post[r]};}
+   if(!best||q.js.length<best.js.length)best=q;
+  }
+  T.bestDefect=Math.min(T.bestDefect,defect);
+  if(!defect){W=[...ids((H&~D)|A)];ck(W.length===n/3&&new Set(W.flatMap(j=>C[j])).size===n,"witness");return -1;}
+  if(opt.useCores!==false&&best.js.length>1){
+   for(let i=0;i<Math.min(E.length,opt.coreLimit??32);i++){T.demandChecks++;charge(1+E[i].length);
+    if(E[i].some(j=>((H&~D)|A)&bit(j)))continue;const js=E[i].filter(j=>!(H&bit(j))&&!(P&M[j]));
+    if(js.length<best.js.length){best={kind:"demand",ref:i,js,all:E[i]};if(js.length<=1)break;}
+   }
+  }
+  if(best.js.length===1)T.forced++;
+  if(best.kind==="remove")T.backward++;else if(best.kind==="add")T.forward++;else T.demandBranches++;
+  best.js.sort((a,b)=>best.kind==="remove"?hash(a)-hash(b):pop(B[a]&~D)-pop(B[b]&~D)||Number(!hint.has(a))-Number(!hint.has(b))||hash(a)-hash(b));
+  const steps=[];let pos=0n,neg=0n;
+  for(const j of best.js){T.choices++;charge(words);
+   const z=best.kind==="remove"?visit(A,D|bit(j),P):visit(A|bit(j),D|B[j],P|M[j]);if(z===-1)return -1;
+   if(holds(G[z],A,D)){T.backjumps++;stateCache.set(key,z);return z;}
+   const g=pull(G[z],best.kind,j);ck(holds(g,A,D),"pulled guard");pos|=g.pos;neg|=g.neg;steps.push({j,kind:"child",id:z});
+  }
+  const chosen=new Set(best.js);
+  for(const j of best.all)if(!chosen.has(j)){
+   charge(words);let blockers=0n;
+   for(const a of ids(A)){charge();if(a!==j&&(M[a]&M[j]))blockers|=bit(a);}
+   if(blockers){const a=[...ids((blockers&pos)||blockers)][0];pos|=bit(a);steps.push({j,kind:"hit",a});}
+   else {ck((H&bit(j))&&(D&bit(j)),"excluded anchor");neg|=bit(j);steps.push({j,kind:"excluded"});}
+  }
+  const {js,all,...label}=best;return store(A,D,key,label,steps,pos,neg);
+ }
+ try{const root=visit(0n,0n,0n);return W?{status:"WITNESS",W,cores,proof,guarded:true,T}:{status:"REFUSED",root,cores,proof,guarded:true,T};}
+ catch(e){if(e!==stop)throw e;return {status:"UNKNOWN",root:null,cores,proof,guarded:true,T};}
+}
+ function replayGuarded(C,n,Y,out){
+ geometry(C,n,Y);const H=new Set(Y),E=out.cores.map(c=>Phase.verify(C,n,c)),DAG=[],valid=j=>Number.isInteger(j)&&j>=0&&j<C.length,eq=(a,b)=>a.size===b.size&&[...a].every(j=>b.has(j)),conflict=(j,k)=>j!==k&&C[j].some(r=>C[k].includes(r));
+ const parse=h=>{ck(typeof h==="string"&&/^[0-9a-f]+$/.test(h),"guard mask");return new Set(ids(BigInt("0x"+h)));};
+ let alternatives=0;
+ for(const p of out.proof){
+  const pos=parse(p.pos),neg=parse(p.neg),P=new Set(),N=new Set();ck([...pos].every(j=>valid(j)&&!H.has(j))&&[...neg].every(j=>H.has(j)),"guard scope");
+  let all;
+  if(p.kind==="remove"){ck(Number.isInteger(p.r)&&p.r>=0&&p.r<n&&p.steps.length===2&&p.steps.every(s=>s.kind==="child"&&H.has(s.j)&&C[s.j].includes(p.r)),"original overlap pair");all=p.steps.map(s=>s.j);ck(new Set(all).size===2,"different overlap payers");}
+  else if(p.kind==="add"){ck(Number.isInteger(p.r)&&p.r>=0&&p.r<n,"original row");all=C.flatMap((a,j)=>a.includes(p.r)?[j]:[]);}
+  else {ck(p.kind==="demand"&&Number.isInteger(p.ref)&&p.ref>=0&&p.ref<E.length,"original demand");all=E[p.ref];}
+  ck(Array.isArray(p.steps)&&p.steps.length===all.length&&eq(new Set(p.steps.map(s=>s.j)),new Set(all)),"complete payer coverage");
+  for(const s of p.steps){alternatives++;const j=s.j;
+   if(s.kind==="excluded"){ck(p.kind!=="remove"&&H.has(j),"excluded anchor");N.add(j);}
+   else if(s.kind==="hit"){ck(p.kind!=="remove"&&valid(s.a)&&!H.has(s.a)&&conflict(s.a,j),"original blocker");P.add(s.a);}
+   else{
+    ck(s.kind==="child"&&Number.isInteger(s.id)&&s.id>=0&&s.id<DAG.length,"guard dependency");const g=DAG[s.id];
+    if(p.kind==="remove"){for(const a of g.pos)P.add(a);for(const a of g.neg)if(a!==j)N.add(a);}
+    else {ck(!H.has(j),"introduced payer");for(const a of g.pos)if(a!==j)P.add(a);for(const a of g.neg)if(!conflict(j,a))N.add(a);}
+   }
+  }
+  for(const a of [...N])if([...P].some(j=>conflict(j,a)))N.delete(a);
+  ck(eq(P,pos)&&eq(N,neg),"guard support identity");DAG.push({pos,neg});
+ }
+ if(out.status==="REFUSED")ck(Number.isInteger(out.root)&&out.root>=0&&out.root<DAG.length&&!DAG[out.root].pos.size&&!DAG[out.root].neg.size,"unconditional root");
+ else if(out.status==="WITNESS"){const W=out.W;ck(W.length===n/3&&new Set(W).size===W.length&&W.every(valid)&&new Set(W.flatMap(j=>C[j])).size===n,"original witness");}
+ else ck(out.status==="UNKNOWN"&&out.root===null,"unknown");
+ return {nodes:DAG.length,alternatives,cores:E.length};
+}
  function solve(C,n,Y,opt={}){
+  if(opt.guarded===true)return guarded(C,n,Y,opt);
   const {H,M,post,owners,B}=geometry(C,n,Y),cap=opt.nodes??10000,workCap=opt.work??2000000,cores=opt.cores??[],E=cores.map(c=>Phase.verify(C,n,c)),proof=[],cache=new Map(),stop=Symbol(),words=1+Math.ceil(C.length/32),T={nodes:0,work:0,choices:0,forced:0,forward:0,backward:0,demandBranches:0,demandChecks:0,cacheHits:0,proofNodes:0,maxRelease:0,maxIntroduced:0,bestDefect:n,cap,workCap};
   const charge=(a=1)=>{if(a>workCap-T.work)throw stop;T.work+=a;};
   const store=(A,D,k,node)=>{charge(words);const i=proof.length;proof.push({A:hex(A),D:hex(D),...node});cache.set(k,i);T.proofNodes++;return i;};
@@ -55,6 +152,7 @@ function engine(Phase){
  }
  // Independent replay checks original sets, not masks or search order.
  function replay(C,n,Y,out){
+  if(out.guarded===true)return replayGuarded(C,n,Y,out);
   geometry(C,n,Y);const H=new Set(Y),E=out.cores.map(c=>Phase.verify(C,n,c)),DAG=[],valid=j=>Number.isInteger(j)&&j>=0&&j<C.length,eq=(a,b)=>a.size===b.size&&[...a].every(j=>b.has(j));
   let alternatives=0;
   for(const p of out.proof){
