@@ -323,6 +323,54 @@ function engine(Phase){
   if(q.status==="WITNESS")ck(q.W.length===n/3&&new Set(q.W).size===q.W.length&&new Set(q.W.flatMap(j=>C[j])).size===n&&pins.every(j=>q.W.includes(j))&&q.W.every(j=>bank.includes(j)),"phase witness");
   return {status:q.status,q,payments,external:{anchor:Y,base,chosen:selected,certs},dependencies:certs.reduce((s,a)=>s+(a.proof||[]).filter(p=>p.kind==="demand"&&p.ref.startsWith("sg:")).length,0)};
  }
- return {solve,replay,component,admit,phaseBridge,externalDemands};
+ 
+ // Backward endpoint -> forward attainable original exchange. No
+ // search oracle: W is an independently replayed original witness.
+ // Neutral components are omitted; each move is an existing original
+ // deficit introduction or surplus release, guided only by W.
+ function witnessTrace(C,n,Y,W){
+  const g=geometry(C,n,Y),target=component(C,n,Y,W).W,F=new Set(target),steps=[];
+  let A=0n,D=0n,P=0n,U=g.U,S=g.S,T={frontierUpdates:0},charge=()=>{};
+  const owners=g.owners,post=g.post;
+  while(U||S){
+   let kind,r,j;
+   if(S){kind="remove";r=[...ids(S)][0];j=owners[r].find(k=>!(D&bit(k))&&!F.has(k));}
+   else{kind="add";r=[...ids(U)][0];j=post[r].find(k=>F.has(k));}
+   ck(j!==undefined&& (kind==="remove"?!!(g.H&bit(j)):!(g.H&bit(j))&&!(P&g.M[j])),"endpoint-guided original move");
+   const [a,d,p,u,s]=frontier(g,A,D,P,U,S,j,kind,charge,T);
+   ck((a!==A||d!==D)&&[...ids(a)].every(k=>F.has(k))&&[...ids(d)].every(k=>!F.has(k)),"monotone endpoint invariant");
+   steps.push({kind,r,j,released:[...ids(d&~D)]});A=a;D=d;P=p;U=u;S=s;
+   ck(steps.length<=C.length,"finite endpoint guidance");
+  }
+  const Z=[...ids((g.H&~D)|A)];ck(Z.length===n/3&&new Set(Z.flatMap(j=>C[j])).size===n,"endpoint trace cover");
+  return {target,steps,W:Z,T:{moves:steps.length,introduced:pop(A),released:pop(D),frontierUpdates:T.frontierUpdates}};
+ }
+ function replayWitnessTrace(C,n,Y,W,out){
+  geometry(C,n,Y);
+  const valid=j=>Number.isInteger(j)&&j>=0&&j<C.length,cover=w=>Array.isArray(w)&&w.length===n/3&&new Set(w).size===w.length&&w.every(valid)&&new Set(w.flatMap(j=>C[j])).size===n;
+  ck(cover(W)&&cover(out.target),"backward and active target");
+  // The target is allowed to retain neutral parts of the anchor, but
+  // every changed original column must come from the given endpoint.
+  const H=new Set(Y),B=new Set(W),F=new Set(out.target);
+  ck([...F].every(j=>H.has(j)||B.has(j))&&Y.every(j=>F.has(j)||!B.has(j)),"target provenance");
+  const live=new Set(Y),introduced=new Set(),removed=new Set();let checks=0;
+  for(const s of out.steps){
+   ck(valid(s.j)&&Number.isInteger(s.r)&&s.r>=0&&s.r<n&&C[s.j].includes(s.r),"original trace move");
+   const q=[...live].filter(j=>C[j].includes(s.r));let rel;
+   if(s.kind==="remove"){
+    ck(q.length>1&&H.has(s.j)&&live.has(s.j)&&!F.has(s.j),"surplus release");rel=[s.j];
+   }else{
+    ck(s.kind==="add"&&q.length===0&&!H.has(s.j)&&F.has(s.j)&&!live.has(s.j)&&[...introduced].every(j=>C[j].every(r=>!C[s.j].includes(r))),"deficit introduction");
+    rel=[...live].filter(j=>C[j].some(r=>C[s.j].includes(r)));
+    ck(rel.every(j=>H.has(j)&&!F.has(j)),"all original blockers");live.add(s.j);introduced.add(s.j);
+   }
+   ck(Array.isArray(s.released)&&new Set(s.released).size===s.released.length&&rel.length===s.released.length&&rel.every(j=>s.released.includes(j)),"release replay");
+   for(const j of rel){live.delete(j);removed.add(j);}checks++;
+  }
+  ck(cover(out.W)&&out.W.every(j=>live.has(j))&&live.size===out.W.length,"forward endpoint replay");
+  return {moves:checks,introduced:introduced.size,released:removed.size,rows:n};
+ }
+
+ return {solve,replay,component,admit,phaseBridge,externalDemands,witnessTrace,replayWitnessTrace};
 }
 module.exports={engine};
