@@ -675,3 +675,26 @@ normalization; strict physical reserve still open. 2207 local checks
 PASS (mixed exact/floating), checker blob
 3a8188a8c599ef812a77036e767dddd3d976c104. No kernel/CI.
 L5.b/c OPEN; both Clay flags false.
+
+
+### PM40–42: actual common-action Higgs/radion and Wilson response
+
+[Analytical owner](../physics/YMClayP408CommonSourceHiggsReturn20261215.md).
+Original E6 #1106 / #1241 Robin scalar source at its conditional
+short physical interval: fixed-mean generated potential
+F-e^2|grad W|^2/6, compulsory mean shift, exact leading
+Schur tail and actual numerical Ritz pole. Original 10 TeV
+scale comparison yields 601.799834 GeV homogeneous and
+601.812858 GeV 16-mode Ritz, wrong-direction tiny correction.
+Minimal KK Weyl scalar/radion portal derived from SAME bulk
+and boundary source, conditional norm ~4.94e-8 GeV^2,
+insufficient at fixed diagonal blocks. No parameter retuning,
+actual common action, vacuum, metric and physical Higgs pole
+remain open. W56/GRQFT exact conditional susceptibility
+transfer to actual nonincident Wilson sign colour: complete
+stress degree <=2, biased single/pair Gram and exact signed
+conditional response; outer product remains. 360 mixed
+local checks PASS, executed blob
+ec25ea206667a8f5e899779b9bc1d0b231c10548.
+No kernel, full physical interval enclosure or continuum
+bound. L5.b/c OPEN; both Clay flags false.
