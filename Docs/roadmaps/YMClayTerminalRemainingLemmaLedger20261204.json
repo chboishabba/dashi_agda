@@ -3415,10 +3415,10 @@
     "clayYangMillsPromoted": false
   },
   "currentCompletionCut20261215": {
-    "auditHead": "7f42633575d31eec4a435d9c951007a2df02d324",
+    "auditHead": "a6df2be3f46ee67b8d5e3407a75fb1e4c705cc44",
     "authority": "Docs/roadmaps/YMClayP408CurrentCompletionCut20261215.md",
     "authorityCommit": "5bfe680f0e89e118bbeea13d5da10f22c46b6011",
-    "auditType": "scope and dependency reconciliation; no new dynamical proof",
+    "auditType": "targeted current-head proof-body, donor scope and critical-path reconciliation after PM61–63; no new dynamical proof",
     "historicalRowCount": 60,
     "selectedOpenDynamicalTheoremCount": 1,
     "selectedOpenDynamicalTheorem": {
@@ -3438,9 +3438,9 @@
         "actual physical slab/transfer/thermal common-rate criterion"
       ],
       "workPackagesNotIndependentGates": [
-        "L5.a combined same-source reduction and error relative to D_j; no replacement theorem if full law retained",
-        "L5.b strict favorable complete collective retained response; B2.1a/b/c one signed budget",
-        "L5.c per-G physical-clock and ordered-limit uniformity"
+        "L5.a supplied at documented scopes; guard actual source, cut, clock, group and replacement errors if selected",
+        "L5.b original full signed physical margin; PM59 half/exterior and PM58/61/62 linear cut form one complete signed response if restoration, not separately positive gates",
+        "L5.c common per-G physical clock/ordered-limit threshold, quantifier of L5"
       ]
     },
     "suppliedAtScope": [
@@ -3450,7 +3450,10 @@
       "TG177 signed shell identity and endpoint budget",
       "TG142/TG143 measurement and backward spectral receiver",
       "RP1–2 long rough event and exceptional covariance control",
-      "B1/B3 direct source adapters conditional on actual applicability and rate"
+      "B1/B3 direct source adapters conditional on actual applicability and rate",
+      "PM55 exact integrated cut Ward on cut-independent marks",
+      "PM59 exact same-cut martingale/exterior decomposition",
+      "PM4/58/61–62 padded combined pressure and signed spectral-width/double-commutator form; no uniform relative sign"
     ],
     "optionalOrRouteConditional": [
       "TG185/P84 score correspondence",
@@ -3478,7 +3481,7 @@
       {
         "id": "B2",
         "status": "activeOpen",
-        "deliverable": "One complete original L5 proof with explicit per-G constants and ordered limits"
+        "deliverable": "One complete original L5 proof or existing OR receiver with common per-G constants; if PM18 restoration, strict upper bound on complete signed crossing below log2"
       },
       {
         "id": "B3",
@@ -3488,7 +3491,7 @@
       {
         "id": "A0.2/C1",
         "status": "openFullCorrespondence",
-        "deliverable": "Joint continuum field/OS/AF/OPE/Ward/anomaly/noncollapse on same actor"
+        "deliverable": "Actual renormalized joint local-field/OS/AF/OPE/stress/Ward/noncollapse on SAME F; donor scalar bridge and separate OPE existential not sufficient without correspondence"
       },
       {
         "id": "G1",
@@ -3516,17 +3519,24 @@
       "clayYangMillsPromoted": false
     },
     "latestConsolidatedAudit": {
-      "entryHead": "c3721446c3f4e0103895c31592d9e3dc8ffe24a4",
-      "scope": "P66/P67/P77/P96/TG140/TG143/PM10–16, pinned LeadingTrace/CombinedAcceptance and portfolio e3ea16c4; targeted not exhaustive",
+      "entryHead": "a6df2be3f46ee67b8d5e3407a75fb1e4c705cc44",
+      "scope": "PM1–5, PM17–18, PM53–63, TG139/TG143/OG5/TG162/P408, pinned donor CombinedAcceptance/AcceptanceSpec/checks/Light/Decay/Vacuum, actual Agda terminal inputs, #1444/#1536/#1557/#1567; targeted not exhaustive",
       "suppliedReuse": [
-        "P.66 actual noncollapsed trace band/reflection-boundary norm",
-        "P.67 bounded exterior strip and remote-only suppression",
-        "P.77 full invariant-mass annulus equivalence and UV countercontrols",
-        "PM10–16 full original nonlinear Ward and guarded regularized crossing, restricted weak-spatial full attenuation"
+        "BA91–94 private/anchor and fixed-smear scope; TG95 distant contacts; TG177 signed assembly; TG143 backward receiver",
+        "PM55 integrated quadratic cut Ward cancellation on cut-independent marks",
+        "PM59 same-cut prefix martingale replaces conditional covariance with factor 1/2",
+        "PM4/58/61 original spatial-electric padded pressure forms; PM62 signed reduced density/double commutator with domain guards"
       ],
-      "optionalNormDisposition": "P96.1 exact same-period M=C+I; selected sharp-time raw norm impossible if matching separated UV law; physical-clock countercontrol refutes automatic late relative norm bound even with positive gap. No claim against uniform absolute bound or actual Wilson mass gap.",
-      "remaining": "ONE B2/L5 actual isotropic signed physical margin or sufficient existing OR route; PM crossing strict stress exclusion only if selected; per-G ordered uniformity part of L5.",
-      "validation": "290 exact and 8 floating diagnostics, blob 48acc5e22c758fabe6baabf82fba0f7cff042c88; prior PM14–16 exact checkers replayed; no formal kernel claim.",
+      "remaining": "B2/L5 sole selected dynamical producer: actual common physical floor or existing OR route. If restoration, complete signed half/exterior plus both linear cut responses strict last-passage exclusion below log2; per-G ordered uniformity. A0.1,A0.2/C1,G1 and actual H/V acceptance distinct.",
+      "donorScope": "Pinned CombinedAcceptance selected scalar OS only; separate OPE endpoint does not identify its existential F. Light/Decay/Vacuum no positive spectral interval. Need same-family full field/OS/OPE/metric/noncollapse applicability or proof; no fresh transitive/kernel acceptance.",
+      "offCriticalPath": [
+        "Higgs pole",
+        "KK radius and radion",
+        "E6 gauge/fermion and boundary matching",
+        "GRQFT unification",
+        "antigravity"
+      ],
+      "validation": "Readback and 60 original rows/counts/false flags preserved; no new kernel, equilibrium, independent acceptance or analytical proof.",
       "bothClayFlagsFalse": true
     }
   },

@@ -8,6 +8,199 @@ row, negative control or source scope. One selected dynamical
 theorem remains. This is a dependency/phase audit, not a new
 attenuation proof. Both Clay flags false.
 
+
+## AUTHORITATIVE 15 December re-audit after PM61–63 (entry a6df2be3)
+
+This section supersedes older mandatory-work interpretations and stale
+priorities in this file, not source proofs, attribution, or historical
+row IDs. PR #1589 entry a6df2be3f46ee67b8d5e3407a75fb1e4c705cc44,
+947 commits, mergeable on inspection. Johl Brown / DASHI, ChatGPT-assisted.
+**One selected dynamical theorem B2/L5 remains open. Full Clay closure
+also needs same-family existence/field/coverage and verification.**
+Higgs, E6/KK, SI numeric calibration beyond the actual YM physical
+clock, GRQFT unification, fermion matching and antigravity are not
+dependencies of this pure four-dimensional YM theorem. Keep their
+research and attribution separate; do not advance them as YM P0.
+
+### Fresh source audit and actual Clay contract
+
+Read Jaffe–Witten, official Clay problem description pp.5–6
+(https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf):
+nontrivial quantum Yang–Mills on R^4 for each compact simple G,
+axiomatic local QFT at the stated strength, positive finite physical
+mass threshold, short-distance YM correspondence including stress/OPE.
+An isolated particle, confinement, all-orders perturbative matching,
+uniqueness of every thermodynamic limit or formalization in a particular
+proof assistant is not an additional Clay mathematical requirement.
+The repository's kernel/semantic acceptance is its own stricter release
+discipline. Do not confuse a nontrivial scalar model with the full local
+field theory or pure YM with a Higgs-generated gauge boson mass.
+
+Fresh literal source reopens:
+- PM1–5, PM17–18, PM53–63, TG139 GB1–5, TG143 TB1–5,
+  TG141 OG5, TG162 and original P.408 ledger.
+- #1536 884f78d4 and #1557 95620f78 merged (original finite
+  source/reconstruction welds, not physical gap); #1444 b0e53e2e
+  open (explicit original analytic/source obligations); #1567
+  33433a5d open (manuscript reconciliation, not terminal proof).
+- Literal compiler YangMillsDirectSourceOSLiteralClayMaxCutExact.agda
+  blob 97f1ecfa6dcb2b0b7c6d1c83fc303809f33d0b5a still requires
+  compactSimpleDirectSource, localSameFamily, nontrivialSameSystem.
+  literalClaySolution takes those as INPUTS. Compiler level metadata
+  is not evidence of an inhabited physical input or a fresh kernel run.
+- BalabanUniformTerminalMinusLossGapExact.agda blob
+  31d8d126616ff3ab1979b708bdff1b9108b37c33 requires terminalFloorUniform,
+  lossCeilingUniform and pulledBackGapBelowPhysical; the strict budget
+  is an INPUT. BalabanCutoffUniformPhysicalTransferGapMasterExact.agda
+  blob 28d2db21edaf40a2fd2b85776cd1fa4809c37f23 still requires
+  commonFloorBelowPulledBackGap; physical producer level conditional.
+  Targeted default-branch symbol search did not locate a completed
+  unconditional source producer. No claim of exhaustive repo-wide
+  nonexistence.
+- Reopened pinned donor yang-mills-group/YM@55ba9fc36293b3f4d52c6b1f813169a0be76ee98,
+  submissions/openai-20261028/checks/CombinedAcceptance.lean
+  (2b22d1c94ca5b21fdfaae89e97e6c05ad7096af9),
+  AcceptanceSpec.lean (c8ba61da441bd8052877d789d2f67de78a4cccd6),
+  docs/checks.md (87474d281f9bfa3070969815ca5b68579ba093ed),
+  submission/YM/EveryPhase/Light.lean (a2a725f5a4680a26e6a452c905e7881e0771beed),
+  Decay.lean (777e82419b45d309700109dce01bc3cb790d29c8),
+  Vacuum.lean (389ffb8306de90675b05ce0632d27e8917722779).
+  Combined acceptance chooses family C before order and one table/F.
+  Independent OS bridge is selected centered stress-trace SCALAR,
+  not all-field OS; selected translation Ward and leading trace are
+  genuine stated clauses. The review explicitly excludes mass gap
+  and all-orders perturbative matching. The separate reviewed OPE
+  endpoint does NOT itself identify its existential witness with
+  combined acceptance's witness; use from_source on the SAME F if
+  its needed OPE hypothesis is verified, otherwise prove that
+  correspondence. EveryPhase light_bound, inverse_square and
+  boundary_zero_energy give soft/decay/vacuum inputs, not a positive
+  interval of absent nonzero energy. Preserve donor attribution.
+  No assumption of full all-field, transitive trust, or new kernel
+  acceptance from these body reads.
+
+### A. Mathematical max-cut, without duplicating existing receivers
+
+| ID | Exact exit lemma / acceptance condition | Disposition |
+| --- | --- | --- |
+| A0.1 (S01–06, with S04 route scope) | Pin the actual same group/global form, Haar/Wilson and reflection-positive source, beta(a), physical normalization, order of limits and literal mark transfer. Verify reviewed source applicability rather than reconstruct every finite identity. | Open full applicability, scoped finite/adopted adapters supplied |
+| A0.2/E (S07, E01–11) | Renormalized local gauge-invariant smeared joint Schwinger distributions with contact/mixing, uniform distributional growth, common refinement and infinite-volume/trace limit, continuous Euclidean covariance, positivity/symmetry and pre-gap OS H on the same family. Existing diagonal/OS receivers; actual full local-field inputs still needed or adopted with proof. | Open full all-field correspondence |
+| C1 (C01–08, overlaps A0.2) | Same-family actual curvature and covariant-derivative fields, normalized short-distance YM correspondence, OPE coefficients and controlled remainder at required scope, stress and Ward/anomaly identities, noncollapsed separated centered field state. Pin same F for adopted OPE; scalar leading trace is scoped input. | Open same-family coverage; do not demand all-orders matching |
+| B1/B3 (B04–05,H01–02,E12,C09) | Literal H/H*, both arcs, reference cap, physical clock and dense/phase/vacuum/same-H spectral synthesis. Apply already supplied adapters at admitted scope once actual A/C and B2 hold; obtain nontrivial finite threshold and full vacuum complement. | Scoped receivers supplied; actual instantiation/synthesis pending |
+| B2/L5 (B01–03) | ONE dynamical theorem on original ordered late witness: common positive relative acceleration floor or one sufficient OR exclusion. | ACTIVE P0 OPEN |
+| G1/H03 | Prove/instantiate A/C and B2 for every required compact simple G/global form, with constants common within G and across its admitted dense words. | Open; SU2-only results not coverage |
+| H04–06 | Fill actual three literal compiler inputs on one real/complex OS actor, not arbitrary semantic labels. | Conditional receiver, blocked by physical inputs and trust |
+| V01–03 | Audit transitive source and analytic axioms/semantics, pinned local Lean/Agda kernel and regression. | Open, project acceptance not extra Clay dynamics |
+| V04 | Independent mathematical review/publication and Clay governance. | Open, distinct from proof construction |
+
+The full existence and local-field correspondence are substantive
+mathematical obligations, not mere clerical steps after a gap proof.
+A0.2/E and C1 share field/renormalization evidence; do not count them
+twice as separate proofs of identical facts. Group coverage is a
+quantifier on all mathematical inputs, not another SU2 gap criterion.
+
+### B. Exact B2/L5 — freeze the existing backward receiver
+
+At actual fixed physical h, T_G=exp(-2h H_G), common q_G in (0,1)
+and word-dependent finite A_w are sufficient for
+d_w(n)=<w,T_G^n(I-T_G)w> <= A_w q_G^n.
+Use literal SY2/BC5 folded D_j and E_j as in section 2 below.
+For putative slow visible compact band [r,s] and v<r, the already
+supplied backward edge is D_j>=c_w r^j and
+E_j/D_j<=f(v)+2 v^(j-1)F_*/D_j=f(v)+o(1), f(v)=(1-v)^2/v.
+The missing forward theorem is E_j>=delta_G D_j-o(D_j) for common
+delta_G>0 and common sufficiently slow threshold, along an admitted
+unbounded late subsequence of EVERY such witness, or direct exclusion.
+The threshold v_delta=(2+delta_G-sqrt(delta_G²+4 delta_G))/2
+excludes the corresponding slow band, giving -log(v_delta)/(2h)
+on the admitted same-H receiver. Actual full vacuum and dense field
+premises retained. No assumption of a positive backward reserve.
+
+The five existing sufficient OR routes remain:
+direct L5/TB3 relative floor; bounded contrast/compact far share with
+paid tail; P.408 Q-positive-part or direct physical D decay/soft-band
+exclusion; GB3 bounded-cost geometric physical dual; actual physical
+slab/thermal/transfer common rate. These overlap, not five gates.
+For GB3 on actual X and LZ=K^b Z,RZ=Z K^b, acquire z with
+Re<X,(L-R)z>>=c_G D and ||(L+R)z||<=M_G sqrt(D).
+Existing GB2 gives the sufficient floor 4(c_G/M_G)^2. Producing that
+physical test is open, not the receiving Cauchy inequality.
+
+### C. If using PM17–63 restoration: precisely what remains
+
+Use the actual moving mark and R=(E+eps)/(D+E/4+eps),
+eps=D_beta/16. On the admitted SU2 weak-spatial anchor/crossing path,
+the last passage from R=1/2 to R=1/4 forces the original single-copy
+integral
+ integral_{s_left}^{s_right}
+   Cov(W_E-R W_M,K_1) / [4s(E+eps)] ds = log 2
+(up to already documented mesh errors on applicable versions).
+For full two-copy difference use denominator 8s(E+eps), not 4s.
+The exact missing payment is a uniform strict upper exclusion
+<log 2 on that actual witness crossing (or a different OR proof).
+A common relative O(beta^-p), p>0, across the complete response
+would suffice on the stated PM19 anchor, since beta^-p log beta ->0.
+This rate is sufficient, not necessary; neither it nor a favorable
+integrated sign has been proved.
+
+L5.a supplied at stated scopes: BA91–94 private/anchor/caps,
+TG95 common-grid distant contacts, TG177 signed shell assembly,
+PM17–18 nonlinear Ward and moving mark, PM48–51 local signed
+curvature cancellation, PM55 cross-cut quadratic Ward cancellation
+for cut-independent marks, PM59 same-cut prefix covariance exact,
+PM4/58/61 spatial–electric pressure envelopes and padded cut forms,
+PM62 common radial/score decomposition, TG143 backward receiver.
+Guard actual source, group, cut/stencil/mark and ordered limits.
+No extra replacement proof when retaining the whole original law.
+PM16/19 weak anchor scope not silently extended from SU2 to all G.
+
+L5.b unpaid complete signed response, not independent positivity
+of every component:
+- Literal half-local return <f,g_V+k f> and acceleration counterpart,
+  including both halves; g_V conditional covariance may be replaced
+  once by same-cut martingale sum with factor 1/2. Retain centered
+  exterior score and complete suffix interactions. Norm relative
+  to physical sqrt(D),sqrt(E) or signed pairing bound not obtained.
+- Both original cut linear responses after PM55; PM58/61 combined
+  spatial-electric signed form on actual padded kernels. PM62
+  P=a YY* - R XX*, a=1-R/4, Tr P=-(1-R)eps, split signed
+  score into relative spectral-width, double commutator and
+  regularizer only on justified domains. No small full-space
+  score norm, no absolute-energy shortened-pad/pressure uniformity
+  and no common crossing sign derived. Cut-contact terms if needed
+  retained, not presumed zero. This and the half response are one
+  signed sum; separate pressure/commutator bounds optional.
+L5.c uniform per-G physical threshold on actual ordered clock;
+not separately another theorem, and no numerical beta_* without
+the missing physical bound. Do not turn a small absolute error,
+a positive finite lattice gap, raw derivative cap, common-pad
+contraction, local susceptibility, or exact algebra into this floor.
+
+### D. Execution / stop conditions
+
+P0 proof: work directly on the combined physical signed endpoint
+margin using existing forward identities and backward slow witness.
+Prefer a direct GB3/P.408 exclusion if it avoids proving separate
+pressure, radial, toron, shell, nonconstant, local domination or RG
+bounds. No new mandatory observer programme or more source-local
+identities unless they actually pay the signed relative inequality.
+In parallel audit actual A/C source applicability and same-F local
+fields, with explicit missing hypotheses; use reviewed donor where
+valid, native/published fallback only for unmet required premises.
+After a complete B2 producer verify all-group instances and same-H
+synthesis, then run exact pinned local formal kernels/trust and
+regressions and assemble the reviewable mathematical manuscript.
+No CI, no master merge, no percentage or time estimate, no promotion
+from a test count. Full historical 60 rows remain unchanged, including
+alternative R/P/N/Q owners. Both Clay flags false.
+
+Validation in this audit: actual source readback, row-ID/count
+preservation and machine/human roadmap consistency. Not a new
+analytical proof, full transitive source audit, continuous Wilson
+integration or kernel replay. No claim that optional routes are false
+or that every historical branch has been exhaustively searched.
+
+
 ## Current authoritative reconciliation — after PM16 (15 December)
 
 Entry #1589 c3721446 (930 commits, mergeable). Actual re-audit of
