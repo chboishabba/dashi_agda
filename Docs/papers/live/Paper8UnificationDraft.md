@@ -1243,3 +1243,9 @@ Marked integral residual exact sequence and constructive lift/refusal receiver e
 Brox CP087-P/O and CP093-N/P give an actual arithmetic root phase, monic derived overlap and scalar-cleared tensor comparison. New exact off-diagonal carry C_G,h(u)=-sum floor(i/h)u_i obeys C_G,l=(h/l)C_G,h+C_h,l(Q u), including original norm transport. New typed ClearedComparison receiver composes scalar budgets without claiming exact reopening; existing CoarseFineRelativeFibreExact and TypedHyperfabricCore retain authority. Actual Weil-type arithmetic base, intrinsic differential/KS, Frobenius endpoints and marked same-object realization remain open.
 
 [Proof and source ledger](../../proofs/Portfolio85ShtukaTOECrosswalk20261215.md).
+
+### Portfolio pass 86 — released rank geometry and original parity payment (15 December 2026)
+
+Direct released M64137/M35644/M32461/M33392/M65603/M55384 inspection establishes the source-owned entropy/rank, prime-local defect and additive degree architecture. New sharp graph-chart Fano rank sum budget r-2d+l_D+l_E+l_F+h_D+h_E+h_F>=d in odd characteristic with stated invertible projections. Characteristic-specific rank information cannot be discarded; no general Gaussian flag limit or identification of original released M with TOE.
+
+[Proof and source ledger](../../proofs/Portfolio86RankFrobeniusParity20261215.md).

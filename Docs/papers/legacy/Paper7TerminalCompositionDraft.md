@@ -899,3 +899,9 @@ Unique original GF2 parity predecessor tested on independently grown185 bank, fu
 On supplied correlated free-line residual tuples, direct root tensor clearing is max total carry; optimal fixed binary routing uses subset split DP with max local carries. Exact 400 tree oracle comparisons;68 strict overhead cases. PNP f172be36 one-hot affine contraction does not guarantee joint original cover; full64/C1 open.
 
 [Proof and source ledger](../../proofs/Portfolio85ShtukaTOECrosswalk20261215.md).
+
+### Portfolio pass 86 — released rank geometry and original parity payment (15 December 2026)
+
+Pass86 actual independent185-bank parity plus total cardinality exactly detects original cover. Complete four-omitted join: 76,245 pairs, 68,002,497 syndrome matches, minimum retained weight68 vs needed60; independent count/provenance replay. Prior sizes0–3 refused, hence >=5 outside this bank, not fixed two-origin bound or C1. Released M65603 additive rule consistency is an external donor, not supplied by this finite join.
+
+[Proof and source ledger](../../proofs/Portfolio86RankFrobeniusParity20261215.md).

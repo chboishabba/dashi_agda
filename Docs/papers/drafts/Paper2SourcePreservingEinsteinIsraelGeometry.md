@@ -1222,3 +1222,9 @@ The original source kernel may survive a projected correction; finite integral l
 The actual CP087-O arithmetic derived transition demonstrates extension information beyond separate coarse homology maps; new carry receipt preserves it. No replacement of the original Lorentzian geometry or coupled Einstein–Israel source.
 
 [Proof and source ledger](../../proofs/Portfolio85ShtukaTOECrosswalk20261215.md).
+
+### Portfolio pass 86 — released rank geometry and original parity payment (15 December 2026)
+
+Released arithmetic degree and explicit graph rank defects are external comparison and finite algebraic specialization respectively. No transfer to original Lorentzian or coupled Einstein–Israel source; retained original geometry and marked response required.
+
+[Proof and source ledger](../../proofs/Portfolio86RankFrobeniusParity20261215.md).

@@ -1115,3 +1115,9 @@ Integral signed source/image obstruction transport uses actual c rho(A), not cH.
 CP087-O actual cyclic group-algebra extension has exact integer carry and strict composition; CP093-N1 actual graded tensor clearing has correlated routing specialization. 3/9/27 and 5/25/125 are separate carrier instances, no authenticated Monster/Griess representation, phase equality or physical identification.
 
 [Proof and source ledger](../../proofs/Portfolio85ShtukaTOECrosswalk20261215.md).
+
+### Portfolio pass 86 — released rank geometry and original parity payment (15 December 2026)
+
+Exact graph-chart Fano rank defect payment (2000 finite fixtures) and PD Frobenius iteration obstruction on original arithmetic relation are source-attributed specializations; separate characteristic-two and odd-characteristic carriers, no authenticated Monster/Griess or physical representation claim.
+
+[Proof and source ledger](../../proofs/Portfolio86RankFrobeniusParity20261215.md).
