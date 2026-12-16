@@ -1601,6 +1601,27 @@ The latter absolute bound is not sufficient when the physical denominator
 precise PM2/PM27-to-TG141 weld still required; all finite Gram and backward
 composition machinery is already in place. Both Clay flags remain false.
 
+## PM29 orbit shortcut disposition — 17 December 2026
+
+The complete paired-layer orbit calculation was checked as a possible way to
+pay the missing variance bound. It exactly removes all odd Fourier modes and
+gives the Bessel-weighted fluctuation estimate for the surviving even modes.
+The invariant peak term
+
+`F_peak = (F(theta0) + F(theta0 + pi)) / 2`
+
+survives the conditional projection. Therefore angular concentration and
+vanishing conditional variance do not imply a small signed response, nor do
+they imply `mᵀ C†m >= delta D`. The invariant term is part of the same physical
+response and must remain in the intermediate object.
+
+The exact Ward-crossing checker passes 4,683 symbolic/rational assertions.
+This pays the orbit algebra and its normalization, but it is a verified
+negative control against the orbit-only shortcut, not a physical reserve.
+The remaining source-level task is still the PM2/PM27 coefficient map plus a
+D-relative bound on the complete invariant response. Both Clay flags remain
+false.
+
 ## CP4 isotropic endpoint audit — 16 December 2026
 
 The apparent `13/60` shortcut was checked directly against
