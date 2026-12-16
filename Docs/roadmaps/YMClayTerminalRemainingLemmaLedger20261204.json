@@ -3748,5 +3748,16 @@
     "selectedOpenDynamicalTheoremCount": 1,
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "collectiveSkew20261216": {
+    "entryHead": "7679f96ac3992695f91f7594fcb20931eab66f38",
+    "owner": "Docs/physics/YMClayP408CollectiveSkew20261216.md",
+    "checker": "scripts/check_ym_collective_skew.py",
+    "status": "partialAnalytical",
+    "derived": "Fixed collective skew moments and padded log Hessian with ell2 weights under SP1. Marked low window and normalized seam response (16).",
+    "remaining": "Signed between-seam response and BC5 relative physical margin. A0.1, A0.2/C1, B1/B3, G1 and V1/V2 unchanged.",
+    "selectedOpenDynamicalTheoremCount": 1,
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }

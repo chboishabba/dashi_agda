@@ -1728,3 +1728,8 @@ B2/L5 open. Next estimate the marked finite-frequency remainder of the original 
 ### Sharp polar increment · 16 December 2026
 
 [SP1–8](../physics/YMClayP408SharpPolarIncrement20261216.md) · The PI6 missing β power is paid analytically in defining SU(2) under the original UV moment scope. The same-order thermal curvature and signed temporal increment upper bound are microscopic. Neither implies the homogeneous marked margin. B01–03 jointly remain open. Local symbolic and finite numerical controls only. Both flags false.
+
+
+### Collective polar moments · 16 December 2026
+
+[CSK1–8](../physics/YMClayP408CollectiveSkew20261216.md) · Derived analytically under SP1 at fixed order and positive pad fraction. The collective moment ℓ¹ loss is removed. The conditional innovation square coefficient in (16) is two. B2/L5 still requires a uniform relative BC5 margin or sufficient producer. A0.1 source applicability, A0.2/C1 reconstruction, B1/B3 Hamiltonian identification, G1 group scope and V1/V2 verification and acceptance are unchanged. No kernel check or promotion.

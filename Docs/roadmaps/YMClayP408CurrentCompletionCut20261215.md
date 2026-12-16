@@ -1220,3 +1220,8 @@ No continuum, kernel, CI or physical gap. Both Clay flags false.
 ### Resonant marked population · 16 December 2026
 
 [SP9–10](../physics/YMClayP408SharpPolarIncrement20261216.md#sp9--retain-the-complete-signed-low-frequency-population-jet) · Evaluate the exact commuting endpoint of the remaining SP7 low triangle jointly with the moving marked population and partition regularizer. A coincident Wilson block has signed second jet −2R b² λ^(2p)||[H_P,O_P]||²; its scalar-score irreducible symmetry blocks vanish. The near-pair squared gap-velocity coefficient is ≤−R for 32(cosh d−1)≤R, not a lower bound for full marked curvature. Positive four-point transfer with fixed multiplication mark refutes monotonicity inference, not the Wilson gap. Original GB3 bounded-cost physical test / full near-window signed estimate remains open; B2/L5 sole dynamical payment. 1132 exact local assertions PASS; scalar Lean bodies source-written, no kernel, CI, continuum or all-group qualification. Both Clay flags false.
+
+
+### Collective polar moments · 16 December 2026
+
+[CSK1–8](../physics/YMClayP408CollectiveSkew20261216.md) · At ν=1/b the ordered commutator bound gains a vanishing spatial factor for comparable caps. Signed seam response (16) retains the uncontrolled collective mean. No uniform physical estimate or change to the one open dynamical theorem.

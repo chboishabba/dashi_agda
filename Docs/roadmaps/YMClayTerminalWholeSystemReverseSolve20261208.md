@@ -1643,3 +1643,8 @@ B2/L5 open. Next estimate the marked finite-frequency remainder of the original 
 ### Sharp polar increment · 16 December 2026
 
 [SP1–8](../physics/YMClayP408SharpPolarIncrement20261216.md) · Replace the PI6 collective upper cost by C ||c||₂²/[β(1+s)] on the BA93 defining-SU(2) calendar. SP4 improves the two CC12 magnetic orders. SP5–7 combine the virtual levels with population motion in the same differentiated bridge. Evaluate the low triangle in (15) jointly with the remaining terms of (13). SP8 cannot divide out the zero frequency. Retain A0.1, A0.2/C1, conditional B1/B3, G1 and V1/V2 scopes.
+
+
+### Collective polar moments · 16 December 2026
+
+[CSK1–8](../physics/YMClayP408CollectiveSkew20261216.md) · Use (8) for the padded contact and (12) for the physical frequency window. In (16) keep the seam mean and conditional innovations together. Estimate the signed covariance with 4m²+2v₂ and the mixed 8m term before taking absolute values. The common P.408 rate remains open.

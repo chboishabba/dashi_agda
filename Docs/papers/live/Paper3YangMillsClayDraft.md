@@ -4879,3 +4879,8 @@ A gapped periodic two-state control refutes the inference that uniform exponenti
 ### Sharp polar increment · 16 December 2026
 
 [SP1–8](../../physics/YMClayP408SharpPolarIncrement20261216.md) · On the admitted periodic defining-SU(2) Wilson calendar the one-row increment Δ(c) of an arbitrary signed spatial plaquette sum has sharp order ||c||₂²/β² at isotropy. Recombining the first-order spin shifts into a differential commutator recovers the missing power of β in PI6. The thermal logarithm curvature is between Δ/3 and 2Δ. Its scalar part cancels in the marked response. The signed time sum controls nonzero frequencies and leaves the homogeneous physical margin open.
+
+
+### Collective polar moments · 16 December 2026
+
+[CSK1–8](../../physics/YMClayP408CollectiveSkew20261216.md) · For the SP1 periodic SU(2) actor, odd Taylor orders control every fixed collective polar moment. The padded log Hessian costs O(σ²‖c‖₂²). The normalized response retains the covariance of the signed marked Gram with the seam score. Absolute bounds still grow on the physical calendar.
