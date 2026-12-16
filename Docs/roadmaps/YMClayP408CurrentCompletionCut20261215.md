@@ -1723,3 +1723,22 @@ The search therefore confirms the existing bidi consumers are reusable. It
 does not populate the physical `featureReserve`/`physicalVisibility` fields;
 those remain the actual Wilson-family P0 obligation, and both Clay flags stay
 false.
+
+## Typed span and indexed bidi repair — 17 December 2026
+
+The sibling Lean implementation now has a checked typed-span handoff in
+`../dashi_lean4/YangMills/CSK10/P408CSK10TypedSpan.lean`. The repair removes
+the untyped response-equality gap, preserves `D = M + epsilon`, transports the
+typed conditional insertion and Gram/effective-cost chain into the existing
+indexed route, and constructs the receiver-generated intermediate family from
+the same paid route. Lean 4.28 source replay passes for the typed span,
+indexed producer, P33 bridge, signed-center surface, and the reusable P408
+source checker. Built-in search independently finds
+`CSK10TypedResponseIdentification.sameResponse w` and
+`CSK10TypedPhysicalSpanBridge.forwardFloor w`.
+
+This repairs the implementation surface and closes no physical premise. The
+typed producer remains conditional until a common cutoff/volume/late-witness
+Wilson family inhabits the response, Gram, literal-normalization, and
+moving-residual fields. The completion and published-acceptance flags remain
+false.
