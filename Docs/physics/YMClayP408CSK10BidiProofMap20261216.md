@@ -1,0 +1,223 @@
+# P.408 CSK10 bidirectional proof map
+
+16 December 2026. This is a DASHI control surface for the CSK10 weld. The
+Wilson and Lüscher transfer context is source calibration ([Wilson,
+DOI 10.1103/PhysRevD.10.2445](https://doi.org/10.1103/PhysRevD.10.2445);
+[Lüscher, DOI 10.1007/BF01614090](https://doi.org/10.1007/BF01614090)). The
+centered-Gram identity and the proof map below are DASHI extensions, not claims
+that those sources prove the P.408 physical estimate.
+
+The governing round plan is [the CSK10 roadmap](../roadmaps/YMClayP408CSK10RoundPlan20261216.md).
+
+## Plain-language result
+
+The seam score has two parts: a mean score shared by the whole marked bridge,
+and a centered fluctuation `q` that depends on the two seam states. The exact
+algebra removes the seam-independent square from the signed response. It does
+not, by itself, make the remaining signed response small compared with the
+literal marked normalization `M+ε`.
+
+## Forward edge
+
+| object | current owner | state |
+|---|---|---|
+| physical half-transfer insertion | CSK10 / `check_ym_seam_insertions.py` | finite exact |
+| seam score and variance split | CSK9 | finite-cutoff exact |
+| signed centered Gram expansion | `P408CSK10SignedCenter.lean` | source-written algebra |
+| shared separator and floor/receiver contradiction | `P408CSK10Bidi.lean` | exact geometry + implication |
+| original Wilson same-measure two-source jet | `YMClayOriginalWilsonFiniteTwoSourceJetExact.agda` | existing conditional source surface |
+| marked cluster-to-shell compiler | `BalabanWilsonMarkedClusterJetExact.agda` | existing conditional source surface |
+
+The forward requirement is stronger: bound the complete signed CSK8 response,
+including `k`, `l`, moving marks, and outside levels, after division by the
+same literal `M+ε`.
+
+The bidi middle node is therefore a three-part requirement, not a renamed
+scalar inequality:
+
+1. `D` is definitionally the literal marked normalization `M+ε`;
+2. the moving-mark residual and normalization residual are separately retained
+   and their sum is paid on that same `D`; and
+3. the complementary-arc effective cost satisfies
+   `mᵀ C† m ≥ δ_G D`, or the equivalent same-object far-band share
+   `D_far ≥ κD`.
+
+The new `CSK10PhysicalRequirement` record in the sibling Lean surface
+`../dashi_lean4/YangMills/CSK10/P408CSK10Bidi.lean` makes these obligations
+explicit. Its exact implication is only `δ_G D-rD ≤ mᵀC†m`; it does not fill
+the certificate. In particular, a finite insertion/centering identity can
+hold while the effective cost is zero, and a positive certificate on a
+re-normalized surrogate is irrelevant. The exact checker
+`scripts/check_ym_csk10_requirement_bidi.py` retains both negative controls.
+
+The two admissible forward routes now converge through
+`CSK10ForwardRoute.floorData`: TG141 contributes the feature floor
+`4δ_GD≤E`, while TG142 contributes `a_RκD≤E`. Both produce the same
+`CSK10ForwardFloor` consumer, and `withBackward` attaches the GB1 rate and
+remainder without changing `D`. Thus the route disjunction is resolved before
+the backward edge, rather than silently selecting a new normalization for one
+route.
+
+The theorem `forwardRouteWithBackwardContradiction` is the direct bidi
+consumer: for either route, once the same-witness GB1 rate and remainder
+budgets are supplied, it constructs `CSK10SameWitnessData` and closes by
+contradiction. Its premises are intentionally not populated by finite checks;
+the missing physical reserve remains the sole forward input.
+
+`CSK10PaidForwardRoute` is the stricter route boundary. It retains moving-mark
+and normalization residuals as separate fields until `sameWitness` combines
+them into the admitted envelope. `paidForwardRouteContradictsBackward` then
+consumes that exact object. This prevents a route proof from silently dropping
+one residual before the backward comparison.
+
+The new bidi surface makes the remaining input precise. It must inhabit
+`CSK10SameWitnessData.forwardFloor` while preserving `sameNormalization`.
+Once the rate, remainder, and floor budgets meet their stated inequalities,
+`sameWitnessFloorContradictsSlowReceiver` closes the backward contradiction.
+No second witness, re-normalization, or replacement mark is allowed.
+
+The support side is also explicit: `CSK10BidiWeld` carries both support sets,
+their capacity inequality, and the shared safe-separator witness. The finite
+geometry check exercises every admissible disjoint support pair through the
+tested range; this is geometric transport, not a claim of physical decay.
+
+The owner audit narrows the unpaid forward field to a GB3-style
+same-witness route. The TG141 derivation is recoverable at repository commit
+`5a58e8d0ef`, but its own acceptance boundary says that it supplies a finite
+signed test acquisition, not a positive physical margin. Thus it is enough to
+prove, on that same witness and with the same
+`M+ε = D`,
+
+`δ_G D − r D ≤ ‖g_J‖₂²`,
+
+where `r` includes the moving-mark and normalization residuals. The typed
+composition is `gb3VisibilitySuppliesForwardFloor` in the sibling Lean surface
+`../dashi_lean4/YangMills/CSK10/P408CSK10Bidi.lean`. This narrows the P0
+target without claiming that the visibility lower bound itself is paid; that
+field remains `openState`.
+
+The family lift is also present in the sibling module
+`../dashi_lean4/YangMills/CSK10/P408CSK10Indexed.lean` as
+`CSK10IndexedPhysicalReserveFamily`. Its `featureAt` and `paidRouteAt`
+functions are the forward-to-middle transport for one fixed index, while
+`indexedReserveContradictsBackward` consumes the existing GB1 receiver at
+that same index. This is the required bidi shape for ordered limits: the
+family quantifier is outside the route, and no index-dependent
+re-normalization is introduced. The family record is a contract for the
+uniform physical producer, not a proof of its `reserve` field.
+
+The exact L5 compiler in
+`../dashi_lean4/YangMills/CSK10/P408CSK10L5Budget.lean` now separates the
+gross margin from moving-mark, normalization, collective, and ordered-limit
+losses. Its `netReserve` theorem is the algebraic weld from the raw signed
+budget to the indexed `reserve` field. The raw collective inequality remains
+the physical P0 input; the compiler does not assert it.
+
+The shared middle object is now explicit in the sibling Lean surface
+`../dashi_lean4/YangMills/CSK10/P408CSK10Bidi.lean`.  A
+`CSK10BidiIntermediate` contains both the forward floor and the backward GB1
+requirement, with equality fields for `D`, `E`, and `delta`, plus the exact
+moving-mark/normalization remainder identity.  The projections
+`bidiIntermediateAcceptsForward` and `bidiIntermediateAcceptsBackward` expose
+the two edges, and `bidiIntermediateContradicts` consumes them together.
+`CSK10PaidForwardRoute.toIntermediate` is the only route-to-middle weld, so a
+route cannot change the marked normalization between the forward and backward
+edges.
+
+The sharper geometric hyperfabric is TG141's finite feature dictionary. With
+`m` the actual complementary-arc response, `C` the actual sum-transport Gram,
+and `V = mᵀ C† m`, the existing receiver gives `E ≥ 4V`. Hence a same-witness
+certificate `δ_G D ≤ V` gives `E ≥ 4δ_G D`; this composition is
+`featureVisibilitySuppliesForwardFloor`. The additive `H` probe has a signed
+response, but its transport cost can scale like `D²/E` on a slow witness, so
+sign alone is retained as a negative control rather than mistaken for the
+required relative floor.
+
+Once that certificate is strict, the final bidi step is elementary but exact:
+`CSK10ThresholdData` rejects a common positive `D` whenever the backward ratio
+is strictly below the forward floor. For GB1 the ratio is
+`(1-v)²/v + o(1)`, so the physical certificate must first pay the `o(1)` term
+on the same late witness; only then may the threshold contradiction be used.
+
+There is also a TG142-shaped completion edge that bypasses feature acquisition
+if it is easier to prove physically. Its recoverable source is commit
+`41eb2c580d`; that source explicitly leaves normalized far-band weight open.
+If `D_far ≥ κD` is the
+uniform share of the actual far spectral band and
+`a_R = R^b + R^(-b) − 2` is the exact crossing gain, TG142 gives
+`a_R D_far ≤ E`, hence `κ a_R D ≤ E`. The typed composition is
+`farBandSuppliesForwardFloor`. This is the same bidi forward edge, not a new
+conditional inverse theorem; the unpaid field becomes the uniform far-band
+share itself.
+
+The pinned TG142 mixed two-square diagnostic was replayed from the PR source.
+Its complete mixed dictionary recovers the finite sharp quantity exactly
+(`cross/E = 1`), but the physical effective-cost lower edge in the tested
+anisotropic case is only `4V/D ≥ 0.050963`. The slow-family coefficient test
+also passes while giving no cutoff-uniform four-dimensional lower bound. This
+is evidence that finite feature enrichment is not the missing payment: the
+remaining theorem must control physical acquisition or far-band share on the
+actual ordered continuum family.
+
+The isotropic-clock control closes a scope loophole. Replaying the pinned
+isotropic strip gives 49 exact assertions and, for the tested mark and pads,
+`E/D ~ t^(-4)`. The anisotropic mixed-strip success therefore cannot be
+transferred to the admissible fixed physical clock. Isotropy, finite spectral
+crossing, and exact finite recovery are not substitutes for a uniform
+same-family physical certificate.
+
+The signed-response prerequisites were also replayed from the pinned source:
+PM55 cut-Ward transport passes 1,618 checks and PM61 joint-cut transport passes
+453 checks. These pay moving-mark algebra, correlated prefix acquisition, and
+the signed spectral decomposition. Their stated conclusion still leaves the
+strict physical relative reserve open, so they are prerequisite coverage rather
+than an inhabited `forwardFloor`.
+
+## Backward edge
+
+The GB1 receiver supplies the slow-witness asymptotic
+
+`E_j / D_j ≤ (1-v)^2/v + o(1)`.
+
+To close the bidi path, a forward floor `E_j ≥ δ_G D_j - o(D_j)` must be
+proved for the same admitted witness and the same marked normalization. The
+new algebraic surface reaches that receiver only after a physical relative
+bound is supplied; it does not manufacture `δ_G`.
+
+## Exact formal boundary
+
+The Lean surface proves the signed centering identity under a linear finite
+expectation. Its `CSK10PhysicalBridge` record keeps the physical insertion
+equality and the relative bound as separate fields. This prevents the common
+category error of treating a finite insertion identity as a uniform physical
+estimate.
+
+The existing Agda owners already prove normalized finite Wilson source algebra
+and marked-cluster compilation. Their remaining fields are source/physics
+inputs, not missing ring manipulations. No existing owner was found that
+inhabits the `M+ε`-relative field for the CSK10 seam.
+
+## Acceptance and status
+
+The finite regressions are
+`scripts/check_ym_csk10_signed_center.py`,
+`scripts/check_ym_csk10_bidi.py`,
+`scripts/check_ym_csk10_feature_bidi.py`,
+`scripts/check_ym_csk10_threshold.py`, and
+`scripts/check_ym_csk10_far_band.py`; they check
+random rational centered arrays plus a retained negative control. The CSK10
+matrix insertion regression remains `scripts/check_ym_seam_insertions.py` on
+PR commit `1ded9af15e74b85ea3f10f61cb47b8a6925483a9`.
+
+Status: `partialPaid` for the algebraic and GB3-composition weld; `openState`
+for the same-witness physical visibility estimate; `blocked` is not asserted
+because a new same-object physical inequality could still discharge it. No
+Agda/Lean typecheck was run by instruction, and neither Clay flag changes.
+
+## Visual proof map
+
+The accessible visual proof map is generated from the same forward/backward
+surface and is linked from the repository-side diagram source:
+
+- [CSK10 proof-flow PlantUML](../diagrams/YMClayP408CSK10ProofFlow.puml)
+- [CSK10 bidirectional proof map](../../outputs/ym_p408_csk10_proof_map.html)

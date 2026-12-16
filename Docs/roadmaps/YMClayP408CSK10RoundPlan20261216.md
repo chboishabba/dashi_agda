@@ -1,0 +1,192 @@
+# P.408 CSK10 round plan
+
+This roadmap governs the 16 December 2026 CSK10 algebra-to-physics weld. It
+is intentionally narrower than the full P.408 roadmap: it records what this
+round can close and the exact evidence still required for physical promotion.
+The detailed proof map is [here](../physics/YMClayP408CSK10BidiProofMap20261216.md).
+
+## Control card
+
+- O: the P.408 Wilson transfer owners, the CSK8–10 seam surfaces, the existing
+  normalized Wilson/marked-cluster Agda owners, and the GB1 backward receiver.
+- R: establish a same-object signed estimate for the complete CSK8 response
+  relative to the literal `M+ε`, or preserve the obligation with its exact
+  prerequisites and no false promotion.
+- C: `P408CSK10SignedCenter.lean`, the CSK10 insertion regression, the P.408
+  proof map, and the existing Wilson marked-source modules.
+- S: insertion and centering algebra are paid at finite level; the physical
+  relative estimate, moving-mark joint control, and common witness floor are
+  not paid.
+- L: `openState → partialPaid → conditional → closed`; `blocked` is reserved
+  for a proved no-go, not for an unfinished estimate.
+- P: formalize the exact algebra, audit existing same-object owners, and keep
+  the physical bridge as an explicit field until a literal estimate inhabits it.
+- G: no Agda/Lean typecheck in this round by request; Python/SymPy checks may
+  validate finite algebra only. Clay flags remain false until the physical
+  relative field and backward floor are both admitted.
+- F: the missing evidence is a cutoff/volume-uniform signed bound on the
+  complete moving-mark CSK8 response divided by the same `M+ε`.
+
+The owner audit narrows the next physical target to the GB3-style
+same-witness quantity `‖g_J‖₂²` on the literal overlap law. No named GB3/TG141
+owner document is present in the current checkout; the available CSK10
+scripts are finite diagnostics only. A bound of the
+form `δ_G D − rD ≤ ‖g_J‖₂²`, with `D = M+ε` and `r` paying moving-mark and
+normalization residuals, composes directly with the typed theorem
+`gb3VisibilitySuppliesForwardFloor` in the sibling Lean surface
+`../dashi_lean4/YangMills/CSK10/P408CSK10Bidi.lean`.
+
+The indexed producer boundary is now explicit in
+`P408CSK10Indexed.lean`'s `CSK10IndexedPhysicalReserveFamily`. For every admitted late index it keeps
+the same `D`, `E`, effective cost, literal normalization, moving-mark,
+normalization, and ordered-limit residuals. Its `featureAt` and `paidRouteAt`
+constructors transport one index into the existing feature/GB3 route and the
+existing backward consumer without changing the witness. This closes the
+representation part of the five-step lift; it does not claim the fields
+`reserve` or `gb3Receiver`, which remain the analytical P0 premises.
+`indexedReserveFamilyContradicts` is the family-level consumer: once those
+premises and a universal same-family slow receiver are supplied, it selects
+one admitted index and applies the scalar contradiction without changing its
+marks or normalization.
+
+The L5 normal form is implemented separately in
+`../dashi_lean4/YangMills/CSK10/P408CSK10L5Budget.lean`. It keeps gross margin,
+moving, normalization, collective, and ordered-limit losses distinct, proves
+the exact net reserve from the raw signed budget, and then feeds the indexed
+bidi consumer. The collective `rawReserve` remains the unproved physical
+premise. Its finite arithmetic regression is
+`scripts/check_ym_csk10_l5_budget.py`.
+
+The geometric hyperfabric route is now explicit: TG141's actual feature
+dictionary produces `V = mᵀ C† m`, and the GB3 receiver gives `E ≥ 4V`.
+Therefore `δ_G D ≤ V` on the same witness is sufficient. The static additive
+`H` route is not sufficient by itself: its true transport cost can scale as
+`D²/E` on a slow witness, so it remains a negative control.
+
+The TG142-shaped route supplies a direct completion edge only conditionally in
+the current checkout. If its physical crossing estimate is paired with a
+uniform far-band share `D_far ≥ κD`, then
+the exact gain `R^b + R^(-b) − 2` gives the same positive forward floor. The
+formal composition is `farBandSuppliesForwardFloor`; the far-band share, like
+the feature certificate, remains an actual physical input and is not inferred
+from finite support or nonzero spectral coupling.
+
+The pinned isotropic-clock control is now a required scope guard: its 49 exact
+assertions give `E/D ~ t^(-4)` on the tested strip, while the earlier
+anisotropic mixed-strip diagnostic is not on the fixed physical clock. Neither
+finite recovery result can be promoted to the physical certificate.
+
+## Lean elaboration audit
+
+The two source files were moved to the sibling Lean repository at
+`../dashi_lean4/YangMills/CSK10/`. Direct Lean 4.28 elaboration succeeds for
+both `P408CSK10Bidi.lean` and `P408CSK10SignedCenter.lean` using the existing
+cached Mathlib closure. The proof-search pass caught and repaired three
+implementation defects: invalid grouped structure-field declarations, record
+literals using `=` instead of `:=`, and a signed-centering expansion that had
+omitted the seam-independent `4 m̄²F` term before applying the normalization.
+This is kernel evidence for the algebraic/relation layer only; it does not
+inhabit the physical reserve field.
+
+The indexed family extension was added after the first audit. Its acceptance
+criterion is stronger than a finite fixture: a single index must produce a
+`CSK10FeatureVisibilityData`, a paid route, and therefore a same-witness
+`CSK10SameWitnessData`. The family theorem still stops at the explicit
+physical premises, so the status remains `openState` until a uniform producer
+inhabits them. The exact rational projection regression is
+`scripts/check_ym_csk10_indexed_family.py`.
+
+## Refreshed remote-owner audit
+
+The remote P.408 history was refreshed at
+`origin/agent/ym-p408-physical-cell-determinant-20261209` after the CSK10
+commit. The newer owners `OddSlabResponse`, `SeparatedScoreBands`,
+`SharpPolarIncrement`, `RadialMarkedStress`, and `CollectiveSkew` were read
+through their conclusions. They pay additional finite or local signed
+identities, but each explicitly retains the same physical B2/L5 obligation:
+the complete moving-mark response must have a strict relative reserve on the
+literal slow witness. In particular, the odd-slab conditional transform has
+zero-frequency exterior covariance, the sharp-polar block has coincident
+near-window modes, and the radial contact terms cancel against the Ward
+response rather than creating an independent floor. These are owner-audit
+facts, not new negative theorems.
+
+This prevents a stale-owner error in the bidi graph. The forward node is not
+closed by adding all five analyses; it is closed only by an inhabited
+`CSK10PhysicalRequirement` with the same `D=M+ε`, paid moving-mark residual,
+and effective-cost or far-band lower bound. The backward GB1 receiver remains
+the same-witness consumer. Clay's official scope reference is
+[Jaffe--Witten, Yang--Mills existence and mass gap]
+(https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf).
+
+## Checkout evidence correction
+
+The named `YMClayP408GB3SameWitness20261215` document is absent from this
+checkout. The TG141 and TG142 source surfaces are recoverable in repository
+history: TG141 is commit `5a58e8d0ef` (`YMClayP408OverlapLoopGram20261214.md`
+and `scripts/check_ym_overlap_loop_gram.py`); TG142 is commit
+`41eb2c580d` (`YMClayP408ReflectedResponse20261214.md` and its crossing
+checkers). Their own conclusions leave the uniform physical reserve open.
+The current CSK10 scripts and the replayed historical checkers establish exact
+finite identities and negative controls; none provides the missing uniform
+producer. This correction distinguishes recoverable prior art from an
+inhabited same-object theorem.
+
+## External proof-source audit
+
+The external-source check does not supply a missing producer for the forward
+node. Clay's current problem page still states that no proof of the required
+four-dimensional existence and mass-gap property is known
+([Clay problem status](https://www.claymath.org/millennium/yang-mills-the-maths-gap/)).
+The available lattice-reduction literature is conditional: the one-scale
+and strong-coupling arguments explicitly leave the physical-unit,
+continuum/weak-coupling transport as an additional hypothesis or open step
+([conditional lattice mass-gap reduction](https://airr.science/papers/ARR-2026-46C3FRWKDN91YBNR/versions/v1/ARR-2026-46C3FRWKDN91YBNR-v1.pdf),
+[one-scale reduction](https://www.preprints.org/manuscript/202611.1282/v1)).
+
+Accordingly, those sources can calibrate the proposed block/far-band route but
+cannot inhabit `CSK10PhysicalRequirement`: none supplies the literal
+same-witness inequality `δ_G D ≤ mᵀ C† m` with moving marks, `M+ε`
+normalization, and the backward GB1 witness. A recent constructive claim for a
+specific gauge group is likewise not an accepted all-group Clay certificate;
+it is recorded only as a claim and is not imported as a proof source
+([Jacobsen, arXiv:2506.00284](https://doi.org/10.48550/arXiv.2506.00284)).
+This is a fail-closed source decision, not a no-go theorem: the P0 physical
+reserve remains `openState` until a same-object producer is found or proved.
+
+## Lanes and acceptance
+
+1. **Owner audit:** reuse existing same-measure Wilson and marked-cluster
+   modules; success means no conditional shell theorem is mislabeled as the
+   CSK10 physical weld.
+2. **Algebra surface:** prove the centered signed-Gram identity and preserve
+   the insertion equality as a separate bridge; success means no absolute-value
+   or normalization substitution is introduced.
+3. **Finite diagnostics:** run the signed-centering and insertion regressions,
+   including a negative control; success means exact identities pass while the
+   relative estimate remains visibly open.
+4. **Human-facing proof map:** maintain the linked PlantUML and accessible SVG/
+   HTML surface; success means the forward construction and backward receiver
+   are readable without specialist context.
+5. **GB3 composition:** preserve the actual overlap-law normalization and
+   reduce the remaining physical obligation to a lower bound for `‖g_J‖₂²`;
+   success means the receiver is reused without inventing a second witness.
+6. **Feature hyperfabric:** use the actual response/transport Grams and
+   Moore–Penrose effective cost; success means a same-witness `δ_G D ≤ V`
+   certificate, not merely a signed probe response.
+7. **TG142 far-band edge:** if the feature certificate is not the shortest
+   physical payment, prove the uniform `D_far/D` share on the same witness and
+   feed it through the exact crossing gain; do not count this as a second
+   dynamical theorem.
+8. **Indexed lift:** quantify the producer over the ordered cutoff/volume/late
+   witness family and use `featureAt`/`paidRouteAt` to feed the exact same
+   backward receiver. Success means the contradiction is uniform over the
+   family; it does not permit selecting a new witness after the forward bound.
+
+## Promotion decision
+
+Promote only the algebraic weld as `partialPaid`. Keep the physical bridge at
+`openState`. Do not promote a positive floor, a Clay solution, or a continuum
+claim from the finite checks. The next admissible implementation round must
+produce a literal same-object bound, not another abstract inverse or a weaker
+absolute diagnostic.

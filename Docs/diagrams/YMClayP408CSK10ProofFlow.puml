@@ -1,0 +1,31 @@
+@startuml
+title P.408 CSK10 bidirectional proof flow
+left to right direction
+skinparam componentStyle rectangle
+
+component "Original Wilson transfer\nK_t = exp(tO/2) K exp(tO/2)" as transfer
+component "CSK10 insertion\nendpoint + interior sum" as insertion
+component "CSK9 seam law\ng, q, variance split" as seam
+component "CSK8 signed Gram\ncentered F/G/q algebra" as gram
+component "Same-object requirements\nD=M+ε; moving residual paid;\nmᵀC†m ≥ δ_G D or D_far ≥ κD" as req #FDE2E2
+component "Indexed producer family\ncutoff × volume × late mark\nfeatureAt / paidRouteAt" as indexed #E8F4E8
+component "Physical relative weld\ncomplete response /(M+ε)" as open #FDE2E2
+component "GB1 slow-witness receiver\nE/D ≤ (1-v)^2/v + o(1)" as receiver
+component "Forward floor\nE ≥ δ_G D - o(D)" as floor #FDE2E2
+
+transfer --> insertion : differentiate finite bridge
+insertion --> seam : divide by K^L, center
+seam --> gram : retain signed covariance
+gram --> req : retain literal marked object
+req --> indexed : quantify ordered family
+indexed --> open : same-index reserve only
+open --> floor : complete signed response
+floor --> receiver : contradiction as v→1
+receiver ..> open : backward requirement
+
+note bottom of open
+Finite algebra is paid.
+The requirement node is the P0 physical input;
+it is not implied by insertion identities.
+end note
+@enduml

@@ -1,0 +1,32 @@
+<div id="csk10-map" aria-label="P.408 CSK10 bidirectional proof map">
+  <style>
+    #csk10-map { font: 14px/1.45 system-ui, sans-serif; color: #17202a; background: #f7f8fa; padding: 18px; max-width: 980px; }
+    #csk10-map h1 { font-size: 22px; margin: 0 0 6px; }
+    #csk10-map p { margin: 0 0 14px; }
+    #csk10-map svg { width: 100%; height: auto; display: block; background: #fff; border: 1px solid #cbd2d9; }
+    #csk10-map .paid { fill: #e5f4ea; stroke: #2d7a46; }
+    #csk10-map .open { fill: #fff0e5; stroke: #a75418; }
+    #csk10-map .receiver { fill: #e9effb; stroke: #3e5f9b; }
+    #csk10-map text { fill: #17202a; }
+    #csk10-map .small { font-size: 12px; }
+    #csk10-map .arrow { stroke: #4b5563; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+    #csk10-map .back { stroke: #3e5f9b; stroke-dasharray: 7 5; }
+  </style>
+  <h1>CSK10: exact algebra → physical relative weld → backward contradiction</h1>
+  <p>Green boxes are paid finite or algebraic surfaces. Orange is the one missing same-object requirement: literal D=M+ε, moving-mark residual paid, and either the TG141 feature floor or TG142 far-band share. The indexed producer family ranges over cutoff, volume, and late mark before the route reaches the middle object. Blue is the backward receiver. Read left to right for the forward construction and the dashed arrow back for the requirement.</p>
+  <svg viewBox="0 0 960 430" role="img" aria-labelledby="csk10-title csk10-desc">
+    <title id="csk10-title">CSK10 bidirectional proof map</title>
+    <desc id="csk10-desc">The original Wilson transfer yields the insertion formula, which yields the seam score and centered signed Gram. The missing physical requirement retains literal D=M plus epsilon, pays moving-mark residuals on that same object, and supplies either a TG141 effective-cost floor or a TG142 far-band share. An indexed producer family carries this obligation over cutoff, volume, and late mark without changing the witness. That yields a forward floor contradicting the GB1 slow-witness receiver. A dashed arrow returns from the receiver to the requirement.</desc>
+    <defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#4b5563"/></marker></defs>
+    <path class="arrow" d="M180 104 H235"/><path class="arrow" d="M385 104 H440"/><path class="arrow" d="M590 104 H645"/><path class="arrow" d="M795 104 V205 H680 V225"/>
+    <path class="arrow" d="M790 302 H815"/><path class="arrow back" d="M940 350 C940 415 540 415 540 380"/>
+    <g transform="translate(20 55)"><rect class="paid" width="160" height="100" rx="12"/><text x="80" y="28" text-anchor="middle" font-weight="600">Original Wilson</text><text x="80" y="52" text-anchor="middle">K<tspan baseline-shift="sub">t</tspan> = eᵗᴼ⁄² K eᵗᴼ⁄²</text><text class="small" x="80" y="78" text-anchor="middle">same finite transfer</text></g>
+    <g transform="translate(235 55)"><rect class="paid" width="150" height="100" rx="12"/><text x="75" y="28" text-anchor="middle" font-weight="600">CSK10</text><text x="75" y="52" text-anchor="middle">endpoint + interior</text><text class="small" x="75" y="78" text-anchor="middle">insertion sum</text></g>
+    <g transform="translate(440 55)"><rect class="paid" width="150" height="100" rx="12"/><text x="75" y="28" text-anchor="middle" font-weight="600">CSK9</text><text x="75" y="52" text-anchor="middle">g and centered q</text><text class="small" x="75" y="78" text-anchor="middle">variance split</text></g>
+    <g transform="translate(645 55)"><rect class="paid" width="150" height="100" rx="12"/><text x="75" y="28" text-anchor="middle" font-weight="600">CSK8</text><text x="75" y="52" text-anchor="middle">signed Gram</text><text class="small" x="75" y="78" text-anchor="middle">centered algebra</text></g>
+    <g transform="translate(570 225)"><rect class="open" width="220" height="155" rx="12"/><text x="110" y="18" text-anchor="middle" font-weight="600">Bidi requirement</text><text x="110" y="41" text-anchor="middle">D = literal M+ε</text><text x="110" y="62" text-anchor="middle">moving residual paid</text><text x="110" y="83" text-anchor="middle">TG141: V = mᵀC†m</text><text x="110" y="104" text-anchor="middle">or TG142: Dfar ≥ κD</text><text x="110" y="125" text-anchor="middle">GB3: E ≥ 4V</text><text x="110" y="146" text-anchor="middle">reserve still open</text></g>
+    <g transform="translate(815 250)"><rect class="receiver" width="125" height="120" rx="12"/><text x="62" y="28" text-anchor="middle" font-weight="600">GB1 receiver</text><text x="62" y="53" text-anchor="middle">E/D ≤</text><text x="62" y="72" text-anchor="middle">(1−v)²/v</text><text class="small" x="62" y="96" text-anchor="middle">slow witness</text><text class="small" x="62" y="112" text-anchor="middle">+ o(1)</text></g>
+    <text x="24" y="205" font-weight="600">Forward requirement:</text><text x="24" y="228">prove a positive floor E ≥ δ<tspan baseline-shift="sub">G</tspan>D − o(D) for the same admitted marked witness.</text>
+    <text x="24" y="382" class="small">Solid arrows: exact or conditionally owned construction. Dashed arrow: backward constraint on the missing forward estimate.</text>
+  </svg>
+</div>
