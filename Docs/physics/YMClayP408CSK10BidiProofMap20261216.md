@@ -83,6 +83,15 @@ normalization at each cutoff/volume/witness index. The P33 family itself is
 still a physical construction obligation, not a theorem inferred from the
 projection.
 
+The common-quantifier weld is now explicit as
+`CSK10UniformP33Producer`. It requires one positive `deltaG` below every
+index-local P33 floor and pays moving-mark, normalization, and asymptotic
+residuals against that same `deltaG/8` budget. Its `uniformRouteAt` uses the
+dedicated `.uniformP33` route, so the backward consumer sees the common
+delta rather than an index-local fallback. This closes the P33 family
+quantifier and route-dispatch defect only; it does not prove that such a
+common physical `deltaG` exists.
+
 Its concrete Agda source owner is now identified: the uniform selected-
 minimizer joint producer supplies a same-background extraction core and a
 uniform selected-region enclosure, and the certified owner module converts

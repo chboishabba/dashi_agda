@@ -117,6 +117,16 @@ route and its backward threshold consume `deltaG` itself rather than silently
 falling back to an index-local delta. A separate uniform residual budget is
 required at the same boundary.
 
+The direct P33 branch now has the same family-level weld through
+`CSK10UniformP33Producer`. It transports the selected P33 bond-to-marked-D
+floor, requires one common `deltaG` below all local deltas, and pays the
+moving-mark, normalization, and ordered-limit residuals before entering the
+shared `.uniformP33` backward route. The exact regression is
+[`check_ym_csk10_indexed_routes.py`](../../scripts/check_ym_csk10_indexed_routes.py).
+The common producer remains an open physical premise: pointwise positive
+P33 floors, finite rational checks, and the bond-to-D inequality do not imply
+a cutoff/volume-uniform positive lower bound.
+
 The Ward constants are also exposed in their source-faithful scaling. The
 sibling Lean record `CSK10WardFrameRelativeData` and
 [`check_ym_csk10_ward_frame_scaling.py`](../../scripts/check_ym_csk10_ward_frame_scaling.py)

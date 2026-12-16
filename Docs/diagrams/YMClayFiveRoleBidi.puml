@@ -19,6 +19,7 @@ component "Original Wilson family\nfinite measures and marks" as family
 component "CSK8--10 physical producer\ncomplete signed response E\nrelative to D=M+epsilon" as csk #FDE2E2
 component "P.33 true-score route\n||b_f||²/24 -> mᵀA†m\nrequires seam visibility" as score #E6F2FF
 component "Signed Ward-frame route\nresponse² / probeVariance -> mᵀC†m\ncommon deltaG + same D budget" as ward #EAF7EA
+component "Uniform P33 route\ncommon deltaG below every local Hessian floor\nP33 bond -> literal D, residuals paid" as p33 #EAF7EA
 component "P33 Hessian -> constraint Gram\nshortcut rejected\n(kernel tangent can give m=0)" as reject #F8D7DA
 component "CSK10BidiIntermediate\nsame D, E, delta, residuals" as bidi #FFF2CC
 component "GB1 receiver\nslow witness E/D <= (1-v)^2/v + o(1)" as gb1
@@ -35,6 +36,7 @@ family --> csk : same finite Wilson object
  csk --> score : literal seam mark / score covector
 score --> bidi : net floor (delta-r)D + paid residuals
 ward --> bidi : indexed Ward route / same D
+p33 --> bidi : uniform P33 route / same D
 reject ..> bidi : not a valid producer
 gb1 --> bidi : backward requirement
 bidi --> t2 : indexed contradiction / mass-gap input
@@ -71,6 +73,14 @@ note right of ward
   is in that span, one deltaG dominates
   every index, and residuals are paid
   relative to the same D=M+epsilon.
+end note
+
+note right of p33
+  Direct P33 transport is valid only after
+  one common deltaG dominates every local
+  floor and all moving/normalization/
+  asymptotic residuals are paid against it.
+  This is a family weld, not a physical proof.
 end note
 
 note right of reject

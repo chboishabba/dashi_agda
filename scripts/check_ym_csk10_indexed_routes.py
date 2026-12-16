@@ -18,6 +18,7 @@ assert "structure CSK10IndexedPaidRouteFamily" in source
 assert "indexedPaidRouteFamilyContradictsBackward" in source
 assert "toPaidRouteFamily" in source
 assert "| p33 (w : CSK10P33ForwardData)" in lean.parent.joinpath("P408CSK10Bidi.lean").read_text(encoding="utf-8")
+assert "| uniformP33 (w : CSK10P33ForwardData)" in lean.parent.joinpath("P408CSK10Bidi.lean").read_text(encoding="utf-8")
 assert "structure CSK10IndexedP33Family" in source
 assert "CSK10IndexedP33Family.toPaidRouteFamily" in source
 assert "indexedP33FamilyProducesSameWitness" in source
@@ -26,6 +27,12 @@ assert "structure CSK10IndexedSameObjectFeatureFamily" in source
 assert "CSK10IndexedSameObjectFeatureFamily.toPaidRouteFamily" in source
 assert "indexedSameObjectFeatureFamilyProducesSameWitness" in source
 assert "sameObjectFeature (w.at i)" in source
+assert "structure CSK10UniformP33Producer" in source
+assert "uniformLocalDelta : ∀ i, deltaG ≤ (family.delta i)" in source
+assert "uniformPaidResidual : ∀ i," in source
+assert "theorem CSK10UniformP33Producer.uniformFloor" in source
+assert "def CSK10UniformP33Producer.uniformRouteAt" in source
+assert "def CSK10UniformP33Producer.toPaidRouteFamily" in source
 
 
 def check_route(D, E, delta, move, norm, rate):
@@ -64,6 +71,25 @@ for D, delta, residual, response in (
     assert (delta - residual) * D <= response
     assert residual <= (delta - residual) / 8
 
+# Uniform P33 producer: one common deltaG must be below every local floor,
+# while one common residual budget is paid before the GB1 consumer.
+uniform_rows = (
+    (Q(14), Q(1, 5), Q(1, 4), Q(1, 200), Q(1, 200), Q(1, 200)),
+    (Q(18), Q(3, 10), Q(2, 5), Q(1, 200), Q(1, 200), Q(1, 200)),
+)
+for D, deltaG, localDelta, move, norm, asymptotic in uniform_rows:
+    assert D > 0 and deltaG > 0 and localDelta >= deltaG
+    assert move >= 0 and norm >= 0 and asymptotic >= 0
+    assert move + norm + asymptotic <= deltaG / 8
+    assert deltaG * D <= localDelta * D
+
+# Negative control: pointwise-positive P33 floors do not imply a common
+# positive deltaG as the index runs to the late regime.
+shrinking = (Q(1, 10), Q(1, 100), Q(1, 1000))
+assert min(shrinking) > 0
+assert min(shrinking) < Q(1, 100)
+
 print(f"{len(rows) + 2} exact indexed feature/far-band/P33/same-object route checks PASS")
+print(f"{len(uniform_rows)} exact uniform-P33 common-delta/residual checks PASS")
 print("common D/E/delta/residual consumer preserved; physical producers OPEN")
 
