@@ -1770,6 +1770,21 @@ nonzero response cannot be promoted to a uniform relative reserve. The
 forward and backward edges therefore remain joined only conditionally, and
 both Clay flags remain false.
 
+## Scalar-domain audit of the typed handoff — 17 December 2026
+
+The terminal adapter is structurally ready, but its current Agda quantitative
+carrier is rational (`ℚ`), whereas the original finite Wilson source in
+`YMClayOriginalWilsonFiniteTwoSourceJetExact.agda` is real-valued (`ℝ`) and
+measure-based.  The typed CSK10 record therefore remains a finite rational
+compiler contract; it is not yet an inhabitant of the original Wilson
+transfer family.  The missing source object must supply the real transfer
+kernel/conditional insertion, its response functional, the transfer-feature
+metric, and a certified transport into the rational terminal estimates (or
+replace the rational boundary with a real-valued consumer).  This audit
+prevents a scalar-domain coercion from being mistaken for the same-witness
+physical producer.  No terminal BIDI surface is reopened by this finding; the
+open P0 field is the real-to-terminal physical transport and uniform reserve.
+
 ## Latest local-response audit — 17 December 2026
 
 The newer sharp-polar, odd-slab, separated-band, and radial-stress owners were
