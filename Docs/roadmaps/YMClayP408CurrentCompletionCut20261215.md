@@ -2276,6 +2276,12 @@ calibration, followed by the relative `M + epsilon` reserve. The existing
 same-background theorem is therefore a forward-edge source, not yet the
 complete transfer-to-curl inhabitant.
 
+The calibration-side theorem `physicalWilsonQuadraticEqualsHessianEnergy` and
+the constructor `physicalFeatureCalibrationToTransferCurlSquareFromHessian`
+now make the reduction explicit: the remaining square premise is exactly the
+same-witness equality between the calibrated background Hessian energy and
+the literal curl norm. No independent Wilson/KKT scalar equality remains.
+
 ### Bidi middle compiler — current continuation
 
 `BalabanP408PhysicalWilsonReserveReductionExact.agda` now exposes

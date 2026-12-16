@@ -30,6 +30,8 @@ for marker in (
     "curlFeatureCostEqualsLiteralWilsonHessian",
     "transferCurlSquarePreservesP408Response",
     "physicalFeatureCalibrationToTransferCurlSquare",
+    "physicalWilsonQuadraticEqualsHessianEnergy",
+    "physicalFeatureCalibrationToTransferCurlSquareFromHessian",
     "record BidiPhysicalWilsonCurlMiddle",
     "bidiPhysicalWilsonCurlMiddleFromSquare",
     "bidiPhysicalWilsonCurlToGram",

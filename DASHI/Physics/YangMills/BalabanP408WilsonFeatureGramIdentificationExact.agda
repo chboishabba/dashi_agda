@@ -253,6 +253,17 @@ record PhysicalWilsonFeatureGramCalibration (Multiplier : Set) : Set₁ where
 
 open PhysicalWilsonFeatureGramCalibration public
 
+physicalWilsonQuadraticEqualsHessianEnergy :
+  ∀ {Multiplier : Set}
+    (data : PhysicalWilsonFeatureGramCalibration Multiplier) →
+  physicalWilsonQuadratic (finiteCalibration data)
+  ≡ WilsonMatrix.physicalEnergy
+      (physicalHessian data) (physicalField data)
+physicalWilsonQuadraticEqualsHessianEnergy data =
+  trans
+    (physicalWilsonQuadraticIsTangentNorm (finiteCalibration data))
+    (tangentNormIsPhysicalHessian data)
+
 physicalFeatureGramCostIsWilsonHessianEnergy :
   ∀ {Multiplier : Set}
     (data : PhysicalWilsonFeatureGramCalibration Multiplier) →
@@ -384,6 +395,29 @@ physicalFeatureCalibrationToTransferCurlSquare data curlEnergyMatches =
   ; transferResponseIsLiteralSeam =
       featureResponseIsLiteralSeam (finiteCalibration data)
   }
+
+-- Hessian-facing constructor: the KKT calibration has already joined the
+-- Wilson quadratic to the physical Hessian energy, so the source producer
+-- need only identify that background Hessian energy with the literal curl
+-- energy on the same field.
+physicalFeatureCalibrationToTransferCurlSquareFromHessian :
+  ∀ {Multiplier : Set}
+    (data : PhysicalWilsonFeatureGramCalibration Multiplier)
+    (hessianCurlMatches :
+      WilsonMatrix.physicalEnergy
+        (physicalHessian data) (physicalField data)
+      ≡ Curl.physicalWilsonCurlFeatureNormSq
+          (Curl.literalPhysicalWilsonCurlFeature
+            (P33Bridge.p33AsConfiguredTangent (physicalField data)))) →
+  PhysicalWilsonTransferCurlSquare Multiplier
+physicalFeatureCalibrationToTransferCurlSquareFromHessian
+    data hessianCurlMatches =
+  physicalFeatureCalibrationToTransferCurlSquare
+    data
+    (sym
+      (trans
+        (physicalWilsonQuadraticEqualsHessianEnergy data)
+        hessianCurlMatches))
 
 transferFeatureCostEqualsCurlFeatureCost :
   ∀ {Multiplier : Set}
