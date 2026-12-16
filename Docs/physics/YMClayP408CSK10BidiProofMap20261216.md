@@ -263,6 +263,12 @@ scalar `CSK10P33SameObjectBridge` and indexed family carry a nonnegative
 asymptotic residual, and the paid route combines it with moving-mark and
 normalization residuals before reaching GB1.
 
+The P33 bridge also now exposes the actual normalization transport: its
+Hessian floor is relative to `p33BondNormSq`, and the CSK10 floor is derived
+only after an explicit `D ≤ p33BondNormSq` field. This prevents the selected
+P33 tangent norm from being silently relabeled as the literal marked
+`M+ε` normalization.
+
 The exact receipt
 [`check_ym_csk10_seam_span_bridge.py`](../../scripts/check_ym_csk10_seam_span_bridge.py)
 replays the `L=2` insertion formula on a positive three-state kernel. Its

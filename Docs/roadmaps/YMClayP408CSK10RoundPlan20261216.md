@@ -450,6 +450,12 @@ and indexed P33 bridges now retain an explicit nonnegative asymptotic residual
 inside the common paid budget. This prevents the direct alternative from
 silently dropping the `o(1)` term while the CSK10 span route retains it.
 
+The P33 same-object contract was tightened again after rereading the Agda
+owner: the certified Hessian is relative to the P33 physical bond norm, not
+definitionally to CSK10 `D=M+ε`. The scalar and indexed Lean bridges now
+require an explicit `D ≤ p33BondNormSq` transport before constructing the
+CSK10 forward floor.
+
 The finite receipt
 [`check_ym_csk10_seam_span_bridge.py`](../../scripts/check_ym_csk10_seam_span_bridge.py)
 is a negative control against endpoint-additive substitution. It passes the
