@@ -4884,3 +4884,8 @@ A gapped periodic two-state control refutes the inference that uniform exponenti
 ### Collective polar moments · 16 December 2026
 
 [CSK1–8](../../physics/YMClayP408CollectiveSkew20261216.md) · For the SP1 periodic SU(2) actor, odd Taylor orders control every fixed collective polar moment. The padded log Hessian costs O(σ²‖c‖₂²). The normalized response retains the covariance of the signed marked Gram with the seam score. Absolute bounds still grow on the physical calendar.
+
+
+### Signed displacement window · 16 December 2026
+
+[CSK11–15](../../physics/YMClayP408CollectiveSkew20261216.md) · On each GB1 late period one can select earlier placements with signed transfer frequency variance O(1/j). The normalized physical signed density then vanishes in trace norm against bounded seam tests. The leading transfer derivative is an endpoint score difference. The regularizer correction and growing mesh costs remain.

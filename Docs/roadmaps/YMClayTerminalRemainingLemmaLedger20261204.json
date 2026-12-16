@@ -3759,5 +3759,16 @@
     "selectedOpenDynamicalTheoremCount": 1,
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "signedWindow20261216": {
+    "entryHead": "1ded9af15e74b85ea3f10f61cb47b8a6925483a9",
+    "owner": "Docs/physics/YMClayP408CollectiveSkew20261216.md",
+    "checker": "scripts/check_ym_signed_window.py",
+    "status": "partialAnalytical",
+    "derived": "CSK11–15 signed frequency concentration and trace norm decay for the unregularized seam density at selected earlier GB1 placements. Endpoint difference and weighted Duhamel error.",
+    "remaining": "Joint population and endpoint response with mesh-uniform normalization. Regularizer and moving marks retained. No selection across coupling assumed.",
+    "selectedOpenDynamicalTheoremCount": 1,
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }

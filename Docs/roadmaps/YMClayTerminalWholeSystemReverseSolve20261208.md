@@ -1648,3 +1648,8 @@ B2/L5 open. Next estimate the marked finite-frequency remainder of the original 
 ### Collective polar moments · 16 December 2026
 
 [CSK1–8](../physics/YMClayP408CollectiveSkew20261216.md) · Use (8) for the padded contact and (12) for the physical frequency window. In (16) keep the seam mean and conditional innovations together. Estimate the signed covariance with 4m²+2v₂ and the mixed 8m term before taking absolute values. The common P.408 rate remains open.
+
+
+### Signed displacement window · 16 December 2026
+
+[CSK11–15](../physics/YMClayP408CollectiveSkew20261216.md) · Apply (17) on the original ring. Evaluate the population pairing jointly with the endpoint contrast of (22) and the weighted error (23). A center selected at isotropy need not work throughout PM15.

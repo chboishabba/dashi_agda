@@ -1233,3 +1233,8 @@ No continuum, kernel, CI or physical gap. Both Clay flags false.
 ### CSK10 · Physical seam insertions
 
 [CSK10](../physics/YMClayP408CollectiveSkew20261216.md) computes the seam score from the original transfer insertion sum and centers the signed Gram. 28 finite exact insertion checks pass. Uniform signed physical control and B2/L5 remain open. Both Clay flags false.
+
+
+### Signed displacement window · 16 December 2026
+
+[CSK11–15](../physics/YMClayP408CollectiveSkew20261216.md) · The GB1 period admits earlier placements suppressing all bounded common seam tests simultaneously. Opposite jumps can defeat this at a prescribed center. Extensive score and population costs still prevent a physical margin. No new gate or promotion.

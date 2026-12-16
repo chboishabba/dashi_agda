@@ -1733,3 +1733,8 @@ B2/L5 open. Next estimate the marked finite-frequency remainder of the original 
 ### Collective polar moments · 16 December 2026
 
 [CSK1–8](../physics/YMClayP408CollectiveSkew20261216.md) · Derived analytically under SP1 at fixed order and positive pad fraction. The collective moment ℓ¹ loss is removed. The conditional innovation square coefficient in (16) is two. B2/L5 still requires a uniform relative BC5 margin or sufficient producer. A0.1 source applicability, A0.2/C1 reconstruction, B1/B3 Hamiltonian identification, G1 group scope and V1/V2 verification and acceptance are unchanged. No kernel check or promotion.
+
+
+### Signed displacement window · 16 December 2026
+
+[CSK11–15](../physics/YMClayP408CollectiveSkew20261216.md) · Analytical selection and signed norm estimate (19) for the unregularized physical amplitudes. Exact regularizer correction (21). A uniform relative B2/L5 estimate remains open. A0.1 applicability, A0.2/C1 reconstruction, B1/B3 Hamiltonian identification, G1 coverage and V1/V2 verification and acceptance remain unchanged.

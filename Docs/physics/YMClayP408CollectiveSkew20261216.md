@@ -580,3 +580,281 @@ They do not supply a uniform bound after division by M+epsilon.
 The exact insertion identities are checked in
 scripts/check_ym_seam_insertions.py on finite matrices. This control
 does not certify the interacting physical bound or a kernel proof.
+
+## CSK11 · A signed displacement window inside each late period
+
+16 December 2026 · Johl Brown / DASHI, ChatGPT-assisted, following
+1ded9af1. Use [PM1–2](YMClayP408PhysicalMarkedScore20261215.md),
+[GB1](YMClayP408GeometricBidiCut20261214.md) and
+[TB2](YMClayP408TerminalBandCut20261214.md). For classical context
+on the exponential-family affinity and log partition Jensen gap
+see [Nielsen](https://arxiv.org/abs/2312.12849). The simultaneous
+Wilson placement selection, signed operator estimate and seam
+application below are DASHI calculations. The attribution and
+physical conventions above continue.
+
+Take an actual GB1 period with index j, extra length J≥0 and
+fixed reference A_* on that period. Keep its interacting K,
+literal H, adjoint orientations, closing arc, normalization and
+even b. Vary only the placement by (n−j)b/2 rows in PM1, moving
+away from the midpoint towards the shorter initial pad. Use
+coordinates in which the first exponent n increases towards the
+midpoint, reversing the time labels if necessary. Denote its
+first contrast by X(n). For 1≤n≤j the squared norm is
+
+    D(n) = ∫ (y^n + y^(2j+J−n)) dA_*.
+
+Indeed each eigenpair of X(j) receives the factor
+exp((n−j)bω/2), ω=log(λ_i/λ_k), with the two orders opposite.
+Use the SY2 folded orientation sum. If a component uses reversed
+coordinates, take its adjoint first and use the same displacement
+convention throughout. In particular the second exponent increases
+when n decreases. This is a change of the two original pads within
+one period, never a comparison of independently sampled periods.
+All placements below are interior for large j. The physical cell,
+smear and half length stay fixed. No statement is made that a
+particular externally prescribed center has the following property.
+
+Let f=log D, s_n=f(n)−f(n−1). By the two-sided Laplace sum
+s_n increases and is nonpositive through j. For n≥j/4+2,
+
+    −B ≤ s_n ≤ 0,    B = (6/j) log(2F_*/D(j)),
+
+for large j, by the chord from 1 to n and D(1)≤2F_*.
+On GB1's calendar limsup B≤6 log(1/r), with mesh first at
+each fixed j. It suffices to use the corresponding limsup of
+the log ratio. All arguments first take place at finite mesh.
+
+For an integer 1≤w≤j/16, average s_(n+w)−s_(n−w) over
+ceil(j/2)≤n≤floor(3j/4). Telescoping gives a sum ≤2wB.
+At some such n,
+
+    s_(n+w)−s_(n−w) ≤ 10wB/j = d.                              (17)
+
+In fact at most 2wB/τ indices can exceed any τ>0. Thus a
+bounded list of simultaneous constraints can use the same centers
+by summing their bad counts. Selection at varying mesh uses only
+finitely many candidates at fixed j, or a constant-index subsequence.
+This does not transfer the estimate to other couplings along PM15.
+
+The consequence is a signed approximate transfer eigenvector.
+Under the probability weights |X(n)_ik|²/D(n), write x=bω.
+The moment generating function at t is D(n+t)/D(n).
+With s=s_n, for |t|≤w convexity and (17) give
+
+    1 ≤ E exp(t(x−s)) ≤ exp(|t|d).
+
+Here s is the backward discrete slope, so the lower bound is
+asserted for integer t only (and for real t outside (−1,0)).
+The upper bound holds also for real t by chord interpolation.
+Using both signs at w and cosh u≥1+u²/2 gives
+
+    E (x−s)² ≤ 2(exp(wd)−1)/w².                                 (18)
+
+In addition for integer |t|≤w the squared relative error of
+exp(−ts/2) X(n+t) against X(n) is ≤2(exp(wd)−1), by
+(exp(u/2)−1)²≤exp(u)+exp(−u)−2. With w=floor(j^(1/3))
+the whole rescaled window has vanishing error while the signed
+frequency variance is O(B/j) for bounded B. This keeps the
+direction of the energy jump. An unsigned compact band alone
+does not give such a statement for both orders.
+
+## CSK12 · Cancel the whole signed seam density before testing it
+
+For a single center one can take w=1, or keep w≥2 below. Set
+U=X(n−1), V=X(n+1), Y=U−V, Z₀=(U+V)/2 as in SP6,
+E=||Y||², M=||Z₀||², D=D(n). Work in the original integer
+cut representation. The common isometry to the two-seam law
+takes each vector to its conditional raw amplitude. Write
+r₀=E/M and c=Re〈Z₀,Y〉/M. Then
+
+    〈U,V〉=D,   M=D+E/4,
+    M ||Y−c Z₀||² = D(n−1)D(n+1)−D² = D² (exp(s_(n+1)−s_n)−1).
+
+The first equality follows entrywise, the second line by the
+two-vector Gram determinant (the basis change has determinant
+of modulus one). All cross terms are real in this pairing.
+In particular r₀−c²≤exp(d)−1. Also E/D≤exp(B)−1 from
+D(n+1)≤D and D(n−1)≤exp(B)D. With the direct sum over marks
+form the actual trace-zero operator
+
+    T = (|Y><Y| − r₀ |Z₀><Z₀|)/M.
+
+Its rank is at most two. Squaring and taking the trace gives
+the exact uniform estimate
+
+    ||T||₁ = 2 sqrt(r₀) sqrt(r₀−c²)
+           ≤ 2 sqrt(r₀ (exp(d)−1)).                            (19)
+
+Thus the unregularized signed mean response against ALL bounded
+seam multipliers simultaneously costs O(sqrt(r₀ B/j)) times
+their norm for bounded B. This includes both physical slice
+insertions at the central cuts in PM2. It is also valid for any
+bounded common operator, including a projection on retained
+characters. One must use the same operator on both amplitudes.
+
+More precisely let z,y be the seam images of Z₀,Y, and put
+F₀=|y|²−r₀|z|² (component sums understood). For real a and any
+constant a₀, Cauchy on Y−c Z₀ gives
+
+    |E_pi a F₀|/M ≤ sqrt(r₀−c²)
+      (||(a−a₀)y||₂ + |c| ||(a−a₀)z||₂)/sqrt(M)
+      + (r₀−c²) |E_pi (a−a₀)|z|²|/M.                          (20)
+
+This follows by factoring the difference of the squares at c
+and using E_pi F₀=0. It works with mark-weighted second moments
+and avoids a fourth moment of either mark. Apply it directly to
+the combined scalar 4m²+2v₂ in (16), with its actual drift,
+or to q in CSK10. It does not replace a growing score by a
+bounded one.
+
+## CSK13 · Keep the moving mark and the regularizer
+
+For ε fixed under differentiation put R=(E+ε)/(M+ε). The CSK8
+signed density is exactly
+
+    F = F₀ + (R−r₀)(M−|z|²),   R−r₀=ε(1−r₀)/(M+ε).
+
+In particular one may not drop the second covariance even with
+perfect alignment. At the selected placement differentiate the
+physical conditional amplitudes with the CSK9 tilt. Their
+derivatives at fixed seams are k_Y,k_Z of CSK8, including mark
+motion. With Qz=qz+k_Z, Qy=qy+k_Y (notation for these two
+velocities only), differentiation of the normalized norms gives
+
+    (M+ε) R'/2 =
+       Re〈y−c z,Qy〉 + c Re〈z,Qy−c Qz〉
+       + (c²−R) Re〈z,Qz〉.                                     (21)
+
+This is a first derivative identity with c frozen. The first
+coefficient costs sqrt(M(r₀−c²)), and the last scalar is bounded
+by r₀−c²+|R−r₀|. In the middle term the common seam score
+multiplies only y−c z, so it costs at most
+|c| ||qz||₂ sqrt(M(r₀−c²)). The remaining mixed insertion is
+c Re〈z,k_Y−c k_Z〉. In particular no uncontrolled common seam
+mean multiplies two aligned physical amplitudes in that term.
+
+There is a second exact cancellation in (16). Put e=y−c z,
+p=k_Y−c k_Z and l_e=l_Y−c l_Z, freezing c again. The terms
+2[k,k]+2[l,h]+8m[k,h] on the physical components equal
+
+    2|p|² + 2 Re〈l_e,e〉 + 8m Re〈p,e〉
+    + 2c Re(2〈p,k_Z〉+〈l_e,z〉+〈l_Z,e〉
+                    +4m(〈p,z〉+〈k_Z,e〉))
+    + (c²−R)(2|k_Z|²+2 Re〈l_Z,z〉+8m Re〈k_Z,z〉).
+
+Pairings here are pointwise on orientation components, followed
+by the original seam expectation. The constant regularizer has
+zero conditional derivatives. The surviving unsuppressed m term
+is 8c E_pi m Re〈p,z〉. To calculate p, insert the single raw
+combination (1−c/2)U_raw−(1+c/2)V_raw, with its mark derivative,
+against the centered bridge innovation X of CSK8. Its conditional
+mean is e. Small e does not imply a small innovation covariance.
+For example an independent centered unit sign as both raw residual
+and innovation has e=0 and p=1. This is a conditional algebra
+control only.
+
+The first missing estimate after (19) is the signed pairing of
+this residual insertion with z and mz on the same Wilson bridge,
+jointly with the weighted error in (20). The selection controls
+the actual isotropic late placements. It supplies neither uniform
+weighted score moments in the mesh limit nor a common selection
+along the restoration integral. At a symmetric pad with two
+equal opposite jumps c can vanish even when r₀>0. Conversely
+a single nonzero signed jump has T=0 at any positive energy,
+so (19) cannot itself imply a lower bound on that energy.
+B2/L5 remains open. See [exact and finite controls](../../scripts/check_ym_signed_window.py).
+
+## CSK14 · Evaluate the leading mixed velocity without the bridge score
+
+Use w=2 in (17). For the physical split of SP6 at zero tilt set
+P=Z₀/sqrt(M), an HS unit vector, A=b ad log K and
+f(x)=4 tanh²(x/2). This section uses f for the contrast function.
+In the fixed HS space take P' from the split marked path, including
+the derivatives of its two end factors. Then r₀=〈P,f(A)P〉
+identically along the tilt, independently of which split is used
+for the scalar. The probability weights of P are those of X(n)
+multiplied by cosh²(x/2)D/M. Consequently
+
+    σ²=||(A−s)P||² ≤ 2 exp(B)(exp(2d)−1).
+
+Indeed cosh²(x/2)≤exp(B) cosh(x−s) and
+u² cosh u ≤ 2(cosh(2u)−1) by power series. Apply (17) at ±2.
+With B₁=g(ad log K)O from SP5, g(t)=t/(2 sinh(t/2)),
+the derivative of A is b ad B₁. For any additive constant a put
+C=||O−aI||. Then
+
+    |r₀' − b f'(s) 〈P,[O,P]〉|
+      ≤ 2 Lip(f) σ ||P'|| + 4 b C σ
+        + 4 |f'(s)| C σ μ₁,                                    (22)
+
+where μ₁ is the first absolute moment of the probability law
+with characteristic function g. Use the real part of pairings.
+To prove this, the population term is bounded by subtracting
+f(s) and using Re〈P',P〉=0. For f(A)=4(I−∫ exp(itA)dν₁(t))
+use the SP6 Duhamel formula. Replace the two evolved copies of
+P in each insertion by the corresponding phases at s. The
+combined error at integration position u between 0 and t is
+at most |t| σ times 2bC by the spectral theorem. Integration
+uses ∫t²dν₁=1/2. The scalar derivative left over is
+b f'(s)〈P,[B₁,P]〉. By the SP7 probability representation,
+conjugating O by exp(iv log K) instead conjugates P in both
+slots by the inverse. After removing the scalar phase each
+slot costs |v|σ/b. This proves (22).
+
+In the original integer seam variables the leading matrix element
+is exactly
+
+    〈P,[O,P]〉 = E_pi (O(x)−O(y)) |z(x,y)|² / M.
+
+Thus the full first derivative, including the mixed term of (21),
+has a leading **endpoint difference** with no homogeneous bridge
+sum. By SP8 its unmarked second moment is ≤ 2L Δ(O) for L=N/2
+(use the centered half-period indicator as primitive). Under the
+marked weight the cost is at most
+sqrt(2L Δ(O)) || |z|²/M−1 ||₂ by Cauchy. If the density is
+symmetric under endpoint exchange the leading term vanishes.
+This does not impose symmetry on a displaced mark. Restore
+R'=M r₀'/(M+ε)+(r₀−1) ε M'/(M+ε)² exactly. Formula (22) is
+useful for bounded probes but the extensive C and ||P'|| can
+diverge before the late limit. The next calculation is a marked
+uniform bound for the endpoint contrast and the Duhamel error
+with the actual weighted commutators of SP7 in place of 2C.
+No passage through the mesh limit with fixed C is implicit.
+
+## CSK15 · Pay the two replacements by weighted commutators
+
+In (22) the two C terms together can in fact be replaced by
+
+    4σ ∫ |t| dν₁(t) ∫₀^|t| du ∫ dγ(v)
+      { (b(|t|−u)+|v|) H(bu+|v|)
+        + (bu+|v|) H(0) },                                      (23)
+
+where γ has characteristic function g and
+H(r)=sup_(|a|≤r) ||[O,exp(ia ad log K)P]||_HS.
+To see this move the conjugation of O by v to both vectors
+in the Duhamel pairing before taking errors. Their modular
+times have absolute values at most b(|t|−u)+|v| and bu+|v|.
+The two phases from v cancel. Replace the first slot by its
+phase approximation against the commutator on the still
+evolved second slot. Then replace the second slot, moving the
+self-adjoint commutator to the first slot at zero. The spectral
+errors are σ times the respective modular times divided by b,
+cancelling the prefactor b. This proves (23) without requiring
+any weighted estimate on an error vector.
+
+On CSK5's SU(2) pad and moment scope, (12) with the unsmoothed
+O (point mass at modular time zero in its proof) gives
+
+    (23) ≤ C_(a,η) σ b D_H σ_row ||c_faces||₂
+                  [√N+(1+b)^(1−a+η)].
+
+Here σ_row is CSK1's h/d, D_H uses M in place of M+ε and
+a is a lower pad fraction. Integrate the polynomial moments of
+ν₁ and γ, using b≥1. The remaining population term can use
+the CSK7 pressure bound with ε=0. The estimate removes the
+extensive operator norm but still has growing mesh costs.
+A precise next calculation is to bound the signed population
+pairing 2 Re〈(f(A)−r₀)P,P'〉 together with the endpoint
+difference in (22) on this selected window. Separate absolute
+bounds here do not pay the common physical rate.
