@@ -154,6 +154,29 @@ same-witness middle/backward interfaces, but neither may be used to infer this
 floor. This is the next P0 producer target; CSK10 is supporting seam algebra
 only.
 
+## GB9/10 resolvent audit — 16 December 2026
+
+The existing overlap-resolvent construction
+[`YMClayP408OverlapResolvent20261215.md`](../physics/YMClayP408OverlapResolvent20261215.md)
+was checked as a possible shortcut to the TB3 producer. Its exact finite
+identity is valid:
+
+`N_eta = <X,A(S^2+eta I)^(-1)AX>`, `0 <= P_eta <= N_eta <= ||CX||^2`,
+and `Q_phys >= N_eta^2/(D P_eta) >= N_eta/D`.
+
+It does not provide the missing uniform lower bound. Under transfer rescaling
+the regulator must scale with the transfer, and in the exact slow two-state
+control the normalized resolvent value collapses as the paired eigenvalue
+ratio tends to one for every fixed scale-covariant regulator. The finite
+checker therefore supports the identity and its negative control, but not a
+physical `N_eta >= c_G D` estimate. Likewise, finite-mesh density of complete
+invariant endpoint features gives no uniform Gram or acquisition floor.
+
+Disposition: GB9/10 remains a conditional diagnostic and cannot populate
+`forwardFloorAt`. The active producer is still TB3's common band/contrast
+floor or the direct signed positive-part estimate on the original Wilson
+family.
+
 
 
 ## GB6–8 follow-up — same-F OPE adapter and exact parity obstruction
