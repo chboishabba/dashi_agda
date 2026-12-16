@@ -73,6 +73,16 @@ uniformly for the physical family, with moving marks and normalization intact.
 The generic constructor closes the representation route, not the physical
 estimate or the Clay promotion gate.
 
+The existing direct-transfer Schur owner is now connected to that generic
+surface by `DirectFourStepTransferBidiFamily`. Each of its four steps keeps the
+literal fine/coarse transfer maps and named gap function; explicit adjacent
+gap equalities and a terminal equality are required before the steps can be
+cast into one chain. Thus the route is same-object in the strong sense: the
+Schur estimate cannot be proved for unrelated scalar gaps and then relabelled.
+The new adapter is still conditional exactly where it should be—the common
+physical margin/loss budget and the equalities for the actual moving family
+remain inputs.
+
 
 
 ## GB6–8 follow-up — same-F OPE adapter and exact parity obstruction

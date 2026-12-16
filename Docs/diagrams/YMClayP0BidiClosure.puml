@@ -39,7 +39,8 @@ note right of middle
   It is the common contract every
   admissible forward route must satisfy.
   A four-step producer may enter
-  through direct Schur/Feshbach data.
+  through direct Schur/Feshbach data,
+  but only on named transfer maps.
 end note
 
 note bottom of clay

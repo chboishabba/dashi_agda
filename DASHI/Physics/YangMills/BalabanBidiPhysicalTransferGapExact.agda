@@ -44,6 +44,7 @@ import DASHI.Physics.YangMills.BalabanP33Path4SignedRemainderCoercivityExact as 
 import DASHI.Physics.YangMills.BalabanP33StrictTerminalGapMarginExact as Margin
 import DASHI.Physics.YangMills.BalabanP33FixedVolumeTerminalScaleSeparationExact as Fixed
 import DASHI.Physics.YangMills.BalabanP33WilsonSharpBudgetCoercivityExact as Budget
+import DASHI.Physics.YangMills.BalabanDirectTransferSchurGapWeldExact as Direct
 
 record BidiPhysicalTransferGap : Set₁ where
   field
@@ -602,6 +603,148 @@ fourStepTransferBidi data = record
         (margin data)
         (marginBudgetAt data cutoff)
   }
+
+------------------------------------------------------------------------
+-- Same-object direct Schur/Feshbach entry into the generic route.
+------------------------------------------------------------------------
+
+-- The four steps below are evaluated on the literal transfer maps carried by
+-- Direct.DirectTransferSchurGapStep. The three equalities identify adjacent
+-- coarse/fine gap values, and the last one identifies the terminal value.
+-- They prevent a Schur estimate for one operator family being relabelled as
+-- a transfer-gap estimate for another family.
+record DirectFourStepTransferBidiFamily : Set₁ where
+  field
+    Fine0 Fine1 Fine2 Fine3 Fine4 : Nat → Set
+    terminalGap : ℚ
+
+    step0 : ∀ cutoff →
+      Direct.DirectTransferSchurGapStep
+        (Fine0 cutoff) (Fine1 cutoff)
+    step1 : ∀ cutoff →
+      Direct.DirectTransferSchurGapStep
+        (Fine1 cutoff) (Fine2 cutoff)
+    step2 : ∀ cutoff →
+      Direct.DirectTransferSchurGapStep
+        (Fine2 cutoff) (Fine3 cutoff)
+    step3 : ∀ cutoff →
+      Direct.DirectTransferSchurGapStep
+        (Fine3 cutoff) (Fine4 cutoff)
+
+    gap01 : ∀ cutoff →
+      Direct.namedCoarseTransferGap (step0 cutoff)
+      ≡ Direct.namedFineTransferGap (step1 cutoff)
+    gap12 : ∀ cutoff →
+      Direct.namedCoarseTransferGap (step1 cutoff)
+      ≡ Direct.namedFineTransferGap (step2 cutoff)
+    gap23 : ∀ cutoff →
+      Direct.namedCoarseTransferGap (step2 cutoff)
+      ≡ Direct.namedFineTransferGap (step3 cutoff)
+    terminalMatches : ∀ cutoff →
+      Direct.namedCoarseTransferGap (step3 cutoff)
+      ≡ terminalGap
+
+    margin : ℚ
+    marginPositive : 0ℚ < margin
+    marginBudgetAt : ∀ cutoff →
+      Margin.marginBudgetAdmissible
+        terminalGap
+        (fourStepLosses
+          (Direct.couplingLoss (step0 cutoff)
+            + Direct.remainderLoss (step0 cutoff))
+          (Direct.couplingLoss (step1 cutoff)
+            + Direct.remainderLoss (step1 cutoff))
+          (Direct.couplingLoss (step2 cutoff)
+            + Direct.remainderLoss (step2 cutoff))
+          (Direct.couplingLoss (step3 cutoff)
+            + Direct.remainderLoss (step3 cutoff)))
+        margin
+
+open DirectFourStepTransferBidiFamily public
+
+directStepAsGapTransfer :
+  ∀ {Fine Coarse : Set} →
+  (step : Direct.DirectTransferSchurGapStep Fine Coarse) →
+  Pullback.GapTransferStep
+    (Direct.namedFineTransferGap step)
+    (Direct.namedCoarseTransferGap step)
+    (Direct.couplingLoss step + Direct.remainderLoss step)
+directStepAsGapTransfer step =
+  Schur.splitStepAsGapTransferStep
+    (Direct.schurEstimateOnNamedTransfers step)
+
+directFourStepToGeneric :
+  DirectFourStepTransferBidiFamily → FourStepTransferBidiFamily
+directFourStepToGeneric data = record
+  { terminalGap = terminalGap data
+  ; fineGap = λ cutoff →
+      Direct.namedFineTransferGap (step0 data cutoff)
+  ; gap1 = λ cutoff →
+      Direct.namedCoarseTransferGap (step0 data cutoff)
+  ; gap2 = λ cutoff →
+      Direct.namedCoarseTransferGap (step1 data cutoff)
+  ; gap3 = λ cutoff →
+      Direct.namedCoarseTransferGap (step2 data cutoff)
+  ; loss0 = λ cutoff →
+      Direct.couplingLoss (step0 data cutoff)
+      + Direct.remainderLoss (step0 data cutoff)
+  ; loss1 = λ cutoff →
+      Direct.couplingLoss (step1 data cutoff)
+      + Direct.remainderLoss (step1 data cutoff)
+  ; loss2 = λ cutoff →
+      Direct.couplingLoss (step2 data cutoff)
+      + Direct.remainderLoss (step2 data cutoff)
+  ; loss3 = λ cutoff →
+      Direct.couplingLoss (step3 data cutoff)
+      + Direct.remainderLoss (step3 data cutoff)
+  ; step0 = λ cutoff → directStepAsGapTransfer (step0 data cutoff)
+  ; step1 = λ cutoff →
+      subst
+        (λ fine →
+          Pullback.GapTransferStep
+            fine
+            (Direct.namedCoarseTransferGap (step1 data cutoff))
+            (Direct.couplingLoss (step1 data cutoff)
+              + Direct.remainderLoss (step1 data cutoff)))
+        (sym (gap01 data cutoff))
+        (directStepAsGapTransfer (step1 data cutoff))
+  ; step2 = λ cutoff →
+      subst
+        (λ fine →
+          Pullback.GapTransferStep
+            fine
+            (Direct.namedCoarseTransferGap (step2 data cutoff))
+            (Direct.couplingLoss (step2 data cutoff)
+              + Direct.remainderLoss (step2 data cutoff)))
+        (sym (gap12 data cutoff))
+        (directStepAsGapTransfer (step2 data cutoff))
+  ; step3 = λ cutoff →
+      subst
+        (λ fine →
+          Pullback.GapTransferStep
+            fine
+            (terminalGap data)
+            (Direct.couplingLoss (step3 data cutoff)
+              + Direct.remainderLoss (step3 data cutoff)))
+        (sym (gap23 data cutoff))
+        (subst
+          (λ coarse →
+            Pullback.GapTransferStep
+              (Direct.namedFineTransferGap (step3 data cutoff))
+              coarse
+              (Direct.couplingLoss (step3 data cutoff)
+                + Direct.remainderLoss (step3 data cutoff)))
+          (terminalMatches data cutoff)
+          (directStepAsGapTransfer (step3 data cutoff)))
+  ; margin = margin data
+  ; marginPositive = marginPositive data
+  ; marginBudgetAt = marginBudgetAt data
+  }
+
+directFourStepTransferBidi :
+  DirectFourStepTransferBidiFamily → BidiPhysicalTransferGap
+directFourStepTransferBidi data =
+  fourStepTransferBidi (directFourStepToGeneric data)
 
 bidiCompilerLevel : ProofLevel
 bidiCompilerLevel = machineChecked
