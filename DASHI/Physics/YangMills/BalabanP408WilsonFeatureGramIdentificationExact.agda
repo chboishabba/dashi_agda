@@ -42,6 +42,7 @@ open import Relation.Binary.PropositionalEquality using (sym; trans)
 open import DASHI.Physics.YangMills.CompactLieProofLevel
 import DASHI.Physics.YangMills.BalabanP33FiniteKKTAdmissibleProjectorExact as KKT
 import DASHI.Physics.YangMills.BalabanP33FiniteKKTPseudoinverseProjectorExact as Pseudo
+import DASHI.Physics.YangMills.BalabanFiniteRectangularRationalExact as Rect
 import DASHI.Physics.YangMills.BalabanKKTConstraintImageEnergyContractionExact as Image
 import DASHI.Physics.YangMills.BalabanKKTGramPseudoinversePositiveExact as Positive
 import DASHI.Physics.YangMills.BalabanSelectedVariationKKTMultiplierExact as Stationary
@@ -52,6 +53,15 @@ import DASHI.Physics.YangMills.BalabanP408PhysicalWilsonReserveReductionExact as
 record WilsonFeatureGramCalibration (Multiplier : Set) : Set₁ where
   field
     pseudoData : Pseudo.FiniteKKTPseudoinverseData Multiplier
+
+    -- The actual P.408 transfer-feature matrix must be named explicitly.  The
+    -- equality below is the carrier identification; it is not inferred from
+    -- a shared type or from the scalar cost theorem.
+    transferFeatureMatrix :
+      Rect.RectangularMatrix Multiplier KKT.State
+    transferFeatureMatrixIsKKT :
+      transferFeatureMatrix ≡ Pseudo.constraintMatrix pseudoData
+
     tangent : KKT.StateVector
     tangentInAdjointRange : Pseudo.AdjointRange pseudoData tangent
 
