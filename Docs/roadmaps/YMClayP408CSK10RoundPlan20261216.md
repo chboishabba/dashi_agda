@@ -451,8 +451,10 @@ insertion bridge at every cutoff/volume/witness index, while
 `CSK10UniformPhysicalInsertionSpanProducer` carries one common `deltaG`, a
 uniform comparison with each local `alpha^2/beta`, and a common residual
 budget. Its `.uniformPhysicalSpan` route preserves the literal `D` and feeds
-the existing paid-route/GB1 receiver. The exact producer receipt audits this
-direct path. The analytic span and reserve premises remain open.
+the existing paid-route/GB1 receiver. The producer now also carries and pays
+an indexed nonnegative asymptotic residual in that same common budget. The
+exact producer receipt audits this direct path. The analytic span and reserve
+premises remain open.
 
 ## Closest existing lower-bound route
 

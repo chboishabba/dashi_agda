@@ -67,6 +67,8 @@ for marker in (
 for marker in (
     "structure CSK10IndexedPhysicalInsertionSpanFamily",
     "structure CSK10UniformPhysicalInsertionSpanProducer",
+    "asymptoticResidual",
+    "asymptoticResidualNonnegative",
     "uniformReserve",
     "uniformEffectiveCostFloor",
     "uniformForwardFloor",

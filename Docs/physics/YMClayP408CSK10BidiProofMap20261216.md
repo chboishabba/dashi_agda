@@ -264,6 +264,9 @@ The indexed Lean layer now consumes the bridge directly through
 through `.uniformPhysicalSpan` into the same paid family used by the GB1
 receiver. This closes the representation gap between the conditional-span
 bridge and the ordered P0 quantifier; it does not prove the bridge fields.
+The producer also carries a nonnegative indexed asymptotic residual and pays
+it in the same `deltaG/8` budget, so the ordered route cannot silently drop
+the required `o(1)` term.
 
 ## Backward edge
 
