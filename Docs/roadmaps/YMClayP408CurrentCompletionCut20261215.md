@@ -2343,6 +2343,13 @@ must supply the actual Hessian operator, its basis expansion, the equality of
 its quadratic form with the selected literal jet, and the P.33 floor.  No
 arbitrary matrix or free scalar can satisfy the route by naming alone.
 
+The terminal junction has also been tightened to a witness-local floor.  The
+new `physicalFeatureGramCostHasP33FloorAtWitness` and
+`physicalP33FloorAtWitness` fields accept coercivity on the selected physical
+tangent only.  This matches `SelectedPhysicalTangentHessian` and avoids the
+invalid promotion of a constrained-tangent estimate to a global full-carrier
+matrix bound.
+
 ### Bidi middle compiler — current continuation
 
 `BalabanP408PhysicalWilsonReserveReductionExact.agda` now exposes

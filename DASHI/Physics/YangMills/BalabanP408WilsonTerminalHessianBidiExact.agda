@@ -64,6 +64,17 @@ record P408TerminalHessianBidi
     literalFieldIsPhysical :
       literalField ≡ P408.physicalField physical
 
+    -- The terminal floor is witness-local.  This is intentionally weaker
+    -- than a full-carrier matrix coercivity field and is the correct shape
+    -- for a selected constrained tangent.
+    physicalP33FloorAtWitness :
+      P33.p33PhysicalFloor
+        * Coordinates.physicalSU2BondNormSq
+            (P408.physicalField physical)
+      ≤ WilsonMatrix.physicalEnergy
+          (P408.physicalHessian physical)
+          (P408.physicalField physical)
+
     -- This is the terminal-consumer identification.  It is the only scalar
     -- equality used below, and it is indexed by the same physical witness.
     physicalEnergyIsLiteralHessian :
@@ -119,7 +130,9 @@ terminalHessianForwardEdge data =
         ≤ value)
       (cong P408.featureGramCost
         (squareCalibrationIsPhysical data))
-      (P408.physicalFeatureGramCostHasP33Floor (physical data)))
+    (P408.physicalFeatureGramCostHasP33FloorAtWitness
+      (physical data)
+      (physicalP33FloorAtWitness data)))
 
 -- Backward edge: the literal P.33 terminal consumer accepts the same middle.
 terminalHessianBackwardEdge :
@@ -142,9 +155,7 @@ terminalHessianBackwardEdge data =
           * Coordinates.physicalSU2BondNormSq (literalField data)
         ≤ value)
       (sym (literalFieldIsPhysical data))
-      (P408.physicalP33Floor
-        (P408.physicalHessian (physical data))
-        (P408.physicalField (physical data))))
+      (physicalP33FloorAtWitness data))
 
 -- The actual BIDI weld: both terminal edges meet at one scalar middle.
 terminalHessianBidiWeld :
@@ -190,6 +201,14 @@ record SelectedP408TerminalHessianInput
           (Selected.selectedLiteralSecondVariation
             selectedModel selectedPerturbation)
 
+    physicalP33FloorAtWitness :
+      P33.p33PhysicalFloor
+        * Coordinates.physicalSU2BondNormSq
+            (P408.physicalField physical)
+      ≤ WilsonMatrix.physicalEnergy
+          (P408.physicalHessian physical)
+          (P408.physicalField physical)
+
 open SelectedP408TerminalHessianInput public
 
 selectedP408TerminalHessianBidi :
@@ -211,6 +230,8 @@ selectedP408TerminalHessianBidi data = record
   ; literalFieldIsPhysical = sym (physicalFieldMatchesSelected data)
   ; physicalEnergyIsLiteralHessian =
       physicalEnergyIsSelectedLiteralHessian data
+  ; physicalP33FloorAtWitness =
+      physicalP33FloorAtWitness data
   }
 
 selectedP408TerminalHessianBidiLevel : ProofLevel

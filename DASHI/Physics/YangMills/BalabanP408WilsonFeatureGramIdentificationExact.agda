@@ -50,6 +50,7 @@ import DASHI.Physics.YangMills.BalabanKKTGramPseudoinversePositiveExact as Posit
 import DASHI.Physics.YangMills.BalabanSelectedVariationKKTMultiplierExact as Stationary
 import DASHI.Physics.YangMills.BalabanP33PhysicalSU2FiniteCoordinatesExact as Coordinates
 import DASHI.Physics.YangMills.BalabanP33PhysicalSU2MatrixCoercivityExact as WilsonMatrix
+import DASHI.Physics.YangMills.BalabanP33Path4SignedRemainderCoercivityExact as P33
 import DASHI.Physics.YangMills.BalabanP33NonorthogonalPhysicalFrameExact as Frame
 import DASHI.Physics.YangMills.BalabanP33LiteralWilsonFPHaarFourthJetExact as P33Bridge
 import DASHI.Physics.YangMills.BalabanP408PhysicalWilsonReserveReductionExact as Reserve
@@ -323,6 +324,28 @@ physicalFeatureGramCostHasP33FloorFromNormalization
   ℚP.≤-trans
     normBound
     (physicalFeatureGramCostHasP33Floor data)
+
+-- Witness-local variant.  The selected terminal Hessian is often proved only
+-- on a constrained tangent, so the transfer square must not require a global
+-- full-carrier coercivity theorem merely to transport one physical witness.
+physicalFeatureGramCostHasP33FloorAtWitness :
+  ∀ {Multiplier : Set}
+    (data : PhysicalWilsonFeatureGramCalibration Multiplier) →
+  P33.p33PhysicalFloor
+    * Coordinates.physicalSU2BondNormSq (physicalField data)
+  ≤ WilsonMatrix.physicalEnergy
+      (physicalHessian data) (physicalField data) →
+  P33.p33PhysicalFloor
+    * Coordinates.physicalSU2BondNormSq (physicalField data)
+  ≤ featureGramCost (finiteCalibration data)
+physicalFeatureGramCostHasP33FloorAtWitness data witnessFloor =
+  subst
+    (λ value →
+      P33.p33PhysicalFloor
+        * Coordinates.physicalSU2BondNormSq (physicalField data)
+      ≤ value)
+    (sym (physicalFeatureGramCostIsWilsonHessianEnergy data))
+    witnessFloor
 
 ------------------------------------------------------------------------
 -- Explicit transfer-to-curl square.

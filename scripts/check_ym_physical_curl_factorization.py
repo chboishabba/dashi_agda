@@ -35,6 +35,7 @@ for marker in (
     "physicalFeatureCalibrationToTransferCurlSquare",
     "physicalWilsonQuadraticEqualsHessianEnergy",
     "physicalFeatureCalibrationToTransferCurlSquareFromHessian",
+    "physicalFeatureGramCostHasP33FloorAtWitness",
     "record BidiPhysicalWilsonCurlMiddle",
     "bidiPhysicalWilsonCurlMiddleFromSquare",
     "bidiPhysicalWilsonCurlToGram",
@@ -63,6 +64,7 @@ for marker in (
     "terminalHessianBidiWeld",
     "record SelectedP408TerminalHessianInput",
     "selectedP408TerminalHessianBidi",
+    "physicalP33FloorAtWitness",
 ):
     assert marker in TERMINAL_BIDI.read_text(), marker
 
