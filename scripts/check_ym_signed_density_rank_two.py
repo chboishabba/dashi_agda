@@ -21,6 +21,7 @@ def main() -> None:
         "signedDensityRankTwoExpansion",
         "record SignedDensityNormalisation",
         "literalDenominator",
+        "signedDensityNormalisedDeterminant",
     ):
         assert marker in source, marker
 

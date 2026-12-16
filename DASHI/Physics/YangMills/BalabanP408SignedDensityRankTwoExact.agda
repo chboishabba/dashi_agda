@@ -76,6 +76,37 @@ record SignedDensityNormalisation : Set₁ where
 
 open SignedDensityNormalisation public
 
+signedDensityNormalisedDeterminant :
+  (data : SignedDensityNormalisation) →
+  M data * normSq (subtract (left data) (scale (c data) (right data)))
+  ≡ M data * M data * (r data - c data * c data)
+signedDensityNormalisedDeterminant data =
+  trans
+    (signedDensityRankTwoExpansion
+      (left data) (right data) (M data) (c data))
+    (trans
+      (cong
+        (λ value →
+          M data * value
+          - 2ℚ * c data * M data * dot (left data) (right data)
+          + c data * c data * M data * normSq (right data))
+        (sym (responseNormalisation data)))
+      (trans
+        (cong
+          (λ value →
+            M data * (r data * M data)
+            - 2ℚ * c data * M data * value
+            + c data * c data * M data * normSq (right data))
+          (sym (crossNormalisation data)))
+        (trans
+          (cong
+            (λ value →
+              M data * (r data * M data)
+              - 2ℚ * c data * M data * (c data * M data)
+              + c data * c data * M data * value)
+            (sym (rightNormalisation data)))
+          (ℚRing.solve []))))
+
 signedDensityRankTwoLevel : Set₁
 signedDensityRankTwoLevel = SignedDensityNormalisation
 
