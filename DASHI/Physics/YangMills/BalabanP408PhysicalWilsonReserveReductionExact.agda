@@ -36,10 +36,10 @@ open import Agda.Builtin.Equality using (_≡_)
 open import Agda.Builtin.List using (List)
 open import Agda.Builtin.Nat using (Nat)
 open import Data.Rational.Base as ℚ using
-  (ℚ; 0ℚ; _+_; _-_; _*_; _≤_; nonNegative)
+  (ℚ; 0ℚ; _+_; _-_; _*_; _≤_; NonNegative; nonNegative)
 import Data.Rational.Properties as ℚP
 import Data.Rational.Tactic.RingSolver as ℚRing
-open import Relation.Binary.PropositionalEquality using (cong; subst; sym; trans)
+open import Relation.Binary.PropositionalEquality using (cong; subst; subst₂; sym; trans)
 open import DASHI.Physics.YangMills.BalabanBoolean4BlockPoincareExact using (fourℚ)
 import DASHI.Physics.YangMills.BalabanClayT4PositiveDenominatorQuotientEndpointsExact as Quotient
 import DASHI.Physics.YangMills.BalabanBidiPhysicalTransferGapExact as Bidi
@@ -497,6 +497,242 @@ physicalScoreFeatureBidiBackwardEdge data =
 
 physicalScoreFeatureBidiLevel : ProofLevel
 physicalScoreFeatureBidiLevel = conditional
+
+------------------------------------------------------------------------
+-- CSK10 physical insertion-span bridge.
+------------------------------------------------------------------------
+--
+-- This is the Agda counterpart of the same-object CSK10 Ward-frame bridge
+-- in the sibling Lean source `YangMills/CSK10/P408CSK10Bidi.lean`.  The
+-- insertion-span and conditional-score identifications remain explicit
+-- physical propositions; the rational inequality below is the reusable
+-- geometric hyperfabric between the Ward frame and the Gram middle.
+
+record CSK10PhysicalInsertionSpanBridge : Set₁ where
+  field
+    D E alpha beta response probeVariance effectiveCost gNormSq : ℚ
+    normalization movingMarkResidual normalizationResidual : ℚ
+
+    positiveD : 0ℚ < D
+    positiveAlpha : 0ℚ < alpha
+    positiveBeta : 0ℚ < beta
+    literalMarkedNormalization : 0ℚ < normalization
+    sameNormalization : D ≡ normalization
+
+    scoreInElementaryPlaquetteSpan : Set
+    conditionalInsertionIdentity : Set
+
+    responseLower : alpha * D ≤ response
+    probeVarianceNonnegative : 0ℚ ≤ probeVariance
+    probeVarianceUpper : probeVariance ≤ beta * D
+    effectiveCostNonnegative : 0ℚ ≤ effectiveCost
+    variationalCertificate : response * response
+      ≤ effectiveCost * probeVariance
+    featureToDual : effectiveCost ≤ gNormSq
+    gb3Receiver : gNormSq ≤ E
+
+    movingMarkResidualNonnegative : 0ℚ ≤ movingMarkResidual
+    normalizationResidualNonnegative : 0ℚ ≤ normalizationResidual
+    paidResidualBudget :
+      movingMarkResidual + normalizationResidual
+      ≤ alpha * alpha / beta / fourℚ
+
+open CSK10PhysicalInsertionSpanBridge public
+
+csk10InsertionSpanEffectiveCostToPhysical :
+  (data : CSK10PhysicalInsertionSpanBridge) →
+  effectiveCost data ≤ E data
+csk10InsertionSpanEffectiveCostToPhysical data =
+  ℚP.≤-trans
+    (featureToDual data)
+    (gb3Receiver data)
+
+csk10InsertionSpanRelativeEffectiveCostFloor :
+  (data : CSK10PhysicalInsertionSpanBridge) →
+  Quotient.dividePositive
+    (alpha data * alpha data)
+    (beta data)
+    (positiveBeta data)
+    * D data
+  ≤ effectiveCost data
+csk10InsertionSpanRelativeEffectiveCostFloor data =
+  let
+    d = D data
+    a = alpha data
+    b = beta data
+    r = response data
+    v = probeVariance data
+    c = effectiveCost data
+    ad = a * d
+
+    dNonnegative : 0ℚ ≤ d
+    dNonnegative = ℚP.<⇒≤ (positiveD data)
+
+    aNonnegative : 0ℚ ≤ a
+    aNonnegative = ℚP.<⇒≤ (positiveAlpha data)
+
+    bNonnegative : 0ℚ ≤ b
+    bNonnegative = ℚP.<⇒≤ (positiveBeta data)
+
+    adNonnegative : 0ℚ ≤ ad
+    adNonnegative =
+      let
+        instance dNN : NonNegative d
+        dNN = ℚ.nonNegative dNonnegative
+        instance aNN : NonNegative a
+        aNN = ℚ.nonNegative aNonnegative
+      in ℚP.nonNegative⁻¹ (a * d)
+
+    responseNonnegative : 0ℚ ≤ r
+    responseNonnegative =
+      ℚP.≤-trans adNonnegative (responseLower data)
+
+    squareLower : ad * ad ≤ r * r
+    squareLower =
+      ℚP.≤-trans
+        (let instance _ = ℚ.nonNegative adNonnegative
+         in ℚP.*-monoʳ-≤-nonNeg ad (responseLower data))
+        (let instance _ = ℚ.nonNegative responseNonnegative
+         in ℚP.*-monoˡ-≤-nonNeg r (responseLower data))
+
+    varianceCostUpper : c * v ≤ c * (b * d)
+    varianceCostUpper =
+      let instance _ = ℚ.nonNegative (effectiveCostNonnegative data)
+      in ℚP.*-monoˡ-≤-nonNeg c (probeVarianceUpper data)
+
+    squaredUpper : r * r ≤ c * (b * d)
+    squaredUpper =
+      ℚP.≤-trans
+        (variationalCertificate data)
+        varianceCostUpper
+
+    baseProduct :
+      (a * a * d) * d ≤ (c * b) * d
+    baseProduct =
+      subst₂ _≤_
+        (ℚRing.solve [])
+        (ℚRing.solve [])
+        (ℚP.≤-trans squareLower squaredUpper)
+
+    base : a * a * d ≤ c * b
+    base = ℚP.*-cancelʳ-≤-pos d baseProduct
+
+    reciprocal = Quotient.positiveReciprocal b (positiveBeta data)
+    divided :
+      (a * a * d) * reciprocal ≤ (c * b) * reciprocal
+    divided =
+      let instance _ = ℚ.nonNegative reciprocal
+      in ℚP.*-monoʳ-≤-nonNeg reciprocal base
+
+    rightIdentity : (c * b) * reciprocal ≡ c
+    rightIdentity =
+      trans
+        (ℚP.*-assoc c b reciprocal)
+        (trans
+          (cong (c *_) (Quotient.positiveReciprocalRightInverse
+            b (positiveBeta data)))
+          (ℚP.*-identityʳ c))
+
+    leftIdentity :
+      Quotient.dividePositive (a * a) b (positiveBeta data) * d
+      ≡ (a * a * d) * reciprocal
+    leftIdentity = ℚRing.solve []
+  in
+  subst
+    (λ value → value ≤ c)
+    rightIdentity
+    (subst
+      (λ value → value ≤ (c * b) * reciprocal)
+      (sym leftIdentity)
+      divided)
+
+csk10InsertionSpanForwardFloor :
+  (data : CSK10PhysicalInsertionSpanBridge) →
+  Quotient.dividePositive
+    (alpha data * alpha data)
+    (beta data)
+    (positiveBeta data)
+    * D data
+  ≤ E data
+csk10InsertionSpanForwardFloor data =
+  ℚP.≤-trans
+    (csk10InsertionSpanRelativeEffectiveCostFloor data)
+    (csk10InsertionSpanEffectiveCostToPhysical data)
+
+------------------------------------------------------------------------
+-- CSK10 insertion-span -> terminal transfer BIDI.
+------------------------------------------------------------------------
+
+record CSK10InsertionSpanBidiInput : Set₁ where
+  field
+    bridgeAt : Nat → CSK10PhysicalInsertionSpanBridge
+    commonMassFloor : ℚ
+    commonMassFloorPositive : 0ℚ < commonMassFloor
+    commonFloorBelowLocalFloor : ∀ cutoff →
+      commonMassFloor
+      ≤ Quotient.dividePositive
+          (alpha (bridgeAt cutoff) * alpha (bridgeAt cutoff))
+          (beta (bridgeAt cutoff))
+          (positiveBeta (bridgeAt cutoff))
+          * D (bridgeAt cutoff)
+
+    terminalGapAt : Nat → ℚ
+    lossesAt : Nat → List ℚ
+    physicalGapAt : Nat → ℚ
+    physicalGapIsBridgeEnergy : ∀ cutoff →
+      physicalGapAt cutoff ≡ E (bridgeAt cutoff)
+
+    transferChainAt : ∀ cutoff →
+      Pullback.GapTransferChain
+        (physicalGapAt cutoff)
+        (lossesAt cutoff)
+        (terminalGapAt cutoff)
+    strictLossBudgetAt : ∀ cutoff →
+      Pullback.discountedLossBudgetStrictlyAdmissible
+        (terminalGapAt cutoff) (lossesAt cutoff)
+    backwardFloorAt : ∀ cutoff →
+      commonMassFloor
+      ≤ Pullback.pullBackGap
+          (terminalGapAt cutoff) (lossesAt cutoff)
+
+open CSK10InsertionSpanBidiInput public
+
+csk10InsertionSpanToBidi :
+  CSK10InsertionSpanBidiInput → Bidi.BidiPhysicalTransferGap
+csk10InsertionSpanToBidi data = record
+  { terminalGapAt = terminalGapAt data
+  ; lossesAt = lossesAt data
+  ; physicalGapAt = physicalGapAt data
+  ; transferChainAt = transferChainAt data
+  ; strictLossBudgetAt = strictLossBudgetAt data
+  ; commonMassFloor = commonMassFloor data
+  ; commonMassFloorPositive = commonMassFloorPositive data
+  ; forwardFloorAt = λ cutoff →
+      ℚP.≤-trans
+        (commonFloorBelowLocalFloor data cutoff)
+        (subst
+          (λ value → value ≤ physicalGapAt data cutoff)
+          (sym (physicalGapIsBridgeEnergy data cutoff))
+          (csk10InsertionSpanForwardFloor (bridgeAt data cutoff)))
+  ; backwardFloorAt = backwardFloorAt data
+  }
+
+csk10InsertionSpanBidiForwardEdge :
+  (data : CSK10InsertionSpanBidiInput) → ∀ cutoff →
+  commonMassFloor data ≤ physicalGapAt data cutoff
+csk10InsertionSpanBidiForwardEdge data =
+  Bidi.forwardFloorAt (csk10InsertionSpanToBidi data)
+
+csk10InsertionSpanBidiBackwardEdge :
+  (data : CSK10InsertionSpanBidiInput) → ∀ cutoff →
+  commonMassFloor data
+  ≤ Pullback.pullBackGap
+      (terminalGapAt data cutoff) (lossesAt data cutoff)
+csk10InsertionSpanBidiBackwardEdge data =
+  Bidi.backwardFloorAt (csk10InsertionSpanToBidi data)
+
+csk10InsertionSpanBidiLevel : ProofLevel
+csk10InsertionSpanBidiLevel = conditional
 
 -- The receiver sees the literal marked denominator, not an unnamed surrogate.
 -- Keeping this projection explicit prevents a later producer from proving the

@@ -2482,3 +2482,14 @@ receiver on that same family. Its forward projection composes
 its backward projection is the literal pullback floor. This is the completed
 score-to-transfer hyperfabric join, not a physical score admission theorem.
 
+The sibling Lean CSK10 owner was re-audited before extending this surface.
+Its `CSK10PhysicalInsertionSpanBridge` carries the stronger Ward-frame data
+`alpha`, `beta`, variational response certificate, feature-to-dual edge, GB3
+receiver, and literal normalization. The Agda counterpart now proves the
+rational relative coefficient `alpha^2/beta` by positive-factor cancellation
+and exposes `csk10InsertionSpanToBidi`, whose forward edge reaches the physical
+gap while its backward edge remains the same terminal/list pullback. The span
+and conditional-insertion propositions remain explicit physical inputs; the
+bridge is a formal transport theorem, not a claim that CSK10 has supplied the
+uniform Wilson estimate.
+

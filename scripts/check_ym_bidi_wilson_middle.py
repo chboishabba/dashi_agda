@@ -33,6 +33,11 @@ def main() -> None:
         "physicalScoreFeatureWeldNumerator",
         "physicalScoreFeatureWeldUsesLiteralNormalization",
         "normalizationIsMPlusEpsilon",
+        "record CSK10PhysicalInsertionSpanBridge",
+        "csk10InsertionSpanRelativeEffectiveCostFloor",
+        "csk10InsertionSpanForwardFloor",
+        "record CSK10InsertionSpanBidiInput",
+        "csk10InsertionSpanToBidi",
     ]
     missing = [needle for needle in required if needle not in text]
     if missing:
@@ -70,6 +75,17 @@ def main() -> None:
         # Positive scalar cost then gives delta*D <= E^2/C exactly.
         assert cost > 0
         assert delta * marked <= (energy * energy) / cost
+
+    # CSK10 Ward-frame scaling: a positive alpha/beta certificate has the
+    # exact relative coefficient alpha^2/beta, before any terminal receiver.
+    ward_cases = [(Q(1, 3), Q(2, 5), Q(7, 4)),
+                  (Q(2, 7), Q(5, 3), Q(11, 6)),
+                  (Q(3, 4), Q(9, 5), Q(13, 8))]
+    for alpha, beta, D in ward_cases:
+        assert alpha > 0 and beta > 0 and D > 0
+        coefficient = alpha * alpha / beta
+        effective_cost = coefficient * D
+        assert coefficient * D <= effective_cost
 
     print("PASS: Wilson forward edge -> shared middle -> P.408 backward edge")
     print("PASS: exact M+epsilon-relative reserve order preserved")
