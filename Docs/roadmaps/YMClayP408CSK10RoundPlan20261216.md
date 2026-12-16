@@ -103,6 +103,16 @@ receiver. The exact route regression is
 [`check_ym_csk10_indexed_ward_frame.py`](../../scripts/check_ym_csk10_indexed_ward_frame.py).
 This closes the route-dispatch defect; it does not populate the family.
 
+The uniformity quantifier is now explicit in the sibling Lean surface as
+`CSK10UniformWardFrameProducer`: one positive `deltaG` must dominate every
+index-local net delta before the family can be promoted to the P0 reserve.
+Its effective-cost and forward-floor projections preserve each index's
+literal `D`. The exact monotonicity regression is
+[`check_ym_csk10_uniform_ward_producer.py`](../../scripts/check_ym_csk10_uniform_ward_producer.py).
+The negative control retains pointwise-positive but shrinking deltas, so this
+wrapper closes a quantifier defect without claiming uniform physical
+inhabitation.
+
 ## Latest PR owner audit
 
 The local remote ref `origin/pr/1589` was inspected without pulling or

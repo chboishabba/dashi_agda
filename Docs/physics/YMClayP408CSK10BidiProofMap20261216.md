@@ -218,6 +218,13 @@ same GB1 receiver as TG141, TG142, and P33, without changing `D` at the route
 boundary. The indexed exact check confirms this preservation. The physical
 family inhabitation and uniform seam-span estimate remain open.
 
+The P0 quantifier is now represented separately from route dispatch:
+`CSK10UniformWardFrameProducer` carries one `deltaG` and proves its effective
+cost and forward-floor consequences at every index. This prevents an
+index-dependent positive delta from being misreported as a common group-level
+reserve. The exact uniformity check passes; the producer's physical fields
+remain open.
+
 ## Backward edge
 
 The GB1 receiver supplies the slow-witness asymptotic
