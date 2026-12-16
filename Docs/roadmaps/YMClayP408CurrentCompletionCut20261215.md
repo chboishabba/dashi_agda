@@ -1770,6 +1770,25 @@ nonzero response cannot be promoted to a uniform relative reserve. The
 forward and backward edges therefore remain joined only conditionally, and
 both Clay flags remain false.
 
+## Real original-Wilson carrier at the terminal boundary — 17 December 2026
+
+`DASHI/Physics/YangMills/BalabanP408OriginalWilsonRealMarkedCarrierExact.agda`
+now binds a one-mark typed span to the actual original finite Wilson state
+space, plaquette marks, and normalized Wilson measure from
+`YMClayOriginalWilsonTwoPlaquetteMarkedSourceExact`.  The carrier proves the
+one-term elementary-plaquette decomposition and exposes gauge invariance,
+pointwise invariance, and the actual real-valued marked response.  It is a
+source-facing producer object, not a rational re-encoding of the terminal
+consumer.
+
+The module also names the remaining scalar BIDI boundary explicitly through
+`RealToTerminalScalarTransport`: a real physical floor must dominate an
+embedded rational terminal floor on the same witness.  No constructor is
+provided for that boundary.  The remaining P0 weld is therefore now the
+combined real transfer-feature/curl identification, same-witness
+`M + epsilon` reserve, and scalar transport into `forwardFloorAt`; the
+terminal consumer itself is not reopened.
+
 ## Scalar-domain audit of the typed handoff — 17 December 2026
 
 The terminal adapter is structurally ready, but its current Agda quantitative

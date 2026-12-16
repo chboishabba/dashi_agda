@@ -1,0 +1,225 @@
+{-# OPTIONS --safe #-}
+module DASHI.Physics.YangMills.BalabanP408OriginalWilsonRealMarkedCarrierExact where
+
+------------------------------------------------------------------------
+-- P.408 REAL ORIGINAL-WILSON MARKED CARRIER
+--
+-- Primary source anchors:
+--
+-- * K. G. Wilson, “Confinement of Quarks”, Physical Review D 10 (1974),
+--   2445–2459. DOI: 10.1103/PhysRevD.10.2445.
+-- * T. Bałaban, “Propagators for Lattice Gauge Theories in a Background
+--   Field”, Communications in Mathematical Physics 99 (1985), 389–434.
+--   DOI: 10.1007/BF01240355.
+--
+-- DASHI reconstruction:
+--
+-- This module is a source-facing lower edge for the terminal BIDI.  It binds
+-- the mark, state space, response functional, and one-term elementary-span
+-- decomposition to the actual original finite Wilson measure already present
+-- in YMClayOriginalWilsonTwoPlaquetteMarkedSourceExact.  It is deliberately
+-- real-valued: the source observable is not silently replaced by the
+-- rational CSK10 compiler carrier.
+--
+-- This does NOT claim the P.408 reserve.  The remaining producer weld is now
+-- explicit: a real transfer-feature/curl identification, its same-witness
+-- M+epsilon relative reserve, and a certified scalar transport into the
+-- existing terminal consumer must still be supplied.
+------------------------------------------------------------------------
+
+open import Agda.Builtin.Equality using (_≡_; refl)
+open import Agda.Builtin.Nat using (Nat)
+open import Data.List.Base using (List; []; _∷_)
+open import Data.Rational.Base using (ℚ)
+open import Relation.Binary.PropositionalEquality using (cong; sym; trans)
+open import DASHI.Foundations.RealAnalysisAxioms
+  using (ℝ; 0ℝ; 1ℝ; _+ℝ_; _-ℝ_; _*ℝ_; _≤ℝ_; _<ℝ_; mulOneʳ;
+    +-identityʳ; *-comm; +-identityˡ)
+
+import DASHI.Physics.YangMills.SUNMatrixCarrier as SUN
+import DASHI.Physics.YangMills.YMClaySUNMatrixWilsonTraceGaugeExact as Trace
+import DASHI.Physics.YangMills.BalabanClayGate4LiteralPeriodicPlaquetteWitnessExact as Plaquette
+import DASHI.Physics.YangMills.YMClaySUNVariablePeriodicGibbsGaugeExact as Variable
+import DASHI.Physics.YangMills.YMClaySUNVariablePeriodicBondPointwiseExact as Pointwise
+import DASHI.Physics.YangMills.YMClayNativePositiveBondEnumerationVectorExact as Codec
+import DASHI.Physics.YangMills.YMClaySUNVariablePeriodicGaugeHaarExact as GaugeHaar
+import DASHI.Physics.YangMills.YMClaySUNConstructedPeriodicGaugeCodecExact as Constructed
+import DASHI.Physics.YangMills.YMClayOriginalWilsonFiniteTwoSourceJetExact as Original
+import DASHI.Physics.YangMills.YMClayOriginalWilsonTwoPlaquetteMarkedSourceExact as Source
+import DASHI.Physics.YangMills.YMClayFiniteProductHaarPermutationExact as Haar
+import DASHI.Physics.YangMills.YMClaySUNProductHaarGaugeFromOneLinkExact as Bilateral
+import DASHI.Physics.Foundations.CMP119AntigravityRealGibbsDensityPositiveExact as Exp
+import DASHI.Physics.YangMills.YangMillsClayPinnedPhysicalCarriersExact as Physical
+import DASHI.Physics.YangMills.CompactLieProofLevel
+
+------------------------------------------------------------------------
+-- A real typed span, independent of the rational terminal compiler.
+------------------------------------------------------------------------
+
+realBasisSum :
+  {State Mark : Set} →
+  List Mark →
+  (Mark → ℝ) →
+  (Mark → State → ℝ) →
+  State → ℝ
+realBasisSum [] coefficient basis state = 0ℝ
+realBasisSum (mark ∷ marks) coefficient basis state =
+  coefficient mark *ℝ basis mark state
+  +ℝ realBasisSum marks coefficient basis state
+
+record OriginalWilsonRealMarkedSpan (State Mark : Set) : Set₁ where
+  field
+    conditionalScore insertedScore : State → ℝ
+    elementaryPlaquetteBasis : Mark → State → ℝ
+    coefficient : Mark → ℝ
+    markedPlaquettes : List Mark
+
+    scoreIsPhysicalInsertion : ∀ state →
+      conditionalScore state ≡ insertedScore state
+    scoreInElementaryPlaquetteSpan : ∀ state →
+      conditionalScore state ≡
+        realBasisSum markedPlaquettes coefficient
+          elementaryPlaquetteBasis state
+
+open OriginalWilsonRealMarkedSpan public
+
+record OriginalWilsonRealResponseIdentification
+    (State Mark : Set) : Set₁ where
+  field
+    span : OriginalWilsonRealMarkedSpan State Mark
+    responseFunctional : (State → ℝ) → ℝ
+    response : ℝ
+    responseIsConditionalScore :
+      response ≡ responseFunctional (conditionalScore span)
+
+open OriginalWilsonRealResponseIdentification public
+
+realMarkedResponseIsInserted :
+  {State Mark : Set} →
+  (data : OriginalWilsonRealResponseIdentification State Mark) →
+  response data ≡
+    responseFunctional data (insertedScore (span data))
+realMarkedResponseIsInserted data =
+  trans
+    (responseIsConditionalScore data)
+    (cong
+      (responseFunctional data)
+      (funext λ state → scoreIsPhysicalInsertion (span data) state))
+
+------------------------------------------------------------------------
+-- The one-mark carrier is an actual original Wilson object.
+------------------------------------------------------------------------
+
+module _
+    {Matrix Complex : Set} {N : Nat}
+    (theory : SUN.CertifiedSUNMatrixTheory N Matrix Complex)
+    (traceData : Trace.SUNMatrixRealTrace {Scalar = ℝ} theory)
+    (exponential : Exp.StrictPositiveRealExponential)
+    (beta : Nat → ℝ)
+    (oneLink : Haar.OneLinkProductHaar (SUN.SUNMatrixElement theory))
+    (bilateral : Bilateral.OneLinkSUNBilateralHaar theory oneLink)
+    (divide : ℝ → ℝ → ℝ)
+  where
+
+  OriginalState : Nat → Set
+  OriginalState n = Variable.SUNPeriodicLinks theory n
+
+  OriginalMark : Nat → Set
+  OriginalMark n = Plaquette.PeriodicPlaquette n
+
+  originalWilsonMark :
+    (n : Nat) → OriginalMark n → OriginalState n → ℝ
+  originalWilsonMark n p links =
+    Source.originalPlaquetteMark
+      theory traceData exponential beta oneLink bilateral divide
+      n p links
+
+  realOneMarkSpan :
+    ∀ n (p : OriginalMark n) →
+    OriginalWilsonRealMarkedSpan (OriginalState n) (OriginalMark n)
+  realOneMarkSpan n p = record
+    { conditionalScore = originalWilsonMark n p
+    ; insertedScore = originalWilsonMark n p
+    ; elementaryPlaquetteBasis = λ q → originalWilsonMark n q
+    ; coefficient = λ _ → 1ℝ
+    ; markedPlaquettes = p ∷ []
+    ; scoreIsPhysicalInsertion = λ _ → refl
+    ; scoreInElementaryPlaquetteSpan = λ state →
+        trans
+          (sym (trans
+            (cong (λ value → value +ℝ 0ℝ)
+              (trans
+                (*-comm 1ℝ (originalWilsonMark n p state))
+                (mulOneʳ (originalWilsonMark n p state))))
+            (+-identityʳ (originalWilsonMark n p state))))
+          refl
+    }
+
+  originalWilsonRealOneMark :
+    ∀ n (p : OriginalMark n) →
+    OriginalWilsonRealResponseIdentification
+      (OriginalState n) (OriginalMark n)
+  originalWilsonRealOneMark n p = record
+    { span = realOneMarkSpan n p
+    ; responseFunctional =
+        Physical.normalizedExpectation
+          (Original.originalWilsonMeasure
+            theory traceData exponential beta oneLink bilateral divide n)
+    ; response =
+        Physical.normalizedExpectation
+          (Original.originalWilsonMeasure
+            theory traceData exponential beta oneLink bilateral divide n)
+          (originalWilsonMark n p)
+    ; responseIsConditionalScore = refl
+    }
+
+  originalWilsonRealResponseIsActualMark :
+    ∀ n (p : OriginalMark n) →
+    response (originalWilsonRealOneMark n p) ≡
+      Physical.normalizedExpectation
+        (Original.originalWilsonMeasure
+          theory traceData exponential beta oneLink bilateral divide n)
+        (originalWilsonMark n p)
+  originalWilsonRealResponseIsActualMark n p = refl
+
+  originalWilsonRealMarkGaugeInvariant :
+    ∀ n p links (gamma : Variable.SUNPeriodicGauge theory n) →
+    originalWilsonMark n p
+      (Variable.periodicSUNGaugeTransform theory n links gamma)
+    ≡ originalWilsonMark n p links
+  originalWilsonRealMarkGaugeInvariant n p links gamma =
+    cong (λ value → 1ℝ -ℝ value)
+      (Variable.periodicSUNPositivePlaquetteGaugeTrace
+        theory traceData n links gamma p)
+
+  originalWilsonRealMarkPointwise :
+    ∀ n p (left right : OriginalState n) →
+    Pointwise.VariableBondPointwise theory n left right →
+    originalWilsonMark n p left ≡ originalWilsonMark n p right
+  originalWilsonRealMarkPointwise n p left right same =
+    cong (λ value → 1ℝ -ℝ value)
+      (cong (Trace.matrixWilsonValue traceData)
+        (Pointwise.variablePositivePlaquettePointwise
+          theory n left right same p))
+
+  ----------------------------------------------------------------------
+  -- BIDI scalar boundary: terminal consumers remain rational.
+  ----------------------------------------------------------------------
+
+  record RealToTerminalScalarTransport : Set₁ where
+    field
+      embed : ℚ → ℝ
+      terminalFloor : ℚ
+      realPhysicalFloor : ℝ
+      terminalFloorPositive : 0ℝ <ℝ embed terminalFloor
+      realFloorDominatesTerminal :
+        embed terminalFloor ≤ℝ realPhysicalFloor
+
+  -- No constructor is supplied here.  This is the exact remaining weld from
+  -- the real original-Wilson source to the rational P.408 terminal consumer;
+  -- the reserve proof must provide it on the same witness, together with the
+  -- transfer-feature/curl identification and moving M+epsilon normalization.
+
+  realMarkedCarrierLevel : ProofLevel
+  realMarkedCarrierLevel = conditional
+
