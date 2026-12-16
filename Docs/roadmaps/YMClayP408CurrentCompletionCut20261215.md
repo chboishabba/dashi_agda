@@ -2365,6 +2365,16 @@ selected Wilson and gauge lower bounds through the existing boundary-assisted
 signed remainder theorem and transports the selected mean-zero and exact
 residual witnesses without changing the field or jet.
 
+The next consumer boundary is represented by
+[`BalabanP408WilsonProjectedHamiltonianBidiExact.agda`](../../DASHI/Physics/YangMills/BalabanP408WilsonProjectedHamiltonianBidiExact.agda).
+Its shared middle is the projected Hamiltonian quadratic evaluated on the
+encoded terminal field.  The forward edge transports the scalar terminal
+floor into that middle; the backward edge consumes the existing projected
+domain floor.  Matrix symmetry, projected-domain membership, and the
+same-object projected-energy equalities remain explicit inputs, so this
+adapter identifies the exact global physical producer still required rather
+than silently manufacturing it.
+
 `SelectedP408WilsonTangentInput` now feeds that floor from the existing
 `selectedPhysicalWilsonHessianOneThirtySecond` theorem.  Its constructor
 reuses the selected radius, signed Wilson-local estimate, and constraint
