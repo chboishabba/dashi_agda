@@ -258,6 +258,11 @@ The parallel signed-centering surface was tightened the same way: its
 `dualToPhysical`; `relativeSignedBound` is a derived theorem rather than a
 direct physical premise.
 
+The direct P33 alternative is likewise ordered-limit safe now. Both its
+scalar `CSK10P33SameObjectBridge` and indexed family carry a nonnegative
+asymptotic residual, and the paid route combines it with moving-mark and
+normalization residuals before reaching GB1.
+
 The exact receipt
 [`check_ym_csk10_seam_span_bridge.py`](../../scripts/check_ym_csk10_seam_span_bridge.py)
 replays the `L=2` insertion formula on a positive three-state kernel. Its

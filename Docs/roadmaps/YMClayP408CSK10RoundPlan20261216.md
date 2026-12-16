@@ -445,6 +445,11 @@ its physical bridge now derives the signed forward bound through the Gram cost
 and conditional dual norm. The exact requirement regression checks the new
 chain while retaining the open-reserve negative control.
 
+The P33 direct-Hessian route received the same ordered-limit repair: scalar
+and indexed P33 bridges now retain an explicit nonnegative asymptotic residual
+inside the common paid budget. This prevents the direct alternative from
+silently dropping the `o(1)` term while the CSK10 span route retains it.
+
 The finite receipt
 [`check_ym_csk10_seam_span_bridge.py`](../../scripts/check_ym_csk10_seam_span_bridge.py)
 is a negative control against endpoint-additive substitution. It passes the

@@ -14,6 +14,8 @@ for marker in (
     "structure CSK10P33SameObjectBridge",
     "p33HessianFloor",
     "p33HessianToResponse",
+    "asymptoticResidual",
+    "residualsNonnegative",
     "def CSK10P33SameObjectBridge.p33Data",
     "route := .p33 w.p33Data",
     "p33BridgeProducesSameWitness",
@@ -21,15 +23,15 @@ for marker in (
     assert marker in source
 
 
-def check(D, H, E, delta, move, norm):
+def check(D, H, E, delta, move, norm, asym):
     assert D > 0 and delta > 0
-    assert move >= 0 and norm >= 0
-    assert move + norm <= delta / 8
+    assert move >= 0 and norm >= 0 and asym >= 0
+    assert move + norm + asym <= delta / 8
     assert delta * D <= H <= E
 
 
-check(Q(12), Q(5), Q(25), Q(1, 3), Q(1, 100), Q(1, 100))
-check(Q(15), Q(7), Q(33), Q(2, 5), Q(1, 200), Q(1, 200))
+check(Q(12), Q(5), Q(25), Q(1, 3), Q(1, 100), Q(1, 100), Q(1, 200))
+check(Q(15), Q(7), Q(33), Q(2, 5), Q(1, 200), Q(1, 200), Q(1, 400))
 
 print("2 exact P33-to-CSK10 bridge-contract checks PASS")
 print("P33 Hessian floor feeds the direct route with explicit same-object fields")
