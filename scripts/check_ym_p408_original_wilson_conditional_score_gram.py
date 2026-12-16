@@ -46,6 +46,9 @@ def endpoint_score_gram(K, O, length):
     global checks
     P, Q = transfer_derivative(K, O, length)
     size = K.rows
+    interior = sum((K ** r * O * K ** (length - r)
+                    for r in range(1, length)), sp.zeros(size))
+    check(Q == (O * P + P * O) / 2 + interior)
     weights = [sp.expand(P[i, j] ** 2)
                for i in range(size) for j in range(size)]
     scores = [sp.cancel(Q[i, j] / P[i, j])
@@ -74,6 +77,9 @@ def endpoint_score_gram(K, O, length):
     score_energy = (h.T * C * h)[0]
     variance = sum(probabilities[a] * centered_score[a] ** 2
                    for a in range(len(weights)))
+    Zdot = 2 * sum(P[i, j] * Q[i, j]
+                   for i in range(size) for j in range(size))
+    check(sp.simplify(Zdot / Z - 2 * mean_score) == 0)
     check(sp.simplify(gram_cost - score_energy) == 0)
     check(sp.simplify(score_energy - variance) == 0)
     check(sp.simplify(sum(m)) == 0)

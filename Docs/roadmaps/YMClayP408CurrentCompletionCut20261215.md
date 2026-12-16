@@ -3036,7 +3036,8 @@ score `g = Q/P`, and the centered endpoint-indicator Gram. Exact arithmetic
 proves `m = C h`, the singular range condition, and
 `m^T C^dagger m = h^T C h = Var(g)` for multiple noncommuting fixtures. It
 also differentiates the same Gram under a signed moving mark, retaining the
-normalization derivative; 160 exact checks pass.
+normalization derivative, and the explicit endpoint-plus-all-interior CSK10
+insertion formula; 200 exact checks pass.
 
 This identifies the physical route: the P.408 feature map must be the
 conditional original-Wilson score carrier (or a proved isometric projection of
