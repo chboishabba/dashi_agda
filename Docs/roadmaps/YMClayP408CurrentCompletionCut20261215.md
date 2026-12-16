@@ -2350,6 +2350,16 @@ tangent only.  This matches `SelectedPhysicalTangentHessian` and avoids the
 invalid promotion of a constrained-tangent estimate to a global full-carrier
 matrix bound.
 
+The actual scalar terminal consumer is now joined in
+[`BalabanP408WilsonTerminalConsumerBidiExact.agda`](../../DASHI/Physics/YangMills/BalabanP408WilsonTerminalConsumerBidiExact.agda).
+`P408TerminalConsumerInput` retains the P.33 theorem's mean-zero,
+gauge-residual, constraint-residual, and signed coupled-remainder premises on
+the literal field and jet carried by the same BIDI witness.  Its backward edge
+calls `literalHessianCoerciveAtOneThirtySecond`; its forward edge and middle
+weld reuse the canonical terminal transfer square.  This closes the scalar
+terminal-consumer junction without claiming the stronger global
+`PhysicalSU2MatrixHessian` producer needed by the finite projected Hamiltonian.
+
 `SelectedP408WilsonTangentInput` now feeds that floor from the existing
 `selectedPhysicalWilsonHessianOneThirtySecond` theorem.  Its constructor
 reuses the selected radius, signed Wilson-local estimate, and constraint
