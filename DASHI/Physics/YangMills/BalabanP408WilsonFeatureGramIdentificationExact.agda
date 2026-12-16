@@ -51,6 +51,7 @@ import DASHI.Physics.YangMills.BalabanSelectedVariationKKTMultiplierExact as Sta
 import DASHI.Physics.YangMills.BalabanP33PhysicalSU2FiniteCoordinatesExact as Coordinates
 import DASHI.Physics.YangMills.BalabanP33PhysicalSU2MatrixCoercivityExact as WilsonMatrix
 import DASHI.Physics.YangMills.BalabanP33NonorthogonalPhysicalFrameExact as Frame
+import DASHI.Physics.YangMills.BalabanP33LiteralWilsonFPHaarFourthJetExact as P33Bridge
 import DASHI.Physics.YangMills.BalabanP408PhysicalWilsonReserveReductionExact as Reserve
 import DASHI.Physics.YangMills.YMClayP408SameWitnessGramCertificateExact as Same
 import DASHI.Physics.YangMills.BalabanPath4SU2LiteralPlaquetteLiftExact as Curl
@@ -349,6 +350,40 @@ record PhysicalWilsonTransferCurlSquare (Multiplier : Set) : Set₁ where
       featureResponse calibration ≡ literalSeamResponse calibration
 
 open PhysicalWilsonTransferCurlSquare public
+
+-- Concrete same-carrier constructor.  The P33 physical field and the
+-- configured Path-4 tangent use different presentations, but the repository
+-- already proves their pointwise coordinate map.  Reusing that map makes the
+-- curl feature literal and leaves only the Wilson-energy equality as an
+-- explicit source-side premise.
+physicalFeatureCalibrationToTransferCurlSquare :
+  ∀ {Multiplier : Set}
+    (data : PhysicalWilsonFeatureGramCalibration Multiplier)
+    (curlEnergyMatches :
+      Curl.physicalWilsonCurlFeatureNormSq
+        (Curl.literalPhysicalWilsonCurlFeature
+          (P33Bridge.p33AsConfiguredTangent (physicalField data)))
+      ≡ physicalWilsonQuadratic (finiteCalibration data)) →
+  PhysicalWilsonTransferCurlSquare Multiplier
+physicalFeatureCalibrationToTransferCurlSquare data curlEnergyMatches =
+  record
+  { calibration = finiteCalibration data
+  ; curlTangent = P33Bridge.p33AsConfiguredTangent (physicalField data)
+  ; curlFeature =
+      Curl.literalPhysicalWilsonCurlFeature
+        (P33Bridge.p33AsConfiguredTangent (physicalField data))
+  ; transferFeatureCost = featureGramCost (finiteCalibration data)
+  ; curlFeatureCost =
+      Curl.physicalWilsonCurlFeatureNormSq
+        (Curl.literalPhysicalWilsonCurlFeature
+          (P33Bridge.p33AsConfiguredTangent (physicalField data)))
+  ; curlFeatureIsLiteral = refl
+  ; transferFeatureCostIsP408Gram = refl
+  ; curlFeatureCostIsLiteralNorm = refl
+  ; curlFeatureIsWilsonEnergy = curlEnergyMatches
+  ; transferResponseIsLiteralSeam =
+      featureResponseIsLiteralSeam (finiteCalibration data)
+  }
 
 transferFeatureCostEqualsCurlFeatureCost :
   ∀ {Multiplier : Set}

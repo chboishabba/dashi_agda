@@ -29,6 +29,7 @@ for marker in (
     "transferFeatureCostEqualsLiteralCurlNorm",
     "curlFeatureCostEqualsLiteralWilsonHessian",
     "transferCurlSquarePreservesP408Response",
+    "physicalFeatureCalibrationToTransferCurlSquare",
     "record BidiPhysicalWilsonCurlMiddle",
     "bidiPhysicalWilsonCurlMiddleFromSquare",
     "bidiPhysicalWilsonCurlToGram",
@@ -88,6 +89,7 @@ print(f"PASS: rank(L)={L.rank()}, rank(C)={C.rank()}")
 print("PASS: exact H=L^T L and C=L L^T")
 print("PASS: exact m^T C^dagger m = h^T h on im(L^T)")
 print("PASS: exact transfer-to-curl square surface is present")
+print("PASS: P33 physical field maps into the literal configured curl carrier")
 print("PASS: bidi middle derives transfer acceptance from exact cost equality")
 print("PASS: indexed curl floor and seam response welds are present")
 print("OPEN: no P.408 transfer-feature-to-curl intertwining assumed")
