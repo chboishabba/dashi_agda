@@ -1800,6 +1800,18 @@ literal `D = M + epsilon`, real transported Gram cost, and the exact target
 `delta * D <= m^T C^dagger m`; its remaining quantitative fields are the
 physical producer obligation rather than an assumed inhabitant.
 
+### Real scalar-lift audit — 17 December 2026
+
+The current `RealAnalysisAxioms` surface supplies ordered multiplication,
+positivity, and division bounds, but not the reciprocal/cancellation identity
+needed to replay the rational `alpha^2 / beta` derivation as a real theorem.
+Therefore the rational CSK10 bridge cannot be promoted by notation or an
+implicit coercion.  The admissible next routes are: prove the real
+response/variance/Gram inequality directly on the original Wilson carrier,
+or add a separately attributed real-field transport theorem with its required
+cancellation laws.  The roadmap does not treat either as present, and no
+Clay flag is promoted by the scalar audit.
+
 ## Scalar-domain audit of the typed handoff — 17 December 2026
 
 The terminal adapter is structurally ready, but its current Agda quantitative
