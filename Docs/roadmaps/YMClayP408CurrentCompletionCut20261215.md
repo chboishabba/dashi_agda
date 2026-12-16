@@ -2357,6 +2357,12 @@ tangent; `selectedTangentTotalEqualsWilson` supplies the backward literal
 Hessian equality.  The remaining P.408-side premises are consequently just
 the calibrated transfer square and its same-witness energy identification.
 
+The background route was corrected in the same pass: non-flat witnesses now
+use `PhysicalWilsonBackgroundTransferSquare`, which stores transfer cost,
+flat curl cost, background Wilson energy, and signed defect separately.  The
+old curl square remains the flat/identity specialization; it is no longer
+used as if background energy equalled flat curl energy.
+
 ### Bidi middle compiler — current continuation
 
 `BalabanP408PhysicalWilsonReserveReductionExact.agda` now exposes

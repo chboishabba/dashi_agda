@@ -42,6 +42,8 @@ for marker in (
     "indexedPhysicalWilsonCurlFloorToGram",
     "indexedPhysicalWilsonCurlResponseToLiteral",
     "record BidiPhysicalWilsonBackgroundMiddle",
+    "record PhysicalWilsonBackgroundTransferSquare",
+    "backgroundTransferCostEqualsBackgroundEnergy",
     "bidiPhysicalWilsonBackgroundForward",
     "backgroundForwardToTransfer",
     "bidiPhysicalWilsonBackgroundToGram",

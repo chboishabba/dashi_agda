@@ -532,7 +532,7 @@ open BidiPhysicalWilsonCurlMiddle public
 -- the exact cost equality supplies it by reflexivity after substitution.
 bidiPhysicalWilsonCurlMiddleFromSquare :
   ∀ {Multiplier : Set}
-    (squareValue : PhysicalWilsonTransferCurlSquare Multiplier)
+    (squareValue : PhysicalWilsonBackgroundTransferSquare Multiplier)
     (grossMarginValue physicalFloorValue markedNormalizationValue : ℚ) →
   0ℚ ≤ grossMarginValue →
   grossMarginValue ≤ physicalFloorValue →
@@ -608,12 +608,45 @@ bidiPhysicalWilsonCurlMiddleLevel = conditional
 -- Background-aware bidi middle.
 ------------------------------------------------------------------------
 --
--- The forward source is allowed to retain the signed non-flat defect.  The
--- middle consumes the exact affine decomposition before joining the same
--- calibrated Wilson quadratic and the backward P.408 feature Gram.
+-- The non-flat background route cannot reuse `PhysicalWilsonTransferCurlSquare`:
+-- that record identifies the flat curl cost with the background Wilson
+-- quadratic.  The following square keeps those quantities distinct and joins
+-- them only through the signed background decomposition.
+record PhysicalWilsonBackgroundTransferSquare (Multiplier : Set) : Set₁ where
+  field
+    calibration : WilsonFeatureGramCalibration Multiplier
+    curlTangent : Curl.PhysicalSU2Tangent4
+    curlFeature : Curl.PhysicalWilsonCurlFeature
+    transferFeatureCost curlFeatureCost backgroundEnergy : ℚ
+
+    curlFeatureIsLiteral :
+      curlFeature ≡ Curl.literalPhysicalWilsonCurlFeature curlTangent
+    transferFeatureCostIsP408Gram :
+      transferFeatureCost ≡ featureGramCost calibration
+    curlFeatureCostIsLiteralNorm :
+      curlFeatureCost ≡ Curl.physicalWilsonCurlFeatureNormSq curlFeature
+    backgroundEnergyIsCalibrated :
+      backgroundEnergy ≡ physicalWilsonQuadratic calibration
+
+    transferResponseIsLiteralSeam :
+      featureResponse calibration ≡ literalSeamResponse calibration
+
+open PhysicalWilsonBackgroundTransferSquare public
+
+backgroundTransferCostEqualsBackgroundEnergy :
+  ∀ {Multiplier : Set}
+    (square : PhysicalWilsonBackgroundTransferSquare Multiplier) →
+  transferFeatureCost square ≡ backgroundEnergy square
+backgroundTransferCostEqualsBackgroundEnergy square =
+  trans
+    (transferFeatureCostIsP408Gram square)
+    (trans
+      (featureGramCostIsWilsonQuadratic (calibration square))
+      (sym (backgroundEnergyIsCalibrated square)))
+
 record BidiPhysicalWilsonBackgroundMiddle (Multiplier : Set) : Set₁ where
   field
-    square : PhysicalWilsonTransferCurlSquare Multiplier
+    square : PhysicalWilsonBackgroundTransferSquare Multiplier
     backgroundDecomposition :
       BackgroundCurl.PhysicalWilsonBackgroundCurlDecomposition
     grossMargin physicalFloor markedNormalization : ℚ
@@ -623,9 +656,9 @@ record BidiPhysicalWilsonBackgroundMiddle (Multiplier : Set) : Set₁ where
     markedNormalizationNonnegative : 0ℚ ≤ markedNormalization
 
     -- Same witness: the background Wilson energy is the calibrated quadratic.
-    backgroundEnergyIsCalibrated :
-      BackgroundCurl.backgroundEnergy backgroundDecomposition
-      ≡ physicalWilsonQuadratic (calibration square)
+    backgroundEnergyIsDecomposition :
+      backgroundEnergy square
+      ≡ BackgroundCurl.backgroundEnergy backgroundDecomposition
 
     backgroundFieldIsCalibrated :
       BackgroundCurl.fieldValue backgroundDecomposition
@@ -667,7 +700,10 @@ backgroundForwardToTransfer middle =
       subst
         (λ value →
           grossMargin middle * markedNormalization middle ≤ value)
-        (sym (backgroundEnergyIsCalibrated middle))
+        (sym
+          (trans
+            (sym (backgroundEnergyIsDecomposition middle))
+            (backgroundEnergyIsCalibrated (square middle))))
         (bidiPhysicalWilsonBackgroundForward middle)
 
     toFeature :
@@ -677,7 +713,8 @@ backgroundForwardToTransfer middle =
       subst
         (λ value →
           grossMargin middle * markedNormalization middle ≤ value)
-        (sym (featureGramCostIsWilsonQuadratic (calibration (square middle))))
+        (sym
+          (featureGramCostIsWilsonQuadratic (calibration (square middle))))
         toQuadratic
   in
   subst
@@ -706,12 +743,12 @@ indexedPhysicalWilsonToBackgroundMiddleAt :
   ∀ {Multiplier : Set}
     (data : IndexedPhysicalWilsonP408Calibration Multiplier)
     (cutoff : Nat)
-    (squareValue : PhysicalWilsonTransferCurlSquare Multiplier)
+    (squareValue : PhysicalWilsonBackgroundTransferSquare Multiplier)
     (backgroundValue :
       BackgroundCurl.PhysicalWilsonBackgroundCurlDecomposition) →
   calibration squareValue ≡ finiteCalibration (featureAt data cutoff) →
-  BackgroundCurl.backgroundEnergy backgroundValue
-    ≡ physicalWilsonQuadratic (calibration squareValue) →
+  backgroundEnergy squareValue
+    ≡ BackgroundCurl.backgroundEnergy backgroundValue →
   BackgroundCurl.fieldValue backgroundValue
     ≡ physicalField (featureAt data cutoff) →
   BidiPhysicalWilsonBackgroundMiddle Multiplier
@@ -728,7 +765,8 @@ indexedPhysicalWilsonToBackgroundMiddleAt
   ; physicalFloorDominatesGross = physicalFloorDominatesGross data
   ; markedNormalizationNonnegative =
       markedNormalizationNonnegative data cutoff
-  ; backgroundEnergyIsCalibrated = backgroundEnergyMatch
+  ; backgroundEnergyIsDecomposition =
+      backgroundEnergyMatch
   ; backgroundFieldIsCalibrated =
       trans
         fieldMatch
@@ -753,6 +791,16 @@ indexedPhysicalWilsonToBackgroundMiddleAt
             (cong physicalWilsonQuadratic (sym calibrationMatch))
             floorAtFeature
 
+        floorAtSquareEnergy :
+          physicalFloor data * markedNormalizationAt data cutoff
+          ≤ backgroundEnergy squareValue
+        floorAtSquareEnergy =
+          subst
+            (λ value →
+              physicalFloor data * markedNormalizationAt data cutoff ≤ value)
+            (sym (backgroundEnergyIsCalibrated squareValue))
+            floorAtCalibration
+
         floorAtBackground :
           physicalFloor data * markedNormalizationAt data cutoff
           ≤ BackgroundCurl.backgroundEnergy backgroundValue
@@ -761,7 +809,7 @@ indexedPhysicalWilsonToBackgroundMiddleAt
             (λ value →
               physicalFloor data * markedNormalizationAt data cutoff ≤ value)
             (sym backgroundEnergyMatch)
-            floorAtCalibration
+            floorAtSquareEnergy
       in
       subst
         (λ value →
