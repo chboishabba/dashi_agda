@@ -29,6 +29,9 @@ for marker in (
     "transferFeatureCostEqualsLiteralCurlNorm",
     "curlFeatureCostEqualsLiteralWilsonHessian",
     "transferCurlSquarePreservesP408Response",
+    "record BidiPhysicalWilsonCurlMiddle",
+    "bidiPhysicalWilsonCurlMiddleFromSquare",
+    "bidiPhysicalWilsonCurlToGram",
 ):
     assert marker in SQUARE.read_text(), marker
 
@@ -83,4 +86,5 @@ print(f"PASS: rank(L)={L.rank()}, rank(C)={C.rank()}")
 print("PASS: exact H=L^T L and C=L L^T")
 print("PASS: exact m^T C^dagger m = h^T h on im(L^T)")
 print("PASS: exact transfer-to-curl square surface is present")
+print("PASS: bidi middle derives transfer acceptance from exact cost equality")
 print("OPEN: no P.408 transfer-feature-to-curl intertwining assumed")

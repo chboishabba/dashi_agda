@@ -37,7 +37,7 @@ module DASHI.Physics.YangMills.BalabanP408WilsonFeatureGramIdentificationExact w
 open import Agda.Builtin.Equality using (_≡_)
 open import Agda.Builtin.Nat using (Nat)
 open import Data.Rational.Base using
-  (ℚ; 0ℚ; _+_; _-_; _*_; _≤_; _<_)
+  (ℚ; 0ℚ; _+_; _-_; _*_; _≤_; _<_; nonNegative)
 import Data.Rational.Properties as ℚP
 open import Relation.Binary.PropositionalEquality using (cong; sym; trans)
 
@@ -404,6 +404,112 @@ transferCurlSquarePreservesP408Response square =
 
 physicalWilsonTransferCurlSquareLevel : ProofLevel
 physicalWilsonTransferCurlSquareLevel = conditional
+
+------------------------------------------------------------------------
+-- Bidi middle for the transfer-to-curl square.
+------------------------------------------------------------------------
+--
+-- The square above identifies costs, but an identification alone does not
+-- state how the two proof directions meet.  This middle does: the forward
+-- edge is the physical Wilson/curl floor, and the backward edge is the
+-- transfer cost consumed by P.408.  Both edges are indexed by the same
+-- square and the same marked normalization.
+record BidiPhysicalWilsonCurlMiddle (Multiplier : Set) : Set₁ where
+  field
+    square : PhysicalWilsonTransferCurlSquare Multiplier
+    grossMargin physicalFloor markedNormalization : ℚ
+
+    grossMarginNonnegative : 0ℚ ≤ grossMargin
+    physicalFloorDominatesGross : grossMargin ≤ physicalFloor
+    markedNormalizationNonnegative : 0ℚ ≤ markedNormalization
+
+    -- Forward edge: the actual physical curl reserve reaches the middle.
+    physicalCurlFloor :
+      physicalFloor * markedNormalization
+      ≤ curlFeatureCost square
+
+    -- Backward edge: the middle is accepted by the P.408 transfer carrier.
+    transferAcceptsCurl :
+      curlFeatureCost square
+      ≤ transferFeatureCost square
+
+open BidiPhysicalWilsonCurlMiddle public
+
+-- Once the square is supplied, the backward edge is not another conjecture:
+-- the exact cost equality supplies it by reflexivity after substitution.
+bidiPhysicalWilsonCurlMiddleFromSquare :
+  ∀ {Multiplier : Set}
+    (squareValue : PhysicalWilsonTransferCurlSquare Multiplier)
+    (grossMarginValue physicalFloorValue markedNormalizationValue : ℚ) →
+  0ℚ ≤ grossMarginValue →
+  grossMarginValue ≤ physicalFloorValue →
+  0ℚ ≤ markedNormalizationValue →
+  physicalFloorValue * markedNormalizationValue
+    ≤ curlFeatureCost squareValue →
+  BidiPhysicalWilsonCurlMiddle Multiplier
+bidiPhysicalWilsonCurlMiddleFromSquare
+    squareValue grossMarginValue physicalFloorValue markedNormalizationValue
+    grossNN floorDominates markedNN curlFloor =
+  record
+  { square = squareValue
+  ; grossMargin = grossMarginValue
+  ; physicalFloor = physicalFloorValue
+  ; markedNormalization = markedNormalizationValue
+  ; grossMarginNonnegative = grossNN
+  ; physicalFloorDominatesGross = floorDominates
+  ; markedNormalizationNonnegative = markedNN
+  ; physicalCurlFloor = curlFloor
+  ; transferAcceptsCurl =
+      subst
+        (λ value → curlFeatureCost squareValue ≤ value)
+        (sym (transferFeatureCostEqualsCurlFeatureCost squareValue))
+        (ℚP.≤-refl (curlFeatureCost squareValue))
+  }
+
+bidiPhysicalWilsonCurlForward :
+  ∀ {Multiplier : Set}
+    (middle : BidiPhysicalWilsonCurlMiddle Multiplier) →
+  grossMargin middle * markedNormalization middle
+  ≤ curlFeatureCost (square middle)
+bidiPhysicalWilsonCurlForward middle =
+  ℚP.≤-trans
+    (let
+       instance markedNN =
+         nonNegative (markedNormalizationNonnegative middle)
+     in
+     ℚP.*-monoʳ-≤-nonNeg
+       (markedNormalization middle)
+       (physicalFloorDominatesGross middle))
+    (physicalCurlFloor middle)
+
+-- The actual bidi weld.  It is important that transitivity goes through the
+-- indexed curl cost; replacing this by a scalar name would lose the witness.
+bidiPhysicalWilsonCurlToTransfer :
+  ∀ {Multiplier : Set}
+    (middle : BidiPhysicalWilsonCurlMiddle Multiplier) →
+  grossMargin middle * markedNormalization middle
+  ≤ transferFeatureCost (square middle)
+bidiPhysicalWilsonCurlToTransfer middle =
+  ℚP.≤-trans
+    (bidiPhysicalWilsonCurlForward middle)
+    (transferAcceptsCurl middle)
+
+-- The square's exact cost equality closes the same middle against the
+-- P.408 Gram, while retaining the literal physical curl witness.
+bidiPhysicalWilsonCurlToGram :
+  ∀ {Multiplier : Set}
+    (middle : BidiPhysicalWilsonCurlMiddle Multiplier) →
+  grossMargin middle * markedNormalization middle
+  ≤ featureGramCost (calibration (square middle))
+bidiPhysicalWilsonCurlToGram middle =
+  subst
+    (λ value →
+      grossMargin middle * markedNormalization middle ≤ value)
+    (sym (transferFeatureCostIsP408Gram (square middle)))
+    (bidiPhysicalWilsonCurlToTransfer middle)
+
+bidiPhysicalWilsonCurlMiddleLevel : ProofLevel
+bidiPhysicalWilsonCurlMiddleLevel = conditional
 
 ------------------------------------------------------------------------
 -- Indexed same-witness compiler.

@@ -2238,6 +2238,16 @@ is an algebraic component of the forward edge only; it does not supply the
 remaining physical lower bound or moving-mark residual estimate.
 The exact regression is `scripts/check_ym_signed_density_rank_two.py`.
 
+The transfer-to-curl junction is now represented by the explicit
+`BidiPhysicalWilsonCurlMiddle` in
+[`BalabanP408WilsonFeatureGramIdentificationExact.agda`](../../DASHI/Physics/YangMills/BalabanP408WilsonFeatureGramIdentificationExact.agda).
+Its forward edge is the physical curl floor, its backward edge is acceptance
+by the P.408 transfer carrier, and its final theorem reaches the indexed Gram
+cost.  The companion proof map is
+[`YMClayP408BidiMiddle.svg`](../visualizations/YMClayP408BidiMiddle.svg).
+This closes the representation-layer weld; it does not invent the physical
+floor or the transfer-feature inhabitant.
+
 ### Bidi middle compiler — current continuation
 
 `BalabanP408PhysicalWilsonReserveReductionExact.agda` now exposes

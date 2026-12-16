@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
+  <title id="title">P.408 Wilson transfer to physical curl bidi middle</title>
+  <desc id="desc">A plain-language proof map. The forward physical edge reaches a shared curl cost. The backward transfer edge accepts the same cost and then identifies it with the P.408 Gram.</desc>
+  <style>
+    .bg { fill: #f7f5ef; }
+    .box { fill: #fffdf8; stroke: #2f4858; stroke-width: 3; rx: 18; }
+    .forward { stroke: #147d92; stroke-width: 7; fill: none; marker-end: url(#arrowForward); }
+    .backward { stroke: #b45f06; stroke-width: 7; fill: none; marker-end: url(#arrowBackward); }
+    .exact { stroke: #4a7c59; stroke-width: 5; fill: none; stroke-dasharray: 12 9; marker-end: url(#arrowExact); }
+    .title { font: 700 27px sans-serif; fill: #183642; }
+    .label { font: 600 21px sans-serif; fill: #183642; }
+    .body { font: 18px sans-serif; fill: #27343a; }
+    .small { font: 16px sans-serif; fill: #42545b; }
+  </style>
+  <defs>
+    <marker id="arrowForward" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,0 L12,6 L0,12 Z" fill="#147d92"/></marker>
+    <marker id="arrowBackward" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,0 L12,6 L0,12 Z" fill="#b45f06"/></marker>
+    <marker id="arrowExact" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,0 L12,6 L0,12 Z" fill="#4a7c59"/></marker>
+  </defs>
+  <rect class="bg" width="1200" height="520"/>
+  <text class="title" x="600" y="48" text-anchor="middle">One witness, one cost, two proof directions</text>
+
+  <rect class="box" x="42" y="125" width="285" height="210"/>
+  <text class="label" x="184" y="165" text-anchor="middle">Forward physical edge</text>
+  <text class="body" x="70" y="207">Wilson Hessian =</text>
+  <text class="body" x="70" y="234">literal plaquette-curl</text>
+  <text class="body" x="70" y="261">energy on the same</text>
+  <text class="body" x="70" y="288">moving marked witness</text>
+  <text class="small" x="70" y="319">floor × (M + ε) ≤ curl cost</text>
+
+  <rect class="box" x="415" y="105" width="370" height="250"/>
+  <text class="label" x="600" y="145" text-anchor="middle">Shared bidi middle</text>
+  <text class="body" x="445" y="190">curlFeatureCost</text>
+  <text class="body" x="445" y="219">= one indexed scalar</text>
+  <text class="body" x="445" y="248">with the witness retained</text>
+  <text class="small" x="445" y="292">forward: physical floor reaches it</text>
+  <text class="small" x="445" y="320">backward: transfer carrier accepts it</text>
+
+  <rect class="box" x="873" y="125" width="285" height="210"/>
+  <text class="label" x="1015" y="165" text-anchor="middle">Backward P.408 edge</text>
+  <text class="body" x="900" y="207">transfer cost</text>
+  <text class="body" x="900" y="234">= P.408 feature</text>
+  <text class="body" x="900" y="261">Gram cost</text>
+  <text class="small" x="900" y="310">accepted by the receiver</text>
+
+  <path class="forward" d="M327 230 C360 230 375 230 415 230"/>
+  <text class="small" x="371" y="211" text-anchor="middle">floor</text>
+  <path class="backward" d="M785 230 C820 230 840 230 873 230"/>
+  <text class="small" x="829" y="211" text-anchor="middle">acceptance</text>
+  <path class="exact" d="M600 355 C600 420 760 420 1015 355"/>
+  <text class="small" x="805" y="442" text-anchor="middle">exact same-cost identification, not a renamed scalar</text>
+
+  <rect x="128" y="390" width="250" height="66" rx="12" fill="#dceff1"/>
+  <text class="body" x="253" y="418" text-anchor="middle">physical witness</text>
+  <text class="small" x="253" y="442" text-anchor="middle">moving marks retained</text>
+  <rect x="822" y="390" width="250" height="66" rx="12" fill="#f3e5cf"/>
+  <text class="body" x="947" y="418" text-anchor="middle">receiver witness</text>
+  <text class="small" x="947" y="442" text-anchor="middle">same cutoff and normalization</text>
+</svg>
