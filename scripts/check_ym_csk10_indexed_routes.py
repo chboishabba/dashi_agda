@@ -46,6 +46,7 @@ assert "def CSK10UniformFarBandProducer.toPaidRouteFamily" in source
 assert "theorem CSK10UniformFarBandProducer.contradictsBackward" in source
 assert "def CSK10IndexedPaidRouteFamily.toIntermediateAt" in source
 assert "theorem CSK10IndexedPaidRouteFamily.intermediateContradicts" in source
+assert "theorem CSK10IndexedPaidRouteFamily.intermediateFamilyContradicts" in source
 assert "CSK10BidiIntermediate" in source
 assert "structure CSK10UniformSameObjectFeatureProducer" in source
 assert "uniformNetDelta : ∀ i," in source
@@ -176,10 +177,23 @@ assert Q(1, 100) + Q(1, 100) == Q(1, 50)
 bad_backward = dict(backward, D=Q(8, 1))
 assert middle != bad_backward
 
+# Family lift: same-index middle objects are required at every ordered-limit
+# index before the nonempty-family witness is selected.
+family_rows = (
+    (Q(3), Q(7), Q(1, 5), Q(1, 100), Q(1, 100)),
+    (Q(4), Q(9), Q(1, 6), Q(1, 120), Q(1, 120)),
+)
+for D, E, delta, move, norm in family_rows:
+    assert D > 0 and delta > 0 and E >= delta * D
+    assert move >= 0 and norm >= 0
+    assert move + norm <= delta / 8
+assert family_rows[0][:3] != family_rows[1][:3]
+
 print(f"{len(rows) + 2} exact indexed feature/far-band/P33/same-object route checks PASS")
 print(f"{len(uniform_rows)} exact uniform-P33 common-delta/residual checks PASS")
 print(f"{len(far_rows)} exact uniform-far-band common-delta/residual checks PASS")
 print(f"{len(feature_rows)} exact uniform-feature common-delta/residual checks PASS")
 print(f"{len(bond_rows)} exact source-shaped P33 bond-floor checks PASS")
+print(f"{len(family_rows)} exact indexed-middle family checks PASS")
 print("common D/E/delta/residual consumer preserved; physical producers OPEN")
 

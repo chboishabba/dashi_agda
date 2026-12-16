@@ -244,6 +244,8 @@ backward requirement only with proof arguments for equal `D`, `E`, `delta`,
 and the moving/normalization remainder identity; `intermediateContradicts`
 then applies the existing contradiction theorem. This closes the indexed
 representation gap in step 2 without fabricating those physical equalities.
+The family theorem `intermediateFamilyContradicts` lifts the same weld over
+the ordered index before choosing a nonempty late witness.
 
 ## Refreshed remote-owner audit
 
