@@ -34,7 +34,7 @@ open import Data.Rational.Base using (ℚ; 0ℚ)
 open import Relation.Binary.PropositionalEquality using (cong; sym; trans)
 open import DASHI.Foundations.RealAnalysisAxioms
   using (ℝ; 0ℝ; 1ℝ; _+ℝ_; _-ℝ_; _*ℝ_; _≤ℝ_; _<ℝ_; mulOneʳ;
-    +-identityʳ; *-comm; +-identityˡ)
+    +-identityʳ; *-comm; +-identityˡ; ≤ℝ-trans)
 
 import DASHI.Physics.YangMills.SUNMatrixCarrier as SUN
 import DASHI.Physics.YangMills.YMClaySUNMatrixWilsonTraceGaugeExact as Trace
@@ -222,13 +222,35 @@ module _
   ----------------------------------------------------------------------
   --
   -- The source family and terminal family are carried by one indexed object.
-  -- The only non-definitional input is the scalar/order transport from the
-  -- real physical floor to the rational terminal floor.  In particular, the
-  -- adapter does not copy a backward floor from a different normalization.
+  -- The only non-definitional inputs are the same-witness reserve and the
+  -- scalar/order transport from its real Gram cost to the rational terminal
+  -- floor.  In particular, the adapter does not copy a backward floor from a
+  -- different normalization.
+
+  record OriginalWilsonRealSameWitnessReserve (cutoff : Nat) : Set₁ where
+    field
+      selectedMark : OriginalMark cutoff
+
+      D M epsilon delta gramCost : ℝ
+      normalization : ℝ
+      normalizationIsMPlusEpsilon :
+        normalization ≡ M +ℝ epsilon
+
+      sourceResponse : ℝ
+      sourceResponseIsActual :
+        sourceResponse ≡
+          response
+            (originalWilsonRealOneMark cutoff selectedMark)
+
+      -- The exact same-witness P0 target.  `gramCost` is the real transported
+      -- mᵀ C† m value; it is not inferred from a differently named Hessian.
+      reserveToGram :
+        delta *ℝ D ≤ℝ gramCost
 
   record OriginalWilsonRealTerminalBidiInput : Set₁ where
     field
-      selectedMark : ∀ cutoff → OriginalMark cutoff
+      reserveAt :
+        ∀ cutoff → OriginalWilsonRealSameWitnessReserve cutoff
 
       terminalGapAt : Nat → ℚ
       lossesAt : Nat → List ℚ
@@ -243,14 +265,20 @@ module _
       commonMassFloor : ℚ
       commonMassFloorPositive :
         0ℚ < commonMassFloor
-      realPhysicalFloorAt : Nat → ℝ
       embed : ℚ → ℝ
-      realFloorDominatesCommon : ∀ cutoff →
-        embed commonMassFloor ≤ℝ realPhysicalFloorAt cutoff
+
+      commonFloorToReserve : ∀ cutoff →
+        embed commonMassFloor ≤ℝ
+          OriginalWilsonRealSameWitnessReserve.delta
+            (reserveAt cutoff)
+          *ℝ OriginalWilsonRealSameWitnessReserve.D
+            (reserveAt cutoff)
 
       -- This is the scalar transport theorem, not a coercion by notation.
       realFloorToTerminalFloor : ∀ cutoff →
-        embed commonMassFloor ≤ℝ realPhysicalFloorAt cutoff →
+        embed commonMassFloor ≤ℝ
+          OriginalWilsonRealSameWitnessReserve.gramCost
+            (reserveAt cutoff) →
         commonMassFloor ≤ physicalGapAt cutoff
 
       -- The backward edge is required for this same common floor.
@@ -274,7 +302,10 @@ module _
     ; commonMassFloorPositive = commonMassFloorPositive data
     ; forwardFloorAt = λ cutoff →
         realFloorToTerminalFloor data cutoff
-          (realFloorDominatesCommon data cutoff)
+          (≤ℝ-trans
+            (commonFloorToReserve data cutoff)
+            (OriginalWilsonRealSameWitnessReserve.reserveToGram
+              (reserveAt data cutoff)))
     ; backwardFloorAt = backwardFloorAt data
     }
 

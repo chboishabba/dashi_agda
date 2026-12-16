@@ -1794,8 +1794,10 @@ explicit: one object carries the source family, scalar transport, forward
 floor, and backward pullback floor, and projects both terminal edges.  Its
 selected mark is interpreted through the fixed actual
 `originalWilsonRealOneMark` response, preventing a response-family swap.  Its
-remaining quantitative fields are the physical producer obligation rather
-than an assumed inhabitant.
+`OriginalWilsonRealSameWitnessReserve` now carries the actual response,
+literal `D = M + epsilon`, real transported Gram cost, and the exact target
+`delta * D <= m^T C^dagger m`; its remaining quantitative fields are the
+physical producer obligation rather than an assumed inhabitant.
 
 ## Scalar-domain audit of the typed handoff — 17 December 2026
 
