@@ -2375,6 +2375,14 @@ same-object projected-energy equalities remain explicit inputs, so this
 adapter identifies the exact global physical producer still required rather
 than silently manufacturing it.
 
+The matrix/inverse representation boundary is now paid by
+[`BalabanP33PhysicalMatrixCarrierExact.agda`](../../DASHI/Physics/YangMills/BalabanP33PhysicalMatrixCarrierExact.agda).
+It packages the existing complete physical Kronecker selector as a
+`FiniteRationalCoordinates` carrier and proves that generic matrix application
+is the same finite sum as the physical matrix application.  This removes a
+carrier mismatch from the downstream inverse route; it does not supply the
+missing physical Hessian matrix or its inverse certificate.
+
 `SelectedP408WilsonTangentInput` now feeds that floor from the existing
 `selectedPhysicalWilsonHessianOneThirtySecond` theorem.  Its constructor
 reuses the selected radius, signed Wilson-local estimate, and constraint
