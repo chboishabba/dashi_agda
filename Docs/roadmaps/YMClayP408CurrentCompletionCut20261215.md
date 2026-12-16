@@ -2877,3 +2877,19 @@ remaining physical construction is the cutoff-uniform Wilson-to-P.33
 transport on this same tangent, followed by the signed moving-mark
 `M+epsilon` reserve and selected-family lower bound.
 
+## Signed residual reserve weld — 18 December 2026
+
+`scripts/check_ym_p408_signed_residual_reserve.py` adds the exact reserve
+calculation needed after the physical transport.  For the same marked Wilson
+Gram it expands the pseudoinverse cost of `m = m0 + r` with `m0 = Cz` and
+`r = Cy`, retaining the signed cross term.  A base floor relative to literal
+`D=M+epsilon`, together with a signed residual allowance, is then shown to
+imply `deltaG*D <= mᵀC†m` on that same witness.  Forty exact rational checks
+pass across five transfer lengths, including singular-range projection and
+moving-mark centering.
+
+This closes the arithmetic reserve join.  The remaining physical inputs are
+now sharply stated: prove the cutoff-uniform base Wilson/P.33 floor and prove
+the signed residual allowance for the original moving marked state.  Neither
+may be supplied by the finite fixture or by an absolute-value budget.
+
