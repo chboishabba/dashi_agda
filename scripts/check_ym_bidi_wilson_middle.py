@@ -18,6 +18,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 AGDA = ROOT / "DASHI/Physics/YangMills/BalabanP408PhysicalWilsonReserveReductionExact.agda"
+REAL_AGDA = ROOT / "DASHI/Physics/YangMills/BalabanP408OriginalWilsonRealMarkedCarrierExact.agda"
 
 
 def main() -> None:
@@ -50,6 +51,27 @@ def main() -> None:
     missing = [needle for needle in required if needle not in text]
     if missing:
         raise SystemExit(f"missing bidi surface: {missing}")
+
+    # The real producer boundary must be the actual original-Wilson seam,
+    # not a plaquette-only surrogate or an independently supplied floor.
+    real_text = REAL_AGDA.read_text()
+    real_required = [
+        "record OriginalWilsonRealSameWitnessReserve",
+        "seam :",
+        "responseFunctionalIsOriginal",
+        "normalizationIsMPlusEpsilon",
+        "sourceResponseIsSeam",
+        "reserveToGram",
+        "record OriginalWilsonRealTerminalBidiInput",
+        "commonFloorToReserve",
+        "realFloorToTerminalFloor",
+        "originalWilsonRealTerminalBidi",
+        "originalWilsonRealTerminalForwardEdge",
+        "originalWilsonRealTerminalBackwardEdge",
+    ]
+    real_missing = [needle for needle in real_required if needle not in real_text]
+    if real_missing:
+        raise SystemExit(f"missing real seam boundary: {real_missing}")
 
     # D=M+epsilon is retained literally; the residual is subtracted before
     # the forward edge and the middle is then passed to the receiver.
@@ -98,6 +120,7 @@ def main() -> None:
     print("PASS: Wilson forward edge -> shared middle -> P.408 backward edge")
     print("PASS: exact M+epsilon-relative reserve order preserved")
     print("PASS: typed state/mark span reaches the same terminal BIDI consumer")
+    print("PASS: real original-Wilson seam and M+epsilon Gram boundary remain explicit")
     print("OPEN: physical producer must still inhabit the two edge fields")
 
 
