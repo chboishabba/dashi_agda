@@ -1461,6 +1461,28 @@ its pairing and cost bounds on the ordered original family, then discharge
 the scalar reserve-to-cost field. RP9 remains a localization identity only;
 it does not supply the required sign. Both Clay flags remain false.
 
+## Short-bridge dual disposition — 16 December 2026
+
+The existing finite dual construction in
+[`YMOverlapCrossTransport.agda`](../../DASHI/Physics/YangMills/YMOverlapCrossTransport.agda)
+was checked against the geometric producer contract. Its exact response and
+exact cost identities provide a same-witness finite dual without an inverse
+transfer.
+
+The construction cannot, by itself, pay the uniform P0 reserve. The exact
+checker [`check_ym_short_bridge_dual.py`](../../scripts/check_ym_short_bridge_dual.py)
+passes 1170 rational assertions, including the slow positive-transfer family
+`lambda = 1 - 1/n^2`, `b = 2n`, for which `E/D <= 16/n^2` and the effective
+dual certificate is at most `4/n^2`. Thus finite exact attainment, strict
+positivity, and the short-bridge Cauchy identity do not imply a common positive
+`a_G`. This is a route-level negative control, not a Yang–Mills counterexample.
+
+Disposition: retain the short-bridge dual as a finite same-object witness,
+but require an independent uniform lower bound on normalized physical energy,
+or equivalently a uniform compact/far-band share, before it can inhabit
+`dualPairingSeesReserveAt` and `dualReserveToCostAt`. No inverse-transfer or
+exact-recovery shortcut is promoted. Both Clay flags remain false.
+
 
 ### Signed displacement window · 16 December 2026
 
