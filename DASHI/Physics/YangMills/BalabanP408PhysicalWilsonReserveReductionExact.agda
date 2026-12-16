@@ -40,6 +40,7 @@ import Data.Rational.Properties as ℚP
 import Data.Rational.Tactic.RingSolver as ℚRing
 open import Relation.Binary.PropositionalEquality using (cong; subst; sym; trans)
 open import DASHI.Physics.YangMills.BalabanBoolean4BlockPoincareExact using (fourℚ)
+import DASHI.Physics.YangMills.BalabanClayT4PositiveDenominatorQuotientEndpointsExact as Quotient
 
 record PhysicalWilsonReserveCalibration : Set₁ where
   field
@@ -311,6 +312,101 @@ physicalScoreFeatureWeldNumerator data =
         (ℚP.≤-reflexive third))
   in
   ℚP.*-cancelˡ-≤-pos fourℚ combined
+
+------------------------------------------------------------------------
+-- Exact scalar Moore--Penrose extraction.
+------------------------------------------------------------------------
+--
+-- The numerator certificate above is deliberately division-free:
+--
+--   (delta * D) * C <= response^2.
+--
+-- Since the same witness supplies C > 0, the scalar inverse carrier has
+-- cost response^2/C.  The following theorem performs that cancellation
+-- explicitly.  It is an algebraic producer component, not a physical
+-- positivity theorem: score admissibility, the actual C, and the response
+-- identification remain fields of the physical witness.
+
+physicalScoreScalarGramCost : PhysicalScoreFeatureWeld → ℚ
+physicalScoreScalarGramCost data =
+  Quotient.dividePositive
+    (response data * response data)
+    (transportCost data)
+    (transportCostPositive data)
+
+physicalScoreFeatureWeldGramReserve :
+  (data : PhysicalScoreFeatureWeld) →
+  delta data * markedNormalization data
+  ≤ physicalScoreScalarGramCost data
+physicalScoreFeatureWeldGramReserve data =
+  let
+    transport = transportCost data
+    responseSquare = response data * response data
+    reciprocal = Quotient.positiveReciprocal
+      transport (transportCostPositive data)
+
+    leftComm :
+      transport * (delta data * markedNormalization data)
+      ≡ (delta data * markedNormalization data) * transport
+    leftComm = ℚP.*-comm
+      transport (delta data * markedNormalization data)
+
+    rightIdentity :
+      transport * (responseSquare * reciprocal)
+      ≡ responseSquare
+    rightIdentity =
+      trans
+        (sym (ℚP.*-assoc transport responseSquare reciprocal))
+        (trans
+          (cong (_* reciprocal) (ℚP.*-comm transport responseSquare))
+          (trans
+            (ℚP.*-assoc responseSquare transport reciprocal)
+            (trans
+              (cong (responseSquare *_) (Quotient.positiveReciprocalRightInverse
+                transport (transportCostPositive data)))
+              (ℚP.*-identityʳ responseSquare))))
+
+    scaled :
+      transport * (delta data * markedNormalization data)
+      ≤ transport * (physicalScoreScalarGramCost data)
+    scaled =
+      subst
+        (λ value →
+          transport * (delta data * markedNormalization data) ≤ value)
+        (sym rightIdentity)
+        (subst
+          (λ value →
+            value ≤ transport * (responseSquare * reciprocal))
+          leftComm
+          (physicalScoreFeatureWeldNumerator data))
+  in
+  ℚP.*-cancelˡ-≤-pos transport scaled
+
+physicalScoreFeatureWeldGramReserveWithResidual :
+  (data : PhysicalScoreFeatureWeld)
+  (residual : ℚ) →
+  0ℚ ≤ residual →
+  delta data * markedNormalization data - residual
+  ≤ physicalScoreScalarGramCost data
+physicalScoreFeatureWeldGramReserveWithResidual data residual residualNonnegative =
+  let
+    residualNonpositive : - residual ≤ 0ℚ
+    residualNonpositive =
+      ℚP.neg-antimono-≤ residualNonnegative
+
+    subtractBelow :
+      delta data * markedNormalization data - residual
+      ≤ delta data * markedNormalization data
+    subtractBelow =
+      subst
+        (λ value →
+          delta data * markedNormalization data - residual ≤ value)
+        (ℚRing.solve [])
+        (ℚP.+-mono-≤ ℚP.≤-refl residualNonpositive)
+  in
+  ℚP.≤-trans
+    subtractBelow
+    (physicalScoreFeatureWeldGramReserve data)
 
 -- The receiver sees the literal marked denominator, not an unnamed surrogate.
 -- Keeping this projection explicit prevents a later producer from proving the
