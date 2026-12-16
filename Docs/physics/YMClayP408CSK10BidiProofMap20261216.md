@@ -248,6 +248,11 @@ both `scoreInElementaryPlaquetteSpan` and `conditionalInsertionIdentity`, then
 transports the same `D`, response, probe variance, Gram cost, and residual
 budget into the source-faithful alpha/beta Ward route.
 
+The bridge now retains the actual GB3 chain: `effectiveCost` is bounded by
+the same-object conditional dual norm `gNormSq`, and only then by the physical
+cost `E`. The direct `effectiveCost ≤ E` edge is derived from those two fields,
+so the route cannot bypass the physical receiver.
+
 The exact receipt
 [`check_ym_csk10_seam_span_bridge.py`](../../scripts/check_ym_csk10_seam_span_bridge.py)
 replays the `L=2` insertion formula on a positive three-state kernel. Its

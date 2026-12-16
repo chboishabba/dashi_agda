@@ -435,6 +435,11 @@ the same marked normalization. Its quantitative fields then feed the general
 `(alpha^2/beta)D` Ward floor and the existing GB3 receiver without changing
 `D = M + epsilon`.
 
+The bridge was tightened to preserve the actual receiver chain: the Gram
+quadratic `mᵀC†m` must first be bounded by the same-object conditional dual
+norm `‖g_J‖²`, which is then bounded by physical `E`. Any effective-cost floor
+that reaches `E` directly is now rejected by the formal surface.
+
 The finite receipt
 [`check_ym_csk10_seam_span_bridge.py`](../../scripts/check_ym_csk10_seam_span_bridge.py)
 is a negative control against endpoint-additive substitution. It passes the
