@@ -44,6 +44,41 @@ import DASHI.Physics.YangMills.BalabanSelectedPhysicalTangentHessianExact as Sel
 import DASHI.Physics.YangMills.BalabanP408WilsonFeatureGramIdentificationExact as P408
 
 ------------------------------------------------------------------------
+-- Terminal transfer-square interface.
+------------------------------------------------------------------------
+
+record P408TerminalTransferSquare (Multiplier : Set) : Set₁ where
+  field
+    calibration : P408.WilsonFeatureGramCalibration Multiplier
+    transferFeatureCost : ℚ
+    transferFeatureCostIsP408Gram :
+      transferFeatureCost ≡ P408.featureGramCost calibration
+
+open P408TerminalTransferSquare public
+
+terminalSquareFromCurl :
+  ∀ {Multiplier : Set} →
+  P408.PhysicalWilsonTransferCurlSquare Multiplier →
+  P408TerminalTransferSquare Multiplier
+terminalSquareFromCurl square = record
+  { calibration = P408.calibration square
+  ; transferFeatureCost = P408.transferFeatureCost square
+  ; transferFeatureCostIsP408Gram =
+      P408.transferFeatureCostIsP408Gram square
+  }
+
+terminalSquareFromBackground :
+  ∀ {Multiplier : Set} →
+  P408.PhysicalWilsonBackgroundTransferSquare Multiplier →
+  P408TerminalTransferSquare Multiplier
+terminalSquareFromBackground square = record
+  { calibration = P408.calibration square
+  ; transferFeatureCost = P408.transferFeatureCost square
+  ; transferFeatureCostIsP408Gram =
+      P408.transferFeatureCostIsP408Gram square
+  }
+
+------------------------------------------------------------------------
 -- The shared middle and its two terminal edges.
 ------------------------------------------------------------------------
 
@@ -51,11 +86,11 @@ record P408TerminalHessianBidi
     (Multiplier Plaquette GaugeIndex ConstraintIndex : Set) : Set₁ where
   field
     physical : P408.PhysicalWilsonFeatureGramCalibration Multiplier
-    square : P408.PhysicalWilsonTransferCurlSquare Multiplier
+    square : P408TerminalTransferSquare Multiplier
 
     -- The square and the physical Hessian are the same calibrated witness.
     squareCalibrationIsPhysical :
-      P408.calibration square ≡ P408.finiteCalibration physical
+      calibration square ≡ P408.finiteCalibration physical
 
     literalVariation :
       Jets.LiteralPhysicalSecondVariation
@@ -94,11 +129,11 @@ terminalHessianMiddleIdentity :
   ∀ {Multiplier Plaquette GaugeIndex ConstraintIndex : Set}
     (data : P408TerminalHessianBidi
       Multiplier Plaquette GaugeIndex ConstraintIndex) →
-  P408.transferFeatureCost (square data)
+  transferFeatureCost (square data)
     ≡ Jets.literalTotalSecondVariation (literalVariation data)
 terminalHessianMiddleIdentity data =
   trans
-    (P408.transferFeatureCostIsP408Gram (square data))
+    (transferFeatureCostIsP408Gram (square data))
     (trans
       (cong P408.featureGramCost
         (squareCalibrationIsPhysical data))
@@ -115,7 +150,7 @@ terminalHessianForwardEdge :
   P33.p33PhysicalFloor
     * Coordinates.physicalSU2BondNormSq
         (P408.physicalField (physical data))
-  ≤ P408.transferFeatureCost (square data)
+  ≤ transferFeatureCost (square data)
 terminalHessianForwardEdge data =
   subst
     (λ value →
@@ -123,8 +158,7 @@ terminalHessianForwardEdge data =
         * Coordinates.physicalSU2BondNormSq
             (P408.physicalField (physical data))
       ≤ value)
-    (sym
-      (P408.transferFeatureCostIsP408Gram (square data)))
+      (sym (transferFeatureCostIsP408Gram (square data)))
     (subst
       (λ value →
         P33.p33PhysicalFloor
@@ -165,7 +199,7 @@ terminalHessianBidiWeld :
   ∀ {Multiplier Plaquette GaugeIndex ConstraintIndex : Set}
     (data : P408TerminalHessianBidi
       Multiplier Plaquette GaugeIndex ConstraintIndex) →
-  P408.transferFeatureCost (square data)
+  transferFeatureCost (square data)
     ≡ Jets.literalTotalSecondVariation (literalVariation data)
 terminalHessianBidiWeld = terminalHessianMiddleIdentity
 
@@ -187,10 +221,10 @@ record SelectedP408TerminalHessianInput
         Perturbation ConstraintIndex
     selectedPerturbation : Perturbation
     physical : P408.PhysicalWilsonFeatureGramCalibration Multiplier
-    square : P408.PhysicalWilsonTransferCurlSquare Multiplier
+    square : P408TerminalTransferSquare Multiplier
 
     squareCalibrationIsPhysical :
-      P408.calibration square ≡ P408.finiteCalibration physical
+      calibration square ≡ P408.finiteCalibration physical
 
     physicalFieldMatchesSelected :
       P408.physicalField physical
@@ -262,7 +296,7 @@ record SelectedP408WilsonTangentInput
       SelectedTangent.SelectedPhysicalConstraintTangent
         selectedModel selectedPerturbation
     physical : P408.PhysicalWilsonFeatureGramCalibration Multiplier
-    square : P408.PhysicalWilsonTransferCurlSquare Multiplier
+    square : P408.PhysicalWilsonBackgroundTransferSquare Multiplier
 
     squareCalibrationIsPhysical :
       P408.calibration square ≡ P408.finiteCalibration physical
@@ -340,7 +374,7 @@ selectedP408WilsonTangentToTerminalBidi :
     Multiplier Physical.Plaquette4 FlatGauge.GaugeCoordinate4 ConstraintIndex
 selectedP408WilsonTangentToTerminalBidi data = record
   { physical = physical data
-  ; square = square data
+  ; square = terminalSquareFromBackground (square data)
   ; squareCalibrationIsPhysical = squareCalibrationIsPhysical data
   ; literalVariation =
       Selected.selectedLiteralSecondVariation

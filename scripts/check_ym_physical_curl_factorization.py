@@ -60,6 +60,8 @@ for marker in (
 
 for marker in (
     "record P408TerminalHessianBidi",
+    "record P408TerminalTransferSquare",
+    "terminalSquareFromBackground",
     "terminalHessianMiddleIdentity",
     "terminalHessianForwardEdge",
     "terminalHessianBackwardEdge",

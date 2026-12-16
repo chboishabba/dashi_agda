@@ -2363,6 +2363,12 @@ flat curl cost, background Wilson energy, and signed defect separately.  The
 old curl square remains the flat/identity specialization; it is no longer
 used as if background energy equalled flat curl energy.
 
+The terminal consumer now uses the neutral `P408TerminalTransferSquare`
+interface, with explicit adapters from both flat and background squares.  The
+selected tangent route therefore carries the corrected non-flat square all the
+way into the terminal Hessian BIDI instead of silently reverting to the flat
+specialization.
+
 ### Bidi middle compiler — current continuation
 
 `BalabanP408PhysicalWilsonReserveReductionExact.agda` now exposes
