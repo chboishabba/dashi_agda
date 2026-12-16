@@ -33,11 +33,16 @@ open import Relation.Binary.PropositionalEquality using (subst; sym)
 
 open import DASHI.Physics.YangMills.CompactLieProofLevel
 import DASHI.Physics.YangMills.BalabanP33PhysicalSU2FiniteCoordinatesExact as Coordinates
+import DASHI.Physics.YangMills.BalabanP33PhysicalRationalWilsonPlaquetteJetExact as Physical
+import DASHI.Physics.YangMills.BalabanP33PhysicalFlatGaugeDivergenceIdentificationExact as FlatGauge
 import DASHI.Physics.YangMills.BalabanP33PhysicalSU2HodgeCoercivityExact as PhysicalHodge
 import DASHI.Physics.YangMills.BalabanP33LiteralGaugeConstraintSecondVariationExact as Jets
 import DASHI.Physics.YangMills.BalabanP33LiteralGaugeConstraintCancellationExact as Cancel
 import DASHI.Physics.YangMills.BalabanP33Path4SignedRemainderCoercivityExact as P33
 import DASHI.Physics.YangMills.BalabanP33WilsonSharpBudgetCoercivityExact as Budget
+import DASHI.Physics.YangMills.BalabanP33SelectedBackgroundFiniteCoercivityExact as Selected
+import DASHI.Physics.YangMills.BalabanP33PhysicalBackgroundGaugeResidualExact as GaugeResidual
+import DASHI.Physics.YangMills.BalabanP33PhysicalWilsonGaugeBoundaryCoercivityExact as Boundary
 import DASHI.Physics.YangMills.BalabanP33PhysicalTerminalHessianCoercivityExact as Terminal
 import DASHI.Physics.YangMills.BalabanP408WilsonTerminalHessianBidiExact as TerminalBidi
 
@@ -137,6 +142,44 @@ terminalConsumerBidiWeld :
   ≡ Jets.literalTotalSecondVariation
       (TerminalBidi.literalVariation (bidi data))
 terminalConsumerBidiWeld = terminalConsumerMiddleIdentity
+
+------------------------------------------------------------------------
+-- Existing selected-background producer -> actual terminal consumer.
+------------------------------------------------------------------------
+
+-- This is the concrete forward construction for the selected route.  The
+-- selected model already owns the mean-zero field and exact residuals; its
+-- Wilson and gauge lower bounds are combined by the existing boundary
+-- reduction into precisely the signed coupled lower bound required above.
+
+selectedP408WilsonTangentToTerminalConsumer :
+  ∀ {Perturbation ConstraintIndex Multiplier : Set}
+    (data : TerminalBidi.SelectedP408WilsonTangentInput
+      Perturbation ConstraintIndex Multiplier) →
+  P408TerminalConsumerInput
+    Multiplier Physical.Plaquette4
+      FlatGauge.GaugeCoordinate4 ConstraintIndex
+selectedP408WilsonTangentToTerminalConsumer data =
+  let
+    model = TerminalBidi.selectedModel data
+    h = TerminalBidi.selectedPerturbation data
+    fieldValue = Selected.physicalFieldOf model h
+    dataSet = Selected.selectedLiteralSecondVariation model h
+    wilsonLower = Selected.selectedWilsonLower model h
+      (TerminalBidi.local data)
+    gaugeLower = Selected.selectedGaugeFirstLower model h
+      (TerminalBidi.radius data)
+    coupled = Boundary.boundaryAssistedSharpLower
+      fieldValue dataSet wilsonLower gaugeLower
+  in
+  record
+  { bidi = TerminalBidi.selectedP408WilsonTangentToTerminalBidi data
+  ; meanZero = Selected.meanZero model h
+  ; gaugeExact = GaugeResidual.backgroundGaugeResidualExact
+      (Selected.backgroundOf model h) fieldValue
+  ; constraintExact = Selected.constraintExact model h
+  ; coupledLower = coupled
+  }
 
 terminalConsumerBidiLevel : ProofLevel
 terminalConsumerBidiLevel = conditional

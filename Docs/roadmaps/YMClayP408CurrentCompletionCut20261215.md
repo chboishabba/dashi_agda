@@ -2359,6 +2359,11 @@ calls `literalHessianCoerciveAtOneThirtySecond`; its forward edge and middle
 weld reuse the canonical terminal transfer square.  This closes the scalar
 terminal-consumer junction without claiming the stronger global
 `PhysicalSU2MatrixHessian` producer needed by the finite projected Hamiltonian.
+The constructor `selectedP408WilsonTangentToTerminalConsumer` now inhabits
+this consumer from the existing selected-background route: it combines the
+selected Wilson and gauge lower bounds through the existing boundary-assisted
+signed remainder theorem and transports the selected mean-zero and exact
+residual witnesses without changing the field or jet.
 
 `SelectedP408WilsonTangentInput` now feeds that floor from the existing
 `selectedPhysicalWilsonHessianOneThirtySecond` theorem.  Its constructor
