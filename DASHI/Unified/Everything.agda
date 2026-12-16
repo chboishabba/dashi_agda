@@ -3,6 +3,10 @@ import DASHI.Foundations.Base369CyclotomicPantsRefinementExact
 import DASHI.Unified.CubicKummerIntegralResidualExact
 import DASHI.Unified.CubicKummerChargedDualExact
 import DASHI.Unified.CubicKummerDiscriminantBocksteinExact
+
+import DASHI.Reasoning.QEFGCPEDProceduralRelayExact
+import DASHI.Reasoning.QEFGCPEDAntipodalFiveWeldExact
+import DASHI.Reasoning.QEFGCPEDConnectedTransportExact
 import DASHI.Interop.ITIRMCPFullRegistryCoverageExact
 import DASHI.Interop.SLRFullWorkspaceCrateCoverageExact
 import DASHI.Interop.SLRPNFToAgdaPreflightProofJoinPipelineExact

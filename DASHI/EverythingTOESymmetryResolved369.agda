@@ -1,5 +1,9 @@
 import DASHI.Unified.GovernedLegalWorkflowComplianceTOEExact as LegalCompliance
 module DASHI.EverythingTOESymmetryResolved369 where
+
+import DASHI.Reasoning.QEFGCPEDProceduralRelayExact
+import DASHI.Reasoning.QEFGCPEDAntipodalFiveWeldExact
+import DASHI.Reasoning.QEFGCPEDConnectedTransportExact
 import DASHI.Foundations.BalancedTernaryPointedDepthRefinementExact
 import DASHI.Interop.ITIRMCPFullRegistryCoverageExact
 import DASHI.Interop.SLRFullWorkspaceCrateCoverageExact
