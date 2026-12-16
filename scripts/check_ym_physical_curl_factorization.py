@@ -14,10 +14,22 @@ DOI: 10.1103/PhysRevD.10.2445; DASHI's exact finite carrier is
 from __future__ import annotations
 
 from itertools import product
+from pathlib import Path
 import sympy as sp
 
 
 N = 3
+ROOT = Path(__file__).resolve().parents[1]
+SQUARE = ROOT / "DASHI/Physics/YangMills/BalabanP408WilsonFeatureGramIdentificationExact.agda"
+for marker in (
+    "record PhysicalWilsonTransferCurlSquare",
+    "transferFeatureCostIsP408Gram",
+    "curlFeatureCostIsLiteralNorm",
+    "transferFeatureCostEqualsLiteralCurlNorm",
+    "transferCurlSquarePreservesP408Response",
+):
+    assert marker in SQUARE.read_text(), marker
+
 # A two-dimensional periodic slice is sufficient for the exact factorization
 # check and keeps the diagnostic small. The Agda carrier is the six-plane
 # four-dimensional lift of this same signed incidence construction.
@@ -68,4 +80,5 @@ print(f"PASS: {L.rows}x{L.cols} periodic curl matrix")
 print(f"PASS: rank(L)={L.rank()}, rank(C)={C.rank()}")
 print("PASS: exact H=L^T L and C=L L^T")
 print("PASS: exact m^T C^dagger m = h^T h on im(L^T)")
+print("PASS: exact transfer-to-curl square surface is present")
 print("OPEN: no P.408 transfer-feature-to-curl intertwining assumed")

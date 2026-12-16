@@ -53,6 +53,7 @@ import DASHI.Physics.YangMills.BalabanP33PhysicalSU2MatrixCoercivityExact as Wil
 import DASHI.Physics.YangMills.BalabanP33NonorthogonalPhysicalFrameExact as Frame
 import DASHI.Physics.YangMills.BalabanP408PhysicalWilsonReserveReductionExact as Reserve
 import DASHI.Physics.YangMills.YMClayP408SameWitnessGramCertificateExact as Same
+import DASHI.Physics.YangMills.BalabanPath4SU2LiteralPlaquetteLiftExact as Curl
 
 record WilsonFeatureGramCalibration (Multiplier : Set) : Set₁ where
   field
@@ -309,6 +310,82 @@ physicalFeatureGramCostHasP33FloorFromNormalization
   ℚP.≤-trans
     normBound
     (physicalFeatureGramCostHasP33Floor data)
+
+------------------------------------------------------------------------
+-- Explicit transfer-to-curl square.
+------------------------------------------------------------------------
+--
+-- The physical curl carrier and the P.408 transfer carrier are distinct
+-- objects.  This square names the exact same-witness equalities needed to
+-- join them, instead of smuggling the join through the scalar name
+-- `physicalWilsonQuadratic`.  The square is a DASHI interface: the finite
+-- curl norm and Wilson Hessian edge are already theorem-bearing, while the
+-- interacting transfer-feature equality remains a physical producer input.
+record PhysicalWilsonTransferCurlSquare (Multiplier : Set) : Set₁ where
+  field
+    calibration : WilsonFeatureGramCalibration Multiplier
+
+    curlFeature : Curl.PhysicalWilsonCurlFeature
+    transferFeatureCost : ℚ
+    curlFeatureCost : ℚ
+
+    transferFeatureCostIsP408Gram :
+      transferFeatureCost ≡ featureGramCost calibration
+    curlFeatureCostIsLiteralNorm :
+      curlFeatureCost ≡ Curl.physicalWilsonCurlFeatureNormSq curlFeature
+
+    -- The actual physical Wilson tangent is the curl feature's tangent on the
+    -- same witness.  This is the concrete source-side edge of the square.
+    curlFeatureIsWilsonEnergy :
+      curlFeatureCost ≡ physicalWilsonQuadratic calibration
+
+    -- The response equality is separate: equal energies alone do not identify
+    -- the literal moving seam insertion consumed by P.408.
+    transferResponseIsLiteralSeam :
+      featureResponse calibration ≡ literalSeamResponse calibration
+
+open PhysicalWilsonTransferCurlSquare public
+
+transferFeatureCostEqualsCurlFeatureCost :
+  ∀ {Multiplier : Set}
+    (square : PhysicalWilsonTransferCurlSquare Multiplier) →
+  transferFeatureCost square ≡ curlFeatureCost square
+transferFeatureCostEqualsCurlFeatureCost square =
+  trans
+    (transferFeatureCostIsP408Gram square)
+    (trans
+      (featureGramCostIsWilsonQuadratic (calibration square))
+      (sym (curlFeatureIsWilsonEnergy square)))
+
+transferFeatureCostEqualsLiteralWilsonEnergy :
+  ∀ {Multiplier : Set}
+    (square : PhysicalWilsonTransferCurlSquare Multiplier) →
+  transferFeatureCost square ≡ physicalWilsonQuadratic (calibration square)
+transferFeatureCostEqualsLiteralWilsonEnergy square =
+  trans
+    (transferFeatureCostEqualsCurlFeatureCost square)
+    (curlFeatureIsWilsonEnergy square)
+
+transferFeatureCostEqualsLiteralCurlNorm :
+  ∀ {Multiplier : Set}
+    (square : PhysicalWilsonTransferCurlSquare Multiplier) →
+  transferFeatureCost square
+    ≡ Curl.physicalWilsonCurlFeatureNormSq (curlFeature square)
+transferFeatureCostEqualsLiteralCurlNorm square =
+  trans
+    (transferFeatureCostEqualsCurlFeatureCost square)
+    (curlFeatureCostIsLiteralNorm square)
+
+transferCurlSquarePreservesP408Response :
+  ∀ {Multiplier : Set}
+    (square : PhysicalWilsonTransferCurlSquare Multiplier) →
+  featureResponse (calibration square)
+    ≡ literalSeamResponse (calibration square)
+transferCurlSquarePreservesP408Response square =
+  transferResponseIsLiteralSeam square
+
+physicalWilsonTransferCurlSquareLevel : ProofLevel
+physicalWilsonTransferCurlSquareLevel = conditional
 
 ------------------------------------------------------------------------
 -- Indexed same-witness compiler.

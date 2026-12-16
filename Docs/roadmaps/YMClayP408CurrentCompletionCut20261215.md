@@ -2213,6 +2213,15 @@ metric equality); the pseudoinverse API then supplies only the final algebraic
 identity.  This audit rules out a false `C = L_curl L_curl*` promotion and
 leaves the physical reserve at `openState`.
 
+The named `PhysicalWilsonTransferCurlSquare` surface is now present in
+`BalabanP408WilsonFeatureGramIdentificationExact.agda`.  Its composition
+theorems identify the P.408 feature cost with both the literal curl-feature
+norm and the calibrated Wilson energy, while keeping the literal seam
+response equality as a separate field.  This closes the square's algebraic
+composition and prevents energy equality from being mistaken for response
+equality.  The square remains conditional until a physical producer inhabits
+its transfer-feature and response fields on the moving witness.
+
 ### Bidi middle compiler — current continuation
 
 `BalabanP408PhysicalWilsonReserveReductionExact.agda` now exposes
