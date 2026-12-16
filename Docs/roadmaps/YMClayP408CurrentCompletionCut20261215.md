@@ -8,6 +8,23 @@ row, negative control or source scope. One selected dynamical
 theorem remains. This is a dependency/phase audit, not a new
 attenuation proof. Both Clay flags false.
 
+## Route-neutral bidi weld — 16 December 2026
+
+The shared intermediate is now explicit in
+[`BalabanBidiPhysicalTransferGapExact.agda`](../../DASHI/Physics/YangMills/BalabanBidiPhysicalTransferGapExact.agda).
+`BidiPhysicalTransferGap` retains one literal cutoff-indexed family and
+requires both edges on that same object: `forwardFloorAt` is the physical
+producer obligation, while `backwardFloorAt`, the transfer chain, and the
+strict-loss budget are the pullback/receiver obligations. Its two projections
+feed the existing physical-gap master and pullback-family surfaces and share
+the same common floor by definitional equality.
+
+This is a representation weld, not a new mass-gap theorem. CSK10, P33,
+far-band, and direct signed-crossing routes are interchangeable only at this
+boundary; none is promoted until it inhabits the forward field uniformly.
+The plain-language visual is
+[`YMClayP0BidiClosure.md`](../diagrams/YMClayP0BidiClosure.md).
+
 
 
 ## GB6–8 follow-up — same-F OPE adapter and exact parity obstruction

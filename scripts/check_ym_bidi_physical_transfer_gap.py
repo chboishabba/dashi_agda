@@ -1,0 +1,53 @@
+#!/usr/bin/env python3
+"""Static acceptance checks for the route-neutral P.408 bidi contract.
+
+This checker validates the source-level contract only.  It must not be read as
+an Agda kernel replay or as evidence that the physical forward floor exists.
+"""
+
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[1]
+MODULE = ROOT / "DASHI/Physics/YangMills/BalabanBidiPhysicalTransferGapExact.agda"
+TEXT = MODULE.read_text()
+
+
+def require(fragment: str) -> None:
+    if fragment not in TEXT:
+        raise AssertionError(f"missing contract fragment: {fragment}")
+
+
+def main() -> None:
+    for fragment in (
+        "record BidiPhysicalTransferGap",
+        "terminalGapAt : Nat → ℚ",
+        "lossesAt : Nat → List ℚ",
+        "physicalGapAt : Nat → ℚ",
+        "transferChainAt : ∀ cutoff",
+        "strictLossBudgetAt : ∀ cutoff",
+        "commonMassFloorPositive : 0ℚ < commonMassFloor",
+        "forwardFloorAt : ∀ cutoff",
+        "backwardFloorAt : ∀ cutoff",
+        "bidiToPhysicalTransferGap",
+        "bidiToPullbackFamily",
+        "bidiProjectionsShareFloor",
+        "bidiCompilerLevel = machineChecked",
+        "bidiPhysicalInstantiationLevel = conditional",
+    ):
+        require(fragment)
+
+    if "Set = ⊤" in TEXT or "postulate" in TEXT or "undefined" in TEXT:
+        raise AssertionError("forbidden shortcut or placeholder detected")
+    if "forwardFloorAt bidi" not in TEXT:
+        raise AssertionError("forward edge is not consumed by the master")
+    if "backwardFloorAt bidi" not in TEXT:
+        raise AssertionError("backward edge is not retained in the pullback view")
+
+    print("route-neutral bidi contract: 14 structural assertions PASS")
+    print("forward and backward obligations share one indexed object")
+    print("physical forward inhabitant remains conditional; no Clay promotion")
+
+
+if __name__ == "__main__":
+    main()
