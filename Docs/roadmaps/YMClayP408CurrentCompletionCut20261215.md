@@ -2648,3 +2648,28 @@ adapter or conditional record is an acceptable P0 change: the next producer
 must inhabit both obligations on the identical original witness and then
 feed `OriginalWilsonRealTerminalConsumerBidiInput`.
 
+## Dual-visibility audit — 17 December 2026
+
+The forward/backward review was run against the actual finite
+Moore--Penrose surface rather than against scalar names. The exact audit
+[`check_ym_p408_dual_visibility.py`](../../scripts/check_ym_p408_dual_visibility.py)
+passes 32 rational assertions. It verifies the finite implication
+
+`m = Lh`, `C = LLᵀ`, `h ∈ im(Lᵀ)`, and `δD ≤ hᵀh`
+`⟹ δD ≤ mᵀC⁺m`.
+
+It also contains three exact negative controls: P.33 energy without response
+factorisation, response factorisation with a different feature metric, and a
+physical tangent with an invisible component outside `im(Lᵀ)`. Each satisfies
+the corresponding weaker premises while falsifying the P.408 reserve. Thus
+P.33 alone, CSK10 insertion algebra alone, or the existing KKT pseudoinverse
+API alone cannot close P0.
+
+The accompanying map is
+[`YMClayP408DualVisibilityGap.svg`](../visualizations/YMClayP408DualVisibilityGap.svg).
+The next producer is therefore exact and bounded: on the retained original
+Wilson state it must prove the CSK10 response factorisation, the feature-metric
+identity, adjoint-range membership, and the literal moving-mark residual
+budget. Once those four source-facing fields exist, the existing finite KKT
+theorem and terminal BIDI consume them without another adapter.
+
