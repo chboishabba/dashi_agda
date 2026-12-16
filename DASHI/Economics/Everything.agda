@@ -111,3 +111,6 @@ import DASHI.Economics.AIEntanglementSourceWrittenChecks2026
 import DASHI.Economics.AIEntanglementEverything2026
 
 import DASHI.Economics.MaterialRepricingStrategicOptionality20261208Exact
+
+-- Canton adapter: existing settlement and external-payer cuts.
+import DASHI.Economics.CantonTokenisedCollateral20261210Exact
