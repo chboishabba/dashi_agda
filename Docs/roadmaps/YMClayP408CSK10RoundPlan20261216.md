@@ -455,6 +455,8 @@ owner: the certified Hessian is relative to the P33 physical bond norm, not
 definitionally to CSK10 `D=M+ε`. The scalar and indexed Lean bridges now
 require an explicit `D ≤ p33BondNormSq` transport before constructing the
 CSK10 forward floor.
+The exact P33 regression includes a negative control for the opposite ordering,
+so this transport cannot be waived by a positive Hessian calculation alone.
 
 The finite receipt
 [`check_ym_csk10_seam_span_bridge.py`](../../scripts/check_ym_csk10_seam_span_bridge.py)
