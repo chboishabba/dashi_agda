@@ -2132,6 +2132,11 @@ calibration with `constraintMatrix = transpose frameMatrix` and the existing
 exact Gram inverse. The adapter closes only the projector/orientation plumbing;
 the frame, seam-response equality, moving normalization, and uniform reserve
 remain physical inputs.
+The adapter now feeds the canonical
+`YMClayP408SameWitnessGramCertificateExact` middle directly, with
+`gramVisibilityAt` supplied by the Wilson reserve theorem. Thus the remaining
+forward obligation is precisely inhabiting the indexed physical calibration;
+there is no second Gram-middle representation to reconcile.
 
 ### Existing spectral seed for the missing weld — 16 December 2026
 

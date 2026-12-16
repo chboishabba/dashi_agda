@@ -36,7 +36,8 @@ module DASHI.Physics.YangMills.BalabanP408WilsonFeatureGramIdentificationExact w
 
 open import Agda.Builtin.Equality using (_≡_)
 open import Agda.Builtin.Nat using (Nat)
-open import Data.Rational.Base using (ℚ; 0ℚ; _+_; _-_; _*_; _≤_)
+open import Data.Rational.Base using
+  (ℚ; 0ℚ; _+_; _-_; _*_; _≤_; _<_)
 open import Relation.Binary.PropositionalEquality using (cong; sym; trans)
 
 open import DASHI.Physics.YangMills.CompactLieProofLevel
@@ -50,6 +51,7 @@ import DASHI.Physics.YangMills.BalabanP33PhysicalSU2FiniteCoordinatesExact as Co
 import DASHI.Physics.YangMills.BalabanP33PhysicalSU2MatrixCoercivityExact as WilsonMatrix
 import DASHI.Physics.YangMills.BalabanP33NonorthogonalPhysicalFrameExact as Frame
 import DASHI.Physics.YangMills.BalabanP408PhysicalWilsonReserveReductionExact as Reserve
+import DASHI.Physics.YangMills.YMClayP408SameWitnessGramCertificateExact as Same
 
 record WilsonFeatureGramCalibration (Multiplier : Set) : Set₁ where
   field
@@ -287,6 +289,7 @@ record IndexedPhysicalWilsonP408Calibration (Multiplier : Set) : Set₁ where
         + collectiveResidualAt cutoff + orderedLimitResidualAt cutoff
 
     residualRate : ℚ
+    grossMarginPositive : 0ℚ < grossMargin
     residualRateBelowGross : residualRate < grossMargin
     residualBudgetAt : ∀ cutoff →
       residualAt cutoff ≤ residualRate * markedNormalizationAt cutoff
@@ -360,6 +363,33 @@ indexedGramCostIsLiteralSeamCost data cutoff =
     (sym
       (literalSeamGramCostIsFeatureCost
         (finiteCalibration (featureAt data cutoff))))
+
+-- Canonical forward-edge adapter.  The existing same-witness Gram record is
+-- the shared P408 middle; this compiler does not create a second margin
+-- object or alter the literal normalization.
+indexedPhysicalWilsonToSameWitnessGram :
+  ∀ {Multiplier : Set} →
+  IndexedPhysicalWilsonP408Calibration Multiplier →
+  Same.SameWitnessGramCertificate
+indexedPhysicalWilsonToSameWitnessGram data = record
+  { markedNormalizationAt = markedNormalizationAt data
+  ; MAt = MAt data
+  ; epsilonAt = epsilonAt data
+  ; literalNormalizationAt = literalNormalizationAt data
+  ; movingResidualAt = movingMarkResidualAt data
+  ; normalizationResidualAt = normalizationResidualAt data
+  ; collectiveResidualAt = collectiveResidualAt data
+  ; orderedLimitResidualAt = orderedLimitResidualAt data
+  ; residualAt = residualAt data
+  ; residualIdentity = residualIdentity data
+  ; grossMargin = grossMargin data
+  ; residualRate = residualRate data
+  ; grossMarginPositive = grossMarginPositive data
+  ; residualRateBelowGross = residualRateBelowGross data
+  ; residualBudgetAt = residualBudgetAt data
+  ; gramCostAt = gramCostAt data
+  ; gramVisibilityAt = indexedPhysicalWilsonReserveAt data
+  }
 
 physicalWilsonFeatureGramCalibrationLevel : ProofLevel
 physicalWilsonFeatureGramCalibrationLevel = conditional
