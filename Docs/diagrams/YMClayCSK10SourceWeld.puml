@@ -16,6 +16,7 @@ skinparam rectangle {
 
 component "P33 selected Wilson owner\nH >= alpha B\nC = cross-charge" as p33 #E8F4E8
 component "CSK10 marked object\nD = M + epsilon\nE = complete response" as csk #E6F2FF
+component "Typed span replacement\nstate + mark basis\ncoefficients + response functional" as typed #E6F2FF
 component "moving witness\nR = r_move + r_norm + r_asym" as move #FFF2CC
 component "same-witness middle\nD, E, deltaG, R\nCSK10BidiIntermediate" as middle #DDEBFF
 component "GB1 slow receiver\nE <= (rate + R) D" as gb1 #F1F1F1
@@ -29,7 +30,8 @@ p33 --> a : proved source floor
 a --> middle : conditional transport
 p33 --> c : source charge budget
 c --> middle : conditional normalization link
-csk --> b : actual response required
+csk --> typed : actual score object
+typed --> b : typed equality required
 b --> middle : same-object equality
 move --> d : residual terms
 d --> middle : same-D budget
@@ -48,6 +50,13 @@ note right of csk
   after the marked normalization
   is identified with the source
   family at the selected witness.
+end note
+
+note right of typed
+  The old sibling surface used
+  bare fields of type Prop.
+  They were not proof-bearing
+  or tied to the response.
 end note
 
 note bottom of done

@@ -539,6 +539,28 @@ full conditional elementary-plaquette span, not merely rewrite `O` as a
 plaquette sum. The bridge remains uninhabited until that estimate and the
 relative residual budget are proved.
 
+The sibling Lean audit
+[`check_ym_csk10_typed_span_boundary.py`](../../scripts/check_ym_csk10_typed_span_boundary.py)
+found an additional implementation defect: the current span bridge stores
+`scoreInElementaryPlaquetteSpan : Prop` and
+`conditionalInsertionIdentity : Prop` without a state space, mark basis,
+coefficient map, or equality tying them to the actual insertion score. The
+quantitative consumer does not use either field. This is a fail-closed
+representation finding, not a physical no-go result. The replacement must
+carry typed score functions, an elementary-plaquette basis and coefficients,
+and a same-object equality to the original Wilson inserted bridge before the
+Ward route can be promoted.
+
+The replacement surface is now modelled in the sibling Lean file
+`../dashi_lean4/YangMills/CSK10/P408CSK10TypedSpan.lean`. Its
+`CSK10TypedConditionalInsertionSpan` requires actual state and mark spaces,
+elementary-plaquette basis functions, coefficients, and pointwise span and
+insertion equalities. `CSK10TypedResponseIdentification` additionally ties
+both scores to one response functional. This is a stricter, source-shaped
+input to the existing route; it is intentionally not wired as a completed
+physical producer until an owner supplies these fields on the moving Wilson
+witness.
+
 The ordered-family surface now consumes this bridge directly. In
 `../dashi_lean4/YangMills/CSK10/P408CSK10Indexed.lean`,
 `CSK10IndexedPhysicalInsertionSpanFamily` stores the complete same-object
