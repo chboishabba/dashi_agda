@@ -64,8 +64,19 @@ for marker in (
     "toPaidRouteFamily",
 ):
     check(marker in indexed_source)
+for marker in (
+    "structure CSK10IndexedPhysicalInsertionSpanFamily",
+    "structure CSK10UniformPhysicalInsertionSpanProducer",
+    "uniformReserve",
+    "uniformEffectiveCostFloor",
+    "uniformForwardFloor",
+    "uniformPhysicalSpan",
+    "CSK10UniformPhysicalInsertionSpanProducer.toPaidRouteFamily",
+):
+    check(marker in indexed_source)
 check("wardFrameVisibilitySuppliesEffectiveCostFloor" in bidi_source)
 check("| uniformWard (w : CSK10WardFrameVisibilityData)" in bidi_source)
+check("| uniformPhysicalSpan" in bidi_source)
 
 print(f"{checks} exact uniform Ward-producer checks PASS")
 print("one common deltaG is transported to every indexed D")

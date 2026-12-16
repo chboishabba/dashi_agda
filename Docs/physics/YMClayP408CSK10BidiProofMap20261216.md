@@ -257,6 +257,14 @@ it does not refute the full elementary-plaquette span, but it rules out the
 shortcut that identifies the conditional score with endpoint action scores by
 notation alone.
 
+The indexed Lean layer now consumes the bridge directly through
+`CSK10IndexedPhysicalInsertionSpanFamily` and
+`CSK10UniformPhysicalInsertionSpanProducer`. The latter carries one common
+`deltaG`, proves the per-index effective-cost and physical floors, and routes
+through `.uniformPhysicalSpan` into the same paid family used by the GB1
+receiver. This closes the representation gap between the conditional-span
+bridge and the ordered P0 quantifier; it does not prove the bridge fields.
+
 ## Backward edge
 
 The GB1 receiver supplies the slow-witness asymptotic

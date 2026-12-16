@@ -444,6 +444,16 @@ full conditional elementary-plaquette span, not merely rewrite `O` as a
 plaquette sum. The bridge remains uninhabited until that estimate and the
 relative residual budget are proved.
 
+The ordered-family surface now consumes this bridge directly. In
+`../dashi_lean4/YangMills/CSK10/P408CSK10Indexed.lean`,
+`CSK10IndexedPhysicalInsertionSpanFamily` stores the complete same-object
+insertion bridge at every cutoff/volume/witness index, while
+`CSK10UniformPhysicalInsertionSpanProducer` carries one common `deltaG`, a
+uniform comparison with each local `alpha^2/beta`, and a common residual
+budget. Its `.uniformPhysicalSpan` route preserves the literal `D` and feeds
+the existing paid-route/GB1 receiver. The exact producer receipt audits this
+direct path. The analytic span and reserve premises remain open.
+
 ## Closest existing lower-bound route
 
 The strongest currently available lower-bound geometry is the selected P33
