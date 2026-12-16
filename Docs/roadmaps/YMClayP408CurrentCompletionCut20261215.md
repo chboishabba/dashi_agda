@@ -2264,6 +2264,18 @@ cost: for an actual calibrated P33 field those are definitionally the literal
 configured Wilson curl. Its remaining source-side premise is the exact energy
 equality between that curl norm and the calibrated Wilson quadratic.
 
+The audit also recovered the existing same-background producer in
+`BalabanP33LiteralPhysicalPerturbationAdapterExact.agda`: its
+`literalHessianCoerciveFromSamePhysicalPerturbation` theorem computes the
+literal Wilson/gauge/constraint Hessian from one background and one physical
+perturbation and applies the signed P33 floor. This removes the earlier broad
+concern that the physical Hessian was merely an unrelated scalar. The precise
+remaining representation weld is now the typed realization of that computed
+literal Hessian as the `PhysicalSU2MatrixHessian` energy used by the P.408/KKT
+calibration, followed by the relative `M + epsilon` reserve. The existing
+same-background theorem is therefore a forward-edge source, not yet the
+complete transfer-to-curl inhabitant.
+
 ### Bidi middle compiler — current continuation
 
 `BalabanP408PhysicalWilsonReserveReductionExact.agda` now exposes
