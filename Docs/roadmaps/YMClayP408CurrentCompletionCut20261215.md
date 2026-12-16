@@ -2230,6 +2230,14 @@ producer therefore must identify the actual P.408 transfer feature cost with
 this literal curl feature and preserve the seam response on the same witness;
 an unrelated scalar Hessian can no longer satisfy the surface.
 
+The signed seam side now also has a reusable exact rank-two expansion in
+`BalabanP408SignedDensityRankTwoExact.agda`, covering the centered residual,
+the `M`-normalization, and the cross coefficient `c`.  Its literal
+`M+epsilon` denominator is retained in the typed normalization record.  This
+is an algebraic component of the forward edge only; it does not supply the
+remaining physical lower bound or moving-mark residual estimate.
+The exact regression is `scripts/check_ym_signed_density_rank_two.py`.
+
 ### Bidi middle compiler — current continuation
 
 `BalabanP408PhysicalWilsonReserveReductionExact.agda` now exposes
