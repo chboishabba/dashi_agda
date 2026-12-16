@@ -69,6 +69,10 @@ relative reserve. Therefore the remaining P0 work is genuinely coercive:
 prove a lower bound for the collective signed response on the same marked
 late witness, or prove one of the already typed far-band/direct-response
 exclusions. No additional seam identity or normalization repair is pending.
+The exact negative control
+`scripts/check_ym_csk10_coercivity_gap.py` records why finite nonzero support,
+fixed upper moments, and a shrinking far-band share cannot be promoted into
+that lower bound.
 
 The geometric hyperfabric route is now explicit: TG141's actual feature
 dictionary produces `V = mᵀ C† m`, and the GB3 receiver gives `E ≥ 4V`.
