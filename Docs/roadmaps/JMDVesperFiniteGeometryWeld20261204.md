@@ -47,3 +47,7 @@ Qualia: exact original circles and all 16 source fibre rows checked. On E:y^2=x^
 - Recover source extension basis and graph convention; preserve multiple edges and stabilizers, not only drawing colors.
 - Separate characteristics 2/3; exact CM balance and 72x72 arithmetic scenes; certified forward Vesper projection and reverse mathematical recovery (not arbitrary JS inversion). Existing Weierstrass uniformization frontier unchanged.
 - No CI. The same pure verifier function was executed in the authoring JS runtime; the committed Node wrapper has not been executed from a checked-out blob.
+
+## Monster acquisition follow-up
+
+See [Y443 / p-adic / Hyperfabric adaptive acquisition](JMDMonsterAdaptiveAcquisition20261210.md) for the independently replayed original Monster workload and continuation/clock boundary.
