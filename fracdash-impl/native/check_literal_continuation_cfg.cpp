@@ -163,6 +163,35 @@ int main(int argc,char** argv){
                 t=std::move(next);s=std::move(m->endpoint);
             }
             assert(epochs.current==2&&epochs.suspended.size()==2);
+            // Exercise the actual generated two-consume equality pair
+            // at a synthetic intermediate state. This is a local rule
+            // regression, not an admitted source activation.
+            {
+                namespace W=dashi::fractran::wide;
+                const auto& table=l.base.rules;
+                bool found=false;
+                for(std::size_t i=0;i+1<table.rules.size();++i){
+                    const auto& r=table.rules[i];const auto& back=table.rules[i+1];
+                    if(r.delta.size()!=2||!r.delta[0].consume||!r.delta[1].consume||
+                       r.delta[0].count!=1||r.delta[1].count!=1||r.delta[0].lane==r.delta[1].lane||
+                       back.source!=r.target||back.target!=r.source||!back.delta.empty())continue;
+                    G::State probe{r.source,std::vector<dashi::fractran::Counter>(table.scratch+1)};
+                    const Nat huge=Nat(1)<<4096;
+                    probe.lanes[r.delta[0].lane]=W::counter<dashi::fractran::Counter>(huge);
+                    probe.lanes[r.delta[1].lane]=W::counter<dashi::fractran::Counter>(huge+1);
+                    W::Segment w{{i,i+1},huge};
+                    if(!W::cycleShape(table,probe,w,true))continue;
+                    assert(!W::count(table,probe,w)&&W::count(table,probe,w,true)==huge);
+                    auto out=W::certify(table,probe,w,G::scan,true);assert(out);
+                    assert(out->lanes[r.delta[0].lane].empty()&&out->lanes[r.delta[1].lane]==G::word(1));
+                    auto a=W::reopen(table,probe,w,2*huge-1,G::scan,true);
+                    assert(a&&G::scan(table,*a).second==out);
+                    ++w.repeats;assert(!W::certify(table,probe,w,G::scan,true));
+                    found=true;break;
+                }
+                assert(found);
+            }
+
             const auto rank=dashi::fractran::wide::value(s.lanes[l.stack]);
             for(unsigned owner:{0u,1u,2u,3u,255u})for(unsigned holder:{1u,2u,3u})
             for(unsigned value:{0u,42u,255u,256u}){
@@ -172,16 +201,21 @@ int main(int argc,char** argv){
                     initial.lanes[lane]=dashi::fractran::wide::counter<Counter>(Nat(v));
                 };
                 put(p.owner,owner);put(p.holder,holder);put(p.edit.value,value);
-                auto cur=initial;Nat clock=0;std::size_t count=0;
-                while(cur.pc!=p.edit.success&&cur.pc!=p.edit.failure){
-                    assert(++count<100000);
-                    auto e=G::scan(l.base.rules,cur);assert(e.second&&e.first+1<l.base.rules.rules.size());
-                    dashi::fractran::wide::Segment w{{e.first,e.first+1},1};
-                    if(auto n=dashi::fractran::wide::count(l.base.rules,cur,w);n&&*n>0)w.repeats=*n;
-                    auto out=dashi::fractran::wide::certify(l.base.rules,cur,w,G::scan);assert(out);
-                    auto first=dashi::fractran::wide::reopen(l.base.rules,cur,w,Nat(1),G::scan);
-                    assert(first&&first==e.second);
-                    clock+=2*w.repeats;assert(clock<=budget);cur=std::move(*out);
+                const auto run=L::runReceiver(l,initial,p.edit.success,p.edit.failure,budget);
+                assert(run&&run->clock>0);
+                const auto& cur=run->endpoint;
+                if(owner==0&&holder==2&&value==42){
+                    const auto legacy=L::runReceiver(l,initial,p.edit.success,p.edit.failure,budget,false);
+                    assert(legacy&&legacy->endpoint==cur&&legacy->clock==run->clock);
+                    assert(legacy->segments.size()>=run->segments.size());
+                    const Nat k=run->clock/2;
+                    const auto a=L::receiverPoint(l,initial,p.edit.success,p.edit.failure,*run,k);
+                    const auto b=L::receiverPoint(l,initial,p.edit.success,p.edit.failure,*run,k+1);
+                    assert(a&&b&&G::scan(l.base.rules,*a).second==b);
+                    assert(L::receiverPoint(l,initial,p.edit.success,p.edit.failure,*run,run->clock)==cur);
+                    assert(!L::runReceiver(l,initial,p.edit.success,p.edit.failure,run->clock-1));
+                    auto bad=*run;++bad.clock;
+                    assert(!L::receiverPoint(l,initial,p.edit.success,p.edit.failure,bad,0));
                 }
                 const auto depth=L::ownerDepth(epochs,Nat(owner));
                 std::optional<Nat> expected;
