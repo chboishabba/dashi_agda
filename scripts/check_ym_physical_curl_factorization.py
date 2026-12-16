@@ -23,6 +23,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SQUARE = ROOT / "DASHI/Physics/YangMills/BalabanP408WilsonFeatureGramIdentificationExact.agda"
 DECOMPOSITION = ROOT / "DASHI/Physics/YangMills/BalabanP408WilsonBackgroundCurlDecompositionExact.agda"
 TERMINAL_BIDI = ROOT / "DASHI/Physics/YangMills/BalabanP408WilsonTerminalHessianBidiExact.agda"
+OPERATOR_MATRIX = ROOT / "DASHI/Physics/YangMills/BalabanP33PhysicalOperatorMatrixRepresentationExact.agda"
 for marker in (
     "record PhysicalWilsonTransferCurlSquare",
     "transferFeatureCostIsP408Gram",
@@ -64,6 +65,15 @@ for marker in (
     "selectedP408TerminalHessianBidi",
 ):
     assert marker in TERMINAL_BIDI.read_text(), marker
+
+for marker in (
+    "record PhysicalLinearOperator",
+    "operatorMatrixApplyExact",
+    "record PhysicalQuadraticOperator",
+    "energyIsMatrixQuadratic",
+    "quadraticOperatorToPhysicalMatrixHessian",
+):
+    assert marker in OPERATOR_MATRIX.read_text(), marker
 
 # A two-dimensional periodic slice is sufficient for the exact factorization
 # check and keeps the diagnostic small. The Agda carrier is the six-plane
@@ -121,4 +131,5 @@ print("PASS: bidi middle derives transfer acceptance from exact cost equality")
 print("PASS: indexed curl floor and seam response welds are present")
 print("PASS: non-flat Wilson energy is represented as curl plus signed defect")
 print("PASS: P.408 transfer square has an explicit P.33 terminal-Hessian BIDI junction")
+print("PASS: finite physical Hessian operator has an explicit matrix realization")
 print("OPEN: no P.408 transfer-feature-to-curl intertwining assumed")

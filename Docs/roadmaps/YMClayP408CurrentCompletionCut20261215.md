@@ -2333,6 +2333,16 @@ literal jet as one object.  The only remaining input at this junction is the
 explicit calibrated-matrix-energy equals selected-literal-Hessian equality;
 the adapter does not duplicate or weaken that requirement.
 
+The finite representation side is now implemented in
+`BalabanP33PhysicalOperatorMatrixRepresentationExact.agda`.  Its
+`operatorMatrixApplyExact` theorem uses the existing literal Kronecker basis
+and selector, while `quadraticOperatorToPhysicalMatrixHessian` constructs the
+matrix Hessian consumed by the P.408 calibration from a physical quadratic
+operator.  The remaining physical producer is therefore sharply typed: it
+must supply the actual Hessian operator, its basis expansion, the equality of
+its quadratic form with the selected literal jet, and the P.33 floor.  No
+arbitrary matrix or free scalar can satisfy the route by naming alone.
+
 ### Bidi middle compiler — current continuation
 
 `BalabanP408PhysicalWilsonReserveReductionExact.agda` now exposes
