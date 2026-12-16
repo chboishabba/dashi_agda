@@ -237,6 +237,26 @@ passes. No normalization by the response is silently assumed; the missing
 step remains identification of the complete CSK10 seam score with this Ward
 span on the moving witness.
 
+## Conditional span bridge and negative control
+
+The PR source defines the physical multiplier as `O = Σ c_p O_p`, but CSK10
+uses the conditional score `g(x,y) = (K'_0)^L(x,y) / K^L(x,y)` with both
+half-endpoints and every interior insertion. These are different objects
+until a conditional span theorem is supplied. The sibling Lean surface now
+records this exact boundary in `CSK10PhysicalInsertionSpanBridge`: it requires
+both `scoreInElementaryPlaquetteSpan` and `conditionalInsertionIdentity`, then
+transports the same `D`, response, probe variance, Gram cost, and residual
+budget into the source-faithful alpha/beta Ward route.
+
+The exact receipt
+[`check_ym_csk10_seam_span_bridge.py`](../../scripts/check_ym_csk10_seam_span_bridge.py)
+replays the `L=2` insertion formula on a positive three-state kernel. Its
+conditional score has a nonzero rectangle defect, so it is not endpoint
+additive even though `O` is diagonal. This is a diagnostic negative control:
+it does not refute the full elementary-plaquette span, but it rules out the
+shortcut that identifies the conditional score with endpoint action scores by
+notation alone.
+
 ## Backward edge
 
 The GB1 receiver supplies the slow-witness asymptotic

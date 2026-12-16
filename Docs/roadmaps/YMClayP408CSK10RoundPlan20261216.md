@@ -418,6 +418,32 @@ control. Thus the remaining analytic target is now a concrete score-covector
 visibility estimate on the literal moving witness; no inverse theorem or P33
 Hessian relabelling is being substituted.
 
+## CSK10 conditional-span weld
+
+The latest source audit fixes the direction of the remaining P0 task. The PR
+definition `O = Σ c_p O_p` concerns the unconditioned spatial multiplier. The
+actual CSK10 seam score is the entrywise quotient of the complete Wilson
+insertion kernel by `K^L`, so interior insertions, half-endpoints, and moving
+marks can create components not represented by endpoint action scores.
+
+The typed middle object is now
+`CSK10PhysicalInsertionSpanBridge` in
+`../dashi_lean4/YangMills/CSK10/P408CSK10Bidi.lean`. It accepts the two
+requirements needed by the bidi route: (i) the complete conditional score is
+in the elementary-plaquette Ward span, and (ii) the insertion identity is for
+the same marked normalization. Its quantitative fields then feed the general
+`(alpha^2/beta)D` Ward floor and the existing GB3 receiver without changing
+`D = M + epsilon`.
+
+The finite receipt
+[`check_ym_csk10_seam_span_bridge.py`](../../scripts/check_ym_csk10_seam_span_bridge.py)
+is a negative control against endpoint-additive substitution. It passes the
+exact insertion formula and exhibits a nonzero rectangle defect in a positive
+three-state example. Therefore the next physical proof must establish the
+full conditional elementary-plaquette span, not merely rewrite `O` as a
+plaquette sum. The bridge remains uninhabited until that estimate and the
+relative residual budget are proved.
+
 ## Closest existing lower-bound route
 
 The strongest currently available lower-bound geometry is the selected P33
