@@ -1,0 +1,338 @@
+{
+  "entry": "7a734b49d5f6ac52022f32cc25cc2463aa1274ca",
+  "seed": 370,
+  "sourceFingerprint": 2953556593,
+  "scope": "Original exact-cover feasibility on independently reconstructed inherited live banks, not arbitrary added signed constraints. Previous 82 clauses used only for historical trace replay; later 49 common-payment clauses not required by new original-only receiver. All actual complete layers checked at collection. Additional whole-archive replay timed out; no count from that attempt. Broad affine campaigns timed out; final matched sample root+8 smallest full scopes and root+all9 conditioned. Node/transition/wall caps do not bound all preprocessing, replay, archive or development costs.",
+  "baseline": {
+    "stateCap": 2048,
+    "transitionCap": 60000,
+    "secondsPerCall": 2,
+    "full": {
+      "scopes": 83,
+      "refused": [
+        0,
+        2,
+        1
+      ],
+      "unknown": [
+        83,
+        81,
+        82
+      ],
+      "greedyRefused": [
+        {
+          "node": 9999,
+          "choice": 98
+        },
+        {
+          "node": 9999,
+          "choice": 181
+        }
+      ]
+    },
+    "conditioned": {
+      "scopes": 10,
+      "refused": [
+        0,
+        4,
+        4
+      ],
+      "unknown": [
+        10,
+        6,
+        6
+      ],
+      "greedyRefused": [
+        {
+          "node": 9999,
+          "choice": 91
+        },
+        {
+          "node": 9999,
+          "choice": 109
+        },
+        {
+          "node": 9998,
+          "choice": 218
+        },
+        {
+          "node": 9993,
+          "choice": 241
+        }
+      ]
+    },
+    "order": [
+      "forward-natural",
+      "forward-greedy",
+      "bidi-greedy"
+    ],
+    "scopeNote": "Six distinct refusals, not asserted novel relative to longer historical campaigns; earlier one-node unit comparison refused three conditioned and zero full."
+  },
+  "affineSample": {
+    "stateCap": 1024,
+    "transitionCap": 30000,
+    "secondsPerCall": 2,
+    "order": [
+      "forward-natural",
+      "forward-greedy",
+      "bidi-greedy",
+      "forward-greedy-affine",
+      "bidi-greedy-affine"
+    ],
+    "full": {
+      "scopes": 9,
+      "refused": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "affineRejected": [
+        58,
+        58
+      ]
+    },
+    "conditioned": {
+      "scopes": 10,
+      "refused": [
+        0,
+        4,
+        4,
+        4,
+        4
+      ],
+      "affineRejected": [
+        16,
+        4
+      ]
+    }
+  },
+  "actualLayerReplay": {
+    "runs": 376,
+    "REFUSED": 31,
+    "UNKNOWN": 345,
+    "WITNESS": 0,
+    "completeLayers": 9169,
+    "transitionChecks": 3265401,
+    "affineChecks": 182792,
+    "work": 5224594,
+    "affineRejected": 136,
+    "scope": "Includes two rank-aware root runs and repeat policies; not unique refusals."
+  },
+  "rankProfiles": {
+    "full": {
+      "natural": [
+        154,
+        153
+      ],
+      "greedy": [
+        121,
+        121
+      ],
+      "rank": [
+        126,
+        123
+      ]
+    },
+    "conditioned": {
+      "natural": [
+        117,
+        111
+      ],
+      "greedy": [
+        78,
+        78
+      ],
+      "rank": [
+        83,
+        79
+      ]
+    },
+    "fields": [
+      "maxPhysicalWidth",
+      "maxAffineDimension"
+    ],
+    "fullRank": 192,
+    "conditionedRank": 165
+  },
+  "rankRoot": {
+    "full": {
+      "greedy": {
+        "gap": 147,
+        "work": 17171
+      },
+      "rank": {
+        "gap": 115,
+        "work": 4051,
+        "peak": 432,
+        "basisColumns": 45380
+      }
+    },
+    "conditioned": {
+      "greedy": {
+        "gap": 117,
+        "work": 9702
+      },
+      "rank": {
+        "gap": 87,
+        "work": 9321,
+        "peak": 900,
+        "basisColumns": 23962
+      }
+    },
+    "status": "UNKNOWN both, no all-in speedup",
+    "cap": "1024 masks, 30000 attempts, 5s rank policy vs 2s greedy; neither hit wall guard in these root transitions"
+  },
+  "middle": {
+    "scope": "Nominal 10M Z3 rlimit/12s wall guard per call; physical/direct runs predate extra verification within final entrypoint (verified externally), compressed runs final source. No independently verified SAT refusal.",
+    "full": {
+      "direct": {
+        "clauses": 7110,
+        "status": "UNKNOWN"
+      },
+      "greedyPhysical": {
+        "diagramNodes": 5567,
+        "clauses": 28989,
+        "status": "UNKNOWN"
+      },
+      "rankPhysical": {
+        "diagramNodes": 3711,
+        "clauses": 22201,
+        "status": "UNKNOWN"
+      },
+      "greedyChart": {
+        "diagramNodes": 990,
+        "clauses": 11064,
+        "chartBits": 44,
+        "physicalBits": 75,
+        "status": "UNKNOWN",
+        "rlimit": 4928507
+      },
+      "rankChart": {
+        "diagramNodes": 250,
+        "clauses": 8618,
+        "chartBits": 30,
+        "physicalBits": 111,
+        "status": "UNKNOWN",
+        "rlimit": 4358141
+      }
+    },
+    "conditioned": {
+      "direct": {
+        "clauses": 2421,
+        "status": "UNSAT_UNVERIFIED"
+      },
+      "greedyPhysical": {
+        "diagramNodes": 12551,
+        "clauses": 52389,
+        "status": "UNKNOWN"
+      },
+      "rankPhysical": {
+        "diagramNodes": 12549,
+        "clauses": 52672,
+        "status": "UNKNOWN"
+      },
+      "greedyChart": {
+        "diagramNodes": 893,
+        "clauses": 6191,
+        "chartBits": 33,
+        "physicalBits": 69,
+        "status": "UNSAT_UNVERIFIED",
+        "rlimit": 2684235
+      },
+      "rankChart": {
+        "diagramNodes": 432,
+        "clauses": 4516,
+        "chartBits": 28,
+        "physicalBits": 101,
+        "status": "UNSAT_UNVERIFIED",
+        "rlimit": 2507197
+      }
+    }
+  },
+  "controls": {
+    "frontier": {
+      "sources": 300,
+      "subsets": 354130,
+      "comparisons": 3600,
+      "positive": 1428,
+      "refusal": 2172,
+      "zeroWork": 3600,
+      "completeLayers": 8458,
+      "transitionChecks": 20237,
+      "affineChecks": 3595
+    },
+    "middle": {
+      "sources": 120,
+      "subsets": 196202,
+      "comparisons": 360,
+      "middleCalls": 126,
+      "positive": 138,
+      "frontierRefusal": 195,
+      "unsatUnverified": 27,
+      "diagramAssignments": 549,
+      "chartAssignments": 240
+    },
+    "cycles": {
+      "rows": [
+        6,
+        12,
+        24,
+        48,
+        96,
+        192,
+        384
+      ],
+      "physicalWidth": 4,
+      "affineDimension": 2,
+      "peakStates": 3,
+      "allWitness": true
+    },
+    "cubicBipartite": {
+      "rows": [
+        48,
+        96,
+        192
+      ],
+      "width": [
+        19,
+        30,
+        57
+      ],
+      "dimension": 1,
+      "peakStates": 2,
+      "affineRejected": [
+        10,
+        16,
+        34
+      ],
+      "allWitness": true
+    },
+    "blocks": {
+      "rows": 72,
+      "columns": 240,
+      "blocks": 12,
+      "covers": "10^12",
+      "peak": 10,
+      "duplicates": 108,
+      "work": 1284
+    },
+    "mutationsRejected": [
+      "missing complete-layer mask",
+      "capped-root refusal promotion"
+    ]
+  },
+  "blobs": {
+    "receiver": "f1eb8ee3186515e4efd43d856af6f217c0914b77",
+    "campaign": "3be6dcf60c0b5b4b55ab9e5dfb5938aa4b4328b8",
+    "rank": "c6cfa59555ce85c3423361641a82830992f90b2c",
+    "weld": "c3a483721fe97eb23e417a27c1ac52ef2c33a1f6",
+    "visual": "9b3897fd48eddfb1419e0e781de960a624de0226",
+    "agda": "74928840960cbdf521e207fc00a4a9ceb6bf4938"
+  },
+  "C1": "OPEN",
+  "C2": "PARTIAL",
+  "original64": "OPEN",
+  "agda": "sourceWritten; kernel not run"
+}

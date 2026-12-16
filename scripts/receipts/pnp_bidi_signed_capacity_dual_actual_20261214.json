@@ -1,0 +1,183 @@
+{
+  "sourceHead": "614008f67fa32c072aa6a5efcbfb69ac752306a9",
+  "implementation": "bce2ba0874b7792022962d0e550417887412aa90",
+  "scope": "Code-mode execution; original shuffled incidence fingerprints verified, no generator partition identity supplied. Fixed replay 75 prior UNKNOWN and 16 prior CORE controls; per-query30M cap, numerical proposal exact checked, no adaptive acquisition or machine clock.",
+  "results": [
+    {
+      "seed": 369,
+      "fingerprint": 1802515415,
+      "queries": 36,
+      "row": 0,
+      "clique": 0,
+      "unit": 0,
+      "witness": 0,
+      "open": 32,
+      "capped": 4,
+      "work": 972782957,
+      "oldWork": 16817164,
+      "cores": [],
+      "controls": [
+        {
+          "attempt": 0,
+          "index": 0,
+          "prior": "CORE",
+          "status": "CORE",
+          "kind": "unit",
+          "work": 80579,
+          "width": 9
+        },
+        {
+          "attempt": 0,
+          "index": 1,
+          "prior": "CORE",
+          "status": "CORE",
+          "kind": "unit",
+          "work": 93573,
+          "width": 9
+        },
+        {
+          "attempt": 0,
+          "index": 2,
+          "prior": "CORE",
+          "status": "CORE",
+          "kind": "unit",
+          "work": 93222,
+          "width": 9
+        },
+        {
+          "attempt": 0,
+          "index": 3,
+          "prior": "CORE",
+          "status": "CORE",
+          "kind": "unit",
+          "work": 93240,
+          "width": 9
+        },
+        {
+          "attempt": 0,
+          "index": 4,
+          "prior": "CORE",
+          "status": "CORE",
+          "kind": "unit",
+          "work": 93258,
+          "width": 15
+        },
+        {
+          "attempt": 0,
+          "index": 5,
+          "prior": "CORE",
+          "status": "CORE",
+          "kind": "unit",
+          "work": 92057,
+          "width": 15
+        },
+        {
+          "attempt": 0,
+          "index": 6,
+          "prior": "CORE",
+          "status": "CORE",
+          "kind": "unit",
+          "work": 90703,
+          "width": 15
+        },
+        {
+          "attempt": 0,
+          "index": 7,
+          "prior": "CORE",
+          "status": "CORE",
+          "kind": "unit",
+          "work": 89072,
+          "width": 29
+        }
+      ]
+    },
+    {
+      "seed": 370,
+      "fingerprint": 2953556593,
+      "queries": 39,
+      "row": 0,
+      "clique": 0,
+      "unit": 0,
+      "witness": 0,
+      "open": 19,
+      "capped": 20,
+      "work": 1056332021,
+      "oldWork": 18440175,
+      "cores": [],
+      "controls": [
+        {
+          "attempt": 0,
+          "index": 0,
+          "prior": "CORE",
+          "status": "CORE",
+          "kind": "unit",
+          "work": 77005,
+          "width": 9
+        },
+        {
+          "attempt": 0,
+          "index": 1,
+          "prior": "CORE",
+          "status": "CORE",
+          "kind": "unit",
+          "work": 86142,
+          "width": 9
+        },
+        {
+          "attempt": 0,
+          "index": 2,
+          "prior": "CORE",
+          "status": "CORE",
+          "kind": "unit",
+          "work": 84653,
+          "width": 16
+        },
+        {
+          "attempt": 0,
+          "index": 3,
+          "prior": "CORE",
+          "status": "CORE",
+          "kind": "unit",
+          "work": 83683,
+          "width": 30
+        },
+        {
+          "attempt": 0,
+          "index": 4,
+          "prior": "CORE",
+          "status": "CORE",
+          "kind": "unit",
+          "work": 109596,
+          "width": 30
+        },
+        {
+          "attempt": 0,
+          "index": 5,
+          "prior": "CORE",
+          "status": "CORE",
+          "kind": "unit",
+          "work": 106627,
+          "width": 30
+        },
+        {
+          "attempt": 0,
+          "index": 6,
+          "prior": "CORE",
+          "status": "CORE",
+          "kind": "unit",
+          "work": 112505,
+          "width": 36
+        },
+        {
+          "attempt": 0,
+          "index": 7,
+          "prior": "CORE",
+          "status": "CORE",
+          "kind": "unit",
+          "work": 113866,
+          "width": 44
+        }
+      ]
+    }
+  ]
+}

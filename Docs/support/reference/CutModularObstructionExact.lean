@@ -45,4 +45,46 @@ theorem extensionClean {G V : Type*} [DecidableEq V]
   intro C hC hit
   exact posting C hC (newlyContained C P v (clean C hC) hit) hit
 
+
+-- §137: new matches are confined to the coordinate posting and the
+-- active publication difference; retirement introduces no candidate.
+theorem publicationCandidate {V : Type*} [DecidableEq V]
+    (old current : Finset (Finset V)) (P C : Finset V) (v : V)
+    (clean : ∀ D ∈ old, ¬ D ⊆ P)
+    (active : C ∈ current) (hit : C ⊆ insert v P) :
+    v ∈ C ∨ C ∈ current \ old := by
+  classical
+  by_cases prev : C ∈ old
+  · exact Or.inl (newlyContained C P v (clean C prev) hit)
+  · exact Or.inr (Finset.mem_sdiff.mpr ⟨active, prev⟩)
+
+theorem publicationExtensionClean {V : Type*} [DecidableEq V]
+    (old current : Finset (Finset V)) (P : Finset V) (v : V)
+    (clean : ∀ C ∈ old, ¬ C ⊆ P)
+    (posting : ∀ C ∈ current, v ∈ C → ¬ C ⊆ insert v P)
+    (journal : ∀ C ∈ current \ old, ¬ C ⊆ insert v P) :
+    ∀ C ∈ current, ¬ C ⊆ insert v P := by
+  intro C active hit
+  rcases publicationCandidate old current P C v clean active hit with coord | fresh
+  · exact posting C active coord hit
+  · exact journal C fresh hit
+
+theorem retirementClean {V : Type*} [DecidableEq V]
+    (old current : Finset (Finset V)) (P : Finset V)
+    (clean : ∀ C ∈ old, ¬ C ⊆ P) (survives : current ⊆ old) :
+    ∀ C ∈ current, ¬ C ⊆ P := by
+  intro C hC
+  exact clean C (survives hC)
+
+-- Sparse support containment is exactly blockwise containment; empty
+-- blocks impose no condition. No bound on the number of blocks is used.
+theorem blockwiseContainment {V W : Type*} (block : V → W)
+    (C P : Set V) :
+    C ⊆ P ↔ ∀ w : W, ∀ x ∈ C, block x = w → x ∈ P := by
+  constructor
+  · intro h w x hx _
+    exact h hx
+  · intro h x hx
+    exact h (block x) x hx rfl
+
 end DASHI.CutModularObstructionExact

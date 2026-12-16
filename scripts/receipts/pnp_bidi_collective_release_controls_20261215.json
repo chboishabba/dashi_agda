@@ -1,0 +1,12 @@
+{
+  "sources": 300,
+  "subsets": 1843448,
+  "queries": 975,
+  "witnesses": 272,
+  "refusals": 703,
+  "cores": 105,
+  "proofNodes": 2134,
+  "alternatives": 3759,
+  "caps": 300,
+  "tamper": 1
+}

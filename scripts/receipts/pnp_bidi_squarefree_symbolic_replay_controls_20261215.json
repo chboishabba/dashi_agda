@@ -1,0 +1,25 @@
+{
+  "v": {
+    "queries": 480,
+    "proofs": 212,
+    "zero": 279,
+    "positive": 201,
+    "work": 45647,
+    "checks": 3580,
+    "tamper": 1,
+    "caps": 212
+  },
+  "regression": {
+    "sources": 160,
+    "subsets": 431248,
+    "queries": 960,
+    "positive": 426,
+    "zero": 534,
+    "acquired": 111,
+    "refused": 49,
+    "replay": 960,
+    "caps": 160,
+    "overlapCuts": 245,
+    "tamper": 1
+  }
+}

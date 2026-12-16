@@ -1613,3 +1613,217 @@ module PaletteLanguageBoundary where
     backwardXY tri-high tri-high (z , h) = ⊥-elim (rejectEqual tri-high z h)
     backward : Σ TriTruth (λ z → R (patternOf x y z)) → same x y ≡ false
     backward = backwardXY x y
+
+
+-- §141: the affine compatible boundary is a translate of the entire
+-- collective intersection. Reuse exchangeV and differenceMember;
+-- no additional abstract separator carrier or rank postulate.
+module AffineBoundary {n : Nat}
+  (U W : L.F3Subspace (syndromeSpace n))
+  (target base : V n)
+  (baseOK : S.Boundary U W target base) where
+
+  open import Data.Product using (_×_; _,_; proj₁; proj₂)
+
+  Intersection : V n → Set
+  Intersection d = L.Member U d × L.Member W d
+
+  offset : (s : V n) → S.Boundary U W target s →
+    Intersection (minusV s base)
+  offset s ok =
+    differenceMember U (proj₁ ok) (proj₁ baseOK) ,
+    transport (sym exchange)
+      (differenceMember W (proj₂ baseOK) (proj₂ ok))
+    where
+      exchange : minusV s base ≡
+        minusV (minusV target base) (minusV target s)
+      exchange = exchangeV s (minusV target s) base (minusV target base)
+        (trans (restoreV s target) (sym (restoreV base target)))
+
+      transport : ∀ {a b} → a ≡ b → L.Member W a → L.Member W b
+      transport refl h = h
+
+  shiftPair : ∀ {m : Nat} (a b d : V m) →
+    addV (addV a d) (minusV b d) ≡ addV a b
+  shiftPair [] [] [] = refl
+  shiftPair (a ∷ as) (b ∷ bs) (d ∷ ds) =
+    cong₂ _∷_ (trans (sym (F.triAdd-assoc a d
+      (F.triAdd (F.triNeg d) b)))
+      (cong (F.triAdd a) (S.restoreTrit d b)))
+      (shiftPair as bs ds)
+
+  shift : (d : V n) → Intersection d →
+    S.Boundary U W target (addV base d)
+  shift d ok =
+    L.addMember U (proj₁ baseOK) (proj₁ ok) ,
+    transport eq (differenceMember W (proj₂ baseOK) (proj₂ ok))
+    where
+      eq : minusV (minusV target base) d ≡ minusV target (addV base d)
+      eq = S.uniqueRight
+        (trans (shiftPair base (minusV target base) d) (restoreV base target))
+
+      transport : ∀ {a b} → a ≡ b → L.Member W a → L.Member W b
+      transport refl h = h
+
+  reopenLabel : ∀ s → addV base (minusV s base) ≡ s
+  reopenLabel s = restoreV base s
+
+  recoverDirection : ∀ d → minusV (addV base d) base ≡ d
+  recoverDirection d = S.cancelV base d
+
+
+-- §142: retain the collective intersection across different targets.
+-- Only the affine origin changes. This transports FIELD labels, not
+-- Boolean lift evidence; each original section must still be acquired.
+module ReopenAcrossTargets {n : Nat}
+  (U W : L.F3Subspace (syndromeSpace n))
+  (t t′ base base′ : V n)
+  (ok : S.Boundary U W t base)
+  (ok′ : S.Boundary U W t′ base′) where
+
+  module Old = AffineBoundary U W t base ok
+  module New = AffineBoundary U W t′ base′ ok′
+
+  reopen : V n → V n
+  reopen s = addV base′ (minusV s base)
+
+  recover : V n → V n
+  recover s = addV base (minusV s base′)
+
+  reopenCompatible : ∀ s → S.Boundary U W t s →
+    S.Boundary U W t′ (reopen s)
+  reopenCompatible s hs = New.shift (minusV s base) (Old.offset s hs)
+
+  recoverCompatible : ∀ s → S.Boundary U W t′ s →
+    S.Boundary U W t (recover s)
+  recoverCompatible s hs = Old.shift (minusV s base′) (New.offset s hs)
+
+  recoverReopen : ∀ s → recover (reopen s) ≡ s
+  recoverReopen s =
+    trans (cong (addV base) (New.recoverDirection (minusV s base)))
+      (Old.reopenLabel s)
+
+  reopenRecover : ∀ s → reopen (recover s) ≡ s
+  reopenRecover s =
+    trans (cong (addV base′) (Old.recoverDirection (minusV s base′)))
+      (New.reopenLabel s)
+
+-- §143: projected global kernel = the entire cut intersection.
+-- Both directions retain original field preimages; no rank/cardinality
+-- postulate or Boolean-lift assertion. Compose the existing affine
+-- boundary equivalence with this projection of the split source kernel.
+module ProjectedKernelCut {n : Nat} {A B : L.F3Space}
+  (f : L.F3LinearMap A (syndromeSpace n))
+  (g : L.F3LinearMap B (syndromeSpace n)) where
+
+  open import Data.Product using (Σ; _×_; _,_)
+
+  U W : L.F3Subspace (syndromeSpace n)
+  U = L.imageSubspace f
+  W = L.imageSubspace g
+
+  Projection : V n → Set
+  Projection d = Σ (L.Carrier A) (λ x →
+    Σ (L.Carrier B) (λ y →
+      (addV (L.apply f x) (L.apply g y) ≡ S.zeroV n) ×
+      (L.apply f x ≡ d)))
+
+  Intersection : V n → Set
+  Intersection d = L.Member U d × L.Member W d
+
+  toIntersection : ∀ d → Projection d → Intersection d
+  toIntersection d (x , y , eq , lx) =
+    L.imageMember x lx ,
+    transport (S.GlobalComplement.doubleMinusZero d)
+      (differenceMember W (L.zeroMember W) (L.imageMember y ry))
+    where
+      ry : L.apply g y ≡ minusV (S.zeroV n) d
+      ry = trans (S.uniqueRight eq) (cong (minusV (S.zeroV n)) lx)
+
+      transport : ∀ {u v} → u ≡ v → L.Member W u → L.Member W v
+      transport refl h = h
+
+  fromIntersection : ∀ d → Intersection d → Projection d
+  fromIntersection d (L.imageMember x lx , hw)
+    with differenceMember W (L.zeroMember W) hw
+  ... | L.imageMember y ry =
+    x , y , trans (cong₂ addV lx ry) (restoreV d (S.zeroV n)) , lx
+
+  module AtTarget (t base : V n) (baseOK : S.Boundary U W t base) where
+    module Chart = AffineBoundary U W t base baseOK
+
+    ProjectedLabel : V n → Set
+    ProjectedLabel s = Projection (minusV s base)
+
+    project : ∀ s → S.Boundary U W t s → ProjectedLabel s
+    project s h = fromIntersection (minusV s base) (Chart.offset s h)
+
+    reopen : ∀ s → ProjectedLabel s → S.Boundary U W t s
+    reopen s h = transport (Chart.reopenLabel s)
+      (Chart.shift (minusV s base) (toIntersection (minusV s base) h))
+      where
+        transport : ∀ {u v} → u ≡ v →
+          S.Boundary U W t u → S.Boundary U W t v
+        transport refl p = p
+
+
+-- §144: a checked coordinate-separation witness has zero intersection.
+-- Standardization must preserve the original image; this module does
+-- not postulate a rank oracle or certify the numerical producer.
+data CoordinateSeparated144 : ∀ {n} → V n → V n → Set where
+  sepNil144 : CoordinateSeparated144 [] []
+  sepLeft144 : ∀ {n} {xs ys : V n} {y : TriTruth} →
+    CoordinateSeparated144 xs ys →
+    CoordinateSeparated144 (F.triZero ∷ xs) (y ∷ ys)
+  sepRight144 : ∀ {n} {xs ys : V n} {x : TriTruth} →
+    CoordinateSeparated144 xs ys →
+    CoordinateSeparated144 (x ∷ xs) (F.triZero ∷ ys)
+
+equalSeparated144 : ∀ {n} {v : V n} →
+  CoordinateSeparated144 v v → v ≡ S.zeroV n
+equalSeparated144 sepNil144 = refl
+equalSeparated144 (sepLeft144 h) =
+  cong (F.triZero ∷_) (equalSeparated144 h)
+equalSeparated144 (sepRight144 h) =
+  cong (F.triZero ∷_) (equalSeparated144 h)
+
+componentAddZeroRight144 : ∀ {n} (v : V n) →
+  addV v (S.zeroV n) ≡ v
+componentAddZeroRight144 [] = refl
+componentAddZeroRight144 (x ∷ xs) =
+  cong₂ _∷_ (F.triAdd-identityʳ x) (componentAddZeroRight144 xs)
+
+module ZeroWidthChart144 {n : Nat}
+  (U W : L.F3Subspace (syndromeSpace n))
+  (separated : ∀ u v → L.Member U u → L.Member W v →
+    CoordinateSeparated144 u v)
+  (target base : V n) (baseOK : S.Boundary U W target base) where
+
+  open import Data.Product using (proj₁; proj₂)
+  module Chart = AffineBoundary U W target base baseOK
+
+  zeroIntersection : ∀ d → L.Member U d → L.Member W d →
+    d ≡ S.zeroV n
+  zeroIntersection d hu hw = equalSeparated144 (separated d d hu hw)
+
+  uniqueLabel : ∀ s → S.Boundary U W target s → s ≡ base
+  uniqueLabel s ok =
+    trans (sym (Chart.reopenLabel s))
+      (trans (cong (addV base)
+        (zeroIntersection (minusV s base)
+          (proj₁ (Chart.offset s ok)) (proj₂ (Chart.offset s ok))))
+        (componentAddZeroRight144 base))
+
+-- Deleting original columns restricts each of the two images. The
+-- restricted intersection embeds into the old one; dimension/rank
+-- reification and the conditioned integer lift remain separate.
+module RestrictedIntersection144 {n : Nat}
+  (U W U′ W′ : L.F3Subspace (syndromeSpace n))
+  (leftIn : ∀ d → L.Member U′ d → L.Member U d)
+  (rightIn : ∀ d → L.Member W′ d → L.Member W d) where
+
+  open import Data.Product using (_×_; _,_; proj₁; proj₂)
+
+  embed : ∀ d → L.Member U′ d × L.Member W′ d →
+    L.Member U d × L.Member W d
+  embed d h = leftIn d (proj₁ h) , rightIn d (proj₂ h)

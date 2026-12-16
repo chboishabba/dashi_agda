@@ -505,3 +505,53 @@ module FunctionalPort where
   pad-forced true false true ()
   pad-forced true true false h = refl , refl
   pad-forced true true true ()
+
+
+------------------------------------------------------------------------
+-- Guarded productive repair: actual Cook source substitution for a
+-- retained XOR mask. The corresponding CNF literal implementation
+-- checks guarded clause implications and F3 contribution separately.
+-- This is the concrete syntax/evaluation weld, not uniform acquisition.
+------------------------------------------------------------------------
+module GuardedXorRepair (mask : Nat → Bool) where
+  toggleBit : Bool → Bool → Bool
+  toggleBit false b = b
+  toggleBit true b = Cook.notBool b
+
+  toggleInvolutive : ∀ a b → toggleBit a (toggleBit a b) ≡ b
+  toggleInvolutive false b = refl
+  toggleInvolutive true false = refl
+  toggleInvolutive true true = refl
+
+  applyMask : Cook.Assignment → Cook.Assignment
+  applyMask x k = toggleBit (mask k) (x k)
+
+  maskInvolutivePointwise : ∀ x k → applyMask (applyMask x) k ≡ x k
+  maskInvolutivePointwise x k = toggleInvolutive (mask k) (x k)
+
+  pullback : Source → Source
+  pullback (Cook.formulaVar k) with mask k
+  ... | false = Cook.formulaVar k
+  ... | true = Cook.negate (Cook.formulaVar k)
+  pullback (Cook.constant b) = Cook.constant b
+  pullback (Cook.negate f) = Cook.negate (pullback f)
+  pullback (Cook.conjunction f g) = Cook.conjunction (pullback f) (pullback g)
+  pullback (Cook.disjunction f g) = Cook.disjunction (pullback f) (pullback g)
+
+  pullbackExact : ∀ f x →
+    Cook.evaluate (pullback f) x ≡ Cook.evaluate f (applyMask x)
+  pullbackExact (Cook.formulaVar k) x with mask k
+  ... | false = refl
+  ... | true = refl
+  pullbackExact (Cook.constant b) x = refl
+  pullbackExact (Cook.negate f) x rewrite pullbackExact f x = refl
+  pullbackExact (Cook.conjunction f g) x
+    rewrite pullbackExact f x | pullbackExact g x = refl
+  pullbackExact (Cook.disjunction f g) x
+    rewrite pullbackExact f x | pullbackExact g x = refl
+
+  untouched : ∀ x k → mask k ≡ false → applyMask x k ≡ x k
+  untouched x k h rewrite h = refl
+
+  flipped : ∀ x k → mask k ≡ true → applyMask x k ≡ Cook.notBool (x k)
+  flipped x k h rewrite h = refl

@@ -1,0 +1,99 @@
+{
+  "seed": 370,
+  "fingerprint": 2953556593,
+  "scope": "Same fixed source/incumbent, no generator labels, imported proofs replayed before use. Equal node cap, not equal all-in work.",
+  "results": [
+    {
+      "mode": "anchor",
+      "depth": 8,
+      "status": "REFUSED_AT_DEPTH",
+      "T": {
+        "nodes": 1073,
+        "choices": 25919,
+        "proofEdges": 8336,
+        "guards": 1040,
+        "exactHits": 0,
+        "guardHits": 33,
+        "guardChecks": 51448,
+        "guardWords": 10014,
+        "maxDepth": 5,
+        "cap": 40000,
+        "depth": 8,
+        "imported": 0,
+        "importEdges": 0,
+        "eligibleImported": 0,
+        "importHits": 0
+      },
+      "replay": {
+        "guards": 1040,
+        "edges": 8336
+      },
+      "root": {
+        "kind": "refused",
+        "id": 1039
+      },
+      "limitCounts": {
+        "8": 1040
+      },
+      "rootLimit": 8
+    },
+    {
+      "mode": "anchor",
+      "depth": 16,
+      "status": "UNKNOWN",
+      "T": {
+        "nodes": 30000,
+        "choices": 1487327,
+        "proofEdges": 229105,
+        "guards": 28581,
+        "exactHits": 0,
+        "guardHits": 1410,
+        "guardChecks": 9742935,
+        "guardWords": 535126,
+        "maxDepth": 12,
+        "cap": 30000,
+        "depth": 16,
+        "imported": 0,
+        "importEdges": 0,
+        "eligibleImported": 0,
+        "importHits": 0
+      },
+      "replay": {
+        "guards": 28581,
+        "edges": 229105
+      },
+      "root": {
+        "kind": "unknown"
+      }
+    },
+    {
+      "mode": "anchor",
+      "depth": 16,
+      "status": "UNKNOWN",
+      "T": {
+        "nodes": 30000,
+        "choices": 1487327,
+        "proofEdges": 229105,
+        "guards": 28581,
+        "exactHits": 0,
+        "guardHits": 1410,
+        "guardChecks": 9742935,
+        "guardWords": 535126,
+        "maxDepth": 12,
+        "cap": 30000,
+        "depth": 16,
+        "imported": 1040,
+        "importEdges": 8336,
+        "eligibleImported": 0,
+        "importHits": 0
+      },
+      "replay": {
+        "guards": 29621,
+        "edges": 237441
+      },
+      "root": {
+        "kind": "unknown"
+      }
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "T": {
+    "sources": 400,
+    "subsets": 937796,
+    "queries": 1200,
+    "refusals": 957,
+    "witnesses": 179,
+    "unknown": 64,
+    "odd": 19,
+    "row": 877,
+    "scc": 61,
+    "globalChecks": 593,
+    "capChecks": 1200,
+    "tamper": 1
+  },
+  "gap": {
+    "status": "REFUSED",
+    "T": {
+      "work": 30,
+      "phaseCount": 1,
+      "pairRows": 6,
+      "phaseColumns": 4,
+      "rows": 0,
+      "projections": 0,
+      "arcs": 0,
+      "checks": 0,
+      "unsupported": 0
+    },
+    "cert": {
+      "kind": "odd",
+      "V": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rows": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  },
+  "strict": {
+    "C": [
+      [
+        6,
+        7,
+        1
+      ],
+      [
+        8,
+        3,
+        7
+      ],
+      [
+        1,
+        3,
+        5
+      ],
+      [
+        2,
+        6,
+        0
+      ],
+      [
+        4,
+        6,
+        0
+      ],
+      [
+        0,
+        2,
+        7
+      ],
+      [
+        8,
+        4,
+        5
+      ],
+      [
+        3,
+        8,
+        4
+      ]
+    ],
+    "n": 9,
+    "pins": [],
+    "bank": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7
+    ],
+    "cert": {
+      "kind": "scc",
+      "V": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7
+      ],
+      "rows": [
+        0,
+        2,
+        4,
+        5,
+        7,
+        3,
+        8
+      ],
+      "paths": [
+        [
+          {
+            "from": 0,
+            "to": 1,
+            "clause": {
+              "r": 3,
+              "forbid": [
+                0
+              ]
+            }
+          }
+        ],
+        [
+          {
+            "from": 1,
+            "to": 0,
+            "clause": {
+              "r": 8,
+              "forbid": [
+                1
+              ]
+            }
+          }
+        ]
+      ]
+    }
+  }
+}

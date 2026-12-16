@@ -1,0 +1,154 @@
+{
+  "sourceHead": "7b8ec4d1d7e61b39458aac12f4fdfafd71aaa4f9",
+  "sourceFingerprint": 2953556593,
+  "seed": 370,
+  "scope": "Container-local reference; graceful interruption, not crash-atomic. All search arms charged separately. No kernel, native workstation, CI, full witness or C1/C2 promotion.",
+  "runs": [
+    {
+      "name": "reopened",
+      "status": "UNKNOWN",
+      "nodes": 3000000,
+      "memoHits": 0,
+      "rowScans": 230714169,
+      "loaded": 297937,
+      "kept": 73603,
+      "dropped": 224334,
+      "loadChecks": 1245920,
+      "newProofNodes": 2999968,
+      "totalProofNodes": 3073571,
+      "outputBytes": 86059988
+    },
+    {
+      "name": "continuation",
+      "status": "UNKNOWN",
+      "nodes": 3000000,
+      "memoHits": 11,
+      "rowScans": 231913031,
+      "loaded": 3073571,
+      "kept": 3073571,
+      "dropped": 0,
+      "loadChecks": 20600210,
+      "newProofNodes": 2999960,
+      "totalProofNodes": 6073531,
+      "outputBytes": 170058868,
+      "wallSeconds": 16.71,
+      "peakKiB": 609264
+    },
+    {
+      "name": "full-incumbent",
+      "status": "UNKNOWN",
+      "nodes": 3000000,
+      "rowScans": 223837782,
+      "newProofNodes": 2999965,
+      "outputBytes": 83999020
+    },
+    {
+      "name": "full-incumbent-plus-clause",
+      "status": "UNKNOWN",
+      "nodes": 3000000,
+      "rowScans": 224059449,
+      "newProofNodes": 2999950,
+      "outputBytes": 83998600
+    }
+  ],
+  "lifts": [
+    {
+      "records": 3073571,
+      "incidenceChecks": 20600210,
+      "discharges": 3049057,
+      "frontierRoots": 24514,
+      "rootRefused": false,
+      "globalDistinctFrontier": 13274,
+      "rootBlocked": 0,
+      "checkpointSha256": "f980ef51eb094e879cc7f18350002f792bd628d27be2382f57199c55dc17eb2f",
+      "wallSeconds": 11.109862133999968
+    },
+    {
+      "records": 6073531,
+      "incidenceChecks": 40705665,
+      "discharges": 6049017,
+      "frontierRoots": 24514,
+      "rootRefused": false,
+      "globalDistinctFrontier": 13274,
+      "rootBlocked": 0,
+      "checkpointSha256": "cf4c28355a03f3ebb89a8ddc3b406e5ffa4ca1d15880d0fe4c3a2ee792ca4707",
+      "wallSeconds": 16.78674295199994,
+      "peakKiB": 1475396
+    }
+  ],
+  "frontierChanges": {
+    "removed": 11,
+    "added": 11
+  },
+  "narrow": {
+    "records": 6073531,
+    "incidenceChecks": 40705665,
+    "discharges": 6049017,
+    "distinctLiveWidthAtMost4": 6,
+    "additionalProjectedDomains": 0
+  },
+  "pull": {
+    "active": 375,
+    "projected": 24514,
+    "uniqueProjected": 13287,
+    "rounds": 2,
+    "intersections": 78042,
+    "excluded": [
+      289
+    ],
+    "reason": [
+      "row",
+      143
+    ],
+    "rootRefused": false
+  },
+  "rowOnly": {
+    "uniqueProjected": 165,
+    "intersections": 2247,
+    "excluded": [
+      289
+    ],
+    "rootRefused": false
+  },
+  "localProjection": {
+    "states": 2471,
+    "rowDead": 1405,
+    "nonRowRefusals": 0,
+    "clauseChecks": 14150084
+  },
+  "controls": {
+    "sources": 500,
+    "subsets": 396074,
+    "verifiedRecords": 400,
+    "globalDemands": 400,
+    "transferAccepted": 272,
+    "transferRejected": 128,
+    "unknown": 31,
+    "refused": 333,
+    "witness": 136,
+    "exclusions": 506
+  },
+  "comparators": {
+    "milp": "12-second limit, no primal witness",
+    "walkBaseline": {
+      "flips": 5000000,
+      "checks": 62420544,
+      "restarts": 24,
+      "bestBad": 2,
+      "status": "UNKNOWN"
+    },
+    "walkPressure": {
+      "flips": 5000000,
+      "checks": 62378991,
+      "restarts": 24,
+      "bestBad": 2,
+      "status": "UNKNOWN"
+    }
+  },
+  "totalSearchNodes": 12000000,
+  "totalSearchRowScans": 910524431,
+  "totalImportChecks": 21846130,
+  "totalProducedCheckpointBytes": 424116476,
+  "C1": "OPEN",
+  "C2": "PARTIAL"
+}

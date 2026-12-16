@@ -1,0 +1,24 @@
+# §156 — Live-interval storage reuse on the unchanged fixed acquisition tape
+
+2026-12-10. Reuse §151 live-frontier retirement, §153 original history, §154 compact exact-one ingress, §155 fixed owner machine and its packed guard. Donor inspiration: Blaze PR #1593 private-stage composition and first source boundary (11781586), RH three-phase factorization (Agda #1559 ab7390dd): retain the observation while factoring intermediate representation. Neither donor supplies a complexity theorem. Standard interval partitioning/live-range allocation (classical register allocation), no priority claim. Research direction Johl Brown, agent-assisted source. No CI, subagents or merge.
+
+For original column v with nonempty support S(v), owner is min S(v). Sort distinct owners; retain every original column identity, plus skip at each group. For each original row r define first f(r) and last l(r) group incident to it. At stage g the active fibre A_g consists of rows f(r) <= g <= l(r). Allocate a physical slot at birth, release only AFTER the last group. Closed intervals that overlap must occupy different slots. Greedy free-slot reuse gives W=max_g |A_g|: a new slot is allocated only when all previous slots are occupied at that instant; conversely simultaneous rows require distinct slots. A row keeps its slot throughout its lifetime.
+
+Invariant: at entry all covered rows are active, and not-yet-born rows are zero. A successful original guard (owner condition, no overlap, all retiring rows paid) sets covered to union with selected support restricted to future rows. Every nonzero output is in A_g intersect A_(g+1). Thus physical identity copy carries the exact next entry, including zero at recycled slots. Rows omitted from A_g have no incidence or retirement at g and have zero coverage. Their dense old-zero digit writes zero. For active rows copy the actual §155 trit semantics, for inactive slots use flag 1 (old zero writes zero, old one rejects). This establishes original guard/commit equality on the admitted invariant; rollback stores old bits in the same-stage alternative record, and child restoration is unchanged. Same-stage memo key equality recovers all covered live rows, with future unborn rows zero. The witness consumer may reuse an exhausted suffix; this is NOT equality or reconstruction of original histories.
+
+The existing §155 machine is unchanged (77 active states, 3 terminals, 56 symbols, 4312 rules). Same tape symbols, same control table. Only host preparation of bank and guard width changes. For R original rows, V columns, G owner groups, memo wire size exactly 2+G(W+3)+(V+G)(W+1). Original mask verifier still sees R and V, not slots. Host mask materialization, ingress, setup, audit and output verification remain outside the literal clock. The independent qualification oracle uses dense preparation, hence is not the proposed sparse original-time algorithm. This is interval-width dense packing, not fully sparse arbitrary-address lowering. W can be R and a DFS can explore exponentially many prefixes; no universal polynomial guarantee.
+
+[Actual checker](../../scripts/check_pnp_interval_owner_tape_20261210.js), final tested implementation c66e3e48. Executed exact fetched §155 transition table in isolated V8. 350 controls: 297 admitted, 53 uncovered refusals; 158972 exhaustive original assignments, 17740 dense/packed guard comparisons, 297 paired one-short/exact cap tests, 1188 tampered layout refusals, 166 narrower controls, 3 memo hits. Matched small-case literal transitions 1368288 dense vs 790686 interval; cells 29018 vs 18175. Dense reference checks original lifetimes, slot range, persistence, group identity, every choice, entire initial wire, and omitted zero cells. Nine original-CNF controls all independently verified:
+| n,d | R | W | dense cells | packed cells | literal transitions |
+|---|---:|---:|---:|---:|---:|
+|3,1|9|7|218|176|4280|
+|6,1|21|7|1202|446|10862|
+|9,1|33|7|2978|716|17462|
+|3,2|35|16|2498|1187|243755|
+|6,2|77|16|14768|3239|357845|
+|9,2|119|16|37118|5291|483585|
+|3,3|60|25|7157|3062|1044488|
+|6,3|132|25|43130|8462|1565768|
+|9,3|204|25|108911|13862|2111250|
+
+Lean Welds/PNPBooleanSeparatorExact.lean 07be391d: slotDecode156, slotCopy156, slotDeadReuse156, inactiveCell156, source-written. These conditional lemmas do not prove the allocation algorithm or whole-machine induction in the kernel. Agda generated machine unchanged. Native/kernel acceptance unrun. C1 uniform affordable productive query, C2 canonical Cook input/output and full literal refinement/clock, H1 universal calibrated failure, H2 conditional fixed-program recurrence (D=1440 max(1,p)^2), S1 arbitrary-degree universal inhabited misses all open. Next: lower original occurrence projection and sparse ingress into fixed machine; exploit bounded live width only with paid complete acquisition, preserve source IDs and history. Dense k64 hard source still not rerun.
