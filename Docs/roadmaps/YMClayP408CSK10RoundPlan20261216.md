@@ -299,6 +299,14 @@ Together they prove a genuine positive Wilson Hessian floor on a selected
 physical tangent carrier. This is materially closer to the CSK10 forward edge
 than the G2 upper-bound compiler.
 
+The P33 family owner is now narrowed further. `BalabanP33UniformSelectedMinimizerJointProducerExact.agda`
+constructs the selected joint extraction from a same-background
+`JointExtractionCore` and a uniform selected-region enclosure; the vertical
+conversion to the literal plaquette family is machine-checked. The certified
+owner route in `BalabanSelectedBackgroundCertifiedOwnerPlaquetteExact.agda`
+then converts rational owner enclosures to the literal family. The remaining
+source leaf is the uniform enclosure itself, not arbitrary witness invention.
+
 It is not yet the CSK10 producer. The exact missing bridge is the conjunction
 of four same-object identifications: P33 bond norm with literal `D = M + ε`,
 P33 Wilson second variation with CSK10 `E`, the selected tangent/plaquette

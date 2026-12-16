@@ -80,6 +80,13 @@ normalization at each cutoff/volume/witness index. The P33 family itself is
 still a physical construction obligation, not a theorem inferred from the
 projection.
 
+Its concrete Agda source owner is now identified: the uniform selected-
+minimizer joint producer supplies a same-background extraction core and a
+uniform selected-region enclosure, and the certified owner module converts
+that enclosure into the literal plaquette family. Those vertical conversions
+are machine-checked; the enclosure hypothesis and its identification with
+CSK10 `D`, `E`, and the moving late mark remain conditional.
+
 The new bidi surface makes the remaining input precise. It must inhabit
 `CSK10SameWitnessData.forwardFloor` while preserving `sameNormalization`.
 Once the rate, remainder, and floor budgets meet their stated inequalities,
