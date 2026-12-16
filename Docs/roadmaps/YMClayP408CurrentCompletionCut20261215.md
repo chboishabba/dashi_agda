@@ -2185,3 +2185,18 @@ feeds the transported Gram cost. The physical-instantiation level is marked
 conditional: the remaining source task is compiling the literal interacting
 moving witness into this mode carrier and supplying the uniform reserve.
 
+### Explicit physical Wilson feature carrier — current continuation
+
+`BalabanPath4SU2LiteralPlaquetteLiftExact.agda` now exposes the finite
+physical feature carrier `PhysicalWilsonCurlFeature` and its literal map
+`literalPhysicalWilsonCurlFeature`.  Its squared feature norm is definitionally
+the existing `literalDiscreteCurlEnergy`, and therefore equals the literal
+Wilson Hessian fold by the existing exact theorem.  This makes the forward
+physical operator `L` explicit at the correct carrier level.
+
+This is a genuine forward-edge refinement, not the P.408 identification:
+the transfer-feature map, its moving marked Gram, and its equality with this
+curl feature map are still unproved.  The next producer must supply that
+intertwining on the same cutoff/witness and then retain the literal
+`D = M + epsilon` residual budget.  No completion or promotion flag changes.
+

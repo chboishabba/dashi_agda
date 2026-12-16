@@ -158,6 +158,48 @@ literalDiscreteCurlEnergy tangent =
   sumRational positivePlaquettePlanes4
     (λ plane → siteSum4 (literalPlaquetteCurlNormSq tangent plane))
 
+------------------------------------------------------------------------
+-- Explicit physical Wilson feature carrier.
+------------------------------------------------------------------------
+--
+-- The Wilson quadratic is the squared norm of one concrete feature map,
+-- not merely a scalar name.  This carrier is the finite plaquette-curl
+-- target of the physical tangent map.  The P.408 transfer-feature map is
+-- intentionally not identified with it here: that identification is the
+-- remaining same-witness producer obligation.
+------------------------------------------------------------------------
+
+PhysicalWilsonCurlFeature : Set
+PhysicalWilsonCurlFeature =
+  PositivePlaquettePlane4 → PhysicalBlockL side4 → Lie3
+
+literalPhysicalWilsonCurlFeature :
+  PhysicalSU2Tangent4 → PhysicalWilsonCurlFeature
+literalPhysicalWilsonCurlFeature tangent plane site =
+  literalForwardDifferenceCurl tangent plane site
+
+physicalWilsonCurlFeatureNormSq :
+  PhysicalWilsonCurlFeature → ℚ
+physicalWilsonCurlFeatureNormSq feature =
+  sumRational positivePlaquettePlanes4
+    (λ plane → siteSum4
+      (λ site → normSqV (feature plane site)))
+
+literalPhysicalWilsonCurlFeatureNormSqExact : ∀ tangent →
+  physicalWilsonCurlFeatureNormSq
+    (literalPhysicalWilsonCurlFeature tangent)
+  ≡ literalDiscreteCurlEnergy tangent
+literalPhysicalWilsonCurlFeatureNormSqExact tangent = refl
+
+literalPhysicalWilsonCurlFeatureIsWilsonHessian : ∀ tangent →
+  physicalWilsonCurlFeatureNormSq
+    (literalPhysicalWilsonCurlFeature tangent)
+  ≡ literalWilsonHessianPositivePlaneFold tangent
+literalPhysicalWilsonCurlFeatureIsWilsonHessian tangent =
+  trans
+    (literalPhysicalWilsonCurlFeatureNormSqExact tangent)
+    (sym (literalWilsonHessianPositivePlaneFoldExact tangent))
+
 literalWilsonHessianPositivePlaneFoldExact : ∀ tangent →
   literalWilsonHessianPositivePlaneFold tangent
   ≡ literalDiscreteCurlEnergy tangent
