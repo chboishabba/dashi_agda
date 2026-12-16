@@ -2200,3 +2200,16 @@ curl feature map are still unproved.  The next producer must supply that
 intertwining on the same cutoff/witness and then retain the literal
 `D = M + epsilon` residual budget.  No completion or promotion flag changes.
 
+### Pseudoinverse-constructor boundary — current continuation
+
+The finite `FiniteKKTPseudoinverseData` constructor was audited against the
+explicit curl carrier.  It requires a certified pseudoinverse for the actual
+multiplier Gram, while the P.408 OG4/OG5 object uses the complementary-arc
+sum-transport Gram.  The physical curl Gram is therefore not a definitionally
+valid replacement: its gauge/Bianchi null directions and carrier are
+different.  A valid producer must first supply the typed transfer-to-curl
+intertwining (or an explicitly constructed quotient/image carrier with its
+metric equality); the pseudoinverse API then supplies only the final algebraic
+identity.  This audit rules out a false `C = L_curl L_curl*` promotion and
+leaves the physical reserve at `openState`.
+
