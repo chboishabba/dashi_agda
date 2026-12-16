@@ -251,6 +251,32 @@ cutoff/volume family. Once that object is supplied, the existing Lean
 consumer and Agda endpoint adapters are the correct downstream route; adding
 another endpoint adapter would not reduce the mathematical gap.
 
+## Same-object semantic audit
+
+The existing Wilson owners were checked against the CSK10 symbols. The finite
+two-source owner
+[`YMClayOriginalWilsonFiniteTwoSourceJetExact.agda`](../../DASHI/Physics/YangMills/YMClayOriginalWilsonFiniteTwoSourceJetExact.agda)
+proves that the normalized one- and mixed two-source jets are computed on the
+same original finite Wilson measure. The marked-cluster owner supplies the
+corresponding formal connected-jet compiler. The selected P33 owners prove a
+Wilson second-variation floor on a selected physical tangent carrier.
+
+Those are compatible source surfaces, but no existing declaration identifies
+all three of the following objects:
+
+1. the CSK10 insertion score from the explicit `K^r O K^(L-r)` seam sum;
+2. the complete signed CSK8 response `E` used by the GB1 receiver; and
+3. the selected P33 Wilson Hessian, with the literal moving marked
+   normalization `D = M + ε`.
+
+Consequently the field `p33HessianToResponse` in the sibling Lean bridge is a
+genuine physical identification obligation, not a definitional conversion.
+The same-measure theorem pays only the measure identity. It does not pay the
+response identity, the moving-mark derivative transport, or the uniform
+relative lower bound. This is the precise forward-side weld required before
+the existing `CSK10BidiIntermediate` can be inhabited; no new endpoint
+compiler is needed.
+
 ## Indexed route normalization
 
 The Lean family surface now has a route-polymorphic middle object,
