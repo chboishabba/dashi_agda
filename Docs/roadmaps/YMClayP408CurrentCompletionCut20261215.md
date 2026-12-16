@@ -2861,3 +2861,19 @@ the cutoff-uniform physical transport of this Wilson tangent into the
 projected P.33 curl/Hessian, with the signed moving-mark residual budget and
 positive reserve relative to the same `M + epsilon`.
 
+## Non-flat physical projection audit — 18 December 2026
+
+`scripts/check_ym_p408_nonflat_physical_projection.py` uses the same rational
+four-link SU(2) tangent for the non-flat Wilson plaquette jet, the flat P.33
+curl carrier, and the background defect.  Twenty-two exact checks pass,
+including the signed decomposition
+`H_W(A;h) = H_W(1;h) + defect(A;h)` and the singular-Gram range identity.
+
+The regression also records a necessary negative control: the transfer tangent
+dual cost and the flat curl quadratic are distinct on the selected range
+witness away from the flat anchor.  Therefore the missing producer cannot be
+replaced by a scalar rename or by the already-paid flat identity.  The exact
+remaining physical construction is the cutoff-uniform Wilson-to-P.33
+transport on this same tangent, followed by the signed moving-mark
+`M+epsilon` reserve and selected-family lower bound.
+
