@@ -2213,3 +2213,19 @@ metric equality); the pseudoinverse API then supplies only the final algebraic
 identity.  This audit rules out a false `C = L_curl L_curl*` promotion and
 leaves the physical reserve at `openState`.
 
+### Bidi middle compiler — current continuation
+
+`BalabanP408PhysicalWilsonReserveReductionExact.agda` now exposes
+`BidiPhysicalWilsonP408Middle`. This is the shared indexed object required by
+the forward/backward method: the Wilson edge proves
+`grossMargin * D <= middleCost`, while the P.408 edge proves
+`middleCost <= gramCost`. `bidiPhysicalWilsonToP408At` composes those edges
+without identifying the curl carrier with the complementary-arc Gram.
+
+The adapter `physicalWilsonCalibrationToBidiMiddle` closes the junction when
+the stronger same-object calibration is supplied. The exact regression is
+`scripts/check_ym_bidi_wilson_middle.py`. The compiler is therefore paid; the
+remaining physical obligation is specifically an inhabitant of the two edge
+fields on the literal moving witness, not another algebraic or pseudoinverse
+lemma.
+

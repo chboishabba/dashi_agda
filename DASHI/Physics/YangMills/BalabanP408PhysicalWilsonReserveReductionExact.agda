@@ -130,3 +130,102 @@ physicalWilsonReserveFromCalibration data cutoff =
 physicalWilsonReserveReductionLevel : Set₁
 physicalWilsonReserveReductionLevel = PhysicalWilsonReserveCalibration
 
+------------------------------------------------------------------------
+-- Bidi middle: one indexed cost, two independently physical edges.
+------------------------------------------------------------------------
+--
+-- The forward Wilson construction and the backward P.408 construction do
+-- not have to expose the same matrix presentation.  They must, however,
+-- meet on the same marked witness and the same indexed scalar cost.  This is
+-- the hyperfabric junction: Wilson supplies the lower edge, P.408 supplies
+-- the upper/receiver edge, and transitivity closes the reserve comparison.
+--
+-- This record intentionally does not identify the curl feature with the
+-- complementary-arc feature metric.  Such an identification would be a
+-- different, stronger claim.  The shared middle is the literal cost itself.
+record BidiPhysicalWilsonP408Middle : Set₁ where
+  field
+    grossMargin physicalFloor : ℚ
+    markedNormalizationAt residualAt middleCostAt gramCostAt : Nat → ℚ
+
+    grossMarginNonnegative : 0ℚ ≤ grossMargin
+    physicalFloorDominatesGross : grossMargin ≤ physicalFloor
+    markedNormalizationNonnegative :
+      ∀ cutoff → 0ℚ ≤ markedNormalizationAt cutoff
+    residualNonnegative : ∀ cutoff → 0ℚ ≤ residualAt cutoff
+
+    physicalFloorAt : ∀ cutoff →
+      physicalFloor * markedNormalizationAt cutoff
+      ≤ middleCostAt cutoff
+
+    middleCostToGramAt : ∀ cutoff →
+      middleCostAt cutoff ≤ gramCostAt cutoff
+
+open BidiPhysicalWilsonP408Middle public
+
+-- Forward edge: the physical Wilson floor reaches the shared middle.
+bidiPhysicalWilsonForwardAt :
+  (data : BidiPhysicalWilsonP408Middle) → ∀ cutoff →
+  grossMargin data * markedNormalizationAt data cutoff
+  ≤ middleCostAt data cutoff
+bidiPhysicalWilsonForwardAt data cutoff =
+  ℚP.≤-trans
+    (let
+       instance markedNN =
+         nonNegative (markedNormalizationNonnegative data cutoff)
+     in
+     ℚP.*-monoʳ-≤-nonNeg
+       (markedNormalizationAt data cutoff)
+       (physicalFloorDominatesGross data))
+    (physicalFloorAt data cutoff)
+
+-- Bidi weld: the forward physical edge and backward P.408 edge meet on the
+-- same indexed object.  This is the exact scalar bridge needed by the
+-- reserve compiler; no route-specific matrix equality is smuggled in.
+bidiPhysicalWilsonToP408At :
+  (data : BidiPhysicalWilsonP408Middle) → ∀ cutoff →
+  grossMargin data * markedNormalizationAt data cutoff
+  ≤ gramCostAt data cutoff
+bidiPhysicalWilsonToP408At data cutoff =
+  ℚP.≤-trans
+    (bidiPhysicalWilsonForwardAt data cutoff)
+    (middleCostToGramAt data cutoff)
+
+-- Adapter for the stronger same-object calibration already used by the
+-- reduction theorem.  When that calibration is supplied, the shared middle
+-- is the literal physical Wilson quadratic and the backward edge is its
+-- certified identification with the P.408 Gram cost.
+physicalWilsonCalibrationToBidiMiddle :
+  PhysicalWilsonReserveCalibration →
+  BidiPhysicalWilsonP408Middle
+physicalWilsonCalibrationToBidiMiddle data = record
+  { grossMargin = grossMargin data
+  ; physicalFloor = physicalFloor data
+  ; markedNormalizationAt = markedNormalizationAt data
+  ; residualAt = residualAt data
+  ; middleCostAt = physicalQuadraticAt data
+  ; gramCostAt = gramCostAt data
+  ; grossMarginNonnegative = grossMarginNonnegative data
+  ; physicalFloorDominatesGross = physicalFloorDominatesGross data
+  ; markedNormalizationNonnegative = markedNormalizationNonnegative data
+  ; residualNonnegative = residualNonnegative data
+  ; physicalFloorAt = physicalFloorAt data
+  ; middleCostToGramAt = λ cutoff →
+      subst
+        (λ value → physicalQuadraticAt data cutoff ≤ value)
+        (sym (gramIsPhysicalWilsonAt data cutoff))
+        (ℚP.≤-refl (physicalQuadraticAt data cutoff))
+  }
+
+physicalWilsonCalibrationBidiReserveAt :
+  (data : PhysicalWilsonReserveCalibration) → ∀ cutoff →
+  grossMargin data * markedNormalizationAt data cutoff
+  ≤ gramCostAt data cutoff
+physicalWilsonCalibrationBidiReserveAt data cutoff =
+  bidiPhysicalWilsonToP408At
+    (physicalWilsonCalibrationToBidiMiddle data)
+    cutoff
+
+bidiPhysicalWilsonP408Level : ProofLevel
+bidiPhysicalWilsonP408Level = machineChecked
+
