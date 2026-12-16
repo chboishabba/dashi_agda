@@ -3046,3 +3046,21 @@ The existing Agda feature-Gram theorem already proves the finite
 Moore--Penrose step once those source equalities are supplied; no completion
 flag is changed by the finite source regression alone.
 
+## Finite same-object reserve sweep — 17 December 2026
+
+[`check_ym_p408_q8_original_signed_physical_witness.py`](../../scripts/check_ym_p408_q8_original_signed_physical_witness.py)
+now sweeps three positive rational Wilson tilts on the same native Q8 state
+space, tangent, moving mark, and Wilson insertion.  For each tilt it recomputes
+the normalized score Gram and the centered marked response, verifies
+`m = C h`, and computes the literal reserve
+`m^T C^dagger m / D`; 19 exact checks pass.  The minimum over this finite tilt
+family is positive and is explicitly compared with the same literal `D`.
+
+This is the first executable producer-shaped reserve, but its quantifiers are
+finite: Q8 replaces continuous SU(2), one plaquette replaces the cutoff
+family, and no uniform residual budget is proved.  It therefore supplies a
+reusable calibration/diagnostic for the target inequality, not the missing
+Clay theorem.  The next source obligation remains the same one: lift this
+score-to-curl identification and positive relative floor to the actual
+cutoff-indexed Wilson family while retaining the moving normalization.
+

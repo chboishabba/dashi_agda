@@ -166,6 +166,46 @@ delta = sp.Rational(1, 100000)
 check(delta * D <= dual,
       "finite original-Wilson relative reserve")
 
+# The finite certificate is stronger than one hand-picked beta value.  Keep
+# the same state space, tangent, mark, and Wilson insertion, and sweep three
+# positive rational Wilson tilts.  This is still a finite diagnostic, but it
+# makes the producer output explicit: the admissible relative floor is the
+# minimum of the literal same-witness Gram reserves, not a separately chosen
+# physical number.
+finite_tilt_floors = []
+finite_tilt_duals = []
+for tilt in (sp.Rational(3, 2), sp.Rational(2), sp.Rational(5, 2)):
+    tilt_weights = [tilt ** (int(states[i][0][0]) + 1)
+                    for i in range(len(states))]
+    tilt_Z = sum(tilt_weights)
+    tilt_probs = [weight / tilt_Z for weight in tilt_weights]
+    tilt_mean = sum((tilt_probs[i] * scores[i]
+                     for i in range(len(states))), sp.zeros(12, 1))
+    tilt_centered = [scores[i] - tilt_mean for i in range(len(states))]
+    tilt_C = sum((tilt_probs[i] * (tilt_centered[i] * tilt_centered[i].T)
+                  for i in range(len(states))), sp.zeros(12, 12))
+    # Recenter the mark under this same tilted law; no beta-independent
+    # response is reused.
+    tilt_mark_mean = sum(tilt_probs[i] * mark[i]
+                         for i in range(len(states)))
+    tilt_mark_centered = [mark[i] - tilt_mark_mean
+                          for i in range(len(states))]
+    tilt_m = sum((tilt_probs[i] * tilt_centered[i] * tilt_mark_centered[i]
+                  for i in range(len(states))), sp.zeros(12, 1))
+    tilt_dual = (tilt_m.T * tilt_C.pinv() * tilt_m)[0]
+    finite_tilt_duals.append(sp.factor(tilt_dual))
+    finite_tilt_floors.append(sp.factor(tilt_dual / D))
+    check(tilt_m == tilt_C * z,
+          "tilted literal response remains in the same score Gram range")
+    check(tilt_dual > 0,
+          "tilted literal same-witness Gram reserve is positive")
+
+uniform_finite_floor = min(finite_tilt_floors)
+check(uniform_finite_floor > 0,
+      "finite tilt family has a common positive relative floor")
+check(uniform_finite_floor * D <= min(finite_tilt_duals),
+      "common finite floor is expressed against literal D")
+
 physical_bond_norm = sum(x*x for state_tangent in tangent
                          for x in state_tangent)
 check(sp.Rational(1, 32) * D <= physical_bond_norm,
@@ -175,4 +215,5 @@ check(sp.Rational(1, 32) * D <= wilson_hessian,
 
 print(f"P408 Q8 original signed physical witness: {checks} exact rational checks PASS")
 print("scope: normalized original Wilson weights, moving mark, score Gram, Hessian/curl same state")
+print("finite tilt family: common positive relative floor computed from literal m^T C^dagger m / D")
 print("remaining: continuous Haar lift, cutoff-uniform floor, and signed residual control")
