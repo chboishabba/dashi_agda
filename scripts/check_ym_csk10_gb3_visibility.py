@@ -32,6 +32,7 @@ for marker in (
     "| sameObjectFeature (w : CSK10SameObjectFeatureVisibilityData)",
     "delta := w.delta - w.remainder",
     "CSK10SameObjectFeatureVisibilityData.toPaidRoute",
+    "sameObjectFeatureVisibilityContradictsBackward",
 ):
     check(marker in source, f"missing same-object bridge marker: {marker}")
 bridge = source.split("structure CSK10SameObjectFeatureVisibilityData", 1)[1].split(
