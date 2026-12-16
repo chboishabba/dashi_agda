@@ -2673,3 +2673,26 @@ identity, adjoint-range membership, and the literal moving-mark residual
 budget. Once those four source-facing fields exist, the existing finite KKT
 theorem and terminal BIDI consume them without another adapter.
 
+## Same-witness scalar weld — 17 December 2026
+
+The scalar requirement inside that producer is now isolated. Write
+
+`R = grossMargin * (M + epsilon) - residual`,
+`P = same-witness physical dual pairing`,
+`C = literal projected Gram cost`, and
+`N = squared norm of that same dual probe`.
+
+The exact ordered-field implication is
+
+`0 < R, R <= P, P^2 <= C*N, N <= R  ==>  R <= C`.
+
+`scripts/check_ym_p408_normalized_probe.py` checks this over exact rationals,
+including the literal moving `M+epsilon` normalization. Its negative control
+shows that the weaker existing form `N <= beta*(M+epsilon)` does not close
+`R <= C` when `beta` is not itself bounded by the reserve. Consequently the
+remaining P0 construction is concrete: on the retained original-Wilson
+witness, construct the physical dual probe with `N <= R` (or prove an
+equivalent sharper cost-normalized identity), while retaining moving marks,
+all residuals, and the literal normalization. No renamed metric or additional
+conditional adapter can discharge that source obligation.
+

@@ -48,6 +48,63 @@ import DASHI.Physics.YangMills.BalabanP33WilsonSharpBudgetCoercivityExact as Bud
 import DASHI.Physics.YangMills.BalabanDirectTransferSchurGapWeldExact as Direct
 import DASHI.Physics.YangMills.BalabanSZZStrongCouplingDecisionExact as SZZ
 
+------------------------------------------------------------------------
+-- Scalar same-witness weld.
+------------------------------------------------------------------------
+
+-- This is the exact scalar implication needed by a physical producer that
+-- normalises its dual probe by the literal reserve.  It is intentionally
+-- proved before the route records: a producer may use this lemma directly,
+-- while a generic relative bound by beta * (M + epsilon) remains insufficient.
+geometricDualReserveToCostFromNormalizedProbe :
+  ∀ {reserve pairing cost probe : ℚ} →
+  0ℚ < reserve →
+  reserve ≤ pairing →
+  pairing * pairing ≤ cost * probe →
+  probe ≤ reserve →
+  0ℚ ≤ cost →
+  reserve ≤ cost
+geometricDualReserveToCostFromNormalizedProbe
+  {reserve = reserve} {pairing = pairing} {cost = cost}
+  {probe = probe} reservePositive reserveToPairing cauchy probeToReserve costNN =
+  ℚP.*-cancelʳ-≤-pos reserve
+    (ℚP.≤-trans
+      (ℚP.≤-trans squareReserveToPairing squarePairing)
+      (ℚP.≤-trans cauchy costProbeToReserve))
+  where
+  reserveNN : NonNegative reserve
+  reserveNN = ℚP.<⇒≤ reservePositive
+
+  pairingNN : NonNegative pairing
+  pairingNN = ℚ.nonNegative (ℚP.≤-trans reserveNN reserveToPairing)
+
+  squareReserveToPairing :
+    reserve * reserve ≤ pairing * reserve
+  squareReserveToPairing =
+    ℚP.*-monoʳ-≤-nonNeg reserve reserveToPairing
+
+  squarePairing :
+    pairing * reserve ≤ pairing * pairing
+  squarePairing =
+    ℚP.*-monoˡ-≤-nonNeg pairing reserveToPairing
+
+  costProbeToReserve :
+    cost * probe ≤ cost * reserve
+  costProbeToReserve =
+    ℚP.*-monoˡ-≤-nonNeg cost probeToReserve
+
+  instance
+    reserveInstance : NonNegative reserve
+    reserveInstance = reserveNN
+
+  instance
+    pairingInstance : NonNegative pairing
+    pairingInstance = pairingNN
+
+  instance
+    costInstance : NonNegative cost
+    costInstance = ℚ.nonNegative costNN
+
 record BidiPhysicalTransferGap : Set₁ where
   field
     -- The literal same family is indexed once.  Forward and backward data
