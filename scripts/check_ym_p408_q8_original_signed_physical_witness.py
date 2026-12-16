@@ -133,6 +133,8 @@ check(C * C.pinv() * m == m, "response is in singular covariance range")
 dual = (m.T * C.pinv() * m)[0]
 check(dual == (z.T * C * z)[0], "pseudoinverse cost is same marked score energy")
 
+mark_velocity = [((z.T * accelerations[i])[0]) for i in range(len(states))]
+
 # P.132 true-score/conditional-Ward lower form on the same state.  Use a
 # literal moving-mark observable with its mean removed; its score pairing is
 # the conditional Ward covector b_f.  The orthogonal projection theorem gives
@@ -141,13 +143,10 @@ check(dual == (z.T * C * z)[0], "pseudoinverse cost is same marked score energy"
 #
 # This keeps the physical mark and its moving derivative in one observable,
 # rather than replacing the marked law by a frozen auxiliary measure.
-moving_mark_mean = sum(probability_weights[i] * mark_velocity
-                       for i, mark_velocity in enumerate(
-                           [((z.T * accelerations[i])[0])
-                            for i in range(len(states))]))
+moving_mark_mean = sum(probability_weights[i] * mark_velocity[i]
+                       for i in range(len(states)))
 moving_mark_centered = [value - moving_mark_mean
-                        for value in [((z.T * accelerations[i])[0])
-                                      for i in range(len(states))]]
+                        for value in mark_velocity]
 ward_observable = [mark_centered[i] + moving_mark_centered[i]
                    for i in range(len(states))]
 ward_variance = sum(probability_weights[i] * ward_observable[i] ** 2
@@ -191,7 +190,6 @@ check(dual * probe_variance >= physical_response ** 2,
 # Literal moving mark: the mark follows the same Wilson tilt, and its first
 # derivative is the same state's second jet.  The normalized partition drift
 # is retained separately and the centered score still has zero mean.
-mark_velocity = [((z.T * accelerations[i])[0]) for i in range(len(states))]
 Zdot = sum(probability_weights[i] * (1 - states[i][0][0])
            for i in range(len(states)))
 check(sum(probability_weights[i] * (1 - states[i][0][0] - Zdot)
