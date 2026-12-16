@@ -177,6 +177,26 @@ Disposition: GB9/10 remains a conditional diagnostic and cannot populate
 floor or the direct signed positive-part estimate on the original Wilson
 family.
 
+## Joint-response boundary after the owner sweep — 16 December 2026
+
+The remaining physical work is not an unclassified collection of local score
+lemmas. GB17's joint original-law integration-by-parts identity and its
+singleton conditional decomposition are exact finite-cutoff ingredients, but
+the retained two-state control in
+[`YMClayP408GB17JointQuotientResponse20261215.md`](../physics/YMClayP408GB17JointQuotientResponse20261215.md)
+shows that angular positivity, concentration, and finite-degree filters do not
+imply a relative floor. The sharp-polar and collective-contact owners likewise
+pay absolute signed moment/contact budgets, while the retained-bridge owner
+pays the weak restoration interval only. The unresolved physical interval is
+the complete signed coherent response on `[s_*, beta]`, including endpoint and
+moving-mark terms, relative to the literal `D`.
+
+This is the next producer boundary for TB3/GB3: either prove that joint
+response gives a common band/contrast floor on the original witness, or close
+the direct P.408 positive-part estimate there. No local IBP, finite-cutoff
+strict positivity, auxiliary redraw, or resolvent identity may be promoted as
+that floor without this physical-scale relative comparison.
+
 
 
 ## GB6–8 follow-up — same-F OPE adapter and exact parity obstruction
