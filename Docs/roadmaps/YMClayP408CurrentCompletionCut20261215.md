@@ -61,6 +61,18 @@ be reused as the accumulated RG loss ceiling, and no positive four-step margin
 can be obtained from it. The P33 route still needs a distinct scale-transfer
 loss estimate; terminal coercivity alone is not that estimate.
 
+The route-neutral interface is now also generic over the forward producer:
+`FourStepTransferBidiFamily` accepts an arbitrary terminal gap, four explicit
+same-object `GapTransferStep`s, and one common positive margin budget. Its
+constructor builds the same indexed transfer chain and both bidi edges without
+using the P33 terminal constant. This is the intended entry point for the
+existing effective Schur/Feshbach and direct-transfer-Schur constructions:
+they need only supply their actual four-step estimates on the same witness.
+The remaining P0 obligation is therefore precise: produce that common budget
+uniformly for the physical family, with moving marks and normalization intact.
+The generic constructor closes the representation route, not the physical
+estimate or the Clay promotion gate.
+
 
 
 ## GB6–8 follow-up — same-F OPE adapter and exact parity obstruction

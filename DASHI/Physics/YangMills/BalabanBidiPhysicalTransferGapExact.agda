@@ -489,6 +489,120 @@ terminalBudgetLeavesNoPositiveFourStepMargin margin marginPositive budget =
             Budget.sharpWilsonGaugeBudget marginPositive))
         budget))
 
+------------------------------------------------------------------------
+-- Generic four-step transfer route (no fixed P33 terminal constant).
+------------------------------------------------------------------------
+
+-- This is the direct Schur/Feshbach entry point.  Each step is attached to
+-- the same indexed gap chain; no terminal coercivity budget is smuggled into
+-- the scale-transfer losses.
+record FourStepTransferBidiFamily : Set₁ where
+  field
+    terminalGap : ℚ
+    fineGap gap1 gap2 gap3 : Nat → ℚ
+    loss0 loss1 loss2 loss3 : Nat → ℚ
+
+    step0 : ∀ cutoff →
+      Pullback.GapTransferStep
+        (fineGap cutoff) (gap1 cutoff) (loss0 cutoff)
+    step1 : ∀ cutoff →
+      Pullback.GapTransferStep
+        (gap1 cutoff) (gap2 cutoff) (loss1 cutoff)
+    step2 : ∀ cutoff →
+      Pullback.GapTransferStep
+        (gap2 cutoff) (gap3 cutoff) (loss2 cutoff)
+    step3 : ∀ cutoff →
+      Pullback.GapTransferStep
+        (gap3 cutoff) terminalGap (loss3 cutoff)
+
+    margin : ℚ
+    marginPositive : 0ℚ < margin
+    marginBudgetAt : ∀ cutoff →
+      Margin.marginBudgetAdmissible
+        terminalGap
+        (fourStepLosses
+          (loss0 cutoff) (loss1 cutoff)
+          (loss2 cutoff) (loss3 cutoff))
+        margin
+
+open FourStepTransferBidiFamily public
+
+fourStepTransferChain :
+  (data : FourStepTransferBidiFamily) → Nat →
+  Pullback.GapTransferChain
+    (fineGap data cutoff)
+    (fourStepLosses
+      (loss0 data cutoff) (loss1 data cutoff)
+      (loss2 data cutoff) (loss3 data cutoff))
+    (terminalGap data)
+fourStepTransferChain data cutoff =
+  Pullback.step
+    (step0 data cutoff)
+    (Pullback.step
+      (step1 data cutoff)
+      (Pullback.step
+        (step2 data cutoff)
+        (Pullback.step
+          (step3 data cutoff)
+          (Pullback.terminal (terminalGap data))))
+
+fourStepStrictBudgetGeneric :
+  ∀ terminalGap losses margin →
+  0ℚ < margin →
+  Margin.marginBudgetAdmissible terminalGap losses margin →
+  Pullback.discountedLossBudget losses
+  < Pullback.discountFactor (Pullback.listLength losses) * terminalGap
+fourStepStrictBudgetGeneric terminalGap losses margin marginPositive budget =
+  let
+    discounted = Pullback.discountedLossBudget losses
+    reference = Pullback.discountFactor (Pullback.listLength losses) * terminalGap
+    belowSum : discounted < margin + discounted
+    belowSum =
+      subst
+        (λ right → discounted < right)
+        (ℚRing.solve-∀ margin discounted)
+        (subst
+          (λ left → left < margin + discounted)
+          (ℚRing.solve-∀ discounted)
+          (ℚP.+-monoˡ-< discounted marginPositive))
+  in
+  ℚP.<-≤-trans belowSum budget
+
+fourStepTransferBidi :
+  FourStepTransferBidiFamily → BidiPhysicalTransferGap
+fourStepTransferBidi data = record
+  { terminalGapAt = λ _ → terminalGap data
+  ; lossesAt = λ cutoff →
+      fourStepLosses
+        (loss0 data cutoff) (loss1 data cutoff)
+        (loss2 data cutoff) (loss3 data cutoff)
+  ; physicalGapAt = fineGap data
+  ; transferChainAt = fourStepTransferChain data
+  ; strictLossBudgetAt = λ cutoff →
+      fourStepStrictBudgetGeneric
+        (terminalGap data)
+        (fourStepLosses
+          (loss0 data cutoff) (loss1 data cutoff)
+          (loss2 data cutoff) (loss3 data cutoff))
+        (margin data)
+        (marginPositive data)
+        (marginBudgetAt data cutoff)
+  ; commonMassFloor = margin data
+  ; commonMassFloorPositive = marginPositive data
+  ; forwardFloorAt = λ cutoff →
+      Margin.admissibleMarginBelowFineGap
+        (fourStepTransferChain data cutoff)
+        (marginBudgetAt data cutoff)
+  ; backwardFloorAt = λ cutoff →
+      Margin.admissibleMarginBelowPullback
+        (terminalGap data)
+        (fourStepLosses
+          (loss0 data cutoff) (loss1 data cutoff)
+          (loss2 data cutoff) (loss3 data cutoff))
+        (margin data)
+        (marginBudgetAt data cutoff)
+  }
+
 bidiCompilerLevel : ProofLevel
 bidiCompilerLevel = machineChecked
 
