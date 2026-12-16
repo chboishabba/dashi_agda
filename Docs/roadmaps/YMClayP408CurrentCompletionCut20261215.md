@@ -1737,6 +1737,11 @@ source checker. Built-in search independently finds
 `CSK10TypedResponseIdentification.sameResponse w` and
 `CSK10TypedPhysicalSpanBridge.forwardFloor w`.
 
+The reusable checker now has a `--dependents` mode that emits the required
+local objects and replays the indexed, P33, signed-center, and typed-span
+surfaces together. That broader gate passed with only existing linter
+warnings; generated objects were kept outside the repository.
+
 This repairs the implementation surface and closes no physical premise. The
 typed producer remains conditional until a common cutoff/volume/late-witness
 Wilson family inhabits the response, Gram, literal-normalization, and
