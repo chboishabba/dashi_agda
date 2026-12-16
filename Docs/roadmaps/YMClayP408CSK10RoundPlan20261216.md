@@ -567,7 +567,8 @@ identities `D = normalization` and `normalization = M + epsilon`, plus
 `gramQuadratic` and requires its equality with `effectiveCost`; the typed
 `gramQuadraticFloor` theorem exposes the exact P0 endpoint. The paired
 `paidGramQuadraticFloor` theorem keeps the moving/normalization remainder on
-that same endpoint before it is compared with the backward receiver. Its
+that same endpoint, including the explicit ordered-limit `o(1)` residual,
+before it is compared with the backward receiver. Its
 `forwardFloor` and `paidForwardFloor` feed the same relative consumer. It is
 intentionally not wired as a completed physical
 producer until an owner supplies these fields on the moving Wilson witness.

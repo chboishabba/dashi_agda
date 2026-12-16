@@ -60,6 +60,9 @@ for marker in (
     "epsilon : ℝ",
     "epsilonNonnegative : 0 ≤ epsilon",
     "normalizationIsMPlusEpsilon : normalization = M + epsilon",
+    "asymptoticResidual : ℝ",
+    "asymptoticResidualNonnegative : 0 ≤ asymptoticResidual",
+    "remainder =",
     "responseMatchesIdentification : response = identification.response",
     "gramQuadratic : ℝ",
     "effectiveCostIsGramQuadratic : effectiveCost = gramQuadratic",
@@ -125,11 +128,12 @@ assert Q(2) != Q(7, 4) + Q(1, 2)
 # The residual remains attached to the literal Gram endpoint.  It cannot be
 # paid against E and then silently dropped before the backward comparison.
 paid_rows = (
-    (Q(1, 5), Q(1, 100), Q(1, 100), Q(12), Q(5)),
-    (Q(1, 5), Q(1, 120), Q(1, 120), Q(15), Q(7)),
+    (Q(1, 5), Q(1, 100), Q(1, 100), Q(1, 100), Q(12), Q(5)),
+    (Q(1, 5), Q(1, 120), Q(1, 120), Q(1, 120), Q(15), Q(7)),
 )
-for delta, moving, normalization, D, gram in paid_rows:
-    remainder = moving + normalization
+for delta, moving, normalization, asymptotic, D, gram in paid_rows:
+    remainder = moving + normalization + asymptotic
+    assert asymptotic >= 0
     assert delta * D - remainder * D <= gram
 
 # Pointwise positive local deltas do not imply a positive common delta.
@@ -148,5 +152,6 @@ print("literal D=M+epsilon identity and nonnegative epsilon PASS")
 print("negative control: M and epsilon alone do not identify literal D")
 print("literal Gram quadratic alias and Ward floor PASS")
 print("paid residual remains attached to the literal Gram endpoint PASS")
+print("ordered-limit residual is retained in the typed producer PASS")
 print("negative control: pointwise positive deltas need not be uniform")
 print("status: span route OPEN; no physical reserve promoted")
