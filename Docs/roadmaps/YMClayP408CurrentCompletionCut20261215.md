@@ -2807,6 +2807,22 @@ passes 65 exact rational checks. This is the terminal flat square, not the
 cutoff-uniform interacting Wilson estimate; the non-flat transfer-to-curl
 transport and its signed moving-mark budget remain unproved.
 
+## Signed-center relative weld — 18 December 2026
+
+The next route is now recorded independently of CSK10 in
+`scripts/check_ym_csk12_signed_center_relative.py`.  It checks the exact
+rank-two Gram-determinant cancellation, the signed centered-pairing Cauchy
+bound, literal `epsilon` regularization, and the moving-mark decomposition
+before any absolute-value budget is taken.  Thirteen exact rational checks
+pass.  This preserves the cancellation needed for a relative estimate; it
+does not claim the missing Wilson cutoff-uniform insertion bound.
+
+The sibling Lean bridge audit also confirms that `markedDToBond`, physical
+Hessian-to-response, and `sameNormalization` remain uninstantiated producer
+fields.  The next physical construction must therefore attach this signed
+center directly to the original Wilson transfer and prove the common
+`M+epsilon` comparison, rather than populate another conditional bridge.
+
 ## Product-Haar noncommutative Wilson weld — 18 December 2026
 
 The one-link identity has now been lifted to an exact two-link,
