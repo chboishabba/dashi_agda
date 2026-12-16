@@ -772,20 +772,20 @@ indexedPhysicalWilsonToBackgroundMiddleAt :
   ∀ {Multiplier : Set}
     (data : IndexedPhysicalWilsonP408Calibration Multiplier)
     (cutoff : Nat)
-    (squareValue : PhysicalWilsonBackgroundTransferSquare Multiplier)
     (backgroundValue :
       BackgroundCurl.PhysicalWilsonBackgroundCurlDecomposition) →
-  calibration squareValue ≡ finiteCalibration (featureAt data cutoff) →
-  backgroundEnergy squareValue
-    ≡ BackgroundCurl.backgroundEnergy backgroundValue →
+  BackgroundCurl.backgroundEnergy backgroundValue
+    ≡ physicalWilsonQuadratic
+        (finiteCalibration (featureAt data cutoff)) →
   BackgroundCurl.fieldValue backgroundValue
     ≡ physicalField (featureAt data cutoff) →
   BidiPhysicalWilsonBackgroundMiddle Multiplier
 indexedPhysicalWilsonToBackgroundMiddleAt
-    data cutoff squareValue backgroundValue calibrationMatch
-    backgroundEnergyMatch fieldMatch =
+    data cutoff backgroundValue backgroundEnergyMatch fieldMatch =
   record
-  { square = squareValue
+  { square =
+      physicalFeatureCalibrationToBackgroundTransferSquare
+        (featureAt data cutoff)
   ; backgroundDecomposition = backgroundValue
   ; grossMargin = grossMargin data
   ; physicalFloor = physicalFloor data
@@ -795,13 +795,9 @@ indexedPhysicalWilsonToBackgroundMiddleAt
   ; markedNormalizationNonnegative =
       markedNormalizationNonnegative data cutoff
   ; backgroundEnergyIsDecomposition =
-      backgroundEnergyMatch
+      sym backgroundEnergyMatch
   ; backgroundFieldIsCalibrated =
-      trans
-        fieldMatch
-        (cong
-          physicalField
-          (sym calibrationMatch))
+      fieldMatch
   ; signedForwardReserve =
       let
         floorAtFeature :
@@ -809,26 +805,6 @@ indexedPhysicalWilsonToBackgroundMiddleAt
           ≤ physicalWilsonQuadratic
               (finiteCalibration (featureAt data cutoff))
         floorAtFeature = physicalFloorAt data cutoff
-
-        floorAtCalibration :
-          physicalFloor data * markedNormalizationAt data cutoff
-          ≤ physicalWilsonQuadratic (calibration squareValue)
-        floorAtCalibration =
-          subst
-            (λ value →
-              physicalFloor data * markedNormalizationAt data cutoff ≤ value)
-            (cong physicalWilsonQuadratic (sym calibrationMatch))
-            floorAtFeature
-
-        floorAtSquareEnergy :
-          physicalFloor data * markedNormalizationAt data cutoff
-          ≤ backgroundEnergy squareValue
-        floorAtSquareEnergy =
-          subst
-            (λ value →
-              physicalFloor data * markedNormalizationAt data cutoff ≤ value)
-            (sym (backgroundEnergyIsCalibrated squareValue))
-            floorAtCalibration
 
         floorAtBackground :
           physicalFloor data * markedNormalizationAt data cutoff
@@ -838,7 +814,7 @@ indexedPhysicalWilsonToBackgroundMiddleAt
             (λ value →
               physicalFloor data * markedNormalizationAt data cutoff ≤ value)
             (sym backgroundEnergyMatch)
-            floorAtSquareEnergy
+            floorAtFeature
       in
       subst
         (λ value →

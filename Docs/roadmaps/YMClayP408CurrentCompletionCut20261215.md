@@ -2379,6 +2379,11 @@ requested; the signed background decomposition is the only subsequent join.
 internally.  The selected terminal producer no longer accepts a second square
 choice, eliminating a remaining witness-drift path.
 
+The indexed background compiler now follows the same rule: it derives the
+square from `featureAt cutoff` and accepts only the background-energy and
+physical-field equalities for the supplied decomposition.  The indexed
+producer therefore has one canonical transfer carrier at each cutoff.
+
 ### Bidi middle compiler — current continuation
 
 `BalabanP408PhysicalWilsonReserveReductionExact.agda` now exposes
