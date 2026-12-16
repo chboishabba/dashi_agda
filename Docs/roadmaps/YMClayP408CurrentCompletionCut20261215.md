@@ -25,6 +25,14 @@ boundary; none is promoted until it inhabits the forward field uniformly.
 The plain-language visual is
 [`YMClayP0BidiClosure.md`](../diagrams/YMClayP0BidiClosure.md).
 
+The first route-specific reduction is also recorded in the new module:
+`TerminalMinusLossBidiInput` reuses the existing terminal-minus-loss budget
+and asks only for the exact scalar/list identity between its total loss and
+the literal pullback list. When that identity and the existing transfer chain
+are supplied, `terminalMinusLossBidi` inhabits the shared intermediate and
+feeds both downstream projections. The identity is still an explicit physical
+input; it is not inferred from positivity.
+
 
 
 ## GB6–8 follow-up — same-F OPE adapter and exact parity obstruction

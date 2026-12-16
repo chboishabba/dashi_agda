@@ -32,6 +32,11 @@ def main() -> None:
         "bidiToPhysicalTransferGap",
         "bidiToPullbackFamily",
         "bidiProjectionsShareFloor",
+        "record TerminalMinusLossBidiInput",
+        "pullbackMatchesTerminalMinusLoss : ∀ cutoff",
+        "terminalMinusLossBidi",
+        "terminalMinusLossBidiToMaster",
+        "terminalMinusLossBidiToPullback",
         "bidiCompilerLevel = machineChecked",
         "bidiPhysicalInstantiationLevel = conditional",
     ):
@@ -44,7 +49,7 @@ def main() -> None:
     if "backwardFloorAt bidi" not in TEXT:
         raise AssertionError("backward edge is not retained in the pullback view")
 
-    print("route-neutral bidi contract: 14 structural assertions PASS")
+    print("route-neutral bidi contract: 19 structural assertions PASS")
     print("forward and backward obligations share one indexed object")
     print("physical forward inhabitant remains conditional; no Clay promotion")
 

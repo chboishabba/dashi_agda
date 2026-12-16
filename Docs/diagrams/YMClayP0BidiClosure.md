@@ -10,6 +10,11 @@ remain the same when entering the intermediate. The intermediate then exposes
 both the forward floor consumed by the mass-gap master and the backward
 pullback obligations consumed by the transfer receiver.
 
+The terminal-minus-loss route is shown explicitly because it is the first
+non-CSK10 route with a concrete remaining weld: its scalar total loss must be
+identified with the literal list-valued pullback loss on the same terminal and
+physical gap.
+
 The diagram is an architectural proof aid, not a physical certificate. The
 forward floor remains conditional until an actual same-family estimate inhabits
 it.

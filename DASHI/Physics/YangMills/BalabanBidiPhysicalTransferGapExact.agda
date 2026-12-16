@@ -37,6 +37,7 @@ import Data.Rational.Properties as ℚP
 open import DASHI.Physics.YangMills.CompactLieProofLevel
 import DASHI.Physics.YangMills.BalabanP33TerminalScaleGapPullbackExact as Pullback
 import DASHI.Physics.YangMills.BalabanCutoffUniformPhysicalTransferGapMasterExact as Master
+import DASHI.Physics.YangMills.BalabanUniformTerminalMinusLossGapExact as Terminal
 
 record BidiPhysicalTransferGap : Set₁ where
   field
@@ -140,6 +141,79 @@ bidiProjectionsShareFloor :
   ≡ Master.UniformGapPullbackFamily.commonMassFloor
     (bidiToPullbackFamily bidi)
 bidiProjectionsShareFloor bidi = refl
+
+------------------------------------------------------------------------
+-- Existing terminal-minus-loss route, welded without changing objects.
+------------------------------------------------------------------------
+
+-- The terminal-minus-loss owner uses a scalar total loss, while the
+-- pullback owner uses the literal list of step losses.  The equality below is
+-- the exact missing same-object weld.  It is stronger than saying that both
+-- routes are positive: it identifies their numerical lower-bound objects.
+record TerminalMinusLossBidiInput : Set₁ where
+  field
+    terminalMinusLoss : Terminal.UniformTerminalMinusLossBudget
+    lossesAt : Nat → List ℚ
+
+    transferChainAt : ∀ cutoff →
+      Pullback.GapTransferChain
+        (Terminal.physicalGapAt terminalMinusLoss cutoff)
+        (lossesAt cutoff)
+        (Terminal.terminalGapAt terminalMinusLoss cutoff)
+
+    strictLossBudgetAt : ∀ cutoff →
+      Pullback.discountedLossBudgetStrictlyAdmissible
+        (Terminal.terminalGapAt terminalMinusLoss cutoff)
+        (lossesAt cutoff)
+
+    -- Same terminal scale, same physical gap, and the exact loss encoding.
+    pullbackMatchesTerminalMinusLoss : ∀ cutoff →
+      Terminal.terminalGapAt terminalMinusLoss cutoff
+        - Terminal.totalLossAt terminalMinusLoss cutoff
+      ≡ Pullback.pullBackGap
+        (Terminal.terminalGapAt terminalMinusLoss cutoff)
+        (lossesAt cutoff)
+
+open TerminalMinusLossBidiInput public
+
+terminalMinusLossBidi :
+  TerminalMinusLossBidiInput → BidiPhysicalTransferGap
+terminalMinusLossBidi data = record
+  { terminalGapAt = Terminal.terminalGapAt (terminalMinusLoss data)
+  ; lossesAt = lossesAt data
+  ; physicalGapAt = Terminal.physicalGapAt (terminalMinusLoss data)
+  ; transferChainAt = transferChainAt data
+  ; strictLossBudgetAt = strictLossBudgetAt data
+  ; commonMassFloor = Terminal.commonMassFloor (terminalMinusLoss data)
+  ; commonMassFloorPositive =
+      Terminal.commonMassFloorPositive (terminalMinusLoss data)
+  ; forwardFloorAt = λ cutoff →
+      ℚP.≤-trans
+        (Terminal.commonFloorBelowPulledBack
+          (terminalMinusLoss data) cutoff)
+        (Terminal.pulledBackGapBelowPhysical
+          (terminalMinusLoss data) cutoff)
+  ; backwardFloorAt = λ cutoff →
+      subst
+        (λ right →
+          Terminal.commonMassFloor (terminalMinusLoss data) ≤ right)
+        (pullbackMatchesTerminalMinusLoss data cutoff)
+        (Terminal.commonFloorBelowPulledBack
+          (terminalMinusLoss data) cutoff)
+  }
+
+-- This adapter is the exact route-level consequence: if the existing
+-- terminal-minus-loss theorem and the scalar/list identity are inhabited, the
+-- shared bidi intermediate is inhabited without a CSK10-specific premise.
+terminalMinusLossBidiToMaster :
+  TerminalMinusLossBidiInput → Master.CutoffUniformPhysicalTransferGap
+terminalMinusLossBidiToMaster data =
+  bidiToPhysicalTransferGap (terminalMinusLossBidi data)
+
+terminalMinusLossBidiToPullback :
+  TerminalMinusLossBidiInput → Master.UniformGapPullbackFamily
+terminalMinusLossBidiToPullback data =
+  bidiToPullbackFamily (terminalMinusLossBidi data)
 
 bidiCompilerLevel : ProofLevel
 bidiCompilerLevel = machineChecked
