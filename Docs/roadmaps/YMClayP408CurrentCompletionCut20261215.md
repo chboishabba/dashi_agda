@@ -2608,6 +2608,12 @@ indexed `P408TerminalConsumerInput` per cutoff and requires, separately:
 * the existing original-Wilson seam response and `M+epsilon` reserve through
   the embedded `OriginalWilsonRealTerminalBidiInput`.
 
+The reserve now retains the actual original state and marked plaquette, with
+`sameWitnessSourceResponseIsOriginalMark` identifying the response with that
+literal source mark.  The terminal field is consequently required to be an
+explicit projection of that retained state, rather than an independently
+chosen finite field with an equal norm.
+
 The derived `realTerminalConsumerForwardEdge`,
 `realTerminalConsumerMiddleIdentity`, and
 `realTerminalConsumerBackwardEdge` now form the literal forward → shared

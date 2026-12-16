@@ -234,9 +234,16 @@ module _
 
   record OriginalWilsonRealSameWitnessReserve (cutoff : Nat) : Set₁ where
     field
+      -- Retain the actual source configuration and marked plaquette.  This
+      -- prevents a later finite P.408 field from being attached to the
+      -- response by scalar equality alone.
+      state : OriginalState cutoff
+      mark : OriginalMark cutoff
       seam :
         OriginalWilsonRealResponseIdentification
           (OriginalState cutoff) (OriginalMark cutoff)
+      seamIsOriginalMark :
+        conditionalScore (span seam) ≡ originalWilsonMark cutoff mark state
       responseFunctionalIsOriginal :
         responseFunctional seam ≡
           Physical.normalizedExpectation
@@ -274,6 +281,25 @@ module _
           (λ functional →
             functional (conditionalScore (span (seam data))))
           (responseFunctionalIsOriginal data)))
+
+  sameWitnessSourceResponseIsOriginalMark :
+    ∀ cutoff
+      (data : OriginalWilsonRealSameWitnessReserve cutoff) →
+    sourceResponse data ≡
+      Physical.normalizedExpectation
+        (Original.originalWilsonMeasure
+          theory traceData exponential beta oneLink bilateral divide cutoff)
+        (originalWilsonMark cutoff (mark data) (state data))
+  sameWitnessSourceResponseIsOriginalMark cutoff data =
+    trans
+      (sameWitnessSourceResponseIsOriginal cutoff data)
+      (cong
+        (λ score →
+          Physical.normalizedExpectation
+            (Original.originalWilsonMeasure
+              theory traceData exponential beta oneLink bilateral divide cutoff)
+            score)
+        (seamIsOriginalMark data))
 
   record OriginalWilsonRealTerminalBidiInput : Set₁ where
     field
@@ -382,13 +408,16 @@ module _
         Terminal.P408TerminalConsumerInput
           Multiplier Plaquette GaugeIndex ConstraintIndex
 
-      -- The two records carry the same physical field, not merely equal
-      -- norms.  The real field carrier is supplied by the physical producer.
-      realPhysicalFieldAt : Nat → Coordinates.PhysicalSU2BondField4
+      -- The finite P.408 field is an explicit projection of the actual
+      -- original Wilson state retained by the reserve witness.
+      physicalFieldProjection : ∀ cutoff →
+        OriginalState cutoff → Coordinates.PhysicalSU2BondField4
       terminalFieldIsRealPhysical : ∀ cutoff →
         Terminal.TerminalBidi.literalField
           (Terminal.bidi (terminalAt cutoff))
-        ≡ realPhysicalFieldAt cutoff
+        ≡ physicalFieldProjection cutoff
+            (OriginalWilsonRealSameWitnessReserve.state
+              (reserveAt realBidi cutoff))
 
       -- This is the scalar forward identification at the same witness.
       realGapIsTerminalConsumerGap : ∀ cutoff →
