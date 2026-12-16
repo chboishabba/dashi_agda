@@ -1800,3 +1800,23 @@ the latter retains literal `M + epsilon`, moving residuals, and the actual
 margin with the Wilson Hessian response. The audit is deliberately not a
 proof and does not alter either Clay flag; it prevents a finite Hessian
 certificate from being promoted as the same-witness seam estimate.
+
+## Far-band alternative crosswalk — 16 December 2026
+
+The same bidi middle has a second admissible representation. The sibling
+Lean surface now contains `CSK10UniformFarBandProducer`: one indexed original
+family, one common `deltaG`, the local gain-times-share floor, and the same
+moving-mark, normalization, and ordered-limit residual budget before the
+shared backward receiver. This is the far-band alternative described in
+[`YMClayP408TerminalBandCut20261214.md`](../physics/YMClayP408TerminalBandCut20261214.md);
+it is not a second inverse theorem.
+
+The exact finite compiler is paid: `scripts/check_ym_csk10_far_band.py`
+passes 9,930 rational checks. Its negative control also records the decisive
+point: a positive crossing gain does not create a floor when the physical
+far-band share is zero. Thus the route-neutral open field is now stated as
+either the same-witness Gram reserve or the equivalent common physical
+far-band share. The current Lean far-band record remains conditional because
+no original Wilson constructor supplies `uniformLocalDelta` and its common
+residual budget. Both alternatives therefore feed the same P.408 backward
+edge, and neither is promoted by finite algebra alone.
