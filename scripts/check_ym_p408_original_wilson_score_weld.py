@@ -104,6 +104,28 @@ def flat_plaquette_hessian(x):
     check(sp.simplify(-jet[2][0] - curl_energy) == 0)
 
 
+def flat_p33_dual_weld():
+    """Join the flat P.33 curl carrier to the dual cost on one tangent."""
+    identity = sp.eye(3)
+    curl_map = sp.Matrix.hstack(identity, identity, -identity, -identity)
+    z = sp.Matrix([sp.Rational(2, 3), -sp.Rational(1, 2), sp.Rational(3, 5)])
+    tangent = curl_map.T * z
+    response = curl_map * tangent
+    gram = curl_map * curl_map.T
+    curl_energy = (tangent.T * tangent)[0]
+    dual_cost = (response.T * gram.pinv() * response)[0]
+
+    # This is the actual shared flat middle: the physical tangent is selected
+    # from the adjoint range of the literal curl map, so the P.408 dual cost
+    # is the same Wilson/curl quadratic on that witness.
+    check(curl_map * curl_map.T * gram.pinv() * response == response)
+    check(sp.simplify(dual_cost - curl_energy) == 0)
+
+    mark_mass = sp.Rational(11, 7)
+    delta = sp.Rational(1, 9)
+    check(delta * mark_mass <= curl_energy)
+
+
 def run(K, mark, moving_mark):
     size = K.rows
     for length in range(1, 6):
@@ -152,6 +174,7 @@ run(sp.Matrix([[4, 1, 2], [1, 5, 1], [2, 1, 3]]),
 
 flat_plaquette_hessian(((1, 2, -1), (2, -1, 1), (1, 0, 2), (-1, 1, 0)))
 flat_plaquette_hessian(((2, -1, 3), (-1, 1, 0), (0, 2, -2), (1, -2, 1)))
+flat_p33_dual_weld()
 
 print(f"P408 original-Wilson score weld: {checks} exact rational checks PASS")
 print("flat P33 anchor: Wilson second variation = discrete-curl norm")

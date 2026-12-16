@@ -2760,7 +2760,7 @@ original Wilson transfer geometry to
 For the same witness it selects `h = Lᵀ z`, forms the literal response
 `m = Lh` and feature Gram `C = LLᵀ`, and checks the range and
 Moore--Penrose identity against the Wilson tangent norm. The fixture also
-retains a moving mark derivative and literal `D = M + epsilon`; 60 exact
+retains a moving mark derivative and literal `D = M + epsilon`; 62 exact
 rational checks pass. This closes the finite transfer-insertion realization
 of the score-coordinate route and is source-attributed to Wilson and Penrose.
 This remains a finite transfer regression, not an inhabitant of the full
@@ -2798,6 +2798,14 @@ This supplies the one-link Haar identity needed by the score-coordinate route.
 It remains to transport it through the full original Wilson transfer and its
 cutoff-dependent marked state; the local identity alone does not provide the
 uniform physical reserve.
+
+The same checker now adds the literal flat P.33 curl map as the feature map.
+For an adjoint-range tangent it verifies the dual cost
+`mᵀ C† m` equals the physical curl/Wilson quadratic on that identical
+witness, and verifies one positive normalized reserve. The expanded regression
+passes 65 exact rational checks. This is the terminal flat square, not the
+cutoff-uniform interacting Wilson estimate; the non-flat transfer-to-curl
+transport and its signed moving-mark budget remain unproved.
 
 ## Product-Haar noncommutative Wilson weld — 18 December 2026
 
