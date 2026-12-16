@@ -1450,3 +1450,6 @@ or Agda/Lean acceptance, no new theorem claimed. RTX roadmap
 owns detailed gate criteria and native run instructions.
 D0–D3 take precedence over adaptive physical expansion,
 persistent finer overlays across edits and Vulkan D4.
+## Atmospheric physical-operator cross-pollination
+
+See [Atmospheric P0: directly acquired coarse Maxwell operators](AtmosphericCoarseOperatorsP020261210.md) for the direct separable transfer and compatible spatial Galerkin cut, including the distinction between observer accuracy and full-state dynamical error. This is an atmospheric consumer, not a change of renderer ownership.
