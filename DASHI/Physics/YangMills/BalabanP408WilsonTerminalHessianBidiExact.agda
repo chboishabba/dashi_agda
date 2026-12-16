@@ -37,7 +37,10 @@ import DASHI.Physics.YangMills.BalabanP33LiteralGaugeConstraintSecondVariationEx
 import DASHI.Physics.YangMills.BalabanP33PhysicalSU2MatrixCoercivityExact as WilsonMatrix
 import DASHI.Physics.YangMills.BalabanP33PhysicalRationalWilsonPlaquetteJetExact as Physical
 import DASHI.Physics.YangMills.BalabanP33PhysicalFlatGaugeDivergenceIdentificationExact as FlatGauge
+import DASHI.Physics.YangMills.BalabanP33PhysicalBackgroundGaugeParameterizedYoungExact as Relaxed
+import DASHI.Physics.YangMills.BalabanP33PhysicalWilsonSignedGlobalExact as WilsonGlobal
 import DASHI.Physics.YangMills.BalabanP33SelectedBackgroundFiniteCoercivityExact as Selected
+import DASHI.Physics.YangMills.BalabanSelectedPhysicalTangentHessianExact as SelectedTangent
 import DASHI.Physics.YangMills.BalabanP408WilsonFeatureGramIdentificationExact as P408
 
 ------------------------------------------------------------------------
@@ -236,6 +239,129 @@ selectedP408TerminalHessianBidi data = record
 
 selectedP408TerminalHessianBidiLevel : ProofLevel
 selectedP408TerminalHessianBidiLevel = conditional
+
+------------------------------------------------------------------------
+-- Selected constrained-tangent producer adapter.
+------------------------------------------------------------------------
+
+record SelectedP408WilsonTangentInput
+    (Perturbation ConstraintIndex Multiplier : Set) : Set₁ where
+  field
+    selectedModel :
+      Selected.SelectedBackgroundPerturbationModel
+        Perturbation ConstraintIndex
+    selectedPerturbation : Perturbation
+    radius :
+      Relaxed.RelaxedInverseLinkRadius
+        (Selected.backgroundOf selectedModel selectedPerturbation)
+    local :
+      WilsonGlobal.PhysicalWilsonSignedLocal
+        (Selected.backgroundOf selectedModel selectedPerturbation)
+        (Selected.physicalFieldOf selectedModel selectedPerturbation)
+    tangent :
+      SelectedTangent.SelectedPhysicalConstraintTangent
+        selectedModel selectedPerturbation
+    physical : P408.PhysicalWilsonFeatureGramCalibration Multiplier
+    square : P408.PhysicalWilsonTransferCurlSquare Multiplier
+
+    squareCalibrationIsPhysical :
+      P408.calibration square ≡ P408.finiteCalibration physical
+    physicalFieldMatchesSelected :
+      P408.physicalField physical
+      ≡ Selected.physicalFieldOf selectedModel selectedPerturbation
+
+    physicalEnergyIsSelectedWilsonHessian :
+      WilsonMatrix.physicalEnergy
+        (P408.physicalHessian physical)
+        (P408.physicalField physical)
+      ≡ Jets.wilsonSecondVariation
+          (Selected.selectedLiteralSecondVariation
+            selectedModel selectedPerturbation)
+
+open SelectedP408WilsonTangentInput public
+
+selectedTangentFloorAtPhysicalWitness :
+  ∀ {Perturbation ConstraintIndex Multiplier : Set}
+    (data : SelectedP408WilsonTangentInput
+      Perturbation ConstraintIndex Multiplier) →
+  P33.p33PhysicalFloor
+    * Coordinates.physicalSU2BondNormSq
+        (P408.physicalField (physical data))
+  ≤ WilsonMatrix.physicalEnergy
+      (P408.physicalHessian (physical data))
+      (P408.physicalField (physical data))
+selectedTangentFloorAtPhysicalWitness data =
+  let
+    selectedFloor :
+      P33.p33PhysicalFloor
+      * Coordinates.physicalSU2BondNormSq
+          (Selected.physicalFieldOf
+            (selectedModel data) (selectedPerturbation data))
+      ≤ Jets.wilsonSecondVariation
+          (Selected.selectedLiteralSecondVariation
+            (selectedModel data) (selectedPerturbation data))
+    selectedFloor =
+      SelectedTangent.selectedPhysicalWilsonHessianOneThirtySecond
+        (selectedModel data) (selectedPerturbation data)
+        (radius data) (local data) (tangent data)
+
+    physicalFloor :
+      P33.p33PhysicalFloor
+      * Coordinates.physicalSU2BondNormSq
+          (P408.physicalField (physical data))
+      ≤ Jets.wilsonSecondVariation
+          (Selected.selectedLiteralSecondVariation
+            (selectedModel data) (selectedPerturbation data))
+    physicalFloor =
+      subst
+        (λ value →
+          P33.p33PhysicalFloor
+          * Coordinates.physicalSU2BondNormSq value
+          ≤ Jets.wilsonSecondVariation
+              (Selected.selectedLiteralSecondVariation
+                (selectedModel data) (selectedPerturbation data)))
+        (physicalFieldMatchesSelected data)
+        selectedFloor
+  in
+  subst
+    (λ value →
+      P33.p33PhysicalFloor
+      * Coordinates.physicalSU2BondNormSq
+          (P408.physicalField (physical data))
+      ≤ value)
+    (sym (physicalEnergyIsSelectedWilsonHessian data))
+    physicalFloor
+
+selectedP408WilsonTangentToTerminalBidi :
+  ∀ {Perturbation ConstraintIndex Multiplier : Set}
+    (data : SelectedP408WilsonTangentInput
+      Perturbation ConstraintIndex Multiplier) →
+  P408TerminalHessianBidi
+    Multiplier Physical.Plaquette4 FlatGauge.GaugeCoordinate4 ConstraintIndex
+selectedP408WilsonTangentToTerminalBidi data = record
+  { physical = physical data
+  ; square = square data
+  ; squareCalibrationIsPhysical = squareCalibrationIsPhysical data
+  ; literalVariation =
+      Selected.selectedLiteralSecondVariation
+        (selectedModel data) (selectedPerturbation data)
+  ; literalField =
+      Selected.physicalFieldOf
+        (selectedModel data) (selectedPerturbation data)
+  ; literalFieldIsPhysical = sym (physicalFieldMatchesSelected data)
+  ; physicalP33FloorAtWitness =
+      selectedTangentFloorAtPhysicalWitness data
+  ; physicalEnergyIsLiteralHessian =
+      trans
+        (physicalEnergyIsSelectedWilsonHessian data)
+        (sym
+          (SelectedTangent.selectedTangentTotalEqualsWilson
+            (selectedModel data) (selectedPerturbation data)
+            (tangent data)))
+  }
+
+selectedP408WilsonTangentBidiLevel : ProofLevel
+selectedP408WilsonTangentBidiLevel = conditional
 
 p408TerminalHessianBidiLevel : ProofLevel
 p408TerminalHessianBidiLevel = conditional

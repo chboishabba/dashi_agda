@@ -2350,6 +2350,13 @@ tangent only.  This matches `SelectedPhysicalTangentHessian` and avoids the
 invalid promotion of a constrained-tangent estimate to a global full-carrier
 matrix bound.
 
+`SelectedP408WilsonTangentInput` now feeds that floor from the existing
+`selectedPhysicalWilsonHessianOneThirtySecond` theorem.  Its constructor
+reuses the selected radius, signed Wilson-local estimate, and constraint
+tangent; `selectedTangentTotalEqualsWilson` supplies the backward literal
+Hessian equality.  The remaining P.408-side premises are consequently just
+the calibrated transfer square and its same-witness energy identification.
+
 ### Bidi middle compiler — current continuation
 
 `BalabanP408PhysicalWilsonReserveReductionExact.agda` now exposes
