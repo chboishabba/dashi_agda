@@ -45,6 +45,10 @@ def main() -> None:
         "fourStepStrictBudgetFromPositiveMargin",
         "p33FourStepBidi",
         "p33FourStepBidiToMaster",
+        "record P33TerminalScaleBidiFamily",
+        "terminalData : ∀ cutoff",
+        "p33TerminalScaleToFourStepBidiFamily",
+        "p33TerminalScaleBidi",
         "bidiCompilerLevel = machineChecked",
         "bidiPhysicalInstantiationLevel = conditional",
     ):
@@ -57,7 +61,7 @@ def main() -> None:
     if "backwardFloorAt bidi" not in TEXT:
         raise AssertionError("backward edge is not retained in the pullback view")
 
-    print("route-neutral bidi contract: 24 structural assertions PASS")
+    print("route-neutral bidi contract: 28 structural assertions PASS")
     print("forward and backward obligations share one indexed object")
     print("physical forward inhabitant remains conditional; no Clay promotion")
 

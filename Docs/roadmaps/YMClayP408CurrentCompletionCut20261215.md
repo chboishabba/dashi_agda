@@ -41,6 +41,13 @@ non-CSK10 forward producer that reaches the shared middle without changing
 the witness. Its margin and transfer-chain fields remain physical inputs, so
 this closes the route composition but not the uniform physical estimate.
 
+`P33TerminalScaleBidiFamily` now attaches that route to the existing
+`TerminalScalePriorityThreeData` Combes--Thomas carrier and takes its literal
+transfer chain directly. No duplicate Hessian or gap object is introduced.
+The only remaining route-specific premise at this boundary is a common
+positive margin satisfying the four-step budget; fixed-volume positivity is
+not promoted to that uniform statement.
+
 
 
 ## GB6–8 follow-up — same-F OPE adapter and exact parity obstruction

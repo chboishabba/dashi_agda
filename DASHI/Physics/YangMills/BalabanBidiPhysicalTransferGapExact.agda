@@ -42,6 +42,7 @@ import DASHI.Physics.YangMills.BalabanCutoffUniformPhysicalTransferGapMasterExac
 import DASHI.Physics.YangMills.BalabanUniformTerminalMinusLossGapExact as Terminal
 import DASHI.Physics.YangMills.BalabanP33Path4SignedRemainderCoercivityExact as P33
 import DASHI.Physics.YangMills.BalabanP33StrictTerminalGapMarginExact as Margin
+import DASHI.Physics.YangMills.BalabanP33FixedVolumeTerminalScaleSeparationExact as Fixed
 
 record BidiPhysicalTransferGap : Set₁ where
   field
@@ -352,6 +353,55 @@ p33FourStepBidiToMaster :
   P33FourStepBidiFamily → Master.CutoffUniformPhysicalTransferGap
 p33FourStepBidiToMaster data =
   bidiToPhysicalTransferGap (p33FourStepBidi data)
+
+-- Same-source adapter: retain the existing literal Combes--Thomas object and
+-- take its transfer chain directly.  The only additional field is the common
+-- positive margin; it is not reconstructed from fixed-volume positivity.
+record P33TerminalScaleBidiFamily
+    (hessian green : Fixed.PhysicalMatrix) : Set₁ where
+  field
+    fineGap : Nat → ℚ
+    loss0 loss1 loss2 loss3 : Nat → ℚ
+    terminalData : ∀ cutoff →
+      Fixed.TerminalScalePriorityThreeData
+        (fineGap cutoff)
+        (fourStepLosses
+          (loss0 cutoff) (loss1 cutoff)
+          (loss2 cutoff) (loss3 cutoff))
+        hessian green
+    margin : ℚ
+    marginPositive : 0ℚ < margin
+    marginBudgetAt : ∀ cutoff →
+      Margin.FourStepPhysicalPositiveMarginBudget
+        margin
+        (loss0 cutoff) (loss1 cutoff)
+        (loss2 cutoff) (loss3 cutoff)
+
+open P33TerminalScaleBidiFamily public
+
+p33TerminalScaleToFourStepBidiFamily :
+  ∀ {hessian green : Fixed.PhysicalMatrix} →
+  P33TerminalScaleBidiFamily hessian green →
+  P33FourStepBidiFamily
+p33TerminalScaleToFourStepBidiFamily data = record
+  { fineGap = fineGap data
+  ; loss0 = loss0 data
+  ; loss1 = loss1 data
+  ; loss2 = loss2 data
+  ; loss3 = loss3 data
+  ; margin = margin data
+  ; marginPositive = marginPositive data
+  ; marginBudgetAt = marginBudgetAt data
+  ; transferChainAt = λ cutoff →
+      Fixed.physicalGapTransferChain (terminalData data cutoff)
+  }
+
+p33TerminalScaleBidi :
+  ∀ {hessian green : Fixed.PhysicalMatrix} →
+  P33TerminalScaleBidiFamily hessian green →
+  BidiPhysicalTransferGap
+p33TerminalScaleBidi data =
+  p33FourStepBidi (p33TerminalScaleToFourStepBidiFamily data)
 
 bidiCompilerLevel : ProofLevel
 bidiCompilerLevel = machineChecked
