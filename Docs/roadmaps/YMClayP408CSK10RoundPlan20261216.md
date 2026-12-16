@@ -336,6 +336,16 @@ mismatch. Therefore the G2 route can become a producer only after a new
 same-object identification and lower-bound estimate are supplied; relabeling
 its upper control as the CSK10 reserve would be unsound.
 
+The mismatch is stronger for the selected P33 tangent: its first-zero
+conditions place the tangent in the constraint kernel, whereas the KKT Gram
+energy is evaluated on a constraint image. The exact one-dimensional control
+[`check_ym_csk10_p33_gram_direction.py`](../../scripts/check_ym_csk10_p33_gram_direction.py)
+has `L=0`, nonzero tangent `h`, `m=Lh=0`, positive P33-style Hessian floor,
+and zero `mᵀC†m`. This is not a Wilson counterexample; it proves only that
+the existing P33 and KKT declarations do not identify the CSK10 response.
+The producer must therefore define `m` as the actual signed physical response
+and establish its visibility on the same marked normalization.
+
 ## Closest existing lower-bound route
 
 The strongest currently available lower-bound geometry is the selected P33
