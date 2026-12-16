@@ -103,6 +103,22 @@ receiver. The exact route regression is
 [`check_ym_csk10_indexed_ward_frame.py`](../../scripts/check_ym_csk10_indexed_ward_frame.py).
 This closes the route-dispatch defect; it does not populate the family.
 
+## Latest PR owner audit
+
+The local remote ref `origin/pr/1589` was inspected without pulling or
+checking it out. Its tip is `1ded9af15e`, and it contains the later PM/CSK
+owners [Physical marked score](https://github.com/chboishabba/dashi_agda/blob/1ded9af15e74b85ea3f10f61cb47b8a6925483a9/Docs/physics/YMClayP408PhysicalMarkedScore20261215.md),
+[separated score bands](https://github.com/chboishabba/dashi_agda/blob/1ded9af15e74b85ea3f10f61cb47b8a6925483a9/Docs/physics/YMClayP408SeparatedScoreBands20261216.md),
+and [collective skew](https://github.com/chboishabba/dashi_agda/blob/1ded9af15e74b85ea3f10f61cb47b8a6925483a9/Docs/physics/YMClayP408CollectiveSkew20261216.md) on that
+branch. Those sources materially strengthen the forward audit: they retain
+the complete spatial score, moving marks, pressure contacts, and spectral
+crossing terms on the original transfer. Their stated acceptance boundary is
+also explicit: they do not prove a uniform physical relative reserve or the
+strict signed crossing bound needed for `D=M+ε`. They are therefore recovered
+prior art and candidate inputs, not an already-available inhabitant of the
+indexed Ward or TG141 family. This audit prevents reopening those derivations
+and keeps the remaining P0 target at the actual same-object coercive step.
+
 ## Step-five compiler crosswalk
 
 The repository's authoritative five-role endpoint is
