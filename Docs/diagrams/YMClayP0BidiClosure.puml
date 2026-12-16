@@ -17,6 +17,7 @@ skinparam rectangle {
 component "Forward physical routes\nCSK10 / P33 / far-band /\ndirect Schur-Feshbach /\nsigned crossing / terminal-minus-loss" as forward #E6F2FF
 component "ONE literal indexed family\ncutoff, marks, D, physical gap" as family #FFF2CC
 component "Same-witness M+epsilon compiler\nresiduals stay named\nGram certificate → receiver" as relative #FFF2CC
+component "GB3 same-witness dual\nmᵀC†m → ||g_J||² → E\nvisibility is still an input" as gb3 #FFF2CC
 component "Scalar/list loss weld\nterminal − total loss\n= literal pullback" as loss #FFF2CC
 component "BidiPhysicalTransferGap\ncommon positive floor\nforwardFloorAt + backwardFloorAt" as middle #DDEBFF
 component "Backward transfer receiver\nterminal gap + losses\ntransfer-chain pullback" as backward #F1F1F1
@@ -28,6 +29,8 @@ forward --> family : same witness / same marks
 family --> middle : literal object identity
 family --> relative : literal D=M+epsilon
 relative --> middle : common floor when signed margin is supplied
+relative --> gb3 : literal Gram endpoint
+gb3 --> middle : response floor when visibility is supplied
 family --> loss : exact loss encoding
 loss --> middle : same lower-bound object
 middle --> backward : accepts backward obligations

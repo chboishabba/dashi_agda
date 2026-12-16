@@ -15,6 +15,11 @@ non-CSK10 route with a concrete remaining weld: its scalar total loss must be
 identified with the literal list-valued pullback loss on the same terminal and
 physical gap.
 
+The GB3 branch is now shown separately. Its existing same-witness dual gives
+the ordered chain `mᵀ C†m ≤ ||g_J||² ≤ E`; the missing physical theorem is the
+left-hand visibility bound on the same marked normalization. This keeps the
+receiver and the producer visibly distinct.
+
 The diagram is an architectural proof aid, not a physical certificate. The
 forward floor remains conditional until an actual same-family estimate inhabits
 it.

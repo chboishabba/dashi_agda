@@ -795,6 +795,93 @@ record SameWitnessSignedMarginFamily : Set₁ where
     responseReceiverAt : ∀ cutoff →
       effectiveCostAt cutoff ≤ signedResponseAt cutoff
 
+-- GB3 route-specific producer contract.  The dual construction on the
+-- original overlap law supplies the two right-hand inequalities below:
+-- literal Gram cost ≤ conditional dual norm² ≤ physical response.  It does
+-- not supply the left-hand visibility estimate.  Keeping all three links
+-- named prevents a response bound from being mistaken for the physical
+-- reserve itself.
+record GB3SameWitnessVisibilityFamily : Set₁ where
+  field
+    markedNormalizationAt signedResponseAt : Nat → ℚ
+    commonNormalizationFloor grossMargin residualRate : ℚ
+
+    movingMarkResidualAt normalizationResidualAt : Nat → ℚ
+    collectiveResidualAt orderedLimitResidualAt : Nat → ℚ
+    residualAt : Nat → ℚ
+    residualIdentity : ∀ cutoff →
+      residualAt cutoff
+      ≡ movingMarkResidualAt cutoff
+        + normalizationResidualAt cutoff
+        + collectiveResidualAt cutoff
+        + orderedLimitResidualAt cutoff
+
+    grossMarginPositive : 0ℚ < grossMargin
+    residualRateBelowGross : residualRate < grossMargin
+    commonNormalizationFloorPositive :
+      0ℚ < commonNormalizationFloor
+    commonNormalizationFloorAt : ∀ cutoff →
+      commonNormalizationFloor ≤ markedNormalizationAt cutoff
+
+    residualBudgetAt : ∀ cutoff →
+      residualAt cutoff
+      ≤ residualRate * markedNormalizationAt cutoff
+
+    -- This is the actual forward physical input on the same witness.
+    gramQuadraticAt : Nat → ℚ
+    gramVisibilityAt : ∀ cutoff →
+      grossMargin * markedNormalizationAt cutoff
+        - residualAt cutoff
+      ≤ gramQuadraticAt cutoff
+
+    -- These are the existing GB3 dual and receiver links.
+    conditionalDualNormSqAt : Nat → ℚ
+    gramToConditionalDualAt : ∀ cutoff →
+      gramQuadraticAt cutoff ≤ conditionalDualNormSqAt cutoff
+    conditionalDualToResponseAt : ∀ cutoff →
+      conditionalDualNormSqAt cutoff ≤ signedResponseAt cutoff
+
+gb3VisibilityToSignedMargin :
+  GB3SameWitnessVisibilityFamily → SameWitnessSignedMarginFamily
+gb3VisibilityToSignedMargin data =
+  record
+  { markedNormalizationAt =
+      GB3SameWitnessVisibilityFamily.markedNormalizationAt data
+  ; signedResponseAt = GB3SameWitnessVisibilityFamily.signedResponseAt data
+  ; commonNormalizationFloor =
+      GB3SameWitnessVisibilityFamily.commonNormalizationFloor data
+  ; grossMargin = GB3SameWitnessVisibilityFamily.grossMargin data
+  ; residualRate = GB3SameWitnessVisibilityFamily.residualRate data
+  ; movingMarkResidualAt =
+      GB3SameWitnessVisibilityFamily.movingMarkResidualAt data
+  ; normalizationResidualAt =
+      GB3SameWitnessVisibilityFamily.normalizationResidualAt data
+  ; collectiveResidualAt =
+      GB3SameWitnessVisibilityFamily.collectiveResidualAt data
+  ; orderedLimitResidualAt =
+      GB3SameWitnessVisibilityFamily.orderedLimitResidualAt data
+  ; residualAt = GB3SameWitnessVisibilityFamily.residualAt data
+  ; residualIdentity =
+      GB3SameWitnessVisibilityFamily.residualIdentity data
+  ; grossMarginPositive =
+      GB3SameWitnessVisibilityFamily.grossMarginPositive data
+  ; residualRateBelowGross =
+      GB3SameWitnessVisibilityFamily.residualRateBelowGross data
+  ; commonNormalizationFloorPositive =
+      GB3SameWitnessVisibilityFamily.commonNormalizationFloorPositive data
+  ; commonNormalizationFloorAt =
+      GB3SameWitnessVisibilityFamily.commonNormalizationFloorAt data
+  ; residualBudgetAt = GB3SameWitnessVisibilityFamily.residualBudgetAt data
+  ; effectiveCostAt = GB3SameWitnessVisibilityFamily.gramQuadraticAt data
+  ; featureReserveAt = GB3SameWitnessVisibilityFamily.gramVisibilityAt data
+  ; responseReceiverAt = λ cutoff →
+      ℚP.≤-trans
+        (GB3SameWitnessVisibilityFamily.gramToConditionalDualAt
+          data cutoff)
+        (GB3SameWitnessVisibilityFamily.conditionalDualToResponseAt
+          data cutoff)
+  }
+
 open SameWitnessSignedMarginFamily public
 
 sameWitnessMarginDifferencePositive :
@@ -851,6 +938,16 @@ sameWitnessSignedMarginAt {data} cutoff =
   ℚP.≤-trans
     (featureReserveAt data cutoff)
     (responseReceiverAt data cutoff)
+
+gb3SameWitnessSignedMarginAt :
+  ∀ {data : GB3SameWitnessVisibilityFamily} cutoff →
+  GB3SameWitnessVisibilityFamily.grossMargin data
+    * GB3SameWitnessVisibilityFamily.markedNormalizationAt data cutoff
+    - GB3SameWitnessVisibilityFamily.residualAt data cutoff
+  ≤ GB3SameWitnessVisibilityFamily.signedResponseAt data cutoff
+gb3SameWitnessSignedMarginAt {data} cutoff =
+  sameWitnessSignedMarginAt
+    {data = gb3VisibilityToSignedMargin data} cutoff
 
 sameWitnessRelativeFloor :
   ∀ {data : SameWitnessSignedMarginFamily} cutoff →

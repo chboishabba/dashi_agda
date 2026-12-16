@@ -96,6 +96,17 @@ is the actual same-witness Gram certificate; the second is the receiver. Neither
 is fabricated by the compiler, and both remain the L5.b/L5.c physical theorem
 on the original witness.
 
+The GB3 route is now attached to this compiler by
+`GB3SameWitnessVisibilityFamily`. It preserves the literal Gram endpoint and
+exposes the existing same-object chain
+`mᵀ C† m <= ||g_J||² <= E` as two separately named inequalities before the
+generic signed-margin adapter is constructed. This repairs the route boundary:
+the GB3 dual/receiver is no longer conflated with the missing visibility
+producer. The only unpaid GB3 input at this boundary is the actual uniform
+left-hand estimate
+`grossMargin * D - residual <= mᵀ C† m` on the moving marked witness. The
+adapter is a formal composition weld, not a physical promotion.
+
 
 
 ## GB6–8 follow-up — same-F OPE adapter and exact parity obstruction
