@@ -2138,6 +2138,18 @@ The adapter now feeds the canonical
 forward obligation is precisely inhabiting the indexed physical calibration;
 there is no second Gram-middle representation to reconcile.
 
+### Factorization audit — 16 December 2026
+
+The existing `BalabanPath4GeneratedLDLCertificate` is only the four-site
+mean-zero reference Poincare factorization; it is not a cutoff-indexed
+factorization of the interacting Wilson/KKT operator. Likewise,
+`BalabanP33PhysicalWilsonBackgroundQuadraticJetExact` proves the finite mixed
+64-atom expansion but leaves the CMP99 background-Hessian normalization and
+left/right trivialization identification conditional. Neither module can
+inhabit the P408 frame or seam-response fields without adding an unrelated
+assumption. The next physical producer must therefore supply the actual
+transfer-feature factorization and its moving-mark normalization directly.
+
 ### Existing spectral seed for the missing weld — 16 December 2026
 
 [`YMOverlapCrossTransport.agda`](../../DASHI/Physics/YangMills/YMOverlapCrossTransport.agda)
