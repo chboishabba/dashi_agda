@@ -15,6 +15,7 @@ DOI 10.1007/978-3-319-13467-3; DASHI P.132 source note.
 
 from fractions import Fraction as Q
 from itertools import product
+from math import ceil, factorial
 import sympy as sp
 
 
@@ -121,6 +122,10 @@ def integral(poly):
                 for exponent, coefficient in poly.items()), Q(0))
 
 
+def l1_norm(poly):
+    return sum((abs(Q(value)) for value in poly.values()), Q(0))
+
+
 def expectation(poly, density, partition):
     return integral(mul(poly, density)) / partition
 
@@ -145,6 +150,15 @@ def run_case(a, c, beta):
                                      beta ** degree / sp.factorial(degree)))
     partition = integral(density)
     check(partition > 0, "continuous-Haar Taylor Wilson partition positive")
+    # On S^3 x S^3 every monomial has absolute value at most one.  Hence the
+    # coefficient l1 norm bounds |action|, and the omitted exponential tail
+    # after degree eight is bounded rationally using e^t < 4^ceil(t).
+    action_bound = l1_norm(action)
+    t = abs(beta) * action_bound
+    exponential_tail = (Q(4) ** ceil(t) * t ** 9
+                        / factorial(9))
+    check(partition - exponential_tail > 0,
+          "exact Wilson exponential partition has positive enclosure")
 
     scores = [score_x, score_y]
     means = [expectation(score, density, partition) for score in scores]
@@ -181,4 +195,5 @@ for a, c in (([1, 0, 0, 0], [1, 0, 0, 0]),
 
 print(f"P408 continuous-Haar P.132 weld: {checks} exact rational checks PASS")
 print("scope: two active SU(2) Haar fibres, frozen-complement polynomial Wilson source")
-print("remaining: exact exponential enclosure, full cutoff family, P33 projection and M+epsilon reserve")
+print("scope extension: positive rational enclosure for the exact exponential partition")
+print("remaining: exponential moment enclosure, full cutoff family, P33 projection and M+epsilon reserve")
