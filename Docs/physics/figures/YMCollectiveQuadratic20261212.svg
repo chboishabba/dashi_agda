@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="510" viewBox="0 0 920 510" role="img" aria-labelledby="title desc">
+<title id="title">Favourable response without a physical mass floor</title>
+<desc id="desc">The shared-link quadratic Wilson model has transverse curl eigenvalues that approach zero. Every radial mode has favourable action drift, yet a local neutral curvature-square correlation decays as the eighth inverse power of time.</desc>
+<rect width="920" height="510" fill="#fff"/>
+<g font-family="sans-serif" fill="#172b3c">
+<text x="32" y="36" font-size="23" font-weight="bold">Shared links change the infrared geometry</text>
+<text x="32" y="62" font-size="15">Quadratic Wilson comparator only — not the interacting continuum.</text>
+<rect x="32" y="85" width="412" height="196" rx="8" fill="#f0f5fa"/>
+<rect x="476" y="85" width="412" height="196" rx="8" fill="#f0f5fa"/>
+<text x="50" y="113" font-size="17" font-weight="bold">1. Curl of shared spatial links</text>
+<path d="M70 141 H133 V204 H70 Z M133 141 H196 V204 H133" fill="none" stroke="#235d91" stroke-width="3"/>
+<path d="M133 141 V204" stroke="#a95a18" stroke-width="5"/>
+<text x="218" y="156" font-size="14">Shared link couples faces.</text>
+<text x="218" y="180" font-size="14">Two transverse modes:</text>
+<text x="218" y="204" font-size="14">σ² = 4 Σ sin²(pᵢ/2)</text>
+<text x="50" y="249" font-size="14">Long wavelengths have arbitrarily small σ.</text>
+<text x="494" y="113" font-size="17" font-weight="bold">2. Favourable but shrinking drift</text>
+<text x="494" y="145" font-size="15">Neutral pair energy: g = 4 asinh(σ/2)</text>
+<text x="494" y="173" font-size="15">Isotropic score: βC = -σ / sqrt(1+σ²/4)</text>
+<path d="M516 242 H840 M516 242 V192" fill="none" stroke="#526475" stroke-width="1.5"/>
+<path d="M516 242 L830 194" fill="none" stroke="#235d91" stroke-width="2.5"/>
+<text x="520" y="262" font-size="13">σ to 0: energy and drift both vanish</text>
+<text x="32" y="320" font-size="17" font-weight="bold">3. A local neutral curvature square still has a slow tail</text>
+<text x="32" y="351" font-size="15">Two-point curvature covariance ~ 1/(π² n⁴); its connected square ~ 6/(π⁴ n⁸).</text>
+<path d="M38 378 H882" stroke="#b8c5cf"/>
+<text x="32" y="409" font-size="17" font-weight="bold">4. What must the full interaction supply?</text>
+<text x="32" y="438" font-size="15">A uniform physical loss that cannot be reduced to the quadratic curl dispersion.</text>
+<text x="32" y="464" font-size="15">The noncommuting constant-mode plaquette loss starts at quartic order; commuting</text>
+<text x="32" y="486" font-size="15">flat directions remain. Neither fact alone controls the full quantum spectrum.</text>
+</g></svg>

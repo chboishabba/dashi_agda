@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="285" viewBox="0 0 780 285"><rect width="780" height="285" fill="#f7fafc"/>
+<text x="22" y="29" font-family="DejaVu Sans" font-size="21" fill="#17334a">Revealing one periodic endpoint</text>
+<text x="28" y="60" font-family="DejaVu Sans" font-size="16" fill="#17334a">Rooted tree on a slice</text>
+<text x="280" y="60" font-family="DejaVu Sans" font-size="16" fill="#17334a">Close one face</text>
+<text x="526" y="60" font-family="DejaVu Sans" font-size="16" fill="#17334a">Advance a wrap link</text>
+<path d="M32 87L82 87" stroke="#276f75" stroke-width="3"/>
+<path d="M32 87L32 125" stroke="#276f75" stroke-width="3"/>
+<path d="M32 125L82 125" stroke="#cad5df" stroke-width="3"/>
+<path d="M32 125L32 163" stroke="#276f75" stroke-width="3"/>
+<path d="M32 163L82 163" stroke="#cad5df" stroke-width="3"/>
+<path d="M32 163L32 201" stroke="#276f75" stroke-width="3"/>
+<path d="M32 201L82 201" stroke="#cad5df" stroke-width="3"/>
+<path d="M82 87L132 87" stroke="#276f75" stroke-width="3"/>
+<path d="M82 87L82 125" stroke="#276f75" stroke-width="3"/>
+<path d="M82 125L132 125" stroke="#cad5df" stroke-width="3"/>
+<path d="M82 125L82 163" stroke="#276f75" stroke-width="3"/>
+<path d="M82 163L132 163" stroke="#cad5df" stroke-width="3"/>
+<path d="M82 163L82 201" stroke="#276f75" stroke-width="3"/>
+<path d="M82 201L132 201" stroke="#cad5df" stroke-width="3"/>
+<path d="M132 87L182 87" stroke="#276f75" stroke-width="3"/>
+<path d="M132 87L132 125" stroke="#276f75" stroke-width="3"/>
+<path d="M132 125L182 125" stroke="#cad5df" stroke-width="3"/>
+<path d="M132 125L132 163" stroke="#276f75" stroke-width="3"/>
+<path d="M132 163L182 163" stroke="#cad5df" stroke-width="3"/>
+<path d="M132 163L132 201" stroke="#276f75" stroke-width="3"/>
+<path d="M132 201L182 201" stroke="#cad5df" stroke-width="3"/>
+<path d="M182 87L182 125" stroke="#276f75" stroke-width="3"/>
+<path d="M182 125L182 163" stroke="#276f75" stroke-width="3"/>
+<path d="M182 163L182 201" stroke="#276f75" stroke-width="3"/>
+<circle cx="32" cy="87" r="4" fill="#17334a"/>
+<circle cx="32" cy="125" r="4" fill="#17334a"/>
+<circle cx="32" cy="163" r="4" fill="#17334a"/>
+<circle cx="32" cy="201" r="4" fill="#17334a"/>
+<circle cx="82" cy="87" r="4" fill="#17334a"/>
+<circle cx="82" cy="125" r="4" fill="#17334a"/>
+<circle cx="82" cy="163" r="4" fill="#17334a"/>
+<circle cx="82" cy="201" r="4" fill="#17334a"/>
+<circle cx="132" cy="87" r="4" fill="#17334a"/>
+<circle cx="132" cy="125" r="4" fill="#17334a"/>
+<circle cx="132" cy="163" r="4" fill="#17334a"/>
+<circle cx="132" cy="201" r="4" fill="#17334a"/>
+<circle cx="182" cy="87" r="4" fill="#17334a"/>
+<circle cx="182" cy="125" r="4" fill="#17334a"/>
+<circle cx="182" cy="163" r="4" fill="#17334a"/>
+<circle cx="182" cy="201" r="4" fill="#17334a"/>
+<path d="M282 87L332 87" stroke="#276f75" stroke-width="3"/>
+<path d="M282 87L282 125" stroke="#276f75" stroke-width="3"/>
+<path d="M282 125L332 125" stroke="#276f75" stroke-width="3"/>
+<path d="M282 125L282 163" stroke="#276f75" stroke-width="3"/>
+<path d="M282 163L332 163" stroke="#cad5df" stroke-width="3"/>
+<path d="M282 163L282 201" stroke="#276f75" stroke-width="3"/>
+<path d="M282 201L332 201" stroke="#cad5df" stroke-width="3"/>
+<path d="M332 87L382 87" stroke="#276f75" stroke-width="3"/>
+<path d="M332 87L332 125" stroke="#276f75" stroke-width="3"/>
+<path d="M332 125L382 125" stroke="#cad5df" stroke-width="3"/>
+<path d="M332 125L332 163" stroke="#276f75" stroke-width="3"/>
+<path d="M332 163L382 163" stroke="#cad5df" stroke-width="3"/>
+<path d="M332 163L332 201" stroke="#276f75" stroke-width="3"/>
+<path d="M332 201L382 201" stroke="#cad5df" stroke-width="3"/>
+<path d="M382 87L432 87" stroke="#276f75" stroke-width="3"/>
+<path d="M382 87L382 125" stroke="#276f75" stroke-width="3"/>
+<path d="M382 125L432 125" stroke="#cad5df" stroke-width="3"/>
+<path d="M382 125L382 163" stroke="#276f75" stroke-width="3"/>
+<path d="M382 163L432 163" stroke="#cad5df" stroke-width="3"/>
+<path d="M382 163L382 201" stroke="#276f75" stroke-width="3"/>
+<path d="M382 201L432 201" stroke="#cad5df" stroke-width="3"/>
+<path d="M432 87L432 125" stroke="#276f75" stroke-width="3"/>
+<path d="M432 125L432 163" stroke="#276f75" stroke-width="3"/>
+<path d="M432 163L432 201" stroke="#276f75" stroke-width="3"/>
+<path d="M332 125L382 125" stroke="#c3450d" stroke-width="5"/>
+<circle cx="282" cy="87" r="4" fill="#17334a"/>
+<circle cx="282" cy="125" r="4" fill="#17334a"/>
+<circle cx="282" cy="163" r="4" fill="#17334a"/>
+<circle cx="282" cy="201" r="4" fill="#17334a"/>
+<circle cx="332" cy="87" r="4" fill="#17334a"/>
+<circle cx="332" cy="125" r="4" fill="#17334a"/>
+<circle cx="332" cy="163" r="4" fill="#17334a"/>
+<circle cx="332" cy="201" r="4" fill="#17334a"/>
+<circle cx="382" cy="87" r="4" fill="#17334a"/>
+<circle cx="382" cy="125" r="4" fill="#17334a"/>
+<circle cx="382" cy="163" r="4" fill="#17334a"/>
+<circle cx="382" cy="201" r="4" fill="#17334a"/>
+<circle cx="432" cy="87" r="4" fill="#17334a"/>
+<circle cx="432" cy="125" r="4" fill="#17334a"/>
+<circle cx="432" cy="163" r="4" fill="#17334a"/>
+<circle cx="432" cy="201" r="4" fill="#17334a"/>
+<path d="M532 87L582 87" stroke="#276f75" stroke-width="3"/>
+<path d="M532 87L532 125" stroke="#276f75" stroke-width="3"/>
+<path d="M532 125L582 125" stroke="#276f75" stroke-width="3"/>
+<path d="M532 125L532 163" stroke="#276f75" stroke-width="3"/>
+<path d="M532 163L582 163" stroke="#276f75" stroke-width="3"/>
+<path d="M532 163L532 201" stroke="#276f75" stroke-width="3"/>
+<path d="M532 201L582 201" stroke="#276f75" stroke-width="3"/>
+<path d="M582 87L632 87" stroke="#276f75" stroke-width="3"/>
+<path d="M582 87L582 125" stroke="#276f75" stroke-width="3"/>
+<path d="M582 125L632 125" stroke="#276f75" stroke-width="3"/>
+<path d="M582 125L582 163" stroke="#276f75" stroke-width="3"/>
+<path d="M582 163L632 163" stroke="#276f75" stroke-width="3"/>
+<path d="M582 163L582 201" stroke="#276f75" stroke-width="3"/>
+<path d="M582 201L632 201" stroke="#276f75" stroke-width="3"/>
+<path d="M632 87L682 87" stroke="#276f75" stroke-width="3"/>
+<path d="M632 87L632 125" stroke="#276f75" stroke-width="3"/>
+<path d="M632 125L682 125" stroke="#276f75" stroke-width="3"/>
+<path d="M632 125L632 163" stroke="#276f75" stroke-width="3"/>
+<path d="M632 163L682 163" stroke="#276f75" stroke-width="3"/>
+<path d="M632 163L632 201" stroke="#276f75" stroke-width="3"/>
+<path d="M632 201L682 201" stroke="#276f75" stroke-width="3"/>
+<path d="M682 87L682 125" stroke="#276f75" stroke-width="3"/>
+<path d="M682 125L682 163" stroke="#276f75" stroke-width="3"/>
+<path d="M682 163L682 201" stroke="#276f75" stroke-width="3"/>
+<path d="M732 87L732 125" stroke="#276f75" stroke-width="3"/>
+<path d="M682 87L732 87" stroke="#276f75" stroke-width="5"/>
+<circle cx="732" cy="87" r="5" fill="#fff" stroke="#17334a"/>
+<path d="M682 125L732 125" stroke="#c3450d" stroke-width="5"/>
+<circle cx="732" cy="125" r="5" fill="#fff" stroke="#17334a"/>
+<circle cx="532" cy="87" r="4" fill="#17334a"/>
+<circle cx="532" cy="125" r="4" fill="#17334a"/>
+<circle cx="532" cy="163" r="4" fill="#17334a"/>
+<circle cx="532" cy="201" r="4" fill="#17334a"/>
+<circle cx="582" cy="87" r="4" fill="#17334a"/>
+<circle cx="582" cy="125" r="4" fill="#17334a"/>
+<circle cx="582" cy="163" r="4" fill="#17334a"/>
+<circle cx="582" cy="201" r="4" fill="#17334a"/>
+<circle cx="632" cy="87" r="4" fill="#17334a"/>
+<circle cx="632" cy="125" r="4" fill="#17334a"/>
+<circle cx="632" cy="163" r="4" fill="#17334a"/>
+<circle cx="632" cy="201" r="4" fill="#17334a"/>
+<circle cx="682" cy="87" r="4" fill="#17334a"/>
+<circle cx="682" cy="125" r="4" fill="#17334a"/>
+<circle cx="682" cy="163" r="4" fill="#17334a"/>
+<circle cx="682" cy="201" r="4" fill="#17334a"/>
+<text x="25" y="234" font-family="DejaVu Sans" font-size="14" fill="#17334a">Teal links are known. Each orange link completes a plaquette. Hollow nodes repeat the left edge.</text>
+<text x="25" y="260" font-family="DejaVu Sans" font-size="14" fill="#17334a">The two-dimensional example omits transverse directions and the second endpoint.</text>
+</svg>

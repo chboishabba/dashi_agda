@@ -13,7 +13,7 @@ BONDS = [(x, a) for x in SITES for a in AXES]
 Q8 = [(sgn,b) for sgn in (1,-1) for b in range(4)]
 TABLE = (((1,0),(1,1),(1,2),(1,3)),
          ((1,1),(-1,0),(1,3),(-1,2)),
-         ((1,2),(-1,3),(-1,0)),
+         ((1,2),(-1,3),(-1,0),(1,1)),
          ((1,3),(1,2),(-1,1),(-1,0)))
 
 def mul(x,y):
@@ -47,6 +47,11 @@ def action_by_plane(u):
 def action(u): return sum(action_by_plane(u).values())
 
 def run():
+    assert mul((1,2), (1,3)) == (1,1)  # j k = i
+    for x in Q8:
+        assert mul(x, inv(x)) == mul(inv(x), x) == (1,0)
+    for x,y,z in product(Q8, repeat=3):
+        assert mul(mul(x,y),z) == mul(x,mul(y,z))
     rng=random.Random(443119)
     anisotropic_witnesses=0
     weighted_orbit_controls=0

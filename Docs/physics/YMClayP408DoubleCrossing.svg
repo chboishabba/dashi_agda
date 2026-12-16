@@ -1,0 +1,65 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1380" viewBox="0 0 1080 1380" role="img" aria-labelledby="title description" font-family="DejaVu Sans, sans-serif">
+  <title id="title">Two independent shifts match the small-gap scale</title>
+  <desc id="description">Keep a pair only if exactly one bin boundary separates it on each of two independently shifted grids. In bin units x the probability is x squared up to one, then (two minus x) squared up to two, then zero. The normalized squared hyperbolic sine lies below x squared on the first interval only. Pairs of equal energy never pass. Pairs beyond one bin can still pass.</desc>
+  <rect x="0" y="0" width="1080" height="1380" rx="0" fill="#f6f5ee" />
+  <rect x="0" y="0" width="1080" height="148" rx="0" fill="#132f46" />
+  <text x="55" y="40" fill="#dcf2ed" font-size="17" font-weight="bold" text-anchor="start">DASHI  /  YANG–MILLS  /  TG159  /  ADJACENT ENERGY BINS</text>
+  <text x="55" y="93" fill="#ffffff" font-size="41" font-weight="bold" text-anchor="start">Two shifts filter out equal energies</text>
+  <text x="55" y="128" fill="#ffffff" font-size="21" font-weight="normal" text-anchor="start">Keep a pair only when its energy levels land in neighbouring bins on both grids.</text>
+  <text x="55" y="197" fill="#006962" font-size="24" font-weight="bold" text-anchor="start">01</text>
+  <text x="113" y="197" fill="#132f46" font-size="26" font-weight="bold" text-anchor="start">Count the boundaries between the levels</text>
+  <text x="55" y="235" fill="#132f46" font-size="21" font-weight="normal" text-anchor="start">Write x = d / ν for energy gap d in units of bin width ν. Slide one grid uniformly.</text>
+  <text x="55" y="265" fill="#132f46" font-size="21" font-weight="normal" text-anchor="start">Neighbouring bins mean exactly one boundary between the levels.</text>
+  <rect x="55" y="291" width="475" height="133" rx="9" fill="#dcf2ed" />
+  <text x="75" y="326" fill="#006962" font-size="21" font-weight="bold" text-anchor="start">0 ≤ x ≤ 1</text>
+  <text x="75" y="364" fill="#132f46" font-size="21" font-weight="normal" text-anchor="start">Zero or one boundary</text>
+  <text x="75" y="403" fill="#006962" font-size="24" font-weight="bold" text-anchor="start">P(one) = x</text>
+  <rect x="550" y="291" width="475" height="133" rx="9" fill="#ffe3d2" />
+  <text x="570" y="326" fill="#9d360e" font-size="21" font-weight="bold" text-anchor="start">1 ≤ x ≤ 2</text>
+  <text x="570" y="364" fill="#132f46" font-size="21" font-weight="normal" text-anchor="start">One or two boundaries</text>
+  <text x="570" y="403" fill="#9d360e" font-size="24" font-weight="bold" text-anchor="start">P(one) = 2 − x</text>
+  <text x="55" y="462" fill="#132f46" font-size="21" font-weight="normal" text-anchor="start">The average count is x, so the two possible counts fix the odds. At x ≥ 2, none pass.</text>
+  <text x="55" y="518" fill="#006962" font-size="24" font-weight="bold" text-anchor="start">02</text>
+  <text x="113" y="518" fill="#132f46" font-size="26" font-weight="bold" text-anchor="start">Repeat with a fresh, independent shift</text>
+  <text x="55" y="557" fill="#132f46" font-size="21" font-weight="normal" text-anchor="start">Multiply the two probabilities. Reusing the same shift would count the test only once.</text>
+  <text x="55" y="591" fill="#132f46" font-size="21" font-weight="normal" text-anchor="start">For a half-bin gap, half the shifts pass each test and one quarter pass both.</text>
+  <rect x="55" y="616" width="970" height="395" rx="10" fill="#ffffff" />
+  <rect x="117" y="682" width="394" height="255" rx="0" fill="#dcf2ed" />
+  <rect x="511" y="682" width="394" height="255" rx="0" fill="#ffe3d2" />
+  <rect x="117" y="937" width="866.8000000000001" height="1" rx="0" fill="#afc3c4" />
+  <text x="107" y="943" fill="#385568" font-size="17" font-weight="normal" text-anchor="end">0</text>
+  <rect x="117" y="873.25" width="866.8000000000001" height="1" rx="0" fill="#afc3c4" />
+  <text x="107" y="879.25" fill="#385568" font-size="17" font-weight="normal" text-anchor="end">0.25</text>
+  <rect x="117" y="809.5" width="866.8000000000001" height="1" rx="0" fill="#afc3c4" />
+  <text x="107" y="815.5" fill="#385568" font-size="17" font-weight="normal" text-anchor="end">0.5</text>
+  <rect x="117" y="745.75" width="866.8000000000001" height="1" rx="0" fill="#afc3c4" />
+  <text x="107" y="751.75" fill="#385568" font-size="17" font-weight="normal" text-anchor="end">0.75</text>
+  <rect x="117" y="682" width="866.8000000000001" height="1" rx="0" fill="#afc3c4" />
+  <text x="107" y="688" fill="#385568" font-size="17" font-weight="normal" text-anchor="end">1</text>
+  <text x="117" y="962" fill="#385568" font-size="18" font-weight="normal" text-anchor="middle">0</text>
+  <text x="314.0" y="962" fill="#385568" font-size="18" font-weight="normal" text-anchor="middle">0.5</text>
+  <text x="511" y="962" fill="#385568" font-size="18" font-weight="normal" text-anchor="middle">1</text>
+  <text x="708.0" y="962" fill="#385568" font-size="18" font-weight="normal" text-anchor="middle">1.5</text>
+  <text x="905" y="962" fill="#385568" font-size="18" font-weight="normal" text-anchor="middle">2</text>
+  <text x="117" y="656" fill="#006962" font-size="19" font-weight="bold" text-anchor="start">Solid  •  Both tests pass</text>
+  <text x="511" y="656" fill="#9d360e" font-size="18" font-weight="bold" text-anchor="start">Dashed  •  Normalized contrast at baν/2 = 1</text>
+  <text x="139" y="710" fill="#132f46" font-size="19" font-weight="bold" text-anchor="start">Target range</text>
+  <text x="721" y="710" fill="#132f46" font-size="19" font-weight="bold" text-anchor="start">Extra pairs</text>
+  <text x="139" y="739" fill="#132f46" font-size="25" font-weight="bold" text-anchor="start">x²</text>
+  <text x="721" y="739" fill="#132f46" font-size="25" font-weight="bold" text-anchor="start">(2 − x)²</text>
+  <text x="511" y="993" fill="#385568" font-size="18" font-weight="bold" text-anchor="middle">Gap in bin widths   x = d / ν</text>
+  <polyline points="117.00,937.00 120.94,936.97 124.88,936.90 128.82,936.77 132.76,936.59 136.70,936.36 140.64,936.08 144.58,935.75 148.52,935.37 152.46,934.93 156.40,934.45 160.34,933.91 164.28,933.33 168.22,932.69 172.16,932.00 176.10,931.26 180.04,930.47 183.98,929.63 187.92,928.74 191.86,927.79 195.80,926.80 199.74,925.75 203.68,924.66 207.62,923.51 211.56,922.31 215.50,921.06 219.44,919.76 223.38,918.41 227.32,917.01 231.26,915.55 235.20,914.05 239.14,912.49 243.08,910.89 247.02,909.23 250.96,907.52 254.90,905.76 258.84,903.95 262.78,902.09 266.72,900.18 270.66,898.21 274.60,896.20 278.54,894.13 282.48,892.02 286.42,889.85 290.36,887.63 294.30,885.36 298.24,883.04 302.18,880.67 306.12,878.25 310.06,875.77 314.00,873.25 317.94,870.67 321.88,868.05 325.82,865.37 329.76,862.64 333.70,859.86 337.64,857.03 341.58,854.15 345.52,851.22 349.46,848.23 353.40,845.20 357.34,842.11 361.28,838.98 365.22,835.79 369.16,832.55 373.10,829.26 377.04,825.92 380.98,822.53 384.92,819.09 388.86,815.59 392.80,812.05 396.74,808.45 400.68,804.81 404.62,801.11 408.56,797.36 412.50,793.56 416.44,789.71 420.38,785.81 424.32,781.86 428.26,777.85 432.20,773.80 436.14,769.69 440.08,765.54 444.02,761.33 447.96,757.07 451.90,752.76 455.84,748.40 459.78,743.99 463.72,739.53 467.66,735.01 471.60,730.45 475.54,725.83 479.48,721.17 483.42,716.45 487.36,711.68 491.30,706.86 495.24,701.99 499.18,697.07 503.12,692.10 507.06,687.07 511.00,682.00 514.94,687.07 518.88,692.10 522.82,697.07 526.76,701.99 530.70,706.86 534.64,711.68 538.58,716.45 542.52,721.17 546.46,725.83 550.40,730.45 554.34,735.01 558.28,739.53 562.22,743.99 566.16,748.40 570.10,752.76 574.04,757.07 577.98,761.33 581.92,765.54 585.86,769.69 589.80,773.80 593.74,777.85 597.68,781.86 601.62,785.81 605.56,789.71 609.50,793.56 613.44,797.36 617.38,801.11 621.32,804.81 625.26,808.45 629.20,812.05 633.14,815.59 637.08,819.09 641.02,822.53 644.96,825.92 648.90,829.26 652.84,832.55 656.78,835.79 660.72,838.98 664.66,842.11 668.60,845.20 672.54,848.23 676.48,851.22 680.42,854.15 684.36,857.03 688.30,859.86 692.24,862.64 696.18,865.37 700.12,868.05 704.06,870.67 708.00,873.25 711.94,875.77 715.88,878.25 719.82,880.67 723.76,883.04 727.70,885.36 731.64,887.63 735.58,889.85 739.52,892.02 743.46,894.13 747.40,896.20 751.34,898.21 755.28,900.18 759.22,902.09 763.16,903.95 767.10,905.76 771.04,907.52 774.98,909.23 778.92,910.89 782.86,912.49 786.80,914.05 790.74,915.55 794.68,917.01 798.62,918.41 802.56,919.76 806.50,921.06 810.44,922.31 814.38,923.51 818.32,924.66 822.26,925.75 826.20,926.80 830.14,927.79 834.08,928.74 838.02,929.63 841.96,930.47 845.90,931.26 849.84,932.00 853.78,932.69 857.72,933.33 861.66,933.91 865.60,934.45 869.54,934.93 873.48,935.37 877.42,935.75 881.36,936.08 885.30,936.36 889.24,936.59 893.18,936.77 897.12,936.90 901.06,936.97 905.00,937.00 908.94,937.00 912.88,937.00 916.82,937.00 920.76,937.00 924.70,937.00 928.64,937.00 932.58,937.00 936.52,937.00 940.46,937.00 944.40,937.00 948.34,937.00 952.28,937.00 956.22,937.00 960.16,937.00 964.10,937.00 968.04,937.00 971.98,937.00 975.92,937.00 979.86,937.00 983.80,937.00" stroke="#006962" fill="none" stroke-width="5" stroke-linejoin="round" stroke-dasharray="none" />
+  <polyline points="117.00,937.00 120.94,936.98 124.88,936.93 128.82,936.83 132.76,936.70 136.70,936.54 140.64,936.33 144.58,936.09 148.52,935.82 152.46,935.50 156.40,935.15 160.34,934.76 164.28,934.33 168.22,933.86 172.16,933.36 176.10,932.81 180.04,932.23 183.98,931.61 187.92,930.95 191.86,930.25 195.80,929.52 199.74,928.74 203.68,927.92 207.62,927.06 211.56,926.16 215.50,925.22 219.44,924.23 223.38,923.21 227.32,922.14 231.26,921.03 235.20,919.88 239.14,918.68 243.08,917.44 247.02,916.15 250.96,914.82 254.90,913.44 258.84,912.02 262.78,910.55 266.72,909.03 270.66,907.46 274.60,905.85 278.54,904.18 282.48,902.47 286.42,900.70 290.36,898.89 294.30,897.02 298.24,895.10 302.18,893.12 306.12,891.09 310.06,889.01 314.00,886.86 317.94,884.67 321.88,882.41 325.82,880.09 329.76,877.72 333.70,875.28 337.64,872.79 341.58,870.23 345.52,867.60 349.46,864.92 353.40,862.16 357.34,859.34 361.28,856.45 365.22,853.50 369.16,850.47 373.10,847.37 377.04,844.19 380.98,840.95 384.92,837.63 388.86,834.23 392.80,830.75 396.74,827.20 400.68,823.56 404.62,819.84 408.56,816.04 412.50,812.15 416.44,808.17 420.38,804.11 424.32,799.96 428.26,795.71 432.20,791.37 436.14,786.94 440.08,782.41 444.02,777.78 447.96,773.05 451.90,768.21 455.84,763.28 459.78,758.23 463.72,753.08 467.66,747.82 471.60,742.44 475.54,736.95 479.48,731.35 483.42,725.62 487.36,719.77 491.30,713.80 495.24,707.70 499.18,701.48 503.12,695.12 507.06,688.63 511.00,682.00" stroke="#9d360e" fill="none" stroke-width="5" stroke-linejoin="round" stroke-dasharray="9 7" />
+  <text x="55" y="1060" fill="#006962" font-size="24" font-weight="bold" text-anchor="start">03</text>
+  <text x="113" y="1060" fill="#132f46" font-size="26" font-weight="bold" text-anchor="start">Compare with the physical energy contrast</text>
+  <text x="55" y="1099" fill="#132f46" font-size="21" font-weight="normal" text-anchor="start">Let a be the duration of one time step and b the step count. Set z = baν / 2 &gt; 0.</text>
+  <text x="55" y="1132" fill="#132f46" font-size="21" font-weight="normal" text-anchor="start">The curve sinh starts at zero and bends upward, so it lies below its endpoint chord.</text>
+  <rect x="55" y="1154" width="970" height="71" rx="9" fill="#132f46" />
+  <text x="540" y="1199" fill="#ffffff" font-size="22" font-weight="bold" text-anchor="middle">For 0 ≤ x ≤ 1,     sinh(zx) ≤ x sinh(z)     gives     [sinh(zx) / sinh(z)]² ≤ x².</text>
+  <text x="55" y="1260" fill="#132f46" font-size="21" font-weight="normal" text-anchor="start">At x = 0.5 and z = 1, the contrast is 0.1966. The filter gives 0.25.</text>
+  <rect x="0" y="1280" width="1080" height="100" rx="0" fill="#132f46" />
+  <text x="55" y="1311" fill="#ffffff" font-size="18" font-weight="normal" text-anchor="start">Scope   •   Equal energies contribute zero. Gaps between ν and 2ν still add weight</text>
+  <text x="55" y="1338" fill="#ffffff" font-size="18" font-weight="normal" text-anchor="start">to the bound. The comparison covers the squared sinh factor only. The physical</text>
+  <text x="55" y="1365" fill="#ffffff" font-size="18" font-weight="normal" text-anchor="start">transition weights and any unequal time padding must still be included.</text>
+</svg>

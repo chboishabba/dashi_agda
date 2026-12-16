@@ -2329,5 +2329,1446 @@
     "verification": "local rational flat source replay; analytic and kernel acceptance pending",
     "clayExistenceNativeComplete": false,
     "clayMassGapComplete": false
+  },
+  "latestMarkedElectricTail20261213": {
+    "entryHead": "2f38ea2ac07f37594cd5f323725d9ec2fc223974",
+    "date": "2026-12-13",
+    "owner": "Docs/physics/YMClayTerminalPeriodicThermalMarkWeld20261207.md#13-december-2026--all-representation-isotropic-electric-response-on-the-original-marked-law",
+    "status": "partialPaid",
+    "scope": "SU2 original finite Wilson path, admitted polynomial bounded calibrated marks and logarithmic beta calendar",
+    "derived": "All-representation Riccati score bound; pointwise electric score tail <=40 exp(2 beta)(N+1)^3 2^-N; full signed normalized marked tail superpolynomially small with N~log(1/a)^2.",
+    "remaining": "L5-active actual full retained electric/magnetic and moving-mark response at common positive physical rate (or existing sufficient route), same-source B1/B3, A/C applicability, all-group G1 and V1. No new mandatory reduced or RG gate.",
+    "reportedUnrecovered": "Complete newer shared-edge and nonconstant-mode proof bodies; no theorem or commit provenance assigned.",
+    "validation": "106 exact controls, 27151 numerical Bessel ratio checks; no kernel or continuous Wilson acceptance.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestElectricBridge20261213": {
+    "entryHead": "df14feea9da797f11733eab6b5043b152d9df7c3",
+    "date": "2026-12-13",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md#tg5558--exact-positive-electric-subdivision-and-volume-free-physical-vacuum-fluctuation-budget-13-december-2026",
+    "derived": "Original SU2 electric positive jump generator and exact vacuum-normalized electric bridge; EB2 integral D_A=1-rho^2; EB3 volume-free averaged bilinear fluctuation, EB4 combined isotropic vacuum-relative response and superpolynomial operator tail.",
+    "remaining": "Complete actual signed retained magnetic/electric vacuum-potential/asymmetric current pairing; physical clock if optional stationary route used; direct original periodic P.408 L5 common rate or existing sufficient route; selected donor semantic applicability, all-group scope and acceptance. B1/B3 source adapters at existing audited scope.",
+    "limitations": "No periodic-to-stationary substitution, no physical rate or full-lattice equilibrium check; log prefactors not paid at physical clock.",
+    "validation": "320 exact +25 numerical Bessel +33 finite loop diagnostics; diagram inspected; Lean source-written only.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestJointElectricMagnetic20261213": {
+    "entryHead": "1dd710637578a6996c95f6f37dac698d4443ed48",
+    "date": "2026-12-13",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md#tg5962--joint-magneticelectric-log-amplitude-cancellation-on-the-original-periodic-marked-law-13-december-2026",
+    "derived": "JS1–4 exact magnetic log-ratio transport and joint original periodic score, common linear asymmetric current and quadratic potential asymmetry cancel; JS5 original blank-arc telescoped bilinear bound independent of volume and arc count; JS6–7 quantitative actual single-link jump-moment mismatch.",
+    "remaining": "Actual signed complete periodic L5 normalized retained response: symmetric geometric-mean potential, higher-order asymmetry and actual generator mismatch, endpoints/contact/moving marks and witness-relative/physical-clock control. These are parts of same signed response, not independent mandatory lemmas. B1/B3 adapters at prior audited scope; A/C applicability, G1 and V1 separate.",
+    "limitations": "No sign or common rate, no assumption E=A, no pointwise small jump-measure ratio, no bound of conditional intensity drops by JF1 D_j, no full lattice equilibrium or continuum acceptance.",
+    "validation": "24817 counted finite controls, including 768 exact rational edge identities and 2 exact initial Bessel enclosures, both arcs and magnetic contacts, even-increment finite SU2 five-placement ratio replay; diagram inspected; Lean source-written only.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestBalancedPhysicalCell20261213": {
+    "entryHead": "bf1635dbe4f5742c4c3011d0fcc4f36e2a7a3776",
+    "date": "2026-12-13",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md#tg6567--fixed-physical-cell-cancel-the-common-conditional-loss-before-testing-the-relative-midpoint-defect-13-december-2026",
+    "derived": "BC1–5 original two-arc physical cell conditional losses, exact E=2L0-L+-L-, closure covariance and sharp fixed-period slow countercontrol, literal endpoint contrast/conditional midpoint defect on actual full bridge with coherent padding.",
+    "remaining": "Strict common positive signed relative midpoint excess on hypothetical late slow neutral witness, or direct original L5/existing sufficient route. Do not impose an independent pair-channel gap or common loss criterion. Existing full-theorem group/source/donor and acceptance scope unchanged.",
+    "limitations": "Fixed-period slow control is not a Wilson counterexample; no lower bound on actual interacting midpoint defect after padding, no physical rate or kernel acceptance.",
+    "validation": "1132 exact rational and 12 finite SU2 loop controls PASS; inspected diagram; Lean source-written only.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false,
+    "integrationHead": "429c09e895e285a58a23498b347b2eaa0b4bee6c",
+    "concurrentSupportingRefinements": "TG63–64 JS8–11 retained; improved jump dominance and signed joint mismatch diagonal readout only."
+  },
+  "latestMidpointReflection20261213": {
+    "entryHead": "53ae539db62337c0f4a597f1c74ba579f38de761",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md#tg68--one-complete-five-placement-bridge-and-regular-reflection-cancellation",
+    "derived": "Common fully padded five-placement bridge and exact full Wilson spatial/time reflection cancellation; regular SU2 six-staple frozen fibre cancellation; raw conditional variance is subtracted.",
+    "remaining": "Actual integrated signed coherent witness-relative loss, or existing sufficient L5 route.",
+    "validation": "864 reflected-pair, 66 five-placement, 2 symbolic controls and five continuous frozen-fibre diagnostics; Lean source-written only.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestNeutralSingletonScore20261213": {
+    "entryHead": "db47785a678aeec5e53f7dce166e6cdad7670a74",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md#tg71--exact-neutral-singleton-elimination-and-second-order-isotropic-score-cancellation",
+    "derived": "Exact radial/angle covariance, strict Riccati sign, regular O(beta^-2) generated isotropic score, moving-mark tangent and complete NS1 paired ratio for literal singleton-admitted marks.",
+    "remaining": "Actual witness-relative collective signed neutral response, all-group/source scope and physical clock; no L5 promotion.",
+    "validation": "3675 local controls; Lean scalar source-written only.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestCompleteComponentNeutralScoreTG72": {
+    "entryHead": "477f2046af2c21393d0fe9ad7be7d0d8e1e95e65",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md#tg72--complete-p98-component-score-and-marked-tangent-cancellation",
+    "derived": "Complete weighted singleton/root-star coupling score and marked tangent entropy cancellation; regular beta^-2 and global original distinct-factor moment envelopes CS1–4.",
+    "remaining": "Actual signed collective normalized neutral response relative to D on the physical clock; L5 open.",
+    "validation": "1188 local checks; SVG rendered and inspected; Lean scalar source-written only; no kernel/CI.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestAntipodalClassicalTG73": {
+    "entryHead": "c88f5fda0fcc4c0b426c48f5fde8cae9d2d9d286",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md#tg73--antipodal-five-exact-nonlinear-classical-star-dual-and-complete-retained-profile-response",
+    "derived": "Exact SU2 regular quaternion star dual, chiral antipodal branch minimum and literal complete retained one/two-root profile AP1–3; neighbouring terms reverse isolated descending slope.",
+    "remaining": "Actual signed normalized collective response E[Phi A_min], geometry-dependent mark offsets and physical midpoint margin; no gap or intrinsic scale proved.",
+    "validation": "3564 local checks, exact script/SVG Git blobs, rendered and inspected; Lean scalar source-written only; no kernel/CI.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestCyclicCollectiveScoreTG74": {
+    "entryHead": "c1acdabdb01f9936303e24aad7d3bca76438ced4",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md#tg74--conjugate-c3-phase-and-antipodal-action-square-collective-cubic-score-across-disjoint-retained-cuts",
+    "derived": "Actual C3/antipodal arm source equivariance; complete disjoint-cut cyclic phase transport with sharp modulus, cubic score at most one cut deleted, conjugate quadratic offsets, exact gauge cycle zero screen.",
+    "remaining": "Joint full-width coherent signed response relative to D on original retained law and positive physical-time midpoint margin; L5 open.",
+    "validation": "9411 exact local controls, exact script/SVG Git blobs, rendered and inspected; Lean scalar source-written only; no kernel/CI.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestPhysicalCyclicEndpointTG75": {
+    "entryHead": "66127b23eaa4a85cd177d8c6741638feff4b0f22",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md#tg75--cyclic-endpoint-phase-and-original-physical-thermal-purity-signed-response-comparison",
+    "derived": "Exact complete endpoint C3 affinity Tr A^3 and sharp square-root/probability phase comparison with two-copy purity; signed derivative and excited-score comparison EP1–4.",
+    "remaining": "Actual coherent neutral interaction and strict physical attenuation; neither endpoint purity nor marked midpoint margin paid.",
+    "validation": "11961 exact local checks; checker/SVG blob matches; visual inspected; Lean source-written only.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestAnisotropicW8TG76": {
+    "entryHead": "0d7cfca6b3e6a677857daec42ad242e42e54d110",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md#tg76--actual-w8-anisotropic-spatial-score-weighted-antipodal-determinant-and-full-neighbouring-response",
+    "derived": "Actual W8 conditional anisotropic score AS1–2; weighted complete classical profile AS3–4, exact even-branch Hessian determinant and competing full leading entropy signs. Existing anchor sign reconciled.",
+    "remaining": "Full signed coherent vacuum-relative interaction at physical scale (or direct marked physical margin); local entropy or classical profile signs do not establish it.",
+    "validation": "13913 exact local checks; checker/SVG byte matches; visual inspected; Lean source-written only.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestConnectedThermalTG77": {
+    "entryHead": "796ebfbfc2539b31a2ccfac407acfd59772aa2a0",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md#tg77--connected-vacuum-relative-and-topology-score-evolution-with-signed-compensating-tails",
+    "derived": "CE1–2 actual vacuum-relative connected response with negative vacuum mixing, original anchor extensive cancellation; CE3–5 exact short/long purity curvature and global inherited exceptional payment, retained endpoint and one-point score attachment.",
+    "remaining": "Actual coherent good-region signed integral including compensating tails or direct physical marked common rate; no uniform physical attenuation or continuum gap.",
+    "validation": "6291 exact local finite controls; checker/SVG blob identity, rendered and inspected; Lean source-written only.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestMixedWardCompensationTG78": {
+    "entryHead": "bbc4ddb62e7f74341ba7c3925753c625e409ca83",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md#tg78--uniform-anisotropic-mixed-ward-lower-bound-and-actual-negative-vacuum-mixing",
+    "derived": "Original SU2 all-path conditional force moment, squared mixed Ward diagonal pairing, extensive lower of actual vacuum susceptibility, exact global negative mixed spectral coefficient and quantitative near-pure lower.",
+    "remaining": "Actual signed excess of excited/diagonal susceptibility over vacuum compensator, or direct common physical marked rate.",
+    "validation": "78891 local checks including 42 numerical one-link quadratures; checker/SVG byte matches; visualization inspected; Lean source-written only.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestThermalBandCumulantsTG79": {
+    "entryHead": "f46428b9a0a5a9713908adf51f9f87aa2d6a39ea",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md#tg79--complete-thermal-band-cumulants-all-path-fast-susceptibility-tail-and-excited-ward-transport",
+    "derived": "All fixed-order complete anchor thermal cumulants and adverse positive fourth derivative, uniform all-path fast geometric tail, original excited-density local derivative/actual Ward correction and instantaneous split TB1–7.",
+    "remaining": "Actual global mixed-density signed pairing and slow/near-time complete collective response, or direct marked physical common rate. No uniform real-axis continuation or bound of full adjacent-period ratio.",
+    "validation": "152734 exact local controls PASS; checker/SVG byte matches; visualization inspected; Lean source-written only.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestSharedWardContactTG80": {
+    "entryHead": "a1ed6ddb7ddc5f29885ebc94d0ba7d2b04e3982f",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md#tg80--shared-conditional-ward-contact-and-doubled-period-excited-density-smoothing",
+    "derived": "Exterior-independent normalized mixed Ward pairing, conditional common Gram on original two-link fibre, matched exact contact subtraction from all three susceptibilities; global purity-weighted doubled local density derivative bounds without adjacent-period trace ratio.",
+    "remaining": "State-dependent actual signed collective residual susceptibility (or direct P.408); common contact is not full leading term, short and nonlocal sums unpaid.",
+    "validation": "54963 local controls including 16 numerical aligned two-link Haar quadrature; checker/SVG byte matches; rendered visualization inspected; Lean source-written only.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestWholeStarBridgeLossTG81": {
+    "entryHead": "4172e2a4cf1e7a4a7273dff6e51437de471dcfb9",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md#tg81--whole-star-conditional-operation-and-collective-bridge-loss-estimate",
+    "derived": "Full original conditional star inventory, collective normalized Ward covariance bound via adjacent-slice eigenfunction loss, actual instantaneous variance residual and volume-linear local conditional variance difference, short/doubled loss without inverse adjacent trace ratio; first-shell prior progress reconciled.",
+    "remaining": "Actual signed retained exterior variance and coherent slow physical susceptibility including physical scale of short loss, or direct P.408 common marked rate. No physical volume-uniform estimate.",
+    "validation": "19812 local exact checks PASS; executed checker and visually inspected SVG byte-match; Lean source-written only.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestEndpointSwitchTG82": {
+    "entryHead": "f1bc9bb18890157f0c472b641295eefd9ae55097",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md#tg82--switching-retained-slices-and-transporting-the-full-second-moment",
+    "derived": "Stationary switch-count obstruction, BC5 pair control, exact exterior second moment and inverse-free linear forward loss.",
+    "remaining": "B2/L5 original late marked relative margin or signed thermal integral. Source, reconstruction, group coverage and independent verification remain separate.",
+    "validation": "2064 projection prefixes, symbolic BC5 pair and 1600 variance controls passed. Lean source only.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestActiveThermalFoldTG83": {
+    "entryHead": "57f62a47ce05b81ff0843c661c2cb36d45062a23",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md#tg83--thermal-occupation-on-the-active-copy",
+    "derived": "TF1 dyadic same-period occupation estimate, TF2 late band bound and spurious doubled initial projector example.",
+    "remaining": "Actual active near-equal Wilson pairs and vacuum contribution. B2/L5 open.",
+    "validation": "504 fold and 367 projector controls, 14490 and 15306 prior regressions passed. Analytical only.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestSpatialCharacterTG84": {
+    "entryHead": "26da328e77aac5d9ce0a11d0f6bb39d8f70f8131",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md#tg84--three-translations-into-one-nontrivial-rotation-sector",
+    "derived": "CT1–3 finite translated low-band recovery and exact same-sector deletion for the charged Wilson probe.",
+    "remaining": "B2/L5 uniform marked relative margin on the three cyclic blocks and adjoints, including vacuum. Source, field, group and independent acceptance still separate.",
+    "validation": "18 character frames, 228 bridge checks and 2916 previous controls passed. Analytical argument and Lean scalar source only.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestJointTransferMomentumTG85": {
+    "entryHead": "a27518a22d80f340e4351218558bc05488de7a09",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md#tg85--charged-transverse-transfer-deletion-and-joint-folded-moment-cut",
+    "derived": "Exact charge-preserving transverse phase deletion and fixed-band detection; actual folded joint transfer-momentum moments and absolute near-energy spacelike cut at admitted fixed ordered limits; exact late-period countercontrol.",
+    "remaining": "Actual witness-relative interacting cross-sector near-energy loss including vacuum, or existing signed thermal alternative. No relative rate from fixed moment convergence.",
+    "validation": "5694 exact local controls PASS; checker/SVG matched; rendered visual inspected; Lean source-written only.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestTubeInnovationTG86": {
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md#tg86--spatial-cost-of-conditional-innovations",
+    "derived": "TI1–5. Conditional tube innovation paid by fourth difference at fixed j in ordered limits. Exact exterior first-minus-second moment.",
+    "remaining": "B2/L5. Low conditional-channel first moment and retained collar contribution. No uniform physical margin.",
+    "validation": "Analytical derivation, finite Python/SymPy controls and scalar Lean source. No kernel replay or independent acceptance.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestVisiblePrivateScoreTG87": {
+    "entryHead": "9a1310a3225c7eca912cad668b42e1789cec1f15",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md#tg87--visible-private-score-and-normalized-projected-relative-response",
+    "derived": "Exact normalized common-half response and support-sensitive private covariance; all-exterior finite star score envelope and exact singleton gamma moment bound; frozen value-only tangent obstruction; actual local score attachment to TI1–3.",
+    "remaining": "Actual signed coherent relative loss, retained collar and low-channel first moment TI4–5, physical scaling of visible contact and explicit marked tangents. No common rate.",
+    "validation": "11393 exact +44 numerical controls PASS; checker/SVG byte match; visual inspected; Lean source-written only.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestSharedWitnessBackboneTG88": {
+    "entryHead": "f3e12f298646534d28cb63e0f57220f6363b7025",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md#tg88--shared-boundary-exceptional-networks-on-the-normalized-marked-response",
+    "derived": "SBW1–6: shared-boundary all-set Holder bound, adaptive marked entropy backbone, actual normalized angle exceptional-deletion budget; independent-copy shortcut refuted.",
+    "remaining": "Coherent regular signed response, retained collar and small-channel first moment; physical rate. Intermediate coupling and late diagonal norm guards retained.",
+    "validation": "1033 exact controls PASS; checker/SVG byte match; visual inspected; Lean source-written only.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestCubeChannelTG89": {
+    "entryHead": "93b6a23f34b4b975e440b14ce00c566c38bf6968",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md#tg89--first-moment-and-signed-response-on-spatial-cube-boundaries",
+    "derived": "CB1–9. Complete cube switch, first-moment window error, signed derivative error and time localization of the retained score at fixed j.",
+    "remaining": "B2/L5. Retained weak channel, collar and joint connected plane response. No uniform physical attenuation or unchecked interchange of limits.",
+    "validation": "9564 finite controls passed. Analytical proof and scalar Lean source only. No kernel or independent acceptance.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestTubePhaseTG90": {
+    "entryHead": "b0e68e2fcb969c3adb7e5749cccdc3b816a96615",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md#tg90--spatial-spectrum-and-the-signed-collar-calculation",
+    "derived": "PV1–6. Spatial affinity, fixed-stride late local o(E) projection square, signed collar and visible exterior score with rectangular difference.",
+    "remaining": "B2/L5 common BC5 margin. Control exterior mean, rectangle, moving collar and local residual jointly. Same-H and independent source and verification gates unchanged.",
+    "validation": "523 finite controls passed. Analytical derivation and scalar Lean source only.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestDyadicReflectionTG91": {
+    "entryHead": "ff6bc9397189ae8263488ae4986ed4522e8a2cec",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md#tg91--dyadic-conditional-reflection-first-moment-and-signed-score-pairing",
+    "derived": "DR1–7: exact dyadic first-moment and signed dual bands, moving-law first-moment tangent error, endpoint-only integrated angle truncation on nonvanishing path.",
+    "remaining": "Actual joint signed regular retained response, physical weak-channel bound, B2.1b–e/B2.2/L5; no gap or uniform intermediate score/norm bound. Separate A0/C1/G1.",
+    "validation": "7611 exact controls PASS; checker/SVG byte match; visualization inspected; Lean source-written only.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestGeneratedEndpointTG92": {
+    "entryHead": "a8b6a36537dfbdf5a4eded20ba712fb3db8e0658",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md#tg92--endpoint-paid-generated-mark-response",
+    "derived": "ER1–6: exact generated-mark quotient, boundary correction, conditional score support, endpoint-only integrated replacement under nonvanishing guards",
+    "remaining": "B2.1b–e physical response, B2.2 actual signed integration, L5 common margin; A0/C1/G1 and same-H acceptance separate",
+    "validation": "6505 exact local controls PASS; checker and SVG byte match; Lean source-written only",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestAnalyticMidpointTG93": {
+    "entryHead": "a03a7436a5f42f717d1693ea95011a1abb92d6d4",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md#tg93--removable-marked-zeros-and-strict-finite-cutoff-midpoint-margin",
+    "derived": "AZ1: removable common zeros of nontrivial real-analytic original, generated and finite-depth marked paths, endpoint comparison survives. AZ2–3: strict actual finite-cutoff BC5 margin on fixed finite-dimensional literal slice families modulo constants, for faithful Wilson electric representation.",
+    "remaining": "Physical common margin uniform in cutoff, clock, late padding and dense fixed-smear family; B2.1b–e/B2.2 actual signed regular interaction still open. General smooth path guard and A0/C1/G1/same-H acceptance remain distinct.",
+    "validation": "1444 exact local symbolic/rational controls PASS; checker byte match; local visual inspected; Lean source-written only",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestJointCubeScoreTG94": {
+    "entryHead": "e06739e0de3411d1669bb6101d1717815a3afb5a",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md#tg94--joint-cube-score-payment-and-direct-source-frontier-reconciliation",
+    "reconciled": {
+      "B1": "literal fixed donor word, polynomial cap, support/reflection/reference adapter supplied at BA91/direct source audit scope",
+      "B3": "same-H, dense future-word and full vacuum adapters at adopted-source scope; L5 and applicability/trust remain",
+      "privateCrossGap": "BA92–94 uniform private cross-gap/tangent and unnormalized temporal-only anchor at fixed p already paid",
+      "angle": "TG93 analytic common zeros paid; normalized anchor angle not established and optional"
+    },
+    "derived": "JC1–5 jointly combine moving mark and endpoint likelihood into centered one-cube sources, exact conditional variance sum, switch-localized score and conditional moment bound",
+    "remaining": "Joint physical witness-relative loss E>=delta_G D-o(D), actual collective grid/endpoint covariance, moving outer means and weak physical response; no independent auxiliary terminal. A0/C/G1 and acceptance separate.",
+    "validation": "10024 exact Fraction controls PASS locally; checker and visual blob match, Lean source-written only",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestFullGridRestorationTG95": {
+    "entryHead": "49e75df35515e5362916d0fd62220284b82e07ff",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md#tg95--full-grid-restoration-and-adjacent-plane-mixed-score-locality",
+    "derived": "FG1–4: differentiated conditionalization transports BA93 private TV/cumulant estimates to one complete retained grid; FG5 direct BA94 signed restoration and distant-time moving conditional means; FG6–7 exact adjacent-plane mixed score and superpolynomial annealed distant-time derivative locality on actual full anisotropic path.",
+    "remaining": "Complete collective grid covariance, near-time neutral spatial interactions and witness-relative physical loss E_j>=delta_G D_j-o(D_j); no uniform physical margin or arbitrary boundary cross-ratio bound. Prior B1/B3 conditional adapter and separate A0/C/G1/V1/V2 unchanged.",
+    "validation": "3759 exact local rational controls PASS; checker and SVG byte matched; Lean scalar source-written only",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestTwoBoundaryCollectiveTG96": {
+    "entryHead": "691ffd98776ae1461f98af4bd70a28b04213c6ca",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md#tg96--tsfv-two-boundary-bridge-cuts-and-collective-bypass-exclusion",
+    "derived": "TBX1–4 exact temporal bridge split, actual spatial face expansion, two-copy component exchange, independent dominating path bound; full original covariance and complete signed tangent superpolynomial for 0<=s<=s_*(beta) at fixed physical period",
+    "remaining": "Weak interval shrinks; complete signed response on [s_*,beta] and physical L5 remain open. No compulsory graph subcriticality or normalized anchor angle.",
+    "validation": "6115 local exact rational assertions PASS, matched checker and figure blobs; Lean source-written only",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestSignedReplicaCurrentTG97": {
+    "entryHead": "c5579ec583d38010f6fe0237447e4ae801d8cb95",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md#tg97--isotropic-signed-replica-currents-and-the-flat-noncommuting-obstruction",
+    "derived": "SC1–5 exact pair and quartic original Wilson swap coefficients, explicit flat noncommuting SU2 frustrated triangle, signed parity-current quotient and full moving orbit response at isotropy.",
+    "remaining": "Actual witness-relative collective signed bound with common normalization on [s_*,beta] or direct BC5; no ferromagnetic assumption, no new mandatory current gate. A0/C/G1 and trust unchanged.",
+    "validation": "7283 local exact rational controls PASS; checker blob matched; visualization rendered locally; Lean source-written only",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestAlignedCurrentTG98": {
+    "entryHead": "0835b1c0a12d0f31456551b3711ff54a68e660a6",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md#tg98--tree-alignment-and-adaptive-current-tails",
+    "derived": "TC1–7 adaptive power moments under TG88 tilt, internal quartic log density control, aligned frustration and exact balanced sector response.",
+    "remaining": "Collective marked response including crossing faces and short networks. No BC5 margin or continuum promotion.",
+    "validation": "1424 local checks, Lean arithmetic source only",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestSheetOverlapTG99": {
+    "entryHead": "59df1ce55967249fd826206c928285e6f46f8859",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md#tg99--ordered-swap-sheets-and-wilson-overlap-across-a-cut",
+    "derived": "OS1–9 bounded-deficit orbit obstruction, mixed plaquette anti-concentration, deterministic swap affinity, weak isolation payment, simultaneous sign and positive-density quotient recovery on the actual pair.",
+    "remaining": "Signed retained parity response and uniform physical BC5 margin or original sufficient P.408 route. No promotion of donor, continuum or all-group endpoint.",
+    "validation": "944 new local checks and 10151 regressions. Lean arithmetic source only.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestEndpointSwapPurityTG100": {
+    "entryHead": "9209762bcedde1f420bb8b197d6963adbf152f9d",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408EndpointSwapPurity20261213.md",
+    "derived": "EP1–5 exact raw endpoint swap affinity = reduced transfer-state purity, gauge-invariant original marginal overlap <=2 exp(-c_G m log beta) for separated mixed faces, posterior moment payment and common signed BC5 endpoint projection. At fixed-j ordered inner limit removed coded endpoint orientations can be paid, but retained signed physical response is still OPEN. No physical gap from reduced purity; independent-factor slow diagnostic. 28,360 exact local controls PASS; no kernel replay, Wilson equilibrium integration, or independent acceptance. Both Clay flags false.",
+    "remaining": "Actual retained witness-relative physical BC5 margin or direct P.408, and separate A/C, group/source and verification obligations.",
+    "validation": "28360 exact local assertions; no kernel or full Wilson integration",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestEndpointRevealTG101": {
+    "entryHead": "db4d28a3253459c4f879e9b41d03c3d281597bbd",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408EndpointSwapPurity20261213.md#tg101--the-padded-one-link-gram-and-a-complete-endpoint-reveal",
+    "derived": "EG1–12 padded one-link Gram, raw purity scale, complete martingale reveal, six thin winding predictions paid, normalized staple numerator tail and exact temporal plus moving suffix response.",
+    "remaining": "Signed prefix sum with both temporal and moving suffix terms, common relative BC5 margin or sufficient original P.408 producer. Ordered limits and source, group and verification scope unchanged.",
+    "validation": "92222 new finite controls, 30728 regressions, Lean arithmetic source only",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestHyperfabricRepairReturnTG102": {
+    "entryHead": "baa449f11769571dd8e6e812c61316ae957a9b19",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408HyperfabricRepairReturn20261213.md",
+    "derived": "HR1–4 weld actual LILA signed fibre, PNP guarded repair and RTX coherent return to original stationary SU2 Wilson loss. Equal-action quaternion repairs, full angular/radial variance, actual physical-time telescoping, finite-cutoff single-link residual coercivity exp(-8 beta), regular aligned local cap comparison, exact shifted Schur with induced physical metric. Uniform coarse neutral energy and weighted exceptional payments remain OPEN; no physical gap from any local pivot alone, no new compulsory producer. TG101 signed endpoint route retained. 17,558 local exact controls PASS, Lean scalar source only. Both flags false.",
+    "remaining": "Actual uniform physical retained shifted-form coercivity or signed BC5; relative rough payment, actual same-source A/C/group and verification scope unchanged.",
+    "validation": "17558 exact local assertions; Lean scalar source-written; no full Wilson integration or kernel replay",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestWallAssemblyTG103": {
+    "entryHead": "02c3ffb7c934fc408f49671bd3ce912d778ce576",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408WallAssembly20261213.md",
+    "derived": "WA1–4 assemble disjoint Wilson interiors, wall increments and the shifted return on the original stationary clock. One-sided conditioning pays sech²(mβ) for m deleted spatial links. The sharp compression bound is ργ. Cumulative deletion costs still deteriorate with cutoff. Uniform physical coercivity and signed BC5 remain open. Both Clay flags false.",
+    "remaining": "Uniform physical past prediction on detail spaces and terminal margin, or direct shifted certificate or signed BC5. Same-source reconstruction unchanged.",
+    "validation": "Exact finite controls only. Lean source only.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestCoupledDetailClockTG104": {
+    "entryHead": "67f9ac194fac4bcf521cf8f45e3ddc1250daf618",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408CoupledDetailClock20261213.md",
+    "derived": "CD1–6 full-space rational amplification of original A1, arbitrary exact-marginal coupled completions, harmonic overlap and conditional inverse-cost / witness-relative detail bound, P.88 chord guard including exact tree-gauge matching, one additive physical clock B=2 sum M_j with terminal retained loss. On stated SU2 calendar single-link detail coefficient tends to one. Actual extensive physical completion coupling, terminal neutral margin, and same-source A/C/group/trust remain OPEN. 4,121 exact controls PASS; Lean source only; both Clay flags false.",
+    "remaining": "Actual source-valid collective physical completion transport cost B=O(b) and positive terminal physical margin, or direct original P.408; same-source A/C/group and independent verification unchanged.",
+    "validation": "4121 exact local rational assertions, matched script blob; no kernel or full Wilson integration",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestSeparatorTransportTG105": {
+    "entryHead": "24b4c6a86d0065151230d00b024dc046c108e7a8",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408SeparatorTransport20261213.md",
+    "derived": "ST1–7 actual stationary slab conditional wall posterior + product cell coupling, exact interface matching and wall likelihood guard, SU2 shared radial quantile order/full local exponential cost, signed curl-energy relaxation and fixed-cell conditional sweep budget. Mismatched wall, direct fine seam and growing-cell costs explicitly retained; uniform CD6 budget and terminal neutral margin OPEN. 35,715 exact + 250 numerical controls PASS, Lean arithmetic source only; both flags false.",
+    "remaining": "Actual ST2 product or harmonic-overlap cost on the growing P.91 tower (direct fine seam, mismatched wall, growing-cell and weighted exceptional response); terminal neutral physical margin or direct original P.408. Same-source A/C/group and independent verification unchanged.",
+    "validation": "35715 exact + 250 numerical local controls; matched checker blob; no full Wilson integration or kernel replay",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestPerronFluxTG106": {
+    "entryHead": "24b4c6a86d0065151230d00b024dc046c108e7a8",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408PerronFlux20261213.md",
+    "derived": "PF1–5 cancel the dense conditional Fisher term against stationary Perron curvature. On N disjoint SU(2) plaquettes the orthonormalized divergence span has mean squared return at most O((1+β)²/b), uniformly in volume. Bare traces receive an absolute decrement. The signed three-slice contact and equal-time structure factor still need a relative estimate at coherent momenta. No BC5 margin or change to A0.1, A0.2/C1, B1/B3, G1 or V1/V2. Both Clay flags false.",
+    "remaining": "Control C(k)M(k)−d² and the complementary marked sector, or prove signed BC5 directly. B2/L5 open.",
+    "validation": "Local SymPy and two-rotor quadrature only. No kernel verification.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestCoherentCurvatureTG107": {
+    "entryHead": "b678a7bdaacce343489a1c9be95bb09717892373",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408CoherentCurvature20261213.md",
+    "derived": "CU1–9 coherent section content across contextual restrictions, exact base-wall relative Hodge quotient with linear L constant, orthogonal curvature ledger and Gaussian reference, explicit nonlinear SU2 gauge chart curvature comparison for delta L small, truncated overlap with source-weighted exceptional norm instead of diameter exponent. Actual growing physical regular cost, weighted exceptional payment and retained neutral margin OPEN; TG106 preserved. 10,805 exact + 72 numerical checks PASS, Agda/Lean source only; both Clay flags false.",
+    "remaining": "Actual regular gauge/curvature and latent-wall cost on growing P.91 cells, CU8–9 weighted bad norm, terminal neutral margin or direct original P.408/BC5; TG106 coherent contact and complementary marked sector, source/A/C/group and trust unchanged.",
+    "validation": "10805 exact and 72 numerical local checks; matched checker blob; Agda and Lean source only, no full Wilson integration or kernel replay",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestSpatialVariationTG108": {
+    "entryHead": "d0e66dd7e11aa5481e11575f6941c072dcc40c01",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408PerronFlux20261213.md",
+    "derived": "On the admitted stationary Wilson rectangles, the opposite-edge Ward estimate and spatial transfer give a cutoff-independent relative loss for bare plaquette combinations with all three lattice momentum components bounded away from zero. This covers overlapping marks and all three orientations. The mixed past/future noise has zero conditional mean. The SU(2) packed PF5 cost has bounded momentum average.",
+    "remaining": "Fixed physical and zero momenta, fixed-smear words and the BC5 margin remain open. On the separator route, bound the actual growing-wall overlap cost and symmetrized conditional failure rows, then the retained neutral sector. Both Clay flags remain false.",
+    "validation": "Nine local Python suites passed, including the P.207 and stationary moment controls. Agda and Lean are source only.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestInfraredConcentrationTG109": {
+    "entryHead": "59fad89d3592a7fe6a8aafa9c55d79c3b60eb705",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408InfraredConcentration20261213.md",
+    "derived": "IC1–5 separate spatial Fourier monotonicity for actual bare and temporally averaged marks; inherited local Wick/UV covariance with block Fejer localization yields actual soft marked bound and vanishing relative physical return uniformly where prod max(min(|k_i|,1),1/n_i)>=R^(-2+eta); O(R^-2) normalized soft mass on growing microscopic angular window. Zero-mode upper N/R² remains too large.",
+    "remaining": "Actual fixed physical and zero momentum, complete calibrated fixed-smear word space and uniform B2/L5; TG108 growing-wall and exceptional-row physical producers, terminal retained margin and same-source/independent acceptance unchanged.",
+    "validation": "97104 exact rational and 51072 numerical controls PASS; matched checker blob; Lean scalar source only; no full Wilson integration or kernel replay",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "matchedCurvatureTG110": {
+    "entryHead": "30143a8b7866c0ad24fb2405465b209befaf52e0",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408MatchedCurvature20261213.md",
+    "derived": "For M=floor(β^(1/16)), the stationary Wilson calculation gives O(M^-8) covariance for normalized bare spatial plaquette energies separated by at least 6 ceil(M^(9/8)) time steps. Signed reflected interpolation and the exterior Haar equation isolate the centered residual product. MC7 gives vanishing relative return for every coherent combination with all three |sin(k_i/2)| ≥ M^(-5/2) on the stated boxes.",
+    "remaining": "At zero momentum the soft bound still costs spatial volume divided by M⁸ at bounded atE. Next transport the centered residual product across successive exterior separators with the moving marks. Fixed-smear BC5 and B2/L5 remain open. A0.1, A0.2/C1, B1/B3, G1 and V1/V2 unchanged. Both flags false.",
+    "validation": "Analytical derivation and finite Python controls. Lean scalar source only. Independent audit pending.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestZeroWallScoreTG111": {
+    "entryHead": "f737f1932a0dcfe3dec983c46e64c3c7f2bb294f",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408ZeroWallScore20261213.md",
+    "derived": "ZW1–6 actual independent-copy zeta conditional square; full central conditional innovation dominated by original physical transfer; O(aE) soft squared eliminated microscopic contact at ALL normalized bare spatial momenta including zero, arbitrary signed overlapping orientation coefficients; no N/R² penalty on that component. Exact nested induced wall score and two-sided translation-average contact. Concurrent MC4 extends O(1) contact to cell width cM; MC6 extends soft O(aE M^(1/2)) to width c floor(M^(17/8)).",
+    "remaining": "Actual induced wall-score soft upper including temporal joint seam, fixed-physical/zero-momentum collective response, full calibrated fixed-smear words and B2/L5; growing-cell/exceptional rows, same-source and independent acceptance unchanged.",
+    "validation": "14435 exact rational/integer controls PASS; matched checker blob; local visualization inspected; Lean scalar source only; no full Wilson integration or kernel replay; MC4/6 inherited analytically",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestAllTimeColumnSoftTG112": {
+    "entryHead": "37d2e3d6429858e5bf06ebf9376e1ab3c09c4dbb",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408AllTimeColumnSoft20261213.md",
+    "derived": "AC1–4 tensorized conditional L2 correlation for independent all-time original Wilson columns, both periodic arcs retained, no volume factor on private separated contribution; stationary full-space (1-eta_d) A_col<=I-T^d and O(adE) bare soft contact at zero momentum without temporal ends on stated subphysical clock.",
+    "remaining": "Actual induced interacting exterior/wall score at fixed physical scale, joint history-to-central/calibrated reflected correspondence, full common B2/L5. No generated colour iteration or all-group calendar proved. TG111 and earlier alternatives preserved.",
+    "validation": "81372 exact rational/integer and 6 numerical controls PASS, matching checker blob; visual inspected, Lean scalar source only; no full Wilson integration or kernel replay",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestGeneratedColumnHessianTG113": {
+    "entryHead": "dd4a21e66529abb9b55b4418b383cc405e367090",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408GeneratedColumnHessian20261214.md",
+    "derived": "GH1–6 weighted original forest-switch Lp covariance, normalized retained-link mixed derivatives of actual generated action, volume/cutoff-independent annealed exponential temporal weighted Schur row bound for fixed coupled-column blocks; direct physical-time Hessian tail O(exp(-sigma tau/a)) for polynomially capped tests, signed same-law retained score Gram.",
+    "remaining": "Actual collective covariance transmitted by near-time spatial retained interactions, growing-width/generated iteration or direct witness-relative BC5/P.408, full calibrated common B2/L5. No random operator-norm supremum, all-width or isotropic mixing inferred. Earlier gates unchanged.",
+    "validation": "3092 exact rational/integer local controls PASS; matched checker blob, local visual inspected; Lean scalar source only, no full Wilson integration/kernel replay",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestSeparatorMarkHessianTG114": {
+    "entryHead": "33bafad0ebc1c2c59dff141d1fe6f78ea4d12b67",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408SeparatorMarkHessian20261214.md",
+    "derived": "SM1–6 exact BC5 endpoint-normalized signed Schur identity, mark-weighted conditional score Gram and interior cancellation, relative direct-tail budget on stated denominator calendar, complete signed C3 Hessian and moving-mark conditional cubic response.",
+    "remaining": "Collective conditional score covariance and cubic response relative to D_j at physical clock; moving late-witness normalization and strict common B2/L5 margin open. No auxiliary Hessian gap substituted.",
+    "validation": "2064 exact rational assertions PASS; executed checker blob 844725de52877bbb0a6ea3aefefc41edf68fb664; visual inspected; Lean scalar source only, no full Wilson integration/kernel replay",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestBidirectionalSignedCutTG115": {
+    "entryHead": "11b2d6e9063c41ebc0eee425be309fde950394ab",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408BidirectionalSignedCut20261214.md",
+    "derived": "BW1–5 exact raw cross-endpoint Hessian recombination (no separate direct-tail denominator payment on this route), both-arc wall conditional covariance/cumulance with two correction terms, mixed Haar Ward joint covariance/cubic reduction to signed first derivatives and endpoint score, bounded normalized signed likelihood and consumer-visible projection. Finite explicit Hilbert feature closure with actual adjoints, not F3 predecessor lifting.",
+    "remaining": "Actual physical magnitude/sign of varying wall response or signed Ward RHS; linkage of this joint combination to complete physical coupling response; general moving denominator and common B2/L5 margin. No auxiliary compulsory criterion.",
+    "validation": "996 exact rational assertions PASS; checker blob 283bbcc05127825238992fdf63e029eae47460fd; local diagram inspected; Lean scalar source only, no continuous Wilson integration or kernel replay",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestWeightedBC5TransportTG116": {
+    "entryHead": "4ae0fb646897a4dd03f3b230bbcaf92a3ea0d68f",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408WeightedBC5Transport20261214.md",
+    "derived": "WT1–11 normalized common conditional score Gram and weighted two-wall detail budget; exact bounded physical BC5 left/right contrast spectral identity, Jensen and dual test, witness-only approximate commutation receiver.",
+    "remaining": "Uniform actual Wilson visible mismatch/relative leakage or direct dual certificate; quantitative normalized wall response and complete coupling linkage on that alternative; common B2/L5 physical margin. No compulsory lumpability or new criterion.",
+    "validation": "2566 exact rational assertions PASS, checker blob 1ae2d1206386627b0a368a55ddc1e84f3d28759d; Lean scalar source only; no continuous Wilson integration or kernel replay",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestMarkedRowBudgetTG117": {
+    "entryHead": "6b233de1311e1bba308a1971cd18291345eabbb7",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408MarkedRowBudget20261214.md",
+    "derived": "MR1–8 bound the signed padded row derivative without a volume factor, then the actual marked two-wall covariance and cubic separately with explicit pad and entropy costs. The signed cubic minus one quarter of the score pairing needs only the pad ratio. Variable coupling leaves a mixed derivative term.",
+    "remaining": "WT5 discarded wall errors, physical WT11 visible mismatch and leakage or direct BC5 margin remain open. No uniform late entropy or pad cap inferred.",
+    "validation": "646 exact controls and 8,718 TG113–116 regression assertions passed. Lean scalar source only. Both Clay flags false.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestShortBridgeDualTG118": {
+    "entryHead": "c204d2ce78deda9cf86807ad530b8146d86e9e24",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408ShortBridgeDual20261214.md",
+    "derived": "SD1–5 explicit original shorter-bridge dual, physical endpoint sum/difference transport, source score and spatial character features, singular-safe Gram and exact greedy gain.",
+    "remaining": "Uniform positive acquired physical dual certificate or other B2/L5 route; quantitative wall response and full coupling linkage on the alternative Ward route; acceptance unchanged.",
+    "validation": "1170 exact rational assertions PASS, checker blob 01842e24cde31f4c047e9436e7e23e54d179052d; Lean scalar source only; no continuous Wilson integration or kernel replay",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestEqualLengthDualTG119": {
+    "entryHead": "63c6c762612ec74d963123e3676a178bf6f6dc9a",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408EqualLengthDual20261214.md",
+    "derived": "EL1–5 homogeneous equal-length Chebyshev placement, exact static deletion, explicit relative dual acquisition error in earlier signed contrast, charge and signed-row derivative compatibility.",
+    "remaining": "Actual uniform positive q or alternate physical B2/L5 route; growing m and earlier-reference relative budget not established. No new compulsory criterion.",
+    "validation": "2084 exact rational assertions PASS; checker blob e022e2e7fb2012d6851c1a6578ac58349f3cab6a; Lean scalar source only; no continuous Wilson integration or kernel replay",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestThermalLinkInnovationTG120": {
+    "entryHead": "5a0bb7c421b0d95bd7ebe853b34a1dafbd0ffabe",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408ThermalLinkInnovation20261214.md",
+    "derived": "TI1–6 two-energy conditional innovation operator norm from actual WA2 electric link, exact same-cutoff Perron-to-periodic trace, occupation-weighted near-static bound, retained+late relative receiver.",
+    "remaining": "Actual generated conditional mark near-static mass, high absolute energy occupation and late relative denominator, or alternate physical B2/L5 route. Full calibrated words and acceptance unchanged.",
+    "validation": "1674 exact rational assertions PASS; checker blob e5fa9ecd1714b9f2e7a25a1411fb9769519e332f; Lean scalar source only; no continuous Wilson integration or kernel replay",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestGeneratedSlabNearBandTG121": {
+    "entryHead": "d4d6877eb538cdbda4b122ed97ed0d25be582d05",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408GeneratedSlabNearBand20261214.md",
+    "derived": "GS1–6 re-audit existing conditional owners; exact original width-2 insertion; explicit second-order accurate individual generated mark on relative loops; original full-period near-band remainder bound; stationary posterior and separate unmarked occupation not compulsory for this remainder.",
+    "remaining": "Principal coherent polynomial near-static mass relative to original D; relative local error on the late calibrated calendar, or alternate direct B2/L5 route. All-group, source and same-H acceptance unchanged.",
+    "validation": "386 exact rational/symbolic assertions and 960 numerical checks PASS; executed checker blob d78e41a84d4ccf2d04c7990f2f649da96f7f1a60; local visualization inspected; Lean scalar source only; no continuous Wilson integration or kernel replay",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestGeneratedCollectiveTransportTG122": {
+    "entryHead": "bcb6caa8642a2f8d5ac45b9dbb2ba97e140f7a4c",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408GeneratedCollectiveTransport20261214.md",
+    "derived": "CTW1–5 exact generated relative-loop connected covariance transport, bounded local overlap contact, positive same-color contact, signed original periodic average with static deletion and explicit longer-displacement near-band factor.",
+    "remaining": "Actual complete signed window variance or transported norm relative to original late D, or alternative direct B2/L5. Separate polynomial error bypassed; source and acceptance unchanged.",
+    "validation": "1192 exact rational assertions PASS, checker blob 48f497dd48fe5a3879982a0df321fcf637d0db61; Lean scalar source only; no continuous Wilson integration/kernel replay",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestMatchedDyadicTransportTG123": {
+    "entryHead": "98523344cc5cb0c0e45f59ce49e7c9c9b86a4ec7",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408MatchedDyadicTransport20261214.md",
+    "derived": "MD1–6 matched-padding same-period signed norm, actual full-column private covariance Schur, exact retained/private/contact dyadic variance expenditure.",
+    "remaining": "Uniform late-normalized retained signed variance drop and relative private/contact expenditure, or alternative direct B2/L5. Source, group, same-H and acceptance unchanged.",
+    "validation": "15459 exact rational assertions PASS; checker blob 8dbad71d0c1aa8e768664d3f24861a34cf061733; no continuous Wilson integration or kernel replay",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestReflectedLaurentTG124": {
+    "entryHead": "02925a1c996813c853bbc7c21a67f9753d3cde87",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408ReflectedLaurent20261214.md",
+    "derived": "RL1–5 bracket the bounded BC5 contrast by same-period signed shifts with coefficient norm m/2. On the admitted late slow-witness calendar the TG119 dual approximation error is paid from SY2. Separated reflected products remove the private variance cost on this route.",
+    "remaining": "Long-lag retained alternating second-difference packet covariance relative to D, or direct common BC5 margin, remains open. B2/L5 and both Clay flags unchanged.",
+    "validation": "2,802 exact controls and 23,117 regression assertions passed. Lean scalar source only, no kernel replay or Wilson equilibrium integration.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestReflectedDyadicTransportTG125": {
+    "entryHead": "02925a1c996813c853bbc7c21a67f9753d3cde87",
+    "publicationParent": "4bc4b134574816a723f20088b1c8727135f29a2f",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408ReflectedDyadicTransport20261214.md",
+    "derived": "RD1–5 exact matched-pad reflected bare signed norm; separated private covariance Schur tail with physical blank; exact retained second difference and relative private conditional calendar. Complementary to TG124 RL4 lower certificate.",
+    "remaining": "Uniform late-normalized retained reflected signed second difference or alternate direct B2/L5; physical blank and late denominator guard when needed. All-group, source, same-H and independent acceptance unchanged.",
+    "validation": "6809 exact rational assertions PASS; executed checker blob b6b61f560a94b033f8527eef76cb8ac4d9eed7e7; no continuous Wilson integration or kernel replay",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestStaggeredWallTG126": {
+    "entryHead": "d59e75fd4b12cf226913ddfc0bd6ceb3ea1892bc",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408StaggeredWall20261214.md",
+    "derived": "SW1–7 preserve the actual BC5 endpoint predictions on staggered spatial walls. On the stated padding and polynomial norm calendar, O(log²(1/a)) slices suffice with total slab innovation O(1/log²(1/a)) relative to the transported squared norm. Shorter shifted partitions inherit the bound. Positive long updates have a separate reflected error estimate.",
+    "remaining": "The common wall prediction survives. Its signed response to changing the two outer pads relative to D and common B2/L5 margin remain open. Both Clay flags false.",
+    "validation": "4,176 new exact checks and 20,434 regression assertions passed. Lean scalar source only. No continuous Wilson integration or kernel replay.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestShiftedScoreTG127": {
+    "entryHead": "ac58afa1625d0f4bf9234710360c81eb55a193a9",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408ShiftedScore20261214.md",
+    "derived": "SC1–10 differentiate the three outer-pad allocations on the same ring. Sixteen shifted spacetime grids restrict the complete signed restoration derivative to a common near-invariant sector with superpolynomial integrated error on the stated witness calendar. Bulk insertions use the exact induced grid score, with near-mark products retained.",
+    "remaining": "Signed common-grid bulk covariance plus near-mark contacts must still exclude the crossing. Common physical B2/L5 open. Both Clay flags false.",
+    "validation": "11,821 exact controls and 15,160 regression assertions passed. Lean scalar source only. No continuous Wilson integration or kernel replay.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestCutPairTG128": {
+    "entryHead": "db36b38f8da9811a86862ffba2e08dfc679ca899",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408CutPair20261214.md",
+    "derived": "CP1–8 restore only reflected temporal plaquette pairs at the two cuts from an exact tree anchor. The marked interiors stay at full coupling. Midpoint recentering removes the two near-mark score slots on this alternative path. A sparse transverse tree family is paid. The SU(2) calculation includes simultaneous first-cycle response and the shared-path mixed derivative at zero chord coupling.",
+    "remaining": "The signed accumulated shared-cycle response relative to D remains open, especially short overlaps at full coupling. No B2/L5 promotion. Both Clay flags false.",
+    "validation": "17,492 new exact controls and 17,606 regression assertions passed. Lean scalar source only. No continuous Wilson integration or kernel replay.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestMatchedCutTG129": {
+    "entryHead": "05107aa2428a8c904f09a2439c54983533b38e74",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408MatchedCut20261214.md",
+    "derived": "MC1–10 integrate a plaquette-disjoint family of defining SU(2) cut links at arbitrary chord occupations. A uniform planar projection bound removes the high-affinity sector to every mesh power. The normalizer also shrinks exponentially. Smooth swap weights remove the tie surface and give a bounded signed response including exterior drift.",
+    "remaining": "The typical normalized rectangle and exterior linear terms still need a joint lower bound relative to D. B2/L5 open. Other gates unchanged. Both Clay flags false.",
+    "validation": "Symbolic drift, Haar and projected quadratures, 240 finite paired trials and 33,850 regression checks passed. Scalar Lean source only. No kernel replay or independent acceptance.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestCutHeatTG130": {
+    "entryHead": "0293f06988f09183ad2b4de0cc62ff436d5e9975",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408CutHeat20261214.md",
+    "derived": "CH1–10 isolate the surviving common exterior covariance and bypass intermediate drift by heat observations of both physical cuts. Both tails are paid relative to padded norms on the late witness calendar. For defining SU(2), gauge cancellation and the original joint moment extend the noisy bound to n exp(-24t)=beta²/log(2+beta). At fixed multiples of beta² the orbit Gram has a uniform exponential inner-product limit on good inputs.",
+    "remaining": "The transverse signed CH6 integral in the remaining window is open. CH10 exposes the spatial action covariance at the crossover. No BC5 or B2/L5 promotion. Other gates unchanged. Both Clay flags false.",
+    "validation": "Symbolic identities, 84 coupled controls on each of two grids, four disjoint SU(2) square quadratures, 240 prior paired trials and 33,850 regression checks passed. Scalar Lean source only. No kernel or independent verification.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestCutPressureTG131": {
+    "entryHead": "8bb3116646eacf0c02408169c2c3c9e50adc9035",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408CutPressure20261214.md",
+    "derived": "SP1–7 pay the CH10 coherent action covariance on the admitted periodic defining SU(2) calendar. The local curvature estimate handles every fixed crossover multiple. A signed pressure comparison, one-slice concentration and normalized triple likelihoods remove the noisy tail through n exp(-24t)=beta^(2+1/25), relative to the padded norms.",
+    "remaining": "The remaining CH6 transverse integral still needs the signed BC5 margin. No B2/L5 or other gate promotion. Both Clay flags false.",
+    "validation": "11,016 signed tree fillings, symbolic likelihood identities, 80 determinant, 320 transfer and 120 normalized channel controls passed. TG129–130 and 47,778 earlier regression checks passed. Lean scalar source only. No kernel or independent acceptance.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestCutHeatJetsTG132": {
+    "entryHead": "c607c392684decf5789dd2bfc72708bda2f34639",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408CutHeatJets20261214.md",
+    "derived": "HJ1–9 cancel isolated insertions before marginalization and bound the normalized heat derivative in arbitrary nonnegative directions by their Euclidean norm. The almost noiseless cutoff improves from 1/(n k³) to 1/(sqrt(n) k⁶) for k=ceil(log²(1/a)). Conditional prefix bounds retain the suffix likelihood term. A gauge-invariant latent code shows the volume exponent is sharp for those local derivative assumptions alone.",
+    "remaining": "The signed transverse HJ6 integral and BC5 margin remain open. Control the off-diagonal score increments against the earlier predictable gradients in HJ9. No B2/L5 or other gate promotion. Both Clay flags false.",
+    "validation": "9 exact quotient jets, 290 isolated terms, 32 finite channels, SU(2) threshold quadrature and 12 moving-prefix trials passed. TG129–131 and 47,778 earlier regression assertions passed. Lean scalar source only. No kernel or independent acceptance.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestCoherentCutTG133": {
+    "entryHead": "5f07ff44a27c92857e4202bf2b35e43f0db8726c",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408CoherentCutJets20261214.md",
+    "derived": "CJ1–12 extend the heat bound to coherent covariance matrices and control net signed prefix variation. Two complementary gauge frames remove rank-r projections through 1/(sqrt(r) k^8) at o(D) cost on late witnesses. Temporal extension reduces deterministic score cost. The weighted posterior identity keeps the Hessian correction for predictable gradients.",
+    "remaining": "The diffuse transverse HJ6 integral still needs the BC5 margin. Estimate the weighted Hessian-minus-divergence sum in CJ12 before bounding the two marks separately. B2/L5 open. Other gates unchanged. Both Clay flags false.",
+    "validation": "48 isolated component checks, 64 directional jets, four posterior Hessian checks and 186 collar solves passed. TG129–132 and 47,778 earlier regression assertions passed. Scalar Lean source only. No kernel replay or independent acceptance.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestInnovationOrbitScoreTG134": {
+    "entryHead": "1cf0b06f18a396f3db114758d70f84057e9d21d5",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408InnovationOrbitScore20261214.md",
+    "derived": "IO1–10 next-reveal weighted divergence difference; vector score martingale; finite local common-reference orbit-score removal on upper HJ6 segment; relative curvature score good/bad budget.",
+    "remaining": "Signed input-dependent diffuse curvature/innovation mixed coupling plus direct derivative increments, lower heat segment, or alternative strict BC5/B2/L5 route. Source/group/same-H/acceptance unchanged.",
+    "validation": "5030 exact rational/symbolic assertions PASS; executed checker blob 980470818c2f46f751353cea2f5bd53543f8e032; no continuous Wilson integration or kernel replay",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestRecursivePressureTG135": {
+    "entryHead": "a7ff51567f8b722997f61841f836c85f9816ced7",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408RecursivePressure20261214.md",
+    "derived": "RP1–8 use averaged axial fillings, recursive large-face bounds and uniform posterior concentration on the original defining SU(2) law. The full normalized upper heat tail is o(D_j) from q=beta^(2+1/7)/(log beta)^4 down to zero. RP9 integrates the observed character Gram on the next segment up to n^theta, theta<1/5, retaining the signed conditional face covariances with coefficient 96.",
+    "remaining": "Estimate their paired temporal-neighbour response and the lower HJ6 integral. BC5/B2/L5 open. A0.1, A0.2/C1, TG94 same-H scope, G1 and V1/V2 unchanged.",
+    "validation": "53,024 root-edge cases, six scale identities, 128 posterior trials, 64 character pairs and TG129–134 regressions passed. Scalar Lean written. No kernel replay or independent acceptance.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestBipartitePosteriorTG136": {
+    "entryHead": "e215d8861e323a3d2cc9266a301fc54e174cdf6e",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408BipartitePosterior20261214.md",
+    "derived": "BP1–6 re-audit, all-set joint square-exponential posterior cost without B², bipartite connected support and square Schur cancellation of degree-five score, improved total upper heat cutoff and paired face response theta<1/3.",
+    "remaining": "Signed paired conditional mark-face temporal-neighbour response and lower transverse integral on this route, or an alternative strict physical BC5/P.408 margin. B2/L5 open, A0/C/G1 and independent acceptance scoped as before.",
+    "validation": "1118 exact rational/integer assertions PASS; executed checker blob ed836029de0be64a4b294b5884394766fe147da2; no continuous Wilson integration or kernel replay",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestAntipodalLoopTG137": {
+    "entryHead": "86b819d89a7446697bf240bedd13445086fb1704",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408AntipodalLoopScore20261214.md",
+    "derived": "AL1–6 original JMD antipodal five crosswalk; centre parity selection; four/six-loop score expansion and first square-square correction cancellation; paired conditional Gram theta<3/7.",
+    "remaining": "Signed physical four/six-loop response and lower transverse integral, or alternative BC5/P.408 strict margin. No identification of antipodal five with five edges. B2/L5 open.",
+    "validation": "1838 exact assertions PASS; checker bdb47b9090cb89d9078aa0d150f34893de0c4e6a; no continuous Wilson integration or kernel replay",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestPinnedSlabTG138": {
+    "entryHead": "74ec54ca790b231c8ac397bdafc2075ca70ccd77",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408PinnedSlab20261214.md",
+    "derived": "PS1–12 project the defining SU(2) signed cut gradient onto two-ended slab data and sparse exceptions from s=r² log(beta)/beta onward, for r^6=o(beta). The repeated conditional redraw loses only linear squared-error budget in the number of steps. Absorbing mixed Gram errors extends TG137 to theta<1/2. Both loop slots admit the slab reduction, with the loop observable depending only on the two pins and temporal transports on the PS9 range.",
+    "remaining": "Control the signed near-one redraw overlap against both physical endpoints and the residual interval below s. Redraw spectrum is auxiliary. BC5/B2/L5 open. A0.1, A0.2/C1, TG94 same-H scope, G1 and V1/V2 unchanged.",
+    "validation": "64 bridge derivatives, 49 Dirichlet comparisons, 32 rational posteriors, 192 heat controls, 256 redraw matrix comparisons, 128 mixed Gram trials and TG129–137 regressions passed. Scalar Lean source only. No kernel replay or independent acceptance.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestGeometricBidiCutTG139": {
+    "entryHead": "c504ff1bea5b655206bab0b8de28ed638bfda10e",
+    "status": "proofDesignOnly",
+    "owner": "Docs/physics/YMClayP408GeometricBidiCut20261214.md",
+    "derived": "GB1–5 visible two-channel frame on TG138 scope; compose with TG116 physical dual; exact relative holonomy polarization and witness-only certificate design.",
+    "remaining": "Construct a bounded-cost physical signed test on at least one visible channel, or direct SY2/BC5/P.408 exclusion. B2/L5 OPEN; group/source/acceptance boundaries unchanged.",
+    "validation": "3057 checks PASS (657 exact rational, 2400 numerical matrix diagnostics), checker c43ec76f426a13067dc4ee7d9aa0af8e1891b2ef; no Wilson integration/kernel",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestOverlapPhysicalDualTG140": {
+    "entryHead": "9eed348d9c5bc61c70234a01fc13cfd13749aa1e",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408OverlapPhysicalDual20261214.md",
+    "derived": "OD1–5 actual common-period overlapping bridge dual, conditional adjoints, positive projected residual certificate and bounded cost, explicit central-mark preimage cost obstruction.",
+    "remaining": "Witness-relative lower bound on original geometric overlap response, or alternative physical BC5/P.408 exclusion; no B2/L5 closure. Source/group/acceptance boundaries unchanged.",
+    "validation": "3082 exact rational assertions PASS; checker 7dd608d77bc8e75333f7455e0fedfd8f64a56706; no Wilson integration/kernel",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestOverlapLoopGramTG141": {
+    "entryHead": "4ac566f86a6d4622c95f8aabe9e0db36a2d4b048",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408OverlapLoopGram20261214.md",
+    "derived": "OG1–5 actual complementary midpoint, additive mixed loop Gram and optimized two metrics; full remaining-lemma dependency audit.",
+    "remaining": "Actual witness-relative transported Gram lower bound or alternative physical P.408/BC5 exclusion; all terminal and verification scopes as in completionCut.",
+    "completionCut": {
+      "scope": "All 60 historical row IDs retained; active direct adopted-source route conditional on applicability/trust. See OG5 exact per-row cluster dependencies.",
+      "entryHead": "4ac566f86a6d4622c95f8aabe9e0db36a2d4b048",
+      "terminalA": "OPEN — literal selected same-family applicability and full required joint local fields/OS; direct donor scoped adapters exist",
+      "terminalB": "OPEN — B2/L5 sole selected dynamical payment, actual common physical rate; B1/B3 supplied at audited direct donor scope conditional on applicability and rate",
+      "terminalC": "OPEN — same-family local YM AF/OPE/metric/Ward/anomaly and nontriviality at required literal scope; reviewed clauses not automatic full-field acceptance",
+      "groups": "OPEN — each compact simple G/global form and physical constant; no universal G-independent numerical constant",
+      "synthesis": "Conditional H04–06 literal end-to-end consumers; instantiate actual verified inputs",
+      "verification": "OPEN — V01–03 exact transitive trust/kernel/regression and V04 independent review/promotion",
+      "historicalRowGroups": {
+        "S": "S01–07: actual group/source/clock/mark/RP applicability; direct scope supplied where audited",
+        "R": "R01–09: native or UV route requirements if needed for actual A/C/B, not extra direct-gap obligations",
+        "B": "B01–03 active physical producer; B04–05 scoped fixed-smear and same-H adapters",
+        "E": "E01–12: actual renormalized field, joint bounds/limits and covariance, pre-gap OS, conditional final reconstruction",
+        "C": "C01–09: actual same-family local-field normalization/AF/OPE/Ward/anomaly/noncollapse and conditional spectral consumer",
+        "H": "H01–06: conditional same-H, group, semantic literal synthesis",
+        "V": "V01–04: transitive trust, local kernel, regression, independent review",
+        "P": "P01–03 alternative published UV",
+        "N": "N01–03 alternative native UV",
+        "Q": "Q01–02 alternative physical slab/Poincare"
+      },
+      "next": "Only actual witness-relative signed lower bound m^T C^dagger m >= c_G D_j (or alternate P.408 exclusion) on selected dynamic route; source and field verification separate."
+    },
+    "validation": "4686 exact rational assertions PASS; checker 51d85c648439339d84598fa5c5f819e503584c07; no continuous Wilson integration/kernel",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "reflectedResponseTG142": {
+    "owner": "../physics/YMClayP408ReflectedResponse20261214.md",
+    "status": "partialPaid",
+    "scope": "Reflected projection and finite-cutoff Wilson spectral support, source-written",
+    "B2": "leafOpen",
+    "remaining": "Normalized physical weight on the actual fixed-smear sequence. TG141 OG5 dependencies retained.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestTerminalBandCutTG143": {
+    "entryHead": "41eb2c580d68f7cc846de033cf7069524c2a78c3",
+    "owner": "Docs/physics/YMClayP408TerminalBandCut20261214.md",
+    "status": "partialPaid",
+    "derived": "TB1–5 exact late-witness compact-band/bounded-contrast/BC5 equivalence, both orientations, explicit extreme-tail budget and optional deterministic gap barrier; TG142 measurement resolved at stated scope.",
+    "remaining": "Common actual Wilson forward floor on a hypothetical slow witness, or direct P.408 exclusion; A0.1/A0.2/C1/G1, conditional B1/B3, H04–06 and V01–04 as in OG5.",
+    "external": "Faizal–Shabir v1 5.32–5.44 logic defects; no source promotion or full FRD audit.",
+    "validation": "104646 exact rational assertions PASS; f771354d6cd7577a4971cae005039391e6dd1b3d; no Wilson integration or kernel",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestReflectionParityTG144": {
+    "entryHead": "e446ca98de5bfa9862a0bdba5a39e39e5356b51e",
+    "owner": "Docs/physics/YMClayP408ReflectionParity20261214.md",
+    "status": "partialPaid",
+    "derived": "Exact reflected parity, even dual selection, same-parity leakage, two monotone pad tilts and skew half-norm",
+    "remaining": "Actual common witness-relative physical mismatch or direct P.408 exclusion; A0.1/A0.2/C1/G1, B1/B3 conditional, H04–06 and V01–04 as OG5",
+    "validation": "28665 exact rational assertions PASS; db91c68df4c20ec1710507e151583c8eaa07b1c5; no continuous integration or kernel",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestLocalAccelerationTG145": {
+    "entryHead": "26851db926417d7881e0733e3a95247f230d075a",
+    "owner": "Docs/physics/YMClayP408LocalAcceleration20261214.md",
+    "status": "partialPaid",
+    "derived": "Fixed-clock three-slice bounds, inverse-paired Wilson substitution, exact commuting cancellation and indefinite mixed strip test",
+    "remaining": "B2/L5 uniform scaled acceleration on actual witnesses or direct P.408. OG5 scope unchanged.",
+    "validation": "6545 exact checks PASS, 91aac11a4ddef052b5174277122cf120d116dba6. No kernel or continuum claim.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestTemporalEndpointOrbitTG146": {
+    "entryHead": "785f8db153d72a2d2be52a7ead174a2ef57d4a4f",
+    "owner": "Docs/physics/YMClayP408TemporalEndpointOrbit20261214.md",
+    "status": "partialPaid",
+    "derived": "Exact linkwise endpoint orientation invariance of full middle law, even/odd Walsh expansion, paired outer likelihood and weighted backward condition",
+    "remaining": "Common actual Wilson forward exclusion of simultaneous odd response and cancelled even acceleration or direct P.408; original whole-proof crosswalk unchanged",
+    "validation": "1800 exact rational assertions PASS; d754dfe05696b99474c4305301314da6286785f0; TG144 28665 replay; no continuous integration/kernel",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestGELUProductParityTG147": {
+    "entryHead": "a043566a50ff461a41f52840683d46d14246e2c4",
+    "owner": "Docs/physics/YMClayP408GELUProductParity20261214.md",
+    "status": "partialPaid",
+    "derived": "Exact nonlinear product response, weighted parity regression, spectral middle pairing and integrated covariance budget",
+    "remaining": "Uniform original physical acceleration/velocity floor or direct P.408; no inference from even nonlinear measurement alone; whole-proof crosswalk unchanged",
+    "validation": "5213 locally executed exact rational assertions PASS; 2bbfc47479198f033488a793f58c38a281e2ae5a; no continuous integration/kernel",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestMarkedPairBudgetTG148": {
+    "entryHead": "aa8936cacd1813a44c7e7a74278c9b84a8ab8214",
+    "owner": "Docs/physics/YMClayP408MarkedPairBudget20261214.md",
+    "status": "partialPaid",
+    "derived": "Common normalized middle source odd/even budget, bounded local-source estimates, actual closing-arc outer affinity and central-pair weighted necessary slow-witness estimate",
+    "remaining": "Strict common forward exclusion of weighted outer-affinity budget or original physical BC5/P.408; diagonal calibration and original whole-proof crosswalk unchanged",
+    "validation": "4186 locally executed exact rational assertions PASS; 4a93bbfeb73ff4beb6264886f59b406c8ca05c3e; no continuous integration/kernel",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestMarkedSwapQuotientTG149": {
+    "entryHead": "c4ba5059a41d2744e5201c45fb7d789e75b77c3f",
+    "owner": "Docs/physics/YMClayP408MarkedSwapQuotient20261214.md",
+    "status": "partialPaid",
+    "derived": "Exact mark-relative pushforward swap score and two weighted orthogonal projection losses; actual closing arc; exact independent spectator cancellation and full-affinity inflation",
+    "remaining": "Actual interacting retained mark-relative signed estimate on the ordered witness calendar, or original BC5/P.408; unchanged whole-proof crosswalk",
+    "validation": "1215 locally executed exact rational checks PASS; 73547b2ef04595458cf3ea429d397450c0598bd5; no continuous integration/kernel",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestHyperfabricLocalSwapTG150": {
+    "entryHead": "9b28438ab2dc2b8a4125b71d8c732ad7b6dcf8ce",
+    "owner": "Docs/physics/YMClayP408HyperfabricLocalSwap20261214.md",
+    "status": "partialPaid",
+    "derived": "Original hyperfabric mark-dependent local aligned temporal swap, explicit literal Wilson plaquette action bound and quantitative retained consumer local loss via existing all-set UV moments",
+    "remaining": "Relative physical-scale loss on ordered slow witnesses including coherent signed synthesis or direct BC5/P.408; unchanged whole-proof crosswalk",
+    "validation": "11837 locally executed exact rational/Q8 checks PASS; d3b80bc91f492c12b2120c2226c927ab87c177f8; no continuous integration/kernel",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestHyperfabricIncidentCurrentTG151": {
+    "entryHead": "2d140c41b13f80dae13e35f4f593e50d3623056e",
+    "owner": "Docs/physics/YMClayP408HyperfabricIncidentCurrent20261214.md",
+    "status": "partialPaid",
+    "derived": "Signed incident allocation and exact paired conditional staple mean current, local normalized moment and bounded contact transport for simple loop sums; original late projected Grams preserved",
+    "remaining": "Common normalized signed off-site current Gram and moving exterior or direct BC5/P.408; original whole-proof crosswalk unchanged",
+    "validation": "18554 executed exact rational/Q8 assertions plus 11837 TG150; 2735f1d689ec77b7f628ffb6b01e0443188cae37; no continuous integration/kernel",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestMidpointVirialTG152": {
+    "entryHead": "4b0faa72b36614e2768a30d1c5f4cf82cfc15c3f",
+    "owner": "Docs/physics/YMClayP408MidpointVirial20261214.md",
+    "status": "partialPaid",
+    "derived": "Middle Ward cancellation, mixed exterior kinetic term and exact simple SU2 loop insertion by zonal multipliers",
+    "remaining": "B2/L5 combined signed Gram at late pins or direct P.408. OG5 scope unchanged.",
+    "validation": "SymPy, eight continuous S3 fixtures, reflected star and 32 zonal controls. 9912d05565c8a1babea7ad0c25b54dbc77027e84. No kernel or full Wilson integration.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestMixedPerronResponseTG153": {
+    "entryHead": "7da6d625b49366eba0879b6b2cf5e9a717d8bc4b",
+    "owner": "Docs/physics/YMClayP408MixedPerronResponse20261214.md",
+    "status": "partialPaid",
+    "derived": "Exact ground-state force and mixed excitation split, two-sided physical transfer loss factor with original periodic padding and vacuum nullity; local row-score Fisher bound",
+    "remaining": "Actual normalized signed force/excitation/correction cross Gram, calibrated coefficient and occupation estimates or direct P.408; no ratio-to-absolute energy substitution; original whole-proof crosswalk unchanged",
+    "validation": "11146 locally executed exact rational/Laurent assertions; blob 0b09972e1b6e1829f198f370498d66fd64db7d30; no continuous integration/kernel",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestPerronRowOccupationTG154": {
+    "entryHead": "cf8aea58e92c2210c5d40e371db411db9999b211",
+    "owner": "Docs/physics/YMClayP408PerronRowOccupation20261214.md",
+    "status": "partialPaid",
+    "derived": "Exact original one-row mixed virial producer with local UV moments and contact transport; Perron force/centered excitation as conditional row components; original periodic near-static weighted single-copy occupation estimate",
+    "remaining": "Common normalized signed separated force/correction Gram or direct P.408; calibrated collective constant and weighted high occupation not paid; whole-proof crosswalk unchanged",
+    "validation": "20988 locally executed exact rational assertions PASS; blob 8343a821f40334eff17f26c3f19c3700b01576bd; no continuous integration/kernel",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestMixedRowThermalFoldTG155": {
+    "entryHead": "afd478b297573a452a270024943c60d44994ef43",
+    "owner": "Docs/physics/YMClayP408MixedRowThermalFold20261214.md",
+    "status": "partialPaid",
+    "derived": "Same-period thermal fold for complete signed mixed virial row using ordinary active occupation and actual row moments; near-static high-high bounds for complete acceleration and velocity and necessary occupation test",
+    "remaining": "Actual relative ordinary occupation, coherent calibrated moment and retained low-absolute-band signed force/correction response or direct P.408; isolated RO7 excitation tail not replaced; whole-proof crosswalk unchanged",
+    "validation": "57945 locally executed exact rational assertions PASS; e547b9f9741f99618a94b92b669f4685fc982907; no continuous integration/kernel",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestRelativePhaseOccupationTG156": {
+    "entryHead": "87e0c0632c13d263c00a7cd01ee773176acd3562",
+    "owner": "Docs/physics/YMClayP408RelativePhaseOccupation20261214.md",
+    "status": "partialPaid",
+    "derived": "Original BC5 two-endpoint relative character/energy matched occupation; exact bin reopening, marked character deficit and finite Wilson twisted seam; packet-specific positive folded moment allocation and full mixed row bound; conserved spectator diagnostic",
+    "remaining": "Actual relative marked phase-energy affinity and uniform twisted seam/retained signed response at calibrated physical scale or direct P.408; no assumed Monster action or phase-only gap; whole-proof crosswalk unchanged",
+    "validation": "54198 locally executed exact rational assertions PASS; blob 96d25200358e2c5906cf0b8402d2ce5c4d26dc8e; no continuous integration/kernel",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestLocalActorTG159": {
+    "entryHead": "7a902b23b4359b92c60578c86aaf26c7bfa9664d",
+    "owner": "Docs/physics/YMClayP408LocalActorCrossings20261214.md",
+    "status": "partialPaid",
+    "derived": "Private-loop actor and uniform uncut character on the UV calendar, hard and smooth packet costs, trimmed two-offset contrast sandwich",
+    "pruned": "Uncut twist and conditional variance alone imply a uniform padded margin",
+    "remaining": "B2/L5 calibrated Wilson contrast share across all absolute bands and TG141 OG5 dependencies",
+    "validation": "Local Python and SymPy. Lean and Agda source only. No continuous Wilson integration.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "bridgeFilterTG162": {
+    "owner": "Docs/physics/YMClayP408BridgeFilter20261214.md",
+    "status": "partialPaid",
+    "derived": "Exact signed endpoint lifts, single-link raw norm budget and preserved separated TG115 corrections",
+    "remaining": "B2/L5 actual Wilson relative physical margin. TG141 OG5 unchanged.",
+    "validation": "Local finite and symbolic checks only. Lean and Agda source unchecked.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "coupledWallTG164": {
+    "owner": "Docs/physics/YMClayP408WallFrequency20261214.md",
+    "status": "partialPaid",
+    "derived": "Directional relative wall cubic, cancellation of mixed log Hessian, absolute-energy derivative budget",
+    "remaining": "B2/L5 physical Wilson margin. Absolute tails and signed current remain on the response route. TG141 OG5 unchanged.",
+    "validation": "Symbolic and numerical controls. Lean and Agda scalar source unchecked.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "localPolarContactTG166": {
+    "owner": "Docs/physics/YMClayP408LocalPolarContact20261214.md",
+    "status": "partialPaid",
+    "derived": "TG165 electric polar commutator, absolute padded contacts without energy moments and magnetic original-period increment",
+    "remaining": "B2/L5 physical Wilson margin. Extensive signed bulk and calibrated relative contact on the response route. TG141 OG5 unchanged.",
+    "validation": "12248 mixed symbolic, exact and numerical checks. Scalar Lean and Agda source only.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestPolarIncrementTG167": {
+    "entryHead": "4b4a847b205a2e6bb16c1511db32b12f5a1e3521",
+    "owner": "Docs/physics/YMClayP408PolarIncrement20261214.md",
+    "status": "partialPaid",
+    "derived": "PI1-6 exact original-period polar increment Gram, bounded-incidence collective score cost, actual midpoint spin moments from original temporal row insertions; first TG166 ordered magnetic product improved",
+    "remaining": "Actual signed bulk and both padded contacts relative to calibrated D or direct P.408/TG143. Whole-proof OG5 unchanged.",
+    "validation": "14878 exact rational/symbolic assertions and 520 numerical Bessel diagnostics PASS; executed 5c4b87428dba04ef75af6e5efa68a62bdabeca0a; Lean/Agda source-written only.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestCollectiveContactTG168": {
+    "entryHead": "41fd6f63fbde50851ff440f29ba70fb528fc8934",
+    "owner": "Docs/physics/YMClayP408CollectiveContact20261214.md",
+    "status": "partialPaid",
+    "derived": "Original polar skew supplies both ordered padded contact estimates via same-period Schatten interpolation and local spin moments; smooth complementary signed bulk moves exactly into contacts; near-band central factors; no full-score sup in this absolute magnetic estimate",
+    "remaining": "Near-resonant signed bulk and actual contact payment relative to calibrated D, general fixed-smear admission and common physical B2/L5 margin or direct P.408. Whole-proof OG5 unchanged.",
+    "validation": "38277 exact rational/symbolic assertions and 8435 numerical matrix diagnostics PASS; executed blob 3e50ce3668757c65abe462e481cda6f147cd8f90; source-written Lean/Agda only.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestContrastSlotTG169": {
+    "entryHead": "df8f2db2a2de7ff92d8c63103de381a61bb8b500",
+    "owner": "Docs/physics/YMClayP408ContrastSlot20261214.md",
+    "status": "partialPaid",
+    "derived": "Original spatial slice-mark commuting contrast derivative, aligned slots, exact crossing response, near-source D-relative bound and diagonal occupation/drift obstruction.",
+    "remaining": "Actual signed near-source occupation/crossing physical-clock cost and complementary source relative to calibrated D; general fixed-smear admission and common B2/L5 or direct P.408. Whole-proof OG5 unchanged.",
+    "validation": "9936 exact rational assertions and 6295 numerical diagnostics PASS; executed blob 82246258bf91ce3d044f9c5fa07518ab4460beb7; source-written Lean/Agda only.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestTerminalGaussianDeficitTG170": {
+    "entryHead": "428e3603d3ce6e31d03aefcf0ae41048dfc659be",
+    "owner": "Docs/physics/YMClayP408TerminalGaussianDeficit20261214.md",
+    "status": "partialPaid",
+    "derived": "Exact massless transverse and global colour-singlet reference finite-cube lower bounds and full continuum rational enclosures; signed nonlinear pressure correction required by existing optional purity threshold.",
+    "pruned": "Reference matching or vanishing two-period pressure correction alone supplies the terminal purity bound; removal of longitudinal, zero or isolated coloured modes fixes the reference obstruction.",
+    "remaining": "Actual nonperturbative Wilson physical attenuation B2/L5 or direct P.408. Optional purity route requires actual signed nonlinear correction; no additional mandatory lemma. Whole-proof OG5 unchanged.",
+    "validation": "14552 exact rational/integer assertions locally PASS; executed blob da8643e1772c9c2aa1427364bf2293531b2dc410; scalar Lean/Agda source only.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestSharpFractionalAscentTG171": {
+    "entryHead": "822e9dbbd79ed037f8a12740175ad112dbc6d0ff",
+    "owner": "Docs/physics/YMClayP408SharpFractionalAscent20261214.md",
+    "status": "partialPaid",
+    "derived": "Sharp scalar basin of existing fractional-volume ascent at inherited comparison scope; rigorous convexity, defect-only boundary, explicit rational even-calendar enlargement, correction of TG170 initial versus final datum.",
+    "remaining": "Actual initial Wilson finite-volume defect and nonlinear signed interaction or direct marked B2/L5/P.408. No compulsory additional scalar optimization. TG141 OG5 unchanged.",
+    "validation": "10271 exact rational/symbolic assertions PASS; executed blob c57a1588790ca981efa2448a72c5308d5e5e4042; Lean/Agda source only.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestRetainedSignedResponseTG172": {
+    "entryHead": "a1be2302e9b856c27517c20936c7e55d0165fb67",
+    "owner": "Docs/physics/YMClayP408MidpointVirial20261214.md",
+    "status": "partialPaid",
+    "derived": "MV5–7 exact cell assembly, signed Gram lower bound and matched unconditioned W6 projection. MV9 reduced two-link quadrature.",
+    "pruned": "MV8 simultaneous crossing and collapsing response in a positive sandwich family. Four restricted pins fail the stationary identity.",
+    "remaining": "B2/L5 open on the original interacting Wilson law. TG143 and TG171 unchanged. OG5 retained.",
+    "validation": "Local Python and SymPy, finite quadrature and SVG replay. Agda and Lean source only.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestElectricClusterCutTG173": {
+    "entryHead": "7f712ea11651617feb5a0aa7e4129eb345dff6a9",
+    "owner": "Docs/physics/YMClayP408ElectricClusterCut20261214.md",
+    "status": "partialPaid",
+    "derived": "EC1–4 joint electric label tail, connected set deletion on both BC5 contrasts under EC3 caps, two-energy rare sector return.",
+    "remaining": "Ordinary-spin signed retained response relative to D. B2/L5 open, OG5 unchanged.",
+    "validation": "SymPy, 720 moment checks, 8 square truncations, 1000 scales, 128 Schur controls. Lean source only.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestElectricVisitsTG179": {
+    "entryHead": "b2ae4d60a9e5a7e064eec444bcfe4adda52b719b",
+    "owner": "Docs/physics/YMClayP408ElectricVisits20261214.md",
+    "status": "partialPaid",
+    "reused": [
+      "Docs/physics/YMClayP408PacketReturn20261214.md",
+      "Docs/physics/YMClayP408OuterShellResummation20261214.md"
+    ],
+    "derived": "EV1–8 thermal resonance and padded returns for chosen character compressions, scheduled joint visits, centered adjacent patch bound.",
+    "remaining": "B2/L5 actual signed retained scalar propagation and positive physical reserve. TG143 TB3, TG141 OG5 unchanged.",
+    "validation": "14400 tile incidences, 729 signed paths, 540 thermal bounds, 120 lifts, 360 pad bounds, 36 patch checks, 10 floating square tests. Lean/Agda source only.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestPeriodicFastToronTG185": {
+    "entryHead": "2032967d58b84e42c8d5b4cc4f2fe8c1be511c17",
+    "owner": "Docs/physics/YMClayP408PeriodicFastToron20261214.md",
+    "status": "partialPaid",
+    "derived": "FT1–7 local periodic fast determinant, negative curvature per temporal frequency, static quartic and kinetic logarithms.",
+    "remaining": "B2/L5 marked nonlinear remainder and full signed propagation open. Fixed-box Laplace asymptotics do not commute with the continuum calendar. OG5 retained.",
+    "validation": "Rational transverse majorant, 28 boxes, 64 constrained symbols, 12 principal comparisons, 120 static angular evaluations, sideband matrix jets. Lean/Agda algebra only.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "currentCompletionCut20261215": {
+    "auditHead": "a6df2be3f46ee67b8d5e3407a75fb1e4c705cc44",
+    "authority": "Docs/roadmaps/YMClayP408CurrentCompletionCut20261215.md",
+    "authorityCommit": "5bfe680f0e89e118bbeea13d5da10f22c46b6011",
+    "auditType": "targeted current-head proof-body, donor scope and critical-path reconciliation after PM61–63; no new dynamical proof",
+    "historicalRowCount": 60,
+    "selectedOpenDynamicalTheoremCount": 1,
+    "selectedOpenDynamicalTheorem": {
+      "id": "B2/L5",
+      "rows": [
+        "B01",
+        "B02",
+        "B03"
+      ],
+      "status": "open",
+      "primary": "For each admitted compact simple G, on actual late slow witness and ordered mesh/period/width limits, common delta_G>0 and E_j >= delta_G D_j - o(D_j) along an admitted unbounded subsequence, or direct contradiction of witness.",
+      "alternativesOR": [
+        "TB2 bounded contrast or compact-band floor with actual fast-tail cap",
+        "direct P.18.3 soft-band exclusion",
+        "original P.408 exponential positive-part Q_j bound",
+        "direct D_j decay or late.loss comparison",
+        "actual physical slab/transfer/thermal common-rate criterion"
+      ],
+      "workPackagesNotIndependentGates": [
+        "L5.a supplied at documented scopes; guard actual source, cut, clock, group and replacement errors if selected",
+        "L5.b original full signed physical margin; PM59 half/exterior and PM58/61/62 linear cut form one complete signed response if restoration, not separately positive gates",
+        "L5.c common per-G physical clock/ordered-limit threshold, quantifier of L5"
+      ]
+    },
+    "suppliedAtScope": [
+      "BA91 fixed donor calibrated mark caps",
+      "BA92–94 group-generic private response, whole restoration and temporal anchor",
+      "TG95 compatible common-grid and distant-time contacts",
+      "TG177 signed shell identity and endpoint budget",
+      "TG142/TG143 measurement and backward spectral receiver",
+      "RP1–2 long rough event and exceptional covariance control",
+      "B1/B3 direct source adapters conditional on actual applicability and rate",
+      "PM55 exact integrated cut Ward on cut-independent marks",
+      "PM59 exact same-cut martingale/exterior decomposition",
+      "PM4/58/61–62 padded combined pressure and signed spectral-width/double-commutator form; no uniform relative sign"
+    ],
+    "optionalOrRouteConditional": [
+      "TG185/P84 score correspondence",
+      "retained predictor orbit discrepancy",
+      "geometric divergence discrepancy",
+      "smooth-shell sign affinity",
+      "global transverse chart payment",
+      "separate renormalized radial/kinetic control",
+      "good-shell/nonconstant decomposition",
+      "native all-depth RG and published UV",
+      "auxiliary slab/Poincare"
+    ],
+    "notAdditionalGate": "strict physical margin is L5 itself; optional strict reserve construction only if selected",
+    "phases": [
+      {
+        "id": "A0.1",
+        "status": "openApplicability",
+        "deliverable": "Literal pinned same-family source/group/clock/RP/ordered-limit applicability and trust"
+      },
+      {
+        "id": "B1",
+        "status": "suppliedAtAuditedScope",
+        "deliverable": "Fixed-smear H/H*, both arcs and reference cap; actual source instantiation"
+      },
+      {
+        "id": "B2",
+        "status": "activeOpen",
+        "deliverable": "One complete original L5 proof or existing OR receiver with common per-G constants; if PM18 restoration, strict upper bound on complete signed crossing below log2"
+      },
+      {
+        "id": "B3",
+        "status": "conditionalReceiver",
+        "deliverable": "Same-H spectral/dense-word/phase/full-vacuum synthesis after L5"
+      },
+      {
+        "id": "A0.2/C1",
+        "status": "openFullCorrespondence",
+        "deliverable": "Actual joint local-field/OS/AF/OPE/stress/Ward/noncollapse on SAME F. Existing Accepted.source hpublic.ope -> OPECheck.from_source gives source-signature same-F OPE adapter; kernel and full physical scope still pending."
+      },
+      {
+        "id": "G1",
+        "status": "openFullCoverage",
+        "deliverable": "Each required group/global form and per-G constants"
+      },
+      {
+        "id": "H04–06",
+        "status": "conditionalReceiver",
+        "deliverable": "Literal semantic synthesis"
+      },
+      {
+        "id": "V01–03",
+        "status": "open",
+        "deliverable": "Transitive trust, formal kernel replay and regressions"
+      },
+      {
+        "id": "V04",
+        "status": "open",
+        "deliverable": "Independent review/publication and Clay governance"
+      }
+    ],
+    "completionFlags": {
+      "YangMillsClaySolved": false,
+      "clayYangMillsPromoted": false
+    },
+    "latestConsolidatedAudit": {
+      "entryHead": "a6df2be3f46ee67b8d5e3407a75fb1e4c705cc44",
+      "scope": "PM1–5, PM17–18, PM53–63, TG139/TG143/OG5/TG162/P408, pinned donor CombinedAcceptance/AcceptanceSpec/checks/Light/Decay/Vacuum, actual Agda terminal inputs, #1444/#1536/#1557/#1567; targeted not exhaustive",
+      "suppliedReuse": [
+        "BA91–94 private/anchor and fixed-smear scope; TG95 distant contacts; TG177 signed assembly; TG143 backward receiver",
+        "PM55 integrated quadratic cut Ward cancellation on cut-independent marks",
+        "PM59 same-cut prefix martingale replaces conditional covariance with factor 1/2",
+        "PM4/58/61 original spatial-electric padded pressure forms; PM62 signed reduced density/double commutator with domain guards"
+      ],
+      "remaining": "B2/L5 sole selected dynamical producer: actual common physical floor or existing OR route. If restoration, complete signed half/exterior plus both linear cut responses strict last-passage exclusion below log2; per-G ordered uniformity. A0.1,A0.2/C1,G1 and actual H/V acceptance distinct.",
+      "donorScope": "CombinedAcceptance scalar OS only. Separate OPE existential cannot be spliced, but the existing same-F source Properties.ope and from_source adapter join directly (GB8, source-written, kernel pending); full field/semantic/trust correspondence open.",
+      "offCriticalPath": [
+        "Higgs pole",
+        "KK radius and radion",
+        "E6 gauge/fermion and boundary matching",
+        "GRQFT unification",
+        "antigravity"
+      ],
+      "validation": "Readback and 60 original rows/counts/false flags preserved; no new kernel, equilibrium, independent acceptance or analytical proof.",
+      "bothClayFlagsFalse": true
+    },
+    "latestSameWitnessGB6to8": {
+      "entryHead": "f4dc1d7fb3fce53039456cc45f86b15f46638cc4",
+      "scope": "source signatures and finite exact controls; no kernel or physical gap",
+      "OPE": "Accepted.source yields hpublic.ope on same F/Q; existing OPECheck.from_source supplies CommonOPE. Draft adapter written; pinned kernel verification pending. No fresh diagonal selection; full semantic/all-field scope open.",
+      "GB3": "actual L,R commute; proposed A B X not sign/cost certificate; reuse TG140 exact projected overlap test, missing physical relative visibility or alternative",
+      "checks": 340,
+      "blob": "f8abcbe826e74da69161aa43640819f7cf2346ba"
+    },
+    "latestOverlapResolventGB9to10": {
+      "entryHead": "cc3e8e92f71490a86343b34c99e7f3d4d9bcf06c",
+      "scope": "exact spectral resolvent and literal overlap coefficient formula; finite rooted invariant information, not coercivity",
+      "result": "Positive resolvent recovers Q_phys; regularization cannot close its uniform lower bound. TG141 complementary arc is transported Y, so even complete J does not imply physical lower bound. Actual weighted Gram retained; TG142 already has exact reflected attainment. No new observer programme.",
+      "checks": 1146,
+      "blob": "3b801fe1f9551e08636b5d99730ccefb3648f44f"
+    },
+    "latestIsotropicClockGB11": {
+      "entryHead": "0bf563a32b7aa16dd71970952f49395ab0044fa7",
+      "result": "TG142 anisotropic trajectory excluded by equal coupling and fixed physical clock. Same finite Z2 strip isotropic substitution yields E/D~t^-4 for P-Q at b=2,p=0,1,2, but near-degenerate excited pair persists. Actual marked far share or alternative original P408 exclusion remains open; no new compulsory observer.",
+      "checks": 49,
+      "blob": "0ae47248cb9cc817f226d33b29953b9ab9844bfe"
+    },
+    "latestVacuumPadGB12": {
+      "entryHead": "debb26f640a120ac18495d9223702d5b13eddb9f",
+      "scope": "fixed-cutoff Perron selection and finite positive transfer countercontrol, not original Wilson gap",
+      "result": "One-sided fixed-other-pad limit pins vacuum with explicit nonuniform reference ratio. Simultaneous equal pads maximize visible eigenvalue product, not necessarily a vacuum transition; positive four-state uniformly vacuum-gapped family has E/D tending to zero. Preserve mesh-first original folded calendar and same-H receiver, no new purification gate. B2/L5 unchanged.",
+      "checks": 1104,
+      "blob": "2856b549b47547a9aba1cd8657e42a55a5324d99"
+    },
+    "latestSignedQColumnCentreGB13": {
+      "entryHead": "0040354084c859304f3da9c159b804f4cc9992e0",
+      "scope": "SU2 original spatial-column center action; inherited BA93 moment and fixed physical mesh-first calendar; strong spatial interval only",
+      "paid": "Exact full center orbit conditional flux law, good-orbit max lift TV and signed Q derivative errors superpolynomial under BA91/93. No independent center signs, no truncation of continuous quotient.",
+      "remaining": "Actual continuous collective quotient signed response and full restoration/endpoint physical bound open. Weak interval not paid by this step. No new compulsory centre programme or all-group extension.",
+      "checks": 9371,
+      "blob": "5b748053b0f922a7d37ccf0be7790a9bcb0e4665"
+    },
+    "latestCentreThresholdGB14": {
+      "entryHead": "59582220d53a450b296b239c89399a9999066e6a",
+      "scope": "SU2 inherited BA91/93, fixed physical mesh-first",
+      "result": "Optimized good-column cutoff admits any fixed s0>J_*/theta; full-law acceptance with reciprocal maximizing-flux multiplicity yields TV<=B0+B1. Bounded lower interval still unpaid, continuous collective signed response open on entire path; no mandatory centre programme.",
+      "checks": 1091,
+      "blob": "695c635db28c43b16fd6c8de1f99cf30d55dcda3"
+    },
+    "latestContinuousColumnGB15": {
+      "entryHead": "ad4eb5adebf41ffe88e72fd4109a8caf69cc78a5",
+      "scope": "original SU2 temporal gauge centralizer-column exact integration, GB14 comparison at endpoint, no physical gap",
+      "result": "Actual SY1 centre character lift and original continuous conditional Bessel product; derivative bound 16/(s^2 M) weighted Fourier degree on good amplitude orbits. Complete exterior and relative marked calibration unpaid. GB14 alpha sufficient, exact equal-exponent optimizer corrected. No mandatory column programme.",
+      "exactChecks": 296,
+      "numericalDiagnostics": 252,
+      "blob": "18dfda95bfe113f2bfcbaa25e670afcce78cd8bc"
+    },
+    "latestAngularMultiplierGB16": {
+      "entryHead": "07b6d0f21c4a1354251d76235605e3d96755dd7f",
+      "scope": "fixed-degree exact conditional angular operator on auxiliary Haar phase; not physical coercivity",
+      "result": "Actual SectionData fixed polynomial degree cap, positive Bessel multiplier by ODE, corrected fixed-n expansion, temporal translation covariance and product cross-charge. Relative auxiliary L2 norm bound 32 d_Q²/(s² M); no signed expectation/physical D relative bound, exterior unpaid. Zero-mean control refutes such inference from multiplier alone. No new gate.",
+      "exactChecks": 598,
+      "numericalDiagnostics": 174,
+      "blob": "acae5fa0610e2268315800d0e01ae262300114ef"
+    }
+  },
+  "latestTemporalAnchorShellAS20261215": {
+    "entryHead": "e04d540e9a1b9e1d270d700a24d67cb9fe4e23d6",
+    "owner": "Docs/physics/YMClayP408TemporalAnchorShell20261215.md",
+    "proofHead": "f85f022bbf65b91f362edfe7e055e7a05af6f838",
+    "status": "partialPaid",
+    "derived": "AS1–7 actual conditional twisted temporal-only link windows, signed anchor shell projection and labeled score jets up to floor(a^-gamma), 0<gamma<1/2, at admitted complete-history scope; exact strong restoration remainder.",
+    "remaining": "Complete original interacting isotropic signed response and common witness-relative delta_G>0. B2/L5 sole active dynamical theorem, no compulsory new gate.",
+    "validation": "4083 exact finite controls, AS7 analytical only; source blobs verified; Lean unchecked.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestStrongSpatialScoreTransportSTS20261215": {
+    "entryHead": "24198a93090d21c2ffee6336a0673c682f25acbd",
+    "owner": "Docs/physics/YMClayP408StrongSpatialScoreTransport20261215.md",
+    "proofHead": "47903156b389115eae3d3f34951d9233f105ef38",
+    "status": "partialPaid",
+    "derived": "Exact strong-path SU2 conditional axial/angular spatial score transport on a nonincident inventory; annealed local mobility beta^-3/2, conditional score variance beta^-2; exact deterministic vacuum subtraction and local remainder O(beta^-2), complete moving-mark/retained-score derivative.",
+    "remaining": "Actual extensive collective signed retained response and witness-relative common positive physical margin; no new mandatory lemma, B2/L5 sole active dynamical theorem.",
+    "validation": "2560 exact integer and 7980 floating conditional quadrature checks, integrated residual <=2.88e-10; non-certified numerics; Lean scalar source unchecked.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestCoherentStapleShapeCS20261215": {
+    "entryHead": "4fc70233045ad9ffca8c0b7b2fbde7ff7297fefa",
+    "owner": "Docs/physics/YMClayP408CoherentStapleShape20261215.md",
+    "proofHead": "42babb0d830d28676cd53091e409ca90b7a6b144",
+    "status": "partialPaid",
+    "derived": "Exact common-scale versus fixed-B bare coupling derivative, leading quantum shape covariance cancellation in common-scale channel and all three transverse axis score sum; local vacuum-subtracted residual O(beta^-3); fixed-time directional coefficient indefinite, both moving marks retained.",
+    "remaining": "Actual complete fixed-direction signed response and per-group common witness-relative positive margin; no extra compulsory gate.",
+    "validation": "6043 exact Python/SymPy assertions passed on final matching Git blob ebd6f6f5c203742e337a95ae806602bf85652915; inspected SVG d7c2826d147955659cbedea79fe853e1cb50534c; Lean scalar algebra source unchecked.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestCollectiveShapeAbsorptionCA20261215": {
+    "entryHead": "3d21e1be34a0950b79b0a99de8121936a8e232a3",
+    "owner": "Docs/physics/YMClayP408CollectiveShapeAbsorption20261215.md",
+    "status": "partialPaid",
+    "derived": "Exact coherent generated-score absorption with common multiplier m(B), energy-relative local error, actual-marginal obstruction to universal signed covariance domination.",
+    "remaining": "Complete physical fixed-smear signed response and per-G common positive witness-relative margin remain OPEN; no extra compulsory gate.",
+    "validation": "4112 exact local Python/SymPy checks, committed/executed blob c37a4339e3395b38594eee0bca56a0ba2e6cd7d2; formal scalar source unchecked.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestPhysicalMarkedScorePM20261215": {
+    "entryHead": "fefdb1543e8d25bc54ec1df0abaf7035873322f0",
+    "owner": "Docs/physics/YMClayP408PhysicalMarkedScore20261215.md",
+    "status": "partialPaid",
+    "derived": "Actual marked BC5 displaced-cut relative stability, exact physical one-slice full-score tangent, finite-period pressure envelope on the original normalized marked vectors, folded late-witness control at fixed physical displacements.",
+    "remaining": "Favorable complete interacting signed physical response and common ordered-limit margin remain OPEN; no separate compulsory pressure gate.",
+    "validation": "1515 exact local Python/SymPy assertions; executed/committed blob 8181d002b7e86a8095ad287438b9d56b2f0d271f; Lean scalar source unchecked.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestCenterQuotientCompletionCut20261215": {
+    "entryHead": "8ca55fdb856887dd05b5e98edafd310f4370bc57",
+    "authority": "Docs/roadmaps/YMClayP408CurrentCompletionCut20261215.md",
+    "authorityCommit": "110ce7db8090f41155250e9ab5c5ebb921d5727b",
+    "reused": [
+      "P.30 P114–118 partial-shared central flux topology/locality/Hessian",
+      "RP7–9 strong-path private covariance and derivative",
+      "PM7–9 even relative score and folded moments",
+      "TG143 TB2–3"
+    ],
+    "newSourcePayment": "RP10–11 partial-shared replica derivative cancellation localizes moving conditional means and original complete spatial score on admitted strong path; polynomial caps and mesh-first fixed-j witness give combined o(D_j) error.",
+    "status": "partialPaid",
+    "primaryRemaining": "For every sufficiently slow admitted physical witness, on original quotient-localized signed combinations (or original direct endpoint), E_j^loc - delta_G D_j^loc >= -o(D_j) with common delta_G>0 per G on an admitted unbounded late subsequence. Continuous retained signed physical margin and ordered-limit uniformity OPEN.",
+    "selectedOpenDynamicalTheoremCount": 1,
+    "optional": [
+      "separate radial/kinetic/determinant control",
+      "global chart replacement",
+      "absolute-energy pressure bounds"
+    ],
+    "scope": "contractible-loop filling and strong-path original moment assumptions; no weak-path quotient extension or winding/general words inferred",
+    "validation": "23144 exact local rational checks, committed/executed blob b3410b0a40213bee7c18df1aba17f701c7c5f585; analytical update d32aee4e; scalar Lean 10903de9 unchecked",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestWardRegularizedCrossingPM20261215": {
+    "entryHead": "970bf7255a7ce6455573f9ca0e0ae83cfd7b4884",
+    "owner": "Docs/physics/YMClayP408PhysicalMarkedScore20261215.md",
+    "status": "partialPaid",
+    "derived": "PM14–15 exact homogeneous Casimir compensation for the existing witness-scale regularized SC1–9 receiver; varying epsilon carries same contact, fixed microscopic length anchor and full signed slow stress compression on admitted calendar.",
+    "remaining": "Actual favorable Wilson collective stress bound or direct isotropic L5 margin, per-G ordered limit and dense-word applicability remain open.",
+    "validation": "4683 exact local Python/SymPy assertions; executed blob 3fb3baed71e6099b05892edaed93d09c8c96794f; scalar Lean unchecked.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestBlockColumnWedgePM20261215": {
+    "entryHead": "2b7f181dffffb27d6a6f31b7f0e7f0d405f50a3d",
+    "owner": "Docs/physics/YMClayP408PhysicalMarkedScore20261215.md",
+    "status": "partialPaid",
+    "derived": "PM16 full interacting periodic defining-SU2 column comparison on s<=1/(256 ceil(2beta+3)), weighted row budget <=108/256, translated signed BC5 moments superpolynomial at fixed physical period, excludes PM15 last crossing there.",
+    "remaining": "Complete signed stress on the complementary interval or direct isotropic L5 margin remains open; general dense-word/group applicability still guarded.",
+    "validation": "49926 exact local rational/symbolic assertions, executed blob bccad372b1cf3059ff1a97b4fdbdab1e83c8ea66; scalar Lean unchecked.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestPeriodicNormAudit20261215": {
+    "entryHead": "c3721446c3f4e0103895c31592d9e3dc8ffe24a4",
+    "owner": "Docs/physics/YMClayTerminalRetainedStrataSignedResponse20261207.md",
+    "checker": "scripts/check_ym_periodic_norm_innovation.py",
+    "status": "optionalRouteScopeCorrection",
+    "selectedOpenDynamicalTheoremCount": 1,
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "oddSlabResponse20261216": {
+    "entryHead": "4e9af63988731badb148f8bbc866bd6b4cf254ab",
+    "owner": "Docs/physics/YMClayP408OddSlabResponse20261216.md",
+    "checker": "scripts/check_ym_odd_slab_response.py",
+    "status": "partialAnalytical",
+    "derived": "OSR1–9 odd slab with strong exterior, finite-type score smoothing, physical likelihood separation and defining-SU2 staple polynomial insertion.",
+    "remaining": "Actual signed exterior interaction at physical scale. B2/L5 remains open.",
+    "selectedOpenDynamicalTheoremCount": 1,
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "radialMarkedStress20261216": {
+    "entryHead": "9c447276a79e190acaad3d39d48f97b563f677af",
+    "owner": "Docs/physics/YMClayP408RadialMarkedStress20261216.md",
+    "checker": "scripts/check_ym_radial_marked_stress.py",
+    "status": "partialAnalytical",
+    "derived": "RMS1–11 defining-SU2 radial marked stress and exact mixed contact cancellation. PM20 endpoint Casimir cutoff removed for finite sums with polynomial component sup-norm sum and original separated translated guards.",
+    "remaining": "Signed interacting exterior response on late witnesses. B2/L5 open.",
+    "selectedOpenDynamicalTheoremCount": 1,
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "separatedScoreBands20261216": {
+    "entryHead": "269873d73c6191c27a9e660c89397c7f102a1fbf",
+    "owner": "Docs/physics/YMClayP408SeparatedScoreBands20261216.md",
+    "checker": "scripts/check_ym_separated_score_bands.py",
+    "status": "partialAnalytical",
+    "derived": "SBd1–11 bounded rotations for the full homogeneous spatial derivative. Separated blank jumps below 2/N through second order, with explicit virtual return and marked contacts. Exact arc sums and a scoped static approximation.",
+    "remaining": "Signed normalized return, population acceleration and mark motion on actual slow witnesses. B2/L5 remains open.",
+    "selectedOpenDynamicalTheoremCount": 1,
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "sharpPolarIncrement20261216": {
+    "entryHead": "ac49c94adadf35bce93316e76fd557fa1ab5ae11",
+    "owner": "Docs/physics/YMClayP408SharpPolarIncrement20261216.md",
+    "checker": "scripts/check_ym_sharp_polar_increment.py",
+    "status": "partialAnalytical",
+    "derived": "SP1–8 closes the missing power of beta in PI6 on the admitted defining-SU2 calendar. Delta(c) and thermal log curvature have order ||c||_2^2/beta^2 at isotropy. Upper bounds for the polar skew, ordered contacts and time-dependent increments.",
+    "remaining": "Low homogeneous commutator and normalized bridge motion on late witnesses, with B2/L5 open.",
+    "selectedOpenDynamicalTheoremCount": 1,
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "collectiveSkew20261216": {
+    "entryHead": "7679f96ac3992695f91f7594fcb20931eab66f38",
+    "owner": "Docs/physics/YMClayP408CollectiveSkew20261216.md",
+    "checker": "scripts/check_ym_collective_skew.py",
+    "status": "partialAnalytical",
+    "derived": "Fixed collective skew moments and padded log Hessian with ell2 weights under SP1. Marked low window and normalized seam response (16).",
+    "remaining": "Signed between-seam response and BC5 relative physical margin. A0.1, A0.2/C1, B1/B3, G1 and V1/V2 unchanged.",
+    "selectedOpenDynamicalTheoremCount": 1,
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "signedWindow20261216": {
+    "entryHead": "1ded9af15e74b85ea3f10f61cb47b8a6925483a9",
+    "owner": "Docs/physics/YMClayP408CollectiveSkew20261216.md",
+    "checker": "scripts/check_ym_signed_window.py",
+    "status": "partialAnalytical",
+    "derived": "CSK11–15 signed frequency concentration and trace norm decay for the unregularized seam density at selected earlier GB1 placements. Endpoint difference and weighted Duhamel error.",
+    "remaining": "Joint population and endpoint response with mesh-uniform normalization. Regularizer and moving marks retained. No selection across coupling assumed.",
+    "selectedOpenDynamicalTheoremCount": 1,
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }

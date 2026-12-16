@@ -73,3 +73,259 @@ Counterexample to inferring this norm comparison from a transfer gap alone: take
 P.25 exact nested separator ascent is retained. This tranche concretely fixes the block factor scopes, incidence and source-level signed interaction formula and eliminates a false absolute comparison strategy. It does not supply a tuned positive g_*, actual signed midpoint slope chi or a uniform short-slab mark bound. Next: use original generated signed scores on joint cell factors with gauge transport and multiplicities, test actual cancellations and retained neutral modes before taking absolute values; seek a genuinely positive physical margin on one route only. Stationary §25/P.23/P.25 remains alternative with selected-actor order; P.18/P.45 remains direct periodic target. Reviewed A/C witness retained at assessed scope, OPE replay/native correspondence and exact kernel acceptance separate.
 
 Local OPENBLAS_NUM_THREADS=1 timeout 90s python scripts/check_ym_separator_strata.py: 275394 exact Fraction/integer checks PASS; executed git hash-object 4125aacab3f332bf97a4815497c95154333db219. Tests cover actual periodic 4D strata and plaquette incidence, S3 relative holonomy orientation (not continuous SU2 integration), finite nonproduct spin block conditional comparison, exact TV ratio inequality, direct factor sign counterexample and gapped tensor mark normalization obstruction. No actual continuous Wilson quadrature or tuned mixing constants; no Agda/Lean binary present. Existing Agda Schur owner scalar multiplication and mixed-corner proof body written, no new postulates, kernel unexecuted. No CI/merge/master change, both Clay flags false.
+
+
+## 15 December — consolidated same-period marked norm disposition
+
+Entry #1589 c3721446c3f4e0103895c31592d9e3dc8ffe24a4, 930 commits,
+mergeable at entry. Reuse P.96–97 above, P.22 P.64–66
+(YMClayTerminalCubeSplitPhysicalSupport20261207.md), P.66 P.291–294
+(YMClayTerminalSelectedPhysicalTraceBand20261208.md), P.67 P.295–299
+(YMClayTerminalPhysicalBoundaryInnovation20261208.md), P.77 P.342–345
+(YMClayTerminalMassShellAnnulus20261208.md), TG140 OD1–5 and TG143.
+Standard conditional expectation, compact transfer, positive spectral
+calculus and elementary covariance inequalities are prior mathematics.
+Retain Wilson/Luscher/Balaban, JMD, donor, meta-introspector and
+reviewer provenance. The same-period identity and calibrated
+countercontrol below refine the OPTIONAL physical-cube mark interface;
+they are not a claim of new Wilson attenuation.
+
+### A. Raw Euclidean norm is not an automatic UV consequence
+
+The pinned October review
+yang-mills-group/YM@55ba9fc36293b3f4d52c6b1f813169a0be76ee98,
+submissions/openai-20261028/checks/AcceptanceSpec.lean LeadingTrace,
+CombinedAcceptance.lean leading_trace, supplies on its selected
+trace actor the positive leading short-distance coefficient
+
+    K_2(x) ||x||^8 log(1/||x||)^2 -> 3 dim(G)/pi^4
+
+(with the equivalent donor uvLog convention). It does not assert a
+classical Euclidean composite second moment; its phase/OS pairing is
+on zero-diagonal tests. Reuse P.291's actual positive-energy
+noncollapse and P.344's matched UV gapped/gapless controls. Do not
+infer a common low-energy floor from the positive lattice scale probe.
+
+For nonzero nonnegative smooth compactly supported spatial phi, the
+separated sharp-time scalar trace covariance, on the actor where the
+above leading law holds, is
+
+    C_phi(t)=int phi(x)phi(y) K_2(t,x-y) dxdy
+
+with any constant one-point subtraction retained. Let
+w(z)=int phi(x)phi(x+z) dx. It is continuous and w(0)>0. For
+0<t sufficiently small and |z|<=t, w(z)>=w(0)/2, the Euclidean
+distance lies in [t,sqrt(2)t], and the leading law bounds K_2 below
+by c t^-8 log(1/t)^-2. The volume of this spatial ball is of
+order t^3. All other sufficiently small separations have positive
+K_2; away from zero the separated continuous kernel is bounded on the
+fixed compact integration domain. Thus
+
+    C_phi(t) >= c_phi t^-5 log(1/t)^-2 - C_phi,0 -> infinity.
+
+At ANY finite cutoff, for a literal translation-covariant raw
+Euclidean mark h_a centered on the original law, Cauchy gives
+|Cov(h_a,theta_t h_a)|<=Var(h_a) (theta_t is a time translation here,
+not site reflection). Consequently a family matching the selected
+sharp-time separated covariance for each fixed t>0 cannot have a
+uniform Euclidean L2 norm. More precisely the ordered limsup of its
+variance dominates C_phi(t) for each fixed t, hence is infinite.
+This statement requires the actual SAME-actor separated sharp-time
+smear correspondence. A selected-phase leading law is not by itself
+a uniform lower bound on the phase-averaged UV coefficient, and
+the original zero-diagonal distribution theorem does not automatically
+admit a sharp-time readout. Do not assert divergence for all time-
+smeared path words, all raw contact extensions, or every averaged
+law from this argument. It rules out silently inserting the uniform
+classical sharp-time norm from the reviewed leading law or OS norm.
+
+On a separately admitted stationary reversible Markov transfer
+P, the time-padded one-slice prediction g=P^d(h-Eh) has
+||g||_2^2=<h0,P^(2d)h0> and
+<g,P^k g>=<h0,P^(k+2d)h0>. Therefore its bounded norm can be
+paid by the actual separated stationary moment at a fixed positive
+physical padding, with a fixed shift of the correlation that
+does not change an exponential rate. This is not identification of
+the stationary law with the selected periodic order. P.295 already
+gives a bounded short EXTERIOR strip predictor on the actual periodic
+law, but it only preserves pairings with tests measurable in that
+strip; P.299 retains the joint near/far innovation. Neither licenses
+a replacement in all distant pairings.
+
+### B. Exact same-period short-INTERIOR norm identity
+
+Keep the original positive symmetric transfer K and reference measure,
+the original marked interval kernel B of length l, all literal
+positive pads, and one full period N>2l. Z=Tr K^N. Let
+
+    k=K^l,  J=K^(N-2l),  f(x,y)=B(x,y)/k(x,y),
+    M=||f||^2_(original two-endpoint law)
+      = Z^-1 int |B(x,y)|² K^(N-l)(x,y)/k(x,y) dm(x)dm(y),
+    C=Tr(B* B J)/Z.
+
+B* is the Hermitian adjoint, not pointwise conjugation. C is the
+actual nonnegative separated reflected pairing with two length-l
+marked intervals and remaining blank arc N-2l. If a width-zero
+mark lies strictly inside both literal padded intervals, both
+physical blank gaps are positive even at their common join.
+Complex and nonsymmetric B are allowed with conjugation on the
+reflected factor. Work on the actual three-pin marginal
+
+    d pi(x,y,z)=k(x,y) k(x,z) J(y,z) dm(x)dm(y)dm(z)/Z.
+
+It is normalized by the same original partition, since
+int k(x,y) k(x,z) dm(x)=K^(2l)(y,z); integrate J.
+Its (x,y) and (x,z) marginals equal the original short-interior
+endpoint law because K^(N-l)=J K^l and K is symmetric.
+Therefore exactly
+
+    M = C + I,     I = (1/2) E_pi |f(x,y)-f(x,z)|².     (P96.1)
+
+Indeed the two squared terms give M and the cross pairing gives
+Re Tr(B* B J)/Z=C. J is a positive self-adjoint operator; its
+kernel is positive on the admitted source. At N=2l the same
+identity is interpreted with z=y and I=0, recovering P.293's
+site-reflection norm. For N>2l the two outer pins are NOT independent
+conditional draws; their joint law includes J.
+
+This is an actual same-period alternative to the P.97 shorter-
+partition ratio. The missing payment on this OPTIONAL route is the
+norm of the joint endpoint innovation I, on the original calibrated
+marks. Neither the complete reflected Gram nor suppression of
+a remote-only conditional mean implies I=o(C). A uniform absolute
+M bound could be sufficient for P.66; it need not be relative to
+a vanishing D_j. If using a witness-relative reduction instead,
+its actual relative error must be paid. No new mandatory gate.
+
+### C. Stronger physical-clock countercontrol, including a translated difference
+
+The existing P.97 tensor endpoint test and P.299 two-state joint
+seam test remain valid. The following single fixed finite
+multiplication shape, with polynomial calibration, has an explicit
+mesh-first then late-period limit; it strengthens the negative
+control against replacing a short-interior norm by a constant
+multiple of its same-period reflected pairing. It is NOT a Wilson
+model, not evidence against Yang-Mills mass generation, and not a
+counterexample to a uniform ABSOLUTE short-slab mark bound.
+
+Let a=1/(4n), n>=3; use orthonormal vectors j,u,v,w on four states,
+respectively the sign arrays (1,1,1,1), (1,1,-1,-1), (1,-1,1,-1),
+(1,-1,-1,1), each divided by 2. Set
+
+    c=(1-a²)/(1+a²), s=2a/(1+a²),
+    u_a=c u+s v, v_a=c v-s u,
+    P_a=jj*+(1-4a)u_a u_a*+(1/4)(v_a v_a*+ww*).
+
+It is symmetric stochastic positive definite. In fact
+P_a=(1/4)I+(3/4)jj*+(3/4-4a)u_a u_a*;
+the absolute offdiagonal product of u_a coordinates is at most
+(1+4a)/4, and (3/4-4a)(1+4a)<3/4.
+All entries are positive. Tensor with the two-state stochastic
+S_a having eigenvalues 1, 1-a, stationary uniform, slow sign z.
+The complete transfer K_a=P_a tensor S_a has strictly positive
+entries and a common positive absolute gap in physical units:
+-log(1-a)/a>=1. Its vacuum is unique. Use the literal multiplication
+H_a=diag(1,-1,-1,1)/a tensor diag(1,-1). Its first factor has
+vacuum matrix element only in the fast w channel, and slow-slow
+diagonal matrix element 2cs/a -> 4; its second factor couples
+the stationary and slow sign states. The raw shape is fixed,
+calibration only 1/a. The first-factor true stationary autocorrelation
+at k steps is (1/4)^k/a². No stationary slow matrix element of the
+full multiplication survives from the vacuum at positive physical
+times.
+
+Take d=b=n, l=2d+b=3n, N=4np, p>=2 integer. Use the full signed
+translated difference H_a at d and d+b; its literal interval
+kernel is
+
+    B_a=K_a^d H_a K_a^(d+b) - K_a^(d+b) H_a K_a^d.
+
+It is skew, has zero mean on the full period, and positive pads.
+The signed difference removes equal-energy diagonal terms of the
+COMPLETE transfer; the second factor supplies a nonzero energy
+difference between the surviving thermally excited pairs.
+At fixed physical p, first take a->0. Let tau=b_phys=1/4,
+L=2tau+b_phys=3/4, and set
+
+    r1=exp(-4L), q1=exp(-4p),
+    r2=exp(-L), q2=exp(-p),
+    A=exp(-tau)(1-exp(-b_phys)).
+
+All fast contributions to B_a vanish after its positive pads,
+despite the polynomial calibration. The first-factor insertion
+in either placement tends to 4 r1 uu*. The second-factor signed
+difference tends to plus/minus A times the skew matrix with
+offdiagonal entries +/-1. Thus the full limiting B is their
+nonzero tensor product. The unmarked physical powers at positive
+time t converge to jj*+exp(-4t)uu* and to the corresponding
+two-state projection sum with exp(-t). At t=L both limiting
+kernels are entrywise strictly positive, so the literal finite
+sum for M passes to the limit at each fixed p. Evaluate P96.1
+without exchanging the prescribed limits:
+
+    M_phys(p)=M1 M2,
+    M1=16 r1² (1-q1)/[(1-r1²)(1+q1)],
+    M2=2 A² (1-exp(-(p-L)))/[(1-r2)(1+q2)],
+    C_phys(p)=C1 C2,
+    C1=16 q1/(1+q1),
+    C2=A² (1+exp(-(p-2L)))/(1+q2).
+
+The expression for C follows from the trace with B*B; the
+expression for M follows by summing the two signs of endpoint
+products separately in each factor. Both are positive at every
+fixed admitted p. Now p->infinity: M_phys tends to a strictly
+positive constant, whereas C_phys is asymptotic to
+16 A² exp(-4p). In particular no fixed constant multiplier
+M<=c C in the ordered tails follows from positive transfer,
+a common positive physical absolute gap, a fixed multiplication
+shape with polynomial calibration, positive padded translated
+differences, nonzero fixed-period reflected Gram, or the removal
+of exact equal-energy static terms. The same-period norm mismatch
+is literally I of P96.1. At p=2 the analytic inner limits are
+M=0.00280882115, C=0.000225321833 (rounded); at p=8 they are
+M=0.00446780637, C=6.02037122e-15, ratio about 7.42e11.
+This is an adverse inference control, not a soft physical witness
+of the original interacting Wilson theory.
+
+### D. Consolidated BIDI disposition and testing
+
+Forward: P.22's physical-cube finite-speed estimate is supplied
+conditional on actual tuned BP and admitted normalized marks;
+P.66–67 supply bounded reflected and exterior predictions;
+P.77 supplies the full Lorentz annulus reduction, and P.344–345
+already prove UV/finite-shell test insufficiency. PM10–16 supply
+the original nonlinear Ward response, moving mark and regularized
+receiver, and full weak-spatial interval, not a strong-path
+collective sign. Backward: TB2–3 need ONE uniform per-G spectral
+margin on the actual hypothetical sufficiently slow witness, or
+a sufficient original P.408 alternative. Neither the optional
+cube BP nor its short-interior mark comparison has been proved
+at full physical scope. Do not count either as an extra required
+theorem if the original L5 producer is supplied. P96.1 changes
+no original source, clock, density, word or receiver.
+
+Rechecked pinned CombinedAcceptance/LeadingTrace/MassLimit source
+scope, current portfolio #1567 e3ea16c4 (Pass90 still leaves
+the signed stress open), merged #1536/#1557 and open #1444
+at the audited metadata scope. No verified new nonperturbative
+weak-coupling donor found in these inspected sources. The new
+December finite-volume criterion
+https://www.preprints.org/manuscript/202611.1282 explicitly leaves
+the weak-coupling inequality open in its release abstract. No
+full new proof audit of that donor, no adoption/promotion.
+Use existing original direct P.408 signed continuous neutral
+interaction on the actual selected carrier; stop counting
+additional optional norm or spectral algebra as dynamical closure.
+
+Executed local OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 timeout 90s
+Python/SymPy [checker](../../scripts/check_ym_periodic_norm_innovation.py):
+290 exact rational assertions, eight floating mesh diagnostics PASS.
+Executed blob 48acc5e22c758fabe6baabf82fba0f7cff042c88.
+Analytical ordered limits, UV bound and continuous three-pin
+disintegration are not certified by floating diagnostics.
+Replayed prior local PM14–15 and PM16 checkers: 4683 and 49926
+exact assertions, hashes 3fb3baed71e6099b05892edaed93d09c8c96794f
+and bccad372b1cf3059ff1a97b4fdbdab1e83c8ea66 respectively.
+No new formal kernel claims or scalar facade, no Lean/Agda
+executable, CI, master mutation or independent acceptance.
+B2/L5 remains OPEN; both Clay flags false.

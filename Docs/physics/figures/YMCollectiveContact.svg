@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="720" viewBox="0 0 1080 720" role="img" aria-labelledby="title desc">
+<title id="title">TG168 — both ordered contacts from the same collective skew source</title>
+<desc id="desc">A smooth relative-energy filter moves off-resonant bulk insertions into the magnetic and electric contacts. Both ordered magnetic products are bounded by allocating the same original period between their pads. The remaining near-resonant signed bulk and ratio relative to the physical mark remain open.</desc>
+<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#657b8b"/></marker></defs>
+<rect width="1080" height="720" fill="#f8fafc"/>
+<g font-family="DejaVu Sans,sans-serif" fill="#203949">
+<text x="32" y="43" font-size="26" font-weight="bold">TG168 — pay both contacts using the same source</text>
+<text x="32" y="71" font-size="15">Keep the original periodic transfer, partition function and physical mark.</text>
+<rect x="32" y="93" width="1016" height="210" rx="10" fill="white" stroke="#cbd5e1"/>
+<text x="52" y="123" font-size="18" font-weight="bold">1. Reuse the original logarithmic derivative</text>
+<rect x="58" y="149" width="240" height="63" rx="7" fill="#e3edf4" stroke="#63849b"/><text x="178" y="175" text-anchor="middle" font-size="15" font-weight="bold">Original signed bulk S</text><text x="178" y="196" text-anchor="middle" font-size="14">Magnetic minus electric</text>
+<rect x="388" y="136" width="270" height="57" rx="7" fill="#fdf0de" stroke="#b57d38"/><text x="523" y="159" text-anchor="middle" font-size="15" font-weight="bold">Near-resonant bulk</text><text x="523" y="179" text-anchor="middle" font-size="13">exp(−ω²/ν²) × S</text>
+<rect x="388" y="217" width="270" height="57" rx="7" fill="#e2f1ee" stroke="#147d75"/><text x="523" y="240" text-anchor="middle" font-size="15" font-weight="bold">Complementary bulk</text><text x="523" y="260" text-anchor="middle" font-size="13">Moves exactly to mark contacts</text>
+<rect x="748" y="198" width="265" height="76" rx="7" fill="#e2f1ee" stroke="#147d75"/><text x="880" y="224" text-anchor="middle" font-size="15" font-weight="bold">Combined contacts</text><text x="880" y="246" text-anchor="middle" font-size="13">Existing skew + transferred bulk</text><text x="880" y="264" text-anchor="middle" font-size="13">No singular division at ω = 0</text>
+<g stroke="#657b8b" stroke-width="2" fill="none" marker-end="url(#arr)"><path d="M298 171 H335 V164 H388"/><path d="M298 189 H335 V245 H388"/><path d="M658 245 H748"/></g>
+<rect x="32" y="319" width="1016" height="213" rx="10" fill="white" stroke="#cbd5e1"/>
+<text x="52" y="349" font-size="18" font-weight="bold">2. Keep both orders; allocate the same period between their pads</text>
+<g font-size="15" text-anchor="middle"><rect x="63" y="377" width="180" height="48" rx="6" fill="#e3edf4" stroke="#63849b"/><text x="153" y="406">Left pad Kᵃ</text><rect x="262" y="377" width="255" height="48" rx="6" fill="#e2f1ee" stroke="#147d75"/><text x="389" y="406">QH</text><rect x="536" y="377" width="255" height="48" rx="6" fill="#e2f1ee" stroke="#147d75"/><text x="663" y="406">−HQ</text><rect x="810" y="377" width="180" height="48" rx="6" fill="#e3edf4" stroke="#63849b"/><text x="900" y="406">Right pad Kᵈ</text></g>
+<text x="52" y="453" font-size="14">Each contact has a + d = N/2. Use Schatten exponents N/a and N/d; their reciprocal sum is 1/2.</text>
+<text x="52" y="479" font-size="14">Both orders draw from the TG167 collective skew Gram, plus local higher spin moments.</text>
+<text x="52" y="505" font-size="14" font-weight="bold" fill="#147d75">The complete magnetic score supremum is no longer required for this absolute contact bound.</text>
+<rect x="32" y="548" width="1016" height="133" rx="10" fill="white" stroke="#cbd5e1"/>
+<text x="52" y="578" font-size="18" font-weight="bold">3. Backward requirement: actual physical ratio E/D</text>
+<text x="52" y="606" font-size="14">The new bound improves the collective contact cost for fixed positive pad fractions.</text>
+<text x="52" y="630" font-size="14">Still unpaid: the near-resonant signed bulk and the contact pairing relative to the calibrated D.</text>
+<text x="52" y="654" font-size="14" font-weight="bold" fill="#9a5028">No physical attenuation or common mass-gap margin follows yet.</text>
+<text x="32" y="704" font-size="12" fill="#526579">Analytical diagram, not a simulation. ω is the dimensionless relative energy; ν is a chosen smoothing scale.</text>
+</g></svg>
