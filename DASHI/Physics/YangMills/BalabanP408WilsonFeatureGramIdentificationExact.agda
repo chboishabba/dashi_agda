@@ -38,6 +38,7 @@ open import Agda.Builtin.Equality using (_≡_)
 open import Agda.Builtin.Nat using (Nat)
 open import Data.Rational.Base using
   (ℚ; 0ℚ; _+_; _-_; _*_; _≤_; _<_)
+import Data.Rational.Properties as ℚP
 open import Relation.Binary.PropositionalEquality using (cong; sym; trans)
 
 open import DASHI.Physics.YangMills.CompactLieProofLevel
@@ -262,6 +263,31 @@ physicalFeatureGramCostIsWilsonHessianEnergy data =
     (trans
       (physicalWilsonQuadraticIsTangentNorm (finiteCalibration data))
       (tangentNormIsPhysicalHessian data))
+
+-- The existing 1/32 Wilson floor now transports through the same-object
+-- feature/Hessian equality.  This is deliberately stated against the
+-- physical field norm: it does not silently identify that norm with the
+-- literal moving marked normalization M+epsilon.  That latter equality is
+-- the remaining P.408 producer obligation.
+physicalFeatureGramCostHasP33Floor :
+  ∀ {Multiplier : Set}
+    (data : PhysicalWilsonFeatureGramCalibration Multiplier) →
+  WilsonMatrix.physicalP33Floor
+    * Coordinates.physicalSU2BondNormSq (physicalField data)
+  ≤ featureGramCost (finiteCalibration data)
+physicalFeatureGramCostHasP33Floor data =
+  ℚP.≤-trans
+    (WilsonMatrix.physicalP33Floor
+      (physicalHessian data)
+      (physicalField data))
+    (subst
+      (λ value →
+        value ≤ featureGramCost (finiteCalibration data))
+      (sym (physicalFeatureGramCostIsWilsonHessianEnergy data))
+      (ℚP.≤-refl
+        (WilsonMatrix.physicalEnergy
+          (physicalHessian data)
+          (physicalField data))))
 
 ------------------------------------------------------------------------
 -- Indexed same-witness compiler.
