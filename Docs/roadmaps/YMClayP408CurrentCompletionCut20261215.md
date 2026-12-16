@@ -2909,3 +2909,18 @@ lift is now explicit: continuous Haar/all-group transport, uniform control in
 the cutoff family, and the signed residual allowance must preserve this same
 state/tangent identification.
 
+## Continuous local Haar fibre audit — 18 December 2026
+
+The existing `scripts/check_ym_continuous_axial_haar.py` was rerun as the
+local continuous-Haar leg of the physical route: 7,296 exact source-formula
+and interval checks pass, including arbitrary frozen complements, the
+noncommutative plaquette expansion, normalized Haar moments, and covariance
+interval transport.
+
+Its signed output is informative for the terminal estimate: the raw local
+covariance changes sign for admissible complements and can approach zero.
+Therefore conditional Haar positivity alone cannot pay `delta_G`; the
+selected physical tangent must supply a uniform nonzero signed projection,
+with its moving-mark residual retained. This is a sharper physical
+requirement, not a replacement of the original Wilson state.
+
