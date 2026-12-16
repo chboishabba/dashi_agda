@@ -1954,3 +1954,22 @@ producer can discharge only the `physicalUniformRGStep` dependency after the
 preceding terminal/propagator obligations are also supplied. Both Clay flags
 remain false.
 
+### Finite Wilson/feature bridge added — 16 December 2026
+
+[`BalabanP408WilsonFeatureGramIdentificationExact.agda`](../../DASHI/Physics/YangMills/BalabanP408WilsonFeatureGramIdentificationExact.agda)
+now proves the exact finite algebraic bridge on the existing KKT carrier. If
+the feature response is the literal constraint image `m = L h`, the feature
+metric is `C = L L*`, and the selected tangent is in `im(L*)`, then
+`m^T C^dagger m` equals the Wilson tangent norm. The proof reuses the
+repository's pseudoinverse constraint-image identity and the adjoint-range
+repair theorem.
+
+This is a real reduction of the physical weld, not its physical
+instantiation. The remaining constructor fields are now exactly: identify
+the actual moving P.408 feature map with this `L`, identify its metric with
+the literal Wilson/KKT metric, prove the selected tangent's adjoint-range
+condition, and transport the existing Wilson floor and residual budget on the
+same literal `D=M+epsilon`. No Agda typecheck was run in this iteration, per
+the active instruction; the module is source-written and must be kernel
+replayed before promotion.
+
