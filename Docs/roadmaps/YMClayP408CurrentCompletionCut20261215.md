@@ -3113,3 +3113,19 @@ literal `M+epsilon` moving normalization and signed residual budget.  The
 finite variational identity does not discharge that uniform source estimate or
 change a Clay flag.
 
+## Continuous local P.132 score projection — 18 December 2026
+
+[`check_ym_p408_continuous_haar_p132_weld.py`](../../scripts/check_ym_p408_continuous_haar_p132_weld.py)
+now lifts the true-score projection to two active continuous SU(2) Haar
+fibres with frozen complements.  It constructs the Wilson action polynomial,
+two left-invariant action scores, the moving marked observable, its centered
+Ward covector `b_f`, and the product-Haar score Gram `C`.  The exact rational
+checks verify `b_f ∈ ran(C)` and `Var(f) ≥ b_fᵀ C† b_f` for three source
+complements and two couplings, with 30 checks passing.
+
+This pays the local continuous-Haar P.132 projection algebra on the same
+source observable.  The polynomial source is still a finite Taylor carrier;
+the exact exponential enclosure, cutoff-indexed full Wilson transfer, P.33
+field projection, and relative `M+epsilon` reserve remain to be transported
+without changing the witness.
+
