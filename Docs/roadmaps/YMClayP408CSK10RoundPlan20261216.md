@@ -284,3 +284,25 @@ exact guard `scripts/check_ym_csk10_g2_direction.py` records this direction
 mismatch. Therefore the G2 route can become a producer only after a new
 same-object identification and lower-bound estimate are supplied; relabeling
 its upper control as the CSK10 reserve would be unsound.
+
+## Closest existing lower-bound route
+
+The strongest currently available lower-bound geometry is the selected P33
+route: `BalabanP33Path4SignedRemainderCoercivityExact.agda`,
+`BalabanSelectedPhysicalTangentHessianExact.agda`, and
+`BalabanSelectedBackgroundActualCorrelatedSingletonProducerExact.agda`.
+Together they prove a genuine positive Wilson Hessian floor on a selected
+physical tangent carrier. This is materially closer to the CSK10 forward edge
+than the G2 upper-bound compiler.
+
+It is not yet the CSK10 producer. The exact missing bridge is the conjunction
+of four same-object identifications: P33 bond norm with literal `D = M + ε`,
+P33 Wilson second variation with CSK10 `E`, the selected tangent/plaquette
+family with the moving marked late witness, and the P33 Hessian floor with
+the CSK10 effective-cost or far-band floor. The audit
+`scripts/check_ym_csk10_p33_lower_bridge.py` guards this distinction.
+
+The next P0 implementation should attack these identifications on the actual
+source carrier. If all four are established, the existing indexed paid-route
+family and GB1 receiver close the bidi edge without another abstract inverse
+theorem.
