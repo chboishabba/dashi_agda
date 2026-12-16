@@ -3100,9 +3100,11 @@ On the same normalized Wilson state, with the same centered moving-mark
 response and physical tangent `z`, it checks `m = C z`,
 `mᵀ C† m ≥ (mᵀ z)²/(zᵀ C z)`, and the division-free form
 `(mᵀ C† m)(zᵀ C z) ≥ (mᵀ z)²`.  The bound is sharp for this same-object
-witness and the regression now passes 24 exact rational checks.  This is the
-finite instantiation of the response/probe-variance join consumed by the
-existing CSK10 terminal theorem; it is not a new metric or an adapter.
+witness.  It also applies the P.132 true-score projection to the centered
+moving-mark observable, checking `Var(f) ≥ b_fᵀ C† b_f` on the same law; the
+regression now passes 27 exact rational checks.  This is the finite
+instantiation of the response/probe-variance join consumed by the existing
+CSK10 terminal theorem; it is not a new metric or an adapter.
 
 The remaining quantifier is therefore isolated: prove the same
 response/probe construction for the continuous original-Wilson carrier after

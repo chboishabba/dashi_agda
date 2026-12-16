@@ -133,6 +133,36 @@ check(C * C.pinv() * m == m, "response is in singular covariance range")
 dual = (m.T * C.pinv() * m)[0]
 check(dual == (z.T * C * z)[0], "pseudoinverse cost is same marked score energy")
 
+# P.132 true-score/conditional-Ward lower form on the same state.  Use a
+# literal moving-mark observable with its mean removed; its score pairing is
+# the conditional Ward covector b_f.  The orthogonal projection theorem gives
+#
+#       Var(f) >= b_f^T C^dagger b_f.
+#
+# This keeps the physical mark and its moving derivative in one observable,
+# rather than replacing the marked law by a frozen auxiliary measure.
+moving_mark_mean = sum(probability_weights[i] * mark_velocity
+                       for i, mark_velocity in enumerate(
+                           [((z.T * accelerations[i])[0])
+                            for i in range(len(states))]))
+moving_mark_centered = [value - moving_mark_mean
+                        for value in [((z.T * accelerations[i])[0])
+                                      for i in range(len(states))]]
+ward_observable = [mark_centered[i] + moving_mark_centered[i]
+                   for i in range(len(states))]
+ward_variance = sum(probability_weights[i] * ward_observable[i] ** 2
+                    for i in range(len(states)))
+ward_covector = sum((probability_weights[i] * centered[i]
+                     * ward_observable[i]
+                     for i in range(len(states))), sp.zeros(12, 1))
+check(C * C.pinv() * ward_covector == ward_covector,
+      "true-score Ward covector is in the same conditional score range")
+ward_dual = (ward_covector.T * C.pinv() * ward_covector)[0]
+check(ward_variance >= ward_dual,
+      "P.132 true-score conditional variance lower bound")
+check(ward_variance - ward_dual >= 0,
+      "moving-mark residual is nonnegative after score projection")
+
 # Same-witness variational lower bound.  The probe is the literal physical
 # tangent z, rather than a separately selected coordinate direction.  For a
 # positive semidefinite score Gram C and m=C z, the finite P.408 variational
@@ -240,6 +270,7 @@ check(sp.Rational(1, 32) * D <= wilson_hessian,
 
 print(f"P408 Q8 original signed physical witness: {checks} exact rational checks PASS")
 print("scope: normalized original Wilson weights, moving mark, score Gram, Hessian/curl same state")
+print("P.132 true-score lower form: Var(moving mark) >= b_f^T C^dagger b_f")
 print("same-witness variational join: dual >= response^2 / probeVariance (sharp on physical tangent)")
 print(f"finite tilt relative floor: {uniform_finite_floor}")
 print("finite tilt family: common positive relative floor computed from literal m^T C^dagger m / D")
