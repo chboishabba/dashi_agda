@@ -8,6 +8,9 @@ centered-Gram identity and the proof map below are DASHI extensions, not claims
 that those sources prove the P.408 physical estimate.
 
 The governing round plan is [the CSK10 roadmap](../roadmaps/YMClayP408CSK10RoundPlan20261216.md).
+The refreshed visual route is [the five-role bidi diagram](../diagrams/YMClayFiveRoleBidi.svg):
+it shows the valid true-score transport and the rejected P33-to-Gram shortcut
+as separate branches before the shared intermediate node.
 
 ## Plain-language result
 
