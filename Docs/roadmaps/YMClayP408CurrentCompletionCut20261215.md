@@ -2790,3 +2790,12 @@ therefore specifically continuous-Haar/group coverage plus identification of
 the transferred tangent response with the P.33 Lie tangent, followed by the
 uniform signed defect budget.
 
+The local Haar/Fisher square is now checked by
+`scripts/check_ym_p408_haar_score_hessian.py`: exact S³ moments, tangent Ward
+integration by parts, normalized source Hessian `= C`, same-witness response
+`m = C h`, and moving-mark differentiation all pass 32 symbolic checks.
+This supplies the one-link Haar identity needed by the score-coordinate route.
+It remains to transport it through the full original Wilson transfer and its
+cutoff-dependent marked state; the local identity alone does not provide the
+uniform physical reserve.
+
