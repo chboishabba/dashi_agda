@@ -91,6 +91,12 @@ for marker in (
     "theorem CSK10UniformTypedPhysicalSpanProducer.contradicts",
     "def CSK10UniformTypedPhysicalSpanProducer.toBidiIntermediateFamily",
     "theorem CSK10UniformTypedPhysicalSpanProducer.bidiContradicts",
+    "structure CSK10TypedBidiIntermediate",
+    "literalDIsMPlusEpsilon : core.forward.D = M + epsilon",
+    "structure CSK10TypedBidiIntermediateFamily",
+    "def CSK10UniformTypedPhysicalSpanProducer.toTypedBidiIntermediateFamily",
+    "theorem CSK10TypedBidiIntermediateFamily.contradicts",
+    "theorem CSK10UniformTypedPhysicalSpanProducer.typedBidiContradicts",
     "CSK10IndexedGB1Receiver",
     "receiver.contradicts (w.toLegacyProducer.toPaidRouteFamily)",
 ):

@@ -581,6 +581,13 @@ composition. This is the requested forward → intermediate → backward weld;
 it remains conditional because the typed physical producer itself is not yet
 inhabited.
 
+Because the generic legacy route does not carry `M` and `epsilon`, the typed
+handoff now also constructs `CSK10TypedBidiIntermediateFamily`. Its core is
+the existing same-witness middle, while its attached fields retain
+`D = M + epsilon` and `epsilon ≥ 0`; its contradiction theorem delegates only
+the arithmetic conclusion to the core. This prevents the literal
+normalization identity from being lost at the adapter boundary.
+
 The same file now contains `CSK10UniformTypedPhysicalSpanProducer`. It lifts
 the typed object over the cutoff/volume/late-witness index, requires one common
 positive `deltaG`, and derives both the pointwise forward floor and the
