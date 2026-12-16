@@ -33,6 +33,9 @@ from scripts.round_migration_reconcile import _external_probe_failure
 from scripts.round_migration_bundle_owner_scan import build_report as build_bundle_owner_report
 from scripts.round_migration_bundle_discovery import build_discovery
 from scripts.round_migration_lifecycle import _probe_summary
+from pathlib import Path
+
+from scripts.round_consolidation_ledger import build_ledger, is_historical_round_module, validate_mapping, _build_scoped_index
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -669,6 +672,9 @@ def test_real_ledger_fails_closed_for_current_historical_modules():
     assert ledger["migration_action_counts"]["delete-orphan-after-import-scan"] >= 0
     assert ledger["migration_action_counts"]["rewire-umbrella-consumers"] >= 0
     assert ledger["migration_action_counts"]["delete-historical-island-after-import-scan"] >= 0
+    assert ledger["migration_action_counts"]["delete-orphan-after-import-scan"] > 0
+    assert ledger["migration_action_counts"]["rewire-umbrella-consumers"] > 0
+    assert ledger["migration_action_counts"]["delete-historical-island-after-import-scan"] > 0
     assert all(
         "DASHI.Physics.YangMills.Everything" not in row["canonical_consumer_modules"]
         for row in ledger["modules"]
@@ -681,6 +687,8 @@ def test_mapping_rejects_round_to_round_consolidation():
         {
             "DASHI.Physics.YangMills.BalabanCMP116LiteralMarkedChargingRound416Exact::x":
             "DASHI.Physics.YangMills.BalabanCMP116CanonicalR406MixedLogRound420Exact::x"
+            "DASHI.Physics.YangMills.YangMillsClayCriticalPathRound578Exact::criticalPathCompilerMachineChecked":
+            "DASHI.Physics.YangMills.YangMillsClayCriticalPathRound572Exact::round572CriticalPathCompilerLevel"
         },
         index,
     )

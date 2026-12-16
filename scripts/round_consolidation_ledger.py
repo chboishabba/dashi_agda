@@ -34,6 +34,8 @@ except ModuleNotFoundError:  # direct execution: python scripts/round_consolidat
 # module merely because it embeds a source label such as YMClayOriginalR445.
 ROUND_MODULE_RE = re.compile(r"(?:^|\.)(?:R\d+|Round\d+)(?:[^.]|$)")
 ROUND_FILE_RE = re.compile(r"Round\d+|^R\d+")
+ROUND_MODULE_RE = re.compile(r"(?:^|\.)(?:R\d+|Round\d+)(?:[^.]|$)")
+ROUND_FILE_RE = re.compile(r"(?:R\d+|Round\d+)")
 DECL_RE = re.compile(r"^[ \t]*([A-Za-z][A-Za-z0-9_']*)[ \t]*:", re.MULTILINE)
 # These are useful reachability aggregators, but are not declaration-level
 # migration recipients by themselves.
@@ -58,6 +60,10 @@ def _module_names(path: Path) -> set[str]:
     # was allowed.
     if not path.is_file():
         return set()
+    return bool(ROUND_MODULE_RE.search(module) or ROUND_FILE_RE.search(path.name))
+
+
+def _module_names(path: Path) -> set[str]:
     text = path.read_text(encoding="utf-8")
     return set(DECL_RE.findall(text))
 
@@ -111,6 +117,7 @@ def validate_mapping(
                 errors.append(f"{source}: target must be non-Round canonical module: {target}")
             else:
                 errors.append(f"{source}: target module does not exist: {target_module}")
+            errors.append(f"{source}: target module does not exist: {target_module}")
         elif is_historical_round_module(target_module, target_record.path):
             errors.append(f"{source}: target must be non-Round canonical module: {target}")
         elif recipients is not None and target_module not in recipients:
@@ -243,6 +250,7 @@ def _build_scoped_index(repo_root: Path, scope: Path) -> DependencyIndex:
     ignored = {".git", ".dashi", ".cache", ".venv", "__pycache__", "build", "dist"}
     paths = sorted(path for path in repo_root.rglob("*.agda")
                    if not ignored.intersection(path.relative_to(repo_root).parts))
+    paths = sorted(scope.rglob("*.agda"))
     files: list[ModuleRecord] = []
     module_to_record: dict[str, ModuleRecord] = {}
     path_to_module: dict[Path, str] = {}
@@ -279,6 +287,7 @@ def build_ledger(
 ) -> dict[str, Any]:
     scope = scope or (repo_root / "DASHI/Physics/YangMills")
     index = _build_scoped_index(repo_root, scope)
+    index = _build_scoped_index(repo_root, scope or (repo_root / "DASHI/Physics/YangMills"))
     mapping = mapping or {}
     manifest = _load_json(endpoint_manifest)
     recipients = set(_manifest_recipients(manifest, repo_root))
