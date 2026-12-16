@@ -230,3 +230,23 @@ Promote only the algebraic weld as `partialPaid`. Keep the physical bridge at
 claim from the finite checks. The next admissible implementation round must
 produce a literal same-object bound, not another abstract inverse or a weaker
 absolute diagnostic.
+
+## Producer-boundary audit
+
+The current checkout was re-audited against the endpoint constructors. The
+direct-source compiler still receives `sameHGapForEveryLiteralGroup` as an
+input, and the pinned construction still stores `gap` as a field of
+`PinnedYangMillsConstruction`; neither is an inhabited producer of the gap.
+The corresponding audit is `scripts/check_ym_csk10_clay_producer_boundary.py`.
+
+This fixes the bidirectional completion route in one sentence:
+
+`same-witness CSK10 reserve` → `CSK10BidiIntermediate` → `GB1 receiver`
+→ `CutoffUniformPhysicalMassGap` → `five-role Clay compiler`.
+
+The first arrow is the only unpaid CSK10 arrow. It must preserve the literal
+`D = M + ε`, moving-mark and normalization residuals, the same late witness,
+and a common positive reserve for every compact-simple group and ordered
+cutoff/volume family. Once that object is supplied, the existing Lean
+consumer and Agda endpoint adapters are the correct downstream route; adding
+another endpoint adapter would not reduce the mathematical gap.
