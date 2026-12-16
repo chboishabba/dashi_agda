@@ -53,6 +53,9 @@ assert "def CSK10IndexedPaidRouteFamily.toIntermediateFamily" in source
 assert "structure CSK10IndexedGB1Receiver" in source
 assert "rateEnvelope : ∀ i," in source
 assert "def CSK10IndexedGB1Receiver.backwardAt" in source
+assert "def CSK10IndexedGB1Receiver.thresholdAt" in source
+assert "theorem CSK10IndexedGB1Receiver.thresholdContradicts" in source
+assert "theorem CSK10IndexedGB1Receiver.thresholdFamilyContradicts" in source
 assert "def CSK10IndexedGB1Receiver.toIntermediateFamily" in source
 assert "theorem CSK10IndexedGB1Receiver.contradicts" in source
 assert "CSK10BidiIntermediate" in source
@@ -213,6 +216,16 @@ for D, delta, rateResidual, move in gb1_rows:
     assert rate <= ratio + rateResidual
     assert rate + move < delta
 
+# Threshold object: rate plus both paid residuals is strictly below the same
+# route delta, so the named scalar threshold consumer can close each index.
+threshold_rows = (
+    (Q(1, 3), Q(1, 10), Q(1, 100), Q(1, 100)),
+    (Q(2, 5), Q(1, 8), Q(1, 120), Q(1, 120)),
+)
+for delta, rate, move, norm in threshold_rows:
+    assert delta > 0 and rate >= 0 and move >= 0 and norm >= 0
+    assert rate + move + norm < delta
+
 print(f"{len(rows) + 2} exact indexed feature/far-band/P33/same-object route checks PASS")
 print(f"{len(uniform_rows)} exact uniform-P33 common-delta/residual checks PASS")
 print(f"{len(far_rows)} exact uniform-far-band common-delta/residual checks PASS")
@@ -220,5 +233,6 @@ print(f"{len(feature_rows)} exact uniform-feature common-delta/residual checks P
 print(f"{len(bond_rows)} exact source-shaped P33 bond-floor checks PASS")
 print(f"{len(family_rows)} exact indexed-middle family checks PASS")
 print(f"{len(gb1_rows)} exact indexed-GB1 receiver checks PASS")
+print(f"{len(threshold_rows)} exact indexed-threshold checks PASS")
 print("common D/E/delta/residual consumer preserved; physical producers OPEN")
 

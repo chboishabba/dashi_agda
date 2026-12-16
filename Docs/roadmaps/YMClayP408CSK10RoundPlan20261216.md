@@ -255,6 +255,12 @@ constructs each route-local backward requirement, and feeds
 `CSK10BidiIntermediateFamily.toIntermediateFamily`. The receiver still
 requires the physical slow-witness inequalities; it does not assert them.
 
+The receiver now exposes `thresholdAt` and
+`thresholdFamilyContradicts`, so step 3 is an explicit route-local
+`CSK10ThresholdData` construction rather than an implicit rate comparison.
+The GB1 ratio, moving/normalization residuals, and strict positive-delta
+margin remain visible in the threshold fields.
+
 ## Refreshed remote-owner audit
 
 The remote P.408 history was refreshed at

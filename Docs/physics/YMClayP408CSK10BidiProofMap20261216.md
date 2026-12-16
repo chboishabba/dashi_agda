@@ -105,6 +105,12 @@ budgets, then constructs `CSK10BackwardRequirement` directly from each paid
 route. Its `toIntermediateFamily` therefore feeds the named middle object
 without allowing a second normalization or an unrelated witness.
 
+Each receiver index also constructs `CSK10ThresholdData` through
+`thresholdAt`: the ratio is the GB1 rate plus both paid residuals, and the
+strict threshold is derived from the route's positive delta and budgets.
+`thresholdFamilyContradicts` performs the ordered-family selection through
+that named threshold consumer.
+
 The [bidi diagram](../diagrams/YMClayFiveRoleBidi.svg) now shows this indexed
 receiver as a separate family edge into the middle node; the scalar GB1 edge
 and the ordered-family edge are intentionally distinct.
