@@ -1526,6 +1526,28 @@ finite transport and receiver weld only. The first inequality remains the
 single physical P0 premise on the original Wilson family; no internal Clay
 completion flag is promoted.
 
+## Ward-frame two-constant reduction — 16 December 2026
+
+The sibling Lean CSK10 surface now exposes a more economical normalization
+for a possible physical producer: retain one literal same-witness response
+and one probe-variance bound, rather than hiding their constants in a
+rescaled score. If
+
+`alpha D <= response`, `response^2 <= cost * probeVariance`, and
+`probeVariance <= beta D`,
+
+then the exact finite reduction is
+`(alpha^2 / beta) D <= cost`. The cost can then enter the existing
+`mᵀ C†m -> conditional dual -> signed response -> physical gap` middle,
+provided all quantities use the original Wilson law, moving marks, and
+literal `D = M + epsilon`.
+
+This is a genuine narrowing of the physical producer: it leaves two
+measurable same-object inequalities, not an unspecified “visibility” word.
+The new checker lane exercises the reduction with 20 exact rational controls.
+It does not prove either inequality for the Wilson family, so the P0 field
+and both Clay flags remain open/false.
+
 ## CP4 isotropic endpoint audit — 16 December 2026
 
 The apparent `13/60` shortcut was checked directly against

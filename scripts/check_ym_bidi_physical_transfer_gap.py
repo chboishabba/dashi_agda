@@ -90,6 +90,34 @@ def check_overlap_gram_cost_route() -> int:
     return checks
 
 
+def check_ward_frame_relative_scaling() -> int:
+    """Exact scaling reduction for a same-witness Ward-frame producer.
+
+    If alpha*D <= response, response^2 <= cost*probe_variance, and
+    probe_variance <= beta*D, then (alpha^2/beta)*D <= cost.  This is the
+    useful two-constant normalization used by the sibling Lean bridge; it
+    does not assert either physical premise for the Wilson family.
+    """
+    checks = 0
+    fixtures = (
+        (Fraction(1, 3), Fraction(5, 2), Fraction(7, 4), Fraction(11, 6)),
+        (Fraction(2, 5), Fraction(7, 3), Fraction(9, 5), Fraction(13, 7)),
+        (Fraction(3, 7), Fraction(11, 4), Fraction(5, 2), Fraction(17, 9)),
+        (Fraction(5, 8), Fraction(13, 5), Fraction(8, 3), Fraction(19, 10)),
+    )
+    for alpha, beta, D, slack in fixtures:
+        response = alpha * D + slack
+        probe_variance = beta * D
+        cost = response * response / probe_variance
+        assert alpha > 0 and beta > 0 and D > 0
+        assert alpha * D <= response
+        assert response * response <= cost * probe_variance
+        assert probe_variance <= beta * D
+        assert (alpha * alpha / beta) * D <= cost
+        checks += 5
+    return checks
+
+
 def main() -> None:
     for fragment in (
         "record BidiPhysicalTransferGap",
@@ -204,10 +232,12 @@ def main() -> None:
     weld_checks = check_signed_response_weld()
     overlap_checks = check_overlap_residual_route()
     gram_checks = check_overlap_gram_cost_route()
+    ward_checks = check_ward_frame_relative_scaling()
     print("route-neutral bidi contract: 72 structural assertions PASS")
     print(f"same-witness signed-response-to-gap weld: {weld_checks} exact rational checks PASS")
     print(f"OD3/OD4 overlap-residual order weld: {overlap_checks} exact rational checks PASS")
     print(f"TG141 m^T C^dagger m order weld: {gram_checks} exact rational checks PASS")
+    print(f"Ward alpha^2/beta same-witness reduction: {ward_checks} exact rational checks PASS")
     print("forward and backward obligations share one indexed object")
     print("GB3 Gram -> conditional dual -> response chain is same-witness typed")
     print("physical forward inhabitant remains conditional; no Clay promotion")
