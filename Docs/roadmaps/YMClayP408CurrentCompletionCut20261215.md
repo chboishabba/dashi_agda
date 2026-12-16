@@ -96,6 +96,13 @@ is the actual same-witness Gram certificate; the second is the receiver. Neither
 is fabricated by the compiler, and both remain the L5.b/L5.c physical theorem
 on the original witness.
 
+The literal-normalization claim is now structural rather than documentary:
+the Agda record carries `MAt`, `epsilonAt`, `epsilonNonnegativeAt`, and the
+pointwise equality `markedNormalizationAt = MAt + epsilonAt`. The GB3 adapter
+copies these fields without changing the witness. This closes a representation
+defect discovered during the bidi audit; it does not pay the physical Gram
+visibility inequality.
+
 The GB3 route is now attached to this compiler by
 `GB3SameWitnessVisibilityFamily`. It preserves the literal Gram endpoint and
 exposes the existing same-object chain

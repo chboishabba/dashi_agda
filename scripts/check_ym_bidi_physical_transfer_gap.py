@@ -65,6 +65,9 @@ def main() -> None:
         "directFourStepToGeneric",
         "directFourStepTransferBidi",
         "record SameWitnessSignedMarginFamily",
+        "MAt epsilonAt : Nat → ℚ",
+        "epsilonNonnegativeAt : ∀ cutoff → 0ℚ ≤ epsilonAt cutoff",
+        "literalNormalizationAt : ∀ cutoff",
         "residualIdentity",
         "residualBudgetAt",
         "effectiveCostAt",
@@ -74,6 +77,9 @@ def main() -> None:
         "sameWitnessCommonFloorPositive",
         "sameWitnessRelativeFloor",
         "record GB3SameWitnessVisibilityFamily",
+        "GB3SameWitnessVisibilityFamily.MAt data",
+        "GB3SameWitnessVisibilityFamily.epsilonAt data",
+        "GB3SameWitnessVisibilityFamily.literalNormalizationAt data",
         "gramQuadraticAt",
         "gramVisibilityAt",
         "gramToConditionalDualAt",
@@ -92,7 +98,7 @@ def main() -> None:
     if "backwardFloorAt bidi" not in TEXT:
         raise AssertionError("backward edge is not retained in the pullback view")
 
-    print("route-neutral bidi contract: 60 structural assertions PASS")
+    print("route-neutral bidi contract: 66 structural assertions PASS")
     print("forward and backward obligations share one indexed object")
     print("GB3 Gram -> conditional dual -> response chain is same-witness typed")
     print("physical forward inhabitant remains conditional; no Clay promotion")

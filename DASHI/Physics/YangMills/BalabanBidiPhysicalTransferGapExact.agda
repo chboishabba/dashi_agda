@@ -760,6 +760,10 @@ directFourStepTransferBidi data =
 record SameWitnessSignedMarginFamily : Set₁ where
   field
     markedNormalizationAt signedResponseAt : Nat → ℚ
+    MAt epsilonAt : Nat → ℚ
+    epsilonNonnegativeAt : ∀ cutoff → 0ℚ ≤ epsilonAt cutoff
+    literalNormalizationAt : ∀ cutoff →
+      markedNormalizationAt cutoff ≡ MAt cutoff + epsilonAt cutoff
     commonNormalizationFloor grossMargin residualRate : ℚ
 
     movingMarkResidualAt normalizationResidualAt : Nat → ℚ
@@ -804,6 +808,10 @@ record SameWitnessSignedMarginFamily : Set₁ where
 record GB3SameWitnessVisibilityFamily : Set₁ where
   field
     markedNormalizationAt signedResponseAt : Nat → ℚ
+    MAt epsilonAt : Nat → ℚ
+    epsilonNonnegativeAt : ∀ cutoff → 0ℚ ≤ epsilonAt cutoff
+    literalNormalizationAt : ∀ cutoff →
+      markedNormalizationAt cutoff ≡ MAt cutoff + epsilonAt cutoff
     commonNormalizationFloor grossMargin residualRate : ℚ
 
     movingMarkResidualAt normalizationResidualAt : Nat → ℚ
@@ -848,6 +856,12 @@ gb3VisibilityToSignedMargin data =
   { markedNormalizationAt =
       GB3SameWitnessVisibilityFamily.markedNormalizationAt data
   ; signedResponseAt = GB3SameWitnessVisibilityFamily.signedResponseAt data
+  ; MAt = GB3SameWitnessVisibilityFamily.MAt data
+  ; epsilonAt = GB3SameWitnessVisibilityFamily.epsilonAt data
+  ; epsilonNonnegativeAt =
+      GB3SameWitnessVisibilityFamily.epsilonNonnegativeAt data
+  ; literalNormalizationAt =
+      GB3SameWitnessVisibilityFamily.literalNormalizationAt data
   ; commonNormalizationFloor =
       GB3SameWitnessVisibilityFamily.commonNormalizationFloor data
   ; grossMargin = GB3SameWitnessVisibilityFamily.grossMargin data
