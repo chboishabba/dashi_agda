@@ -529,3 +529,54 @@ The finite exact control in scripts/check_ym_seam_mean.py checks
 partition derivatives and CSK8 with signed moving marks on a
 finite conditional path model. It does not verify Wilson equilibrium
 bounds or provide a kernel proof.
+
+## CSK10 · Compute the seam score from physical transfer insertions
+
+For the CSK9 tilt let L=N/2 and D_t=exp(t O/2). The
+positive half kernel k_t=(D_t K D_t)^L has derivative
+
+    k'_0 = (O K^L + K^L O)/2 + sum_(r=1)^(L-1) K^r O K^(L-r).
+
+Indeed differentiate the L factors and telescope the two endpoint
+half weights. Thus the centered score q on the two-seam law is
+
+    q(x,y) = k'_0(x,y)/K^L(x,y) - N E_pi O/2.
+
+Here O is the complete spatial slice multiplication, with the
+original gauge projection. This formula includes both seam endpoints.
+It is valid at fixed cutoff on the positive kernel. The insertion
+sum can be evaluated with the continuous divided difference
+sum K^r O K^(L-r) in a transfer basis; no division by a level
+spacing is needed.
+
+The signed response in CSK8 still uses the same h,k,l and drift.
+For F=[h,h], G=[k,h], q centered as above, the exact signed
+coupling is the CSK9 expression. In particular, with q centered,
+
+    |E_pi(q (G-E_pi G))| <= sqrt(Var_pi g) ||G-E_pi G||_2,
+    |E_pi(q F)| <= sqrt(Var_pi g) ||F||_2,
+    |E_pi((q^2-E_pi q^2) F)| <= E_pi(q^2 |F|)
+
+where the last bound uses E_pi F=0. These are sufficient absolute
+budgets on the actual signed Gram, and may discard useful cancellation.
+They do not supply a uniform bound after division by M+epsilon.
+
+### Forward, requirement, backward
+
+* Forward: CSK8 supplies the full signed curvature, CSK9 supplies
+  the exact conditional mean and variance, and the insertion above
+  specifies their Wilson kernel. All moving mark derivatives remain.
+* Requirement: establish a signed response estimate on the admitted
+  literal marks strong enough to yield the existing BC5 relative
+  floor or GB3 test. The displayed absolute budgets are optional
+  sufficient bounds on just the mean contribution. They need control
+  of the signed Gram relative to M+epsilon and control of the
+  normalization drift. The other CSK8 terms must be retained.
+* Backward: GB1 gives E/D <= (1-v)^2/v+o(1) on a hypothetical
+  slow witness. A common positive floor from the forward estimate
+  would contradict this for v close enough to one. No estimate on
+  the seam mean alone proves that floor. No sign of R'' is assumed.
+
+The exact insertion identities are checked in
+scripts/check_ym_seam_insertions.py on finite matrices. This control
+does not certify the interacting physical bound or a kernel proof.

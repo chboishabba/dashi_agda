@@ -1229,3 +1229,7 @@ No continuum, kernel, CI or physical gap. Both Clay flags false.
 ### CSK9 · Seam score identity
 
 [CSK9](../physics/YMClayP408CollectiveSkew20261216.md) identifies the between-seam mean with the logarithmic derivative of the original half-period kernel. The thermal curvature splits into conditional innovation variance and four times seam-mean variance. Signed centering retains the moving marks. The physical relative bound remains open. Three exact finite path checks pass. Both Clay flags remain false.
+
+### CSK10 · Physical seam insertions
+
+[CSK10](../physics/YMClayP408CollectiveSkew20261216.md) computes the seam score from the original transfer insertion sum and centers the signed Gram. 28 finite exact insertion checks pass. Uniform signed physical control and B2/L5 remain open. Both Clay flags false.
