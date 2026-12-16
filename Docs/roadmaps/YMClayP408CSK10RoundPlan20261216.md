@@ -191,6 +191,14 @@ contradiction would discharge the selected mass-gap producer only after its
 same-family continuum and source applicability are established. It would not,
 by itself, inhabit the other Clay roles.
 
+The executable boundary audit
+[`check_ym_csk10_five_role_boundary.py`](../../scripts/check_ym_csk10_five_role_boundary.py)
+checks all six typed records, their 33 required fields, same-`Y`/all-group
+quantification, and the final evidence/solution compiler. It deliberately
+asserts that the physical five-role instantiation remains conditional. This
+is the acceptance gate for the “all five” handoff, not a claim that the five
+physical theorems have already been proved.
+
 The TG142-shaped route supplies a direct completion edge only conditionally in
 the current checkout. If its physical crossing estimate is paired with a
 uniform far-band share `D_far ≥ κD`, then
