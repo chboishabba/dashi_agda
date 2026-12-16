@@ -1397,6 +1397,99 @@ overlapResidualReserveToPhysicalGapAt data cutoff =
       (overlapResidualToSignedResponseAt data cutoff)
       (signedResponseToPhysicalGapAt data cutoff))
 
+------------------------------------------------------------------------
+-- TG141/OG3--OG5 transported Gram-cost producer.
+------------------------------------------------------------------------
+
+-- `overlapGramCostAt` denotes the transported Moore--Penrose value mᵀ C† m
+-- from OG4--OG5, with C the true sum-transport metric.  It is intentionally
+-- a field, not an inferred synonym for an unweighted feature variance or for
+-- the OD3 residual.
+record OverlapGramCostBidiInput : Set₁ where
+  field
+    marginData : SameWitnessSignedMarginFamily
+    overlapGramCostAt : Nat → ℚ
+    terminalGapAt : Nat → ℚ
+    lossesAt : Nat → List ℚ
+    physicalGapAt : Nat → ℚ
+
+    transferChainAt : ∀ cutoff →
+      Pullback.GapTransferChain
+        (physicalGapAt cutoff)
+        (lossesAt cutoff)
+        (terminalGapAt cutoff)
+
+    strictLossBudgetAt : ∀ cutoff →
+      Pullback.discountedLossBudgetStrictlyAdmissible
+        (terminalGapAt cutoff)
+        (lossesAt cutoff)
+
+    overlapGramCostNonnegativeAt : ∀ cutoff →
+      0ℚ ≤ overlapGramCostAt cutoff
+
+    -- Exact remaining physical P0 target: literal M+epsilon reserve seen by
+    -- the same transported Gram pseudoinverse cost.
+    reserveToOverlapGramCostAt : ∀ cutoff →
+      SameWitnessSignedMarginFamily.grossMargin marginData
+        * SameWitnessSignedMarginFamily.markedNormalizationAt
+            marginData cutoff
+        - SameWitnessSignedMarginFamily.residualAt marginData cutoff
+      ≤ overlapGramCostAt cutoff
+
+    -- OG5/GB3 receiver link on the same feature metric and witness.
+    overlapGramCostToSignedResponseAt : ∀ cutoff →
+      overlapGramCostAt cutoff
+      ≤ SameWitnessSignedMarginFamily.signedResponseAt
+          marginData cutoff
+
+    signedResponseToPhysicalGapAt : ∀ cutoff →
+      SameWitnessSignedMarginFamily.signedResponseAt marginData cutoff
+      ≤ physicalGapAt cutoff
+
+    backwardFloorAt : ∀ cutoff →
+      sameWitnessCommonFloor marginData
+      ≤ Pullback.pullBackGap
+          (terminalGapAt cutoff) (lossesAt cutoff)
+
+open OverlapGramCostBidiInput public
+
+overlapGramCostBidi :
+  OverlapGramCostBidiInput → BidiPhysicalTransferGap
+overlapGramCostBidi data = record
+  { terminalGapAt = terminalGapAt data
+  ; lossesAt = lossesAt data
+  ; physicalGapAt = physicalGapAt data
+  ; transferChainAt = transferChainAt data
+  ; strictLossBudgetAt = strictLossBudgetAt data
+  ; commonMassFloor = sameWitnessCommonFloor (marginData data)
+  ; commonMassFloorPositive =
+      sameWitnessCommonFloorPositive (marginData data)
+  ; forwardFloorAt = λ cutoff →
+      ℚP.≤-trans
+        (sameWitnessCommonFloorToReserve {data = marginData data} cutoff)
+        (ℚP.≤-trans
+          (reserveToOverlapGramCostAt data cutoff)
+          (ℚP.≤-trans
+            (overlapGramCostToSignedResponseAt data cutoff)
+            (signedResponseToPhysicalGapAt data cutoff)))
+  ; backwardFloorAt = backwardFloorAt data
+  }
+
+overlapGramCostReserveToPhysicalGapAt :
+  (data : OverlapGramCostBidiInput) → ∀ cutoff →
+  SameWitnessSignedMarginFamily.grossMargin (marginData data)
+    * SameWitnessSignedMarginFamily.markedNormalizationAt
+        (marginData data) cutoff
+    - SameWitnessSignedMarginFamily.residualAt
+        (marginData data) cutoff
+  ≤ physicalGapAt data cutoff
+overlapGramCostReserveToPhysicalGapAt data cutoff =
+  ℚP.≤-trans
+    (reserveToOverlapGramCostAt data cutoff)
+    (ℚP.≤-trans
+      (overlapGramCostToSignedResponseAt data cutoff)
+      (signedResponseToPhysicalGapAt data cutoff))
+
 bidiCompilerLevel : ProofLevel
 bidiCompilerLevel = machineChecked
 

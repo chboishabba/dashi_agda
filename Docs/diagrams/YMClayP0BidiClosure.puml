@@ -20,7 +20,7 @@ component "Same-witness M+epsilon compiler\nresiduals stay named\nGram certifica
 component "Same-witness signed-response bridge\nsigned response ≤ literal physical gap\nsame terminal/list receiver retained" as response #FFF2CC
 component "GB3 same-witness dual\nmᵀC†m → ||g_J||² → E\nvisibility is still an input" as gb3 #FFF2CC
 component "Geometric dual producer\nsame-witness pairing ≥ aD\nprojected cost ≤ KD\nCauchy/Gram reserve contract" as dual #FFF2CC
-component "OD3/OD4 overlap residual\nprojected two-pin square ≥ reserve\nresidual ≤ signed response ≤ gap\nvisibility remains physical input" as overlap #FFF2CC
+component "OD3/OD4 + TG141 overlap\nprojected residual and mᵀC†m\nreserve ≤ Gram cost ≤ response ≤ gap\nvisibility remains physical input" as overlap #FFF2CC
 component "Scalar/list loss weld\nterminal − total loss\n= literal pullback" as loss #FFF2CC
 component "BidiPhysicalTransferGap\ncommon positive floor\nforwardFloorAt + backwardFloorAt" as middle #DDEBFF
 component "Backward transfer receiver\nterminal gap + losses\ntransfer-chain pullback" as backward #F1F1F1

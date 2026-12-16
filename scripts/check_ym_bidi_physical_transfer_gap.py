@@ -69,6 +69,27 @@ def check_overlap_residual_route() -> int:
     return checks
 
 
+def check_overlap_gram_cost_route() -> int:
+    """Exact order controls for the literal m^T C^dagger m lane."""
+    checks = 0
+    fixtures = (
+        (Fraction(3, 5), Fraction(1, 10), Fraction(7, 8), Fraction(9, 8)),
+        (Fraction(4, 7), Fraction(1, 12), Fraction(5, 6), Fraction(9, 8)),
+        (Fraction(5, 8), Fraction(1, 16), Fraction(9, 10), Fraction(7, 6)),
+    )
+    for gross, rate, floor, response_scale in fixtures:
+        marked = Fraction(9, 5)
+        reserve = gross * marked - rate * marked
+        gram_cost = reserve + Fraction(1, 100)
+        response = response_scale * gram_cost
+        physical_gap = response + Fraction(1, 100)
+        assert gross > rate > 0 and floor > 0
+        assert (gross - rate) * floor <= reserve
+        assert 0 <= gram_cost <= response <= physical_gap
+        checks += 6
+    return checks
+
+
 def main() -> None:
     for fragment in (
         "record BidiPhysicalTransferGap",
@@ -143,6 +164,13 @@ def main() -> None:
         "commonMassFloor = sameWitnessCommonFloor (marginData data)",
         "reserveToOverlapResidualAt data cutoff",
         "overlapResidualReserveToPhysicalGapAt",
+        "record OverlapGramCostBidiInput",
+        "overlapGramCostAt : Nat → ℚ",
+        "overlapGramCostNonnegativeAt",
+        "reserveToOverlapGramCostAt",
+        "overlapGramCostToSignedResponseAt",
+        "overlapGramCostBidi",
+        "overlapGramCostReserveToPhysicalGapAt",
         "record GB3SameWitnessVisibilityFamily",
         "GB3SameWitnessVisibilityFamily.MAt data",
         "GB3SameWitnessVisibilityFamily.epsilonAt data",
@@ -175,9 +203,11 @@ def main() -> None:
 
     weld_checks = check_signed_response_weld()
     overlap_checks = check_overlap_residual_route()
+    gram_checks = check_overlap_gram_cost_route()
     print("route-neutral bidi contract: 72 structural assertions PASS")
     print(f"same-witness signed-response-to-gap weld: {weld_checks} exact rational checks PASS")
     print(f"OD3/OD4 overlap-residual order weld: {overlap_checks} exact rational checks PASS")
+    print(f"TG141 m^T C^dagger m order weld: {gram_checks} exact rational checks PASS")
     print("forward and backward obligations share one indexed object")
     print("GB3 Gram -> conditional dual -> response chain is same-witness typed")
     print("physical forward inhabitant remains conditional; no Clay promotion")

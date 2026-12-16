@@ -34,14 +34,13 @@ must then prove that this response is the literal physical gap before the
 shared middle can expose `forwardFloorAt`. This is the exact boundary where
 TB3, GB3, or direct P.408 physics must enter.
 
-The OD3/OD4 overlap-residual branch is also explicit as a separate producer.
-Its projected two-pin residual is nonnegative and its exact finite-cutoff
-identities place it between the literal reserve and the signed physical
-response. The remaining physical estimate is isolated to one visibility
-inequality: the projected residual must see a uniform fraction of the actual
-`M+epsilon` normalization on the ordered family. The branch carries the same
-terminal/list receiver, so it is a genuine bidi lane rather than a
-forward-only diagnostic.
+The OD3/OD4 and TG141 overlap branch is also explicit as a separate producer.
+Its projected two-pin residual supplies the geometric witness, while the
+TG141 feature dictionary supplies the actual transported Gram cost `mᵀC†m`.
+The bidi chain is therefore literal reserve ≤ Gram cost ≤ signed response ≤
+physical gap, with the same terminal/list receiver. The remaining physical
+estimate is exactly the first inequality on the ordered Wilson family, not a
+generic residual or feature-variance bound.
 
 The diagram is an architectural proof aid, not a physical certificate. The
 forward floor remains conditional until an actual same-family estimate inhabits

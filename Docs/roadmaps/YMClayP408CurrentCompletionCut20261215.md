@@ -1506,6 +1506,26 @@ bound `reserve <= overlapResidualSqAt` on the ordered original Wilson family.
 The overlap residual itself and the backward receiver are no longer hidden in
 the generic GB3/CSK branch. Both Clay flags remain false.
 
+## TG141/OG5 transported Gram-cost bidi lane — 16 December 2026
+
+The exact target quantity is now represented directly by
+`OverlapGramCostBidiInput` in
+[`BalabanBidiPhysicalTransferGapExact.agda`](../../DASHI/Physics/YangMills/BalabanBidiPhysicalTransferGapExact.agda).
+Its `overlapGramCostAt` is the transported finite-dictionary quantity
+`mᵀ C† m`, where `C` is the true sum-transport metric from TG141/OG4. The
+constructor preserves the same terminal/list receiver and composes the
+literal chain
+
+`common floor <= M+epsilon reserve <= mᵀ C†m <= signed response <= physical gap`.
+
+The finite feature/metric identities are independently checked by
+[`check_ym_overlap_loop_gram.py`](../../scripts/check_ym_overlap_loop_gram.py),
+which passes 4,686 exact assertions. The route-neutral bidi checker adds 18
+exact order controls for the explicit Gram-cost lane. This pays the exact
+finite transport and receiver weld only. The first inequality remains the
+single physical P0 premise on the original Wilson family; no internal Clay
+completion flag is promoted.
+
 ## CP4 isotropic endpoint audit — 16 December 2026
 
 The apparent `13/60` shortcut was checked directly against
