@@ -96,7 +96,8 @@ The fallback spectral branch has the same indexed shape through
 `CSK10UniformFarBandProducer`. It requires one common `deltaG` below every
 local product `gain·kappa`, transports `deltaG D ≤ E` through the dedicated
 `.uniformFarBand` constructor, and pays the moving-mark and normalization
-residuals against the same budget. The exact route composition is now shared
+residuals together with the ordered-limit asymptotic residual against the same
+budget. The exact route composition is now shared
 with the P33 branch; the physical far-band share and its uniform positive
 coefficient remain an open producer premise.
 

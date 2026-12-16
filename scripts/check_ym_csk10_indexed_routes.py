@@ -37,6 +37,8 @@ assert "def CSK10UniformP33Producer.toPaidRouteFamily" in source
 assert "structure CSK10IndexedFarBandFamily" in source
 assert "structure CSK10UniformFarBandProducer" in source
 assert "def CSK10IndexedFarBandFamily.localDelta" in source
+assert "asymptoticResidual : ι → ℝ" in source
+assert "asymptoticResidualNonnegative : ∀ i, 0 ≤ asymptoticResidual i" in source
 assert "uniformLocalDelta : ∀ i, deltaG ≤ family.localDelta i" in source
 assert "def CSK10UniformFarBandProducer.uniformRouteAt" in source
 assert "def CSK10UniformFarBandProducer.toPaidRouteFamily" in source
@@ -100,13 +102,13 @@ assert min(shrinking) < Q(1, 100)
 # Uniform far-band producer: common gain-times-share coefficient and the same
 # residual budget are consumed by the dedicated uniform route.
 far_rows = (
-    (Q(20), Q(1, 4), Q(3, 4), Q(1, 100), Q(1, 100)),
-    (Q(23), Q(2, 5), Q(1, 2), Q(1, 200), Q(1, 200)),
+    (Q(20), Q(1, 4), Q(3, 4), Q(1, 200), Q(1, 200), Q(1, 200)),
+    (Q(23), Q(2, 5), Q(1, 2), Q(1, 200), Q(1, 200), Q(1, 200)),
 )
-for D, deltaG, localDelta, move, norm in far_rows:
+for D, deltaG, localDelta, move, norm, asymptotic in far_rows:
     assert D > 0 and deltaG > 0 and localDelta >= deltaG
-    assert move >= 0 and norm >= 0
-    assert move + norm <= deltaG / 8
+    assert move >= 0 and norm >= 0 and asymptotic >= 0
+    assert move + norm + asymptotic <= deltaG / 8
     assert deltaG * D <= localDelta * D
 
 # Negative control: positive pointwise far-band coefficients can still shrink
