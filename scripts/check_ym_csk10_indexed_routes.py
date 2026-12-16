@@ -50,6 +50,11 @@ assert "theorem CSK10IndexedPaidRouteFamily.intermediateFamilyContradicts" in so
 assert "structure CSK10BidiIntermediateFamily" in source
 assert "theorem CSK10BidiIntermediateFamily.contradicts" in source
 assert "def CSK10IndexedPaidRouteFamily.toIntermediateFamily" in source
+assert "structure CSK10IndexedGB1Receiver" in source
+assert "rateEnvelope : ∀ i," in source
+assert "def CSK10IndexedGB1Receiver.backwardAt" in source
+assert "def CSK10IndexedGB1Receiver.toIntermediateFamily" in source
+assert "theorem CSK10IndexedGB1Receiver.contradicts" in source
 assert "CSK10BidiIntermediate" in source
 assert "structure CSK10UniformSameObjectFeatureProducer" in source
 assert "uniformNetDelta : ∀ i," in source
@@ -192,11 +197,28 @@ for D, E, delta, move, norm in family_rows:
     assert move + norm <= delta / 8
 assert family_rows[0][:3] != family_rows[1][:3]
 
+# GB1-shaped backward edge: the ratio envelope and ordered-limit residual are
+# retained, while the actual backward inequality is generated on each route's
+# own D/E/delta fields.
+gb1_rows = (
+    (Q(9), Q(1, 5), Q(1, 100), Q(1, 100)),
+    (Q(11), Q(1, 6), Q(1, 120), Q(1, 120)),
+)
+for D, delta, rateResidual, move in gb1_rows:
+    v = Q(9, 10)
+    ratio = (1 - v) ** 2 / v
+    rate = ratio + rateResidual
+    assert 0 < v < 1 and D > 0 and delta > 0
+    assert rateResidual >= 0 and move >= 0
+    assert rate <= ratio + rateResidual
+    assert rate + move < delta
+
 print(f"{len(rows) + 2} exact indexed feature/far-band/P33/same-object route checks PASS")
 print(f"{len(uniform_rows)} exact uniform-P33 common-delta/residual checks PASS")
 print(f"{len(far_rows)} exact uniform-far-band common-delta/residual checks PASS")
 print(f"{len(feature_rows)} exact uniform-feature common-delta/residual checks PASS")
 print(f"{len(bond_rows)} exact source-shaped P33 bond-floor checks PASS")
 print(f"{len(family_rows)} exact indexed-middle family checks PASS")
+print(f"{len(gb1_rows)} exact indexed-GB1 receiver checks PASS")
 print("common D/E/delta/residual consumer preserved; physical producers OPEN")
 

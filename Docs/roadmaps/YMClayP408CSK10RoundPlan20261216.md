@@ -249,6 +249,12 @@ the ordered index before choosing a nonempty late witness. The
 `CSK10BidiIntermediateFamily` record stores those middle objects as a first-
 class family, so the representation cannot collapse back to a scalar helper.
 
+The backward edge is now typed symmetrically by
+`CSK10IndexedGB1Receiver`: it retains the GB1 ratio and rate `o(1)` residual,
+constructs each route-local backward requirement, and feeds
+`CSK10BidiIntermediateFamily.toIntermediateFamily`. The receiver still
+requires the physical slow-witness inequalities; it does not assert them.
+
 ## Refreshed remote-owner audit
 
 The remote P.408 history was refreshed at

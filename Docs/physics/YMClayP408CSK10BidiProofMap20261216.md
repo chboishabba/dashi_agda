@@ -99,6 +99,12 @@ selects an index only after the family has supplied all middle objects, making
 the ordered-limit lift explicit rather than hiding it in a theorem-local
 choice.
 
+The backward side now has a matching `CSK10IndexedGB1Receiver`. It retains the
+GB1 ratio, the rate `o(1)` residual, and the per-index slow-receiver/rate
+budgets, then constructs `CSK10BackwardRequirement` directly from each paid
+route. Its `toIntermediateFamily` therefore feeds the named middle object
+without allowing a second normalization or an unrelated witness.
+
 The common-quantifier weld is now explicit as
 `CSK10UniformP33Producer`. It requires one positive `deltaG` below every
 index-local P33 floor and pays moving-mark, normalization, and asymptotic
