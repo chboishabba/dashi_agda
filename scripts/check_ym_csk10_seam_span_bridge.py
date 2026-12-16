@@ -71,6 +71,16 @@ rectangle_defect = score[1][1] - score[1][0] - score[0][1] + score[0][0]
 check(rectangle_defect == Q(-5, 21))
 check(rectangle_defect != 0)
 
+# The physical receiver must remain a two-step same-object chain.  A direct
+# effectiveCost <= E premise would erase the GB3 dual norm and is rejected by
+# this explicit rational witness.
+effective_cost = Q(7, 3)
+g_norm_sq = Q(3)
+physical_cost = Q(4)
+check(effective_cost <= g_norm_sq)
+check(g_norm_sq <= physical_cost)
+check(effective_cost <= physical_cost)
+
 # This is the exact logical boundary used by the Lean bridge: the weak
 # multiplier-span statement is not the stronger conditional score statement.
 lean_root = Path(__file__).resolve().parents[1].parent / "dashi_lean4"
