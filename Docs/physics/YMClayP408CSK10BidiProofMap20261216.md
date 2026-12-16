@@ -101,6 +101,13 @@ budget. The exact route composition is now shared
 with the P33 branch; the physical far-band share and its uniform positive
 coefficient remain an open producer premise.
 
+The primary TG141 feature branch now has the matching
+`CSK10UniformSameObjectFeatureProducer`. Its common coefficient is below every
+local signed-centered `(delta - remainder)` floor, and its route carries the
+ordered-limit residual into the same paid normalization. The dedicated
+`.uniformFeature` constructor prevents the family from silently reverting to
+an index-local feature coefficient; the physical common reserve is still open.
+
 Its concrete Agda source owner is now identified: the uniform selected-
 minimizer joint producer supplies a same-background extraction core and a
 uniform selected-region enclosure, and the certified owner module converts

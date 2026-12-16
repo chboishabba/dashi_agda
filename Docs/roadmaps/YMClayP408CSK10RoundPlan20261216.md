@@ -135,6 +135,13 @@ The same regression covers both uniform route constructors. This closes the
 fallback quantifier and dispatch surface, including its ordered-limit `o(1)`
 residual, not the physical far-band-share estimate.
 
+The TG141 same-object feature branch now has the corresponding
+`CSK10UniformSameObjectFeatureProducer`: it transports one common net
+signed-centered coefficient through `.uniformFeature`, while retaining the
+literal `D` and the ordered-limit residual. This completes the uniform route
+surface for the primary feature, Ward/span, far-band, and direct-P33
+alternatives; it does not supply any of their common physical reserves.
+
 The Ward constants are also exposed in their source-faithful scaling. The
 sibling Lean record `CSK10WardFrameRelativeData` and
 [`check_ym_csk10_ward_frame_scaling.py`](../../scripts/check_ym_csk10_ward_frame_scaling.py)

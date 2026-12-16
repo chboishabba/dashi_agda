@@ -20,6 +20,7 @@ assert "toPaidRouteFamily" in source
 assert "| p33 (w : CSK10P33ForwardData)" in lean.parent.joinpath("P408CSK10Bidi.lean").read_text(encoding="utf-8")
 assert "| uniformP33 (w : CSK10P33ForwardData)" in lean.parent.joinpath("P408CSK10Bidi.lean").read_text(encoding="utf-8")
 assert "| uniformFarBand (w : CSK10FarBandData)" in lean.parent.joinpath("P408CSK10Bidi.lean").read_text(encoding="utf-8")
+assert "| uniformFeature (w : CSK10SameObjectFeatureVisibilityData)" in lean.parent.joinpath("P408CSK10Bidi.lean").read_text(encoding="utf-8")
 assert "structure CSK10IndexedP33Family" in source
 assert "CSK10IndexedP33Family.toPaidRouteFamily" in source
 assert "indexedP33FamilyProducesSameWitness" in source
@@ -43,6 +44,10 @@ assert "uniformLocalDelta : ∀ i, deltaG ≤ family.localDelta i" in source
 assert "def CSK10UniformFarBandProducer.uniformRouteAt" in source
 assert "def CSK10UniformFarBandProducer.toPaidRouteFamily" in source
 assert "theorem CSK10UniformFarBandProducer.contradictsBackward" in source
+assert "structure CSK10UniformSameObjectFeatureProducer" in source
+assert "uniformNetDelta : ∀ i," in source
+assert "def CSK10UniformSameObjectFeatureProducer.uniformRouteAt" in source
+assert "def CSK10UniformSameObjectFeatureProducer.toPaidRouteFamily" in source
 
 
 def check_route(D, E, delta, move, norm, rate):
@@ -117,8 +122,28 @@ shrinking_far = (Q(1, 8), Q(1, 80), Q(1, 800))
 assert min(shrinking_far) > 0
 assert min(shrinking_far) < Q(1, 100)
 
+# Uniform same-object feature producer: the common net delta is below every
+# local signed-centering floor, and the ordered-limit residual is paid on the
+# same literal marked normalization.
+feature_rows = (
+    (Q(17), Q(1, 5), Q(1, 4), Q(1, 200), Q(1, 200), Q(1, 200)),
+    (Q(19), Q(3, 10), Q(2, 5), Q(1, 200), Q(1, 200), Q(1, 200)),
+)
+for D, deltaG, localNet, move, norm, asymptotic in feature_rows:
+    assert D > 0 and deltaG > 0 and localNet >= deltaG
+    assert move >= 0 and norm >= 0 and asymptotic >= 0
+    assert move + norm + asymptotic <= deltaG / 8
+    assert deltaG * D <= localNet * D
+
+# Negative control: local signed-centering visibility can remain positive
+# while its net coefficient shrinks, so pointwise positivity is insufficient.
+shrinking_feature = (Q(1, 9), Q(1, 90), Q(1, 900))
+assert min(shrinking_feature) > 0
+assert min(shrinking_feature) < Q(1, 100)
+
 print(f"{len(rows) + 2} exact indexed feature/far-band/P33/same-object route checks PASS")
 print(f"{len(uniform_rows)} exact uniform-P33 common-delta/residual checks PASS")
 print(f"{len(far_rows)} exact uniform-far-band common-delta/residual checks PASS")
+print(f"{len(feature_rows)} exact uniform-feature common-delta/residual checks PASS")
 print("common D/E/delta/residual consumer preserved; physical producers OPEN")
 

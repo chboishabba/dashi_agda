@@ -18,6 +18,7 @@ skinparam rectangle {
 component "Original Wilson family\nfinite measures and marks" as family
 component "CSK8--10 physical producer\ncomplete signed response E\nrelative to D=M+epsilon" as csk #FDE2E2
 component "P.33 true-score route\n||b_f||²/24 -> mᵀA†m\nrequires seam visibility" as score #E6F2FF
+component "Uniform feature route\ncommon net deltaG below signed reserve\nGram -> literal D, residuals paid" as feature #E6F2FF
 component "Signed Ward-frame route\nresponse² / probeVariance -> mᵀC†m\ncommon deltaG + same D budget" as ward #EAF7EA
 component "Uniform P33 route\ncommon deltaG below every local Hessian floor\nP33 bond -> literal D, residuals paid" as p33 #EAF7EA
 component "Uniform far-band route\ncommon deltaG below gain*kappa\nfar share -> literal D, residuals paid" as far #EAF7EA
@@ -36,6 +37,7 @@ component "Clay evidence compiler\nall five roles on one Y, all compact-simple G
 family --> csk : same finite Wilson object
  csk --> score : literal seam mark / score covector
 score --> bidi : net floor (delta-r)D + paid residuals
+feature --> bidi : uniform feature route / same D
 ward --> bidi : indexed Ward route / same D
 p33 --> bidi : uniform P33 route / same D
 far --> bidi : uniform far-band route / same D
