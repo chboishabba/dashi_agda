@@ -31,8 +31,10 @@ module DASHI.Physics.YangMills.BalabanBidiPhysicalTransferGapExact where
 open import Agda.Builtin.List using (List)
 open import Agda.Builtin.Nat using (Nat)
 open import Relation.Binary.PropositionalEquality using (_≡_; refl)
-open import Data.Rational.Base as ℚ using (ℚ; 0ℚ; _≤_; _<_; _-_; _+_)
+open import Data.Rational.Base as ℚ using
+  (ℚ; 0ℚ; 1ℚ; _≤_; _<_; _-_; _+_; _*_; _/_)
 import Data.Rational.Properties as ℚP
+import Data.Rational.Tactic.RingSolver as ℚRing
 
 open import DASHI.Physics.YangMills.CompactLieProofLevel
 import DASHI.Physics.YangMills.BalabanP33TerminalScaleGapPullbackExact as Pullback
@@ -167,14 +169,35 @@ record TerminalMinusLossBidiInput : Set₁ where
         (lossesAt cutoff)
 
     -- Same terminal scale, same physical gap, and the exact loss encoding.
-    pullbackMatchesTerminalMinusLoss : ∀ cutoff →
+    -- This is the closed-form scalar identity, not an opaque positivity
+    -- assumption.  The first term pays the loss of terminal-gap scaling; the
+    -- second is the existing discounted list budget.
+    totalLossMatchesClosedForm : ∀ cutoff →
+      Terminal.totalLossAt terminalMinusLoss cutoff
+      ≡ (1ℚ - Pullback.discountFactor
+          (Pullback.listLength (lossesAt cutoff)))
+          * Terminal.terminalGapAt terminalMinusLoss cutoff
+        + Pullback.discountedLossBudget (lossesAt cutoff)
+
+open TerminalMinusLossBidiInput public
+
+pullbackMatchesTerminalMinusLoss :
+  (data : TerminalMinusLossBidiInput) → ∀ cutoff →
       Terminal.terminalGapAt terminalMinusLoss cutoff
         - Terminal.totalLossAt terminalMinusLoss cutoff
       ≡ Pullback.pullBackGap
         (Terminal.terminalGapAt terminalMinusLoss cutoff)
         (lossesAt cutoff)
-
-open TerminalMinusLossBidiInput public
+pullbackMatchesTerminalMinusLoss data cutoff
+  rewrite
+    Pullback.pullBackGapClosedForm
+      (Terminal.terminalGapAt (terminalMinusLoss data) cutoff)
+      (lossesAt data cutoff)
+  rewrite totalLossMatchesClosedForm data cutoff
+  = ℚRing.solve-∀
+      (Terminal.terminalGapAt (terminalMinusLoss data) cutoff)
+      (Pullback.discountFactor (Pullback.listLength (lossesAt data cutoff)))
+      (Pullback.discountedLossBudget (lossesAt data cutoff))
 
 terminalMinusLossBidi :
   TerminalMinusLossBidiInput → BidiPhysicalTransferGap
