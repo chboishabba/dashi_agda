@@ -12,6 +12,19 @@ DOI 10.1103/PhysRevD.10.2445; Luescher, Nucl. Phys. B 180 (1981),
 DOI 10.1007/BF01614090.  The contract below is a DASHI extension.
 """
 from fractions import Fraction as Q
+from pathlib import Path
+
+
+signed_center = (Path(__file__).resolve().parents[1].parent /
+                 "dashi_lean4/YangMills/CSK10/P408CSK10SignedCenter.lean")
+source = signed_center.read_text(encoding="utf-8")
+for marker in (
+    "structure CSK10PhysicalBridge",
+    "DIsLiteralMarkedNormalization",
+    "residualBudget",
+    "relativeSignedBound : ∀ i",
+):
+    assert marker in source
 
 
 def physical_requirement(D, delta, moving_residual, normalization_residual,
