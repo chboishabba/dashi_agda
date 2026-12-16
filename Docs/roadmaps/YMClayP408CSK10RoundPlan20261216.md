@@ -117,6 +117,16 @@ route and its backward threshold consume `deltaG` itself rather than silently
 falling back to an index-local delta. A separate uniform residual budget is
 required at the same boundary.
 
+The Ward constants are also exposed in their source-faithful scaling. The
+sibling Lean record `CSK10WardFrameRelativeData` and
+[`check_ym_csk10_ward_frame_scaling.py`](../../scripts/check_ym_csk10_ward_frame_scaling.py)
+implement the exact implication
+`response ≥ αD`, `probeVariance ≤ βD`, and
+`response² ≤ effectiveCost·probeVariance` ⇒
+`effectiveCost ≥ (α²/β)D`. The former response-normalized route is a special
+case. This removes a hidden rescaling assumption; the complete CSK10 seam
+score must still be identified with the same Ward span.
+
 ## Latest PR owner audit
 
 The local remote ref `origin/pr/1589` was inspected without pulling or

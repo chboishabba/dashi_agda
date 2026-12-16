@@ -230,6 +230,13 @@ The route projection also now consumes the common `deltaG` directly through
 the backward receiver with index-local deltas. The moving-mark and
 normalization budget is required against that same common delta.
 
+The Ward conversion is recorded in its general form as well: the diagonal
+response and local probe Gram have separate constants `alpha` and `beta`, so
+the effective-cost floor is `(alpha^2/beta)D`. The exact scaling regression
+passes. No normalization by the response is silently assumed; the missing
+step remains identification of the complete CSK10 seam score with this Ward
+span on the moving witness.
+
 ## Backward edge
 
 The GB1 receiver supplies the slow-witness asymptotic
