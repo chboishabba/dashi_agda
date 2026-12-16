@@ -228,10 +228,7 @@ module _
 
   record OriginalWilsonRealTerminalBidiInput : Set₁ where
     field
-      sourceAt :
-        ∀ cutoff →
-        OriginalWilsonRealResponseIdentification
-          (OriginalState cutoff) (OriginalMark cutoff)
+      selectedMark : ∀ cutoff → OriginalMark cutoff
 
       terminalGapAt : Nat → ℚ
       lossesAt : Nat → List ℚ
@@ -296,10 +293,12 @@ module _
     Bidi.backwardFloorAt (originalWilsonRealTerminalBidi data)
 
   -- No constructor is supplied for `OriginalWilsonRealTerminalBidiInput`.
-  -- Its missing fields are exactly the physical producer theorem: the real
-  -- transfer-feature/curl identification, same-witness M+epsilon reserve,
-  -- and scalar transport into the terminal floor.  Once inhabited, the
-  -- terminal consumer is discharged by the two projections above.
+  -- Its selected mark is interpreted through the fixed actual source
+  -- response `originalWilsonRealOneMark`; its missing quantitative fields are
+  -- exactly the physical producer theorem: the real transfer-feature/curl
+  -- identification, same-witness M+epsilon reserve, and scalar transport
+  -- into the terminal floor.  Once inhabited, the terminal consumer is
+  -- discharged by the two projections above.
 
   realMarkedCarrierLevel : ProofLevel
   realMarkedCarrierLevel = conditional

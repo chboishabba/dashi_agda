@@ -1792,8 +1792,10 @@ terminal consumer itself is not reopened.  The indexed
 `originalWilsonRealTerminalBidi` constructor now make that direction
 explicit: one object carries the source family, scalar transport, forward
 floor, and backward pullback floor, and projects both terminal edges.  Its
-fields remain the physical producer obligation rather than an assumed
-inhabitant.
+selected mark is interpreted through the fixed actual
+`originalWilsonRealOneMark` response, preventing a response-family swap.  Its
+remaining quantitative fields are the physical producer obligation rather
+than an assumed inhabitant.
 
 ## Scalar-domain audit of the typed handoff — 17 December 2026
 
