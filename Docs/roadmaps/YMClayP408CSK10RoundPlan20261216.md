@@ -561,7 +561,9 @@ response by congruence from the pointwise insertion equality. This removes a
 duplicate response premise. It is a stricter, source-shaped input to the
 existing route. `CSK10TypedPhysicalSpanBridge` now carries that identification
 together with the Ward/Gram quantities, literal `D`, physical `E`, `delta`,
-and both residuals; its `forwardFloor` and `paidForwardFloor` feed the same
+`M`, `epsilon`, and both residuals. It requires the explicit same-object
+identities `D = normalization` and `normalization = M + epsilon`, plus
+`epsilon ≥ 0`; its `forwardFloor` and `paidForwardFloor` feed the same
 relative consumer. It is intentionally not wired as a completed physical
 producer until an owner supplies these fields on the moving Wilson witness.
 

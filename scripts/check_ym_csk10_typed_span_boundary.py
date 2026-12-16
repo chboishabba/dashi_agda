@@ -56,7 +56,12 @@ for marker in (
     "theorem CSK10TypedResponseIdentification.sameResponse",
     "structure CSK10TypedPhysicalSpanBridge",
     "identification : CSK10TypedResponseIdentification State Mark",
+    "M : ℝ",
+    "epsilon : ℝ",
+    "epsilonNonnegative : 0 ≤ epsilon",
+    "normalizationIsMPlusEpsilon : normalization = M + epsilon",
     "responseMatchesIdentification : response = identification.response",
+    "theorem CSK10TypedPhysicalSpanBridge.literalDIsMPlusEpsilon",
     "remainderIdentity :",
     "deltaIdentity : delta = alpha ^ 2 / beta",
     "def CSK10TypedPhysicalSpanBridge.toRelativeData",
@@ -66,6 +71,7 @@ for marker in (
     "uniformDelta : ∀ i, deltaG ≤ (family i).delta",
     "uniformPaidResidual : ∀ i",
     "theorem CSK10UniformTypedPhysicalSpanProducer.forwardFloor",
+    "theorem CSK10UniformTypedPhysicalSpanProducer.literalDIsMPlusEpsilon",
     "theorem CSK10UniformTypedPhysicalSpanProducer.paidForwardFloor",
     "def CSK10TypedPhysicalSpanBridge.toLegacyBridge",
     "scoreInElementaryPlaquetteSpan :=",
@@ -92,6 +98,21 @@ for delta_g, local_delta, moving, normalization, D, E in rows:
     assert delta_g * D <= local_delta * D <= E
     assert delta_g * D - (moving + normalization) * D <= E
 
+# The literal marked normalization is now explicit in the typed object.  This
+# is the exact M+epsilon weld consumed by the backward edge, not a comment or
+# an equality inferred from unrelated source quantities.
+literal_rows = (
+    (Q(7, 4), Q(1, 4), Q(2)),
+    (Q(11, 6), Q(1, 6), Q(2)),
+)
+for M, epsilon, D in literal_rows:
+    assert epsilon >= 0
+    assert D == M + epsilon
+
+# Negative control: a positive epsilon and a plausible M do not identify D
+# without the explicit same-object normalization equality.
+assert Q(2) != Q(7, 4) + Q(1, 2)
+
 # Pointwise positive local deltas do not imply a positive common delta.
 shrinking = (Q(1, 10), Q(1, 100), Q(1, 1000))
 assert min(shrinking) > 0 and min(shrinking) < Q(1, 100)
@@ -104,5 +125,7 @@ print("required typed replacement: state, mark basis, coefficients, and")
 print("same-object score/insertion equality tied to the literal D and E")
 print("typed replacement surface added in P408CSK10TypedSpan.lean")
 print("indexed common-delta and paid-residual arithmetic PASS")
+print("literal D=M+epsilon identity and nonnegative epsilon PASS")
+print("negative control: M and epsilon alone do not identify literal D")
 print("negative control: pointwise positive deltas need not be uniform")
 print("status: span route OPEN; no physical reserve promoted")
