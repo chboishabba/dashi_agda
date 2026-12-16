@@ -1820,3 +1820,18 @@ far-band share. The current Lean far-band record remains conditional because
 no original Wilson constructor supplies `uniformLocalDelta` and its common
 residual budget. Both alternatives therefore feed the same P.408 backward
 edge, and neither is promoted by finite algebra alone.
+
+## Relevant branch sweep — 16 December 2026
+
+A targeted `git grep` was run over the current local refs
+`agent/ym-mass-gap-route-current-eq119`,
+`research/ym-route-s-r320-direct-mass-gap-20261030`,
+`agent/ym-p408-physical-cell-determinant-20261209`,
+`agent/ym-p3-certified-core-extraction`,
+`agent/ym-p33-projected-hamiltonian-domain`, and
+`agent/ym-terminal-wire-failclosed-repair`. Each branch retains
+`physicalSelectedPlaquetteIntervalConstructed = false` and none contains an
+inhabited `uniformLocalDelta`, `PhysicalWilsonToSameWitnessGram`, or
+`signedResponseToPhysicalGapAt` producer. This confirms that the open field is
+not an unmerged branch artifact; it is the actual source theorem still needed
+by the shared forward/intermediate/backward construction.
