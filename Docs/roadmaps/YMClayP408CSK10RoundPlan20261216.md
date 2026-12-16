@@ -161,18 +161,17 @@ the same-witness consumer. Clay's official scope reference is
 [Jaffe--Witten, Yang--Mills existence and mass gap]
 (https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf).
 
-## Checkout evidence correction
+## Recovered GB3 same-witness owner
 
-The named `YMClayP408GB3SameWitness20261215` document is absent from this
-checkout. The TG141 and TG142 source surfaces are recoverable in repository
-history: TG141 is commit `5a58e8d0ef` (`YMClayP408OverlapLoopGram20261214.md`
-and `scripts/check_ym_overlap_loop_gram.py`); TG142 is commit
-`41eb2c580d` (`YMClayP408ReflectedResponse20261214.md` and its crossing
-checkers). Their own conclusions leave the uniform physical reserve open.
-The current CSK10 scripts and the replayed historical checkers establish exact
-finite identities and negative controls; none provides the missing uniform
-producer. This correction distinguishes recoverable prior art from an
-inhabited same-object theorem.
+The recovered owner is now linked as
+[`YMClayP408GB3SameWitness20261215.md`](../physics/YMClayP408GB3SameWitness20261215.md).
+Its exact dual construction uses the original overlap law and proves
+`E ≥ ‖g_J‖²` for the same physical response. The executable regression is
+[`check_ym_gb3_same_witness.py`](../../scripts/check_ym_gb3_same_witness.py).
+TG141 remains recoverable at commit `5a58e8d0ef` and TG142 at commit
+`41eb2c580d`; their common conclusion is unchanged: the uniform lower bound
+`‖g_J‖² ≥ δ_G D − rD` on the literal moving witness is still open. This is
+substantive forward-edge progress, but it is not a positive reserve by itself.
 
 ## External proof-source audit
 
