@@ -783,3 +783,156 @@ innovationEnergyCross : (g p q x y : ℚ) →
   g * (p + x) * (q + y) - g * p * q
   ≡ g * p * y + g * x * q + g * x * y
 innovationEnergyCross g p q x y = R.solve-∀ g p q x y
+
+
+-- Opposed control histories: b is the identical reference port, e the
+-- even field residual, o the odd field residual. Twice the even work
+-- contrast avoids division. Quadratic observation is NOT nonlinear flow.
+sourceParityEvenTwice : (a b e o h : ℚ) →
+  h * ((b + e + o) * (a + a - (b + e + o))
+     + (b + e - o) * (a + a - (b + e - o))
+     - (b * (a + a - b) + b * (a + a - b)))
+  ≡ (h + h) * ((a - b + (a - b)) * e - e * e - o * o)
+sourceParityEvenTwice a b e o h = R.solve-∀ a b e o h
+
+sourceParityOddTwice : (a b e o h : ℚ) →
+  h * ((b + e + o) * (a + a - (b + e + o))
+     - (b + e - o) * (a + a - (b + e - o)))
+  ≡ (h + h + h + h) * (a - b - e) * o
+sourceParityOddTwice a b e o h = R.solve-∀ a b e o h
+
+receiverParityEvenTwice : (b e o h : ℚ) →
+  h * ((b + e + o) * (b + e + o) + (b + e - o) * (b + e - o)
+       - (b * b + b * b))
+  ≡ (h + h) * ((b + b) * e + e * e + o * o)
+receiverParityEvenTwice b e o h = R.solve-∀ b e o h
+
+receiverParityOddTwice : (b e o h : ℚ) →
+  h * ((b + e + o) * (b + e + o) - (b + e - o) * (b + e - o))
+  ≡ (h + h + h + h) * (b + e) * o
+receiverParityOddTwice b e o h = R.solve-∀ b e o h
+
+-- Even work can be nonzero for a purely odd field perturbation.
+-- This identity isolates the observation-only contribution.
+receiverLinearObservationEvenTwice : (b o h : ℚ) →
+  h * ((b + o) * (b + o) + (b - o) * (b - o) - (b * b + b * b))
+  ≡ (h + h) * o * o
+receiverLinearObservationEvenTwice b o h = R.solve-∀ b o h
+
+
+-- Matched midpoint defect on the SAME baseline pencil.
+-- h is half the step; f,g are already duration-weighted forces.
+-- This scalar entry identity lifts by finite matrix-row summation.
+-- No stability, inverse norm, physical admission or nonlinear gain claim.
+midpointFeedbackDefect : (m a dm da h x y b c f g : ℚ) →
+  (m - h * a) * (y - c) - (m + h * a) * (x - b)
+    - (f - g + h * da * (x + y) - dm * (y - x))
+  ≡ ((m + dm) * (y - x) - h * (a + da) * (x + y) - f)
+    - (m * (c - b) - h * a * (b + c) - g)
+midpointFeedbackDefect m a dm da h x y b c f g =
+  R.solve-∀ m a dm da h x y b c f g
+
+-- The post-remap endpoint difference must not be substituted for the
+-- midpoint equation's pre-remap velocity.
+feedbackEndpointRemap : (y c u v : ℚ) →
+  (y - c) + ((u - y) - (v - c)) ≡ u - v
+feedbackEndpointRemap y c u v = R.solve-∀ y c u v
+
+
+-- The donor split is an equality on the original oriented edge.
+-- d must be supplied as the absolute magnitude of f by the consumer;
+-- no false smooth derivative is inferred at f = 0.
+donorSplitScaled : (f d a b : ℚ) →
+  (f + d) * a + (f - d) * b
+  ≡ f * (a + b) + d * (a - b)
+donorSplitScaled f d a b = R.solve-∀ f d a b
+
+-- Exact first-order product plus the paid quadratic remainder for a
+-- fixed donor branch. With f = 0 the directional donor is selected
+-- by the sign of the increment, not by differentiating |f| as smooth.
+donorProductResidual : (f df a da : ℚ) →
+  (f + df) * (a + da) - f * a
+  ≡ df * a + f * da + df * da
+donorProductResidual f df a da = R.solve-∀ f df a da
+
+-- Shared mean/difference reopens the two directed payloads before
+-- any unsigned observation; distinct donors can have the same net flux.
+donorMeanDifferenceScaled : (f d a b : ℚ) →
+  (f * (a + b) + d * (a - b)) + (f * (a + b) - d * (a - b))
+  ≡ (f + f) * (a + b)
+donorMeanDifferenceScaled f d a b = R.solve-∀ f d a b
+
+-- Exact derivative polynomial of the EOS energy scalar at the
+-- reference point after clearing the positive inventory denominator:
+-- u changes with inventory and entropy on their original common cell.
+-- The actual exponential EOS and positive domain are separate owners.
+eosLogEnergyNumerator : (c n e dn de : ℚ) →
+  ((c + 1ℚ) * n - e) * dn + n * de
+  ≡ (c + 1ℚ) * n * dn - e * dn + n * de
+eosLogEnergyNumerator c n e dn de = R.solve-∀ c n e dn de
+
+
+-- Full midpoint directional expansion in one original scalar row.
+-- h is half the original step duration. The remainder is an actual
+-- product of the changes in M/A and in endpoint coordinates, not an
+-- invented quadratic field observation. Sum common indexed rows for
+-- the matrix version; the nonlinear pressure and donor branch remain
+-- the separately retained physical owners.
+midpointDirectionalProductRemainder :
+  (m a dm da h x y dx dy : ℚ) →
+  (((m + dm) * ((y + dy) - (x + dx))
+      - h * (a + da) * ((y + dy) + (x + dx)))
+     - (m * (y - x) - h * a * (y + x)))
+     - (m * (dy - dx) + dm * (y - x)
+        - h * (a * (dy + dx) + da * (y + x)))
+  ≡ dm * (dy - dx) - h * da * (dy + dx)
+midpointDirectionalProductRemainder m a dm da h x y dx dy =
+  R.solve-∀ m a dm da h x y dx dy
+
+-- Same original signed-work pair, including the mixed residual that
+-- survives when both source and field midpoint are varied.
+sourceWorkMixedRemainder : (p a dp da h : ℚ) →
+  h * ((p + dp) * ((a + da) + (a + da) - (p + dp))
+      - p * (a + a - p))
+    - h * ((dp * (a + a - (p + p))) + (p + p) * da)
+  ≡ h * ((dp + dp) * da - dp * dp)
+sourceWorkMixedRemainder p a dp da h = R.solve-∀ p a dp da h
+
+
+-- The original switched nonlinear polarization uses the SAME physical
+-- Maxwell effort T^T x_mid and displacement current T (p1-p0).
+-- Four-times storage change is the discrete-gradient work plus the
+-- signed parameter-change port. No division, hidden actuator, or
+-- physical gain premise. Original dielectric donor:
+-- check_ternary_nonlinear_forward.py / SmithFilsinger dispersive work.
+nonlinearPolarizationSwitchScaled :
+  (a0 a1 p0 p1 beta : ℚ) →
+  ((a1 + a1) * p1 * p1 - (a0 + a0) * p0 * p0
+    + beta * (p1 * p1 * p1 * p1 - p0 * p0 * p0 * p0))
+  ≡ (p1 - p0) *
+       ((a0 + a1) * (p0 + p1)
+          + beta * (p0 + p1) * (p0 * p0 + p1 * p1))
+    + (a1 - a0) * (p0 * p0 + p1 * p1)
+nonlinearPolarizationSwitchScaled a0 a1 p0 p1 beta =
+  R.solve-∀ a0 a1 p0 p1 beta
+
+-- The same trace coefficient is paired on both sides of the shared
+-- source/material interface; the exchange is internal, not extra supply.
+nonlinearPolarizationTraceCancellation : (effort trace dp : ℚ) →
+  effort * (0ℚ - trace * dp) + (trace * effort) * dp ≡ 0ℚ
+nonlinearPolarizationTraceCancellation effort trace dp =
+  R.solve-∀ effort trace dp
+
+-- Signed parameter modulation must be retained in the complete energy
+-- ledger. Dissipation is not a gain from an already stored polarization.
+polarizationWholeWorkLedger :
+  (fieldStart fieldEnd materialStart materialEnd
+   source load loss relax modulation : ℚ) →
+  (fieldEnd - fieldStart + materialEnd - materialStart)
+    + load + loss + relax - source - modulation ≡
+  (fieldEnd + materialEnd) - (fieldStart + materialStart)
+    + load + loss + relax - source - modulation
+polarizationWholeWorkLedger fieldStart fieldEnd materialStart materialEnd
+                            source load loss relax modulation =
+  R.solve-∀ fieldStart fieldEnd materialStart materialEnd
+    source load loss relax modulation
