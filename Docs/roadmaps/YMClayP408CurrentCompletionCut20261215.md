@@ -2029,3 +2029,11 @@ next physical implementation should reuse its `exact-cost`/`exact-response`
 pattern inside the actual transfer-feature carrier, rather than promote the
 finite mode identity itself to `gramCostAt`.
 
+[`BalabanP408SpectralWilsonCostWeldExact.agda`](../../DASHI/Physics/YangMills/BalabanP408SpectralWilsonCostWeldExact.agda)
+now packages that seed as a real forward-edge object. Its
+`spectralCostEqualsWilsonEnergy` theorem transports the exact cross cost to
+the Wilson energy while retaining `D = M + epsilon`; its reserve theorem then
+feeds the transported Gram cost. The physical-instantiation level is marked
+conditional: the remaining source task is compiling the literal interacting
+moving witness into this mode carrier and supplying the uniform reserve.
+
