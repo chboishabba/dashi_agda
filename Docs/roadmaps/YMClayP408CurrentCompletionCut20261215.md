@@ -1548,6 +1548,31 @@ The new checker lane exercises the reduction with 20 exact rational controls.
 It does not prove either inequality for the Wilson family, so the P0 field
 and both Clay flags remain open/false.
 
+## PM27-to-Ward weld audit — 17 December 2026
+
+The existing PM27 source owner was checked as a possible inhabitant of the
+Ward-frame middle. Its exact last-passage calculation gives a signed
+`log(2)` contribution after the complete original Ward assembly, with the
+literal denominator and moving marks retained on its stated fixed endpoint
+scope. That is a real signed physical payment.
+
+It is not yet the required same-witness Gram certificate. The missing
+identification is an inequality on the same late Wilson object of the form
+
+`alpha D <= response`,
+
+together with the matching `probeVariance <= beta D` bound, where the response
+must be the same conditional seam/Gram response used by TG141 and the
+normalization must remain `D = M + epsilon`. PM27 explicitly leaves the
+remaining non-large-escape sector and the common L5 constant open, so its
+`log(2)` integral cannot be relabelled as `mᵀ C†m >= delta D`.
+
+This audit closes a route-selection ambiguity and prevents a false bidi weld;
+it does not add a new prerequisite theorem. The next physical task is the
+single source-level identification from PM27’s assembled signed response to
+the TG141 Ward/Gram cost, including the residual budget. Both Clay flags
+remain false.
+
 ## CP4 isotropic endpoint audit — 16 December 2026
 
 The apparent `13/60` shortcut was checked directly against
