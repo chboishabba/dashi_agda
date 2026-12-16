@@ -1764,3 +1764,17 @@ The next source leaf is consequently the uniform certified owner enclosure on
 the selected physical carrier, including the common normalization, moving
 marks, and residual budget. This audit rules out promoting a declaration or
 finite checker as the P0 estimate and leaves both Clay flags false.
+
+## Reusable Lean proof-search gate — 18 December 2026
+
+The sibling local checker `../dashi_lean4/scripts/check_p408_lean_local.sh`
+now accepts `--search`. It builds only the three required local objects,
+quarantines generated objects outside the checkout, and runs Lean's
+`exact?` against the three current bidi joins. Lean finds
+`CSK10PhysicalInsertionSpanBridge.effectiveCostToPhysical`,
+`CSK10TypedResponseIdentification.sameResponse`, and
+`CSK10TypedPhysicalSpanBridge.literalDIsMPlusEpsilon`. The command is a
+repeatable discovery/regression gate, not a physical certificate: it cannot
+inhabit the missing Wilson-family reserve. The full `--dependents` replay also
+passes with only existing linter warnings. The helper change is committed in
+the sibling repository at `1ec371cc0`.
