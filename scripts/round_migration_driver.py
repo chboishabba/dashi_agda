@@ -365,6 +365,7 @@ def main() -> int:
     if args.cleanup_acceptance:
         _run(args.repo_root.resolve(), ["scripts/round_cleanup_acceptance.py"])
         return 0
+    args = parser.parse_args()
     if args.mechanical_cleanup:
         command = [
             "scripts/round_migration_repository_cleanup.py",
@@ -377,6 +378,9 @@ def main() -> int:
     if args.tidy_search:
         print(json.dumps({"search_filters_changed": tidy_search(args.repo_root.resolve()),
                           "proof_files_changed": 0, "agda_invoked": False}, indent=2))
+        return 0
+            command.append("--apply")
+        _run(args.repo_root.resolve(), command)
         return 0
     if args.auto:
         args.promote_terminal_exact = True

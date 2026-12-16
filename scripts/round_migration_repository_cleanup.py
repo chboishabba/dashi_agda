@@ -57,6 +57,20 @@ def build_inventory(root: Path, index=None) -> dict:
                 live_consumers.setdefault(dependency, set()).add(module)
             if dependency in index.module_to_record and dependency not in seen:
                 stack.append(dependency)
+    seen: set[tuple[str, str]] = set()
+    stack = [(module, module) for module in index.module_to_record if module not in historical]
+    while stack:
+        module, origin = stack.pop()
+        visit = (module, origin)
+        if visit in seen:
+            continue
+        seen.add(visit)
+        for dependency in index.direct_imports.get(module, ()):
+            if dependency in historical:
+                live_historical.add(dependency)
+                live_consumers.setdefault(dependency, set()).add(origin)
+            if dependency in index.module_to_record:
+                stack.append((dependency, origin))
     rows = []
     for module in sorted(historical):
         record = index.module_to_record[module]
@@ -196,6 +210,31 @@ def run_existing_safe_stages(root: Path) -> dict:
         "stdout_tail": completed.stdout[-2000:],
         "stderr_tail": completed.stderr[-2000:],
     }
+def apply_quarantine(root: Path, inventory: dict, quarantine: Path) -> list[dict]:
+    quarantine.mkdir(parents=True, exist_ok=True)
+    applied = []
+    for row in inventory["modules"]:
+        if not row["closed_historical_island"]:
+            continue
+        source = root / row["path"]
+        if not source.is_file() or source_hash(source) != row["sha256"]:
+            applied.append({"module": row["module"], "status": "stale-source-skipped"})
+            continue
+        destination = quarantine / row["path"]
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        if destination.exists():
+            applied.append({"module": row["module"], "status": "quarantine-collision-skipped"})
+            continue
+        shutil.move(str(source), str(destination))
+        applied.append({
+            "module": row["module"],
+            "status": "quarantined",
+            "source": row["path"],
+            "quarantine": str(destination.relative_to(root)),
+            "sha256": row["sha256"],
+            "rollback": f"move {destination} {source}",
+        })
+    return applied
 
 
 def main() -> int:
@@ -228,6 +267,10 @@ def main() -> int:
         applied, fresh_gate = apply_quarantine(root, inventory, quarantine_path)
     else:
         applied, fresh_gate = [], {"status": "skipped", "reason": "existing-stage-failure"}
+    if args.apply:
+        update_rgignore(root, filter_report, Path(".rgignore"))
+    quarantine_path = args.quarantine if args.quarantine.is_absolute() else root / args.quarantine
+    applied = apply_quarantine(root, inventory, quarantine_path) if args.apply else []
     receipt = {
         "schema_version": 1,
         "purpose": "checkpointed repository-wide mechanical cleanup receipt",

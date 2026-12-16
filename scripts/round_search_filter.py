@@ -52,6 +52,22 @@ def _evidence(root: Path, index) -> list[dict]:
             "path": str(path.relative_to(root)),
             "pattern": str(path.relative_to(root)) + "/",
             "reason": KNOWN_GENERATED_DIRS[path.name],
+    for current, directories, names in os.walk(root):
+        current_path = Path(current)
+        directories[:] = sorted(directories)
+        name = current_path.name
+        if name not in KNOWN_GENERATED_DIRS:
+            continue
+        # One evidence row per generated root. Do not repeatedly rescan nested
+        # generated directories such as every .dashi receipt subtree.
+        directories[:] = []
+        files = [current_path / item for item in names]
+        agda_files = [item for item in files if item.suffix == ".agda"]
+        imported = sorted(str(item.relative_to(root)) for item in files if item.resolve() in imported_paths)
+        rows.append({
+            "path": str(current_path.relative_to(root)),
+            "pattern": str(current_path.relative_to(root)) + "/",
+            "reason": KNOWN_GENERATED_DIRS[name],
             "file_count": len(files),
             "agda_file_count": len(agda_files),
             "imported_source_paths": imported,
