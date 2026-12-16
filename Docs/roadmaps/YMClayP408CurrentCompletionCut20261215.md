@@ -2103,6 +2103,17 @@ cannot discharge the identity with an unrelated rational form. Its remaining
 field is exactly the transfer-feature/physical-Hessian intertwining equality,
 plus the literal moving-normalization and residual budget.
 
+The bridge is now also composed over the cutoff index by
+`IndexedPhysicalWilsonP408Calibration` and
+`indexedPhysicalWilsonReserveAt`. This compiler feeds the existing
+`PhysicalWilsonReserveCalibration` without changing carriers: each cutoff
+retains its physical feature calibration, `gramCostAt`, Wilson quadratic,
+normalization, and residual fields, and the exact finite feature identity is
+used to derive `gramIsPhysicalWilsonAt`. This is a real reduction of the
+indexed forward edge. The record remains intentionally uninhabited until the
+actual transfer-feature/Hessian intertwining and uniform physical margin data
+are supplied; no physical P0 flag is promoted by this composition alone.
+
 ### Existing spectral seed for the missing weld — 16 December 2026
 
 [`YMOverlapCrossTransport.agda`](../../DASHI/Physics/YangMills/YMOverlapCrossTransport.agda)

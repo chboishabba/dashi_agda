@@ -35,7 +35,8 @@ module DASHI.Physics.YangMills.BalabanP408WilsonFeatureGramIdentificationExact w
 ------------------------------------------------------------------------
 
 open import Agda.Builtin.Equality using (_≡_)
-open import Data.Rational.Base using (ℚ)
+open import Agda.Builtin.Nat using (Nat)
+open import Data.Rational.Base using (ℚ; 0ℚ; _-_; _*_; _≤_)
 open import Relation.Binary.PropositionalEquality using (sym; trans)
 
 open import DASHI.Physics.YangMills.CompactLieProofLevel
@@ -46,6 +47,7 @@ import DASHI.Physics.YangMills.BalabanKKTGramPseudoinversePositiveExact as Posit
 import DASHI.Physics.YangMills.BalabanSelectedVariationKKTMultiplierExact as Stationary
 import DASHI.Physics.YangMills.BalabanP33PhysicalSU2FiniteCoordinatesExact as Coordinates
 import DASHI.Physics.YangMills.BalabanP33PhysicalSU2MatrixCoercivityExact as WilsonMatrix
+import DASHI.Physics.YangMills.BalabanP408PhysicalWilsonReserveReductionExact as Reserve
 
 record WilsonFeatureGramCalibration (Multiplier : Set) : Set₁ where
   field
@@ -164,8 +166,80 @@ physicalFeatureGramCostIsWilsonHessianEnergy data =
     (featureGramCostIsWilsonQuadratic (finiteCalibration data))
     (calibrationQuadraticIsPhysicalHessian data)
 
+------------------------------------------------------------------------
+-- Indexed same-witness compiler.
+------------------------------------------------------------------------
+
+-- This is the smallest common surface that can feed the reserve reduction.
+-- Every cutoff carries its own physical feature calibration, while the
+-- normalization and residual ledger remain indexed on that same family.  The
+-- record is intentionally an input contract: it does not manufacture the
+-- transfer-feature/Hessian identification or the relative residual bound.
+record IndexedPhysicalWilsonP408Calibration (Multiplier : Set) : Set₁ where
+  field
+    featureAt : Nat → PhysicalWilsonFeatureGramCalibration Multiplier
+
+    grossMargin physicalFloor : ℚ
+    markedNormalizationAt residualAt gramCostAt : Nat → ℚ
+
+    grossMarginNonnegative : 0ℚ ≤ grossMargin
+    physicalFloorDominatesGross : grossMargin ≤ physicalFloor
+    markedNormalizationNonnegative :
+      ∀ cutoff → 0ℚ ≤ markedNormalizationAt cutoff
+    residualNonnegative : ∀ cutoff → 0ℚ ≤ residualAt cutoff
+
+    physicalFloorAt : ∀ cutoff →
+      physicalFloor * markedNormalizationAt cutoff
+      ≤ physicalWilsonQuadratic
+          (finiteCalibration (featureAt cutoff))
+
+    gramCostIsFeatureAt : ∀ cutoff →
+      gramCostAt cutoff
+      ≡ featureGramCost (finiteCalibration (featureAt cutoff))
+
+open IndexedPhysicalWilsonP408Calibration public
+
+indexedPhysicalWilsonToReserveCalibration :
+  ∀ {Multiplier : Set} →
+  IndexedPhysicalWilsonP408Calibration Multiplier →
+  Reserve.PhysicalWilsonReserveCalibration
+indexedPhysicalWilsonToReserveCalibration data = record
+  { grossMargin = grossMargin data
+  ; physicalFloor = physicalFloor data
+  ; markedNormalizationAt = markedNormalizationAt data
+  ; residualAt = residualAt data
+  ; gramCostAt = gramCostAt data
+  ; physicalQuadraticAt =
+      λ cutoff →
+        physicalWilsonQuadratic (finiteCalibration (featureAt data cutoff))
+  ; grossMarginNonnegative = grossMarginNonnegative data
+  ; physicalFloorDominatesGross = physicalFloorDominatesGross data
+  ; markedNormalizationNonnegative = markedNormalizationNonnegative data
+  ; residualNonnegative = residualNonnegative data
+  ; physicalFloorAt = physicalFloorAt data
+  ; gramIsPhysicalWilsonAt = λ cutoff →
+      trans
+        (gramCostIsFeatureAt data cutoff)
+        (featureGramCostIsWilsonQuadratic
+          (finiteCalibration (featureAt data cutoff)))
+  }
+
+indexedPhysicalWilsonReserveAt :
+  ∀ {Multiplier : Set}
+    (data : IndexedPhysicalWilsonP408Calibration Multiplier) →
+  ∀ cutoff →
+  grossMargin data * markedNormalizationAt data cutoff
+    - residualAt data cutoff
+  ≤ gramCostAt data cutoff
+indexedPhysicalWilsonReserveAt data =
+  Reserve.physicalWilsonReserveFromCalibration
+    (indexedPhysicalWilsonToReserveCalibration data)
+
 physicalWilsonFeatureGramCalibrationLevel : ProofLevel
 physicalWilsonFeatureGramCalibrationLevel = conditional
+
+indexedPhysicalWilsonP408CompilerLevel : ProofLevel
+indexedPhysicalWilsonP408CompilerLevel = machineChecked
 
 wilsonFeatureGramIdentificationLevel : ProofLevel
 wilsonFeatureGramIdentificationLevel = machineChecked
