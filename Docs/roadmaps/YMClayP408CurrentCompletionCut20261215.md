@@ -134,6 +134,26 @@ TG141/OD's complementary-arc transport and the GB3 dual/response chain as
 the preferred existing interfaces. No new CSK wrapper or alternative inverse
 theorem is warranted by this audit.
 
+## TB3 forward route selection — 16 December 2026
+
+The current ref audit found no newer physical payment beyond the owner tip
+above (`origin/master` is `ce329c2903`). The strongest route-neutral
+non-CSK10 reduction is TG143/TB1–TB3 in
+[`YMClayP408TerminalBandCut20261214.md`](../physics/YMClayP408TerminalBandCut20261214.md):
+on the original folded measure, a common compact-band share, far-band share,
+bounded physical contrast, or direct positive-part estimate is sufficient for
+the same forward floor. The reduction retains both orientations, the common
+partition, the moving marked denominator, and the slow-witness reference cap.
+
+The exact finite checks for this reduction pass, including the unbounded-moment
+negative control. The remaining physical input is now selected explicitly:
+prove one common `G`-dependent positive band/contrast floor on the actual
+fixed-smear Wilson witness, or prove the direct signed positive-part estimate.
+The existing complementary-arc Gram and GB3 chain remain the compatible
+same-witness middle/backward interfaces, but neither may be used to infer this
+floor. This is the next P0 producer target; CSK10 is supporting seam algebra
+only.
+
 
 
 ## GB6–8 follow-up — same-F OPE adapter and exact parity obstruction
