@@ -31,6 +31,8 @@ def main() -> None:
         "middleCostToGramAt",
         "record PhysicalScoreFeatureWeld",
         "physicalScoreFeatureWeldNumerator",
+        "physicalScoreFeatureWeldUsesLiteralNormalization",
+        "normalizationIsMPlusEpsilon",
     ]
     missing = [needle for needle in required if needle not in text]
     if missing:
@@ -54,10 +56,13 @@ def main() -> None:
     # One-feature score hyperfabric.  The physical score has response and
     # Gram diagonal E; OG4 supplies C <= 4E.  The floor is deliberately stored
     # in the scaled form 4*delta*D <= E so the certificate stays division-free.
-    score_cases = [(Q(1, 16), Q(3, 5), Q(2, 3)),
-                   (Q(1, 32), Q(7, 4), Q(5, 6)),
-                   (Q(1, 100), Q(9, 10), Q(11, 13))]
-    for delta, marked, energy in score_cases:
+    score_cases = [(Q(1, 16), Q(1, 2), Q(1, 10), Q(2, 3)),
+                   (Q(1, 32), Q(4, 3), Q(5, 12), Q(5, 6)),
+                   (Q(1, 100), Q(7, 13), Q(2, 13), Q(11, 13))]
+    for delta, M, epsilon, energy in score_cases:
+        marked = M + epsilon
+        assert marked == M + epsilon
+        assert epsilon >= 0
         cost = 4 * energy
         assert 4 * delta * marked <= energy
         assert cost <= 4 * energy

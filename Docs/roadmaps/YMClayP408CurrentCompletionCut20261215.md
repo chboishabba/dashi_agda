@@ -2229,6 +2229,13 @@ remaining physical obligation is specifically an inhabitant of the two edge
 fields on the literal moving witness, not another algebraic or pseudoinverse
 lemma.
 
+The score branch also carries `M`, `epsilon`, and the exact field
+`markedNormalization ≡ M + epsilon`, with the explicit projection
+`physicalScoreFeatureWeldUsesLiteralNormalization`.  Its division-free
+consequence is therefore literally
+`(delta * (M+epsilon)) * C <= response^2`; this closes the denominator
+plumbing at the shared middle without asserting the physical score floor.
+
 ### One-feature score hyperfabric — current continuation
 
 The OG4 metric comparison supplies a second bidi route. The new

@@ -247,10 +247,11 @@ bidiPhysicalWilsonP408Level = machineChecked
 -- OG4 comparison on the same moving witness; those are explicit fields.
 record PhysicalScoreFeatureWeld : Set₁ where
   field
-    delta markedNormalization energy transportCost response gram : ℚ
+    delta markedNormalization M epsilon energy transportCost response gram : ℚ
 
     deltaNonnegative : 0ℚ ≤ delta
     markedNormalizationNonnegative : 0ℚ ≤ markedNormalization
+    epsilonNonnegative : 0ℚ ≤ epsilon
     energyNonnegative : 0ℚ ≤ energy
     transportCostNonnegative : 0ℚ ≤ transportCost
 
@@ -264,6 +265,8 @@ record PhysicalScoreFeatureWeld : Set₁ where
     -- Zero cost is the only scalar range failure; a physical nonzero score
     -- must discharge this field on the actual witness.
     transportCostPositive : 0ℚ < transportCost
+
+    normalizationIsMPlusEpsilon : markedNormalization ≡ M + epsilon
 
 open PhysicalScoreFeatureWeld public
 
@@ -308,6 +311,15 @@ physicalScoreFeatureWeldNumerator data =
         (ℚP.≤-reflexive third))
   in
   ℚP.*-cancelˡ-≤-pos fourℚ combined
+
+-- The receiver sees the literal marked denominator, not an unnamed surrogate.
+-- Keeping this projection explicit prevents a later producer from proving the
+-- score inequality on M while feeding M+epsilon to the P.408 consumer.
+physicalScoreFeatureWeldUsesLiteralNormalization :
+  (data : PhysicalScoreFeatureWeld) →
+  markedNormalization data ≡ M data + epsilon data
+physicalScoreFeatureWeldUsesLiteralNormalization data =
+  normalizationIsMPlusEpsilon data
 
 physicalScoreFeatureWeldLevel : ProofLevel
 physicalScoreFeatureWeldLevel = machineChecked
