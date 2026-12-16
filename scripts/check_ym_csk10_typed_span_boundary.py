@@ -53,6 +53,14 @@ for marker in (
     "have hscore : w.span.conditionalScore = w.span.insertedScore",
     "congrArg w.responseFunctional hscore",
     "theorem CSK10TypedResponseIdentification.sameResponse",
+    "structure CSK10TypedPhysicalSpanBridge",
+    "identification : CSK10TypedResponseIdentification State Mark",
+    "responseMatchesIdentification : response = identification.response",
+    "remainderIdentity :",
+    "deltaIdentity : delta = alpha ^ 2 / beta",
+    "def CSK10TypedPhysicalSpanBridge.toRelativeData",
+    "theorem CSK10TypedPhysicalSpanBridge.forwardFloor",
+    "theorem CSK10TypedPhysicalSpanBridge.paidForwardFloor",
 ):
     assert marker in typed, marker
 
