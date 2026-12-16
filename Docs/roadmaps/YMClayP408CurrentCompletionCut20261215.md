@@ -1812,6 +1812,25 @@ or add a separately attributed real-field transport theorem with its required
 cancellation laws.  The roadmap does not treat either as present, and no
 Clay flag is promoted by the scalar audit.
 
+### GB3/OG5 owner re-audit — 17 December 2026
+
+The existing analytical owners were checked against the current source tree,
+not just their record names.  `YMClayP408GB3SameWitness20261215.md` supplies
+the same-overlap dual identities
+`E >= ||g_J||^2`, while `YMClayP408OverlapLoopGram20261214.md` supplies the
+finite signed Gram/pseudoinverse optimization and the true sum-transport
+metric.  Their exact checkers pass (`check_ym_gb3_same_witness.py`: 340;
+`check_ym_overlap_loop_gram.py`: 4686), but both documents explicitly leave
+the physical inequality
+
+`||g_J||^2 >= delta_G * D - residual * D`
+
+open on the original moving witness.  No Agda constructor or alternate branch
+in the current repository inhabits that inequality.  This confirms that the
+new real seam reserve is the correct terminal producer target; the GB3/OG5
+geometry is already paid and must not be rewrapped as a completed physical
+estimate.
+
 ## Scalar-domain audit of the typed handoff — 17 December 2026
 
 The terminal adapter is structurally ready, but its current Agda quantitative
