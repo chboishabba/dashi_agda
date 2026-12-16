@@ -2108,11 +2108,14 @@ The bridge is now also composed over the cutoff index by
 `indexedPhysicalWilsonReserveAt`. This compiler feeds the existing
 `PhysicalWilsonReserveCalibration` without changing carriers: each cutoff
 retains its physical feature calibration, `gramCostAt`, Wilson quadratic,
-normalization, and residual fields, and the exact finite feature identity is
-used to derive `gramIsPhysicalWilsonAt`. This is a real reduction of the
-indexed forward edge. The record remains intentionally uninhabited until the
-actual transfer-feature/Hessian intertwining and uniform physical margin data
-are supplied; no physical P0 flag is promoted by this composition alone.
+normalization, and residual fields. It now carries the literal
+`markedNormalizationAt = MAt + epsilonAt` equality, the four residual
+components, and their common relative budget; the exact finite feature
+identity is used to derive `gramIsPhysicalWilsonAt`. This is a real reduction
+of the indexed forward edge. The record remains intentionally uninhabited
+until the actual transfer-feature/Hessian intertwining and uniform physical
+margin data are supplied; no physical P0 flag is promoted by this composition
+alone.
 
 ### Existing spectral seed for the missing weld — 16 December 2026
 

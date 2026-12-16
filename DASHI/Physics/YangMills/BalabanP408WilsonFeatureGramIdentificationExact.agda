@@ -36,7 +36,7 @@ module DASHI.Physics.YangMills.BalabanP408WilsonFeatureGramIdentificationExact w
 
 open import Agda.Builtin.Equality using (_≡_)
 open import Agda.Builtin.Nat using (Nat)
-open import Data.Rational.Base using (ℚ; 0ℚ; _-_; _*_; _≤_)
+open import Data.Rational.Base using (ℚ; 0ℚ; _+_; _-_; _*_; _≤_)
 open import Relation.Binary.PropositionalEquality using (sym; trans)
 
 open import DASHI.Physics.YangMills.CompactLieProofLevel
@@ -181,6 +181,22 @@ record IndexedPhysicalWilsonP408Calibration (Multiplier : Set) : Set₁ where
 
     grossMargin physicalFloor : ℚ
     markedNormalizationAt residualAt gramCostAt : Nat → ℚ
+    MAt epsilonAt : Nat → ℚ
+    epsilonNonnegativeAt : ∀ cutoff → 0ℚ ≤ epsilonAt cutoff
+    literalNormalizationAt : ∀ cutoff →
+      markedNormalizationAt cutoff ≡ MAt cutoff + epsilonAt cutoff
+
+    movingMarkResidualAt normalizationResidualAt : Nat → ℚ
+    collectiveResidualAt orderedLimitResidualAt : Nat → ℚ
+    residualIdentity : ∀ cutoff →
+      residualAt cutoff ≡
+        movingMarkResidualAt cutoff + normalizationResidualAt cutoff
+        + collectiveResidualAt cutoff + orderedLimitResidualAt cutoff
+
+    residualRate : ℚ
+    residualRateBelowGross : residualRate < grossMargin
+    residualBudgetAt : ∀ cutoff →
+      residualAt cutoff ≤ residualRate * markedNormalizationAt cutoff
 
     grossMarginNonnegative : 0ℚ ≤ grossMargin
     physicalFloorDominatesGross : grossMargin ≤ physicalFloor
