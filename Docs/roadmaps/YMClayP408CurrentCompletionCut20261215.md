@@ -1787,7 +1787,13 @@ embedded rational terminal floor on the same witness.  No constructor is
 provided for that boundary.  The remaining P0 weld is therefore now the
 combined real transfer-feature/curl identification, same-witness
 `M + epsilon` reserve, and scalar transport into `forwardFloorAt`; the
-terminal consumer itself is not reopened.
+terminal consumer itself is not reopened.  The indexed
+`OriginalWilsonRealTerminalBidiInput` and
+`originalWilsonRealTerminalBidi` constructor now make that direction
+explicit: one object carries the source family, scalar transport, forward
+floor, and backward pullback floor, and projects both terminal edges.  Its
+fields remain the physical producer obligation rather than an assumed
+inhabitant.
 
 ## Scalar-domain audit of the typed handoff — 17 December 2026
 

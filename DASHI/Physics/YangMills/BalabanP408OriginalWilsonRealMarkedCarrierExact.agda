@@ -30,7 +30,7 @@ module DASHI.Physics.YangMills.BalabanP408OriginalWilsonRealMarkedCarrierExact w
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import Agda.Builtin.Nat using (Nat)
 open import Data.List.Base using (List; []; _∷_)
-open import Data.Rational.Base using (ℚ)
+open import Data.Rational.Base using (ℚ; 0ℚ)
 open import Relation.Binary.PropositionalEquality using (cong; sym; trans)
 open import DASHI.Foundations.RealAnalysisAxioms
   using (ℝ; 0ℝ; 1ℝ; _+ℝ_; _-ℝ_; _*ℝ_; _≤ℝ_; _<ℝ_; mulOneʳ;
@@ -50,6 +50,8 @@ import DASHI.Physics.YangMills.YMClayFiniteProductHaarPermutationExact as Haar
 import DASHI.Physics.YangMills.YMClaySUNProductHaarGaugeFromOneLinkExact as Bilateral
 import DASHI.Physics.Foundations.CMP119AntigravityRealGibbsDensityPositiveExact as Exp
 import DASHI.Physics.YangMills.YangMillsClayPinnedPhysicalCarriersExact as Physical
+import DASHI.Physics.YangMills.BalabanBidiPhysicalTransferGapExact as Bidi
+import DASHI.Physics.YangMills.BalabanP33TerminalScaleGapPullbackExact as Pullback
 import DASHI.Physics.YangMills.CompactLieProofLevel
 
 ------------------------------------------------------------------------
@@ -215,10 +217,89 @@ module _
       realFloorDominatesTerminal :
         embed terminalFloor ≤ℝ realPhysicalFloor
 
-  -- No constructor is supplied here.  This is the exact remaining weld from
-  -- the real original-Wilson source to the rational P.408 terminal consumer;
-  -- the reserve proof must provide it on the same witness, together with the
-  -- transfer-feature/curl identification and moving M+epsilon normalization.
+  ----------------------------------------------------------------------
+  -- Actual forward ↔ middle ↔ backward BIDI adapter.
+  ----------------------------------------------------------------------
+  --
+  -- The source family and terminal family are carried by one indexed object.
+  -- The only non-definitional input is the scalar/order transport from the
+  -- real physical floor to the rational terminal floor.  In particular, the
+  -- adapter does not copy a backward floor from a different normalization.
+
+  record OriginalWilsonRealTerminalBidiInput : Set₁ where
+    field
+      sourceAt :
+        ∀ cutoff →
+        OriginalWilsonRealResponseIdentification
+          (OriginalState cutoff) (OriginalMark cutoff)
+
+      terminalGapAt : Nat → ℚ
+      lossesAt : Nat → List ℚ
+      physicalGapAt : Nat → ℚ
+      transferChainAt : ∀ cutoff →
+        Pullback.GapTransferChain
+          (physicalGapAt cutoff) (lossesAt cutoff) (terminalGapAt cutoff)
+      strictLossBudgetAt : ∀ cutoff →
+        Pullback.discountedLossBudgetStrictlyAdmissible
+          (terminalGapAt cutoff) (lossesAt cutoff)
+
+      commonMassFloor : ℚ
+      commonMassFloorPositive :
+        0ℚ < commonMassFloor
+      realPhysicalFloorAt : Nat → ℝ
+      embed : ℚ → ℝ
+      realFloorDominatesCommon : ∀ cutoff →
+        embed commonMassFloor ≤ℝ realPhysicalFloorAt cutoff
+
+      -- This is the scalar transport theorem, not a coercion by notation.
+      realFloorToTerminalFloor : ∀ cutoff →
+        embed commonMassFloor ≤ℝ realPhysicalFloorAt cutoff →
+        commonMassFloor ≤ physicalGapAt cutoff
+
+      -- The backward edge is required for this same common floor.
+      backwardFloorAt : ∀ cutoff →
+        commonMassFloor ≤
+          Pullback.pullBackGap
+            (terminalGapAt cutoff) (lossesAt cutoff)
+
+  open OriginalWilsonRealTerminalBidiInput public
+
+  originalWilsonRealTerminalBidi :
+    OriginalWilsonRealTerminalBidiInput →
+    Bidi.BidiPhysicalTransferGap
+  originalWilsonRealTerminalBidi data = record
+    { terminalGapAt = terminalGapAt data
+    ; lossesAt = lossesAt data
+    ; physicalGapAt = physicalGapAt data
+    ; transferChainAt = transferChainAt data
+    ; strictLossBudgetAt = strictLossBudgetAt data
+    ; commonMassFloor = commonMassFloor data
+    ; commonMassFloorPositive = commonMassFloorPositive data
+    ; forwardFloorAt = λ cutoff →
+        realFloorToTerminalFloor data cutoff
+          (realFloorDominatesCommon data cutoff)
+    ; backwardFloorAt = backwardFloorAt data
+    }
+
+  originalWilsonRealTerminalForwardEdge :
+    (data : OriginalWilsonRealTerminalBidiInput) → ∀ cutoff →
+    commonMassFloor data ≤ physicalGapAt data cutoff
+  originalWilsonRealTerminalForwardEdge data =
+    Bidi.forwardFloorAt (originalWilsonRealTerminalBidi data)
+
+  originalWilsonRealTerminalBackwardEdge :
+    (data : OriginalWilsonRealTerminalBidiInput) → ∀ cutoff →
+    commonMassFloor data ≤
+      Pullback.pullBackGap
+        (terminalGapAt data cutoff) (lossesAt data cutoff)
+  originalWilsonRealTerminalBackwardEdge data =
+    Bidi.backwardFloorAt (originalWilsonRealTerminalBidi data)
+
+  -- No constructor is supplied for `OriginalWilsonRealTerminalBidiInput`.
+  -- Its missing fields are exactly the physical producer theorem: the real
+  -- transfer-feature/curl identification, same-witness M+epsilon reserve,
+  -- and scalar transport into the terminal floor.  Once inhabited, the
+  -- terminal consumer is discharged by the two projections above.
 
   realMarkedCarrierLevel : ProofLevel
   realMarkedCarrierLevel = conditional
