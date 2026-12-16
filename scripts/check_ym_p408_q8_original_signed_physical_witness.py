@@ -215,5 +215,6 @@ check(sp.Rational(1, 32) * D <= wilson_hessian,
 
 print(f"P408 Q8 original signed physical witness: {checks} exact rational checks PASS")
 print("scope: normalized original Wilson weights, moving mark, score Gram, Hessian/curl same state")
+print(f"finite tilt relative floor: {uniform_finite_floor}")
 print("finite tilt family: common positive relative floor computed from literal m^T C^dagger m / D")
 print("remaining: continuous Haar lift, cutoff-uniform floor, and signed residual control")
