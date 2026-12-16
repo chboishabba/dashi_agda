@@ -276,6 +276,16 @@ order.
 
 ### Double-check of the outstanding set
 
+The 16 December audit adds one exact transport result:
+`physicalFeatureGramCostHasP33Floor` in
+`BalabanP408WilsonFeatureGramIdentificationExact.agda` carries the existing
+physical `1/32` Hessian floor through the already-proved feature/Hessian
+equality.  Its conclusion is intentionally against the physical bond-field
+norm.  It does **not** identify that norm with the literal marked
+`M+epsilon`, nor does it identify the physical seam insertion with the KKT
+response.  Therefore it does not populate `physicalFloorAt` or
+`forwardFloorAt`; those remain the same-witness producer obligations.
+
 The audit finds no completed hidden producer in the Wilson transfer modules:
 `BalabanWilsonTransferBlockingExact` proves composition of reflection-positive
 blocks, while `BalabanTransferKernelTraceNaturalityExact` and
