@@ -133,6 +133,31 @@ check(C * C.pinv() * m == m, "response is in singular covariance range")
 dual = (m.T * C.pinv() * m)[0]
 check(dual == (z.T * C * z)[0], "pseudoinverse cost is same marked score energy")
 
+# Same-witness variational lower bound.  The probe is the literal physical
+# tangent z, rather than a separately selected coordinate direction.  For a
+# positive semidefinite score Gram C and m=C z, the finite P.408 variational
+# inequality reads
+#
+#       m^T C^dagger m >= (m^T z)^2 / (z^T C z).
+#
+# Here both numerator and denominator are evaluated on the same original
+# Wilson state and the same centered moving-mark response.  The inequality
+# is therefore an equality, which is the exact finite analogue of the
+# response/probe-variance join consumed by CSK10.
+physical_response = (m.T * z)[0]
+probe_variance = (z.T * C * z)[0]
+check(physical_response == probe_variance,
+      "physical response and probe variance use the same tangent")
+check(physical_response > 0 and probe_variance > 0,
+      "same-witness variational denominator is positive")
+variational_lower = physical_response ** 2 / probe_variance
+check(dual >= variational_lower,
+      "same-witness variational lower bound reaches the dual cost")
+check(dual == variational_lower,
+      "same-witness variational lower bound is sharp for m=C z")
+check(dual * probe_variance >= physical_response ** 2,
+      "division-free same-witness variational certificate")
+
 # Literal moving mark: the mark follows the same Wilson tilt, and its first
 # derivative is the same state's second jet.  The normalized partition drift
 # is retained separately and the centered score still has zero mean.
@@ -215,6 +240,7 @@ check(sp.Rational(1, 32) * D <= wilson_hessian,
 
 print(f"P408 Q8 original signed physical witness: {checks} exact rational checks PASS")
 print("scope: normalized original Wilson weights, moving mark, score Gram, Hessian/curl same state")
+print("same-witness variational join: dual >= response^2 / probeVariance (sharp on physical tangent)")
 print(f"finite tilt relative floor: {uniform_finite_floor}")
 print("finite tilt family: common positive relative floor computed from literal m^T C^dagger m / D")
 print("remaining: continuous Haar lift, cutoff-uniform floor, and signed residual control")

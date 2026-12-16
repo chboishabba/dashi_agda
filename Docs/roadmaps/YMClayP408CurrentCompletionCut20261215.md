@@ -3092,3 +3092,22 @@ existing moving-mark/source-Hessian checks remain on that same law.  It passes
 identity; it does not close the full-lattice transfer projection, whose
 conditional seam score can lose information under endpoint marginalization.
 
+## Same-witness variational join — 18 December 2026
+
+The Q8 original-Wilson producer now makes the variational step explicit in
+[`check_ym_p408_q8_original_signed_physical_witness.py`](../../scripts/check_ym_p408_q8_original_signed_physical_witness.py).
+On the same normalized Wilson state, with the same centered moving-mark
+response and physical tangent `z`, it checks `m = C z`,
+`mᵀ C† m ≥ (mᵀ z)²/(zᵀ C z)`, and the division-free form
+`(mᵀ C† m)(zᵀ C z) ≥ (mᵀ z)²`.  The bound is sharp for this same-object
+witness and the regression now passes 24 exact rational checks.  This is the
+finite instantiation of the response/probe-variance join consumed by the
+existing CSK10 terminal theorem; it is not a new metric or an adapter.
+
+The remaining quantifier is therefore isolated: prove the same
+response/probe construction for the continuous original-Wilson carrier after
+the physical P.33 projection, uniformly over cutoff, while retaining the
+literal `M+epsilon` moving normalization and signed residual budget.  The
+finite variational identity does not discharge that uniform source estimate or
+change a Clay flag.
+
