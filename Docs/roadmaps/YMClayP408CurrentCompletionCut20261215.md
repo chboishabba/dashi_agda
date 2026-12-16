@@ -3026,3 +3026,22 @@ inhabitation is exactly the original-Wilson construction of the two fields
 `physicalFloorAt` and `gramCostIsPhysicalQuadraticAt` uniformly in cutoff.
 No Clay completion flag is changed by this interface weld.
 
+## Original-Wilson conditional-score carrier — 18 December 2026
+
+The finite source-side construction is now exercised directly by
+[`check_ym_p408_original_wilson_conditional_score_gram.py`](../../scripts/check_ym_p408_original_wilson_conditional_score_gram.py).
+For the literal finite transfer `P = K^L K^L` and its full endpoint/interior
+derivative `Q`, the script forms the original endpoint law, the conditional
+score `g = Q/P`, and the centered endpoint-indicator Gram. Exact arithmetic
+proves `m = C h`, the singular range condition, and
+`m^T C^dagger m = h^T C h = Var(g)` for multiple noncommuting fixtures. It
+also differentiates the same Gram under a signed moving mark, retaining the
+normalization derivative; 160 exact checks pass.
+
+This identifies the physical route: the P.408 feature map must be the
+conditional original-Wilson score carrier (or a proved isometric projection of
+it), and the projected physical P.33 tangent must be its coordinate vector.
+The existing Agda feature-Gram theorem already proves the finite
+Moore--Penrose step once those source equalities are supplied; no completion
+flag is changed by the finite source regression alone.
+
