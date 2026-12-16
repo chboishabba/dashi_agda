@@ -33,7 +33,7 @@ module DASHI.Physics.YangMills.BalabanP408PhysicalWilsonReserveReductionExact wh
 ------------------------------------------------------------------------
 
 open import Agda.Builtin.Equality using (_≡_)
-open import Agda.Builtin.List using (List)
+open import Agda.Builtin.List using (List; []; _∷_)
 open import Agda.Builtin.Nat using (Nat)
 open import Data.Rational.Base as ℚ using
   (ℚ; 0ℚ; _+_; _-_; _*_; _≤_; NonNegative; nonNegative)
@@ -733,6 +733,245 @@ csk10InsertionSpanBidiBackwardEdge data =
 
 csk10InsertionSpanBidiLevel : ProofLevel
 csk10InsertionSpanBidiLevel = conditional
+
+------------------------------------------------------------------------
+-- Typed CSK10 span handoff.
+------------------------------------------------------------------------
+--
+-- The legacy bridge above deliberately remains source-compatible, but its
+-- two span fields are propositions represented only as `Set`.  That shape
+-- cannot identify the score being fed to the response functional.  The
+-- sibling Lean source `YangMills/CSK10/P408CSK10TypedSpan.lean` therefore
+-- carries the state space, mark space, basis, coefficients, and pointwise
+-- equalities in one object.  This is the corresponding DASHI reconstruction.
+-- It is a typed contract and adapter, not a claim that the Wilson family has
+-- already supplied an inhabitant.
+
+csK10BasisSum :
+  {State Mark : Set} →
+  List Mark →
+  (Mark → ℚ) →
+  (Mark → State → ℚ) →
+  State → ℚ
+csK10BasisSum [] coefficient basis state = 0ℚ
+csK10BasisSum (mark ∷ marks) coefficient basis state =
+  coefficient mark * basis mark state
+  + csK10BasisSum marks coefficient basis state
+
+record CSK10TypedConditionalInsertionSpan (State Mark : Set) : Set₁ where
+  field
+    conditionalScore insertedScore : State → ℚ
+    elementaryPlaquetteBasis : Mark → State → ℚ
+    coefficient : Mark → ℚ
+    markedPlaquettes : List Mark
+
+    scoreIsPhysicalInsertion : ∀ state →
+      conditionalScore state ≡ insertedScore state
+    scoreInElementaryPlaquetteSpan : ∀ state →
+      conditionalScore state ≡
+        csK10BasisSum markedPlaquettes coefficient
+          elementaryPlaquetteBasis state
+
+open CSK10TypedConditionalInsertionSpan public
+
+record CSK10TypedResponseIdentification (State Mark : Set) : Set₁ where
+  field
+    span : CSK10TypedConditionalInsertionSpan State Mark
+    responseFunctional : (State → ℚ) → ℚ
+    response : ℚ
+    responseIsConditionalScore :
+      response ≡ responseFunctional (conditionalScore span)
+
+open CSK10TypedResponseIdentification public
+
+csk10TypedInsertedResponse :
+  {State Mark : Set} →
+  (data : CSK10TypedResponseIdentification State Mark) →
+  response data ≡
+    responseFunctional data (insertedScore (span data))
+csk10TypedInsertedResponse data =
+  trans
+    (responseIsConditionalScore data)
+    (cong
+      (responseFunctional data)
+      (funext λ state → scoreIsPhysicalInsertion (span data) state))
+
+csk10TypedSpanIsTyped :
+  {State Mark : Set} →
+  (data : CSK10TypedResponseIdentification State Mark) →
+  ∀ state →
+  conditionalScore (span data) state ≡
+    csK10BasisSum
+      (markedPlaquettes (span data))
+      (coefficient (span data))
+      (elementaryPlaquetteBasis (span data)) state
+csk10TypedSpanIsTyped data = scoreInElementaryPlaquetteSpan (span data)
+
+------------------------------------------------------------------------
+-- Typed-to-legacy adapter at the terminal boundary.
+------------------------------------------------------------------------
+--
+-- The adapter fills the old proposition-shaped fields from the typed object;
+-- it does not invent a response, a Gram cost, or a physical lower bound.
+-- Consequently the existing terminal BIDI consumer can be reused without
+-- weakening the same-object requirement at its input.
+
+record CSK10TypedPhysicalInsertionBridge (State Mark : Set) : Set₁ where
+  field
+    identification : CSK10TypedResponseIdentification State Mark
+    D E alpha beta probeVariance effectiveCost gNormSq : ℚ
+    normalization movingMarkResidual normalizationResidual : ℚ
+    typedResponse : ℚ
+
+    positiveD : 0ℚ < D
+    positiveAlpha : 0ℚ < alpha
+    positiveBeta : 0ℚ < beta
+    literalMarkedNormalization : 0ℚ < normalization
+    sameNormalization : D ≡ normalization
+
+    responseMatchesIdentification :
+      typedResponse ≡ response (identification)
+    responseLower : alpha * D ≤ typedResponse
+    probeVarianceNonnegative : 0ℚ ≤ probeVariance
+    probeVarianceUpper : probeVariance ≤ beta * D
+    effectiveCostNonnegative : 0ℚ ≤ effectiveCost
+    variationalCertificate : typedResponse * typedResponse
+      ≤ effectiveCost * probeVariance
+    featureToDual : effectiveCost ≤ gNormSq
+    gb3Receiver : gNormSq ≤ E
+
+    movingMarkResidualNonnegative : 0ℚ ≤ movingMarkResidual
+    normalizationResidualNonnegative : 0ℚ ≤ normalizationResidual
+    paidResidualBudget :
+      movingMarkResidual + normalizationResidual
+      ≤ alpha * alpha / beta / fourℚ
+
+open CSK10TypedPhysicalInsertionBridge public
+
+csk10TypedBridgeToLegacy :
+  {State Mark : Set} →
+  CSK10TypedPhysicalInsertionBridge State Mark →
+  CSK10PhysicalInsertionSpanBridge
+csk10TypedBridgeToLegacy data = record
+  { D = D data
+  ; E = E data
+  ; alpha = alpha data
+  ; beta = beta data
+  ; response = typedResponse data
+  ; probeVariance = probeVariance data
+  ; effectiveCost = effectiveCost data
+  ; gNormSq = gNormSq data
+  ; normalization = normalization data
+  ; movingMarkResidual = movingMarkResidual data
+  ; normalizationResidual = normalizationResidual data
+  ; positiveD = positiveD data
+  ; positiveAlpha = positiveAlpha data
+  ; positiveBeta = positiveBeta data
+  ; literalMarkedNormalization = literalMarkedNormalization data
+  ; sameNormalization = sameNormalization data
+  ; scoreInElementaryPlaquetteSpan =
+      ∀ state → conditionalScore (span (identification data)) state
+        ≡ csK10BasisSum
+            (markedPlaquettes (span (identification data)))
+            (coefficient (span (identification data)))
+            (elementaryPlaquetteBasis (span (identification data))) state
+  ; conditionalInsertionIdentity =
+      ∀ state → conditionalScore (span (identification data)) state
+        ≡ insertedScore (span (identification data)) state
+  ; responseLower = responseLower data
+  ; probeVarianceNonnegative = probeVarianceNonnegative data
+  ; probeVarianceUpper = probeVarianceUpper data
+  ; effectiveCostNonnegative = effectiveCostNonnegative data
+  ; variationalCertificate = variationalCertificate data
+  ; featureToDual = featureToDual data
+  ; gb3Receiver = gb3Receiver data
+  ; movingMarkResidualNonnegative = movingMarkResidualNonnegative data
+  ; normalizationResidualNonnegative = normalizationResidualNonnegative data
+  ; paidResidualBudget = paidResidualBudget data
+  }
+
+csk10TypedBridgePreservesForwardFloor :
+  {State Mark : Set} →
+  (data : CSK10TypedPhysicalInsertionBridge State Mark) →
+  Quotient.dividePositive (alpha data * alpha data) (beta data)
+    (positiveBeta data) * D data
+  ≤ E data
+csk10TypedBridgePreservesForwardFloor data =
+  csk10InsertionSpanForwardFloor (csk10TypedBridgeToLegacy data)
+
+record CSK10TypedInsertionSpanBidiInput (State Mark : Set) : Set₁ where
+  field
+    bridgeAt : Nat → CSK10TypedPhysicalInsertionBridge State Mark
+    commonMassFloor : ℚ
+    commonMassFloorPositive : 0ℚ < commonMassFloor
+    commonFloorBelowLocalFloor : ∀ cutoff →
+      commonMassFloor
+      ≤ Quotient.dividePositive
+          (alpha (bridgeAt cutoff) * alpha (bridgeAt cutoff))
+          (beta (bridgeAt cutoff))
+          (positiveBeta (bridgeAt cutoff))
+          * D (bridgeAt cutoff)
+
+    terminalGapAt : Nat → ℚ
+    lossesAt : Nat → List ℚ
+    physicalGapAt : Nat → ℚ
+    physicalGapIsBridgeEnergy : ∀ cutoff →
+      physicalGapAt cutoff ≡ E (bridgeAt cutoff)
+    transferChainAt : ∀ cutoff →
+      Pullback.GapTransferChain
+        (physicalGapAt cutoff)
+        (lossesAt cutoff)
+        (terminalGapAt cutoff)
+    strictLossBudgetAt : ∀ cutoff →
+      Pullback.discountedLossBudgetStrictlyAdmissible
+        (terminalGapAt cutoff) (lossesAt cutoff)
+    backwardFloorAt : ∀ cutoff →
+      commonMassFloor
+      ≤ Pullback.pullBackGap
+          (terminalGapAt cutoff) (lossesAt cutoff)
+
+open CSK10TypedInsertionSpanBidiInput public
+
+csk10TypedInsertionSpanToLegacyBidi :
+  {State Mark : Set} →
+  CSK10TypedInsertionSpanBidiInput State Mark →
+  CSK10InsertionSpanBidiInput
+csk10TypedInsertionSpanToLegacyBidi data = record
+  { bridgeAt = λ cutoff → csk10TypedBridgeToLegacy (bridgeAt data cutoff)
+  ; commonMassFloor = commonMassFloor data
+  ; commonMassFloorPositive = commonMassFloorPositive data
+  ; commonFloorBelowLocalFloor = commonFloorBelowLocalFloor data
+  ; terminalGapAt = terminalGapAt data
+  ; lossesAt = lossesAt data
+  ; physicalGapAt = physicalGapAt data
+  ; physicalGapIsBridgeEnergy = physicalGapIsBridgeEnergy data
+  ; transferChainAt = transferChainAt data
+  ; strictLossBudgetAt = strictLossBudgetAt data
+  ; backwardFloorAt = backwardFloorAt data
+  }
+
+csk10TypedBridgeTerminalBidi :
+  {State Mark : Set} →
+  (data : CSK10TypedInsertionSpanBidiInput State Mark) →
+  Bidi.BidiPhysicalTransferGap
+csk10TypedBridgeTerminalBidi data =
+  csk10InsertionSpanToBidi (csk10TypedInsertionSpanToLegacyBidi data)
+
+csk10TypedBridgeTerminalForwardEdge :
+  {State Mark : Set} →
+  (data : CSK10TypedInsertionSpanBidiInput State Mark) → ∀ cutoff →
+  commonMassFloor data ≤ physicalGapAt data cutoff
+csk10TypedBridgeTerminalForwardEdge data =
+  Bidi.forwardFloorAt (csk10TypedBridgeTerminalBidi data)
+
+csk10TypedBridgeTerminalBackwardEdge :
+  {State Mark : Set} →
+  (data : CSK10TypedInsertionSpanBidiInput State Mark) → ∀ cutoff →
+  commonMassFloor data
+  ≤ Pullback.pullBackGap
+      (terminalGapAt data cutoff) (lossesAt data cutoff)
+csk10TypedBridgeTerminalBackwardEdge data =
+  Bidi.backwardFloorAt (csk10TypedBridgeTerminalBidi data)
 
 -- The receiver sees the literal marked denominator, not an unnamed surrogate.
 -- Keeping this projection explicit prevents a later producer from proving the

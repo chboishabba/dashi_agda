@@ -2493,3 +2493,24 @@ and conditional-insertion propositions remain explicit physical inputs; the
 bridge is a formal transport theorem, not a claim that CSK10 has supplied the
 uniform Wilson estimate.
 
+## Typed span to terminal consumer — 17 December 2026
+
+The Agda surface now mirrors the sibling typed-span boundary.  The
+`CSK10TypedConditionalInsertionSpan` record carries state and mark spaces, a
+finite marked-plaquette list, the elementary-plaquette basis, coefficients,
+and the pointwise physical-insertion equality.  Its span field is an explicit
+finite coefficient-times-basis sum.  `CSK10TypedResponseIdentification`
+derives the inserted-score response by congruence from that same object.
+`CSK10TypedPhysicalInsertionBridge` transports those typed equalities with
+the literal normalization, response/variance/Gram inequalities, and moving
+residuals into the existing scalar bridge.
+
+`CSK10TypedInsertionSpanBidiInput` adapts one indexed typed family to the
+existing terminal transfer consumer.  Its
+`csk10TypedBridgeTerminalBidi`, `csk10TypedBridgeTerminalForwardEdge`, and
+`csk10TypedBridgeTerminalBackwardEdge` are the explicit forward → shared
+middle → backward joins.  This closes the representation/interface gap at
+the terminal consumer; it does not manufacture the physical family.  A
+common positive reserve and the Wilson same-witness fields remain open, so
+both Clay flags remain false.
+

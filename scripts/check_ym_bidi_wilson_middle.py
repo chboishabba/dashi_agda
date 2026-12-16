@@ -38,6 +38,12 @@ def main() -> None:
         "csk10InsertionSpanForwardFloor",
         "record CSK10InsertionSpanBidiInput",
         "csk10InsertionSpanToBidi",
+        "record CSK10TypedConditionalInsertionSpan",
+        "record CSK10TypedResponseIdentification",
+        "record CSK10TypedPhysicalInsertionBridge",
+        "csk10TypedBridgeToLegacy",
+        "record CSK10TypedInsertionSpanBidiInput",
+        "csk10TypedBridgeTerminalBidi",
     ]
     missing = [needle for needle in required if needle not in text]
     if missing:
@@ -89,6 +95,7 @@ def main() -> None:
 
     print("PASS: Wilson forward edge -> shared middle -> P.408 backward edge")
     print("PASS: exact M+epsilon-relative reserve order preserved")
+    print("PASS: typed state/mark span reaches the same terminal BIDI consumer")
     print("OPEN: physical producer must still inhabit the two edge fields")
 
 
