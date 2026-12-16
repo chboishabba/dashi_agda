@@ -644,6 +644,35 @@ backgroundTransferCostEqualsBackgroundEnergy square =
       (featureGramCostIsWilsonQuadratic (calibration square))
       (sym (backgroundEnergyIsCalibrated square)))
 
+-- Canonical constructor for the non-flat square.  Unlike the flat curl
+-- constructor above, this does not ask for curl energy = background energy.
+-- The background quadratic is retained as its own coordinate and is joined to
+-- the flat curl only by the later signed decomposition.
+physicalFeatureCalibrationToBackgroundTransferSquare :
+  ∀ {Multiplier : Set}
+    (data : PhysicalWilsonFeatureGramCalibration Multiplier) →
+  PhysicalWilsonBackgroundTransferSquare Multiplier
+physicalFeatureCalibrationToBackgroundTransferSquare data = record
+  { calibration = finiteCalibration data
+  ; curlTangent =
+      P33Bridge.p33AsConfiguredTangent (physicalField data)
+  ; curlFeature =
+      Curl.literalPhysicalWilsonCurlFeature
+        (P33Bridge.p33AsConfiguredTangent (physicalField data))
+  ; transferFeatureCost = featureGramCost (finiteCalibration data)
+  ; curlFeatureCost =
+      Curl.physicalWilsonCurlFeatureNormSq
+        (Curl.literalPhysicalWilsonCurlFeature
+          (P33Bridge.p33AsConfiguredTangent (physicalField data)))
+  ; backgroundEnergy = physicalWilsonQuadratic (finiteCalibration data)
+  ; curlFeatureIsLiteral = refl
+  ; transferFeatureCostIsP408Gram = refl
+  ; curlFeatureCostIsLiteralNorm = refl
+  ; backgroundEnergyIsCalibrated = refl
+  ; transferResponseIsLiteralSeam =
+      featureResponseIsLiteralSeam (finiteCalibration data)
+  }
+
 record BidiPhysicalWilsonBackgroundMiddle (Multiplier : Set) : Set₁ where
   field
     square : PhysicalWilsonBackgroundTransferSquare Multiplier

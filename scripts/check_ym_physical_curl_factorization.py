@@ -44,6 +44,7 @@ for marker in (
     "record BidiPhysicalWilsonBackgroundMiddle",
     "record PhysicalWilsonBackgroundTransferSquare",
     "backgroundTransferCostEqualsBackgroundEnergy",
+    "physicalFeatureCalibrationToBackgroundTransferSquare",
     "bidiPhysicalWilsonBackgroundForward",
     "backgroundForwardToTransfer",
     "bidiPhysicalWilsonBackgroundToGram",

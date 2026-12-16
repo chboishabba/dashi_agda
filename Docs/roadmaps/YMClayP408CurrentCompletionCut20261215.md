@@ -2369,6 +2369,12 @@ selected tangent route therefore carries the corrected non-flat square all the
 way into the terminal Hessian BIDI instead of silently reverting to the flat
 specialization.
 
+`physicalFeatureCalibrationToBackgroundTransferSquare` now constructs the
+background square canonically from an existing physical feature calibration.
+Its background energy is the calibrated Wilson quadratic, while the literal
+curl carrier remains a separate field.  No curl/background equality is
+requested; the signed background decomposition is the only subsequent join.
+
 ### Bidi middle compiler — current continuation
 
 `BalabanP408PhysicalWilsonReserveReductionExact.agda` now exposes
