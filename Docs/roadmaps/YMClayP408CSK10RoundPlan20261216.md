@@ -293,6 +293,10 @@ receiver; it therefore does not silently demand the stronger gross floor
 The regression
 `scripts/check_ym_csk10_gb3_visibility.py` checks that the typed boundary
 continues to expose these same-object fields.
+The named consumer `sameObjectFeatureVisibilityContradictsBackward` then
+applies the existing GB1 receiver to that exact projected route; the only
+uninhabited input left on this branch is the indexed physical producer data
+itself.
 
 ## Indexed route normalization
 
