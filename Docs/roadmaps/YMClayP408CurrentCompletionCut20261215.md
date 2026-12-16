@@ -1835,3 +1835,28 @@ inhabited `uniformLocalDelta`, `PhysicalWilsonToSameWitnessGram`, or
 `signedResponseToPhysicalGapAt` producer. This confirms that the open field is
 not an unmerged branch artifact; it is the actual source theorem still needed
 by the shared forward/intermediate/backward construction.
+## 2026-12-16 physical-Wilson reserve reduction
+
+The repository does contain a genuine finite physical Wilson construction:
+the signed plaquette estimate, its global 13/24 defect bound, the
+same-background physical tangent Hessian, and the 1/32 coercive floor are
+machine-checked on the physical SU(2) carrier. Those results are not
+themselves the P.408 reserve because P.408 consumes the literal centered seam
+Gram cost m^T C-dagger m with the moving marked normalization M+epsilon.
+
+The exact algebraic reduction is now recorded in the module
+BalabanP408PhysicalWilsonReserveReductionExact.agda. It proves that the
+physical Wilson floor discharges the required reserve once one same-object
+calibration is supplied:
+
+* the physical quadratic energy is evaluated on the same moving marked
+  witness;
+* its normalization is the literal P.408 marked normalization;
+* gramCostAt is equationally that physical quadratic energy;
+* the physical floor dominates the P.408 gross margin.
+
+The remaining P0 weld is therefore not “find a Wilson estimate”. It is the
+typed construction of that calibration, including the moving marks and the
+literal M+epsilon identity. The new module intentionally has no constructor
+and does not alter any Clay completion flag.
+
