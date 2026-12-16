@@ -94,6 +94,11 @@ backward receiver. Thus the indexed route family is now connected to
 `CSK10BidiIntermediate`, rather than only to a parallel contradiction helper;
 the equality proofs remain analytical inputs.
 
+The stored family object is `CSK10BidiIntermediateFamily`. Its sole consumer
+selects an index only after the family has supplied all middle objects, making
+the ordered-limit lift explicit rather than hiding it in a theorem-local
+choice.
+
 The common-quantifier weld is now explicit as
 `CSK10UniformP33Producer`. It requires one positive `deltaG` below every
 index-local P33 floor and pays moving-mark, normalization, and asymptotic

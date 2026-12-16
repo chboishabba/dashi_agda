@@ -47,6 +47,9 @@ assert "theorem CSK10UniformFarBandProducer.contradictsBackward" in source
 assert "def CSK10IndexedPaidRouteFamily.toIntermediateAt" in source
 assert "theorem CSK10IndexedPaidRouteFamily.intermediateContradicts" in source
 assert "theorem CSK10IndexedPaidRouteFamily.intermediateFamilyContradicts" in source
+assert "structure CSK10BidiIntermediateFamily" in source
+assert "theorem CSK10BidiIntermediateFamily.contradicts" in source
+assert "def CSK10IndexedPaidRouteFamily.toIntermediateFamily" in source
 assert "CSK10BidiIntermediate" in source
 assert "structure CSK10UniformSameObjectFeatureProducer" in source
 assert "uniformNetDelta : ∀ i," in source

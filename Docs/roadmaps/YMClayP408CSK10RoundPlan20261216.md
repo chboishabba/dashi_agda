@@ -245,7 +245,9 @@ and the moving/normalization remainder identity; `intermediateContradicts`
 then applies the existing contradiction theorem. This closes the indexed
 representation gap in step 2 without fabricating those physical equalities.
 The family theorem `intermediateFamilyContradicts` lifts the same weld over
-the ordered index before choosing a nonempty late witness.
+the ordered index before choosing a nonempty late witness. The
+`CSK10BidiIntermediateFamily` record stores those middle objects as a first-
+class family, so the representation cannot collapse back to a scalar helper.
 
 ## Refreshed remote-owner audit
 
