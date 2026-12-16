@@ -296,7 +296,6 @@ record SelectedP408WilsonTangentInput
       SelectedTangent.SelectedPhysicalConstraintTangent
         selectedModel selectedPerturbation
     physical : P408.PhysicalWilsonFeatureGramCalibration Multiplier
-    square : P408.PhysicalWilsonBackgroundTransferSquare Multiplier
 
     squareCalibrationIsPhysical :
       P408.calibration square ≡ P408.finiteCalibration physical
@@ -374,7 +373,10 @@ selectedP408WilsonTangentToTerminalBidi :
     Multiplier Physical.Plaquette4 FlatGauge.GaugeCoordinate4 ConstraintIndex
 selectedP408WilsonTangentToTerminalBidi data = record
   { physical = physical data
-  ; square = terminalSquareFromBackground (square data)
+  ; square =
+      terminalSquareFromBackground
+        (P408.physicalFeatureCalibrationToBackgroundTransferSquare
+          (physical data))
   ; squareCalibrationIsPhysical = squareCalibrationIsPhysical data
   ; literalVariation =
       Selected.selectedLiteralSecondVariation
@@ -396,6 +398,20 @@ selectedP408WilsonTangentToTerminalBidi data = record
 
 selectedP408WilsonTangentBidiLevel : ProofLevel
 selectedP408WilsonTangentBidiLevel = conditional
+
+-- Canonical producer-facing constructor.  The caller supplies the selected
+-- physical/KKT calibration and the terminal physical hypotheses; the
+-- non-flat transfer square is built here, so it cannot drift from the
+-- calibrated feature witness.  The signed background decomposition remains a
+-- separate input to `BidiPhysicalWilsonBackgroundMiddle`.
+selectedP408WilsonTangentToTerminalBidiCanonical :
+  ∀ {Perturbation ConstraintIndex Multiplier : Set}
+    (data : SelectedP408WilsonTangentInput
+      Perturbation ConstraintIndex Multiplier) →
+  P408TerminalHessianBidi
+    Multiplier Physical.Plaquette4 FlatGauge.GaugeCoordinate4 ConstraintIndex
+selectedP408WilsonTangentToTerminalBidiCanonical data =
+  selectedP408WilsonTangentToTerminalBidi data
 
 p408TerminalHessianBidiLevel : ProofLevel
 p408TerminalHessianBidiLevel = conditional

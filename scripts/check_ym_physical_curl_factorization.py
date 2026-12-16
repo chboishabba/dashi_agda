@@ -73,6 +73,7 @@ for marker in (
     "record SelectedP408WilsonTangentInput",
     "selectedTangentFloorAtPhysicalWitness",
     "selectedP408WilsonTangentToTerminalBidi",
+    "selectedP408WilsonTangentToTerminalBidiCanonical",
 ):
     assert marker in TERMINAL_BIDI.read_text(), marker
 

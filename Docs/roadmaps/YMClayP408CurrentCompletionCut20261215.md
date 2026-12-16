@@ -2375,6 +2375,10 @@ Its background energy is the calibrated Wilson quadratic, while the literal
 curl carrier remains a separate field.  No curl/background equality is
 requested; the signed background decomposition is the only subsequent join.
 
+`selectedP408WilsonTangentToTerminalBidi` now uses that canonical constructor
+internally.  The selected terminal producer no longer accepts a second square
+choice, eliminating a remaining witness-drift path.
+
 ### Bidi middle compiler — current continuation
 
 `BalabanP408PhysicalWilsonReserveReductionExact.agda` now exposes
