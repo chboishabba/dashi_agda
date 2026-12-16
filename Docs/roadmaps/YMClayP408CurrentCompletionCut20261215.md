@@ -2799,3 +2799,23 @@ It remains to transport it through the full original Wilson transfer and its
 cutoff-dependent marked state; the local identity alone does not provide the
 uniform physical reserve.
 
+## Product-Haar noncommutative Wilson weld — 18 December 2026
+
+The one-link identity has now been lifted to an exact two-link,
+noncommutative Wilson commutator plaquette in
+`scripts/check_ym_p408_product_haar_wilson_weld.py`.  The regression uses the
+product SU(2) Haar moment functional, a finite Wilson tilt, literal link and
+plaquette marks, a cross-link tangent-score slice, the normalized source
+Hessian, the same-witness factorization `m = C*h`, and the derivative of a
+moving mark under the same normalized law.  Seven exact symbolic checks pass.
+
+This is the first direct transfer-side product-Haar weld in the current
+workset.  It closes the local forward-to-middle square for a genuinely
+noncommuting plaquette slice; it does not claim the full lattice theorem.  The
+remaining terminal weld is still exact and specific: transport this
+same-object score/Hessian identity through the original cutoff-dependent
+marked Wilson family, identify its physical tangent image with the projected
+P.33 curl carrier, and prove the positive relative reserve against the literal
+`M + epsilon` normalization with moving marks and residuals.  No Clay flag is
+promoted by this finite regression.
+
