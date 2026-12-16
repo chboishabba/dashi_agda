@@ -2117,6 +2117,13 @@ until the actual transfer-feature/Hessian intertwining and uniform physical
 margin data are supplied; no physical P0 flag is promoted by this composition
 alone.
 
+The carrier contract also names the response equality explicitly:
+`featureResponseIsLiteralSeam` identifies the KKT response with the literal
+marked seam insertion, and `seamResponseIsLiteralAt` retains that equality at
+every cutoff. The finite pseudoinverse theorem may be applied to the physical
+seam only after this pointwise same-witness equality is supplied. This is an
+interface tightening, not a physical producer or a completion flag.
+
 ### Existing spectral seed for the missing weld — 16 December 2026
 
 [`YMOverlapCrossTransport.agda`](../../DASHI/Physics/YangMills/YMOverlapCrossTransport.agda)

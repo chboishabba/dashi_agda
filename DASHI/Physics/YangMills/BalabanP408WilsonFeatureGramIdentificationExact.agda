@@ -65,6 +65,13 @@ record WilsonFeatureGramCalibration (Multiplier : Set) : Set₁ where
     tangent : KKT.StateVector
     tangentInAdjointRange : Pseudo.AdjointRange pseudoData tangent
 
+    -- The KKT response is not allowed to stand in for the physical seam
+    -- insertion by notation.  The literal marked response is exposed and
+    -- must be proved pointwise equal on this same witness.
+    literalSeamResponse : Pseudo.MultiplierVector Multiplier
+    featureResponseIsLiteralSeam :
+      Pseudo.constraintApply pseudoData tangent ≡ literalSeamResponse
+
     physicalWilsonQuadratic : ℚ
     physicalWilsonQuadraticIsTangentNorm :
       physicalWilsonQuadratic ≡ KKT.stateNormSq tangent
@@ -92,6 +99,12 @@ featureResponse :
   Pseudo.MultiplierVector Multiplier
 featureResponse data =
   Pseudo.constraintApply (pseudoData data) (tangent data)
+
+literalSeamResponseExact :
+  ∀ {Multiplier : Set}
+    (data : WilsonFeatureGramCalibration Multiplier) →
+  featureResponse data ≡ literalSeamResponse data
+literalSeamResponseExact data = featureResponseIsLiteralSeam data
 
 featureGramCost :
   ∀ {Multiplier : Set} →
@@ -222,6 +235,10 @@ record IndexedPhysicalWilsonP408Calibration (Multiplier : Set) : Set₁ where
     gramCostIsFeatureAt : ∀ cutoff →
       gramCostAt cutoff
       ≡ featureGramCost (finiteCalibration (featureAt cutoff))
+
+    seamResponseIsLiteralAt : ∀ cutoff →
+      featureResponse (finiteCalibration (featureAt cutoff))
+      ≡ literalSeamResponse (finiteCalibration (featureAt cutoff))
 
 open IndexedPhysicalWilsonP408Calibration public
 
