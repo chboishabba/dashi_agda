@@ -67,6 +67,11 @@ for marker in (
     "uniformPaidResidual : ∀ i",
     "theorem CSK10UniformTypedPhysicalSpanProducer.forwardFloor",
     "theorem CSK10UniformTypedPhysicalSpanProducer.paidForwardFloor",
+    "def CSK10TypedPhysicalSpanBridge.toLegacyBridge",
+    "scoreInElementaryPlaquetteSpan :=",
+    "conditionalInsertionIdentity :=",
+    "def CSK10UniformTypedPhysicalSpanProducer.toLegacyFamily",
+    "def CSK10UniformTypedPhysicalSpanProducer.toLegacyProducer",
 ):
     assert marker in typed, marker
 

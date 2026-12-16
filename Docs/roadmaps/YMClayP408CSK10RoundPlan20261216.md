@@ -570,6 +570,11 @@ the typed object over the cutoff/volume/late-witness index, requires one common
 positive `deltaG`, and derives both the pointwise forward floor and the
 same-`D` paid floor. Its exact regression retains a shrinking-local-delta
 negative control, so pointwise positivity cannot be promoted to uniformity.
+The typed producer also exposes `toLegacyProducer`, which transports the
+typed family into `CSK10UniformPhysicalInsertionSpanProducer` and therefore
+into the existing indexed paid-route/GB1 consumer. The adapter preserves the
+literal `D`, response, residuals, and common `deltaG`; it does not create the
+typed physical witness.
 
 The ordered-family surface now consumes this bridge directly. In
 `../dashi_lean4/YangMills/CSK10/P408CSK10Indexed.lean`,
