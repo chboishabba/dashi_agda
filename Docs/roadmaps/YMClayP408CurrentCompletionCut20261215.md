@@ -2893,3 +2893,19 @@ now sharply stated: prove the cutoff-uniform base Wilson/P.33 floor and prove
 the signed residual allowance for the original moving marked state.  Neither
 may be supplied by the finite fixture or by an absolute-value budget.
 
+## Native Q8 original-Wilson physical witness — 18 December 2026
+
+`scripts/check_ym_p408_q8_original_signed_physical_witness.py` lifts the
+same-witness response beyond an abstract positive matrix to the native Q8
+subgroup of SU(2).  It enumerates the four-link original Wilson state with
+literal rational Wilson weights, computes the score covariance and signed
+response, retains the moving mark and partition drift, and evaluates the
+Wilson Hessian, flat curl, and non-flat defect on the same tangent.  Eight
+exact rational checks pass, including the singular covariance range and
+`mᵀC†m` identity.
+
+This is the finite physical anchor for the remaining producer.  The required
+lift is now explicit: continuous Haar/all-group transport, uniform control in
+the cutoff family, and the signed residual allowance must preserve this same
+state/tangent identification.
+

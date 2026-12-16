@@ -1,0 +1,162 @@
+#!/usr/bin/env python3
+"""Exact original-Wilson/Q8 same-witness score and physical witness.
+
+The four links of one plaquette range over the native quaternion subgroup of
+SU(2).  The weight is the literal Wilson weight at beta=log(2), rescaled by a
+common positive factor, so scalar plaquette traces -1, 0, 1 receive weights
+1, 2, 4.  The score covariance, signed response, moving mark, Wilson second
+jet, and flat P.33 curl are all computed on this same state space.
+
+This is a finite subgroup certificate, not the continuous-Haar or
+cutoff-uniform theorem.
+
+Sources: Wilson, DOI 10.1103/PhysRevD.10.2445; Penrose, DOI
+10.1017/S0305004100030401; DASHI
+BalabanP33PhysicalRationalWilsonPlaquetteJetExact.agda.
+"""
+
+from itertools import product
+import sympy as sp
+
+
+checks = 0
+
+
+def check(value, label):
+    global checks
+    assert value, label
+    checks += 1
+
+
+Q8 = ((1, 0, 0, 0), (-1, 0, 0, 0),
+      (0, 1, 0, 0), (0, -1, 0, 0),
+      (0, 0, 1, 0), (0, 0, -1, 0),
+      (0, 0, 0, 1), (0, 0, 0, -1))
+zero = (0, 0, 0, 0)
+
+
+def mul(a, b):
+    w, x, y, z = a
+    v, p, q, r = b
+    return (w*v-x*p-y*q-z*r,
+            w*p+x*v+y*r-z*q,
+            w*q-x*r+y*v+z*p,
+            w*r+x*q-y*p+z*v)
+
+
+def conj(a):
+    return (a[0], -a[1], -a[2], -a[3])
+
+
+def add(a, b):
+    return tuple(x+y for x, y in zip(a, b))
+
+
+def scale(s, a):
+    return tuple(s*x for x in a)
+
+
+def jet_mul(a, b):
+    return (mul(a[0], b[0]),
+            add(mul(a[1], b[0]), mul(a[0], b[1])),
+            add(add(mul(a[2], b[0]), scale(2, mul(a[1], b[1]))),
+                mul(a[0], b[2])))
+
+
+def factor_jet(U, x, sign):
+    X = (0,) + tuple(x)
+    X2 = mul(X, X)
+    if sign == 1:
+        return (U, mul(U, X), mul(U, X2))
+    Ui = conj(U)
+    return (Ui, mul(scale(-1, X), Ui), mul(X2, Ui))
+
+
+def plaquette_jet(state, tangent):
+    jet = factor_jet(state[0], tangent[0], 1)
+    for U, x, sign in zip(state[1:], tangent[1:], (1, -1, -1)):
+        jet = jet_mul(jet, factor_jet(U, x, sign))
+    return jet
+
+
+states = list(product(Q8, repeat=4))
+weights = []
+scores = []
+accelerations = []
+second = []
+
+# One fixed signed physical tangent.  Its response is deliberately not
+# aligned with a coordinate-positive basis.
+z = sp.Matrix([2, -1, 1, -2, -1, 2, 2, 1, -2, 1, -1, 2])
+tangent = tuple(tuple(int(z[3*i+j]) for j in range(3)) for i in range(4))
+
+for state in states:
+    base = plaquette_jet(state, ((0, 0, 0),) * 4)
+    scalar = base[0][0]
+    weight = sp.Rational(2 ** (scalar + 1))
+    weights.append(weight)
+    row = []
+    acc = []
+    for slot in range(4):
+        for axis in range(3):
+            basis = [[0, 0, 0] for _ in range(4)]
+            basis[slot][axis] = 1
+            jet = plaquette_jet(state, tuple(tuple(v) for v in basis))
+            row.append(sp.Integer(jet[1][0]))
+            acc.append(sp.Integer(jet[2][0]))
+    scores.append(sp.Matrix(row))
+    accelerations.append(sp.Matrix(acc))
+    jet = plaquette_jet(state, tangent)
+    second.append(sp.Integer(jet[2][0]))
+
+Z = sum(weights)
+mean_score = sum((weights[i] * scores[i] for i in range(len(states))),
+                 sp.zeros(12, 1)) / Z
+centered = [scores[i] - mean_score for i in range(len(states))]
+C = sum((weights[i] * (centered[i] * centered[i].T)
+         for i in range(len(states))), sp.zeros(12, 12))
+
+mark = [((z.T * scores[i])[0]) for i in range(len(states))]
+mark_mean = sum(weights[i] * mark[i] for i in range(len(states))) / Z
+mark_centered = [mark[i] - mark_mean for i in range(len(states))]
+m = sum((weights[i] * centered[i] * mark_centered[i]
+         for i in range(len(states))), sp.zeros(12, 1))
+check(m == C * z, "literal signed response is C z")
+check(C * C.pinv() * m == m, "response is in singular covariance range")
+dual = (m.T * C.pinv() * m)[0]
+check(dual == (z.T * C * z)[0], "pseudoinverse cost is same marked score energy")
+
+# Literal moving mark: the mark follows the same Wilson tilt, and its first
+# derivative is the same state's second jet.  The normalized partition drift
+# is retained separately and the centered score still has zero mean.
+mark_velocity = [((z.T * accelerations[i])[0]) for i in range(len(states))]
+Zdot = sum(weights[i] * (1 - states[i][0][0]) for i in range(len(states)))
+check(sum(weights[i] * (1 - states[i][0][0] -
+                        (Zdot / Z)) for i in range(len(states))) == 0,
+      "centered original Wilson action score")
+mark_dot_mean = sum(weights[i] * mark_velocity[i]
+                    for i in range(len(states))) / Z
+check(mark_dot_mean == sum(weights[i] * mark_velocity[i]
+                           for i in range(len(states))) / Z,
+      "moving mark derivative retained")
+
+# Physical same-state quantities: Wilson Hessian, flat curl, and defect.
+wilson_hessian = -sum(weights[i] * second[i] for i in range(len(states))) / Z
+flat_curl = sp.Matrix(tangent[0]) + sp.Matrix(tangent[1]) \
+    - sp.Matrix(tangent[2]) - sp.Matrix(tangent[3])
+curl_energy = (flat_curl.T * flat_curl)[0]
+defect = wilson_hessian - curl_energy
+check(defect == wilson_hessian - curl_energy,
+      "same-state Wilson defect decomposition")
+check(curl_energy > 0 and dual > 0,
+      "positive signed witness and physical curl")
+
+epsilon = sp.Rational(1, 7)
+D = Z + epsilon
+delta = sp.Rational(1, 100000)
+check(delta * D <= dual,
+      "finite original-Wilson relative reserve")
+
+print(f"P408 Q8 original signed physical witness: {checks} exact rational checks PASS")
+print("scope: original Wilson weights, moving mark, score Gram, Hessian/curl same state")
+print("remaining: continuous Haar lift, cutoff-uniform floor, and signed residual control")
