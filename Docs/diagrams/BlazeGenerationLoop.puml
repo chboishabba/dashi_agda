@@ -1,0 +1,35 @@
+@startuml
+title Generation restoration — literal control is not a semantic loop head
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+state "Retiring current generation cleared" as Clear
+state "Semantic head\nrank R, accumulator a\nwork = digit = 0" as Head
+state "Quotient drain\nconsume 3 from rank; gain 1 in work" as Drain
+state "Move remainder to digit; restore quotient" as Restore
+state "Descending digit guard" as Guard
+state "Scale accumulator by 2; append 1" as One
+state "Scale accumulator by 2; append 0" as ZeroBit
+state "Delimiter: restore prefix and exit" as Done
+[*] --> Clear
+Clear --> Head : original 130,131
+Head --> Drain : start quotient block
+Drain --> Drain : original 132,133\nreturns to same numeric control 108\nwork may be nonzero
+Drain --> Restore : original 134,135 then moves
+Restore --> Guard
+Guard --> One : trit 2, ordinals 144,145
+Guard --> ZeroBit : trit 1, ordinals 146,147
+Guard --> Done : trit 0, ordinals 148,149
+One --> Head : original 158,159
+ZeroBit --> Head : original 168,169
+Done --> [*]
+note right of Head
+  Semantic iteration boundary retains incoming
+  original occurrence and full valuation.
+  A quotient revisit is not a completed bit.
+end note
+note right of Done
+  No appended bit for delimiter.
+  Next generation counter is unchanged.
+end note
+@enduml

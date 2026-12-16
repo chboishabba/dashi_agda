@@ -182,3 +182,119 @@ memoryEffectSquare dir written event (state q rs mem stack log) = refl
 
 module TapeTransport (dir : L.Direction) (symbol : T.Trit) =
   Transport (λ s → just (memoryStep dir symbol s))
+
+
+-- Successful empty-stack halt changes source status and source event
+-- count, while the complete literal valuation and clock stay fixed.
+-- The native restricted and wide source-point owners keep this index.
+module HaltBoundary (V : Set) where
+  data Phase : Set where
+    live halted : Phase
+
+  record Boundary : Set where
+    constructor boundary
+    field
+      valuation : V
+      sourceSteps : Nat
+      literalClock : Nat
+      phase : Phase
+  open Boundary public
+
+  halt : Boundary → Boundary
+  halt (boundary v n c live) = boundary v (suc n) c halted
+  halt (boundary v n c halted) = boundary v n c halted
+
+  module Hist = H.History Boundary halt
+
+  clockView : Boundary → Nat × V
+  clockView b = literalClock b , valuation b
+
+  before : V → Nat → Nat → Boundary
+  before v n c = boundary v n c live
+
+  after : V → Nat → Nat → Boundary
+  after v n c = halt (before v n c)
+
+  sameClockValuation : (v : V) (n c : Nat) →
+    clockView (before v n c) ≡ clockView (after v n c)
+  sameClockValuation v n c = refl
+
+  liveNotHalted : live ≡ halted → ⊥
+  liveNotHalted ()
+
+  distinctSourceBoundary : (v : V) (n c : Nat) →
+    before v n c ≡ after v n c → ⊥
+  distinctSourceBoundary v n c eq = liveNotHalted (cong phase eq)
+
+  sourceIndexAdvance : (v : V) (n c : Nat) →
+    sourceSteps (after v n c) ≡ suc (sourceSteps (before v n c))
+  sourceIndexAdvance v n c = refl
+
+  originalHistoryAfter : (v : V) (n c : Nat) →
+    Hist.orbit (before v n c) 1 ≡ after v n c
+  originalHistoryAfter v n c = refl
+
+  -- Even the complete valuation plus the literal clock cannot
+  -- recover both source boundaries of this one successful halt.
+  noClockOnlyInverse : (v : V) (n c : Nat) (decode : Nat × V → Boundary) →
+    decode (clockView (before v n c)) ≡ before v n c →
+    decode (clockView (after v n c)) ≡ after v n c → ⊥
+  noClockOnlyInverse v n c decode a b =
+    distinctSourceBoundary v n c
+      (trans (sym a) (trans (cong decode (sameClockValuation v n c)) b))
+
+-- A replay can reproduce a wrong lowering exactly. This counterexample
+-- separates replay equality from the whole-state source equality already
+-- owned by Coupled.sound. The direct typed native driver now checks both.
+replayZero : zero ≡ zero
+replayZero = refl
+
+wrongLoweringNotSource : zero ≡ 42 → ⊥
+wrongLoweringNotSource ()
+
+replayAloneCannotPaySource :
+  ((expected actual replayed : Nat) → actual ≡ replayed → actual ≡ expected) → ⊥
+replayAloneCannotPaySource pay = wrongLoweringNotSource (pay 42 0 0 replayZero)
+
+
+-- The wide compiler allocates trap controls beyond the original source
+-- interval (literal_continuation_cfg.hpp Builder::trap/fresh). Its observer
+-- maps that generated control back to the original source instruction.
+-- Thus the two PCs must NOT be equated at a trapped boundary.
+module TrapControl where
+  belowSelf : (n : Nat) → suc n ≤ n → ⊥
+  belowSelf zero ()
+  belowSelf (suc n) (s≤s p) = belowSelf n p
+
+  trapPortDistinct : (source size generated : Nat) →
+    suc source ≤ size → size ≤ generated → source ≡ generated → ⊥
+  trapPortDistinct source size .source inside outside refl =
+    belowSelf source (≤-trans inside outside)
+
+
+-- Source frame projection forgets the original site code. Keep the
+-- site path as an independent occurrence-indexed coordinate, as the
+-- native SiteHistory/packSourceFrames relation now does.
+module SiteIdentity (F : Set) where
+  record LocatedFrame : Set where
+    constructor locatedFrame
+    field
+      site : Nat
+      frameValue : F
+  open LocatedFrame public
+
+  sameProjection : (f : F) →
+    frameValue (locatedFrame zero f) ≡ frameValue (locatedFrame 1 f)
+  sameProjection f = refl
+
+  distinctSites : (f : F) →
+    locatedFrame zero f ≡ locatedFrame 1 f → ⊥
+  distinctSites f eq = impossible (cong site eq)
+    where
+    impossible : zero ≡ 1 → ⊥
+    impossible ()
+
+  noFrameOnlyInverse : (f : F) (decode : F → LocatedFrame) →
+    decode (frameValue (locatedFrame zero f)) ≡ locatedFrame zero f →
+    decode (frameValue (locatedFrame 1 f)) ≡ locatedFrame 1 f → ⊥
+  noFrameOnlyInverse f decode a b = distinctSites f (trans (sym a) b)

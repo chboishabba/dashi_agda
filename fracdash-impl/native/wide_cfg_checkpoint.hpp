@@ -32,6 +32,7 @@ class Session{
     G::State state_;
     T::State observed_;
     L::EpochHistory epochs_;
+    L::SiteHistory sites_;
     std::vector<Record> records_;
     Nat clock_=0;
     std::size_t segments_=0;
@@ -45,6 +46,9 @@ class Session{
         for(const auto& v:m.endpoint.lanes)require(v.digits().size()<=maxDigits,"wide valuation limit");
         auto next=L::observe(layout_,m,observed_);
         require(next==T::step(input_.program,observed_),"wide source correspondence");
+        require(m.clock==L::sourceClock(layout_,observed_,sites_,epochs_),"wide independent source clock");
+        auto nextSites=L::siteStep(layout_,sites_,observed_,next);
+        require(L::sourceMatches(layout_,m.endpoint,next,nextSites),"wide full source valuation correspondence");
         auto nextEpoch=epochs_;
         if(layout_.epochs){
             nextEpoch=L::epochStep(epochs_,input_.program.at(observed_.pc).op,next.status);
@@ -53,7 +57,7 @@ class Session{
         const auto count=m.segments.size();
         records_.emplace_back(std::move(m.segments),m.halted);
         state_=std::move(m.endpoint);observed_=std::move(next);
-        clock_=std::move(nextClock);segments_+=count;epochs_=std::move(nextEpoch);
+        clock_=std::move(nextClock);segments_+=count;epochs_=std::move(nextEpoch);sites_=std::move(nextSites);
     }
     L::Macro replay(const G::State& s,const Record& r)const{
         Nat cost=0;for(const auto& w:r.first)cost+=2*w.repeats;
@@ -65,11 +69,14 @@ public:
     explicit Session(W::Bytes source,L::Packing packing=L::Packing::dense,bool epochs=false)
       :source_(std::move(source)),input_(typed_cfg::decode(source_)),
        layout_(L::compile(input_.program,input_.seed.regs.size(),input_.seed.memory.size(),packing,epochs)),
-       state_(L::seed(layout_,input_.seed)),observed_(input_.seed){}
+       state_(L::seed(layout_,input_.seed)),observed_(input_.seed){
+        require(L::sourceMatches(layout_,state_,observed_,sites_),"wide seed source relation");
+    }
     const auto& state()const{return state_;}
     const auto& observed()const{return observed_;}
     const auto& records()const{return records_;}
     const auto& epochs()const{return epochs_;}
+    const auto& sites()const{return sites_;}
     const auto& layout()const{return layout_;}
     const auto& clock()const{return clock_;}
     std::size_t segments()const{return segments_;}
@@ -85,29 +92,49 @@ public:
         while(count--&&!stopped())if(!advance(cap))return false;
         return true;
     }
-    std::optional<T::State> sourcePoint(std::size_t k)const{
+    struct SourceBoundary {
+        T::State source;
+        std::optional<L::EpochHistory> epochs;
+        // Source occurrence and literal clock are different coordinates.
+        // A zero-clock halt changes the former without changing the latter.
+        std::size_t occurrence;
+        Nat literalClock;
+        G::State valuation;
+        L::SiteHistory sites;
+    };
+    // Reopen source state and identity on ONE checked prefix. Neither
+    // is accepted independently of the actual generated valuation.
+    std::optional<SourceBoundary> sourceBoundary(std::size_t k)const{
         if(k>records_.size())return std::nullopt;
-        auto s=L::seed(layout_,input_.seed);auto t=input_.seed;
+        auto s=L::seed(layout_,input_.seed);auto t=input_.seed;L::EpochHistory e;L::SiteHistory sites;Nat elapsed=0;
+        require(L::sourceMatches(layout_,s,t,sites),"source seed relation");
+        if(layout_.epochs)require(L::epochMatches(layout_,s,e),"epoch seed");
         for(std::size_t i=0;i<k;++i){
+            require(t.status==T::Status::live,"source prefix after terminal");
             auto m=replay(s,records_[i]);auto next=L::observe(layout_,m,t);
             require(next==T::step(input_.program,t),"source prefix mismatch");
+            require(m.clock==L::sourceClock(layout_,t,sites,e),"source prefix independent clock");
+            sites=L::siteStep(layout_,std::move(sites),t,next);
+            require(L::sourceMatches(layout_,m.endpoint,next,sites),"source prefix full valuation");
+            if(layout_.epochs){
+                e=L::epochStep(std::move(e),input_.program.at(t.pc).op,next.status);
+                require(e.suspended.size()==next.stack.size()&&L::epochMatches(layout_,m.endpoint,e),"epoch prefix");
+            }
+            elapsed+=m.clock;
             s=std::move(m.endpoint);t=std::move(next);
         }
-        return t;
+        return SourceBoundary{std::move(t),layout_.epochs?std::optional<L::EpochHistory>(std::move(e)):std::nullopt,
+                              k,std::move(elapsed),std::move(s),std::move(sites)};
     }
-    // Derive generation identity from the same checked prefix, never
-    // from a serialized host-side permission or relative frame position.
+    std::optional<T::State> sourcePoint(std::size_t k)const{
+        auto p=sourceBoundary(k);
+        if(!p)return std::nullopt;
+        return std::move(p->source);
+    }
     std::optional<L::EpochHistory> epochPoint(std::size_t k)const{
-        if(!layout_.epochs||k>records_.size())return std::nullopt;
-        auto s=L::seed(layout_,input_.seed);auto t=input_.seed;L::EpochHistory e;
-        for(std::size_t i=0;i<k;++i){
-            auto m=replay(s,records_[i]);auto next=L::observe(layout_,m,t);
-            require(next==T::step(input_.program,t),"epoch source prefix");
-            e=L::epochStep(std::move(e),input_.program.at(t.pc).op,next.status);
-            require(e.suspended.size()==next.stack.size()&&L::epochMatches(layout_,m.endpoint,e),"epoch prefix");
-            s=std::move(m.endpoint);t=std::move(next);
-        }
-        return e;
+        if(!layout_.epochs)return std::nullopt;
+        auto p=sourceBoundary(k);
+        return p?std::move(p->epochs):std::nullopt;
     }
     // Valuation point at original successful fraction clock. A zero-step
     // source halt shares the same valuation point; sourcePoint keeps status.

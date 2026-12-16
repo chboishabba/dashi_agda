@@ -82,6 +82,20 @@ public:
         }
         return true;
     }
+    // A source boundary is indexed by completed macros, not just literal
+    // fractions: successful halt contributes one source event at zero cost.
+    // Reopen the same admitted path and check every original macro.
+    std::optional<T::State> sourcePoint(std::size_t k)const{
+        if(k>path_.size())return std::nullopt;
+        auto s=C::seed(compiled_,input_.seed);auto observed=input_.seed;
+        for(std::size_t i=0;i<k;++i){
+            const auto& m=path_[i];
+            auto t=advance(compiled_,s,observed,m.clock);
+            require(bool(t)&&same(m,t->trace),"CFG source prefix mismatch");
+            s=std::move(t->endpoint);observed=std::move(t->observation);
+        }
+        return observed;
+    }
     std::optional<G::State> point(std::size_t k)const{
         if(k>clock_)return std::nullopt;
         G::State s=C::seed(compiled_,input_.seed);

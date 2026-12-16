@@ -1,0 +1,26 @@
+@startuml
+title Uniform drain — one complete certificate, arbitrary valuations
+skinparam monochrome true
+skinparam shadowing false
+state "Loop: original i or i+2" as Loop
+state "Private intermediate: i+1 only" as Taken
+state "Private exit: i+3 only" as Leaving
+state "Next stage or source boundary" as Done
+[*] --> Loop
+Loop --> Taken : i: consume k; add gains
+Taken --> Loop : i+1: no lane effects
+Loop --> Leaving : i+2: consumed lane < k
+Leaving --> Done : i+3: no lane effects
+note right of Loop
+  Input source = m*k + r
+  0 <= r < k
+  Certificate checks complete original fibres.
+  All background lanes may vary.
+end note
+note right of Done
+  Source residue = r
+  Other lane j = original j + m*gain(j)
+  Clock = 2*m + 2
+  Unrelated lanes unchanged.
+end note
+@enduml

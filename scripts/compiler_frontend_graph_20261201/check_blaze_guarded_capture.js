@@ -44,11 +44,24 @@ for(const x of inputs){
  else if(profile.dynamic){const m=[0,0,0];if(!expectedFault)m[a]=b;assert.deepEqual(want.memory,m)}
  else if(!profile.scalar&&!profile.wide)assert.deepEqual(want.memory,[expectedFault?a:a+b]);
  const stem=path.join(out,x.join("-")),w=stem+".wire",ck=stem+".ck";fs.writeFileSync(w,C.wire(g,flat));
- run("init","widecfg",ck,w,...(profile.loan?["epochs"]:[]));run("resume","widecfg",ck,"5");const got=run("resume","widecfg",ck,"1000"),v=run("verify","widecfg",ck);
- for(const k of ["pc","registers","memory","effects","wraps","stack","status","fault","source_steps"])assert.deepEqual(got[k],k==="fault"?(want[k]??0):k==="stack"?(want[k]??[]):want[k]);
- assert.equal(got.microclock,v.microclock);assert.equal(run("source-point","widecfg",ck,String(got.source_steps)).status,got.status);
+ const init=run("init","widecfg",ck,w,...(profile.loan?["epochs"]:[]));
+ const eq=(actual,expected)=>assert.deepEqual(C.sourceObservation(actual,true),C.sourceObservation(expected));
+ eq(init,C.evaluate(g,flat,0));
+ const first=run("resume","widecfg",ck,"5"),prefix=C.evaluate(g,flat,5);
+ eq(first,prefix);const firstVerify=run("verify","widecfg",ck);eq(firstVerify,prefix);assert.equal(firstVerify.microclock,first.microclock);
+ const got=run("resume","widecfg",ck,"1000"),v=run("verify","widecfg",ck);
+ eq(got,want);eq(v,want);assert.equal(got.microclock,v.microclock);
+ eq(run("source-point","widecfg",ck,String(first.source_steps)),prefix);
+ eq(run("source-point","widecfg",ck,String(got.source_steps)),want);
+ const point=run("point","widecfg",ck,String(got.microclock));
+ assert.equal(point.microclock,got.microclock);
+ assert.deepEqual(C.valuationWords(point,g),{registers:want.registers,memory:want.memory});
+ // A trap lives at a generated literal control port; sourcePoint maps it
+ // back to the original instruction. Do not equate these two PC charts.
+ if(expectedFault){assert(point.pc>=g.rows.length);assert(got.pc<g.rows.length);}
+ else assert.equal(point.pc,got.pc);
  if(profile.loan){assert.equal(got.current_generation,"0");assert.deepEqual(got.suspended_generations,[]);const direct=ck+".direct";run("init","widecfg",direct,w,"epochs");run("resume","widecfg",direct,"1000");assert(fs.readFileSync(direct).equals(fs.readFileSync(ck)),"epoch restart mismatch");}
- checks.push({input:x,status:got.status,fault:got.fault,steps:got.source_steps,clock:got.microclock,wire_sha256:hash(fs.readFileSync(w))});
+ checks.push({input:x,status:got.status,fault:got.fault,steps:got.source_steps,clock:got.microclock,source_pc:got.pc,valuation_pc:point.pc,verified_source_prefix:first.source_steps,wire_sha256:hash(fs.readFileSync(w))});
 }
 const receipt={schema:"hf-blaze-guarded-capture-v1",profile:profile.file,checked_loans:!!profile.loan,lowered_sha256:hash(fs.readFileSync(path.join(out,"lowered.json"))),source_sha256:hash(source),capture_sha256:hash(log),itemKey:record.itemKey,body_sha256:hash(record.text),table_sha256:hash(record.table),coordinates_sha256:hash(record.coordinates),checks,commands,accepted:true};
 fs.writeFileSync(path.join(out,"receipt.json"),JSON.stringify(receipt,null,2)+"\n");console.log(JSON.stringify(receipt));

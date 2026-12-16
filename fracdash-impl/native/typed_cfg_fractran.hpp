@@ -8,11 +8,102 @@
 namespace dashi::fractran::cfg {
 namespace G=graph;
 namespace T=typed;
+// Retain the original emission requests and half-open ordinal ranges.
+// These are derived compiler metadata, not checkpoint wire fields.
+struct EmissionRange {std::size_t first=0,last=0;};
+struct EdgeEmission {
+    std::size_t start=0;
+    T::Edge edge;
+    EmissionRange rows;
+};
 struct CompiledCFG {
     T::Program source;
     G::Compiled rules;
+    std::vector<G::DrainSpec> drainRequests;
+    G::GuardFibres guardRequests;
+    std::vector<EmissionRange> sourceRows;
+    std::vector<EdgeEmission> edges;
     std::size_t registers=0,memory=0,wrap=0,effect=0,temp=0,copyScratch=0,phiBase=0;
 };
+// Check actual two-pass phi emission against the retained original edge.
+// Full private drain fibres are checked by the shared numeric owner.
+// The ordinal range is consumed once, with no inferred RHS snapshot.
+inline void validateEdgeEmission(const CompiledCFG& c,const EdgeEmission& e){
+    const auto& p=c.rules;
+    auto i=e.rows.first;const auto end=e.rows.last;
+    if(i>end||end>p.rules.size()||i%2||end%2||
+       e.edge.target>=c.source.size()||e.edge.phi.size()>c.registers)
+        throw std::invalid_argument("edge emission range");
+    auto q=e.start;
+    auto drain=[&](std::size_t src,std::vector<G::Delta> gains){
+        if(end-i<4)throw std::invalid_argument("edge drain range");
+        gains.insert(gains.begin(),{src,1,true});
+        const auto next=p.rules[i+3].target;
+        G::validatePrivateDrain(p,{i,q,next,std::move(gains)},c.source.size());
+        q=next;i+=4;
+    };
+    std::vector<bool> seen(c.registers);
+    for(std::size_t j=0;j<e.edge.phi.size();++j){
+        const auto& copy=e.edge.phi[j];
+        if(copy.src>=c.registers||copy.dst>=c.registers||seen[copy.dst])
+            throw std::invalid_argument("edge source phi admission");
+        seen[copy.dst]=true;
+        const auto slot=c.phiBase+j;
+        drain(copy.src,{{c.copyScratch,1,false},{slot,1,false}});
+        drain(c.copyScratch,{{copy.src,1,false}});
+    }
+    for(std::size_t j=0;j<e.edge.phi.size();++j){
+        const auto dst=e.edge.phi[j].dst;
+        drain(dst,{});drain(c.phiBase+j,{{dst,1,false}});
+    }
+    if(end-i!=2||p.rules[i].source!=q||!p.rules[i].delta.empty()||
+       p.rules[i+1].source!=p.rules[i].target||
+       p.rules[i+1].target!=e.edge.target||!p.rules[i+1].delta.empty())
+        throw std::invalid_argument("edge publication correspondence");
+}
+inline void validateEdgeInventory(const CompiledCFG& c){
+    if(c.sourceRows.size()!=c.source.size())throw std::invalid_argument("source ordinal range inventory");
+    std::size_t j=0,prior=0;
+    for(std::size_t pc=0;pc<c.source.size();++pc){
+        const auto range=c.sourceRows[pc];const auto& row=c.source[pc];
+        if(range.first!=prior||range.last<range.first||range.last>c.rules.rules.size())
+            throw std::invalid_argument("source ordinal ranges");
+        prior=range.last;
+        auto edge=[&](const T::Edge& expected){
+            if(j>=c.edges.size())throw std::invalid_argument("missing source edge emission");
+            const auto& e=c.edges[j++];
+            if(e.edge!=expected||e.rows.first<range.first||e.rows.last>range.last)
+                throw std::invalid_argument("original source edge descriptor");
+            validateEdgeEmission(c,e);
+        };
+        if(row.op==T::Op::halt){
+            if(range.first!=range.last)throw std::invalid_argument("skeleton halt rows");
+        }else{
+            edge(row.yes);
+            if(row.op==T::Op::branchZero)edge(row.no);
+        }
+    }
+    // The wide layout appends additional rows after the skeleton.
+    if(j!=c.edges.size())throw std::invalid_argument("extraneous source edges");
+}
+inline void validateJumpEmission(const CompiledCFG& c,std::size_t pc){
+    if(pc>=c.source.size()||c.source[pc].op!=T::Op::jump)
+        throw std::invalid_argument("auxiliary jump source");
+    const auto range=c.sourceRows.at(pc);
+    const auto& p=c.rules;
+    if(range.last<range.first||range.last-range.first<4||range.last>p.rules.size())
+        throw std::invalid_argument("auxiliary jump range");
+    const auto i=range.first;
+    if(p.index.at(pc)!=std::vector<std::size_t>{i}||p.rules[i].source!=pc||
+       !p.rules[i].delta.empty()||p.rules[i+1].source!=p.rules[i].target||
+       !p.rules[i+1].delta.empty())throw std::invalid_argument("auxiliary admission");
+    const auto it=std::find_if(c.edges.begin(),c.edges.end(),[&](const auto& e){
+        return e.rows.first==i+2&&e.rows.last==range.last;
+    });
+    if(it==c.edges.end()||it->start!=p.rules[i+1].target||it->edge!=c.source[pc].yes)
+        throw std::invalid_argument("auxiliary edge descriptor");
+    validateEdgeEmission(c,*it);
+}
 inline unsigned readWord(const Counter& c){
     long n=0;
     for(auto i=c.digits().rbegin();i!=c.digits().rend();++i){
@@ -23,6 +114,13 @@ inline unsigned readWord(const Counter& c){
 }
 class Builder {
     CompiledCFG c_;
+    std::vector<G::DrainSpec> drains_;
+    G::GuardFibres guards_;
+    void guard(std::size_t q,std::size_t target,std::size_t lane,unsigned threshold,bool restore=false,std::vector<G::Delta> extra={}){
+        G::GuardArm a{c_.rules.rules.size(),target,lane,threshold,restore,std::move(extra)};
+        pair(q,target,a.first(),a.second());guards_[q].push_back(std::move(a));
+    }
+
     std::size_t fresh(){
         if(c_.rules.controls>=1000000)throw std::length_error("CFG control budget");
         return c_.rules.controls++;
@@ -37,6 +135,7 @@ class Builder {
     void drain(std::size_t q,std::size_t next,std::size_t src,std::vector<G::Delta> dst={}){
         std::vector<G::Delta> d{{src,1,true}};
         d.insert(d.end(),dst.begin(),dst.end());
+        drains_.push_back({c_.rules.rules.size(),q,next,d});
         pair(q,q,std::move(d));pair(q,next);
     }
     std::size_t clear(std::size_t q,std::size_t lane){
@@ -66,6 +165,7 @@ class Builder {
     }
     void edge(std::size_t q,const T::Edge& e){
         if(e.target>=c_.source.size())throw std::invalid_argument("edge target");
+        const auto start=q,first=c_.rules.rules.size();
         std::vector<bool> seen(c_.registers);
         // Capture all RHS values before ANY destination assignment.
         for(std::size_t i=0;i<e.phi.size();++i){
@@ -81,6 +181,7 @@ class Builder {
             q=next;
         }
         pair(q,e.target);
+        c_.edges.push_back({start,e,{first,c_.rules.rules.size()}});
     }
     void lower(std::size_t pc,const T::Row& r){
         // Never return to a source boundary during a copy/clear cycle.
@@ -100,8 +201,8 @@ class Builder {
             q=copyAdd(q,a,c_.temp);q=copyAdd(q,b,c_.temp);
             q=clear(q,c_.wrap);
             auto n=fresh();
-            pair(q,n,{{c_.temp,256,true},{c_.wrap,1,false}});
-            pair(q,n);
+            guard(q,n,c_.temp,256,false,{{c_.wrap,1,false}});
+            guard(q,n,c_.temp,0);
             q=clear(n,d);n=fresh();
             drain(q,n,c_.temp,{{d,1,false}});
             edge(n,r.yes);break;}
@@ -112,8 +213,8 @@ class Builder {
             auto a=reg(r.a),yes=fresh(),no=fresh();
             // Consume and restore one unit in separate fractions, so
             // reduction of a literal fraction cannot erase the test.
-            pair(q,no,{{a,1,true}},{{a,1,false}});
-            pair(q,yes);
+            guard(q,no,a,1,true);
+            guard(q,yes,a,0);
             edge(yes,r.yes);edge(no,r.no);break;}
         case T::Op::emit:edge(assign(q,reg(r.a),c_.effect),r.yes);break;
         case T::Op::halt:break; // no applicable fraction at this source PC
@@ -138,13 +239,18 @@ public:
         c_.rules.scratch=c_.phiBase+(phis?phis:1)-1; // last valuation lane, incl. scratch
         c_.rules.controls=c_.source.size();
         c_.rules.halt=c_.source.size(); // sentinel; actual halts are source PCs
-        for(std::size_t i=0;i<c_.source.size();++i)lower(i,c_.source[i]);
+        for(std::size_t i=0;i<c_.source.size();++i){
+            const auto first=c_.rules.rules.size();lower(i,c_.source[i]);
+            c_.sourceRows.push_back({first,c_.rules.rules.size()});
+        }
         c_.rules.index.resize(c_.rules.controls);
         for(std::size_t i=0;i<c_.rules.rules.size();++i)
             c_.rules.index[c_.rules.rules[i].source].push_back(i);
-        G::validateLiteralTable(c_.rules);
+        G::validateGeneratedPairs(c_.rules,c_.source.size());
+        G::validateDrainInventory(c_.rules,drains_,c_.source.size());
+        G::validateGeneratedGuards(c_.rules,guards_);
     }
-    CompiledCFG finish(){return std::move(c_);}
+    CompiledCFG finish(){c_.drainRequests=std::move(drains_);c_.guardRequests=std::move(guards_);validateEdgeInventory(c_);return std::move(c_);}
 };
 inline CompiledCFG compile(T::Program p,std::size_t regs,std::size_t mems){
     return Builder(std::move(p),regs,mems).finish();
