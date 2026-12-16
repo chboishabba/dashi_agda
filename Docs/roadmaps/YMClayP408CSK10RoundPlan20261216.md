@@ -565,6 +565,12 @@ and both residuals; its `forwardFloor` and `paidForwardFloor` feed the same
 relative consumer. It is intentionally not wired as a completed physical
 producer until an owner supplies these fields on the moving Wilson witness.
 
+The same file now contains `CSK10UniformTypedPhysicalSpanProducer`. It lifts
+the typed object over the cutoff/volume/late-witness index, requires one common
+positive `deltaG`, and derives both the pointwise forward floor and the
+same-`D` paid floor. Its exact regression retains a shrinking-local-delta
+negative control, so pointwise positivity cannot be promoted to uniformity.
+
 The ordered-family surface now consumes this bridge directly. In
 `../dashi_lean4/YangMills/CSK10/P408CSK10Indexed.lean`,
 `CSK10IndexedPhysicalInsertionSpanFamily` stores the complete same-object

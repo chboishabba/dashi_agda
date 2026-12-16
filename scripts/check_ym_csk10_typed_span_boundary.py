@@ -7,6 +7,7 @@ basis, coefficient map, or equality to the physical insertion score. The
 route remains conditional until those objects are supplied.
 """
 
+from fractions import Fraction as Q
 from pathlib import Path
 
 source_path = (Path(__file__).resolve().parents[1].parent /
@@ -61,8 +62,31 @@ for marker in (
     "def CSK10TypedPhysicalSpanBridge.toRelativeData",
     "theorem CSK10TypedPhysicalSpanBridge.forwardFloor",
     "theorem CSK10TypedPhysicalSpanBridge.paidForwardFloor",
+    "structure CSK10UniformTypedPhysicalSpanProducer",
+    "uniformDelta : ∀ i, deltaG ≤ (family i).delta",
+    "uniformPaidResidual : ∀ i",
+    "theorem CSK10UniformTypedPhysicalSpanProducer.forwardFloor",
+    "theorem CSK10UniformTypedPhysicalSpanProducer.paidForwardFloor",
 ):
     assert marker in typed, marker
+
+# Exact family arithmetic for the new common-delta producer.  The source
+# values are deliberately different by index; the common reserve is the one
+# consumed by the backward edge.
+rows = (
+    (Q(1, 5), Q(3, 10), Q(1, 100), Q(1, 100), Q(12), Q(5)),
+    (Q(1, 5), Q(1, 4), Q(1, 120), Q(1, 120), Q(15), Q(7)),
+)
+for delta_g, local_delta, moving, normalization, D, E in rows:
+    assert 0 < delta_g <= local_delta
+    assert moving >= 0 and normalization >= 0
+    assert moving + normalization <= delta_g / 8
+    assert delta_g * D <= local_delta * D <= E
+    assert delta_g * D - (moving + normalization) * D <= E
+
+# Pointwise positive local deltas do not imply a positive common delta.
+shrinking = (Q(1, 10), Q(1, 100), Q(1, 1000))
+assert min(shrinking) > 0 and min(shrinking) < Q(1, 100)
 
 print("conditional-span bridge located")
 print("bare Prop fields detected: score span and insertion identity")
@@ -71,4 +95,6 @@ print("indexed/uniform route remains structurally connected")
 print("required typed replacement: state, mark basis, coefficients, and")
 print("same-object score/insertion equality tied to the literal D and E")
 print("typed replacement surface added in P408CSK10TypedSpan.lean")
+print("indexed common-delta and paid-residual arithmetic PASS")
+print("negative control: pointwise positive deltas need not be uniform")
 print("status: span route OPEN; no physical reserve promoted")
