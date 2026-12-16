@@ -563,8 +563,11 @@ existing route. `CSK10TypedPhysicalSpanBridge` now carries that identification
 together with the Ward/Gram quantities, literal `D`, physical `E`, `delta`,
 `M`, `epsilon`, and both residuals. It requires the explicit same-object
 identities `D = normalization` and `normalization = M + epsilon`, plus
-`epsilon ≥ 0`; its `forwardFloor` and `paidForwardFloor` feed the same
-relative consumer. It is intentionally not wired as a completed physical
+`epsilon ≥ 0`. It now also names the literal Gram quadratic `mᵀC†m` through
+`gramQuadratic` and requires its equality with `effectiveCost`; the typed
+`gramQuadraticFloor` theorem exposes the exact P0 endpoint. Its `forwardFloor`
+and `paidForwardFloor` feed the same relative consumer. It is intentionally
+not wired as a completed physical
 producer until an owner supplies these fields on the moving Wilson witness.
 
 The same file now contains `CSK10UniformTypedPhysicalSpanProducer`. It lifts

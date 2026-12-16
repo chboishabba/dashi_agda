@@ -61,7 +61,11 @@ for marker in (
     "epsilonNonnegative : 0 ≤ epsilon",
     "normalizationIsMPlusEpsilon : normalization = M + epsilon",
     "responseMatchesIdentification : response = identification.response",
+    "gramQuadratic : ℝ",
+    "effectiveCostIsGramQuadratic : effectiveCost = gramQuadratic",
     "theorem CSK10TypedPhysicalSpanBridge.literalDIsMPlusEpsilon",
+    "theorem CSK10TypedPhysicalSpanBridge.effectiveCostFloor",
+    "theorem CSK10TypedPhysicalSpanBridge.gramQuadraticFloor",
     "remainderIdentity :",
     "deltaIdentity : delta = alpha ^ 2 / beta",
     "def CSK10TypedPhysicalSpanBridge.toRelativeData",
@@ -127,5 +131,6 @@ print("typed replacement surface added in P408CSK10TypedSpan.lean")
 print("indexed common-delta and paid-residual arithmetic PASS")
 print("literal D=M+epsilon identity and nonnegative epsilon PASS")
 print("negative control: M and epsilon alone do not identify literal D")
+print("literal Gram quadratic alias and Ward floor PASS")
 print("negative control: pointwise positive deltas need not be uniform")
 print("status: span route OPEN; no physical reserve promoted")
