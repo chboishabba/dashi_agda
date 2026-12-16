@@ -3008,3 +3008,21 @@ or the P.408 Gram is enlarged to include the gauge score and its moving-mark
 response.  The current original-Wilson Gram surface supplies neither fact;
 this control prevents a false promotion through the total-Hessian consumer.
 
+## Physical same-witness BIDI middle — 18 December 2026
+
+The exact forward/intermediate/backward junction is now represented by
+[`YMClayP408PhysicalSameWitnessBidiExact.agda`](../../DASHI/Physics/YangMills/YMClayP408PhysicalSameWitnessBidiExact.agda).
+Its single `PhysicalSameWitnessBidi` object retains the existing literal
+`M+epsilon` normalization, moving/normalization/collective/ordered-limit
+residual ledger, physical quadratic, and literal `m^T C^dagger m` cost on one
+indexed witness.  Its theorem constructs `gramVisibilityAt` from the physical
+floor and the exact quadratic-to-Gram equality; no witness or metric is
+changed between the two edges.
+
+The exact scalar and singular-response regression is
+[`check_ym_p408_physical_same_witness_bidi.py`](../../scripts/check_ym_p408_physical_same_witness_bidi.py).
+This closes the BIDI reduction, not the source producer: the remaining P0
+inhabitation is exactly the original-Wilson construction of the two fields
+`physicalFloorAt` and `gramCostIsPhysicalQuadraticAt` uniformly in cutoff.
+No Clay completion flag is changed by this interface weld.
+
