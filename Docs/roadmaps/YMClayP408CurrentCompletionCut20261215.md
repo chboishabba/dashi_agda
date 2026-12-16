@@ -1669,3 +1669,26 @@ overlap and slow-mode checks establish the algebra and show why finite-cutoff
 nonzero response cannot be promoted to a uniform relative reserve. The
 forward and backward edges therefore remain joined only conditionally, and
 both Clay flags remain false.
+
+## Latest local-response audit — 17 December 2026
+
+The newer sharp-polar, odd-slab, separated-band, and radial-stress owners were
+audited against the same middle object. Their exact checkers pass at their
+stated scopes: 720 Bessel enclosures plus symbolic kernels, 400 weighted
+sharp-polar controls, 12 signed odd-slab triangles, 1,536 quaternion
+rectangles, 1536 independent-Haar controls, and 1,132 resonant-population
+assertions. The rendered [resonant population visual](../diagrams/YMResonantPopulation20261216.svg)
+was inspected.
+
+These owners make real progress on local magnetic increments, odd Fourier
+slabs, and finite energy-block jets. They do not inhabit the P0 middle: the
+sharp-polar lower estimate is a microscopic row estimate, the odd-slab
+estimate leaves the zero-frequency conditional mean, and the resonant block
+has signed curvature in the wrong direction at coincidence. None supplies
+the complete Wilson-family estimate
+
+`delta_G D <= m^T C^dagger m`
+
+with literal `D = M + epsilon`, moving marks, and a common cutoff-uniform
+constant. They are therefore retained as supporting estimates and negative
+controls, not promoted as a new joiner. Both Clay flags remain false.
