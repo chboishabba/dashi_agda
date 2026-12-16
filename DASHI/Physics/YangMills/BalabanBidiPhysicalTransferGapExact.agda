@@ -849,6 +849,122 @@ record GB3SameWitnessVisibilityFamily : Set₁ where
     conditionalDualToResponseAt : ∀ cutoff →
       conditionalDualNormSqAt cutoff ≤ signedResponseAt cutoff
 
+------------------------------------------------------------------------
+-- Geometric dual producer normal form.
+------------------------------------------------------------------------
+
+-- A geometric route need not manufacture the pseudoinverse entry directly.
+-- It may provide one dual vector on the SAME marked witness.  The pairing is
+-- the physical signal, dualCost is the squared projected cost, and
+-- dualNormSq is the admissible cost budget.  The three inequalities below
+-- are deliberately exposed separately: the first is the physical geometric
+-- construction, the second is the common Cauchy/Gram comparison, and the
+-- third identifies the resulting cost with the literal GB3 Gram object.
+-- This is a producer contract, not a claim that the Wilson witness already
+-- supplies such a vector.
+record GeometricDualVisibilityInput : Set₁ where
+  field
+    base : GB3SameWitnessVisibilityFamily
+    dualPairingAt dualCostAt dualNormSqAt : Nat → ℚ
+
+    dualPairingNonnegativeAt : ∀ cutoff → 0ℚ ≤ dualPairingAt cutoff
+    dualCostNonnegativeAt : ∀ cutoff → 0ℚ ≤ dualCostAt cutoff
+    dualNormSqNonnegativeAt : ∀ cutoff → 0ℚ ≤ dualNormSqAt cutoff
+
+    -- Physical hyperfabric obligation: the dual pairing sees the literal
+    -- M+epsilon reserve, with all moving-mark residuals already retained.
+    dualPairingSeesReserveAt : ∀ cutoff →
+      GB3SameWitnessVisibilityFamily.grossMargin base
+        * GB3SameWitnessVisibilityFamily.markedNormalizationAt base cutoff
+        - GB3SameWitnessVisibilityFamily.residualAt base cutoff
+      ≤ dualPairingAt cutoff
+
+    -- Exact finite-dimensional Cauchy/Gram inequality for this witness.
+    dualPairingCauchyAt : ∀ cutoff →
+      dualPairingAt cutoff * dualPairingAt cutoff
+      ≤ dualCostAt cutoff * dualNormSqAt cutoff
+
+    -- The scalar consequence must be supplied by the actual D/K scaling
+    -- (or proved from the preceding three fields in a route owner).
+    dualReserveToCostAt : ∀ cutoff →
+      GB3SameWitnessVisibilityFamily.grossMargin base
+        * GB3SameWitnessVisibilityFamily.markedNormalizationAt base cutoff
+        - GB3SameWitnessVisibilityFamily.residualAt base cutoff
+      ≤ dualCostAt cutoff
+
+    -- Physical cost budget and same-object identification with the Gram.
+    dualNormSqBudgetAt : ∀ cutoff →
+      dualNormSqAt cutoff
+      ≤ GB3SameWitnessVisibilityFamily.commonNormalizationFloor base
+    dualCostToGramAt : ∀ cutoff →
+      dualCostAt cutoff
+      ≤ GB3SameWitnessVisibilityFamily.gramQuadraticAt base cutoff
+
+open GeometricDualVisibilityInput public
+
+-- The route-specific producer must still discharge this scalar consequence
+-- with its actual positive D/K scaling.  Keeping it named prevents the
+-- Cauchy identity from being mistaken for the physical lower bound.
+geometricDualReserveAt : GeometricDualVisibilityInput → Nat → ℚ
+geometricDualReserveAt data cutoff =
+  let
+    baseData = base data
+  in
+  (GB3SameWitnessVisibilityFamily.grossMargin baseData
+    * GB3SameWitnessVisibilityFamily.markedNormalizationAt baseData cutoff
+    - GB3SameWitnessVisibilityFamily.residualAt baseData cutoff)
+
+geometricDualToVisibility :
+  GeometricDualVisibilityInput → GB3SameWitnessVisibilityFamily
+geometricDualToVisibility data =
+  let baseData = base data
+  in record
+  { markedNormalizationAt =
+      GB3SameWitnessVisibilityFamily.markedNormalizationAt baseData
+  ; signedResponseAt =
+      GB3SameWitnessVisibilityFamily.signedResponseAt baseData
+  ; MAt = GB3SameWitnessVisibilityFamily.MAt baseData
+  ; epsilonAt = GB3SameWitnessVisibilityFamily.epsilonAt baseData
+  ; epsilonNonnegativeAt =
+      GB3SameWitnessVisibilityFamily.epsilonNonnegativeAt baseData
+  ; literalNormalizationAt =
+      GB3SameWitnessVisibilityFamily.literalNormalizationAt baseData
+  ; commonNormalizationFloor =
+      GB3SameWitnessVisibilityFamily.commonNormalizationFloor baseData
+  ; grossMargin = GB3SameWitnessVisibilityFamily.grossMargin baseData
+  ; residualRate = GB3SameWitnessVisibilityFamily.residualRate baseData
+  ; movingMarkResidualAt =
+      GB3SameWitnessVisibilityFamily.movingMarkResidualAt baseData
+  ; normalizationResidualAt =
+      GB3SameWitnessVisibilityFamily.normalizationResidualAt baseData
+  ; collectiveResidualAt =
+      GB3SameWitnessVisibilityFamily.collectiveResidualAt baseData
+  ; orderedLimitResidualAt =
+      GB3SameWitnessVisibilityFamily.orderedLimitResidualAt baseData
+  ; residualAt = GB3SameWitnessVisibilityFamily.residualAt baseData
+  ; residualIdentity = GB3SameWitnessVisibilityFamily.residualIdentity baseData
+  ; grossMarginPositive =
+      GB3SameWitnessVisibilityFamily.grossMarginPositive baseData
+  ; residualRateBelowGross =
+      GB3SameWitnessVisibilityFamily.residualRateBelowGross baseData
+  ; commonNormalizationFloorPositive =
+      GB3SameWitnessVisibilityFamily.commonNormalizationFloorPositive baseData
+  ; commonNormalizationFloorAt =
+      GB3SameWitnessVisibilityFamily.commonNormalizationFloorAt baseData
+  ; residualBudgetAt = GB3SameWitnessVisibilityFamily.residualBudgetAt baseData
+  ; gramQuadraticAt = dualCostAt data
+  ; gramVisibilityAt = λ cutoff →
+      ℚP.≤-trans
+        (dualReserveToCostAt data cutoff)
+        (dualCostToGramAt data cutoff)
+  ; conditionalDualNormSqAt =
+      GB3SameWitnessVisibilityFamily.conditionalDualNormSqAt baseData
+  ; gramToConditionalDualAt =
+      GB3SameWitnessVisibilityFamily.gramToConditionalDualAt baseData
+  ; conditionalDualToResponseAt =
+      GB3SameWitnessVisibilityFamily.conditionalDualToResponseAt baseData
+  }
+
 gb3VisibilityToSignedMargin :
   GB3SameWitnessVisibilityFamily → SameWitnessSignedMarginFamily
 gb3VisibilityToSignedMargin data =

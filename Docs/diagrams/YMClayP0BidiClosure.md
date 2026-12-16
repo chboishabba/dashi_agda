@@ -20,6 +20,14 @@ the ordered chain `mᵀ C†m ≤ ||g_J||² ≤ E`; the missing physical theorem
 left-hand visibility bound on the same marked normalization. This keeps the
 receiver and the producer visibly distinct.
 
+The geometric-dual branch makes that producer obligation constructive in the
+right coordinates: one same-witness dual pairing must see at least `aD`, its
+projected squared cost must stay below `KD`, and the finite-dimensional
+Cauchy/Gram comparison then yields a reserve of order `a²D/K`. The new Agda
+contract retains the literal Gram object and normalization; it does not assert
+that the Wilson family already supplies the dual vector or the uniform
+constants.
+
 The signed-response bridge is also explicit. The M+epsilon compiler first
 produces a common floor for the signed response; a route-specific identification
 must then prove that this response is the literal physical gap before the

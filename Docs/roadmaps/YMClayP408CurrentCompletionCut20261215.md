@@ -1432,6 +1432,35 @@ No continuum, kernel, CI or physical gap. Both Clay flags false.
 
 [CSK10](../physics/YMClayP408CollectiveSkew20261216.md) computes the seam score from the original transfer insertion sum and centers the signed Gram. 28 finite exact insertion checks pass. Uniform signed physical control and B2/L5 remain open. Both Clay flags false.
 
+## Geometric-dual producer normal form — 16 December 2026
+
+The forward search now has a second route-neutral producer shape in
+[`BalabanBidiPhysicalTransferGapExact.agda`](../../DASHI/Physics/YangMills/BalabanBidiPhysicalTransferGapExact.agda):
+`GeometricDualVisibilityInput`. It keeps the existing GB3 marked witness as
+its `base`, then names one same-witness dual pairing, projected squared cost,
+and cost budget. The contract records separately:
+
+* the physical pairing must see the literal `M+epsilon` reserve;
+* the pairing obeys the finite-dimensional Cauchy/Gram inequality;
+* the dual cost is identified with, and bounded by, the literal Gram object;
+* the scalar reserve-to-cost inequality needed by the downstream visibility
+  compiler.
+
+The exact geometric implication is elementary: if a pairing is at least
+`a D`, its squared cost is at most `K D`, and the pairing is controlled by the
+projected Gram cost, then the Gram cost is at least `(a^2/K) D`. The Python
+checker records 20 exact rational controls for this reduction and retains the
+existing 3057 geometric/noncommuting controls. This is a better-shaped
+physical producer obligation, not a proof that the original Wilson family
+supplies the dual vector or uniform `a,K`.
+
+The visual route is updated in
+[`YMClayP0BidiClosure.md`](../diagrams/YMClayP0BidiClosure.md). The active
+physical gap is unchanged: construct the same-witness dual vector and prove
+its pairing and cost bounds on the ordered original family, then discharge
+the scalar reserve-to-cost field. RP9 remains a localization identity only;
+it does not supply the required sign. Both Clay flags remain false.
+
 
 ### Signed displacement window · 16 December 2026
 

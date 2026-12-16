@@ -8,6 +8,37 @@ def check(x):
  global checks
  assert x
  checks+=1
+
+
+def check_same_witness_dual_lower_bound():
+    """Exact Cauchy reduction for the geometric forward producer.
+
+    A same-witness dual vector with pairing at least a*D and squared cost at
+    most K*D forces projected Gram cost at least (a*a/K)*D.  This checks only
+    the algebraic producer contract; constructing that dual vector physically
+    remains an open P0 obligation.
+    """
+    fixtures = (
+        (F(1, 8), F(3, 2), F(7, 5), F(2, 1)),
+        (F(2, 9), F(5, 4), F(11, 6), F(3, 2)),
+        (F(3, 10), F(7, 3), F(5, 2), F(9, 4)),
+        (F(1, 3), F(9, 5), F(13, 7), F(5, 3)),
+    )
+    local = 0
+    for a, D, K, pairing in fixtures:
+        norm_sq = K * D
+        cost = pairing * pairing / norm_sq
+        gram = cost + F(1, 17)
+        lower = a * a / K * D
+        assert pairing >= a * D
+        assert pairing * pairing <= cost * norm_sq
+        # This is the actual monotonic Cauchy step, rather than a fixture
+        # assertion: (aD)^2/(KD) <= pairing^2/(KD).
+        assert (a * D) * (a * D) / norm_sq <= cost
+        assert lower <= cost
+        assert lower <= gram
+        local += 5
+    return local
 # Exact physical contrast algebra, including zero/near-equal positive ratios.
 for a,b in product([F(1,100),F(1,2),F(99,100),F(1)],repeat=2):
  c=(a-b)/(a+b); e=(a-b)**2/(a*b)
@@ -40,4 +71,7 @@ for a,b,c,d in product(range(-2,3),repeat=4):
  p=(F(a),F(b),F(c));q=(F(d),F(a-b),F(c+d));dot=sum(u*v for u,v in zip(p,q));norm=lambda v:sum(x*x for x in v)
  plus=tuple(u+v for u,v in zip(p,q));minus=tuple(u-v for u,v in zip(p,q))
  check(norm(plus)-norm(minus)==4*dot)
+print('same-witness geometric dual lower-bound contract:',
+      check_same_witness_dual_lower_bound(),
+      'exact rational checks PASS')
 print(checks,'checks PASS (exact rational plus floating point noncommuting matrix controls)')
