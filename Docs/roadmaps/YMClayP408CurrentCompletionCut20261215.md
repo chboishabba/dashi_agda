@@ -2383,6 +2383,14 @@ is the same finite sum as the physical matrix application.  This removes a
 carrier mismatch from the downstream inverse route; it does not supply the
 missing physical Hessian matrix or its inverse certificate.
 
+The finite Green consumer is now attached in
+[`BalabanP408WilsonProjectedGreenBidiExact.agda`](../../DASHI/Physics/YangMills/BalabanP408WilsonProjectedGreenBidiExact.agda).
+It indexes the existing rational inverse certificate by the projected matrix
+of the same P.408 witness and derives both left and right finite Green
+identities through the canonical physical carrier.  The inverse certificate
+itself remains an explicit physical input; no inverse is inferred from the
+coercivity floor alone.
+
 `SelectedP408WilsonTangentInput` now feeds that floor from the existing
 `selectedPhysicalWilsonHessianOneThirtySecond` theorem.  Its constructor
 reuses the selected radius, signed Wilson-local estimate, and constraint
