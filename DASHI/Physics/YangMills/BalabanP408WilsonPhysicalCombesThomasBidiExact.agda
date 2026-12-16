@@ -107,7 +107,7 @@ physicalCombesThomasForwardEdge :
     * Physical.physicalSU2BondNormSq
         (ProjectedBidi.Terminal.TerminalBidi.literalField
           (ProjectedBidi.Terminal.bidi
-              (ProjectedBidi.terminal (projected data)))))
+              (ProjectedBidi.terminal (projected data))))
   ≤ ProjectedBidi.Projected.projectedHamiltonianQuadratic
       (ProjectedBidi.Projected.coerciveProjectedHamiltonian
         (ProjectedBidi.projectedCoercivePackage
@@ -116,7 +116,7 @@ physicalCombesThomasForwardEdge :
       (Physical.encodePhysicalSU2
         (ProjectedBidi.Terminal.TerminalBidi.literalField
           (ProjectedBidi.Terminal.bidi
-            (ProjectedBidi.terminal (projected data))))
+            (ProjectedBidi.terminal (projected data)))))
 physicalCombesThomasForwardEdge data =
   ProjectedBidi.projectedHamiltonianForwardEdge (projected data)
 
