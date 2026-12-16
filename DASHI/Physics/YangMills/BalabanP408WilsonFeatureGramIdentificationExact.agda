@@ -289,6 +289,27 @@ physicalFeatureGramCostHasP33Floor data =
           (physicalHessian data)
           (physicalField data))))
 
+-- Exact normalization-to-Gram transport.  A physical producer need only
+-- establish the displayed same-witness norm comparison; this theorem then
+-- supplies the P.408 floor against its literal marked normalization.  The
+-- response equality remains independent and is still required to identify
+-- the Gram vector with the literal seam insertion.
+physicalFeatureGramCostHasP33FloorFromNormalization :
+  ∀ {Multiplier : Set}
+    (data : PhysicalWilsonFeatureGramCalibration Multiplier)
+    (markedNormalization : ℚ) →
+  WilsonMatrix.physicalP33Floor
+    * markedNormalization
+  ≤ Coordinates.physicalSU2BondNormSq (physicalField data) →
+  WilsonMatrix.physicalP33Floor
+    * markedNormalization
+  ≤ featureGramCost (finiteCalibration data)
+physicalFeatureGramCostHasP33FloorFromNormalization
+    data markedNormalization normBound =
+  ℚP.≤-trans
+    normBound
+    (physicalFeatureGramCostHasP33Floor data)
+
 ------------------------------------------------------------------------
 -- Indexed same-witness compiler.
 ------------------------------------------------------------------------
