@@ -346,6 +346,17 @@ the existing P33 and KKT declarations do not identify the CSK10 response.
 The producer must therefore define `m` as the actual signed physical response
 and establish its visibility on the same marked normalization.
 
+The existing [P.33 true-score comparison](../physics/YMClayTerminalTrueScoreQuotient20261207.md)
+gives the useful candidate transport
+`mᵀA†m ≥ ‖b_f‖²/24` on the informative conditional score block. The exact
+composition check
+[`check_ym_csk10_true_score_route.py`](../../scripts/check_ym_csk10_true_score_route.py)
+verifies that this reaches the CSK10 net floor whenever the actual seam mark
+supplies `‖b_f‖²/24 ≥ (δ−r)D`, while its zero-covector case remains a negative
+control. Thus the remaining analytic target is now a concrete score-covector
+visibility estimate on the literal moving witness; no inverse theorem or P33
+Hessian relabelling is being substituted.
+
 ## Closest existing lower-bound route
 
 The strongest currently available lower-bound geometry is the selected P33
