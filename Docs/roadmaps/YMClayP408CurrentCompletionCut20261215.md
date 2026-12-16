@@ -2623,3 +2623,28 @@ objects by equal norms alone.  It is an interface weld, not a physical
 producer: the field equality, gap equality, and the underlying uniform
 same-witness reserve remain the exact P0 obligations.
 
+## Producer audit — 17 December 2026
+
+The source audit checked the existing physical producers before opening a new
+route. The remaining P0 is the conjunction of two independent source-owned
+inputs:
+
+1. `SUNPeriodicLinks` must be mapped to the literal P.33 physical SU(2)
+   tangent field on the retained witness, with response and norm/energy
+   commutation. `YMClayE1A3OriginalFiniteCoordinateProjectionExact.agda`
+   supplies only a finite list of group-valued original link entries; it does
+   not supply Lie coordinates or a P.33 field map.
+2. The selected-background W-local construction must supply the certified
+   four-owner enclosures consumed by
+   `BalabanSelectedBackgroundCertifiedLiteralPlaquetteProducerExact.agda`,
+   together with the moving-mark response and literal `M+epsilon` relation.
+   `BalabanP33UniformSelectedMinimizerJointProducerExact.agda` and
+   `BalabanSelectedBackgroundActualCorrelatedSingletonProducerExact.agda`
+   remain reducers over those inputs, not constructors for them.
+
+The existing same-background Hessian theorem closes the algebra after these
+inputs are inhabited. It cannot create either input. Therefore no further
+adapter or conditional record is an acceptable P0 change: the next producer
+must inhabit both obligations on the identical original witness and then
+feed `OriginalWilsonRealTerminalConsumerBidiInput`.
+
