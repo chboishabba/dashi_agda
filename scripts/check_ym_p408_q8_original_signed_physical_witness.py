@@ -110,16 +110,23 @@ for state in states:
     second.append(sp.Integer(jet[2][0]))
 
 Z = sum(weights)
-mean_score = sum((weights[i] * scores[i] for i in range(len(states))),
-                 sp.zeros(12, 1)) / Z
+# Use the normalized original Wilson probability weights for every response
+# and Gram quantity.  A common rescaling of Haar weights must not alter the
+# scale-free physical bond norm.
+probability_weights = [weight / Z for weight in weights]
+check(sum(probability_weights) == 1,
+      "Wilson weights are normalized before forming the marked Gram")
+mean_score = sum((probability_weights[i] * scores[i]
+                  for i in range(len(states))), sp.zeros(12, 1))
 centered = [scores[i] - mean_score for i in range(len(states))]
-C = sum((weights[i] * (centered[i] * centered[i].T)
+C = sum((probability_weights[i] * (centered[i] * centered[i].T)
          for i in range(len(states))), sp.zeros(12, 12))
 
 mark = [((z.T * scores[i])[0]) for i in range(len(states))]
-mark_mean = sum(weights[i] * mark[i] for i in range(len(states))) / Z
+mark_mean = sum(probability_weights[i] * mark[i]
+                for i in range(len(states)))
 mark_centered = [mark[i] - mark_mean for i in range(len(states))]
-m = sum((weights[i] * centered[i] * mark_centered[i]
+m = sum((probability_weights[i] * centered[i] * mark_centered[i]
          for i in range(len(states))), sp.zeros(12, 1))
 check(m == C * z, "literal signed response is C z")
 check(C * C.pinv() * m == m, "response is in singular covariance range")
@@ -130,18 +137,20 @@ check(dual == (z.T * C * z)[0], "pseudoinverse cost is same marked score energy"
 # derivative is the same state's second jet.  The normalized partition drift
 # is retained separately and the centered score still has zero mean.
 mark_velocity = [((z.T * accelerations[i])[0]) for i in range(len(states))]
-Zdot = sum(weights[i] * (1 - states[i][0][0]) for i in range(len(states)))
-check(sum(weights[i] * (1 - states[i][0][0] -
-                        (Zdot / Z)) for i in range(len(states))) == 0,
+Zdot = sum(probability_weights[i] * (1 - states[i][0][0])
+           for i in range(len(states)))
+check(sum(probability_weights[i] * (1 - states[i][0][0] - Zdot)
+         for i in range(len(states))) == 0,
       "centered original Wilson action score")
-mark_dot_mean = sum(weights[i] * mark_velocity[i]
-                    for i in range(len(states))) / Z
-check(mark_dot_mean == sum(weights[i] * mark_velocity[i]
-                           for i in range(len(states))) / Z,
+mark_dot_mean = sum(probability_weights[i] * mark_velocity[i]
+                    for i in range(len(states)))
+check(mark_dot_mean == sum(probability_weights[i] * mark_velocity[i]
+                           for i in range(len(states))),
       "moving mark derivative retained")
 
 # Physical same-state quantities: Wilson Hessian, flat curl, and defect.
-wilson_hessian = -sum(weights[i] * second[i] for i in range(len(states))) / Z
+wilson_hessian = -sum(probability_weights[i] * second[i]
+                      for i in range(len(states)))
 flat_curl = sp.Matrix(tangent[0]) + sp.Matrix(tangent[1]) \
     - sp.Matrix(tangent[2]) - sp.Matrix(tangent[3])
 curl_energy = (flat_curl.T * flat_curl)[0]
@@ -152,11 +161,18 @@ check(curl_energy > 0 and dual > 0,
       "positive signed witness and physical curl")
 
 epsilon = sp.Rational(1, 7)
-D = Z + epsilon
+D = 1 + epsilon
 delta = sp.Rational(1, 100000)
 check(delta * D <= dual,
       "finite original-Wilson relative reserve")
 
+physical_bond_norm = sum(x*x for state_tangent in tangent
+                         for x in state_tangent)
+check(sp.Rational(1, 32) * D <= physical_bond_norm,
+      "normalized marked denominator is below the physical bond scale")
+check(sp.Rational(1, 32) * D <= wilson_hessian,
+      "normalized marked denominator reaches the Wilson Hessian floor")
+
 print(f"P408 Q8 original signed physical witness: {checks} exact rational checks PASS")
-print("scope: original Wilson weights, moving mark, score Gram, Hessian/curl same state")
+print("scope: normalized original Wilson weights, moving mark, score Gram, Hessian/curl same state")
 print("remaining: continuous Haar lift, cutoff-uniform floor, and signed residual control")

@@ -2924,3 +2924,19 @@ selected physical tangent must supply a uniform nonzero signed projection,
 with its moving-mark residual retained. This is a sharper physical
 requirement, not a replacement of the original Wilson state.
 
+## Normalized Q8 scale repair — 18 December 2026
+
+The Q8 fixture initially used the raw partition `Z` as the marked
+normalization while comparing it with a scale-free physical bond norm.  That
+was a dimensional defect in the verification surface, not evidence for or
+against the physical estimate: rescaling every Haar weight rescales the raw
+Gram and partition but must not rescale the physical tangent norm.
+
+The fixture now divides the literal Wilson weights by the same original
+partition before forming the score Gram, signed response, action drift, and
+Wilson Hessian.  It checks the normalized `D=1+epsilon` reserve against both
+the physical bond norm and the Wilson Hessian floor.  Eleven exact rational
+checks pass.  This repairs the finite witness's normalization invariant, but
+does not promote it: the cutoff-uniform continuous-Haar and moving-mark
+transport remain the producer obligations.
+
