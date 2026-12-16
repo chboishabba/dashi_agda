@@ -19,6 +19,7 @@ assert "indexedPaidRouteFamilyContradictsBackward" in source
 assert "toPaidRouteFamily" in source
 assert "| p33 (w : CSK10P33ForwardData)" in lean.parent.joinpath("P408CSK10Bidi.lean").read_text(encoding="utf-8")
 assert "| uniformP33 (w : CSK10P33ForwardData)" in lean.parent.joinpath("P408CSK10Bidi.lean").read_text(encoding="utf-8")
+assert "| uniformFarBand (w : CSK10FarBandData)" in lean.parent.joinpath("P408CSK10Bidi.lean").read_text(encoding="utf-8")
 assert "structure CSK10IndexedP33Family" in source
 assert "CSK10IndexedP33Family.toPaidRouteFamily" in source
 assert "indexedP33FamilyProducesSameWitness" in source
@@ -33,6 +34,13 @@ assert "uniformPaidResidual : ∀ i," in source
 assert "theorem CSK10UniformP33Producer.uniformFloor" in source
 assert "def CSK10UniformP33Producer.uniformRouteAt" in source
 assert "def CSK10UniformP33Producer.toPaidRouteFamily" in source
+assert "structure CSK10IndexedFarBandFamily" in source
+assert "structure CSK10UniformFarBandProducer" in source
+assert "def CSK10IndexedFarBandFamily.localDelta" in source
+assert "uniformLocalDelta : ∀ i, deltaG ≤ family.localDelta i" in source
+assert "def CSK10UniformFarBandProducer.uniformRouteAt" in source
+assert "def CSK10UniformFarBandProducer.toPaidRouteFamily" in source
+assert "theorem CSK10UniformFarBandProducer.contradictsBackward" in source
 
 
 def check_route(D, E, delta, move, norm, rate):
@@ -89,7 +97,26 @@ shrinking = (Q(1, 10), Q(1, 100), Q(1, 1000))
 assert min(shrinking) > 0
 assert min(shrinking) < Q(1, 100)
 
+# Uniform far-band producer: common gain-times-share coefficient and the same
+# residual budget are consumed by the dedicated uniform route.
+far_rows = (
+    (Q(20), Q(1, 4), Q(3, 4), Q(1, 100), Q(1, 100)),
+    (Q(23), Q(2, 5), Q(1, 2), Q(1, 200), Q(1, 200)),
+)
+for D, deltaG, localDelta, move, norm in far_rows:
+    assert D > 0 and deltaG > 0 and localDelta >= deltaG
+    assert move >= 0 and norm >= 0
+    assert move + norm <= deltaG / 8
+    assert deltaG * D <= localDelta * D
+
+# Negative control: positive pointwise far-band coefficients can still shrink
+# to zero, so the common producer cannot be inferred from local positivity.
+shrinking_far = (Q(1, 8), Q(1, 80), Q(1, 800))
+assert min(shrinking_far) > 0
+assert min(shrinking_far) < Q(1, 100)
+
 print(f"{len(rows) + 2} exact indexed feature/far-band/P33/same-object route checks PASS")
 print(f"{len(uniform_rows)} exact uniform-P33 common-delta/residual checks PASS")
+print(f"{len(far_rows)} exact uniform-far-band common-delta/residual checks PASS")
 print("common D/E/delta/residual consumer preserved; physical producers OPEN")
 

@@ -92,6 +92,14 @@ delta rather than an index-local fallback. This closes the P33 family
 quantifier and route-dispatch defect only; it does not prove that such a
 common physical `deltaG` exists.
 
+The fallback spectral branch has the same indexed shape through
+`CSK10UniformFarBandProducer`. It requires one common `deltaG` below every
+local product `gain·kappa`, transports `deltaG D ≤ E` through the dedicated
+`.uniformFarBand` constructor, and pays the moving-mark and normalization
+residuals against the same budget. The exact route composition is now shared
+with the P33 branch; the physical far-band share and its uniform positive
+coefficient remain an open producer premise.
+
 Its concrete Agda source owner is now identified: the uniform selected-
 minimizer joint producer supplies a same-background extraction core and a
 uniform selected-region enclosure, and the certified owner module converts

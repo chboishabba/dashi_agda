@@ -127,6 +127,13 @@ The common producer remains an open physical premise: pointwise positive
 P33 floors, finite rational checks, and the bond-to-D inequality do not imply
 a cutoff/volume-uniform positive lower bound.
 
+The TG142 fallback now has the corresponding indexed weld in
+`CSK10UniformFarBandProducer`. Its common coefficient is bounded below every
+local `gain·kappa`, while the route preserves the literal far-band `D` and
+the moving/normalization residual budget before the GB1 receiver. The same
+regression covers both uniform route constructors. This closes the fallback
+quantifier and dispatch surface, not the physical far-band-share estimate.
+
 The Ward constants are also exposed in their source-faithful scaling. The
 sibling Lean record `CSK10WardFrameRelativeData` and
 [`check_ym_csk10_ward_frame_scaling.py`](../../scripts/check_ym_csk10_ward_frame_scaling.py)
