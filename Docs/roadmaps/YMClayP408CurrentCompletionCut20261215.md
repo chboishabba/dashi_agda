@@ -2780,3 +2780,13 @@ group-valued marked transfer with the non-flat projected P.33 Hessian; that
 lift, together with its signed defect and uniform relative budget, remains the
 source theorem to construct.
 
+The native finite-state half is also now checked by
+`scripts/check_ym_p408_native_su2_background_projection.py`: 45,056 exact
+checks embed the original side-four Q8 Wilson state into the rational SU(2)
+P.33 background carrier, preserve every plaquette word, unit norm, and gauge
+covariance on the same state. This is a finite SU(2)-subgroup projection, not
+the continuous Haar or all-compact-group result. The remaining lift is
+therefore specifically continuous-Haar/group coverage plus identification of
+the transferred tangent response with the P.33 Lie tangent, followed by the
+uniform signed defect budget.
+
