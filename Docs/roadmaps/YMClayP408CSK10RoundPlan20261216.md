@@ -572,6 +572,14 @@ that same endpoint before it is compared with the backward receiver. Its
 intentionally not wired as a completed physical
 producer until an owner supplies these fields on the moving Wilson witness.
 
+The typed producer now has a named direct handoff to
+`CSK10BidiIntermediateFamily`: `toBidiIntermediateFamily` consumes the
+indexed GB1 receiver and reuses its definitionally same `D`, `E`, `delta`, and
+paid residual fields, while `bidiContradicts` closes the middle-to-backward
+composition. This is the requested forward → intermediate → backward weld;
+it remains conditional because the typed physical producer itself is not yet
+inhabited.
+
 The same file now contains `CSK10UniformTypedPhysicalSpanProducer`. It lifts
 the typed object over the cutoff/volume/late-witness index, requires one common
 positive `deltaG`, and derives both the pointwise forward floor and the

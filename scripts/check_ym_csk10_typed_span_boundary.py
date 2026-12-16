@@ -86,6 +86,8 @@ for marker in (
     "def CSK10UniformTypedPhysicalSpanProducer.toLegacyFamily",
     "def CSK10UniformTypedPhysicalSpanProducer.toLegacyProducer",
     "theorem CSK10UniformTypedPhysicalSpanProducer.contradicts",
+    "def CSK10UniformTypedPhysicalSpanProducer.toBidiIntermediateFamily",
+    "theorem CSK10UniformTypedPhysicalSpanProducer.bidiContradicts",
     "CSK10IndexedGB1Receiver",
     "receiver.contradicts (w.toLegacyProducer.toPaidRouteFamily)",
 ):
