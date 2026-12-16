@@ -3064,3 +3064,21 @@ Clay theorem.  The next source obligation remains the same one: lift this
 score-to-curl identification and positive relative floor to the actual
 cutoff-indexed Wilson family while retaining the moving normalization.
 
+## Local SU(2) Fisher/Hessian weld — 17 December 2026
+
+The one-link conditional identity is now named in
+[`BalabanP408SU2ConditionalFisherHessianExact.agda`](../../DASHI/Physics/YangMills/BalabanP408SU2ConditionalFisherHessianExact.agda).
+Its source-facing premise is the divergence-free Haar integration-by-parts
+identity for `X_i(q_i exp(kappa q_0))`, namely
+`kappa E[q_i^2] = E[q_0]`.  The module derives, on the same conditional law,
+literal score Fisher variance `kappa^2 E[q_i^2] = kappa E[q_0]`, and transports
+any local physical floor to the local score Gram.
+
+[`check_ym_p408_su2_fisher_hessian_weld.py`](../../scripts/check_ym_p408_su2_fisher_hessian_weld.py)
+checks the pointwise tangent calculation, the Fisher/Hessian substitution,
+componentwise physical assembly, and the normalized moving-mark quotient rule
+with 4 exact symbolic checks.  This is a genuine local source weld, not a
+global completion: the remaining theorem is the simultaneous-link
+martingale/P.33 projection with signed cross terms and a cutoff-uniform
+`M+epsilon` residual budget.  No Clay flag changes here.
+
