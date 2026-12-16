@@ -57,6 +57,19 @@ bidi consumer. The collective `rawReserve` remains the unproved physical
 premise. Its finite arithmetic regression is
 `scripts/check_ym_csk10_l5_budget.py`.
 
+## Collective-skew audit
+
+The recoverable CSK10 source at commit `1ded9af15e` was replayed through its
+collective-skew checker: matrix jets, endpoint moments, log-curvature controls,
+periodic bridge controls, four conditional seam laws, moving normalized
+responses, and class-sector comparisons all pass. This closes the diagnostic
+surface, not the producer. The source itself states that CSK1–CSK10 control
+upper moments and exact signed decomposition; they do not imply a positive
+relative reserve. Therefore the remaining P0 work is genuinely coercive:
+prove a lower bound for the collective signed response on the same marked
+late witness, or prove one of the already typed far-band/direct-response
+exclusions. No additional seam identity or normalization repair is pending.
+
 The geometric hyperfabric route is now explicit: TG141's actual feature
 dictionary produces `V = mᵀ C† m`, and the GB3 receiver gives `E ≥ 4V`.
 Therefore `δ_G D ≤ V` on the same witness is sufficient. The static additive
