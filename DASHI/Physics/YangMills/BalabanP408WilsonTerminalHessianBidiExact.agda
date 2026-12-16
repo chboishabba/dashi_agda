@@ -1,0 +1,157 @@
+{-# OPTIONS --safe #-}
+module DASHI.Physics.YangMills.BalabanP408WilsonTerminalHessianBidiExact where
+
+------------------------------------------------------------------------
+-- P.408 -> P.33 TERMINAL HESSIAN BIDI JUNCTION
+--
+-- Primary sources:
+--
+-- * K. G. Wilson, "Confinement of Quarks", Physical Review D 10 (1974),
+--   2445--2459. DOI: 10.1103/PhysRevD.10.2445.
+-- * T. Bałaban, "Propagators for Lattice Gauge Theories in a Background
+--   Field", Communications in Mathematical Physics 99 (1985), 389--434.
+--   DOI: 10.1007/BF01240355.
+--
+-- DASHI contribution:
+--
+-- This module starts the terminal-consumer BIDI at the first real consumer
+-- after the P.408 transfer square: the literal P.33 Hessian.  The middle is
+-- the same physical Wilson energy.  The forward edge is accepted by the
+-- transfer Gram; the backward edge is accepted by the literal Hessian
+-- consumer.  The field equalities are explicit, so this module cannot join a
+-- P.408 witness to an unrelated terminal jet by scalar-name coincidence.
+--
+-- This is a junction, not the Clay theorem.  It does not manufacture the
+-- selected physical perturbation, the uniform RG step, the continuum OS
+-- limit, or the Hamiltonian mass gap.
+------------------------------------------------------------------------
+
+open import Agda.Builtin.Equality using (_≡_)
+open import Data.Rational.Base as ℚ using (ℚ; _≤_; _*)
+open import Relation.Binary.PropositionalEquality using (cong; subst; sym; trans)
+
+open import DASHI.Physics.YangMills.CompactLieProofLevel
+import DASHI.Physics.YangMills.BalabanP33Path4SignedRemainderCoercivityExact as P33
+import DASHI.Physics.YangMills.BalabanP33PhysicalSU2FiniteCoordinatesExact as Coordinates
+import DASHI.Physics.YangMills.BalabanP33LiteralGaugeConstraintSecondVariationExact as Jets
+import DASHI.Physics.YangMills.BalabanP33PhysicalSU2MatrixCoercivityExact as WilsonMatrix
+import DASHI.Physics.YangMills.BalabanP408WilsonFeatureGramIdentificationExact as P408
+
+------------------------------------------------------------------------
+-- The shared middle and its two terminal edges.
+------------------------------------------------------------------------
+
+record P408TerminalHessianBidi
+    (Multiplier Plaquette GaugeIndex ConstraintIndex : Set) : Set₁ where
+  field
+    physical : P408.PhysicalWilsonFeatureGramCalibration Multiplier
+    square : P408.PhysicalWilsonTransferCurlSquare Multiplier
+
+    -- The square and the physical Hessian are the same calibrated witness.
+    squareCalibrationIsPhysical :
+      P408.calibration square ≡ P408.finiteCalibration physical
+
+    literalVariation :
+      Jets.LiteralPhysicalSecondVariation
+        Plaquette GaugeIndex ConstraintIndex
+    literalField : Coordinates.PhysicalSU2BondField4
+
+    -- The literal terminal jet is required to use the same field, not merely
+    -- a field with the same norm.
+    literalFieldIsPhysical :
+      literalField ≡ P408.physicalField physical
+
+    -- This is the terminal-consumer identification.  It is the only scalar
+    -- equality used below, and it is indexed by the same physical witness.
+    physicalEnergyIsLiteralHessian :
+      WilsonMatrix.physicalEnergy
+        (P408.physicalHessian physical)
+        (P408.physicalField physical)
+      ≡ Jets.literalTotalSecondVariation literalVariation
+
+open P408TerminalHessianBidi public
+
+-- The cost received from P.408 is exactly the shared physical Hessian energy
+-- and therefore exactly the literal terminal Hessian value.
+terminalHessianMiddleIdentity :
+  ∀ {Multiplier Plaquette GaugeIndex ConstraintIndex : Set}
+    (data : P408TerminalHessianBidi
+      Multiplier Plaquette GaugeIndex ConstraintIndex) →
+  P408.transferFeatureCost (square data)
+    ≡ Jets.literalTotalSecondVariation (literalVariation data)
+terminalHessianMiddleIdentity data =
+  trans
+    (P408.transferFeatureCostIsP408Gram (square data))
+    (trans
+      (cong P408.featureGramCost
+        (squareCalibrationIsPhysical data))
+      (trans
+        (P408.featureGramCostIsWilsonHessianEnergy (physical data))
+        (physicalEnergyIsLiteralHessian data)))
+
+-- Forward edge: the physical P.33 floor reaches the shared P.408 transfer
+-- cost on the same calibrated field.
+terminalHessianForwardEdge :
+  ∀ {Multiplier Plaquette GaugeIndex ConstraintIndex : Set}
+    (data : P408TerminalHessianBidi
+      Multiplier Plaquette GaugeIndex ConstraintIndex) →
+  P33.p33PhysicalFloor
+    * Coordinates.physicalSU2BondNormSq
+        (P408.physicalField (physical data))
+  ≤ P408.transferFeatureCost (square data)
+terminalHessianForwardEdge data =
+  subst
+    (λ value →
+      P33.p33PhysicalFloor
+        * Coordinates.physicalSU2BondNormSq
+            (P408.physicalField (physical data))
+      ≤ value)
+    (sym
+      (P408.transferFeatureCostIsP408Gram (square data)))
+    (subst
+      (λ value →
+        P33.p33PhysicalFloor
+          * Coordinates.physicalSU2BondNormSq
+              (P408.physicalField (physical data))
+        ≤ value)
+      (cong P408.featureGramCost
+        (squareCalibrationIsPhysical data))
+      (P408.physicalFeatureGramCostHasP33Floor (physical data)))
+
+-- Backward edge: the literal P.33 terminal consumer accepts the same middle.
+terminalHessianBackwardEdge :
+  ∀ {Multiplier Plaquette GaugeIndex ConstraintIndex : Set}
+    (data : P408TerminalHessianBidi
+      Multiplier Plaquette GaugeIndex ConstraintIndex) →
+  P33.p33PhysicalFloor
+    * Coordinates.physicalSU2BondNormSq (literalField data)
+  ≤ Jets.literalTotalSecondVariation (literalVariation data)
+terminalHessianBackwardEdge data =
+  subst
+    (λ value →
+      P33.p33PhysicalFloor
+        * Coordinates.physicalSU2BondNormSq (literalField data)
+      ≤ value)
+    (physicalEnergyIsLiteralHessian data)
+    (subst
+      (λ value →
+        P33.p33PhysicalFloor
+          * Coordinates.physicalSU2BondNormSq (literalField data)
+        ≤ value)
+      (sym (literalFieldIsPhysical data))
+      (P408.physicalP33Floor
+        (P408.physicalHessian (physical data))
+        (P408.physicalField (physical data))))
+
+-- The actual BIDI weld: both terminal edges meet at one scalar middle.
+terminalHessianBidiWeld :
+  ∀ {Multiplier Plaquette GaugeIndex ConstraintIndex : Set}
+    (data : P408TerminalHessianBidi
+      Multiplier Plaquette GaugeIndex ConstraintIndex) →
+  P408.transferFeatureCost (square data)
+    ≡ Jets.literalTotalSecondVariation (literalVariation data)
+terminalHessianBidiWeld = terminalHessianMiddleIdentity
+
+p408TerminalHessianBidiLevel : ProofLevel
+p408TerminalHessianBidiLevel = conditional
+

@@ -2302,6 +2302,30 @@ explicit, and its signed forward reserve is derived from the producer's
 existing `physicalFloorAt` plus the affine decomposition. This is the
 family-level hyperfabric join; it adds no alternate norm or hidden witness.
 
+### First terminal-consumer BIDI junction
+
+The next consumer is now wired at the correct boundary in
+`BalabanP408WilsonTerminalHessianBidiExact.agda`.  The record
+`P408TerminalHessianBidi` requires one calibrated physical Wilson feature,
+one transfer/curl square, and one literal P.33 second-variation jet.  It also
+requires explicit equality of the physical field and explicit equality of the
+physical Hessian energy with the literal terminal Hessian.
+
+Its three checked surfaces are:
+
+* `terminalHessianForwardEdge`: the P.33 floor reaches the P.408 transfer
+  cost;
+* `terminalHessianBackwardEdge`: the same P.33 floor reaches the literal
+  terminal Hessian;
+* `terminalHessianBidiWeld`: both edges meet at the same transfer/Hessian
+  scalar middle.
+
+This is the right point to begin terminal BIDI.  It is not a Clay promotion:
+the record is conditional until the same-witness physical feature calibration
+and literal Hessian-energy equality are inhabited.  The later terminal
+contracts remain separate: finite propagator, uniform RG, interacting measure,
+continuum OS, Hamiltonian mass gap, and all compact simple groups.
+
 ### Bidi middle compiler — current continuation
 
 `BalabanP408PhysicalWilsonReserveReductionExact.agda` now exposes
