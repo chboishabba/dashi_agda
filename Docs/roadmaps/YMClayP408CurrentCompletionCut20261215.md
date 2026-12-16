@@ -48,6 +48,12 @@ The only remaining route-specific premise at this boundary is a common
 positive margin satisfying the four-step budget; fixed-volume positivity is
 not promoted to that uniform statement.
 
+`P33UniformLossCeilingFamily` is the normalized quantifier form: one common
+weighted-loss ceiling and one strict margin budget generate every local
+four-step margin budget by monotonicity. This exposes the remaining physical
+P33 target as a single cutoff-uniform loss estimate plus the existing literal
+Combes–Thomas family, rather than allowing local margins to vary silently.
+
 
 
 ## GB6–8 follow-up — same-F OPE adapter and exact parity obstruction

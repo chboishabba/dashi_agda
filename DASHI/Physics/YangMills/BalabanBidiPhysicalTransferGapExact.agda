@@ -403,6 +403,63 @@ p33TerminalScaleBidi :
 p33TerminalScaleBidi data =
   p33FourStepBidi (p33TerminalScaleToFourStepBidiFamily data)
 
+-- Uniformity normal form.  A producer may supply one common weighted-loss
+-- ceiling rather than one opaque margin budget per cutoff.  The constructor
+-- below performs the quantifier-preserving monotonicity step explicitly.
+record P33UniformLossCeilingFamily
+    (hessian green : Fixed.PhysicalMatrix) : Set₁ where
+  field
+    fineGap : Nat → ℚ
+    loss0 loss1 loss2 loss3 : Nat → ℚ
+    terminalData : ∀ cutoff →
+      Fixed.TerminalScalePriorityThreeData
+        (fineGap cutoff)
+        (fourStepLosses
+          (loss0 cutoff) (loss1 cutoff)
+          (loss2 cutoff) (loss3 cutoff))
+        hessian green
+    margin : ℚ
+    marginPositive : 0ℚ < margin
+    lossCeiling : ℚ
+    weightedLossBelowCeiling : ∀ cutoff →
+      Fixed.fourStepWeightedLoss
+        (loss0 cutoff) (loss1 cutoff)
+        (loss2 cutoff) (loss3 cutoff)
+      ≤ lossCeiling
+    marginPlusCeilingBelowReference :
+      margin + lossCeiling ≤ + 1 / 512
+
+open P33UniformLossCeilingFamily public
+
+p33UniformLossCeilingToTerminalScale :
+  ∀ {hessian green : Fixed.PhysicalMatrix} →
+  P33UniformLossCeilingFamily hessian green →
+  P33TerminalScaleBidiFamily hessian green
+p33UniformLossCeilingToTerminalScale data = record
+  { fineGap = fineGap data
+  ; loss0 = loss0 data
+  ; loss1 = loss1 data
+  ; loss2 = loss2 data
+  ; loss3 = loss3 data
+  ; terminalData = terminalData data
+  ; margin = margin data
+  ; marginPositive = marginPositive data
+  ; marginBudgetAt = λ cutoff →
+      ℚP.≤-trans
+        (ℚP.+-mono-≤
+          ℚP.≤-refl
+          (weightedLossBelowCeiling data cutoff))
+        (marginPlusCeilingBelowReference data)
+  }
+
+p33UniformLossCeilingBidi :
+  ∀ {hessian green : Fixed.PhysicalMatrix} →
+  P33UniformLossCeilingFamily hessian green →
+  BidiPhysicalTransferGap
+p33UniformLossCeilingBidi data =
+  p33TerminalScaleBidi
+    (p33UniformLossCeilingToTerminalScale data)
+
 bidiCompilerLevel : ProofLevel
 bidiCompilerLevel = machineChecked
 
