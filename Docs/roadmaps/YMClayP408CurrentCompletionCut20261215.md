@@ -1855,8 +1855,16 @@ calibration is supplied:
 * gramCostAt is equationally that physical quadratic energy;
 * the physical floor dominates the P.408 gross margin.
 
-The remaining P0 weld is therefore not “find a Wilson estimate”. It is the
-typed construction of that calibration, including the moving marks and the
-literal M+epsilon identity. The new module intentionally has no constructor
-and does not alter any Clay completion flag.
+This is a stronger hypothetical calibration route, not an existing
+identification. In the actual GB3 surface, gramCostAt is a feature-Gram
+Moore--Penrose quantity and the existing Wilson theorem is a physical
+Hessian quadratic. Their equality requires a further typed construction of
+the feature metric, insertion map, and same moving tangent. The repository
+does not currently provide that construction.
+
+The actual P0 weld therefore remains the GB3 visibility inequality
+grossMargin * D - residual <= gramCostAt, together with the typed
+identification of the conditional seam insertion with the original Wilson
+transfer. The moving marks and literal M+epsilon identity are necessary but
+not sufficient. No Clay completion flag is altered.
 

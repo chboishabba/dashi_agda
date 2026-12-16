@@ -15,13 +15,19 @@ module DASHI.Physics.YangMills.BalabanP408PhysicalWilsonReserveReductionExact wh
 -- DASHI contribution:
 --
 -- The repository already proves a positive physical Wilson/Hessian floor on
--- the same-background tangent carrier. This module states exactly how that
--- floor would discharge the P.408 reserve. The only bridge deliberately left
--- as a field is the object identity
+-- the same-background tangent carrier. This module states how that floor
+-- would discharge the P.408 reserve under a stronger calibration route. The
+-- bridge deliberately left as a field is the object identity
 --
 --   gramCost = physical Wilson quadratic energy
 --
 -- for the same moving marked witness and the literal marked normalization.
+--
+-- Important scope correction: P.408's gramCostAt is a feature-Gram
+-- pseudoinverse quantity. The existing Wilson Hessian theorem is not an
+-- equality with that quantity. The calibration record below therefore names
+-- the required Wilson-Hessian/feature-Gram identification explicitly; it is
+-- not supplied by the existing Wilson modules.
 -- No conditional constructor is hidden here: until that identity is supplied
 -- this module is a reduction theorem, not a Clay completion certificate.
 ------------------------------------------------------------------------
@@ -53,7 +59,8 @@ record PhysicalWilsonReserveCalibration : Set₁ where
       ≤ physicalQuadraticAt cutoff
 
     -- Required same-object seam/Gram identification. This is the genuine
-    -- P0 weld; it is not inferred from either side separately.
+    -- P0 weld for this stronger route; it is not inferred from either side
+    -- separately.
     gramIsPhysicalWilsonAt : ∀ cutoff →
       gramCostAt cutoff ≡ physicalQuadraticAt cutoff
 
