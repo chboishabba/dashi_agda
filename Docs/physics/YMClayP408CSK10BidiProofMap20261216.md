@@ -50,9 +50,12 @@ hold while the effective cost is zero, and a positive certificate on a
 re-normalized surrogate is irrelevant. The exact checker
 `scripts/check_ym_csk10_requirement_bidi.py` retains both negative controls.
 
-The two admissible forward routes now converge through
+The admissible forward routes now converge through
 `CSK10ForwardRoute.floorData`: TG141 contributes the feature floor
-`4δ_GD≤E`, while TG142 contributes `a_RκD≤E`. Both produce the same
+`4δ_GD≤E`, TG142 contributes `a_RκD≤E`, and the selected P33 Hessian can
+contribute a direct `δD≤E` floor. P33 is intentionally not relabelled as the
+TG141 effective cost: that would add an unproved response inequality. All
+three produce the same
 `CSK10ForwardFloor` consumer, and `withBackward` attaches the GB1 rate and
 remainder without changing `D`. Thus the route disjunction is resolved before
 the backward edge, rather than silently selecting a new normalization for one

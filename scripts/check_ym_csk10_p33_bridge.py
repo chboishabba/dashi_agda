@@ -13,25 +13,23 @@ source = lean_path.read_text(encoding="utf-8")
 for marker in (
     "structure CSK10P33SameObjectBridge",
     "p33HessianFloor",
-    "p33HessianToEffectiveCost",
-    "gb3Receiver",
-    "def CSK10P33SameObjectBridge.featureData",
+    "def CSK10P33SameObjectBridge.p33Data",
+    "route := .p33 w.p33Data",
     "p33BridgeProducesSameWitness",
 ):
     assert marker in source
 
 
-def check(D, H, V, E, delta, move, norm):
+def check(D, H, E, delta, move, norm):
     assert D > 0 and delta > 0
     assert move >= 0 and norm >= 0
     assert move + norm <= delta / 8
-    assert delta * D <= H <= V
-    assert 4 * V <= E
+    assert delta * D <= H <= E
 
 
-check(Q(12), Q(5), Q(6), Q(25), Q(1, 3), Q(1, 100), Q(1, 100))
-check(Q(15), Q(7), Q(8), Q(33), Q(2, 5), Q(1, 200), Q(1, 200))
+check(Q(12), Q(5), Q(25), Q(1, 3), Q(1, 100), Q(1, 100))
+check(Q(15), Q(7), Q(33), Q(2, 5), Q(1, 200), Q(1, 200))
 
 print("2 exact P33-to-CSK10 bridge-contract checks PASS")
-print("P33 floor can feed the feature route only with explicit same-object fields")
+print("P33 Hessian floor feeds the direct route with explicit same-object fields")
 

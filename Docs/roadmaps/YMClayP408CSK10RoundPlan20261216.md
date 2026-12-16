@@ -298,8 +298,9 @@ than the G2 upper-bound compiler.
 It is not yet the CSK10 producer. The exact missing bridge is the conjunction
 of four same-object identifications: P33 bond norm with literal `D = M + ε`,
 P33 Wilson second variation with CSK10 `E`, the selected tangent/plaquette
-family with the moving marked late witness, and the P33 Hessian floor with
-the CSK10 effective-cost or far-band floor. The audit
+family with the moving marked late witness. The P33 Hessian floor is now a
+direct forward-floor route; it must not be identified with the TG141
+effective cost or GB3 response without a separate theorem. The audit
 `scripts/check_ym_csk10_p33_lower_bridge.py` guards this distinction.
 
 The next P0 implementation should attack these identifications on the actual
@@ -309,10 +310,10 @@ theorem.
 
 The formal contract for this weld is now
 `../dashi_lean4/YangMills/CSK10/P408CSK10P33Bridge.lean`. Its
-`CSK10P33SameObjectBridge` requires the P33 floor, transfer into effective
-cost, GB3 response domination, literal normalization, and both residual
-budgets; `featureData`, `paidRoute`, and `p33BridgeProducesSameWitness` then
-reuse the existing CSK10 middle and backward consumers. The contract is a
-precise acceptance surface, not an assertion that those physical fields are
-already inhabited. Its exact arithmetic/source regression is
+`CSK10P33SameObjectBridge` requires the P33 floor, literal normalization, and
+both residual budgets; `p33Data`, `paidRoute`, and
+`p33BridgeProducesSameWitness` then reuse the existing CSK10 middle and
+backward consumers. The contract is a precise acceptance surface, not an
+assertion that those physical same-object fields are already inhabited. Its
+exact arithmetic/source regression is
 `scripts/check_ym_csk10_p33_bridge.py`.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exact regression for the indexed feature/far-band route weld.
+"""Exact regression for the indexed feature/far-band/P33 route weld.
 
 The arithmetic checks the common consumer contract only.  It does not claim
 that either the feature reserve or the far-band share is physically proved.
@@ -17,6 +17,7 @@ source = lean.read_text(encoding="utf-8")
 assert "structure CSK10IndexedPaidRouteFamily" in source
 assert "indexedPaidRouteFamilyContradictsBackward" in source
 assert "toPaidRouteFamily" in source
+assert "| p33 (w : CSK10P33ForwardData)" in lean.parent.joinpath("P408CSK10Bidi.lean").read_text(encoding="utf-8")
 
 
 def check_route(D, E, delta, move, norm, rate):
@@ -37,11 +38,13 @@ rows = [
     (Q(9), Q(4), Q(1, 3), Q(1, 100), Q(1, 100), Q(1, 20)),
     # Far-band route: gain*kappa is the common forward-floor coefficient.
     (Q(11), Q(6), Q(2, 5), Q(1, 200), Q(1, 200), Q(1, 20)),
+    # P33 route: direct Wilson Hessian floor, without a TG141 relabelling.
+    (Q(14), Q(9), Q(1, 5), Q(1, 300), Q(1, 300), Q(1, 100)),
 ]
 
 for row in rows:
     check_route(*row)
 
-print(f"{len(rows)} exact indexed feature/far-band route checks PASS")
+print(f"{len(rows)} exact indexed feature/far-band/P33 route checks PASS")
 print("common D/E/delta/residual consumer preserved; physical producers OPEN")
 
