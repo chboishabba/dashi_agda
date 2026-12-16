@@ -25,6 +25,7 @@ component "Uniform far-band route\ncommon deltaG below gain*kappa\nfar share -> 
 component "P33 Hessian -> constraint Gram\nshortcut rejected\n(kernel tangent can give m=0)" as reject #F8D7DA
 component "CSK10BidiIntermediate\nsame D, E, delta, residuals" as bidi #FFF2CC
 component "GB1 receiver\nslow witness E/D <= (1-v)^2/v + o(1)" as gb1
+component "Indexed GB1 receiver\ncommon v, rate residual, same D/E/delta\nconstructs an intermediate at every index" as gb1family #FFF2CC
 
 rectangle "T1  weak-coupling RG\nfinite family, positivity, gauge/locality" as t1 #E8F4E8
 rectangle "T2  cutoff-uniform physical mass gap\npositive Hamiltonian gap, no subgap pollution" as t2 #FDE2E2
@@ -43,6 +44,7 @@ p33 --> bidi : uniform P33 route / same D
 far --> bidi : uniform far-band route / same D
 reject ..> bidi : not a valid producer
 gb1 --> bidi : backward requirement
+gb1family --> bidi : family of same-witness intermediates
 bidi --> t2 : indexed contradiction / mass-gap input
 family --> t1 : ordered cutoff construction
 family --> t3 : continuum limit source

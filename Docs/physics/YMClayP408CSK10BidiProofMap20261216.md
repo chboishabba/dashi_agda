@@ -105,6 +105,10 @@ budgets, then constructs `CSK10BackwardRequirement` directly from each paid
 route. Its `toIntermediateFamily` therefore feeds the named middle object
 without allowing a second normalization or an unrelated witness.
 
+The [bidi diagram](../diagrams/YMClayFiveRoleBidi.svg) now shows this indexed
+receiver as a separate family edge into the middle node; the scalar GB1 edge
+and the ordered-family edge are intentionally distinct.
+
 The common-quantifier weld is now explicit as
 `CSK10UniformP33Producer`. It requires one positive `deltaG` below every
 index-local P33 floor and pays moving-mark, normalization, and asymptotic
