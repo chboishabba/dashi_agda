@@ -80,6 +80,29 @@ Therefore `δ_G D ≤ V` on the same witness is sufficient. The static additive
 `H` route is not sufficient by itself: its true transport cost can scale as
 `D²/E` on a slow witness, so it remains a negative control.
 
+## Step-five compiler crosswalk
+
+The repository's authoritative five-role endpoint is
+`DASHI/Physics/YangMills/YangMillsClayTopDownFiveTheoremClosureExact.agda`;
+the direct-source wrapper is
+`DASHI/Physics/YangMills/YangMillsDirectSourceOSLiteralClayMaxCutExact.agda`.
+CSK10 supplies only the dynamical input boundary for the cutoff-uniform mass
+gap role. The exact crosswalk is:
+
+| Endpoint role | CSK10 relation | Current status |
+| --- | --- | --- |
+| Structural/group base | same compact-simple carrier and physical index discipline | existing compiler input; full instantiation open |
+| Weak-coupling/RG construction | ordered cutoff/volume family index | not supplied by CSK10 |
+| Cutoff-uniform physical mass gap | indexed L5 reserve plus GB1 contradiction | reserve/continuum transfer open |
+| Unified continuum/OS construction | same-family limit and reconstructed Hamiltonian | open input to the compiler |
+| Local fields/OPE/stress/Ward | same continuum actor and local correspondence | open input to the compiler |
+| Interacting nontriviality | same-limit nontrivial field family | open input to the compiler |
+
+This prevents a common category error: a proved CSK10 finite or indexed
+contradiction would discharge the selected mass-gap producer only after its
+same-family continuum and source applicability are established. It would not,
+by itself, inhabit the other Clay roles.
+
 The TG142-shaped route supplies a direct completion edge only conditionally in
 the current checkout. If its physical crossing estimate is paired with a
 uniform far-band share `D_far ≥ κD`, then
