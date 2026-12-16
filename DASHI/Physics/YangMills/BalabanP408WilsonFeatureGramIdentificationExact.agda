@@ -240,12 +240,12 @@ record PhysicalWilsonFeatureGramCalibration (Multiplier : Set) : Set₁ where
     physicalHessian : WilsonMatrix.PhysicalSU2MatrixHessian
     physicalField : Coordinates.PhysicalSU2BondField4
 
-    coordinateTangentIsPhysicalField :
-      tangent (finiteCalibration) ≡
-        Coordinates.encodePhysicalSU2 physicalField
-
-    calibrationQuadraticIsPhysicalHessian :
-      physicalWilsonQuadratic (finiteCalibration)
+    -- The KKT tangent is the feature-space/square-root image of the
+    -- physical variation.  Requiring it to be the raw bond field would
+    -- incorrectly force the physical Hessian to be the identity.  The
+    -- correct same-object condition is equality of quadratic energies.
+    tangentNormIsPhysicalHessian :
+      KKT.stateNormSq (tangent (finiteCalibration))
       ≡ WilsonMatrix.physicalEnergy physicalHessian physicalField
 
 open PhysicalWilsonFeatureGramCalibration public
@@ -259,7 +259,9 @@ physicalFeatureGramCostIsWilsonHessianEnergy :
 physicalFeatureGramCostIsWilsonHessianEnergy data =
   trans
     (featureGramCostIsWilsonQuadratic (finiteCalibration data))
-    (calibrationQuadraticIsPhysicalHessian data)
+    (trans
+      (physicalWilsonQuadraticIsTangentNorm (finiteCalibration data))
+      (tangentNormIsPhysicalHessian data))
 
 ------------------------------------------------------------------------
 -- Indexed same-witness compiler.

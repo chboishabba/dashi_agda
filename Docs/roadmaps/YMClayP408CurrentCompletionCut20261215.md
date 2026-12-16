@@ -2096,12 +2096,13 @@ physical-curl map, its metric/intertwining equality, and the moving
 upper/receiver chain remain valid on different carriers and cannot be joined.
 
 The bridge now also contains a conditional physical anchor:
-`PhysicalWilsonFeatureGramCalibration` requires the feature-side tangent to
-be the encoded physical bond field and its quadratic to equal the existing
-`PhysicalSU2MatrixHessian.physicalEnergy`. Thus an eventual P.408 producer
-cannot discharge the identity with an unrelated rational form. Its remaining
-field is exactly the transfer-feature/physical-Hessian intertwining equality,
-plus the literal moving-normalization and residual budget.
+`PhysicalWilsonFeatureGramCalibration` requires the feature-side tangent norm
+to equal the existing `PhysicalSU2MatrixHessian.physicalEnergy`. It no longer
+incorrectly requires the feature tangent itself to be the raw encoded bond
+field, which would force the physical Hessian to be the identity. Thus an
+eventual P.408 producer must supply the genuine feature-space square-root /
+intertwining equality, plus the literal moving-normalization and residual
+budget; an unrelated rational quadratic still cannot discharge the identity.
 
 The bridge is now also composed over the cutoff index by
 `IndexedPhysicalWilsonP408Calibration` and
