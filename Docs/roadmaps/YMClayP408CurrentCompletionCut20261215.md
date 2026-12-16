@@ -2728,3 +2728,23 @@ not establish that identity. This removes the false “missing state” branch
 from the work queue and leaves the transfer-to-P.33 visibility construction
 as the sole P0 target.
 
+## Score-coordinate same-object route — 18 December 2026
+
+The cleanest remaining specialization is now explicit. Let `h` be the
+physical score-coordinate vector on the retained original witness, let `C` be
+its literal same-witness feature Gram, and define the signed seam response by
+`m = C*h`. Then `m` is automatically in `range(C)` and the exact finite
+Moore--Penrose identity is
+
+`m^T C^dagger m = h^T C h`.
+
+This avoids identifying the P.408 Gram with an unrelated curl metric. The
+exact singular/full-rank rational controls are in
+`scripts/check_ym_p408_score_coordinate_route.py`. The physical producer must
+still prove, on the original Wilson state and moving mark, that the complete
+half-endpoint/interior seam insertion really gives `m = C*h`, and that the
+Haar/Fisher score identity identifies `h^T C h` with the P.33 projected
+Wilson Hessian. Once those two same-object identities and the existing P.33
+floor are inhabited, the target reserve follows through the already-paid
+finite feature bridge.
+
