@@ -3082,3 +3082,13 @@ global completion: the remaining theorem is the simultaneous-link
 martingale/P.33 projection with signed cross terms and a cutoff-uniform
 `M+epsilon` residual budget.  No Clay flag changes here.
 
+The companion product-Haar regression
+[`check_ym_p408_product_haar_wilson_weld.py`](../../scripts/check_ym_p408_product_haar_wilson_weld.py)
+now checks the same identity for a noncommuting two-link Wilson plaquette and
+a simultaneous tangent: the pointwise divergence term converts the literal
+score Fisher density into the Wilson second-variation density, while the
+existing moving-mark/source-Hessian checks remain on that same law.  It passes
+10 exact symbolic checks.  This closes the continuous one-plaquette source
+identity; it does not close the full-lattice transfer projection, whose
+conditional seam score can lose information under endpoint marginalization.
+

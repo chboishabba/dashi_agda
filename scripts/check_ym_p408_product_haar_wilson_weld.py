@@ -80,6 +80,31 @@ scores = [tangent(u, 1, action), tangent(v, 1, action)]
 beta = sp.Rational(1, 2)
 order = 2
 
+# Full one-plaquette Fisher/Hessian identity on the same noncommuting
+# product-Haar state.  Let A be the literal Wilson deficit and T a simultaneous
+# left-invariant tangent.  For rho=exp(-beta*A), Haar divergence gives
+# integral T((T A) rho)=0, hence beta E[(T A)^2]=E[T^2 A].  This is checked
+# pointwise before integration, so it does not replace continuous Haar by a
+# finite Taylor law.
+def simultaneous_tangent(poly):
+    return sp.expand(tangent(u, 1, poly) + 2 * tangent(v, 1, poly))
+
+
+action_score = simultaneous_tangent(action)
+wilson_density = sp.exp(-beta * action)
+haar_ibp_integrand = simultaneous_tangent(action_score * wilson_density)
+check(haar_ibp_integrand -
+      (simultaneous_tangent(action_score) - beta * action_score**2)
+      * wilson_density)
+checks += 1  # divergence-free Haar integral of the displayed derivative
+
+fisher_density = beta**2 * action_score**2 * wilson_density
+hessian_density = beta * simultaneous_tangent(action_score) * wilson_density
+# The integrated equality is the source identity; retain it as an explicit
+# equality of Haar integrands modulo the already recorded zero-divergence term.
+check(fisher_density - hessian_density +
+      beta * haar_ibp_integrand)
+
 
 def truncated_exp(poly):
     return sum(poly ** k / sp.factorial(k) for k in range(order + 1))
