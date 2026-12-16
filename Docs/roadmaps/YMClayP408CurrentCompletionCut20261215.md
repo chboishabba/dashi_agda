@@ -1973,3 +1973,12 @@ same literal `D=M+epsilon`. No Agda typecheck was run in this iteration, per
 the active instruction; the module is source-written and must be kernel
 replayed before promotion.
 
+The existing `BalabanSelectedVariationKKTMultiplierExact.agda` now supplies
+the adjoint-range half for a selected stationary covector: its KKT multiplier
+is transported through `fullInverseToPseudoinverse` without changing the
+constraint matrix. Therefore the remaining physical identification is not
+“prove some vector is in an adjoint range.” It is the stronger same-object
+claim that this selected covector/feature response is the Wilson tangent used
+by the P.408 Hessian, with the same moving marks and normalization. The
+stationary-covector range proof cannot be promoted to that claim by itself.
+

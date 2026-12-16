@@ -43,6 +43,7 @@ import DASHI.Physics.YangMills.BalabanP33FiniteKKTAdmissibleProjectorExact as KK
 import DASHI.Physics.YangMills.BalabanP33FiniteKKTPseudoinverseProjectorExact as Pseudo
 import DASHI.Physics.YangMills.BalabanKKTConstraintImageEnergyContractionExact as Image
 import DASHI.Physics.YangMills.BalabanKKTGramPseudoinversePositiveExact as Positive
+import DASHI.Physics.YangMills.BalabanSelectedVariationKKTMultiplierExact as Stationary
 
 record WilsonFeatureGramCalibration (Multiplier : Set) : Set₁ where
   field
@@ -55,6 +56,21 @@ record WilsonFeatureGramCalibration (Multiplier : Set) : Set₁ where
       physicalWilsonQuadratic ≡ KKT.stateNormSq tangent
 
 open WilsonFeatureGramCalibration public
+
+-- The adjoint-range premise is already available for the selected stationary
+-- covector.  Converting the full finite KKT projector to its pseudoinverse
+-- presentation preserves the literal constraint matrix, so this is not a
+-- second carrier or a re-normalized feature map.
+selectedStationaryAdjointRange :
+  ∀ {Multiplier : Set}
+    (data : Stationary.SelectedKKTStationaryData Multiplier) →
+  Pseudo.AdjointRange
+    (Pseudo.fullInverseToPseudoinverse (Stationary.projectorData data))
+    (Stationary.firstVariationCovector data)
+selectedStationaryAdjointRange data = record
+  { Pseudo.AdjointRange.multiplier = Stationary.kktMultiplier data
+  ; Pseudo.AdjointRange.representedByAdjoint =
+      Stationary.firstVariationIsConstraintAdjoint data }
 
 featureResponse :
   ∀ {Multiplier : Set} →
