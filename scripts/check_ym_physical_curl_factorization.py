@@ -25,7 +25,9 @@ for marker in (
     "record PhysicalWilsonTransferCurlSquare",
     "transferFeatureCostIsP408Gram",
     "curlFeatureCostIsLiteralNorm",
+    "curlFeatureIsLiteral",
     "transferFeatureCostEqualsLiteralCurlNorm",
+    "curlFeatureCostEqualsLiteralWilsonHessian",
     "transferCurlSquarePreservesP408Response",
 ):
     assert marker in SQUARE.read_text(), marker

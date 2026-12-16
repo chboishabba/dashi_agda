@@ -2222,6 +2222,14 @@ composition and prevents energy equality from being mistaken for response
 equality.  The square remains conditional until a physical producer inhabits
 its transfer-feature and response fields on the moving witness.
 
+The curl corner is now concrete: the square carries a literal
+`PhysicalSU2Tangent4`, requires its feature to be the existing
+`literalPhysicalWilsonCurlFeature`, and derives the Wilson-Hessian equality
+from `literalPhysicalWilsonCurlFeatureIsWilsonHessian`.  The remaining
+producer therefore must identify the actual P.408 transfer feature cost with
+this literal curl feature and preserve the seam response on the same witness;
+an unrelated scalar Hessian can no longer satisfy the surface.
+
 ### Bidi middle compiler — current continuation
 
 `BalabanP408PhysicalWilsonReserveReductionExact.agda` now exposes

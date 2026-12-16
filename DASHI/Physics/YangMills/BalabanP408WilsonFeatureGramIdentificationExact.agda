@@ -325,9 +325,13 @@ record PhysicalWilsonTransferCurlSquare (Multiplier : Set) : Set₁ where
   field
     calibration : WilsonFeatureGramCalibration Multiplier
 
+    curlTangent : Curl.PhysicalSU2Tangent4
     curlFeature : Curl.PhysicalWilsonCurlFeature
     transferFeatureCost : ℚ
     curlFeatureCost : ℚ
+
+    curlFeatureIsLiteral :
+      curlFeature ≡ Curl.literalPhysicalWilsonCurlFeature curlTangent
 
     transferFeatureCostIsP408Gram :
       transferFeatureCost ≡ featureGramCost calibration
@@ -375,6 +379,20 @@ transferFeatureCostEqualsLiteralCurlNorm square =
   trans
     (transferFeatureCostEqualsCurlFeatureCost square)
     (curlFeatureCostIsLiteralNorm square)
+
+curlFeatureCostEqualsLiteralWilsonHessian :
+  ∀ {Multiplier : Set}
+    (square : PhysicalWilsonTransferCurlSquare Multiplier) →
+  curlFeatureCost square
+    ≡ Curl.literalWilsonHessianPositivePlaneFold (curlTangent square)
+curlFeatureCostEqualsLiteralWilsonHessian square =
+  trans
+    (curlFeatureCostIsLiteralNorm square)
+    (trans
+      (cong Curl.physicalWilsonCurlFeatureNormSq
+        (curlFeatureIsLiteral square))
+      (Curl.literalPhysicalWilsonCurlFeatureIsWilsonHessian
+        (curlTangent square))))
 
 transferCurlSquarePreservesP408Response :
   ∀ {Multiplier : Set}
