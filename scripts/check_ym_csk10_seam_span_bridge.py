@@ -80,6 +80,9 @@ for marker in (
     "scoreInElementaryPlaquetteSpan",
     "conditionalInsertionIdentity",
     "toRelativeData",
+    "| physicalSpan (w : CSK10PhysicalInsertionSpanBridge)",
+    "CSK10PhysicalInsertionSpanBridge.toPaidRoute",
+    "physicalInsertionSpanBridgeContradictsBackward",
     "CSK10PhysicalInsertionSpanBridge.forwardFloor",
 ):
     check(marker in bidi_source)
