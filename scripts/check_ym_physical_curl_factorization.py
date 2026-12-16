@@ -60,6 +60,8 @@ for marker in (
     "terminalHessianForwardEdge",
     "terminalHessianBackwardEdge",
     "terminalHessianBidiWeld",
+    "record SelectedP408TerminalHessianInput",
+    "selectedP408TerminalHessianBidi",
 ):
     assert marker in TERMINAL_BIDI.read_text(), marker
 

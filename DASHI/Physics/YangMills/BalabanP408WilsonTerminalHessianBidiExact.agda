@@ -35,6 +35,9 @@ import DASHI.Physics.YangMills.BalabanP33Path4SignedRemainderCoercivityExact as 
 import DASHI.Physics.YangMills.BalabanP33PhysicalSU2FiniteCoordinatesExact as Coordinates
 import DASHI.Physics.YangMills.BalabanP33LiteralGaugeConstraintSecondVariationExact as Jets
 import DASHI.Physics.YangMills.BalabanP33PhysicalSU2MatrixCoercivityExact as WilsonMatrix
+import DASHI.Physics.YangMills.BalabanP33PhysicalRationalWilsonPlaquetteJetExact as Physical
+import DASHI.Physics.YangMills.BalabanP33PhysicalFlatGaugeDivergenceIdentificationExact as FlatGauge
+import DASHI.Physics.YangMills.BalabanP33SelectedBackgroundFiniteCoercivityExact as Selected
 import DASHI.Physics.YangMills.BalabanP408WilsonFeatureGramIdentificationExact as P408
 
 ------------------------------------------------------------------------
@@ -151,6 +154,67 @@ terminalHessianBidiWeld :
   P408.transferFeatureCost (square data)
     ≡ Jets.literalTotalSecondVariation (literalVariation data)
 terminalHessianBidiWeld = terminalHessianMiddleIdentity
+
+------------------------------------------------------------------------
+-- Selected-background adapter.
+------------------------------------------------------------------------
+--
+-- The selected-background route already owns the literal second variation of
+-- one physical perturbation.  Reuse it directly here.  This constructor
+-- removes the possibility of silently choosing a second literal jet, while
+-- retaining the one genuine source-side premise: the calibrated physical
+-- Hessian energy must equal that selected literal Hessian on the same h.
+
+record SelectedP408TerminalHessianInput
+    (Perturbation ConstraintIndex Multiplier : Set) : Set₁ where
+  field
+    selectedModel :
+      Selected.SelectedBackgroundPerturbationModel
+        Perturbation ConstraintIndex
+    selectedPerturbation : Perturbation
+    physical : P408.PhysicalWilsonFeatureGramCalibration Multiplier
+    square : P408.PhysicalWilsonTransferCurlSquare Multiplier
+
+    squareCalibrationIsPhysical :
+      P408.calibration square ≡ P408.finiteCalibration physical
+
+    physicalFieldMatchesSelected :
+      P408.physicalField physical
+      ≡ Selected.physicalFieldOf selectedModel selectedPerturbation
+
+    physicalEnergyIsSelectedLiteralHessian :
+      WilsonMatrix.physicalEnergy
+        (P408.physicalHessian physical)
+        (P408.physicalField physical)
+      ≡ Jets.literalTotalSecondVariation
+          (Selected.selectedLiteralSecondVariation
+            selectedModel selectedPerturbation)
+
+open SelectedP408TerminalHessianInput public
+
+selectedP408TerminalHessianBidi :
+  ∀ {Perturbation ConstraintIndex Multiplier : Set}
+    (data : SelectedP408TerminalHessianInput
+      Perturbation ConstraintIndex Multiplier) →
+  P408TerminalHessianBidi
+    Multiplier Physical.Plaquette4 FlatGauge.GaugeCoordinate4 ConstraintIndex
+selectedP408TerminalHessianBidi data = record
+  { physical = physical data
+  ; square = square data
+  ; squareCalibrationIsPhysical = squareCalibrationIsPhysical data
+  ; literalVariation =
+      Selected.selectedLiteralSecondVariation
+        (selectedModel data) (selectedPerturbation data)
+  ; literalField =
+      Selected.physicalFieldOf
+        (selectedModel data) (selectedPerturbation data)
+  ; literalFieldIsPhysical = sym (physicalFieldMatchesSelected data)
+  ; physicalEnergyIsLiteralHessian =
+      physicalEnergyIsSelectedLiteralHessian data
+  }
+
+selectedP408TerminalHessianBidiLevel : ProofLevel
+selectedP408TerminalHessianBidiLevel = conditional
 
 p408TerminalHessianBidiLevel : ProofLevel
 p408TerminalHessianBidiLevel = conditional

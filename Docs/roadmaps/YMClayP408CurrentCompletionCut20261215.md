@@ -2326,6 +2326,13 @@ and literal Hessian-energy equality are inhabited.  The later terminal
 contracts remain separate: finite propagator, uniform RG, interacting measure,
 continuum OS, Hamiltonian mass gap, and all compact simple groups.
 
+The `SelectedP408TerminalHessianInput` adapter now reuses
+`SelectedBackgroundFiniteCoercivity.selectedLiteralSecondVariation` directly.
+It fixes the selected perturbation, physical field, transfer square, and
+literal jet as one object.  The only remaining input at this junction is the
+explicit calibrated-matrix-energy equals selected-literal-Hessian equality;
+the adapter does not duplicate or weaken that requirement.
+
 ### Bidi middle compiler — current continuation
 
 `BalabanP408PhysicalWilsonReserveReductionExact.agda` now exposes
