@@ -205,6 +205,16 @@ asserts that the physical five-role instantiation remains conditional. This
 is the acceptance gate for the “all five” handoff, not a claim that the five
 physical theorems have already been proved.
 
+The source-owner companion audit
+[`check_ym_csk10_five_role_source_handoff.py`](../../scripts/check_ym_csk10_five_role_source_handoff.py)
+now checks the actual T1--T5 constructors used by the direct-source compiler:
+finite RG, cutoff-uniform gap, unified continuum/OS, local/OPE/stress/Ward,
+and same-system nontriviality. It records the asymmetric bidi state correctly:
+the compiler and each vertical constructor are machine-checked, while the
+physical leaves remain conditional until the same literal construction `Y` is
+inhabited. Thus completing T1--T5 means discharging those named leaves, not
+replacing the compiler with a second endpoint theorem.
+
 The TG142-shaped route supplies a direct completion edge only conditionally in
 the current checkout. If its physical crossing estimate is paired with a
 uniform far-band share `D_far ≥ κD`, then
