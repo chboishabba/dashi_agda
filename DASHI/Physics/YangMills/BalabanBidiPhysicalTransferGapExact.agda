@@ -1059,6 +1059,76 @@ sameWitnessCommonFloorPositive data =
       (commonNormalizationFloor data))
     positiveProduct
 
+sameWitnessCommonFloorToReserve :
+  ∀ {data : SameWitnessSignedMarginFamily} cutoff →
+  sameWitnessCommonFloor data
+  ≤ grossMargin data * markedNormalizationAt data cutoff
+    - residualAt data cutoff
+sameWitnessCommonFloorToReserve {data} cutoff =
+  let
+    coefficient = grossMargin data - residualRate data
+    coefficientNonnegative : 0ℚ ≤ coefficient
+    coefficientNonnegative =
+      ℚP.<⇒≤ (sameWitnessMarginDifferencePositive {data = data})
+
+    instance
+      coefficientNN : NonNegative coefficient
+      coefficientNN = ℚ.nonNegative coefficientNonnegative
+
+    scaledNormalization :
+      coefficient * commonNormalizationFloor data
+      ≤ coefficient * markedNormalizationAt data cutoff
+    scaledNormalization =
+      ℚP.*-monoˡ-≤-nonNeg
+        coefficient
+        (commonNormalizationFloorAt data cutoff)
+
+    residualLower :
+      - (residualRate data * markedNormalizationAt data cutoff)
+      ≤ - residualAt data cutoff
+    residualLower =
+      ℚP.neg-antimono-≤ (residualBudgetAt data cutoff)
+
+    responseLower :
+      grossMargin data * markedNormalizationAt data cutoff
+        - residualRate data * markedNormalizationAt data cutoff
+      ≤ grossMargin data * markedNormalizationAt data cutoff
+        - residualAt data cutoff
+    responseLower =
+      subst
+        (λ lower →
+          grossMargin data * markedNormalizationAt data cutoff
+            + lower
+          ≤ grossMargin data * markedNormalizationAt data cutoff
+            - residualAt data cutoff)
+        (ℚRing.solve-∀ (residualRate data)
+          (markedNormalizationAt data cutoff)
+          (residualAt data cutoff))
+        (ℚP.+-mono-≤ ℚP.≤-refl residualLower)
+
+    responseFloor :
+      coefficient * markedNormalizationAt data cutoff
+      ≤ grossMargin data * markedNormalizationAt data cutoff
+        - residualAt data cutoff
+    responseFloor =
+      ℚP.≤-trans
+        (subst
+          (λ left → left ≤
+            grossMargin data * markedNormalizationAt data cutoff
+              - residualRate data * markedNormalizationAt data cutoff)
+          (ℚRing.solve-∀
+            (grossMargin data)
+            (residualRate data)
+            (markedNormalizationAt data cutoff))
+          (ℚP.≤-refl
+            (grossMargin data * markedNormalizationAt data cutoff
+              - residualRate data * markedNormalizationAt data cutoff)))
+        responseLower
+  in
+  ℚP.≤-trans
+    (scaledNormalization)
+    responseFloor
+
 sameWitnessSignedMarginAt :
   ∀ {data : SameWitnessSignedMarginFamily} cutoff →
   grossMargin data * markedNormalizationAt data cutoff
@@ -1220,6 +1290,112 @@ sameWitnessSignedResponseBidiToPullback :
   Master.UniformGapPullbackFamily
 sameWitnessSignedResponseBidiToPullback data =
   bidiToPullbackFamily (sameWitnessSignedResponseBidi data)
+
+------------------------------------------------------------------------
+-- Overlap-residual producer: the OD3/OD4 route-neutral middle.
+------------------------------------------------------------------------
+
+-- PRIMARY SOURCE SURFACE
+--
+-- The finite-cutoff overlap identities are recorded in
+-- Docs/physics/YMClayP408OverlapPhysicalDual20261214.md, OD1--OD4.
+-- Wilson, DOI 10.1103/PhysRevD.10.2445, and Luescher,
+-- DOI 10.1007/BF01614090, provide the transfer/bridge context.
+--
+-- DASHI CONTRIBUTION
+--
+-- This record does not assert the missing Wilson visibility estimate.  It
+-- makes the OD3/OD4 route a genuine bidi producer: the projected two-pin
+-- residual is carried as a named nonnegative object, its reserve visibility
+-- is stated against the literal M+epsilon normalization, and its physical
+-- response/receiver and backward pullback remain on the same family.
+record OverlapResidualBidiInput : Set₁ where
+  field
+    marginData : SameWitnessSignedMarginFamily
+    overlapResidualSqAt : Nat → ℚ
+    terminalGapAt : Nat → ℚ
+    lossesAt : Nat → List ℚ
+    physicalGapAt : Nat → ℚ
+
+    transferChainAt : ∀ cutoff →
+      Pullback.GapTransferChain
+        (physicalGapAt cutoff)
+        (lossesAt cutoff)
+        (terminalGapAt cutoff)
+
+    strictLossBudgetAt : ∀ cutoff →
+      Pullback.discountedLossBudgetStrictlyAdmissible
+        (terminalGapAt cutoff)
+        (lossesAt cutoff)
+
+    overlapResidualNonnegativeAt : ∀ cutoff →
+      0ℚ ≤ overlapResidualSqAt cutoff
+
+    -- This is the literal OD3 visibility target.  It is the only new
+    -- forward physical estimate required by this route.
+    reserveToOverlapResidualAt : ∀ cutoff →
+      SameWitnessSignedMarginFamily.grossMargin marginData
+        * SameWitnessSignedMarginFamily.markedNormalizationAt
+            marginData cutoff
+        - SameWitnessSignedMarginFamily.residualAt marginData cutoff
+      ≤ overlapResidualSqAt cutoff
+
+    -- OD4's projected residual-to-response identification, retained as an
+    -- explicit same-object inequality rather than inferred from positivity.
+    overlapResidualToSignedResponseAt : ∀ cutoff →
+      overlapResidualSqAt cutoff
+      ≤ SameWitnessSignedMarginFamily.signedResponseAt
+          marginData cutoff
+
+    signedResponseToPhysicalGapAt : ∀ cutoff →
+      SameWitnessSignedMarginFamily.signedResponseAt marginData cutoff
+      ≤ physicalGapAt cutoff
+
+    -- The backward receiver is deliberately repeated here so the producer
+    -- cannot be instantiated with a different terminal/list family.
+    backwardFloorAt : ∀ cutoff →
+      sameWitnessCommonFloor marginData
+      ≤ Pullback.pullBackGap
+          (terminalGapAt cutoff) (lossesAt cutoff)
+
+open OverlapResidualBidiInput public
+
+overlapResidualBidi :
+  OverlapResidualBidiInput → BidiPhysicalTransferGap
+overlapResidualBidi data = record
+  { terminalGapAt = terminalGapAt data
+  ; lossesAt = lossesAt data
+  ; physicalGapAt = physicalGapAt data
+  ; transferChainAt = transferChainAt data
+  ; strictLossBudgetAt = strictLossBudgetAt data
+  ; commonMassFloor = sameWitnessCommonFloor (marginData data)
+  ; commonMassFloorPositive =
+      sameWitnessCommonFloorPositive (marginData data)
+  ; forwardFloorAt = λ cutoff →
+      ℚP.≤-trans
+        (sameWitnessCommonFloorToReserve {data = marginData data} cutoff)
+        (ℚP.≤-trans
+          (reserveToOverlapResidualAt data cutoff)
+          (ℚP.≤-trans
+            (overlapResidualToSignedResponseAt data cutoff)
+            (signedResponseToPhysicalGapAt data cutoff)))
+  ; backwardFloorAt = backwardFloorAt data
+  }
+
+overlapResidualReserveToPhysicalGapAt :
+  (data : OverlapResidualBidiInput) → ∀ cutoff →
+  SameWitnessSignedMarginFamily.grossMargin (marginData data)
+    * SameWitnessSignedMarginFamily.markedNormalizationAt
+        (marginData data) cutoff
+    - SameWitnessSignedMarginFamily.residualAt
+        (marginData data) cutoff
+  ≤ physicalGapAt data cutoff
+overlapResidualReserveToPhysicalGapAt data cutoff =
+  ℚP.≤-trans
+    (reserveToOverlapResidualAt data cutoff)
+    (ℚP.≤-trans
+      (overlapResidualToSignedResponseAt data cutoff)
+      (signedResponseToPhysicalGapAt data cutoff))
 
 bidiCompilerLevel : ProofLevel
 bidiCompilerLevel = machineChecked

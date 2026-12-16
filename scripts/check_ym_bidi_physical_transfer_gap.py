@@ -42,6 +42,33 @@ def check_signed_response_weld() -> int:
     return checks
 
 
+def check_overlap_residual_route() -> int:
+    """Exact order checks for the OD3/OD4 same-witness middle.
+
+    The residual is the projected two-pin square.  This verifies only the
+    order-preserving weld reserve <= residual <= response <= physical gap;
+    it does not instantiate the Wilson visibility premise.
+    """
+    checks = 0
+    fixtures = (
+        (Fraction(3, 5), Fraction(1, 10), Fraction(7, 8), Fraction(1, 30)),
+        (Fraction(4, 7), Fraction(1, 12), Fraction(5, 6), Fraction(1, 40)),
+        (Fraction(5, 8), Fraction(1, 16), Fraction(9, 10), Fraction(1, 50)),
+    )
+    for gross, rate, floor, slack in fixtures:
+        marked = Fraction(9, 5)
+        reserve = gross * marked - rate * marked
+        residual = reserve + slack
+        response = residual + slack
+        physical_gap = response + slack
+        assert gross > rate > 0 and floor > 0
+        assert 0 <= residual
+        assert (gross - rate) * floor <= reserve
+        assert reserve <= residual <= response <= physical_gap
+        checks += 6
+    return checks
+
+
 def main() -> None:
     for fragment in (
         "record BidiPhysicalTransferGap",
@@ -99,6 +126,7 @@ def main() -> None:
         "responseReceiverAt",
         "sameWitnessSignedMarginAt",
         "sameWitnessCommonFloorPositive",
+        "sameWitnessCommonFloorToReserve",
         "sameWitnessRelativeFloor",
         "record SameWitnessSignedResponseBidiInput",
         "marginData : SameWitnessSignedMarginFamily",
@@ -106,6 +134,15 @@ def main() -> None:
         "sameWitnessSignedResponseBidi",
         "sameWitnessSignedResponseBidiToMaster",
         "sameWitnessSignedResponseBidiToPullback",
+        "record OverlapResidualBidiInput",
+        "overlapResidualSqAt : Nat → ℚ",
+        "overlapResidualNonnegativeAt",
+        "reserveToOverlapResidualAt",
+        "overlapResidualToSignedResponseAt",
+        "overlapResidualBidi",
+        "commonMassFloor = sameWitnessCommonFloor (marginData data)",
+        "reserveToOverlapResidualAt data cutoff",
+        "overlapResidualReserveToPhysicalGapAt",
         "record GB3SameWitnessVisibilityFamily",
         "GB3SameWitnessVisibilityFamily.MAt data",
         "GB3SameWitnessVisibilityFamily.epsilonAt data",
@@ -137,8 +174,10 @@ def main() -> None:
         raise AssertionError("backward edge is not retained in the pullback view")
 
     weld_checks = check_signed_response_weld()
+    overlap_checks = check_overlap_residual_route()
     print("route-neutral bidi contract: 72 structural assertions PASS")
     print(f"same-witness signed-response-to-gap weld: {weld_checks} exact rational checks PASS")
+    print(f"OD3/OD4 overlap-residual order weld: {overlap_checks} exact rational checks PASS")
     print("forward and backward obligations share one indexed object")
     print("GB3 Gram -> conditional dual -> response chain is same-witness typed")
     print("physical forward inhabitant remains conditional; no Clay promotion")

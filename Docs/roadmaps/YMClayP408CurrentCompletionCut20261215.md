@@ -1483,6 +1483,29 @@ or equivalently a uniform compact/far-band share, before it can inhabit
 `dualPairingSeesReserveAt` and `dualReserveToCostAt`. No inverse-transfer or
 exact-recovery shortcut is promoted. Both Clay flags remain false.
 
+## OD3/OD4 overlap-residual bidi lane — 16 December 2026
+
+The overlap route is now represented as its own same-witness producer in
+[`BalabanBidiPhysicalTransferGapExact.agda`](../../DASHI/Physics/YangMills/BalabanBidiPhysicalTransferGapExact.agda)
+as `OverlapResidualBidiInput`. This is distinct from the generic geometric
+dual contract: it carries the projected two-pin residual square, the literal
+`M+epsilon` reserve comparison, the residual-to-signed-response inequality,
+the signed-response-to-physical-gap inequality, and the same terminal/list
+backward receiver in one indexed object.
+
+The exact finite-cutoff OD3/OD4 identities are checked by
+[`check_ym_overlap_dual.py`](../../scripts/check_ym_overlap_dual.py): the
+projected residual pairing is its squared norm, its sum-transport cost is at
+most four times that norm, and the physical gap dominates it. The route-neutral
+checker adds 18 exact rational order controls for
+`reserve <= residual <= response <= physical gap`.
+
+This is a genuine route reduction, not a payment of the missing theorem. The
+remaining forward premise is now sharply isolated as the physical visibility
+bound `reserve <= overlapResidualSqAt` on the ordered original Wilson family.
+The overlap residual itself and the backward receiver are no longer hidden in
+the generic GB3/CSK branch. Both Clay flags remain false.
+
 ## CP4 isotropic endpoint audit — 16 December 2026
 
 The apparent `13/60` shortcut was checked directly against
