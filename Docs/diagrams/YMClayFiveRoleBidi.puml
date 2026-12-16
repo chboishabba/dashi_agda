@@ -18,7 +18,7 @@ skinparam rectangle {
 component "Original Wilson family\nfinite measures and marks" as family
 component "CSK8--10 physical producer\ncomplete signed response E\nrelative to D=M+epsilon" as csk #FDE2E2
 component "P.33 true-score route\n||b_f||²/24 -> mᵀA†m\nrequires seam visibility" as score #E6F2FF
-component "Signed Ward-frame route\nresponse² / probeVariance -> mᵀC†m\nrequires same seam-span + D budget" as ward #EAF7EA
+component "Signed Ward-frame route\nresponse² / probeVariance -> mᵀC†m\ncommon deltaG + same D budget" as ward #EAF7EA
 component "P33 Hessian -> constraint Gram\nshortcut rejected\n(kernel tangent can give m=0)" as reject #F8D7DA
 component "CSK10BidiIntermediate\nsame D, E, delta, residuals" as bidi #FFF2CC
 component "GB1 receiver\nslow witness E/D <= (1-v)^2/v + o(1)" as gb1
@@ -68,8 +68,9 @@ note right of ward
   same-measure elementary-plaquette
   Ward frame. The route is valid only
   when the complete moving seam score
-  is in that span and its probe budget
-  is paid relative to D=M+epsilon.
+  is in that span, one deltaG dominates
+  every index, and residuals are paid
+  relative to the same D=M+epsilon.
 end note
 
 note right of reject
