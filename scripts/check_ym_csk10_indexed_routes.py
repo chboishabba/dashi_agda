@@ -22,6 +22,10 @@ assert "structure CSK10IndexedP33Family" in source
 assert "CSK10IndexedP33Family.toPaidRouteFamily" in source
 assert "indexedP33FamilyProducesSameWitness" in source
 assert "p33HessianToResponse" in source
+assert "structure CSK10IndexedSameObjectFeatureFamily" in source
+assert "CSK10IndexedSameObjectFeatureFamily.toPaidRouteFamily" in source
+assert "indexedSameObjectFeatureFamilyProducesSameWitness" in source
+assert "sameObjectFeature (w.at i)" in source
 
 
 def check_route(D, E, delta, move, norm, rate):
@@ -49,6 +53,17 @@ rows = [
 for row in rows:
     check_route(*row)
 
-print(f"{len(rows)} exact indexed feature/far-band/P33 route checks PASS")
+# Net-delta same-object route: the Gram/dual chain pays the residual before
+# the route enters the common consumer.  The separate residual remains on the
+# backward edge; no gross-floor substitution is accepted here.
+for D, delta, residual, response in (
+    (Q(9), Q(1, 3), Q(1, 100), Q(4)),
+    (Q(11), Q(2, 5), Q(1, 200), Q(6)),
+):
+    assert 0 < delta - residual
+    assert (delta - residual) * D <= response
+    assert residual <= (delta - residual) / 8
+
+print(f"{len(rows) + 2} exact indexed feature/far-band/P33/same-object route checks PASS")
 print("common D/E/delta/residual consumer preserved; physical producers OPEN")
 

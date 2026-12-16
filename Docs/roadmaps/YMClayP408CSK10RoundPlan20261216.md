@@ -286,7 +286,11 @@ fields of one record, with explicit equalities/inequalities between them.
 The forward-floor theorem now derives the complete chain
 `δD−rD ≤ mᵀ C† m ≤ ‖g_J‖² ≤ E`; it cannot accept a direct visibility premise
 that bypasses the Gram object. This is a fail-closed model of the required
-same-witness weld, not an inhabitation of its physical premises. The regression
+same-witness weld. The route projection uses the net delta `δ−r`, while the
+paid-route projection carries `r_move+r_norm` separately into the backward
+receiver; it therefore does not silently demand the stronger gross floor
+`δD≤E`. This remains a model, not an inhabitation of the physical premises.
+The regression
 `scripts/check_ym_csk10_gb3_visibility.py` checks that the typed boundary
 continues to expose these same-object fields.
 

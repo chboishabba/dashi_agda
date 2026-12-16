@@ -29,6 +29,9 @@ for marker in (
     "featureReserve : delta * D - remainder * D ≤ effectiveCost",
     "featureToDual : gramQuadratic ≤ gNormSq",
     "sameObjectFeatureVisibilitySuppliesForwardFloor",
+    "| sameObjectFeature (w : CSK10SameObjectFeatureVisibilityData)",
+    "delta := w.delta - w.remainder",
+    "CSK10SameObjectFeatureVisibilityData.toPaidRoute",
 ):
     check(marker in source, f"missing same-object bridge marker: {marker}")
 bridge = source.split("structure CSK10SameObjectFeatureVisibilityData", 1)[1].split(
@@ -36,6 +39,21 @@ bridge = source.split("structure CSK10SameObjectFeatureVisibilityData", 1)[1].sp
 )[0]
 check("physicalVisibility :" not in bridge,
       "direct visibility premise must not bypass the Gram-to-dual chain")
+
+# The physical chain produces a net forward delta after the declared residual;
+# the residual is then carried separately into the backward receiver.  Check
+# that this is monotone for a representative exact rational family.
+for D, delta, remainder, cost, dual, response in product(
+    (Q(1), Q(3, 2), Q(2)),
+    (Q(1, 2), Q(3, 4)),
+    (Q(0), Q(1, 16), Q(1, 8)),
+    (Q(1), Q(5, 4)),
+    (Q(1), Q(3, 2)),
+    (Q(1), Q(2)),
+):
+    if remainder < delta and delta * D - remainder * D <= cost <= dual <= response:
+        check((delta - remainder) * D <= response,
+              (D, delta, remainder, cost, dual, response))
 
 # If the GB3 receiver gives E >= ||g_J||^2 and the physical visibility
 # estimate gives ||g_J||^2 >= delta D - r D, the CSK10 forward floor follows
