@@ -2958,3 +2958,23 @@ from the P0 weld.  It does not supply `pD <= V`: the actual cutoff-uniform
 original-Wilson physical projection, signed response, and residual allowance
 remain to be inhabited on the same witness.
 
+## Signed curl-reserve BIDI middle — 18 December 2026
+
+The forward/backward join is now isolated as one exact intermediate object in
+[`BalabanP408WilsonSignedCurlReserveExact.agda`](../../DASHI/Physics/YangMills/BalabanP408WilsonSignedCurlReserveExact.agda).
+For one physical Wilson witness it combines
+
+`p * ||h||² <= flatCurl(h)` and `-e * ||h||² <= WilsonDefect(A,h)`
+
+to obtain `(p-e) * ||h||² <= WilsonSecondVariation(A,h)`.  The rational
+P.33/Wilson margin is `1/32 - 13/196608 = 6131/196608 > 0`, checked by
+[`check_ym_p408_signed_curl_reserve.py`](../../scripts/check_ym_p408_signed_curl_reserve.py)
+with 38 exact checks.
+
+This is the BIDI middle, not a completion claim.  The remaining producer
+obligations are now exactly: (i) instantiate the flat-curl floor on the
+projected physical field with the literal moving normalization, (ii) supply
+the same-witness Wilson defect estimate, and (iii) transport this resulting
+physical energy reserve through the existing original-Wilson Gram identity
+while retaining the signed response residual.
+
