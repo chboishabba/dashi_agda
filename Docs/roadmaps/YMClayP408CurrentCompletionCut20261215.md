@@ -54,6 +54,13 @@ four-step margin budget by monotonicity. This exposes the remaining physical
 P33 target as a single cutoff-uniform loss estimate plus the existing literal
 Combes–Thomas family, rather than allowing local margins to vary silently.
 
+The same module records an exact route negative control: the paid terminal
+Wilson-plus-gauge budget is `1549/196608`, whereas the four-step pullback
+reference is `1/512 = 384/196608`. Therefore that terminal defect budget cannot
+be reused as the accumulated RG loss ceiling, and no positive four-step margin
+can be obtained from it. The P33 route still needs a distinct scale-transfer
+loss estimate; terminal coercivity alone is not that estimate.
+
 
 
 ## GB6–8 follow-up — same-F OPE adapter and exact parity obstruction

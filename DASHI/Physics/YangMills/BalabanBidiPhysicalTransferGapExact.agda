@@ -43,6 +43,7 @@ import DASHI.Physics.YangMills.BalabanUniformTerminalMinusLossGapExact as Termin
 import DASHI.Physics.YangMills.BalabanP33Path4SignedRemainderCoercivityExact as P33
 import DASHI.Physics.YangMills.BalabanP33StrictTerminalGapMarginExact as Margin
 import DASHI.Physics.YangMills.BalabanP33FixedVolumeTerminalScaleSeparationExact as Fixed
+import DASHI.Physics.YangMills.BalabanP33WilsonSharpBudgetCoercivityExact as Budget
 
 record BidiPhysicalTransferGap : Set₁ where
   field
@@ -459,6 +460,34 @@ p33UniformLossCeilingBidi :
 p33UniformLossCeilingBidi data =
   p33TerminalScaleBidi
     (p33UniformLossCeilingToTerminalScale data)
+
+------------------------------------------------------------------------
+-- Exact negative control: terminal coercivity is not the RG loss budget.
+------------------------------------------------------------------------
+
+-- The already-paid terminal Wilson-plus-gauge defect is larger than the
+-- four-step pullback reference.  It therefore cannot be inserted as the
+-- accumulated RG loss ceiling, even before a positive common margin is paid.
+terminalBudgetExceedsFourStepReference :
+  (+ 1 / 512) < Budget.sharpWilsonGaugeBudget
+terminalBudgetExceedsFourStepReference = ℚRing.solve []
+
+terminalBudgetLeavesNoPositiveFourStepMargin :
+  ∀ margin →
+  0ℚ < margin →
+  ¬ (margin + Budget.sharpWilsonGaugeBudget ≤ (+ 1 / 512))
+terminalBudgetLeavesNoPositiveFourStepMargin margin marginPositive budget =
+  ℚP.<-irrefl (+ 1 / 512)
+    (ℚP.<-≤-trans
+      terminalBudgetExceedsFourStepReference
+      (ℚP.<-≤-trans
+        (subst
+          (λ right →
+            Budget.sharpWilsonGaugeBudget < right)
+          (ℚRing.solve-∀ margin Budget.sharpWilsonGaugeBudget)
+          (ℚP.+-monoˡ-<
+            Budget.sharpWilsonGaugeBudget marginPositive))
+        budget))
 
 bidiCompilerLevel : ProofLevel
 bidiCompilerLevel = machineChecked
