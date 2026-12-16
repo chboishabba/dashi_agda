@@ -1792,9 +1792,10 @@ terminal consumer itself is not reopened.  The indexed
 `originalWilsonRealTerminalBidi` constructor now make that direction
 explicit: one object carries the source family, scalar transport, forward
 floor, and backward pullback floor, and projects both terminal edges.  Its
-selected mark is interpreted through the fixed actual
-`originalWilsonRealOneMark` response, preventing a response-family swap.  Its
-`OriginalWilsonRealSameWitnessReserve` now carries the actual response,
+`seam` field is a typed response identification whose functional is explicitly
+the actual original Wilson normalized expectation, preventing a
+response-family swap.  Its
+`OriginalWilsonRealSameWitnessReserve` now carries the actual seam response,
 literal `D = M + epsilon`, real transported Gram cost, and the exact target
 `delta * D <= m^T C^dagger m`; its remaining quantitative fields are the
 physical producer obligation rather than an assumed inhabitant.

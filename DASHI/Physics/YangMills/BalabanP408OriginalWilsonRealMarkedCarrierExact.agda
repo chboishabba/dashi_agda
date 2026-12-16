@@ -229,7 +229,14 @@ module _
 
   record OriginalWilsonRealSameWitnessReserve (cutoff : Nat) : Set₁ where
     field
-      selectedMark : OriginalMark cutoff
+      seam :
+        OriginalWilsonRealResponseIdentification
+          (OriginalState cutoff) (OriginalMark cutoff)
+      responseFunctionalIsOriginal :
+        responseFunctional seam ≡
+          Physical.normalizedExpectation
+            (Original.originalWilsonMeasure
+              theory traceData exponential beta oneLink bilateral divide cutoff)
 
       D M epsilon delta gramCost : ℝ
       normalization : ℝ
@@ -237,15 +244,31 @@ module _
         normalization ≡ M +ℝ epsilon
 
       sourceResponse : ℝ
-      sourceResponseIsActual :
-        sourceResponse ≡
-          response
-            (originalWilsonRealOneMark cutoff selectedMark)
+      sourceResponseIsSeam :
+        sourceResponse ≡ response seam
 
       -- The exact same-witness P0 target.  `gramCost` is the real transported
       -- mᵀ C† m value; it is not inferred from a differently named Hessian.
       reserveToGram :
         delta *ℝ D ≤ℝ gramCost
+
+  sameWitnessSourceResponseIsOriginal :
+    ∀ cutoff
+      (data : OriginalWilsonRealSameWitnessReserve cutoff) →
+    sourceResponse data ≡
+      Physical.normalizedExpectation
+        (Original.originalWilsonMeasure
+          theory traceData exponential beta oneLink bilateral divide cutoff)
+        (conditionalScore (span (seam data)))
+  sameWitnessSourceResponseIsOriginal cutoff data =
+    trans
+      (sourceResponseIsSeam data)
+      (trans
+        (responseIsConditionalScore (seam data))
+        (cong
+          (λ functional →
+            functional (conditionalScore (span (seam data))))
+          (responseFunctionalIsOriginal data)))
 
   record OriginalWilsonRealTerminalBidiInput : Set₁ where
     field
