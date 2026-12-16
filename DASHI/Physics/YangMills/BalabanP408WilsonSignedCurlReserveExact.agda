@@ -27,8 +27,17 @@ open import Relation.Binary.PropositionalEquality using (subst; sym; trans)
 open import DASHI.Physics.YangMills.CompactLieProofLevel
 import DASHI.Physics.YangMills.BalabanP33PhysicalSU2FiniteCoordinatesExact as Coordinates
 import DASHI.Physics.YangMills.BalabanP33PhysicalFlatWilsonCurlIdentificationExact as Flat
-import DASHI.Physics.YangMills.BalabanP33PhysicalWilsonSignedGlobalExact as Signed
+import DASHI.Physics.YangMills.BalabanP33PhysicalSU2HodgeCoercivityExact as PhysicalHodge
+import DASHI.Physics.YangMills.BalabanP33PhysicalPeriodicOpenReferenceBridgeExact as Bridge
+import DASHI.Physics.YangMills.BalabanP33PeriodicFourDimensionalHodgeIdentityExact as Periodic
+import DASHI.Physics.YangMills.BalabanP33PhysicalBackgroundGaugeSignedLowerExact as GaugeSigned
+import DASHI.Physics.YangMills.BalabanP33PhysicalWilsonLocalToSharpDefectExact as WilsonSharp
+import DASHI.Physics.YangMills.BalabanP33WilsonSharpDuhamelBudgetExact as Sharp
+import DASHI.Physics.YangMills.BalabanPath4GeneratedLDLCertificate as LDL
+import DASHI.Physics.YangMills.BalabanP33WilsonSharpBudgetCoercivityExact as Budget
 import DASHI.Physics.YangMills.BalabanP33PhysicalRationalWilsonPlaquetteJetExact as Wilson
+import DASHI.Physics.YangMills.BalabanP33PhysicalWilsonSignedGlobalExact as Signed
+import DASHI.Physics.YangMills.BalabanP33PhysicalBackgroundGaugeResidualExact as GaugeResidual
 
 ------------------------------------------------------------------------
 -- Algebraic BIDI middle.
@@ -71,6 +80,197 @@ record PhysicalWilsonSignedCurlReserveInput : Set₁ where
       0ℚ ≤ curlFloor - defectBudget
 
 open PhysicalWilsonSignedCurlReserveInput public
+
+------------------------------------------------------------------------
+-- Gauge-kernel projection supplies the flat-curl floor.
+------------------------------------------------------------------------
+
+curlFloorFromHodgeAndDivergence :
+  ∀ p normSq curlEnergy divergenceEnergy divergenceUpper →
+  p * normSq ≤ curlEnergy + divergenceEnergy →
+  divergenceEnergy ≤ divergenceUpper →
+  (p * normSq - divergenceUpper) ≤ curlEnergy
+curlFloorFromHodgeAndDivergence p normSq curlEnergy divergenceEnergy
+    divergenceUpper hodgeLower divergenceBound =
+  let
+    negated : - divergenceUpper ≤ - divergenceEnergy
+    negated =
+      Budget.negateOrderReverse
+        divergenceEnergy divergenceUpper divergenceBound
+
+    combined :
+      p * normSq + - divergenceUpper
+      ≤ (curlEnergy + divergenceEnergy) + - divergenceEnergy
+    combined = ℚP.+-mono-≤ hodgeLower negated
+  in
+  subst
+    (λ lower → lower ≤ curlEnergy)
+    (ℚRing.solve-∀ p normSq curlEnergy divergenceEnergy divergenceUpper)
+    combined
+
+physicalFlatCurlFloorFromGaugeKernel :
+  ∀ background fieldValue →
+  GaugeSigned.ConfiguredInverseLinkRadius background →
+  PhysicalHodge.PhysicalBondComponentMeanZero fieldValue →
+  GaugeSigned.backgroundGaugeEnergy background fieldValue ≡ 0ℚ →
+  (LDL.oneSixteenth - (+ 64 / 1) * GaugeSigned.rho)
+    * Coordinates.physicalSU2BondNormSq fieldValue
+  ≤ Flat.flatWilsonEnergy fieldValue
+physicalFlatCurlFloorFromGaugeKernel
+    background fieldValue radius meanZero gaugeEnergyZero =
+  let
+    normSq = Coordinates.physicalSU2BondNormSq fieldValue
+    reference =
+      PhysicalHodge.physicalReferenceDifferenceEnergy fieldValue
+    boundary = Bridge.physicalBoundaryWrapEnergy fieldValue
+    curl = Flat.flatWilsonEnergy fieldValue
+    divergence =
+      Periodic.physicalPeriodicDivergenceEnergy
+        (Bridge.asPeriodicField fieldValue)
+
+    referenceFloor : LDL.oneSixteenth * normSq ≤ reference
+    referenceFloor =
+      PhysicalHodge.physicalReferenceDifferencePoincare
+        fieldValue meanZero
+
+    referenceToHodge : reference ≤ reference + boundary
+    referenceToHodge =
+      ℚP.+-monoʳ-≤ reference
+        (Bridge.physicalBoundaryWrapEnergyNonnegative fieldValue)
+
+    hodgeLower :
+      LDL.oneSixteenth * normSq ≤
+        Periodic.physicalPeriodicCurlEnergy
+          (Bridge.asPeriodicField fieldValue)
+        + divergence
+    hodgeLower =
+      subst
+        (λ upper → LDL.oneSixteenth * normSq ≤ upper)
+        (sym (Bridge.physicalFlatHodgeWithBoundary fieldValue))
+        (ℚP.≤-trans referenceFloor referenceToHodge)
+
+    gaugeLower :
+      - ((+ 64 / 1) * GaugeSigned.rho * normSq)
+      ≤ GaugeSigned.backgroundGaugeEnergy background fieldValue
+        - divergence
+    gaugeLower =
+      GaugeResidual.backgroundGaugeResidualSignedLowerSixtyFour
+        background fieldValue radius
+
+    divergenceLowered :
+      - ((+ 64 / 1) * GaugeSigned.rho * normSq)
+      ≤ - divergence
+    divergenceLowered =
+      subst
+        (λ value →
+          - ((+ 64 / 1) * GaugeSigned.rho * normSq)
+          ≤ value - divergence)
+        gaugeEnergyZero
+        gaugeLower
+
+    divergenceUpper :
+      divergence ≤ (+ 64 / 1) * GaugeSigned.rho * normSq
+    divergenceUpper =
+      subst
+        (λ value → divergence ≤ value)
+        (ℚRing.solve-∀ divergence
+          ((+ 64 / 1) * GaugeSigned.rho * normSq))
+        (Budget.negateOrderReverse
+          (- ((+ 64 / 1) * GaugeSigned.rho * normSq))
+          (- divergence)
+          divergenceLowered)
+
+    curlLower :
+      (LDL.oneSixteenth * normSq)
+        - ((+ 64 / 1) * GaugeSigned.rho * normSq)
+      ≤ Periodic.physicalPeriodicCurlEnergy
+          (Bridge.asPeriodicField fieldValue)
+    curlLower =
+      curlFloorFromHodgeAndDivergence
+        LDL.oneSixteenth normSq
+        (Periodic.physicalPeriodicCurlEnergy
+          (Bridge.asPeriodicField fieldValue))
+        divergence
+        ((+ 64 / 1) * GaugeSigned.rho * normSq)
+        hodgeLower divergenceUpper
+  in
+  subst
+    (λ lower →
+      lower ≤ Flat.flatWilsonEnergy fieldValue)
+    (trans
+      (ℚRing.solve-∀ LDL.oneSixteenth GaugeSigned.rho normSq)
+      (sym (Flat.flatWilsonEnergyIsPhysicalPeriodicCurl fieldValue)))
+    curlLower
+
+physicalFlatCurlFloorMarginExact :
+  LDL.oneSixteenth - (+ 64 / 1) * GaugeSigned.rho
+  ≡ (+ 7 / 128)
+physicalFlatCurlFloorMarginExact = ℚRing.solve []
+
+physicalWilsonGaugeKernelReserve :
+  ∀ background fieldValue →
+  GaugeSigned.ConfiguredInverseLinkRadius background →
+  PhysicalHodge.PhysicalBondComponentMeanZero fieldValue →
+  GaugeSigned.backgroundGaugeEnergy background fieldValue ≡ 0ℚ →
+  Signed.PhysicalWilsonSignedLocal background fieldValue →
+  (+ 10739 / 196608)
+    * Coordinates.physicalSU2BondNormSq fieldValue
+  ≤ Wilson.physicalWilsonSecondVariation background fieldValue
+physicalWilsonGaugeKernelReserve
+    background fieldValue radius meanZero gaugeEnergyZero local =
+  let
+    normSq = Coordinates.physicalSU2BondNormSq fieldValue
+    curlFloor :
+      (+ 7 / 128) * normSq ≤ Flat.flatWilsonEnergy fieldValue
+    curlFloor =
+      subst
+        (λ coefficient → coefficient * normSq ≤ Flat.flatWilsonEnergy fieldValue)
+        physicalFlatCurlFloorMarginExact
+        (physicalFlatCurlFloorFromGaugeKernel
+          background fieldValue radius meanZero gaugeEnergyZero)
+
+    defectLower :
+      - (Sharp.sharpSixteenAtomBudget * normSq)
+      ≤ Wilson.physicalWilsonDefect background fieldValue
+    defectLower =
+      let localGlobal =
+        Signed.physicalWilsonSignedGlobalThirteenTwentyFourths
+          background fieldValue local
+      in
+      subst
+        (λ coefficient → - (coefficient * normSq)
+          ≤ Wilson.physicalWilsonDefect background fieldValue)
+        WilsonSharp.sharpWilsonCoefficientFromRho
+        localGlobal
+
+    reserve = signedCurlReserve
+      (+ 7 / 128)
+      Sharp.sharpSixteenAtomBudget
+      normSq
+      (Flat.flatWilsonEnergy fieldValue)
+      (Wilson.physicalWilsonDefect background fieldValue)
+      curlFloor defectLower
+  in
+  subst
+    (λ coefficient → coefficient * normSq
+      ≤ Wilson.physicalWilsonSecondVariation background fieldValue)
+    (sym
+      (ℚRing.solve-∀
+        (Wilson.physicalWilsonSecondVariation background fieldValue)
+        (Flat.flatWilsonEnergy fieldValue)
+        (Wilson.physicalWilsonDefect background fieldValue)))
+    (subst
+      (λ coefficient → coefficient * normSq
+        ≤ Flat.flatWilsonEnergy fieldValue
+          + Wilson.physicalWilsonDefect background fieldValue)
+      (ℚRing.solve-∀ (+ 7 / 128)
+        Sharp.sharpSixteenAtomBudget normSq)
+      reserve)
+
+physicalWilsonGaugeKernelReserveMarginExact :
+  (+ 7 / 128) - (+ 13 / 24) * (+ 1 / 8192)
+  ≡ (+ 10739 / 196608)
+physicalWilsonGaugeKernelReserveMarginExact = ℚRing.solve []
 
 physicalWilsonEnergySplit :
   ∀ (data : PhysicalWilsonSignedCurlReserveInput) →

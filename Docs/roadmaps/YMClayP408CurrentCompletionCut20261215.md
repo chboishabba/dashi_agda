@@ -2978,6 +2978,20 @@ the same-witness Wilson defect estimate, and (iii) transport this resulting
 physical energy reserve through the existing original-Wilson Gram identity
 while retaining the signed response residual.
 
+The first of those obligations now has a concrete gauge-kernel route.  The
+new theorem `physicalFlatCurlFloorFromGaugeKernel` uses the existing
+componentwise mean-zero Poincaré floor, the exact periodic Hodge/open-reference
+identity, and the existing signed background-gauge estimate.  When the
+covariant gauge first energy vanishes on the physical constraint kernel, the
+flat divergence costs at most `64 rho ||h||²`; with `rho=1/8192` this gives
+`(1/16-64 rho)=7/128` for the flat curl.  Combining it with the existing
+same-background Wilson defect bound gives the explicit Wilson reserve
+`10739/196608 ||h||²`.  The Python regression now checks this route as well.
+
+This materially advances the forward edge, but it does not yet identify the
+resulting Wilson quadratic with `mᵀC†m`; the local signed Wilson producer and
+the marked Gram/response transport remain required.
+
 ## P.33 total-Hessian versus original-Wilson Gram control — 18 December 2026
 
 The existing P.33 consumer must not be identified with the original-Wilson

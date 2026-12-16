@@ -36,6 +36,28 @@ for norm in (Q(1), Q(3, 7), Q(19, 5), Q(2) ** 12):
         check(-sharp * norm <= defect, "signed Wilson defect floor")
         check(margin * norm <= energy, "same-witness reserve")
 
+# Gauge-kernel route already present in the physical owners:
+# one-sixteenth open-reference floor, at most 64*rho flat-divergence leakage,
+# then the signed Wilson defect budget.  This is the nontrivial forward
+# projection arithmetic used by BalabanP408WilsonSignedCurlReserveExact.agda.
+rho = Q(1, 8192)
+reference_floor = Q(1, 16)
+divergence_leak = 64 * rho
+curl_floor = reference_floor - divergence_leak
+kernel_margin = curl_floor - sharp
+check(curl_floor == Q(7, 128), "gauge-kernel flat curl floor")
+check(kernel_margin == Q(10739, 196608),
+      "gauge-kernel Wilson reserve margin")
+check(kernel_margin > margin, "gauge-kernel margin exceeds conservative P33 margin")
+for norm in (Q(1), Q(5, 11), Q(37, 3)):
+    divergence = divergence_leak * norm
+    curl = reference_floor * norm - divergence
+    defect = -sharp * norm
+    check(divergence <= divergence_leak * norm,
+          "covariant gauge kernel bounds flat divergence")
+    check(kernel_margin * norm <= curl + defect,
+          "gauge-kernel curl plus Wilson defect reserve")
+
 print(f"P408 signed curl reserve: {checks} exact rational checks PASS")
-print("scope: flat physical floor + signed Wilson defect on one witness")
-print("remaining: divergence/physical-floor producer and marked Gram identification")
+print("scope: gauge-kernel Hodge floor, signed Wilson defect, same witness")
+print("remaining: local Wilson producer and marked Gram identification")
