@@ -53,6 +53,57 @@ def insertion_map(K, length):
     return sp.Matrix.hstack(*columns)
 
 
+def qmul(left, right):
+    """Rational quaternion product, used for the flat P.33 anchor."""
+    w, x, y, z = left
+    a, b, c, d = right
+    return (w*a - x*b - y*c - z*d,
+            w*b + x*a + y*d - z*c,
+            w*c - x*d + y*a + z*b,
+            w*d + x*c - y*b + z*a)
+
+
+def qadd(left, right):
+    return tuple(a + b for a, b in zip(left, right))
+
+
+def qscale(scalar, value):
+    return tuple(scalar * x for x in value)
+
+
+def jet_product(left, right):
+    """Second-order jet product (value, first, second)."""
+    value = qmul(left[0], right[0])
+    first = qadd(qmul(left[1], right[0]), qmul(left[0], right[1]))
+    second = qadd(qadd(qmul(left[2], right[0]),
+                       qscale(2, qmul(left[1], right[1]))),
+                  qmul(left[0], right[2]))
+    return value, first, second
+
+
+def flat_plaquette_hessian(x):
+    """Check the flat Wilson second variation equals discrete curl energy."""
+    one = (sp.Integer(1), sp.Integer(0), sp.Integer(0), sp.Integer(0))
+    zero = (sp.Integer(0),) * 4
+    factors = []
+    for tangent, sign in zip(x, (1, 1, -1, -1)):
+        pure = (sp.Integer(0),) + tuple(tangent)
+        second = qmul(pure, pure)
+        if sign == 1:
+            factors.append((one, pure, second))
+        else:
+            factors.append((one, qscale(-1, pure), second))
+    jet = factors[0]
+    for factor in factors[1:]:
+        jet = jet_product(jet, factor)
+    curl = (sp.Matrix(x[0]) + sp.Matrix(x[1])
+            - sp.Matrix(x[2]) - sp.Matrix(x[3]))
+    curl_energy = (curl.T * curl)[0]
+    # For a unit quaternion plaquette, -Re(second derivative) is the
+    # Wilson second variation in the repository's real-trace normalization.
+    check(sp.simplify(-jet[2][0] - curl_energy) == 0)
+
+
 def run(K, mark, moving_mark):
     size = K.rows
     for length in range(1, 6):
@@ -99,5 +150,9 @@ run(sp.Matrix([[4, 1, 2], [1, 5, 1], [2, 1, 3]]),
     sp.Matrix([[1, 2, 1], [2, 1, 3], [1, 3, 2]]),
     sp.Matrix([[2, 1, 0], [1, -1, 2], [0, 2, 3]]))
 
+flat_plaquette_hessian(((1, 2, -1), (2, -1, 1), (1, 0, 2), (-1, 1, 0)))
+flat_plaquette_hessian(((2, -1, 3), (-1, 1, 0), (0, 2, -2), (1, -2, 1)))
+
 print(f"P408 original-Wilson score weld: {checks} exact rational checks PASS")
+print("flat P33 anchor: Wilson second variation = discrete-curl norm")
 print("remaining uniform source weld: Wilson tangent norm = projected P33 Hessian floor")

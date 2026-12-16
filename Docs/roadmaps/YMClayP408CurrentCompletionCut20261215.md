@@ -2772,3 +2772,11 @@ P.33 Hessian, including the positive relative floor and all moving-mark
 residuals. That theorem must still be constructed on the original family,
 not inferred from the finite regression.
 
+The same regression now includes the flat P.33 anchor: for explicit rational
+SU(2) Lie tangents, the second Wilson variation of the unit-background
+plaquette equals the squared discrete curl. This is the finite physical
+projection at the flat endpoint. It does not identify the interacting
+group-valued marked transfer with the non-flat projected P.33 Hessian; that
+lift, together with its signed defect and uniform relative budget, remains the
+source theorem to construct.
+
