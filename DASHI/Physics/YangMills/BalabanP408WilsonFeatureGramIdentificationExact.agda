@@ -53,6 +53,7 @@ import DASHI.Physics.YangMills.BalabanP33PhysicalSU2MatrixCoercivityExact as Wil
 import DASHI.Physics.YangMills.BalabanP33NonorthogonalPhysicalFrameExact as Frame
 import DASHI.Physics.YangMills.BalabanP33LiteralWilsonFPHaarFourthJetExact as P33Bridge
 import DASHI.Physics.YangMills.BalabanP408PhysicalWilsonReserveReductionExact as Reserve
+import DASHI.Physics.YangMills.BalabanP408WilsonBackgroundCurlDecompositionExact as BackgroundCurl
 import DASHI.Physics.YangMills.YMClayP408SameWitnessGramCertificateExact as Same
 import DASHI.Physics.YangMills.BalabanPath4SU2LiteralPlaquetteLiftExact as Curl
 
@@ -579,6 +580,99 @@ bidiPhysicalWilsonCurlToGram middle =
 
 bidiPhysicalWilsonCurlMiddleLevel : ProofLevel
 bidiPhysicalWilsonCurlMiddleLevel = conditional
+
+------------------------------------------------------------------------
+-- Background-aware bidi middle.
+------------------------------------------------------------------------
+--
+-- The forward source is allowed to retain the signed non-flat defect.  The
+-- middle consumes the exact affine decomposition before joining the same
+-- calibrated Wilson quadratic and the backward P.408 feature Gram.
+record BidiPhysicalWilsonBackgroundMiddle (Multiplier : Set) : Set₁ where
+  field
+    square : PhysicalWilsonTransferCurlSquare Multiplier
+    backgroundDecomposition :
+      BackgroundCurl.PhysicalWilsonBackgroundCurlDecomposition
+    grossMargin physicalFloor markedNormalization : ℚ
+
+    grossMarginNonnegative : 0ℚ ≤ grossMargin
+    physicalFloorDominatesGross : grossMargin ≤ physicalFloor
+    markedNormalizationNonnegative : 0ℚ ≤ markedNormalization
+
+    -- Same witness: the background Wilson energy is the calibrated quadratic.
+    backgroundEnergyIsCalibrated :
+      BackgroundCurl.backgroundEnergy backgroundDecomposition
+      ≡ physicalWilsonQuadratic (calibration square)
+
+    -- Signed forward requirement, relative to the literal marked witness.
+    signedForwardReserve :
+      grossMargin * markedNormalization
+      ≤ BackgroundCurl.flatCurlEnergy backgroundDecomposition
+        + BackgroundCurl.signedDefect backgroundDecomposition
+
+open BidiPhysicalWilsonBackgroundMiddle public
+
+bidiPhysicalWilsonBackgroundForward :
+  ∀ {Multiplier : Set}
+    (middle : BidiPhysicalWilsonBackgroundMiddle Multiplier) →
+  grossMargin middle * markedNormalization middle
+  ≤ BackgroundCurl.backgroundEnergy (backgroundDecomposition middle)
+bidiPhysicalWilsonBackgroundForward middle =
+  subst
+    (λ value →
+      grossMargin middle * markedNormalization middle ≤ value)
+    (sym
+      (BackgroundCurl.backgroundEnergyEqualsCurlPlusDefect
+        (backgroundDecomposition middle)))
+    (signedForwardReserve middle)
+
+backgroundForwardToTransfer :
+  ∀ {Multiplier : Set}
+    (middle : BidiPhysicalWilsonBackgroundMiddle Multiplier) →
+  grossMargin middle * markedNormalization middle
+  ≤ transferFeatureCost (square middle)
+backgroundForwardToTransfer middle =
+  let
+    toQuadratic :
+      grossMargin middle * markedNormalization middle
+      ≤ physicalWilsonQuadratic (calibration (square middle))
+    toQuadratic =
+      subst
+        (λ value →
+          grossMargin middle * markedNormalization middle ≤ value)
+        (sym (backgroundEnergyIsCalibrated middle))
+        (bidiPhysicalWilsonBackgroundForward middle)
+
+    toFeature :
+      grossMargin middle * markedNormalization middle
+      ≤ featureGramCost (calibration (square middle))
+    toFeature =
+      subst
+        (λ value →
+          grossMargin middle * markedNormalization middle ≤ value)
+        (sym (featureGramCostIsWilsonQuadratic (calibration (square middle))))
+        toQuadratic
+  in
+  subst
+    (λ value →
+      grossMargin middle * markedNormalization middle ≤ value)
+    (sym (transferFeatureCostIsP408Gram (square middle)))
+    toFeature
+
+bidiPhysicalWilsonBackgroundToGram :
+  ∀ {Multiplier : Set}
+    (middle : BidiPhysicalWilsonBackgroundMiddle Multiplier) →
+  grossMargin middle * markedNormalization middle
+  ≤ featureGramCost (calibration (square middle))
+bidiPhysicalWilsonBackgroundToGram middle =
+  subst
+    (λ value →
+      grossMargin middle * markedNormalization middle ≤ value)
+    (transferFeatureCostIsP408Gram (square middle))
+    (backgroundForwardToTransfer middle)
+
+bidiPhysicalWilsonBackgroundMiddleLevel : ProofLevel
+bidiPhysicalWilsonBackgroundMiddleLevel = conditional
 
 ------------------------------------------------------------------------
 -- Indexed same-witness compiler.

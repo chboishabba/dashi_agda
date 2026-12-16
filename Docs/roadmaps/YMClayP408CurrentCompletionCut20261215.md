@@ -2289,6 +2289,13 @@ The non-flat route is now represented separately by
 physical forward edge for a moving background; the defect remains signed and
 must be bounded by the same `M + epsilon` budget before promotion.
 
+`BidiPhysicalWilsonBackgroundMiddle` now consumes that affine identity,
+accepts the signed forward reserve, and transports it through the calibrated
+Wilson quadratic to the P.408 feature Gram. The backward transfer edge is
+therefore shared with the curl square; the only uninhabited input is the
+actual same-witness signed reserve (including its moving marks and literal
+normalization).
+
 ### Bidi middle compiler — current continuation
 
 `BalabanP408PhysicalWilsonReserveReductionExact.agda` now exposes

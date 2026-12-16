@@ -38,6 +38,10 @@ for marker in (
     "bidiPhysicalWilsonCurlToGram",
     "indexedPhysicalWilsonCurlFloorToGram",
     "indexedPhysicalWilsonCurlResponseToLiteral",
+    "record BidiPhysicalWilsonBackgroundMiddle",
+    "bidiPhysicalWilsonBackgroundForward",
+    "backgroundForwardToTransfer",
+    "bidiPhysicalWilsonBackgroundToGram",
 ):
     assert marker in SQUARE.read_text(), marker
 
