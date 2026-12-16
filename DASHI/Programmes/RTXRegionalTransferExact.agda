@@ -506,3 +506,504 @@ weightedModeEnclosures ((w , (re , im)) ∷ xs) =
 
 detectorEnergy : Enclosed → List (Nat × (Enclosed × Enclosed)) → Enclosed
 detectorEnergy diffuse modes = plus diffuse (sumEnclosed (weightedModeEnclosures modes))
+
+
+-- Nonnegative detector-weighted residual majorant on one original
+-- finite material column. Reuse the existing area-share sum pattern
+-- and the same endpoint enclosure convention. Absolute residual
+-- extraction from the calibrated response and the signed triangle
+-- inequality precede this scalar monotonicity step.
+module MaterialColumnResidual where
+  record Atom (cap : Nat) : Set where
+    constructor atom
+    field
+      weight magnitude : Nat
+      weightBound : weight ≤ cap
+  open Atom
+
+  magnitudes : ∀ {cap} → List (Atom cap) → Nat
+  magnitudes [] = 0
+  magnitudes (a ∷ as) = magnitude a + magnitudes as
+
+  weighted : ∀ {cap} → List (Atom cap) → Nat
+  weighted [] = 0
+  weighted (a ∷ as) = weight a * magnitude a + weighted as
+
+  weightedBound : ∀ cap (as : List (Atom cap)) →
+    weighted as ≤ cap * magnitudes as
+  weightedBound cap [] rewrite *-zeroʳ cap = ≤-refl
+  weightedBound cap (a ∷ as)
+    rewrite *-distribˡ-+ cap (magnitude a) (magnitudes as) =
+      +-mono-≤ (*-mono-≤ (weightBound a) ≤-refl)
+                (weightedBound cap as)
+
+
+-- Receiver children are alternative domains, not additive fields.
+-- A common admitted observation on a complete cover is sufficient
+-- for the parent even when its own numerical enclosure is too wide.
+module ReceiverObservationCoarsening where
+  open import Data.Sum.Base using (_⊎_; inj₁; inj₂)
+  import Data.Nat.Properties as N
+
+  coarsenCover : ∀ {X A : Set} (observe : X → A)
+    (Parent Left Right : X → Set) (code : A) →
+    (∀ x → Parent x → Left x ⊎ Right x) →
+    (∀ x → Left x → observe x ≡ code) →
+    (∀ x → Right x → observe x ≡ code) →
+    ∀ x → Parent x → observe x ≡ code
+  coarsenCover observe Parent Left Right code cover left right x p
+    with cover x p
+  ... | inj₁ l = left x l
+  ... | inj₂ r = right x r
+
+  Closed : Nat → Nat → Nat → Set
+  Closed lo hi x = (lo ≤ x) × (x ≤ hi)
+
+  closedSplit : ∀ lo mid hi x →
+    Closed lo hi x → Closed lo mid x ⊎ Closed mid hi x
+  closedSplit lo mid hi x (l , h) with N.≤-total x mid
+  ... | inj₁ xm = inj₁ (l , xm)
+  ... | inj₂ mx = inj₂ (mx , h)
+
+  -- Use one axis at a time, retaining the other coordinate through
+  -- the split. The signed Q40 receiver coordinate can be translated
+  -- into a nonnegative integer grid before this finite cover lemma.
+  closedCode : ∀ {A : Set} (observe : Nat → A) lo mid hi code →
+    (∀ x → Closed lo mid x → observe x ≡ code) →
+    (∀ x → Closed mid hi x → observe x ≡ code) →
+    ∀ x → Closed lo hi x → observe x ≡ code
+  closedCode observe lo mid hi code =
+    coarsenCover observe (Closed lo hi) (Closed lo mid)
+      (Closed mid hi) code (closedSplit lo mid hi)
+
+
+-- Nonnegative cleared-denominator seams of the source-wide RS prior.
+-- Physical r>=gap, positive denominator and exact real embedding are
+-- separate. These do not establish the analytic RS propagation law.
+module CoarseFieldMajorant where
+  import Data.Nat.Properties as N
+
+  distanceSquareMono : ∀ z r → z ≤ r → z * z ≤ r * r
+  distanceSquareMono z r p = *-mono-≤ p p
+
+  distanceCubeMono : ∀ z r → z ≤ r → z * z * z ≤ r * r * r
+  distanceCubeMono z r p = *-mono-≤ (distanceSquareMono z r p) p
+
+  twoComponentPower : ∀ a b → a * a + b * b ≤ (a + b) * (a + b)
+  twoComponentPower a b =
+    ≤-trans
+      (+-mono-≤ (*-mono-≤ ≤-refl (N.m≤m+n a b))
+                (*-mono-≤ ≤-refl (N.m≤n+m b a)))
+      (≤-reflexive (sym (R.mergeCoefficients a b (a + b))))
+
+  boundedComponentPower : ∀ a b A B →
+    a ≤ A → b ≤ B → a * a + b * b ≤ (A + B) * (A + B)
+  boundedComponentPower a b A B p q =
+    ≤-trans (+-mono-≤ (*-mono-≤ p p) (*-mono-≤ q q))
+            (twoComponentPower A B)
+
+-- Reuse a physical field constraint only for its own unchanged
+-- source revision. Other sources and the terminal observer may change.
+-- The owner-local observation function and common point/phase frame
+-- are explicit parameters, not inferred from equal integer stamps.
+module SourceLocalReuse where
+  retainedField : ∀ {X A : Set} (field : Nat → X → A)
+    {old current : Nat} → old ≡ current →
+    ∀ x → field old x ≡ field current x
+  retainedField field refl x = refl
+
+  retainedPredicate : ∀ {X A : Set} (field : Nat → X → A)
+    (P : A → Set) {old current : Nat} → old ≡ current →
+    ∀ x → P (field old x) → P (field current x)
+  retainedPredicate field P eq x proof =
+    subst P (retainedField field eq x) proof
+
+
+-- Positive pointwise surface comparison at the exact finite numerator
+-- seam. Both the regional kernel mass and source field are enclosed.
+-- The continuum integral, norm contraction and passage to the fixed
+-- point are separate obligations; no uniform-field assumption here.
+module SurfaceComparison where
+  productEnclosed : Enclosed → Enclosed → Enclosed
+  productEnclosed a b = enclosed
+    (low a * low b) (value a * value b) (high a * high b)
+    (*-mono-≤ (lower a) (lower b)) (*-mono-≤ (upper a) (upper b))
+
+  terms : List (Enclosed × Enclosed) → List Enclosed
+  terms [] = []
+  terms ((k , x) ∷ xs) = productEnclosed k x ∷ terms xs
+
+  probe : Enclosed → List (Enclosed × Enclosed) → Enclosed
+  probe emission xs = plus emission (sumEnclosed (terms xs))
+
+  -- The probe is an additional constraint on the same physical
+  -- observation. Its exact witness must agree with the old section.
+  retainedProbe : (old emission : Enclosed) →
+    (xs : List (Enclosed × Enclosed)) →
+    value old ≡ value (probe emission xs) → Enclosed
+  retainedProbe old emission xs eq = meetSame old (probe emission xs) eq
+
+  -- General finite monotone comparison iteration. Lower, physical and
+  -- upper maps act on the same pointwise indexed state space. Their
+  -- one-step ordering is supplied by the positive integral/row bounds.
+  -- No limit or convergence theorem is hidden in this finite induction.
+  module Iterates {X : Set} where
+    State : Set
+    State = X → Nat
+
+    _≤s_ : State → State → Set
+    f ≤s g = ∀ x → f x ≤ g x
+
+    iterate : (State → State) → Nat → State → State
+    iterate f zero x = x
+    iterate f (suc n) x = f (iterate f n x)
+
+    sandwich : (L F U : State → State) →
+      (∀ {x y} → x ≤s y → L x ≤s L y) →
+      (∀ {x y} → x ≤s y → U x ≤s U y) →
+      (∀ x → L x ≤s F x) → (∀ x → F x ≤s U x) →
+      ∀ n l x u → l ≤s x → x ≤s u →
+      (iterate L n l ≤s iterate F n x) ×
+      (iterate F n x ≤s iterate U n u)
+    sandwich L F U ml mu lf fu zero l x u lx xu = lx , xu
+    sandwich L F U ml mu lf fu (suc n) l x u lx xu
+      with sandwich L F U ml mu lf fu n l x u lx xu
+    ... | a , b =
+      (λ i → ≤-trans (ml a i) (lf (iterate F n x) i)) ,
+      (λ i → ≤-trans (fu (iterate F n x) i) (mu b i))
+
+
+-- A selected physical row can tighten independently of every other
+-- row. The entire old state remains valid at the same scene revision.
+-- Explicit pointwise enclosure families retain the exact witness.
+module DeferredSurfaceRows where
+  open import Data.Sum.Base using (_⊎_; inj₁; inj₂)
+
+  Covers : ∀ {X : Set} → (X → Nat) → (X → Enclosed) → Set
+  Covers f b = ∀ x → value (b x) ≡ f x
+
+  localMeet : ∀ {X : Set} (f : X → Nat) (old probe : X → Enclosed) →
+    Covers f old → Covers f probe → X → Enclosed
+  localMeet f old probe ho hp x =
+    meetSame (old x) (probe x) (trans (ho x) (sym (hp x)))
+
+  -- Lower and upper endpoints of the selected meet remain inside
+  -- the old enclosure. Unselected sections need no new proof.
+  retained : ∀ {X : Set} (f : X → Nat) (old probe : X → Enclosed)
+    (ho : Covers f old) (hp : Covers f probe) x →
+    (low (old x) ≤ low (localMeet f old probe ho hp x)) ×
+    (high (localMeet f old probe ho hp x) ≤ high (old x))
+  retained f old probe ho hp x =
+    meetRetainsLeft (old x) (probe x) (trans (ho x) (sym (hp x)))
+
+  -- At each point of a complete two-child cover, inherit the parent
+  -- enclosure even before acquiring either new child transport row.
+  inheritCover : ∀ {X : Set} (f : X → Nat)
+    (Parent Left Right : X → Set) (lo hi : Nat) →
+    (∀ x → Parent x → Left x ⊎ Right x) →
+    (∀ x → Parent x → (lo ≤ f x) × (f x ≤ hi)) →
+    ∀ x → Parent x →
+      ((Left x × ((lo ≤ f x) × (f x ≤ hi))) ⊎
+       (Right x × ((lo ≤ f x) × (f x ≤ hi))))
+  inheritCover f Parent Left Right lo hi cover bounds x p with cover x p
+  ... | inj₁ l = inj₁ (l , bounds x p)
+  ... | inj₂ r = inj₂ (r , bounds x p)
+
+
+-- Internal source nodes bound EVERY descendant value, not their sum.
+-- A child cover selects a pointwise hull witness. Source contributions
+-- themselves are additive after integration. Reuse the same Enclosed
+-- and same-witness meet used by the original regional owner.
+module HierarchicalSourceCut where
+  open import Data.Sum.Base using (_⊎_; inj₁; inj₂)
+
+  hullLeft : Enclosed → Enclosed → Enclosed
+  hullLeft a b =
+    enclosed (low a ⊓ low b) (value a) (high a ⊔ high b)
+      (≤-trans (minBelowLeft (low a) (low b)) (lower a))
+      (≤-trans (upper a) (m≤m⊔n (high a) (high b)))
+
+  hullRight : Enclosed → Enclosed → Enclosed
+  hullRight a b =
+    enclosed (low a ⊓ low b) (value b) (high a ⊔ high b)
+      (≤-trans (minBelowRight (low a) (low b)) (lower b))
+      (≤-trans (upper b) (m≤n⊔m (high a) (high b)))
+
+  hullCover : ∀ {X : Set} (f : X → Nat)
+    (Parent Left Right : X → Set) (loL hiL loR hiR : Nat) →
+    (∀ x → Parent x → Left x ⊎ Right x) →
+    (∀ x → Left x → (loL ≤ f x) × (f x ≤ hiL)) →
+    (∀ x → Right x → (loR ≤ f x) × (f x ≤ hiR)) →
+    ∀ x → Parent x →
+      ((loL ⊓ loR) ≤ f x) × (f x ≤ (hiL ⊔ hiR))
+  hullCover f Parent Left Right loL hiL loR hiR cover left right x p
+    with cover x p
+  ... | inj₁ l with left x l
+  ...   | lowProof , highProof =
+    ≤-trans (minBelowLeft loL loR) lowProof ,
+    ≤-trans highProof (m≤m⊔n hiL hiR)
+  hullCover f Parent Left Right loL hiL loR hiR cover left right x p
+    | inj₂ r with right x r
+  ...   | lowProof , highProof =
+    ≤-trans (minBelowRight loL loR) lowProof ,
+    ≤-trans highProof (m≤n⊔m hiL hiR)
+
+  -- Complete source refinement needs the physical additive partition
+  -- identity (boundary measure zero and no omitted source mass).
+  -- Once supplied, a finer sum meets the original contribution.
+  refineContribution : (parent a b : Enclosed) →
+    value parent ≡ value (plus a b) → Enclosed
+  refineContribution parent a b exactPartition =
+    meetSame parent (plus a b) exactPartition
+
+  refineRetains : ∀ parent a b eq →
+    (low parent ≤ low (refineContribution parent a b eq)) ×
+    (high (refineContribution parent a b eq) ≤ high parent)
+  refineRetains parent a b eq =
+    meetRetainsLeft parent (plus a b) eq
+
+
+-- Retain the SAME complete source partition, replacing exactly one
+-- additive contribution. Endpoint removal uses the original
+-- replaceExact lemma, not generic interval subtraction.
+module RetainedActiveSourceCut where
+  replaceEndpoints : (rest old new : Enclosed) →
+    ((((low rest + low old) ∸ low old) + low new) ≡
+      (low rest + low new)) ×
+    ((((high rest + high old) ∸ high old) + high new) ≡
+      (high rest + high new))
+  replaceEndpoints rest old new =
+    replaceExact (low rest) (low old) (low new) ,
+    replaceExact (high rest) (high old) (high new)
+
+  replaceChildren : (rest old l r : Enclosed) →
+    ((((low rest + low old) ∸ low old) + (low l + low r)) ≡
+      (low rest + (low l + low r))) ×
+    ((((high rest + high old) ∸ high old) + (high l + high r)) ≡
+      (high rest + (high l + high r)))
+  replaceChildren rest old l r =
+    replaceExact (low rest) (low old) (low l + low r) ,
+    replaceExact (high rest) (high old) (high l + high r)
+
+  -- The old best total is admissible as a meet only at the same
+  -- physical revision, not merely the same active geometric cut.
+  retainBest : (physical : Revision → Nat) →
+    {old current : Revision} → (prior fresh : Enclosed) →
+    value prior ≡ physical old → value fresh ≡ physical current →
+    old ≡ current → Enclosed
+  retainBest physical prior fresh p f eq =
+    meetAtRevision physical prior fresh p f eq
+
+  -- Unchanged coefficient/field identities suffice for the positive
+  -- term itself. Other terms and the terminal observation may change.
+  reuseTerm : ∀ {a a' b b' : Nat} →
+    a ≡ a' → b ≡ b' → a * b ≡ a' * b'
+  reuseTerm refl refl = refl
+
+-- The diffuse term stays nonnegative energy. Its exact Q40-to-Q80
+-- numerator regrid is multiplication by the common scale. This is
+-- not a conversion of energy into a coherent field coordinate.
+module MixedEnergyRegrid where
+  regridAddition : ∀ scale a b →
+    scale * (a + b) ≡ scale * a + scale * b
+  regridAddition scale a b = *-distribˡ-+ scale a b
+
+  regridTotal : ∀ scale diffuse modes →
+    scale * value (detectorEnergy diffuse modes) ≡
+    scale * value (plus diffuse (sumEnclosed (weightedModeEnclosures modes)))
+  regridTotal scale diffuse modes = refl
+
+
+-- A scene receiver consumes a forest of complete source cuts. The
+-- mass bound is the SUM of the complete pair masses; no independent
+-- per-plane unit-mass hypothesis is promoted to a scene unit bound.
+module OrientedSceneForest where
+  open SurfaceComparison
+
+  pairContribution : List (Enclosed × Enclosed) → Enclosed
+  pairContribution xs = sumEnclosed (terms xs)
+
+  forestContributions : List (List (Enclosed × Enclosed)) → List Enclosed
+  forestContributions [] = []
+  forestContributions (xs ∷ xss) =
+    pairContribution xs ∷ forestContributions xss
+
+  row : Enclosed → Enclosed →
+    List (List (Enclosed × Enclosed)) → Enclosed
+  row emission reflectance xss =
+    plus emission (productEnclosed reflectance
+      (sumEnclosed (forestContributions xss)))
+
+  -- One fixed physical receiver witness; different source trees
+  -- may be opened to different depths. This is the finite seam,
+  -- not a proof of continuum integration or exclusive visibility.
+  tighten : (old emission reflectance : Enclosed) →
+    (xss : List (List (Enclosed × Enclosed))) →
+    value old ≡ value (row emission reflectance xss) → Enclosed
+  tighten old emission reflectance xss eq =
+    meetSame old (row emission reflectance xss) eq
+
+  tightenRetains : ∀ old emission reflectance xss eq →
+    (low old ≤ low (tighten old emission reflectance xss eq)) ×
+    (high (tighten old emission reflectance xss eq) ≤ high old)
+  tightenRetains old emission reflectance xss eq =
+    meetRetainsLeft old (row emission reflectance xss) eq
+
+  -- The upper bound on the COMPLETE row mass, after reflectance,
+  -- is the admission witness. Strict contraction of the real
+  -- integral operator and the common physical chart remain external.
+  combinedRowBound : ∀ (reflectance : Enclosed)
+    (masses : List Enclosed) →
+    value (productEnclosed reflectance (sumEnclosed masses)) ≤
+      high (productEnclosed reflectance (sumEnclosed masses))
+  combinedRowBound reflectance masses =
+    upper (productEnclosed reflectance (sumEnclosed masses))
+
+  -- Opening one source within the forest preserves endpoint
+  -- replacement independently of all other source roots.
+  openSource : ∀ rest parent left right →
+    ((((low rest + low parent) ∸ low parent) +
+      (low left + low right)) ≡
+      (low rest + (low left + low right))) ×
+    ((((high rest + high parent) ∸ high parent) +
+      (high left + high right)) ≡
+      (high rest + (high left + high right)))
+  openSource = RetainedActiveSourceCut.replaceChildren
+
+
+-- Weighted positive comparison. Integer numerators at a common
+-- denominator; the real embedding and positive scale are external.
+module WeightedSceneComparison where
+  import Data.Nat.Properties as N
+
+  record Atom (radius : Nat) : Set where
+    constructor atom
+    field
+      coefficient weight magnitude : Nat
+      magnitudeBound : magnitude ≤ radius * weight
+  open Atom
+
+  weightedMass : ∀ {r} → List (Atom r) → Nat
+  weightedMass [] = 0
+  weightedMass (a ∷ as) = coefficient a * weight a + weightedMass as
+
+  response : ∀ {r} → List (Atom r) → Nat
+  response [] = 0
+  response (a ∷ as) = coefficient a * magnitude a + response as
+
+  reassociate : ∀ a r w → a * (r * w) ≡ r * (a * w)
+  reassociate a r w =
+    trans (sym (N.*-assoc a r w))
+      (trans (cong (λ x → x * w) (N.*-comm a r))
+        (N.*-assoc r a w))
+
+  weightedBound : ∀ r (as : List (Atom r)) →
+    response as ≤ r * weightedMass as
+  weightedBound r [] rewrite N.*-zeroʳ r = ≤-refl
+  weightedBound r (a ∷ as)
+    rewrite N.*-distribˡ-+ r (coefficient a * weight a) (weightedMass as) =
+      +-mono-≤
+        (≤-trans (R.scaleBound (coefficient a) (magnitudeBound a))
+          (≤-reflexive (reassociate (coefficient a) r (weight a))))
+        (weightedBound r as)
+
+  -- If the complete weighted row has a checked budget, the same
+  -- budget controls the response to every field with this majorant.
+  admittedRow : ∀ r (as : List (Atom r)) budget →
+    weightedMass as ≤ budget → response as ≤ r * budget
+  admittedRow r as budget p =
+    ≤-trans (weightedBound r as) (R.scaleBound r p)
+
+  -- An old field and an additive correction are not a same-revision
+  -- meet until the translated witness is identified with the new one.
+  -- For signed corrections, an explicit common translation precedes
+  -- this nonnegative numerator seam.
+  transportedMeet : (old correction prior : Enclosed) →
+    value (plus old correction) ≡ value prior → Enclosed
+  transportedMeet old correction prior eq =
+    meetSame (plus old correction) prior eq
+
+  transportedRetainsPrior : ∀ old correction prior eq →
+    (low prior ≤ low (transportedMeet old correction prior eq)) ×
+    (high (transportedMeet old correction prior eq) ≤ high prior)
+  transportedRetainsPrior old correction prior eq =
+    meetRetainsRight (plus old correction) prior eq
+
+
+-- Exclusive angular ownership on a COMPLETE finite cover. Each atom
+-- has exactly one label; unresolved support is charged once against
+-- the common cap, not duplicated as independently certain sources.
+-- Cube-face chart coverage up to null seams, cosine Jacobian,
+-- first-hit existence and continuum integration are external premises.
+module FirstHitAngularCover where
+  import Data.Nat.Properties as N
+
+  data Label : Set where
+    hit : Nat → Label
+    absorbed escape unresolved : Label
+
+  record Cell : Set where
+    constructor cell
+    field
+      label : Label
+      mass : Nat
+  open Cell
+
+  eligible : Cell → Nat
+  eligible (cell (hit _) m) = m
+  eligible (cell absorbed m) = 0
+  eligible (cell escape m) = 0
+  eligible (cell unresolved m) = m
+
+  eligibleBound : ∀ c → eligible c ≤ mass c
+  eligibleBound (cell (hit _) m) = ≤-refl
+  eligibleBound (cell absorbed m) = z≤n
+  eligibleBound (cell escape m) = z≤n
+  eligibleBound (cell unresolved m) = ≤-refl
+
+  total : List Cell → Nat
+  total [] = 0
+  total (c ∷ cs) = mass c + total cs
+
+  eligibleTotal : List Cell → Nat
+  eligibleTotal [] = 0
+  eligibleTotal (c ∷ cs) = eligible c + eligibleTotal cs
+
+  completeBudget : ∀ cs → eligibleTotal cs ≤ total cs
+  completeBudget [] = ≤-refl
+  completeBudget (c ∷ cs) =
+    +-mono-≤ (eligibleBound c) (completeBudget cs)
+
+  -- Positive field majorant on both resolved and unresolved support.
+  -- The measured normalized hemisphere mass is supplied as a premise,
+  -- not inferred from independent per-surface form factors.
+  record FieldCell (cap : Nat) : Set where
+    constructor fieldCell
+    field
+      geometry : Cell
+      outgoing : Nat
+      bounded : outgoing ≤ cap
+  open FieldCell
+
+  response : ∀ {cap} → List (FieldCell cap) → Nat
+  response [] = 0
+  response (c ∷ cs) = eligible (geometry c) * outgoing c + response cs
+
+  support : ∀ {cap} → List (FieldCell cap) → List Cell
+  support [] = []
+  support (c ∷ cs) = geometry c ∷ support cs
+
+  responseBound : ∀ cap (cs : List (FieldCell cap)) →
+    response cs ≤ eligibleTotal (support cs) * cap
+  responseBound cap [] = ≤-refl
+  responseBound cap (c ∷ cs)
+    rewrite R.mergeCoefficients (eligible (geometry c))
+      (eligibleTotal (support cs)) cap =
+    +-mono-≤ (R.scaleBound (eligible (geometry c)) (bounded c))
+      (responseBound cap cs)
+
+  jointCap : ∀ cap (cs : List (FieldCell cap)) budget →
+    total (support cs) ≤ budget → response cs ≤ budget * cap
+  jointCap cap cs budget p =
+    ≤-trans (responseBound cap cs)
+      (*-mono-≤ (≤-trans (completeBudget (support cs)) p) ≤-refl)

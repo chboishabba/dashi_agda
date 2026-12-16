@@ -532,3 +532,921 @@ Retain the original paper owners and their full learning obligations;
 do not promote finite inference proofs to full neural training.
 
 Owners: [regional transfer](../../DASHI/Programmes/RTXRegionalTransferExact.agda), [coherent transport](../../DASHI/Programmes/RTXCoherentTransportExact.agda), [source atlas](../../DASHI/Physics/Optics/DashiRTXTransportRepresentationSourcesExact.agda), [native RTX #6](https://github.com/chboishabba/dashiRTX/pull/6).
+
+
+## Bounded Fourier, directional geometry and calibrated CIE observer — 2026-12-09
+
+This continues the original 369/Hyperfabric physical cut; no new
+renderer or Fourier stage topology. Previous round numerical source
+commits: CORE 34cca0c2 shares its selected predecessor traversal between
+floating and bounded carriers; 0cde55f9 adds checked outward Q40 complex
+rectangles, exact quadrant reduction and bounded Taylor roots with lazy
+plan-owned root reuse. Machin rational pi window
+[3454217652357,3454217652358]/2^40; degree-21 Taylor remainder on
+[0,pi/2] at most 2^22/22! < 2^-40. No libm accuracy premise.
+RTX 4d89bc34 consumes the bounded plan for integer optical delay ticks:
+retain exact carrier turns, quantize detuning delays, enclose the
+phase defect with 2*pi*|delta f|*sum L1(a)*|L-Lgrid|. Convert its
+complex rectangles to the existing spectral observer on Q80 energy
+units. No arbitrary real-delay or continuum quadrature claim.
+Independent 450758e2 model blob 9755f1e1cbd6d8a43468f027f8a9ade9aab7ae2e:
+2120 root, 719 selected mixed-radix, 540 optical-delay comparisons
+against 80-digit oracle; exact cancellation, inverse normalization
+and budget refusal. Widest tested root coordinate interval 19 Q40
+units. Exact rational Machin and Taylor constants independently checked.
+dd7ff329 adds CIE decimal parser, nonnegative row pullback and cell
+hulls; regrid rational energy without clipping, avoiding intermediate
+Q80 denominators in the XYZ conversion. 4e42d34e independent synthetic
+grid model blob 4b4d3bb0a0a92b4d0d1f45fe9491ee92eec9d0ae: 5000
+unclipped regrids, 9000 cell samples, 600 observer enclosures, incorrect
+checksum refusal. Both earlier models rerun locally.
+
+Current round CORE 6e6db0fe extends the same interval carrier with
+rational quotient, square, integer sqrt, upper norm and phase turns.
+An interval of turns wider than a full turn conservatively returns the
+unit coordinate square; otherwise reduce the lower endpoint exactly
+and widen by 2*pi*interval width. Checked overflow refuses. Root cache
+is immutable mathematical data; source/query memo is per execution.
+An unsuccessful query can still have generated reusable roots; no
+transactional budget or timing guarantee across calls.
+
+RTX dd44edc5 / 83f06ac0 exposes the bounded counterpart of existing
+DirectionalWave retained chirp in the existing CORE integration crate.
+Length units and cycles per length are explicit Q40 enclosures, not
+promoted floating estimates. Enclose R, normalized source/receiver
+coordinates, direction, curvature, carrier, scale and the original
+Rayleigh–Sommerfeld sufficient kernel error; refuse geometry outside
+a<1/2 or kernel tolerance. Preserve complete quadratic phase and three
+linear-amplitude moments. Aligned frequency differences of m/2 turns
+on centered texels reuse the original selected mixed-radix stages
+with shared centered-grid phase; a bounded frequency residual adds
+explicit phase error. Off-grid requests have a charged dense direct
+fold with separate term budget. Initial three dense moment arrays and
+source phase construction are paid. The bounded counterpart is not yet
+the sparse MomentSource grammar frontier or a GPU dispatcher.
+No implicit certification of f64 DirectionalWave results.
+18bb50e5 model blob 727ed509f68f832fc66fe3ed43fb1b2039a9ba77 matches
+locally executed source. 96 comparisons of enclosed directional output
+with 80-digit original scalar RS quadrature, at 400/550/700 nm and
+1/0.5 mm half-width, 10 m offset and 10 m gap. Q40 sufficient normalized
+kernel bounds respectively at 1 mm: .0009098809041461209,
+.0006617752360398299, .0005200005680308095; at .5 mm:
+.00020213956941006472, .00014702151202072855, .0001155254785771831.
+All six below .001. Model exercises center-aligned selected
+transform and direct off-grid fold; does not exercise every nonzero
+aligned bin in the new native adapter or native overflow guards.
+SVG 886b58e8 rendered and inspected; source blob
+bfc352be0b79a74aa1c958edb4c6c375ab3adf45 matches committed bytes.
+
+Formal 99716a84 extends RTXCoherentTransportExact, using the existing
+BishopMachinCrossEnvelopeBishopOrderExact original Machin real and
+all-stage 4/25^n bound, n=16, not another pi definition. Midpoint
+6908435304715/2^41 and radius 1/2^41: exact rational finite slack
+and absolute-value triangle give the native Q40 closed ball.
+Concrete scaled Taylor remainder integer comparison and centered
+character numerator identity added. Source-written; kernel replay,
+original trig-period semantic weld and ordered interval/analytic
+stage correctness still separate.
+
+Official CIE data acquisition closed at byte-identity scope.
+e5262117 vendors unchanged 471-row 360..830 nm 1 nm table via
+public colortool mirror, official SHA-256
+fa663e3535a7e0763a745993a1f0a192eb0275ac46ad2d1befd7626841e713c1;
+committed Git blob 9b4e3f73b4bb412a762a6d03cb8060bfea652a6e
+matches mirror. 4f003dc2/5b7b38f8 attribution CC BY-SA 4.0,
+original DOI and byte-preserving CRLF git attribute. 1baab3af
+exposes bundled CIE data and native regression source for original
+metadata sample 479 nm. 835c2cae independent exact BigInt model
+executed on committed table: 960 XYZ enclosures, 11520 cell sample
+checks, 960 signed RGB/display checks (493 channel admissions);
+same model function retained with local Node checksum wrapper.
+The data is nominal observer calibration, not monitor or full scene
+calibration. Physical source energy units, quadrature and D65 white
+normalization/adaptation are not inferred by the model.
+
+Remaining P0: original sparse regional frontier integration of
+bounded chirp, persistent colour admission summaries, local revision
+reopening and coarsening; bounded source/material/refraction/
+polarization/multiple scattering acquisition; exact spectral measure
+and white normalization; broader learned response fit with certified
+residual and original-paper obligations; native Rust/Agda/Lean
+compile and proof repair, resident Vulkan and matched PBRT/RTX
+quality/time/memory comparison. No native, kernel, CI or GPU
+execution; no claim of end-to-end renderer or work optimality.
+
+Formal owners: [coherent transport](../../DASHI/Programmes/RTXCoherentTransportExact.agda), [original Machin rate](../../DASHI/Analysis/BishopMachinCrossEnvelopeBishopOrderExact.agda), [regional transfer](../../DASHI/Programmes/RTXRegionalTransferExact.agda); native RTX [#6](https://github.com/chboishabba/dashiRTX/pull/6), CORE [#5](https://github.com/chboishabba/dashiCORE/pull/5).
+
+
+## Bounded sparse source reuse and Paper 9 donor audit — 2026-12-09
+
+Reopened the current Paper 9 manuscript and original PR #1546
+(research/pi-p0-consolidated-gmp-master-20261123), not only the older
+Machin roadmap. Its December 3 entry identifies the intended source
+terminal CM163BishopHecke41OriginalGlobalAcceptanceExact with original
+period, sameReal and allRaw/allExpanded; kernel acceptance remains open.
+Paper9StablePrefixTreeExact (blob 0f345684), Paper9IndependentReplayReuseExact
+(66befdcb), and Paper9FiniteEndpointAdmissionExact (a9be9559) expose
+same-leaf reassociation, same decoded key/checked plan uniqueness, and
+strict endpoint bucket checks. Reuse the principle of fixed literal
+source identity and sufficient terminal observation. These are donor
+patterns, not imported claims that interval arithmetic is associative or
+that the π byte parser certifies RTX. The Q40 Machin enclosure remains
+adequate; no arbitrary-precision π runtime dependency added. Chudnovsky
+same-real and NTT/CRT backend acceptance are independent Paper 9 gates.
+The historical binary-split and power-two/C3 negative controls remain:
+no external fastest-π claim and no automatic ternary speedup.
+
+06be11ee exposes read-only immutable node identity and source cover
+from existing MomentSource and DirectionalFrontier. 6971e35c adds
+BoundedSparseFrontier to the existing CORE integration owner, not a new
+source tree. The original floating partition proposes a complete source
+cover; bounded chart re-evaluation at the original physical world
+endpoint uses exact-binary64 input semantics, Q40 boxes and refuses
+rather than trusting floating moments or floating error. Source leaf
+values enclose the actual represented binary64 numbers; external
+physical calibration errors remain separate. Geometry fixed for this
+wrapper. Source edits use original copy-on-write; old node indices
+remain immutable and cache private to one owner. Memo key contains node,
+height, both linear and all three quadratic interval endpoints; h=0
+canonicalizes all phases. Retention has a capacity cap; missed or
+unretained summaries count against explicit acquisition budget. Small
+quadratic phase in turns is removed only with an explicit error
+2*pi*sum(abs(q))*source L1 mass on all three normalized moments. Exact
+affine translation restricts linear frequency and quadratic phase to
+each 1/3 child; no fine source materialization in the bounded fold.
+Construction of the existing floating cut still costs work, and
+bounded chart failure has no adaptive bounded split fallback yet.
+
+93b1e0d4 avoids rounding wavelength before reciprocal. For positive
+normal binary64 wavelength m*2^e, enclose the exact reciprocal directly
+on Q40 using integer numerator/denominator. For represented 400 nm,
+prior reciprocal interval width 6250004294827 Q40 units (~5.684 cycles/m),
+new width one Q40 unit (~9.09e-13 cycles/m). This is a representation
+improvement, not a claim about physical wavelength uncertainty.
+
+9f69aeb4 independent executed model blob
+2672389cc6d35336562ede4178468abffad544db matches local Git blob:
+84 sparse moment comparisons with 65-digit reference, 45 nonzero
+aligned/negative/aliased Fourier moment checks, five exact reciprocal
+checks, repeated-query zero new summaries, budget refusal and identical
+cold rebuild bounds. In 81x81 repeated grammar fixture, cold build
+1550 summaries; three separate placed edits each six new summaries
+and 32 cache hits, fresh rebuild 1551/1552/1553. Counts exclude chart
+setup, support traversal, source edit, memory and lookup cost; no
+speedup claim. This tests the sparse moment fold and centered transform
+model, not a full native bounded frontier replay. SVG 21c1092a rendered
+and inspected, source blob 7007ecc279626bb59a043d014da4e738e647e024
+matches committed bytes.
+
+fd26f24b retains a complete colour admission stamp in the existing
+JointResident (source revision, geometry revision, white normalization).
+A matching stamp returns already admitted with zero receiver snapshot
+traversal and zero new pair tests; any committed split invalidates it.
+Changed physical revision or display normalization cannot match.
+Native regression source covers repeat and changed normalization and
+geometry. Full patch publication remains proportional to output
+patches, partial-region incremental admission and cross-edit envelope
+transport remain open. c35fd8b4 extends original Agda coherent owner
+with arbitrary-scale affine phase polynomial identity and first-moment
+translation via rational ring solver. No kernel run, no interval
+reassociation asserted.
+
+Next P0: bounded producer construction and adaptive splitting without
+pre-acquiring float charts; persistent endpoint/region admission
+incremental update, revision-local receiver envelope transport and
+coarsening; physical source normalization, material uncertainty,
+refraction, polarization and multiple scattering, certified learned
+residuals; native compilation, pinned kernel, resident Vulkan and
+matched PBRT/RTX quality/runtime/memory. No CI, GPU, SLR or subagents.
+
+Formal owner: [coherent transport](../../DASHI/Programmes/RTXCoherentTransportExact.agda). Paper 9 [#1546](https://github.com/chboishabba/dashi_agda/pull/1546), native RTX [#6](https://github.com/chboishabba/dashiRTX/pull/6).
+
+
+## Bounded endpoint acquisition, persistence and material residual — 2026-12-09
+
+Native RTX research/dashirtx-geometric-frontier-20261208:
+febae6ff removes floating directional chart/cut acquisition from the
+bounded endpoint consumer and splits refused source cells into all
+nine original children. Terminal center samples use zero chart extent
+and retain their original quadrature area. f7ab6dfd adds grammar-only
+construction and copy-on-write editing without eager floating moments.
+624ae88b retains one fixed endpoint's bounded support and opens only
+the unique affected row after a placed edit. Multiple edits union
+dirty rows; checked signed sum endpoint replacement is staged before
+publication. Repeat endpoint requires no new chart, address or moment
+acquisition. Existing replaceExact is the nonnegative donor;
+RetainedSignedEndpoints extends that identity to signed wave
+coordinates in the original coherent owner.
+
+2d720069 certifies the existing passive decoded spectral mixture
+against complete finite reference intervals in the original bins.
+Column L1 residual includes all unseen/off-diagonal entries, with
+upper column passivity and explicit dense reference acquisition.
+MaterialColumnResidual adds the finite nonnegative detector
+majorant to the regional owner using the existing sum pattern.
+Actual signed absolute triangle, exact reference generation,
+continuous material calibration and machine correspondence remain
+separate. No new material latent or spectral semantics.
+
+Native independent model 1e653a5d (blob
+19565bf82d11f74fbba9844ab15ee7e2bdaf6d79): 48 mixed-depth complete
+cuts, 960 local sum replacements, 960 staged-publication invariance
+checks, 80,000 exhaustive two-bin passive detector residual checks.
+No native or Agda execution in this environment. Remaining P0:
+bounded receiver-region producer/admission and coarsening, revision
+local geometry/envelope preservation, calibrated material/refraction/
+polarization/visibility/multiple scattering, native + pinned kernel
+acceptance, resident Vulkan and matched PBRT/RTX comparison.
+
+
+### Restricted coherent dielectric interface
+
+Native d2f6084b adds Q40 Snell/Fresnel s/p interface coefficients,
+power-normalized propagation, signed reflection and complex TIR
+phase. No branch is selected from unresolved critical-angle input.
+DielectricFluxIdentities supplies the exact rational numerator
+identities for flux conservation and unit TIR power in the existing
+coherent owner, with Maxwell boundary, basis and normalization
+premises explicitly separate. Independent local model e8d3183a
+(blob f9cc21081bca7611b4475366bf9fdfcc5eed26ec) exercised 2,000
+index/cosine fixtures (1,280 propagating, 717 TIR, 3 critical refusals),
+19,970 scalar bounds against 75-digit Decimal and a wide critical
+refusal. No native or kernel execution. Actual global geometry and
+basis rotation, wavelength-dependent calibrated index acquisition,
+absorption/roughness and multiple interactions remain P0.
+
+
+## Bounded Jones and coherent return seam — 2026-12-09
+
+Native specialist f8ef8ec5 adds ordered 2x2 Q40 Jones composition,
+phase-turn basis rotations, separate orthogonal detector coordinates,
+and a fixed strict-contracting coherent return operator. The existing
+RTXCoherentTransportExact owner now has JonesFrameExact rational
+rotation power and inverse-coordinate identities, the existing DielectricFluxIdentities already owns TIR normalization;
+and CoherentReturnExact.nextReturn on the original
+DiscreteWave/Linear carrier: partial + next = b + K(partial).
+The finite recurrence is not an infinite-series convergence proof.
+Physical frame geometry, norm/tail semantics for interval arithmetic,
+strict contraction acquisition, general scattering and local kernel
+acceptance remain open. No CI or kernel execution.
+
+
+## Receiver-box producer and coarsening — 2026-12-09
+
+Native 040b10c6 extends the original bounded source grammar to uniform
+pointwise Q40 receiver boxes; 68d32bc1 retains multiple demand cuts with
+source-row inverse incidence and total row cap; 156b9c9e acquires a
+complete receiver partition, explicitly retains unresolved leaves and
+coarsens equal admitted child observations. Existing PointwiseCut
+source-add/receiver-select semantics remain unchanged.
+ReceiverObservationCoarsening in the original regional owner proves
+that a common pointwise observation on a covered pair of child domains
+is also valid on the parent; closedSplit establishes the finite
+integer axis cover. Native midpoint, signed coordinate correspondence,
+sound classifier production, persistent revision-local admission tree,
+physical geometry edit and kernel acceptance are separate gates.
+
+
+## Compressed geometric words and secondary-source solves — 2026-12-09
+
+Native dade3c34 discovers a finite parallel-mirror corridor word without
+enumerating reflections, with rational endpoint, parity, squared
+length and affine aperture support. b3240b58 transports one homogeneous
+path phase and solves a restricted passive two-patch secondary-source
+state and its signed residual on edit. Original coherent owner gains
+CompressedMirrorAffine, DirectReturnNumerators and RepeatedFibreExact.
+These are exact ring and finite composition identities, not the full
+Euclidean quotient/aperture proof, complex interval enclosure proof
+or infinite norm convergence. Preserve the original dielectric,
+coherent and regional owners. Kernel acceptance, general geometry and
+physical phase/frame/energy normalization remain separate.
+
+
+### Persistent passive graph, phase sections and actual observation loop
+
+Native specialist 2a06d17d includes sealed compressed MirrorRun,
+direct Jones solve and phase, PassivePairResident signed corrections,
+PassiveNetwork fixed-support SCC-local direct solve (size <=2),
+bounded uniform Lambertian Region-to-energy coupling and diffuse Q80
+regrid, common-frame phase alignment and same-field intersection,
+actual SpectralReceiver CIE/sRGB acquisition, per-source revision
+retention and source-wide RS absolute-mass priors. The regional owner
+adds CoarseFieldMajorant nonnegative square/cube denominator
+monotonicity and two-component power bound plus SourceLocalReuse
+predicate transport. These are exact finite seams, not analytic RS,
+physical radiometry, general SCC correctness or machine interval
+certification. Existing meetSame and receiver cover proofs retained.
+
+Two independent executed Fraction models are pinned in native
+2a06d17d: compressed geometry 1,944 traversal comparisons, 500
+power/500 direct solve/500 residual checks; passive graph 18,850
+reachability checks, 1,280 exact cold equalities over 80 initial
+networks and 1,200 edits, 1,746 vs 7,200 component solves, 2,000
+RS magnitude and 500 revision checks. Not native or kernel execution.
+Remaining physical and acceptance gates recorded in native roadmap.
+
+
+## Virtualized pointwise surface response — 2026-12-09
+
+Native f1397d9b uses the original Region pointwise integral bounds
+to enclose nonuniform diffuse surface density by positive lower/upper
+comparison systems on a complete two-plane leaf partition. Positive
+interval Schur substitution admits up to 64 states with strict upper
+row contraction and checked pivots. Refinement intersects same-scene
+parent enclosures, material edits preserve geometry only, blocker
+edits invalidate old/new footprints. 46fdafea adds local point equation
+probes and actual CIE spectral admission before section splits.
+Regional SurfaceComparison extends Enclosed with positive product,
+probe, same-value meet and finite pointwise comparison induction.
+Coherent PositiveSchurExact supplies cleared denominator identity.
+The full real integral comparison, convergence, outward fixed point
+correspondence, general geometry, physical calibration and kernel
+execution remain unpaid. Independent finite rational/Q40 model
+aa02671d reports 120 physical quadrature fixtures including 58
+nonuniform, 960 coarse and 1,920 fine inclusions, 1,440 parent meets,
+960 point probes and 1,353 Schur-coordinate inclusions. It is not
+native i128 execution or a continuum experiment.
+
+
+## Retained coarse operator and deferred fine physical equations
+
+Native 97550725 retains a positive interval inverse, deletes a
+selected principal coordinate and borders two children. Successful
+updates reuse the unchanged coefficient block and have quadratic
+product count; dependency inflation can cause a counted cold
+fallback. 81cf32a7 adds same-scene local equation meets without
+materializing a fine inverse, up to 4096 leaves. The actual colour
+consumer chooses local splits. fd7c7221 adds the analytic full-plane
+unit-kernel-mass majorant and signed revision transport on deferred
+cuts. The strict reflectance bound provides the new contraction;
+old/new blocker footprints select direct defect rows. Old fields
+widen by the certified physical difference radius before meeting
+the new prior. This is restricted parallel diffuse geometry.
+RetainedSchurExact supplies cleared-denominator entry identities;
+DeferredSurfaceRows reuses same-witness meets and complete child
+cover inheritance. Full matrix summation, analytic full-plane
+integral and fixed-point norm convergence, native enclosure
+correspondence and kernel execution remain separate. Independent
+exact/Q40 testing is recorded in the native roadmap.
+
+
+### Complete hierarchical source interaction cuts and prior art
+
+Native b4f382b9 retains source-tree hulls and uses a complete
+best-first source cut for each requested physical row. Root-first
+actual CIE acquisition doubles the bounded node budget only on
+unresolved observations, and local virtual splits evaluate two
+receiver rows without opening every source leaf. 42c1dd3b pins
+independent exact finite testing: 696 queries, 4518 cut replacement
+checks, 6241 vs 8783 full-tree node visits, 58 root-only stops.
+Regional HierarchicalSourceCut proves the pointwise hull and
+same-witness partition-meet seams. Coherent PlaneMassNumerator
+records the finite-disc cleared numerator, not the analytic
+integral or limit theorem.
+
+Prior art: Hanrahan, Salzman, Aupperle, A Rapid Hierarchical
+Radiosity Algorithm (SIGGRAPH 1991), https://graphics.stanford.edu/papers/rad/ ;
+Lischinski, Smits, Greenberg, Bounds and Error Estimates for
+Radiosity (SIGGRAPH 1994), https://doi.org/10.1145/192161.192176 .
+Hierarchical form factors and conservative exact radiosity
+enclosures are established prior art, not novelty claims. The
+DASHI-specific target is the retained indexed geometry, same-scene
+and revision-local receipts, actual spectral consumer admission,
+and eventual unified coherent and diffuse Vulkan implementation.
+
+
+## Persistent active interaction partitions and oriented mixed observation
+
+Native e01c4ef3 retains complete active source contributions, exact
+endpoint totals, same-revision best meets, split priority and dependency
+snapshots. Stable probes replay no old terms; changed hulls/topology
+are checked on the active cut, old/new blocker footprints mark dirty
+terms. Dirty refresh beyond the budget restarts at a certified root.
+The original retained source cut and same-revision meet owners are
+reused by RetainedActiveSourceCut. No old best meet across physical
+revision. Active checks and blocker marking still scan retained
+terms; no inverse incidence claim.
+
+Native 0e7eddeabb adds separated oriented integer orthogonal
+rectangle charts, nonparallel positive cosine kernel enclosures,
+conservative opaque axis-aligned blocker projections, and geometry
+derived incident/reflected/transmitted s/p frames for the original
+Fresnel/Jones owner. OrientedRayExact supplies rational vector
+normal/length expansion and reciprocity numerator seams and keeps
+the existing Optics.SnellRefractionReceipt as physical law owner.
+Neither exact vector normalization, analytic hemispherical bound,
+full scene visibility nor native interval correspondence is proved
+by these numerator identities.
+
+Native de9e1dc3 integrates actual diffuse surface acquisition,
+coherent sparse-field acquisition and optional fixed coherent
+endpoints in the original spectral point observer, with explicit
+common Q80 energy units and same-mode amplitude grouping.
+MixedEnergyRegrid and MixedCoherentEnergyExact retain the existing
+finite positive energy and coherent cross-term algebra. No automatic
+geometry/frame/phase registration, physical calibration or full
+coupled diffuse/specular solve. Source-written proofs, not kernel
+accepted. See native roadmap for exact finite model executions.
+
+
+## Persistent oriented source forest and common observation
+
+Native 17287b9b adds the complete many-surface row forest with stable
+nodes, same-scene local field meets, strict combined row upper mass
+after reflectance, and explicit source partitions. Individual planar
+mass <=1 does NOT imply a unit scene bound; overlapping angular
+supports require a combined certificate. OrientedSceneForest in
+RTXRegionalTransferExact provides finite product/sum, same-witness
+row meet, combined mass upper and exact endpoint replacement seams.
+The real norm/continuum/visibility correspondence is not proved by
+these numerator-level enclosures.
+
+Native 6dcdf698, 60aa3e64, b7243edc, 82b19850 integrate bounded fair
+row sweeps, normalized exact hitscan, shared calibrated energy
+regrid and the original mixed observer. 2f53b193 and de6d691b add
+generation-safe material cuts and selective opaque blocker revision
+reopening; the field prior is reset rather than transported by a
+signed difference radius. Pending dirty terms cannot admit stale
+totals. Existing RetainedActiveSourceCut.retainBest/reuseTerm and
+DeferredSurfaceRows.inheritCover are the algebraic owners; actual
+geometry dirtiness completeness and native implementation acceptance
+remain distinct. Exact finite revision reference c0dd0df4 reports
+207106 field inclusions over 5000 operations, 200 emission and
+200 visibility-matrix revisions; exact rational reference, not native
+or analytic qualification.
+
+Remaining: combined first-hit mass/weighted contraction, scalable
+interaction incidence and observer-directed scheduling, general scene
+visibility and geometric path/frame closure, rough/angular scattering,
+coupled coherent/diffuse transport, measured radiometry, native and
+Agda kernel acceptance, resident Vulkan. See native roadmap for caps
+and exact execution evidence. No CI or GPU execution.
+
+
+## Weighted scene comparison and signed physical revisions
+
+Native 5d857855 retains a positive diagonal weighting certificate
+for the complete upper interaction matrix, checks A w <= q w,
+q<1 in Q40 and produces per-surface priors. w=1 is the fast path;
+bounded positive Neumann candidates are explicitly checked.
+RTXRegionalTransferExact.WeightedSceneComparison (dea687f9)
+proves the finite weighted row bound and the same-new-witness
+transported meet. RetainedSchurExact.physicalRevision already
+supplies the signed algebra. The native revision uses the old
+field to bound d = delta E + delta T X, then the new certificate
+to enclose the signed resolvent response. Blocker insertion/removal
+sign uses positive transport and monotone opaque visibility;
+replacement retains both signs. No unproved real convergence,
+signed translation or machine correspondence is inferred from
+the finite natural-number induction.
+
+Native 340d4fff, d9e00fef, 6f89dd3a, 53b4a37c route bounded
+four-hop normalized upstream influence into the existing mixed
+point observer, sharing the existing term and split budgets.
+The checked weighted contraction and complete source cut remain
+the certificates, not the ordering heuristic. Independent exact
+Q40/Fraction reference 954c4e72: 100 finite nonnormal scenes,
+1200 revisions, 32832 inclusions; 100 weighted initial admissions,
+300 positive, 300 negative and 300 zero-revision sign controls,
+300 finite visibility coefficient changes. No native i128,
+scheduler performance, geometric or continuum qualification.
+
+Open analytic and engineering obligations: stronger joint first-hit
+or weighted spatial certificate; scalable inverse incidence and
+quantified scheduling progress; general visibility/path/frame
+closure; rough/angular and coupled coherent/diffuse scene equations;
+calibration, native/Agda kernel and resident Vulkan acceptance.
+Source-written proofs remain unexecuted. Classical positive
+matrix scaling, Neumann series and perturbation theory attribution
+retained in native PRIOR_ART.md. No CI or GPU execution.
+
+
+## Closed opaque first-hit angular ownership and visual demo
+
+Native f08ecfdc adds explicit closed opaque oriented scene mode:
+all other declared surfaces are two-sided occluders of open legs,
+back-facing surfaces absorb. Joint weighted mass <= max source
+weight, after reflectance, can intersect the complete pair row
+upper bound. eb45f76d and d4d0fac8 add retained five-face outward
+hemisphere cuts, cosine Jacobian z/(pi |d|^4), conservative nearest
+opaque-hit labels, unresolved common mass cap, camera query and
+domain field hull. FirstHitAngularCover (ecf6dc9a) proves finite
+exclusive labels, eligible support <= complete support and positive
+joint field cap, not analytic solid-angle integration, null seams,
+complete geometric first-hit or machine correctness. Material edits
+retain angular cells; blocker edits currently clear them while
+pair cuts still reopen selectively. Native and kernel unexecuted.
+Independent exact rational model 6ff7dfe7: 20 scenes, 6400 cells,
+7011 resolved exact ray checks, 19200 Jacobian checks, 20 unit mass
+enclosures; axis-aligned sampled control, not native or continuum.
+
+Demo-first gates in native roadmap: local build/Agda verification;
+first actual native CPU spectral image; nontrivial admitted surface
+coverage and explicit unresolved status; retained camera/tile
+presentation; resident Vulkan on target; then general path/frame
+closure, rough and coupled coherent/diffuse. Native integration
+oriented_visual_demo.rs (89884f15, 9802623d) is source-written with
+coarse/refined/moved-warm/moved-cold and actual CIE code comparisons.
+Independent actual NumPy visual target 08a35f77 / 25e43893 (720
+quadrature sites, 96x64, 2696 changed pixels) is a sampled floating
+reference, not native/continuum acceptance. No native frame output,
+CI or GPU qualification claimed.
+
+
+## Demo complexity acceptance (2026-12-10)
+
+Keep the original computational-optimality target at fixed observer
+fidelity, with explicit full output Omega(n), setup amortization,
+discovery/retained state and revision costs. Native 2d11f74c uses
+the existing RetainedActiveSourceCut endpoint replacement seam for
+angular contributions, under a frozen same-probe physical source
+witness; no new exactness theorem for geometry is inferred.
+Independent integer model b8844673: 81600 exact assertions, at 1024
+splits 10598500 vs 41060 term evaluations over 20 fixtures. Queue,
+domain, geometry, memory and runtime excluded from that ratio.
+Native 50683171/8f775b46/e47d7778 add named work receipts.
+93e436a8/f3eb1e7f/83cca24f add separate camera cache, regional
+bundle-to-common-CIE-code with complete binary pixel cover, and
+independent image/depth/angular budgets. Reuse original observer
+same-value meet and FirstHitAngularCover; a bundle's geometry and
+physical domain correspondence remain premises, not kernel accepted.
+Worst-case binary tile traversal 2n-1 nodes, dense output still n.
+No native timing or asymptotic sublinear theorem. Persistent
+inverse incidence, shared spectral geometry, regional retention
+and matched-fidelity Vulkan remain P0. Formal/continuum and native
+qualification still open; no CI.
+
+
+## Reverse incidence and retained camera cover
+
+Native d1c46bb9/fb3adc41/3fff3047 maintain reverse source-to-active-
+receiver links, stage parent/child replacement, notify changed
+source/ancestor hulls and skip stable same-generation rows.
+Reuse RetainedActiveSourceCut and same-witness meet; reverse
+completeness, native scheduler and machine correspondence remain
+unaccepted. Changed rows still clone/scan; revisions globally
+seed retained rows. Native df25dc62/314febce/223e888a retain a
+binary camera cover, reuse same-witness admitted codes and exclude
+subtrees with both old/new blocker misses. Actual geometric
+negative-certificate soundness and complete camera cover lowering
+remain analytic/native obligations. Colour invalidates by physical
+generation; no general receipt-owner proof or sparse presentation.
+Independent integer incidence/1D support model 527a8033 executed
+2056100 assertions; 2048000 flat row checks vs 126500 notifications,
+409600 flat leaf tests vs 17528 hierarchy guard visits. Not native
+or continuum evidence. No new Agda theorem claimed. D0-D2 local
+native and kernel acceptance remain open, followed by physical
+inverse blocker/field-to-tile incidence, patch presentation and
+matched-quality resident Vulkan. No CI or GPU execution.
+
+
+## Controlling bidirectional optics and delta-rendering phase (2026-12-10)
+
+Crosswalk to native RTX roadmap 89ba0e95. User-origin camera/world
+bidirectional acquisition and bokeh demonstration, with original
+delta-rendering intent retained. No new theorem or kernel acceptance
+in this documentation update. Existing restricted D0 native build and
+D1 actual pinhole CPU frame stay immediate; D2a shared primary
+screen/world frontier and chart registration, D2b recursive
+observer-conditioned transport, D2c finite-aperture geometric bokeh,
+D3 resident optical delta patches, D4 actual Vulkan qualification,
+D5 expanded material/wave optics including pupil/straightedge
+diffraction. D2/D3 can overlap after D1.
+
+Reuse ObserverConditionedMultiscaleTransport, RecursiveRadixHypervoxel,
+CoarseFineRelativeFibreExact, CoarseDynamicsCommutatorExact,
+ConsumerRelativeReductionKernelExact, LocalFibreHyperfabricExact,
+IndexedCubeHyperfibreExact and LightTransportFibreClosure. Distinguish
+pullback of endpoint demand, forward physical contribution, overlap
+gluing, and residual reopening. A camera frustum culls primary
+candidates only, not offscreen illumination. Endpoint aperture/pixel/
+time/spectral measure, path order, chart and coherence must survive
+coarse/fine transport. A tile mean does not certify every pixel.
+
+Fixed positive physical X=E+TX, linear pre-CIE observation P, Z=P+ZT,
+r=E+T Xhat-Xhat imply endpoint error Zr; weighted contraction with
+Aw<=qw, q<1 for sound nonnegative upper matrix gives normalized
+Neumann tail <= (Pw)*q^(m+1)/(1-q)*max_i |r_i|/w_i for positive P.
+Native first-hit clipped joint row cap is not itself that entrywise
+matrix certificate. Prove/admit operator and measure correspondence
+before using this to replace heuristic influence. Preserve signed
+residuals and complex amplitude-before-power semantics. Coarse/fine
+defect Q_r T_f - T_c Q_s remains a witnessed error, not universal
+commutation. For common physical chart, revision identities
+(I-T_new) delta X = delta E + delta T X_old and
+delta Y = P_new delta X + delta P X_old separate camera/observer edits
+from scene dynamics. Bind owner, parent, sequence, chart and revision;
+old/new support and disocclusion remain explicit. Same-scene
+admission persists; different revisions need transported witnesses.
+
+Optical donor audit on master:
+GeometricalOpticsRefractionLensPrismExact (blob
+d6478e8a577070f77d9f535440ff9b146880154a) supplies algebra-parametric
+thin-lens/Snell/dispersion receipts, not a solver.
+CatastropheDiffractionNormalFormExact (be6b02656672759f1c5e093c940548a370f65236)
+classifies supplied fold/Airy and cusp/Pearcey under explicit regime
+receipt; no integral evaluator. MultiscaleApertureSynthesisKernelBridge
+(428caaf2739a0394983bb33447f20a452db8bab3) separates phase alignment,
+calibrated support, wavelength, noise and identifiability. Existing
+FresnelAngularSpectrumPropagationExact, OpticalPhenomenaKernelBridge,
+AsphericSagSurfaceNormalExact and wave/coherent owners remain the
+appropriate physical seams. Do not infer general solver from receipts.
+Thin-lens geometric circle of confusion c=a*f*|z-z_f|/[z*(z_f-f)]
+for z,z_f>f is a footprint proposal; complete pixel x pupil visibility,
+throughput and spectral enclosure required. Finite-aperture wave
+diffraction remains even at exact focus; wave pupil amplitude and
+mode power use correct normalization. Interface refraction, finite
+source penumbra, straightedge diffraction and caustic normal forms
+are distinct. Geometric shadow is not necessarily zero wavefield.
+NIST DLMF 7.SB1 straightedge comparator; ITU-R P.526-16 passive
+radio diffraction context only. Specific earlier radar edge-refractance
+owner not recovered; donor lookup remains open, not claimed merged.
+Formal acceptance requires analytic regime bounds, physical aperture
+partition, complete observer residual and native correspondence,
+not just new names. Native roadmap owns detailed visual and
+matched-fidelity complexity gates. No SLR, CI or new execution.
+
+
+## Caustic and multiscale world dynamics — 2026-12-10
+
+Native controlling roadmap dd17eeb4 with heightfield continuation.
+TrajectoryProjectionCausticExact.DetectorFluxPartition
+(3c19d803/38fb2186/8ba1aac4) proves finite disjoint detector
+support conservation and eroded/dilated pointwise guards on Nat
+chart. For |g-f|<=delta on common source measure, eroded preimage
+subset actual subset dilated; no inverse Jacobian at fold. Real/
+signed measure and physical map correspondence remain open.
+Existing AsphericCausticManipulationExact, InverseCausticNumerical-
+ProducerExact and CatastropheDiffractionNormalFormExact are
+receipt/design/normal-form owners; actual physical optical law,
+complete branch cover, source measure, derivative transversality,
+wave approximation and inverse-design residuals need producers.
+
+CoarseDynamicsCommutatorExact.FiniteFluxSeam
+(0e296520/bf0c3d94) proves shared-face balanced sum and explicit
+mean-only and mass+quadratic nonfactorability. Same old block
+mass 12 with incoming flux 1, uniform [4,4,4] -> 12,
+[0,4,8] -> 9, permuted [8,4,0] -> 13. Identical unordered
+moments do not recover ordered boundary flux. For n equal-volume
+vectors M=sum u, Q=sum uu^T, nQ-MM^T=sum pair differences outer
+products; local SymPy 3-vector/3-cell exact check, not general
+formal tensor proof. Reuse original NS 369 Galerkin, signed curl
+and triad donors, Lean #123, Agda #1279/#1543/#1291/#1551 and
+NS369SimilarityCertificateReplay20261127.md. Clay continuum
+obligations unchanged. No parallel theorem strategy or claimed
+Lean/kernel acceptance.
+
+Native caustic_chart 39b3472b/1e6e5831 and coarse_flow
+ea206a1b/b3842178 implement finite selected fold bins, outward
+sqrt/perturbation guards, scalar quantized flux and resident
+coarse boundary step. e5a43cc4/7b46c620 adds piecewise affine
+paraxial height-ray map, all branches and collapsed atoms,
+local slope stencil changes at most two nodes/four segments;
+one retained old/new endpoint receipt shared across bins.
+Not an exact Snell or Navier-Stokes simulation; physical chart
+registration, source normalization, owner/epoch and inverse
+detector support remain open. Executed exact reference checks
+34527+5802+22000=62329; no native/kernel execution. Visual
+normal-form and scalar flow witness rendered and inspected,
+committed in RTX native/tests/caustic_flow.svg. See native
+roadmap for citations, hashes, exact test scope and complexity.
+
+D0/D1 first native image unchanged. D2a-c bidirectional primary/
+transport/aperture, D3 optical delta, D4 Vulkan, D5a physical
+caustic and wave map producer with inverse design, D6a finite
+incompressible Galerkin physics, D6b conservative 369 face/time
+hierarchy and closure, D6c actual fluid-to-optics height/normal/
+Snell/observer delta weld, D6d world integration. No camera-only
+physical state pruning. Reuse Bishop pi enclosure and selected
+CORE FFT under actual phase/normalization and boundary error.
+No CI, SLR, GPU or new Clay proof claim.
+
+
+## Attributed eight-paper cross-pollination — 2026-12-10
+
+RTX roadmap 87931298 records original authors, DOI/version,
+actual donor scope, finite implementation and unpaid physical
+welds. No imported third-party code or independent credit claim.
+Existing source registry entries in CausticFreeformSourceAtlasExact
+3c320831 (Sun/Deng/Zhang, with original Zhou et al.), RTXReSTIRLodExact
+c16b82af (Kern et al., Hong et al.), ShiftDiscreteWaveStep e52ea9e9
+(Steinberg/Pharr), CoarseDynamicsCommutatorExact 9abd70d3
+(Wang/Feng/Li/Zhu, Braun/Bender/Thuerey, Balty/Duponcheel/Chatelain).
+Actual finite theorem bodies (not kernel checked):
+AsphericCausticManipulationExact.PairedDetectorFlux 2f550049,
+joint-to-marginal partition and two equal-marginal distinct-joint
+counterexample; RTXReSTIRLodExact.guidedExpectation 12f07420,
+reuse original finite conditional estimator equality under equal
+corrected complete sums; ShiftDiscreteWaveStep.RegionalMomentAlgebra
+4df85657, classical rational shear determinant/composition and
+signed coherent power; CoarseDynamicsCommutatorExact.TemporalFluxComposition
+6e83e22e, temporal shared flux, reflux, affine map composition/delta
+and partition weight distributivity. No new postulates.
+
+Native weighted and paired caustic observations 640a9b76,
+resident detector ec26d7a5/4de4fb6a/f505a56f, bounded old/new
+support ranges and sparse generation patch; wave d3300f76;
+guided reservoir 38ebce30; time register 960cad1f and conservative
+mass/momentum deposition c9f0976e. Independent Python/SymPy model
+09dc16d3 executed 11803 checks, exact blob verified. Native
+regressions and Agda kernel not executed. Paper algorithms not
+fully formalized: actual OT and Snell residual, extended source
+fit, SMS/photon path and sampling law, weak-local wave
+correspondence, fluid map/pressure/advection and adaptive
+vortex/phase-field producer remain. D0/D1 and native performance
+acceptance unchanged. No Lean, SLR, CI or GPU changes.
+
+
+## Physical surface-to-detector weld — 2026-12-10
+
+Native dd1610b5 exact periodic linearized shallow-water
+characteristic control, ad5de1a0 actual bounded planar
+Snell/Fresnel facet and transactional old/new support,
+3bed6a7c owner/predecessor WaterView; source native demo 6bfc6aa6.
+Agda GeometricalOpticsRefractionLensPrismExact.VerticalIncidentFacet
+58e25d00 proves tangential/normal projection numerators,
+root-ratio monotonicity cross-product and affine endpoint
+error. CoarseDynamicsCommutatorExact.LinearSurfaceConservation
+ea9b3fd8 proves list-sum rotation and characteristic energy
+identity. Classical sources attributed in native prior-art
+ledger; original eight-paper attribution retained. No new
+postulates, kernel/native execution or continuum theorem.
+For vertical incidence on planar facet width d and height
+difference h, a/b=n_i/n_t<1, R²=b²d²+(b²-a²)h², slope
+h(R-ad)/(dR+ah²); separate facet branches, integer root
+enclosure and nonnegative transmission. Same source measure,
+half-open detector bin and eroded/dilated support reused.
+Finite physical model only; real Snell normalization,
+non-reentry/geometry and machine correspondence separate.
+Linear wave exact transport at Courant 1 is not nonlinear NS
+or long-wave validity for arbitrary initial data. Independent
+reference b67ad652 6721 assertions (6000 high-precision optical
+checks, 720 exact warm/cold and conservation, 1 symbolic);
+203939 vs 320956 incidence visits. SVG 6c11462f generated,
+viewed, corrected and re-viewed; no native rendering claim.
+D6c remaining: validated free surface dynamics, 2D facet
+pushforward and optical visibility, true caustic/wave regimes,
+actual CIE/radiance and Frame/ResidentView coupling, adaptive
+369/Galerkin solver and full paper producer obligations.
+D0/D1 first native room and D4 Vulkan remain open. No CI,
+SLR, Lean edits or master merge.
+
+
+## D6c dispersive 2D surface and source triangle integration
+
+Native eb9f0587 DispersiveSurface classical gravity-capillary mode
+proposal, 6bea96cd/acbda9b2 bounded planar Snell/Fresnel source
+triangle pullback, 471f1bfc retained facet-bin old endpoint rows,
+df15c92c diagnostic native demo. No native run. Source measure
+one per equal-area triangle, dyadic complete 4-way source partition,
+barycentric map error, lower/upper unresolved area; no divide by
+determinant, no exact native rational polygon clipping yet.
+GeometricalOpticsRefractionLensPrismExact.PlanarFacetJacobian
+6ab93962 determinant of I+c pp^T = 1+c||p||², root cross-product
+and barycentric defect. CoarseDynamicsCommutatorExact.ModalEnergyAlgebra
+ad595b5b rotation norm. No new postulates, not kernel checked.
+Planar facet has no internal fold; smooth stationary-point Jacobian
+I+(H+h)(1-a/b) Hessian(h) yields opposite determinant signs for
+the selected two sinusoidal modes, rational sign controls, critical
+point by continuity; fold classification, derivative/normal mesh
+error and smooth-to-wave correspondence unpaid. Reference d6baec7c
+2611 counted checks incl 500 exact polygon, 2100 high-precision
+optics, five integer warm/cold and six symbolic/rational checks.
+Warm cached 55069 vs cold 70813 subdivision visits (incl static
+cold), 1689 retained reads, 500 final terms; not runtime. Viewed
+visual d33828f3 with generator, exact blobs match. D0/D1 first
+room unchanged. Reuse original Fourier/Bishop, 369 NS Galerkin,
+phase/optical residual and eight-paper donor attribution. No SLR,
+CI, GPU or Lean edits; no continuum or full-paper acceptance.
+
+### Moving-only accounting and modal control reconciliation
+
+Independent plane_water_modal_reference.py (blob
+445b7bcd1cb9948d65c1bf10addef95eba618242) executed and pinned:
+cold initial 12,720 subdivision nodes; four moving transitions
+55,069 cold and exactly 55,069 warm NEW subdivision nodes;
+static comparison 15,744 cold and zero warm subdivision nodes.
+Thus the combined 70,813-to-55,069 count improvement is entirely
+static replay. Cached moving optical work equals cold subdivision
+work and additionally reads old terms; it is NOT a moving-scene
+speedup. Native static call still samples the dense surface and
+compares samples, not zero total work. Global traveling modes move
+essentially every facet. Localized wave packets/physical support,
+coarse source summaries and checked polygon clipping are next
+distinct optimization obligations. Report matched moving/static
+costs independently. Additional test: 49 exact rational rotation
+cases and symbolic norm identity; independent NumPy FFT of 41
+unrounded two-mode snapshots (different wavenumbers) preserves
+zero mean and weighted spectral potential-energy diagnostic to
+declared numerical tolerance. Angular frequencies 35.42408275
+and 56.48232578 rad/s; quantization within half length unit.
+This is not a native FFT or nonlinear conservation certificate.
+
+
+## D6c exact source clipping and regional endpoint demand
+
+Native e61d236b/65455b4f checked homogeneous rational source
+polygon clipping with dyadic fallback; classical Sutherland and
+Hodgman 1974 DOI 10.1145/360767.360802. 80dd666d/a9e73bd3/0cc791b7
+retained 3x3 source tree with complete disjoint coverage,
+affected ancestor refresh, source-only constructor and selected
+rectangular query. 300504bf revision-bound conditional smooth
+error. Exact original Agda owners:
+TrajectoryProjectionCausticExact.RegionalPullbackAlgebra
+ad762504 (homogeneous line, crossing, shoelace split, parent
+replacement); GeometricalOpticsRefractionLensPrismExact.
+SmoothProjectionResidual ca5e2efe (same-source ray-map residual).
+No new postulates; kernel acceptance open. Conditional analytic
+height/gradient error Ld²+eps and 2Ld+3eps/d, Snell slope
+nonexpansive, displacement <= height error+(D+A) gradient
+error; Fresnel radius <=min(1,12 gradient error). Source
+evidence/real proof and adaptive geometry producer remain open.
+Native roadmap owns full derivation, scope and accounting.
+Reference aee5e07c 4387 exact assertions, 113 overflow
+fallbacks; moving-only depth 5 70531 clip/guard steps vs 237901
+dyadic visits, 17.13 width ratio, not runtime. At depth 3 more
+clip steps. 49bd5afe regional 214 exact checks and 4000 sampled
+quadratic controls, one symbolic; 144 selected rects 4869 region
+visits/1778 facet leaves vs 209952 flat tests. Synthetic local
+edits, not fluid performance. Visual 0af72d94 and generator
+e38ef8e3 inspected and hash verified. No native/kernel/GPU run.
+D0/D1 remain; next same-source adaptive geometry and actual
+camera/Frame integration, Bishop/CORE phase evidence and NS369
+physical closure. Attribution and prior paper scope unchanged.
+
+
+## Camera-conditioned optical demand and resident frame integration
+
+RTX specialist branch: d99917b5 producer support receipt;
+8829def1/d252356c/f795e9fc/45602f44 actual camera/finite pupil,
+unique rectangle and inverse dependency cache, old/new support
+range union, original Frame/ResidentView/CIE and conditional
+smooth review. 0415df7b original shift primitive generalized.
+6ddc746c projection subunit grid with world-unit support and
+same physical source measure. Native example 8f636b6b unrun.
+Agda original GeometricalOpticsRefractionLensPrismExact.
+CameraFootprintAlgebra 663d34a2 rational thin-lens numerator,
+focus collapse, shared footprint, principal shift, spectral
+factor, weighted revision. No new postulates or kernel run.
+Original PBRT (Pharr/Jakob/Humphreys 4e) and CIE 018:2019 Table6
+attribution, DOI 10.25039/CIE.DS.xvudnb9b; native roadmap owns
+complete source/scope ledger. Independent camera 8582 exact
+reference checks; 2053 principal shift and 18000 high-precision
+optics/support checks, viewed visual exact blob
+3536082987fa48e91c52eb09ee4ba68046cd3918. Six synthetic visible
+edits 54 vs576 footprint queries, not runtime. Scale64 numerical
+reference single-code 660/676 focused/defocused and669/676
+moving, not native admission (includes background). Prior 2611
+default projection reference unchanged. Native and kernel
+acceptance outstanding. D0/D1 actual room and camera run
+immediate; D2/D3 general visibility/continuous pupil/radiometry,
+authenticated local Bishop/CORE phase/curvature, same-source
+adaptive mesh and admission-driven refinement; D6 NS369 actual
+nonlinear closure, D4 Vulkan. No CI, GPU, SLR or master changes.
+
+
+## Shared camera source/demand and selective arithmetic
+
+RTX batch ab74dbb2/51af2da2 complete pair-cut with per-demand
+lazy source upper, median demand hierarchy, resumable heap,
+regular translated lattice acquisition. 26209f6a local finer
+projection from retained nodal geometry; camera 0be433f9/
+37582f7e complete lattice dispatch, progressive Frame, explicit
+positive/uncertain/dark metrics and same-revision precision
+meet overlay. Restore before source/lens/camera/smooth change.
+Agda bf136982 original TrajectoryProjectionCausticExact.
+SharedPairCutAlgebra parent upper, demand ancestry, Nat monotonic
+endpoints, weighted replacement and lattice scale identities.
+No new postulates or kernel acceptance. Classical dual-tree
+Curtin et al ICML2013 PMLR28(3),1435–1443,
+https://proceedings.mlr.press/v28/curtin13.html, original
+attribution preserved. 27,444 counted batch checks including
+repeated snapshots;8,784 lattice/precision checks (4,532 exact
+lattice comparisons,196 interval meets,4,056 status controls).
+Focused415 vs10,500 region visits, separate748 rows,1405 keys,
+676 index links, same98,330 integration steps, not runtime.
+Confirmed illuminated reference384/400,544/560,493/500;
+focused precision256 selected16 demands,120/648 facets,
+392/400; further1024 plateau. Viewed visual09a9bfce exact blob
+328d30587df66f6bc09916d8495f8f2e3836424f. Demo9c1a0205
+unrun. D0/D1 native room and progressive camera immediate,
+D2/D3 native lit support and matched actual work/time/memory,
+authenticated physical phase/curvature and adaptive mesh,
+general optics, NS369 and Vulkan outstanding. Native roadmap
+owns exact accounting and prior-art scope. No CI/GPU/SLR/master.
+
+
+## Native D0–D3 execution priority
+
+RTX 3eed0559 independent scalar footprint/colour audit;
+b765f35d camera admission and full replay controls;
+2c2800cc room nonvacuous matched-coverage controls;
+a3a16627 local offline Python qualification driver. Driver
+self-tests executed (4 methods); existing batch 27,444 and
+lattice/precision 8,784 counted reference checks rerun.
+No Rust compiler/toolchain in execution environment; actual
+driver preflight blocked D0 and left D1–D3 not_run. No native
+or Agda/Lean acceptance, no new theorem claimed. RTX roadmap
+owns detailed gate criteria and native run instructions.
+D0–D3 take precedence over adaptive physical expansion,
+persistent finer overlays across edits and Vulkan D4.

@@ -780,3 +780,326 @@ module CenteredSelectedCharacter where
     m *q ((two *q j +q one) - n) ≡
       (two *q m *q j) +q m *q (one - n)
   centeredPhaseNumerator m j n one two = solve-∀
+
+
+-- Same affine restriction as the existing 369 source grammar.
+-- Classical polynomial substitution; no optical model or numerical
+-- rounding premise is discharged by these exact rational identities.
+module SparseChirpRestriction where
+  open import Data.Rational.Base using (ℚ)
+    renaming (_+_ to _+q_; _*_ to _*q_)
+  open import Data.Rational.Tactic.RingSolver using (solve-∀)
+
+  phase : ℚ → ℚ → ℚ → ℚ → ℚ → ℚ → ℚ → ℚ
+  phase f g a b c x y =
+    f *q x +q g *q y +q a *q x *q x +q b *q x *q y +q c *q y *q y
+
+  -- Arbitrary affine child scale s; s=1/3 yields curvature /9.
+  affinePhase : ∀ (f g a b c p r s x y : ℚ) →
+    phase f g a b c (p +q s *q x) (r +q s *q y) ≡
+      phase f g a b c p r +q
+      phase (s *q (f +q a *q p +q a *q p +q b *q r))
+            (s *q (g +q b *q p +q c *q r +q c *q r))
+            (s *q s *q a) (s *q s *q b) (s *q s *q c) x y
+  affinePhase f g a b c p r s x y = solve-∀
+
+  -- Weighted first coordinate moments use the same constant and
+  -- linear child moments, without materializing their descendants.
+  affineMomentTerm : ∀ (w p s x : ℚ) →
+    w *q (p +q s *q x) ≡ p *q w +q s *q (w *q x)
+  affineMomentTerm w p s x = solve-∀
+
+
+-- Signed complex rectangle endpoints use additive group replacement.
+-- This is the signed counterpart of RTXRegionalTransferExact.replaceExact,
+-- not interval subtraction and not a claim of rounded multiplication
+-- reassociation. Native checked integer range remains separate.
+module RetainedSignedEndpoints where
+  open import Data.Integer.Base using (-_)
+  open import Data.Integer.Properties using (+-inverseʳ)
+
+  removeSigned : ∀ (rest old : ℤ) → (rest + old) + (- old) ≡ rest
+  removeSigned rest old =
+    trans (+-assoc rest old (- old))
+      (trans (cong (rest +_) (+-inverseʳ old)) (+-identityʳ rest))
+
+  replaceSigned : ∀ (rest old new : ℤ) →
+    ((rest + old) + (- old)) + new ≡ rest + new
+  replaceSigned rest old new = cong (_+ new) (removeSigned rest old)
+
+
+-- Classical dielectric coefficient numerator identities. These consume
+-- the existing coherent carrier; the physical Maxwell boundary condition,
+-- strictly positive denominator and flux/basis normalization are separate.
+module DielectricFluxIdentities where
+  open import Data.Rational.Base using (ℚ; _-_)
+    renaming (_+_ to _+q_; _*_ to _*q_)
+  open import Data.Rational.Tactic.RingSolver using (solve-∀)
+
+  square : ℚ → ℚ
+  square x = x *q x
+
+  -- Propagating Fresnel R and flux T share denominator (a+b)^2.
+  propagatingNumerators : ∀ (a b : ℚ) →
+    square (a - b) +q (a *q b +q a *q b +q a *q b +q a *q b) ≡
+      square (a +q b)
+  propagatingNumerators a b = solve-∀
+
+  -- TIR has unit power but nontrivial coherent phase. The real
+  -- numerator is a²-b², imaginary numerator -2ab.
+  totalInternalNumerators : ∀ (a b : ℚ) →
+    square (square a - square b) +q square (a *q b +q a *q b) ≡
+      square (square a +q square b)
+  totalInternalNumerators a b = solve-∀
+
+
+-- Exact polynomial seam of coherent Jones coordinate changes.
+-- The sine/cosine normalization and physical frame matching are separate
+-- from this rational identity; apply to real and imaginary components.
+module JonesFrameExact where
+  open import Data.Rational.Base using (ℚ; _-_)
+    renaming (_+_ to _+q_; _*_ to _*q_)
+  open import Data.Rational.Tactic.RingSolver using (solve-∀)
+
+  rotationPower : ∀ (c s x y : ℚ) →
+    (c *q x - s *q y) *q (c *q x - s *q y) +q
+    (s *q x +q c *q y) *q (s *q x +q c *q y) ≡
+    (c *q c +q s *q s) *q (x *q x +q y *q y)
+  rotationPower c s x y = solve-∀
+
+  inverseFirst : ∀ (c s x y : ℚ) →
+    c *q (c *q x - s *q y) +q s *q (s *q x +q c *q y) ≡
+      (c *q c +q s *q s) *q x
+  inverseFirst c s x y = solve-∀
+
+  inverseSecond : ∀ (c s x y : ℚ) →
+    c *q (s *q x +q c *q y) - s *q (c *q x - s *q y) ≡
+      (c *q c +q s *q s) *q y
+  inverseSecond c s x y = solve-∀
+
+
+-- Exact finite return-series recurrence on the original coherent
+-- DiscreteWave and Linear owners. No new independent wave carrier.
+-- The analytic infinite tail needs a norm and strict contraction;
+-- this proof gives the literal finite algebraic residual.
+module CoherentReturnExact where
+  open import Agda.Builtin.Nat using (Nat; zero; suc)
+
+  term : Linear → Nat → DiscreteWave → DiscreteWave
+  term f zero b = b
+  term f (suc n) b = run f (term f n b)
+
+  partial : Linear → Nat → DiscreteWave → DiscreteWave
+  partial f zero b = b
+  partial f (suc n) b = waveAdd b (run f (partial f n b))
+
+  nextReturn : ∀ f n b →
+    waveAdd (partial f n b) (term f (suc n) b) ≡
+      waveAdd b (run f (partial f n b))
+  nextReturn f zero b = refl
+  nextReturn f (suc n) b =
+    trans (waveAssoc b (run f (partial f n b))
+                         (run f (term f (suc n) b)))
+      (trans (cong (waveAdd b)
+                (sym (preservesAdd f (partial f n b) (term f (suc n) b))))
+             (cong (λ x → waveAdd b (run f x)) (nextReturn f n b)))
+
+
+-- Closed mirror corridor: every pair of opposite-wall reflections is a
+-- translation by two widths in unfolded coordinates. The two parity
+-- formulas below are the exact affine algebra, before Euclidean quotient,
+-- aperture coverage and integer-machine correspondence.
+module CompressedMirrorAffine where
+  open import Data.Rational.Base using (ℚ; _-_)
+    renaming (_+_ to _+q_; _*_ to _*q_)
+  open import Data.Rational.Tactic.RingSolver using (solve-∀)
+
+  reflect : ℚ → ℚ → ℚ
+  reflect wall x = wall +q wall - x
+
+  pairTranslation : ∀ (lo hi x : ℚ) →
+    reflect hi (reflect lo x) ≡ x +q ((hi - lo) +q (hi - lo))
+  pairTranslation lo hi x = solve-∀
+
+  foldEven : ∀ (lo h n r : ℚ) →
+    (lo +q (n *q (h +q h) +q r)) - n *q (h +q h) ≡ lo +q r
+  foldEven lo h n r = solve-∀
+
+  foldOdd : ∀ (lo h n r : ℚ) →
+    reflect (lo +q h)
+      ((lo +q (n *q (h +q h) +q r)) - n *q (h +q h)) ≡
+      lo +q (h +q h - r)
+  foldOdd lo h n r = solve-∀
+
+-- Exact numerator identities of the direct two-component solver.
+-- The rational scalar components establish the ring seam, not the
+-- machine enclosure or complex determinant exclusion theorem.
+module DirectReturnNumerators where
+  open import Data.Rational.Base using (ℚ; _-_)
+    renaming (_+_ to _+q_; _*_ to _*q_)
+  open import Data.Rational.Tactic.RingSolver using (solve-∀)
+
+  first : ∀ (a d m n x y : ℚ) →
+    a *q (d *q x +q m *q y) - m *q (n *q x +q a *q y) ≡
+      (a *q d - m *q n) *q x
+  first a d m n x y = solve-∀
+
+  second : ∀ (a d m n x y : ℚ) →
+    d *q (n *q x +q a *q y) - n *q (d *q x +q m *q y) ≡
+      (a *q d - m *q n) *q y
+  second a d m n x y = solve-∀
+
+  -- One coordinate of the new fixed-point residual after a source
+  -- and operator edit. Old approximation residual is NOT dropped.
+  editedResidual : ∀ (e de t dt x dx : ℚ) →
+    ((e +q de) +q (t +q dt) *q (x +q dx)) - (x +q dx) ≡
+      ((e +q t *q x) - x) +q (de +q dt *q x) +q
+      ((t +q dt) *q dx - dx)
+  editedResidual e de t dt x dx = solve-∀
+
+-- Composition and repeated block transport reuse the original Linear
+-- owner. The binary native schedule is a lowering of this exact
+-- iteration, not an assertion of interval-associative rounding.
+module RepeatedFibreExact where
+  open import Agda.Builtin.Nat using (Nat; zero; suc) renaming (_+_ to _+n_)
+
+  iterate : Linear → Nat → DiscreteWave → DiscreteWave
+  iterate f zero x = x
+  iterate f (suc n) x = run f (iterate f n x)
+
+  concatenate : ∀ f m n x →
+    iterate f (m +n n) x ≡ iterate f m (iterate f n x)
+  concatenate f zero n x = refl
+  concatenate f (suc m) n x = cong (run f) (concatenate f m n x)
+
+
+-- Cleared-denominator positive Schur substitution. Eliminate a
+-- component x satisfying p*x = b + a*y. The remaining row
+-- y = c + d*x + e*y then has exactly the numerator below.
+-- Pivot positivity and directed rounding are separate.
+module PositiveSchurExact where
+  open import Data.Rational.Base using (ℚ; _-_)
+    renaming (_+_ to _+q_; _*_ to _*q_)
+  open import Data.Rational.Tactic.RingSolver using (solve-∀)
+
+  substituteNumerator : ∀ (p b a c d e x y : ℚ) →
+    p *q (y - (c +q d *q x +q e *q y)) +q
+      d *q (p *q x - (b +q a *q y)) ≡
+    (p - (p *q e +q d *q a)) *q y -
+      (p *q c +q d *q b)
+  substituteNumerator p b a c d e x y = solve-∀
+
+
+-- Cleared-denominator identities for principal deletion and bordering.
+-- These are the scalar entry seams of the finite block algebra;
+-- summation, inverse existence, interval dependence and machine
+-- realization are separate. No determinant premise is hidden.
+module RetainedSchurExact where
+  open import Data.Rational.Base using (ℚ; _-_)
+    renaming (_+_ to _+q_; _*_ to _*q_)
+  open import Data.Rational.Tactic.RingSolver using (solve-∀)
+
+  -- A*R_uu + B*R_pu = I, A*R_up + B*R_pp = 0:
+  -- eliminate the common B term without reconstructing A.
+  deletionNumerator : ∀ (a b r s p v : ℚ) →
+    (a *q r +q b *q v) *q p -
+      (a *q s +q b *q p) *q v ≡
+      a *q (r *q p - s *q v)
+  deletionNumerator a b r s p v = solve-∀
+
+  -- Cancellation of the unchanged-block cross terms after bordering:
+  -- x = c + u*z*v, y = z*v; x - u*y = c.
+  retainedDiagonal : ∀ (c u z v : ℚ) →
+    (c +q u *q z *q v) - u *q (z *q v) ≡ c
+  retainedDiagonal c u z v = solve-∀
+
+  -- The lower row of the bordered solve uses the effective Schur
+  -- interaction rather than replaying the old eliminated states.
+  effectiveRow : ∀ (d t u z v c : ℚ) →
+    d *q (z *q v) - t *q (c +q u *q z *q v) ≡
+      (d - t *q u) *q (z *q v) - t *q c
+  effectiveRow d t u z v c = solve-∀
+
+  -- Exact old-to-new physical defect identity. If x=e+t*x then
+  -- new residual is delta-e + delta-t*x; signed, not absolute mass.
+  physicalRevision : ∀ (e t x de dt dx : ℚ) →
+    ((e +q de) +q (t +q dt) *q (x +q dx)) - (x +q dx) ≡
+      (e +q t *q x - x) +q (de +q dt *q x) +q
+      ((t +q dt) *q dx - dx)
+  physicalRevision e t x de dt dx =
+    DirectReturnNumerators.editedResidual e de t dt x dx
+
+
+-- Algebra behind the finite-radius parallel-plane normalization.
+-- The radial antiderivative is 1 - z²/(z²+r²); after multiplication
+-- by the positive denominator this equals r². Differentiation,
+-- polar integration, the infinite-radius limit and visibility
+-- monotonicity remain analytic obligations.
+module PlaneMassNumerator where
+  open import Data.Rational.Base using (ℚ; _-_)
+    renaming (_+_ to _+q_; _*_ to _*q_)
+  open import Data.Rational.Tactic.RingSolver using (solve-∀)
+
+  finiteDisc : ∀ (z r : ℚ) →
+    (z *q z +q r *q r) - z *q z ≡ r *q r
+  finiteDisc z r = solve-∀
+
+
+-- Polynomial vector geometry of the native oriented rectangle and
+-- ray frames. Normalization, strict side predicates, positive
+-- distance, Snell branch and interval correspondence are separate.
+-- Reuse the established Snell receipt owner rather than introduce a
+-- new law of refraction. These are rational numerator identities.
+module OrientedRayExact where
+  open import Data.Rational.Base using (ℚ; _-_)
+    renaming (_+_ to _+q_; _*_ to _*q_)
+  open import Data.Rational.Tactic.RingSolver using (solve-∀)
+  import DASHI.Physics.Optics.GeometricalOpticsRefractionLensPrismExact as Optics
+
+  dot3 : ℚ → ℚ → ℚ → ℚ → ℚ → ℚ → ℚ
+  dot3 a b c x y z = a *q x +q b *q y +q c *q z
+
+  reflectedNormal : ∀ (x y z a b c t : ℚ) →
+    dot3 (x +q t *q a) (y +q t *q b) (z +q t *q c) a b c ≡
+    dot3 x y z a b c +q t *q dot3 a b c a b c
+  reflectedNormal x y z a b c t = solve-∀
+
+  shiftedNorm : ∀ (x y z a b c t : ℚ) →
+    dot3 (x +q t *q a) (y +q t *q b) (z +q t *q c)
+         (x +q t *q a) (y +q t *q b) (z +q t *q c) ≡
+    dot3 x y z x y z +q
+    (t +q t) *q dot3 x y z a b c +q
+    t *q t *q dot3 a b c a b c
+  shiftedNorm x y z a b c t = solve-∀
+
+  -- Reversal of both geometric legs preserves the cosine kernel
+  -- numerator. Clamping to front sides and symmetric visibility
+  -- are required separately for the physical reciprocity statement.
+  reversedKernelNumerator : ∀ (a b x y : ℚ) →
+    (a - b) *q (x - y) ≡ (y - x) *q (b - a)
+  reversedKernelNumerator a b x y = solve-∀
+
+  -- A physical refraction witness continues to use the existing
+  -- geometry optics law and explicit wavelength/material data.
+  snellWitness : ∀ {Scalar : Set}
+    (algebra : Optics.GeometricalOpticsAlgebra Scalar) →
+    Optics.SnellRefractionReceipt algebra →
+    Optics.SnellRefractionReceipt algebra
+  snellWitness algebra receipt = receipt
+
+-- The original coherent grouping is intentionally not replaced by
+-- an addition of independent per-path powers.
+module MixedCoherentEnergyExact where
+  open import Data.Rational.Base using (ℚ; _-_)
+    renaming (_+_ to _+q_; _*_ to _*q_)
+  open import Data.Rational.Tactic.RingSolver using (solve-∀)
+
+  coherentCrossTerms : ∀ (a b x y : ℚ) →
+    (a +q x) *q (a +q x) +q (b +q y) *q (b +q y) ≡
+    (a *q a +q b *q b) +q (x *q x +q y *q y) +q
+    (a *q x +q a *q x +q b *q y +q b *q y)
+  coherentCrossTerms a b x y = solve-∀
+
+  cancellation : ∀ (d a b : ℚ) →
+    d +q (a - a) *q (a - a) +q (b - b) *q (b - b) ≡ d
+  cancellation d a b = solve-∀
