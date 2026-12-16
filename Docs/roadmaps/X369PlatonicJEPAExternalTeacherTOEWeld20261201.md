@@ -1,6 +1,69 @@
 # Platonic representation, JEPA, and multi-teacher LILA/TOE weld
 2026-12-01. Companion Leech PR #5 and TOE #1291, X369 #1550, SLR #80.
 
+## Controlling roadmap — 15 December 2026: hybrid embodied predictive cognition
+
+This section supersedes earlier JEPA-specific remaining cuts; historical evidence and original attribution remain below. P0 is **execution readiness of the existing integrated learner**, not a new JEPA architecture, a new spectral subsystem, or another abstract inverse theorem. Proof → Dev → Run; complete the implementation tranche before the operator handoff. Language competence is independent of physical-body, teacher and TOE/Clay completion. The broader target is a hybrid embodied predictive cognitive architecture: language, action-conditioned world modelling, geometric knowledge transfer, formal reasoning and persistent adaptive memory. JEPA is one objective, not the entire identity.
+
+### Architecture and owner inventory
+
+| Owner | Existing concrete capability | Claim ceiling |
+|---|---|---|
+| [Leech #5: teacher geometry](https://github.com/chboishabba/LeechTransformer/blob/d58ab79b2a0fa7beefc203b0cfca37ce124850f1/scripts/x369_teacher_geometry.py) | Original LeechGPT forward; LM + relational + optional frozen chart + common-tokenizer soft loss; spectral positive-pair oracle and signed operator tails | Bounded teacher alignment, not full learned JEPA or general noncollapse |
+| [FlyStudent](https://github.com/chboishabba/LeechTransformer/blob/d58ab79b2a0fa7beefc203b0cfca37ce124850f1/models/x369_fly_student.py) | The same original backbone with sensor/history bias, recurrent memory, motor command and action-conditioned consequence predictor | Continuous reference; no automatic identification with packed ternary |
+| [Embodied capture](https://github.com/chboishabba/LeechTransformer/blob/d58ab79b2a0fa7beefc203b0cfca37ce124850f1/scripts/x369_fly_geometry_capture.py) and [transfer campaign](https://github.com/chboishabba/LeechTransformer/blob/d58ab79b2a0fa7beefc203b0cfca37ce124850f1/scripts/x369_fly_transfer_campaign.py) | Detached same-boundary targets, recurrent replay, independently fitted reciprocal swaps/shuffle controls, offline training and checkpoint continuation | No closed-loop skill or teacher-free learning qualification implied by alignment |
+| [Reciprocal embodied roadmap](https://github.com/chboishabba/LeechTransformer/blob/d58ab79b2a0fa7beefc203b0cfca37ce124850f1/docs/X369_MALECNS_EMBODIED_SHARED_WORLD_P0_20261202.md) | E8CNS / FlyGym source ports, OODA trajectories, reverse symbol recipient and sampled-source writeback | Actual full-source overlay, physical skill and donor-absent retention must be tested independently |
+| [SLR #80](https://github.com/chboishabba/slr/tree/925fee6b4278dc8f62116b80d10d144750af9065) | Native source PNF incidence, signed residual, persistent represented spectral acquisition and exact pair-word pullback | Signed-pair inventory restricted; MP/spectral selection is a proposal, not semantic authority |
+| [CORE #8](https://github.com/chboishabba/dashiCORE/tree/719bf86e17cee7a5fedcebfb7f010bd0270c25b8) | Actual finite nonlinear ternary F/T/router, consumer cone, persistent CreditBank, future objective and 423-class joint device packet | New future path source-written; host accumulation, reset-two and all-missing shader scope remain |
+| [Agda #1594](https://github.com/chboishabba/dashi_agda/tree/697be7ace49febad95b3a4094098de59237113fb) / [Lean #132](https://github.com/chboishabba/dashi_lean4/tree/8c63bea76eb23537b86206e06eb2e8498429fc9e) | Original mask/functional pullback, observer refinement, fixed-prefix refusal, six-coordinate joint chart and section | Source-written, no kernel closure |
+
+[Paper 8 controlled consumers and portfolio pass 97](https://github.com/chboishabba/dashi_agda/blob/33433a5d38467c11ac01a71a54bea5a4f4f0cd9f/Docs/papers/live/Paper8UnificationDraft.md) supply the existing representation grammar. Paper 9 supplies exact residual/certificate discipline; Paper 10 signed cyclotomic orientation/dual transport; TOE #1291 / hyperfabric indexed compatibility; PNP collective requirement/refusal transport; SLR original source incidence. Pass 96–97 charged Kummer/discriminant work is a donor for hidden distinctions and correct dual action, not an identification of arithmetic cohomology with cognition. None of the independent arithmetic/physical/Clay endpoints is a LILA prerequisite. Preserve Kornienko, JMD, DASHI, source-specific external teacher/connectome and classical algebra/observability/JEPA/Procrustes attribution. Sun's reported results are not verified and not a benchmark receipt.
+
+### BIDI contract and whole learning loop
+
+Organization O: existing source owners, not a replacement network. Requirements R: independently verified language/task/action consumers, source identities, resource and safety bounds. Code C: actual original LeechGPT and recurrent ports; native Rust SLR semantics and existing CORE execution, with thin adapters only. State S: model, causal history, retained chart, private signed residuals, objective identity, original evidence, credit and generation. Lattice L: observer refinement ordered by original distinguishability, including required consumer and admissibility predicates. Proposal P: candidate chart/relationship/constituent/route/transition, from PNF and spectral acquisition. Gap F: independent consumer discrepancy and unresolved/refused evidence, not just latent MSE. Gates G: source attachment, forward commutation, backward requirements, replay, budget, noncollapse and donor-absent outcomes.
+
+Forward: original causal state/action -> native transition -> chart -> language, reasoning, sensor/action outcomes. Backward: actual endpoint requirements -> functional pullbacks C composed with every admitted action word (including definedness/refusal) -> exact least finite future equivalence or bounded residual certificate -> original coefficient fibres. Meet: q(T_a x)=Tbar_a(q x) on admitted source, with consumer factorization and consistent action availability; fixed-model state quotient is not a training-state quotient. For a changing chart, prove preservation of original accumulated loss/feasibility or acquire the missing old evidence before publishing. Spectral rank/gap or matching samples cannot substitute. In F3 use exact functional composition, not a formal derivative; in real donors local adjoints are only local requirements. The 81 token classes refine to 423 joint classes (81+324+18), 39,366 original members, both orientations; not a generic recurrent latent dimension. Exact finite reference reports 1,062,882 member/word checks, not native execution.
+
+Learning: observe source-aligned causal prefix; predict latent future and relevant outputs; independently observe consequence; distinguish unobserved/unexecuted from negative; pull required residual back; refine/reopen only when the original requirements demand it; retain compatible nonoptimal coefficient costs and lineage; independently replay before atomic publication. PNF incidence and MP/Ky Fan can propose additional coordinates; explicit future consumers and train-only noncollapse gate decide admission. Keep teacher-private residuals unless proven irrelevant; never use heldout or future observations as causal inputs. Autonomous learning should discover useful coefficients AND relationships/constituents/routes/history/target geometry, subject to actual retained consumers. A constant representation or merely varying target inventory is not adequate evidence of learned noncollapse.
+
+Proposed consolidated objective: L_LM + lambda_p L_latent_future + lambda_a L_action + lambda_o L_consequence + lambda_g L_geometry + lambda_r L_reasoning. Keep actual present owners separate until their semantics and weights are admitted; this is not one already operational loss. Preserve source action/consequence clock and detached targets; command attempted/executed, terminal/refusal, provenance and observed result are distinct. Float embodied reference uses post-observation memory, command and next observation; native ternary fixed-target credit has a different carrier. Attach by explicit observation/consumer commuting square, bounded error or exact admitted finite program; do not quantize away original distinctions. No duplicated optimizer or replacement spectral system.
+
+### Controlling max-cut and disjoint implementation tranche
+
+| Lane | Actual forward / backward meet and required implementation | Status / exit gate |
+|---|---|---|
+| H1 execution and source seal (Leech / CORE) | Current clean native source, prefix-preserving append, checkpoint identity, complete source/alignment manifests; independently replay old prefix and new disjoint ranges; consolidate existing entry points, compile Rust and validate integer SPIR-V in actual local environment | leafOpen: native/host acceptance on exact new heads, no repeat exhausted train source or fake duration |
+| H2 resident persistent credit (CORE) | Keep admitted 423-class bank and original preimage/count/traceback on device across submissions; bounded storage, exact checked range addition, generation/refusal atomicity; compact checkpoints with old objective and original member recovery; independent parity and restart | partialPaid: shader/range/host merge source exists; device ownership and compact persistence leafOpen |
+| H3 learned target and grounded incidence (SLR) | Source occurrence and token boundary alignment, original five-coordinate 13-axis support with missing/auth distinction; forward causal evidence -> consumer, backward required original incidence/closure -> admitted signed spectral proposal; learn target selection from train only, preserve original future consumer floors | partialPaid: host fixed target and structural variation gate exist; learned encoder, independent alignment, latent noncollapse leafOpen |
+| H4 recurrent multimodal weld (CORE/Leech) | Original task architecture and shared F/T/router/history; attach latent future + language + action/consequence/proof consumers through actual causal frame, no target leakage; refine nonlinear compatibility, longer recurrent histories and cross-site interactions; exact or bounded-error donor-to-native replay | partialPaid: bounded fixed future objective and continuous embodied reference exist; resident semantic, cross-site and general recurrent acquisition leafOpen |
+| H5 formal synchronization (Agda/Lean) | Reuse finite future compiler, observer lattice, sectioned projection, pullback/pushforward, signed residual and existing credit owners; instantiate actual source transition/target and loss-preserving refinement, including refusal and causal clock | partialPaid: source proof bodies and finite controls exist; kernel unpaid, no new generic inverse |
+| H6 consolidated acceptance design and reciprocal transfer (Leech/BRAIN/SLR) | Independent matched token-only / fixed future / learned-target arms; language retention, long generation, exact token/invalid/loop rates, heldout predictive and action outcomes, equal resource comparisons; reciprocal CNS -> LILA motor and LILA -> CNS symbolic learning, independent donor-absent outcomes and original overlay readback | leafOpen: execution only after respective readiness gates; no body prerequisite for language |
+
+H1–H5 form the next implementation tranche; H6 acceptance preparation can proceed without running the device. No held lane is bypassed. Work on disjoint source owners, unify at actual interfaces, then run explicit local regression and integration phase. Prioritize whole-loop bottlenecks over additional geometric fixtures. P0 remains execution readiness; quality and embodied transfer are independent subsequent acceptance gates, not claims paid by source implementation. Preserve already accepted older builds/receipts; no CI, routine reboot, recovery-policy bypass or automatic release.
+
+### Acceptance and evidence discipline
+
+- Proof: finite exact original replay, signed residual and nonlinear collision/refusal controls; explicit theorem hypotheses, no leafClosed without kernel acceptance. Dev: native compile/unit/protocol/shader/host preflight, source/checkpoint/causal clock seams, allocation lifetime, parity, bounds/overflow, stale and incompatible refusal, atomic restart, matched source range and unchanged historical baseline. Run: only operator's current eligible observed lease, source-pinned binary, no host fallback or repetition of exhausted corpus; separately report active/end-to-end rate and actual duration.
+- Quality: freeze train/dev/heldout families and tokenizer, compare matched budget and active compute/memory, independent token CE/PPL when defined, exact/invalid/repetition and 128+ generation, predictive loss versus mean/shuffled/token-only controls, required consumer floors, chart rank/variance and interventions, no donor or tool during standalone evaluation. Report source acquisition cost and failures; don't choose targets on heldout. Embodiment: observed consequences, independent task success, safe stop/refusal, donor-absent retained motor and symbolic skill, matched no-transfer/rewire/shuffle; no closed-loop claim from fixed-word replay.
+- Change/risk controls informed by requested ITIL, ISO 9001/42001/27001/27701/23894/9241/245xx/16817/22727 and NIST AI RMF: source/data custody and minimization, explicit authorization, immutable lineage, change rollback/refusal, independent verification, clear human-readable state and accessible diagrams. No certification or clause-level conformity claim. Original source authors/owners remain responsible for their own acceptance.
+- Earlier operator-reported token campaign: 131,072 windows, 258,048 transitions, 1,035.84 end-to-end transitions/s, six-token generation then invalid stop, 1,139/258,048 exact train predictions. Preserve [physical receipt ledger](https://github.com/chboishabba/LeechTransformer/blob/d58ab79b2a0fa7beefc203b0cfca37ce124850f1/docs/X369_NIX_RADV_FULL_SOURCE_HANDOFF_20261214.md). Not JEPA qualification or current broader language performance. New objective has no native/physical receipt. Record any later runs as separate exact revisions.
+
+### First H2 implementation following this roadmap commit
+
+[Logical architecture diagram](../diagrams/X369HybridCognitionContext20261215.puml). CORE now stores the specialized future checkpoint as the verified joint class table plus original histogram, with explicit X369MODEL2 format and direct original witness recovery, no full member-bank expansion at publication/restore. Seven-digit 3,213 values vs 275,562 expanded cost rows; exact original replay, histogram per-seam guards, class parity and external source identity remain. This narrows H2, not device-owned cross-submission persistence or wider multimodal credit. Independent Python finite referee: 1,417,176 one-word, 3,936,600 accumulated original-member comparisons, 200 orientation multiplicity checks, 100 tamper controls and impossible seam refusal. Lean source extends actual reset-two equations and per-seam cost identities. Native and kernel tests unrun; old token format unchanged, new compact future mode requires exact new acceptance. H1/H3/H4/H5/H6 exit gates above unchanged. No new physical run or release.
+
+### H1–H4 integrated continuation — 15 December
+
+- H1: the original reviewed local window producer can append using its pinned old asset manifest, original occurrence index and exact token arrays, preserving the old train order and frozen development/heldout arrays. The existing supervised campaign admits a changed prepared source only with that lineage and a byte-for-byte old prepared prefix. New checkpoint identity is bound to the new source. All current source-head, accepted predecessor, duration, lease and display requirements remain; old accepted execution revisions do not authorize new heads. Unknown near-duplicate/semantic independence is not proved. Native compilation, actual reviewed appended corpus and consolidated physical gate unpaid.
+- H2: CORE #8 existing integer shader now accumulates the 423-class future bank in a persistent device allocation. One seed upload per timed campaign, one reusable range command and histogram staging, cumulative device snapshot after each fence; existing prefix transaction and poisoned retirement retained. Rust independently checks every new-minus-old class against the exact original range. No host replacement table in this path; compact checkpoint and terminal original replay remain mandatory. Token-only baseline unchanged. Still bounded lexical reset-two; native/physical allocation lifetime qualification unpaid, no device continuity across closed campaigns.
+- H3: SLR #80 existing SharedIncidence now selects a minimum grouped target mask (up to 13 original five-trit axes) using exact pair-difference masks and Boolean subset transform. Native numeric-PNF future-support-panel reads the exact prepared train source, fits only the declared prefix, retains original full observed support distinctions, includes required axes and authenticated variation. This is observed target-panel acquisition, not general spectral/neural encoding, proof of source alignment, or equality of old and new loss functions.
+- H4: CORE and Leech admit that frozen SLR panel in the original host semantic future learner; checkpoint architecture binds selected mask and fit prefix, rechecks full original target fibres on continuation, refuses new collisions before publication, independently evaluates full original target consumers on the frozen learned model. Language and selected semantic credit share the actual existing task architecture. General nonlinear target/latent discovery, multimodal device recurrence and continuous embodied-to-packed weld remain leafOpen.
+- H5: Lean adds cumulative difference identity and concrete target reopening control. Existing Agda paired observer/additive pullback remains the formal owner. No kernel execution.
+- H6: independent reference only: 947,520 cumulative class checks, 88,179,840 original-member cost comparisons, 320 corruptions, 200 exact panel comparisons, 100 append controls. Native source tests added but unrun; no actual GPU, trained quality or reciprocal skill result. H1 remains P0 execution readiness. No operator run, CI, reboot or release.
+
+The exact target panel is a finite observed-data section, not a universal future quotient; new evidence can force refinement. Changing target mask changes the objective, so previously projected credit is not automatically reusable. Reopen original observations and independently replay before allowing a new checkpoint lineage.
+
 ## Attribution and source contracts
 - Huh, Cheung, Wang, Isola, ICML 2024, PMLR 235:20617–20642,
   https://arxiv.org/html/2405.07987 : sections 2, 4.1–4.2, 6, Appendix F.
@@ -266,3 +329,66 @@ acceptance unrun. Source theorem/benchmark authors and original
 Kornienko/JMD/DASHI attribution unchanged. Main frontier is actual
 pretrained operator inheritance and minimum hardware-sized network,
 not parallel indicator development.
+
+
+## 15 December — signed future-consumer spectral cut
+
+The source [JEPA carrier](../../DASHI/Cognition/PNF/X369PlatonicTeacherCarrierExact.agda)
+now contains the concrete SignedFutureCut, not a new generic inverse.
+Reuse [the finite future compiler](../../DASHI/Core/CertifiedFiniteFutureQuotientCompilerExact.agda)
+for general deterministic finite refinement. The existing spectral-positive
+chart oracle in LeechTransformer #5 solves whitened MSE, not consumer
+admission. Its positive eigengap is insufficient for the latter.
+
+Exact [SymPy regression](../../scripts/check_jepa_consumer_cut.py):
+uniform eight-state sign cube (a,b,c), normalized positive operator
+K=(11^T + (1/5)aa^T + (2/5)bb^T + (1/20)cc^T)/8 (1 is the all-ones vector).
+Strictly positive symmetric stochastic; eigenvalues 1, 2/5, 1/5, 1/20,
+and four zeros. Task reads c; action exchanges a,c. The top two
+nonconstant modes b,a have gap 3/20 but merge task-distinct states.
+Read c alone fails one step later. Backward row closure starts at c,
+acquires a, then stabilizes. Forward chart (a,c) exchanges its two
+coordinates. Equality of the first two observations is necessary and
+sufficient for equality of all future reads; b is immaterial.
+For whitened linear charts containing the demanded row span, rank 2 is
+minimal. This is not a lower bound on arbitrary nonlinear real encodings.
+At rank 2 the unconstrained trace is 3/5; the required trace is 1/4.
+The whitened MSE rises by 7/10 (14/5 to 7/2), not an optimization bug.
+
+General linear receiver: for exact admitted actions T_i and consumer
+rows C, close row span W under right multiplication by each T_i,
+starting at C. Each strict iteration increases dimension; stabilized W
+contains every row C T_word. Every sufficient linear chart must contain W
+if linear readout and exact linear transition are required. Conversely a
+basis of W admits linear readout and action matrices by row expansion.
+For centered whitened finite graph, if W is already expressed in
+orthonormal nonconstant coordinates, with projector P_W, the best
+rank-k chart containing W has W plus the top k-dim(W) directions of
+(I-P_W) K (I-P_W) on its complement, by trace additivity and Ky Fan.
+Refuse rank below dim(W). Extra directions need a separate forward
+invariance check: constrained spectral optimality alone does not certify
+their recurrent closure. Nonlinear source action/consumer requires the
+existing finite future compiler or an actual residual/closure certificate,
+not an extrapolation from this linear calculation. MP is a proposal
+signal only; it cannot exclude a necessary direction.
+
+BIDI requirements: forward = original source action and retained
+commuting square; backward = demanded consumer and its action pullbacks;
+meet = exact signed row closure (or finite future equivalence).
+Preconditions: fixed source revision, actual action and consumer,
+positive-pair ledger and supported marginal, no target leakage.
+Postconditions: pay both current and future observations; report
+spectral surcharge, refused budgets and unresolved action residuals.
+
+P0 max-cut: (1) source-written concrete forward/backward/least proof and
+exact fixture verified (64 ordered pairs; 8 spectral collisions and 16
+delayed collisions; rank 1 to 2); kernel unpaid. (2) General constrained
+spectral row closure derived at the mathematical scope above; formal
+matrix instantiation unpaid, reuse existing observability and anchored
+spectral owners. (3) Actual native SLR source-bound signed acquisition,
+LILA resident future-action training and persistent credit binding open;
+no new Python product path. (4) Independent donor-absent heldout
+multimodal control, collapse/transfer and resource acceptance open.
+No general JEPA solution or robotics result. Classical Walsh characters,
+linear observability and Ky Fan credited separately from Balestriero /
+LeCun and the existing DASHI integration. No CI or kernel run.
