@@ -2843,3 +2843,21 @@ P.33 curl carrier, and prove the positive relative reserve against the literal
 `M + epsilon` normalization with moving marks and residuals.  No Clay flag is
 promoted by this finite regression.
 
+## Same-witness signed response/Gram middle — 18 December 2026
+
+`scripts/check_ym_p408_same_witness_signed_response_gram.py` now constructs
+the finite shared BIDI middle directly from the original Wilson insertion
+operator.  With marked diagonal measure `W`, it forms `C = L W Lᵀ`, chooses
+the signed witness in `range(Lᵀ)`, and checks the literal response `m = C z`.
+Thus `C C† m = m` and `mᵀ C† m = hᵀ W h` are exact identities, including
+singular Gram cases.  The regression also retains the literal `D = M +
+epsilon`, its moving derivative, the moving response, and the zero-mean
+centered mark pairing.  Ninety-six exact rational checks pass across two
+finite transfer families.
+
+This pays the algebraic same-object middle and removes the need for another
+feature-name adapter.  It is still finite: the remaining P0 construction is
+the cutoff-uniform physical transport of this Wilson tangent into the
+projected P.33 curl/Hessian, with the signed moving-mark residual budget and
+positive reserve relative to the same `M + epsilon`.
+
