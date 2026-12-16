@@ -26,7 +26,7 @@ module DASHI.Physics.YangMills.BalabanP408SpectralWilsonCostWeldExact where
 
 open import Agda.Builtin.List using (List)
 open import Agda.Builtin.Equality using (_≡_; refl)
-open import Data.Rational.Base using (ℚ; _+_; _*_; _≤_)
+open import Data.Rational.Base using (ℚ; _+_; _-_; _*_; _≤_)
 open import Relation.Binary.PropositionalEquality using (sym; trans)
 
 open import DASHI.Physics.YangMills.CompactLieProofLevel

@@ -206,6 +206,96 @@ This closes the interface defect between the signed-response compiler and
 `forwardFloorAt`; it does not inhabit `signedResponseToPhysicalGapAt`, which
 remains the TB3/GB3/direct-physics obligation.
 
+## Post-weld closure ledger — exact route from the shared middle to Clay
+
+The same-object weld is not the final identification. It is the final
+representation boundary for the selected B2/L5 route: the forward producer,
+the common bidi middle, and the backward receiver now quantify over the same
+literal marked Wilson family. The remaining steps are the following, in this
+order.
+
+### P0: populate the forward edge on the original witness
+
+1. **Freeze the actor.** Instantiate one ordered late Wilson family for each
+   admitted cutoff, group, volume, mark pair, and fixed physical clock. Keep the
+   original transfer `K_t`, the moving marks, the literal `D = M + epsilon`,
+   and the same tangent throughout. No auxiliary mode list, redraw, or
+   independently chosen Gram carrier may enter this step.
+2. **Finish the carrier identification.** Supply the actual transfer-feature
+   map into the Wilson curl/tangent carrier and prove, at every cutoff, the
+   response, metric, adjoint-range, and Moore–Penrose identities that turn the
+   literal P.408 quantity into the physical Wilson quadratic energy. The finite
+   `YMOverlapCrossTransport` identity is only the algebraic target; it is not
+   this physical map.
+3. **Prove the relative reserve.** With that same map and normalization prove
+   one of the equivalent producer statements, uniformly on the ordered
+   witness:
+
+   `grossMargin * D - residual <= mᵀ C† m`,
+
+   or a directly equivalent TB3/P.408 positive-part, band/contrast, or signed
+   endpoint exclusion whose constants give `E_j >= delta_G D_j - o(D_j)`.
+   The residual must include moving marks, collective terms, endpoint terms,
+   ordered-limit errors, and the literal `M + epsilon` denominator.
+4. **Instantiate `forwardFloorAt`.** Convert the uniform reserve into the
+   route-neutral `BidiPhysicalTransferGap` forward field. This is the first
+   point at which the shared middle is inhabited; all previous welds are
+   conditional compilers.
+
+### Bidi middle and backward edge
+
+5. **Compose without changing the witness.** Feed the populated forward field
+   and the existing literal transfer chain into the same indexed bidi object.
+   Check that the common floor, cutoff index, marks, normalization, and gap
+   function are definitionally the same on both projections.
+6. **Apply the existing receiver.** Use the GB1/GB2/GB3 slow-witness receiver
+   and the strict-loss budget to obtain the common exclusion of sufficiently
+   slow admitted witnesses. For `f(v) = (1-v)^2/v`, choose `v` from the
+   proved `delta_G`, then retain the resulting positive transfer-Hamiltonian
+   gap. This step is already a receiving theorem once step 4 exists.
+
+### From the selected gap to the Clay object
+
+7. **Complete the same-family continuum input.** Instantiate the actual
+   compact-simple-group Wilson measures and ordered continuum/infinite-volume
+   limits; prove agreement with the reconstructed physical Gram/OS closure,
+   not merely an abstract `Set`-typed equality.
+8. **Supply all-field local QFT coverage.** On that same family, provide the
+   renormalized gauge-invariant local fields, short-distance Yang–Mills
+   correspondence, stress/Ward/anomaly data, nontriviality, and the required
+   distributional/OS limits. The selected gap does not imply these fields.
+9. **Promote group scope.** Repeat or parameterize steps 1–8 for every
+   required compact simple `G` and global form, with constants uniform within
+   each admitted dense-word family. SU(2) calculations alone do not close this
+   gate.
+10. **Run the release verification.** Replay the pinned Agda/Lean kernels and
+    trust/axiom audit through the sanctioned entrypoints, rerun exact checks
+    and negative controls, preserve source attribution, and obtain independent
+    mathematical review. Only after these gates may the repository completion
+    flag be true; publication/acceptance remains a separate external gate.
+
+### Double-check of the outstanding set
+
+The audit finds no completed hidden producer in the Wilson transfer modules:
+`BalabanWilsonTransferBlockingExact` proves composition of reflection-positive
+blocks, while `BalabanTransferKernelTraceNaturalityExact` and
+`BalabanLiteralTransferNaturalityMasterExact` prove the transfer square from
+kernel/trace naturality assumptions. Their literal physical inputs remain
+conditional. Therefore the exact unpaid set is:
+
+* the original-witness relative reserve and its physical transfer-feature ↔
+  Wilson-curl identification (P0/B2/L5; the active blocker);
+* same-family continuum/local-field existence and correspondence (A0.2/C1);
+* all compact-simple-group/global-form coverage (G1);
+* kernel replay, transitive trust/provenance audit, and independent review
+  (V01–V04).
+
+The following are **not** additional independent blockers after the weld:
+CSK10 seam algebra, the finite spectral cost identity, the GB3 dual receiver,
+the transfer-chain compiler, the optional resolvent, and the alternative
+pressure/radial/RG routes. They are supporting routes or conditional
+receivers; none can be promoted into step 4 without the same physical reserve.
+
 
 
 ## GB6–8 follow-up — same-F OPE adapter and exact parity obstruction
