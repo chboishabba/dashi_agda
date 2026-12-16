@@ -1747,3 +1747,20 @@ typed producer remains conditional until a common cutoff/volume/late-witness
 Wilson family inhabits the response, Gram, literal-normalization, and
 moving-residual fields. The completion and published-acceptance flags remain
 false.
+
+## Physical-owner inhabitant audit — 18 December 2026
+
+A declaration/use audit was run against the current Agda source and the
+available P.408 branch history. `CertifiedCorrelatedSingletonFamily`,
+`UniformLiteralJointProducer`, and the P33 joint producer have exact
+machine-checked transformers, but no current term constructs their input from
+the original Wilson family. Their `ProofLevel` labels certify the downstream
+transformers, not the missing uniform owner enclosure. The Lean P33 and typed
+span bridges therefore remain correctly conditional; no existing branch
+supplies the same-witness physical reserve by name or by an equivalent
+inhabited object.
+
+The next source leaf is consequently the uniform certified owner enclosure on
+the selected physical carrier, including the common normalization, moving
+marks, and residual budget. This audit rules out promoting a declaration or
+finite checker as the P0 estimate and leaves both Clay flags false.
