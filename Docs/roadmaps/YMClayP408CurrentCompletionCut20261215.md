@@ -2940,3 +2940,21 @@ checks pass.  This repairs the finite witness's normalization invariant, but
 does not promote it: the cutoff-uniform continuous-Haar and moving-mark
 transport remain the producer obligations.
 
+## Slow-witness P.33-to-`M+epsilon` transport — 18 December 2026
+
+The backward GB1 slow-witness relation supplies `E <= rho D`, while the
+literal BC5 geometry has `M = D + E/4`.  With a regularizer budget
+`epsilon <= eta D`, the exact common-witness implication is
+
+`delta * (1 + rho/4 + eta) <= p` and `p D <= V`
+`implies delta * (M + epsilon) <= V`.
+
+This is implemented in
+[`BalabanP408SlowWitnessP33TransportExact.agda`](../../DASHI/Physics/YangMills/BalabanP408SlowWitnessP33TransportExact.agda)
+and checked independently by
+[`check_ym_p408_slow_witness_p33_transport.py`](../../scripts/check_ym_p408_slow_witness_p33_transport.py),
+with 21 exact rational checks.  It removes the denominator-scale mismatch
+from the P0 weld.  It does not supply `pD <= V`: the actual cutoff-uniform
+original-Wilson physical projection, signed response, and residual allowance
+remain to be inhabited on the same witness.
+
