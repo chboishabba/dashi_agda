@@ -1,0 +1,56 @@
+@startuml
+title Yang--Mills five-role compiler and CSK10 bidi gate
+skinparam shadowing false
+skinparam defaultFontName sans-serif
+skinparam componentStyle rectangle
+skinparam backgroundColor transparent
+
+skinparam component {
+  BackgroundColor #F1F1F1
+  BorderColor #555555
+}
+
+skinparam rectangle {
+  BackgroundColor #F1F1F1
+  BorderColor #555555
+}
+
+component "Original Wilson family\nfinite measures and marks" as family
+component "CSK8--10 physical producer\ncomplete signed response E\nrelative to D=M+epsilon" as csk #FDE2E2
+component "CSK10BidiIntermediate\nsame D, E, delta, residuals" as bidi #FFF2CC
+component "GB1 receiver\nslow witness E/D <= (1-v)^2/v + o(1)" as gb1
+
+rectangle "T1  weak-coupling RG\nfinite family, positivity, gauge/locality" as t1 #E8F4E8
+rectangle "T2  cutoff-uniform physical mass gap\npositive Hamiltonian gap, no subgap pollution" as t2 #FDE2E2
+rectangle "T3  unified continuum\nsame measure -> Schwinger -> OS/Hamiltonian" as t3 #E8F4E8
+rectangle "T4  local fields / OPE / stress / Ward\nsame continuum family" as t4 #E8F4E8
+rectangle "T5  interacting nontriviality\nsame-limit non-Gaussian survival" as t5 #E8F4E8
+
+component "Clay evidence compiler\nall five roles on one Y, all compact-simple G" as clay #DDEBFF
+
+family --> csk : same finite Wilson object
+csk --> bidi : forward floor + paid residuals
+gb1 --> bidi : backward requirement
+bidi --> t2 : indexed contradiction / mass-gap input
+family --> t1 : ordered cutoff construction
+family --> t3 : continuum limit source
+t3 --> t4 : same continuum observables
+t3 --> t5 : same continuum measure
+t1 --> clay
+t2 --> clay
+t3 --> clay
+t4 --> clay
+t5 --> clay
+
+note right of csk
+  P0 unpaid weld:
+  identify the actual response E and
+  prove a uniform positive floor on
+  the literal moving normalization.
+end note
+
+note bottom of clay
+  The compiler is exact once T1--T5 are inhabited.
+  It does not manufacture the five physical inputs.
+end note
+@enduml

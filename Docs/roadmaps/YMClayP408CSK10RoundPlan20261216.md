@@ -4,6 +4,8 @@ This roadmap governs the 16 December 2026 CSK10 algebra-to-physics weld. It
 is intentionally narrower than the full P.408 roadmap: it records what this
 round can close and the exact evidence still required for physical promotion.
 The detailed proof map is [here](../physics/YMClayP408CSK10BidiProofMap20261216.md).
+The full five-role dependency view is [here](../diagrams/YMClayFiveRoleBidi.svg)
+with its [PlantUML source](../diagrams/YMClayFiveRoleBidi.puml).
 
 ## Control card
 
