@@ -556,10 +556,45 @@ The replacement surface is now modelled in the sibling Lean file
 `CSK10TypedConditionalInsertionSpan` requires actual state and mark spaces,
 elementary-plaquette basis functions, coefficients, and pointwise span and
 insertion equalities. `CSK10TypedResponseIdentification` additionally ties
-both scores to one response functional. This is a stricter, source-shaped
-input to the existing route; it is intentionally not wired as a completed
-physical producer until an owner supplies these fields on the moving Wilson
-witness.
+the conditional score to one response functional and derives the inserted-score
+response by congruence from the pointwise insertion equality. This removes a
+duplicate response premise. It is a stricter, source-shaped input to the
+existing route. `CSK10TypedPhysicalSpanBridge` now carries that identification
+together with the Ward/Gram quantities, literal `D`, physical `E`, `delta`,
+`M`, `epsilon`, and both residuals. It requires the explicit same-object
+identities `D = normalization` and `normalization = M + epsilon`, plus
+`epsilon ≥ 0`. It now also names the literal Gram quadratic `mᵀC†m` through
+`gramQuadratic` and requires its equality with `effectiveCost`; the typed
+`gramQuadraticFloor` theorem exposes the exact P0 endpoint. The paired
+`paidGramQuadraticFloor` theorem keeps the moving/normalization remainder on
+that same endpoint, including the explicit ordered-limit `o(1)` residual,
+before it is compared with the backward receiver. Its
+`forwardFloor` and `paidForwardFloor` feed the same relative consumer. It is
+intentionally not wired as a completed physical
+producer until an owner supplies these fields on the moving Wilson witness.
+
+The typed producer now has a named direct handoff to
+`CSK10BidiIntermediateFamily`: `toBidiIntermediateFamily` consumes the
+indexed GB1 receiver and reuses its definitionally same `D`, `E`, `delta`, and
+paid residual fields, while `bidiContradicts` closes the middle-to-backward
+composition. This is the requested forward → intermediate → backward weld;
+it remains conditional because the typed physical producer itself is not yet
+inhabited.
+
+The same file now contains `CSK10UniformTypedPhysicalSpanProducer`. It lifts
+the typed object over the cutoff/volume/late-witness index, requires one common
+positive `deltaG`, and derives both the pointwise forward floor and the
+same-`D` paid floor. Its exact regression retains a shrinking-local-delta
+negative control, so pointwise positivity cannot be promoted to uniformity.
+The typed producer also exposes `toLegacyProducer`, which transports the
+typed family into `CSK10UniformPhysicalInsertionSpanProducer` and therefore
+into the existing indexed paid-route/GB1 consumer. The adapter preserves the
+literal `D`, response, residuals, and common `deltaG`; it does not create the
+typed physical witness.
+With an indexed `CSK10IndexedGB1Receiver`, the typed producer now reaches the
+existing `CSK10BidiIntermediate` contradiction through an explicit
+`contradicts` theorem. This closes the forward → middle → backward composition
+for the typed object; only inhabitation of its physical fields remains.
 
 The ordered-family surface now consumes this bridge directly. In
 `../dashi_lean4/YangMills/CSK10/P408CSK10Indexed.lean`,
