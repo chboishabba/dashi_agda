@@ -1216,3 +1216,7 @@ No continuum, kernel, CI or physical gap. Both Clay flags false.
 ### Sharp polar increment · 16 December 2026
 
 [SP1–8](../physics/YMClayP408SharpPolarIncrement20261216.md) · The defining-SU(2) collective increment now matches P.205 for every spatial coefficient vector at isotropy. The polar skew has the same upper order, with improved weighted contacts. The time sum leaves the homogeneous mode and the normalized low-frequency marked response unpaid. This is partial progress within B2/L5. No change to OG5, group coverage or acceptance.
+
+### Resonant marked population · 16 December 2026
+
+[SP9–10](../physics/YMClayP408SharpPolarIncrement20261216.md#sp9--retain-the-complete-signed-low-frequency-population-jet) · Evaluate the exact commuting endpoint of the remaining SP7 low triangle jointly with the moving marked population and partition regularizer. A coincident Wilson block has signed second jet −2R b² λ^(2p)||[H_P,O_P]||²; its scalar-score irreducible symmetry blocks vanish. The near-pair squared gap-velocity coefficient is ≤−R for 32(cosh d−1)≤R, not a lower bound for full marked curvature. Positive four-point transfer with fixed multiplication mark refutes monotonicity inference, not the Wilson gap. Original GB3 bounded-cost physical test / full near-window signed estimate remains open; B2/L5 sole dynamical payment. 1132 exact local assertions PASS; scalar Lean bodies source-written, no kernel, CI, continuum or all-group qualification. Both Clay flags false.

@@ -279,4 +279,29 @@ disintegration and normalized return are analytical. -/
 theorem affineChargeReturnFactor (a b c : ℝ) :
     a*b-(a*c)*(b*c)=a*b*(1-c*c) := by ring
 
+/-- SP9: complete signed BC5 pair population; x = cosh(d) - 1. -/
+theorem resonantSignedPair (x R : ℝ) :
+    4*x^2 - R*(x^2+2*x) = x*((4-R)*x-2*R) := by ring
+
+/-- SP9: the gap-velocity curvature has negative sign in the stated
+near-diagonal window. This is not a bound on the motion of the mark. -/
+theorem resonantGapCurvature (x R : ℝ)
+    (hx : 0 ≤ x) (hR : 0 ≤ R) (hR4 : R ≤ 4)
+    (hwin : 32*x ≤ R) :
+    8*(3*x+2*x^2)-2*R*(1+4*x+2*x^2) ≤ -R := by
+  have hx8 : x ≤ 1/8 := by linarith
+  have hx2 : 2*x^2 ≤ x/4 := by
+    nlinarith [mul_nonneg hx (show 0 ≤ 1/4-2*x by linarith)]
+  have hprod : 0 ≤ R*(4*x+2*x^2) :=
+    mul_nonneg hR (by positivity)
+  nlinarith
+
+/-- SP10: at a coincident band the numerator has no second-order
+population while the denominator acquires squared bridge velocity. -/
+theorem coincidentSignedPopulation (R w v : ℝ)
+    (hR : 0 ≤ R) (hw : 0 ≤ w) :
+    0 - R*(2*w*v^2) ≤ 0 := by
+  have h : 0 ≤ R*(2*w*v^2) := mul_nonneg hR (by positivity)
+  linarith
+
 end DASHI.YM.PhysicalMarkedScore

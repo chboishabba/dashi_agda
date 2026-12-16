@@ -558,3 +558,154 @@ zero. Uniform restoration of the deficits themselves is the missing
 zero frequency and cannot be estimated by dividing (17) by a
 vanishing multiplier. The actual homogeneous low response in
 SP7 therefore remains the next calculation.
+
+## SP9 · Retain the complete signed low-frequency population jet
+
+This fills the commuting energy-block endpoint of the SP7 calculation,
+not its full near window. Use SP6's literal placements, including the
+moving split path mark and the regularizer. At a finite spectral
+compression in a twice differentiable instantaneous eigenframe (or on
+a genuinely commuting smooth path), put
+
+    d_ik = b(log λ_i − log λ_k),
+    a_ik = λ_i^(u+b) H_ik λ_k^(v+b),  w_ik=|a_ik|²,
+    g(d)=sinh² d,  h(d)=4(cosh d−1)².
+
+The two endpoint contrasts in that frame are Z₀,ik=−a_ik sinh d
+and Y_ik=2 a_ik(cosh d−1). No division by a mark or an energy gap
+occurs. With sums over both orientations and all pairs, put
+
+    B=Σ w g + ε Z,  A=Σ w h + ε Z,  R=A/B,  Z=Tr T^N.
+
+Freeze R only in the following signed second-jet calculation and
+write f=h−R g. Then direct differentiation of A=R B gives
+
+    B R'' + 2 B' R'
+      = Σ [w'' f + (2 w' d' + w d'') f_d + w(d')² f_dd]
+        + ε(1−R) Z''.                                          (18)
+
+Here w'=2 Re(conj(a)a'), w''=2|a'|²+2 Re(conj(a)a'').
+Thus all pad, moving-mark and population derivatives remain,
+including at a zero entry; the regularizer is not a fixed
+unnormalized constant. For the logarithmic curvature subtract
+(R'/R)² after dividing R'' by R. Equation (18) is the scalar
+expansion of (13), not another receiver.
+
+Writing x=cosh d−1≥0, the signed functions are
+
+    f=x[(4−R)x−2R],
+    f_d=[2(4−R)x−2R] sinh d,
+    f_dd=8(3x+2x²)−2R(1+4x+2x²).
+
+Since 0≤R≤4, if 32x≤R then x≤1/8, 2x²≤x/4,
+and f_dd≤26x−2R≤−R. This is a uniform signed upper bound
+on the squared gap-velocity term in the stated dimensionless
+window. It is not a bound on the other terms of (18). At
+exact coincidence f=f_d=0 and f_dd=−2R, so the entire pair
+contribution to (18) is −2R w(d')², independent of w', w''
+and d''. Opening a zero contrast populates the denominator
+at order two and the numerator only at order four.
+A positive thermal curvature or increasing individual pair
+attenuation therefore does not imply increasing normalized
+physical attenuation.
+
+[Visual explanation](../diagrams/YMResonantPopulation20261216.svg):
+the blue population appears before the orange loss, and their
+signed difference has negative curvature at coincidence.
+The figure uses exact pair functions, not sampled Wilson fields.
+
+## SP10 · Coincident Wilson block: the moving marked kernel cancels
+
+The preceding crossing term holds on the original finite-lattice
+operator, not merely on an assumed differentiable eigenbranch.
+Let P be the isolated eigenspace of K at a positive eigenvalue λ.
+For compact K it has finite rank. The norm-smooth split transfer
+T(t)=K^(1/2) exp(t O) K^(1/2) admits a smooth spectral projection
+onto the cluster for small t, by the resolvent contour formula.
+Choose a smooth common unitary identification of that cluster
+with P (the derivative of the projection can be transported by
+the skew commutator of projection and its derivative).
+Compress the moving mark in the same frame. In this block
+T_P(0)=λ I and T'_P(0)=λ O_P: the frame derivative commutator
+has zero P-to-P compression. For nonnegative integer k,
+(T_P^k)'=k λ^k O_P at zero.
+
+With p=u+v+2b the three compressed placement derivatives are
+
+    I'_j,P = λ^p [(u+jb) O_P H_P + H'_P
+                            +(v+(2−j)b) H_P O_P].
+
+This is exact for arbitrary H'_P, including motion of the projection,
+and does not require commuting O_P and H_P. At the base point
+both contrasts vanish on the block, and
+
+    Z'₀,P = b λ^p [H_P,O_P],        Y'_P=0.
+
+Consequently that whole moving diagonal block contributes
+
+    (E_un − R M_un)''_P = −2 R b² λ^(2p) ||[H_P,O_P]||_HS².     (19)
+
+Here E_un and M_un are the unnormalized squared contrast sums;
+divide by B in (18) to obtain its contribution to R''. There
+are no first-derivative or regularizer terms attached to this
+block. The trace regularizer is retained once globally.
+
+There is a genuine Wilson selection rule for (19). The homogeneous
+spatial score O and K commute with any common exact slice symmetry
+of the original lattice and boundary (in particular translations
+on a periodic spatial lattice). On an eigenspace carrying a single
+complex irreducible representation of a common symmetry group,
+O_P is scalar by Schur's lemma; (19) vanishes even for a moving
+nonsymmetric mark. More generally, on an isotypic component
+O_P acts on its multiplicity space; repeated copies and accidental
+cross-representation coincidences cannot be discarded. Translation
+invariance alone gives no bound on those multiplicities. This
+isolates which coincident transfers can contribute; it does not
+exclude near-diagonal mass of the original X.
+
+The full original multiplication score is not an exactly commuting
+nonconstant operator: the positive Wilson kernel on the invariant
+slice has strictly positive integral kernel (including the gauge
+average). If a bounded invariant multiplication O commutes with K,
+the kernel (O(x)−O(y))K(x,y) vanishes a.e., hence O is constant a.e.
+The diagonal compression in SP7 is instead a spectral projection
+of a generally nonlocal operator. It cannot be replaced by the
+original local multiplication for the purpose of estimating its
+physical cost. Neither the exact selection rule nor strict kernel
+positivity provides the needed quantitative near-window bound.
+
+**Finite positive-transfer control.** On four physical points take
+the real orthonormal Hadamard frame Q and eigenvalues
+(1,r,r exp(t),r exp(−t)), r=1/4. The kernel at zero has positive
+entries (r I+(1−r) J/4) and stays strictly positive near zero.
+The fixed multiplication mark diag(1,−1,1,−1) swaps the first
+two and the last two eigenvectors in that frame. The far swapped
+pair stays fixed; the coincident pair opens. The regularizer
+ε=10⁻⁸ and the literal positive-pad calendars in the checker give
+R(0)>1 and R'(0)=0. Since M_un''>0, E_un''=0 and Z''>0, (18)
+implies R''(0)<0. The control preserves a positive symmetric
+transfer, fixed slice multiplication and the common period;
+it is not a Wilson equilibrium and its score is nonlocal.
+
+**BIDI weld.** Reuse GB2's two actual visibility channels and
+GB3's relative C, including its zero convention and the sharper
+Jensen bound E/D≥4Q_phys/(1−Q_phys). No new receiver is needed.
+Forward: (18)–(19) identify the signed low contribution of
+the literal BC5 bridge. Backward: a soft admitted witness can
+concentrate near coincidence; (19) cannot give it a positive
+lower acceleration. The remaining estimate must retain the
+actual near-block score, mark acceleration, and common
+normalizer jointly, with a common physical-scale bound sufficient
+for GB3 or the existing B2/L5 alternatives. An estimate for
+the exact coincident symmetry blocks alone does not supply
+that bound. No new independent angular or inverse programme.
+
+[Local exact checker](../../scripts/check_ym_resonant_population.py)
+and [Lean scalar bodies](../../Artifacts/ym-terminal-frontier/PhysicalMarkedScore.lean)
+cover the pair algebra, low-window inequality, arbitrary
+noncommuting block jets and positive-transfer sign control.
+1132 exact assertions passed locally (checker blob
+4cfd1d0503bed7b133d592ccc97c8440d51b4ffa). Lean source written,
+not kernel replayed. No CI, full Wilson equilibrium, all-group
+extension, continuum limit or physical gap claimed. Both
+Clay completion flags remain false.
