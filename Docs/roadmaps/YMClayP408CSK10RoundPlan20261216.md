@@ -556,10 +556,11 @@ The replacement surface is now modelled in the sibling Lean file
 `CSK10TypedConditionalInsertionSpan` requires actual state and mark spaces,
 elementary-plaquette basis functions, coefficients, and pointwise span and
 insertion equalities. `CSK10TypedResponseIdentification` additionally ties
-both scores to one response functional. This is a stricter, source-shaped
-input to the existing route; it is intentionally not wired as a completed
-physical producer until an owner supplies these fields on the moving Wilson
-witness.
+the conditional score to one response functional and derives the inserted-score
+response by congruence from the pointwise insertion equality. This removes a
+duplicate response premise. It is a stricter, source-shaped input to the
+existing route; it is intentionally not wired as a completed physical producer
+until an owner supplies these fields on the moving Wilson witness.
 
 The ordered-family surface now consumes this bridge directly. In
 `../dashi_lean4/YangMills/CSK10/P408CSK10Indexed.lean`,

@@ -49,6 +49,9 @@ for marker in (
     "scoreInElementaryPlaquetteSpan : ∀ x",
     "structure CSK10TypedResponseIdentification",
     "responseFunctional : (State → ℝ) → ℝ",
+    "responseIsConditionalScore",
+    "have hscore : w.span.conditionalScore = w.span.insertedScore",
+    "congrArg w.responseFunctional hscore",
     "theorem CSK10TypedResponseIdentification.sameResponse",
 ):
     assert marker in typed, marker
