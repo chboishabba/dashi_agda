@@ -820,7 +820,8 @@ record CSK10TypedPhysicalInsertionBridge (State Mark : Set) : Set₁ where
   field
     identification : CSK10TypedResponseIdentification State Mark
     D E alpha beta probeVariance effectiveCost gNormSq : ℚ
-    normalization movingMarkResidual normalizationResidual : ℚ
+    normalization M epsilon : ℚ
+    movingMarkResidual normalizationResidual orderedLimitResidual : ℚ
     typedResponse : ℚ
 
     positiveD : 0ℚ < D
@@ -828,6 +829,8 @@ record CSK10TypedPhysicalInsertionBridge (State Mark : Set) : Set₁ where
     positiveBeta : 0ℚ < beta
     literalMarkedNormalization : 0ℚ < normalization
     sameNormalization : D ≡ normalization
+    epsilonNonnegative : 0ℚ ≤ epsilon
+    normalizationIsMPlusEpsilon : normalization ≡ M + epsilon
 
     responseMatchesIdentification :
       typedResponse ≡ response (identification)
@@ -842,11 +845,32 @@ record CSK10TypedPhysicalInsertionBridge (State Mark : Set) : Set₁ where
 
     movingMarkResidualNonnegative : 0ℚ ≤ movingMarkResidual
     normalizationResidualNonnegative : 0ℚ ≤ normalizationResidual
+    orderedLimitResidualNonnegative : 0ℚ ≤ orderedLimitResidual
     paidResidualBudget :
-      movingMarkResidual + normalizationResidual
+      movingMarkResidual + normalizationResidual + orderedLimitResidual
       ≤ alpha * alpha / beta / fourℚ
 
 open CSK10TypedPhysicalInsertionBridge public
+
+csk10TypedBridgeLiteralNormalization :
+  {State Mark : Set} →
+  (data : CSK10TypedPhysicalInsertionBridge State Mark) →
+  D data ≡ M data + epsilon data
+csk10TypedBridgeLiteralNormalization data =
+  trans
+    (sameNormalization data)
+    (normalizationIsMPlusEpsilon data)
+
+csk10TypedBridgeResponseIsInserted :
+  {State Mark : Set} →
+  (data : CSK10TypedPhysicalInsertionBridge State Mark) →
+  typedResponse data ≡
+    responseFunctional (identification data)
+      (insertedScore (span (identification data)))
+csk10TypedBridgeResponseIsInserted data =
+  trans
+    (responseMatchesIdentification data)
+    (csk10TypedInsertedResponse (identification data))
 
 csk10TypedBridgeToLegacy :
   {State Mark : Set} →
@@ -863,7 +887,8 @@ csk10TypedBridgeToLegacy data = record
   ; gNormSq = gNormSq data
   ; normalization = normalization data
   ; movingMarkResidual = movingMarkResidual data
-  ; normalizationResidual = normalizationResidual data
+  ; normalizationResidual =
+      normalizationResidual data + orderedLimitResidual data
   ; positiveD = positiveD data
   ; positiveAlpha = positiveAlpha data
   ; positiveBeta = positiveBeta data
@@ -886,7 +911,10 @@ csk10TypedBridgeToLegacy data = record
   ; featureToDual = featureToDual data
   ; gb3Receiver = gb3Receiver data
   ; movingMarkResidualNonnegative = movingMarkResidualNonnegative data
-  ; normalizationResidualNonnegative = normalizationResidualNonnegative data
+  ; normalizationResidualNonnegative =
+      ℚP.+-mono-≤
+        (normalizationResidualNonnegative data)
+        (orderedLimitResidualNonnegative data)
   ; paidResidualBudget = paidResidualBudget data
   }
 

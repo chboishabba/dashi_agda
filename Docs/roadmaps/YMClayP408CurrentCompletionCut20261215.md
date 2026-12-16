@@ -2502,8 +2502,13 @@ and the pointwise physical-insertion equality.  Its span field is an explicit
 finite coefficient-times-basis sum.  `CSK10TypedResponseIdentification`
 derives the inserted-score response by congruence from that same object.
 `CSK10TypedPhysicalInsertionBridge` transports those typed equalities with
-the literal normalization, response/variance/Gram inequalities, and moving
-residuals into the existing scalar bridge.
+the literal `D = M + epsilon` normalization, response/variance/Gram
+inequalities, and moving, normalization, and ordered-limit residuals into the
+existing scalar bridge.  The explicit projections
+`csk10TypedBridgeLiteralNormalization` and
+`csk10TypedBridgeResponseIsInserted` keep those identities attached before
+the legacy adapter combines only the residual fields needed by its older
+consumer.
 
 `CSK10TypedInsertionSpanBidiInput` adapts one indexed typed family to the
 existing terminal transfer consumer.  Its
