@@ -283,8 +283,10 @@ The sibling Lean surface now also exposes this weld as
 `../dashi_lean4/YangMills/CSK10/P408CSK10Bidi.lean`: the literal Gram
 quadratic, the effective cost, the conditional dual norm, `D`, and `E` are
 fields of one record, with explicit equalities/inequalities between them.
-This is a fail-closed model of the required `mᵀ C† m → ‖g_J‖² → E` chain,
-not an inhabitation of its physical premises. The regression
+The forward-floor theorem now derives the complete chain
+`δD−rD ≤ mᵀ C† m ≤ ‖g_J‖² ≤ E`; it cannot accept a direct visibility premise
+that bypasses the Gram object. This is a fail-closed model of the required
+same-witness weld, not an inhabitation of its physical premises. The regression
 `scripts/check_ym_csk10_gb3_visibility.py` checks that the typed boundary
 continues to expose these same-object fields.
 

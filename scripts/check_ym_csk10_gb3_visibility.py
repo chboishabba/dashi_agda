@@ -26,10 +26,16 @@ source = lean.read_text(encoding="utf-8")
 for marker in (
     "structure CSK10SameObjectFeatureVisibilityData",
     "sameGramQuadratic : effectiveCost = gramQuadratic",
+    "featureReserve : delta * D - remainder * D ≤ effectiveCost",
     "featureToDual : gramQuadratic ≤ gNormSq",
     "sameObjectFeatureVisibilitySuppliesForwardFloor",
 ):
     check(marker in source, f"missing same-object bridge marker: {marker}")
+bridge = source.split("structure CSK10SameObjectFeatureVisibilityData", 1)[1].split(
+    "theorem sameObjectFeatureVisibilitySuppliesForwardFloor", 1
+)[0]
+check("physicalVisibility :" not in bridge,
+      "direct visibility premise must not bypass the Gram-to-dual chain")
 
 # If the GB3 receiver gives E >= ||g_J||^2 and the physical visibility
 # estimate gives ||g_J||^2 >= delta D - r D, the CSK10 forward floor follows
