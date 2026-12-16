@@ -265,3 +265,22 @@ or normalizations between the two edges. The exact arithmetic regression is
 This closes a representation defect in the bidi architecture, not the
 physical theorem: the feature reserve and far-band share remain separate
 candidate producers, and at least one must still be proved uniformly.
+
+## Existing G2 construction: direction audit
+
+The strongest nearby prior construction is
+`DASHI/Physics/YangMills/BalabanLiteralWilsonDegreeOneG2CompilerExact.agda`.
+It is useful source-aligned geometry: the selected-region route collapses the
+Green system to charge-relative raw bounds and a literal Wilson-gradient
+bound. However, its certified fields are upper bounds and its endpoint closes
+an upper residual against charge. The CSK10 forward edge requires the opposite
+kind of information, namely a positive lower reserve
+`delta_G * D <= mᵀ C† m` with the same `D = M + ε`.
+
+The companion
+`BalabanKKTGramPseudoinversePositiveExact.agda` proves only
+`0 <= mᵀ C† m`; positivity does not imply a relative coercive floor. The
+exact guard `scripts/check_ym_csk10_g2_direction.py` records this direction
+mismatch. Therefore the G2 route can become a producer only after a new
+same-object identification and lower-bound estimate are supplied; relabeling
+its upper control as the CSK10 reserve would be unsound.
