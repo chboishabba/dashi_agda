@@ -37,7 +37,7 @@ module DASHI.Physics.YangMills.BalabanP408WilsonFeatureGramIdentificationExact w
 open import Agda.Builtin.Equality using (_≡_)
 open import Agda.Builtin.Nat using (Nat)
 open import Data.Rational.Base using (ℚ; 0ℚ; _+_; _-_; _*_; _≤_)
-open import Relation.Binary.PropositionalEquality using (sym; trans)
+open import Relation.Binary.PropositionalEquality using (cong; sym; trans)
 
 open import DASHI.Physics.YangMills.CompactLieProofLevel
 import DASHI.Physics.YangMills.BalabanP33FiniteKKTAdmissibleProjectorExact as KKT
@@ -113,6 +113,25 @@ featureGramCost data =
   Positive.pseudoQuadratic
     (pseudoData data)
     (featureResponse data)
+
+literalSeamGramCost :
+  ∀ {Multiplier : Set} →
+  WilsonFeatureGramCalibration Multiplier → ℚ
+literalSeamGramCost data =
+  Positive.pseudoQuadratic
+    (pseudoData data)
+    (literalSeamResponse data)
+
+literalSeamGramCostIsFeatureCost :
+  ∀ {Multiplier : Set}
+    (data : WilsonFeatureGramCalibration Multiplier) →
+  literalSeamGramCost data ≡ featureGramCost data
+literalSeamGramCostIsFeatureCost data =
+  trans
+    (cong
+      (Positive.pseudoQuadratic (pseudoData data))
+      (sym (literalSeamResponseExact data)))
+    refl
 
 repairEqualsTangentOnCalibration :
   ∀ {Multiplier : Set}
@@ -277,6 +296,19 @@ indexedPhysicalWilsonReserveAt :
 indexedPhysicalWilsonReserveAt data =
   Reserve.physicalWilsonReserveFromCalibration
     (indexedPhysicalWilsonToReserveCalibration data)
+
+indexedGramCostIsLiteralSeamCost :
+  ∀ {Multiplier : Set}
+    (data : IndexedPhysicalWilsonP408Calibration Multiplier) →
+  ∀ cutoff →
+  gramCostAt data cutoff
+  ≡ literalSeamGramCost (finiteCalibration (featureAt data cutoff))
+indexedGramCostIsLiteralSeamCost data cutoff =
+  trans
+    (gramCostIsFeatureAt data cutoff)
+    (sym
+      (literalSeamGramCostIsFeatureCost
+        (finiteCalibration (featureAt data cutoff))))
 
 physicalWilsonFeatureGramCalibrationLevel : ProofLevel
 physicalWilsonFeatureGramCalibrationLevel = conditional

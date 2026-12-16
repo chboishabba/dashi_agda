@@ -2123,6 +2123,9 @@ marked seam insertion, and `seamResponseIsLiteralAt` retains that equality at
 every cutoff. The finite pseudoinverse theorem may be applied to the physical
 seam only after this pointwise same-witness equality is supplied. This is an
 interface tightening, not a physical producer or a completion flag.
+The indexed compiler now derives `gramCostAt ≡ literalSeamGramCost` from
+that response equality, so the remaining inequality is explicitly about the
+literal seam Gram rather than a renamed feature cost.
 
 ### Existing spectral seed for the missing weld — 16 December 2026
 
