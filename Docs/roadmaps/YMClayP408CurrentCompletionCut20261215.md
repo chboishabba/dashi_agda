@@ -3131,3 +3131,20 @@ source observable.  Moment-level exponential enclosure, the cutoff-indexed
 full Wilson transfer, P.33 field projection, and relative `M+epsilon` reserve
 remain to be transported without changing the witness.
 
+## Continuous same-law moment enclosure — 18 December 2026
+
+The same script now encloses every raw moment consumed by the P.132 quotient:
+the Wilson partition, both score means, the score Gram, both marked response
+coordinates, and the moving-mark variance.  It uses a degree-18 rational
+Taylor enclosure and a coefficient-ℓ1 remainder bound on `S^3 × S^3`; the
+interval determinant is positive and the interval variance lower endpoint
+dominates the interval Moore--Penrose dual upper endpoint in every existing
+source case.  The regression passes 60 exact rational checks.
+
+This is a stronger same-object local certificate: the direct exponential law,
+not merely its degree-8 truncation, now supplies the P.132 inequality.  It is
+still not the Clay reserve because the active pair is only two Haar fibres with
+a frozen complement.  The remaining welds are consequently the full
+cutoff-indexed transfer, the physical P.33 projection, and the signed
+`M+epsilon` relative reserve on that same witness.
+

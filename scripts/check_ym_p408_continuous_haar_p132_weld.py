@@ -126,6 +126,62 @@ def l1_norm(poly):
     return sum((abs(Q(value)) for value in poly.values()), Q(0))
 
 
+class Interval:
+    """Closed rational interval used for the exponential moment enclosure."""
+
+    def __init__(self, lo, hi=None):
+        self.lo = Q(lo)
+        self.hi = self.lo if hi is None else Q(hi)
+        if self.lo > self.hi:
+            raise AssertionError("reversed rational interval")
+
+    def __add__(self, other):
+        other = as_interval(other)
+        return Interval(self.lo + other.lo, self.hi + other.hi)
+
+    def __neg__(self):
+        return Interval(-self.hi, -self.lo)
+
+    def __sub__(self, other):
+        return self + (-as_interval(other))
+
+    def __mul__(self, other):
+        other = as_interval(other)
+        values = (self.lo * other.lo, self.lo * other.hi,
+                  self.hi * other.lo, self.hi * other.hi)
+        return Interval(min(values), max(values))
+
+    def __truediv__(self, other):
+        other = as_interval(other)
+        if other.lo <= 0 <= other.hi:
+            raise AssertionError("interval division crosses zero")
+        return self * Interval(1 / other.hi, 1 / other.lo)
+
+    def __repr__(self):
+        return f"[{self.lo}, {self.hi}]"
+
+
+def as_interval(value):
+    return value if isinstance(value, Interval) else Interval(value)
+
+
+def interval_integral(poly, action, beta, order, powers):
+    """Enclose ∫ poly exp(beta action) by a rational Taylor remainder.
+
+    On S³×S³ all coordinates have absolute value at most one.  Thus the
+    coefficient l1 norm is a uniform sup bound.  If t=|beta| ||action||₁,
+    the omitted tail is bounded by ||poly||₁ 4^ceil(t)t^(N+1)/(N+1)!.
+    """
+    value = Q(0)
+    for degree in range(order + 1):
+        value += beta ** degree / factorial(degree) * integral(
+            mul(poly, powers[degree]))
+    t = abs(beta) * l1_norm(action)
+    remainder = (l1_norm(poly) * Q(4) ** ceil(t) * t ** (order + 1)
+                 / factorial(order + 1))
+    return Interval(value - remainder, value + remainder)
+
+
 def expectation(poly, density, partition):
     return integral(mul(poly, density)) / partition
 
@@ -159,6 +215,46 @@ def run_case(a, c, beta):
                         / factorial(9))
     check(partition - exponential_tail > 0,
           "exact Wilson exponential partition has positive enclosure")
+
+    # Upgrade the scalar partition enclosure to all raw moments consumed by
+    # the P.132 projection.  This is the same Wilson law and the same moving
+    # observable; no independently chosen witness is introduced here.
+    moment_order = 18
+    powers = [power(action, degree) for degree in range(moment_order + 1)]
+    raw = {}
+    observables = {
+        "one": {zero: Q(1)}, "sx": score_x, "sy": score_y,
+        "f": observable,
+        "sx2": mul(score_x, score_x), "sxsy": mul(score_x, score_y),
+        "sy2": mul(score_y, score_y), "f2": mul(observable, observable),
+        "sxf": mul(score_x, observable), "syf": mul(score_y, observable),
+    }
+    for name, polynomial in observables.items():
+        raw[name] = interval_integral(polynomial, action, beta,
+                                      moment_order, powers)
+    Z = raw["one"]
+    check(Z.lo > 0,
+          "exact Wilson exponential moment enclosure has positive partition")
+
+    def E(name):
+        return raw[name] / Z
+
+    sx_mean, sy_mean, f_mean = E("sx"), E("sy"), E("f")
+    C11 = E("sx2") - sx_mean * sx_mean
+    C12 = E("sxsy") - sx_mean * sy_mean
+    C22 = E("sy2") - sy_mean * sy_mean
+    b1 = E("sxf") - sx_mean * f_mean
+    b2 = E("syf") - sy_mean * f_mean
+    variance_interval = E("f2") - f_mean * f_mean
+    determinant = C11 * C22 - C12 * C12
+    check(determinant.lo > 0,
+          "exact Wilson exponential score Gram is positive definite")
+    dual_interval = ((C22 * b1 * b1 - Interval(2) * C12 * b1 * b2
+                      + C11 * b2 * b2) / determinant)
+    check(variance_interval.lo >= dual_interval.hi,
+          "P.132 direct exponential moment enclosure dominates Gram dual")
+    check(variance_interval.lo >= 0,
+          "P.132 direct exponential variance enclosure is nonnegative")
 
     scores = [score_x, score_y]
     means = [expectation(score, density, partition) for score in scores]
@@ -195,5 +291,5 @@ for a, c in (([1, 0, 0, 0], [1, 0, 0, 0]),
 
 print(f"P408 continuous-Haar P.132 weld: {checks} exact rational checks PASS")
 print("scope: two active SU(2) Haar fibres, frozen-complement polynomial Wilson source")
-print("scope extension: positive rational enclosure for the exact exponential partition")
-print("remaining: exponential moment enclosure, full cutoff family, P33 projection and M+epsilon reserve")
+print("scope extension: rational enclosure for exact Wilson moments, Gram dual, and moving-mark variance")
+print("remaining: full cutoff family, P33 projection and M+epsilon reserve")
