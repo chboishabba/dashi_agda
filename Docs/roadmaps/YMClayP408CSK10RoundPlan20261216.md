@@ -278,6 +278,16 @@ relative lower bound. This is the precise forward-side weld required before
 the existing `CSK10BidiIntermediate` can be inhabited; no new endpoint
 compiler is needed.
 
+The sibling Lean surface now also exposes this weld as
+`CSK10SameObjectFeatureVisibilityData` in
+`../dashi_lean4/YangMills/CSK10/P408CSK10Bidi.lean`: the literal Gram
+quadratic, the effective cost, the conditional dual norm, `D`, and `E` are
+fields of one record, with explicit equalities/inequalities between them.
+This is a fail-closed model of the required `mᵀ C† m → ‖g_J‖² → E` chain,
+not an inhabitation of its physical premises. The regression
+`scripts/check_ym_csk10_gb3_visibility.py` checks that the typed boundary
+continues to expose these same-object fields.
+
 ## Indexed route normalization
 
 The Lean family surface now has a route-polymorphic middle object,

@@ -7,6 +7,7 @@ visibility lower bound, which remains the unpaid analytic field.
 
 from fractions import Fraction as Q
 from itertools import product
+from pathlib import Path
 
 
 def check(condition, message):
@@ -15,6 +16,20 @@ def check(condition, message):
 
 
 checks = 0
+
+# The typed Lean boundary must expose the actual same-object identification;
+# a scalar `effectiveCost` field alone is not enough.  This is a source
+# regression guard, not a kernel replay (the sibling Lean checkout is not
+# typechecked in this workflow).
+lean = Path(__file__).resolve().parents[1].parent / "dashi_lean4/YangMills/CSK10/P408CSK10Bidi.lean"
+source = lean.read_text(encoding="utf-8")
+for marker in (
+    "structure CSK10SameObjectFeatureVisibilityData",
+    "sameGramQuadratic : effectiveCost = gramQuadratic",
+    "featureToDual : gramQuadratic ≤ gNormSq",
+    "sameObjectFeatureVisibilitySuppliesForwardFloor",
+):
+    check(marker in source, f"missing same-object bridge marker: {marker}")
 
 # If the GB3 receiver gives E >= ||g_J||^2 and the physical visibility
 # estimate gives ||g_J||^2 >= delta D - r D, the CSK10 forward floor follows
@@ -49,4 +64,5 @@ check(not (Q(1, 4) <= Q(1, 8)), "underpaid moving-mark residual must fail")
 checks += 1
 
 print(f"{checks} exact GB3 visibility-composition checks PASS")
+print("same-object feature-to-GB3 bridge is explicitly modelled")
 print("same-witness physical visibility lower bound: OPEN")
