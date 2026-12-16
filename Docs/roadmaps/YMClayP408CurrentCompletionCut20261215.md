@@ -1483,6 +1483,23 @@ or equivalently a uniform compact/far-band share, before it can inhabit
 `dualPairingSeesReserveAt` and `dualReserveToCostAt`. No inverse-transfer or
 exact-recovery shortcut is promoted. Both Clay flags remain false.
 
+## CP4 isotropic endpoint audit — 16 December 2026
+
+The apparent `13/60` shortcut was checked directly against
+[`YMClayP408CutPair20261214.md`](../physics/YMClayP408CutPair20261214.md) and
+[`check_ym_cut_pair.py`](../../scripts/check_ym_cut_pair.py). With
+`M=D+E/4` and `epsilon=D/16`, the checker proves only the scalar equivalence
+
+`(E+epsilon)/(M+epsilon) >= 1/4  <=>  E/D >= 13/60`.
+
+It does not prove the left-hand endpoint inequality. The analytical CP4 text
+uses that inequality as the conclusion of the isotropic restoration route,
+while CP5–CP7 explicitly leave the signed shared-cycle response relative to
+`D` open. Therefore `13/60` is an algebraic consequence of an unpaid
+endpoint premise, not a populated `forwardFloorAt`. No isotropic shortcut is
+admitted into the bidi middle; the strict collective upper exclusion remains
+the same P0 physical obligation. Both Clay flags remain false.
+
 
 ### Signed displacement window · 16 December 2026
 
