@@ -2748,3 +2748,25 @@ Wilson Hessian. Once those two same-object identities and the existing P.33
 floor are inhabited, the target reserve follows through the already-paid
 finite feature bridge.
 
+## Actual Wilson insertion-map instantiation — 18 December 2026
+
+The finite source side is now instantiated rather than represented only by
+an abstract matrix name. `scripts/check_ym_p408_original_wilson_score_weld.py`
+builds the exact linear map `L` from the original positive Wilson transfer
+`K` to
+
+`dot(K^L) = (O K^L + K^L O)/2 + sum(r=1..L-1) K^r O K^(L-r)`.
+
+For the same witness it selects `h = Lᵀ z`, forms the literal response
+`m = Lh` and feature Gram `C = LLᵀ`, and checks the range and
+Moore--Penrose identity against the Wilson tangent norm. The fixture also
+retains a moving mark derivative and literal `D = M + epsilon`; 60 exact
+rational checks pass. This closes the finite transfer-insertion realization
+of the score-coordinate route and is source-attributed to Wilson and Penrose.
+
+It does not promote P0: the remaining source theorem is now the uniform
+physical identification of this actual Wilson tangent norm with the projected
+P.33 Hessian, including the positive relative floor and all moving-mark
+residuals. That theorem must still be constructed on the original family,
+not inferred from the finite regression.
+
