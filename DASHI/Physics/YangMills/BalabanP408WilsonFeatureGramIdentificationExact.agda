@@ -44,6 +44,8 @@ import DASHI.Physics.YangMills.BalabanP33FiniteKKTPseudoinverseProjectorExact as
 import DASHI.Physics.YangMills.BalabanKKTConstraintImageEnergyContractionExact as Image
 import DASHI.Physics.YangMills.BalabanKKTGramPseudoinversePositiveExact as Positive
 import DASHI.Physics.YangMills.BalabanSelectedVariationKKTMultiplierExact as Stationary
+import DASHI.Physics.YangMills.BalabanP33PhysicalSU2FiniteCoordinatesExact as Coordinates
+import DASHI.Physics.YangMills.BalabanP33PhysicalSU2MatrixCoercivityExact as WilsonMatrix
 
 record WilsonFeatureGramCalibration (Multiplier : Set) : Set₁ where
   field
@@ -131,6 +133,39 @@ sameObjectWilsonFeatureGramIdentity :
     (data : WilsonFeatureGramCalibration Multiplier) →
   featureGramCost data ≡ physicalWilsonQuadratic data
 sameObjectWilsonFeatureGramIdentity = featureGramCostIsWilsonQuadratic
+
+-- Anchor the scalar quadratic in the preceding calibration to the actual
+-- physical Wilson matrix carrier.  This removes an otherwise easy-to-miss
+-- loophole in which a caller could supply an unrelated rational quadratic.
+record PhysicalWilsonFeatureGramCalibration (Multiplier : Set) : Set₁ where
+  field
+    finiteCalibration : WilsonFeatureGramCalibration Multiplier
+    physicalHessian : WilsonMatrix.PhysicalSU2MatrixHessian
+    physicalField : Coordinates.PhysicalSU2BondField4
+
+    coordinateTangentIsPhysicalField :
+      tangent (finiteCalibration) ≡
+        Coordinates.encodePhysicalSU2 physicalField
+
+    calibrationQuadraticIsPhysicalHessian :
+      physicalWilsonQuadratic (finiteCalibration)
+      ≡ WilsonMatrix.physicalEnergy physicalHessian physicalField
+
+open PhysicalWilsonFeatureGramCalibration public
+
+physicalFeatureGramCostIsWilsonHessianEnergy :
+  ∀ {Multiplier : Set}
+    (data : PhysicalWilsonFeatureGramCalibration Multiplier) →
+  featureGramCost (finiteCalibration data)
+  ≡ WilsonMatrix.physicalEnergy
+      (physicalHessian data) (physicalField data)
+physicalFeatureGramCostIsWilsonHessianEnergy data =
+  trans
+    (featureGramCostIsWilsonQuadratic (finiteCalibration data))
+    (calibrationQuadraticIsPhysicalHessian data)
+
+physicalWilsonFeatureGramCalibrationLevel : ProofLevel
+physicalWilsonFeatureGramCalibrationLevel = conditional
 
 wilsonFeatureGramIdentificationLevel : ProofLevel
 wilsonFeatureGramIdentificationLevel = machineChecked

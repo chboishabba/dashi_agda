@@ -2005,3 +2005,11 @@ physical-curl map, its metric/intertwining equality, and the moving
 `D=M+epsilon` transport. Until then, the Wilson `1/32` floor and the OG5
 upper/receiver chain remain valid on different carriers and cannot be joined.
 
+The bridge now also contains a conditional physical anchor:
+`PhysicalWilsonFeatureGramCalibration` requires the feature-side tangent to
+be the encoded physical bond field and its quadratic to equal the existing
+`PhysicalSU2MatrixHessian.physicalEnergy`. Thus an eventual P.408 producer
+cannot discharge the identity with an unrelated rational form. Its remaining
+field is exactly the transfer-feature/physical-Hessian intertwining equality,
+plus the literal moving-normalization and residual budget.
+
