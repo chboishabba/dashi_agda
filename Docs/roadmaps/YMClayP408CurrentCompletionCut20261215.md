@@ -2013,3 +2013,19 @@ cannot discharge the identity with an unrelated rational form. Its remaining
 field is exactly the transfer-feature/physical-Hessian intertwining equality,
 plus the literal moving-normalization and residual budget.
 
+### Existing spectral seed for the missing weld — 16 December 2026
+
+[`YMOverlapCrossTransport.agda`](../../DASHI/Physics/YangMills/YMOverlapCrossTransport.agda)
+already proves the finite spectral pattern needed by the geometric
+construction: for every mode, the transported cross cost evaluated at the
+matching test equals the squared midpoint energy, and list summation preserves
+that equality. This is the correct algebraic shape of a Wilson-cost
+identification.
+
+Its scope is deliberately smaller than P.408: `Mode` entries are rational
+spectral fixtures, with no literal interacting transfer carrier, moving
+`M+epsilon` normalization, or physical uniform lower bound. Therefore the
+next physical implementation should reuse its `exact-cost`/`exact-response`
+pattern inside the actual transfer-feature carrier, rather than promote the
+finite mode identity itself to `gramCostAt`.
+
