@@ -193,6 +193,24 @@ the signed spectral decomposition. Their stated conclusion still leaves the
 strict physical relative reserve open, so they are prerequisite coverage rather
 than an inhabited `forwardFloor`.
 
+## Ward-frame route audit
+
+The terminal signed-plaquette source supplies an actual same-measure diagonal
+Ward response for elementary plaquette deficits and a bounded local probe
+Gram. By Cauchy--Schwarz, a score in that same span has the finite route
+`response² / probeVariance ≤ mᵀC†m`. The sibling Lean surface records this as
+`CSK10WardFrameVisibilityData`; the exact arithmetic receipt is
+[`check_ym_csk10_ward_frame_route.py`](../../scripts/check_ym_csk10_ward_frame_route.py).
+
+This does not yet identify the CSK10 seam insertion score with the elementary
+plaquette span. The score may have moving-mark, endpoint, and complementary-
+arc components outside that span, and the coefficient mass must still be
+normalized by the literal `M+ε`. The zero-response counterexample in the
+receipt prevents promoting the Ward frame by name alone. Consequently the
+status remains `partialPaid`/`openState`: the new route narrows the physical
+producer to a concrete span-identification plus relative-budget lemma, while
+the five-role Clay flags remain false.
+
 ## Backward edge
 
 The GB1 receiver supplies the slow-witness asymptotic

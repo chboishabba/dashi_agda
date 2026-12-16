@@ -82,6 +82,18 @@ Therefore `δ_G D ≤ V` on the same witness is sufficient. The static additive
 `H` route is not sufficient by itself: its true transport cost can scale as
 `D²/E` on a slow witness, so it remains a negative control.
 
+The signed opposite-edge Ward frame supplies a nearby, but not yet identical,
+route. Its same-measure diagonal response and bounded probe Gram give the
+finite variational pattern `response² / probeVariance ≤ effectiveCost` for a
+score that is actually in the elementary-plaquette mark span. The new sibling
+Lean record `CSK10WardFrameVisibilityData` and exact receipt
+[`check_ym_csk10_ward_frame_route.py`](../../scripts/check_ym_csk10_ward_frame_route.py)
+keep the conversion to a relative floor explicit. The remaining weld is now
+precise: identify the complete moving CSK10 seam score with that span, and pay
+the coefficient mass and probe-variance budgets against the same literal
+`D=M+ε`. A Ward lower frame for unrelated elementary marks cannot discharge
+this field; the retained zero-response negative control demonstrates why.
+
 ## Step-five compiler crosswalk
 
 The repository's authoritative five-role endpoint is
