@@ -1707,3 +1707,19 @@ This is a real reduction of the weld, not a payment of the physical estimate:
 the remaining producer must still populate the certificate uniformly for the
 literal Wilson family. An absolute floor or a re-normalized surrogate is
 explicitly rejected.
+
+## Local Lean proof-search repair — 17 December 2026
+
+The sibling Lean CSK10 source was repaired and replayed with the local Lean
+4.28 runner [`run_lean428_local.sh`](../../../dashi_lean4/scripts/run_lean428_local.sh)
+without downloading a Nix closure. The repaired source now compiles at its
+source-check scope. The built-in search returned:
+
+- `sameObjectGramVisibilitySuppliesEffectiveCostFloor w` for the effective
+  cost-to-dual target;
+- `sameObjectFeatureVisibilitySuppliesForwardFloor w` for the forward floor.
+
+The search therefore confirms the existing bidi consumers are reusable. It
+does not populate the physical `featureReserve`/`physicalVisibility` fields;
+those remain the actual Wilson-family P0 obligation, and both Clay flags stay
+false.
