@@ -114,6 +114,26 @@ left-hand estimate
 `grossMargin * D - residual <= mᵀ C† m` on the moving marked witness. The
 adapter is a formal composition weld, not a physical promotion.
 
+## Newer P.408 owner audit — 16 December 2026
+
+The newer owner tip [`2e8b2551e2`](https://github.com/chboishabba/dashi_agda/commit/2e8b2551e2970f0af40f8673318408b1613765de)
+adds CSK1–CSK7 signed collective/window controls, displaced-cut score
+identities, and the exact checker `scripts/check_ym_signed_window.py`.
+These are useful forward inputs: they retain the complete seam density,
+endpoint velocity, moving cuts, and signed collective terms on their stated
+finite source. The owner text nevertheless leaves the physical relative
+reserve open. In particular, it does not establish either
+`R_win <= 1 - epsilon` uniformly on the ordered witness or
+`grossMargin * D - residual <= mᵀ C† m`.
+
+Accordingly this owner tip is classified as conditional source-backed
+coverage, not as a populated `forwardFloorAt`. The route-neutral middle is
+already able to consume it once that inequality is supplied. The active
+P0 search therefore remains the same-witness physical reserve itself, with
+TG141/OD's complementary-arc transport and the GB3 dual/response chain as
+the preferred existing interfaces. No new CSK wrapper or alternative inverse
+theorem is warranted by this audit.
+
 
 
 ## GB6–8 follow-up — same-F OPE adapter and exact parity obstruction
