@@ -400,6 +400,36 @@ indexedPhysicalWilsonReserveAt data =
   Reserve.physicalWilsonReserveFromCalibration
     (indexedPhysicalWilsonToReserveCalibration data)
 
+-- Indexed P.33-shaped transport.  This is the Agda counterpart of the
+-- source-shaped direct-Hessian route: a producer may establish the physical
+-- bond-norm comparison against the literal marked normalization at each
+-- cutoff, and this theorem transports it through the same feature/Hessian
+-- identity into the indexed Gram cost.  It does not manufacture either the
+-- bond comparison or the response identification.
+indexedPhysicalWilsonP33FloorFromNormalization :
+  ∀ {Multiplier : Set}
+    (data : IndexedPhysicalWilsonP408Calibration Multiplier)
+    (bondNormBoundAt : ∀ cutoff →
+      WilsonMatrix.physicalP33Floor
+        * markedNormalizationAt data cutoff
+      ≤ Coordinates.physicalSU2BondNormSq
+          (physicalField (featureAt data cutoff))) →
+  ∀ cutoff →
+    WilsonMatrix.physicalP33Floor
+      * markedNormalizationAt data cutoff
+    ≤ gramCostAt data cutoff
+indexedPhysicalWilsonP33FloorFromNormalization data bondNormBoundAt cutoff =
+  ℚP.≤-trans
+    (physicalFeatureGramCostHasP33FloorFromNormalization
+      (featureAt data cutoff)
+      (markedNormalizationAt data cutoff)
+      (bondNormBoundAt cutoff))
+    (subst
+      (λ value → value ≤ gramCostAt data cutoff)
+      (sym (gramCostIsFeatureAt data cutoff))
+      (ℚP.≤-refl
+        (featureGramCost (finiteCalibration (featureAt data cutoff)))))
+
 indexedGramCostIsLiteralSeamCost :
   ∀ {Multiplier : Set}
     (data : IndexedPhysicalWilsonP408Calibration Multiplier) →
