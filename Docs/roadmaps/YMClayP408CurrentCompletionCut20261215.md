@@ -2696,3 +2696,35 @@ equivalent sharper cost-normalized identity), while retaining moving marks,
 all residuals, and the literal normalization. No renamed metric or additional
 conditional adapter can discharge that source obligation.
 
+## Original-source asset audit — 17 December 2026
+
+The original-Wilson side is not missing its state or marks. The existing
+source modules already provide, on the actual finite Wilson--Gibbs law:
+
+* `YMClayOriginalWilsonTwoPlaquetteMarkedSourceExact.agda`: literal positive
+  plaquette marks, gauge invariance, and the same two-mark normalized source;
+* `YMClayOriginalWilsonNativeMarkedPushforwardExact.agda`: the full marked
+  fine-link partition and native pushforward, with literal `M+epsilon`
+  normalization retained; and
+* `YMClayOriginalWilsonFiniteTwoSourceJetExact.agda`: source directions as
+  the actual original observables and their finite normalized covariance jet.
+
+These are source-backed DASHI reconstructions of the finite Wilson law, not
+the missing P.408 estimate. The remaining construction is the dynamic square
+between those assets and the P.408 middle:
+
+```text
+original Wilson transfer K_t
+  -> complete conditional seam insertion g = dot(K^L)/K^L
+  -> physical P.33 projected score / Ward span
+  -> same-witness response, probe variance, and Gram certificate
+  -> delta_G (M+epsilon) <= m^T C^dagger m.
+```
+
+The next source theorem must identify the complete half-endpoint and
+interior-insertion score with the physical Ward span on the same marked state.
+Endpoint action derivatives or the already-paid two-source covariance jet do
+not establish that identity. This removes the false “missing state” branch
+from the work queue and leaves the transfer-to-P.33 visibility construction
+as the sole P0 target.
+
