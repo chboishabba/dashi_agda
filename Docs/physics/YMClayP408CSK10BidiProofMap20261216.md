@@ -147,6 +147,21 @@ bond-to-`D` inequality. This removes the unnecessary assumption that the
 source must first expose an index-local CSK10 delta. The bond transport and
 the four same-object identifications remain physical premises.
 
+## Source-weld audit
+
+The exact audit [`check_ym_csk10_source_weld.py`](../../scripts/check_ym_csk10_source_weld.py)
+records the source-shaped transport in the smallest useful form. It checks
+`alpha B ≤ H ≤ E` and derives `alpha D ≤ E` only from the explicit `D ≤ B`
+orientation. It also checks the literal identity `D=M+epsilon`, the
+cross-charge spillover budget, and the complete moving-mark residual budget.
+
+The companion [source-weld diagram](../diagrams/YMClayCSK10SourceWeld.svg)
+shows the four gates before the common bidi node. Its negative control fixes
+the source-side `B,H,C` while changing `D`; this is why `chargeAt`,
+`physicalSU2BondNormSq`, and the marked normalization cannot be unified by
+definitional reduction. The remaining work is therefore a same-witness
+physical identification, not another algebraic consumer theorem.
+
 Its concrete Agda source owner is now identified: the uniform selected-
 minimizer joint producer supplies a same-background extraction core and a
 uniform selected-region enclosure, and the certified owner module converts
