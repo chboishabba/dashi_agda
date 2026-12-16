@@ -33,6 +33,14 @@ are supplied, `terminalMinusLossBidi` inhabits the shared intermediate and
 feeds both downstream projections. The identity is still an explicit physical
 input; it is not inferred from positivity.
 
+The direct P33 alternative now has a family-level constructor in the same
+module: `P33FourStepBidiFamily` consumes the existing strict four-step margin
+budget and literal transfer chain, derives the strict discounted-loss budget
+from the positive margin, and constructs `p33FourStepBidi`. This is the first
+non-CSK10 forward producer that reaches the shared middle without changing
+the witness. Its margin and transfer-chain fields remain physical inputs, so
+this closes the route composition but not the uniform physical estimate.
+
 
 
 ## GB6–8 follow-up — same-F OPE adapter and exact parity obstruction

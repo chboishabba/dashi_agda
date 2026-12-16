@@ -40,6 +40,8 @@ open import DASHI.Physics.YangMills.CompactLieProofLevel
 import DASHI.Physics.YangMills.BalabanP33TerminalScaleGapPullbackExact as Pullback
 import DASHI.Physics.YangMills.BalabanCutoffUniformPhysicalTransferGapMasterExact as Master
 import DASHI.Physics.YangMills.BalabanUniformTerminalMinusLossGapExact as Terminal
+import DASHI.Physics.YangMills.BalabanP33Path4SignedRemainderCoercivityExact as P33
+import DASHI.Physics.YangMills.BalabanP33StrictTerminalGapMarginExact as Margin
 
 record BidiPhysicalTransferGap : Set₁ where
   field
@@ -237,6 +239,119 @@ terminalMinusLossBidiToPullback :
   TerminalMinusLossBidiInput → Master.UniformGapPullbackFamily
 terminalMinusLossBidiToPullback data =
   bidiToPullbackFamily (terminalMinusLossBidi data)
+
+------------------------------------------------------------------------
+-- Direct four-step P33 producer for the same bidi middle.
+------------------------------------------------------------------------
+
+fourStepLosses :
+  (loss0 loss1 loss2 loss3 : ℚ) → List ℚ
+fourStepLosses loss0 loss1 loss2 loss3 =
+  loss0 ∷ loss1 ∷ loss2 ∷ loss3 ∷ []
+
+record P33FourStepBidiFamily : Set₁ where
+  field
+    fineGap : Nat → ℚ
+    loss0 loss1 loss2 loss3 : Nat → ℚ
+    margin : ℚ
+    marginPositive : 0ℚ < margin
+
+    marginBudgetAt : ∀ cutoff →
+      Margin.FourStepPhysicalPositiveMarginBudget
+        margin
+        (loss0 cutoff)
+        (loss1 cutoff)
+        (loss2 cutoff)
+        (loss3 cutoff)
+
+    transferChainAt : ∀ cutoff →
+      Pullback.GapTransferChain
+        (fineGap cutoff)
+        (fourStepLosses
+          (loss0 cutoff) (loss1 cutoff)
+          (loss2 cutoff) (loss3 cutoff))
+        P33.p33PhysicalFloor
+
+open P33FourStepBidiFamily public
+
+fourStepStrictBudgetFromPositiveMargin :
+  ∀ margin loss0 loss1 loss2 loss3 →
+  0ℚ < margin →
+  Margin.FourStepPhysicalPositiveMarginBudget
+    margin loss0 loss1 loss2 loss3 →
+  Pullback.discountedLossBudget
+    (fourStepLosses loss0 loss1 loss2 loss3)
+  < Pullback.discountFactor
+      (Pullback.listLength (fourStepLosses loss0 loss1 loss2 loss3))
+      * P33.p33PhysicalFloor
+fourStepStrictBudgetFromPositiveMargin
+    margin loss0 loss1 loss2 loss3 marginPositive budget =
+  let
+    admissible =
+      Margin.fourStepPhysicalMarginAdmissible
+        margin loss0 loss1 loss2 loss3 budget
+    belowSum :
+      Pullback.discountedLossBudget
+        (fourStepLosses loss0 loss1 loss2 loss3)
+      < margin + Pullback.discountedLossBudget
+          (fourStepLosses loss0 loss1 loss2 loss3)
+    belowSum =
+      subst
+        (λ right →
+          Pullback.discountedLossBudget
+            (fourStepLosses loss0 loss1 loss2 loss3) < right)
+        (ℚRing.solve-∀ margin
+          (Pullback.discountedLossBudget
+            (fourStepLosses loss0 loss1 loss2 loss3)))
+        (subst
+          (λ left → left <
+            margin + Pullback.discountedLossBudget
+              (fourStepLosses loss0 loss1 loss2 loss3))
+          (ℚRing.solve-∀
+            (Pullback.discountedLossBudget
+              (fourStepLosses loss0 loss1 loss2 loss3)))
+          (ℚP.+-monoˡ-<
+            (Pullback.discountedLossBudget
+              (fourStepLosses loss0 loss1 loss2 loss3))
+            marginPositive))
+  in
+  ℚP.<-≤-trans belowSum admissible
+
+p33FourStepBidi :
+  P33FourStepBidiFamily → BidiPhysicalTransferGap
+p33FourStepBidi data = record
+  { terminalGapAt = λ _ → P33.p33PhysicalFloor
+  ; lossesAt = λ cutoff →
+      fourStepLosses
+        (loss0 data cutoff) (loss1 data cutoff)
+        (loss2 data cutoff) (loss3 data cutoff)
+  ; physicalGapAt = fineGap data
+  ; transferChainAt = transferChainAt data
+  ; strictLossBudgetAt = λ cutoff →
+      fourStepStrictBudgetFromPositiveMargin
+        (margin data)
+        (loss0 data cutoff) (loss1 data cutoff)
+        (loss2 data cutoff) (loss3 data cutoff)
+        (marginPositive data)
+        (marginBudgetAt data cutoff)
+  ; commonMassFloor = margin data
+  ; commonMassFloorPositive = marginPositive data
+  ; forwardFloorAt = λ cutoff →
+      Margin.fourStepPhysicalMarginBelowFineGap
+        (transferChainAt data cutoff)
+        (marginBudgetAt data cutoff)
+  ; backwardFloorAt = λ cutoff →
+      Margin.fourStepPhysicalMarginBelowPullback
+        (margin data)
+        (loss0 data cutoff) (loss1 data cutoff)
+        (loss2 data cutoff) (loss3 data cutoff)
+        (marginBudgetAt data cutoff)
+  }
+
+p33FourStepBidiToMaster :
+  P33FourStepBidiFamily → Master.CutoffUniformPhysicalTransferGap
+p33FourStepBidiToMaster data =
+  bidiToPhysicalTransferGap (p33FourStepBidi data)
 
 bidiCompilerLevel : ProofLevel
 bidiCompilerLevel = machineChecked
