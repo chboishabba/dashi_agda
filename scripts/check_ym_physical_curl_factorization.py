@@ -32,6 +32,8 @@ for marker in (
     "record BidiPhysicalWilsonCurlMiddle",
     "bidiPhysicalWilsonCurlMiddleFromSquare",
     "bidiPhysicalWilsonCurlToGram",
+    "indexedPhysicalWilsonCurlFloorToGram",
+    "indexedPhysicalWilsonCurlResponseToLiteral",
 ):
     assert marker in SQUARE.read_text(), marker
 
@@ -87,4 +89,5 @@ print("PASS: exact H=L^T L and C=L L^T")
 print("PASS: exact m^T C^dagger m = h^T h on im(L^T)")
 print("PASS: exact transfer-to-curl square surface is present")
 print("PASS: bidi middle derives transfer acceptance from exact cost equality")
+print("PASS: indexed curl floor and seam response welds are present")
 print("OPEN: no P.408 transfer-feature-to-curl intertwining assumed")

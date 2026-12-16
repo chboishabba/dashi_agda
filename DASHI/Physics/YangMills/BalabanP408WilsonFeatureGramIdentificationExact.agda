@@ -631,6 +631,77 @@ indexedPhysicalWilsonP33FloorFromNormalization data bondNormBoundAt cutoff =
       (ℚP.≤-refl
         (featureGramCost (finiteCalibration (featureAt data cutoff)))))
 
+------------------------------------------------------------------------
+-- Indexed transfer/curl weld.
+------------------------------------------------------------------------
+--
+-- This is the family-level bidi adapter.  It accepts the physical curl floor
+-- on the same cutoff witness and transports it through the exact square to
+-- the already-indexed P.408 Gram.  The calibration equality is explicit so
+-- a caller cannot change the feature carrier while retaining the scalar cost.
+indexedPhysicalWilsonCurlFloorToGram :
+  ∀ {Multiplier : Set}
+    (data : IndexedPhysicalWilsonP408Calibration Multiplier)
+    (cutoff : Nat)
+    (squareValue : PhysicalWilsonTransferCurlSquare Multiplier) →
+  calibration squareValue ≡ finiteCalibration (featureAt data cutoff) →
+  physicalFloor data * markedNormalizationAt data cutoff
+    ≤ curlFeatureCost squareValue →
+  physicalFloor data * markedNormalizationAt data cutoff
+    ≤ gramCostAt data cutoff
+indexedPhysicalWilsonCurlFloorToGram
+    data cutoff squareValue calibrationMatch curlFloor =
+  let
+    curlToTransfer :
+      curlFeatureCost squareValue ≤ transferFeatureCost squareValue
+    curlToTransfer =
+      subst
+        (λ value → curlFeatureCost squareValue ≤ value)
+        (sym (transferFeatureCostEqualsCurlFeatureCost squareValue))
+        (ℚP.≤-refl (curlFeatureCost squareValue))
+
+    toFeatureGram :
+      transferFeatureCost squareValue
+      ≡ featureGramCost (finiteCalibration (featureAt data cutoff))
+    toFeatureGram =
+      trans
+        (transferFeatureCostIsP408Gram squareValue)
+        (cong featureGramCost calibrationMatch)
+
+    toIndexedGram :
+      featureGramCost (finiteCalibration (featureAt data cutoff))
+      ≡ gramCostAt data cutoff
+    toIndexedGram = sym (gramCostIsFeatureAt data cutoff)
+
+    transferToIndexedGram :
+      transferFeatureCost squareValue ≡ gramCostAt data cutoff
+    transferToIndexedGram = trans toFeatureGram toIndexedGram
+  in
+  ℚP.≤-trans
+    curlFloor
+    (ℚP.≤-trans
+      curlToTransfer
+      (subst
+        (λ value → transferFeatureCost squareValue ≤ value)
+        (sym transferToIndexedGram)
+        (ℚP.≤-refl (transferFeatureCost squareValue))))
+
+indexedPhysicalWilsonCurlResponseToLiteral :
+  ∀ {Multiplier : Set}
+    (data : IndexedPhysicalWilsonP408Calibration Multiplier)
+    (cutoff : Nat)
+    (squareValue : PhysicalWilsonTransferCurlSquare Multiplier) →
+  calibration squareValue ≡ finiteCalibration (featureAt data cutoff) →
+  featureResponse (finiteCalibration (featureAt data cutoff))
+    ≡ literalSeamResponse (finiteCalibration (featureAt data cutoff))
+indexedPhysicalWilsonCurlResponseToLiteral
+    data cutoff squareValue calibrationMatch =
+  subst
+    (λ calibrationValue →
+      featureResponse calibrationValue ≡ literalSeamResponse calibrationValue)
+    calibrationMatch
+    (transferCurlSquarePreservesP408Response squareValue)
+
 indexedGramCostIsLiteralSeamCost :
   ∀ {Multiplier : Set}
     (data : IndexedPhysicalWilsonP408Calibration Multiplier) →
