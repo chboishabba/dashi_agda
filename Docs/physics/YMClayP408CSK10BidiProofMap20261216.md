@@ -211,6 +211,13 @@ status remains `partialPaid`/`openState`: the new route narrows the physical
 producer to a concrete span-identification plus relative-budget lemma, while
 the five-role Clay flags remain false.
 
+The indexed version is now explicit too: `CSK10IndexedWardFrameFamily` maps
+each same-object Ward certificate through `.wardFrame` into the common paid
+route. Thus the Ward candidate reaches the same intermediate object and the
+same GB1 receiver as TG141, TG142, and P33, without changing `D` at the route
+boundary. The indexed exact check confirms this preservation. The physical
+family inhabitation and uniform seam-span estimate remain open.
+
 ## Backward edge
 
 The GB1 receiver supplies the slow-witness asymptotic

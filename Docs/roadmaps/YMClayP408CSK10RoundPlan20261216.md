@@ -94,6 +94,15 @@ the coefficient mass and probe-variance budgets against the same literal
 `D=M+ε`. A Ward lower frame for unrelated elementary marks cannot discharge
 this field; the retained zero-response negative control demonstrates why.
 
+The route is now available at the indexed bidi boundary as
+`CSK10IndexedWardFrameFamily` in
+`../dashi_lean4/YangMills/CSK10/P408CSK10Indexed.lean`. Its projection uses
+the new `.wardFrame` forward route and preserves the index-local `D`, `E`, net
+delta, moving-mark residual, and normalization residual before the backward
+receiver. The exact route regression is
+[`check_ym_csk10_indexed_ward_frame.py`](../../scripts/check_ym_csk10_indexed_ward_frame.py).
+This closes the route-dispatch defect; it does not populate the family.
+
 ## Step-five compiler crosswalk
 
 The repository's authoritative five-role endpoint is
