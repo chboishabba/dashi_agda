@@ -112,6 +112,10 @@ literal `D`. The exact monotonicity regression is
 The negative control retains pointwise-positive but shrinking deltas, so this
 wrapper closes a quantifier defect without claiming uniform physical
 inhabitation.
+The uniform wrapper now projects through `.uniformWard`, so the shared paid
+route and its backward threshold consume `deltaG` itself rather than silently
+falling back to an index-local delta. A separate uniform residual budget is
+required at the same boundary.
 
 ## Latest PR owner audit
 

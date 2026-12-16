@@ -225,6 +225,11 @@ index-dependent positive delta from being misreported as a common group-level
 reserve. The exact uniformity check passes; the producer's physical fields
 remain open.
 
+The route projection also now consumes the common `deltaG` directly through
+`.uniformWard`; it does not merely prove a common lower bound while dispatching
+the backward receiver with index-local deltas. The moving-mark and
+normalization budget is required against that same common delta.
+
 ## Backward edge
 
 The GB1 receiver supplies the slow-witness asymptotic

@@ -26,17 +26,21 @@ for i in range(1, 10):
     D = Q(i + 2, 3)
     local_delta = Q(3, 5) + Q(i, 100)
     remainder = Q(1, 20 * (i + 1))
+    moving = Q(1, 100 * (i + 1))
+    normal = Q(1, 120 * (i + 1))
     net_delta = local_delta - remainder
     effective_cost = net_delta * D
     E = effective_cost + Q(1, 7)
-    rows.append((D, local_delta, remainder, net_delta, effective_cost, E))
+    rows.append((D, local_delta, remainder, moving, normal,
+                 net_delta, effective_cost, E))
 
-for D, local_delta, remainder, net_delta, effective_cost, E in rows:
+for D, local_delta, remainder, moving, normal, net_delta, effective_cost, E in rows:
     check(D > 0 and delta_g > 0)
     check(net_delta >= delta_g)
     check(net_delta * D <= effective_cost)
     check(delta_g * D <= net_delta * D)
     check(delta_g * D <= effective_cost)
+    check(moving + normal <= delta_g / 8)
     check(effective_cost <= E)
 
 # The negative control: pointwise positivity does not imply a common positive
@@ -53,11 +57,15 @@ for marker in (
     "structure CSK10UniformWardFrameProducer",
     "positiveDeltaG",
     "uniformNetDelta",
+    "uniformPaidResidual",
     "uniformEffectiveCostFloor",
     "uniformForwardFloor",
+    "uniformRouteAt",
+    "toPaidRouteFamily",
 ):
     check(marker in indexed_source)
 check("wardFrameVisibilitySuppliesEffectiveCostFloor" in bidi_source)
+check("| uniformWard (w : CSK10WardFrameVisibilityData)" in bidi_source)
 
 print(f"{checks} exact uniform Ward-producer checks PASS")
 print("one common deltaG is transported to every indexed D")
