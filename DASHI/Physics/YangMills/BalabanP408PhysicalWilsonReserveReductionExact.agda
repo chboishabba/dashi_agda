@@ -33,6 +33,7 @@ module DASHI.Physics.YangMills.BalabanP408PhysicalWilsonReserveReductionExact wh
 ------------------------------------------------------------------------
 
 open import Agda.Builtin.Equality using (_≡_)
+open import Agda.Builtin.List using (List)
 open import Agda.Builtin.Nat using (Nat)
 open import Data.Rational.Base as ℚ using
   (ℚ; 0ℚ; _+_; _-_; _*_; _≤_; nonNegative)
@@ -41,6 +42,8 @@ import Data.Rational.Tactic.RingSolver as ℚRing
 open import Relation.Binary.PropositionalEquality using (cong; subst; sym; trans)
 open import DASHI.Physics.YangMills.BalabanBoolean4BlockPoincareExact using (fourℚ)
 import DASHI.Physics.YangMills.BalabanClayT4PositiveDenominatorQuotientEndpointsExact as Quotient
+import DASHI.Physics.YangMills.BalabanBidiPhysicalTransferGapExact as Bidi
+import DASHI.Physics.YangMills.BalabanP33TerminalScaleGapPullbackExact as Pullback
 
 record PhysicalWilsonReserveCalibration : Set₁ where
   field
@@ -407,6 +410,93 @@ physicalScoreFeatureWeldGramReserveWithResidual data residual residualNonnegativ
   ℚP.≤-trans
     subtractBelow
     (physicalScoreFeatureWeldGramReserve data)
+
+------------------------------------------------------------------------
+-- Score-to-transfer terminal-consumer BIDI.
+------------------------------------------------------------------------
+--
+-- This is the route-specific hyperfabric join.  The score weld supplies the
+-- forward scalar Gram cost; the physical-gap inequality supplies the next
+-- edge; and the terminal/list receiver is retained on the same indexed
+-- family.  No score, mark, normalization, or cutoff may be replaced by a
+-- separately chosen witness.
+
+record PhysicalScoreFeatureBidiInput : Set₁ where
+  field
+    scoreAt : Nat → PhysicalScoreFeatureWeld
+
+    commonMassFloor : ℚ
+    commonMassFloorPositive : 0ℚ < commonMassFloor
+    residualAt : Nat → ℚ
+    residualNonnegativeAt : ∀ cutoff → 0ℚ ≤ residualAt cutoff
+    commonFloorBelowScoreReserve : ∀ cutoff →
+      commonMassFloor
+      ≤ delta (scoreAt cutoff) * markedNormalization (scoreAt cutoff)
+        - residualAt cutoff
+
+    terminalGapAt : Nat → ℚ
+    lossesAt : Nat → List ℚ
+    physicalGapAt : Nat → ℚ
+
+    transferChainAt : ∀ cutoff →
+      Pullback.GapTransferChain
+        (physicalGapAt cutoff)
+        (lossesAt cutoff)
+        (terminalGapAt cutoff)
+
+    strictLossBudgetAt : ∀ cutoff →
+      Pullback.discountedLossBudgetStrictlyAdmissible
+        (terminalGapAt cutoff) (lossesAt cutoff)
+
+    scoreGramBelowPhysicalGap : ∀ cutoff →
+      physicalScoreScalarGramCost (scoreAt cutoff)
+      ≤ physicalGapAt cutoff
+
+    backwardFloorAt : ∀ cutoff →
+      commonMassFloor
+      ≤ Pullback.pullBackGap
+          (terminalGapAt cutoff) (lossesAt cutoff)
+
+open PhysicalScoreFeatureBidiInput public
+
+physicalScoreFeatureToBidi :
+  PhysicalScoreFeatureBidiInput → Bidi.BidiPhysicalTransferGap
+physicalScoreFeatureToBidi data = record
+  { terminalGapAt = terminalGapAt data
+  ; lossesAt = lossesAt data
+  ; physicalGapAt = physicalGapAt data
+  ; transferChainAt = transferChainAt data
+  ; strictLossBudgetAt = strictLossBudgetAt data
+  ; commonMassFloor = commonMassFloor data
+  ; commonMassFloorPositive = commonMassFloorPositive data
+  ; forwardFloorAt = λ cutoff →
+      ℚP.≤-trans
+        (commonFloorBelowScoreReserve data cutoff)
+        (ℚP.≤-trans
+          (physicalScoreFeatureWeldGramReserveWithResidual
+            (scoreAt data cutoff)
+            (residualAt data cutoff)
+            (residualNonnegativeAt data cutoff))
+          (scoreGramBelowPhysicalGap data cutoff))
+  ; backwardFloorAt = backwardFloorAt data
+  }
+
+physicalScoreFeatureBidiForwardEdge :
+  (data : PhysicalScoreFeatureBidiInput) → ∀ cutoff →
+  commonMassFloor data ≤ physicalGapAt data cutoff
+physicalScoreFeatureBidiForwardEdge data =
+  Bidi.forwardFloorAt (physicalScoreFeatureToBidi data)
+
+physicalScoreFeatureBidiBackwardEdge :
+  (data : PhysicalScoreFeatureBidiInput) → ∀ cutoff →
+  commonMassFloor data
+  ≤ Pullback.pullBackGap
+      (terminalGapAt data cutoff) (lossesAt data cutoff)
+physicalScoreFeatureBidiBackwardEdge data =
+  Bidi.backwardFloorAt (physicalScoreFeatureToBidi data)
+
+physicalScoreFeatureBidiLevel : ProofLevel
+physicalScoreFeatureBidiLevel = conditional
 
 -- The receiver sees the literal marked denominator, not an unnamed surrogate.
 -- Keeping this projection explicit prevents a later producer from proving the

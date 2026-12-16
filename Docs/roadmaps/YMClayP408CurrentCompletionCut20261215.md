@@ -2474,3 +2474,11 @@ that its response/Gram slots are the same `E`, and that the actual `C <= 4G`
 comparison applies uniformly on the witness. The exact finite regression is
 included in `scripts/check_ym_bidi_wilson_middle.py`.
 
+The score branch now also has an explicit terminal-consumer constructor:
+`physicalScoreFeatureToBidi` takes one score weld per cutoff, a common reserve
+floor, the score-Gram-to-physical-gap edge, and the existing terminal/list
+receiver on that same family. Its forward projection composes
+`commonFloor <= delta*(M+epsilon)-residual <= response^2/C <= physicalGap`;
+its backward projection is the literal pullback floor. This is the completed
+score-to-transfer hyperfabric join, not a physical score admission theorem.
+
