@@ -2978,3 +2978,19 @@ the same-witness Wilson defect estimate, and (iii) transport this resulting
 physical energy reserve through the existing original-Wilson Gram identity
 while retaining the signed response residual.
 
+## P.33 total-Hessian versus original-Wilson Gram control — 18 December 2026
+
+The existing P.33 consumer must not be identified with the original-Wilson
+Gram merely because both are called physical Hessians.  The exact negative
+control [`check_ym_p408_total_hessian_not_wilson_gram.py`](../../scripts/check_ym_p408_total_hessian_not_wilson_gram.py)
+uses a mean-zero longitudinal side-four mode: its bond norm and divergence
+energy are positive, its flat Wilson curl is zero, and a Hodge/P.33 floor can
+hold only through the gauge/divergence term.  The same floor is false for the
+original-Wilson curl Gram.
+
+Accordingly the P0 producer must now expose one of two genuine same-object
+facts: the selected physical score is co-closed so the curl controls its norm,
+or the P.408 Gram is enlarged to include the gauge score and its moving-mark
+response.  The current original-Wilson Gram surface supplies neither fact;
+this control prevents a false promotion through the total-Hessian consumer.
+
