@@ -306,3 +306,13 @@ The next P0 implementation should attack these identifications on the actual
 source carrier. If all four are established, the existing indexed paid-route
 family and GB1 receiver close the bidi edge without another abstract inverse
 theorem.
+
+The formal contract for this weld is now
+`../dashi_lean4/YangMills/CSK10/P408CSK10P33Bridge.lean`. Its
+`CSK10P33SameObjectBridge` requires the P33 floor, transfer into effective
+cost, GB3 response domination, literal normalization, and both residual
+budgets; `featureData`, `paidRoute`, and `p33BridgeProducesSameWitness` then
+reuse the existing CSK10 middle and backward consumers. The contract is a
+precise acceptance surface, not an assertion that those physical fields are
+already inhabited. Its exact arithmetic/source regression is
+`scripts/check_ym_csk10_p33_bridge.py`.

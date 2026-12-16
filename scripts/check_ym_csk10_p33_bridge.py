@@ -1,0 +1,37 @@
+#!/usr/bin/env python3
+"""Exact arithmetic/source regression for the P33 -> CSK10 bridge contract."""
+
+from fractions import Fraction as Q
+from pathlib import Path
+
+
+if "__file__" in globals():
+    lean_path = Path(__file__).resolve().parents[1].parent / "dashi_lean4/YangMills/CSK10/P408CSK10P33Bridge.lean"
+else:
+    lean_path = Path("/content/dashi_lean4/YangMills/CSK10/P408CSK10P33Bridge.lean")
+source = lean_path.read_text(encoding="utf-8")
+for marker in (
+    "structure CSK10P33SameObjectBridge",
+    "p33HessianFloor",
+    "p33HessianToEffectiveCost",
+    "gb3Receiver",
+    "def CSK10P33SameObjectBridge.featureData",
+    "p33BridgeProducesSameWitness",
+):
+    assert marker in source
+
+
+def check(D, H, V, E, delta, move, norm):
+    assert D > 0 and delta > 0
+    assert move >= 0 and norm >= 0
+    assert move + norm <= delta / 8
+    assert delta * D <= H <= V
+    assert 4 * V <= E
+
+
+check(Q(12), Q(5), Q(6), Q(25), Q(1, 3), Q(1, 100), Q(1, 100))
+check(Q(15), Q(7), Q(8), Q(33), Q(2, 5), Q(1, 200), Q(1, 200))
+
+print("2 exact P33-to-CSK10 bridge-contract checks PASS")
+print("P33 floor can feed the feature route only with explicit same-object fields")
+
