@@ -1778,3 +1778,25 @@ repeatable discovery/regression gate, not a physical certificate: it cannot
 inhabit the missing Wilson-family reserve. The full `--dependents` replay also
 passes with only existing linter warnings. The helper change is committed in
 the sibling repository at `1ec371cc0`.
+
+## Physical Wilson crosswalk audit — 16 December 2026
+
+The repository does contain a genuine finite physical Wilson owner. In
+`BalabanP33PhysicalWilsonSignedGlobalExact.agda`,
+`PhysicalWilsonSignedLocal` supplies a plaquette-level physical lower bound
+and `physicalWilsonSignedGlobalThirteenTwentyFourths` assembles the signed
+Wilson Hessian defect. The selected-background producers convert literal
+plaquette-family inputs into that owner, and
+`BalabanP33PhysicalTerminalHessianCoercivityExact.agda` consumes it in the
+literal coupled Hessian floor. This route is therefore not missing
+"physical Wilson" in the broad sense.
+
+The remaining P.408 weld is narrower and is now checked by
+[`check_ym_physical_wilson_weld.py`](../../scripts/check_ym_physical_wilson_weld.py).
+The audit passes both source surfaces but fails closed on the absent typed
+identification from the Wilson Hessian to `SameWitnessGramCertificate`:
+the latter retains literal `M + epsilon`, moving residuals, and the actual
+`m^T C^dagger m` cost. No current term identifies that cost or its positive
+margin with the Wilson Hessian response. The audit is deliberately not a
+proof and does not alter either Clay flag; it prevents a finite Hessian
+certificate from being promoted as the same-witness seam estimate.
