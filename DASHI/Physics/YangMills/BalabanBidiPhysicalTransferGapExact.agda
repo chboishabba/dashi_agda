@@ -896,6 +896,19 @@ record GeometricDualVisibilityInput : Set₁ where
     dualNormSqBudgetAt : ∀ cutoff →
       dualNormSqAt cutoff
       ≤ GB3SameWitnessVisibilityFamily.commonNormalizationFloor base
+
+    -- Relative form required by the physical P0 weld.  An absolute bound by
+    -- the common floor is not enough when the marked normalization D tends
+    -- to zero along a hypothetical slow witness.  WT9/OD3 instantiate this
+    -- with the squared norm of the projected overlap test and D equal to the
+    -- literal M+epsilon normalization.
+    dualNormSqRelativeRate : ℚ
+    dualNormSqRelativeRatePositive : 0ℚ < dualNormSqRelativeRate
+    dualNormSqRelativeAt : ∀ cutoff →
+      dualNormSqAt cutoff
+      ≤ dualNormSqRelativeRate
+        * GB3SameWitnessVisibilityFamily.markedNormalizationAt base cutoff
+
     dualCostToGramAt : ∀ cutoff →
       dualCostAt cutoff
       ≤ GB3SameWitnessVisibilityFamily.gramQuadraticAt base cutoff

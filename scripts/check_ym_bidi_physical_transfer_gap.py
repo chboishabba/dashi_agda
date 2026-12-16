@@ -118,6 +118,35 @@ def check_ward_frame_relative_scaling() -> int:
     return checks
 
 
+def check_wt9_od3_relative_middle() -> int:
+    """Exact WT9/OD3 reduction with the literal marked normalization.
+
+    The overlap test contributes a pairing p, an effective Gram cost c, and
+    a test norm n.  The same-witness Cauchy inequality is p^2 <= c*n.  If
+    p >= alpha*D and n <= beta*D, then c >= alpha^2/beta*D.  This is the
+    precise relative middle needed by the bidi compiler; finite nonzero
+    visibility alone is intentionally not accepted as a uniform premise.
+    """
+    checks = 0
+    fixtures = (
+        (Fraction(1, 5), Fraction(7, 4), Fraction(11, 6), Fraction(2, 3)),
+        (Fraction(2, 7), Fraction(9, 5), Fraction(13, 8), Fraction(5, 4)),
+        (Fraction(3, 8), Fraction(5, 3), Fraction(17, 10), Fraction(7, 6)),
+        (Fraction(1, 4), Fraction(11, 6), Fraction(19, 7), Fraction(9, 5)),
+    )
+    for alpha, beta, D, slack in fixtures:
+        pairing = alpha * D + slack
+        norm_sq = beta * D
+        cost = pairing * pairing / norm_sq
+        assert alpha > 0 and beta > 0 and D > 0
+        assert alpha * D <= pairing
+        assert pairing * pairing <= cost * norm_sq
+        assert norm_sq <= beta * D
+        assert (alpha * alpha / beta) * D <= cost
+        checks += 5
+    return checks
+
+
 def main() -> None:
     for fragment in (
         "record BidiPhysicalTransferGap",
@@ -215,6 +244,9 @@ def main() -> None:
         "dualPairingCauchyAt",
         "dualReserveToCostAt",
         "dualNormSqBudgetAt",
+        "dualNormSqRelativeRate",
+        "dualNormSqRelativeRatePositive",
+        "dualNormSqRelativeAt",
         "dualCostToGramAt",
         "geometricDualToVisibility",
         "bidiCompilerLevel = machineChecked",
@@ -233,11 +265,13 @@ def main() -> None:
     overlap_checks = check_overlap_residual_route()
     gram_checks = check_overlap_gram_cost_route()
     ward_checks = check_ward_frame_relative_scaling()
+    relative_middle_checks = check_wt9_od3_relative_middle()
     print("route-neutral bidi contract: 72 structural assertions PASS")
     print(f"same-witness signed-response-to-gap weld: {weld_checks} exact rational checks PASS")
     print(f"OD3/OD4 overlap-residual order weld: {overlap_checks} exact rational checks PASS")
     print(f"TG141 m^T C^dagger m order weld: {gram_checks} exact rational checks PASS")
     print(f"Ward alpha^2/beta same-witness reduction: {ward_checks} exact rational checks PASS")
+    print(f"WT9/OD3 relative dual middle: {relative_middle_checks} exact rational checks PASS")
     print("forward and backward obligations share one indexed object")
     print("GB3 Gram -> conditional dual -> response chain is same-witness typed")
     print("physical forward inhabitant remains conditional; no Clay promotion")

@@ -1643,3 +1643,29 @@ the same P0 physical obligation. Both Clay flags remain false.
 ### Signed displacement window · 16 December 2026
 
 [CSK11–15](../physics/YMClayP408CollectiveSkew20261216.md) · The GB1 period admits earlier placements suppressing all bounded common seam tests simultaneously. Opposite jumps can defeat this at a prescribed center. Extensive score and population costs still prevent a physical margin. No new gate or promotion.
+
+## WT9/OD3 relative dual middle — 17 December 2026
+
+The weighted BC5 owner supplies the correct route-neutral physical middle. On
+the original periodic Wilson transfer, let `p` be the pairing of the literal
+overlap test with the centered seam response, `c` the resulting effective
+Gram cost, `n` the squared norm of that same test, and `D = M + epsilon` the
+literal marked normalization. The exact finite-dimensional implication is
+
+`p^2 <= c n`, `alpha D <= p`, and `n <= beta D`
+imply
+`(alpha^2 / beta) D <= c`.
+
+WT9 supplies the first inequality; OD3 supplies the same-witness pairing and
+the original two-arc normalization. The bidi module now exposes the required
+relative norm field explicitly. Its former absolute budget by the common
+normalization floor remains useful but cannot discharge this obligation when
+`D` is small.
+
+This is a genuine narrowing of the P0 weld, not a completion: the Wilson
+family still lacks a uniform `alpha > 0` visibility bound and a uniform
+`beta` test-norm bound for the complete moving-mark response. The finite
+overlap and slow-mode checks establish the algebra and show why finite-cutoff
+nonzero response cannot be promoted to a uniform relative reserve. The
+forward and backward edges therefore remain joined only conditionally, and
+both Clay flags remain false.
