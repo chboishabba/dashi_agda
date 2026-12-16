@@ -72,6 +72,9 @@ for marker in (
     "conditionalInsertionIdentity :=",
     "def CSK10UniformTypedPhysicalSpanProducer.toLegacyFamily",
     "def CSK10UniformTypedPhysicalSpanProducer.toLegacyProducer",
+    "theorem CSK10UniformTypedPhysicalSpanProducer.contradicts",
+    "CSK10IndexedGB1Receiver",
+    "receiver.contradicts (w.toLegacyProducer.toPaidRouteFamily)",
 ):
     assert marker in typed, marker
 

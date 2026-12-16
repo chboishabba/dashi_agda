@@ -575,6 +575,10 @@ typed family into `CSK10UniformPhysicalInsertionSpanProducer` and therefore
 into the existing indexed paid-route/GB1 consumer. The adapter preserves the
 literal `D`, response, residuals, and common `deltaG`; it does not create the
 typed physical witness.
+With an indexed `CSK10IndexedGB1Receiver`, the typed producer now reaches the
+existing `CSK10BidiIntermediate` contradiction through an explicit
+`contradicts` theorem. This closes the forward → middle → backward composition
+for the typed object; only inhabitation of its physical fields remains.
 
 The ordered-family surface now consumes this bridge directly. In
 `../dashi_lean4/YangMills/CSK10/P408CSK10Indexed.lean`,
