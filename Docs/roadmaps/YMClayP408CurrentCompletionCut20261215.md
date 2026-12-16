@@ -1982,3 +1982,26 @@ claim that this selected covector/feature response is the Wilson tangent used
 by the P.408 Hessian, with the same moving marks and normalization. The
 stationary-covector range proof cannot be promoted to that claim by itself.
 
+### Carrier-level crosswalk — 16 December 2026
+
+The current source sweep found no existing theorem that identifies the P.408
+overlap Gram with the Wilson Hessian. The two constructions are now located
+precisely:
+
+* `BalabanPath4SU2LiteralPlaquetteLiftExact.agda` and
+  `BalabanPath4SU2LiteralWilsonOperatorRieszExact.agda` place the Wilson
+  quadratic on the physical bond tangent carrier and identify it with the
+  squared plaquette-curl energy.
+* TG141 OG4/OG5 places `C` on the complementary-arc transfer-space feature
+  carrier, where `C` is the actual sum-transport Gram and
+  `m^T C^dagger m` is the optimized overlap response.
+
+The finite KKT pseudoinverse bridge proves the desired equality only after a
+typed map identifies those carriers and proves that the P.408 feature map is
+the Wilson curl/adjoint factorization on the same marked witness. No such map
+exists in the current source tree. Consequently the next exact producer is
+not a generic Moore--Penrose lemma: it must provide the transfer-feature to
+physical-curl map, its metric/intertwining equality, and the moving
+`D=M+epsilon` transport. Until then, the Wilson `1/32` floor and the OG5
+upper/receiver chain remain valid on different carriers and cannot be joined.
+
