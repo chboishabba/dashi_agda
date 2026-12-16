@@ -23,6 +23,8 @@ module DASHI.Physics.YangMills.BalabanP408SU2ConditionalFisherHessianExact where
 ------------------------------------------------------------------------
 
 open import Agda.Builtin.Equality using (_≡_)
+open import Agda.Builtin.List using (List; []; _∷_)
+open import Data.List.Base using (map)
 open import Data.Rational.Base using (ℚ; 0ℚ; _*_; _≤_; _<_)
 import Data.Rational.Properties as ℚP
 import Data.Rational.Tactic.RingSolver as ℚRing
@@ -104,4 +106,34 @@ conditionalFisherReserve data =
 
 conditionalFisherHessianLevel : Set₁
 conditionalFisherHessianLevel = SU2ConditionalPhysicalReserve
+
+------------------------------------------------------------------------
+-- Finite simultaneous-link assembly.
+------------------------------------------------------------------------
+--
+-- The local certificate is indexed by one conditional SU(2) fibre.  The
+-- original Wilson transfer uses a finite family of such fibres, so the
+-- first global transport is the literal sum over that same family.  This
+-- theorem does not replace the interacting conditional law or assert a
+-- cutoff-uniform floor; it removes the purely combinatorial gap between the
+-- component Fisher costs and the component Wilson Hessians.
+
+sumℚ : List ℚ → ℚ
+sumℚ [] = 0ℚ
+sumℚ (value ∷ values) = value + sumℚ values
+
+sumConditionalFisherEqualsWilsonHessian :
+  (certificates : List SU2ConditionalFisherHessianCertificate) →
+  sumℚ (map fisher certificates)
+  ≡ sumℚ (map hessian certificates)
+sumConditionalFisherEqualsWilsonHessian [] = refl
+sumConditionalFisherEqualsWilsonHessian (certificate ∷ certificates) =
+  trans
+    (cong (λ value → fisher certificate + value)
+      (sumConditionalFisherEqualsWilsonHessian certificates))
+    (cong (_+ sumℚ (map hessian certificates))
+      (conditionalFisherEqualsWilsonHessian certificate))
+
+sumConditionalFisherEqualsWilsonHessianLevel : ProofLevel
+sumConditionalFisherEqualsWilsonHessianLevel = machineChecked
 

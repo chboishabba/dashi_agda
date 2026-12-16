@@ -3148,3 +3148,18 @@ a frozen complement.  The remaining welds are consequently the full
 cutoff-indexed transfer, the physical P.33 projection, and the signed
 `M+epsilon` relative reserve on that same witness.
 
+## Finite simultaneous-link Fisher/Hessian assembly — 18 December 2026
+
+The local SU(2) Fisher/Hessian identity is now assembled over an explicit
+finite list of the same conditional Wilson fibres in
+[`BalabanP408SU2ConditionalFisherHessianExact.agda`](../../DASHI/Physics/YangMills/BalabanP408SU2ConditionalFisherHessianExact.agda).
+`sumConditionalFisherEqualsWilsonHessian` proves by exact list induction that
+the summed literal score Fisher cost equals the summed Wilson second
+variation; the companion Python regression passes 5 exact symbolic checks.
+
+This removes the finite-family bookkeeping gap without changing the law or
+discarding cross terms.  It does not yet prove the interacting martingale
+projection or a cutoff-uniform signed floor: those still require the same
+physical tangent, its P.33 projection, and the moving `M+epsilon` response
+budget on the full transfer.
+

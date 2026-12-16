@@ -84,7 +84,26 @@ local_hessian = sum((h * h * expected_hessian for h in components))
 check(local_fisher.subs(E_qi2, E_q0 / kappa) - local_hessian,
       "componentwise physical tangent Fisher/Hessian weld")
 
+# The finite simultaneous-link assembly is the literal sum over the same
+# conditional fibres.  This checks the algebra exported by the Agda family
+# theorem without replacing the interacting cross-term estimate by an
+# independent witness.
+family_kappas = sp.symbols("kappa0:4", positive=True)
+family_q0 = sp.symbols("q0_0:4", real=True)
+family_qi2 = sp.symbols("qi2_0:4", nonnegative=True)
+family_fisher = sum((family_kappas[i]**2 * family_qi2[i]
+                     for i in range(4)))
+family_hessian = sum((family_kappas[i] * family_q0[i]
+                      for i in range(4)))
+family_substitution = {
+    family_q0[i]: family_kappas[i] * family_qi2[i]
+    for i in range(4)
+}
+check((family_fisher - family_hessian).subs(family_substitution),
+      "finite simultaneous-link Fisher/Hessian sum")
+
 print(f"P408 SU2 conditional Fisher/Hessian weld: {checks} exact symbolic checks PASS")
 print("local result: literal Wilson score Fisher equals expected Wilson Hessian")
-print("remaining global step: cutoff-uniform simultaneous tangent/P33 projection and signed cross terms")
+print("family result: finite simultaneous-link sum preserves the same identity")
+print("remaining global step: cutoff-uniform P33 projection and signed cross terms")
 
