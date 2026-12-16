@@ -73,6 +73,13 @@ them into the admitted envelope. `paidForwardRouteContradictsBackward` then
 consumes that exact object. This prevents a route proof from silently dropping
 one residual before the backward comparison.
 
+The indexed P33 projection is `CSK10IndexedP33Family` in
+`../dashi_lean4/YangMills/CSK10/P408CSK10Indexed.lean`. Its `p33At` and
+`toPaidRouteFamily` definitions preserve the same selected response and
+normalization at each cutoff/volume/witness index. The P33 family itself is
+still a physical construction obligation, not a theorem inferred from the
+projection.
+
 The new bidi surface makes the remaining input precise. It must inhabit
 `CSK10SameWitnessData.forwardFloor` while preserving `sameNormalization`.
 Once the rate, remainder, and floor budgets meet their stated inequalities,

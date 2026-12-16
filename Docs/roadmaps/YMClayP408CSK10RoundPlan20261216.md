@@ -263,8 +263,12 @@ or normalizations between the two edges. The exact arithmetic regression is
 `scripts/check_ym_csk10_indexed_routes.py`.
 
 This closes a representation defect in the bidi architecture, not the
-physical theorem: the feature reserve and far-band share remain separate
-candidate producers, and at least one must still be proved uniformly.
+physical theorem: the feature reserve, far-band share, and direct P33 Hessian
+are separate candidate producers, and at least one must still be proved
+uniformly. The indexed P33 boundary is
+`CSK10IndexedP33Family` in `../dashi_lean4/YangMills/CSK10/P408CSK10Indexed.lean`;
+its `p33At` and `toPaidRouteFamily` projections preserve the selected
+background, response, normalization, and residuals at every index.
 
 ## Existing G2 construction: direction audit
 

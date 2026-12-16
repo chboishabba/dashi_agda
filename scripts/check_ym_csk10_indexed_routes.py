@@ -18,6 +18,9 @@ assert "structure CSK10IndexedPaidRouteFamily" in source
 assert "indexedPaidRouteFamilyContradictsBackward" in source
 assert "toPaidRouteFamily" in source
 assert "| p33 (w : CSK10P33ForwardData)" in lean.parent.joinpath("P408CSK10Bidi.lean").read_text(encoding="utf-8")
+assert "structure CSK10IndexedP33Family" in source
+assert "CSK10IndexedP33Family.toPaidRouteFamily" in source
+assert "indexedP33FamilyProducesSameWitness" in source
 
 
 def check_route(D, E, delta, move, norm, rate):
