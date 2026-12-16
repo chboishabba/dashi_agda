@@ -21,6 +21,7 @@ assert "| p33 (w : CSK10P33ForwardData)" in lean.parent.joinpath("P408CSK10Bidi.
 assert "structure CSK10IndexedP33Family" in source
 assert "CSK10IndexedP33Family.toPaidRouteFamily" in source
 assert "indexedP33FamilyProducesSameWitness" in source
+assert "p33HessianToResponse" in source
 
 
 def check_route(D, E, delta, move, norm, rate):

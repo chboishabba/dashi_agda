@@ -13,6 +13,7 @@ source = lean_path.read_text(encoding="utf-8")
 for marker in (
     "structure CSK10P33SameObjectBridge",
     "p33HessianFloor",
+    "p33HessianToResponse",
     "def CSK10P33SameObjectBridge.p33Data",
     "route := .p33 w.p33Data",
     "p33BridgeProducesSameWitness",

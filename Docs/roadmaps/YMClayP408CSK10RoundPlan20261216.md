@@ -314,8 +314,9 @@ theorem.
 
 The formal contract for this weld is now
 `../dashi_lean4/YangMills/CSK10/P408CSK10P33Bridge.lean`. Its
-`CSK10P33SameObjectBridge` requires the P33 floor, literal normalization, and
-both residual budgets; `p33Data`, `paidRoute`, and
+`CSK10P33SameObjectBridge` requires the P33 floor, an explicit Hessian-to-`E`
+response domination, literal normalization, and both residual budgets;
+`p33Data`, `paidRoute`, and
 `p33BridgeProducesSameWitness` then reuse the existing CSK10 middle and
 backward consumers. The contract is a precise acceptance surface, not an
 assertion that those physical same-object fields are already inhabited. Its
