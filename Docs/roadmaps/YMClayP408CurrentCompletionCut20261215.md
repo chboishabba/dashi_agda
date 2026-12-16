@@ -1692,3 +1692,18 @@ the complete Wilson-family estimate
 with literal `D = M + epsilon`, moving marks, and a common cutoff-uniform
 constant. They are therefore retained as supporting estimates and negative
 controls, not promoted as a new joiner. Both Clay flags remain false.
+
+## Same-witness Gram certificate — 17 December 2026
+
+The P0 middle is now isolated in
+[`YMClayP408SameWitnessGramCertificateExact.agda`](../../DASHI/Physics/YangMills/YMClayP408SameWitnessGramCertificateExact.agda)
+and exercised by [`check_ym_same_witness_gram_certificate.py`](../../scripts/check_ym_same_witness_gram_certificate.py).
+The object retains the literal `D = M + epsilon`, the moving-mark,
+normalization, collective, and ordered-limit residuals, and the same
+`mᵀ C† m`. The exact checker includes a rank-one Moore–Penrose example and a
+changed-normalization negative control.
+
+This is a real reduction of the weld, not a payment of the physical estimate:
+the remaining producer must still populate the certificate uniformly for the
+literal Wilson family. An absolute floor or a re-normalized surrogate is
+explicitly rejected.
