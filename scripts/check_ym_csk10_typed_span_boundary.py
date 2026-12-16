@@ -66,6 +66,8 @@ for marker in (
     "theorem CSK10TypedPhysicalSpanBridge.literalDIsMPlusEpsilon",
     "theorem CSK10TypedPhysicalSpanBridge.effectiveCostFloor",
     "theorem CSK10TypedPhysicalSpanBridge.gramQuadraticFloor",
+    "theorem CSK10TypedPhysicalSpanBridge.paidEffectiveCostFloor",
+    "theorem CSK10TypedPhysicalSpanBridge.paidGramQuadraticFloor",
     "remainderIdentity :",
     "deltaIdentity : delta = alpha ^ 2 / beta",
     "def CSK10TypedPhysicalSpanBridge.toRelativeData",
@@ -76,6 +78,7 @@ for marker in (
     "uniformPaidResidual : ∀ i",
     "theorem CSK10UniformTypedPhysicalSpanProducer.forwardFloor",
     "theorem CSK10UniformTypedPhysicalSpanProducer.literalDIsMPlusEpsilon",
+    "theorem CSK10UniformTypedPhysicalSpanProducer.paidGramQuadraticFloor",
     "theorem CSK10UniformTypedPhysicalSpanProducer.paidForwardFloor",
     "def CSK10TypedPhysicalSpanBridge.toLegacyBridge",
     "scoreInElementaryPlaquetteSpan :=",
@@ -117,6 +120,16 @@ for M, epsilon, D in literal_rows:
 # without the explicit same-object normalization equality.
 assert Q(2) != Q(7, 4) + Q(1, 2)
 
+# The residual remains attached to the literal Gram endpoint.  It cannot be
+# paid against E and then silently dropped before the backward comparison.
+paid_rows = (
+    (Q(1, 5), Q(1, 100), Q(1, 100), Q(12), Q(5)),
+    (Q(1, 5), Q(1, 120), Q(1, 120), Q(15), Q(7)),
+)
+for delta, moving, normalization, D, gram in paid_rows:
+    remainder = moving + normalization
+    assert delta * D - remainder * D <= gram
+
 # Pointwise positive local deltas do not imply a positive common delta.
 shrinking = (Q(1, 10), Q(1, 100), Q(1, 1000))
 assert min(shrinking) > 0 and min(shrinking) < Q(1, 100)
@@ -132,5 +145,6 @@ print("indexed common-delta and paid-residual arithmetic PASS")
 print("literal D=M+epsilon identity and nonnegative epsilon PASS")
 print("negative control: M and epsilon alone do not identify literal D")
 print("literal Gram quadratic alias and Ward floor PASS")
+print("paid residual remains attached to the literal Gram endpoint PASS")
 print("negative control: pointwise positive deltas need not be uniform")
 print("status: span route OPEN; no physical reserve promoted")
