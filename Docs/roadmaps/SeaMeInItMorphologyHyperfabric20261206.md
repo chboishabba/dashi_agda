@@ -875,3 +875,265 @@ The existing [differential transport owner](../../DASHI/Geometry/SeaMeInItDiffer
 The SMII analytic reference now exports the weak numerical subspace of C J_reg B, where C centres relative to the root; root-relative surface gain is distinct from raw translation. An exact kernel direction leaves every relative bone unchanged and hence the identical-rotation posed skeleton unchanged. Near-null path gains remain numerical bounds, not exact zero. The existing acquisition scorer consumes fixed-frame projected surface points and finite-domain Euclidean distances, with the exact squared-span difference remainder bounded by r^2 ||B_d||^2. The latter uses the common interval for both nonnegative quadratic increments, not a doubled endpoint budget. Twelve isolated tests passed (including prior acquisition controls); source hashes and extracted helper fingerprint matched. See SMII docs/roadmap/material_fibre_realisation_20261206.md in PR #77.
 
 Prior-art calibration: Matthew Loper, Naureen Mahmood, Javier Romero, Gerard Pons-Moll, Michael J. Black, SMPL: A Skinned Multi-Person Linear Model (2015), DOI 10.1145/2816795.2818013. Actual licensed shape modes, surface correspondence/visibility, capture-domain calibration and independent morphology acceptance remain open. No Agda kernel execution or physical acceptance.
+
+
+## 2026-12-09 — moving silhouette support and material addresses
+
+The existing [differential transport owner](../../DASHI/Geometry/SeaMeInItDifferentialTransportExact.agda) now includes finite maximum majorization, finite list support bounds, common nonnegative remainder interval difference, an explicit switching extremum counterexample to frozen address, and interior-point non-descent plus direct addressed augmentation sufficiency. These are written finite proofs, not kernel-checked real convex geometry.
+
+The SMII affine template support is a maximum of affine functions. For base maximizing mean slope a_* and nonnegative support gaps g_i, E(h)=max_i((a_i-a_*)^T h-g_i) lies in [0,R] with exact coordinate maximum R=max_i(r||a_i-a_*||-g_i) on the radius-r Euclidean ball. Pairwise remainder is at most R, not 2R. The existing acquisition planner now supports moving silhouette extrema, original ordered triangle barycentric addresses, and acquired calibrated orthographic foreground masks with byte provenance and explicit residual budgets. Exact foreground support uses row extrema rather than per-direction enumeration of every foreground pixel. The video owner no longer treats skeletal landmark bbox as independent silhouette evidence. Twenty isolated tests passed, including 500 attaining support-coordinate maxima, 600 mask direction comparisons, and actual synthetic mask/triangle selection. Source fingerprints matched. See SMII PR #77 roadmap for full contract, restrictions and measured results.
+
+Attribution: Aldo Laurentini, The Visual Hull Concept for Silhouette-Based Image Understanding (1994), IEEE TPAMI 16(2):150–162, DOI 10.1109/34.273735. Support determines the convex hull, not the full silhouette or interior surface. Remaining: real scan/DensePose address binding, actual pose/visibility and uncertainty calibration, full installed CLI and licensed body, independent morphology acceptance and Agda kernel. No real capture, manufacture or ISO acceptance.
+
+
+## 2026-12-09 — material-addressed UV-depth capture
+
+The [existing material-fibre owner](../../DASHI/Geometry/SeaMeInItMaterialFibreExact.agda) now proves homogeneous shared-edge coordinate agreement for arbitrary scalar vertex values, a coincident-embedding face collision, and three-corner perspective reopening with a common cleared depth factor. Positive-depth normalization and real numerical visibility are separate obligations. Prior art: Riza Alp Guler, Natalia Neverova, Iasonas Kokkinos, DensePose: Dense Human Pose Estimation in the Wild, CVPR 2018, DOI 10.1109/CVPR.2018.00762.
+
+SMII consumes original MaterialChart source identities, resolves DensePose-style part UVs without nearest fallback, ingests the original MAT schema with file and carrier hash checks, reopens calibrated undistorted perspective rays against the complete posed mesh, binds observed pixels and metric z-depth into the existing ScanObservation fitter, and rechecks fitted mesh visibility on both training and held-out captures. Eight isolated tests passed (including a nonzero sparse fit and an adversarial newly occluded fit), and the 20 preceding capture tests reran successfully. Synthetic 6/9/12 mm displacement recovered, unobserved vertex fixed, held-out max residual 3.15e-9 mm; no actual sensor accuracy inference. See SMII PR #77 material_fibre_realisation_20261206.md for exact source hashes, camera/atlas restrictions and diagram.
+
+Remaining: licensed/official atlas and actual body execution, explicit cross-carrier SMPL/SMPL-X correspondence, real registered RGB/depth observations, uniform UV/pose/visibility calibration, image-only inverse and independent morphology acceptance. Agda kernel and full installed suite not executed; real personal ROM and manufacture remain open.
+
+
+## 2026-12-09 — bounded calibrated RGB triangulation
+
+The [existing differential transport owner](../../DASHI/Geometry/SeaMeInItDifferentialTransportExact.agda) now includes denominator-cleared pixel expansion, monotone depth-scaled residual budgets, squared and stacked finite camera bounds, single-ray depth non-descent and a concrete nonzero stereo-baseline cleared-ratio separation. These finite Nat proofs are source-written; real perspective/SVD and numerical validity are separate obligations. Attribution: Richard Hartley and Peter Sturm, Triangulation (1997), Computer Vision and Image Understanding 68(2):146–157, DOI 10.1006/cviu.1997.0547.
+
+SMII uses exact perspective denominator clearing in a positive declared camera-depth domain, scales each camera block by pixel-error radius times upper depth, and encloses all feasible addressed points by a full-rank SVD ellipsoid. Independent camera groups feed the existing addressed sparse scan fit; all original pixel/depth and visibility gates are retained after fitting. Five new RGB tests plus eight addressed-capture and twenty prior capture/acquisition tests passed locally in isolated harnesses. Synthetic 3cm to 30cm camera separation changes the worst radius from 183.7277 to 18.3621mm at fixed pixel tolerance; a separate noiseless fixture recovers 6/9/12mm displacement without depth input. See SMII PR #77 roadmap for exact blobs and domain restrictions.
+
+Open: exact common address resampling or bounded UV stencil transport, real nominal-camera error and depth-domain calibration, cross-carrier correspondence and actual same-pose observations, independently accepted morphology, ROM and manufacture. No real sensor accuracy, interval certificate, complete installed suite or Agda kernel run.
+
+
+## 2026-12-09 — RTX material observation pullback and retained support
+
+Reopened actual RTX formal PR #1588 head a805e8ae2f1bf50a4ffeb2633017f8e5985083b7 (RTXFiniteVisibilityFrontierExact and RTXRetainedTransportChartsExact) and native PR #6 head 156b9c9ef02acdfa47448ab0c112dd848afbef9c (virtual_geometry.rs positive-depth box cone). The [existing differential transport owner](../../DASHI/Geometry/SeaMeInItDifferentialTransportExact.agda) now reuses the merged RTXLightTransportRefinementExact interface, rather than importing an unmerged specialist. It preserves the full ordered hit list given an omitted-miss witness, retains material identity ties, reuses weightedEnvelopeSound for the absolute stencil coefficient mass, composes sensor and projected residual budgets, and proves nonnegative finite cross-multiplied cone necessity. Real signed cone inequalities, determinant/plane enclosure and interval-safe machine correspondence are separate proof obligations; no Agda kernel run.
+
+SMII now transports mismatched UV stencils with exact reference offset d0 and sharp deformation remainder D||b-a||_1, retaining d0 in the depth-cleared perspective RHS. The actual original per-view addresses and pixel/depth constraints remain mandatory after existing sparse inverse. Optional swept visibility uses RTX-style candidate exclusion across the same D-domain and a target-plane volume bound plus image containment; no other candidate + strict non-grazing and in-frame margins suffice for conditional real-arithmetic visibility of that supplied opaque mesh. Numerical slack is not directed rounding. No full visibility promotion from unresolved candidates, external occluder or real camera error claims. The two new options retain the previous exact default and charge the additional full-face sweep. No new renderer dependency or SLR change.
+
+39 isolated tests passed (19 RGB/depth and 20 prior acquisition), 200 exact sharp stencil residual attainments, 200 noisy transported ellipsoids, 9300 independent ray comparisons with no hits in that random cohort plus 101 deliberate positive occlusion cases, 100 sampled admitted non-grazing geometries. Synthetic jittered four-camera recovery max vertex error .00302223mm, prior fourth vertex fixed. See SMII PR #77 material_fibre_realisation_20261206.md for exact hashes, numerical evidence, derivation and PlantUML. Remaining: real capture/cross-carrier correspondence, calibrated error and displacement envelopes, independent morphology, actual ROM and manufacture, interval-certified numerical proof and complete installed/kernel acceptance. Future performance must use genuine old/new support and hierarchy laws, not discard unresolved candidates or claim a runtime acceleration from a broad-phase candidate count.
+
+
+## 2026-12-09 — RTX RGB observer pullback and photometric capture
+
+Actual native donor dashiRTX #6 caea98a15453846c001cebe06c3b01a2791e7177:
+SpectralObserver/pull_detector, CIE and sRGB admission, PullIndex/PulledRow.
+Formal donor #1588 a805e8ae RTXTransportRepresentationExact relightDefect.
+The existing SMII differential owner adds finite detector-versus-canonical
+target collision, calibrated additional row sufficiency, illumination-scale
+collision and residual budget composition using weightedEnvelopeSound.
+No unmerged import or new generic renderer owner.
+
+SMII photometric_capture.py solves finite calibrated material-reflectance
+fibre [0,1]^n with linear detector bounds and target-specific LP dual
+box-support enclosures. For G rho<=h and lambda>=0, t^T rho<=lambda^T h
++sum max(0,t-G^T lambda); retains imperfect stationarity residual. Ideal
+sRGB preimages reject endpoint codes; material addresses reuse existing
+atlas/visibility and refuse unmatched stencils. Calibrated unshadowed
+Lambertian photometric stereo provides an SVD angular normal envelope
+separate from fullbright. 44 isolated tests passed (5 new); 185 synthetic
+fullbright samples, 137 unshadowed normal samples, max radius .844077
+degrees. No real camera/skin or morphology acceptance. Prior art:
+Woodham 1980 DOI 10.1117/12.7972479; Debevec, Hawkins, Tchou, Duiker,
+Sarokin, Sagar, Acquiring the Reflectance Field of a Human Face (2000),
+DOI 10.1145/344779.344855. See SMII roadmap for exact hashes and scope.
+Remaining: direct original-stencil conic geometry inverse, normal fusion,
+actual spectral/calibration and correspondence error, real capture,
+independent morphology, personal ROM/manufacture, interval and kernel
+acceptance. No native RTX invocation, SLR or CI.
+
+
+## 2026-12-09 — direct RGB/photometric mesh inverse
+
+The existing SMII differential owner now includes finite cleared-centroid
+and two-slope parameter recovery on a restricted fixed-xy nonnegative
+graph chart, a centroid-only collision, and an explicit free-tangent
+centroid+normal collision. Source-written, no Agda kernel check.
+Attribution: Kahl/Hartley, Multiple-View Geometry Under the L-infinity
+Norm (2008), DOI 10.1109/TPAMI.2007.70824; Park, Sinha, Matsushita,
+Tai, Kweon, Multiview Photometric Stereo Using Planar Mesh
+Parameterization (ICCV 2013). Continuous perspective and cross-product
+normal cone, SVD/float correspondence are separate analytic obligations.
+
+SMII direct_capture.py reuses original camera and photometric observation
+owners; fixed positive-depth perspective cone on each original stencil,
+nonlinear oriented face normal cone, declared displacement/regularization
+policy, bounded local dense SLSQP, independent original pixel/depth/
+visibility/normal holdout and existing deformation gates. No common
+anchor, matched sample roster or intermediate metric sphere. Training
+necessary tangent and camera rows yield conservative pairwise SVD
+coordinate bounds retaining weak directions and unobserved prior.
+51 isolated tests passed (7 new); distinct centroid-only tilt fixture
+rank 3->5 of 9, depth coordinate bound 100->16.71146mm, tangent
+coordinates remain prior-limited. 100 exact tangent collision controls.
+See SMII PR #77 roadmap for analytic derivation, numerical guard,
+source hashes, limitations, synthetic outcomes and PlantUML. No
+full installed/whole-body, real calibration, licensed model or kernel
+acceptance. Next: bounded sparse regional inversion, real calibrated
+appearance correspondence and actual independent morphology, personal
+ROM/manufacture. No SLR or CI.
+
+
+## 2026-12-09 — sparse regional direct capture and canonical matching
+
+Existing SeaMeInItSeparatorGlueExact.Glue.Reopen now has two original
+regional consumer-factor readbacks and shared-node specialization.
+Differential owner adds finite pulled observation + residual budget
+using weightedEnvelopeSound, separator sum ambiguity and reopening,
+necessary candidate-filter retention and conditional singleton identity,
+uniform appearance collision. No kernel run or continuous proof claim.
+Prior art: Paige/Saunders, LSQR: An Algorithm for Sparse Linear Equations
+and Sparse Least Squares (1982), DOI 10.1145/355984.355989.
+
+SMII PR #77 direct_capture now optionally uses regional_capture, constant
+width original face factors, globally shared vertex DOFs, column-scaled
+LSQR and sparse analytic Jacobian/Hessian trust-constr fallback; old
+holdout and deformation/visibility gates unchanged. Regional adjoint
+bound |t^T delta|<=2||w||_1+2 sum_v||t-B^T w||_(v,2) charges all
+separator residual and keeps unqueried prior. Caller supplies regions.
+This is sparse global solve with regional queries, not completed
+hierarchical Schur or real whole-body scale. appearance_correspondence
+uses calibrated canonical interval overlap and swept perspective
+necessary tests, only complete finite-roster singleton acceptance;
+unresolved candidates and duplicate claims retained, original UVRGBView
+and final inverse gates reused. No automatic raw-image feature detector,
+complete real roster or appearance calibration.
+
+62 isolated tests pass (11 new). Connected 144-vertex 242-face 16-region
+grid beyond prior dense cap, 63 shared vertices, 8550 augmented sparse
+nonzeros, scaled LSQR 542 iterations, heldout pixel gates pass. Same
+tilt fixture 100 -> 13.74689 mm depth bound, tangent prior unchanged.
+Four-camera shuffled colour samples matched from two calibrated
+illumination models; synthetic sparse reconstruction and ambiguity,
+100 swept truth-retention controls. See SMII roadmap for hashes, exact
+derivations, PlantUML and verification boundary. Remaining: actual
+hierarchical regional/whole-body qualification, image/atlas/camera/light
+acquisition and real independent morphology/ROM/manufacture, numerical
+and kernel acceptance. No SLR or CI.
+
+
+## 2026-12-09 — square-root coarse/fine regional inverse
+
+Inspected RTX native aa02671df1a7879f8a3fb5cacc4a50531d30bc81
+and formal f75d5ec184f33a0aff64a317cab5111f1b169745 roadmaps,
+including existing PositiveSchurExact. The proposed recursive
+optical refinement solve is not assumed available. Existing
+SeaMeInItSeparatorGlueExact adds SquareRootSchurExact rational
+orthogonal squared mass, cleared separator residual and fixed
+operator signed RHS correction using existing rational ring solver.
+Attribution: Demmel, Sommer, Cremers, Usenko, Square Root Bundle
+Adjustment for Large-Scale Reconstruction (CVPR 2021), DOI
+10.1109/CVPR46437.2021.01155. No kernel check, full matrix QR
+or numerical forward-error proof.
+
+SMII regional_schur.py implements fixed column-scaled augmented
+least-squares independent interior QR, disjoint actual row support
+check, matrix-free P A_s / A_s^T P separator LSQR, fixed-operator
+reusable factors and selective local readback; original full
+stationarity and candidate gates mandatory for fit_direct_capture.
+Opt-in regional_schur=True, explicit QR budgets. Active cones
+retain original sparse nonlinear solver (initialization only).
+No recursive separator, KKT condensation, persistent across-fit
+cache or operator-edit law claimed. Prior measurement bounds
+unchanged. 67 isolated tests pass, 150 dense RHS comparisons;
+144 vertices 432->189 global DOFs and iterations 542->287;
+324 vertices 972->465 and 741->412. Cold timings slightly slower,
+no speedup claim. See SMII roadmap for exact blobs, derivation,
+PlantUML and full numerical limitations. Remaining real whole-body
+and hierarchical qualification, raw-image/calibration evidence,
+independent morphology/ROM/manufacture and kernel acceptance.
+No CI or SLR.
+
+
+## 2026-12-09 — retained operator edits and atomic capture generation
+
+Existing SeparatorGlueExact.SquareRootSchurExact now contains rational
+edited-equation residual and projected correction residual identities,
+including the old residual; FixedInteriorReuse transports a validity
+premise on equality of actual interior blocks. Source written, kernel
+not checked; no continuous QR or machine residual theorem.
+
+SMII RegionalSchur(previous=...) compares actual ordered local CSR
+interior matrices, recompiles changed blocks, reuses unchanged QR and
+rebuilds new separator slices. Solve the NEW projected residual
+P'(b'-A'_s s0) for separator correction and reopen with new RHS;
+local edit can affect remote coordinates. SchurCaptureResident
+stages a new snapshot with reference/free/ownership identity and
+rescaled separator, publishes only after original full capture gates,
+exact unchanged A/scale/RHS skips separator LSQR. Active constraints
+still full nonlinear solve; full assembly/binding/visibility and
+readback remain, no recursive hierarchy or sublinear global work.
+Positive ridge yields algorithmic initializer bound
+||D(u-u*)||<=||A^T(Au-b)||/(D ridge), not physical uncertainty,
+float evaluation not interval-certified.
+
+71 isolated tests passed (4 new); 100 revised operators vs cold
+and dense solutions, actual edited 144-vertex fixture reuses 15/16
+blocks, iterations 328 cold ->274 retained, unchanged replay 0.
+Warm/cold max vertex discrepancy 1.23e-10mm in synthetic geometry,
+nonzero far-edge correction, failed holdout/QR budget leaves resident
+unchanged. See SMII roadmap for source hashes, visualization,
+actual timing samples and scope. Remaining recursive separator/
+support-local acquisition, demand-certified correction, condensed
+active constraints, actual whole-body runtime, raw image/calibration,
+real personal morphology/ROM/manufacture, kernel/installed acceptance.
+No CI, SLR or physical promotion.
+
+
+## 2026-12-09 — nested separator elimination and bounded warm correction
+
+Existing SeparatorGlueExact adds NestedMinimum composing two
+lower-bound and realizing-readback seams into a minimizing fine
+witness, FullResidualBudget adds finite omitted-component control.
+No Agda kernel run; real QR/norm/error theorem separate.
+
+SMII schur_refinement.py extends retained regional square-root Schur:
+project actual regional separator columns with local fill budget,
+recursively eliminate caller-supplied nested material ownership,
+reverse reopen and recheck original stationarity. Upper factors
+reused only on actual ordered CSR equality and surviving ID/owner
+agreement. Optional initializer_tolerance_m tries warm separator
+with new interiors then gradient-ranked 3,9,27,... restricted
+separator corrections; FULL original unscaled ridge residual bound
+required, otherwise ordinary coupled solve. Tolerance is numerical
+initializer error only, not anatomy or nonlinear optimum. All original
+gates retained; active cones still full nonlinear solve. No automatic
+hierarchy, compact complementary-row representation or local
+coefficient acquisition; full validation and global residual checks.
+
+78 isolated tests passed (7 new), 40 random nested dense comparisons.
+144-vertex fixture 432->189->69->0, 324-vertex 972->465->105->0
+separator coordinates with small root QR; max coordinate differences
+vs one-level <1.6e-11m. .002px edit larger fixture retains 35/36
+fine and 3/4 parent QR, rebuilds root. Bounded restricted nonzero
+admission only independent six-coordinate model; actual capture
+unchanged replay and exact tightening exercised. See SMII roadmap
+for hashes, timing limitations, fill, PlantUML and tests. Outstanding
+whole-body and support-local qualification, condensed nonlinear
+solve, real raw-image/calibration and actual personal morphology/
+ROM/manufacture, complete installed and kernel acceptance.
+No CI, SLR or physical promotion.
+
+
+## 2026-12-09 — compact complementary and separator panel rows
+
+Extend existing SeparatorGlueExact with rational PanelResidualExact
+cleared two-row split retaining the constant cross residual, and
+ConstantResidualMinimum finite Nat offset equivalence; no kernel run
+or complete numerical QR proof. SMII compact_schur.py applies packed
+Householder transforms to the existing thin Q and original local
+separator/RHS, retaining complementary coordinates. Additional tall
+panel QR keeps triangular rows plus coefficient-free residual norm.
+No small-coefficient dropping. Existing nested readback and original
+stationarity remain. New optional separator_row_mode in direct capture,
+default unchanged; active nonlinear solve unchanged. Upper reuse on
+actual coefficients, full panel acquisition remains. Nine isolated
+exact-source operator tests pass, NOT full capture. 324-vertex
+assembled operator root rows 5987->493, QR charges 2485134->644622,
+median nested solve .134284->.037321s (excluding fine factor and
+capture gates). 576-vertex assembled operator succeeds under same
+QR budget where previous two representations refuse. Full capture
+integration regression source written, unexecuted. See SMII roadmap
+for exact hashes, detailed metrics, independent synthetic fixture
+scope and PlantUML. No real morphology, whole-body qualification,
+ROM/manufacture, kernel or complete installed acceptance. Remaining
+support-local panel reuse, nonlinear condensation and actual capture.

@@ -148,3 +148,61 @@ reverseLocatedTwice : (p : LocatedMaterialPoint) →
   reverseLocated (reverseLocated p) ≡ p
 reverseLocatedTwice (locatedMaterialPoint p r) =
   cong₂ locatedMaterialPoint (reverseChartTwice p) (reverseResidualTwice r)
+
+
+-- DensePose part-UV reopening specializes the existing ordered material
+-- weights. Attribution: Riza Alp Guler, Natalia Neverova, Iasonas Kokkinos,
+-- DensePose: Dense Human Pose Estimation in the Wild, CVPR 2018,
+-- DOI 10.1109/CVPR.2018.00762. The finite algebra here is independent.
+-- Shared-edge chart representatives may have different face IDs but the
+-- same global vertex stencil. For an arbitrary scalar vertex consumer,
+-- the two edge representatives evaluate identically (homogeneous weights).
+weightedCoordinate : Nat → Nat → Nat → Weights → Nat
+weightedCoordinate a b c (weights u v w) = (u * a + v * b) + w * c
+
+sharedEdgeCoordinate :
+  (a b c d u v : Nat) →
+  weightedCoordinate a b c (weights 0 u v) ≡
+  weightedCoordinate b d c (weights u 0 v)
+sharedEdgeCoordinate a b c d u v =
+  cong (λ x → x + v * c) (sym (+-identityʳ (u * b)))
+
+-- Coincident embeddings do not imply material identity. Two distinct
+-- face IDs may carry the same affine coordinate representation.
+coincidentCoordinate : MaterialPoint → Nat
+coincidentCoordinate p = weightedCoordinate 1 2 3 (barycentric p)
+
+coincidentFaceCollision :
+  C.ConsumerNonDescentWitness coincidentCoordinate face
+coincidentFaceCollision =
+  C.consumerNonDescentWitness
+    (materialPoint 0 (weights 1 0 0) direct 0)
+    (materialPoint 1 (weights 1 0 0) direct 0)
+    refl (λ ())
+
+-- Perspective correction in cleared-denominator homogeneous coordinates:
+-- screen weight is proportional to material weight times camera depth.
+-- Multiplying each screen numerator by the other two depths gives the
+-- same common factor z0*z1*z2 for all three original material weights.
+-- Positive depths are needed for normalized recovery; no division or
+-- floating point visibility theorem is asserted here.
+swapDepthFactors : (x y z : Nat) → x * (y * z) ≡ y * (x * z)
+swapDepthFactors x y z =
+  trans (sym (*-assoc x y z))
+    (trans (cong (λ k → k * z) (*-comm x y)) (*-assoc y x z))
+
+perspectiveClearedReopening :
+  (w0 w1 w2 z0 z1 z2 : Nat) →
+  weights ((w0 * z0) * (z1 * z2))
+          ((w1 * z1) * (z0 * z2))
+          ((w2 * z2) * (z0 * z1))
+  ≡ weights (w0 * (z0 * (z1 * z2)))
+            (w1 * (z0 * (z1 * z2)))
+            (w2 * (z0 * (z1 * z2)))
+perspectiveClearedReopening w0 w1 w2 z0 z1 z2
+  rewrite *-assoc w0 z0 (z1 * z2)
+        | *-assoc w1 z1 (z0 * z2)
+        | *-assoc w2 z2 (z0 * z1)
+        | swapDepthFactors z1 z0 z2
+        | swapDepthFactors z2 z0 z1
+        | *-comm z2 z1 = refl
