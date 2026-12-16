@@ -1868,3 +1868,32 @@ identification of the conditional seam insertion with the original Wilson
 transfer. The moving marks and literal M+epsilon identity are necessary but
 not sufficient. No Clay completion flag is altered.
 
+### Operator crosswalk — 16 December 2026
+
+The source audit distinguishes three positive quadratic objects that must not
+be merged by notation:
+
+1. literalWilsonOperator and its physical tangent pairing, which supplies
+   the Wilson Hessian/coercivity floor;
+2. the selected-background KKT constraint Gram, whose exact quadratic form is
+   the norm of the constraint transpose applied to a multiplier;
+3. the P.408 overlap feature Gram and its Moore--Penrose cost
+   m^T C^dagger m.
+
+The existing files prove (1) and (2) on their respective carriers. No current
+theorem proves that (3) is (1), that (3) is (2), or that the P.408 insertion
+map is the Wilson Hessian applied to the selected physical tangent. The exact
+missing constructor must therefore provide, on one indexed family:
+
+* the state and mark maps;
+* the P.408 feature matrix C;
+* the Wilson tangent/Hessian operator H;
+* the insertion identity m = H h or an equivalent typed factorization;
+* the metric identity relating C to the Wilson/KKT carrier;
+* the pseudoinverse/range identity yielding the Gram reserve;
+* the literal moving-mark D = M + epsilon and all residual identities.
+
+Until these fields are inhabited, the Wilson floor cannot populate
+gramVisibilityAt or featureReserveAt. This is a genuine same-object operator
+construction, not a scalar inequality or a finite insertion check.
+
