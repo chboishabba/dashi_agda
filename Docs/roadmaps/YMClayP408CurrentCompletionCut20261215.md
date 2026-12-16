@@ -2595,3 +2595,25 @@ the terminal consumer; it does not manufacture the physical family.  A
 common positive reserve and the Wilson same-witness fields remain open, so
 both Clay flags remain false.
 
+## Real-Wilson terminal-consumer junction — 17 December 2026
+
+The real source-facing carrier now exposes the missing cross-boundary BIDI
+surface as `OriginalWilsonRealTerminalConsumerBidiInput` in
+`BalabanP408OriginalWilsonRealMarkedCarrierExact.agda`.  It accepts one
+indexed `P408TerminalConsumerInput` per cutoff and requires, separately:
+
+* equality of the terminal literal field with the physical field carried by
+  the real Wilson producer;
+* equality of the real physical gap with the P.33 witness floor; and
+* the existing original-Wilson seam response and `M+epsilon` reserve through
+  the embedded `OriginalWilsonRealTerminalBidiInput`.
+
+The derived `realTerminalConsumerForwardEdge`,
+`realTerminalConsumerMiddleIdentity`, and
+`realTerminalConsumerBackwardEdge` now form the literal forward → shared
+middle → backward join.  This removes the previous ambiguity between the
+generic transfer BIDI and the P.33 terminal consumer without identifying
+objects by equal norms alone.  It is an interface weld, not a physical
+producer: the field equality, gap equality, and the underlying uniform
+same-witness reserve remain the exact P0 obligations.
+

@@ -31,7 +31,8 @@ open import Agda.Builtin.Equality using (_≡_; refl)
 open import Agda.Builtin.Nat using (Nat)
 open import Data.List.Base using (List; []; _∷_)
 open import Data.Rational.Base using (ℚ; 0ℚ)
-open import Relation.Binary.PropositionalEquality using (cong; sym; trans)
+import Data.Rational.Properties as ℚP
+open import Relation.Binary.PropositionalEquality using (cong; sym; trans; subst)
 open import DASHI.Foundations.RealAnalysisAxioms
   using (ℝ; 0ℝ; 1ℝ; _+ℝ_; _-ℝ_; _*ℝ_; _≤ℝ_; _<ℝ_; mulOneʳ;
     +-identityʳ; *-comm; +-identityˡ; ≤ℝ-trans)
@@ -52,6 +53,10 @@ import DASHI.Physics.Foundations.CMP119AntigravityRealGibbsDensityPositiveExact 
 import DASHI.Physics.YangMills.YangMillsClayPinnedPhysicalCarriersExact as Physical
 import DASHI.Physics.YangMills.BalabanBidiPhysicalTransferGapExact as Bidi
 import DASHI.Physics.YangMills.BalabanP33TerminalScaleGapPullbackExact as Pullback
+import DASHI.Physics.YangMills.BalabanP33Path4SignedRemainderCoercivityExact as P33
+import DASHI.Physics.YangMills.BalabanP33PhysicalSU2FiniteCoordinatesExact as Coordinates
+import DASHI.Physics.YangMills.BalabanP33LiteralGaugeConstraintSecondVariationExact as Jets
+import DASHI.Physics.YangMills.BalabanP408WilsonTerminalConsumerBidiExact as Terminal
 import DASHI.Physics.YangMills.CompactLieProofLevel
 
 ------------------------------------------------------------------------
@@ -345,6 +350,92 @@ module _
         (terminalGapAt data cutoff) (lossesAt data cutoff)
   originalWilsonRealTerminalBackwardEdge data =
     Bidi.backwardFloorAt (originalWilsonRealTerminalBidi data)
+
+  ----------------------------------------------------------------------
+  -- Real Wilson -> literal terminal-consumer BIDI junction.
+  ----------------------------------------------------------------------
+  --
+  -- The generic transfer BIDI above and the P.33 terminal consumer are not
+  -- joined merely because their scalar floors have the same name.  This
+  -- record is the normalized cross-boundary object: one indexed terminal
+  -- consumer is required for every cutoff, and its literal field is tied to
+  -- the physical field carried by the real Wilson witness.  The only
+  -- quantitative premise is the explicit equality of the real physical gap
+  -- and the P.33 witness floor.  The original response remains attached
+  -- through `realBidi`; it cannot be replaced by an unrelated terminal jet.
+
+  terminalConsumerGap :
+    {Multiplier Plaquette GaugeIndex ConstraintIndex : Set} →
+    Terminal.P408TerminalConsumerInput
+      Multiplier Plaquette GaugeIndex ConstraintIndex → ℚ
+  terminalConsumerGap data =
+    P33.p33PhysicalFloor
+      * Coordinates.physicalSU2BondNormSq
+          (Terminal.TerminalBidi.literalField
+            (Terminal.bidi data))
+
+  record OriginalWilsonRealTerminalConsumerBidiInput
+      (Multiplier Plaquette GaugeIndex ConstraintIndex : Set) : Set₁ where
+    field
+      realBidi : OriginalWilsonRealTerminalBidiInput
+      terminalAt : ∀ cutoff →
+        Terminal.P408TerminalConsumerInput
+          Multiplier Plaquette GaugeIndex ConstraintIndex
+
+      -- The two records carry the same physical field, not merely equal
+      -- norms.  The real field carrier is supplied by the physical producer.
+      realPhysicalFieldAt : Nat → Coordinates.PhysicalSU2BondField4
+      terminalFieldIsRealPhysical : ∀ cutoff →
+        Terminal.TerminalBidi.literalField
+          (Terminal.bidi (terminalAt cutoff))
+        ≡ realPhysicalFieldAt cutoff
+
+      -- This is the scalar forward identification at the same witness.
+      realGapIsTerminalConsumerGap : ∀ cutoff →
+        physicalGapAt (realBidi) cutoff
+        ≡ terminalConsumerGap (terminalAt cutoff)
+
+  open OriginalWilsonRealTerminalConsumerBidiInput public
+
+  realTerminalConsumerForwardEdge :
+    ∀ {Multiplier Plaquette GaugeIndex ConstraintIndex : Set}
+      (data : OriginalWilsonRealTerminalConsumerBidiInput
+        Multiplier Plaquette GaugeIndex ConstraintIndex) → ∀ cutoff →
+    commonMassFloor (realBidi data) ≤
+      terminalConsumerGap (terminalAt data cutoff)
+  realTerminalConsumerForwardEdge data cutoff =
+    subst
+      (λ value → commonMassFloor (realBidi data) ≤ value)
+      (realGapIsTerminalConsumerGap data cutoff)
+      (originalWilsonRealTerminalForwardEdge (realBidi data) cutoff)
+
+  realTerminalConsumerBackwardEdge :
+    ∀ {Multiplier Plaquette GaugeIndex ConstraintIndex : Set}
+      (data : OriginalWilsonRealTerminalConsumerBidiInput
+        Multiplier Plaquette GaugeIndex ConstraintIndex) → ∀ cutoff →
+    commonMassFloor (realBidi data) ≤
+      Jets.literalTotalSecondVariation
+        (Terminal.TerminalBidi.literalVariation
+          (Terminal.bidi (terminalAt data cutoff)))
+  realTerminalConsumerBackwardEdge data cutoff =
+    ℚP.≤-trans
+      (realTerminalConsumerForwardEdge data cutoff)
+      (Terminal.terminalConsumerBackwardEdge
+        (terminalAt data cutoff))
+
+  realTerminalConsumerMiddleIdentity :
+    ∀ {Multiplier Plaquette GaugeIndex ConstraintIndex : Set}
+      (data : OriginalWilsonRealTerminalConsumerBidiInput
+        Multiplier Plaquette GaugeIndex ConstraintIndex) → ∀ cutoff →
+    Terminal.TerminalBidi.transferFeatureCost
+      (Terminal.TerminalBidi.square
+        (Terminal.bidi (terminalAt data cutoff)))
+    ≡
+    Jets.literalTotalSecondVariation
+      (Terminal.TerminalBidi.literalVariation
+        (Terminal.bidi (terminalAt data cutoff)))
+  realTerminalConsumerMiddleIdentity data cutoff =
+    Terminal.terminalConsumerMiddleIdentity (terminalAt data cutoff)
 
   -- No constructor is supplied for `OriginalWilsonRealTerminalBidiInput`.
   -- Its selected mark is interpreted through the fixed actual source
