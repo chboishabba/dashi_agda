@@ -1,0 +1,16 @@
+digraph G {
+ graph [rankdir=TB,bgcolor="white",pad=.24,nodesep=.28,ranksep=.4,labelloc=t,label="Five signed digits, three precision layers",fontname="DejaVu Sans",fontsize=20];
+ node [shape=box,style="rounded,filled",fillcolor="#eff6ff",color="#64748b",fontcolor="#172033",fontname="DejaVu Sans",fontsize=12,margin=".18,.12"];
+ edge [fontname="DejaVu Sans",fontsize=10,color="#475569",arrowsize=.75];
+ a [label="42\n(2, −2, 2)"];b [label="−40\n(0, 2, −2)"];c [label="50\n(0, 0, 2)"];z [label="0\n(0, 0, 0)",fillcolor="#dcfce7"];
+ {rank=same;a;b;c;z;}
+ a->b [label="×5, carry 2"];b->c [label="×5, carry −2"];c->z [label="×5, carry 2"];
+ log [label="L = log(1+f)\nIntegral Stirling change of basis\nFrobenius multiplies L by 5; inversion negates L"];
+ a -> log [style=dashed,label="phase address and log weight"];
+ q [label="Each signed carry q contributes exp(qL)\nRetained channels: 1, qL, q² gamma₂(L)",fillcolor="#dcfce7"];
+ h [label="Phase order ≥3: φ/25 divisible by 5\nContract the mapping fibre; retain the homotopy",fillcolor="#fef3c7"];
+ {rank=same;q;h;}
+ log->q;log->h;
+ r [label="Original marked receiver\nPull five-child fibres, restore eliminated boundaries\nReplay source and target constraints"];
+ q->r;h->r;
+}
