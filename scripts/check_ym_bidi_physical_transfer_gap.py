@@ -67,7 +67,10 @@ def main() -> None:
         "record SameWitnessSignedMarginFamily",
         "residualIdentity",
         "residualBudgetAt",
-        "signedMarginAt",
+        "effectiveCostAt",
+        "featureReserveAt",
+        "responseReceiverAt",
+        "sameWitnessSignedMarginAt",
         "sameWitnessCommonFloorPositive",
         "sameWitnessRelativeFloor",
         "bidiCompilerLevel = machineChecked",
@@ -82,7 +85,7 @@ def main() -> None:
     if "backwardFloorAt bidi" not in TEXT:
         raise AssertionError("backward edge is not retained in the pullback view")
 
-    print("route-neutral bidi contract: 50 structural assertions PASS")
+    print("route-neutral bidi contract: 53 structural assertions PASS")
     print("forward and backward obligations share one indexed object")
     print("physical forward inhabitant remains conditional; no Clay promotion")
 

@@ -783,12 +783,17 @@ record SameWitnessSignedMarginFamily : Set₁ where
       residualAt cutoff
       ≤ residualRate * markedNormalizationAt cutoff
 
-    -- The only remaining physical input: the complete signed response,
-    -- including moving marks and normalization, has this relative lower form.
-    signedMarginAt : ∀ cutoff →
+    -- The only remaining physical input is the same-witness Gram certificate:
+    -- this is the literal mᵀ C† m quantity, not a re-normalized surrogate.
+    effectiveCostAt : Nat → ℚ
+    featureReserveAt : ∀ cutoff →
       grossMargin * markedNormalizationAt cutoff
         - residualAt cutoff
-      ≤ signedResponseAt cutoff
+      ≤ effectiveCostAt cutoff
+
+    -- The existing backward-compatible receiver compares that same cost to E.
+    responseReceiverAt : ∀ cutoff →
+      effectiveCostAt cutoff ≤ signedResponseAt cutoff
 
 open SameWitnessSignedMarginFamily public
 
@@ -836,6 +841,16 @@ sameWitnessCommonFloorPositive data =
       (residualRate data)
       (commonNormalizationFloor data))
     positiveProduct
+
+sameWitnessSignedMarginAt :
+  ∀ {data : SameWitnessSignedMarginFamily} cutoff →
+  grossMargin data * markedNormalizationAt data cutoff
+    - residualAt data cutoff
+  ≤ signedResponseAt data cutoff
+sameWitnessSignedMarginAt {data} cutoff =
+  ℚP.≤-trans
+    (featureReserveAt data cutoff)
+    (responseReceiverAt data cutoff)
 
 sameWitnessRelativeFloor :
   ∀ {data : SameWitnessSignedMarginFamily} cutoff →
@@ -901,7 +916,7 @@ sameWitnessRelativeFloor {data} cutoff =
               - residualRate data * markedNormalizationAt data cutoff)))
         (ℚP.≤-trans
           responseLower
-          (signedMarginAt data cutoff))
+          (sameWitnessSignedMarginAt data cutoff))
   in
   ℚP.≤-trans
     scaledNormalization

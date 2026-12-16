@@ -90,8 +90,11 @@ residuals, and requires their explicit recomposition and budget. From
 `grossMargin * D - residual <= signedResponse`, a common witness normalization
 floor, and a residual rate strictly below the gross margin, the machine-level
 algebra derives one common positive floor. This is the precise M+epsilon weld;
-it does not populate `signedMarginAt`, which remains the actual L5.b/L5.c
-physical theorem on the original witness.
+its physical input is now exposed in the sharper form
+`grossMargin * D - residual <= mᵀ C† m <= signedResponse`. The first inequality
+is the actual same-witness Gram certificate; the second is the receiver. Neither
+is fabricated by the compiler, and both remain the L5.b/L5.c physical theorem
+on the original witness.
 
 
 
