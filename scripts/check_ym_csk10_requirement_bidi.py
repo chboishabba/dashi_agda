@@ -22,7 +22,10 @@ for marker in (
     "structure CSK10PhysicalBridge",
     "DIsLiteralMarkedNormalization",
     "residualBudget",
-    "relativeSignedBound : ∀ i",
+    "relativeCostBound",
+    "costToDual",
+    "dualToPhysical",
+    "theorem CSK10PhysicalBridge.relativeSignedBound",
 ):
     assert marker in source
 

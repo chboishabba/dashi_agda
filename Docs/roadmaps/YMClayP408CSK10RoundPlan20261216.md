@@ -440,6 +440,11 @@ quadratic `mᵀC†m` must first be bounded by the same-object conditional dual
 norm `‖g_J‖²`, which is then bounded by physical `E`. Any effective-cost floor
 that reaches `E` directly is now rejected by the formal surface.
 
+The signed-centering Lean surface was audited for the same bypass and repaired:
+its physical bridge now derives the signed forward bound through the Gram cost
+and conditional dual norm. The exact requirement regression checks the new
+chain while retaining the open-reserve negative control.
+
 The finite receipt
 [`check_ym_csk10_seam_span_bridge.py`](../../scripts/check_ym_csk10_seam_span_bridge.py)
 is a negative control against endpoint-additive substitution. It passes the

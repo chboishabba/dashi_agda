@@ -253,6 +253,11 @@ the same-object conditional dual norm `gNormSq`, and only then by the physical
 cost `E`. The direct `effectiveCost ≤ E` edge is derived from those two fields,
 so the route cannot bypass the physical receiver.
 
+The parallel signed-centering surface was tightened the same way: its
+`CSK10PhysicalBridge` now stores `relativeCostBound`, `costToDual`, and
+`dualToPhysical`; `relativeSignedBound` is a derived theorem rather than a
+direct physical premise.
+
 The exact receipt
 [`check_ym_csk10_seam_span_bridge.py`](../../scripts/check_ym_csk10_seam_span_bridge.py)
 replays the `L=2` insertion formula on a positive three-state kernel. Its
