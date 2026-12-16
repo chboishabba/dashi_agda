@@ -48,6 +48,7 @@ import DASHI.Physics.YangMills.BalabanKKTGramPseudoinversePositiveExact as Posit
 import DASHI.Physics.YangMills.BalabanSelectedVariationKKTMultiplierExact as Stationary
 import DASHI.Physics.YangMills.BalabanP33PhysicalSU2FiniteCoordinatesExact as Coordinates
 import DASHI.Physics.YangMills.BalabanP33PhysicalSU2MatrixCoercivityExact as WilsonMatrix
+import DASHI.Physics.YangMills.BalabanP33NonorthogonalPhysicalFrameExact as Frame
 import DASHI.Physics.YangMills.BalabanP408PhysicalWilsonReserveReductionExact as Reserve
 
 record WilsonFeatureGramCalibration (Multiplier : Set) : Set₁ where
@@ -77,6 +78,56 @@ record WilsonFeatureGramCalibration (Multiplier : Set) : Set₁ where
       physicalWilsonQuadratic ≡ KKT.stateNormSq tangent
 
 open WilsonFeatureGramCalibration public
+
+------------------------------------------------------------------------
+-- Existing physical-frame adapter.
+------------------------------------------------------------------------
+
+-- `NonorthogonalPhysicalFrame` is the repository's concrete route for an
+-- injective physical feature frame with an exact rational Gram inverse.  Its
+-- KKT constraint matrix is the transpose of the frame matrix.  This adapter
+-- fixes that orientation once, rather than making every P.408 producer
+-- repeat it informally.
+record PhysicalWilsonFrameWitness (Multiplier : Set) : Set₁ where
+  field
+    frame : Frame.NonorthogonalPhysicalFrame Multiplier
+    tangent : KKT.StateVector
+    tangentInAdjointRange :
+      Pseudo.AdjointRange
+        (Pseudo.fullInverseToPseudoinverse
+          (Frame.frameConstraintData frame))
+        tangent
+    literalSeamResponse : Pseudo.MultiplierVector Multiplier
+    featureResponseIsLiteralSeam :
+      Pseudo.constraintApply
+        (Pseudo.fullInverseToPseudoinverse
+          (Frame.frameConstraintData frame)) tangent
+      ≡ literalSeamResponse
+    physicalWilsonQuadratic : ℚ
+    physicalWilsonQuadraticIsTangentNorm :
+      physicalWilsonQuadratic ≡ KKT.stateNormSq tangent
+
+open PhysicalWilsonFrameWitness public
+
+physicalFrameToWilsonFeatureCalibration :
+  ∀ {Multiplier : Set} →
+  PhysicalWilsonFrameWitness Multiplier →
+  WilsonFeatureGramCalibration Multiplier
+physicalFrameToWilsonFeatureCalibration witness = record
+  { pseudoData =
+      Pseudo.fullInverseToPseudoinverse
+        (Frame.frameConstraintData (frame witness))
+  ; transferFeatureMatrix =
+      Rect.transposeRectangular (Frame.frameMatrix (frame witness))
+  ; transferFeatureMatrixIsKKT = refl
+  ; tangent = tangent witness
+  ; tangentInAdjointRange = tangentInAdjointRange witness
+  ; literalSeamResponse = literalSeamResponse witness
+  ; featureResponseIsLiteralSeam = featureResponseIsLiteralSeam witness
+  ; physicalWilsonQuadratic = physicalWilsonQuadratic witness
+  ; physicalWilsonQuadraticIsTangentNorm =
+      physicalWilsonQuadraticIsTangentNorm witness
+  }
 
 -- The adjoint-range premise is already available for the selected stationary
 -- covector.  Converting the full finite KKT projector to its pseudoinverse

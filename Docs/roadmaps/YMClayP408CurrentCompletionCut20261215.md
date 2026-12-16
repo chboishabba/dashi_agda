@@ -2126,6 +2126,12 @@ interface tightening, not a physical producer or a completion flag.
 The indexed compiler now derives `gramCostAt ≡ literalSeamGramCost` from
 that response equality, so the remaining inequality is explicitly about the
 literal seam Gram rather than a renamed feature cost.
+An adapter now consumes the existing
+`BalabanP33NonorthogonalPhysicalFrameExact` frame and constructs the P408
+calibration with `constraintMatrix = transpose frameMatrix` and the existing
+exact Gram inverse. The adapter closes only the projector/orientation plumbing;
+the frame, seam-response equality, moving normalization, and uniform reserve
+remain physical inputs.
 
 ### Existing spectral seed for the missing weld — 16 December 2026
 
