@@ -2257,6 +2257,13 @@ calibration equality, (ii) the curl-cost floor relative to `M + epsilon`, and
 (iii) the signed moving-mark residual budget. The new adapters are exact
 consumers of those fields, not placeholders for them.
 
+The concrete constructor `physicalFeatureCalibrationToTransferCurlSquare`
+also reuses the existing `p33AsConfiguredTangent` coordinate map. Thus the
+square no longer needs an independently supplied curl tangent, feature, or
+cost: for an actual calibrated P33 field those are definitionally the literal
+configured Wilson curl. Its remaining source-side premise is the exact energy
+equality between that curl norm and the calibrated Wilson quadratic.
+
 ### Bidi middle compiler — current continuation
 
 `BalabanP408PhysicalWilsonReserveReductionExact.agda` now exposes
