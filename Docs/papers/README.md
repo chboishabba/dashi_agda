@@ -1,5 +1,51 @@
 # Papers Index
 
+### Portfolio pass 67 — 13 December 2026
+
+Pass67 updates all confirmed lineages, current owners, exact local tests and proof ledger. Historical intake and collaborative ESD remain distinct.
+
+[Proof and source ledger](../proofs/Portfolio67EnergyAllocationGevreyTraceCycleWitness20261213.md).
+
+### Portfolio pass 66 — 13 December 2026
+
+Pass66 updates the confirmed portfolio, source evidence and [proof ledger](../proofs/Portfolio66SignedEnergyCircleProjectionCyclotomicTransversal20261213.md). Historical intake and collaborative ESD authority distinct.
+
+[Proof and source ledger](../proofs/Portfolio66SignedEnergyCircleProjectionCyclotomicTransversal20261213.md).
+
+### Portfolio pass 65 — 13 December 2026
+
+Pass65 advances all confirmed manuscript lineages; see [proof and source ledger](../proofs/Portfolio65DiffuseHelicityPhaseRepairRadixSaturation20261213.md). Historical external intake and coauthored ESD stay distinct.
+
+[Proof and source ledger](../proofs/Portfolio65DiffuseHelicityPhaseRepairRadixSaturation20261213.md).
+
+### Portfolio pass 64 — 13 December 2026
+
+Pass64 source and acceptance ledger tracks all confirmed manuscript bodies, canonical arithmetic/complexity drafts and actual specialist heads. Historical intake and collaborative ESD remain distinct.
+
+[Proof and source ledger](../proofs/Portfolio64CubicProjectionRamifiedFFTPlaneSaturation20261213.md).
+
+### Portfolio pass 63 — 13 December 2026
+
+Pass63 continues all confirmed manuscript bodies and the canonical specialist arithmetic/complexity drafts. Historical intake and collaborative ESD scope unchanged; see proof ledger.
+
+[Proof and source ledger](../proofs/Portfolio63CubicIncidenceMinimalCarryComponentReachability20261213.md).
+
+### Portfolio pass 62 — 13 December 2026
+
+Pass62 updates the full confirmed portfolio and specialist source map. [Proof and current source ledger](../proofs/Portfolio62EnergyResolvedWeightIncidenceCarry20261213.md). Historical YM source intake, external NS corpus and collaborative ESD remain distinct.
+
+[Proof and source ledger](../proofs/Portfolio62EnergyResolvedWeightIncidenceCarry20261213.md).
+
+### Portfolio pass 61 — 13 December 2026
+
+Pass 61 reconciles specialist YM/Paper11/Pleccative heads and actual portfolio mathematics; historical and collaborative boundaries preserved. No publication or kernel promotion.
+
+[Proof and source ledger](../proofs/Portfolio61EnergyAllocationRootSystemRamifiedSmith20261213.md).
+
+## Whole-manuscript scope — pass 55 (controlling scope)
+
+[Full manuscript inventory and source frontiers](WholeManuscriptScope20261212.md). All-papers covers every manuscript, numbered or independent, historical integrated/standalone and collaborative where authorised; Clay P0 priorities do not narrow the inventory. Check each owner and actual body, record stable sources explicitly, preserve publication disposition and external authority. No new paper numbering or theorem promotion.
+
 ## 6 December mathematical manuscript revision
 
 [Directional reconstruction and completeness note](ResidualDirectionalArithmeticManuscript20261206.md) is an unnumbered standalone review draft and the main mathematical case study of Paper 8. Paper 10 specializes its signed arithmetic; Paper 11's canonical owner carries the resource distinction. The full physical corpus sequence and historic integrated manuscript identity remain unchanged. No submission or promotion.
@@ -166,3 +212,41 @@ See [PaperFamilyReconciliation20261128.md](PaperFamilyReconciliation20261128.md)
 ## Independent working manuscript — Paper 11 (4 December 2026)
 
 - [Paper 11 — Global Compatibility, Constructive Recovery and Computational Resource Bounds](https://github.com/chboishabba/dashi_agda/blob/c90e0ab829cc0663544ef8504fc47e132239ec6c/Docs/papers/drafts/Paper11GlobalCompatibilityResourceBounds.md), a geometric investigation of P versus NP, owned by Agda #1548 and Lean #119. Draft only; no terminal theorem or kernel promotion. See the publication roadmap and controlling C/H/S ledger. The owner branch holds the canonical manuscript; do not create a divergent duplicate. Existing three-core submission and rendering priorities unchanged.
+
+
+### Canonical standalone owner continuation — pass 56
+
+- [Paper 11 canonical manuscript](https://github.com/chboishabba/dashi_agda/blob/7b89e100343b81863ad4e7b537e5305eee0025e9/Docs/papers/drafts/Paper11GlobalCompatibilityResourceBounds.md): direct source-level repeat-first bound 2^r(4(m-r)+6) prefix visits plus complete assignments, where r is repeated-variable count. Actual host-function campaign 261 fixtures/193032 probes, no whole literal clock or C1 closure. [Proof](https://github.com/chboishabba/dashi_agda/blob/7b89e100343b81863ad4e7b537e5305eee0025e9/Docs/proofs/PNPRepeatFirstPrefixBound20261213.md).
+- [Pleccative canonical manuscript](https://github.com/chboishabba/dashi_agda/blob/dd103b2cc0187c6c310dffcb89dd7fbce8e351f0/Docs/papers/PleccativeTrialecticDivisionWeld20261210.md): exact dual conductor fibres, every nontrivial conductor-k target lifts to 81 conductor-(k+1) characters; trivial target has one trivial and 80 conductor1 lifts. No canonical choice, kernel or original reel parity.
+
+Both specialist manuscript bodies were updated on their own branches, not copied into the portfolio. No merge or master mutation. Collaborative ESD remains read-only in this pass; other manuscript discovery is incomplete.
+
+### Portfolio pass 88 — 15 December 2026
+
+Pass88: all 15 portfolio identities reopened; fourteen editable Markdown bodies receive source-specific pass88, historical Eriksson–Balaban audit retained unchanged. Joint decimal action: exact orbit size 3^D, shared-history nested residue criterion, joint spectral annihilator and phase histogram. Reference 363 fixtures/9683 orbit states/24203 backward/14520 exact frequency comparisons and two negative controls. Guarded chronology, marked arithmetic base, Wilson physical margin and PNP whole-machine polynomial closure remain separate. Canonical specialist #1548 and #1590 retain separate ownership; no copied fork. External attribution and prior source acceptance boundaries retained. No native/kernel/CI, physical/Clay or typeset promotion.
+
+[Proof and scope](../proofs/Portfolio88JointDecimalSpectralTransport20261215.md).
+
+### Portfolio pass 90 — 15 December 2026
+
+Pass90: source audit of latest 35 PR records and seven heads, actual pass89 cyclotomic/digit lift, original #1548 paid-row/lazy interface, #1589 PM10–12 signed nonlinear stress. Fourteen editable portfolio bodies updated, historical YM source audit left unchanged. Sharp multi-depth wild defect rank, affine refusal-cylinder compression, conditional signed pairing. Exact checker:16 wild matrix fixtures/32 rank checks,1000 affine fixtures/120880 assignments,751 inconsistent,63 strict reductions. No new kernel/native/CI/typeset or Clay promotion; canonical specialist ownership retained, sibling inventory not exhaustive.
+
+[Proof and scope](../proofs/Portfolio90RetainedDefectAffineDemand20261215.md).
+
+### Portfolio pass 95 — 15 December 2026
+
+Pass95: verified current portfolio through pass94, pass92 actual oriented pants append/split and odd-coordinate Frobenius; pass93/94 actual arithmetic phase packets and direct terminal receiver with full original FM integration unexecuted. New original dual pants address complement and exact socle pairing/shifted adjoints, reflected Frobenius defect support. 15 depth pairs,9438 address checks,88572 dual basis checks,2340 packet adjoint checks,180 defect adjoint checks,30 negative controls. Fourteen editable portfolio bodies and two TeX counterparts updated; historical/collaborative ownership unchanged, specialists separate. No native/kernel/CI/typeset, absolute base, AP199, physical or Clay promotion.
+
+[Proof and scope](../proofs/Portfolio95DualPantsArithmetic20261215.md).
+
+### Portfolio pass 96 — source-charged Kummer/369 duality (15 December 2026)
+
+Portfolio96 reconciles the latest 45 open PR records, actual #1548 collective matching charge, #1589 PM16 limited original interacting block contraction, #1590 pleccative arithmetic and the existing #1567 Portfolio90/91/92/93/94/95 source. Reopened the original nonabelian Kummer (A_2) lattice and original 369 pants. Integral Gram determinant3 degenerates mod3, precisely hiding the original invariant line. Exhaustive all81 bilinear forms show every scalar S3-invariant form is singular. The sign-equivariant determinant pairing has two exact source probes and is perfect. The original even-degree cyclotomic socle is also reflection-odd; on the explicitly constructed auxiliary tensor, their charges cancel and yield a perfect diagonal-invariant form. This is NOT an actual cohomology/absolute-base, p5 FM, positive Hilbert, or original physical dynamical identification. New Agda source written and imported; exact connector checker 243 charged controls,189 Gram/readback controls,81-form full inventory (3 scalar,3 signed),19,602 tensor controls,484 dual-basis controls,5 integral assertions. Fourteen editable Markdown manuscript bodies plus two original TeX counterparts updated; no historical YM/ESD owner change; all specialist and Clay gates remain as prior; no workstation run, kernel, CI or typeset acceptance.
+
+[Proof and acceptance](../proofs/Portfolio96ChargedKummerDual20261215.md) · [Visual proof](../diagrams/Portfolio96ChargedKummerDual20261215.svg).
+
+### Portfolio pass 97 — actual integral cyclic H¹/discriminant weld (15 December 2026)
+
+Pass97: latest 40 open PRs audited with source-specific #1589 PM17–18 and #1548 collective matching guard. Original Kummer A2 integer G=U(T−I), detU=1, proves cyclic H¹=V/(T−I)V is *the same quotient* as A2 weight/root discriminant V#/V via (T−I)⁻¹. Original Bockstein (-1,-1) maps to v/3=(1,2)/3 with exact linking 2/3 modZ; original S3 cohom reflection is crossed J=−S T⁻¹ and ΔS=JΔ (not naive S). Source-reused C3 and integer matrix Agda owner imported; closed integral identities and 9-constructor finite lemmas source-written, kernel unrun. Exact checker 13+5766+3844+13122+66434+7+3 checks, local SymPy spot verification. Fourteen editable portfolio Markdown manuscripts plus two TeX counterparts, four indexes and roadmap updated; historical/collaborative authority unchanged. The original sampled FM qualification (270 rows + MEMBER) and bounded resource UNKNOWN remain distinguished; no p3→p5 syntomic or absolute-base comparison, YM B2/L5, PNP C1 or physical/Clay promotion.
+
+[Complete proof and tests](../proofs/Portfolio97IntegralDiscriminant20261215.md) · [Visual proof](../diagrams/Portfolio97IntegralDiscriminant20261215.svg).

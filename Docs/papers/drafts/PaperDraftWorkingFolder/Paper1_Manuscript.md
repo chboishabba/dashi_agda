@@ -1,5 +1,55 @@
 # DASHI: A Constructive Carrier Derivation Program for Physics-Unification Structures
 
+### Portfolio pass 67 — 13 December 2026
+
+Pass67 integrates actual inverse-energy sign allocation, conditional Gevrey product receiver, exact cubic nearest repair norm, cyclotomic trace Parseval, constructive SCC cycle witness and conditional physical retained floor. Native/physical/Clay acceptance remain separate.
+
+[Proof and source ledger](../../../proofs/Portfolio67EnergyAllocationGevreyTraceCycleWitness20261213.md).
+
+### Portfolio pass 66 — 13 December 2026
+
+Pass66 integrates full-interval signed energy budget, conditional finite Taylor receiver, nearest small-residual cubic phase repair, exact cyclotomic phase arithmetic and sharp independent-transversal saturation. TG107 physical transport and PNP universal acquisition open. Actual LILA 256-window CPU campaign inspected, poor ablation quality and new GPU gates retained.
+
+[Proof and source ledger](../../../proofs/Portfolio66SignedEnergyCircleProjectionCyclotomicTransversal20261213.md).
+
+### Portfolio pass 65 — 13 December 2026
+
+Pass65 integrates joint time-energy diffuse helicity domination, conditional spatial Gevrey receiver, branch-free first-Tits phase repair, fixed radix with depth-dependent twiddle, and common-span saturation. TG106 signed contact/structure factor open; LILA first full-width corpus refusal retained despite earlier scoped preflight. No physical or formal promotion.
+
+[Proof and source ledger](../../../proofs/Portfolio65DiffuseHelicityPhaseRepairRadixSaturation20261213.md).
+
+### Portfolio pass 64 — 13 December 2026
+
+Pass64 integrates common atomic energy budget, conditional spatial derivative receiver, literal cubic coercive projection, full finite ramified Fourier recursion and exact paired-plane absorption. TG100–101 and signed Hall advances preserved at original scope; 15-stage CORE host receipt for named 39879a6d inspected, no GPU admission.
+
+[Proof and source ledger](../../../proofs/Portfolio64CubicProjectionRamifiedFFTPlaneSaturation20261213.md).
+
+### Portfolio pass 63 — 13 December 2026
+
+Pass63 integrates quantitative energy-allocation stability, conditional spatial wall receiver, exact integral diagonal stabilizer of the literal cubic, minimal carry and exact rank-one SCC reachability. Analytic angle continuation conditional; physical endpoints and native/kernel gates remain separated. Committed host receipt inspected, no GPU permission.
+
+[Proof and source ledger](../../../proofs/Portfolio63CubicIncidenceMinimalCarryComponentReachability20261213.md).
+
+### Portfolio pass 62 — 13 December 2026
+
+Pass62 integrates energy-coordinate helicity atom cap, explicit F8 cutoff, literal minuscule 27 weight incidence, coherent ramified carry and simultaneous character affine-hull obstruction. Physical endpoints, native and formal gates remain separated; CORE operator host preflight reported on exact 423d9bf1, not GPU acceptance.
+
+[Proof and source ledger](../../../proofs/Portfolio62EnergyResolvedWeightIncidenceCarry20261213.md).
+
+### Portfolio pass 61 — 13 December 2026
+
+Pass 61 integrates the NS helicity allocation atom bound, conditional F8 cutoff, finite E6 torus weight recognition and actual ramified Smith carry constraint. Specialist YM/Paper11, native and external authority gates remain open. Historical integrated manuscript disposition preserved.
+
+[Proof and source ledger](../../../proofs/Portfolio61EnergyAllocationRootSystemRamifiedSmith20261213.md).
+
+## 13 December — portfolio pass 57
+
+[Source-specific proof ledger](../../../proofs/Portfolio57FrequencyStableSourceSelection20261213.md): actual scalar short-slab F8 frequency-stable differentiated hierarchy and wall L²-time tail; mixed-helicity common dissipation concentration; full trinification commutant and cubic contractions; same-source GNS commutant density; ramified imaginary dual alias and minimum-norm residual. YM #1589 1dd71063 unchanged: full signed periodic response remains open. Historical YM intake and collaborative ESD stable. Canonical PNP and pleccative follow-up separately; no new physical/complexity flags, native/CI/kernel or typeset acceptance. Sibling manuscript discovery incomplete.
+
+## 13 December — portfolio pass 56
+
+[Source-specific proof and acceptance ledger](../../../proofs/Portfolio56SourceTraceSectorPhase20261213.md): original NS high-tail/dissipation concentration; F8 sharper trace; original finite GNS label obstruction; literal 27 central Hom and cubic selection; actual symbolic Yukawa CP-odd invariant; ramified conductor pullback; current YM electric bridge and PNP partial prefix reconciled. All numbered and identified standalone lineages retain their respective scope. Classical attribution, no new kernel/native/CI, no physical or complexity promotion. Collaborative ESD not modified; other-repo discovery incomplete.
+
 Subtitle: Ultrametric Carrier Geometry, Projection-Defect Semantics, and
 Mechanized Closure Frontiers
 
@@ -17,6 +67,70 @@ constructive mathematics; formal methods.
 The analytic extension gives stable relative reconstruction, same-transfer spectral exclusion, source-specific continuum defect bounds and a logarithmic action threshold; the contextual composition theorem separates endpoint equality from actual cost equality. These are conditional on their stated carriers and source estimates.
 
 ## 1. Introduction
+
+### Current source reconciliation — portfolio pass 54 (12 December 2026)
+
+**Pass 54 — actual retained projection (BA98).** The specialist pays the topology-specific conditional score remainder on its admitted growing weak-coupling prefix, including rough roots and the full physical volume. On the same short law, P=E[.|H], x=rho-1, y=F-EF: <x,y>=<Px,Py>+<(I-P)x,(I-P)y>, chi=||Px||²+|| (I-P)x ||². Because the original endpoint likelihood is measurable given H,B, the actual residual u=E[F|H,B]-PF pairs only with rho-E[rho|H]. Thus BA98 steel.3–4 sharpen to sqrt(2||F||_infty epsilon_F (chi-||Px||²)), preserving the admitted volume payment. The common retained signed score is still unpaid; no uniform sign, physical gap or extra criterion. [Actual BA98](https://github.com/chboishabba/dashi_agda/blob/2f38ea2ac07f37594cd5f323725d9ec2fc223974/Docs/physics/YMClayTerminalPeriodicThermalMarkWeld20261207.md).
+
+**Pass 54 — original bank forward support and coverage.** The actual #1548 head adds a reversible future-owner overlap probe to the root-guarded dense bank. On acquired explicit remaining masks, a candidate must have a disjoint alternative in every other owner and their compatible-mask union together with the candidate must cover all unpaid original rows. Repeated deletion preserves each actual exact-cover completion by induction; empty owner certifies prefix refusal, nonempty fixed point is not a witness. Three owners choosing one of two singleton rows survive yet have no completion. Conditional polynomial sweep cost on explicit masks does not pay discovery, literal reversible clock or universal trial count. No native integration/default promotion; C1 open, C2 partial, H1/H2/S1 open. [Original machine](https://github.com/chboishabba/dashi_agda/blob/69fa01b650cb1928e00e41e221c5520308a61fdc/scripts/check_pnp_canonical_dense_search_20261210.js). [Canonical Paper11](https://github.com/chboishabba/dashi_agda/blob/69fa01b650cb1928e00e41e221c5520308a61fdc/Docs/papers/drafts/Paper11GlobalCompatibilityResourceBounds.md).
+
+### Current source reconciliation — portfolio pass 53 (12 December 2026)
+
+The original shared-half likelihood comparison and all-six-orientation Haar divergence cancellation leave the complete signed residual bulk response. New portfolio identity on the actual two-period law: e_i=<i,A_E i>/lambda_i^l, p_i=lambda_i^T/Z_T, s2=sum p_i², long-short=sum_i(p_i²/s2-p_i)e_i. For s2>1/2 this is sum over i>0 of alpha_i(e0-e_i), alpha_i=p_i(1-p_i/s2)>=0, total alpha<=1-sqrt(s2); weighted diagonal variance<=actual short-history variance. This is not a positive excited-history law, uniform physical contrast bound or mass gap. WholeCut §§66–67 exact forward Schur and actual finite pi-mode two-period signed curvature demonstrate why negative separate marginal coefficients do not sign winding response. [Thermal](https://github.com/chboishabba/dashi_agda/blob/50eedb3220ca9c7b5625269cfd1e44073461cef3/Docs/physics/YMClayTerminalPeriodicThermalMarkWeld20261207.md); [WholeCut](https://github.com/chboishabba/dashi_agda/blob/50eedb3220ca9c7b5625269cfd1e44073461cef3/Docs/physics/YMClayAllDepthOrthogonalGeneratedWholeCut20261204.md).
+
+The actual original binary contrast receiver now uses conditional positive parent mass, exact integer joint bounds, and additive zero-axis cell intervals; no root inhabitation is assumed. New portfolio count-aware hull extends the same per-cell axis to each designated count j<=K and merges via truncated Minkowski extrema. Exact relaxed extrema, not a filled feasible interval; disjointness certifies exclusion only. Fixed cap merge quadratic in K, balanced update logarithmic in cell count; observer/discovery/bit costs and uniform productive acquisition unpaid. [Actual binary receiver](https://github.com/chboishabba/dashi_agda/blob/b232df8d8b550e5b23d2310c2ebd8174cf8db27f/scripts/check_pnp_binary_support_endpoint.py); [joint arithmetic](https://github.com/chboishabba/dashi_agda/blob/b232df8d8b550e5b23d2310c2ebd8174cf8db27f/scripts/pnp_binary_joint_bounds.py).
+
+### Current source reconciliation — portfolio pass 52 (12 December 2026)
+
+TG46–54 now gives exact signed stationary endpoint/connected scale transport, favourable single-plaquette Mehler drift but gapless fixed-local quadratic infrared response. New portfolio packet extension: v_n=P^(-n)f,w_n=P^n f on admitted stationary soft band, z_n=v_n w_n-||f||², E_n=<B,F_n z_n>, C_n=C-E_n, C_(2n)-C_n=E_n-E_(2n). The exact correction ||z_n-(f²-||f||²)||_1<=4(cosh(na Omega)-1)||f||² pays second-order packet distortion conditional on score norm, not signed extensive loss. Distinct periodic topology retains actual return arc; post-marginal interpolation removes conditional affinity penalty but complete signed two-seam covariance remains unpaid; winding absolute-product suppression fails on admitted slow seam calendar. No stationary/thermal exchange or terminal promotion. [Actual bridge owner](https://github.com/chboishabba/dashi_agda/blob/5d7e7f152821eec46200ecd83cd7e13955ee8f46/Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md); [thermal owner](https://github.com/chboishabba/dashi_agda/blob/5d7e7f152821eec46200ecd83cd7e13955ee8f46/Docs/physics/YMClayTerminalPeriodicThermalMarkWeld20261207.md).
+
+**Paper 11 — actual bank converse, literal macro clock and early root guard (specialist #1548 +39 commits).** Four actual flags 7,2,3,1: rowPaidComplete/carryComplete converse source-written on original bank, success iff original owner tuple pays row once. Actual trial macro T=2(R+1)(a+1), rollback one transition less at selected wire address a and R original rows; navigation O(B(A+1)) for wire extent B and A trials, total acquisition O((R+1)(B+1)(A+1)) under well-formed traversal, not universal A bound. 350 exclusive-owner fixtures,4879 full tuples,2347 trials,1997 restores,2941874 transitions,350 cap pairs. Old canonical DFS right-associated conjunction of n distinct variables, root false checked only by final pin, exactly 2^n final trials, original bit length (3n²+15n-6)/2. Inhabited superpolynomial counterfamily to fixed policy, not arbitrary-machine lower bound or S1. Early original root-output flag0 rejects false root at first trial, preserves original occurrence ABI and final pin, no extra oracle. This family now exactly 8n-3 owner trials; n10 31724->77, final trials1024->1 (owner oracle, not literal steps); n4 actual raw literal transitions37039356->11232966, trials284->29. Actual guarded table458 active/297 symbols/136026 rules, old129195, opt-in;185 raw cases same outcomes (23 witness/15 EMPTY/147 malformed),219 trials127 rollbacks,8643060 total transitions vs old11554656,185 exact cap pairs. C2 partialPaid, complete canonical start/preparation/traversal/rollback/publication induction and kernel still required; C1 uniform arbitrary nonlinear productive selection open. H1/H2/S1 unchanged, D=1440 max(1,p)^2. [Actual terminal owner](https://github.com/chboishabba/dashi_agda/blob/2bc58097e7570d4b09a9ead62bee77773ccd45f0/Docs/proofs/PNPDenseBankRootGuardTerminal20261212.md); [canonical Paper11](https://github.com/chboishabba/dashi_agda/blob/2bc58097e7570d4b09a9ead62bee77773ccd45f0/Docs/papers/drafts/Paper11GlobalCompatibilityResourceBounds.md).
+
+**Partial footprints and genuine carry ports.** Common-phase row retirement with selectors retains original bundles and exact cover bijection; independent projected factors sum expenses, no Cartesian history enumeration. Connected nonduplicate distinct-footprint g12 incompatible family 8191->26 total events,3098159->11535 logical work; positive overhead regression 5277->12939. Corrected nested allowance bug (undefined default pay argument caused NaN), reran; six original dense +12 row-renamings requireSplit root all one factor,18 skips, 1.07/1.55/1.48% aggregate overhead. No dense gain. Actual interacting normalized signed rows lift exact-one seam to b0=0,bm=1,b_(i-1)+l_i=b_i Boolean; unique carry extension by prefix sum, not parity. Local factor (b_(i-1),l_i,not b_i) exact-one. Wide genuine seam n8..256 raw width6 refusal, carry width2 positive/3 negative; n256 positive769 original rows/1024 cols,255 carries,511 pivots,5098 evaluations,893146 work. Negative1131845, public UNKNOWN; no portable UNSAT receipt. One-interface width3 direct chart cheaper than port compilation; all six original dense root carry width10 refuses (first encountered width11, not optimum); normalized periodic +1.39%, root carry +11.35% aggregate, no default promotion. Discovered width conditional polynomial, not general low-width or uniform C1. Reported 600 partial-footprint sources/232978 assignments and 600 normalized/carry sources/228720 assignments,43688 carry relation controls, native/kernel unrun. [Partial footprint](https://github.com/chboishabba/dashi_agda/blob/2bc58097e7570d4b09a9ead62bee77773ccd45f0/Docs/proofs/PNPPartialFootprintPorts20261212.md); [Interacting carry ports](https://github.com/chboishabba/dashi_agda/blob/2bc58097e7570d4b09a9ead62bee77773ccd45f0/Docs/proofs/PNPInteractingPhaseCarryPorts20261212.md).
+
+### Current source reconciliation — portfolio pass 51 (12 December 2026)
+
+TG31–45 distinguishes the surviving centered soft half-cylinder score from the removable TG28–30 contact, gives complete unequal-arc fixed-frame loss derivatives and actual two-sided stationary intensity transport, but neither local angular signs nor the extensive pressure/fourth-moment budgets settle B2. New portfolio extension on the SAME stationary reversible P: for real f in [exp(-a Omega),1] spectral band, v=P^(-n)f on that band only, E[v_-v_+|X0]=f². Thus the original score response equals E[E[B|X_-n,X_n] v_-v_+] without choosing an eigenbranch. The conditional innovation d=P^n(v²)-f²>=0 has E d<=(exp(2na Omega)-1)||f||²; replacing v endpoints by f costs at most ||B||inf(exp(2na Omega)-1)||f||². This is not uniform for the extensive score, not a periodic identification or strict physical loss. See Paper3 for complete derivation and tests. [Actual TG31–45](https://github.com/chboishabba/dashi_agda/blob/f6b92c1aa83b9bb6480d381b0ca91e43f79a92ca/Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md).
+
+**Paper 11 — joint capacity, scoped slack budgets and exact witness-only footprint quotient (specialist #1548 +22 commits).** Weighted matching on projected pairs with original parallel triple IDs and signed third-row target W gives dual sum L; L>W excludes, L=W retires positive slack. Actual repeated-posting capacity family defeats pair support: 16/16 empty across gauges, 4824 forced-pair checks; 1000 random sources, 3000 weighted comparisons, 215 dual EMPTY/358 WITNESS/427 UNKNOWN. Original raw dense generator weighted and zero-weight arms both 3/6 original order, both 0/72 coordinate relabels, no weighted gain. Scoped dual nonnegative slacks sum to B=W-L on every actual completion; subtract on selection, restore LIFO, max (not sum) over three partition-minimum row budgets. Actual opt-in mode10 attachment reports six original dense CNFs baseline 25796909 ->32452842 scoped work, so regression. Distinct delayed source-global matching pull after node128 yields 3151318 aggregate, k64t0 13399388 ->378853, but all 12 row-relabelled controls zero shortcuts and aggregate 28748805 ->32552558 regression. Do not treat global witness as current local suffix or claim robust gain. Exact live-row common cancellation and equal paid-mask phase bundles give identical original suffix relation; safe for existential witness consumer only, not history/counting; memo only fully exhausted failures, not caps. Connected nonduplicate all-degree-three g12 family with incompatible parity core: 8191 ->13 recursive events, 3324531 ->5994 logical work; no portable UNSAT receipt. Original six dense/12 row-renaming controls replay witnesses, zero equal/memo hits and most arms regress. Source-ID canonicalization with fixed column IDs gives same trace/witness/solver work under row permutation; total with sort 23551558/23551537/23551544 vs varying baselines 25796909/18645700/20205791, not full variable-isomorphism canonicalization or uniformly better. C1 productive distinct interacting footprint acquisition and total expenditure still open, C2 whole-run literal clock, H1/H2/S1 unchanged. Agda conditional bodies source-written, native/kernel unrun; no default promotion. [Canonical Paper11](https://github.com/chboishabba/dashi_agda/blob/389cc066944556bef986065966ef67cce7cb03ad/Docs/papers/drafts/Paper11GlobalCompatibilityResourceBounds.md); [joint capacity](https://github.com/chboishabba/dashi_agda/blob/389cc066944556bef986065966ef67cce7cb03ad/Docs/proofs/PNPJointMatchingCapacity20261212.md); [scoped budgets](https://github.com/chboishabba/dashi_agda/blob/389cc066944556bef986065966ef67cce7cb03ad/Docs/proofs/PNPScopedMatchingBudget20261212.md); [footprint quotient](https://github.com/chboishabba/dashi_agda/blob/389cc066944556bef986065966ef67cce7cb03ad/Docs/proofs/PNPPhaseFootprintQuotient20261212.md).
+
+### Current source reconciliation — portfolio pass 50 (12 December 2026)
+
+TG28–30 proves the actual mixed-opposite-link detector is a contact readout, removable on the full original periodic law without changing separated physical correlations (2<=b<=M-2) and null in admitted reflected halves. Stationary squared operator readout after physical time is O_G(a/tau), not a lower physical loss. New portfolio calculation distinguishes a fixed isotropic null contact from a moving weighted-adjoint null section: for t=beta-s, H_s(q_beta)=-t H_s(h D_eD_o A_+)+t² H_s(h D_e A_+ D_o A_+) for unnormalized q_beta, while H_s(partial_s q_s)+H_s(q_s A_+)=0 for the moving contact. On actual wholly interior original opposite links, normalized frozen score tangent at beta averaged under original boundary law is 1/beta. Thus keep moving mark terms; score-only insertion is not quotient invariant. The complete noncontact signed physical loss remains unpaid. Raw global NC overlap collapses on the strong interval; regular holonomy/adjoint floor leaves the neutral singlet. Witness-scaled crossing is sufficient, not necessary. [Original TG28–30](https://github.com/chboishabba/dashi_agda/blob/e4a2d0f14f19fb54c59b55088da5b6bb5ddd839d/Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md); [B2 scope corrections](https://github.com/chboishabba/dashi_agda/blob/e4a2d0f14f19fb54c59b55088da5b6bb5ddd839d/Docs/physics/YMClayTerminalFixedSmearUrsellCylinder20261208.md). See Paper3 for derivation and finite tests.
+
+**Paper 11 — reversible joint charts and exact matching-region port contraction.** Original parity-aligned component maps a'_g(r,p)=a_g(r,p)+a_h(r,p xor e), intersect domains and delete >1 contributions; row lower/upper bounds monotone on a source-certified descent. Union by original column population and small-to-large postings yields O(I log(2G)+G+R) structural record work and journal on one successful monotone path, plus Q log(2G) lookup and additional failed probes/dictionary/bit costs; rollback can respent work. Independent reference reported 1000 sources, 21778 states, 25236 rollback checks, 29099 surviving solutions; no integrated mode10 or queue replay. Actual degree-two bipartite private row regions plus singleton dummies give exact existential matching port table for a fixed exceptional assignment; contract exceptional bits, reopen original matching IDs, replay rows. Conservative O((N+1)^3(w+1)^2 2^w) indexed operations with acquired bag width w; 750 differential sources/439832 assignments, 270 witnesses/480 empty, three refusals. Growing connected 192-region family at k8 has 127 exceptional ports, 13951 columns, at least (8!)^192 covers, actual bag2 and 954 local calls/4220042 logical work. Six original held-out all-degree-three raw incidence cases refuse under default width; greedy diagnostic bag153..249, not optimal width lower bound or original hard-source solution. C1 needs uniformly affordable productive regional acquisition/seam contraction and total events, C2 whole-run literal clock, H1/H2/S1 open. No kernel/native/default promotion. [Canonical Paper11](https://github.com/chboishabba/dashi_agda/blob/b616c1a13f8a883ce2ab6493c79290c5644377ee/Docs/papers/drafts/Paper11GlobalCompatibilityResourceBounds.md); [reversible chart proof](https://github.com/chboishabba/dashi_agda/blob/b616c1a13f8a883ce2ab6493c79290c5644377ee/Docs/proofs/PNPReversibleJointChart20261212.md); [matching-region proof](https://github.com/chboishabba/dashi_agda/blob/b616c1a13f8a883ce2ab6493c79290c5644377ee/Docs/proofs/PNPMatchingRegionHyperfabric20261212.md).
+
+**Blaze — original indexed macro, reversible frames and retained continuation descriptors.** WholeIndexed.DispatchPlan/run covers full earlier-arm fibre, zero/partial/full 256-byte extents, exact atomic traps, independently specified source selection and first-boundary LocalMacro; AddressMap/exactSource binds original cells at certificate scope. Native emitter retains original ordinal ranges, requests, IndexedEmission and site/edge descriptors; validates complete original indexed and auxiliary publication paths, exact admission, capture/install and final pairs. ContinuationRegion validates original call/callLocal, shared return dispatch, return/halt regions and generation push/pop loops; Frames.undoOne/undoList derive full-vector inverse via existing Radix.popPush and lens laws. Reported independent indexed campaign 4096 cases (1328 success,2768 fault),2315632 events,4096 ordered comparisons; continuation 84 pairs,31 drains,10 guards,4 regions,172 mutations rejected. No native compiled acceptance, no kernel; formal construction of plans from actual retained descriptors, full general epoch/callee/result transport and source-authorized reference/whole-machine proof remain. No serialized table or wire change. [Original source/roadmap](https://github.com/chboishabba/dashi_agda/blob/8eec6751ae5db7c2e40a5e60dc45c1e61ff7b21d/Docs/roadmaps/HyperfabricUniversalComputationInfiniteHistory20261201.md).
+
+### Current source reconciliation — portfolio pass 49 (12 December 2026)
+
+The current selected YM proof is the original marked relative restoration B2, not another separate programme. BA91–94 pays calibrated private-history response and the temporal-only anchor in the fixed-p mesh-first order conditional on pinned donor applicability. NC1–4 retains the original same-boundary singleton/contact norm split with harmonic overlap, not a bare nonfactorability gap. With R_s=(E_s+epsilon)/(M_s+epsilon), D_s=M_s-E_s/4, the signed complete half-score difference satisfies d log R_s/ds=2(B_d-B_m); a last adverse passage r0→r costs log(r0/r)/2. A uniform common exclusion would give delta=4r/(4-r) in E>=delta D under ordered limits, but no such physical bound is established. Supporting first-shell RC11–13 is closed at its scoped continuous integral; adjacent generated-shell/RG is optional. [Actual L5/B2](https://github.com/chboishabba/dashi_agda/blob/1a35083abbe237e3a939e2a01934bff4fff4d114/Docs/physics/YMClayTerminalFixedSmearUrsellCylinder20261208.md); [calibrated donor scope](https://github.com/chboishabba/dashi_agda/blob/1a35083abbe237e3a939e2a01934bff4fff4d114/Docs/physics/YMClayP408ContinuousBlockWeld20261211.md).
+
+**Actual shared-neutral contact, not a new actor.** On the same JF1 reflected two-plane boundary law p=L²/Z, set x=P U_(t-k/2), y=P U_(t+k/2), m=(x+y)/2, d=x-y, M=||m||², E=||d||², D=Re<x,y>=M-E/4. Split all raw boundary links into three disjoint inventories; independent paired boundary samples and inventory swaps produce (Z/2)^3, not a gauge subgroup or C3 replacement. The common raw weights w(g)=p(s^g)p(t^g), r=w/mean(w) and odd Fourier Gram R_kl=hat r(k+l) retain all four odd grades (100,010,001,111). With singleton block A, cross v, pivot sigma=1-v* A^-1 v=HM(r), b=hat(rF)=R c, z=b_111-v* A^-1 b_S=sigma c_111. The exact contact form C(f)=(1/32) int paired Haar HM(w)|Delta_123 f|² and singleton form S(f)>=0 sum to ||f||² for the centered marks. Thus E-delta D=(1+delta/4)(S(d)+C(d))-delta(S(m)+C(m)). A singleton surplus can pay the contact debt, otherwise retain the signed deficit with its actual harmonic weight. A common pure triple x=y has positive contact and zero variation: nonfactorability is not physical loss. Under a putative slow witness at least one sector carries >=D/2 while its variation is o(D) in the slow limit. No claim that the triple always dominates or that inverse density is uniform. [Actual NC1–4 and B2](https://github.com/chboishabba/dashi_agda/blob/1a35083abbe237e3a939e2a01934bff4fff4d114/Docs/physics/YMClayTerminalFixedSmearUrsellCylinder20261208.md).
+
+**Paper 11 §165 — fixed signed chart watched exact-one propagation.** Remove phases with any original row contribution >1; remaining pairs (0,0),(1,1),(0,1),(1,0) become absent, mandatory or one signed literal per group per row. Let P paid count, U unresolved count. Contradiction P>1 or P+U<1; P=1 forces remaining false, P=0,U=1 forces last true. Fair reverse-posting queue and monotone saturation/cursors give O(I+G+R) unit-record time and space per FIXED chart monotone epoch (I explicit stored group-row records, G groups, R rows). Exact same local support fixed point as repeated sweeps; not global feasibility or a bit clock. Specialist reports 10561 differential coefficient charts, all 4909 valid assignments retained. On descending-chain G=1024, incremental meter 11260 vs 2098175 sweep incidence reads; different counter classes, not speed ratio. Rollback/merge/rechart acquisition and total event bound remain open; no native integration/default promotion. DenseBank164 per-row converse: exact-one chosen bit sequence implies every prefix count <=1, final complement succeeds and clears bank; actual global owner-tuple enumeration/restoration/publication still needed. C1 uniform productive selection, C2 whole-run polynomial clock, H1/H2/S1 open. [Canonical Paper11 §165](https://github.com/chboishabba/dashi_agda/blob/0b72afec25e2156d576513b6429ec59d87e6c8c3/Docs/papers/drafts/Paper11GlobalCompatibilityResourceBounds.md); [proof and scope](https://github.com/chboishabba/dashi_agda/blob/0b72afec25e2156d576513b6429ec59d87e6c8c3/Docs/proofs/PNPFixedChartWatchedRow16520261210.md).
+
+**Blaze — entire arbitrary checked-add source macro at certificate scope.** WholeCheckedAdd.Plan/run now assemble actual source admission, both captures, constructive overflow/success selection, original fault exit or auxiliary transfer/admission, complete arbitrary phi and final publication. Independently specified successor from source sum and phi snapshot; result is original first-boundary LocalMacro with full vector endpoint and ordinal clock. Static descriptor/private/source-boundary certificates remain inputs, not assumed semantic step equations. General indexed complete dispatch and full call/return site/generation assembly remain open; no universal compiler extraction, kernel/native execution. [Original roadmap](https://github.com/chboishabba/dashi_agda/blob/ccece90c8ecde21d3c522a60a50777569d4bab98/Docs/roadmaps/HyperfabricUniversalComputationInfiniteHistory20261201.md).
+
+### Current source reconciliation — portfolio pass 48 (10 December 2026)
+
+On the original RC1 six-staple Haar score, m'=1-m²-3m/k and m'>=0 give an explicit uniform enclosure: 0<=R(r)-(3/2)log(r/6)<=(9/(8 beta))(1/r-1/6) for beta>0, 0<r<=6. On r>=3, |R(r)+(6-r)/4|<=(6-r)²/24+(6-r)/(16 beta). The differential comparison proof and local diagnostic are in Paper 3. This controls a scalar generated term, not its complete signed collective covariance; RC2 common-law restoration requires the signed covariance integral over the whole interpolation. RC3 short-chain diagnostics do not establish a sign or endpoint. [Original RC1–3](https://github.com/chboishabba/dashi_agda/blob/d56445dfab3ac25d385c104439c366c5b597414c/Docs/physics/YMClayTerminalReferenceSkeletonDecimation20261208.md).
+
+**Blaze arbitrary original source-stage composition.** Actual two-pass parallel phi captures the original snapshot into unique private slots, then installs and clears slots/work; fullEdgeExact establishes whole-vector equality including unrelated carried lanes, and Publish.edge adds the actual final original unconditional pair. Frames.pushList/popList/ownedRestore compose arbitrary ordered lanes with dirty owned-memory clearing and clean workspace; checked add permits public operand/destination aliases with private scratch separation, success writes exact sum and overflow restores the entire old vector. Indexed restoring guard permits index/source/destination alias as admitted by descriptors; auxiliary joins original wide transfer/admission pairs before final publication. These are source-written paths indexed by actual uniform certificates, not universal compiler descriptor extraction, site/generation integration or complete all-source correctness. Specialist independent stage-model reports 864 cases, 563520 events, 5082 scans, 96 overflow, 384 index faults, 576 phi writes, 180 frame cases/5124 segments, six layouts and compressed frame clock 10434201618648 (not literal expanded execution). Kernel/native unrun. [Original source and validation](https://github.com/chboishabba/dashi_agda/blob/3e4401152bc5ec2ac536004e79f7813fde467651/Docs/roadmaps/HyperfabricUniversalComputationInfiniteHistory20261201.md).
+
+### Current source reconciliation — portfolio pass 47 (10 December 2026)
+
+**P.408 regular-backbone screen (RB1–4).** On the actual three-copy original law, u=(2/theta) log beta gives combined all-set cap rho=O_G(beta^-1). Connected animals m>=ceil(log(1/a)^2) have bad fraction O(1/log beta) and energy budget <=A_G m simultaneously outside probability <=4N 2^(-ceil(log(1/a)^2)). The complete low-budget trial residual costs <=C_G A_G (log beta)m/beta. Restrict only AFTER original signed orbit cancellation; bounded filtered two-copy marks incur deletion error <=2 sum_q ||A_q||inf ||B_q||inf Pr(bad event), with cubic analogue <=9||F||inf||D||inf sum_C |w_C| ||R_C||inf Pr(bad event). Superpolynomial at fixed physical p under inherited polynomial caps. Not physical attenuation for m~p/a. Gapped product control: C_M(r)=(lambda^r+lambda^(M-r))/(1+lambda^M) independent of N, while Z_M0/Z_M grows exponentially in volume. Global heat-trace cap optional; nonlocal stationary K^j f and energy compressions lack proved literal mark support. Complete regular neutral signed response remains unpaid; P.408 alone controls the positive physical exponent. Specialist reports 109888 finite assertions; no continuum integral or kernel acceptance. [Actual proof](https://github.com/chboishabba/dashi_agda/blob/3d1128c182d553b07158a7438877baf074632d52/Docs/physics/YMClayTerminalReferenceSkeletonDecimation20261208.md).
+
+**Original complexity acquisition (§§163–164).** Changed-row phase propagation and exact rollback reduce hard k64t0 indexed work 29920199→14147118, then scoped indexed minimum to 13399388 (12673 recursive events unchanged at last cut); all six dense witnesses verified by specialist. Prior joint-domain mode reduced nodes but increased work. Literal raw bits→incidence→dense wire→fixed acquisition→occurrence publication: 435 active controls, 297 symbols, 129195 rules, 185 inputs (23 witness, 15 EMPTY, 147 malformed), 11554656 steps and 185 exact caps. C1 uniform productive selection/total event bound and C2 full SearchCode run/conditional polynomial clock remain open; H1/H2/S1 unchanged. [Canonical Paper 11 §164](https://github.com/chboishabba/dashi_agda/blob/2ff287f914ce5c45fdd7424825186c368306907d/Docs/papers/drafts/Paper11GlobalCompatibilityResourceBounds.md).
+
+**Blaze original instruction paths.** Arbitrary-coordinate scale, radix push and pop compose whole-vector paths over recovered uniform drain certificates, with exact quotient/remainder and clean workspace using the original Radix owner. Arbitrary emitter descriptor extraction and whole-source refinement still open; kernel/native unrun. [Original source](https://github.com/chboishabba/dashi_agda/blob/d927783da90c6b501b45ddf05c8513d9144e3e58/Docs/roadmaps/HyperfabricUniversalComputationInfiniteHistory20261201.md).
+
+**Independent RH signed jet and Gamma profile.** Actual fullMuVariation is V=L/r-T0/(4r^2)+(T1/48+p0/6144)/r^3+T2/(32r^4)+(-7T3/11520+7p0/62914560)/r^5-5T4/(1536r^6)+R7, |R7|<=(4M5+2*pi*|p0|/16^6)/r^7 for t>=1 and actual support b<=r/2. T_j signed absolute-frequency moments, M5 absolute fifth moment, p0=P(0). Whole signed fifth-jet finite interchange source-written. Selected-W norms/support, complex Fourier/Stirling/Cauchy formal weld and discrete FarExact strict margin remain open; reported checks use synthetic profiles. External adoption separate. [Original derivation](https://github.com/chboishabba/dashi_agda/blob/d7ad1587680859e9e90f3ab1d05bc1c13f4f0114/Docs/roadmaps/GRHWholeSystemTerminalGeometry20261208.md).
+
+**Original E8 metric and population non-descent.** Raw decodeZ is an integral module chart only. Actual root pairs give P^T Q P=G (four A2 blocks), W0 P=P W, C=P(I-W)^(-1), C^T Q C=G/3; tetracode lift and inverse basis checks establish two-sided lattice chart, 240 distinct roots. Six original actors induce signed rational orthogonal census maps U fixing ones, with 9U integral, not permutations: mass-three impulse can give -2/3. Algebraic observations, not prime populations or Monster intertwiners. Original owners retained; kernel/native pending. [Pinned proof crosswalk](https://github.com/chboishabba/dashi_agda/blob/6f0f7e4d4f94ca38f9ec4857f95f058a70038a7d/Docs/papers/drafts/Paper9ExactCMModularJetCertificates.md).
+
+**RTX execution gate.** D0–D3 precede adaptive expansion and Vulkan D4. Specialist reports driver self-tests (4 methods), 27444 batch and 8784 lattice/precision reference checks rerun. Missing Rust toolchain blocked D0 preflight; D1–D3 not_run, no native matched-fidelity benchmark or optimality theorem. [Original gate ledger](https://github.com/chboishabba/dashi_agda/blob/24d1efeaf02b9228b716ed052e8baac6ef4ceadd/Docs/roadmaps/RTXFiniteVisibilityFrontierP020261208.md).
 
 ### Current source reconciliation — portfolio pass 46 (8 December 2026)
 
@@ -2121,3 +2235,236 @@ No same-object terminal promotion.
 **RTX resource comparator correction (#1588 a1f3f44d).** Specialist comparator audit retains NVIDIA RTXPT 1.9/RTXDI 3.2 as reported baseline including subsampling, primary/delta prepass, SHaRC, ReSTIR, SER, OMM, CLAS/Mega Geometry and DLSS-RR; not independently verified here. Do not assert inherently superlinear baseline: fixed internal/display ratio and bounded traversal/shading/path/reuse and setup can already give Theta(n) explicit frame work. Hyperfabric actual target O(n+setup/H+paid edits+unique frontier acquisition+retained applications); weighted interactions/rank/bytes/discovery/invalidation <=C n on declared error/family/horizon, C independent hidden fine G. Radix9 full tree (9L-1)/8 does not bound joint interaction graph. n=1 with G independent unseen contributors needs Omega(G) raw acquisition absent aggregates/change receipts; explicit output Omega(n). Existing selected bounded-radix Fourier DAG upper O(N log(2+k)) live work for k outputs, planning charged, fresh arbitrary output Omega(N); known sparse changes d and retained k bins O(dk), cyclic shift phase O(k), not confusion with tensor-trit transform. Actual finite Helmholtz eigenmode/refinement owners are not outgoing continuum inverse or residual stability. Off-axis phase linear demodulation remainder <=|h|²/[2(R-|h|)] for |h|<R; retain amplitude, directional rank and near interactions. Compare same target/boundary/fidelity and real hardware scope; no new performance execution or universal optimality. [Comparator ledger and prior art](https://github.com/chboishabba/dashi_agda/blob/a1f3f44d731cc3388127f7d7a9e6dea61a06dd1c/Docs/roadmaps/RTXFiniteVisibilityFrontierP020261208.md).
 
 **Material addressed scan and compliant seam (#1578 8e98a75f).** Explicit face/barycentric scan inverse restricted to measured interpolation support, independent holdout and geometry bounds; unobserved vertices retain prior, no automatic registration/individual observability. Same-incidence P1 geometry discrepancy bounded by vertex maximum. Conditional scalar seam line stiffness/conductance intervals with held-out data, actual length shares sum ell_i=L, uniform jump energy/heat subdivision invariant. Nonuniform affine jump a,b lumped mean minus exact squared mean =||a-b||²/6, not exact consistent integration. Actual compliant solve adds positive stitch tangent (B^T diag(k) B) tensor I3, PSD by sum k||Bv||², original energy/force gates unchanged. Reported52 isolated passed/1 deselected, synthetic20mm scan and 1m seam2/3/5 links .1J at .01m uniform gap, .5W/K total conductance. No real measured asset, installed package, physical or kernel acceptance. [Actual owner](https://github.com/chboishabba/dashi_agda/blob/8e98a75f3f72c5ee0d7d8213e980ba7ef5a4aa64/Docs/roadmaps/SeaMeInItMorphologyHyperfabric20261206.md).
+
+
+### Pass 58 — original-source manuscript continuation
+
+[Proof and verification](https://github.com/chboishabba/dashi_agda/blob/2363abacca6ed6adc289d3a58fa7e9487eed19b8/Docs/proofs/Portfolio58EnergyGapCubicJointReadout20261213.md): actual NS critical defect singularity at instantaneous energy-gap times; explicit F8 radial source tail; explicit first-Tits norm unipotent fixes invariant cubic line; robust diagonal kinetic CP-odd diagnostic; complementary cyclic trace GNS; joint imaginary support/natural quotient Fourier square.
+- [Paper 11](https://github.com/chboishabba/dashi_agda/blob/5be151e7f1b21a75c6f4dd850cb6ec954c9b6ad4/Docs/proofs/PNPCanonicalPinnedSyntaxSeam20261213.md): compose original signed pins and seam relation; 514 actual source fixtures, 189 shrink, 8 previous width refusals resolved; mixed interacting wide seam remains.
+- [YM](https://github.com/chboishabba/dashi_agda/blob/5baea16e39b1c4dae32cc52dfeb0f0fe1d014007/Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md): TG59–63 actual joint score and full-interval positive density comparison; k_E<=2(1+beta²t)k_A. Signed geometric-mean potential, residual current and normalized physical clock still open.
+- [Pleccative](https://github.com/chboishabba/dashi_agda/blob/d744dbb567063f9c83f4ee64ba8b9e05485db065/Docs/papers/PleccativeTrialecticDivisionWeld20261210.md): joint imaginary support and natural quotient frequency exact four-cell split. No full E8 census or native kernel.
+
+No new physical/Clay promotion. Historical YM authority unchanged, collaborative ESD text untouched. Sibling inventory not exhaustive; no new sibling manuscript discovery in this pass. No native solver/kernel/CI/typeset acceptance.
+
+
+### Pass 59 — original-source manuscript continuation
+
+[Proof and verification](https://github.com/chboishabba/dashi_agda/blob/c92a9b4207aa60ed6b2aa4eb9ac5acdb509636d9/Docs/proofs/Portfolio59HarmonicCompactCoset20261213.md): sharp harmonic common-helicity weighted NS defect; original F8 explicit Gevrey-2 stretched exponential source; compact first-Tits norm actors, unique 27 metric and full finite M27; complete ramified coset/character square; original C13 restriction ambiguity; independent RH Gamma kernel sign on admitted support. No physical, Clay or native closure.
+- [Paper 11](https://github.com/chboishabba/dashi_agda/blob/ac8605bb76cc845ff0a365a3b346d83717d9f5d6/Docs/proofs/PNPStructuralComplementSeam20261213.md): exact signed structural interning certifies masked complementary subtrees and feeds actual pinned seam; 514 fixtures/6448 exhaustive assignments/27347 cut checks/3325 pin tests, 83 widths reduced and 8 previous refusals resolved. Original literal raw table unchanged, universal mixed-core/clock open.
+- [YM](https://github.com/chboishabba/dashi_agda/blob/429c09e895e285a58a23498b347b2eaa0b4bee6c/Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md): TG64 combines JS3 mismatch edge terms into actual smooth diagonal second-order link readout with signed coefficient, remainder and no witness-relative bound. Complete physical sign open.
+- [Pleccative](https://github.com/chboishabba/dashi_agda/blob/d27eb8d5248f7eeea5289416c20276321c675b59/Docs/papers/PleccativeTrialecticDivisionWeld20261210.md): complete actual d² joint coset/restricted-character resolution, exact missing residual count. No phase-free inverse or native acceptance.
+
+Historical YM source audit preserved; collaborative ESD text untouched; no exhaustive sibling inventory, no new sibling manuscript search in this tranche. No native/kernel/CI/typeset or master mutation. Existing source identities and adverse controls retained.
+
+
+### Pass 60 — original-source manuscript continuation
+
+[Proof and verification](https://github.com/chboishabba/dashi_agda/blob/3f034ec51ed2882919e1465e83157a4b2f9acd44/Docs/proofs/Portfolio60EnergyJumpCompactRootsLocalInverse20261213.md): exact NS energy-square defect measure and atom cap; stronger original F8 Gevrey constant and explicit conditional hierarchy recipe; explicit compact 78-direction first-Tits norm basis; actual ramified local Fourier inverse with representative covariance; Singer marked-field centralizer; existing actual selected-W uniform RH moment donor attachment to Gamma remainder.
+- [Paper 11](https://github.com/chboishabba/dashi_agda/blob/e48d5345bacfb611b98399f2057fc8e6b38c1732/Docs/proofs/PNPOriginalConjunctionComponents20261213.md): original mixed conjunction incidence components; 414 fixtures/6654 assignments, 10 previous cap refusals resolved, 128 mixed pairs original width256 -> max component width2. Local bit lengths and global replay charged, no connected-core universal bound. Concurrent literal specialist edits preserved.
+- [YM](https://github.com/chboishabba/dashi_agda/blob/53ae539db62337c0f4a597f1c74ba579f38de761/Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md): latest actual TG65–67 relative balanced loss and coherent midpoint defect, sharp closure negative control. TG63–64 retained; signed physical L5 remains unpaid. No new YM specialist commit in this tranche.
+- [Pleccative](https://github.com/chboishabba/dashi_agda/blob/dd008e6870e215dbfb2078653309a07ff654bc8b/Docs/papers/PleccativeTrialecticDivisionWeld20261210.md): actual fibre-local character inverse and representative phase, conditional partial-transform cost. No native speed or full E8 transform claim.
+
+Historical YM source-intake authority unchanged, collaborative ESD text unchanged, no new sibling inventory search. No native/kernel/CI/typeset, no master mutation or physical/Clay flag promotion. Existing adverse controls retained.
+
+
+## 14 December 2026 — portfolio pass 68
+
+The current portfolio advances local sign allocation, conditional Gevrey inverse, finite lifted correction stability, exact relative conductor trace, original third-row two-switch seam and conditional YM good-edge coercivity. Each result preserves the source-specific terminal and external-authority boundaries.
+
+[Proof, source and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio68SignedSeamsConductorDetail20261214.md).
+
+
+## 14 December 2026 — portfolio pass 69
+
+Portfolio69 distinguishes canonical predecessor-complete explicit quotient from minimum-cardinality original triple matching, then carries the distinction into weighted physical forms, exact local sign refinement, nonlinear scalar inverse, finite cubic consumer repair and conductor detail products. The foundational #1597 affine route remains the compact special case; physical and complexity endpoints are unchanged.
+
+[Proof, source and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio69PredecessorQuotientWeightedTransport20261214.md).
+
+
+## 14 December 2026 — portfolio pass 70
+
+Portfolio70 extends compact affine observation to quadratic consumers, factors original Boolean guards by dual coordinate components, pays exact weighted sign-observer loss, ordered matrix inverse, incremental repair cost and conditional weighted cross-form, and exposes cubic conductor detail return. Original terminal obligations unchanged.
+
+[Proof, source and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio70AffineGuardQuadraticTransport20261214.md).
+
+
+## 14 December 2026 — portfolio pass 71 (TOE-first)
+
+Correct portfolio architecture: existing sections 4 and 12, original H12/H15, dependent residual repair and consumer-guided selective reopening own the programme. Pass71 instantiates original H15 on affine row-span boundaries and actual weighted energy tree, H06 conditional rechart, finite shared Gram and actual WT dual demand; exact conductor translation collision. No parallel framework. Original terminal obligations retained.
+
+[Proof, original owners and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio71TOEFirstBoundaryDemand20261214.md).
+
+
+### Portfolio pass 72 — costed bidirectional reopening (14 December 2026)
+
+Retain the original H12/H15 and selective dependency reopening owners. The costed conditional two-parent packing deletes only original blockers of a declared complementary demand, then uses exact bipartite matching/cover on remaining columns, allowing nonmaximum local manifestations. 5616 exhaustive conditional triple-set controls, including 5010 reduced inner optima. Fixed tree dependency reopening, finite Gram dual bounds and active conductor probes are scoped instantiations, not a new calculus or universal acquisition bound. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/ef78bb0d9af463630ec6b016ce08cab5ee5a4c91/Docs/proofs/Portfolio72CostedBidirectionalReopening20261214.md).
+
+
+### Portfolio pass 73 — source-paid certified rejection (14 December 2026)
+
+TOE-first: canonical augmented F3 RREF on fixed completed original coset coefficient coordinates keys nonempty demanded linear fibres independent of equation order or redundancy; empty key scoped per coset. Preserve original packet/basis/chart identity and address genealogy. 300 exact F3 controls. Native prefix receiver #1597 already welded actual recursive addresses; persistent packet/chart changes remain open. One maximum original cross-conflict matching plus common/unmatched singletons partitions the original union into M unit-capacity blocks. For complementary demand Q, the exact optimum F(Q)≤M+|Q|-b(Q), with b counting wholly blocked original blocks. Actual original-ID receiver tested 500 bounded fixtures, 771760 exhaustive subsets, 6735 pruning events and 242 exact conditional calls; matched standalone campaign 17/32→17/32 with work32054362→32414822, all largest8 UNKNOWN, one partial regression. Optional only; strict combined21/32 retained. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/864672459b2287c9a2990385ef0ac900120bc150/Docs/proofs/Portfolio73SourcePaidCertifiedRejection20261214.md).
+
+
+### Portfolio pass 74 — collective phase and overlap geometry (14 December 2026)
+
+Existing #1597 local source-orbit resume and exact repartition retained. Query-local cover: actual intersections C∩C_i∩U of new coset, old live disjoint cosets and prefix cylinder cover target slice exactly when their counts sum to certified |C∩U|, even if full C not covered. Current witness remains required. 300 finite F3 tests,114 local-only covers. No native integration of this new alternative. Exact complement-phase quotient substitutes original degree-two required row equations into all required positive and optional/required overlap clauses. The remaining long clauses, not raw column degree, govern the nonbinary frontier; binary suffix via implication SCC. 1200 oracle and1200 cap controls, 707886 subsets. Actual standalone matched collective18/32→phase quotient16/32, work31100883→33659233, largest8 UNKNOWN. Preserve regression, strict combined21/32 not rerun, no default. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/ceb7dde0c911aaeafc2089038787642ea985ed84/Docs/proofs/Portfolio74CollectivePhaseOverlapGeometry20261214.md).
+
+
+### Portfolio pass 75 — joint backward certificates and chronological geometry (14 December 2026)
+
+Use actual #1597 guarded chronological atlas and #1598 cyclic-frame non-identification. For time-dependent admitted unary state guards, forward and backward path counts multiply at same actual checkpoint; 300 exact guarded histories,182 empty, all checkpoint counts match explicit paths. Original valuation/memory guards not paid. Full C12 Fourier matrix has132 nonzero offdiagonals; diagonal-only 11→0 false edge weight11/12. #1594 disjoint exact credit, #1578 panel residual, #1588 revision guard are source-specific donors, not physical/complexity promotion. Actual saved63/64 pair donors and verified exterior integer dual combined with proof-derived GLOBAL omitted core hit sets. Min-plus DP on unpaid core masks and remaining exterior count gives lower slack bound; pin removes actual row overlaps. 400 oracle+400 cap controls; actual seed369 K7 all463 pins/10 exclusions, seed370 K5 all380/32 exclusions. Shared masks scan1060247/658581 work; matched filter+remaining search and baseline both UNKNOWN at2M. No new64 witness or exterior-cardinality bound, prior21/32 not rerun, no default. [Proof and source scope](https://github.com/chboishabba/dashi_agda/blob/31b20f9e5b9ac3033732ca59dde62c6caf4a158c/Docs/proofs/Portfolio75JointBackwardChronologicalGeometry20261214.md).
+
+
+### Portfolio pass 76 — joint defect and sharp phase contraction (14 December 2026)
+
+Reuse actual #1597 joint phase contraction, #1598 projection and #1548 original optimum DAG. Actual #1597 independent polynomial rank r dual-line histograms invert via exact Z[zeta3] tensor butterflies, O(r3^r) ring inversion operations not O(r3^(2r)); acquisition and witness costs separate. Independently acquire13 actual line histograms of literal95-state donor using63 blocks;27 butterflies recover all27 exact bins of mass3^95. Actual #1598 integer [111] key has19 values, unscaled mod3 key9 fibres of3, scaled Euclidean map mod3 rank1/3 fibres of9. No identification of physical, modular, Monster or source cipher actions. Prior independent RH selected-W and FarExact open. Actual optimal DAG retains full joint missing-row masks and original predecessor per bin. 700 bounded oracle and700 cap controls; actual69 completed windows replayed with counts/ranks/marginals identical, 94 bins,22 multibin windows; rank63 windows29/19, distinct defects5/6; histogram overhead3.48%/1.96%. Separate greedy boundary enlargement 71/69 queries at2M receiver units per source, no64. No new default or universal C1 bound. [Proof and source scope](https://github.com/chboishabba/dashi_agda/blob/a42710d18a386e74d1e16dea72b02bd44daa81cc/Docs/proofs/Portfolio76JointDefectSharpPhase20261214.md).
+
+
+### Portfolio pass 77 — released demand and cut-stable phase deficit (14 December 2026)
+
+Reuse actual original released-row demand, joint phase coefficient edit and guarded history/cubical source owners. Backward actual unpaid row closure opens only outside columns paying outstanding rows and releases their actual incumbent blockers. Exact fixed-radius existence (not neutral closure), memo by released incumbent set and paid rows. 500 exhaustive oracle+500 cap controls. Actual5/11 saved packings all scoped refused through radius6, seed369 all5 radius8, seed370 7 complete/1 UNKNOWN/3 unattempted at2M. Optional mandatory blocker intersection/union sound but regresses actual work, default disabled. Both63/64; C1 open. Fixed original coefficient chart and selected joint rank r, nonconstant phase coefficient edit matrix E rank d. Dual s annihilating E retains line histogram up to known constant shift; (3^(r-d)-1)/2 nonzero projective lines certified reusable. Actual95-state donor edit x0 in phase0 retains4/13 lines, other9 changed; exact separate63-block line convolutions. Witness reopening/source chart guards separate. Not native cache integration, authentic Monster source or physical phase. Prior independent RH selected-W/FarExact and JMD integer/modular boundary unchanged. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/38a752388f904cb068eb2575d43d6d9b813c4ecb/Docs/proofs/Portfolio77ReleasedDemandContrastStability20261214.md).
+
+### Portfolio pass 78 — protected repair and terminal-relative acquisition (14 December 2026)
+
+Original source requirements are protected through finite nullspace repair, scoped signed-boundary tightening and explicit partial-action future equivalence. The specialist L369.4–5 stage weld keeps Repair supplied, not inferred. No physical or universal acquisition closure.
+
+[Proof and acceptance ledger](../../../proofs/Portfolio78ProtectedRepairTerminalRelative20261214.md).
+
+### Portfolio pass 79 — balanced potentials and collective acquisition (14 December 2026)
+
+Balanced cubic potentials expose cycle and balance requirements; guarded shortest observation words provide finite backward witnesses. Specialist ancestor reuse resolves15 additional historical PNP queries; selected pair bounds zero on29 remaining. No physical or polynomial endpoint.
+
+[Proof and source ledger](../../../proofs/Portfolio79BalancedPotentialCollectiveAcquisition20261214.md).
+
+### Portfolio pass 80 — constructive compatibility (14 December 2026)
+
+Original protected cubic reads now have constructive rational witnesses or signed cycle/balance annihilators (8962 exact fixtures). Two-partition conservation admits an original flow or cut certificate (700 fixtures). Specialist reports75/75 historical PNP conditioned refusals locally; final binaries not remotely replayed; full64/C1 open. TG176 pays scoped nonresonant mark reconstruction, not signed resonant physical attenuation. No physical or universal complexity promotion.
+
+[Proof and source ledger](../../../proofs/Portfolio80ConstructiveCompatibility20261214.md).
+
+### Portfolio pass 81 — optimal realization (14 December 2026)
+
+Pass81 adds exact weighted cubic minimum repair (560 fixtures), two-partition signed regret (900 fixtures), bank-sensitive proof replay (4800 edits) and complete joint policy optional answer (57600 inventories). Specialist PNP graceful interruption retained but actual frontier pressure negative; TG177 signed shell endpoint resummation is exact but physical B2/L5 remains open. No physical or universal complexity promotion.
+
+[Proof and source ledger](../../../proofs/Portfolio81OptimalRealization20261214.md).
+
+### Portfolio pass 82 — adaptive realization (14 December 2026)
+
+Pass82 adds incremental protected lock optimum (984 exact fresh-solve comparisons) and history-complete robust finite planning (802 systems). Actual PNP weighted cut diagnostic is weaker than prior >=6; K6 priced phase-cut probe has zero additional exclusions, no full64/C1. TG180 conditional two-sided electric cut does not pay neutral scalar propagation. No physical or uniform complexity promotion.
+
+[Proof and source ledger](../../../proofs/Portfolio82AdaptiveRealization20261214.md).
+
+### Portfolio pass 83 — indexed joint acquisition (14 December 2026 UTC)
+
+Pass83 adds cached constrained inverse (2160 exact fresh comparisons), finite stochastic consumer quotient (700 systems), and actual indexed guarded syndrome acquisition on a separately reconstructed 185-column bank. Guarded 3000-section arm reduces predecessor nodes14958->7383; indexed1000 arm reduces guard evaluations139502->5127 with identical decisions. All capped UNKNOWN, no64/C1; TG185 leading kinetic/quartic cancellation not full nonlinear marked control. No physical or universal complexity promotion.
+
+[Proof and source ledger](../../../proofs/Portfolio83IndexedAcquisition20261214.md).
+
+### Portfolio pass 84 — integral obstruction transport (15 December 2026)
+
+Pass84 incorporates the selected Hodge detector nullity, exact source-kernel quotient and constructive integer correction/refusal receiver (1300 finite abelian chains). Actual syntomic image and independent strict degree remain open. Original parity predecessor on independently grown185 bank gives exact refusal of 38/6808/699964 disjoint syndrome sections of sizes1/2/3; no full64/C1. YM eligible conditional winding/fast chart bounds leave original radial/nonconstant marked response open.
+
+[Proof and source ledger](../../../proofs/Portfolio84IntegralObstruction20261215.md).
+
+### Portfolio pass 85 — actual shtuka programme / TOE crosswalk (15 December 2026)
+
+Pass85 directly inspects Brox's actual CP087-P/O and CP093-N/P root-stack and derived monic overlap programme, retaining attribution and hypothetical absolute-base boundary. Exact compositional extension carry and correlated scalar tensor-routing budget tested; typed scalar-cleared comparison receipt is not exact reopening. Actual finite primitive Nygaard/Frobenius producer and independent strict degree, PNP productive full64/C1 and YM physical B2/L5 remain open.
+
+[Proof and source ledger](../../../proofs/Portfolio85ShtukaTOECrosswalk20261215.md).
+
+### Portfolio pass 86 — released rank geometry and original parity payment (15 December 2026)
+
+Pass86 directly inspects released rank/entropy/degree source, quantifies the seven-subspace odd-characteristic graph obstruction, classifies iterated integral PD relation defects and closes the four-omitted original parity-weight scope on the separate B185 bank. Actual full64/C1, FM filtered syntomic producer and strict degree, YM sole selected L5 physical margin remain open.
+
+[Proof and source ledger](../../../proofs/Portfolio86RankFrobeniusParity20261215.md).
+
+
+### Portfolio pass 87 — common carrier and exact external arithmetic constraints (15 December 2026)
+
+Common latent carrier BIDI: released external arithmetic endpoints constrain the original realization; exact graph discrete/wave trace and orbit inversion retain phases but cannot reconstruct transient states. Physical same-object and original strict margins remain separate.
+
+[Proof and source ledger](../../../proofs/Portfolio87CommonCarrierPrimitiveOrbits20261215.md).
+
+### Portfolio pass 88 — joint arithmetic shadows (15 December 2026)
+
+Carrier-first TOE gains a precisely bounded instance: one common ternary decimal action produces several individually lossy observers, with exact joint residue compatibility and a mixed-depth Fourier annihilator. A zero aggregate can retain structured nonzero histories. The backward arrow uses exact externally verified arithmetic endpoints (pass87) as constraints, not proof that every endpoint descends from DASHI. Arithmetic, algebra, geometry, computation and physics as realizations of one recursively refined relational carrier remain a research hypothesis. Physical same-object and strict collective margin, genuine arithmetic base and resource bounds remain independent.
+
+[Proof and source ledger](../../../proofs/Portfolio88JointDecimalSpectralTransport20261215.md).
+
+
+### Portfolio87 supplement — actual arithmetic Frobenius (15 December 2026)
+
+Original finite arithmetic Frobenius is a second same-object local realization of common discrete/orbit/spectral geometry, beyond labelled stage-graph examples. It determines splitting invariants, not the original higher carrier. Separate physical and global derived admissions.
+
+[Proof and verification](../../../proofs/Portfolio87CommonCarrierPrimitiveOrbits20261215.md#5-actual-arithmetic-carrier-frobenius-fixed-space-nullities-recover-local-splitting).
+
+
+### Portfolio89 — actual cyclotomic common carrier (15 December 2026)
+
+One genuine cyclotomic tower now realizes common local arithmetic/spectral observations with precise compatibility and no-retraction boundaries. Original physical and computational endpoints remain independent.
+
+[Proof and verification](../../../proofs/Portfolio89CyclotomicCarrier20261215.md).
+
+
+### Portfolio90 — nonabelian common arithmetic carrier (15 December 2026)
+
+Common nonabelian global carrier now has original prime Frobenius and inertia observables plus integral hidden-fibre obstruction. Exact conjugacy reconstruction is weaker than an original action/history or physical realization.
+
+[Proof and verification](../../../proofs/Portfolio90NonabelianKummerCarrier20261215.md).
+
+### Portfolio pass 90 — optimal retained defects and original demand compression (15 December 2026)
+
+The common-carrier realization now has a sharp multi-depth defect rank on the literal global cyclotomic tower's wild reductions. Minimum e-ceil(e/q) is attained by a chart-specific receiver; original normalized trace has rank greater by one iff q does not divide e. The common requirements architecture gains exact affine refusal-cylinder compression, guarded by the original proof and chart. Actual Yang–Mills signed stress has a conditional retained/residual pairing interval. These are three precise realizations of the retained-information principle, not a theorem that their original physical, arithmetic and computational carriers coincide.
+
+[Proof and scope](../../../proofs/Portfolio90RetainedDefectAffineDemand20261215.md).
+
+
+### Portfolio91 — actual charged arithmetic descent (15 December 2026)
+
+The common carrier programme now attaches actual mixed arithmetic phase parents and cutoff-charge descent. No strict splitting inferred from an involution, no physical/Clay endpoint promoted.
+
+[Proof and verification](../../../proofs/Portfolio91ChargedOddArithmetic20261215.md).
+
+
+### Portfolio92 — original 369 pants Frobenius and parity (15 December 2026)
+
+Actual binary-oriented pants append realizes cyclotomic monomial inclusion; the odd coordinate w=(z-z^-1)/2 makes inversion and Frobenius compatible. Exact residual channel multiplication with radix carry and sharp minimum rank defect, equally distributed between even and odd sectors at k<=m-1. 22294 finite exact reference checks. Geometric GELU mirror averaging supplies equivariant-map construction, not an arithmetic activation or new Clay endpoint. [Proof and verification](../../../proofs/Portfolio92PantsFrobeniusParity20261215.md).
+
+
+### Portfolio93 — persistent signed phase packets (15 December 2026)
+
+Pass93: actual midpoint odd solver now has invertible signed moment/residual coordinate persistence through original Howell elimination, original primal/dual replay and JSON-safe checkpoint identity. Higher signed carry powers close under five-node monic recurrence; cubic/quartic jointly recover both residuals. 64,638 executed fixture/code assertions, including actual byte-matched local Python packet and persistent solver; full original FM gates unexecuted. Independent --packet-persistent and --tensor-phase modes, original/pivot profiles; no AP199, runtime or endpoint promotion.
+
+[Proof and verification](../../../proofs/Portfolio93PersistentPhasePackets20261215.md).
+
+
+### Portfolio94 — direct terminal signed packet transport (15 December 2026)
+
+Pass94: original retained projection kills one terminal transpose homotopy branch; direct five-child polynomial families now feed persistent moment/residual pivots without the intermediate expanded terminal row, with signed and partial-family guards and legacy full negative replay. 16,758 new local direct-route assertions plus 48,051 regressions; original full FM row/mark gate source only. Inner homotopy and mixed precision remain sparse, no runtime/AP199/Clay promotion.
+
+[Proof and verification](../../../proofs/Portfolio94DirectTerminalPacket20261215.md).
+
+### Portfolio pass 95 — dual original 369 pants arithmetic (15 December 2026)
+
+The original Base369 geometric forward refinement is already implemented in pass92. Pass95 attaches its backward dual to the actual wild cyclotomic algebra: j -> e-1-j flips orientation and complements all original ternary digits. Perfect top-coefficient pairing exchanges packet suffixes r and q-1-r; i*=R_(q-1) and R_0*=I_(q-1). The reflected defect adjoint and residual readback are exact; a same-label branch does not suffice. The original modulus-five phase packet receiver progressed in pass93/94 but full FM integration and independent degree remain open. The arithmetic pairing is not a positive physical norm or a proof of universal acquisition.
+
+[Proof and scope](../../../proofs/Portfolio95DualPantsArithmetic20261215.md).
+
+
+### Portfolio95 — original arithmetic qualification (15 December 2026)
+
+Pass95 original arithmetic acceptance: 270 complete sampled original row comparisons and produced-boundary MEMBER on concurrent derivative version; actual pass94 marked diagnostic UNKNOWN_RESOURCE, 39 incidences/40 pivots/143 residual, 16 moment/23 residual terms, zero direct families, 83.722s at one round. Baseline attempt timed out; no measured speedup. Native vs packet storage must be selected by actual consumer support; full marked negative, filtered comparison, AP199 and intrinsic degree remain open.
+
+[Proof and verification](../../../proofs/Portfolio95OriginalFMQualification20261215.md).
+
+### Portfolio pass 96 — charged Kummer/369 duality (15 December 2026)
+
+The actual original Kummer A2 integral lattice, not merely a ternary cardinality analogy, supplies a new obstruction/repair pair. Its invariant Gram has discriminant three and reduces to rank one; original invisible h is recovered by omega((q,h),(r,j))=hr-qj. This is perfect sign-valued S3 duality, not perfect scalar S3 duality. The original Base369 ramified cyclotomic socle is itself sign-odd under w↦-w, so omega⊗socle is a perfect pairing invariant under simultaneous reflection on the constructed tensor V3⊗A_m. This auxiliary comparison does not identify arithmetic cohomology, syntomic FM filtered complexes, infinite TOE source or physical Hilbert data. The actual phase-packet receiver now passes 270 sampled original-row comparisons and an original positive boundary replay at arithmetic da941bf7, but its bounded genuine marked run remains UNKNOWN_RESOURCE.
+
+[Source and exact acceptance ledger](../../../proofs/Portfolio96ChargedKummerDual20261215.md).
+
+### Portfolio pass 97 — integral Kummer/discriminant cohomology (15 December 2026)
+
+The earlier Portfolio96 charged Kummer pairing has now acquired its integral owner: G=U(τ-I) on the same original A2 root lattice, U unimodular. The cyclic H¹ obstruction and the weight/root discriminant are identified exactly by Δ^-1. The existing hidden invariant v=(1,2) reduces to the Bockstein generator b=(-1,-1) and lifts to w=v/3, (w,w)=2/3 modZ. The correct S3 reflection on H¹ is J=-Sτ^-1, not the plain reflection on V; Δ^-1 J=S Δ^-1. This closes an actual source-specific bidirectional integral calculation without turning its one-trit quotient into the unrelated original Fontaine–Messing 5-adic fibre or an absolute arithmetic base. The original 270 production-row comparisons/MEMBER are sampled accepted; marked diagnostic remains resource UNKNOWN.
+
+[Exact source proof and acceptance](../../../proofs/Portfolio97IntegralDiscriminant20261215.md).

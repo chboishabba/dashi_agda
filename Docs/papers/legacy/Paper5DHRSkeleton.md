@@ -4,6 +4,18 @@
 ## Current proof-state note — 28 November 2026
 
 Historical support manuscript. The current endpoint and TOE/CM/Monster advances do not inhabit arbitrary localized transportable endomorphisms or a complete symmetric tensor category. Preserve the selected finite sectors and conditional authority, with full DHR/DR reconstruction, exact compact group realization and Standard Model identification open. See the [current paper-family ledger](../PaperFamilyReconciliation20261128.md); no new DHR theorem or promotion in this cut.
+### Portfolio pass 67 — 13 December 2026
+
+Literal diagonal phase projection separates constant residual singular square15 and centered residual singular square6. Exact correction energy is conditional on the small circular lift of pass66; no localized DHR sector or global physical group.
+
+[Proof and source ledger](../../proofs/Portfolio67EnergyAllocationGevreyTraceCycleWitness20261213.md).
+
+### Portfolio pass 64 — 13 December 2026
+
+The six-dimensional diagonal Lie algebra has exact projector P0, with pseudoinverse of the cubic Gram J/15+P6/6. Real infinitesimal phase correction is explicit; global circle phases still need integral branches. No physical DHR locality or global gauge transfer.
+
+[Proof and source ledger](../../proofs/Portfolio64CubicProjectionRamifiedFFTPlaneSaturation20261213.md).
+
 Author: Johl Brown
 
 Revised 7 December 2026. Historical/support manuscript; no promotion to live submission corpus.
@@ -15,6 +27,70 @@ We describe selected finite sector data, conditional DR reconstruction and tenso
 The literal first-Tits cubic/unit stabilizer is a same-carrier algebraic donor, distinct from a physical DHR category.
 
 ## Main results and proof dependencies
+
+### Portfolio pass 66 — 13 December 2026
+
+Actual diagonal torus small-residual correction is unique nearest in product geodesic L2, via principal monomial residual lifts and the original rank21 incidence. No localized DHR or global physical gauge group follows.
+
+[Proof and source ledger](../../proofs/Portfolio66SignedEnergyCircleProjectionCyclotomicTransversal20261213.md).
+
+### Portfolio pass 65 — 13 December 2026
+
+On the literal diagonal circle torus, approximate trace constraints correct by potentials A_i=-z_0i, B_j=y_j0, C_k=B_0-y_0k; two determinant sum corrections give exact phases with coordinate error <=15epsilon. Not local DHR sector reconstruction or global physical group.
+
+[Proof and source ledger](../../proofs/Portfolio65DiffuseHelicityPhaseRepairRadixSaturation20261213.md).
+
+### Portfolio pass 63 — 13 December 2026
+
+All literal cubic diagonal rescalings solve trace constraints by three families of potentials and determinant constraints by their equal sums. Six free group coordinates and integral inverse; actual incidence Smith factors all21 units. Over C the determinant-one diagonal trinification parametrization has common mu3 kernel. This is diagonal torus only, not physical localized sectors or global gauge group.
+
+[Proof and source ledger](../../proofs/Portfolio63CubicIncidenceMinimalCarryComponentReachability20261213.md).
+
+### Portfolio pass 62 — 13 December 2026
+
+Actual 27-weight minuscule orbit, classical Schläfli graph (27,16,10,8), and 45 zero-sum triples recovered from original cyclic trinification weights. These identify finite cubic support, not localized transportable DHR sectors, tensor equivalence or global physical group.
+
+[Proof and source ledger](../../proofs/Portfolio62EnergyResolvedWeightIncidenceCarry20261213.md).
+
+### Portfolio pass 61 — 13 December 2026
+
+The actual 18 within-block and 54 off-block torus weights form a reduced irreducible simply-laced rank-six root system with 72 roots, type E6 by classical classification. Exhaustion of the Lie algebra still requires the previous actual rank upper bound; global group form and physical localized DHR not inferred.
+
+[Proof and source ledger](../../proofs/Portfolio61EnergyAllocationRootSystemRamifiedSmith20261213.md).
+
+### Portfolio pass 60 — 13 December 2026
+
+27 actual cyclic trinification conjugates of G and their transposes have distinct weights ±(A_a+B_b+C_c) and disjoint support. Together with sl3³ dimension24 they give explicit 78 complex norm directions; compact S,T pairs give 78 real skew-Hermitian directions. Existing local rank651 receipt supplies upper bound at its audited scope, not global group/DHR identification.
+
+[Proof and scope](../../proofs/Portfolio60EnergyJumpCompactRootsLocalInverse20261213.md).
+
+### Portfolio pass 59 — 13 December 2026
+
+Actual G and G^T are cubic norm infinitesimals (literal sparse polynomial zero). S=G-G^T and T=i(G+G^T) skew Hermitian and norm-preserving flows; together with SU3³ compact closure gives irreducible 27 and scalar commutant. All 729 matrix units explicitly generated. This is finite compact model, not global compact E6 identification or physical localized DHR.
+
+[Proof and scope](../../proofs/Portfolio59HarmonicCompactCoset20261213.md).
+
+### Portfolio pass 58 — 13 December 2026
+
+The actual first-Tits invariant cubic line is selected from the four full trinification invariants by a constructed explicit non-diagonal G, G²=0, with D_G det X matching GY trace contribution and cyclic permutations. Three distinct nonzero multidegrees force a+d=b+d=c+d=0; I+tG preserves actual N. This is split algebraic norm group, not global compact E6/DHR locality.
+
+[Proof and scope](../../proofs/Portfolio58EnergyGapCubicJointReadout20261213.md).
+
+### Portfolio pass 57 — 13 December 2026
+
+On actual SU3³ 27, full clock/shift left/right selection reduces central-only Hom243 to full commutant C³, or three M_F(C) on F trivial family copies. Actual invariant cubics four-dimensional det X, det Y, det Z, trace(XYZ) in cyclic order, by torus and signed permutation coefficients. This pays original full trinification contractions, not E6 classification or DHR locality.
+
+[Proof and scope](../../proofs/Portfolio57FrequencyStableSourceSelection20261213.md).
+
+### Portfolio pass 56 — 13 December 2026
+
+Actual first-Tits 27 central weights (a-b,c-a,b-c) are distinct characters, each block dimension9. Reynolds averaging on Hom gives precisely 3 diagonal blocks, dimension243, excludes486 nonneutral coordinates. Central cubic selection permits all same or all distinct labels, 9 of 27 triples. This is centre commutant only, not full SU3³ or physical DHR.
+
+[Detailed proof and scope](../../proofs/Portfolio56SourceTraceSectorPhase20261213.md).
+
+### Whole-manuscript pass 55 — original algebraic donor scope
+
+#1106 38fb2a82 reports exact rational split first-Tits/trinification diagnostics: 52-dimensional derivations and rank-four F4 roots; 78-dimensional cubic norm symmetry and rank-six E6 roots, distinct from positive H3(O_Q). These are finite same-carrier algebraic evidence only, not a physical category, transportable sector or faithful tensor equivalence. Actual local-net/sector/global quotient and kernel requirements retained. [Specialist source](https://github.com/chboishabba/dashi_agda/pull/1106).
 
 ### Pass 30 — source reconciliation (8 December 2026)
 
@@ -679,3 +755,145 @@ Exact finite future-language quotient from #1586 is consumer-relative, not autom
 ## 8 December 2026 — portfolio pass 27
 
 Concrete serialized future-language quotient to native certificate in #1586 154c4163 has proof bodies written; neither native acceptance nor DHR sector localization follows. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/aaa776238ad03dff4a13372f7d87932748ee0d11/Docs/proofs/PortfolioGaussRankCancelledMirror20261208.md).
+
+
+## 14 December 2026 — portfolio pass 68
+
+The admitted finite lifted nearest correction is Lipschitz with constant 1/sqrt(6) and lower separation 1/sqrt(15) on the residual image. This controls the algebraic correction, not localized transportable sectors or a faithful net.
+
+[Proof, source and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio68SignedSeamsConductorDetail20261214.md).
+
+
+## 14 December 2026 — portfolio pass 69
+
+A coarse linear readout of the admitted finite cubic residual has a unique minimum-metric lift, but every compatible alternative in its readout kernel persists. Predecessor-complete finite packets preserve viability, not atomic sector selection or DHR local net reconstruction.
+
+[Proof, source and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio69PredecessorQuotientWeightedTransport20261214.md).
+
+
+## 14 December 2026 — portfolio pass 70
+
+Sequential declared linear readouts on the admitted finite cubic metric have exact Riesz correction and orthogonal additional payment. This is finite compatible lift selection, not DHR localization or a faithful net.
+
+[Proof, source and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio70AffineGuardQuadraticTransport20261214.md).
+
+
+## 14 December 2026 — portfolio pass 71 (TOE-first)
+
+Original consumer-indexed residual repair groups new linear readouts through their shared Gram; dependent constraints require range compatibility. Finite compatible correction not physical DHR net or atomic sector choice.
+
+[Proof, original owners and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio71TOEFirstBoundaryDemand20261214.md).
+
+
+### Portfolio pass 72 — costed bidirectional reopening (14 December 2026)
+
+For the actual feasible finite shared Gram S and mismatch d in im S, any dual multiplier y gives the lower repair-energy certificate 2 Re(y*d)-y*S y ≤ d*S†d, by completing the square. This does not certify feasibility, recover the repair or establish physical realization. Retain the original cross terms and dependent readouts. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/ef78bb0d9af463630ec6b016ce08cab5ee5a4c91/Docs/proofs/Portfolio72CostedBidirectionalReopening20261214.md).
+
+
+### Portfolio pass 73 — source-paid certified rejection (14 December 2026)
+
+For feasible original correction k with Lk=d, positive residual metric M and S=L M^-1 L*, exact primal-dual gap ||k||_M²-[2 Re<y,d>-<y,Sy>]=||k-M^-1 L*y||_M² bounds excess repair cost and squared distance to the minimum. No Gram inverse needed; feasibility and source replay remain separate. 300 integer Gram controls with dependent rows; no physical realization promotion. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/864672459b2287c9a2990385ef0ac900120bc150/Docs/proofs/Portfolio73SourcePaidCertifiedRejection20261214.md).
+
+
+### Portfolio pass 74 — collective phase and overlap geometry (14 December 2026)
+
+For original feasible target d in im L and admitted right inverse R on im L, repair approximate k by k'=k+R(d-Lk) before applying exact pass73 primal-dual gap. Distance of k to optimum <=||R(d-Lk)||_M+sqrt(gap). Original feasibility and acquisition cost of R remain explicit. 300 finite integer controls; no physical realization. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/ceb7dde0c911aaeafc2089038787642ea985ed84/Docs/proofs/Portfolio74CollectivePhaseOverlapGeometry20261214.md).
+
+
+### Portfolio pass 75 — joint backward certificates and chronological geometry (14 December 2026)
+
+Reuse #1578 actual compact separator panel and SeparatorGlueExact. For fixed v, P orthogonal projection onto im A_I, exact residual squared=||(I-P)(A_S v-b)||²+||A_I(u-u*)||² with A_I u*=P(b-A_S v). Coefficient-free QR residual may leave minimizer selection but remains in full acceptance; actual RHS/edited operator guards retained. 300 finite disjoint-coordinate controls; no native QR forward-error or physical realization. [Proof and source scope](https://github.com/chboishabba/dashi_agda/blob/31b20f9e5b9ac3033732ca59dde62c6caf4a158c/Docs/proofs/Portfolio75JointBackwardChronologicalGeometry20261214.md).
+
+
+### Portfolio pass 76 — joint defect and sharp phase contraction (14 December 2026)
+
+Original admitted finite residual r and available nonzero direction a: exact one-coordinate projection t=<a,r>/||a||² removes squared residual |<a,r>|²/||a||². Rank-one specialization of actual separator panel/gap; previous conditions may reopen for nonorthogonal directions. 300 exact integer cleared controls; original feasibility and physical realization separate. [Proof and source scope](https://github.com/chboishabba/dashi_agda/blob/a42710d18a386e74d1e16dea72b02bd44daa81cc/Docs/proofs/Portfolio76JointDefectSharpPhase20261214.md).
+
+
+### Portfolio pass 77 — released demand and cut-stable phase deficit (14 December 2026)
+
+Actual literal 27x45 first-Tits H, arbitrary unwrapped noisy monomial readout r, v=Hr,s=sum r. Nearest compatible r*=H^T v/6-(s/30)1, exact incompatibility squared ||r||²-||Hr||²/6+s²/30. Reuses actual Gram rank21, rather than assume compatibility. 400 exact actual support controls,100 compatible. Circle branches, physical kinetic/local net and calibrated matter separate. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/38a752388f904cb068eb2575d43d6d9b813c4ecb/Docs/proofs/Portfolio77ReleasedDemandContrastStability20261214.md).
+
+### Portfolio pass 78 — protected repair and terminal-relative acquisition (14 December 2026)
+
+On the literal cubic incidence, the protected-read refusal is an original dual nullspace certificate, not a replacement sector. All27 singles,351 pairs and2880 nonmonomial triples admit arbitrary locks at unchanged optimal fit; original monomial triples require zero-sum displacement. Local net and localized transportable sector realization remain unpaid.
+
+[Proof and acceptance ledger](../../proofs/Portfolio78ProtectedRepairTerminalRelative20261214.md).
+
+### Portfolio pass 79 — balanced potentials and collective acquisition (14 December 2026)
+
+Original cubic kernel has complete balanced graph potential chart. Cycle inconsistency or two-row balance refusal preserves original reads. Exhaustive397593 subset ranks through size6 verified. No local net or sectors inferred.
+
+[Proof and source ledger](../../proofs/Portfolio79BalancedPotentialCollectiveAcquisition20261214.md).
+
+### Portfolio pass 80 — constructive compatibility (14 December 2026)
+
+Cycle/group-balance incompatibility yields original-coordinate duals annihilating the balanced kernel. 3259 cycle and228 balance refusals in finite fixtures. Local net and localized sectors remain open.
+
+[Proof and source ledger](../../proofs/Portfolio80ConstructiveCompatibility20261214.md).
+
+### Portfolio pass 81 — optimal realization (14 December 2026)
+
+Weighted protected repair retains original lock/refusal distinction and minimizes energy only on admitted balanced tangent. No local net or localized transportable sector realization.
+
+[Proof and source ledger](../../proofs/Portfolio81OptimalRealization20261214.md).
+
+### Portfolio pass 82 — adaptive realization (14 December 2026)
+
+Incremental protected read updates preserve the old tangent: zero sigma admits unchanged optimum only when new demand already agrees; otherwise original lock incompatibility. Positive sigma supplies exact minimum repair. No local net or transportable sector realization.
+
+[Proof and source ledger](../../proofs/Portfolio82AdaptiveRealization20261214.md).
+
+### Portfolio pass 83 — indexed joint acquisition (14 December 2026 UTC)
+
+Cached constrained inverse preserves all old protected reads, dependent lock refusal and strict positive energy increment at original coordinate scope. No local net or transportable sector realization.
+
+[Proof and source ledger](../../proofs/Portfolio83IndexedAcquisition20261214.md).
+
+### Portfolio pass 84 — integral obstruction transport (15 December 2026)
+
+Separate detector corrections do not guarantee a simultaneous original lift. The finite common-unknown integer presentation test preserves source relations; no localized transportable sector or physical net realization.
+
+[Proof and source ledger](../../proofs/Portfolio84IntegralObstruction20261215.md).
+
+### Portfolio pass 85 — actual shtuka programme / TOE crosswalk (15 December 2026)
+
+CP087-O actual derived precision transition retains nonzero low extension even if separate homology maps erase it; full original paths and source-owned phase remain essential. No local net or transportable sector realization.
+
+[Proof and source ledger](../../proofs/Portfolio85ShtukaTOECrosswalk20261215.md).
+
+### Portfolio pass 86 — released rank geometry and original parity payment (15 December 2026)
+
+Original joint incidence and derived filtration defects remain required. Iterated polynomial Frobenius on retained monic PD relation preserves normalized order-five obstruction; no local net/sector realization.
+
+[Proof and source ledger](../../proofs/Portfolio86RankFrobeniusParity20261215.md).
+
+### Portfolio pass 88 — joint arithmetic shadows (15 December 2026)
+
+Simultaneous mixed-depth ternary transport has period 3^max d_i and joint annihilator defined by the sum of weighted dual coordinates, not independent marginal kernels. A finite prime-register comparison only, not localized transportable sectors, tensor functor or physical net.
+
+[Proof and source ledger](../../proofs/Portfolio88JointDecimalSpectralTransport20261215.md).
+
+### Portfolio pass 90 — optimal retained defects and original demand compression (15 December 2026)
+
+Actual arithmetic wild Frobenius has an unavoidable multi-depth retraction defect of rank e-ceil(e/q). The normalized trace is not always rank optimal. This is a comparison of explicit arithmetic maps, not a sector reconstruction or faithful tensor functor.
+
+[Proof and scope](../../proofs/Portfolio90RetainedDefectAffineDemand20261215.md).
+
+### Portfolio pass 95 — dual original 369 pants arithmetic (15 December 2026)
+
+The exact arithmetic socle form pairs complementary parity spaces and branch suffixes. This provides a finite countercontrol against identifying labels with their duals, not a DHR sector or tensor-category duality theorem.
+
+[Proof and scope](../../proofs/Portfolio95DualPantsArithmetic20261215.md).
+
+### Portfolio pass 96 — charged Kummer/369 duality (15 December 2026)
+
+The original Kummer modular standard representation has indecomposable trivial-to-sign extension (already Portfolio90); the mod-three scalar Gram loses the fixed line. Portfolio96's exact determinant pairing identifies its contragredient as a sign twist and two probes reconstruct both coordinates. This is finite modular representation duality, not DHR superselection-sector reconstruction, braid statistics or a tensor equivalence with the original physical category.
+
+[Source and exact acceptance ledger](../../proofs/Portfolio96ChargedKummerDual20261215.md).
+
+### Portfolio pass 97 — integral Kummer/discriminant cohomology (15 December 2026)
+
+On the actual integral Kummer standard lattice, cyclic H¹ and A2 weight/root discriminant are isomorphic by Δ^-1; the Bockstein class maps to the fundamental weight with self-linking 2/3. The cohomological S3 normalizer uses J=-S T^-1, rendering H¹ and the discriminant S3-equivariant; naive reflection would give a false sign action. This is classical finite group cohomology and modular representation data, not DHR category equivalence, localisation or physical superselection completion.
+
+[Exact source proof and acceptance](../../proofs/Portfolio97IntegralDiscriminant20261215.md).

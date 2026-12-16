@@ -1,5 +1,51 @@
 # DASHI Publication Roadmap
 
+### Portfolio pass 67 — 13 December 2026
+
+Pass67 advances the confirmed portfolio, with exact constructive matching witness reference and rational Fourier receiver. No numbering, submission, external theorem promotion or collaborative authority change.
+
+[Proof and source ledger](../proofs/Portfolio67EnergyAllocationGevreyTraceCycleWitness20261213.md).
+
+### Portfolio pass 66 — 13 December 2026
+
+Pass66 [source-specific ledger](../proofs/Portfolio66SignedEnergyCircleProjectionCyclotomicTransversal20261213.md) advances all confirmed manuscript lineages and canonical specialist owners; no numbering, promotion, submission or coauthor change.
+
+[Proof and source ledger](../proofs/Portfolio66SignedEnergyCircleProjectionCyclotomicTransversal20261213.md).
+
+### Portfolio pass 65 — 13 December 2026
+
+Pass65 [source-specific ledger](../proofs/Portfolio65DiffuseHelicityPhaseRepairRadixSaturation20261213.md) updates all confirmed lineages, with canonical Paper11/pleccative owners separate. No new numbering, promotion, submission or coauthor changes.
+
+[Proof and source ledger](../proofs/Portfolio65DiffuseHelicityPhaseRepairRadixSaturation20261213.md).
+
+### Portfolio pass 64 — 13 December 2026
+
+Pass64 continues all confirmed manuscript lineages with new exact finite or conditional analytical results; canonical specialist owners retained. No new numbering, promotion, publication or coauthor modifications.
+
+[Proof and source ledger](../proofs/Portfolio64CubicProjectionRamifiedFFTPlaneSaturation20261213.md).
+
+### Portfolio pass 63 — 13 December 2026
+
+Pass63 preserves all confirmed manuscript lineages and canonical owner branches. Source-specific exact results and current acceptance boundaries in the proof ledger; no new numbering, promotion, rendering or submission.
+
+[Proof and source ledger](../proofs/Portfolio63CubicIncidenceMinimalCarryComponentReachability20261213.md).
+
+### Portfolio pass 62 — 13 December 2026
+
+Pass62: [source-specific mathematical and acceptance ledger](../proofs/Portfolio62EnergyResolvedWeightIncidenceCarry20261213.md) governs newest results and owner heads. No new numbering, live-corpus promotion, submission or coauthor changes.
+
+[Proof and source ledger](../proofs/Portfolio62EnergyResolvedWeightIncidenceCarry20261213.md).
+
+### Portfolio pass 61 — 13 December 2026
+
+Pass 61 preserves all lineages and canonical specialist ownership. New scoped mathematical derivations and current source/acceptance boundaries in the proof ledger; no new numbering, promotion or submission.
+
+[Proof and source ledger](../proofs/Portfolio61EnergyAllocationRootSystemRamifiedSmith20261213.md).
+
+## Whole-manuscript scope — pass 55 (controlling scope)
+
+[Full manuscript inventory and source frontiers](WholeManuscriptScope20261212.md). All-papers covers every manuscript, numbered or independent, historical integrated/standalone and collaborative where authorised; Clay P0 priorities do not narrow the inventory. Check each owner and actual body, record stable sources explicitly, preserve publication disposition and external authority. No new paper numbering or theorem promotion.
+
 ## Current TOE manuscript identity and source reconciliation — 3 December 2026
 
 The historical integrated manuscript is **DASHI: A Constructive Carrier Derivation Program for Physics-Unification Structures**, subtitle *Ultrametric Carrier Geometry, Projection-Defect Semantics, and Mechanized Closure Frontiers*, at [PaperDraftWorkingFolder/Paper1_Manuscript.md](drafts/PaperDraftWorkingFolder/Paper1_Manuscript.md). Its workspace README preserves the earlier working title *A Fail-Closed Constructive TOE Architecture With Typed Obstruction Semantics*. The historical Paper 1 name is NOT current numbered Paper 1 (Navier–Stokes). The original integrated Markdown, TeX, bibliography, source/claim ledgers and section drafts remain a distinct historical manuscript lineage, not a new numbered Paper 11 or an additional live submission by editorial fiat. Paper 7 is terminal composition; Paper 8 is the live narrower closure grammar/JvN unification manuscript. Track all three explicitly.
@@ -366,3 +412,90 @@ The previous detailed Priority 1/2 roadmap is retained at [the pinned source](ht
 ## Standalone mathematical review edition and package gate
 
 [Directional LaTeX](ResidualDirectionalArithmeticManuscript20261206.tex) is now a five-page compiled review edition with numbered theorems and proofs, matching the committed source. [Build and manifest audit](generated/directional_manifest_revision_20261206.md) records the exact local build and pinned-source packaging helper. The historic integrated paper, complete real manifest replay, native acceptance and external novelty review remain separate gates. No submission or change of numbering.
+
+
+### Canonical standalone owner continuation — pass 56
+
+- [Paper 11 canonical manuscript](https://github.com/chboishabba/dashi_agda/blob/7b89e100343b81863ad4e7b537e5305eee0025e9/Docs/papers/drafts/Paper11GlobalCompatibilityResourceBounds.md): direct source-level repeat-first bound 2^r(4(m-r)+6) prefix visits plus complete assignments, where r is repeated-variable count. Actual host-function campaign 261 fixtures/193032 probes, no whole literal clock or C1 closure. [Proof](https://github.com/chboishabba/dashi_agda/blob/7b89e100343b81863ad4e7b537e5305eee0025e9/Docs/proofs/PNPRepeatFirstPrefixBound20261213.md).
+- [Pleccative canonical manuscript](https://github.com/chboishabba/dashi_agda/blob/dd103b2cc0187c6c310dffcb89dd7fbce8e351f0/Docs/papers/PleccativeTrialecticDivisionWeld20261210.md): exact dual conductor fibres, every nontrivial conductor-k target lifts to 81 conductor-(k+1) characters; trivial target has one trivial and 80 conductor1 lifts. No canonical choice, kernel or original reel parity.
+
+Both specialist manuscript bodies were updated on their own branches, not copied into the portfolio. No merge or master mutation. Collaborative ESD remains read-only in this pass; other manuscript discovery is incomplete.
+
+
+### Pass 57 — canonical independent manuscript continuation
+
+- [Paper 11 actual canonical syntax seam](https://github.com/chboishabba/dashi_agda/blob/9b1da5c979e025315638002251890a67ae376c50/Docs/proofs/PNPCanonicalSyntaxSeam20261213.md): original syntax-tree boundary-variable relational join, original cover witness replay, 414 source fixtures/70826 table row checks, 128-label positive and negative controls at width2. Actual concurrent literal unate scheduling ca622c0f preserved; no universal polynomial acquisition or literal standard-machine acceptance.
+- [Pleccative manuscript](https://github.com/chboishabba/dashi_agda/blob/1cfabb48215c127255278d43fd869f83a9673a03/Docs/papers/PleccativeTrialecticDivisionWeld20261210.md): actual imaginary injection normalized Fourier alias, unique minimum-norm equal-split lift, exact Parseval residual. No native kernel or physical phase promotion.
+- Targeted sibling discovery searched manuscript separately in dashi_lean4, dashiRTX, dashiCFD, dashiCORE, SL-reasoner, SensibLaw, ITIR-suite, monster, riemann-hypothesis-lean; no hits returned. This is NOT a full inventory or proof of absence. Collaborative ESD and historical YM source-intake stay unchanged. Latest inspected YM #1589 1dd71063 unchanged, sole signed physical response open.
+
+All pass57 changes preserve original owners. Portfolio remains nonmergeable; no master mutation or automatic merge. Scalar F8 full-band result is conditional on smooth original scalar short-slab admission, not a full physical moving receiver result. Native, formal, and LaTeX build acceptance unrun.
+
+
+### Pass 59 — original-source manuscript continuation
+
+[Proof and verification](https://github.com/chboishabba/dashi_agda/blob/c92a9b4207aa60ed6b2aa4eb9ac5acdb509636d9/Docs/proofs/Portfolio59HarmonicCompactCoset20261213.md): sharp harmonic common-helicity weighted NS defect; original F8 explicit Gevrey-2 stretched exponential source; compact first-Tits norm actors, unique 27 metric and full finite M27; complete ramified coset/character square; original C13 restriction ambiguity; independent RH Gamma kernel sign on admitted support. No physical, Clay or native closure.
+- [Paper 11](https://github.com/chboishabba/dashi_agda/blob/ac8605bb76cc845ff0a365a3b346d83717d9f5d6/Docs/proofs/PNPStructuralComplementSeam20261213.md): exact signed structural interning certifies masked complementary subtrees and feeds actual pinned seam; 514 fixtures/6448 exhaustive assignments/27347 cut checks/3325 pin tests, 83 widths reduced and 8 previous refusals resolved. Original literal raw table unchanged, universal mixed-core/clock open.
+- [YM](https://github.com/chboishabba/dashi_agda/blob/429c09e895e285a58a23498b347b2eaa0b4bee6c/Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md): TG64 combines JS3 mismatch edge terms into actual smooth diagonal second-order link readout with signed coefficient, remainder and no witness-relative bound. Complete physical sign open.
+- [Pleccative](https://github.com/chboishabba/dashi_agda/blob/d27eb8d5248f7eeea5289416c20276321c675b59/Docs/papers/PleccativeTrialecticDivisionWeld20261210.md): complete actual d² joint coset/restricted-character resolution, exact missing residual count. No phase-free inverse or native acceptance.
+
+Historical YM source audit preserved; collaborative ESD text untouched; no exhaustive sibling inventory, no new sibling manuscript search in this tranche. No native/kernel/CI/typeset or master mutation. Existing source identities and adverse controls retained.
+
+
+### Pass 60 — original-source manuscript continuation
+
+[Proof and verification](https://github.com/chboishabba/dashi_agda/blob/3f034ec51ed2882919e1465e83157a4b2f9acd44/Docs/proofs/Portfolio60EnergyJumpCompactRootsLocalInverse20261213.md): exact NS energy-square defect measure and atom cap; stronger original F8 Gevrey constant and explicit conditional hierarchy recipe; explicit compact 78-direction first-Tits norm basis; actual ramified local Fourier inverse with representative covariance; Singer marked-field centralizer; existing actual selected-W uniform RH moment donor attachment to Gamma remainder.
+- [Paper 11](https://github.com/chboishabba/dashi_agda/blob/e48d5345bacfb611b98399f2057fc8e6b38c1732/Docs/proofs/PNPOriginalConjunctionComponents20261213.md): original mixed conjunction incidence components; 414 fixtures/6654 assignments, 10 previous cap refusals resolved, 128 mixed pairs original width256 -> max component width2. Local bit lengths and global replay charged, no connected-core universal bound. Concurrent literal specialist edits preserved.
+- [YM](https://github.com/chboishabba/dashi_agda/blob/53ae539db62337c0f4a597f1c74ba579f38de761/Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md): latest actual TG65–67 relative balanced loss and coherent midpoint defect, sharp closure negative control. TG63–64 retained; signed physical L5 remains unpaid. No new YM specialist commit in this tranche.
+- [Pleccative](https://github.com/chboishabba/dashi_agda/blob/dd008e6870e215dbfb2078653309a07ff654bc8b/Docs/papers/PleccativeTrialecticDivisionWeld20261210.md): actual fibre-local character inverse and representative phase, conditional partial-transform cost. No native speed or full E8 transform claim.
+
+Historical YM source-intake authority unchanged, collaborative ESD text unchanged, no new sibling inventory search. No native/kernel/CI/typeset, no master mutation or physical/Clay flag promotion. Existing adverse controls retained.
+
+
+### Portfolio pass 68 — 14 December 2026
+
+[Proof and source ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio68SignedSeamsConductorDetail20261214.md): local energy-bin allocation, conditional tame Gevrey inverse, finite cubic repair stability, conductor trace detail, exact original cycle two-switch row receiver and conditional good-edge YM transport. Current PNP and YM owners reconciled. Historical intake and collaborative authority unchanged; no new sibling inventory or native/kernel/CI/TeX acceptance.
+
+
+### Portfolio pass 69 — 14 December 2026
+
+[Proof and source ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio69PredecessorQuotientWeightedTransport20261214.md): explicit canonical predecessor-complete partition, original triple cardinality gate, local energy refinement, conditional scalar inverse, finite weighted repair, reversible weighted transport and exact conductor product. Foundation #1597 and affine compact route preserved. Historical intake and collaborative authority unchanged; no exhaustive sibling inventory, kernel/native/CI or TeX build.
+
+
+### Portfolio pass 70 — 14 December 2026
+
+[Proof and source ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio70AffineGuardQuadraticTransport20261214.md): quadratic affine observer, original Boolean guard factorization, weighted sign variance, matrix Gevrey inverse, incremental finite repair, approximate weighted quotient and cubic conductor return. Existing specialist owners preserved. Historical intake and collaborative authority unchanged; no exhaustive sibling inventory, kernel/native/CI or TeX build.
+
+
+### Portfolio pass 71 — TOE-first, 14 December 2026
+
+[Proof and source ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio71TOEFirstBoundaryDemand20261214.md): no parallel acquisition framework. Use original #1291 H12/H15 and residual owners. Connected original Boolean row-span seam, optimal weighted energy tree, H06 conditional Gevrey chart bound, finite shared Gram, actual WT dual test tail and conductor collision. 1234 executed fixtures; existing physical/complexity boundaries preserved. Historical intake and collaborative authority unchanged; no exhaustive sibling inventory, kernel/native/CI or TeX build.
+
+### Portfolio pass 88 — 15 December 2026
+
+Pass88: all 15 portfolio identities reopened; fourteen editable Markdown bodies receive source-specific pass88, historical Eriksson–Balaban audit retained unchanged. Joint decimal action: exact orbit size 3^D, shared-history nested residue criterion, joint spectral annihilator and phase histogram. Reference 363 fixtures/9683 orbit states/24203 backward/14520 exact frequency comparisons and two negative controls. Guarded chronology, marked arithmetic base, Wilson physical margin and PNP whole-machine polynomial closure remain separate. Canonical specialist #1548 and #1590 retain separate ownership; no copied fork. External attribution and prior source acceptance boundaries retained. No native/kernel/CI, physical/Clay or typeset promotion.
+
+[Proof and scope](../proofs/Portfolio88JointDecimalSpectralTransport20261215.md).
+
+### Portfolio pass 90 — 15 December 2026
+
+Pass90: source audit of latest 35 PR records and seven heads, actual pass89 cyclotomic/digit lift, original #1548 paid-row/lazy interface, #1589 PM10–12 signed nonlinear stress. Fourteen editable portfolio bodies updated, historical YM source audit left unchanged. Sharp multi-depth wild defect rank, affine refusal-cylinder compression, conditional signed pairing. Exact checker:16 wild matrix fixtures/32 rank checks,1000 affine fixtures/120880 assignments,751 inconsistent,63 strict reductions. No new kernel/native/CI/typeset or Clay promotion; canonical specialist ownership retained, sibling inventory not exhaustive.
+
+[Proof and scope](../proofs/Portfolio90RetainedDefectAffineDemand20261215.md).
+
+### Portfolio pass 95 — 15 December 2026
+
+Pass95: verified current portfolio through pass94, pass92 actual oriented pants append/split and odd-coordinate Frobenius; pass93/94 actual arithmetic phase packets and direct terminal receiver with full original FM integration unexecuted. New original dual pants address complement and exact socle pairing/shifted adjoints, reflected Frobenius defect support. 15 depth pairs,9438 address checks,88572 dual basis checks,2340 packet adjoint checks,180 defect adjoint checks,30 negative controls. Fourteen editable portfolio bodies and two TeX counterparts updated; historical/collaborative ownership unchanged, specialists separate. No native/kernel/CI/typeset, absolute base, AP199, physical or Clay promotion.
+
+[Proof and scope](../proofs/Portfolio95DualPantsArithmetic20261215.md).
+
+### Portfolio pass 96 — source-charged Kummer/369 duality (15 December 2026)
+
+Portfolio96 reconciles the latest 45 open PR records, actual #1548 collective matching charge, #1589 PM16 limited original interacting block contraction, #1590 pleccative arithmetic and the existing #1567 Portfolio90/91/92/93/94/95 source. Reopened the original nonabelian Kummer (A_2) lattice and original 369 pants. Integral Gram determinant3 degenerates mod3, precisely hiding the original invariant line. Exhaustive all81 bilinear forms show every scalar S3-invariant form is singular. The sign-equivariant determinant pairing has two exact source probes and is perfect. The original even-degree cyclotomic socle is also reflection-odd; on the explicitly constructed auxiliary tensor, their charges cancel and yield a perfect diagonal-invariant form. This is NOT an actual cohomology/absolute-base, p5 FM, positive Hilbert, or original physical dynamical identification. New Agda source written and imported; exact connector checker 243 charged controls,189 Gram/readback controls,81-form full inventory (3 scalar,3 signed),19,602 tensor controls,484 dual-basis controls,5 integral assertions. Fourteen editable Markdown manuscript bodies plus two original TeX counterparts updated; no historical YM/ESD owner change; all specialist and Clay gates remain as prior; no workstation run, kernel, CI or typeset acceptance.
+
+[Proof and acceptance](../proofs/Portfolio96ChargedKummerDual20261215.md) · [Visual proof](../diagrams/Portfolio96ChargedKummerDual20261215.svg).
+
+### Portfolio pass 97 — actual integral cyclic H¹/discriminant weld (15 December 2026)
+
+Pass97: latest 40 open PRs audited with source-specific #1589 PM17–18 and #1548 collective matching guard. Original Kummer A2 integer G=U(T−I), detU=1, proves cyclic H¹=V/(T−I)V is *the same quotient* as A2 weight/root discriminant V#/V via (T−I)⁻¹. Original Bockstein (-1,-1) maps to v/3=(1,2)/3 with exact linking 2/3 modZ; original S3 cohom reflection is crossed J=−S T⁻¹ and ΔS=JΔ (not naive S). Source-reused C3 and integer matrix Agda owner imported; closed integral identities and 9-constructor finite lemmas source-written, kernel unrun. Exact checker 13+5766+3844+13122+66434+7+3 checks, local SymPy spot verification. Fourteen editable portfolio Markdown manuscripts plus two TeX counterparts, four indexes and roadmap updated; historical/collaborative authority unchanged. The original sampled FM qualification (270 rows + MEMBER) and bounded resource UNKNOWN remain distinguished; no p3→p5 syntomic or absolute-base comparison, YM B2/L5, PNP C1 or physical/Clay promotion.
+
+[Complete proof and tests](../proofs/Portfolio97IntegralDiscriminant20261215.md) · [Visual proof](../diagrams/Portfolio97IntegralDiscriminant20261215.svg).

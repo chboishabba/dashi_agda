@@ -1,5 +1,17 @@
 # Paper 2 — Source-Preserving Dimensional Reduction and Einstein–Israel Geometry
 
+### Portfolio pass 67 — 13 December 2026
+
+Two admitted scalar Gevrey2 L²_t L∞_x derivative receivers have product L¹_t L∞_x derivative bound 3A0B0 max(A1,B1)^m(m!)² by Leibniz and inverse-binomial sum. Time integrability is lost; coupled equations and iteration not supplied.
+
+[Proof and source ledger](../../proofs/Portfolio67EnergyAllocationGevreyTraceCycleWitness20261213.md).
+
+### Portfolio pass 64 — 13 December 2026
+
+From the actual conditional H7 zeroth-order spectral envelope C exp(-lambda sqrt(K)/2), split the 3D Fourier exterior into annuli K_j=4^j K. For derivative order r the L²-time L∞-space tail is bounded by 2 C_r sqrt(C) K^(r+3/2) exp(-lambda sqrt(K)/4) once sqrt(K)>=(4/lambda)[(r+3/2)log4+log2]. No separate higher-Sobolev hierarchy constants are needed under this existing envelope. Actual C, coupled wall admission and physical solver remain unpaid.
+
+[Proof and source ledger](../../proofs/Portfolio64CubicProjectionRamifiedFFTPlaneSaturation20261213.md).
+
 Author: Johl Brown
 
 Revised 7 December 2026. Independent working manuscript; not submitted, peer reviewed or kernel-certified by this revision.
@@ -11,6 +23,70 @@ We investigate source-preserving Hopf/KK reduction, Einstein–Israel geometry a
 For the separate F8 boundary problem, W101–W102 give pole-safe joint Airy charts, tensor/vector energy and non-turning reduced forced estimates, without full scalar/longitudinal energy or compatible joint range.
 
 ## Main results and proof dependencies
+
+### Portfolio pass 66 — 13 December 2026
+
+Actual conditional Gevrey2 scalar wall envelope gives finite directional Taylor transport in L2-time L∞-space, remainder <=A0(B|ell|)^n n!, B=sqrt3 A1. With n=floor(1/(2B|ell|)), remainder <=2A0 exp(-log2/(2B|ell|)). Not infinite Taylor convergence or coupled metric/material transport.
+
+[Proof and source ledger](../../proofs/Portfolio66SignedEnergyCircleProjectionCyclotomicTransversal20261213.md).
+
+### Portfolio pass 65 — 13 December 2026
+
+Original conditional zeroth-order stretched-exponential wall tail yields weighted Fourier norm L_a<=e^a B0+C a/(b-a)e^{-(b-a)}, 0<a<b. Hence all spatial derivative L2-time L∞ norms bounded by (2pi)^(-3/2) sqrt(8pi L_a (4m+5)! / a^(4m+6)), conditional Gevrey2 receiver without separate higher hierarchy constants. Full coupled admission remains unpaid.
+
+[Proof and source ledger](../../proofs/Portfolio65DiffuseHelicityPhaseRepairRadixSaturation20261213.md).
+
+### Portfolio pass 63 — 13 December 2026
+
+The original conditional H7 weighted Fourier tail yields an L2-time uniform-spatial derivative error on the 3D reconstruction: for |alpha|=r, s>r+3/2 and K>=1, bound by (2pi)^(-3/2)[4pi K^(2r+3-2s)/(2s-2r-3)]^(1/2) times the H^s tail norm (unitary Fourier convention). Actual cap constants and coupled physical receiver remain unpaid; not pointwise in time.
+
+[Proof and source ledger](../../proofs/Portfolio63CubicIncidenceMinimalCarryComponentReachability20261213.md).
+
+### Portfolio pass 62 — 13 December 2026
+
+For actual conditional F8 tail, x=sqrt K, lambda=2b, m>=max(0,ceil(47+4s)), B=(2m/(e lambda))^m (B=1 for m=0), tail<=4 C_s B exp(-lambda x/2)/lambda. Thus explicit tolerance cutoff x>=max(1,2 log(4 C_s B/(lambda delta))/lambda) suffices for C_s>0. Actual numerical hierarchy, Hessian and coupled solver still unpaid.
+
+[Proof and source ledger](../../proofs/Portfolio62EnergyResolvedWeightIncidenceCarry20261213.md).
+
+### Portfolio pass 61 — 13 December 2026
+
+On actual pass60 Gevrey source, lambda=2(log4)sqrt(eps/16), x=sqrt K, m>=max(0,ceil(47+4s)). For lambda x>=2m, wall tail <=4 C_s x^m exp(-lambda x)/lambda. Actual hierarchy constant, coupled solver and Hessian remain unpaid.
+
+[Proof and source ledger](../../proofs/Portfolio61EnergyAllocationRootSystemRamifiedSmith20261213.md).
+
+### Portfolio pass 60 — 13 December 2026
+
+Actual bump Cauchy radius delta/2 gives Gevrey A=4 instead of 64/3. Original Fourier b=(log4)sqrt(eps/16). Explicit conditional weighted hierarchy Gamma,Ftot recipe reuses original K=1 coefficient cap recurrence, q_j=12 bump_bounds(7), diagonal cancellation and scaled strict lower blocks. No numeric cap-array replay or actual coupled solver.
+
+[Proof and scope](../../proofs/Portfolio60EnergyJumpCompactRootsLocalInverse20261213.md).
+
+### Portfolio pass 59 — 13 December 2026
+
+Actual original radial source tail improves to stretched exponential using explicit Cauchy complex disk Gevrey-2 bound and p=floor sqrt(epsilon |k|/(4*(64/3))). Existing scalar H7 polynomial modal envelope then integrates to explicit incomplete-gamma polynomial times exp(-2b sqrt K). Actual hierarchy constant, smooth original IBVP and full coupled receiver still unpaid.
+
+[Proof and scope](../../proofs/Portfolio59HarmonicCompactCoset20261213.md).
+
+### Portfolio pass 58 — 13 December 2026
+
+Actual original radial source admits explicit Fourier tail from odd smooth compact extension uF(u), with source_shape_bounds B_p: |c(k)|<=4pi epsilon^(6-p) k^(3-p)(B_p+p B_(p-1)). Pass57 scalar H7 wall L² modal bound gives 3D weighted tail O(K^(24+2s-2p)) for p>12+s, retaining explicit source constants and unknown hierarchy C. No coupled long-clock or pointwise H7 numerical acceptance.
+
+[Proof and scope](../../proofs/Portfolio58EnergyGapCubicJointReadout20261213.md).
+
+### Portfolio pass 57 — 13 December 2026
+
+Actual lift_hierarchy.py has B_mm=M+m(N_t/N)I, preserving the original k² symmetrizer cancellation. Offdiagonal weighted norm O(1+|k|); scale U_m by (1+|k|)^(-m) to obtain uniform-in-k joint energy, ||U_m||_G<=C(1+|k|)^(m+1)|c(k)|. A scalar characteristic multiplier gives original H7 wall L²_t bound and rapid full-band tail from literal smooth radial c(k), using q0..q7 only. Conditional smooth scalar short slab 1..6/5; actual pointwise receiver, explicit constants/discrete residual, long clock and full coupled physical evolution remain.
+
+[Proof and scope](../../proofs/Portfolio57FrequencyStableSourceSelection20261213.md).
+
+### Portfolio pass 56 — 13 December 2026
+
+Original F8 X_j=1/2 int(A|v|²+B|v'|²), v=partial_t^j H_nn. FTC gives v(0)=L^-1 int v-int(1-x/L)v'. Actual collar A>=6/875,B>=3/625,L=1/2 imply |v(0)|²<=2[1/(aL)+L/(3b)]X_j=5875/9 X_j, 44% below prior worst constant 3500/3. Actual X_j and normal regularity remain unpaid; preserve adverse three-grid result.
+
+[Detailed proof and scope](../../proofs/Portfolio56SourceTraceSectorPhase20261213.md).
+
+### Whole-manuscript pass 55 — original F8 normal-graph evidence
+
+Merged #1547 4733536e owns the original GN operator L=-partial_t(A partial_t)+partial_n(B partial_n)-C, actual off-shell characteristic defect identity and differentiated normal energies with separately signed boundary fluxes. Its H-derived wall Hnn/Htt three-grid diagnostic at k=10 is nonmonotone even as interior Hn-V falls; fourth-normal stencil bound and actual trace/residual enclosures cannot be inferred from these runs. Preserve actual higher graph, full scalar/longitudinal joint range, same-source nonlinear physical stability and native acceptance, not a new independent H7 postulate. [Actual roadmap](https://github.com/chboishabba/dashi_agda/blob/4733536ef9b0c38ab797ac7dc13e02f9432deae6/Docs/physics/KSW668F8GeometryWeylRoadmapMaxCut20261117.md).
 
 ### Pass 30 — source reconciliation (8 December 2026)
 
@@ -1040,3 +1116,145 @@ The block-root gauge and relative seam ribbon are original compact gauge constru
 ## 8 December 2026 — portfolio pass 27
 
 Exact finite-field quadratic Gauss elimination is not a constrained real physical Einstein Hessian; original accessible Hessian remains. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/aaa776238ad03dff4a13372f7d87932748ee0d11/Docs/proofs/PortfolioGaussRankCancelledMirror20261208.md).
+
+
+## 14 December 2026 — portfolio pass 68
+
+For N_p(H)=sup derivative L^p_t L-infinity_x norm divided by C^m(m!)², N_r(HK)<=3 N_p(H)N_q(K) when 1/r=1/p+1/q<=1. In an admitted complete L-infinity-time algebra N_inf(h)<1/3 pays the inverse perturbation bound N_inf((1+h)^-1-1)<=N_inf(h)/(1-3N_inf(h)). Actual time-uniform nonlinear input remains open.
+
+[Proof, source and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio68SignedSeamsConductorDetail20261214.md).
+
+
+## 14 December 2026 — portfolio pass 69
+
+If |H|>=delta>0 uniformly and order-j spatial derivatives satisfy A C^j(j!)² in time-space sup norm, the scalar inverse satisfies delta^-1 D^m(m!)² with D=C(1+2A/delta). Leibniz induction and the geometric bound on inverse-binomial sums suffice, without smallness relative to 1. Actual uniform-time and nonvanishing admissions and coupled Hessian evolution remain unpaid.
+
+[Proof, source and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio69PredecessorQuotientWeightedTransport20261214.md).
+
+
+## 14 December 2026 — portfolio pass 70
+
+For a matrix H with uniform ||H^-1||<=1/delta and positive derivative bounds A C^m(m!)², ordered differentiation of HG=I gives ||partial^alpha G||<=delta^-1 [C(1+2A/delta)]^m(m!)². No commutativity needed. Actual inverse bound, coupled Hessian and nonlinear evolution remain unpaid.
+
+[Proof, source and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio70AffineGuardQuadraticTransport20261214.md).
+
+
+## 14 December 2026 — portfolio pass 71 (TOE-first)
+
+On original H06 admitted matched chart, common radius Gevrey norm satisfies N(AB)<=3N(A)N(B). Therefore N(g')<=9 N(J)^2 N(g), inverse bound 9 N(J^-1)^2 N(g^-1). Actual pullback regularity, uniform inverse and evolution remain separate.
+
+[Proof, original owners and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio71TOEFirstBoundaryDemand20261214.md).
+
+
+### Portfolio pass 72 — costed bidirectional reopening (14 December 2026)
+
+On a common admitted pullback chart, the resolvent identity gives N(g_new^-1-g_old^-1) ≤ 9 N(g_new^-1) N(g_new-g_old) N(g_old^-1) in the pass71 Gevrey-2 norm. Telescoping the three Jacobian/metric factors gives the corresponding conditional chart-change bound. Actual pullback regularity, nondegeneracy and continuum evolution remain open. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/ef78bb0d9af463630ec6b016ce08cab5ee5a4c91/Docs/proofs/Portfolio72CostedBidirectionalReopening20261214.md).
+
+
+### Portfolio pass 73 — source-paid certified rejection (14 December 2026)
+
+On the admitted common Gevrey-2 Banach norm N, B=g0^-1(g1-g0), 3N(B)<1 implies N((I+B)^-1)≤1+N(B)/(1-3N(B)). Thus small original metric perturbation preserves invertibility and symmetric inertia along the segment, without assuming a new inverse bound in advance. Actual common-chart regularity and continuum evolution remain open. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/864672459b2287c9a2990385ef0ac900120bc150/Docs/proofs/Portfolio73SourcePaidCertifiedRejection20261214.md).
+
+
+### Portfolio pass 74 — collective phase and overlap geometry (14 December 2026)
+
+On admitted common chart, inverse nonlinear remainder g1^-1-g0^-1+g0^-1 Delta g0^-1=g0^-1 Delta g0^-1 Delta g1^-1, Delta=g1-g0. Common Gevrey-2 norm bounds remainder by81 N(g0^-1)^2 N(Delta)^2 N(g1^-1), using pass73 small-change admission if applicable. Actual chart and continuum evolution remain open. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/ceb7dde0c911aaeafc2089038787642ea985ed84/Docs/proofs/Portfolio74CollectivePhaseOverlapGeometry20261214.md).
+
+
+### Portfolio pass 75 — joint backward certificates and chronological geometry (14 December 2026)
+
+Actual approximate inverse X on admitted finite square chart, R=I-gX. 3N(R)<1 admits g^-1=X(I-R)^-1 and N(g^-1-X)<=3N(X)N(R)/(1-3N(R)) under existing complete Gevrey product norm. 300 exact noncommuting residual identities, analytical norm admission. Actual chart, physical nondegeneracy and continuum evolution remain open. [Proof and source scope](https://github.com/chboishabba/dashi_agda/blob/31b20f9e5b9ac3033732ca59dde62c6caf4a158c/Docs/proofs/Portfolio75JointBackwardChronologicalGeometry20261214.md).
+
+
+### Portfolio pass 76 — joint defect and sharp phase contraction (14 December 2026)
+
+Admitted chart inverse refinement X+=2X-XgX preserves symmetry and squares actual residual R+=R², both left/right. Existing Gevrey product norm yields 3N(R_j)<=(3N(R_0))^(2^j) under small residual guard. 300 exact noncommuting symmetric matrix controls; actual chart norms, signature and continuum dynamics separate. [Proof and source scope](https://github.com/chboishabba/dashi_agda/blob/a42710d18a386e74d1e16dea72b02bd44daa81cc/Docs/proofs/Portfolio76JointDefectSharpPhase20261214.md).
+
+
+### Portfolio pass 77 — released demand and cut-stable phase deficit (14 December 2026)
+
+Admitted finite symmetric g and symmetric approximate inverse X, R=I-gX, norm guard ||R||op<1 or admitted Neumann condition. Symmetric nonsingular path X(t)=g^-1(I-tR) certifies X has same inertia as g. 279 exact nonsingular matrix determinant controls, 21 singular inputs skipped; physical chart and continuum admission separate. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/38a752388f904cb068eb2575d43d6d9b813c4ecb/Docs/proofs/Portfolio77ReleasedDemandContrastStability20261214.md).
+
+### Portfolio pass 78 — protected repair and terminal-relative acquisition (14 December 2026)
+
+The same original rank-one metric revision has an exact Schur complement inertia guard and Sherman–Morrison readback on admitted chart. It does not supply the actual signed higher-graph boundary flux or coupled Einstein–Israel evolution.
+
+[Proof and acceptance ledger](../../proofs/Portfolio78ProtectedRepairTerminalRelative20261214.md).
+
+### Portfolio pass 79 — balanced potentials and collective acquisition (14 December 2026)
+
+Conditional finite-rank update signature and inverse follow from -C^-1-U^T g^-1 U. Actual coupled evolution remains open; no fresh numerical multirank checks.
+
+[Proof and source ledger](../../proofs/Portfolio79BalancedPotentialCollectiveAcquisition20261214.md).
+
+### Portfolio pass 80 — constructive compatibility (14 December 2026)
+
+Finite-rank singular chart directions have exact two-way lowering via the small Schur kernel. Analytical conditional result only, not actual coupled evolution or multirank numerical acceptance.
+
+[Proof and source ledger](../../proofs/Portfolio80ConstructiveCompatibility20261214.md).
+
+### Portfolio pass 81 — optimal realization (14 December 2026)
+
+Positive weighted finite cubic repair now has exact minimum-energy realization and strict tangent identity, not a positive definite replacement for the original Lorentzian metric. Existing finite-rank Schur singular direction and actual coupled evolution boundary unchanged.
+
+[Proof and source ledger](../../proofs/Portfolio81OptimalRealization20261214.md).
+
+### Portfolio pass 82 — adaptive realization (14 December 2026)
+
+Constrained tangent incremental weighted repair pays exact new read by delta^2/sigma in an admitted SPD chart, not by replacing the original Lorentzian metric. Conditional finite chart directions and actual coupled evolution remain distinct.
+
+[Proof and source ledger](../../proofs/Portfolio82AdaptiveRealization20261214.md).
+
+### Portfolio pass 83 — indexed joint acquisition (14 December 2026 UTC)
+
+Exact cached tangent inverse P'=P-vv^T/sigma and strict lock energy payment on admitted fixed SPD chart; does not replace original Lorentzian metric. Actual coupled Einstein–Israel source and evolution remain distinct.
+
+[Proof and source ledger](../../proofs/Portfolio83IndexedAcquisition20261214.md).
+
+### Portfolio pass 84 — integral obstruction transport (15 December 2026)
+
+The original source kernel may survive a projected correction; finite integral lattice receiver is conditional on supplied presentation. No replacement of original Lorentzian geometry, source or actual coupled evolution.
+
+[Proof and source ledger](../../proofs/Portfolio84IntegralObstruction20261215.md).
+
+### Portfolio pass 85 — actual shtuka programme / TOE crosswalk (15 December 2026)
+
+The actual CP087-O arithmetic derived transition demonstrates extension information beyond separate coarse homology maps; new carry receipt preserves it. No replacement of the original Lorentzian geometry or coupled Einstein–Israel source.
+
+[Proof and source ledger](../../proofs/Portfolio85ShtukaTOECrosswalk20261215.md).
+
+### Portfolio pass 86 — released rank geometry and original parity payment (15 December 2026)
+
+Released arithmetic degree and explicit graph rank defects are external comparison and finite algebraic specialization respectively. No transfer to original Lorentzian or coupled Einstein–Israel source; retained original geometry and marked response required.
+
+[Proof and source ledger](../../proofs/Portfolio86RankFrobeniusParity20261215.md).
+
+### Portfolio pass 88 — joint arithmetic shadows (15 December 2026)
+
+Joint arithmetic observations obey a maximum-depth residue test rather than Cartesian-product realization. This is a finite compatibility donor only; original normal-graph energy, signed boundary flux, metric signature and coupled Einstein–Israel evolution require their own same-source proof.
+
+[Proof and source ledger](../../proofs/Portfolio88JointDecimalSpectralTransport20261215.md).
+
+### Portfolio pass 90 — optimal retained defects and original demand compression (15 December 2026)
+
+The arithmetic retraction example separates a supplied source-natural map from a chart-optimized map. Exact defect-rank savings are not metric, Hessian or boundary-flux estimates. Retain actual coupled source, chart norms and independent Lorentzian admission.
+
+[Proof and scope](../../proofs/Portfolio90RetainedDefectAffineDemand20261215.md).
+
+### Portfolio pass 95 — dual original 369 pants arithmetic (15 December 2026)
+
+A backward map for original source transport must be dual under the admitted source pairing. The exact arithmetic example has i*=R_(q-1) and R_0*=I_(q-1), not the unshifted zero branch; hence independently chosen chart labels do not certify physical adjointness. Einstein/Israel metric and junction-flux payments remain unchanged.
+
+[Proof and scope](../../proofs/Portfolio95DualPantsArithmetic20261215.md).
+
+### Portfolio pass 96 — charged Kummer/369 duality (15 December 2026)
+
+The previous perfect cyclotomic backward receiver cannot be transplanted to the actual Kummer integral lattice without accounting for its determinant-three cokernel. The mod-three scalar Gram is rank one, while two sign-valued determinant probes recover both Kummer coordinates exactly. Retaining the original orientation character is necessary for an S3-consistent backward observer in this arithmetic instance; no original Einstein–Israel junction/flux compatibility follows without its own metric and source maps.
+
+[Source and exact acceptance ledger](../../proofs/Portfolio96ChargedKummerDual20261215.md).
+
+### Portfolio pass 97 — integral Kummer/discriminant cohomology (15 December 2026)
+
+A source-preserving reverse map on the actual Kummer example requires its integral index-three correction: A2 Gram = U(τ-I), so its observer's hidden class lifts to an actual fundamental weight with one-third denominator. The cohomological reflection is crossed by -Sτ^-1, which is conjugate via the exact Δ^-1 receiver to ordinary S on the weight lattice. This supplies a precise audit example for original junction source gluing, not a derived Israel condition or a metric matching theorem.
+
+[Exact source proof and acceptance](../../proofs/Portfolio97IntegralDiscriminant20261215.md).

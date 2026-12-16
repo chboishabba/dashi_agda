@@ -1,5 +1,17 @@
 # Paper 9 — Exact CM derivative certificates from modular polynomial slices
 
+### Portfolio pass 67 — 13 December 2026
+
+Actual ramified phase carrier has normalized cyclotomic trace norm sum(a²-ab+b²), and exact finite Fourier Parseval averaged over Galois embeddings. This is an exact rational arithmetic receiver on the selected D quotient, not the actual CM analytic gate, prime population admission or independent RH proof.
+
+[Proof and source ledger](../../proofs/Portfolio67EnergyAllocationGevreyTraceCycleWitness20261213.md).
+
+### Portfolio pass 64 — 13 December 2026
+
+Actual finite ramified characters admit recursive radix-three transforms via x=d e1+D z and dual extensions y0+(D^T)^(n-1)t e1, retaining the true chi_y phase. Full finite transform O(n 3^n) in known charts, not elementary-trit Walsh or original CM/RH native analytic acceptance.
+
+[Proof and source ledger](../../proofs/Portfolio64CubicProjectionRamifiedFFTPlaneSaturation20261213.md).
+
 Author: Johl Brown
 
 Revised 7 December 2026. Independent working manuscript; not submitted, peer reviewed or kernel-certified by this revision.
@@ -11,6 +23,74 @@ We investigate exact local CM derivative certificates via degree-41 modular diag
 Extension-aware spectral source inventory and exact arithmetic witnesses are complemented by six executed selected CPU stages; full producer, kernel, compiled and physical acceptance remain separate.
 
 ## Main results and proof dependencies
+
+### Portfolio pass 66 — 13 December 2026
+
+Actual ramified FFT can represent exact phases in Z[zeta_(3^m)] as L=3^(m-1) Eisenstein pairs, with monomial shifts and order-three pair rotation. Dense ring cost and inverse denominators charged. Original CM/RH analytic/native gates unchanged.
+
+[Proof and source ledger](../../proofs/Portfolio66SignedEnergyCircleProjectionCyclotomicTransversal20261213.md).
+
+### Portfolio pass 65 — 13 December 2026
+
+Actual depth-n ramified character twiddle separates fixed three-point DFT exp(-2pi i 2td/3); root order divides 3^ceil(n/2). No full native arithmetic or original CM/RH analytic gate promotion.
+
+[Proof and source ledger](../../proofs/Portfolio65DiffuseHelicityPhaseRepairRadixSaturation20261213.md).
+
+### Portfolio pass 63 — 13 December 2026
+
+The actual ramified 13-state synchronous carry is minimal in its selected chart and admits associative finite-map prefix scans. No full arithmetic backend, original CM analytic kernel or independent RH sign acceptance follows.
+
+[Proof and source ledger](../../proofs/Portfolio63CubicIncidenceMinimalCarryComponentReachability20261213.md).
+
+### Portfolio pass 62 — 13 December 2026
+
+On actual ramified four-block chart, balanced pair digits (a,b) map to (a+b,-b) mod3 and D^(2k)=(-3)^k W^k. Exact finite carry addition retains full lattice tail; not yet canonical arithmetic backend or original CM/independent RH analytic acceptance.
+
+[Proof and source ledger](../../proofs/Portfolio62EnergyResolvedWeightIncidenceCarry20261213.md).
+
+### Portfolio pass 61 — 13 December 2026
+
+The original ramified quotient Smith types give exact depth-dependent exponent and dual group structure, not a canonical compatible rechart. Prior selected-W moment donor and independent RH sign remain at admitted scope; original CM kernel/native acceptance unchanged.
+
+[Proof and source ledger](../../proofs/Portfolio61EnergyAllocationRootSystemRamifiedSmith20261213.md).
+
+### Portfolio pass 60 — 13 December 2026
+
+Recovered actual Lean QuantitativeBand source blob 3d53a254: original W support L=pi+1, mass bound M0 and fourthLipschitz<=K0 at t>=200 already source-written. Thus original #1559 Gamma physical-kernel remainder <=4K0/r^7, r=t/16 and |T_j|<=L^j M0. Origin-density P(0) remainder separate, no L1 pointwise bound; FarExact signed margin, formal donor and CM native acceptance open. Actual E8 partial local L-character inverse is distinct arithmetic lane.
+
+[Proof and scope](../../proofs/Portfolio60EnergyJumpCompactRootsLocalInverse20261213.md).
+
+### Portfolio pass 59 — 13 December 2026
+
+Complete actual ramified coset/character square gives 81² cells and exact missing-channel dimension (81-a)(81-b)81^(n-1). Independently actual RH Gamma E(x)=1/(2x)-exp(x/2)/(2sinh x) has unique positive sign crossing and is strictly negative on admitted x<=1/2, by convex log(sinh x/x)-x/2. Signed P_W cos(16u) pairing need not have definite sign. Actual selected-W norms/support, FarExact, Bishop/CM and GMP/native acceptance unchanged.
+
+[Proof and scope](../../proofs/Portfolio59HarmonicCompactCoset20261213.md).
+
+### Portfolio pass 58 — 13 December 2026
+
+Actual imaginary support and natural quotient-frequency projectors commute because L subset H. On the Fourier side support multiplication averages coefficient shifts by H^perp, preserving the L^perp conductor band. Four joint ranks d^(n-1)*(1,d-1,d-1,(d-1)^2), d=81. Exact joint invisible residual, not full source recovery, new CM/RH proof or dense native speed.
+
+[Proof and scope](../../proofs/Portfolio58EnergyGapCubicJointReadout20261213.md).
+
+### Portfolio pass 57 — 13 December 2026
+
+Actual imaginary injection K=WD gives normalized Fourier alias sum over each of 81 character lifts. Restriction R has RR*=81 I; min-norm extension is zero extension in spatial carrier, equal split in spectral carrier. Exact residual norm²=||f||²-||Rf||²/81. No canonical single character lift, dense transform speed or analytic/native acceptance.
+
+[Proof and scope](../../proofs/Portfolio57FrequencyStableSourceSelection20261213.md).
+
+### Portfolio pass 56 — 13 December 2026
+
+On actual E8 X_n=Lambda/D^n Lambda exactly 81^k-81^(k-1) characters have conductor k>=1. K=WD pulls each positive conductor down one at fixed depth because K D^j Lambda=D^(j+1)Lambda; cross-depth K* surjects with 81 lifts per character, not canonical lift choices. No dense/native, RH or CM acceptance.
+
+[Detailed proof and scope](../../proofs/Portfolio56SourceTraceSectorPhase20261213.md).
+
+### Whole-manuscript pass 55 — canonical native acceptance separation
+
+Merged #1546 a5fd020c restored byte-identical original GMP source from #1529 and reports a 10-million-digit independent equivalent local C++ one-floor run (11.88s, 265988 KiB, SHA ae9c137083802006c204e6683c28c6727a862103d703b5e0d79a22ddaa201999). This is reported equivalent implementation evidence, not an exact committed-source binary replay. Reuse check_pi_p0_consolidated_acceptance.py for the original-byte compilation and output checks; the original unparameterized Bishop period/sameReal proof and device/backend acceptance remain independent. #1559 d7ad1587 remains the signed RH geometry specialist, distinct from external adoption and EP kernel acceptance. [Actual #1546](https://github.com/chboishabba/dashi_agda/pull/1546).
+
+### Current source reconciliation — portfolio pass 47 (10 December 2026)
+
+**Independent RH signed jet and Gamma profile.** Actual fullMuVariation is V=L/r-T0/(4r^2)+(T1/48+p0/6144)/r^3+T2/(32r^4)+(-7T3/11520+7p0/62914560)/r^5-5T4/(1536r^6)+R7, |R7|<=(4M5+2*pi*|p0|/16^6)/r^7 for t>=1 and actual support b<=r/2. T_j signed absolute-frequency moments, M5 absolute fifth moment, p0=P(0). Whole signed fifth-jet finite interchange source-written. Selected-W norms/support, complex Fourier/Stirling/Cauchy formal weld and discrete FarExact strict margin remain open; reported checks use synthetic profiles. External adoption separate. [Original derivation](https://github.com/chboishabba/dashi_agda/blob/d7ad1587680859e9e90f3ab1d05bc1c13f4f0114/Docs/roadmaps/GRHWholeSystemTerminalGeometry20261208.md).
 
 ### Current source reconciliation — portfolio pass 46 (8 December 2026)
 
@@ -3272,3 +3352,332 @@ Original same-real and native arithmetic acceptance remain separate.
 ## 9 December 2026 — reduced EP dependency cut and native enclosure source
 
 **GRH reduced EP dependency cut and native enclosure source (#1559 a93f5b22).** All nine shared package revisions verified identical across pinned compact RH, Schoenfeld and PNT+ manifests (PNT+ has four additional package declarations; actual selected closure not materialized). Extracted existing literal principal character owner into GRHPrincipalCharacterExact with unchanged namespace and statements; sharp route retains import, actual EP uniform progression no longer imports unrelated smoothed sharp-budget graph. Closed-height Abel receiver imports Zeta23.ThmE.SeamL directly. Original EP, Alpöge/Claude/Sernau et al., Mathlib, PNT+, zeta23, Schoenfeld attribution retained. GRHEPIntervalAcquisitionExact now writes actual seven-term endpointUpper monotonic cap with exact signed -237.934, pi lower via Mathlib pi_gt_d20, root_caps from integer square/fourth-power inequalities, finite right-endpoint rectangle lower sum (including repeated endpoints), opposite totient bounds, exact logOdd finite residual derivative from Mathlib Log/Deriv, sharp tail 2z^(2n+1)/((2n+1)(1-z²)), dyadic x=2^k*y range reduction, exact/coarse totient census. unconditional_enclosed_interval_count composes original public interval lower bound with these arithmetic enclosures and k=0 clamp; no supplied RH/GRH/EP/li integral hypothesis. Concrete native certificate proof instantiation and dyadic rounding remain, not a kernel-accepted native receipt. Updated local runner verifies shared package pins and 18 axiom receipts; actual synthetic controls PASS (executed blob c8478976c607ebde09b830642a696db53de96327). New arithmetic checker executed timeout90 PASS 206 controls: 44 exact odd-series nesting,14 exact roots,7 gcd censuses,8 numerical logs,21 endpoints,112 rectangle comparisons at 100dps; 4096-bit log and duplicate endpoints. Executed blob 70404cc5a49ac9b9a94d31b49aa0494df367a7f0 matches commit. Lean/Lake/Elan absent; attempted git ls-remote failed DNS. No actual local Lean compilation/real closure/fresh kernel replay, no CI, merge, or native security/production claim. [Specialist roadmap](https://github.com/chboishabba/dashi_agda/blob/a93f5b220195b3ee677f7a7c9edcdae35d2b5860/Docs/roadmaps/GRHWholeSystemTerminalGeometry20261208.md); [actual enclosure source](https://github.com/chboishabba/dashi_agda/blob/a93f5b220195b3ee677f7a7c9edcdae35d2b5860/Docs/support/reference/GRHEPIntervalAcquisitionExact.lean).
+
+
+## 9 December 2026 — exact concrete EP receipt source compiler
+
+**GRH exact concrete receipt source compiler (#1559 2ecd6943).** Retain compact Alpöge/Schoenfeld adopted route and exact EP1 interval enclosure owners. New scripts/reference/grh_ep_receipt_lean.py consumes original IntervalBound and verify, canonical exact rational JSON, external query q,a,lo,hi, recomputes same partition and margin. Emits closed Lean theorem candidate Dashi.EPReceipt.receipt_count on original publicCount difference, zero branch trivial; positive branch exact dyadic log reductions, 32-term rational outward comparisons, log-log, root square/fourth checks, exact/coarse totient, clamped finite partition, and k-1<=margin through existing unconditional_enclosed_interval_count. No new mathematical donor, assumed EP or prime search; reference Python source generator, native Rust search unchanged. Runner optional --receipt and four expected query fields generates only from pinned emitter/scheduler bytes, snapshots and hashes receipt/source, separate terminal and generated theorem audits and fresh replay required before receipt-accepted.json; plan-only is not acceptance. Actual local replay original scheduler blob 8785d4fade6c7038c3af224a4783b88edb41a78a PASS 8 log,18 endpoint,5 schedules,25 mutations,4 scope,1 exhaustion. New emitter c61330020e5e59495ca058ca2b696c3c0b873f8d and regression d8860c156c1083ef15ecf69339a836ec2bedf60b exact committed bytes: 5 generated candidates incl 4096-bit endpoint, zero clamp, exact/coarse phi, negative residue; 65 mutation/scope/schema refusals PASS; CLI fresh/overwrite/query mismatch PASS. q3,a1,(3,6291459],4 pieces scheduler proposes 52782, emitted 6999 bytes, SHA256 5e7c66febd208550ecf3cc1a15f3c4fe562c9617e41a92630b306494f6a8803f; not kernel accepted. Existing enclosure 206 controls replayed. Updated runner 022a1040ad58b2569e1be4234be56cc688eab551 matched executed bytes, synthetic terminal/generated receipt and graph/package controls PASS, partial query and missing Lean/Lake refused. DNS clone unavailable, actual import closure/kernel/tactic repair and generated receipt replay still outstanding. No CI, merge or production/native security claim. [Roadmap](https://github.com/chboishabba/dashi_agda/blob/2ecd6943e60e476f8bbc558f703d0e60c54e5f39/Docs/roadmaps/GRHWholeSystemTerminalGeometry20261208.md); [emitter](https://github.com/chboishabba/dashi_agda/blob/2ecd6943e60e476f8bbc558f703d0e60c54e5f39/scripts/reference/grh_ep_receipt_lean.py).
+
+
+## 9 December 2026 — EP interval receipts as indexed Hyperfabric sections
+
+**GRH partition gluing (#1559 355f36d0).** Use the canonical Core QueryFactorisationSufficiency, ConsumerFibreRepairExact and FactorisationSpineCrosswalkExact owners: integer count is a consumer projection, not a complete carrier. The arithmetic base is canonical (q,a,lo,hi); the retained section includes its explicit monotone integer partition and exact rational margin. At a compatible internal seam m, additive right-rectangle terms and shared endpoint caps give Delta_glued = Delta_left + Delta_right + 2 E(q,m), before the integer clamp. Lean candidates rectangleSum_split and rectangle_margin_glue added to GRHEPIntervalAcquisitionExact and terminal audit. Legacy equal-grid and explicit partition receipts now share the same certify_partition evaluator; old JSON remains compatible; explicit points survive serialization and generation through the existing unconditional enclosed-count receiver. Restriction re-encloses the subinterval; refinement inserts cuts; concatenation preserves repeated endpoints and the 32-rectangle resource bound. Actual local exact Git-blob-matched reference regression: 4 weld cases, 50 refusals, associativity, 3 legacy/source equivalences including 4096-bit endpoint; original 5 schedules and 5 generated theorem cases replayed. For q=3,a=1,(3,6291459], seam 3145731 and 4+3 rectangles, both constituent lower counts are zero while joined lower count is 55049. For q=7,a=-4 and q=4097,a=1 other recovered bounds are 795606 and 36747678 over the separate lower-count sums. These are analytical lower-bound scheduler values, not observed prime counts. No new solver or independent mathematical donor, no runtime speedup claimed; actual pinned Lean import closure, kernel/axiom audit including the split and margin candidates, generated receipt replay and native Rust consumer qualification remain. No CI or merge. [Specialist roadmap](https://github.com/chboishabba/dashi_agda/blob/355f36d050cb3ea14acd4872ca1857ae54d25b1d/Docs/roadmaps/GRHWholeSystemTerminalGeometry20261208.md); [reference weld](https://github.com/chboishabba/dashi_agda/blob/355f36d050cb3ea14acd4872ca1857ae54d25b1d/scripts/reference/grh_ep_interval.py); [regression](https://github.com/chboishabba/dashi_agda/blob/355f36d050cb3ea14acd4872ca1857ae54d25b1d/scripts/check_grh_ep_hyperfabric.py).
+
+
+## 9 December 2026 — original indexed zero/ζ/ζ² commuting square and EP residual fold
+
+**GRH indexed residual flux (#1559 52988934).** Reuse original RHGRHIndexedZeroZetaPhaseResidualWeldExact, RHGRHIndexedZeroZetaTransitionSquareExact, RHGRHIndexedZeroZetaResidualFluxExact, ZetaIrrationalFibreCommutingSquareBidiExact and Core.ZeroValueFibreNontrivialityExact. The original reflection swaps cyclotomic ζ3 and ζ3², retaining index/sign/residual/historical observedZero; scalar zero is not exponent-zero (unity). Original flux owner generalized with transportResidual, transportResidualReflects, composeResidualTransport, residualConsumerReflects (original IndexedCommutingConsumer) and transportResidualReadout. The fresh count is re-evaluated, not a copied historical-zero flag. EP specialization: oppositely oriented caps at the same indexed seam have difference zero, but the two independent loss charges sum to 2 E(q,m). No identification of ζ+ζ² with zero, no new analytic ζ or prime-distribution claim. Existing Lean arithmetic owner adds oriented_endpoint_chain, endpoint_margin_chain for any nonempty finite chain, and endpoint_seam_zero; exact 23-name audit wiring statically verified, unelaborated.
+
+Reference arithmetic now admits each external leaf by original replay, retains main and both caps, composes compatible local summaries by main addition/partition concatenation/outer-cap selection and evaluates margin and count only on projection. Shared cap equality is mandatory; 32-rectangle cap unchanged. Internal summaries are not externally trusted proof tokens. Executed exact committed Git blobs 3772aca09b47ecf09deab3ccf078a3803a60abdf (scheduler) and 2d0f185f6760483dc2cd891ba312ca9ff95eab23 (checker), timeout90: all five four-leaf parenthesizations equal; mock-disabled log/cap/rectangle/child replay during fold; four incompatibility/refusal checks, independent final replay, exact chain identity, and two-zero to 55049 recovery PASS. Original scheduler PASS 8 logs,18 endpoints,5 schedules,25 mutation refusals,4 scope,1 exhaustion. No native Rust port, measured performance, kernel acceptance, new RH proof, CI or merge. [Original flux owner](https://github.com/chboishabba/dashi_agda/blob/529889348f7927b8e414465911bd5c5d85e4e2c6/DASHI/Analysis/RHGRHIndexedZeroZetaResidualFluxExact.agda); [arithmetic owner](https://github.com/chboishabba/dashi_agda/blob/529889348f7927b8e414465911bd5c5d85e4e2c6/Docs/support/reference/GRHEPIntervalAcquisitionExact.lean); [roadmap](https://github.com/chboishabba/dashi_agda/blob/529889348f7927b8e414465911bd5c5d85e4e2c6/Docs/roadmaps/GRHWholeSystemTerminalGeometry20261208.md).
+
+
+## 9 December 2026 — exact native SLR lowering and actual rectangle-chain identity
+
+**GRH/EP native P0 (#1559 2e951c54, SLR #91 3ab52990).** Keep the original EP1 (Ernvall-Hytonen/Palojarvi, DOI 10.1090/MCOM/3691), exact directed rational reference, actual public count, and formal receipt authority. The Rust candidate lives in SLR tools/ep-interval-native, isolated pending root-workspace qualification; no new ITIR solver. Native private Section retains original query, partition, main and outer caps; arbitrary-precision integer/rational port preserves the original 32-term logarithm enclosure, 64-bit outward dyadic rounding, exact square/fourth root caps, exact/coarse totient, seven EP endpoint terms including signed constant, strict clamp, 4096-bit endpoints and 32 rectangles. Signed residue bounded to 4096 bits before canonicalization. External typed receipts replay against independent query, source, partition, canonical rational/count; composition checks matching scope/seam and cap equality, one rational addition, concatenate points, preserve outside caps, fresh consumer count. Original bounded geometric search ported; query-only fixed-width handoff refuses narrowing and never emits prime authority. CLI emits unchanged exact receipt JSON. Existing fixed/wide proof owners retained, native-to-consumer check source tests 9 actual receiver status cases and original DPJ1 replay; exact harness blob 3f57deeb... locally syntax-checked and missing-argument refused, no native execution. Six reference JSON SHA256 vectors validated by exact committed checker 04e02ed9... in --reference-only mode under timeout90, including 4096-bit endpoint; scheduler blob 3772aca0 verified. Original square checker reran PASS, 0+0->55049 and four zero leaves->56097; exact 340-digit numerator and 335-digit denominator embedded in Rust unit test. Cargo.lock v3 candidate derives five non-yanked published registry records/checksums, not Cargo-generated or accepted. Native matched-work timing source compares equal complete sections and rectangle counts; no measured speedup. Existing Lean arithmetic owner adds rectangleChain_eq identifying arbitrary section widths with the actual original rectangle sum, and publicCount_interval_compose for strict intervals using original monotonicity; exact 25-name terminal audit wiring statically matched. No rustc/cargo/lean/lake/agda locally; direct clone DNS failed. Actual locked build, full native parity, timing, original actual-prime consumer integration and pinned Lean graph/kernel/fresh replay remain. No new RH proof, acceptance, merge or CI claim. [SLR native PR](https://github.com/chboishabba/slr/pull/91), [native source](https://github.com/chboishabba/slr/tree/3ab529900d372644019b3d4fe11c924c75d0741d/tools/ep-interval-native), [formal owner](https://github.com/chboishabba/dashi_agda/blob/2e951c5454b7c244a9338b9ad0fb2a6e77cd82d2/Docs/support/reference/GRHEPIntervalAcquisitionExact.lean), [specialist roadmap](https://github.com/chboishabba/dashi_agda/blob/2e951c5454b7c244a9338b9ad0fb2a6e77cd82d2/Docs/roadmaps/GRHWholeSystemTerminalGeometry20261208.md).
+
+
+## 9 December 2026 — weighted EP3 potential, ordered public proof replay and Fourier source admission
+
+**GRH/EP P0 continuation (#1559 ee62cf60, SLR #91 2ae7f759).** The original EP3 weighted psi route now retains the endpoint root potential (P(x)=\sum_{k=2}^{\lfloor\log_2 x\rfloor}(\lfloor x^{1/k}\rfloor-1)/k) (all omitted exponents contribute zero). The original local power budget is exactly (P(h)-P(l)); varying exponent cutoffs therefore do not obstruct seam cancellation. Weighted main addition, matching cap/potential seams, outer caps and fresh signed log denominator at final readout preserve the literal reference receipt. This is distinct from EP1; EP3 allows (2\le l<q). The separate native Rust weighted section retains the original five endpoint terms, three R1 branches and exact roots/logs/phi, 4096-bit bounds and a 32-leaf CLI cap. Original weighted reference reran: 108 roots, 44 power intervals, 28 endpoints, 7 schedules, 42 mutations, 2 census checks, 4 domain refusals. Exact new reference checker 15517bcc matched 11 full rational vectors, 36 independent integer-power controls, both numerator signs, all five four-leaf parenthesizations and three seam refusals. Two or four zero child observations on q=3,a=1,(3,786435] recover lower count 7345 on the union. EP1 schedule endpoint 6291459 vs EP3 786435 in the corresponding target case; no measured speed or attained exact count claim.
+
+Original Lean arithmetic owners now include root-potential padding/glue, weighted signed division, EP3 R1 and endpoint enclosures, root-budget receiver and unconditional weighted enclosed count via the adopted original EP theorem. Existing receipt compiler dispatches strict EP1/EP3 schema, independently expected query and complete rational replay to the same literal count theorem. Five exact EP3 generated-source hash vectors and 80 scope/schema refusals executed (test blob 7d176a6b); original EP1 fixture output byte-identical. Forty terminal audit names match the static runner set, no actual kernel audit.
+
+**Ordered replay and Fourier evidence.** Original DPR1/DPJ1 semantics independently lowered in Rust, with immutable bytes, bounded exact descriptor cache (stable child labels, exponent, witness), exact exhausted-prefix counts, optional shared-graph remap to original DPR1 and independent compacted replay. The original durable writer remains responsible for filesystem persistence, external rollback anchor and crash recovery. Extracted original independent Python replay functions checked 287 torn prefixes, four valid boundaries and a 290-byte journal versus 165-byte compact fixture for decisions 7 prime, 9 rejected, 11 prime. Full pinned checker/native parity not executed. Lean FrameTrace derives next address, exact prefix/exhausted count and consistency with analytical lower count; byte-to-trace refinement remains open. Exact histogram admission requires exhausted modulus-one coverage or all distinct residue scopes, including nonunits. Existing formal Euclidean owner proves the vector and arbitrary linear character readout agree with literal publicCount. This is not an admitted V3 field/order/FFT proof; original CRT/Rader/Bluestein graph remains to be qualified. Native code not compiled locally (no Rust/Cargo/Lean/Lake/Agda, clone DNS failure). No merge, CI or independent RH claim.
+
+[Specialist roadmap](https://github.com/chboishabba/dashi_agda/blob/ee62cf602ec48e8f659ed5e2862c99515730b445/Docs/roadmaps/GRHWholeSystemTerminalGeometry20261208.md); [SLR native source](https://github.com/chboishabba/slr/tree/2ae7f75973f7038d9aabd7c5dac90ebd8e251231/tools/ep-interval-native); [root potential owner](https://github.com/chboishabba/dashi_agda/blob/ee62cf602ec48e8f659ed5e2862c99515730b445/Docs/support/reference/GRHEPLocalPowerBudgetExact.lean); [ordered trace and histogram owner](https://github.com/chboishabba/dashi_agda/blob/ee62cf602ec48e8f659ed5e2862c99515730b445/Docs/support/reference/GRHJournalEuclideanExact.lean).
+
+
+## 9 December 2026 — two distinct commuting squares on the original arithmetic carrier
+
+**EP3 indexed residual square (specialist #1559 4129b3fb, SLR #91 0b52c362).** A retained section carries q, a, its endpoint addresses, weighted main M, outside error caps, outside root potentials and the right log bracket. The first observation is the full ledger (W,B,Llo,Lhi) where W=M-E(l)-E(h) and B=P(h)-P(l). Glue first then project, or project both child ledgers then recover W=W1+W2+2E(m), B=B1+B2 and the final right log bracket: the two paths coincide. The repeated unsigned cap and oppositely oriented proper-power potential have distinct seam laws. Signed log division and integer clamp occur only after the join. The original StageCommutingSquare constructor is instantiated in RHGRHIndexedZeroZetaResidualFluxExact.WeightedSectionSquare, with shared indexed boundary records; WeightedSectionAdditiveGroup derives both seam identities from ordinary abelian-group laws. The original cyclotomic phase-reflection face commutes with this residual consumer, preserving the historical observedZero, not forcing the fresh readout to be zero. This is not an identity of analytic zeta or a new RH proof. The real Lean owner specializes the square to original width/totient and finite root brackets, proves arbitrary consumer agreement, exact margin equality, associative corrected merge and main recovery with outer caps. The ordered child history is not reconstructed from the ledger alone. Native readout uses private Ledger; corrected merge remains test-only, never an independent admission path. Exact reference checker blob c2258fc0 executed: 8 direct/corrected squares, 3 negative-child/positive-join cases, 11 full rational vectors, 36 independent power controls, all five parenthesizations, three seam refusals. For q=3,a=1,(3,786435] split at 393219, both child numerators are negative, joined numerator positive, and both clamped counts zero; the joined lower count is 7345. Reusing an incorrect logarithmic denominator gives unequal rational readout. No one-shot speedup claim: canonical EP3 may be evaluated directly; this composition recovers work only for already admitted sections.
+
+**Exact census and common-chart Fourier square.** Adjacent exhausted prime histograms, unlike analytical lower counts, add exactly binwise, without endpoint correction. The original publicCount_interval_compose and FrameTrace exhaustion yield exhausted_histogram_glue and exhausted_character_glue, with arbitrary same-chart semiring weights. SLR Histogram::compose checks identical modulus, exact seam and checked bin addition; chain readout is independently scope-bound. This is consumer-relative and does not infer raw proof bytes from bins, nor permit addition of coefficients across different field selections. The original full Python wire checker was reconstructed byte-exact (4104eaf6f253a68f56e493cc79d0849c5141b379). The committed expanded SLR checker acf27caf0737ad92777253f04e335f134532c6b1 passed 287 torn-prefix refusals, four valid boundaries, 30 exact exhausted-histogram squares and 120 same-small-field mode-addition controls, including nonunits and empty sections. Native tests written but not compiled; no integrated V3 transform run. Forty-eight formal audit names exactly statically match terminal commands, not a kernel audit. Local Rust/Cargo/Lean/Lake/Agda absent and clone DNS failed. Actual formal/native acceptance, formal byte-to-trace refinement, durable recovery, common field/root and integrated V3 qualification, and independent RH remain open. No CI, merge or measured speedup.
+
+[Specialist roadmap](https://github.com/chboishabba/dashi_agda/blob/4129b3fbfbde21b34513cf1c09071a377ff851ab/Docs/roadmaps/GRHWholeSystemTerminalGeometry20261208.md); [Agda square](https://github.com/chboishabba/dashi_agda/blob/4129b3fbfbde21b34513cf1c09071a377ff851ab/DASHI/Analysis/RHGRHIndexedZeroZetaResidualFluxExact.agda); [Lean EP3 ledger owner](https://github.com/chboishabba/dashi_agda/blob/4129b3fbfbde21b34513cf1c09071a377ff851ab/Docs/support/reference/GRHEPLocalPowerBudgetExact.lean); [native section and histogram](https://github.com/chboishabba/slr/tree/0b52c362d3d583941ba7edd38eab0133f0d2bcbc/tools/ep-interval-native).
+
+
+## 9 December 2026 — resident spectral and divisor observations on one certified chart
+
+**GRH/EP exact census P0 (#1559 5a20ac4b, SLR #91 4b0e05cd).** The original DynamicGraph retains one certified field, chart, convolution kernel cache, append-only signed operation builder and Paid table. Each admitted adjacent histogram has immutable forward CT and separate inverse CT plans. Changing input under an old memoized point(stage,index) would be unsound. Original demand header now contains ResidentModes, recording the last compiled epoch and root per requested coordinate; reopening requests only missing sections and appends original plus edges. Old copied roots retain their meaning, and failed merge callbacks do not advance that coordinate. Newly requested modes can require the full history. Divisor projections use the same prefix fold, with per-section inflated fine modes and separately retained nonunit sidebands at their actual coarse addresses. A fine nonunit may become a coarse unit. Total integer mass including nonunits must stay within the original bound strictly below the immutable auxiliary prime; no cross-field spectrum addition or silent field reselection. At most 32 appended sections and original graph/table/trit limits. No semantic proof inferred solely from returned coefficients.
+
+The original Lean Euclidean owner now gives exact histogram list composition, fixed-mode suffix fold and associativity, mass addition, unique integer lift, coarse-bin suffix fold and unit/nonunit partition. These are the mathematical readout contract on the same chart; actual chart inflation, V3 wire and FFT correctness remain distinct. Sixty terminal audit names statically matched, not a kernel audit.
+
+SLR Rust opt-in v3-resident feature wraps the existing C/C++ reference, not a second planner; consumes private independently exhausted Histogram and stages scope/mass before append. Observations own epoch, interval and chart. Optional signed replay checks actual scoped V3 bytes/roots; original coarse reconstruction checked against independent Rust integer bins. Local build pins all 15 source files; no new Cargo dependencies or default backend change. CLI binds original exhausted DPR1/DPJ1 sections to independent whole interval, verifies repeated reads and fresh whole-interval same-chart parity before publication. Full Cargo/V3 integration not executed.
+
+Actual focused C++ runs on four byte-exact committed source files (e399bae0, 8c14508f, 7592783f, 0ea364cd), both optimized and nonrecovering UBSan under timeout90: 172 mode comparisons, 120 repeated zero-work reads, 32 suffix checks, 16 refusals; original convolution suite 1102 comparisons, 29345 selected / 49386 full cells, 32 repeat batches, 16 kernel loads, plus 48 resident delta mode comparisons and 16 repeat batches. Same actual CT/Paid/ResidentModes/ConvolutionRows on independent small modular graph fixtures; not full GMP-backed signed V3 acceptance, proof authority or measured speedup. Exact pinned original-wire checker 6bd11da5 executed: 30 histogram squares, 120 mode squares, 210 divisor/sideband coordinates, 287 torn-prefix refusals and 4 valid boundaries. Native mixed-wire option five cases/three refusals written, not executed. Local Rust/Cargo/Lean/Lake/Agda absent, direct clone DNS/raw URL unavailable; full original V3/GMP build, Cargo locked link and parity, formal byte-to-trace and field/chart correspondence, real kernel audit, durable recovery and performance remain open. No CI, merge or independent RH claim.
+
+[Specialist roadmap](https://github.com/chboishabba/dashi_agda/blob/5a20ac4b97e2d2f0df3c024786e432ad3bcf33c5/Docs/roadmaps/GRHWholeSystemTerminalGeometry20261208.md); [original V3 resident reference](https://github.com/chboishabba/dashi_agda/blob/5a20ac4b97e2d2f0df3c024786e432ad3bcf33c5/fracdash-impl/native/modular_hyperfabric_dynamic.cpp); [SLR resident Rust source](https://github.com/chboishabba/slr/tree/4b0e05cd99c3dab7892a6184b8498c34c7d9b553/tools/ep-interval-native).
+
+
+## 9 December 2026 — literal original-wire proof-source receiver and native persistence
+
+**GRH/EP exact census P0 (#1559 2079e3ae).** Original DPR1/DPJ1 bytes now enter a structural Lean decoder, retaining independent scope, canonical natural encodings, root graph (even for an empty snapshot), frame-local graph/root indices, and ordered candidate addresses. GraphProof checks each node, including unused nodes. CellProof consumes actual Pocklington, divisor or strong-witness evidence; WireTrace maps these decisions into the existing FrameTrace and exact exhaustion. No caller-supplied Boolean trace or serialized count authority. The generic byte_exhausted_count source requires decoder equality and trace proof and concludes literal publicCount equality; a universal refinement of external C/Rust decoders remains open.
+
+The positive certificate uses the original per-factor pocklington_test of Kenny Lau and Bhavik Mehta (PrimeCert, Apache-2.0), at the PNT+ donor pin 916ee9c35a57af128d5089a69172415051e700ca, with powModTR/predModKR and PocklingtonPred.base; it permits different witnesses for different factors. Strong rejection uses Fermat and the prime-field successive square-root argument. Concrete emitter 32b46d3e consumes independently replayed original bytes and emits the decoder equality and actual graph/cell/trace evidence without native_decide. Six source-generation fixtures and 784 refusals executed; this is not Lean elaboration or a kernel receipt. Concrete lane caps 64KiB/256 decisions, distinct from native limits. Original same-toolchain runner adds optional wire/PrimeCert route, with a wire-only gate independent of adopted GRH Main. Ten generic wire audit names statically matched separately from sixty analytic names. Only actual fresh generic and concrete kernel replay, allowed axiom audit and byte/source hash checks can publish wire-accepted.json.
+
+Actual byte-exact original C/GMP suites executed under timeout90 and strict optimized warnings: Pocklington 168 small primes, 831 refusals, five wide certificates, four mutations; restart three prefixes, 129 truncations, strong replay, six invalid and six disk controls; journal four valid boundaries, 311 torn-prefix refusals and seven controls (314-byte producer fixture, distinct from 290-byte hand fixture). Original CRT: 7524 count comparisons, 2340 modes, 677 roundtrips. Dynamic scalar: 14 fields, 3341 modes, 16481 folds, 126356 fast versus 4455544 direct arithmetic operations. These are actual scalar/GMP execution, not full signed V3 or end-to-end speed.
+
+New test-only original native writer harness 1f8be29f produces and reopens every journal frame, using an independent rollback floor. Actual 443-byte mixed journal for (q,a,lo,hi)=(2,1,6,15) has five decisions and three primes, all three evidence kinds; actual 106-byte wide snapshot for (1,0,461168601842738790400,461168601842738790401) has one prime. Both independently replayed and generated scoped Lean source. Executed checker 6c625635 with --native-output FRESH_DIR pins seven source blobs and preserves proof bytes, candidate Lean source, logs and SHA256 receipt explicitly marked kernel_accepted false. No actual power-loss qualification, no claim against hostile concurrent directories. Full signed V3/GMP graph compile and Rust linkage remain pending: only eight of fifteen original include blobs locally reconstructed, checkout/raw URL blocked, local Rust/Cargo/Lean/Lake/Agda unavailable. Kernel elaboration/repair, formal native refinement, integrated parity, real recovery/performance and independent RH/GRH remain open. No CI/merge or new product planner.
+
+[Specialist roadmap](https://github.com/chboishabba/dashi_agda/blob/2079e3ae24135f722398a5f43bbc8f2979690220/Docs/roadmaps/GRHWholeSystemTerminalGeometry20261208.md); [wire theorem source](https://github.com/chboishabba/dashi_agda/blob/2079e3ae24135f722398a5f43bbc8f2979690220/Docs/support/reference/GRHWireTraceExact.lean); [executed checker](https://github.com/chboishabba/dashi_agda/blob/2079e3ae24135f722398a5f43bbc8f2979690220/scripts/reference/check_grh_wire_receipt.py).
+
+
+## 9 December 2026 — literal original-wire histogram and independent unit-character qualification
+
+**GRH/EP original arithmetic consumer (specialist #1559 bb2338e0, SLR #91 7571c6db).** One proved, exhausted unrestricted DPR1/DPJ1 trace supplies every residue bin at any requested modulus. The original WireTrace, CellProof and Prefix owners give binBit (prime decision AND residue predicate), wireBin, binPrefix_cell, wireTrace_bin_prefix/exact, empty cursor, byte_exhausted_histogram and byte_histogram_character. A prime outside a requested residue is a bin miss, not a composite claim. The decoded bytes, original root graph, ordered prime decisions and interval scope remain bound; initial gap below 2 and exhaustion supply the complete count. The concrete emitter adds optional histogram theorem at Q=1..4096 from exhausted modulus-one bytes; ordinary count-only source remains unchanged. Local same-toolchain runner adds --wire-histogram and requires the corresponding concrete axiom audit and fresh replay. Eighteen wire and sixty analytic audit names statically matched, not a kernel result. Exact reconstructed emitter 07f1b5a5, checker ea8daa33 and complete original donor 4104eaf6 blob verified; original two independent replay functions AST-loaded unchanged, unrelated EP scheduling/native process tests not invoked. Executed six original count sources, 784 refusals, 26 literal histogram sources, 9258 bin comparisons against independent trial census, 15 histogram refusals. Both formats, mixed evidence, nonunits, empty, 69-bit and Q=4096. Wide original count-source hash unchanged. No Lean run or general external parser refinement.
+
+**Independent semantics of the resident observation.** Original V3 adapter exports the actual ordered radices, lifted generators and unit residues; no replacement planner. SLR private Rust witness checks exact primary root order, generator closure and bijective literal mixed-radix enumeration of all units. Existing signed qualification now compares each requested coefficient against independent literal character evaluation over the admitted histogram with u128 modular products. This is not a new FFT, nor an independent proof of field primality: original signed V3 retains that authority. Full chart equality, including its ordered coordinates, required for fresh/resident comparison; direct evaluation only on opt-in qualification. Native CLI emits chart arrays and scoped epoch observations only after all checks. External Python checker reopens prime labels from the original independent wire fixture and checks direct character values and all requested residue folds; nonunits remain in projection sideband. Extracted comparator fixture executed with six mutation refusals, synthetic output only. Updated dynamic adapter ec755453 and matching build pin; other 14 source pins unchanged. No new Cargo dependency. Actual Rust/Cargo and full V3/GMP build, signed native parity, real Lean acceptance, universal byte refinement, crash durability and measured performance remain open. Earlier executed native C/GMP and focused C++ results retained at their original scopes. No CI, merge or independent RH claim.
+
+[Living specialist roadmap](https://github.com/chboishabba/dashi_agda/blob/bb2338e0821fe7ca957c963aeda4aa652d365c78/Docs/roadmaps/GRHWholeSystemTerminalGeometry20261208.md); [original-wire formal owner](https://github.com/chboishabba/dashi_agda/blob/bb2338e0821fe7ca957c963aeda4aa652d365c78/Docs/support/reference/GRHWireTraceExact.lean); [native independent chart owner](https://github.com/chboishabba/slr/blob/7571c6db28c2f2962c2e15023140f9ed8997ecc0/tools/ep-interval-native/src/character_witness.rs).
+
+
+## 10 December 2026 — source-preserving divisor and field rechart
+
+**GRH/EP P0 (specialist #1559 5e7cc624, SLR #91 5a1317fc).** The latest pleccative PR #1590 (50fbcea2) supplies the source-preserving rechart and explicit trace non-descent pattern; its invariant-character owner distinguishes endpoint phase from ordered central interaction. The actual RTX #1588 finite retained-winner/miss reopening and YM #1589 signed source response were also inspected. Transfer is of the observation discipline, not an identification of their algebraic or physical carriers.
+
+For d|Q, C_d(H)(a)=sum_{r mod d=a} H(r), including nonunit bins, retains the literal interval and exact prime census. The original wire owner now gives wireBin_cons, coarse_cellHistogram, wireBin_divisor_rechart, wireBin_divisor_nested and byte_divisor_rechart from (n mod Q) mod d=n mod d, the original binBit, and the same exhausted trace. The existing coarseBin_add supplies the seam square. No independently generated prime certificates for each divisor. Source-written, not kernel accepted. The new field_rechart_nonDescent gives an abstract finite counterexample even at fixed integer mass below both field primes: A=(0,3,0), B=(2,0,1), root 2 in F7 and root 3 in F13 (each order three), old selected coefficient 6 for both, new 9 vs 11. The unique integer lift of individual bins does not imply a lift of arbitrary weighted scalar observations. These abstract census vectors are not asserted to describe the same physical prime interval. Twenty-four wire audit names statically match, sixty analytic unchanged.
+
+SLR Histogram::coarsen and Resident::reopen/reopen_with implement the integer-source rechart and explicit fresh backend admission, optionally composing a newly exhausted adjacent interval first. Target divisor, new mass bound and target mode indices are explicit. New signed and direct character comparison and projection(1) mass check before return; original handle untouched, new local generation zero. Field may select the same prime but no old paid roots or modular scalars transferred. Ordinary append remains bounded. Old fine histogram retained if finer/unrelated queries may follow. Native tests cover failed staging, original paid-state survival and 32-extension cap using exhausted empty sections. No changed ABI/pins or Cargo dependency. Exact committed reference script b3878fb3 executed locally under timeout90, moduli 1..128, independent trial census through 101: 645 divisor folds, 5160 seam squares, 2045 nested squares, 13535 sideband coordinates, 512 refusals and 3 equal-mass cross-field collisions. Reference only; Rust/V3 and Lean uncompiled. Local toolchain absence persists. Actual locked build, kernel replay, universal decoder/chart refinement, crash recovery and measured performance remain open, as does independent RH. No CI, merge or native speedup claim.
+
+[Specialist roadmap](https://github.com/chboishabba/dashi_agda/blob/5e7cc624c8103361da780a60a7402c430482f54d/Docs/roadmaps/GRHWholeSystemTerminalGeometry20261208.md); [formal wire owner](https://github.com/chboishabba/dashi_agda/blob/5e7cc624c8103361da780a60a7402c430482f54d/Docs/support/reference/GRHWireTraceExact.lean); [native renewal](https://github.com/chboishabba/slr/blob/5a1317fc29d9cafb0f8a9330d46e2bfac2110a66/tools/ep-interval-native/src/resident.rs).
+
+
+## 10 December 2026 — field-independent selected cubic character and pleccative augmentation
+
+**GRH/EP P0 (specialist #1559 68f7d95a, SLR #91 ebfc58d5).** Reopened actual pleccative #1590 at 50fbcea2, in particular PleccativeTrialecticDivisionExact.synthesisChart, conjugateSwaps and traceNonDescent. The three selected phase populations b0,b1,b2 of an actual exact-order-three finite unit character induce the original signed chart u=b0-b1, v=b0-b2. Retain unit augmentation M=b0+b1+b2 and nonunit mass N, plus interval, modulus and literal residue-indexed phase partition. Exact BIDI reconstruction b0=(M+u+v)/3, b1=b0-u, b2=b0-v requires divisibility and nonnegative counts. The signed pair alone does not distinguish diagonal populations (0,0,0) and (1,1,1). Conjugation exchanges u,v and labels 1,2, preserving M,N. At an independently admitted target order-three root z, coefficient is v+(v-u)z modulo its field prime. The previous old-field collision is resolved by retaining this integer carrier, not by transferring a scalar. Classical Eisenstein arithmetic; no identification with E8/Leech, finite Weil central word trace, F3 group ring, GF27, or analytic zeta.
+
+The original Lean wire owner now includes cubic_recover_three, cubic_mass_coordinates_injective, cubic_coordinate_add, cubic_conjugate_coordinates, cubic_diagonal_nonDescent, cubic_eisenstein_readout, cubicBucket_add, cubic_partition_readout and byte_cubic_readout. These connect literal wire census and a supplied four-label partition to the selected character readout. The actual native CRT label correspondence remains distinct. Thirty-three wire and sixty analytic audit names statically matched, not kernel accepted. SLR private CubicLedger and scoped CubicSection retain checked integer differences and mass with exact order-three labels from the existing character witness. Adjacent merge and conjugation operate on the retained source; target scope/label compatibility checked before readout. New target still needs its own certified field; no graph proof or old paid root migration. Numeric mode indices not assumed portable. Initial chart/census projection and present target label validation scan residues; only final scalar arithmetic constant-size. Nonunit mass and within-phase totals cannot recover general histogram, ordered evidence or arbitrary characters. Keep full source for those consumers.
+
+Committed reference script e09df991 executed byte-exact under timeout90: 6561 coordinate round trips, 48 field observations, 384 seam squares, 16 conjugates and 16 changed-generator/axis chart transports, 56 noncubic refusals. Actual finite unit-group charts Q=7,9,13,21,63, fields 37,73,109, independent trial census through 101. Controls include previous F7/F13 scalar collision, missing augmentation, and distinct nonunit prime labels 3/7 modulo 21. Rust source tests written but uncompiled; no changed ABI/pin/dependency, no Lean kernel execution, no CI/merge/speedup claim. Prior full native/analytic acceptance, formal universal byte/chart refinement and durable recovery remain open, as does independent RH.
+
+[Specialist roadmap](https://github.com/chboishabba/dashi_agda/blob/68f7d95a835d161e44c0589dd0185a59aa786ded/Docs/roadmaps/GRHWholeSystemTerminalGeometry20261208.md); [formal wire owner](https://github.com/chboishabba/dashi_agda/blob/68f7d95a835d161e44c0589dd0185a59aa786ded/Docs/support/reference/GRHWireTraceExact.lean); [SLR character owner](https://github.com/chboishabba/slr/blob/ebfc58d504b0dd50dc65a8fb817cffc35052a895/tools/ep-interval-native/src/character_witness.rs).
+
+
+## 10 December 2026 — joint cubic census, four Eisenstein blocks and E8 tetracode glue
+
+**GRH/EP P0 (specialist #1559 6afb5096, SLR #91 ade74908).** Two independent exact-order-three finite unit characters give the actual nine joint phase fibres H(x), x in F3^2, with separate nonunit mass. Four projective directions L=(1,0),(0,1),(1,1),(1,2) represent the four conjugate pairs of nontrivial characters. Their phase populations B_l(j) have common unit mass M and pleccative residuals u_l=B_l(0)-B_l(1), v_l=B_l(0)-B_l(2). Each phase triple recovers from (M,u_l,v_l); every distinct point lies in exactly one equal-phase relation with a fixed point, hence sum_l B_l(l.x)=M+3H(x). This is the exact BIDI carrier 9=1+4*2, including the mixed observations lost by separate marginals. Integral forward matrix determinant magnitude 3^7, Smith diagonal (1,1,1,3,3,3,3,3,9); integer and positivity constraints not optional. SLR JointLedger/JointCubicSection bind actual surjective residue labels, interval and modulus; adjacent merge, all nine target-field readouts and dependent-character refusal. No general character or ordered history recovery; original census retained.
+
+The actual original T5E8DirectionalLatticeExact owner at pleccative #1590 50fbcea2 (blob b998f387), its ramified history and four-block receiver were inspected. Each Fourier coefficient F_l=v_l+(v_l-u_l)w, and its four coefficient pairs enter the literal original decodeZ. Lean includes the literal original coordinate matrices and their two roundtrips; source branch has not imported the donor and the donor kernel has not run. This is an integral module coordinate bridge, not an automatic metric isometry. The exact induced Parseval identity is 2 sum |F_l|^2=9 sum H(x)^2-M^2.
+
+**Actual E8 glue construction.** For signed x in Z^9 with M=sum x divisible by 3, y=x-(M/9)1 gives A8 and its two index-three glue cosets. Write lambda=1-w, G_l=F_l/lambda. Integral division has coordinates c_l=B_l(0)-M/3, d_l=M/3-B_l(2). Since c_l+d_l=v_l, reducing mod lambda gives the linear phase moments on the M=0 mod3 fibre, namely the tetracode (s,t,s+t,s+2t). The restricted Fourier image has index 3^7 in 3Z x Z^8, its mass-only kernel is 9Z, so residual projection has index 3^6. Dividing four blocks by lambda reduces this index by 3^4 to 9, exactly the tetracode preimage index; inclusion plus equal index gives equality. The induced metric is ||y||^2=(2/3) sum |G_l|^2. Because each codeword has weight 0 or 3, this is even, and determinant (1/3)^4 * 9^2=1. Classical positive even unimodular E8, not a new classification or identification with the ordered Weil word trace. 72 A8 roots plus 84 in each glue coset yield 240. Original repository metric/normalizer intertwining is still a distinct obligation. Actual nonnegative prime populations need not lie on the divisible-mass fibre. Native ramified_blocks explicitly checks divisibility and tetracode membership and refuses otherwise.
+
+Exact local committed reference 87f353da (SymPy and integer arithmetic, timeout90): 19683 joint reconstruction round trips, 36 field observations, 32 seam squares, nine tetracode words, 240 distinct norm-two images, exact Smith diagonal/determinant 2187. Actual U(63) and independent bounded prime census through 101; abstract signed glue roots distinct from real prime counts. Same-marginal counterexample retained. Nine new Lean candidates for incidence, reconstruction, line mass, block injectivity, code, original chart roundtrips, Parseval and integral ramification, 42 wire/60 analytical audit names statically matched. General index/metric argument mathematical derivation, not full formal lattice classification. Native source and tests committed; Rust/V3 and Lean/Agda uncompiled. No new ABI/pins/dependency, CI, merge or measured speedup. Existing formal and native acceptance, durable recovery and independent RH remain open.
+
+[Specialist roadmap](https://github.com/chboishabba/dashi_agda/blob/6afb50969fdb28ffc61afd6ecf05a65f36ddddfe/Docs/roadmaps/GRHWholeSystemTerminalGeometry20261208.md); [formal wire owner](https://github.com/chboishabba/dashi_agda/blob/6afb50969fdb28ffc61afd6ecf05a65f36ddddfe/Docs/support/reference/GRHWireTraceExact.lean); [native joint owner](https://github.com/chboishabba/slr/blob/ade749083fe426e6101ba8922aa653a27bbb22a5/tools/ep-interval-native/src/character_witness.rs).
+
+
+## 10 December 2026 — actual original E8 metric isometry and normalizer non-descent
+
+**GRH/EP P0 (specialist #1559 ed2664d7, SLR #91 28cb5f1e).** Reopened original pleccative #1590 at 50fbcea2, T5E8DirectionalLatticeExact b998f387, T5E8NormalizerHistoryExact 2990316f and original centralizer producer 1d70c08b. The earlier literal decodeZ is an integral module chart, not a metric/tetracode intertwiner: all six original actors conjugated through this raw chart fail the induced block metric and integer population descent. Repaired by selecting four mutually orthogonal pairs (r,W0 r) of actual original norm-two roots with signed order aligned to the tetracode. Explicit P in the committed reference and finite Lean certificate satisfies P^T Q P=G (four A2 Gram blocks), W0 P=P W, determinant magnitude9. D=I-W, C=P D^-1 satisfies C^T Q C=G/3, determinant magnitude1/9. C maps the eight D basis columns and two tetracode lift generators into the original integral root basis; C^-1 maps all eight original basis vectors into the integral code preimage. This supplies a two-sided exact lattice isometry, not merely rank equality. All 240 actual original roots mapped to distinct norm-two code vectors.
+
+K=3 P D^-2 integral; raw Fourier coefficients F of mass divisible by3 map to original root coordinates K F/3. For original actor X, R=C^-1 X C preserves tetracode lattice and metric, commutes with W for A/B, reverses W for N; inverse actors likewise. With J=P D^-2, T=J^-1 X J, full Fourier matrix Ffull, the signed rational census observation is U=Ffull^-1 diag(1,T) Ffull. U is orthogonal, fixes the all-ones vector, and 9U integral; inverse is transpose. None of the six original actors is a census permutation. Even a mass-three impulse gives a negative fractional population; forward actor first coordinate -2/3. These are signed algebraic observations, never admitted prime populations, even when integral. GL2(F3) basis change is different: it permutes literal joint phase labels and bins simultaneously, preserves interval and nonunit sideband. All 48 linear and 432 affine permutations checked at point level; only linear character rechart implemented (translations require phase factors).
+
+SLR new guarded metric_e8_coordinates uses K F/3 on the original mass-divisible glue fibre, distinct from old non-isometric e8_coordinates. normalizer_observation returns signed rational numerators denominator9, no graph or census mutation. JointCubicSection::rechart preserves literal source labels. Actual-wire Q63 test source covers 48 independent pairs/linear recharts, seam and selected parity; unit mass2, nonunit prime3 sideband1, correctly refusing integral metric receiver. Separate mass3 test fixture norm8. Exact reference script f4d545ab executed under timeout90 and committed byte-exact: 240 original root images, six original actors with root-set, glue, metric, phase and no-census checks, 432 affine point permutations. Ten new finite matrix Lean candidates; 52 wire/60 analytic audit names statically matched, not kernel accepted. Full universal lattice proof and byte/chart refinement still to formalize; Rust/Cargo/Lean/Agda unavailable locally, no native run or speedup, no CI/merge. Actual locked build, durable recovery and independent RH remain open.
+
+[Specialist roadmap](https://github.com/chboishabba/dashi_agda/blob/ed2664d7f18ad5adfe2ff81ce6903716c225701f/Docs/roadmaps/GRHWholeSystemTerminalGeometry20261208.md); [original wire formal owner](https://github.com/chboishabba/dashi_agda/blob/ed2664d7f18ad5adfe2ff81ce6903716c225701f/Docs/support/reference/GRHWireTraceExact.lean); [exact native reference](https://github.com/chboishabba/slr/blob/28cb5f1ee70e7bae425ddcf4250e7b254424ab48/tools/ep-interval-native/check_joint_normalizer_reference.py).
+
+
+## 14 December 2026 — portfolio pass 68
+
+Exact relative trace on the actual ramified cyclotomic chart keeps every third coefficient; normalized energy agrees at adjacent conductor levels and splits off the orthogonal detail. No independent RH proof, native CM build or analytic kernel acceptance.
+
+[Proof, source and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio68SignedSeamsConductorDetail20261214.md).
+
+
+## 14 December 2026 — portfolio pass 69
+
+Writing c=c0+z c1+z² c2 and d similarly over the lower conductor, exact relative trace gives E(cd)=c0d0+z³(c1d2+c2d1), and E(c conjugate(d))=sum_i ci conjugate(di). This reveals the precise detail payment for nonlinear spectral consumers, not a new CM/RH analytic theorem.
+
+[Proof, source and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio69PredecessorQuotientWeightedTransport20261214.md).
+
+
+## 14 December 2026 — portfolio pass 70
+
+Relative trace of c=c0+z c1+z² c2 cubed equals c0³+t c1³+t² c2³+6t c0c1c2, t=z³, in characteristic zero. Fixed probe readout rank is the lower-field span rank by nondegenerate trace pairing. No new CM/RH analytic endpoint.
+
+[Proof, source and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio70AffineGuardQuadraticTransport20261214.md).
+
+
+## 14 December 2026 — portfolio pass 71 (TOE-first)
+
+On actual characteristic-zero conductor trace, full quadratic E(c²) and cubic E(c³) consumers have trivial translation stabilizers by nondegenerate pairing and polarization. Nonlinear current-output sufficiency is distinct from translation-linear quotient. No new CM/RH endpoint.
+
+[Proof, original owners and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio71TOEFirstBoundaryDemand20261214.md).
+
+
+### Portfolio pass 72 — costed bidirectional reopening (14 December 2026)
+
+In the adjacent conductor E, t=z³, the active probes d=1,z,z² recover all three lower-field coefficients from q2(c+d)-q2(c-d)=4 E(cd), or q3(c+d)+q3(c-d)-2q3(c)=6 E(cd²). Their squares 1,z²,t z also span. A single unshifted scalar consumer does not recover the carrier. 300 exact conductor-nine shift controls; no native or physical promotion. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/ef78bb0d9af463630ec6b016ce08cab5ee5a4c91/Docs/proofs/Portfolio72CostedBidirectionalReopening20261214.md).
+
+
+### Portfolio pass 73 — source-paid certified rejection (14 December 2026)
+
+On adjacent conductor E, q2(c+d)-q2(c)-q2(d)=2E(cd); baseline plus d=1,z,z² gives four queries to recover original coefficients, not six symmetric calls. With admitted affine prior, choose independent restrictions of these pairing rows to the remaining residual; baseline plus dim W shifts suffice. No lower bound on arbitrary nonlinear query count. 300 exact conductor-nine controls; no physical/native/reel parity. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/864672459b2287c9a2990385ef0ac900120bc150/Docs/proofs/Portfolio73SourcePaidCertifiedRejection20261214.md).
+
+
+### Portfolio pass 74 — collective phase and overlap geometry (14 December 2026)
+
+Actual adjacent conductor q(c)=c0²+2t c1 c2. Baseline q(c), q(c+1), q(c+z) recover c0,c2 and then c1 if c2!=0; otherwise fourth query q(c+z²). 300 literal Eisenstein-pair controls,222 three-query,78 fallback with injected degeneracy. Worst case four; no arbitrary-query lower bound, native or physical promotion. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/ceb7dde0c911aaeafc2089038787642ea985ed84/Docs/proofs/Portfolio74CollectivePhaseOverlapGeometry20261214.md).
+
+
+### Portfolio pass 75 — joint backward certificates and chronological geometry (14 December 2026)
+
+Actual #1598/#1597 17-edge guarded stage graph, exact C12 Fourier conjugation over Z[z]/(z^4-z²+1): all12 diagonal and132 off-diagonal entries nonzero. Diagonal-only retention is translation-average, creates absent 11→0 weight11/12. Full Fourier invertible; cyclic coordinate chart does not establish cyclic dynamics. 288 exact actual-graph inverse/twirl checks. Original Monster action, QEF source and physical/reel semantics remain separate. #1559 independent RH Gamma expansion through r^-6 with conditional r^-7 remainder retained, actual selected-W moments and signed FarExact open. [Proof and source scope](https://github.com/chboishabba/dashi_agda/blob/31b20f9e5b9ac3033732ca59dde62c6caf4a158c/Docs/proofs/Portfolio75JointBackwardChronologicalGeometry20261214.md).
+
+
+### Portfolio pass 76 — joint defect and sharp phase contraction (14 December 2026)
+
+Actual #1597 independent polynomial rank r dual-line histograms invert via exact Z[zeta3] tensor butterflies, O(r3^r) ring inversion operations not O(r3^(2r)); acquisition and witness costs separate. Independently acquire13 actual line histograms of literal95-state donor using63 blocks;27 butterflies recover all27 exact bins of mass3^95. Actual #1598 integer [111] key has19 values, unscaled mod3 key9 fibres of3, scaled Euclidean map mod3 rank1/3 fibres of9. No identification of physical, modular, Monster or source cipher actions. Prior independent RH selected-W and FarExact open. [Proof and source scope](https://github.com/chboishabba/dashi_agda/blob/a42710d18a386e74d1e16dea72b02bd44daa81cc/Docs/proofs/Portfolio76JointDefectSharpPhase20261214.md).
+
+
+### Portfolio pass 77 — released demand and cut-stable phase deficit (14 December 2026)
+
+Fixed original coefficient chart and selected joint rank r, nonconstant phase coefficient edit matrix E rank d. Dual s annihilating E retains line histogram up to known constant shift; (3^(r-d)-1)/2 nonzero projective lines certified reusable. Actual95-state donor edit x0 in phase0 retains4/13 lines, other9 changed; exact separate63-block line convolutions. Witness reopening/source chart guards separate. Not native cache integration, authentic Monster source or physical phase. Prior independent RH selected-W/FarExact and JMD integer/modular boundary unchanged. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/38a752388f904cb068eb2575d43d6d9b813c4ecb/Docs/proofs/Portfolio77ReleasedDemandContrastStability20261214.md).
+
+### Portfolio pass 78 — protected repair and terminal-relative acquisition (14 December 2026)
+
+Conditional finite guarded action consumers may retain the coarsest future observation equivalence only when action definedness and original chart are included. No actual CM/analytic or GMP backend acceptance inferred; independent RH selected-W/FarExact remains separate.
+
+[Proof and acceptance ledger](../../proofs/Portfolio78ProtectedRepairTerminalRelative20261214.md).
+
+### Portfolio pass 79 — balanced potentials and collective acquisition (14 December 2026)
+
+Declared finite deterministic chart actions admit shortest separating words with explicit definedness; original analytic and backend acquisition not inferred. RH selected-W/FarExact remain separate.
+
+[Proof and source ledger](../../proofs/Portfolio79BalancedPotentialCollectiveAcquisition20261214.md).
+
+### Portfolio pass 80 — constructive compatibility (14 December 2026)
+
+Admitted finite chart observers under simultaneous restrictions permit only component-constant demand on their union-fibre graph. Original chart, definedness and representative readback remain required; no CM/analytic or backend admission. RH selected-W/FarExact separate.
+
+[Proof and source ledger](../../proofs/Portfolio80ConstructiveCompatibility20261214.md).
+
+### Portfolio pass 81 — optimal realization (14 December 2026)
+
+Complete finite joint policy fibres admit maximal optional responses only with constant demand and actual grant/check on every member. Source acquisition cost and original chart/definedness remain guarded; no analytic CM/backend or RH selected-W/FarExact closure.
+
+[Proof and source ledger](../../proofs/Portfolio81OptimalRealization20261214.md).
+
+### Portfolio pass 82 — adaptive realization (14 December 2026)
+
+Finite guarded history-state minimax acquisition preserves all actual successor support and costs; incomplete state graph stays UNKNOWN, not losing. No analytic CM/backend or independent RH selected-W/FarExact closure.
+
+[Proof and source ledger](../../proofs/Portfolio82AdaptiveRealization20261214.md).
+
+### Portfolio pass 83 — indexed joint acquisition (14 December 2026 UTC)
+
+Explicit finite action-conditioned stochastic quotient preserves ordered future block reads only on supplied transition probability mass, not merely same support. Original guarded chart, arithmetic source acquisition and RH/CM backend boundaries retained.
+
+[Proof and source ledger](../../proofs/Portfolio83IndexedAcquisition20261214.md).
+
+### Portfolio pass 84 — integral obstruction transport (15 December 2026)
+
+Arithmetic donor CP093/T17/RA224 selected Hodge detector vanishes with torsion representative and inverse-W primitive, not genuine syntomic. Exact source kernel and integer presentation receiver; actual higher-weight preceding image, Frobenius and filtration, norm/degree and absolute base open. No RH/abc or CM backend promotion.
+
+[Proof and source ledger](../../proofs/Portfolio84IntegralObstruction20261215.md).
+
+### Portfolio pass 85 — actual shtuka programme / TOE crosswalk (15 December 2026)
+
+Directly inspected Brox actual root-stack, monic overlap, phase and arithmetic base programme. Attached arithmetic branch4ff68da finite primitive test retains coefficient-h source and genuine Nygaard/divided-Frobenius fibre equations; actual Q_h cochain producer and independent free trace/norm/degree remain open. CP087-O full low-block carry and CP093 native tensor budget specialized without identifying Hodge/monic Tor with syntomic. No absolute shtuka or RH/abc/CM promotion.
+
+[Proof and source ledger](../../proofs/Portfolio85ShtukaTOECrosswalk20261215.md).
+
+### Portfolio pass 86 — released rank geometry and original parity payment (15 December 2026)
+
+Brox CP096–102 directly reconciled with released Lean source. CP102 Witt moment and marked Smith/volume bounds do not identify actual C1 with absolute base or pay auxiliary family. Original arithmetic 41476aa8 monic corrected periodic PD model still lacks filtered comparison. Iterated normalized Frobenius on f_T retains gamma_5 class of order five for every r at visible cutoff; no naive factorwise divided lift. Actual FM replay, Q_h and independent degree/primary trace remain open. External 41 statements verified per Sutherland, not our proof.
+
+[Proof and source ledger](../../proofs/Portfolio86RankFrobeniusParity20261215.md).
+
+
+### Portfolio pass 87 — common carrier and exact external arithmetic constraints (15 December 2026)
+
+Official December rational ABC theorem supplies deg(M)>=-log K_n-epsilon_n log R on the original primitive logarithmic lattice, with exact tower constant; independent marked syntomic derivation remains open. Actual Artin determinant on inertia invariants and Dedekind ERH are separate source-pinned external endpoints, not general Langlands.
+
+[Proof and source ledger](../../proofs/Portfolio87CommonCarrierPrimitiveOrbits20261215.md).
+
+### Portfolio pass 88 — joint arithmetic shadows (15 December 2026)
+
+The decimal subgroup 1+9Z_3 gives exact mixed-depth orbit and character readout on prime-local charts. It does not identify multiplication by ten with absolute Frobenius. External verified ABC degree consequence in pass87 supersedes a blanket claim that no quantitative bound is known; independent marked syntomic derivation, filtered FM comparison, primitive normalization and all-place base remain open. Selected Bishop golden-ratio convergence is not effective universal Roth.
+
+[Proof and source ledger](../../proofs/Portfolio88JointDecimalSpectralTransport20261215.md).
+
+
+### Portfolio87 supplement — actual arithmetic Frobenius (15 December 2026)
+
+Actual prime quotient fixed-space ranks recover splitting degrees and integer Euler denominator, including characteristic-dividing cycle lengths. Original p13 2+2 and GF(3^9) 9-cycle; S3 cubic standard local Artin factor P/(1-t), bad-prime and global analytic attachment separate. Exact independent factors and determinant reference: 23,920 checks, 1,412 squarefree cases and 422 non-squarefree refusals.
+
+[Proof and verification](../../proofs/Portfolio87CommonCarrierPrimitiveOrbits20261215.md#5-actual-arithmetic-carrier-frobenius-fixed-space-nullities-recover-local-splitting).
+
+
+### Portfolio89 — actual cyclotomic common carrier (15 December 2026)
+
+Actual arithmetic Frobenius at p!=3, factor-degree histogram, decimal carry, p=3 nonreduced ring, exact no-equivariant-retraction and normalized trace defect. Independent marked FM and absolute base remain open.
+
+[Proof and verification](../../proofs/Portfolio89CyclotomicCarrier20261215.md).
+
+
+### Portfolio90 — nonabelian common arithmetic carrier (15 December 2026)
+
+Actual X^3-2 Kummer/cyclotomic field, prime classes and good/bad Euler factors for original standard Artin representation; p7/p43 collision and integral H^1(C3,V)=Z/3. Not general Langlands, full FM or native external theorem transport.
+
+[Proof and verification](../../proofs/Portfolio90NonabelianKummerCarrier20261215.md).
+
+### Portfolio pass 90 — optimal retained defects and original demand compression (15 December 2026)
+
+On the actual ramified cyclotomic tower, rank(R F^k-F^k R) has sharp lower bound e-ceil(e/q); normalized trace has rank exactly that plus 1 when q does not divide e. Uniformizer-chart optimum is not canonical integral trace or arithmetic degree. The pass89 digit-lift replaces exponent enumeration on admitted charts; the p=5 marked syntomic and filtered comparison remain independent.
+
+[Proof and scope](../../proofs/Portfolio90RetainedDefectAffineDemand20261215.md).
+
+
+### Portfolio91 — actual charged arithmetic descent (15 December 2026)
+
+Actual p5 FM mixed transpose consumes isolated phase exponent parent guard. Odd original witness requires c rho H_tail(tau L-L tau)x; original integration tests pending. Independent arithmetic degree and AP199 remain open.
+
+[Proof and verification](../../proofs/Portfolio91ChargedOddArithmetic20261215.md).
+
+
+### Portfolio92 — original 369 pants Frobenius and parity (15 December 2026)
+
+Actual binary-oriented pants append realizes cyclotomic monomial inclusion; the odd coordinate w=(z-z^-1)/2 makes inversion and Frobenius compatible. Exact residual channel multiplication with radix carry and sharp minimum rank defect, equally distributed between even and odd sectors at k<=m-1. 22294 finite exact reference checks. Geometric GELU mirror averaging supplies equivariant-map construction, not an arithmetic activation or new Clay endpoint. [Proof and verification](../../proofs/Portfolio92PantsFrobeniusParity20261215.md).
+
+
+Pass92 arithmetic follow-up: actual concurrent midpoint odd receiver is already source-reported tested (original produced-boundary MEMBER; diagnostic UNKNOWN_RESOURCE); new opt-in tensor-phase factors original centered phi/rho into root and signed phase packets, acquires root once per family, preserves combined divided precision and charged transpose. 28,458 independent scalar fixture checks; actual full direct-row and mixed integration tests unexecuted here. Additional 505 local SymPy geometry checks. No AP199/filtered comparison/absolute base promotion.
+
+
+### Portfolio93 — persistent signed phase packets (15 December 2026)
+
+Pass93: actual midpoint odd solver now has invertible signed moment/residual coordinate persistence through original Howell elimination, original primal/dual replay and JSON-safe checkpoint identity. Higher signed carry powers close under five-node monic recurrence; cubic/quartic jointly recover both residuals. 64,638 executed fixture/code assertions, including actual byte-matched local Python packet and persistent solver; full original FM gates unexecuted. Independent --packet-persistent and --tensor-phase modes, original/pivot profiles; no AP199, runtime or endpoint promotion.
+
+[Proof and verification](../../proofs/Portfolio93PersistentPhasePackets20261215.md).
+
+
+### Portfolio94 — direct terminal signed packet transport (15 December 2026)
+
+Pass94: original retained projection kills one terminal transpose homotopy branch; direct five-child polynomial families now feed persistent moment/residual pivots without the intermediate expanded terminal row, with signed and partial-family guards and legacy full negative replay. 16,758 new local direct-route assertions plus 48,051 regressions; original full FM row/mark gate source only. Inner homotopy and mixed precision remain sparse, no runtime/AP199/Clay promotion.
+
+[Proof and verification](../../proofs/Portfolio94DirectTerminalPacket20261215.md).
+
+### Portfolio pass 95 — dual original 369 pants arithmetic (15 December 2026)
+
+On the actual wild ring in pass92's odd coordinate, the socle pairing is perfect, with complementary parity and exact branch adjoints. F^k* has reflected retained support; the defect adjoint D*(w^l)=W^(qe-e+l) when q does not divide e-1-l, zero otherwise. Pass93/94 original modulus-five phase packet persistence and terminal transpose are separate source owners, standalone-tested, original full FM integration unexecuted; characteristic-three pairing does not pay them. No AP199 or independent degree.
+
+[Proof and scope](../../proofs/Portfolio95DualPantsArithmetic20261215.md).
+
+
+### Portfolio95 — original arithmetic qualification (15 December 2026)
+
+Pass95 original arithmetic acceptance: 270 complete sampled original row comparisons and produced-boundary MEMBER on concurrent derivative version; actual pass94 marked diagnostic UNKNOWN_RESOURCE, 39 incidences/40 pivots/143 residual, 16 moment/23 residual terms, zero direct families, 83.722s at one round. Baseline attempt timed out; no measured speedup. Native vs packet storage must be selected by actual consumer support; full marked negative, filtered comparison, AP199 and intrinsic degree remain open.
+
+[Proof and verification](../../proofs/Portfolio95OriginalFMQualification20261215.md).
+
+### Portfolio pass 96 — charged Kummer/369 duality (15 December 2026)
+
+Actual Kummer integral A2 has det Gram=3, so mod-three hidden invariant is also a Gram radical. The complete scalar-invariant S3 bilinear inventory is three singular forms, while the sign-character determinant form is perfect. Combined only as a constructed comparison with the original odd cyclotomic socle, its diagonal tensor pairing is perfect and S3 invariant. This does not identify the genuine Kummer Galois module with the Fontaine–Messing p5 complex. Portfolios91/93/94 actual charged odd lift, packet pivots, original FM high-cutoff/full-row replay and AP199 remain separate; 270 sampled original rows and a positive original boundary replay now pass at arithmetic da941bf7, while the bounded marked run remains UNKNOWN_RESOURCE.
+
+[Source and exact acceptance ledger](../../proofs/Portfolio96ChargedKummerDual20261215.md).
+
+### Portfolio pass 97 — integral Kummer/discriminant cohomology (15 December 2026)
+
+The integral Kummer representation now has an explicitly computed root/weight discriminant, not only a mod3 non-splitting witness. In original coordinates G=[2,-1;-1,2], Δ=T-I, U=[-1,1;0,-1], G=UΔ, and Φ:H¹(C3,V)→V#/V is [x]↦[Δ^-1x]. The actual Bockstein b=(-1,-1) goes to (1,2)/3; linking self-value 2/3. The correct original S3 conjugation is J=-S T^-1 on H¹, so naive reflection would invalidate a claimed comparison. Characteristic-three root-discriminant data are not the Fontaine–Messing p5 filtered PD complex. The latest original production-row qualification remains 270 comparisons + one original MEMBER at its sampled scope; bounded marked M125/G25/h5 UNKNOWN_RESOURCE; AP199, full periodic filtered comparison and independent degree open.
+
+[Exact source proof and acceptance](../../proofs/Portfolio97IntegralDiscriminant20261215.md).

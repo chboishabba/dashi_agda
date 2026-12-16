@@ -1,5 +1,17 @@
 # Paper 1 Draft: Periodic Navier–Stokes Signed-Commutator Reduction and Shared Analytic Frontier
 
+### Portfolio pass 67 — 13 December 2026
+
+Actual joint time-energy measure is the pushforward of uniform energy interval measure dv/(2nu) by the completed monotone inverse clock. With actual weight w(v) and total sign mass, clipped optimal allocation gives exact weighted square/threshold deficit across both atoms and diffuse singular contributions. Mixed diffuse gap and arbitrary-data XD remain open.
+
+[Proof and source ledger](../../proofs/Portfolio67EnergyAllocationGevreyTraceCycleWitness20261213.md).
+
+### Portfolio pass 64 — 13 December 2026
+
+For the actual energy-clock atom, the common cap sums across all interior jumps: sum mu({t}) <= (K/nu) sum [e_l²-e_r²-2||u(t)||² J] <= (K/nu)(e_initial²-e_final²). Pass63 weighted allocation loss subtracts at each atom. This bounds only the atomic part, not diffuse singular defect or unweighted XD.
+
+[Proof and source ledger](../../proofs/Portfolio64CubicProjectionRamifiedFFTPlaneSaturation20261213.md).
+
 Author: Johl Brown
 
 Revised 7 December 2026. Live conditional manuscript; no theorem promotion.
@@ -11,6 +23,70 @@ We study periodic three-dimensional Navier–Stokes through signed Fourier–Gal
 The same-flow critical defect localizes to high/high mixed helicity and is dominated by 4KE0 times the actual dissipation excess. This isolates the comparable mixed-shell defect. A separate actual shell-min continuation criterion is conditional on the original high-shell bound.
 
 ## Main results and proof dependencies
+
+### Portfolio pass 66 — 13 December 2026
+
+The entire actual joint time-energy measure gives mu<=4K(H-J), H=pr_t*(h rho), J=pr_t*(h(2f-1)^2 rho); J>= (dB/dH)^2 H for B=pr_t*(h(2f-1)rho). On continuity-endpoint intervals H(I)=[e(s)^2-e(t)^2]/(4nu)-int ||u||² dnu_D. Mixed diffuse gap remains unpaid; no arbitrary-data closure.
+
+[Proof and source ledger](../../proofs/Portfolio66SignedEnergyCircleProjectionCyclotomicTransversal20261213.md).
+
+### Portfolio pass 65 — 13 December 2026
+
+The actual joint time-energy sign measures extend the harmonic bound to the diffuse component: mu<=16K pr_t*[h f(1-f) rho], f=d rho_+/d rho. Off jumps v=e(t); diffuse sign-pure sets cannot support this defect. The simultaneous mixed-sign diffuse singular contribution and unweighted XD remain open.
+
+[Proof and source ledger](../../proofs/Portfolio65DiffuseHelicityPhaseRepairRadixSaturation20261213.md).
+
+### Portfolio pass 63 — 13 December 2026
+
+At the actual energy-jump atom, the clipped optimizer y=f_q and true f have exactly the same mass. The difference of their weighted harmonic objectives is int h(f-y)^2 + int_(h<=q)(q-h)f. Thus the pass62 optimized cap loses this exact nonnegative amount times 16KM/J; near saturation forces weighted allocation convergence and suppressed below-threshold leakage. No diffuse defect or arbitrary-data XD proof.
+
+[Proof and source ledger](../../proofs/Portfolio63CubicIncidenceMinimalCarryComponentReachability20261213.md).
+
+### Portfolio pass 62 — 13 December 2026
+
+At the actual energy-jump atom, retain the helicity density f(h) in the uniform energy coordinate. Then mu({t})<=16KM/J int h f(1-f)dh by choosing the harmonic test as a function of E_N before the limit. For supplied helicity fraction p<=1/2 the sharp relaxed cap uses f_q=max(0,(1-q/h)/2) with int f_q=Jp. This is stronger than optimizing only the weighted atom totals; diffuse defect and arbitrary-data unweighted XD remain.
+
+[Proof and source ledger](../../proofs/Portfolio62EnergyResolvedWeightIncidenceCarry20261213.md).
+
+### Portfolio pass 61 — 13 December 2026
+
+At an interior jump J, M=J/(2nu), p=xi_+({t})/M, h_l=e_l-||u||² and h_r=h_l-J. Actual joint energy-clock measure bounds sign-weighted atom A in [L,U]=[M(p h_r+J p²/2), M(p h_l-J p²/2)]; A+B=W=M(h_l-J/2). With A*=clamp(W/2,L,U), mu({t})<=16K A*(W-A*)/W (zero if W=0). This refines both previous atom caps without assumed sign-product convergence. Diffuse defect and unweighted XD remain open.
+
+[Proof and source ledger](../../proofs/Portfolio61EnergyAllocationRootSystemRamifiedSmith20261213.md).
+
+### Portfolio pass 60 — 13 December 2026
+
+Actual E_N'=-2nu D_N, E_N²→e² in L1 imply E_N D_N dt→-d(e²)/(4nu)=bar e nu_D on interior tests, bar e=(e_l+e_r)/2. Fixed-mode uniform convergence gives E_NR D_N exact limit (bar e-||P_R u||²)nu_D. Thus mu<=4K h_bar xi. At jump J=e_l-e_r, h_bar=h_l-J/2, and if ||u||²=e_r then mu({t})<=K J²/nu. Combine by measure meet with pass59 harmonic bound, not multiplication. No arbitrary-data unweighted XD.
+
+[Proof and scope](../../proofs/Portfolio60EnergyJumpCompactRootsLocalInverse20261213.md).
+
+### Portfolio pass 59 — 13 December 2026
+
+Original high/high min(e_+D_-,e_-D_+)<=E_high D_+D_-/(D_++D_-), exact optimal given total high energy. Harmonic term equals inf_theta theta²D_+ +(1-theta)²D_-. Continuous theta test, pass58 upper envelope, and density approximation give mu<=16K h p(1-p) xi with p=d xi_+/d xi, xi=xi_++xi_-. Thus both helicity excess densities and positive instantaneous energy gap are necessary for this weighted defect. No proof of their exclusion, unweighted XD or Clay continuation.
+
+[Proof and scope](../../proofs/Portfolio59HarmonicCompactCoset20261213.md).
+
+### Portfolio pass 58 — 13 December 2026
+
+The actual finite Galerkin energy is nonincreasing; fixed modes are uniformly Lipschitz by the divergence convolution and energy cap. On same subsequence, moving-time limsup E_NR(t_N)<=e_-(t)-||P_R u(t)||². Using the bounded upper-semicontinuous envelope against weak D_N dt and sending R to infinity gives mu<=4K h xi, h=e_-(t)-||u(t)||²>=0. Since h=0 a.e., critical weighted defect is singular in time and carried by h>0. This uses actual energy monotonicity, not generic concentration. Does not prove h vanishes, unweighted XD or continuation.
+
+[Proof and scope](../../proofs/Portfolio58EnergyGapCubicJointReadout20261213.md).
+
+### Portfolio pass 57 — 13 December 2026
+
+Actual high/high mixed-helicity source gives mu<=16K E0 xi_s separately for both signs, hence mu<=16K E0(xi_+ wedge xi_-). Mutually singular sign excesses suffice. Splitting on simultaneous high-tail energy gives mu(I)<=8K E0 C_mix<=8K E0 sqrt(C_+ C_-), so either sign's equiintegrable dissipation suffices. Actual sign concentration and unweighted continuation remain unpaid.
+
+[Proof and scope](../../proofs/Portfolio57FrequencyStableSourceSelection20261213.md).
+
+### Portfolio pass 56 — 13 December 2026
+
+On the same original Leray subsequence ||f_NR||²<=4K E_NR D_N by min<=geometric mean and AM–GM. Split E_NR<=eps from its complement whose time measure vanishes as R→infty by strong velocity L2. This gives mu(I)<=4K E0 C_D, C_D=lim_delta↓0 limsup_N sup_{|A|<=delta} int_A D_N, on admitted norm-measure interval. Equiintegrable dissipation removes weighted defect without needing strong dissipation convergence; actual concentration and unweighted XD/continuation remain unpaid.
+
+[Detailed proof and scope](../../proofs/Portfolio56SourceTraceSectorPhase20261213.md).
+
+### Whole-manuscript pass 55 — exact critical defect tail
+
+On the original same subsequence f_N=|grad|^(-1/2) S_N with squared norm measures converging to ||f||² dt+mu, for each fixed Fourier projection P_R and continuous compactly supported time test phi, orthogonality and strong low-mode convergence give lim_N int phi ||(I-P_R) f_N||²=int phi dmu+int phi ||(I-P_R)f||². Sending R to infinity gives exactly int phi dmu. Thus asymptotic high-frequency L2 tightness is equivalent to absence of the defect on the tested interval; subcritical convergence alone cannot supply it (unit modes escaping to infinity are a functional analytic negative control, not a fluid counterexample). Actual uniform tail estimate, unweighted joint output and continuation remain unpaid. [Proof and full scope](../WholeManuscriptScope20261212.md).
 
 ### Pass 30 — source reconciliation (8 December 2026)
 
@@ -964,3 +1040,145 @@ The YM seam-reference calculation illustrates eliminating gauge coordinates with
 ## 8 December 2026 — portfolio pass 27
 
 No new nonlinear surviving joint-core estimate; cancellation of a finite spectral mirror or finite quadratic count does not establish NS regularity. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/aaa776238ad03dff4a13372f7d87932748ee0d11/Docs/proofs/PortfolioGaussRankCancelledMirror20261208.md).
+
+
+## 14 December 2026 — portfolio pass 68
+
+On the actual inverse energy clock, retain the mass in each measurable energy bin. Local clipped allocation yields a sharper global envelope; its improvement is the exact pass67 deficit evaluated on the stitched local optimizer. At constant weight it is the weighted between-bin variance. Mixed diffuse singular and unweighted continuation remain open.
+
+[Proof, source and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio68SignedSeamsConductorDetail20261214.md).
+
+
+## 14 December 2026 — portfolio pass 69
+
+On the actual inverse energy clock, refining partitions with retained local sign masses yield monotone optima M_k down to J(F) when the partition sigma algebras generate the energy coordinate. The exact error is bounded by int w_k(F-F_k)^2 + ||w-w_k||_1/4, with conditional means w_k,F_k. This removes optimization loss in the limit, not the mixed diffuse singular contribution.
+
+[Proof, source and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio69PredecessorQuotientWeightedTransport20261214.md).
+
+
+## 14 December 2026 — portfolio pass 70
+
+If actual weighted sign masses int_B wF are supplied on the inverse energy clock, the local optimum is the conditional mean with respect to w dv. Its exact objective loss is int w|F-F_P|², telescoping under refinement. Weighted and unweighted constraints are distinct; no mixed diffuse singular closure.
+
+[Proof, source and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio70AffineGuardQuadraticTransport20261214.md).
+
+
+## 14 December 2026 — portfolio pass 71 (TOE-first)
+
+On the actual weighted inverse energy clock a binary split gains a_L a_R/(a_L+a_R)(m_L-m_R)^2. H15 leaf-budget recurrence G_B(k)=g_B+max_(i+j=k)(G_L(i)+G_R(j)), G_B(1)=0, selects optimal supplied-tree refinement from actual masses. Observer-loss optimality not physical mixed diffuse singular closure.
+
+[Proof, original owners and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio71TOEFirstBoundaryDemand20261214.md).
+
+
+### Portfolio pass 72 — costed bidirectional reopening (14 December 2026)
+
+On the fixed original energy-address tree, a leaf mass/sign-mass change invalidates only its ancestor gains and budget tables; unchanged siblings are retained. Exact recomputation costs O(depth K²) after mass acquisition with leaf budget K. 250 persistent tree/exhaustive pruning controls, not measured cached-table work. Address changes require both old and new dependency paths. Mixed diffuse singular helicity remains open. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/ef78bb0d9af463630ec6b016ce08cab5ee5a4c91/Docs/proofs/Portfolio72CostedBidirectionalReopening20261214.md).
+
+
+### Portfolio pass 73 — source-paid certified rejection (14 December 2026)
+
+On the original fixed weighted energy tree, signed-mass intervals yield lower/upper cell score bounds l=(max(0,|bhat|-e))²/a, u=(|bhat|+e)²/a for exact positive a. H15 leaf-budget maxima L_K,U_K certify a lower-optimal pruning's actual regret ≤U_K-L_K. 250 exact dyadic controls; unknown actual masses and mixed diffuse singular helicity remain open. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/864672459b2287c9a2990385ef0ac900120bc150/Docs/proofs/Portfolio73SourcePaidCertifiedRejection20261214.md).
+
+
+### Portfolio pass 74 — collective phase and overlap geometry (14 December 2026)
+
+On fixed original energy tree b_B=b_L+b_R, bottom-up intersection with child interval sums and downward sibling-difference propagation gives exact per-node projections of the additive interval model. Use these tightened bounds in pass73 H15 regret receiver. 300 integer finite tests; extra physical correlations and actual mixed singular energy acquisition remain open. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/ceb7dde0c911aaeafc2089038787642ea985ed84/Docs/proofs/Portfolio74CollectivePhaseOverlapGeometry20261214.md).
+
+
+### Portfolio pass 75 — joint backward certificates and chronological geometry (14 December 2026)
+
+On original energy-tree split x=b_L,y=b_R and positive weights a_L,a_R, exact gain=(a_R x-a_L y)^2/[a_L a_R(a_L+a_R)]. Linear contrast extrema on child interval box intersect parent sum strip occur at admitted polygon vertices; square interval gives exact real-model robust gain bounds. 300 integer controls,45 empty; no actual mixed-helicity physical acquisition or greedy global claim. [Proof and source scope](https://github.com/chboishabba/dashi_agda/blob/31b20f9e5b9ac3033732ca59dde62c6caf4a158c/Docs/proofs/Portfolio75JointBackwardChronologicalGeometry20261214.md).
+
+
+### Portfolio pass 76 — joint defect and sharp phase contraction (14 December 2026)
+
+Original pruning score telescopes S(P)=S_root+sum split gains. Conservation-constrained gain intervals from pass75 allow H15 lower/upper total-gain DP; common root cancels exactly in regret U_gain-L_gain. 300 exact pruning checks; no greedy optimality or actual mixed singular helicity closure. [Proof and source scope](https://github.com/chboishabba/dashi_agda/blob/a42710d18a386e74d1e16dea72b02bd44daa81cc/Docs/proofs/Portfolio76JointDefectSharpPhase20261214.md).
+
+
+### Portfolio pass 77 — released demand and cut-stable phase deficit (14 December 2026)
+
+For fixed candidate pruning P, shared split gains cancel exactly against any competitor Q. Exact interval-box worst-case regret is one H15 DP with lower weights on P split nodes, upper elsewhere, minus P lower gain. 300 exact controls over all128 corners; upper enclosure for actual correlated energy masses, no minimax or mixed diffuse singular helicity closure. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/38a752388f904cb068eb2575d43d6d9b813c4ecb/Docs/proofs/Portfolio77ReleasedDemandContrastStability20261214.md).
+
+### Portfolio pass 78 — protected repair and terminal-relative acquisition (14 December 2026)
+
+On the existing gain tree, with fixed candidate and comparator and an independently certified conservation sum of gains, exact box-slice worst-case regret is obtained by capacity allocation in decreasing signed objective weights (+1,0,-1). Shared nodes retain zero objective but participate in the conservation equation. No actual conservation admission or minimax DP inferred; mixed diffuse singular helicity and continuation remain open.
+
+[Proof and acceptance ledger](../../proofs/Portfolio78ProtectedRepairTerminalRelative20261214.md).
+
+### Portfolio pass 79 — balanced potentials and collective acquisition (14 December 2026)
+
+Disjoint certified conservation groups permit exact independent signed capacity allocation for a fixed comparator on the box-slice. Shared nodes retain conservation membership. No physical admission or mixed-helicity closure.
+
+[Proof and source ledger](../../proofs/Portfolio79BalancedPotentialCollectiveAcquisition20261214.md).
+
+### Portfolio pass 80 — constructive compatibility (14 December 2026)
+
+For two certified partition families of the same gains, original coordinates become bipartite capacity edges. Exact feasibility or min-cut refusal, 700 exhaustive controls (476 admitted/224 refused). Fixed-comparator regret reduces to min-cost flow, not executed; physical conservation and mixed helicity remain open.
+
+[Proof and source ledger](../../proofs/Portfolio80ConstructiveCompatibility20261214.md).
+
+### Portfolio pass 81 — optimal realization (14 December 2026)
+
+Two-partition conserved fixed-comparator regret is exactly min-cost flow with signed costs and residual dual potentials. 900 finite fixtures,609 admitted,291 infeasible,30177 allocations; no physical gain admission or mixed helicity closure.
+
+[Proof and source ledger](../../proofs/Portfolio81OptimalRealization20261214.md).
+
+### Portfolio pass 82 — adaptive realization (14 December 2026)
+
+Finite history-complete experiment planning now admits an exact positive-cost adversarial-successor strategy or losing trap (802 systems). This is a selected resource/experiment receiver, not physical control or NS regularity. The two-partition conserved-regret result remains admitted only on its original gain carrier.
+
+[Proof and source ledger](../../proofs/Portfolio82AdaptiveRealization20261214.md).
+
+### Portfolio pass 83 — indexed joint acquisition (14 December 2026 UTC)
+
+Finite stochastic action kernels admit the coarsest stable consumer partition preserving original observations, availability, costs and transition block probabilities. This is a conditional resource/experiment receiver; no physical calibration, statistical coverage or NS regularity. Existing conserved-regret and physical gain boundaries preserved.
+
+[Proof and source ledger](../../proofs/Portfolio83IndexedAcquisition20261214.md).
+
+### Portfolio pass 84 — integral obstruction transport (15 December 2026)
+
+The marked source/image kernel gives a general nonpromotion guard for projected conserved quantities: detector nullity does not pay an original residual. No new NS physical regularity or calibrated gain claim.
+
+[Proof and source ledger](../../proofs/Portfolio84IntegralObstruction20261215.md).
+
+### Portfolio pass 85 — actual shtuka programme / TOE crosswalk (15 December 2026)
+
+CP093-N1/N2 integral tensor clearing and correlated routing are source-attributed arithmetic comparison donors only; no physical gain/NS regularity transfer. Actual collective source/marked budget remains required.
+
+[Proof and source ledger](../../proofs/Portfolio85ShtukaTOECrosswalk20261215.md).
+
+### Portfolio pass 86 — released rank geometry and original parity payment (15 December 2026)
+
+Released arithmetic rank/entropy/degree laws are source-attributed structural donors only. Joint graph incidence requires quantitative collective payment; no transfer to physical conserved gain or NS regularity.
+
+[Proof and source ledger](../../proofs/Portfolio86RankFrobeniusParity20261215.md).
+
+### Portfolio pass 88 — joint arithmetic shadows (15 December 2026)
+
+Marginal arithmetic Fourier cancellation does not exclude a joint mode: 9 sum_i k_i x_i 3^(N-n_i)=0 mod 3^N is a collective condition. This is not the fluid Fourier multiplier or mixed-helicity estimate. Original same-Leray-subsequence high-shell defect and signed nonlinear critical source remain the necessary payments.
+
+[Proof and source ledger](../../proofs/Portfolio88JointDecimalSpectralTransport20261215.md).
+
+### Portfolio pass 90 — optimal retained defects and original demand compression (15 December 2026)
+
+The conditional signed-pairing projection receiver preserves <w,k>=<Pw,Pk>+<w-Pw,k-Pk> on the same source. Any retained estimate needs the joint residual product, not separate marginal cancellation. No new mixed-helicity energy or original same-subsequence defect bound. A/B open.
+
+[Proof and scope](../../proofs/Portfolio90RetainedDefectAffineDemand20261215.md).
+
+### Portfolio pass 95 — dual original 369 pants arithmetic (15 December 2026)
+
+The actual arithmetic donor provides exact forward/adjoint branch matching: inclusion along zero suffix has dual extraction on the all-two suffix, while its optimal retraction has dual shifted inclusion. Any physical projection/adjoint needs its own positive inner product and original scale; no NS energy or same-subsequence bound follows from the arithmetic pairing.
+
+[Proof and scope](../../proofs/Portfolio95DualPantsArithmetic20261215.md).
+
+### Portfolio pass 96 — charged Kummer/369 duality (15 December 2026)
+
+Original Kummer A2 Gram is positive definite over the reals yet singular after reduction modulo three. The nondegenerate repair is a sign-covariant alternating form, not a positive energy. This exact finite negative control illustrates why an algebraic BIDI witness cannot replace original NS coercivity, fluid-scale inequalities or an actual positive (L^2) pairing. Source-level formalization does not affect NS completion status.
+
+[Source and exact acceptance ledger](../../proofs/Portfolio96ChargedKummerDual20261215.md).
+
+### Portfolio pass 97 — integral Kummer/discriminant cohomology (15 December 2026)
+
+The new integer A2 identity G=U(T-I) demonstrates a genuine nontrivial quotient whose root Gram becomes singular modulo3 although the rational lattice dual retains perfect Q/Z discriminant linking. Its cyclic cohomology reflection is crossed by T^-1 and cannot be modelled as naive source reflection. This is a finite arithmetic countercontrol on observer completeness, not NS Helmholtz coercivity, a fluid energy norm or a bound on an original PDE solution.
+
+[Exact source proof and acceptance](../../proofs/Portfolio97IntegralDiscriminant20261215.md).

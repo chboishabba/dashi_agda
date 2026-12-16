@@ -1,5 +1,17 @@
 # Paper 6 Matter, Yukawa, CKM, and Penguin Draft
 
+### Portfolio pass 67 — 13 December 2026
+
+Literal 45 monomial residuals give exact nearest correction norm squared ||r||²/6-(sum r)^2/450 on admitted image. This does not calibrate Yukawa, CKM or physical broken kinetic forms.
+
+[Proof and source ledger](../../proofs/Portfolio67EnergyAllocationGevreyTraceCycleWitness20261213.md).
+
+### Portfolio pass 64 — 13 December 2026
+
+The actual 45 cubic monomial constraints admit a sharp finite consistency residual: squared log-coordinate distance to the compatible diagonal chart lies between ||H^T x||²/15 and ||H^T x||²/6. Exact correction, not physical broken kinetic or Yukawa calibration.
+
+[Proof and source ledger](../../proofs/Portfolio64CubicProjectionRamifiedFFTPlaneSaturation20261213.md).
+
 Author: Johl Brown
 
 Revised 7 December 2026. Historical/support manuscript; no promotion to live submission corpus.
@@ -11,6 +23,70 @@ We distinguish explicit finite mass and mixing operators and a two-sector Higgs-
 The all-rank cubic Hessian gives explicit rank and inertia diagnostics, not physical kinetic-normalized masses.
 
 ## Main results and proof dependencies
+
+### Portfolio pass 66 — 13 December 2026
+
+For all45 actual monomial phase residuals <=epsilon<1/90, exact nearest phase repair has ||delta||²<=45epsilon²/6 and max error<=sqrt(17/3)epsilon. Physical Yukawa/CKM and kinetic calibration remain separate.
+
+[Proof and source ledger](../../proofs/Portfolio66SignedEnergyCircleProjectionCyclotomicTransversal20261213.md).
+
+### Portfolio pass 65 — 13 December 2026
+
+Actual first-Tits diagonal phase constraints admit branch-free repair with coordinate error <=15epsilon, preserving all 45 cubic monomials. No new physical Yukawa/CKM calibration or broken kinetic action.
+
+[Proof and source ledger](../../proofs/Portfolio65DiffuseHelicityPhaseRepairRadixSaturation20261213.md).
+
+### Portfolio pass 63 — 13 December 2026
+
+The 45 literal cubic monomials impose 21 independent integral constraints on diagonal rescalings, leaving exactly six free coordinates. No hidden continuous diagonal phases beyond the Cartan; physical broken kinetic and calibrated Yukawa/CKM remain separate.
+
+[Proof and source ledger](../../proofs/Portfolio63CubicIncidenceMinimalCarryComponentReachability20261213.md).
+
+### Portfolio pass 62 — 13 December 2026
+
+The literal 27 has exactly 45 torus-invariant cubic monomials (18 determinant, 27 trace); every weight meets five triples. Prior full compact symmetry selects the original invariant line. No physical broken action, family coefficient, Yukawa or CKM calibration follows.
+
+[Proof and source ledger](../../proofs/Portfolio62EnergyResolvedWeightIncidenceCarry20261213.md).
+
+### Portfolio pass 61 — 13 December 2026
+
+The literal first-Tits torus root configuration is E6; all roots have squared length 2. This refines the finite symmetry donor, not actual kinetic metric, broken chart or Yukawa/CKM calibration.
+
+[Proof and source ledger](../../proofs/Portfolio61EnergyAllocationRootSystemRamifiedSmith20261213.md).
+
+### Portfolio pass 60 — 13 December 2026
+
+Explicit compact first-Tits 78-direction basis consumes original 27 norm and cyclic action, under existing rank receipt spans full cubic Lie algebra. Same-model family metric restriction retained; physical gauge choice, broken kinetic normalization and CKM calibration unpaid.
+
+[Proof and scope](../../proofs/Portfolio60EnergyJumpCompactRootsLocalInverse20261213.md).
+
+### Portfolio pass 59 — 13 December 2026
+
+On the constructed compact first-Tits actor group (SU3³ plus S,T), scalar 27 commutant implies F copies have common invariant positive family metric K⊗I27 rather than three independent block metrics. Nontrivial split unipotent cannot be unitary in any positive metric. Actual broken physical kinetic, family operator calibration and weak basis remain.
+
+[Proof and scope](../../proofs/Portfolio59HarmonicCompactCoset20261213.md).
+
+### Portfolio pass 58 — 13 December 2026
+
+Actual first-Tits relative determinant/trace coefficients rigid under explicit unipotent norm action plus trinification; overall normalization and family tensors remain. Original triangular down/diagonal up CP-odd invariant remains nonzero under all positive diagonal left/right kinetic rescalings provided up squared eigenvalues distinct. General non-diagonal metric and physical calibrated mass/weak action remain.
+
+[Proof and scope](../../proofs/Portfolio58EnergyGapCubicJointReadout20261213.md).
+
+### Portfolio pass 57 — 13 December 2026
+
+Full actual unbroken SU3³ commutant on 27 is C³, and on F copies it is three M_F(C). Positive invariant kinetic metrics therefore consist of three independent positive Hermitian family matrices tensor I9; this does not fix family mixing or CP phase. Full invariant cubic space is span(det X,det Y,det Z,tr(XYZ)) in cyclic block order. Original first-Tits relative coefficients are not selected by trinification alone. Preserve the actual CP-odd diagnostic, failed CKM fit and physical broken-source calibration requirement.
+
+[Proof and scope](../../proofs/Portfolio57FrequencyStableSourceSelection20261213.md).
+
+### Portfolio pass 56 — 13 December 2026
+
+Literal centre selection excludes uncharged inter-block mass entries absent matching scalar/source charge. Original diagonal up and triangular down Y yield Im(H12 H23 H31)=-b d e f² Im c with H=YY*, and det[H_u,H_d]=2i(1-4)(4-9)(9-1) Im(H12 H23 H31). Actual phase numerator 10sqrt7-2>0 proves nonzero signed CP-odd comparator invariant. Common unitary weak basis preserves it; no physical CP prediction, kinetic calibration or repair of existing CKM mismatch.
+
+[Detailed proof and scope](../../proofs/Portfolio56SourceTraceSectorPhase20261213.md).
+
+### Whole-manuscript pass 55 — prediction boundary retained
+
+The finite CKM mismatch remains a central negative result, not a parameter-selection task. #1106 split first-Tits/trinification algebra is a donor only; no calibrated common kinetic metric, weak-basis eigenspaces, independent mass or complex phase is furnished by algebraic rank alone. The existing actual finite operators remain the computational owner. No newly inspected specialist result resolves these physical inputs. [Whole manuscript scope](../WholeManuscriptScope20261212.md).
 
 ### Pass 34 — specialist source reconciliation (8 December 2026)
 
@@ -808,3 +884,145 @@ Fixed-stencil mirror cancellation preserves source placement but does not calibr
 ## 25 November — Paper 9 ramified CM diagnostic donor (not physical calibration)
 
 Paper 9 PR #1546 now supplies exact finite integer two-slice checks for the original elliptic anchors: i, j=1728, e=2, prime 5, reciprocal trace -14/25 in W=w²; rho, j=0, e=3, prime 7, reciprocal trace -286/343 in W=w³. Conditional signed disk jet ratios are 23/46656 and -23/55296 respectively. See the current Paper 9 manuscript and original elliptic special-value owners. Distinguish the stabilizer ramification from the Hecke prime and from the selected physical carrier's depth. These numbers do not identify the 0.98976 correction, alpha2, p=29 Hecke character, degree-23 Faltings route, or physical CKM. Future target: derive the actual Kronecker/eta normalization observable in the same geometry, or prove non-identifiability with a concrete collision. No physical promotion; original classical and repository attribution retained.
+
+
+## 14 December 2026 — portfolio pass 68
+
+The constant/centered cubic correction metric gives exact pairwise repair distance and stability on one admitted lift. Physical kinetic metric, common weak basis and complex calibrated operators are not supplied.
+
+[Proof, source and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio68SignedSeamsConductorDetail20261214.md).
+
+
+## 14 December 2026 — portfolio pass 69
+
+For the existing constant/centered correction metric, a supplied linear readout has an exact weighted least-norm lift and orthogonal hidden cost. This does not identify physical kinetic normalization, common weak basis or matter calibration.
+
+[Proof, source and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio69PredecessorQuotientWeightedTransport20261214.md).
+
+
+## 14 December 2026 — portfolio pass 70
+
+A new scalar readout on the remaining compatible lifted residual kernel has exact incremental least-norm cost and recovery; physical common weak basis and calibrated kinetic/matter operators remain distinct.
+
+[Proof, source and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio70AffineGuardQuadraticTransport20261214.md).
+
+
+## 14 December 2026 — portfolio pass 71 (TOE-first)
+
+Batch finite readout repair uses shared residual metric Gram and exact Schur payment; no independent local minimum shortcut. Matter/kinetic calibration distinct.
+
+[Proof, original owners and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio71TOEFirstBoundaryDemand20261214.md).
+
+
+### Portfolio pass 72 — costed bidirectional reopening (14 December 2026)
+
+For the actual feasible finite shared Gram S and mismatch d in im S, any dual multiplier y gives the lower repair-energy certificate 2 Re(y*d)-y*S y ≤ d*S†d, by completing the square. This does not certify feasibility, recover the repair or establish physical realization. Retain the original cross terms and dependent readouts. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/ef78bb0d9af463630ec6b016ce08cab5ee5a4c91/Docs/proofs/Portfolio72CostedBidirectionalReopening20261214.md).
+
+
+### Portfolio pass 73 — source-paid certified rejection (14 December 2026)
+
+For feasible original correction k with Lk=d, positive residual metric M and S=L M^-1 L*, exact primal-dual gap ||k||_M²-[2 Re<y,d>-<y,Sy>]=||k-M^-1 L*y||_M² bounds excess repair cost and squared distance to the minimum. No Gram inverse needed; feasibility and source replay remain separate. 300 integer Gram controls with dependent rows; no physical realization promotion. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/864672459b2287c9a2990385ef0ac900120bc150/Docs/proofs/Portfolio73SourcePaidCertifiedRejection20261214.md).
+
+
+### Portfolio pass 74 — collective phase and overlap geometry (14 December 2026)
+
+For original feasible target d in im L and admitted right inverse R on im L, repair approximate k by k'=k+R(d-Lk) before applying exact pass73 primal-dual gap. Distance of k to optimum <=||R(d-Lk)||_M+sqrt(gap). Original feasibility and acquisition cost of R remain explicit. 300 finite integer controls; no physical realization. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/ceb7dde0c911aaeafc2089038787642ea985ed84/Docs/proofs/Portfolio74CollectivePhaseOverlapGeometry20261214.md).
+
+
+### Portfolio pass 75 — joint backward certificates and chronological geometry (14 December 2026)
+
+Reuse #1578 actual compact separator panel and SeparatorGlueExact. For fixed v, P orthogonal projection onto im A_I, exact residual squared=||(I-P)(A_S v-b)||²+||A_I(u-u*)||² with A_I u*=P(b-A_S v). Coefficient-free QR residual may leave minimizer selection but remains in full acceptance; actual RHS/edited operator guards retained. 300 finite disjoint-coordinate controls; no native QR forward-error or physical realization. [Proof and source scope](https://github.com/chboishabba/dashi_agda/blob/31b20f9e5b9ac3033732ca59dde62c6caf4a158c/Docs/proofs/Portfolio75JointBackwardChronologicalGeometry20261214.md).
+
+
+### Portfolio pass 76 — joint defect and sharp phase contraction (14 December 2026)
+
+Original admitted finite residual r and available nonzero direction a: exact one-coordinate projection t=<a,r>/||a||² removes squared residual |<a,r>|²/||a||². Rank-one specialization of actual separator panel/gap; previous conditions may reopen for nonorthogonal directions. 300 exact integer cleared controls; original feasibility and physical realization separate. [Proof and source scope](https://github.com/chboishabba/dashi_agda/blob/a42710d18a386e74d1e16dea72b02bd44daa81cc/Docs/proofs/Portfolio76JointDefectSharpPhase20261214.md).
+
+
+### Portfolio pass 77 — released demand and cut-stable phase deficit (14 December 2026)
+
+Actual literal 27x45 first-Tits H, arbitrary unwrapped noisy monomial readout r, v=Hr,s=sum r. Nearest compatible r*=H^T v/6-(s/30)1, exact incompatibility squared ||r||²-||Hr||²/6+s²/30. Reuses actual Gram rank21, rather than assume compatibility. 400 exact actual support controls,100 compatible. Circle branches, physical kinetic/local net and calibrated matter separate. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/38a752388f904cb068eb2575d43d6d9b813c4ecb/Docs/proofs/Portfolio77ReleasedDemandContrastStability20261214.md).
+
+### Portfolio pass 78 — protected repair and terminal-relative acquisition (14 December 2026)
+
+Protected cubic repair preserves the actual compatible residual using the six-dimensional nullspace. The 45 original monomial triples alone among all2925 triples constrain their displacement sum; all others admit arbitrary protected changes. This does not fix physical kinetic normalization or common weak-basis calibrated operators.
+
+[Proof and acceptance ledger](../../proofs/Portfolio78ProtectedRepairTerminalRelative20261214.md).
+
+### Portfolio pass 79 — balanced potentials and collective acquisition (14 December 2026)
+
+Literal balanced potential space on K3,3,3: of296010 size-six locks,130320 arbitrary,153720 rank5,11970 rank4. No physical kinetic or calibrated Yukawa/CKM acceptance.
+
+[Proof and source ledger](../../proofs/Portfolio79BalancedPotentialCollectiveAcquisition20261214.md).
+
+### Portfolio pass 80 — constructive compatibility (14 December 2026)
+
+Complete finite balanced repair admits rational lock RHS constructively, preserving the original fit residual or returning exact refusal. 5475 compatible witnesses verified. No physical kinetic normalization, calibrated Yukawa/CKM or minimum-norm acceptance.
+
+[Proof and source ledger](../../proofs/Portfolio80ConstructiveCompatibility20261214.md).
+
+### Portfolio pass 81 — optimal realization (14 December 2026)
+
+For positive rational coordinate weights, the literal balanced cubic repair has unique rational minimum energy, verified original lock constraints and KKT stationarity. 348 admitted/212 inconsistent fixtures. No calibrated physical kinetic or Yukawa/CKM acceptance.
+
+[Proof and source ledger](../../proofs/Portfolio81OptimalRealization20261214.md).
+
+### Portfolio pass 82 — adaptive realization (14 December 2026)
+
+Exact incremental protected lock realization on the fixed weighted balanced kernel: 984 fresh-solve comparisons,419 redundant,226 inconsistent and339 independent updates. Strict energy payment, no calibrated kinetic or Yukawa/CKM claim.
+
+[Proof and source ledger](../../proofs/Portfolio82AdaptiveRealization20261214.md).
+
+### Portfolio pass 83 — indexed joint acquisition (14 December 2026 UTC)
+
+Fixed weighted balanced kernel now has cached constrained inverse update: 80 all-lock sequences,2160 exact fresh KKT comparisons,480 independent updates and1680 redundant/inconsistent alternative controls. No native or calibrated kinetic/Yukawa/CKM promotion.
+
+[Proof and source ledger](../../proofs/Portfolio83IndexedAcquisition20261214.md).
+
+### Portfolio pass 84 — integral obstruction transport (15 December 2026)
+
+Exact integer presentation membership gives original correction or modular/free annihilator; projected agreement is not source correction. No calibrated kinetic/Yukawa/CKM or physical claim.
+
+[Proof and source ledger](../../proofs/Portfolio84IntegralObstruction20261215.md).
+
+### Portfolio pass 85 — actual shtuka programme / TOE crosswalk (15 December 2026)
+
+Actual CP093 integral graded tensor clearing and CP087-O off-diagonal extension are source-attributed arithmetic donors. Scalar-cleared inverse and exact original realization remain separate. No calibrated kinetic/Yukawa/CKM promotion.
+
+[Proof and source ledger](../../proofs/Portfolio85ShtukaTOECrosswalk20261215.md).
+
+### Portfolio pass 86 — released rank geometry and original parity payment (15 December 2026)
+
+Seven-subspace characteristic-dependent graph rank budget and integral divided-power Frobenius obstruction retain actual coefficient assumptions. No calibrated physical kinetic/Yukawa/CKM promotion.
+
+[Proof and source ledger](../../proofs/Portfolio86RankFrobeniusParity20261215.md).
+
+### Portfolio pass 88 — joint arithmetic shadows (15 December 2026)
+
+The shared-history guard detects individually admissible component transports with no joint lift: (1,1) to (1,10) modulo 27. Negative control on independent phase readouts, not actual Yukawa/CKM or calibrated kinetic geometry.
+
+[Proof and source ledger](../../proofs/Portfolio88JointDecimalSpectralTransport20261215.md).
+
+### Portfolio pass 90 — optimal retained defects and original demand compression (15 December 2026)
+
+A chart-optimal reopening need not equal the original natural trace, and their defect ranks can differ. Retain original bases and metric before optimizing transport; no calibrated kinetic/Yukawa/CKM claim.
+
+[Proof and scope](../../proofs/Portfolio90RetainedDefectAffineDemand20261215.md).
+
+### Portfolio pass 95 — dual original 369 pants arithmetic (15 December 2026)
+
+Actual dual readback on the truncated cyclotomic algebra reflects both orientation and ternary address, with opposite parity pairing. Retain original physical Hermitian pairing and basis identification before applying a corresponding dual rule; no matter parameter or calibration follows.
+
+[Proof and scope](../../proofs/Portfolio95DualPantsArithmetic20261215.md).
+
+### Portfolio pass 96 — charged Kummer/369 duality (15 December 2026)
+
+The actual S3/Kummer reduction at p3 has one hidden invariant line, and no perfect scalar S3-invariant bilinear form. The determinant pairing is perfect only as a sign-valued form; tensoring with the original cyclotomic odd socle cancels this charge under diagonal orientation reversal. This finite algebraic construction does not assign particle generations, fermionic masses, Yukawa textures or CKM phases without original source representations and observed calibration.
+
+[Source and exact acceptance ledger](../../proofs/Portfolio96ChargedKummerDual20261215.md).
+
+### Portfolio pass 97 — integral Kummer/discriminant cohomology (15 December 2026)
+
+The original cubic-root S3 lattice has discriminant order3, and its H¹ Bockstein generator is exactly the fractional fundamental weight (1,2)/3 through the integral Δ^-1 map. The threefold normalizer action only agrees with the lattice weight action after the crossed cocycle reflection J=-S T^-1. This mathematical representation result is not a three-generation matter mechanism, Yukawa selection rule, calibrated CKM phase or physical model.
+
+[Exact source proof and acceptance](../../proofs/Portfolio97IntegralDiscriminant20261215.md).

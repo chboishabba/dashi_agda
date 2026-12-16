@@ -1,5 +1,17 @@
 # Paper 2 Draft: DCHoTT Bridge and Finite GR Geometry
 
+### Portfolio pass 67 — 13 December 2026
+
+Revived Paper2 gains conditional Gevrey2 product receiver with L1 time integrability. Historical finite GR not equivalent to full coupled continuum.
+
+[Proof and source ledger](../../proofs/Portfolio67EnergyAllocationGevreyTraceCycleWitness20261213.md).
+
+### Portfolio pass 64 — 13 December 2026
+
+The revived Paper2 conditional zeroth-order spectral envelope now controls every fixed spatial derivative in L² time and uniform space by annular summation. No finite-to-continuum or coupled physical solver promotion.
+
+[Proof and source ledger](../../proofs/Portfolio64CubicProjectionRamifiedFFTPlaneSaturation20261213.md).
+
 Author: Johl Brown
 
 Revised 7 December 2026. Historical/support manuscript; no promotion to live submission corpus.
@@ -11,6 +23,70 @@ Finite DCHoTT and valuation-metric geometry stages connection, curvature and Ein
 The revived source-preserving manuscript separately carries W101–W102 joint Airy, tensor/vector energy and reduced forced results.
 
 ## Main results and proof dependencies
+
+### Portfolio pass 66 — 13 December 2026
+
+Revived Paper2 conditional scalar receiver supports finite directional Taylor transport with exponentially small remainder in inverse displacement; finite GR antecedent is not full coupled continuum.
+
+[Proof and source ledger](../../proofs/Portfolio66SignedEnergyCircleProjectionCyclotomicTransversal20261213.md).
+
+### Portfolio pass 65 — 13 December 2026
+
+Revived Paper2's conditional 3D scalar wall receiver has Gevrey-2 spatial derivatives in L2 time from a single zeroth-order tail. This is not identification of finite GR with the full coupled continuum.
+
+[Proof and source ledger](../../proofs/Portfolio65DiffuseHelicityPhaseRepairRadixSaturation20261213.md).
+
+### Portfolio pass 63 — 13 December 2026
+
+Revived Paper2 conditional Fourier tail now yields L2-time uniform-spatial derivative tolerance on its actual admitted 3D reconstruction. The finite historical GR antecedent remains distinct.
+
+[Proof and source ledger](../../proofs/Portfolio63CubicIncidenceMinimalCarryComponentReachability20261213.md).
+
+### Portfolio pass 62 — 13 December 2026
+
+Revived Paper2 now has an explicit conditional tolerance-to-frequency cutoff on the prescribed F8 wall tail; this does not identify the finite DCHoTT antecedent with the continuum.
+
+[Proof and source ledger](../../proofs/Portfolio62EnergyResolvedWeightIncidenceCarry20261213.md).
+
+### Portfolio pass 61 — 13 December 2026
+
+The revived Paper 2 gains a conditional explicit F8 frequency-tail cutoff, not continuum equivalence of this finite historical antecedent.
+
+[Proof and source ledger](../../proofs/Portfolio61EnergyAllocationRootSystemRamifiedSmith20261213.md).
+
+### Portfolio pass 60 — 13 December 2026
+
+Original radial bump Cauchy radius delta/2 and partial fractions yield |F^(p)|<=e 4^p(p!)², improves Fourier exponential coefficient by 4/sqrt3 over pass59. Original conditional scalar hierarchy, not continuum GR equivalence.
+
+[Proof and scope](../../proofs/Portfolio60EnergyJumpCompactRootsLocalInverse20261213.md).
+
+### Portfolio pass 59 — 13 December 2026
+
+Original F8 compact radial source has explicit Gevrey-2 bound |F^(p)|<=e(64/3)^p(p!)² by Cauchy disks of radius (1-u²)/8. Optimized original odd Fourier integration yields |c(k)|<=32pi e epsilon^6 |k|³ exp[-b sqrt(|k|)], b=(log4)sqrt(epsilon/(4*(64/3))). Conditional scalar short-slab only.
+
+[Proof and scope](../../proofs/Portfolio59HarmonicCompactCoset20261213.md).
+
+### Portfolio pass 58 — 13 December 2026
+
+Actual radial coefficient c(k)=4pi epsilon^6 k³ int uF(u)sin(k epsilon u)du has explicit p-fold integration-by-parts bound 4pi epsilon^(6-p) k^(3-p)(B_p+p B_(p-1)). Original scalar F8 tail conditional, not continuum GR equivalence.
+
+[Proof and scope](../../proofs/Portfolio58EnergyGapCubicJointReadout20261213.md).
+
+### Portfolio pass 57 — 13 December 2026
+
+Original scalar F8 short-collar lifted time hierarchy has exact B_mm=M+m(N_t/N)I, retaining k-independent diagonal energy. Scale jet U_m by (1+|k|)^(-m) to bound the lower triangular coupling uniformly; polynomial original modal and wall L²-time H7 tail follows from compact source. No full coupled physical GR equivalence.
+
+[Proof and scope](../../proofs/Portfolio57FrequencyStableSourceSelection20261213.md).
+
+### Portfolio pass 56 — 13 December 2026
+
+Original F8 normal graph collar trace improves to |v(0)|²<=5875/9 X_j from prior worst coefficient 3500/3, using actual A,B lower bounds and direct-sum weighted Cauchy. Conditional on existing graph energy, not physical GR equivalence.
+
+[Detailed proof and scope](../../proofs/Portfolio56SourceTraceSectorPhase20261213.md).
+
+### Whole-manuscript pass 55 — continuum donor boundary
+
+The revived Paper 2 and merged F8 #1547 retain original Gaussian-normal characteristic-to-wave transport and independently signed normal differentiated boundary fluxes. Actual three-grid k=10 H-derived acceleration residual is nonmonotone; falling first-order H_n-V does not certify higher derivatives. Keep original normal trace and PDE residual enclosure, actual scalar/longitudinal joint range and physical continuum equivalence distinct. [F8 actual source](https://github.com/chboishabba/dashi_agda/blob/4733536ef9b0c38ab797ac7dc13e02f9432deae6/Docs/physics/KSW668F8GeometryWeylRoadmapMaxCut20261117.md).
 
 ### Pass 30 — source reconciliation (8 December 2026)
 
@@ -610,3 +686,145 @@ The revived Paper 2 now reports W65 strict interval contraction existence and lo
 ### Selected mathematical continuum update (4 December 2026)
 
 [W69/W70](https://github.com/chboishabba/dashi_agda/blob/fd13da455a687ab4408180206ca7068b64c7562d/Docs/proofs/EngineeredGravityCenteredRadialCertificate20261204.md) reports actual two-mode radial residual certificates and .131 radial joint coercivity on inherited matched neutral mathematical backgrounds, and explicitly instantiates all-angular weak momentum geometry. Extracted execution provenance, not byte-identical integrated replay or native kernel. Actual nonspherical Hamiltonian/dynamics and physical realization remain distinct from this historical finite antecedent.
+
+
+## 14 December 2026 — portfolio pass 68
+
+The revived scalar Gevrey receiver admits conditional L-infinity-time multiplier and small-inverse bounds. The finite antecedent is not a physical continuum metric identification.
+
+[Proof, source and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio68SignedSeamsConductorDetail20261214.md).
+
+
+## 14 December 2026 — portfolio pass 69
+
+The revived scalar F8 receiver admits a Gevrey2 inverse at a nonvanishing uniform-time scalar, with enlarged derivative radius. This is an additional conditional continuum scalar estimate, not finite DCHoTT identification.
+
+[Proof, source and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio69PredecessorQuotientWeightedTransport20261214.md).
+
+
+## 14 December 2026 — portfolio pass 70
+
+The conditional Gevrey inversion receiver now covers noncommuting matrices with uniform inverse norm. It does not establish the continuum correspondence of the finite antecedent.
+
+[Proof, source and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio70AffineGuardQuadraticTransport20261214.md).
+
+
+## 14 December 2026 — portfolio pass 71 (TOE-first)
+
+Original H06 rechart remains owner. On matched pulled-back chart g'=J^TgJ gives conditional Gevrey bound 9 N(J)^2 N(g), inverse analogous. Actual chart and physical adapters not inferred.
+
+[Proof, original owners and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio71TOEFirstBoundaryDemand20261214.md).
+
+
+### Portfolio pass 72 — costed bidirectional reopening (14 December 2026)
+
+On a common admitted pullback chart, the resolvent identity gives N(g_new^-1-g_old^-1) ≤ 9 N(g_new^-1) N(g_new-g_old) N(g_old^-1) in the pass71 Gevrey-2 norm. Telescoping the three Jacobian/metric factors gives the corresponding conditional chart-change bound. Actual pullback regularity, nondegeneracy and continuum evolution remain open. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/ef78bb0d9af463630ec6b016ce08cab5ee5a4c91/Docs/proofs/Portfolio72CostedBidirectionalReopening20261214.md).
+
+
+### Portfolio pass 73 — source-paid certified rejection (14 December 2026)
+
+On the admitted common Gevrey-2 Banach norm N, B=g0^-1(g1-g0), 3N(B)<1 implies N((I+B)^-1)≤1+N(B)/(1-3N(B)). Thus small original metric perturbation preserves invertibility and symmetric inertia along the segment, without assuming a new inverse bound in advance. Actual common-chart regularity and continuum evolution remain open. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/864672459b2287c9a2990385ef0ac900120bc150/Docs/proofs/Portfolio73SourcePaidCertifiedRejection20261214.md).
+
+
+### Portfolio pass 74 — collective phase and overlap geometry (14 December 2026)
+
+On admitted common chart, inverse nonlinear remainder g1^-1-g0^-1+g0^-1 Delta g0^-1=g0^-1 Delta g0^-1 Delta g1^-1, Delta=g1-g0. Common Gevrey-2 norm bounds remainder by81 N(g0^-1)^2 N(Delta)^2 N(g1^-1), using pass73 small-change admission if applicable. Actual chart and continuum evolution remain open. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/ceb7dde0c911aaeafc2089038787642ea985ed84/Docs/proofs/Portfolio74CollectivePhaseOverlapGeometry20261214.md).
+
+
+### Portfolio pass 75 — joint backward certificates and chronological geometry (14 December 2026)
+
+Actual approximate inverse X on admitted finite square chart, R=I-gX. 3N(R)<1 admits g^-1=X(I-R)^-1 and N(g^-1-X)<=3N(X)N(R)/(1-3N(R)) under existing complete Gevrey product norm. 300 exact noncommuting residual identities, analytical norm admission. Actual chart, physical nondegeneracy and continuum evolution remain open. [Proof and source scope](https://github.com/chboishabba/dashi_agda/blob/31b20f9e5b9ac3033732ca59dde62c6caf4a158c/Docs/proofs/Portfolio75JointBackwardChronologicalGeometry20261214.md).
+
+
+### Portfolio pass 76 — joint defect and sharp phase contraction (14 December 2026)
+
+Admitted chart inverse refinement X+=2X-XgX preserves symmetry and squares actual residual R+=R², both left/right. Existing Gevrey product norm yields 3N(R_j)<=(3N(R_0))^(2^j) under small residual guard. 300 exact noncommuting symmetric matrix controls; actual chart norms, signature and continuum dynamics separate. [Proof and source scope](https://github.com/chboishabba/dashi_agda/blob/a42710d18a386e74d1e16dea72b02bd44daa81cc/Docs/proofs/Portfolio76JointDefectSharpPhase20261214.md).
+
+
+### Portfolio pass 77 — released demand and cut-stable phase deficit (14 December 2026)
+
+Admitted finite symmetric g and symmetric approximate inverse X, R=I-gX, norm guard ||R||op<1 or admitted Neumann condition. Symmetric nonsingular path X(t)=g^-1(I-tR) certifies X has same inertia as g. 279 exact nonsingular matrix determinant controls, 21 singular inputs skipped; physical chart and continuum admission separate. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/38a752388f904cb068eb2575d43d6d9b813c4ecb/Docs/proofs/Portfolio77ReleasedDemandContrastStability20261214.md).
+
+### Portfolio pass 78 — protected repair and terminal-relative acquisition (14 December 2026)
+
+For an admitted symmetric finite metric revision g'=g+alpha uu^T, d=1+alpha u^T g^-1 u gives exact determinant/inverse and inertia transport: d>0 preserves inertia; d<0 changes negative count by -sign(alpha); d=0 singular. Finite chart guard, no continuum equivalence.
+
+[Proof and acceptance ledger](../../proofs/Portfolio78ProtectedRepairTerminalRelative20261214.md).
+
+### Portfolio pass 79 — balanced potentials and collective acquisition (14 December 2026)
+
+Finite-rank metric updates admit exact inertia via the two Schur complements of [[g,U],[U^T,-C^-1]]. Small interaction matrix determines signature, not independent rank-one effects.
+
+[Proof and source ledger](../../proofs/Portfolio79BalancedPotentialCollectiveAcquisition20261214.md).
+
+### Portfolio pass 80 — constructive compatibility (14 December 2026)
+
+For admitted invertible g,C, the kernel of g+U C U^T is isomorphic to the kernel of S=C^-1+U^T g^-1 U via y -> -g^-1 U y, inverse x -> C U^T x. Conditional classical Schur complement, no continuum claim.
+
+[Proof and source ledger](../../proofs/Portfolio80ConstructiveCompatibility20261214.md).
+
+### Portfolio pass 81 — optimal realization (14 December 2026)
+
+The admitted finite-rank singular Schur direction maps remain unchanged. Positive definite weighted repair yields unique constrained optimum and strict tangent energy split on the literal cubic chart, not a Lorentzian norm or continuum metric claim.
+
+[Proof and source ledger](../../proofs/Portfolio81OptimalRealization20261214.md).
+
+### Portfolio pass 82 — adaptive realization (14 December 2026)
+
+For a fixed admitted positive metric on the literal cubic repair chart, a new lock is lowered through the old constrained tangent with exact energy increment delta^2/sigma. This is not a positive definite replacement for the physical Lorentzian metric. Existing singular Schur kernel maps preserved.
+
+[Proof and source ledger](../../proofs/Portfolio82AdaptiveRealization20261214.md).
+
+### Portfolio pass 83 — indexed joint acquisition (14 December 2026 UTC)
+
+Cached constrained inverse on admitted SPD cubic chart gives exact rank-one lock update and PGP=P. This is not a positive definite replacement for the original Lorentzian metric or a continuum evolution. Existing finite-rank singular Schur witnesses retained.
+
+[Proof and source ledger](../../proofs/Portfolio83IndexedAcquisition20261214.md).
+
+### Portfolio pass 84 — integral obstruction transport (15 December 2026)
+
+Original source/image residual kernel and integer witness/refusal certificates apply to supplied integral presentations, not automatically to Lorentzian geometry or physical metric realization. Existing Schur and cached positive tangent guards preserved.
+
+[Proof and source ledger](../../proofs/Portfolio84IntegralObstruction20261215.md).
+
+### Portfolio pass 85 — actual shtuka programme / TOE crosswalk (15 December 2026)
+
+CP087-O actual monic overlap retains off-diagonal derived extension invisible in separate Tor maps. New compositional carry is an arithmetic specialization of retained fine path data, not Lorentzian geometry or a physical identification.
+
+[Proof and source ledger](../../proofs/Portfolio85ShtukaTOECrosswalk20261215.md).
+
+### Portfolio pass 86 — released rank geometry and original parity payment (15 December 2026)
+
+Explicit seven-subspace graph defect budget detects failure of joint incidence despite local graph projections; actual Lorentzian source and metric admission remain separate.
+
+[Proof and source ledger](../../proofs/Portfolio86RankFrobeniusParity20261215.md).
+
+### Portfolio pass 88 — joint arithmetic shadows (15 December 2026)
+
+One common parameter inhabits multiple observer depths without independent transport. The nested residue intersection test is exact on an unguarded arithmetic chart, not DCHoTT-to-continuum Lorentzian equivalence.
+
+[Proof and source ledger](../../proofs/Portfolio88JointDecimalSpectralTransport20261215.md).
+
+### Portfolio pass 90 — optimal retained defects and original demand compression (15 December 2026)
+
+A chart-dependent minimum-rank reopening differs from the original normalized trace on actual arithmetic rings. This gives an explicit source-choice negative control: optimal rechart does not imply equivalence of original geometry. No finite-to-continuum Lorentzian promotion.
+
+[Proof and scope](../../proofs/Portfolio90RetainedDefectAffineDemand20261215.md).
+
+### Portfolio pass 95 — dual original 369 pants arithmetic (15 December 2026)
+
+Original 369 pants indexing now carries a reflection involution on oriented monomial addresses, and the actual arithmetic socle pairs complementary branches. The involution is not the arithmetic coordinate inversion or cyclic antipode. Do not replace original Lorentzian metric, signature or boundary geometry by this bilinear arithmetic form.
+
+[Proof and scope](../../proofs/Portfolio95DualPantsArithmetic20261215.md).
+
+### Portfolio pass 96 — charged Kummer/369 duality (15 December 2026)
+
+On the actual Kummer standard root lattice the index-three discriminant is detectable at the ramified residue, where the metric Gram acquires a hidden radical. An orientation-sign-valued alternating dual remains perfect; the original cyclotomic socle is independently odd under root inversion. A diagonal sign-cancelling tensor is algebraically constructed, not a GR metric, connection, Einstein equation or Lorentzian source identification.
+
+[Source and exact acceptance ledger](../../proofs/Portfolio96ChargedKummerDual20261215.md).
+
+### Portfolio pass 97 — integral Kummer/discriminant cohomology (15 December 2026)
+
+The original Kummer integral Gram and cubic difference operator factor as G=U(T-I), with U unimodular and root/weight discriminant Z/3. The Bockstein generator maps to a genuine fractional fundamental weight (1,2)/3, and the induced H¹ reflection is J=-S T^-1 rather than naive S. The rational discriminant linking form is not an Einstein metric, space-time orientation, tetrad or physical gauge connection; no GR equations or global source maps are inferred.
+
+[Exact source proof and acceptance](../../proofs/Portfolio97IntegralDiscriminant20261215.md).

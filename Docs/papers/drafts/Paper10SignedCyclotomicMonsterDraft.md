@@ -1,5 +1,17 @@
 # Exact cyclotomic intertwiners for finite Heisenberg representations: signed polarization transport and Monster normalizer recognition
 
+### Portfolio pass 67 — 13 December 2026
+
+Actual cyclotomic phase shifts are isometries for the normalized field-trace quadratic form, and the literal finite transform satisfies exact rational Parseval. This is not a Monster action or authentic marked-source identification; A–C/MMV unchanged.
+
+[Proof and source ledger](../../proofs/Portfolio67EnergyAllocationGevreyTraceCycleWitness20261213.md).
+
+### Portfolio pass 64 — 13 December 2026
+
+Finite literal cubic Gram projection and actual phase-correct ramified Fourier recursion are exact arithmetic/representation donors. Neither identifies the authentic marked Monster source, A–C/MMV, literal q or kernel acceptance.
+
+[Proof and source ledger](../../proofs/Portfolio64CubicProjectionRamifiedFFTPlaneSaturation20261213.md).
+
 Author: Johl Brown
 
 Revised 7 December 2026. Independent working manuscript; not submitted, peer reviewed or kernel-certified by this revision.
@@ -16,6 +28,74 @@ We distinguish signed, antipodal and integral cyclotomic coordinate transport fr
 The oriented ramified Weil pairing and signed conductor transports provide a common arithmetic donor but not authentic Monster source recognition.
 
 ## Main results and proof dependencies
+
+### Portfolio pass 66 — 13 December 2026
+
+Actual prime-power cyclotomic phase carrier gives exact signed integer pair action, not authentic marked Monster source or A–C/MMV identification.
+
+[Proof and source ledger](../../proofs/Portfolio66SignedEnergyCircleProjectionCyclotomicTransversal20261213.md).
+
+### Portfolio pass 65 — 13 December 2026
+
+Actual cubic circle repair and phase-correct fixed radix are independent exact finite donors, not authentic marked Monster source or A–C/MMV proof.
+
+[Proof and source ledger](../../proofs/Portfolio65DiffuseHelicityPhaseRepairRadixSaturation20261213.md).
+
+### Portfolio pass 63 — 13 December 2026
+
+Literal first-Tits cubic incidence gives exact rank21 and saturated integer relation lattice; no extra diagonal torus directions. Actual minimal carry is an arithmetic donor, not authentic marked Monster source recognition; A–C/MMV remain separate.
+
+[Proof and source ledger](../../proofs/Portfolio63CubicIncidenceMinimalCarryComponentReachability20261213.md).
+
+### Portfolio pass 62 — 13 December 2026
+
+Actual 27 minuscule weight incidence and the 13-state ramified block carry are independent algebraic donors. Original marked Monster A–C/MMV source identity, literal q and kernel remain separate; no representation transfer from Schläfli or a digit chart.
+
+[Proof and source ledger](../../proofs/Portfolio62EnergyResolvedWeightIncidenceCarry20261213.md).
+
+### Portfolio pass 61 — 13 December 2026
+
+Actual four-block ramified depth quotient has Smith types alternating between eight equal 3-power factors and four lower/four higher factors; dual carry indispensable beyond depth two. Finite first-Tits E6 weight recognition is independent of authentic Monster A–C/MMV custody or E8 physical realization.
+
+[Proof and source ledger](../../proofs/Portfolio61EnergyAllocationRootSystemRamifiedSmith20261213.md).
+
+### Portfolio pass 60 — 13 December 2026
+
+Original ordinary C13 wheel over K=Q(zeta3) has V12 centralizer K(zeta13), V78 centralizer M6(K)×M6(K(zeta13)). At actual marked split primes31/127 the cyclotomic nontrivial factor splits into three quartics/two sextics respectively; exact Frobenius cycle count. No arbitrary independent K-eigenphase adjustment, no actual MMV/A–C or literal q attachment. Existing cyclic seed projector remains primary.
+
+[Proof and scope](../../proofs/Portfolio60EnergyJumpCompactRootsLocalInverse20261213.md).
+
+### Portfolio pass 59 — 13 December 2026
+
+Original C13 ordinary source: exterior-square of 12 augmentation has fixed multiplicity6 and nonzero exponent multiplicity5 (66D, distinct from actual dual Sym²78); commuting End(V12) dimension12 and End(V78) dimension468. Exact wheel agreement alone cannot select the actual marked intertwiner; retain D/E and signed C checks and original MMV custody. Complete ramified coset square is separate arithmetic donor.
+
+[Proof and scope](../../proofs/Portfolio59HarmonicCompactCoset20261213.md).
+
+### Portfolio pass 58 — 13 December 2026
+
+Actual ramified imaginary support and quotient-frequency projectors commute with exact four-cell dimension census. The doubly invisible space remains d^(n-1)(d-1)^2; this is not completeness of arbitrary finite phase observation or authentic marked Monster representation. Original A–C and signed source custody stay open.
+
+[Proof and scope](../../proofs/Portfolio58EnergyGapCubicJointReadout20261213.md).
+
+### Portfolio pass 57 — 13 December 2026
+
+Actual E8 imaginary injection Fourier pullback sums the 81 lift coefficients, with exact fibre residual and min-norm equal split. It is a source-specific arithmetic alias identity, not actual marked Monster representation recognition. Original A–C and signed similitude custody remain. Full trinification invariant cubic selection is a separate classical finite carrier, not a Monster contraction.
+
+[Proof and scope](../../proofs/Portfolio57FrequencyStableSourceSelection20261213.md).
+
+### Portfolio pass 56 — 13 December 2026
+
+Original E8 K=WD conductor pullback lowers each exact positive conductor by one; cross-depth dual kernel81. Arithmetic character duality is not actual marked Monster action. Original 27 central Reynolds selection is distinct from Heisenberg centre; preserve A–C and signed similitude source custody.
+
+[Detailed proof and scope](../../proofs/Portfolio56SourceTraceSectorPhase20261213.md).
+
+### Whole-manuscript pass 55 — literal ATLAS similitude boundary
+
+Merged #1545 0051531a reports exact GF3 C²=-I,D³=I, C^t J C=-J,D^t J D=J. The 144-variable/288-relation common intertwiner system has self-pair nullity one and swapped/identity-target nullity zero in its reported controls. This excludes strict-symplectic-only interfaces for C; preserve signed central similitude and original Heisenberg cocycle. Actual marked Monster g3b,h3b word transport, source A–C custody, literal action and kernel remain unpaid. No new GAP run or recognition. [Original specialist](https://github.com/chboishabba/dashi_agda/pull/1545).
+
+### Current source reconciliation — portfolio pass 47 (10 December 2026)
+
+**Original E8 metric and population non-descent.** Raw decodeZ is an integral module chart only. Actual root pairs give P^T Q P=G (four A2 blocks), W0 P=P W, C=P(I-W)^(-1), C^T Q C=G/3; tetracode lift and inverse basis checks establish two-sided lattice chart, 240 distinct roots. Six original actors induce signed rational orthogonal census maps U fixing ones, with 9U integral, not permutations: mass-three impulse can give -2/3. Algebraic observations, not prime populations or Monster intertwiners. Original owners retained; kernel/native pending. [Pinned proof crosswalk](https://github.com/chboishabba/dashi_agda/blob/6f0f7e4d4f94ca38f9ec4857f95f058a70038a7d/Docs/papers/drafts/Paper9ExactCMModularJetCertificates.md).
 
 ### Pass 34 — specialist source reconciliation (8 December 2026)
 
@@ -1004,3 +1084,206 @@ Live source heads: TOE #1217 adc3c5cfe33dfe934f21a611a83ac7ef3cb62395 before thi
 Original main quotient .g exact blob 21b4935834bd665260d675847cc2aa96e6715cf0 is unchanged from master and #1250. TOE renderer/checker were older than master: reuse exact current master blobs render 80700b9b468865971e77dbc8b47bdccacbb7be88 and shell checker d8310d77ee8127ab4028fd21bc9d8079bc5b5d60. This is a code-provenance transfer, not a new character theorem. The latest shell checker enforces source C2/C3 orientation and Sym2/dual flags; source report remains unverified until actual receipts/runs on the committed checkout. No GAP/Agda/CI run or benchmark performed in this turn. Historical local 57/57 tests, 17/17 screen and matching stay USER-REPORTED, not reclassified as new PASS. Actual same-object selected 78 family, literal D8, diagonal kernel orientation, all-conductor receipt and Monster Hom still open.
 Constructor-first next cut: run the revised bounded Stage1/Stage2 locally (should fail closed for matrix only), then source main-quotient checker and the all-conductor exporter/join on exact runtime; inspect generated receipts including class-number and runtime signatures. Use the 2.Suz.2 central-extension class/quotient approach for subgroup realization; no matrix78 Schreier–Sims. Preserve ATLAS/CTblLib, original Suzuki/Norton–Wilson/Barraclough–Wilson/Breuer–Magaard–Wilson/Nebe ownership and existing JFine/TOE prior implementation attribution.
 [Full native endpoint consumer, inverse, exact regression and resumable command](../../physics/Monster3BActualChar0FullWeightEndpointExecution20261125.md). Use the actual characteristic-zero vacuum basis V_s, marked pivot minor M_s and ordinary map A_s from prior exact receipt. Each c_(s,x)=A_s M_s^-1 pi_s P_B P_s rho(T_x^-1)v is checked by full ambient vacuum recomposition; inverse is P_0 v + sum rho(T_x) V_s A_s^-1 c_(s,x), with all 1458 marked weight rows including zeros retained and the original centre-trivial component stored. Source-written actual consumer checkpoints each weight and reconstruction chunk, verifies vacuum code/input lineage and both ordinary inverse maps. Shared exact codec and checker matching committed blobs executed 99/99 reduced checks (84 coordinate inverses, 14 full-vector inverses, one off-vacuum rejection, 13D signed fixture), prior blocked 44 and cyclic 4/2/1/1 controls reran clean. Strict original MMV31 receipt reader rejects incomplete/malformed echelon or noncanonical residue packets. New single-command runner reuses reported original P5 run, native preflight, canonical model if missing, exact vacuum, then exact full-weight roundtrip; separate output with log/summary, exit 0 only completed receipt, 3 checkpoint pause, 124 timeout, 2 blocked/error. Run `python3 scripts/run_monster3b_actual_char0_endpoint.py --source-run build/monster3b-p5-endpoint/run-20261124T071452Z-174442 --outdir build/monster3b-exact-char0-endpoint --timeout 900 --max-new 1` on existing mmgroup workstation. Native mmgroup absent here, pip acquisition retry failed; original paths from user-reported receipt not observed locally. Integrated CLI and actual original target remain unexecuted; no new native source or kernel acceptance. L08–L12 now have complete concrete execution consumers. Remaining genuine runtime, A–C source authentication, actual original generator/weight receipts and P6. No more abstract discovery required.
+
+
+## 14 December 2026 — portfolio pass 68
+
+Relative cyclotomic trace is an exact conductor projection with orthogonal detail. It does not construct an authentic marked Monster action or real E8 completion.
+
+[Proof, source and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio68SignedSeamsConductorDetail20261214.md).
+
+
+## 14 December 2026 — portfolio pass 69
+
+The actual conductor trace projects orthogonally, but does not preserve multiplication: complementary residue classes can return into the coarse field. The exact paired-detail formulas pay that finite interaction; authentic marked Monster action and real completion remain separate.
+
+[Proof, source and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio69PredecessorQuotientWeightedTransport20261214.md).
+
+
+## 14 December 2026 — portfolio pass 70
+
+The exact cubic conductor return retains the three pure residue triples and six mixed permutations. This is literal cyclotomic coefficient arithmetic, not authentic Monster action or physical real completion.
+
+[Proof, source and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio70AffineGuardQuadraticTransport20261214.md).
+
+
+## 14 December 2026 — portfolio pass 71 (TOE-first)
+
+The original trace pairing exposes every nonzero hidden translation to a quadratic or cubic consumer collision, with three fixed dual basis probes and polarization. Finite conductor statement, not Monster action or physical completion.
+
+[Proof, original owners and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio71TOEFirstBoundaryDemand20261214.md).
+
+
+### Portfolio pass 72 — costed bidirectional reopening (14 December 2026)
+
+In the adjacent conductor E, t=z³, the active probes d=1,z,z² recover all three lower-field coefficients from q2(c+d)-q2(c-d)=4 E(cd), or q3(c+d)+q3(c-d)-2q3(c)=6 E(cd²). Their squares 1,z²,t z also span. A single unshifted scalar consumer does not recover the carrier. 300 exact conductor-nine shift controls; no native or physical promotion. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/ef78bb0d9af463630ec6b016ce08cab5ee5a4c91/Docs/proofs/Portfolio72CostedBidirectionalReopening20261214.md).
+
+
+### Portfolio pass 73 — source-paid certified rejection (14 December 2026)
+
+On adjacent conductor E, q2(c+d)-q2(c)-q2(d)=2E(cd); baseline plus d=1,z,z² gives four queries to recover original coefficients, not six symmetric calls. With admitted affine prior, choose independent restrictions of these pairing rows to the remaining residual; baseline plus dim W shifts suffice. No lower bound on arbitrary nonlinear query count. 300 exact conductor-nine controls; no physical/native/reel parity. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/864672459b2287c9a2990385ef0ac900120bc150/Docs/proofs/Portfolio73SourcePaidCertifiedRejection20261214.md).
+
+
+### Portfolio pass 74 — collective phase and overlap geometry (14 December 2026)
+
+Actual adjacent conductor q(c)=c0²+2t c1 c2. Baseline q(c), q(c+1), q(c+z) recover c0,c2 and then c1 if c2!=0; otherwise fourth query q(c+z²). 300 literal Eisenstein-pair controls,222 three-query,78 fallback with injected degeneracy. Worst case four; no arbitrary-query lower bound, native or physical promotion. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/ceb7dde0c911aaeafc2089038787642ea985ed84/Docs/proofs/Portfolio74CollectivePhaseOverlapGeometry20261214.md).
+
+
+### Portfolio pass 75 — joint backward certificates and chronological geometry (14 December 2026)
+
+Actual #1598/#1597 17-edge guarded stage graph, exact C12 Fourier conjugation over Z[z]/(z^4-z²+1): all12 diagonal and132 off-diagonal entries nonzero. Diagonal-only retention is translation-average, creates absent 11→0 weight11/12. Full Fourier invertible; cyclic coordinate chart does not establish cyclic dynamics. 288 exact actual-graph inverse/twirl checks. Original Monster action, QEF source and physical/reel semantics remain separate. #1559 independent RH Gamma expansion through r^-6 with conditional r^-7 remainder retained, actual selected-W moments and signed FarExact open. [Proof and source scope](https://github.com/chboishabba/dashi_agda/blob/31b20f9e5b9ac3033732ca59dde62c6caf4a158c/Docs/proofs/Portfolio75JointBackwardChronologicalGeometry20261214.md).
+
+
+### Portfolio pass 76 — joint defect and sharp phase contraction (14 December 2026)
+
+Actual #1597 independent polynomial rank r dual-line histograms invert via exact Z[zeta3] tensor butterflies, O(r3^r) ring inversion operations not O(r3^(2r)); acquisition and witness costs separate. Independently acquire13 actual line histograms of literal95-state donor using63 blocks;27 butterflies recover all27 exact bins of mass3^95. Actual #1598 integer [111] key has19 values, unscaled mod3 key9 fibres of3, scaled Euclidean map mod3 rank1/3 fibres of9. No identification of physical, modular, Monster or source cipher actions. Prior independent RH selected-W and FarExact open. [Proof and source scope](https://github.com/chboishabba/dashi_agda/blob/a42710d18a386e74d1e16dea72b02bd44daa81cc/Docs/proofs/Portfolio76JointDefectSharpPhase20261214.md).
+
+
+### Portfolio pass 77 — released demand and cut-stable phase deficit (14 December 2026)
+
+Fixed original coefficient chart and selected joint rank r, nonconstant phase coefficient edit matrix E rank d. Dual s annihilating E retains line histogram up to known constant shift; (3^(r-d)-1)/2 nonzero projective lines certified reusable. Actual95-state donor edit x0 in phase0 retains4/13 lines, other9 changed; exact separate63-block line convolutions. Witness reopening/source chart guards separate. Not native cache integration, authentic Monster source or physical phase. Prior independent RH selected-W/FarExact and JMD integer/modular boundary unchanged. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/38a752388f904cb068eb2575d43d6d9b813c4ecb/Docs/proofs/Portfolio77ReleasedDemandContrastStability20261214.md).
+
+### Portfolio pass 78 — protected repair and terminal-relative acquisition (14 December 2026)
+
+A finite character observer must refine by admitted future partial-action definedness, not arbitrary total extensions. This is an exact finite deterministic receiver, not authenticated Monster action, Griess realization or A–C/native acceptance.
+
+[Proof and acceptance ledger](../../proofs/Portfolio78ProtectedRepairTerminalRelative20261214.md).
+
+### Portfolio pass 79 — balanced potentials and collective acquisition (14 December 2026)
+
+Finite guarded shortest distinguishing words retain original action labels and definedness, not authentic Monster action or Griess realization.
+
+[Proof and source ledger](../../proofs/Portfolio79BalancedPotentialCollectiveAcquisition20261214.md).
+
+### Portfolio pass 80 — constructive compatibility (14 December 2026)
+
+Simultaneous finite observer restrictions require common component-constant demand, retaining original chart and definedness. No authentic Monster/Griess realization or native acceptance.
+
+[Proof and source ledger](../../proofs/Portfolio80ConstructiveCompatibility20261214.md).
+
+### Portfolio pass 81 — optimal realization (14 December 2026)
+
+On admitted finite character-observer charts, simultaneous complete policy components support exact optional response and original obstruction paths. No authenticated Monster action, Griess realization, actual permission or native acceptance.
+
+[Proof and source ledger](../../proofs/Portfolio81OptimalRealization20261214.md).
+
+### Portfolio pass 82 — adaptive realization (14 December 2026)
+
+Finite guarded action graphs support exact robust planning only on history-complete states and original successor support. No authenticated Monster action, Griess realization, native acceptance or actual authority.
+
+[Proof and source ledger](../../proofs/Portfolio82AdaptiveRealization20261214.md).
+
+### Portfolio pass 83 — indexed joint acquisition (14 December 2026 UTC)
+
+Exact finite stochastic consumer quotient and indexed guarded realization preserve original transition block masses, source IDs and costs. No authenticated Monster action, Griess realization, actual authority, calibration or native acceptance.
+
+[Proof and source ledger](../../proofs/Portfolio83IndexedAcquisition20261214.md).
+
+### Portfolio pass 84 — integral obstruction transport (15 December 2026)
+
+Integral signed source/image obstruction transport uses actual c rho(A), not cH. Exact integer lattice witness or annihilator and common-correction guard;1300 finite abelian chain fixtures. No authenticated Monster/Griess or actual syntomic realization.
+
+[Proof and source ledger](../../proofs/Portfolio84IntegralObstruction20261215.md).
+
+### Portfolio pass 85 — actual shtuka programme / TOE crosswalk (15 December 2026)
+
+CP087-O actual cyclic group-algebra extension has exact integer carry and strict composition; CP093-N1 actual graded tensor clearing has correlated routing specialization. 3/9/27 and 5/25/125 are separate carrier instances, no authenticated Monster/Griess representation, phase equality or physical identification.
+
+[Proof and source ledger](../../proofs/Portfolio85ShtukaTOECrosswalk20261215.md).
+
+### Portfolio pass 86 — released rank geometry and original parity payment (15 December 2026)
+
+Exact graph-chart Fano rank defect payment (2000 finite fixtures) and PD Frobenius iteration obstruction on original arithmetic relation are source-attributed specializations; separate characteristic-two and odd-characteristic carriers, no authenticated Monster/Griess or physical representation claim.
+
+[Proof and source ledger](../../proofs/Portfolio86RankFrobeniusParity20261215.md).
+
+
+### Portfolio pass 87 — common carrier and exact external arithmetic constraints (15 December 2026)
+
+Phase-labelled primitive orbit inversion n P_n=sum mu(k) psi_k T_(n/k), prime-power difference and wild C3 unit collapse; independent exact finite stage-graph trace and cyclotomic matrix comparisons. No Monster or arithmetic Frobenius identification.
+
+[Proof and source ledger](../../proofs/Portfolio87CommonCarrierPrimitiveOrbits20261215.md).
+
+### Portfolio pass 88 — joint arithmetic shadows (15 December 2026)
+
+For M=3^N the exact uniform orbit phase histogram is the coset B+<9B>, each residue repeated 3^D/order(9B). Individual phase cancellation can conceal a surviving cross-coordinate character (1,-1). Finite cyclotomic readout, guarded chronology, authentic Monster source and arithmetic Frobenius are not interchangeable.
+
+[Proof and source ledger](../../proofs/Portfolio88JointDecimalSpectralTransport20261215.md).
+
+
+### Portfolio87 supplement — actual arithmetic Frobenius (15 December 2026)
+
+Actual GF(3^9) Frobenius orbit length nine and sixth iterate three 3-cycles recovered from fixed-space dimensions even in characteristic three. Distinguish phase repetition from actual arithmetic Frobenius; no authentic Monster action or global arithmetic identity.
+
+[Proof and verification](../../proofs/Portfolio87CommonCarrierPrimitiveOrbits20261215.md#5-actual-arithmetic-carrier-frobenius-fixed-space-nullities-recover-local-splitting).
+
+
+### Portfolio89 — actual cyclotomic common carrier (15 December 2026)
+
+Actual 3-power cyclotomic group coordinates sign × phase × decimal fibre are non-split, with explicit carry. At ramified prime 3 Frobenius rank and retained trace defect replace the étale orbit assumption. No Monster promotion.
+
+[Proof and verification](../../proofs/Portfolio89CyclotomicCarrier20261215.md).
+
+
+### Portfolio90 — nonabelian common arithmetic carrier (15 December 2026)
+
+Original signed C3 phase becomes retained direction of nonsplit mod3 standard S3 module, explicit Bockstein and precision vanishing. This is actual arithmetic representation geometry, not Monster same-object promotion.
+
+[Proof and verification](../../proofs/Portfolio90NonabelianKummerCarrier20261215.md).
+
+### Portfolio pass 90 — optimal retained defects and original demand compression (15 December 2026)
+
+Wild cyclotomic Frobenius kills monomial directions; the optimal linear reopening defect has rank e-ceil(e/q) with explicit nonmultiple monomial basis. The source-natural trace can pay one additional independent direction. No identification of these characteristic-three modes with authentic Monster action or original guarded dynamics.
+
+[Proof and scope](../../proofs/Portfolio90RetainedDefectAffineDemand20261215.md).
+
+
+### Portfolio91 — actual charged arithmetic descent (15 December 2026)
+
+Signed phase reversal must preserve mixed precision and cutoff boundary charge; actual p5 arithmetic source uses original PD maps, not an identification with C3 or Monster. Finite algebraic charge negative control.
+
+[Proof and verification](../../proofs/Portfolio91ChargedOddArithmetic20261215.md).
+
+
+### Portfolio92 — original 369 pants Frobenius and parity (15 December 2026)
+
+Actual binary-oriented pants append realizes cyclotomic monomial inclusion; the odd coordinate w=(z-z^-1)/2 makes inversion and Frobenius compatible. Exact residual channel multiplication with radix carry and sharp minimum rank defect, equally distributed between even and odd sectors at k<=m-1. 22294 finite exact reference checks. Geometric GELU mirror averaging supplies equivariant-map construction, not an arithmetic activation or new Clay endpoint. [Proof and verification](../../proofs/Portfolio92PantsFrobeniusParity20261215.md).
+
+
+### Portfolio93 — persistent signed phase packets (15 December 2026)
+
+Pass93: actual midpoint odd solver now has invertible signed moment/residual coordinate persistence through original Howell elimination, original primal/dual replay and JSON-safe checkpoint identity. Higher signed carry powers close under five-node monic recurrence; cubic/quartic jointly recover both residuals. 64,638 executed fixture/code assertions, including actual byte-matched local Python packet and persistent solver; full original FM gates unexecuted. Independent --packet-persistent and --tensor-phase modes, original/pivot profiles; no AP199, runtime or endpoint promotion.
+
+[Proof and verification](../../proofs/Portfolio93PersistentPhasePackets20261215.md).
+
+
+### Portfolio94 — direct terminal signed packet transport (15 December 2026)
+
+Pass94: original retained projection kills one terminal transpose homotopy branch; direct five-child polynomial families now feed persistent moment/residual pivots without the intermediate expanded terminal row, with signed and partial-family guards and legacy full negative replay. 16,758 new local direct-route assertions plus 48,051 regressions; original full FM row/mark gate source only. Inner homotopy and mixed precision remain sparse, no runtime/AP199/Clay promotion.
+
+[Proof and verification](../../proofs/Portfolio94DirectTerminalPacket20261215.md).
+
+### Portfolio pass 95 — dual original 369 pants arithmetic (15 December 2026)
+
+The actual oriented pants monomial chart has dual involution j -> e-1-j, distinct from cyclic antipode or inversion of the root. The socle pairing is perfect with reflected suffix; same retained branch pairs to zero when q>1. No identification with Monster representation duality or physical phase.
+
+[Proof and scope](../../proofs/Portfolio95DualPantsArithmetic20261215.md).
+
+
+### Portfolio95 — original arithmetic qualification (15 December 2026)
+
+Pass95 original arithmetic acceptance: 270 complete sampled original row comparisons and produced-boundary MEMBER on concurrent derivative version; actual pass94 marked diagnostic UNKNOWN_RESOURCE, 39 incidences/40 pivots/143 residual, 16 moment/23 residual terms, zero direct families, 83.722s at one round. Baseline attempt timed out; no measured speedup. Native vs packet storage must be selected by actual consumer support; full marked negative, filtered comparison, AP199 and intrinsic degree remain open.
+
+[Proof and verification](../../proofs/Portfolio95OriginalFMQualification20261215.md).
+
+### Portfolio pass 96 — charged Kummer/369 duality (15 December 2026)
+
+The original binary-oriented 369 pants module supplies exact j↔e-1-j monomial duals. The distinct actual nonabelian cubic Kummer carrier has root lattice A2 with discriminant3; its scalar Gram loses one mod3 direction and its perfect determinant pairing carries S3 sign. Their diagonal charge cancellation constructs a finite perfect tensor, not an S3→Monster or Moonshine identification, not a common Galois/Monster representation, and not a new primitive arithmetic or spectral theorem.
+
+[Source and exact acceptance ledger](../../proofs/Portfolio96ChargedKummerDual20261215.md).
+
+### Portfolio pass 97 — integral Kummer/discriminant cohomology (15 December 2026)
+
+A newly exact source-specific nonabelian Kummer bridge shows the root lattice H¹(C3,V) equals its A2 weight/root discriminant Z/3 via Δ^-1, with a 2/3 linking invariant and crossed S3 normalizer action. This is a genuine integral arithmetic class, unlike a matching count of ternary phases. It does not identify the Kummer cohomology with a Monster representation, Moonshine module, original 369 cyclotomic monomial sector or the p5 syntomic complex.
+
+[Exact source proof and acceptance](../../proofs/Portfolio97IntegralDiscriminant20261215.md).

@@ -38,6 +38,30 @@ development can close the Clay promotion gate.
 
 ## 1.  Introduction and Non-Promotion Statement
 
+### Portfolio pass 60 — 13 December 2026
+
+Historical source-intake classification unchanged. Current original Wilson TG65–67 identifies exact balanced relative loss and coherent signed midpoint defect, with sharp negative control on common loss. No historical authority or physical completion promotion.
+
+[Proof and scope](../../proofs/Portfolio60EnergyJumpCompactRootsLocalInverse20261213.md).
+
+### Portfolio pass 59 — 13 December 2026
+
+Historical source-intake classification unchanged. Current literal Wilson specialist TG64 identifies the combined generator mismatch gradient on original smooth periodic stages, with signed first moment and fourth derivative remainder. Complete retained physical L5 response remains unpaid, no historical authority upgrade.
+
+[Proof and scope](../../proofs/Portfolio59HarmonicCompactCoset20261213.md).
+
+### Portfolio pass 58 — 13 December 2026
+
+Historical source audit unchanged in classification. Current original Wilson specialist TG59–63 combines actual periodic electric/magnetic scores and sharpens positive jump density comparison; the signed physical L5 response remains unpaid. No historical authority upgrade.
+
+[Proof and scope](../../proofs/Portfolio58EnergyGapCubicJointReadout20261213.md).
+
+### Portfolio pass 56 — 13 December 2026
+
+Historical source-intake remains distinct from the live Paper 3 original Wilson proof. Current specialist #1589 TG55–58 derives actual electric bridge budget but leaves physical signed response unpaid; no change to historical imported/postulated P01–P33 authority or Clay promotion.
+
+[Detailed proof and scope](../../proofs/Portfolio56SourceTraceSectorPhase20261213.md).
+
 The DASHI repository contains a dependency audit of the Yang--Mills mass-gap
 route through the Eriksson--Balaban programme (viXra 2602.0041--2602.0096),
 organised as named gate records consuming imported postulates from specific
