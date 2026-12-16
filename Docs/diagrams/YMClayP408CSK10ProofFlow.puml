@@ -8,7 +8,7 @@ component "CSK10 insertion\nendpoint + interior sum" as insertion
 component "CSK9 seam law\ng, q, variance split" as seam
 component "CSK8 signed Gram\ncentered F/G/q algebra" as gram
 component "Same-object requirements\nD=M+ε; moving residual paid;\nmᵀC†m ≥ δ_G D or D_far ≥ κD" as req #FDE2E2
-component "Indexed producer family\ncutoff × volume × late mark\nfeatureAt / paidRouteAt" as indexed #E8F4E8
+component "Indexed paid-route family\ncutoff × volume × late mark\nfeature or far-band → one paid route" as indexed #E8F4E8
 component "Physical relative weld\ncomplete response /(M+ε)" as open #FDE2E2
 component "GB1 slow-witness receiver\nE/D ≤ (1-v)^2/v + o(1)" as receiver
 component "Forward floor\nE ≥ δ_G D - o(D)" as floor #FDE2E2

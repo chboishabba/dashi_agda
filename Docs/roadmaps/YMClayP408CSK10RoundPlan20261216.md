@@ -250,3 +250,18 @@ and a common positive reserve for every compact-simple group and ordered
 cutoff/volume family. Once that object is supplied, the existing Lean
 consumer and Agda endpoint adapters are the correct downstream route; adding
 another endpoint adapter would not reduce the mathematical gap.
+
+## Indexed route normalization
+
+The Lean family surface now has a route-polymorphic middle object,
+`CSK10IndexedPaidRouteFamily`, alongside the feature-reserve family. Each
+index may use either the TG141 effective-cost route or the TG142 far-band
+route, but both are converted to the same paid route contract before the GB1
+receiver is applied. The route family preserves `D`, `E`, `delta`, and the
+moving-mark/normalization residuals at that index; it cannot switch witnesses
+or normalizations between the two edges. The exact arithmetic regression is
+`scripts/check_ym_csk10_indexed_routes.py`.
+
+This closes a representation defect in the bidi architecture, not the
+physical theorem: the feature reserve and far-band share remain separate
+candidate producers, and at least one must still be proved uniformly.
