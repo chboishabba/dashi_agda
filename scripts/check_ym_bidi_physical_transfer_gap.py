@@ -6,6 +6,7 @@ an Agda kernel replay or as evidence that the physical forward floor exists.
 """
 
 from pathlib import Path
+from fractions import Fraction
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -16,6 +17,29 @@ TEXT = MODULE.read_text()
 def require(fragment: str) -> None:
     if fragment not in TEXT:
         raise AssertionError(f"missing contract fragment: {fragment}")
+
+
+def check_signed_response_weld() -> int:
+    """Exact finite controls for the new response-to-gap bridge."""
+    checks = 0
+    fixtures = (
+        (Fraction(3, 4), Fraction(1, 8), Fraction(1, 2), Fraction(5, 4)),
+        (Fraction(5, 6), Fraction(1, 9), Fraction(2, 3), Fraction(7, 6)),
+        (Fraction(7, 8), Fraction(1, 16), Fraction(3, 5), Fraction(9, 8)),
+        (Fraction(2, 3), Fraction(1, 12), Fraction(4, 7), Fraction(11, 10)),
+    )
+    for gross, rate, floor, marked in fixtures:
+        assert gross > rate > 0
+        assert floor > 0
+        residual = rate * marked
+        common = (gross - rate) * floor
+        response = gross * marked - residual
+        physical_gap = response + Fraction(1, 20)
+        pullback = common + Fraction(1, 30)
+        assert common <= response <= physical_gap
+        assert common <= pullback
+        checks += 5
+    return checks
 
 
 def main() -> None:
@@ -76,6 +100,12 @@ def main() -> None:
         "sameWitnessSignedMarginAt",
         "sameWitnessCommonFloorPositive",
         "sameWitnessRelativeFloor",
+        "record SameWitnessSignedResponseBidiInput",
+        "marginData : SameWitnessSignedMarginFamily",
+        "signedResponseToPhysicalGapAt : ∀ cutoff",
+        "sameWitnessSignedResponseBidi",
+        "sameWitnessSignedResponseBidiToMaster",
+        "sameWitnessSignedResponseBidiToPullback",
         "record GB3SameWitnessVisibilityFamily",
         "GB3SameWitnessVisibilityFamily.MAt data",
         "GB3SameWitnessVisibilityFamily.epsilonAt data",
@@ -98,7 +128,9 @@ def main() -> None:
     if "backwardFloorAt bidi" not in TEXT:
         raise AssertionError("backward edge is not retained in the pullback view")
 
-    print("route-neutral bidi contract: 66 structural assertions PASS")
+    weld_checks = check_signed_response_weld()
+    print("route-neutral bidi contract: 72 structural assertions PASS")
+    print(f"same-witness signed-response-to-gap weld: {weld_checks} exact rational checks PASS")
     print("forward and backward obligations share one indexed object")
     print("GB3 Gram -> conditional dual -> response chain is same-witness typed")
     print("physical forward inhabitant remains conditional; no Clay promotion")

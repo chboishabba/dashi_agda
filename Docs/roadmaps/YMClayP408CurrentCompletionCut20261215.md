@@ -197,6 +197,15 @@ the direct P.408 positive-part estimate there. No local IBP, finite-cutoff
 strict positivity, auxiliary redraw, or resolvent identity may be promoted as
 that floor without this physical-scale relative comparison.
 
+The formal route now includes the corresponding same-object weld in
+[`BalabanBidiPhysicalTransferGapExact.agda`](../../DASHI/Physics/YangMills/BalabanBidiPhysicalTransferGapExact.agda):
+`SameWitnessSignedResponseBidiInput` carries the already-compiled literal
+`M+epsilon` margin, identifies its signed response with the literal physical
+gap, and retains the terminal/list backward receiver on that same family.
+This closes the interface defect between the signed-response compiler and
+`forwardFloorAt`; it does not inhabit `signedResponseToPhysicalGapAt`, which
+remains the TB3/GB3/direct-physics obligation.
+
 
 
 ## GB6–8 follow-up — same-F OPE adapter and exact parity obstruction

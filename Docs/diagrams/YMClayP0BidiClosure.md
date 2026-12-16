@@ -20,6 +20,12 @@ the ordered chain `mᵀ C†m ≤ ||g_J||² ≤ E`; the missing physical theorem
 left-hand visibility bound on the same marked normalization. This keeps the
 receiver and the producer visibly distinct.
 
+The signed-response bridge is also explicit. The M+epsilon compiler first
+produces a common floor for the signed response; a route-specific identification
+must then prove that this response is the literal physical gap before the
+shared middle can expose `forwardFloorAt`. This is the exact boundary where
+TB3, GB3, or direct P.408 physics must enter.
+
 The diagram is an architectural proof aid, not a physical certificate. The
 forward floor remains conditional until an actual same-family estimate inhabits
 it.

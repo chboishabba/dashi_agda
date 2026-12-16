@@ -1033,6 +1033,78 @@ sameWitnessRelativeFloor {data} cutoff =
     scaledNormalization
     responseFloor
 
+------------------------------------------------------------------------
+-- Same-witness signed-response -> route-neutral bidi weld.
+------------------------------------------------------------------------
+
+-- The relative-margin compiler above ends at the signed physical response.
+-- This record supplies the exact remaining identification to the physical
+-- transfer-gap consumer, while retaining the backward object on the same
+-- cutoff-indexed family.  In particular, it does not permit a response from
+-- one mark or normalization to be relabelled as a gap for another witness.
+record SameWitnessSignedResponseBidiInput : Set₁ where
+  field
+    marginData : SameWitnessSignedMarginFamily
+    terminalGapAt : Nat → ℚ
+    lossesAt : Nat → List ℚ
+    physicalGapAt : Nat → ℚ
+
+    transferChainAt : ∀ cutoff →
+      Pullback.GapTransferChain
+        (physicalGapAt cutoff)
+        (lossesAt cutoff)
+        (terminalGapAt cutoff)
+
+    strictLossBudgetAt : ∀ cutoff →
+      Pullback.discountedLossBudgetStrictlyAdmissible
+        (terminalGapAt cutoff) (lossesAt cutoff)
+
+    -- This is the route-specific same-object response identification.  It is
+    -- the place where TB3/GB3/direct P.408 must identify the signed response
+    -- with the literal physical gap; it is not inferred from the compiler.
+    signedResponseToPhysicalGapAt : ∀ cutoff →
+      signedResponseAt marginData cutoff ≤ physicalGapAt cutoff
+
+    -- The receiver requirement remains on the same terminal/list family.
+    backwardFloorAt : ∀ cutoff →
+      sameWitnessCommonFloor marginData
+      ≤ Pullback.pullBackGap
+          (terminalGapAt cutoff) (lossesAt cutoff)
+
+open SameWitnessSignedResponseBidiInput public
+
+sameWitnessSignedResponseBidi :
+  SameWitnessSignedResponseBidiInput → BidiPhysicalTransferGap
+sameWitnessSignedResponseBidi data = record
+  { terminalGapAt = terminalGapAt data
+  ; lossesAt = lossesAt data
+  ; physicalGapAt = physicalGapAt data
+  ; transferChainAt = transferChainAt data
+  ; strictLossBudgetAt = strictLossBudgetAt data
+  ; commonMassFloor =
+      sameWitnessCommonFloor (marginData data)
+  ; commonMassFloorPositive =
+      sameWitnessCommonFloorPositive (marginData data)
+  ; forwardFloorAt = λ cutoff →
+      ℚP.≤-trans
+        (sameWitnessRelativeFloor
+          {data = marginData data} cutoff)
+        (signedResponseToPhysicalGapAt data cutoff)
+  ; backwardFloorAt = backwardFloorAt data
+  }
+
+sameWitnessSignedResponseBidiToMaster :
+  SameWitnessSignedResponseBidiInput →
+  Master.CutoffUniformPhysicalTransferGap
+sameWitnessSignedResponseBidiToMaster data =
+  bidiToPhysicalTransferGap (sameWitnessSignedResponseBidi data)
+
+sameWitnessSignedResponseBidiToPullback :
+  SameWitnessSignedResponseBidiInput →
+  Master.UniformGapPullbackFamily
+sameWitnessSignedResponseBidiToPullback data =
+  bidiToPullbackFamily (sameWitnessSignedResponseBidi data)
+
 bidiCompilerLevel : ProofLevel
 bidiCompilerLevel = machineChecked
 
