@@ -1225,3 +1225,7 @@ No continuum, kernel, CI or physical gap. Both Clay flags false.
 ### Collective polar moments · 16 December 2026
 
 [CSK1–8](../physics/YMClayP408CollectiveSkew20261216.md) · At ν=1/b the ordered commutator bound gains a vanishing spatial factor for comparable caps. Signed seam response (16) retains the uncontrolled collective mean. No uniform physical estimate or change to the one open dynamical theorem.
+
+### CSK9 · Seam score identity
+
+[CSK9](../physics/YMClayP408CollectiveSkew20261216.md) identifies the between-seam mean with the logarithmic derivative of the original half-period kernel. The thermal curvature splits into conditional innovation variance and four times seam-mean variance. Signed centering retains the moving marks. The physical relative bound remains open. Three exact finite path checks pass. Both Clay flags remain false.

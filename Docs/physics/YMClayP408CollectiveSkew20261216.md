@@ -478,3 +478,54 @@ calculation is to control the covariance of [ h,h ] with
 4m²+2v₂ jointly with 8m[ k,h ] on the actual Wilson seam law.
 The primitive estimate controls the innovation variance alone.
 It does not control the between-seam mean m.
+
+## CSK9 · The seam score is the derivative of the actual bridge kernel
+
+Keep the integer seams and half endpoint weights of CSK8. Write
+L_0=N/2, K_t=exp(tO/2) K exp(tO/2), k_t(x,y)=K_t^L_0(x,y),
+and Z_t=Tr K_t^N. Use the original gauge projected kernels.
+For the strictly positive real Wilson kernel at fixed lattice define
+
+    g(x,y) = derivative_t log k_t(x,y) at t=0,
+    v(x,y) = derivative_t^2 log k_t(x,y) at t=0,
+    psi(t) = log Z_t,   d pi_t = k_t^2 dm dm / Z_t.
+
+Differentiating the half-path integral with endpoints fixed gives
+g=E[A|xi] and v=Var(A|xi), with A including half of each shared
+endpoint score. The two halves are independent given both seams.
+Consequently
+
+    psi' = 2 E_pi g,
+    psi'' = 2 E_pi v + 4 Var_pi g,
+    derivative_t log(d pi_t/d pi) = 2(g - E_pi g).
+
+These are fixed-cutoff identities on the original periodic law.
+In particular the CSK8 between-seam variance is exactly
+(psi''-2 E_pi v)/4. A bound on full thermal curvature can be extensive.
+
+For the signed CSK8 Gram put F=[h,h], G=[k,h], m=g-d0,
+bar_m=E_pi m, q=g-E_pi g.
+The signed normalization gives E_pi F=0. Hence the entire
+mean-dependent contribution is exactly
+
+    E_pi(8mG+4m^2 F)
+      = 8 bar_m E_pi G + 8 E_pi[q(G-E_pi G)]
+        + 8 bar_m E_pi[q F] + 4 E_pi[(q^2-E_pi q^2) F].
+
+A sufficient absolute budget for bounded F and square-integrable G is
+
+    8 |bar_m| |E_pi G|
+    + 8 sqrt(Var_pi g) (||G-E_pi G||_2 + |bar_m| ||F||_2)
+    + 4 Var_pi g ||F||_infty.
+
+This diagnostic bound may lose cancellation with the other CSK8
+terms. Use the signed identity first. Neither the variance identity
+nor the CSK1 increment estimates give a witness relative bound on
+these products. In particular bar_m=-M'/(2(M+epsilon)) for CSK7's
+drift, and the zero frequency is still present. B2/L5 remains open.
+The existing GB2–3 witness and clock are unchanged.
+
+The finite exact control in scripts/check_ym_seam_mean.py checks
+partition derivatives and CSK8 with signed moving marks on a
+finite conditional path model. It does not verify Wilson equilibrium
+bounds or provide a kernel proof.
