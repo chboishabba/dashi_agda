@@ -2282,6 +2282,13 @@ now make the reduction explicit: the remaining square premise is exactly the
 same-witness equality between the calibrated background Hessian energy and
 the literal curl norm. No independent Wilson/KKT scalar equality remains.
 
+The non-flat route is now represented separately by
+[`BalabanP408WilsonBackgroundCurlDecompositionExact.agda`](../../DASHI/Physics/YangMills/BalabanP408WilsonBackgroundCurlDecompositionExact.agda):
+`backgroundEnergyEqualsCurlPlusDefect` proves the exact affine identity
+`background Hessian = flat curl + signed Wilson defect`. This is the proper
+physical forward edge for a moving background; the defect remains signed and
+must be bounded by the same `M + epsilon` budget before promotion.
+
 ### Bidi middle compiler — current continuation
 
 `BalabanP408PhysicalWilsonReserveReductionExact.agda` now exposes
