@@ -2391,6 +2391,14 @@ identities through the canonical physical carrier.  The inverse certificate
 itself remains an explicit physical input; no inverse is inferred from the
 coercivity floor alone.
 
+The next finite-decay handoff is represented by
+[`BalabanP408WilsonPhysicalCombesThomasBidiExact.agda`](../../DASHI/Physics/YangMills/BalabanP408WilsonPhysicalCombesThomasBidiExact.agda).
+It joins the projected matrix to the existing physical Combes--Thomas
+endgame, retaining one Hessian, one Green matrix, the inverse-certificate
+identification, and the endgame's coercivity/right-inverse package.  The
+resulting backward edge is the fixed-side kernel-decay theorem; scale-uniform
+RG decay remains a separate downstream obligation.
+
 `SelectedP408WilsonTangentInput` now feeds that floor from the existing
 `selectedPhysicalWilsonHessianOneThirtySecond` theorem.  Its constructor
 reuses the selected radius, signed Wilson-local estimate, and constraint
