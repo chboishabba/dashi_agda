@@ -6,11 +6,13 @@ from the original Wilson derivative of K_t^L.  The selected tangent is chosen
 as h=L.T*z, so the response m=L*h is on the same witness and C=L*L.T is its
 literal feature Gram.  The Moore--Penrose cost therefore equals h.T*h.
 
-This is a finite source reconstruction, not a cutoff-uniform physical
-estimate.  It proves that the abstract P.408 carrier can consume the actual
-endpoint-plus-interior Wilson insertion operator.  The remaining physical
-step is the uniform identification of this tangent norm with the projected
-P.33 Hessian and its positive relative floor.
+This is a finite Wilson-geometry reconstruction, not a cutoff-uniform
+physical estimate or a claim about the full group-valued Gibbs source.  It
+proves that the abstract P.408 carrier can consume the exact
+endpoint-plus-interior Wilson insertion operator on a finite positive
+transfer.  The remaining physical step is the uniform identification of
+this tangent norm with the projected P.33 Hessian and its positive relative
+floor.
 
 Sources: Wilson, DOI 10.1103/PhysRevD.10.2445; Penrose, DOI
 10.1017/S0305004100030401; DASHI source surfaces

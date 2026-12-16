@@ -2750,10 +2750,10 @@ finite feature bridge.
 
 ## Actual Wilson insertion-map instantiation — 18 December 2026
 
-The finite source side is now instantiated rather than represented only by
-an abstract matrix name. `scripts/check_ym_p408_original_wilson_score_weld.py`
-builds the exact linear map `L` from the original positive Wilson transfer
-`K` to
+The finite Wilson-geometry side is now instantiated rather than represented
+only by an abstract matrix name. `scripts/check_ym_p408_original_wilson_score_weld.py`
+builds the exact linear map `L` from a finite positive transfer `K` in the
+original Wilson transfer geometry to
 
 `dot(K^L) = (O K^L + K^L O)/2 + sum(r=1..L-1) K^r O K^(L-r)`.
 
@@ -2763,6 +2763,8 @@ Moore--Penrose identity against the Wilson tangent norm. The fixture also
 retains a moving mark derivative and literal `D = M + epsilon`; 60 exact
 rational checks pass. This closes the finite transfer-insertion realization
 of the score-coordinate route and is source-attributed to Wilson and Penrose.
+This remains a finite transfer regression, not an inhabitant of the full
+group-valued Wilson Gibbs source.
 
 It does not promote P0: the remaining source theorem is now the uniform
 physical identification of this actual Wilson tangent norm with the projected
