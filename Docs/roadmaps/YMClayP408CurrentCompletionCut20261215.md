@@ -2248,6 +2248,15 @@ cost.  The companion proof map is
 This closes the representation-layer weld; it does not invent the physical
 floor or the transfer-feature inhabitant.
 
+The family-level adapters `indexedPhysicalWilsonCurlFloorToGram` and
+`indexedPhysicalWilsonCurlResponseToLiteral` now consume a same-cutoff square
+and transport its forward floor and literal response into the indexed Gram
+compiler. Therefore the remaining P0 producer is not a missing transitivity
+lemma: it must provide, on the actual Wilson witness, (i) the square's
+calibration equality, (ii) the curl-cost floor relative to `M + epsilon`, and
+(iii) the signed moving-mark residual budget. The new adapters are exact
+consumers of those fields, not placeholders for them.
+
 ### Bidi middle compiler — current continuation
 
 `BalabanP408PhysicalWilsonReserveReductionExact.agda` now exposes
