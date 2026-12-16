@@ -83,6 +83,16 @@ The new adapter is still conditional exactly where it should be—the common
 physical margin/loss budget and the equalities for the actual moving family
 remain inputs.
 
+The same module now pays the exact relative-normalization compiler in
+`SameWitnessSignedMarginFamily`. It preserves the literal `D=M+epsilon`
+normalization, names moving-mark, normalization, collective, and ordered-limit
+residuals, and requires their explicit recomposition and budget. From
+`grossMargin * D - residual <= signedResponse`, a common witness normalization
+floor, and a residual rate strictly below the gross margin, the machine-level
+algebra derives one common positive floor. This is the precise M+epsilon weld;
+it does not populate `signedMarginAt`, which remains the actual L5.b/L5.c
+physical theorem on the original witness.
+
 
 
 ## GB6–8 follow-up — same-F OPE adapter and exact parity obstruction

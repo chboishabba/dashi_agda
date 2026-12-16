@@ -64,6 +64,12 @@ def main() -> None:
         "directStepAsGapTransfer",
         "directFourStepToGeneric",
         "directFourStepTransferBidi",
+        "record SameWitnessSignedMarginFamily",
+        "residualIdentity",
+        "residualBudgetAt",
+        "signedMarginAt",
+        "sameWitnessCommonFloorPositive",
+        "sameWitnessRelativeFloor",
         "bidiCompilerLevel = machineChecked",
         "bidiPhysicalInstantiationLevel = conditional",
     ):
@@ -76,7 +82,7 @@ def main() -> None:
     if "backwardFloorAt bidi" not in TEXT:
         raise AssertionError("backward edge is not retained in the pullback view")
 
-    print("route-neutral bidi contract: 44 structural assertions PASS")
+    print("route-neutral bidi contract: 50 structural assertions PASS")
     print("forward and backward obligations share one indexed object")
     print("physical forward inhabitant remains conditional; no Clay promotion")
 

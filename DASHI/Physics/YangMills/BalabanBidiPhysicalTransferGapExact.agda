@@ -30,9 +30,10 @@ module DASHI.Physics.YangMills.BalabanBidiPhysicalTransferGapExact where
 
 open import Agda.Builtin.List using (List)
 open import Agda.Builtin.Nat using (Nat)
-open import Relation.Binary.PropositionalEquality using (_≡_; refl)
+open import Relation.Binary.PropositionalEquality using
+  (_≡_; refl; subst; sym)
 open import Data.Rational.Base as ℚ using
-  (ℚ; 0ℚ; 1ℚ; _≤_; _<_; _-_; _+_; _*_; _/_)
+  (ℚ; 0ℚ; 1ℚ; Positive; NonNegative; _≤_; _<_; _-_; _+_; _*_; _/_)
 import Data.Rational.Properties as ℚP
 import Data.Rational.Tactic.RingSolver as ℚRing
 
@@ -45,6 +46,7 @@ import DASHI.Physics.YangMills.BalabanP33StrictTerminalGapMarginExact as Margin
 import DASHI.Physics.YangMills.BalabanP33FixedVolumeTerminalScaleSeparationExact as Fixed
 import DASHI.Physics.YangMills.BalabanP33WilsonSharpBudgetCoercivityExact as Budget
 import DASHI.Physics.YangMills.BalabanDirectTransferSchurGapWeldExact as Direct
+import DASHI.Physics.YangMills.BalabanSZZStrongCouplingDecisionExact as SZZ
 
 record BidiPhysicalTransferGap : Set₁ where
   field
@@ -745,6 +747,165 @@ directFourStepTransferBidi :
   DirectFourStepTransferBidiFamily → BidiPhysicalTransferGap
 directFourStepTransferBidi data =
   fourStepTransferBidi (directFourStepToGeneric data)
+
+------------------------------------------------------------------------
+-- Literal M+epsilon relative-margin compiler.
+------------------------------------------------------------------------
+
+-- This is the exact algebraic boundary for the remaining L5.b/L5.c input.
+-- D is the marked normalization on the actual witness, response is the
+-- signed physical response on that same witness, and every residual remains
+-- named until residualIdentity is supplied. No re-normalized surrogate is
+-- accepted here.
+record SameWitnessSignedMarginFamily : Set₁ where
+  field
+    markedNormalizationAt signedResponseAt : Nat → ℚ
+    commonNormalizationFloor grossMargin residualRate : ℚ
+
+    movingMarkResidualAt normalizationResidualAt : Nat → ℚ
+    collectiveResidualAt orderedLimitResidualAt : Nat → ℚ
+    residualAt : Nat → ℚ
+    residualIdentity : ∀ cutoff →
+      residualAt cutoff
+      ≡ movingMarkResidualAt cutoff
+        + normalizationResidualAt cutoff
+        + collectiveResidualAt cutoff
+        + orderedLimitResidualAt cutoff
+
+    grossMarginPositive : 0ℚ < grossMargin
+    residualRateBelowGross : residualRate < grossMargin
+    commonNormalizationFloorPositive :
+      0ℚ < commonNormalizationFloor
+    commonNormalizationFloorAt : ∀ cutoff →
+      commonNormalizationFloor ≤ markedNormalizationAt cutoff
+
+    residualBudgetAt : ∀ cutoff →
+      residualAt cutoff
+      ≤ residualRate * markedNormalizationAt cutoff
+
+    -- The only remaining physical input: the complete signed response,
+    -- including moving marks and normalization, has this relative lower form.
+    signedMarginAt : ∀ cutoff →
+      grossMargin * markedNormalizationAt cutoff
+        - residualAt cutoff
+      ≤ signedResponseAt cutoff
+
+open SameWitnessSignedMarginFamily public
+
+sameWitnessMarginDifferencePositive :
+  ∀ {data : SameWitnessSignedMarginFamily} →
+  0ℚ < grossMargin data - residualRate data
+sameWitnessMarginDifferencePositive {data} =
+  SZZ.differencePositive
+    (grossMargin data)
+    (residualRate data)
+    (residualRateBelowGross data)
+
+sameWitnessCommonFloor :
+  SameWitnessSignedMarginFamily → ℚ
+sameWitnessCommonFloor data =
+  (grossMargin data - residualRate data)
+  * commonNormalizationFloor data
+
+sameWitnessCommonFloorPositive :
+  ∀ data → 0ℚ < sameWitnessCommonFloor data
+sameWitnessCommonFloorPositive data =
+  let
+    instance
+      floorPositive : Positive (commonNormalizationFloor data)
+      floorPositive = commonNormalizationFloorPositive data
+      differencePositive : Positive
+        (grossMargin data - residualRate data)
+      differencePositive =
+        sameWitnessMarginDifferencePositive {data = data}
+  in
+  let
+    positiveProduct :
+      commonNormalizationFloor data * 0ℚ
+      < commonNormalizationFloor data
+        * (grossMargin data - residualRate data)
+    positiveProduct =
+      ℚP.*-monoʳ-<-pos
+        (commonNormalizationFloor data)
+        (sameWitnessMarginDifferencePositive {data = data})
+  in
+  subst
+    (λ product → 0ℚ < product)
+    (ℚRing.solve-∀
+      (grossMargin data)
+      (residualRate data)
+      (commonNormalizationFloor data))
+    positiveProduct
+
+sameWitnessRelativeFloor :
+  ∀ {data : SameWitnessSignedMarginFamily} cutoff →
+  sameWitnessCommonFloor data
+  ≤ signedResponseAt data cutoff
+sameWitnessRelativeFloor {data} cutoff =
+  let
+    coefficient = grossMargin data - residualRate data
+    coefficientNonnegative : 0ℚ ≤ coefficient
+    coefficientNonnegative =
+      ℚP.<⇒≤ (sameWitnessMarginDifferencePositive {data = data})
+
+    instance
+      coefficientNN : NonNegative coefficient
+      coefficientNN = ℚ.nonNegative coefficientNonnegative
+
+    scaledNormalization :
+      coefficient * commonNormalizationFloor data
+      ≤ coefficient * markedNormalizationAt data cutoff
+    scaledNormalization =
+      ℚP.*-monoˡ-≤-nonNeg
+        coefficient
+        (commonNormalizationFloorAt data cutoff)
+
+    residualLower :
+      - (residualRate data * markedNormalizationAt data cutoff)
+      ≤ - residualAt data cutoff
+    residualLower =
+      ℚP.neg-antimono-≤ (residualBudgetAt data cutoff)
+
+    responseLower :
+      grossMargin data * markedNormalizationAt data cutoff
+        - residualRate data * markedNormalizationAt data cutoff
+      ≤ grossMargin data * markedNormalizationAt data cutoff
+        - residualAt data cutoff
+    responseLower =
+      subst
+        (λ lower →
+          grossMargin data * markedNormalizationAt data cutoff
+            + lower
+          ≤ grossMargin data * markedNormalizationAt data cutoff
+            - residualAt data cutoff)
+        (ℚRing.solve-∀ (residualRate data)
+          (markedNormalizationAt data cutoff)
+          (residualAt data cutoff))
+        (ℚP.+-mono-≤ ℚP.≤-refl residualLower)
+
+    responseFloor :
+      coefficient * markedNormalizationAt data cutoff
+      ≤ signedResponseAt data cutoff
+    responseFloor =
+      ℚP.≤-trans
+        (subst
+          (λ left → left ≤
+            grossMargin data * markedNormalizationAt data cutoff
+              - residualRate data * markedNormalizationAt data cutoff)
+          (ℚRing.solve-∀
+            (grossMargin data)
+            (residualRate data)
+            (markedNormalizationAt data cutoff))
+          (ℚP.≤-refl
+            (grossMargin data * markedNormalizationAt data cutoff
+              - residualRate data * markedNormalizationAt data cutoff)))
+        (ℚP.≤-trans
+          responseLower
+          (signedMarginAt data cutoff))
+  in
+  ℚP.≤-trans
+    scaledNormalization
+    responseFloor
 
 bidiCompilerLevel : ProofLevel
 bidiCompilerLevel = machineChecked
