@@ -127,6 +127,12 @@ The common producer remains an open physical premise: pointwise positive
 P33 floors, finite rational checks, and the bond-to-D inequality do not imply
 a cutoff/volume-uniform positive lower bound.
 
+The P33 adapter is now source-shaped as well: `CSK10UniformP33BondProducer`
+accepts one common Hessian floor against the physical bond norm and performs
+the explicit bond-to-literal-`D` transport before `.uniformP33`. This removes
+the local-delta relabelling defect; it does not prove the common bond floor or
+identify the selected owner with CSK10's moving marked witness.
+
 The TG142 fallback now has the corresponding indexed weld in
 `CSK10UniformFarBandProducer`. Its common coefficient is bounded below every
 local `gain·kappa`, while the route preserves the literal far-band `D` and

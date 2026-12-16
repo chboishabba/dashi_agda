@@ -48,6 +48,10 @@ assert "structure CSK10UniformSameObjectFeatureProducer" in source
 assert "uniformNetDelta : ∀ i," in source
 assert "def CSK10UniformSameObjectFeatureProducer.uniformRouteAt" in source
 assert "def CSK10UniformSameObjectFeatureProducer.toPaidRouteFamily" in source
+assert "structure CSK10UniformP33BondProducer" in source
+assert "uniformBondFloor : ∀ i," in source
+assert "def CSK10UniformP33BondProducer.p33At" in source
+assert "def CSK10UniformP33BondProducer.toPaidRouteFamily" in source
 
 
 def check_route(D, E, delta, move, norm, rate):
@@ -141,9 +145,29 @@ shrinking_feature = (Q(1, 9), Q(1, 90), Q(1, 900))
 assert min(shrinking_feature) > 0
 assert min(shrinking_feature) < Q(1, 100)
 
+# Source-shaped P33 adapter: the common Hessian floor is stated against the
+# physical bond norm, then transported through bond >= literal-D.
+bond_rows = (
+    (Q(1, 3), Q(1, 10), Q(1, 2), Q(1, 4), Q(1, 300), Q(1, 300), Q(1, 300)),
+    (Q(2, 5), Q(1, 8), Q(3, 5), Q(1, 3), Q(1, 300), Q(1, 300), Q(1, 300)),
+)
+for D, deltaG, bond, hessian_ratio, move, norm, asymptotic in bond_rows:
+    assert D > 0 and deltaG > 0 and bond >= D
+    assert hessian_ratio >= deltaG
+    assert move >= 0 and norm >= 0 and asymptotic >= 0
+    assert move + norm + asymptotic <= deltaG / 8
+    assert deltaG * bond <= hessian_ratio * bond
+    assert deltaG * D <= deltaG * bond
+
+# Negative control: a bond-relative floor is not transportable in the wrong
+# direction when the literal marked normalization exceeds the bond norm.
+assert Q(5) > Q(4)
+assert not (Q(1, 4) * Q(5) <= Q(1, 4) * Q(4))
+
 print(f"{len(rows) + 2} exact indexed feature/far-band/P33/same-object route checks PASS")
 print(f"{len(uniform_rows)} exact uniform-P33 common-delta/residual checks PASS")
 print(f"{len(far_rows)} exact uniform-far-band common-delta/residual checks PASS")
 print(f"{len(feature_rows)} exact uniform-feature common-delta/residual checks PASS")
+print(f"{len(bond_rows)} exact source-shaped P33 bond-floor checks PASS")
 print("common D/E/delta/residual consumer preserved; physical producers OPEN")
 

@@ -108,6 +108,13 @@ ordered-limit residual into the same paid normalization. The dedicated
 `.uniformFeature` constructor prevents the family from silently reverting to
 an index-local feature coefficient; the physical common reserve is still open.
 
+The direct P33 surface also now accepts the source-shaped
+`CSK10UniformP33BondProducer`: one common Hessian floor is stated against the
+physical bond norm and is transported to literal `D` only through the explicit
+bond-to-`D` inequality. This removes the unnecessary assumption that the
+source must first expose an index-local CSK10 delta. The bond transport and
+the four same-object identifications remain physical premises.
+
 Its concrete Agda source owner is now identified: the uniform selected-
 minimizer joint producer supplies a same-background extraction core and a
 uniform selected-region enclosure, and the certified owner module converts
