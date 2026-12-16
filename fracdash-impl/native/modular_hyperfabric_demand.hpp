@@ -67,6 +67,32 @@ public:
  template<class Input,class Split,class Mul,class Sum>
  Id get(unsigned k,Input input,Split split,Mul mul,Sum sum){need(k<size_,"mode scope");return point(unsigned(shape.size()),k,input,split,mul,sum);}
 };
+// Resident coordinate fold over immutable input sections in one builder.
+// Each epoch denotes a prefix of the SAME append-only source sequence.
+// No root may be reused in a different builder/field or for another source.
+// Only the missing suffix is requested; a failed callback does not
+// advance that coordinate's epoch. Previously returned roots stay valid.
+class ResidentModes {
+ struct State {std::size_t generation;Id root;};
+ std::map<unsigned,State> modes;
+public:
+ template<class First,class Delta,class Merge>
+ Id get(unsigned k,std::size_t generation,First first,Delta delta,Merge merge){
+  auto it=modes.find(k);
+  if(it==modes.end()){
+   Id root=first(k);
+   it=modes.emplace(k,State{0,root}).first;
+  }
+  auto& s=it->second;
+  need(s.generation<=generation,"resident epoch regression");
+  while(s.generation<generation){
+   Id r=delta(s.generation,k);
+   Id joined=merge(s.root,r);
+   s.root=joined;++s.generation;
+  }
+  return s.root;
+ }
+};
 // An append-only paid table. Caller supplies the immutable graph's topology
 // and authoritative cell evaluator; only actual previously unpaid ancestors
 // are evaluated. Values are published only after all requested cells pass.

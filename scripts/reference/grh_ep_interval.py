@@ -115,32 +115,131 @@ class IntervalBound:
     count: int
 
 
+@dataclass(frozen=True)
+class PartitionBound(IntervalBound):
+    """Explicit monotone partition; legacy equal-grid receipts remain unchanged."""
+    points: tuple[int, ...]
+
+
+def partition_points(receipt):
+    if type(receipt) is PartitionBound:
+        return receipt.points
+    return tuple(receipt.lo+(receipt.hi-receipt.lo)*j//receipt.pieces
+                 for j in range(receipt.pieces+1))
+
+
+def certify_partition(q,a,points):
+    """Same EP enclosure, retaining the actual partition instead of a grid size."""
+    if (type(q) is not int or type(a) is not int or type(points) is not tuple
+            or not 2 <= len(points) <= 33 or any(type(x) is not int for x in points)):
+        raise ValueError('partition shape')
+    lo,hi = points[0],points[-1]
+    if not (3 <= q <= lo < hi and hi.bit_length() <= MAX_BITS and gcd(a,q)==1
+            and all(u <= v for u,v in zip(points,points[1:]))):
+        raise ValueError('partition scope')
+    _,pu = phi_bounds(q)
+    main = sum((F(v-u,pu)/log_bounds(v)[1]
+                for u,v in zip(points,points[1:])), F(0))
+    m = main-error_upper(q,lo)-error_upper(q,hi)
+    return PartitionBound(SOURCE,q,a%q,lo,hi,len(points)-1,m,
+                          max(0,floor(m)+1),points)
+
+
+@dataclass(frozen=True)
+class _AdmittedSection:
+    """Internal, in-process reference summary, NOT a serialized proof token."""
+    q: int
+    a: int
+    points: tuple[int, ...]
+    main: F
+    left_cap: F
+    right_cap: F
+
+
+def _admit_section(receipt,q,a,lo,hi):
+    """One independent numerical replay at the boundary of the local fold."""
+    if not verify(receipt,q,a,lo,hi):
+        raise ValueError('invalid child section')
+    left_cap,right_cap = error_upper(q,lo),error_upper(q,hi)
+    return _AdmittedSection(q,receipt.a,partition_points(receipt),
+                            receipt.lower+left_cap+right_cap,left_cap,right_cap)
+
+
+def _compose_sections(left,right):
+    """Only for admitted in-process values; no log/endpoint reevaluation."""
+    if type(left) is not _AdmittedSection or type(right) is not _AdmittedSection:
+        raise ValueError('unadmitted section')
+    if (left.q,left.a,left.points[-1])!=(right.q,right.a,right.points[0]):
+        raise ValueError('incompatible seam')
+    if left.right_cap != right.left_cap:
+        raise ValueError('nonzero oriented seam residual')
+    if len(left.points)+len(right.points)-2 > 32:
+        raise ValueError('partition budget')
+    return _AdmittedSection(left.q,left.a,left.points+right.points[1:],
+                            left.main+right.main,left.left_cap,right.right_cap)
+
+
+def _project_section(section):
+    """Recompute observed zero/count, never copy the children's observations."""
+    if type(section) is not _AdmittedSection:
+        raise ValueError('unadmitted section')
+    p = section.points
+    m = section.main-section.left_cap-section.right_cap
+    return PartitionBound(SOURCE,section.q,section.a,p[0],p[-1],len(p)-1,m,
+                          max(0,floor(m)+1),p)
+
+
+def glue(left,right):
+    """Public replay boundary. Only local admitted summaries compose cheaply."""
+    if not isinstance(left,IntervalBound) or not isinstance(right,IntervalBound):
+        raise ValueError('invalid child section')
+    A = _admit_section(left,left.q,left.a,left.lo,left.hi)
+    B = _admit_section(right,right.q,right.a,right.lo,right.hi)
+    return _project_section(_compose_sections(A,B))
+
+
+def restrict(receipt,lo,hi):
+    """Re-enclose a subinterval, not a projection of the parent's integer count."""
+    if not isinstance(receipt,IntervalBound) or not verify(receipt,receipt.q,receipt.a,receipt.lo,receipt.hi):
+        raise ValueError('invalid parent section')
+    if not (type(lo) is int and type(hi) is int and receipt.lo <= lo < hi <= receipt.hi):
+        raise ValueError('restriction scope')
+    return certify_partition(receipt.q,receipt.a,
+                             (lo,)+tuple(x for x in partition_points(receipt) if lo<x<hi)+(hi,))
+
+
+def refine(receipt,points):
+    """Insert cuts into the retained partition; no new numerical authority."""
+    if not isinstance(receipt,IntervalBound) or not verify(receipt,receipt.q,receipt.a,receipt.lo,receipt.hi):
+        raise ValueError('invalid parent section')
+    if type(points) is not tuple or any(type(x) is not int or not receipt.lo<x<receipt.hi for x in points):
+        raise ValueError('refinement scope')
+    return certify_partition(receipt.q,receipt.a,
+                             tuple(sorted(partition_points(receipt)+points)))
+
+
 def certify(q,a,lo,hi,pieces=8):
     if not (3 <= q <= lo < hi and hi.bit_length() <= MAX_BITS and gcd(a,q)==1 and 1 <= pieces <= 32):
         raise ValueError('EP scope')
-    _,pu = phi_bounds(q)
-    # Lower Riemann sum for decreasing 1/log(t), integer partition.
-    main = F(0)
-    left = lo
-    for j in range(1,pieces+1):
-        right = lo+(hi-lo)*j//pieces
-        if right>left:
-            main += F(right-left,pu)/log_bounds(right)[1]
-        left=right
-    m = main-error_upper(q,lo)-error_upper(q,hi)
-    # EP strict endpoint errors give integer count strictly larger than m.
-    count=max(0,floor(m)+1)
-    return IntervalBound(SOURCE,q,a%q,lo,hi,pieces,m,count)
+    # Legacy equal grids and retained sections have one arithmetic owner.
+    section = certify_partition(q,a,tuple(lo+(hi-lo)*j//pieces for j in range(pieces+1)))
+    return IntervalBound(section.source,section.q,section.a,section.lo,section.hi,
+                         section.pieces,section.lower,section.count)
 
 
 def verify(receipt,q,a,lo,hi):
     """Replay numerical evidence; not proof of GRH or the EP theorem."""
-    if not isinstance(receipt,IntervalBound) or receipt.source!=SOURCE or q<=0:
+    if (type(receipt) not in (IntervalBound,PartitionBound) or receipt.source!=SOURCE
+            or any(type(x) is not int for x in (q,a,lo,hi,receipt.q,receipt.a,
+                                                  receipt.lo,receipt.hi,receipt.pieces,receipt.count))
+            or type(receipt.lower) is not F or q<=0):
         return False
     if (receipt.q,receipt.a,receipt.lo,receipt.hi)!=(q,a%q,lo,hi):
         return False
     try:
-        return receipt==certify(receipt.q,receipt.a,receipt.lo,receipt.hi,receipt.pieces)
+        if type(receipt) is PartitionBound:
+            return receipt==certify_partition(receipt.q,receipt.a,receipt.points)
+        return type(receipt) is IntervalBound and receipt==certify(receipt.q,receipt.a,receipt.lo,receipt.hi,receipt.pieces)
     except (ValueError,ArithmeticError,TypeError,OverflowError):
         return False
 

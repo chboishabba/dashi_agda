@@ -713,3 +713,85 @@ Entry c17d9741; original latest PR scan #1559 unchanged at entry, Lean #121 8d02
 Narrow width b=13/20, coefficient .402; finite arctan inequalities and exact Bernstein positivity give f(y)<=.402 K_b+(2/pi)atan(y/b)/y for y>0; exact finite integral I_B and sharp endpoint ratio (1+t²)atan(t)/t<=pi/2 on 0<t<=1 give low charge .5 K_B, including zero directly. Hybrid clip 1/max(B,y). No improper Stieltjes substitution. Exact rational script c117a3e0 blob b2d61e6255d0b8e76701d417cdbcbd737495c0c0 executed PASS polynomials=3 nonnegative_coefficients=17 exact_count_constants=3. Actual shifted finite counting integral each zero within T contributes >=4 atan(d/w) over [-T-d,T+d], integrate finite subset and upper majorant only. For T>=A=100000 choose x=T^(-1/3)<=.022,w=1/x,d=T*x; derive N(T)/T<=R(T)/pi+x(.54 R(T)+2.1), R=log(qT/(2pi))-1. This is a GRH-conditional coarser count, sufficient for spectral consumer; NOT unconditional BMOR replacement. Exact clipped Abel identity plus integrable normalized error <=3*.022*(.54(R(A)+3)+2.1). Low and high affine conductor slopes positive (derivative >=.184-.577/pi), so Q=1 covers all q>=3. Directed scalar script 81cdf7b7 blob f4849f0ed724396e19441f4b1e28f130f755603c local timeout90 PASS low22 cells min .0310408025, high25 min .0238202344, slopes .0181213194991/.8062439165710, tail coefficients >2.26970276235/.00482336816/.00006435164865. Whole real x>=2 and all conductor domain, original EP Lemma30 constants preserved, no BMOR input. Both executed script blob hashes matched.
 
 New actual source: GRHEPShiftedWidthMassExact.lean 970a9ee7 paired reflection/explicit Mangoldt series norm; GRHEPShiftedCountExact.lean a9a47027 closed carrier reindex, finite arctan counting and normalized loss; GRHEPNarrowKernelExact.lean fef7a986 exact polynomial and finite arctan; GRHEPNarrowCutoffExact.lean 97c90e56 half endpoint and clip; generalized old finite width integral 0b4d61ea, new GRHEPNarrowSpectralExact.lean 7022703d refined 2b745a65 actual finite mass sum and cumulative closed count. All source-written, unelaborated. Remaining common analytic cut: actual completed order/divisor/reflection elaboration, actual infinite zeta block/log expectation and digamma finite discrepancy/reflection, shifted cap and log primitive and final spectral scalar/complex norm transport, original sharp Perron and rectangle residues/limits, principal Schoenfeld, actual finite EP3 assembly and formal scalar enclosures. Remove BMOR high/low, Backlund/Jensen, Rademacher and shifted Stirling as prerequisites of this reconstructed nonprincipal EP3 lane only; retain independent original proofs. No new native wide/V3 acceptance in this tranche; earlier fixed-width local source tree retained, direct repository DNS unavailable, Lean/Lake/Agda unavailable. No CI, merge, GPU or unconditional GRH claim. DASHI arithmetic only.
+
+
+### 10 December — RH/GRH analytical scope correction
+
+DASHI research only; no further SLR product work. See
+[controlling RH/GRH analytical ledger](GRHWholeSystemTerminalGeometry20261208.md)
+for actual strip-width derivation, same original closed zero-count
+constant without GRH, exact signed horizontal defect, committed
+Lean bodies and executed SymPy controls. This removes a zero-count
+dependency, not critical-line spectral weighting or EP analytic
+kernel acceptance. Public arithmetic receipt scope unchanged;
+no private-key, security or recovery performance claim.
+
+
+### 10 December — RH signed curvature source cut
+
+See [controlling RH/GRH ledger](GRHWholeSystemTerminalGeometry20261208.md)
+for the actual near/middle/far completed-divisor residual, explicit
+remote deficit cap, and original zeta finite aperture inverse/Laplace
+weld. Source candidates and exact independent arithmetic controls
+advance the analytic programme; strict source cancellation remains
+open. No change in conditional prime-error acceptance, public
+arithmetic provenance, or crypto security claim. DASHI only.
+
+
+### 10 December — original RH frozen source via discrete-to-wave
+
+See [controlling RH/GRH ledger](GRHWholeSystemTerminalGeometry20261208.md)
+for the positive 17-stage cubic phase stencil, exact original frozen
+weight cancellation, full local unattenuated four-port gate at
+t>=19440, derivative-chain contraction and complex near/far port
+estimates. Explicit base/record kernel acceptance and actual signed
+FarExact/E3 remain open. Public arithmetic and conditional EP scope
+unchanged; no SLR work or crypto security claim.
+
+
+### 10 December — correlated signed RH aperture increment
+
+See [controlling RH/GRH ledger](GRHWholeSystemTerminalGeometry20261208.md):
+support-separated Gamma Fourier identity and fixed-order decay,
+tenth-order same-ordinate port perturbation with explicit r^-9 relative
+cap, original signed off+prime+Gamma increment identity on actual
+SameOrd and multiplicities. Complete signed incremental log removed
+mathematically, not independent strict unperturbed FarExact/E3.
+Source and exact local controls retained, kernel pending. Public
+arithmetic endpoint status unchanged; no SLR modifications.
+
+
+### 10 December — original RH post-sixth and signed outer Abel cut
+
+See [controlling RH/GRH ledger](GRHWholeSystemTerminalGeometry20261208.md):
+original tenth-order mixed Taylor scalar mathematically paid at
+the existing exact constant, best-local source compiler extended,
+unanchored actual outer Abel interface retains all signed lower
+endpoint jets. Actual unconditional donor and strict FarExact/fullMu
+margin remain open, no kernel execution or public-arithmetic endpoint
+promotion. DASHI only; no SLR work.
+
+
+### 2026-12-10 — RH paired primitive dependency
+
+See [GRH whole-system terminal geometry](GRHWholeSystemTerminalGeometry20261208.md), 2026-12-10 paired primitive / Fujii normalization entry. Lean #116 head 0dc75583 source-writes the actual RvM-based two-ended primitive ladder, exact finite signed endpoint/IBP identity, two-jet normalization correction, and unconditional global logarithmic-growth envelope. Rational synthetic recurrence/gauge/IBP regression passed (9e0bb2c5); no Lean or Agda kernel execution. Fixed-W infinite boundary convergence follows mathematically; formal limit body and quantitative strict signed fifth-interior + endpoint / horizontal payment remain open. Canonical small S4 is RH-equivalent by the Fujii criterion cited by Carneiro–Chirre–Milinovich; do not import as unconditional or treat the fixed-base primitives as canonically normalized. No crypto security promotion, no SLR changes, no new receiver.
+
+
+### 2026-12-10 — verified Alpöge adoption and independent RH calibration
+
+External RH/Dirichlet GRH verified (MIT original and compact checks, https://math.mit.edu/~drew/shortgrh/ at 72fead10). Existing pinned adoption is valid external theorem source; local integration and kernel admission still pending. Principal zeta line projection added to GRHEPAlpogeUnconditionalExact (bf71c6be) and existing axiom checker expected 61 (eca5af06), not a fresh local proof. See [RH/GRH terminal ledger](GRHWholeSystemTerminalGeometry20261208.md): original actual fifth-interior signed limit, exact on-line FarExact-I_mu=-localExact, gauge-free antipodal five and compact weighted cap mathematical Fubini weld. Independent DASHI off-line signed estimate and local proof acceptance remain separate open research/implementation obligations. Exact rational reference c3b9149b passed; actual Fubini kernel and same-toolchain subtype projection pending. No SLR, CI or merge.
+
+
+### 2026-12-10 — actual RH cap weld
+
+See [RH terminal ledger](GRHWholeSystemTerminalGeometry20261208.md): original three-piece half-open Abel cap and common-window five-box pairing source-written, exact smooth-density quadratic shell correction, independent rational tests plus non-certified actual zeta numerical reference. No change to external donor acceptance or independent strict signed estimate. Kernel replay pending; no SLR work.
+
+
+### 2026-12-10 — signed atomic shell and fifth-cap wave jet
+
+See [RH terminal ledger](GRHWholeSystemTerminalGeometry20261208.md): exact signed shell-wave adjoint with clipped cutoff, fourth-order two-width correction, original fifth-cap Taylor-jet collapse. Interior and scalar cap candidates source-written in Lean #116, exact synthetic regression 18c44e25 passed. Whole actual signed finite pairing and kernel acceptance pending; independent strict FarExact/mu margin unchanged. No SLR changes.
+
+
+### 2026-12-10 — whole signed RH jet and original Gamma expansion
+
+See [controlling RH/GRH ledger](GRHWholeSystemTerminalGeometry20261208.md): whole actual fifth-jet pairing finite interchange source-written, upper signed Abel correction and exact mathematical cutoff cancellation; original fullMuVariation expands through r^-6 with explicit r^-7 bound in actual physical profile moments (support condition retained). Reference scripts passed, exact committed blobs match. Fourier/Stirling/Cauchy formal weld, actual selected-W norm qualification and independent discrete signed FarExact margin remain open. External theorem adoption unchanged; no SLR, CI or merge.
