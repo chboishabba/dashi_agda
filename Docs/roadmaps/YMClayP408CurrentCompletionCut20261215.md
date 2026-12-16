@@ -2296,6 +2296,12 @@ therefore shared with the curl square; the only uninhabited input is the
 actual same-witness signed reserve (including its moving marks and literal
 normalization).
 
+`indexedPhysicalWilsonToBackgroundMiddleAt` reuses an existing indexed
+physical producer at a cutoff. Its calibration and field equalities are
+explicit, and its signed forward reserve is derived from the producer's
+existing `physicalFloorAt` plus the affine decomposition. This is the
+family-level hyperfabric join; it adds no alternate norm or hidden witness.
+
 ### Bidi middle compiler — current continuation
 
 `BalabanP408PhysicalWilsonReserveReductionExact.agda` now exposes

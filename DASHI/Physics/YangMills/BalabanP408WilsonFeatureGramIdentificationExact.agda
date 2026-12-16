@@ -604,6 +604,10 @@ record BidiPhysicalWilsonBackgroundMiddle (Multiplier : Set) : Set₁ where
       BackgroundCurl.backgroundEnergy backgroundDecomposition
       ≡ physicalWilsonQuadratic (calibration square)
 
+    backgroundFieldIsCalibrated :
+      BackgroundCurl.fieldValue backgroundDecomposition
+      ≡ physicalField (finiteCalibration (calibration square))
+
     -- Signed forward requirement, relative to the literal marked witness.
     signedForwardReserve :
       grossMargin * markedNormalization
@@ -670,6 +674,78 @@ bidiPhysicalWilsonBackgroundToGram middle =
       grossMargin middle * markedNormalization middle ≤ value)
     (transferFeatureCostIsP408Gram (square middle))
     (backgroundForwardToTransfer middle)
+
+-- Reuse an indexed physical producer without duplicating its floor.  The two
+-- displayed equalities are the witness-preserving joins: one fixes the
+-- calibration carrier and one fixes the actual physical field in the affine
+-- decomposition.
+indexedPhysicalWilsonToBackgroundMiddleAt :
+  ∀ {Multiplier : Set}
+    (data : IndexedPhysicalWilsonP408Calibration Multiplier)
+    (cutoff : Nat)
+    (squareValue : PhysicalWilsonTransferCurlSquare Multiplier)
+    (backgroundValue :
+      BackgroundCurl.PhysicalWilsonBackgroundCurlDecomposition) →
+  calibration squareValue ≡ finiteCalibration (featureAt data cutoff) →
+  BackgroundCurl.backgroundEnergy backgroundValue
+    ≡ physicalWilsonQuadratic (calibration squareValue) →
+  BackgroundCurl.fieldValue backgroundValue
+    ≡ physicalField (featureAt data cutoff) →
+  BidiPhysicalWilsonBackgroundMiddle Multiplier
+indexedPhysicalWilsonToBackgroundMiddleAt
+    data cutoff squareValue backgroundValue calibrationMatch
+    backgroundEnergyMatch fieldMatch =
+  record
+  { square = squareValue
+  ; backgroundDecomposition = backgroundValue
+  ; grossMargin = grossMargin data
+  ; physicalFloor = physicalFloor data
+  ; markedNormalization = markedNormalizationAt data cutoff
+  ; grossMarginNonnegative = grossMarginNonnegative data
+  ; physicalFloorDominatesGross = physicalFloorDominatesGross data
+  ; markedNormalizationNonnegative =
+      markedNormalizationNonnegative data cutoff
+  ; backgroundEnergyIsCalibrated = backgroundEnergyMatch
+  ; backgroundFieldIsCalibrated =
+      trans
+        fieldMatch
+        (cong
+          physicalField
+          (sym calibrationMatch))
+  ; signedForwardReserve =
+      let
+        floorAtFeature :
+          physicalFloor data * markedNormalizationAt data cutoff
+          ≤ physicalWilsonQuadratic
+              (finiteCalibration (featureAt data cutoff))
+        floorAtFeature = physicalFloorAt data cutoff
+
+        floorAtCalibration :
+          physicalFloor data * markedNormalizationAt data cutoff
+          ≤ physicalWilsonQuadratic (calibration squareValue)
+        floorAtCalibration =
+          subst
+            (λ value →
+              physicalFloor data * markedNormalizationAt data cutoff ≤ value)
+            (cong physicalWilsonQuadratic (sym calibrationMatch))
+            floorAtFeature
+
+        floorAtBackground :
+          physicalFloor data * markedNormalizationAt data cutoff
+          ≤ BackgroundCurl.backgroundEnergy backgroundValue
+        floorAtBackground =
+          subst
+            (λ value →
+              physicalFloor data * markedNormalizationAt data cutoff ≤ value)
+            (sym backgroundEnergyMatch)
+            floorAtCalibration
+      in
+      subst
+        (λ value →
+          physicalFloor data * markedNormalizationAt data cutoff ≤ value)
+        (BackgroundCurl.backgroundEnergyEqualsCurlPlusDefect backgroundValue)
+        floorAtBackground
+  }
 
 bidiPhysicalWilsonBackgroundMiddleLevel : ProofLevel
 bidiPhysicalWilsonBackgroundMiddleLevel = conditional

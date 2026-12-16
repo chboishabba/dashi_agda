@@ -42,6 +42,7 @@ for marker in (
     "bidiPhysicalWilsonBackgroundForward",
     "backgroundForwardToTransfer",
     "bidiPhysicalWilsonBackgroundToGram",
+    "indexedPhysicalWilsonToBackgroundMiddleAt",
 ):
     assert marker in SQUARE.read_text(), marker
 
