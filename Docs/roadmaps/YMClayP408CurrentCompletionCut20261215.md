@@ -1573,6 +1573,34 @@ single source-level identification from PM27’s assembled signed response to
 the TG141 Ward/Gram cost, including the residual budget. Both Clay flags
 remain false.
 
+## PM2 candidate map and the remaining variance weld — 17 December 2026
+
+PM2 supplies one exact candidate for that identification. For the ordinary
+single-slice score `A`, with `B = A - E[A]`, it gives the original-law pairing
+
+`d_s D = Re <X_l, B X_{-l}>`.
+
+This has the same complementary-arc structure as TG141 OG3 when the additive
+feature is the literal slice observable `A`; no new transfer or re-normalized
+period is needed. The map is therefore available for the ordinary score
+component.
+
+PM27, however, consumes the compensated stress `K_s` against
+`W_s = W_E - R_s W_M`. Its exact identity includes both moving marked factors,
+the common normalizer, and the integrating-factor term. Consequently the
+actual remaining bridge is not the notation-level substitution `K_s = B`.
+It must establish, on the same late witness:
+
+1. a coefficient/feature-span identity transporting the complete `K_s`,
+   including its marked derivatives, into the TG141 feature response; and
+2. a D-relative probe bound for that same feature, not merely the existing
+   absolute pressure envelope `||K_s||∞ ≤ C beta · (#links)`.
+
+The latter absolute bound is not sufficient when the physical denominator
+`D = M + epsilon` is small along a hypothetical slow witness. This is the
+precise PM2/PM27-to-TG141 weld still required; all finite Gram and backward
+composition machinery is already in place. Both Clay flags remain false.
+
 ## CP4 isotropic endpoint audit — 16 December 2026
 
 The apparent `13/60` shortcut was checked directly against
