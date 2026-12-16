@@ -83,6 +83,14 @@ normalization at each cutoff/volume/witness index. The P33 family itself is
 still a physical construction obligation, not a theorem inferred from the
 projection.
 
+The family surface now exposes the actual middle-node weld through
+`CSK10IndexedPaidRouteFamily.toIntermediateAt` and
+`intermediateContradicts`. At one index it requires explicit equality of
+`D`, `E`, and `delta`, plus the exact residual identity, before applying the
+backward receiver. Thus the indexed route family is now connected to
+`CSK10BidiIntermediate`, rather than only to a parallel contradiction helper;
+the equality proofs remain analytical inputs.
+
 The common-quantifier weld is now explicit as
 `CSK10UniformP33Producer`. It requires one positive `deltaG` below every
 index-local P33 floor and pays moving-mark, normalization, and asymptotic

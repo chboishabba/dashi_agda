@@ -238,6 +238,13 @@ physical premises, so the status remains `openState` until a uniform producer
 inhabits them. The exact rational projection regression is
 `scripts/check_ym_csk10_indexed_family.py`.
 
+The direct family-to-middle weld is now explicit as
+`CSK10IndexedPaidRouteFamily.toIntermediateAt`. It accepts a same-index GB1
+backward requirement only with proof arguments for equal `D`, `E`, `delta`,
+and the moving/normalization remainder identity; `intermediateContradicts`
+then applies the existing contradiction theorem. This closes the indexed
+representation gap in step 2 without fabricating those physical equalities.
+
 ## Refreshed remote-owner audit
 
 The remote P.408 history was refreshed at

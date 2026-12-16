@@ -44,6 +44,9 @@ assert "uniformLocalDelta : ∀ i, deltaG ≤ family.localDelta i" in source
 assert "def CSK10UniformFarBandProducer.uniformRouteAt" in source
 assert "def CSK10UniformFarBandProducer.toPaidRouteFamily" in source
 assert "theorem CSK10UniformFarBandProducer.contradictsBackward" in source
+assert "def CSK10IndexedPaidRouteFamily.toIntermediateAt" in source
+assert "theorem CSK10IndexedPaidRouteFamily.intermediateContradicts" in source
+assert "CSK10BidiIntermediate" in source
 assert "structure CSK10UniformSameObjectFeatureProducer" in source
 assert "uniformNetDelta : ∀ i," in source
 assert "def CSK10UniformSameObjectFeatureProducer.uniformRouteAt" in source
@@ -163,6 +166,15 @@ for D, deltaG, bond, hessian_ratio, move, norm, asymptotic in bond_rows:
 # direction when the literal marked normalization exceeds the bond norm.
 assert Q(5) > Q(4)
 assert not (Q(1, 4) * Q(5) <= Q(1, 4) * Q(4))
+
+# Indexed middle-node weld: equalities are required before the backward edge
+# can be consumed; matching field names alone are not accepted.
+middle = {"D": Q(7, 2), "E": Q(9, 1), "delta": Q(1, 5)}
+backward = {"D": Q(7, 2), "E": Q(9, 1), "delta": Q(1, 5)}
+assert middle == backward
+assert Q(1, 100) + Q(1, 100) == Q(1, 50)
+bad_backward = dict(backward, D=Q(8, 1))
+assert middle != bad_backward
 
 print(f"{len(rows) + 2} exact indexed feature/far-band/P33/same-object route checks PASS")
 print(f"{len(uniform_rows)} exact uniform-P33 common-delta/residual checks PASS")
