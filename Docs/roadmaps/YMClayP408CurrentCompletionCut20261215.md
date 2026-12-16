@@ -1897,3 +1897,60 @@ Until these fields are inhabited, the Wilson floor cannot populate
 gramVisibilityAt or featureReserveAt. This is a genuine same-object operator
 construction, not a scalar inequality or a finite insertion check.
 
+### Final-identification audit and completion order — 16 December 2026
+
+The 16 December same-object weld is an interface completion, not the final
+mathematical identification. It proves that a future producer cannot change
+the witness, denominator, or residual ledger between the forward and backward
+edges. It does not inhabit the producer. In particular, the following field
+is still open:
+
+`grossMargin * D - residual <= m^T C^dagger m`.
+
+The exact remaining order is:
+
+1. **Choose one original-Wilson producer.** On one cutoff/volume/witness
+   family, define the physical state, both moving marks, the seam insertion
+   `m`, the feature map, its Gram `C`, and the literal normalization
+   `D = M + epsilon`. The producer must retain the actual signed response,
+   not replace it by an absolute or re-normalized surrogate.
+2. **Prove the operator identification.** Give typed equalities (or a typed
+   factorization with proved range conditions) from the original Wilson
+   insertion to the feature response, identify the feature metric with the
+   physical Wilson/KKT carrier, and prove the Moore--Penrose/range identity
+   that turns the Wilson quadratic floor into the exact cost
+   `m^T C^dagger m`. The existing Wilson Hessian and selected KKT Gram proofs
+   do not supply these equalities.
+3. **Pay the literal relative budget.** Prove the moving-mark, normalization,
+   collective, and ordered-limit residual identity on the same `D`, with a
+   common positive `grossMargin` and residual rate strictly below it. This
+   inhabits `gramVisibilityAt` / `forwardFloorAt`; finite rational checks are
+   only verification of the algebra.
+4. **Close the bidi middle.** Feed that inhabited forward floor and the
+   existing same-witness GB1 slow-receiver/rate remainder into the shared
+   middle. Prove the strict threshold inequality and derive the contradiction
+   at sufficiently late index. This is the end of the selected P0/B2/L5
+   theorem, not yet the whole Clay proof.
+5. **Promote the first Clay gates in dependency order.** Supply the selected
+   terminal Hessian, the literal constructive finite propagator, the uniform
+   coarse/fine Schur or equivalent RG step (including inverse decay and strict
+   signed loss), and the large-field polymer/measure construction. Each must
+   be on the same physical family and source scope; no gate is inferred from
+   the bidi contradiction alone.
+6. **Complete the continuum and spectral gates.** Prove the thermodynamic and
+   ultraviolet limits with OS axioms and nontriviality, then reconstruct the
+   Hamiltonian and transfer the observable density/spectral statement to a
+   mass gap.
+7. **Discharge scope and governance.** Prove the required all-compact-simple-
+   group qualification, replay the Agda/Lean kernels and negative controls,
+   perform independent mathematical review, and only then change the
+   repository completion/promotion flags. Publication or Clay acceptance is
+   a separate external adjudication step.
+
+Thus the final identification for the current P0 route is step 2 plus the
+relative estimate in step 3, not the existing weld alone. The repository's
+`ClayCompletionTarget` still has eight uninhabited gate witnesses; the P0
+producer can discharge only the `physicalUniformRGStep` dependency after the
+preceding terminal/propagator obligations are also supplied. Both Clay flags
+remain false.
+
