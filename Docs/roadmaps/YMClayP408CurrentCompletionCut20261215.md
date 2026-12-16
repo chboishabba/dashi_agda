@@ -2229,3 +2229,21 @@ remaining physical obligation is specifically an inhabitant of the two edge
 fields on the literal moving witness, not another algebraic or pseudoinverse
 lemma.
 
+### One-feature score hyperfabric — current continuation
+
+The OG4 metric comparison supplies a second bidi route. The new
+`PhysicalScoreFeatureWeld` surface in
+`BalabanP408PhysicalWilsonReserveReductionExact.agda` treats the literal
+centered score as the one feature. When its response and Gram diagonal are
+both `E`, the actual transport cost satisfies `C <= 4E`. Together with the
+scaled physical floor `4 delta D <= E`, the exact division-free inequality
+`(delta D) C <= E^2` follows. For positive `C`, this is precisely
+`delta D <= m^T C^dagger m` for the scalar feature.
+
+This is a genuine forward-to-middle/backward weld and does not identify the
+curl Gram with the P408 Gram. The remaining physical admission is now sharply
+named: prove that the literal moving seam score is an allowed feature for OG4,
+that its response/Gram slots are the same `E`, and that the actual `C <= 4G`
+comparison applies uniformly on the witness. The exact finite regression is
+included in `scripts/check_ym_bidi_wilson_middle.py`.
+

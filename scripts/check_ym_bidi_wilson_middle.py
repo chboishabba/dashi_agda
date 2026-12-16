@@ -29,6 +29,8 @@ def main() -> None:
         "physicalWilsonCalibrationToBidiMiddle",
         "physicalWilsonCalibrationBidiReserveAt",
         "middleCostToGramAt",
+        "record PhysicalScoreFeatureWeld",
+        "physicalScoreFeatureWeldNumerator",
     ]
     missing = [needle for needle in required if needle not in text]
     if missing:
@@ -48,6 +50,21 @@ def main() -> None:
         assert reserve <= middle
         assert middle <= gram
         assert reserve <= gram
+
+    # One-feature score hyperfabric.  The physical score has response and
+    # Gram diagonal E; OG4 supplies C <= 4E.  The floor is deliberately stored
+    # in the scaled form 4*delta*D <= E so the certificate stays division-free.
+    score_cases = [(Q(1, 16), Q(3, 5), Q(2, 3)),
+                   (Q(1, 32), Q(7, 4), Q(5, 6)),
+                   (Q(1, 100), Q(9, 10), Q(11, 13))]
+    for delta, marked, energy in score_cases:
+        cost = 4 * energy
+        assert 4 * delta * marked <= energy
+        assert cost <= 4 * energy
+        assert (delta * marked) * cost <= energy * energy
+        # Positive scalar cost then gives delta*D <= E^2/C exactly.
+        assert cost > 0
+        assert delta * marked <= (energy * energy) / cost
 
     print("PASS: Wilson forward edge -> shared middle -> P.408 backward edge")
     print("PASS: exact M+epsilon-relative reserve order preserved")

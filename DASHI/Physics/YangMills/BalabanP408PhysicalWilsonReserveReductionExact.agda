@@ -38,7 +38,8 @@ open import Data.Rational.Base as ℚ using
   (ℚ; 0ℚ; _+_; _-_; _*_; _≤_; nonNegative)
 import Data.Rational.Properties as ℚP
 import Data.Rational.Tactic.RingSolver as ℚRing
-open import Relation.Binary.PropositionalEquality using (subst; sym)
+open import Relation.Binary.PropositionalEquality using (cong; subst; sym; trans)
+open import DASHI.Physics.YangMills.BalabanBoolean4BlockPoincareExact using (fourℚ)
 
 record PhysicalWilsonReserveCalibration : Set₁ where
   field
@@ -228,4 +229,86 @@ physicalWilsonCalibrationBidiReserveAt data cutoff =
 
 bidiPhysicalWilsonP408Level : ProofLevel
 bidiPhysicalWilsonP408Level = machineChecked
+
+------------------------------------------------------------------------
+-- One-feature score hyperfabric.
+------------------------------------------------------------------------
+--
+-- OG4 gives C <= 4 G for the actual sum-transport metric.  If the literal
+-- centered score itself is admitted as the one feature, then its response
+-- and Gram diagonal are both E.  The Wilson floor can therefore be joined
+-- to OG4 without identifying C with the curl Gram.  The useful certificate
+-- is kept division-free:
+--
+--              (delta * D) * C <= m * m.
+--
+-- With C > 0 this is exactly delta*D <= m^T C+ m for the scalar feature.
+-- The physical producer must still prove score admissibility and the actual
+-- OG4 comparison on the same moving witness; those are explicit fields.
+record PhysicalScoreFeatureWeld : Set₁ where
+  field
+    delta markedNormalization energy transportCost response gram : ℚ
+
+    deltaNonnegative : 0ℚ ≤ delta
+    markedNormalizationNonnegative : 0ℚ ≤ markedNormalization
+    energyNonnegative : 0ℚ ≤ energy
+    transportCostNonnegative : 0ℚ ≤ transportCost
+
+    -- The factor four is the one needed before the OG4 comparison.
+    scaledEnergyFloor : fourℚ * (delta * markedNormalization) ≤ energy
+
+    responseIsEnergy : response ≡ energy
+    gramIsEnergy : gram ≡ energy
+    transportCostBelowFourGram : transportCost ≤ fourℚ * gram
+
+    -- Zero cost is the only scalar range failure; a physical nonzero score
+    -- must discharge this field on the actual witness.
+    transportCostPositive : 0ℚ < transportCost
+
+open PhysicalScoreFeatureWeld public
+
+physicalScoreFeatureWeldNumerator :
+  (data : PhysicalScoreFeatureWeld) →
+  (delta data * markedNormalization data) * transportCost data
+  ≤ response data * response data
+physicalScoreFeatureWeldNumerator data =
+  let
+    first :
+      fourℚ *
+        ((delta data * markedNormalization data) * transportCost data)
+      ≤ energy data * transportCost data
+    first =
+      ℚP.*-monoʳ-≤-nonNeg
+        (transportCost data)
+        (scaledEnergyFloor data)
+
+    second :
+      energy data * transportCost data
+      ≤ energy data * (fourℚ * gram data)
+    second =
+      ℚP.*-monoˡ-≤-nonNeg
+        (energy data)
+        (transportCostBelowFourGram data)
+
+    third :
+      energy data * (fourℚ * gram data)
+      ≡ fourℚ * (energy data * energy data)
+    third =
+      trans
+        (cong (λ value → energy data * (fourℚ * value))
+          (gramIsEnergy data))
+        (ℚRing.solve [])
+
+    combined :
+      fourℚ *
+        ((delta data * markedNormalization data) * transportCost data)
+      ≤ fourℚ * (energy data * energy data)
+    combined =
+      ℚP.≤-trans first (ℚP.≤-trans second
+        (ℚP.≤-reflexive third))
+  in
+  ℚP.*-cancelˡ-≤-pos fourℚ combined
+
+physicalScoreFeatureWeldLevel : ProofLevel
+physicalScoreFeatureWeldLevel = machineChecked
 
