@@ -5432,3 +5432,10 @@ classification quantifier.  Thus all-group qualification is no longer a
 separate terminal-interface obligation; it reduces directly to the existing
 physical continuation field.
 
+The literal capstone now exposes that same object through
+`compiledRouteSBidiMiddle` and `compiledRouteSPhysicalInputs` in
+`YangMillsDirectSourceOSLiteralClayMaxCutExact.agda`.  Consequently the full
+Clay input record and the Route-S terminal consumer cannot silently select
+different Wilson/H3 families.  This is the final terminal composition weld;
+it leaves only construction of the upstream physical continuation itself.
+
