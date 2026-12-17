@@ -4978,3 +4978,23 @@ source-coordinate weld.  The Round580 compiler remains useful for the rational
 source route, but neither route inhabits the physical H3 field on its own.  The
 Clay flag remains false.
 
+### Reverse-solved Route-S BIDI middle — 17 December 2026
+
+The forward/backward intersection was checked explicitly rather than by adding
+another adapter.  The shared middle is one indexed physical Wilson carrier,
+with the same marked normalization, cutoff family, continuum limit, and OS
+Hamiltonian.  Its projections preserve the endpoint requirements:
+
+* forward: uniform CMP116/Wilson localization and same-family tail convergence;
+* backward: the same tail convergence, plus transfer-semigroup matrix-element
+  identification and overlap/spectrum completeness.
+
+The finite W1 measure identity, finite R445 deficit bound, and all-times index
+shape inhabit only the structural carrier portion.  They do not inhabit any of
+the three analytic coordinates.  The executable dependency check is
+[`check_ym_route_s_bidi_terminal_middle.py`](../../scripts/check_ym_route_s_bidi_terminal_middle.py).
+It fails closed and currently reports all three gates open.  This is the exact
+BIDI result: the common middle is now normalized, but no endpoint implication
+has been inverted into an analytic estimate.  The Clay completion flag remains
+false until one genuine same-family physical witness supplies all three gates.
+
