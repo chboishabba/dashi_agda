@@ -5273,3 +5273,21 @@ propositions.  Merely sharing a carrier type was insufficient for the BIDI
 invariant.  The backward projection transports the shared tail through that
 equality, so an unrelated limit theorem cannot enter by type coincidence.
 
+## Cross-reference audit of source/compiler branches — 18 December 2026
+
+The canonical local branches `ym-source-compilers-master`,
+`local/master-pre-source-materialisation`, and `integrate/remaining-prs`, plus
+the relevant remote refs, were searched for exact owner symbols rather than
+similar filenames. They contain the same conditional surfaces:
+
+* `OriginalRealCMP116PhysicalSelection` still requires
+  `uniformSourceEnvelope` and the original-Wilson response identification;
+* the native R445 route still requires the bounded-observable tail and
+  uniform-integrability inputs;
+* `CMP119CoreSemigroupH3` still requires the same-H matrix-element,
+  cyclic-overlap, and physical-spectrum-completeness fields.
+
+No alternate branch contains an inhabiting constructor for those fields. This
+closes the branch-recovery search and confirms that the current shared middle,
+rather than stale branch material, is the authoritative route.
+
