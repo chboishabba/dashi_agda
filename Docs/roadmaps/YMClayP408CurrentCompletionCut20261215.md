@@ -5248,4 +5248,6 @@ response, R453 path, R450 separation, quarter-amplitude bound, order
 reflection, and downstream test semantics are reused on the same R444 index.
 Thus the R415-native family is not a new conditional source owner; it is a
 consumer-facing normalization of the existing quarter-dyadic source.
+The direct composite `asR556FromQuarterDyadicFamilyViaR415` now exposes the
+complete route to the existing R556 consumer in one term.
 

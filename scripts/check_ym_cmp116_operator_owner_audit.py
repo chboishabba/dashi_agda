@@ -185,6 +185,8 @@ require(r556_native, "asR556FromR415NativeFamily")
 require(r556_native, "r415NativeFamilySameCarrierCompilerLevel")
 require(r556_native, "quarterDyadicSourceToR415")
 require(r556_native, "quarterDyadicFamilyToR415NativeFamily")
+require(r556_native, "asR556FromQuarterDyadicFamilyViaR415")
+require(r556_native, "quarterDyadicToR556ViaR415CompilerLevel")
 
 print("CMP116/original-Wilson operator-owner audit PASS")
 print("owned: source tangent -> substituted physical background tangent")

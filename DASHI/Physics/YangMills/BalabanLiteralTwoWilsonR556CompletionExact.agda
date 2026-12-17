@@ -578,5 +578,22 @@ asR556FromR415NativeFamily family = record
       upperOrderClosed family
   }
 
+asR556FromQuarterDyadicFamilyViaR415 :
+  ∀ {Measure Observable dataSet extension base ringEmbedding}
+    (family :
+      LiteralTwoWilsonQuarterDyadicFamily
+        {Measure = Measure} {Observable = Observable}
+        dataSet extension base ringEmbedding) →
+  R556.IndexedSourceFirstWilsonCovarianceData
+    {Measure = Measure} {Observable = Observable}
+    {Scale = Nat} {Volume = Nat} {Root = ⊤}
+    dataSet extension
+asR556FromQuarterDyadicFamilyViaR415 family =
+  asR556FromR415NativeFamily
+    (quarterDyadicFamilyToR415NativeFamily family)
+
 r415NativeFamilySameCarrierCompilerLevel : ProofLevel
 r415NativeFamilySameCarrierCompilerLevel = machineChecked
+
+quarterDyadicToR556ViaR415CompilerLevel : ProofLevel
+quarterDyadicToR556ViaR415CompilerLevel = machineChecked
