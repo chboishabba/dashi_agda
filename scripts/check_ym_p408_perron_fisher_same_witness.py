@@ -94,7 +94,33 @@ truncated = sum((sp.Matrix([features[r][x][y] for x in range(K.rows) for y in ra
 assert any(sp.simplify(full[i] - truncated[i]) != 0 for i in range(9))
 checks += 1
 
+# Singular Gram / physical projection control.  This is the finite algebraic
+# shape of the P.33-to-Gram weld: C=L L^T, m=L h, and the pseudoinverse cost
+# recovers ||h||^2 exactly when the physical tangent is in im(L^T).  A tangent
+# outside that range only recovers its projected norm, so the range condition
+# is a real physical premise rather than notation.
+L = sp.Matrix([[1, 0, 1, 0],
+               [0, 1, 0, 1],
+               [1, 1, 1, 1]])
+a = sp.Matrix([sp.Rational(2, 3), sp.Rational(-1, 2), sp.Rational(5, 7)])
+h = L.T * a
+C = L * L.T
+m = L * h
+projected_cost = (m.T * C.pinv() * m)[0]
+tangent_norm = (h.T * h)[0]
+assert C.det() == 0
+assert sp.simplify(projected_cost - tangent_norm) == 0
+checks += 3
+
+off_range = sp.Matrix([1, 0, 0, 0])
+off_response = L * off_range
+off_cost = (off_response.T * C.pinv() * off_response)[0]
+off_norm = (off_range.T * off_range)[0]
+assert off_cost < off_norm
+checks += 1
+
 print(f"{checks} exact Perron/Fisher same-witness checks PASS")
 print("scope: one bridge law, signed mark, complete endpoint/interior insertion family")
 print("negative control: omitted insertion changes the literal seam score")
+print("projection control: singular Gram recovers exactly on im(L^T) and loses off-range")
 print("remaining: cutoff-uniform continuous-Haar/P.33 lower visibility")

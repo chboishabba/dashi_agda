@@ -3344,7 +3344,9 @@ bridge law from the original transfer, the complete endpoint/interior Wilson
 insertion family, signed mark coefficients, the centered covariance `C`, and
 the literal response `m = C c`.  For nonsingular fixtures it checks
 `m^T C^-1 m = Var(mark)` exactly, and checks that omitting any insertion
-changes the seam score.  It passes 16 checks.
+changes the seam score.  It also checks the singular Gram case with the
+Moore–Penrose inverse: the cost equals the physical tangent norm on
+`im(L^T)` and is strictly smaller off that range.  It passes 20 checks.
 
 This is source calibration and a finite same-witness geometry test, not the
 cutoff-uniform theorem: the remaining global leaves are still the continuous
