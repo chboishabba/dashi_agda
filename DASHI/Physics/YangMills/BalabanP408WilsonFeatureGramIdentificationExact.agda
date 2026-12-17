@@ -53,6 +53,7 @@ import DASHI.Physics.YangMills.BalabanP33PhysicalSU2MatrixCoercivityExact as Wil
 import DASHI.Physics.YangMills.BalabanP33Path4SignedRemainderCoercivityExact as P33
 import DASHI.Physics.YangMills.BalabanP33NonorthogonalPhysicalFrameExact as Frame
 import DASHI.Physics.YangMills.BalabanP33LiteralWilsonFPHaarFourthJetExact as P33Bridge
+import DASHI.Physics.YangMills.YMClayP408PhysicalSameWitnessBidiExact as PhysicalBidi
 import DASHI.Physics.YangMills.BalabanP408PhysicalWilsonReserveReductionExact as Reserve
 import DASHI.Physics.YangMills.BalabanP408WilsonBackgroundCurlDecompositionExact as BackgroundCurl
 import DASHI.Physics.YangMills.YMClayP408SameWitnessGramCertificateExact as Same
@@ -1140,6 +1141,54 @@ indexedPhysicalWilsonToSameWitnessGram data = record
   ; residualBudgetAt = residualBudgetAt data
   ; gramCostAt = gramCostAt data
   ; gramVisibilityAt = indexedPhysicalWilsonReserveAt data
+  }
+
+------------------------------------------------------------------------
+-- Direct P0 BIDI compiler for the indexed physical calibration.
+------------------------------------------------------------------------
+--
+-- The indexed calibration already carries the physical quadratic, its
+-- marked-normalization floor, and the exact Gram/physical-energy equality.
+-- Compile those fields directly to the terminal physical same-witness
+-- middle, retaining one cutoff-indexed witness on both edges.  This is a
+-- wiring theorem only: it still requires an inhabited indexed calibration
+-- and therefore does not manufacture the cutoff-uniform physical producer.
+
+indexedPhysicalWilsonToPhysicalSameWitnessBidi :
+  ∀ {Multiplier : Set} →
+  IndexedPhysicalWilsonP408Calibration Multiplier →
+  PhysicalBidi.PhysicalSameWitnessBidi
+indexedPhysicalWilsonToPhysicalSameWitnessBidi data = record
+  { PhysicalBidi.PhysicalSameWitnessBidi.witness =
+      indexedPhysicalWilsonToSameWitnessGram data
+  ; PhysicalBidi.PhysicalSameWitnessBidi.physicalQuadraticAt =
+      λ cutoff →
+        physicalWilsonQuadratic
+          (finiteCalibration (featureAt data cutoff))
+  ; PhysicalBidi.PhysicalSameWitnessBidi.physicalFloorAt =
+      λ cutoff →
+        let
+          gramEqualsPhysical :
+            gramCostAt data cutoff
+            ≡ physicalWilsonQuadratic
+                (finiteCalibration (featureAt data cutoff))
+          gramEqualsPhysical = trans
+            (gramCostIsFeatureAt data cutoff)
+            (featureGramCostIsWilsonQuadratic
+              (finiteCalibration (featureAt data cutoff)))
+        in
+        subst
+          (λ value →
+            grossMargin data * markedNormalizationAt data cutoff
+              - residualAt data cutoff ≤ value)
+          gramEqualsPhysical
+          (indexedPhysicalWilsonReserveAt data cutoff)
+  ; PhysicalBidi.PhysicalSameWitnessBidi.gramCostIsPhysicalQuadraticAt =
+      λ cutoff →
+        sym (trans
+          (gramCostIsFeatureAt data cutoff)
+          (featureGramCostIsWilsonQuadratic
+            (finiteCalibration (featureAt data cutoff))))
   }
 
 physicalWilsonFeatureGramCalibrationLevel : ProofLevel

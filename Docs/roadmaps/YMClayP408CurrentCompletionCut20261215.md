@@ -3354,3 +3354,21 @@ Haar/P.33 lower-visibility estimate and the signed relative `M+epsilon`
 reserve with moving marks and normalization.  No Clay completion flag is
 changed by this regression.
 
+### Direct physical same-witness BIDI compiler — 17 December 2026
+
+`indexedPhysicalWilsonToPhysicalSameWitnessBidi` in
+[`BalabanP408WilsonFeatureGramIdentificationExact.agda`](../../DASHI/Physics/YangMills/BalabanP408WilsonFeatureGramIdentificationExact.agda)
+now compiles the existing indexed physical calibration directly into the
+terminal `PhysicalSameWitnessBidi` object.  The compiler retains the same
+cutoff-indexed witness, transports the indexed signed reserve through the
+exact Wilson Gram/physical-quadratic equality, and exposes the physical floor
+and literal `M+epsilon` ledger to the terminal consumer.  This closes a real
+forward-middle-backward wiring gap; it does not create an inhabited indexed
+calibration or prove the global physical producer.
+
+The remaining global leaves are therefore unchanged and explicit: construct
+one cutoff-uniform original-Wilson/P.33 physical family with the moving-mark
+normalization, prove the physical P.33 projection/transfer lower bound on that
+same family, and discharge the signed relative `M+epsilon` reserve.  The Clay
+completion flag remains false until those source fields are inhabited.
+
