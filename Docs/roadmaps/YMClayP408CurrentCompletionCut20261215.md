@@ -5172,3 +5172,16 @@ The remaining analytic gates are therefore precisely:
 The route audit is intentionally fail-closed: the existing terminal compiler
 does not promote any of these physical inputs.
 
+### R413-to-R415 same-family compiler — 18 December 2026
+
+The R415 tail consumer now has a direct source-native compiler from
+`LiteralTwoWilsonR413FourStageSource`.  Its response, connected-core path, and
+physical decay calibration are all indexed by the single R413-derived R444
+object before entering `LiteralTwoWilsonR415Source`.  This removes a genuine
+same-family representation defect: three independently supplied R415 fields
+could previously be assembled over mismatched four-stage data.
+
+This closes the source-index weld only.  It does not prove the R413 source,
+the R445 mixed-log estimate, the R451 physical calibration, or the original
+Wilson thermodynamic limit; those remain analytic producer inputs.
+

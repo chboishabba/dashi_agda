@@ -32,6 +32,9 @@ jet = read(
 p408 = read(
     "DASHI/Physics/YangMills/BalabanP408OriginalWilsonRealMarkedCarrierExact.agda"
 )
+r415 = read(
+    "DASHI/Physics/YangMills/BalabanLiteralTwoWilsonR415CompletionExact.agda"
+)
 p408_gram = read(
     "DASHI/Physics/YangMills/BalabanP408WilsonFeatureGramIdentificationExact.agda"
 )
@@ -155,6 +158,15 @@ require(physical_perturbation, "literalSecondVariationOf")
 require(physical_perturbation, "literalWilsonIsPhysicalWilson")
 require(physical_perturbation, "literalHessianCoerciveFromSamePhysicalPerturbation")
 
+# R413 is now the single source index for the R415 tail consumer.  The
+# response, connected-core geometry, and physical decay calibration must all
+# be typed over its one R444 image; otherwise a nominal R415 bundle can mix
+# three different four-stage witnesses.
+require(r415, "record LiteralTwoWilsonR415R413Bundle")
+require(r415, "R413.asCanonicalTwiceMarkedFourStage source")
+require(r415, "asLiteralTwoWilsonR415SourceFromR413")
+require(r415, "literalTwoWilsonR415SameFamilyCompilerLevel")
+
 print("CMP116/original-Wilson operator-owner audit PASS")
 print("owned: source tangent -> substituted physical background tangent")
 print("owned: original Wilson sourceDirectionOf = identity")
@@ -166,6 +178,7 @@ print("owned: finite self-adjoint coordinate-mask projector")
 print("owned: P.408 projected-Hamiltonian BIDI shared-middle interface")
 print("owned: finite physical Wilson Hessian -> symmetric operator matrix regression")
 print("owned: source-native Wilson Riesz operator and same-background physical perturbation")
+print("owned: one R413-derived R444 index for the R415 response/geometry/decay triple")
 print("owned: complete finite Wilson insertion calculus (no physical/Gram map)")
 print("owned: diagonal physical projector composition (no Wilson transfer map)")
 print("open: reverse physical tangent -> CMP116 source coordinate")
