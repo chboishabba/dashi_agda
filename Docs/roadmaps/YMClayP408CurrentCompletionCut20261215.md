@@ -3451,3 +3451,27 @@ the original-Wilson/physical response identification.  The exact regression is
 which passes 451 checks including the failed-cap negative control.  The Clay
 flag remains false until those source fields are inhabited.
 
+### Perron/Fisher/P.33 same-witness composition — 18 December 2026
+
+The stronger existing route is now composed in
+[`BalabanP408PerronFisherP33SameWitnessExact.agda`](../../DASHI/Physics/YangMills/BalabanP408PerronFisherP33SameWitnessExact.agda).
+One indexed object carries the original P.408 feature calibration, the
+weighted SU(2) Fisher family, the physical norm projection, the P.33 Hessian
+floor, the signed response energy, and the Gram equality.  The machine-level
+composition is:
+
+`D <= ||h||^2 -> (1/32)||h||^2 <= H_W = Fisher = m^T C^dagger m`
+
+and therefore retains the literal residual reserve
+`(1/32)D - residual <= m^T C^dagger m`.
+
+The exact finite regression is
+[`check_ym_p408_perron_fisher_p33_weld.py`](../../scripts/check_ym_p408_perron_fisher_p33_weld.py).
+It includes a singular-Gram pseudoinverse case and reversed-projection and
+wrong-response negative controls.  This closes the algebraic P.33/Fisher/Gram
+join; it does not inhabit the global fields.  The remaining source theorem is
+now specifically the cutoff-uniform original-Wilson construction of those
+fields: moving-mark `D <= ||h||^2`, signed response identification, and the
+weighted P.33 floor on the same continuous-Haar witness.  The Clay flag remains
+false.
+

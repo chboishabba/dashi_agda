@@ -37,6 +37,7 @@ def main() -> None:
     master = source("BalabanSelectedRegionSignedG2MasterExact.agda")
     uniform = source("BalabanP33UniformSelectedMinimizerDegreeEnvelopeExact.agda")
     bidi = source("BalabanBidiPhysicalTransferGapExact.agda")
+    fisher = source("BalabanP408PerronFisherP33SameWitnessExact.agda")
 
     # Forward edge: literal physical P.33/curl control reaches the indexed
     # Wilson transfer carrier on the same cutoff witness.
@@ -104,6 +105,19 @@ def main() -> None:
         "energyCapAt",
         "overlapGramEnergyCapToGramCostInput",
         "overlapGramEnergyCapBidi",
+    )
+
+    # Same-witness P.33 projection through the existing weighted Fisher/Hessian
+    # identity and back into the original indexed Wilson Gram.
+    require(
+        fisher,
+        "record PerronFisherP33SameWitness",
+        "markedToPhysicalAt",
+        "p33HessianAt",
+        "fisherIsSignedResponseEnergyAt",
+        "gramIsFisherAt",
+        "perronFisherReserveAt",
+        "perronFisherToSameWitnessGram",
     )
 
     # Exact coefficient used by the existing signed selected-background route.
