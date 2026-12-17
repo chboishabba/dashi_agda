@@ -114,6 +114,41 @@ left-hand estimate
 `grossMargin * D - residual <= mᵀ C† m` on the moving marked witness. The
 adapter is a formal composition weld, not a physical promotion.
 
+## Three-coordinate analytic hyperfabric — 17 December 2026
+
+The Route-S BIDI audit is now normalized around four analytic coordinates,
+not three: the rational/real same-carrier expectation triple is a prerequisite
+for the physical covariance weld, while the remaining three coordinates are
+the two endpoint obligations and their shared OS consumer.
+
+The executable acceptance surface is
+[`check_ym_route_s_bidi_terminal_middle.py`](../../scripts/check_ym_route_s_bidi_terminal_middle.py).
+Its terminal requirement map is:
+
+* forward: the same-carrier expectation triple, uniform original-Wilson
+  CMP116 localization, and same-family thermodynamic/continuum tails;
+* backward: the same-family tails and the OS transfer/spectrum identification;
+* shared middle: one indexed Wilson family carrying all of those fields.
+
+The audit was compared against the current master history and the late
+same-family branches. The existing finite family
+`YMClaySUNVariablePhysicalCutoffFamilyExact` supplies the actual changing
+finite Wilson measures and uniform bounded moments, but its own module states
+that it does not prove cross-cutoff coarsening, continuum tightness, or the OS
+mass gap. `BalabanLiteralWilsonNativeThermodynamicProducerExact` still takes
+the four pair-tail fields as inputs, and
+`YMClayD1OriginalRealCMP116VariableCutoffExact` still takes physical source
+applicability, the uniform source envelope, and the physical decay calibration
+as inputs. `YangMillsClayCMP119CoreSemigroupH3Exact` still takes the transfer,
+matrix-element, cyclic-overlap, and physical-spectrum fields as one H3 record.
+
+Therefore the current hyperfabric has no sound constructor for any of the
+three user-level analytic coordinates. The finite-family and bounded-moment
+receipts are upstream support, not a same-family tail theorem; the configured
+dyadic tail arithmetic is a reduction after the physical boundary/continuum
+estimates are supplied; and the H3 record is a terminal consumer, not an OS
+identification theorem. This is a controlled open state, not a promotion.
+
 ## Newer P.408 owner audit — 16 December 2026
 
 The newer owner tip [`2e8b2551e2`](https://github.com/chboishabba/dashi_agda/commit/2e8b2551e2970f0af40f8673318408b1613765de)

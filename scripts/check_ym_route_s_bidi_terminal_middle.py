@@ -73,9 +73,27 @@ FINITE_RECEIPTS = {
 }
 
 ANALYTIC_GATES = {
+    "same_carrier_expectation_triple_weld",
     "uniform_cmp116_wilson_localization",
     "same_family_tail_convergence",
     "os_transfer_spectrum_identification",
+}
+
+
+TERMINAL_REQUIREMENTS = {
+    "forward": frozenset(
+        {
+            "same_carrier_expectation_triple_weld",
+            "uniform_cmp116_wilson_localization",
+            "same_family_tail_convergence",
+        }
+    ),
+    "backward": frozenset(
+        {
+            "same_family_tail_convergence",
+            "os_transfer_spectrum_identification",
+        }
+    ),
 }
 
 
@@ -123,6 +141,8 @@ def main() -> None:
 
     assert FINITE_RECEIPTS.issuperset({"finite_same_carrier"})
     assert ANALYTIC_GATES.isdisjoint(FINITE_RECEIPTS)
+    assert TERMINAL_REQUIREMENTS["forward"].issubset(ANALYTIC_GATES)
+    assert TERMINAL_REQUIREMENTS["backward"].issubset(ANALYTIC_GATES)
     assert not middle.accepted
     assert not middle.uniform_cmp116_wilson_localization
     assert not middle.same_family_tail_convergence
