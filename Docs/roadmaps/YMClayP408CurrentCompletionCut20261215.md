@@ -5688,3 +5688,13 @@ uniform real increment for the original Wilson family with that compiler's
 source-native increment. This is the same-source continuum weld, not a missing
 finite normalization lemma.
 
+The native dyadic identity is also executable in
+[`check_ym_original_dyadic_cross_factor.py`](../../scripts/check_ym_original_dyadic_cross_factor.py):
+81 exact rational perturbation checks pass. It verifies the same-source split
+into observable transport and normalized-measure residual, and the exact
+cross-numerator factorization by the two original Wilson partition functions.
+The test deliberately uses a nonzero residual, so it validates the transport
+formula without smuggling in projective consistency. The missing physical
+payment is specifically a cutoff/volume-uniform vanishing bound for that
+normalized-measure cross residual.
+
