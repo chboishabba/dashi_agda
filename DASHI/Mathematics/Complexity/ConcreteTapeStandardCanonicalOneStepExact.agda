@@ -256,6 +256,26 @@ realizedRight (Local.realizes-left {rightSymbol = right}) = right
 realizedRight (Local.realizes-stay {rightSymbol = right}) = right
 realizedRight (Local.realizes-right {rightSymbol = right}) = right
 
+realizedLeft-right-normal :
+  ∀ {machine q q' a b left right}
+    (configured : Local.RuleRealizesWindow machine
+      (Local.tape-rule q a q' b Local.moveRight)
+      (Local.six-cell-window
+        (Local.plain left) (Local.headed q a) (Local.plain right)
+        (Local.plain left) (Local.plain b) (Local.headed q' right))) →
+  realizedLeft configured ≡ left
+realizedLeft-right-normal (Local.realizes-right) = refl
+
+realizedRight-right-normal :
+  ∀ {machine q q' a b left right}
+    (configured : Local.RuleRealizesWindow machine
+      (Local.tape-rule q a q' b Local.moveRight)
+      (Local.six-cell-window
+        (Local.plain left) (Local.headed q a) (Local.plain right)
+        (Local.plain left) (Local.plain b) (Local.headed q' right))) →
+  realizedRight configured ≡ right
+realizedRight-right-normal (Local.realizes-right) = refl
+
 realizedTarget :
   ∀ {machine rule window} →
   Local.RuleRealizesWindow machine rule window →
@@ -636,19 +656,15 @@ canonicalProjectionAfterWellFormedConfigured-byWitness {machine = machine}
       leftEq =
         trans
           (sym
-            (cong realizedLeft
-              (ruleRealizesProofIrrelevance
-                (Local.ruleIsConfigured (WF.step wellFormed))
-                Local.realizes-right)))
+            (realizedLeft-right-normal
+              (Local.ruleIsConfigured (WF.step wellFormed))))
           (sym (characterInteriorLeftExact wellFormed))
       rightEq : right ≡ Character.rightSymbol interior
       rightEq =
         trans
           (sym
-            (cong realizedRight
-              (ruleRealizesProofIrrelevance
-                (Local.ruleIsConfigured (WF.step wellFormed))
-                Local.realizes-right)))
+            (realizedRight-right-normal
+              (Local.ruleIsConfigured (WF.step wellFormed))))
           (sym (characterInteriorRightExact wellFormed))
       farLeftEq =
         farLeftSymbols-transport
@@ -673,7 +689,7 @@ canonicalProjectionAfterWellFormedConfigured-byWitness {machine = machine}
             {left = left} {right = right} {write = write} {target = target}
             (WF.prefixPlain (WF.wellFormedOccurrence wellFormed))
             (WF.suffixPlain (WF.wellFormedOccurrence wellFormed)))
-          (rightStandardConfigTransport
+          (rightStandardConfigTransport {machine = machine}
             leftEq farLeftEq rightEq suffixSymbolsEq)))
 
 canonicalProjectionAfterWellFormedConfigured wellFormed afterUnique configured =
