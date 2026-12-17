@@ -5582,3 +5582,20 @@ selected physical reserve.  They do not establish the missing uniform
 transfer-feature/Gram equality or the signed `M+epsilon` reserve.  The Clay
 completion flag therefore remains false; no conditional field was promoted.
 
+### Finite transfer-calibration regression — 18 December 2026
+
+The finite part of the forward weld is now executable in
+[`check_ym_p408_finite_transfer_calibration.py`](../../scripts/check_ym_p408_finite_transfer_calibration.py).
+For several positive rational noncommuting transfer kernels and lengths it
+checks, on the literal `K_t = exp(t O/2) K exp(t O/2)` carrier, the complete
+endpoint/interior derivative, the partition first and second derivative
+identities, centered seam variance, and the exact
+`m^T (L L^T)^+ m = ||h||^2` feature/Gram identity for an adjoint-range
+witness.  The regression passes 53 exact SymPy checks.
+
+This pays the finite algebraic sub-weld only.  It does not identify the
+abstract `L` with the moving original-Wilson P.408 feature map, transport the
+identity uniformly through changing cutoffs, or provide the continuum and
+all-group quantifiers.  Those remain the required physical theorem rather
+than being inferred from the finite regression.
+
