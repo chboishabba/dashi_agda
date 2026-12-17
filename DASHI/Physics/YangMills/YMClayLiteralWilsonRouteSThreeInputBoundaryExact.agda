@@ -61,7 +61,7 @@ open LiteralWilsonRouteSPhysicalInputs public
 -- forward localization feeds P1, the shared tail feeds P2, and the backward
 -- transfer/spectrum witness feeds P3.  No proposition is retyped or weakened.
 routeSPhysicalInputsFromSharedMiddle :
-  ∀ {Carrier : Set₁}
+  ∀ {Carrier : Set₂}
   (forward : Bidi.RouteSBidiForward Carrier) →
   (backward : Bidi.RouteSBidiBackward Carrier) →
   (middle : Bidi.RouteSBidiSharedMiddle forward backward) →

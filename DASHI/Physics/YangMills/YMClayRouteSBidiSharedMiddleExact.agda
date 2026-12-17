@@ -26,7 +26,10 @@ open import Data.Product using (_×_; _,_)
 open import Relation.Binary.PropositionalEquality using (subst; sym)
 open import DASHI.Physics.YangMills.CompactLieProofLevel
 
-record RouteSBidiForward (Carrier : Set₁) : Set₂ where
+-- Carrier is Set₂ because the existing proof-bearing H5/same-H packages are
+-- Set₂-valued objects.  Keeping this at Set₁ would make the advertised
+-- terminal carrier impossible to pass to the BIDI middle.
+record RouteSBidiForward (Carrier : Set₂) : Set₃ where
   field
     carrier : Carrier
     -- Structural carrier attachment.  This is not a fourth analytic gate:
@@ -42,7 +45,7 @@ record RouteSBidiForward (Carrier : Set₁) : Set₂ where
     sameFamilyTailConvergenceWitness :
       sameFamilyTailConvergence
 
-record RouteSBidiBackward (Carrier : Set₁) : Set₂ where
+record RouteSBidiBackward (Carrier : Set₂) : Set₃ where
   field
     carrier : Carrier
     sameFamilyTailConvergence : Set₁
@@ -53,9 +56,9 @@ record RouteSBidiBackward (Carrier : Set₁) : Set₂ where
       transferSpectrumIdentification
 
 record RouteSBidiSharedMiddle
-    {Carrier : Set₁}
+    {Carrier : Set₂}
     (forward : RouteSBidiForward Carrier)
-    (backward : RouteSBidiBackward Carrier) : Set₂ where
+    (backward : RouteSBidiBackward Carrier) : Set₃ where
   field
     carrier : Carrier
     carrierAgreement :
@@ -82,10 +85,10 @@ record RouteSBidiSharedMiddle
       transferSpectrumIdentification
 
 record RouteSBidiForwardAcceptance
-    {Carrier : Set₁}
+    {Carrier : Set₂}
     (forward : RouteSBidiForward Carrier)
     (backward : RouteSBidiBackward Carrier)
-    (middle : RouteSBidiSharedMiddle forward backward) : Set₂ where
+    (middle : RouteSBidiSharedMiddle forward backward) : Set₃ where
   field
     carrierMatches :
       RouteSBidiForward.carrier forward
@@ -98,10 +101,10 @@ record RouteSBidiForwardAcceptance
       RouteSBidiForward.sameFamilyTailConvergence forward
 
 record RouteSBidiBackwardAcceptance
-    {Carrier : Set₁}
+    {Carrier : Set₂}
     (forward : RouteSBidiForward Carrier)
     (backward : RouteSBidiBackward Carrier)
-    (middle : RouteSBidiSharedMiddle forward backward) : Set₂ where
+    (middle : RouteSBidiSharedMiddle forward backward) : Set₃ where
   field
     carrierMatches :
       RouteSBidiBackward.carrier backward
@@ -123,7 +126,7 @@ record RouteSBidiBackwardAcceptance
 --
 -- This is a DASHI normalization of the same-H requirement.  It is not an
 -- analytic theorem and deliberately has no inhabitant in this module.
-record RouteSSameHPhysicalWeld (Carrier : Set₁) : Set₂ where
+record RouteSSameHPhysicalWeld (Carrier : Set₂) : Set₃ where
   field
     carrier : Carrier
     sameCarrierExpectationTripleWeld : Set₁
@@ -142,7 +145,7 @@ record RouteSSameHPhysicalWeld (Carrier : Set₁) : Set₂ where
 open RouteSSameHPhysicalWeld public
 
 routeSSameHForward :
-  ∀ {Carrier : Set₁} →
+  ∀ {Carrier : Set₂} →
   RouteSSameHPhysicalWeld Carrier →
   RouteSBidiForward Carrier
 routeSSameHForward weld = record
@@ -162,7 +165,7 @@ routeSSameHForward weld = record
   }
 
 routeSSameHBackward :
-  ∀ {Carrier : Set₁} →
+  ∀ {Carrier : Set₂} →
   RouteSSameHPhysicalWeld Carrier →
   RouteSBidiBackward Carrier
 routeSSameHBackward weld = record
@@ -181,7 +184,7 @@ routeSSameHBackward weld = record
 -- of one record.  The generic constructor therefore receives only refl,
 -- retaining the original physical witness rather than a replacement proof.
 routeSSameHSharedMiddle :
-  ∀ {Carrier : Set₁} (weld : RouteSSameHPhysicalWeld Carrier) →
+  ∀ {Carrier : Set₂} (weld : RouteSSameHPhysicalWeld Carrier) →
   RouteSBidiSharedMiddle
     (routeSSameHForward weld)
     (routeSSameHBackward weld)
@@ -194,7 +197,7 @@ routeSSameHSharedMiddle weld =
     refl
 
 routeSSameHSharedMiddlePreservesWitnesses :
-  ∀ {Carrier : Set₁} (weld : RouteSSameHPhysicalWeld Carrier) →
+  ∀ {Carrier : Set₂} (weld : RouteSSameHPhysicalWeld Carrier) →
   subst (λ tail → tail)
     (RouteSBidiSharedMiddle.tailAgreement
       (routeSSameHSharedMiddle weld))
@@ -219,7 +222,7 @@ routeSSameHPhysicalPromotionIsFalse = refl
 -- equality is intentionally explicit: a tail theorem on another carrier is
 -- not silently accepted as a same-family limit theorem.
 routeSBidiSharedMiddle :
-  ∀ {Carrier : Set₁} →
+  ∀ {Carrier : Set₂} →
   (forward : RouteSBidiForward Carrier) →
   (backward : RouteSBidiBackward Carrier) →
   RouteSBidiForward.carrier forward ≡ RouteSBidiBackward.carrier backward →
@@ -260,7 +263,7 @@ routeSBidiSharedMiddle forward backward carrierAgreement tailAgreement
 -- proof witnesses, rather than merely returning proposition types, a Boolean
 -- status, or a weaker proxy.
 forwardEdgeAcceptsSharedMiddle :
-  ∀ {Carrier : Set₁}
+  ∀ {Carrier : Set₂}
   (forward : RouteSBidiForward Carrier) →
   (backward : RouteSBidiBackward Carrier) →
   (middle : RouteSBidiSharedMiddle forward backward) →
@@ -276,7 +279,7 @@ forwardEdgeAcceptsSharedMiddle forward backward middle = record
   }
 
 backwardEdgeAcceptsSharedMiddle :
-  ∀ {Carrier : Set₁}
+  ∀ {Carrier : Set₂}
   (forward : RouteSBidiForward Carrier) →
   (backward : RouteSBidiBackward Carrier) →
   (middle : RouteSBidiSharedMiddle forward backward) →
@@ -294,7 +297,7 @@ backwardEdgeAcceptsSharedMiddle forward backward middle = record
 -- useful to terminal consumers that need to rewrite a forward tail proof into
 -- the backward tail type without losing proof-object identity.
 routeSBidiTailWitnessAgreement :
-  ∀ {Carrier : Set₁}
+  ∀ {Carrier : Set₂}
   (forward : RouteSBidiForward Carrier) →
   (backward : RouteSBidiBackward Carrier) →
   (middle : RouteSBidiSharedMiddle forward backward) →
@@ -306,7 +309,7 @@ routeSBidiTailWitnessAgreement forward backward middle =
   RouteSBidiSharedMiddle.tailWitnessAgreement middle
 
 routeSBidiSharedMiddlePreservesCarrier :
-  ∀ {Carrier : Set₁}
+  ∀ {Carrier : Set₂}
   (forward : RouteSBidiForward Carrier)
   (backward : RouteSBidiBackward Carrier) →
   RouteSBidiForward.carrier forward ≡ RouteSBidiBackward.carrier backward →

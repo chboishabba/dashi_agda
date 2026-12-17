@@ -5375,3 +5375,14 @@ same-H object with (i) cutoff-uniform original-Wilson CMP116 localization,
 (ii) thermodynamic/continuum convergence on the identical family, and (iii)
 OS transfer-spectrum identification with the reconstructed H.
 
+### BIDI carrier-universe repair — 18 December 2026
+
+The shared-middle audit found a real universe mismatch: the BIDI carrier had
+been declared at `Set₁`, while the existing proof-bearing CMP119/H5 and same-H
+packages are `Set₂`-valued.  Consequently the advertised terminal physical
+object could not actually be passed as the carrier, even when its fields were
+inhabited.  The BIDI records and direct Route-S projection now use a `Set₂`
+carrier and live at `Set₃`, preserving the same-witness/reflexive construction
+at the level where the existing physical records reside.  This is an
+interface repair; all three analytic promotion fields remain explicit.
+

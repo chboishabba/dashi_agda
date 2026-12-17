@@ -231,6 +231,8 @@ def main() -> None:
     assert "RouteSBidiBackwardAcceptance" in shared_middle
     assert "routeSBidiTailWitnessAgreement" in shared_middle
     assert "record RouteSSameHPhysicalWeld" in shared_middle
+    assert "record RouteSBidiForward (Carrier : Set₂) : Set₃" in shared_middle
+    assert "record RouteSBidiBackward (Carrier : Set₂) : Set₃" in shared_middle
     assert "routeSSameHForward" in shared_middle
     assert "routeSSameHBackward" in shared_middle
     assert "routeSSameHSharedMiddle" in shared_middle
