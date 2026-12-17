@@ -5698,3 +5698,30 @@ formula without smuggling in projective consistency. The missing physical
 payment is specifically a cutoff/volume-uniform vanishing bound for that
 normalized-measure cross residual.
 
+### Native centered-marginal reduction of the continuum weld — 19 December 2026
+
+The stronger existing forward owner is
+`YMClayNativeEffectiveRefinementCenteredSourceExact.agda`, applied to the
+native E1 sequence by
+`YMClayE1NativeCenteredRefinementApplicationExact.agda`.  Its
+`iteratedCrossIsNativeCenteredCross` theorem identifies the dyadic original
+Wilson cross numerator with the literal centered density
+
+    I (crossDensity_m * (f_m - c_m)),
+
+and `iteratedLocalCrossBound` then disintegrates this expression over the
+selected local support while retaining the complete interacting exterior.
+Thus the required same-source estimate is not a global total-variation
+estimate and does not require an independent coarse Wilson law.  The exact
+consumer `iteratedCauchyFromLocalMarginalTail` already converts a uniform
+vanishing bound for this local centered marginal into the original-Wilson
+continuum Cauchy witness.
+
+This closes the algebraic and geometric forward reduction more sharply.  The
+remaining physical statement is the cutoff/volume-uniform summable decay of
+the local centered marginal itself, with the moving support and normalization
+retained.  The module proves cancellation of the exterior mass mode and the
+absolute local bound, but does not prove that decay.  No global-TV surrogate
+or independent coarse measure may be substituted for this source-native
+quantity.
+
