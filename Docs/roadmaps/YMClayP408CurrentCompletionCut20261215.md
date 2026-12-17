@@ -5785,3 +5785,32 @@ identity or R445 reindexing adapter should be added.  The unpaid theorem is
 the quantitative, cutoff/volume-uniform cluster-tail bound on that exact
 centered expression, followed by the already-existing Cauchy compiler.
 
+### Direct continuum-transport and all-group re-audit — 20 December 2026
+
+The source-first route was rechecked from its terminal consumers rather than
+from the generic continuum records. `YangMillsSourceFirstWilsonCovarianceExact.agda`
+constructs `R551.WilsonContinuumClusteringInputs` directly from one indexed
+`R556.IndexedSourceFirstWilsonCovarianceData`: R278 supplies convergence of
+the same three Wilson moments, R556 supplies the literal finite covariance and
+the Euclidean-time/support equality, and R551 closes the half-rate inequality.
+`YangMillsSourceFirstWilsonMassGapRound557Exact.agda` then consumes that same
+continuum object together with one same-H transfer/spectral authority. Thus
+continuum transport is not a separate missing adapter or a second measure
+identification.
+
+The all-group side was likewise rechecked through
+`YangMillsActualGroupCompleteSourceRound543Exact.agda` and
+`YangMillsDirectSourceOSCompactSimpleH5Exact.agda`. R543 preserves one
+compact-simple structural source, its aligned quantitative package, and its
+five-block source for every group. The H5 compiler classifies that package and
+projects it into the existing same-H BIDI middle. It does not, however, turn
+the quantitative package into the physical `continueLiteralDirectSource`
+field. That field still has to supply the literal Wilson WEXT/localization
+source and the same-family transfer/matrix-element/overlap/spectrum authority.
+
+This re-audit closes the proposed discrete-to-wave-to-H5 route at the exact
+consumer boundary: the transport and all-group quantifier are paid compilers;
+the remaining source theorem is the same-object Wilson WEXT/H5 producer. No
+new adapter or conditional wrapper is justified. The promotion flag remains
+false until that producer is inhabited.
+
