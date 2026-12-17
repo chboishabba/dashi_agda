@@ -5121,6 +5121,10 @@ indexed Wilson family, while the three analytic gates remain explicit.  The
 executable route check remains
 [`scripts/check_ym_route_s_bidi_terminal_middle.py`](../../scripts/check_ym_route_s_bidi_terminal_middle.py).
 
+The rendered view marks the real pinned-carrier expectation tails as paid and
+reserves the red gates for literal Wilson provenance, CMP116 localization, and
+same-H OS identification.
+
 ### Concrete-endpoint consumer audit — 18 December 2026
 
 The proposed direct Route-S projection was checked against

@@ -40,18 +40,20 @@
 <text x="875" y="233" class="edge">same-object receiver</text>
 
 <text x="55" y="450" class="title">What is already paid</text>
-<rect x="55" y="475" width="400" height="145" rx="14" fill="#e8f5e9" stroke="#243447" stroke-width="2"/>
-<text x="73" y="505" class="title">Finite / algebraic receipts</text>
+<rect x="55" y="475" width="400" height="185" rx="14" fill="#e8f5e9" stroke="#243447" stroke-width="2"/>
+<text x="73" y="505" class="title">Paid carrier facts</text>
 <text x="73" y="533" class="body">finite Wilson insertion identities</text>
 <text x="73" y="555" class="body">same-carrier rational/real rewrites</text>
-<text x="73" y="577" class="body">P.408/P.33 conditional welds</text>
+<text x="73" y="577" class="body">real pinned-carrier expectation tails</text>
+<text x="73" y="599" class="body">P.408/P.33 conditional welds</text>
 <text x="500" y="450" class="title">What is not paid by those receipts</text>
-<rect x="500" y="475" width="845" height="225" rx="14" fill="#fde8e8" stroke="#243447" stroke-width="2"/>
-<text x="518" y="505" class="title">Three analytic gates</text>
-<text x="518" y="533" class="body">1. Uniform CMP116/Wilson localization across the actual cutoff family</text>
-<text x="518" y="555" class="body">2. Thermodynamic and continuum tail convergence for that same family</text>
+<rect x="500" y="475" width="845" height="245" rx="14" fill="#fde8e8" stroke="#243447" stroke-width="2"/>
+<text x="518" y="505" class="title">Remaining shared-middle gates</text>
+<text x="518" y="533" class="body">1. Uniform CMP116/Wilson localization on the actual cutoff family</text>
+<text x="518" y="555" class="body">2. Literal Wilson presentation/provenance for the H2/OS package</text>
 <text x="518" y="577" class="body">3. OS transfer-semigroup / matrix-element / overlap / physical-spectrum identification</text>
-<text x="518" y="599" class="body">Each gate must be a theorem on the shared object; a conditional record is only a contract.</text>
+<text x="518" y="599" class="body">The real pinned-carrier expectation tails are already paid by R278.</text>
+<text x="518" y="621" class="body">Each remaining gate must still be a theorem on the shared object.</text>
 
 <text x="55" y="760" class="small">Source surface: scripts/check_ym_route_s_bidi_terminal_middle.py and Docs/roadmaps/YMClayP408CurrentCompletionCut20261215.md.  Red means open analytic evidence.</text>
 </svg>
