@@ -26,7 +26,7 @@
 <text x="568" y="205" class="body">same carrier and observables</text>
 <text x="568" y="227" class="body">same normalization and marks</text>
 <text x="568" y="249" class="body">carries both proof witnesses</text>
-<text x="568" y="271" class="body">no scalar relabelling</text>
+<text x="568" y="271" class="body">projects to Route-S P0</text>
 <rect x="1045" y="145" width="300" height="205" rx="14" fill="#e7f1fb" stroke="#243447" stroke-width="2"/>
 <text x="1063" y="175" class="title">Backward edge</text>
 <text x="1063" y="203" class="body">same transfer family</text>
@@ -48,7 +48,7 @@
 <text x="73" y="599" class="body">P.408/P.33 conditional welds</text>
 <text x="500" y="450" class="title">What is not paid by those receipts</text>
 <rect x="500" y="475" width="845" height="245" rx="14" fill="#fde8e8" stroke="#243447" stroke-width="2"/>
-<text x="518" y="505" class="title">Remaining shared-middle gates</text>
+<text x="518" y="505" class="title">Remaining physical source gates</text>
 <text x="518" y="533" class="body">1. Uniform CMP116/Wilson localization on the actual cutoff family</text>
 <text x="518" y="555" class="body">2. Same-family thermodynamic/continuum tail for the literal Wilson presentation</text>
 <text x="518" y="577" class="body">3. OS transfer-semigroup / matrix-element / overlap / physical-spectrum identification</text>

@@ -56,7 +56,7 @@ svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="820" view
 {box(55, 145, 300, 205, "Forward edge", [
     "Original Wilson family", "same marked M+ε normalization", "CMP116 localization", "same-family tails"], "#e7f1fb")}
 {box(550, 125, 315, 250, "Shared BIDI middle", [
-    "one indexed cutoff family", "same carrier and observables", "same normalization and marks", "carries both proof witnesses", "no scalar relabelling"], "#fff4d6")}
+    "one indexed cutoff family", "same carrier and observables", "same normalization and marks", "carries both proof witnesses", "projects to Route-S P0"], "#fff4d6")}
 {box(1045, 145, 300, 205, "Backward edge", [
     "same transfer family", "OS semigroup meaning", "Wilson matrix element", "cyclic overlap + completeness"], "#e7f1fb")}
 
@@ -67,7 +67,7 @@ svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="820" view
 {box(55, 475, 400, 185, "Paid carrier facts", [
     "finite Wilson insertion identities", "same-carrier rational/real rewrites", "real pinned-carrier expectation tails", "P.408/P.33 conditional welds"], "#e8f5e9")}
 <text x="500" y="450" class="title">What is not paid by those receipts</text>
-{box(500, 475, 845, 245, "Remaining shared-middle gates", [
+{box(500, 475, 845, 245, "Remaining physical source gates", [
     "1. Uniform CMP116/Wilson localization on the actual cutoff family", "2. Same-family thermodynamic/continuum tail for the literal Wilson presentation", "3. OS transfer-semigroup / matrix-element / overlap / physical-spectrum identification", "R278 supplies the limit compiler once this exact carrier is inhabited.", "Each remaining gate must still be a theorem on the shared object."], "#fde8e8")}
 
 <text x="55" y="760" class="small">Source surface: scripts/check_ym_route_s_bidi_terminal_middle.py and Docs/roadmaps/YMClayP408CurrentCompletionCut20261215.md.  Red means open analytic evidence.</text>
