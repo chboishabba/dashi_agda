@@ -303,6 +303,31 @@ sameHPackageBidiMiddle package =
 sameHPackageBidiCompilerLevel : ProofLevel
 sameHPackageBidiCompilerLevel = machineChecked
 
+sameHPackageBidiMiddleForEveryLiteralGroup :
+  ∀ {C S}
+    {Y : Top.LiteralYangMillsConstruction C S}
+    (source : LiteralCompactSimpleDirectSourceContinuation Y)
+    G →
+  Bidi.RouteSBidiSharedMiddle
+    (Bidi.routeSSameHForward
+      (H2.directSourceOSSelectedWilsonBidiWeld
+        (h1h3
+          (constructionForEveryLiteralCompactSimpleGroup source G))
+        (h2SelectedWilson
+          (constructionForEveryLiteralCompactSimpleGroup source G))))
+    (Bidi.routeSSameHBackward
+      (H2.directSourceOSSelectedWilsonBidiWeld
+        (h1h3
+          (constructionForEveryLiteralCompactSimpleGroup source G))
+        (h2SelectedWilson
+          (constructionForEveryLiteralCompactSimpleGroup source G))))
+sameHPackageBidiMiddleForEveryLiteralGroup source G =
+  sameHPackageBidiMiddle
+    (constructionForEveryLiteralCompactSimpleGroup source G)
+
+sameHPackageBidiAllGroupCompilerLevel : ProofLevel
+sameHPackageBidiAllGroupCompilerLevel = machineChecked
+
 directH5ClassificationCompilerLevel : ProofLevel
 directH5ClassificationCompilerLevel =
   Groups.compactSimpleClassificationToParametricFamilyLevel

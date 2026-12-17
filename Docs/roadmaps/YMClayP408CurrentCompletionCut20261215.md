@@ -5426,3 +5426,9 @@ Wilson presentation, and the same-OS spectrum authority.  Therefore the
 promotion flags remain false and the remaining gap is still analytic source
 inhabitation, not terminal BIDI plumbing.
 
+The same projection is also exposed as
+`sameHPackageBidiMiddleForEveryLiteralGroup`, using the existing H5
+classification quantifier.  Thus all-group qualification is no longer a
+separate terminal-interface obligation; it reduces directly to the existing
+physical continuation field.
+
