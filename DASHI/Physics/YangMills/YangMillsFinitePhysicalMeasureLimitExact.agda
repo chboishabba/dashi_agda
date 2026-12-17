@@ -18,7 +18,7 @@ open import Agda.Builtin.Equality using (_≡_; refl)
 open import Relation.Binary.PropositionalEquality using (subst; sym)
 
 open import DASHI.Foundations.RealAnalysisAxioms using
-  (ℝ; 0ℝ; 1ℝ; _+ℝ_; _*ℝ_; _≤ℝ_)
+  (ℝ; 0ℝ; 1ℝ; absℝ; _+ℝ_; _-ℝ_; _*ℝ_; _≤ℝ_)
 open import DASHI.Physics.YangMills.CompactLieProofLevel
 
 import DASHI.Physics.YangMills.BalabanRealSequenceLimitByVanishingErrorExact as Seq
@@ -276,6 +276,55 @@ finiteExpectationPositive
     (finiteMeasure family cutoff) (integrationLaws family cutoff)
     (partitionNonzero family cutoff) observable nonnegative
 
+------------------------------------------------------------------------
+-- PHYSICAL SELECTED-TAIL WITNESS
+--
+-- The legacy carrier below defines a selected value through an abstract
+-- sequence-limit authority.  This record is the actual missing physical
+-- input: it supplies a target, a cutoff-uniform error majorant, and the
+-- vanishing of that majorant for each selected observable.  The convergence
+-- theorem is then derived from the repository's error-to-limit principle;
+-- it is not reflexivity on an arbitrary selected limit.
+------------------------------------------------------------------------
+
+record PhysicalSelectedTailWitness
+    {Configuration sequenceLimit limitLaws quotient division}
+    (family : FinitePhysicalNormalizedFamily
+      Configuration {sequenceLimit = sequenceLimit}
+      limitLaws quotient division) : Set₁ where
+  field
+    target : (Configuration → ℝ) → ℝ
+    error : (Configuration → ℝ) → Nat → ℝ
+
+    errorBound : ∀ observable cutoff →
+      absℝ
+        (target observable -ℝ finiteExpectation family cutoff observable)
+      ≤ℝ error observable cutoff
+
+    errorVanishes : ∀ observable →
+      Seq.Vanishes sequenceLimit (error observable)
+
+open PhysicalSelectedTailWitness public
+
+physicalSelectedTailConverges :
+  ∀ {Configuration sequenceLimit limitLaws quotient division}
+    {family : FinitePhysicalNormalizedFamily
+      Configuration {sequenceLimit = sequenceLimit}
+      limitLaws quotient division}
+    (witness : PhysicalSelectedTailWitness family)
+    observable →
+  RealLimit.Converges sequenceLimit
+    (λ cutoff → finiteExpectation family cutoff observable)
+    (target witness observable)
+physicalSelectedTailConverges witness observable =
+  Seq.limitFromVanishingError
+    sequenceLimit
+    (λ cutoff → finiteExpectation family cutoff observable)
+    (target witness observable)
+    (error witness observable)
+    (errorBound witness observable)
+    (errorVanishes witness observable)
+
 limitExpectation :
   ∀ {Configuration sequenceLimit limitLaws quotient division} →
   FinitePhysicalNormalizedFamily
@@ -323,6 +372,36 @@ asCylinderLimitData
       finiteExpectationPositive family
   ; selectedConverges =
       λ observable → refl
+  }
+
+-- Direct consumer surface for a genuine same-family tail certificate.  This
+-- keeps the legacy carrier available for historical callers while ensuring
+-- new physical-limit callers use the supplied target rather than an
+-- unconstrained sequence-limit value.
+asPhysicalTailCylinderLimitData :
+  ∀ {Configuration sequenceLimit limitLaws quotient division}
+    {family : FinitePhysicalNormalizedFamily
+      Configuration {sequenceLimit = sequenceLimit} limitLaws quotient division}
+    (witness : PhysicalSelectedTailWitness family) →
+  Cylinder.ScalarCylinderExpectationLimitData
+    (Configuration → ℝ) ℝ
+    (RealLimit.canonicalCylinderAlgebra limitLaws)
+asPhysicalTailCylinderLimitData
+    {sequenceLimit = sequenceLimit} {limitLaws = limitLaws}
+    {family = family} witness = record
+  { zeroObservable = Finite.zeroObservable
+  ; oneObservable = Finite.oneObservable
+  ; addObservable = Finite.addObservable
+  ; scaleObservable = Finite.scaleObservable
+  ; Nonnegative = Finite.PointwiseNonnegative
+  ; finiteExpectation = finiteExpectation family
+  ; limitExpectation = target witness
+  ; finiteZero = finiteExpectationZero family
+  ; finiteOne = finiteExpectationOne family
+  ; finiteAdd = finiteExpectationAdd family
+  ; finiteScale = finiteExpectationScale family
+  ; finitePositive = finiteExpectationPositive family
+  ; selectedConverges = physicalSelectedTailConverges witness
   }
 
 continuumMeasure :
