@@ -1,0 +1,12 @@
+module DASHI.Mathematics.CrossPollination.PleccativeArithmeticEverything where
+
+-- Local acceptance root, no CI or new postulates. Stage dependencies
+-- individually under the usual 90-second bound before this aggregate.
+import DASHI.Mathematics.CrossPollination.PleccativeAssociativeCollapseExact
+import DASHI.Mathematics.CrossPollination.PleccativeTerminalArithmeticExact
+import DASHI.Mathematics.CrossPollination.PleccativeIntegralParityReflectionExact
+import DASHI.Mathematics.CrossPollination.PleccativeIntegralSourceBridgeExact
+import DASHI.Mathematics.CrossPollination.PleccativeTransportedDivisionLawsExact
+import DASHI.Mathematics.CrossPollination.LoewnerBishopDirectionalObserverExact
+import DASHI.Mathematics.CrossPollination.PleccativeTrialecticDivisionExact
+import DASHI.Mathematics.CrossPollination.PleccativeAntipodalRuleSpaceExact
