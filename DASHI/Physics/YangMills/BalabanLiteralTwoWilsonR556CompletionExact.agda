@@ -303,6 +303,8 @@ record LiteralTwoWilsonR415NativeFamily
         (R415.geometry (sourceAt cutoff left right))
       ≤ℝ Quarter.embedQ ringEmbedding Shell.quarter
 
+    orderReflection : RationalImageOrderReflection ringEmbedding
+
     physicalEnvelopeIsHalfPowerAtTime : ∀ cutoff left right →
       R451.physicalEnvelope
         (R415.physicalDecay (sourceAt cutoff left right))
@@ -470,8 +472,18 @@ asR556FromR415NativeFamily family = record
       timeTranslate family
   ; R556.IndexedSourceFirstWilsonCovarianceData.finiteWilsonCovarianceBelowConnectingShell =
       λ cutoff left right →
-        finiteCovarianceBelowCanonicalDyadicShellFromR415
-          family cutoff left right
+        reflectLessEqual (orderReflection family)
+          (subst
+            (λ upper →
+              Quarter.embedQ (ringEmbedding family)
+                (R278.connectedCovarianceMagnitude extension
+                  (Gram.measureSequence dataSet cutoff) left right)
+              ≤ℝ Quarter.embedQ (ringEmbedding family) upper)
+            (sym (DyadicShell.canonicalRootedShellExact
+              cutoff cutoff tt
+              (physicalDistance family left right)))
+            (finiteCovarianceBelowCanonicalDyadicShellFromR415
+              family cutoff left right))
   ; R556.IndexedSourceFirstWilsonCovarianceData.ConnectingClusterMeetsBothWilsonSupports =
       ConnectingClusterMeetsBothWilsonSupports family
   ; R556.IndexedSourceFirstWilsonCovarianceData.leftBounded =
