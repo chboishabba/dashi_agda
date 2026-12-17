@@ -196,6 +196,10 @@ def main() -> None:
         ROOT
         / "DASHI/Physics/YangMills/YangMillsH3ExactSelectedSpectrumRound580Exact.agda"
     ).read_text(encoding="utf-8")
+    shared_middle = (
+        ROOT
+        / "DASHI/Physics/YangMills/YMClayRouteSBidiSharedMiddleExact.agda"
+    ).read_text(encoding="utf-8")
     terminal = TerminalConsumer(
         indexed_p408_calibration=True,
         p33_same_object_weld=True,
@@ -215,6 +219,10 @@ def main() -> None:
     assert "indexedSpectrum" in round580
     assert "asEndpointH3" in round580
     assert "round580ExactSelectedSpectrumCompilerLevel" in round580
+    assert "routeSBidiSharedMiddle" in shared_middle
+    assert "forwardEdgeAcceptsSharedMiddle" in shared_middle
+    assert "backwardEdgeAcceptsSharedMiddle" in shared_middle
+    assert "routeSBidiPhysicalPromotion = false" in shared_middle
     assert terminal.compiler_ready
 
     # BIDI must preserve, rather than erase, each endpoint's requirements.
@@ -264,6 +272,7 @@ def main() -> None:
     print("OPEN: R556/WEXT physical carrier and literal Wilson presentation")
 
     print("PASS: Route-S BIDI middle preserves all endpoint requirements")
+    print("PASS: Agda shared-middle constructor projects to both terminal edges")
     print("PASS: finite same-carrier receipt does not discharge analytic gates")
     print("OPEN: same-carrier rational/real expectation triple weld")
     print("OPEN: uniform CMP116/Wilson localization")

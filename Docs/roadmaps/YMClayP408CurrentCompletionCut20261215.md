@@ -5251,3 +5251,19 @@ consumer-facing normalization of the existing quarter-dyadic source.
 The direct composite `asR556FromQuarterDyadicFamilyViaR415` now exposes the
 complete route to the existing R556 consumer in one term.
 
+## Route-S bidi shared middle — 17 December 2026
+
+`YMClayRouteSBidiSharedMiddleExact.agda` now records the normalized
+forward-edge/backward-edge intersection.  Its constructor preserves the
+original carrier and projects the exact forward and backward propositions; it
+does not weaken a tail theorem, manufacture CMP116 localization, or infer an
+OS transfer/spectrum identity.  The Python route audit checks these projections
+and the fail-closed physical promotion flag.
+
+The accompanying [Route-S bidi diagram](../diagrams/YMClayRouteSBidiSharedMiddle.svg)
+is a plain-language visual proof map.  It makes the completion condition
+explicit: populate the three red gates on the original Wilson witness—uniform
+CMP116/Wilson localization, same-family tail inhabitation, and OS
+transfer-spectrum identification—then the existing P.408 and H3 consumers
+compose.  This is a genuine boundary normalization, not a Clay promotion.
+
