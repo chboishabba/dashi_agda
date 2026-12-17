@@ -51,7 +51,7 @@ svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="820" view
 </defs>
 <rect width="1400" height="820" fill="#f7fafc"/>
 <text x="48" y="48" class="title">Route-S: one physical Wilson family must pass both terminal consumers</text>
-<text x="48" y="78" class="caption">Read left-to-right: one direct source/H2/H3 object supplies the middle; red items are still physical inputs.</text>
+<text x="48" y="78" class="caption">Read left-to-right: the real CMP119/H5 package now supplies the shared middle; the upstream continuation is still the source theorem.</text>
 
 {box(55, 145, 300, 205, "Forward edge", [
     "Original Wilson family", "same marked M+ε normalization", "CMP116 localization", "same-family tails"], "#e7f1fb")}
@@ -65,12 +65,12 @@ svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="820" view
 
 <text x="55" y="450" class="title">What is already paid</text>
 {box(55, 475, 400, 185, "Paid carrier facts", [
-    "finite Wilson insertion identities", "same-carrier rational/real rewrites", "R278 three-limit compiler on one Wilson carrier", "P.408/P.33 conditional welds"], "#e8f5e9")}
+    "finite Wilson insertion identities", "real CMP119/H5 BIDI weld", "same-carrier Wilson presentation + R278 limits", "same-H transfer/spectrum record", "P.408/P.33 conditional welds"], "#e8f5e9")}
 <text x="500" y="450" class="title">What is not paid by those receipts</text>
 {box(500, 475, 845, 245, "Remaining physical source gates", [
-    "1. Uniform CMP116/Wilson localization on the actual cutoff family", "2. Literal Wilson presentation on the same carrier", "   (R278 then supplies all three expectation limits)", "3. OS transfer-semigroup / matrix-element / overlap / physical-spectrum identification", "The direct source/H2 compiler joins these fields by refl."], "#fde8e8")}
+    "1. Construct the all-group CMP119/H5 continuation itself", "   (its physical package already supplies the three fields)", "2. Keep the real-family-to-literal endpoint identification same-object", "The real H5 BIDI weld joins the existing fields by refl."], "#fde8e8")}
 
-<text x="55" y="760" class="small">Source surface: YangMillsDirectSourceOSSelectedWilsonH2Exact.agda, scripts/check_ym_route_s_bidi_terminal_middle.py, and the roadmap. Red means open physical evidence.</text>
+<text x="55" y="760" class="small">Source surface: YangMillsClayCMP119CompactSimplePhysicalH5Exact.agda, scripts/check_ym_route_s_bidi_terminal_middle.py, and the roadmap. Red means upstream source construction.</text>
 </svg>
 '''
 

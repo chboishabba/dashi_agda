@@ -210,6 +210,10 @@ def main() -> None:
         ROOT
         / "DASHI/Physics/YangMills/YangMillsDirectSourceOSLiteralClayMaxCutExact.agda"
     ).read_text(encoding="utf-8")
+    real_h5 = (
+        ROOT
+        / "DASHI/Physics/YangMills/YangMillsClayCMP119CompactSimplePhysicalH5Exact.agda"
+    ).read_text(encoding="utf-8")
     terminal = TerminalConsumer(
         indexed_p408_calibration=True,
         p33_same_object_weld=True,
@@ -262,6 +266,9 @@ def main() -> None:
     assert "compiledRouteSBidiMiddle" in capstone
     assert "compiledRouteSPhysicalInputs" in capstone
     assert "directSourceOSLiteralClayBidiCompilerLevel = machineChecked" in capstone
+    assert "legacyGroupPhysicalBidiWeld" in real_h5
+    assert "legacyH5GroupPhysicalBidiWeld" in real_h5
+    assert "legacyH5GroupPhysicalBidiMiddle" in real_h5
     assert "routeSBidiPhysicalPromotion = false" in shared_middle
     assert terminal.compiler_ready
     boundary = (
@@ -332,6 +339,7 @@ def main() -> None:
     print("PASS: compact-simple H5 package projects directly into the shared BIDI middle")
     print("PASS: the H5 BIDI projection is quantified over every literal compact-simple group")
     print("PASS: the literal Clay capstone exposes the same BIDI middle to Route-S")
+    print("PASS: the actual real CMP119/H5 package supplies the BIDI weld and middle")
     print("PASS: finite same-carrier receipt does not discharge analytic gates")
     print("OPEN: uniform CMP116/Wilson localization")
     print("OPEN: same-carrier literal Wilson presentation; its R278 tail compiler is already wired")

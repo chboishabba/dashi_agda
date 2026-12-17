@@ -35,23 +35,23 @@ record RouteSBidiForward (Carrier : Set₂) : Set₃ where
     -- Structural carrier attachment.  This is not a fourth analytic gate:
     -- the literal rational/real expectation weld is part of inhabiting the
     -- same Wilson presentation whose thermodynamic tail is required below.
-    sameCarrierExpectationTripleWeld : Set₁
+    sameCarrierExpectationTripleWeld : Set₂
     sameCarrierExpectationTripleWeldWitness :
       sameCarrierExpectationTripleWeld
-    uniformCMP116WilsonLocalization : Set₁
+    uniformCMP116WilsonLocalization : Set₂
     uniformCMP116WilsonLocalizationWitness :
       uniformCMP116WilsonLocalization
-    sameFamilyTailConvergence : Set₁
+    sameFamilyTailConvergence : Set₂
     sameFamilyTailConvergenceWitness :
       sameFamilyTailConvergence
 
 record RouteSBidiBackward (Carrier : Set₂) : Set₃ where
   field
     carrier : Carrier
-    sameFamilyTailConvergence : Set₁
+    sameFamilyTailConvergence : Set₂
     sameFamilyTailConvergenceWitness :
       sameFamilyTailConvergence
-    transferSpectrumIdentification : Set₁
+    transferSpectrumIdentification : Set₂
     transferSpectrumIdentificationWitness :
       transferSpectrumIdentification
 
@@ -64,13 +64,13 @@ record RouteSBidiSharedMiddle
     carrierAgreement :
       RouteSBidiForward.carrier forward
       ≡ RouteSBidiBackward.carrier backward
-    sameCarrierExpectationTripleWeld : Set₁
+    sameCarrierExpectationTripleWeld : Set₂
     sameCarrierExpectationTripleWeldWitness :
       sameCarrierExpectationTripleWeld
-    uniformCMP116WilsonLocalization : Set₁
+    uniformCMP116WilsonLocalization : Set₂
     uniformCMP116WilsonLocalizationWitness :
       uniformCMP116WilsonLocalization
-    sameFamilyTail : Set₁
+    sameFamilyTail : Set₂
     sameFamilyTailWitness : sameFamilyTail
     tailAgreement :
       RouteSBidiForward.sameFamilyTailConvergence forward
@@ -80,7 +80,7 @@ record RouteSBidiSharedMiddle
         tailAgreement
         (RouteSBidiForward.sameFamilyTailConvergenceWitness forward)
       ≡ RouteSBidiBackward.sameFamilyTailConvergenceWitness backward
-    transferSpectrumIdentification : Set₁
+    transferSpectrumIdentification : Set₂
     transferSpectrumIdentificationWitness :
       transferSpectrumIdentification
 
@@ -129,16 +129,16 @@ record RouteSBidiBackwardAcceptance
 record RouteSSameHPhysicalWeld (Carrier : Set₂) : Set₃ where
   field
     carrier : Carrier
-    sameCarrierExpectationTripleWeld : Set₁
+    sameCarrierExpectationTripleWeld : Set₂
     sameCarrierExpectationTripleWeldWitness :
       sameCarrierExpectationTripleWeld
-    uniformCMP116WilsonLocalization : Set₁
+    uniformCMP116WilsonLocalization : Set₂
     uniformCMP116WilsonLocalizationWitness :
       uniformCMP116WilsonLocalization
-    sameFamilyTailConvergence : Set₁
+    sameFamilyTailConvergence : Set₂
     sameFamilyTailConvergenceWitness :
       sameFamilyTailConvergence
-    transferSpectrumIdentification : Set₁
+    transferSpectrumIdentification : Set₂
     transferSpectrumIdentificationWitness :
       transferSpectrumIdentification
 

@@ -43,15 +43,15 @@ import DASHI.Physics.YangMills.YangMillsDirectSourceOSSelectedWilsonH2Exact as H
 -- the Lean theorem.  The three propositions remain explicit and fail-closed.
 ------------------------------------------------------------------------
 
-record LiteralWilsonRouteSPhysicalInputs : Set₂ where
+record LiteralWilsonRouteSPhysicalInputs : Set₃ where
   field
-    FiniteLiteralWilsonClustering : Set₁
+    FiniteLiteralWilsonClustering : Set₂
     finiteLiteralWilsonClustering : FiniteLiteralWilsonClustering
 
-    ThreeLiteralWilsonExpectationLimits : Set₁
+    ThreeLiteralWilsonExpectationLimits : Set₂
     threeLiteralWilsonExpectationLimits : ThreeLiteralWilsonExpectationLimits
 
-    SameOSCorrelationIsContinuumCovariance : Set₁
+    SameOSCorrelationIsContinuumCovariance : Set₂
     sameOSCorrelationIsContinuumCovariance :
       SameOSCorrelationIsContinuumCovariance
 

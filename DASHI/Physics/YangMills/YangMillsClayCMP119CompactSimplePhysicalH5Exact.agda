@@ -39,6 +39,7 @@ import DASHI.Physics.YangMills.BalabanRealSequenceLimitByVanishingErrorExact as 
 import DASHI.Physics.YangMills.BalabanCanonicalRealLimitAlgebraExact as RealLimit
 import DASHI.Physics.YangMills.BalabanNormalizedExpectationConvergenceExact as Quotient
 import DASHI.Physics.YangMills.BalabanNormalizedCylinderExpectationLimitExact as Division
+import DASHI.Physics.YangMills.YMClayRouteSBidiSharedMiddleExact as Bidi
 
 record CMP119GroupPhysicalPackage
     (G X Configuration Position CurvaturePolynomial LocalOperator
@@ -142,6 +143,99 @@ record CMP119GroupPhysicalPackage
 
 open CMP119GroupPhysicalPackage public
 
+------------------------------------------------------------------------
+-- SAME-OBJECT BIDI WELD ON THE ACTUAL CMP119/H5 PACKAGE
+------------------------------------------------------------------------
+
+-- The legacy physical package is already the hyperfabric middle: its carrier
+-- owns the real selected Wilson presentation, the published CMP116 source,
+-- and the same reconstructed-H spectrum authority.  Keep those exact
+-- Set₂-valued records in the BIDI middle rather than projecting them to
+-- proposition-shaped shadows.
+legacyGroupPhysicalBidiWeld :
+  ∀ {G X Configuration Position CurvaturePolynomial LocalOperator
+      OPECoefficient StressTensor Hilbert Vector Hamiltonian Algebra
+      EuclideanAction Permutation Epsilon Witness LieElement GroupElement
+      sequenceLimit limitLaws quotient division S}
+    {h2 :
+      H2.CMP119DirectPhysicalH2
+        G X Configuration Position CurvaturePolynomial LocalOperator
+        OPECoefficient StressTensor Hilbert Vector Hamiltonian Algebra
+        EuclideanAction Permutation Epsilon Witness
+        {sequenceLimit = sequenceLimit}
+        limitLaws quotient division S}
+    (covarianceLaws : Cov.CanonicalRealCovarianceLimitLaws sequenceLimit)
+    {group : G}
+    {classifiedGroup : Compact.CompactSimpleLieGroup}
+    {quantitative :
+      Compact.QuantitativeCompactLiePackage
+        ℚ LieElement GroupElement classifiedGroup}
+    (package :
+      CMP119GroupPhysicalPackage
+        G X Configuration Position CurvaturePolynomial LocalOperator
+        OPECoefficient StressTensor Hilbert Vector Hamiltonian Algebra
+        EuclideanAction Permutation Epsilon Witness
+        LieElement GroupElement
+        {sequenceLimit = sequenceLimit}
+        limitLaws quotient division S h2 covarianceLaws group
+        classifiedGroup quantitative) →
+  Bidi.RouteSSameHPhysicalWeld
+    (CMP119GroupPhysicalPackage
+      G X Configuration Position CurvaturePolynomial LocalOperator
+      OPECoefficient StressTensor Hilbert Vector Hamiltonian Algebra
+      EuclideanAction Permutation Epsilon Witness
+      LieElement GroupElement
+      {sequenceLimit = sequenceLimit}
+      limitLaws quotient division S h2 covarianceLaws group
+      classifiedGroup quantitative)
+legacyGroupPhysicalBidiWeld {h2 = h2} covarianceLaws package = record
+  { Bidi.RouteSSameHPhysicalWeld.carrier = package
+  ; Bidi.RouteSSameHPhysicalWeld.sameCarrierExpectationTripleWeld =
+      CMP119GroupPhysicalPackage
+        G X Configuration Position CurvaturePolynomial LocalOperator
+        OPECoefficient StressTensor Hilbert Vector Hamiltonian Algebra
+        EuclideanAction Permutation Epsilon Witness
+        LieElement GroupElement
+        {sequenceLimit = sequenceLimit}
+        limitLaws quotient division S h2 covarianceLaws
+        group classifiedGroup quantitative
+  ; Bidi.RouteSSameHPhysicalWeld.sameCarrierExpectationTripleWeldWitness =
+      package
+  ; Bidi.RouteSSameHPhysicalWeld.uniformCMP116WilsonLocalization =
+      CMP116.PublishedCMP116DifferentiatedLocalization
+        (SourceScale package) (SourceVolume package)
+        (SourceRoot package) (SourceDirection' package) ℝ
+  ; Bidi.RouteSSameHPhysicalWeld.uniformCMP116WilsonLocalizationWitness =
+      publishedCMP116 package
+  ; Bidi.RouteSSameHPhysicalWeld.sameFamilyTailConvergence =
+      H2Wilson.CMP119RealSelectedWilsonPresentation
+        G X Configuration Position CurvaturePolynomial LocalOperator
+        OPECoefficient StressTensor Hilbert Hamiltonian Vector
+        (Loop package)
+        {sequenceLimit = sequenceLimit}
+        {limitLaws = limitLaws}
+        {quotient = quotient}
+        {division = division}
+        {S = S}
+        (H2.osInputs h2) covarianceLaws group
+        (RealGap.tests (realSelected package))
+  ; Bidi.RouteSSameHPhysicalWeld.sameFamilyTailConvergenceWitness =
+      selectedWilson package
+  ; Bidi.RouteSSameHPhysicalWeld.transferSpectrumIdentification =
+      H3.CMP119RealSameOSH3
+        G X Configuration Position CurvaturePolynomial LocalOperator
+        OPECoefficient StressTensor Hilbert Vector Hamiltonian Algebra
+        EuclideanAction Permutation Epsilon Witness
+        (SourceScale package) (SourceVolume package)
+        (SourceRoot package) (SourceDirection' package)
+        (SpectralObservable' package)
+        {sequenceLimit = sequenceLimit}
+        limitLaws quotient division S h2 covarianceLaws group
+        (publishedCMP116 package) (realSelected package)
+  ; Bidi.RouteSSameHPhysicalWeld.transferSpectrumIdentificationWitness =
+      sameOSH3 package
+  }
+
 record CMP119CompactSimplePhysicalH5
     (G X Configuration Position CurvaturePolynomial LocalOperator
      OPECoefficient StressTensor Hilbert Vector Hamiltonian Algebra
@@ -210,6 +304,63 @@ record CMP119CompactSimplePhysicalH5
         quantitative
 
 open CMP119CompactSimplePhysicalH5 public
+
+legacyH5GroupPhysicalBidiWeld :
+  ∀ {G X Configuration Position CurvaturePolynomial LocalOperator
+      OPECoefficient StressTensor Hilbert Vector Hamiltonian Algebra
+      EuclideanAction Permutation Epsilon Witness LieElement GroupElement
+      sequenceLimit limitLaws quotient division S h2 covarianceLaws}
+    (h5 :
+      CMP119CompactSimplePhysicalH5
+        G X Configuration Position CurvaturePolynomial LocalOperator
+        OPECoefficient StressTensor Hilbert Vector Hamiltonian Algebra
+        EuclideanAction Permutation Epsilon Witness
+        LieElement GroupElement
+        {sequenceLimit = sequenceLimit}
+        limitLaws quotient division S h2 covarianceLaws)
+    (group : G)
+    (quantitative :
+      Compact.QuantitativeCompactLiePackage
+        ℚ LieElement GroupElement (literalToClassified h5 group)) →
+  Bidi.RouteSSameHPhysicalWeld
+    (CMP119GroupPhysicalPackage
+      G X Configuration Position CurvaturePolynomial LocalOperator
+      OPECoefficient StressTensor Hilbert Vector Hamiltonian Algebra
+      EuclideanAction Permutation Epsilon Witness
+      LieElement GroupElement
+      {sequenceLimit = sequenceLimit}
+      limitLaws quotient division S h2 covarianceLaws
+      group (literalToClassified h5 group) quantitative)
+legacyH5GroupPhysicalBidiWeld h5 group quantitative =
+  legacyGroupPhysicalBidiWeld
+    covarianceLaws
+    (continuePhysicalPackage h5 group quantitative)
+
+legacyH5GroupPhysicalBidiMiddle :
+  ∀ {G X Configuration Position CurvaturePolynomial LocalOperator
+      OPECoefficient StressTensor Hilbert Vector Hamiltonian Algebra
+      EuclideanAction Permutation Epsilon Witness LieElement GroupElement
+      sequenceLimit limitLaws quotient division S h2 covarianceLaws}
+    (h5 :
+      CMP119CompactSimplePhysicalH5
+        G X Configuration Position CurvaturePolynomial LocalOperator
+        OPECoefficient StressTensor Hilbert Vector Hamiltonian Algebra
+        EuclideanAction Permutation Epsilon Witness
+        LieElement GroupElement
+        {sequenceLimit = sequenceLimit}
+        limitLaws quotient division S h2 covarianceLaws)
+    (group : G)
+    (quantitative :
+      Compact.QuantitativeCompactLiePackage
+        ℚ LieElement GroupElement (literalToClassified h5 group)) →
+  Bidi.RouteSBidiSharedMiddle
+    (Bidi.routeSSameHForward
+      (legacyH5GroupPhysicalBidiWeld h5 group quantitative))
+    (Bidi.routeSSameHBackward
+      (legacyH5GroupPhysicalBidiWeld h5 group quantitative))
+legacyH5GroupPhysicalBidiMiddle h5 group quantitative =
+  Bidi.routeSSameHSharedMiddle
+    (legacyH5GroupPhysicalBidiWeld h5 group quantitative)
 
 
 literalCompactSimple :

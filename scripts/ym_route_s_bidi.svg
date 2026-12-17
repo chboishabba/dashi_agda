@@ -12,7 +12,7 @@
 </defs>
 <rect width="1400" height="820" fill="#f7fafc"/>
 <text x="48" y="48" class="title">Route-S: one physical Wilson family must pass both terminal consumers</text>
-<text x="48" y="78" class="caption">Read left-to-right: one direct source/H2/H3 object supplies the middle; red items are still physical inputs.</text>
+<text x="48" y="78" class="caption">Read left-to-right: the real CMP119/H5 package now supplies the shared middle; the upstream continuation is still the source theorem.</text>
 
 <rect x="55" y="145" width="300" height="205" rx="14" fill="#e7f1fb" stroke="#243447" stroke-width="2"/>
 <text x="73" y="175" class="title">Forward edge</text>
@@ -43,17 +43,17 @@
 <rect x="55" y="475" width="400" height="185" rx="14" fill="#e8f5e9" stroke="#243447" stroke-width="2"/>
 <text x="73" y="505" class="title">Paid carrier facts</text>
 <text x="73" y="533" class="body">finite Wilson insertion identities</text>
-<text x="73" y="555" class="body">same-carrier rational/real rewrites</text>
-<text x="73" y="577" class="body">R278 three-limit compiler on one Wilson carrier</text>
-<text x="73" y="599" class="body">P.408/P.33 conditional welds</text>
+<text x="73" y="555" class="body">real CMP119/H5 BIDI weld</text>
+<text x="73" y="577" class="body">same-carrier Wilson presentation + R278 limits</text>
+<text x="73" y="599" class="body">same-H transfer/spectrum record</text>
+<text x="73" y="621" class="body">P.408/P.33 conditional welds</text>
 <text x="500" y="450" class="title">What is not paid by those receipts</text>
 <rect x="500" y="475" width="845" height="245" rx="14" fill="#fde8e8" stroke="#243447" stroke-width="2"/>
 <text x="518" y="505" class="title">Remaining physical source gates</text>
-<text x="518" y="533" class="body">1. Uniform CMP116/Wilson localization on the actual cutoff family</text>
-<text x="518" y="555" class="body">2. Literal Wilson presentation on the same carrier</text>
-<text x="518" y="577" class="body">   (R278 then supplies all three expectation limits)</text>
-<text x="518" y="599" class="body">3. OS transfer-semigroup / matrix-element / overlap / physical-spectrum identification</text>
-<text x="518" y="621" class="body">The direct source/H2 compiler joins these fields by refl.</text>
+<text x="518" y="533" class="body">1. Construct the all-group CMP119/H5 continuation itself</text>
+<text x="518" y="555" class="body">   (its physical package already supplies the three fields)</text>
+<text x="518" y="577" class="body">2. Keep the real-family-to-literal endpoint identification same-object</text>
+<text x="518" y="599" class="body">The real H5 BIDI weld joins the existing fields by refl.</text>
 
-<text x="55" y="760" class="small">Source surface: YangMillsDirectSourceOSSelectedWilsonH2Exact.agda, scripts/check_ym_route_s_bidi_terminal_middle.py, and the roadmap. Red means open physical evidence.</text>
+<text x="55" y="760" class="small">Source surface: YangMillsClayCMP119CompactSimplePhysicalH5Exact.agda, scripts/check_ym_route_s_bidi_terminal_middle.py, and the roadmap. Red means upstream source construction.</text>
 </svg>

@@ -5439,3 +5439,19 @@ Clay input record and the Route-S terminal consumer cannot silently select
 different Wilson/H3 families.  This is the final terminal composition weld;
 it leaves only construction of the upstream physical continuation itself.
 
+### Real CMP119/H5 BIDI weld — 18 December 2026
+
+The upstream audit found a stronger existing owner than the rational direct
+wrapper: `YangMillsClayCMP119CompactSimplePhysicalH5Exact.agda` carries the
+actual real CMP119 package with its published CMP116 source, same-family
+Wilson presentation, and same reconstructed-H H3 record.  The BIDI surface
+was widened to retain these `Set₂` proof-bearing records, and
+`legacyGroupPhysicalBidiWeld` / `legacyH5GroupPhysicalBidiMiddle` now project
+that exact package into the shared middle.  The joins are reflexive and use
+the package's own carrier, so this is a genuine same-object construction, not
+another rational-to-real adapter.
+
+This closes the shared-middle construction on the existing real H5 owner.
+The H5 continuation object itself remains the upstream physical input; no
+claim is made that its analytic fields were manufactured by this projection.
+
