@@ -3494,3 +3494,12 @@ edge. Work should therefore target the source producer directly; finite
 regressions remain guards against direction and normalization errors, not
 substitutes for its cutoff-uniform proof.
 
+The finite source calculation is now exercised by
+[`check_ym_p408_original_wilson_p0_source.py`](../../scripts/check_ym_p408_original_wilson_p0_source.py).
+It verifies the actual symmetric Wilson geometry
+`K_t = exp(t O / 2) K exp(t O / 2)`, including both endpoint terms and every
+interior insertion, then uses one normalized transfer state for the signed
+moving mark and its singular-Gram Moore--Penrose cost.  The P.33 floor is
+applied to that same finite witness.  This closes the finite source algebra
+test; it does not promote the interacting cutoff-uniform Haar estimate.
+
