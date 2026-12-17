@@ -5775,3 +5775,13 @@ fixed 3-to-1 owner cannot be reindexed by notation: its source carrier and
 R445 parameterization are fixed. The all-cutoff cluster-tail/native-marginal
 identity remains the exact next implementation target.
 
+The subsequent source audit tightens this wording: the all-cutoff algebraic
+identity itself is already present.  `YMClayE1OriginalDyadicRefinementSourceExact.agda`
+proves `actualDyadicCrossNumeratorFactor` for every native dyadic refinement,
+and `YMClayE1NativeCenteredRefinementApplicationExact.agda` proves
+`iteratedCrossIsNativeCenteredCross`, identifying compatible iterated Wilson
+tests with `Center.nativeCross` on the same carrier.  Therefore no duplicate
+identity or R445 reindexing adapter should be added.  The unpaid theorem is
+the quantitative, cutoff/volume-uniform cluster-tail bound on that exact
+centered expression, followed by the already-existing Cauchy compiler.
+
