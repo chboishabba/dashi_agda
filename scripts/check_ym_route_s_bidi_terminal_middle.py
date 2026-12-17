@@ -36,6 +36,10 @@ class BackwardEdge:
     exact_wilson_matrix_element: bool
     selected_overlap_cyclicity: bool
     physical_spectrum_completeness: bool
+    # A standard OS theorem may discharge the four H3 fields as one
+    # same-H transfer/spectrum authority.  Keep this compressed route visible
+    # so the audit does not over-count equivalent terminal obligations.
+    same_h_transfer_spectrum_authority: bool
 
 
 @dataclass(frozen=True)
@@ -113,10 +117,13 @@ def reverse_solve(forward: ForwardEdge, backward: BackwardEdge) -> BidiMiddle:
             and backward.same_family_tail_convergence
         ),
         os_transfer_spectrum_identification=(
-            backward.transfer_semigroup_realization
-            and backward.exact_wilson_matrix_element
-            and backward.selected_overlap_cyclicity
-            and backward.physical_spectrum_completeness
+            backward.same_h_transfer_spectrum_authority
+            or (
+                backward.transfer_semigroup_realization
+                and backward.exact_wilson_matrix_element
+                and backward.selected_overlap_cyclicity
+                and backward.physical_spectrum_completeness
+            )
         ),
     )
 
@@ -136,6 +143,7 @@ def main() -> None:
         exact_wilson_matrix_element=False,
         selected_overlap_cyclicity=False,
         physical_spectrum_completeness=False,
+        same_h_transfer_spectrum_authority=False,
     )
     middle = reverse_solve(forward, backward)
 
@@ -159,21 +167,38 @@ def main() -> None:
         and backward.same_family_tail_convergence
     )
     assert middle.os_transfer_spectrum_identification == (
-        backward.transfer_semigroup_realization
-        and backward.exact_wilson_matrix_element
-        and backward.selected_overlap_cyclicity
-        and backward.physical_spectrum_completeness
+        backward.same_h_transfer_spectrum_authority
+        or (
+            backward.transfer_semigroup_realization
+            and backward.exact_wilson_matrix_element
+            and backward.selected_overlap_cyclicity
+            and backward.physical_spectrum_completeness
+        )
     )
+
+    # The compressed standard-OS route is a genuine alternative, not a new
+    # scalar adapter: it still has to be indexed by the same Wilson family.
+    same_h_authority = BackwardEdge(
+        same_family_tail_convergence=True,
+        transfer_semigroup_realization=False,
+        exact_wilson_matrix_element=False,
+        selected_overlap_cyclicity=False,
+        physical_spectrum_completeness=False,
+        same_h_transfer_spectrum_authority=True,
+    )
+    compressed = reverse_solve(
+        ForwardEdge(True, True, True, True), same_h_authority
+    )
+    assert compressed.os_transfer_spectrum_identification
+    assert compressed.accepted
+    print("PASS: one same-H OS authority can replace four duplicated H3 leaves")
 
     print("PASS: Route-S BIDI middle preserves all endpoint requirements")
     print("PASS: finite same-carrier receipt does not discharge analytic gates")
     print("OPEN: same-carrier rational/real expectation triple weld")
     print("OPEN: uniform CMP116/Wilson localization")
     print("OPEN: same-family thermodynamic/continuum tail convergence")
-    print("OPEN: OS transfer semigroup realization")
-    print("OPEN: exact Wilson matrix-element identity")
-    print("OPEN: selected overlap/cyclicity")
-    print("OPEN: physical-sector spectrum completeness")
+    print("OPEN: one same-H OS transfer/spectrum authority (or its four explicit H3 fields)")
 
 
 if __name__ == "__main__":
