@@ -25,7 +25,7 @@
 <text x="568" y="183" class="body">one indexed cutoff family</text>
 <text x="568" y="205" class="body">same carrier and observables</text>
 <text x="568" y="227" class="body">same normalization and marks</text>
-<text x="568" y="249" class="body">accepts both endpoint edges</text>
+<text x="568" y="249" class="body">carries both proof witnesses</text>
 <text x="568" y="271" class="body">no scalar relabelling</text>
 <rect x="1045" y="145" width="300" height="205" rx="14" fill="#e7f1fb" stroke="#243447" stroke-width="2"/>
 <text x="1063" y="175" class="title">Backward edge</text>

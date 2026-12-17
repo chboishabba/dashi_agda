@@ -114,9 +114,9 @@ left-hand estimate
 `grossMargin * D - residual <= mᵀ C† m` on the moving marked witness. The
 adapter is a formal composition weld, not a physical promotion.
 
-## Three-coordinate analytic hyperfabric — 17 December 2026
+## Historical four-coordinate hyperfabric — superseded 17 December 2026
 
-The Route-S BIDI audit is now normalized around four analytic coordinates,
+The earlier Route-S BIDI audit temporarily counted four coordinates,
 not three: the rational/real same-carrier expectation triple is a prerequisite
 for the physical covariance weld, while the remaining three coordinates are
 the two endpoint obligations and their shared OS consumer.
@@ -142,12 +142,16 @@ applicability, the uniform source envelope, and the physical decay calibration
 as inputs. `YangMillsClayCMP119CoreSemigroupH3Exact` still takes the transfer,
 matrix-element, cyclic-overlap, and physical-spectrum fields as one H3 record.
 
-Therefore the current hyperfabric has no sound constructor for any of the
+Therefore that historical hyperfabric has no sound constructor for any of the
 three user-level analytic coordinates. The finite-family and bounded-moment
 receipts are upstream support, not a same-family tail theorem; the configured
 dyadic tail arithmetic is a reduction after the physical boundary/continuum
 estimates are supplied; and the H3 record is a terminal consumer, not an OS
-identification theorem. This is a controlled open state, not a promotion.
+identification theorem. The later three-gate normalization below supersedes
+the count: the expectation-triple weld is structural attachment to the
+literal Wilson presentation, while the analytic gates are localization,
+same-family tail convergence, and OS transfer-spectrum identification. This
+is a controlled open state, not a promotion.
 
 ## Newer P.408 owner audit — 16 December 2026
 
@@ -5310,4 +5314,19 @@ constructor still requires the carrier weld and exact carrier/tail equalities,
 and `routeSBidiPhysicalPromotion` remains false.  R278 remains the compiler
 for expectation limits after the exact carrier is inhabited; it does not
 inhabit the Wilson source, CMP116 localization, or OS authority.
+
+### Shared-middle soundness repair — 18 December 2026
+
+The first version of `YMClayRouteSBidiSharedMiddleExact.agda` stored the edge
+requirements only as `Set`-valued proposition types.  That allowed the
+constructor to project a type while carrying no inhabitant, so it was not yet
+an accepting BIDI middle.  The surface now carries explicit witnesses for the
+carrier weld, CMP116 localization, same-family tail, and transfer-spectrum
+identification; its forward/backward projections return typed acceptance
+records containing those witnesses.  The carrier universe was widened to
+`Set₁` so the existing proof-bearing Wilson/H3 records can be used as carriers.
+
+This repairs a genuine formal defect in the intermediate object.  It does not
+invent any of the three physical witnesses: the promotion flag remains false
+and the executable audit still reports the same three analytic gates open.
 

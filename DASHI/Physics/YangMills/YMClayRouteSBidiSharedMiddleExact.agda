@@ -23,47 +23,94 @@ module DASHI.Physics.YangMills.YMClayRouteSBidiSharedMiddleExact where
 open import Agda.Builtin.Bool using (Bool; false; true)
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import Data.Product using (_×_; _,_)
-open import Relation.Binary.PropositionalEquality using (subst)
+open import Relation.Binary.PropositionalEquality using (subst; sym)
 open import DASHI.Physics.YangMills.CompactLieProofLevel
 
-record RouteSBidiForward (Carrier : Set) : Set₁ where
+record RouteSBidiForward (Carrier : Set₁) : Set₂ where
   field
     carrier : Carrier
     -- Structural carrier attachment.  This is not a fourth analytic gate:
     -- the literal rational/real expectation weld is part of inhabiting the
     -- same Wilson presentation whose thermodynamic tail is required below.
-    sameCarrierExpectationTripleWeld : Set
-    uniformCMP116WilsonLocalization : Set
-    sameFamilyTailConvergence : Set
+    sameCarrierExpectationTripleWeld : Set₁
+    sameCarrierExpectationTripleWeldWitness :
+      sameCarrierExpectationTripleWeld
+    uniformCMP116WilsonLocalization : Set₁
+    uniformCMP116WilsonLocalizationWitness :
+      uniformCMP116WilsonLocalization
+    sameFamilyTailConvergence : Set₁
+    sameFamilyTailConvergenceWitness :
+      sameFamilyTailConvergence
 
-record RouteSBidiBackward (Carrier : Set) : Set₁ where
+record RouteSBidiBackward (Carrier : Set₁) : Set₂ where
   field
     carrier : Carrier
-    sameFamilyTailConvergence : Set
-    transferSpectrumIdentification : Set
+    sameFamilyTailConvergence : Set₁
+    sameFamilyTailConvergenceWitness :
+      sameFamilyTailConvergence
+    transferSpectrumIdentification : Set₁
+    transferSpectrumIdentificationWitness :
+      transferSpectrumIdentification
 
 record RouteSBidiSharedMiddle
-    {Carrier : Set}
+    {Carrier : Set₁}
     (forward : RouteSBidiForward Carrier)
-    (backward : RouteSBidiBackward Carrier) : Set₁ where
+    (backward : RouteSBidiBackward Carrier) : Set₂ where
   field
     carrier : Carrier
     carrierAgreement :
       RouteSBidiForward.carrier forward
       ≡ RouteSBidiBackward.carrier backward
-    sameCarrierExpectationTripleWeld : Set
-    uniformCMP116WilsonLocalization : Set
-    sameFamilyTail : Set
+    sameCarrierExpectationTripleWeld : Set₁
+    sameCarrierExpectationTripleWeldWitness :
+      sameCarrierExpectationTripleWeld
+    uniformCMP116WilsonLocalization : Set₁
+    uniformCMP116WilsonLocalizationWitness :
+      uniformCMP116WilsonLocalization
+    sameFamilyTail : Set₁
+    sameFamilyTailWitness : sameFamilyTail
     tailAgreement :
       RouteSBidiForward.sameFamilyTailConvergence forward
       ≡ RouteSBidiBackward.sameFamilyTailConvergence backward
-    transferSpectrumIdentification : Set
+    transferSpectrumIdentification : Set₁
+    transferSpectrumIdentificationWitness :
+      transferSpectrumIdentification
+
+record RouteSBidiForwardAcceptance
+    {Carrier : Set₁}
+    (forward : RouteSBidiForward Carrier)
+    (backward : RouteSBidiBackward Carrier)
+    (middle : RouteSBidiSharedMiddle forward backward) : Set₂ where
+  field
+    carrierMatches :
+      RouteSBidiForward.carrier forward
+      ≡ RouteSBidiSharedMiddle.carrier middle
+    expectationTripleWitness :
+      RouteSBidiForward.sameCarrierExpectationTripleWeld forward
+    localizationWitness :
+      RouteSBidiForward.uniformCMP116WilsonLocalization forward
+    tailWitness :
+      RouteSBidiForward.sameFamilyTailConvergence forward
+
+record RouteSBidiBackwardAcceptance
+    {Carrier : Set₁}
+    (forward : RouteSBidiForward Carrier)
+    (backward : RouteSBidiBackward Carrier)
+    (middle : RouteSBidiSharedMiddle forward backward) : Set₂ where
+  field
+    carrierMatches :
+      RouteSBidiBackward.carrier backward
+      ≡ RouteSBidiSharedMiddle.carrier middle
+    tailWitness :
+      RouteSBidiBackward.sameFamilyTailConvergence backward
+    transferSpectrumWitness :
+      RouteSBidiBackward.transferSpectrumIdentification backward
 
 -- Reverse-solve the two endpoint requirements into one typed middle.  The
 -- equality is intentionally explicit: a tail theorem on another carrier is
 -- not silently accepted as a same-family limit theorem.
 routeSBidiSharedMiddle :
-  ∀ {Carrier : Set} →
+  ∀ {Carrier : Set₁} →
   (forward : RouteSBidiForward Carrier) →
   (backward : RouteSBidiBackward Carrier) →
   RouteSBidiForward.carrier forward ≡ RouteSBidiBackward.carrier backward →
@@ -76,51 +123,61 @@ routeSBidiSharedMiddle forward backward carrierAgreement tailAgreement = record
   ; RouteSBidiSharedMiddle.carrierAgreement = carrierAgreement
   ; RouteSBidiSharedMiddle.sameCarrierExpectationTripleWeld =
       RouteSBidiForward.sameCarrierExpectationTripleWeld forward
+  ; RouteSBidiSharedMiddle.sameCarrierExpectationTripleWeldWitness =
+      RouteSBidiForward.sameCarrierExpectationTripleWeldWitness forward
   ; RouteSBidiSharedMiddle.uniformCMP116WilsonLocalization =
       RouteSBidiForward.uniformCMP116WilsonLocalization forward
+  ; RouteSBidiSharedMiddle.uniformCMP116WilsonLocalizationWitness =
+      RouteSBidiForward.uniformCMP116WilsonLocalizationWitness forward
   ; RouteSBidiSharedMiddle.sameFamilyTail =
       RouteSBidiForward.sameFamilyTailConvergence forward
+  ; RouteSBidiSharedMiddle.sameFamilyTailWitness =
+      RouteSBidiForward.sameFamilyTailConvergenceWitness forward
   ; RouteSBidiSharedMiddle.tailAgreement = tailAgreement
   ; RouteSBidiSharedMiddle.transferSpectrumIdentification =
       RouteSBidiBackward.transferSpectrumIdentification backward
+  ; RouteSBidiSharedMiddle.transferSpectrumIdentificationWitness =
+      RouteSBidiBackward.transferSpectrumIdentificationWitness backward
   }
 
--- These projections are the two endpoint acceptors.  They deliberately return
--- the original propositions, rather than a Boolean status or a weaker proxy.
+-- These projections are the two endpoint acceptors.  They carry the original
+-- proof witnesses, rather than merely returning proposition types, a Boolean
+-- status, or a weaker proxy.
 forwardEdgeAcceptsSharedMiddle :
-  ∀ {Carrier : Set}
+  ∀ {Carrier : Set₁}
   (forward : RouteSBidiForward Carrier) →
   (backward : RouteSBidiBackward Carrier) →
   (middle : RouteSBidiSharedMiddle forward backward) →
-  RouteSBidiForward.carrier forward
-    ≡ RouteSBidiSharedMiddle.carrier middle ×
-  RouteSBidiForward.sameCarrierExpectationTripleWeld forward ×
-  RouteSBidiForward.uniformCMP116WilsonLocalization forward ×
-  RouteSBidiForward.sameFamilyTailConvergence forward
-forwardEdgeAcceptsSharedMiddle forward backward middle =
-  refl ,
-  RouteSBidiForward.sameCarrierExpectationTripleWeld forward ,
-  RouteSBidiForward.uniformCMP116WilsonLocalization forward ,
-  RouteSBidiSharedMiddle.sameFamilyTail middle
+  RouteSBidiForwardAcceptance forward backward middle
+forwardEdgeAcceptsSharedMiddle forward backward middle = record
+  { RouteSBidiForwardAcceptance.carrierMatches = refl
+  ; RouteSBidiForwardAcceptance.expectationTripleWitness =
+      RouteSBidiSharedMiddle.sameCarrierExpectationTripleWeldWitness middle
+  ; RouteSBidiForwardAcceptance.localizationWitness =
+      RouteSBidiSharedMiddle.uniformCMP116WilsonLocalizationWitness middle
+  ; RouteSBidiForwardAcceptance.tailWitness =
+      RouteSBidiSharedMiddle.sameFamilyTailWitness middle
+  }
 
 backwardEdgeAcceptsSharedMiddle :
-  ∀ {Carrier : Set}
+  ∀ {Carrier : Set₁}
   (forward : RouteSBidiForward Carrier) →
   (backward : RouteSBidiBackward Carrier) →
   (middle : RouteSBidiSharedMiddle forward backward) →
-  RouteSBidiBackward.carrier backward
-    ≡ RouteSBidiSharedMiddle.carrier middle ×
-  RouteSBidiBackward.sameFamilyTailConvergence backward ×
-  RouteSBidiBackward.transferSpectrumIdentification backward
-backwardEdgeAcceptsSharedMiddle forward backward middle =
-  sym (RouteSBidiSharedMiddle.carrierAgreement middle) ,
-  subst (λ tail → tail)
-    (RouteSBidiSharedMiddle.tailAgreement middle)
-    (RouteSBidiSharedMiddle.sameFamilyTail middle) ,
-  RouteSBidiSharedMiddle.transferSpectrumIdentification middle
+  RouteSBidiBackwardAcceptance forward backward middle
+backwardEdgeAcceptsSharedMiddle forward backward middle = record
+  { RouteSBidiBackwardAcceptance.carrierMatches =
+      sym (RouteSBidiSharedMiddle.carrierAgreement middle)
+  ; RouteSBidiBackwardAcceptance.tailWitness =
+      subst (λ tail → tail)
+        (RouteSBidiSharedMiddle.tailAgreement middle)
+        (RouteSBidiSharedMiddle.sameFamilyTailWitness middle)
+  ; RouteSBidiBackwardAcceptance.transferSpectrumWitness =
+      RouteSBidiSharedMiddle.transferSpectrumIdentificationWitness middle
+  }
 
 routeSBidiSharedMiddlePreservesCarrier :
-  ∀ {Carrier : Set}
+  ∀ {Carrier : Set₁}
   (forward : RouteSBidiForward Carrier)
   (backward : RouteSBidiBackward Carrier) →
   RouteSBidiForward.carrier forward ≡ RouteSBidiBackward.carrier backward →

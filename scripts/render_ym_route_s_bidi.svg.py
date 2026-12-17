@@ -56,7 +56,7 @@ svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="820" view
 {box(55, 145, 300, 205, "Forward edge", [
     "Original Wilson family", "same marked M+ε normalization", "CMP116 localization", "same-family tails"], "#e7f1fb")}
 {box(550, 125, 315, 250, "Shared BIDI middle", [
-    "one indexed cutoff family", "same carrier and observables", "same normalization and marks", "accepts both endpoint edges", "no scalar relabelling"], "#fff4d6")}
+    "one indexed cutoff family", "same carrier and observables", "same normalization and marks", "carries both proof witnesses", "no scalar relabelling"], "#fff4d6")}
 {box(1045, 145, 300, 205, "Backward edge", [
     "same transfer family", "OS semigroup meaning", "Wilson matrix element", "cyclic overlap + completeness"], "#e7f1fb")}
 

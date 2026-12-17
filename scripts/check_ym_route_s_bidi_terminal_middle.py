@@ -222,6 +222,12 @@ def main() -> None:
     assert "tailAgreement" in shared_middle
     assert "forwardEdgeAcceptsSharedMiddle" in shared_middle
     assert "backwardEdgeAcceptsSharedMiddle" in shared_middle
+    assert "sameCarrierExpectationTripleWeldWitness" in shared_middle
+    assert "uniformCMP116WilsonLocalizationWitness" in shared_middle
+    assert "sameFamilyTailWitness" in shared_middle
+    assert "transferSpectrumIdentificationWitness" in shared_middle
+    assert "RouteSBidiForwardAcceptance" in shared_middle
+    assert "RouteSBidiBackwardAcceptance" in shared_middle
     assert "routeSBidiPhysicalPromotion = false" in shared_middle
     assert terminal.compiler_ready
 
@@ -272,7 +278,7 @@ def main() -> None:
     print("OPEN: R556/WEXT physical carrier and literal Wilson presentation")
 
     print("PASS: Route-S BIDI middle preserves all endpoint requirements")
-    print("PASS: Agda shared-middle constructor projects to both terminal edges")
+    print("PASS: Agda shared-middle constructor carries proof witnesses to both terminal edges")
     print("PASS: finite same-carrier receipt does not discharge analytic gates")
     print("OPEN: uniform CMP116/Wilson localization")
     print("OPEN: same-family literal Wilson tail/presentation (includes the scalar weld)")
