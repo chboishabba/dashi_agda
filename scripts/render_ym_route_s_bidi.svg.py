@@ -50,27 +50,27 @@ svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="820" view
   </style>
 </defs>
 <rect width="1400" height="820" fill="#f7fafc"/>
-<text x="48" y="48" class="title">P.408/P.33: one original-Wilson producer must pass both consumers</text>
-<text x="48" y="78" class="caption">The shared middle is already wired. The remaining work is one cutoff-uniform source operator on the same moving Wilson witness, not three independent adapters.</text>
+<text x="48" y="48" class="title">Route-S: one Wilson family must pass both consumers</text>
+<text x="48" y="78" class="caption">The middle is already wired. Three analytic gates must be inhabited on the same cutoff-indexed physical family.</text>
 
 {box(55, 145, 300, 205, "Forward edge", [
-    "Original Wilson transfer", "complete endpoint + interior score", "CMP116 / physical tangent", "same marked M+ε normalization"], "#e7f1fb")}
+    "original Wilson family", "uniform CMP116 localization", "physical source response", "same normalization and marks"], "#e7f1fb")}
 {box(550, 125, 315, 250, "Shared BIDI middle", [
     "one indexed cutoff family", "same carrier and observables", "same normalization and marks", "carries both proof witnesses", "projects to Route-S P0"], "#fff4d6")}
 {box(1045, 145, 300, 205, "Backward edge", [
-    "same physical tangent", "P.33/Hodge floor", "Fisher = Wilson Hessian", "Gram / OS terminal consumer"], "#e7f1fb")}
+    "same-family tails", "OS transfer semigroup", "Wilson matrix element", "overlap / spectrum identity"], "#e7f1fb")}
 
 {arrow(355, 245, 550, 245, "physical producer", "#b23a48")}
 {arrow(865, 245, 1045, 245, "same-object receiver", "#b23a48")}
 
 <text x="55" y="450" class="title">What is already paid</text>
 {box(55, 475, 400, 185, "Paid middle facts", [
-    "finite endpoint/interior insertion", "same-carrier BIDI weld", "P.33/Hessian → Gram compiler", "Perron/Fisher algebra", "OS/H3 terminal compiler"], "#e8f5e9")}
+    "finite Wilson insertion algebra", "same-carrier BIDI weld", "tail-witness equality", "P.33 / Gram compiler", "OS/H3 terminal compiler"], "#e8f5e9")}
 <text x="500" y="450" class="title">What is not paid by those receipts</text>
 {box(500, 475, 845, 245, "One remaining source producer", [
-    "1. Wilson insertion → selected physical tangent, uniformly in cutoff", "2. Same tangent → P.33/Hodge field and Hessian floor", "3. Fisher/Hessian response = literal Wilson Gram response", "4. Signed reserve: gross·(M+ε) − residual ≤ mᵀC†m", "All four retain the same state, marks, normalization, and group family."], "#fde8e8")}
+    "1. CMP116/Wilson localization, uniform in cutoff", "2. finite-volume → thermodynamic → continuum tails", "3. same-OS transfer / matrix-element / spectrum identity", "All three retain the same state, marks, normalization, and group family."], "#fde8e8")}
 
-<text x="55" y="760" class="small">Source surface: BalabanP408WilsonFeatureGramIdentificationExact.agda, BalabanP408OriginalWilsonRealMarkedCarrierExact.agda, and the roadmap. Red means the physical producer is still uninhabited.</text>
+<text x="55" y="760" class="small">Source surface: YMClayRouteSBidiSharedMiddleExact.agda, the Route-S boundary, and the canonical roadmap. Red means the physical producer is still uninhabited.</text>
 </svg>
 '''
 
