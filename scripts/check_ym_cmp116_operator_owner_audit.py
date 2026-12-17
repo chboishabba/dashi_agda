@@ -38,6 +38,9 @@ r415 = read(
 r556 = read(
     "DASHI/Physics/YangMills/YangMillsSourceFirstWilsonCovarianceExact.agda"
 )
+r556_native = read(
+    "DASHI/Physics/YangMills/BalabanLiteralTwoWilsonR556CompletionExact.agda"
+)
 p408_gram = read(
     "DASHI/Physics/YangMills/BalabanP408WilsonFeatureGramIdentificationExact.agda"
 )
@@ -176,6 +179,10 @@ require(r415, "literalTwoWilsonR415SameFamilyCompilerLevel")
 require(r556, "indexedAsContinuumClustering")
 require(r556, "R278.selectedConnectedCovarianceMagnitudeConverges")
 require(r556, "sameFamilyCovarianceConvergenceCompilerLevel")
+require(r556_native, "record LiteralTwoWilsonR415NativeFamily")
+require(r556_native, "finiteCovarianceBelowCanonicalDyadicShellFromR415")
+require(r556_native, "asR556FromR415NativeFamily")
+require(r556_native, "r415NativeFamilySameCarrierCompilerLevel")
 
 print("CMP116/original-Wilson operator-owner audit PASS")
 print("owned: source tangent -> substituted physical background tangent")
@@ -190,6 +197,7 @@ print("owned: finite physical Wilson Hessian -> symmetric operator matrix regres
 print("owned: source-native Wilson Riesz operator and same-background physical perturbation")
 print("owned: one R413-derived R444 index for the R415 response/geometry/decay triple")
 print("owned: R278/R556 same-family continuum-limit compiler on the exact carrier")
+print("owned: R415 literal response family -> R556 same-carrier finite covariance compiler")
 print("owned: complete finite Wilson insertion calculus (no physical/Gram map)")
 print("owned: diagonal physical projector composition (no Wilson transfer map)")
 print("open: reverse physical tangent -> CMP116 source coordinate")

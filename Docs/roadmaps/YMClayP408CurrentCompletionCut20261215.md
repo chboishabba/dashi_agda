@@ -5226,3 +5226,19 @@ This is a completed algebraic middle, not a physical promotion.  The theorem
 still requires the actual cutoff-uniform typed CSK10 bridge; it does not prove
 CMP116 localization, the literal Wilson tail, or the same-H OS authority.
 
+### R415-native same-carrier tail compiler — 18 December 2026
+
+`BalabanLiteralTwoWilsonR556CompletionExact.agda` now exposes
+`LiteralTwoWilsonR415NativeFamily` and `asR556FromR415NativeFamily`.  The
+family fixes one R444 carrier for every `(cutoff,left,right)`, requires the
+R445 response cutoff and observable identities explicitly, and transports the
+existing R415 finite physical-envelope estimate into the exact R278 covariance
+used by R556.  R278 then supplies the continuum convergence on that same
+indexed family.
+
+This pays the representation/limit weld for the native R445 route.  The
+remaining fields are source mathematics on that family: the quarter-amplitude
+bound, physical half-power calibration, support/time identity, bounded tests,
+and order closure.  No alternate expectation measure or independent tail
+compiler is introduced.
+
