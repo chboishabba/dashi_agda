@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="820" viewBox="0 0 1400 820">
+<defs>
+  <marker id="arrow-blue" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#1769aa"/></marker>
+  <marker id="arrow-red" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#b23a48"/></marker>
+  <style>
+    .title { font: 700 20px sans-serif; fill: #17202a; }
+    .body { font: 16px sans-serif; fill: #243447; }
+    .edge { font: 600 15px sans-serif; fill: #243447; }
+    .caption { font: 17px sans-serif; fill: #243447; }
+    .small { font: 14px sans-serif; fill: #4b5d6b; }
+  </style>
+</defs>
+<rect width="1400" height="820" fill="#f7fafc"/>
+<text x="48" y="48" class="title">Route-S: one physical Wilson family must pass both terminal consumers</text>
+<text x="48" y="78" class="caption">Read left-to-right: finite geometry is the carrier; the red gates are actual analytic theorems, not adapters.</text>
+
+<rect x="55" y="145" width="300" height="205" rx="14" fill="#e7f1fb" stroke="#243447" stroke-width="2"/>
+<text x="73" y="175" class="title">Forward edge</text>
+<text x="73" y="203" class="body">Original Wilson family</text>
+<text x="73" y="225" class="body">same marked M+ε normalization</text>
+<text x="73" y="247" class="body">CMP116 localization</text>
+<text x="73" y="269" class="body">same-family tails</text>
+<rect x="550" y="125" width="315" height="250" rx="14" fill="#fff4d6" stroke="#243447" stroke-width="2"/>
+<text x="568" y="155" class="title">Shared BIDI middle</text>
+<text x="568" y="183" class="body">one indexed cutoff family</text>
+<text x="568" y="205" class="body">same carrier and observables</text>
+<text x="568" y="227" class="body">same normalization and marks</text>
+<text x="568" y="249" class="body">accepts both endpoint edges</text>
+<text x="568" y="271" class="body">no scalar relabelling</text>
+<rect x="1045" y="145" width="300" height="205" rx="14" fill="#e7f1fb" stroke="#243447" stroke-width="2"/>
+<text x="1063" y="175" class="title">Backward edge</text>
+<text x="1063" y="203" class="body">same transfer family</text>
+<text x="1063" y="225" class="body">OS semigroup meaning</text>
+<text x="1063" y="247" class="body">Wilson matrix element</text>
+<text x="1063" y="269" class="body">cyclic overlap + completeness</text>
+
+<path d="M355,245 L550,245" stroke="#b23a48" stroke-width="3" fill="none" marker-end="url(#arrow-red)"/>
+<text x="372" y="233" class="edge">physical producer</text>
+<path d="M865,245 L1045,245" stroke="#b23a48" stroke-width="3" fill="none" marker-end="url(#arrow-red)"/>
+<text x="875" y="233" class="edge">same-object receiver</text>
+
+<text x="55" y="450" class="title">What is already paid</text>
+<rect x="55" y="475" width="400" height="145" rx="14" fill="#e8f5e9" stroke="#243447" stroke-width="2"/>
+<text x="73" y="505" class="title">Finite / algebraic receipts</text>
+<text x="73" y="533" class="body">finite Wilson insertion identities</text>
+<text x="73" y="555" class="body">same-carrier rational/real rewrites</text>
+<text x="73" y="577" class="body">P.408/P.33 conditional welds</text>
+<text x="500" y="450" class="title">What is not paid by those receipts</text>
+<rect x="500" y="475" width="845" height="225" rx="14" fill="#fde8e8" stroke="#243447" stroke-width="2"/>
+<text x="518" y="505" class="title">Three analytic gates</text>
+<text x="518" y="533" class="body">1. Uniform CMP116/Wilson localization across the actual cutoff family</text>
+<text x="518" y="555" class="body">2. Thermodynamic and continuum tail convergence for that same family</text>
+<text x="518" y="577" class="body">3. OS transfer-semigroup / matrix-element / overlap / physical-spectrum identification</text>
+<text x="518" y="599" class="body">Each gate must be a theorem on the shared object; a conditional record is only a contract.</text>
+
+<text x="55" y="760" class="small">Source surface: scripts/check_ym_route_s_bidi_terminal_middle.py and Docs/roadmaps/YMClayP408CurrentCompletionCut20261215.md.  Red means open analytic evidence.</text>
+</svg>
