@@ -11,15 +11,15 @@
   </style>
 </defs>
 <rect width="1400" height="820" fill="#f7fafc"/>
-<text x="48" y="48" class="title">Route-S: one physical Wilson family must pass both terminal consumers</text>
-<text x="48" y="78" class="caption">Read left-to-right: the real CMP119/H5 package now supplies the shared middle; the upstream continuation is still the source theorem.</text>
+<text x="48" y="48" class="title">P.408/P.33: one original-Wilson producer must pass both consumers</text>
+<text x="48" y="78" class="caption">The shared middle is already wired. The remaining work is one cutoff-uniform source operator on the same moving Wilson witness, not three independent adapters.</text>
 
 <rect x="55" y="145" width="300" height="205" rx="14" fill="#e7f1fb" stroke="#243447" stroke-width="2"/>
 <text x="73" y="175" class="title">Forward edge</text>
-<text x="73" y="203" class="body">Original Wilson family</text>
-<text x="73" y="225" class="body">same marked M+ε normalization</text>
-<text x="73" y="247" class="body">CMP116 localization</text>
-<text x="73" y="269" class="body">same-family tails</text>
+<text x="73" y="203" class="body">Original Wilson transfer</text>
+<text x="73" y="225" class="body">complete endpoint + interior score</text>
+<text x="73" y="247" class="body">CMP116 / physical tangent</text>
+<text x="73" y="269" class="body">same marked M+ε normalization</text>
 <rect x="550" y="125" width="315" height="250" rx="14" fill="#fff4d6" stroke="#243447" stroke-width="2"/>
 <text x="568" y="155" class="title">Shared BIDI middle</text>
 <text x="568" y="183" class="body">one indexed cutoff family</text>
@@ -29,10 +29,10 @@
 <text x="568" y="271" class="body">projects to Route-S P0</text>
 <rect x="1045" y="145" width="300" height="205" rx="14" fill="#e7f1fb" stroke="#243447" stroke-width="2"/>
 <text x="1063" y="175" class="title">Backward edge</text>
-<text x="1063" y="203" class="body">same transfer family</text>
-<text x="1063" y="225" class="body">OS semigroup meaning</text>
-<text x="1063" y="247" class="body">Wilson matrix element</text>
-<text x="1063" y="269" class="body">cyclic overlap + completeness</text>
+<text x="1063" y="203" class="body">same physical tangent</text>
+<text x="1063" y="225" class="body">P.33/Hodge floor</text>
+<text x="1063" y="247" class="body">Fisher = Wilson Hessian</text>
+<text x="1063" y="269" class="body">Gram / OS terminal consumer</text>
 
 <path d="M355,245 L550,245" stroke="#b23a48" stroke-width="3" fill="none" marker-end="url(#arrow-red)"/>
 <text x="372" y="233" class="edge">physical producer</text>
@@ -41,19 +41,20 @@
 
 <text x="55" y="450" class="title">What is already paid</text>
 <rect x="55" y="475" width="400" height="185" rx="14" fill="#e8f5e9" stroke="#243447" stroke-width="2"/>
-<text x="73" y="505" class="title">Paid carrier facts</text>
-<text x="73" y="533" class="body">finite Wilson insertion identities</text>
-<text x="73" y="555" class="body">real CMP119/H5 BIDI weld</text>
-<text x="73" y="577" class="body">same-carrier Wilson presentation + R278 limits</text>
-<text x="73" y="599" class="body">same-H transfer/spectrum record</text>
-<text x="73" y="621" class="body">P.408/P.33 conditional welds</text>
+<text x="73" y="505" class="title">Paid middle facts</text>
+<text x="73" y="533" class="body">finite endpoint/interior insertion</text>
+<text x="73" y="555" class="body">same-carrier BIDI weld</text>
+<text x="73" y="577" class="body">P.33/Hessian → Gram compiler</text>
+<text x="73" y="599" class="body">Perron/Fisher algebra</text>
+<text x="73" y="621" class="body">OS/H3 terminal compiler</text>
 <text x="500" y="450" class="title">What is not paid by those receipts</text>
 <rect x="500" y="475" width="845" height="245" rx="14" fill="#fde8e8" stroke="#243447" stroke-width="2"/>
-<text x="518" y="505" class="title">Remaining physical source gates</text>
-<text x="518" y="533" class="body">1. Construct the all-group CMP119/H5 continuation itself</text>
-<text x="518" y="555" class="body">   (its physical package already supplies the three fields)</text>
-<text x="518" y="577" class="body">2. Keep the real-family-to-literal endpoint identification same-object</text>
-<text x="518" y="599" class="body">The real H5 BIDI weld joins the existing fields by refl.</text>
+<text x="518" y="505" class="title">One remaining source producer</text>
+<text x="518" y="533" class="body">1. Wilson insertion → selected physical tangent, uniformly in cutoff</text>
+<text x="518" y="555" class="body">2. Same tangent → P.33/Hodge field and Hessian floor</text>
+<text x="518" y="577" class="body">3. Fisher/Hessian response = literal Wilson Gram response</text>
+<text x="518" y="599" class="body">4. Signed reserve: gross·(M+ε) − residual ≤ mᵀC†m</text>
+<text x="518" y="621" class="body">All four retain the same state, marks, normalization, and group family.</text>
 
-<text x="55" y="760" class="small">Source surface: YangMillsClayCMP119CompactSimplePhysicalH5Exact.agda, scripts/check_ym_route_s_bidi_terminal_middle.py, and the roadmap. Red means upstream source construction.</text>
+<text x="55" y="760" class="small">Source surface: BalabanP408WilsonFeatureGramIdentificationExact.agda, BalabanP408OriginalWilsonRealMarkedCarrierExact.agda, and the roadmap. Red means the physical producer is still uninhabited.</text>
 </svg>
