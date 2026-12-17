@@ -3318,3 +3318,21 @@ the abstract derivation with the original continuous-Haar moving Wilson state,
 nor does it prove the cutoff-uniform signed reserve. Those remain the source
 producer obligations for the same P408/P.33/BIDI witness.
 
+### Selected physical route: Perron/Fisher Wilson transfer — 17 December 2026
+
+The existing TG153 analysis in
+[`Docs/physics/YMClayP408MixedPerronResponse20261214.md`](../physics/YMClayP408MixedPerronResponse20261214.md)
+is the strongest source-side route found in the current tree. It keeps the
+actual normalized original Wilson transfer, Perron state, moving row score,
+Fisher pseudoinverse metric, signed mixed response, and both padded factors.
+Its exact finite regression
+[`scripts/check_ym_mixed_perron_response.py`](../../scripts/check_ym_mixed_perron_response.py)
+passes 11,146 rational/Laurent assertions.
+
+The remaining theorem is now stated against this route rather than an
+unidentified feature carrier: prove a cutoff-uniform lower visibility bound
+from the physical P.33/Hodge tangent to the Perron/Fisher response, while
+retaining the pressure, moving-mark, normalization, and signed residual terms.
+That bound must then instantiate `PhysicalSameWitnessBidi`; TG153 itself
+explicitly does not claim it, so the Clay flag remains false.
+
