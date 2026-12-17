@@ -112,6 +112,8 @@ def main() -> None:
         "coreGroupPhysicalMassGapCertificate",
         "coreGroupPhysicalMassGapCertificateGapIsSameHTransferEnergy",
         "coreH5BackwardOSConsumerCompilerLevel = machineChecked",
+        "coreH5PhysicalPackageBidiMiddle",
+        "coreH5PhysicalBidiProjectionCompilerLevel = machineChecked",
     )
 
     # Guard against accidental promotion by interface churn.

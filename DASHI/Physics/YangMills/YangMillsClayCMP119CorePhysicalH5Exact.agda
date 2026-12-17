@@ -44,6 +44,7 @@ import DASHI.Physics.YangMills.BalabanRealSequenceLimitByVanishingErrorExact as 
 import DASHI.Physics.YangMills.BalabanCanonicalRealLimitAlgebraExact as RealLimit
 import DASHI.Physics.YangMills.BalabanNormalizedExpectationConvergenceExact as Quotient
 import DASHI.Physics.YangMills.BalabanNormalizedCylinderExpectationLimitExact as Division
+import DASHI.Physics.YangMills.YMClayRouteSBidiSharedMiddleExact as Bidi
 
 record CMP119CoreGroupPhysicalPackage
     (G X Configuration Position CurvaturePolynomial LocalOperator
@@ -536,6 +537,49 @@ coreH5AllGroupOS4AssemblyLevel = machineChecked
 
 coreH5LegacyCompatibilityLevel : ProofLevel
 coreH5LegacyCompatibilityLevel = machineChecked
+
+------------------------------------------------------------------------
+-- DIRECT CORE-H5 -> SAME-H BIDI MIDDLE
+------------------------------------------------------------------------
+--
+-- `coreH5AsLegacy` is a presentation change of the same per-group package:
+-- it copies the core H1/H2/H3 fields and retains the exact Wilson carrier.
+-- Expose the existing terminal BIDI projection at the core boundary as well.
+-- This is deliberately a projection, not a producer: it cannot manufacture
+-- CMP116 localization, a Wilson tail, or the OS transfer identification.
+
+coreH5PhysicalPackageBidiMiddle :
+  ∀ {G X Configuration Position CurvaturePolynomial LocalOperator
+      OPECoefficient StressTensor Hilbert Vector Hamiltonian Algebra
+      EuclideanAction Permutation Epsilon Witness LieElement GroupElement
+      sequenceLimit limitLaws quotient division S h2 covarianceLaws}
+    (h5 :
+      CMP119CompactSimplePhysicalH5Core
+        G X Configuration Position CurvaturePolynomial LocalOperator
+        OPECoefficient StressTensor Hilbert Vector Hamiltonian Algebra
+        EuclideanAction Permutation Epsilon Witness
+        LieElement GroupElement
+        {sequenceLimit = sequenceLimit}
+        limitLaws quotient division S h2 covarianceLaws)
+    group →
+  Bidi.RouteSBidiSharedMiddle
+    (Bidi.routeSSameHForward
+      (LegacyH5.legacyH5GroupPhysicalBidiWeld
+        (coreH5AsLegacy h5)
+        group
+        (Compact.compactSimpleHasQuantitativePackage
+          (authority h5) (literalToClassified h5 group))))
+    (Bidi.routeSSameHBackward
+      (LegacyH5.legacyH5GroupPhysicalBidiWeld
+        (coreH5AsLegacy h5)
+        group
+        (Compact.compactSimpleHasQuantitativePackage
+          (authority h5) (literalToClassified h5 group))))
+coreH5PhysicalPackageBidiMiddle h5 group =
+  LegacyH5.physicalPackageBidiMiddle (coreH5AsLegacy h5) group
+
+coreH5PhysicalBidiProjectionCompilerLevel : ProofLevel
+coreH5PhysicalBidiProjectionCompilerLevel = machineChecked
 
 -- Physical continuation includes actual all-G quantitative estimates, exact
 -- real selected R281 application, full Wilson test-class closure to OS4,

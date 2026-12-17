@@ -1429,6 +1429,13 @@ companion equality keeps the resulting gap equal to the same H2 transfer
 energy. This removes a genuine consumer mismatch; it does not construct the
 core H5 package or discharge its forward localization/tail inputs.
 
+The same core module now also exposes
+`coreH5PhysicalPackageBidiMiddle`. It is a definitional projection through
+`coreH5AsLegacy` into the existing same-H BIDI middle, preserving the exact
+per-group Wilson carrier and all conditional physical witnesses. This closes
+the core-H5-to-terminal consumer junction; it is not a new analytic producer
+and does not promote any of the three gates.
+
 ## Operator-owner search — 17 December 2026
 
 The CMP116 and selected-tangent owners were searched as candidate sources for
