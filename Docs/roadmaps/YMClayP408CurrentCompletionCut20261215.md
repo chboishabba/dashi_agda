@@ -3255,3 +3255,19 @@ as well as the signed response/residual certificate. The remaining global
 leaf is consequently the same-witness source construction, not another
 representation-layer adapter.
 
+## BIDI visual and terminal-target regression — 18 December 2026
+
+The whole acceptance surface is drawn in
+[`YM_P408_P33_BidiMap.svg`](../physics/YM_P408_P33_BidiMap.svg). It shows the
+single physical middle required by the forward transfer edge and the backward
+P.33 terminal edge, and marks the two source leaves that still have to be
+inhabited by one cutoff-uniform family. The terminal consumer target is
+checked by [`check_ym_p408_terminal_bidi_target.py`](../../scripts/check_ym_p408_terminal_bidi_target.py),
+which rejects an accidental second physical norm-square in the backward floor.
+
+This is a verification and visualization improvement only: it does not promote
+the Clay flag. The repository still has no concrete inhabitant of the selected
+literal plaquette family, original-Wilson P.408 feature calibration, or the
+signed relative `M+epsilon` reserve. Those remain one global source theorem,
+not independent adapter work.
+
