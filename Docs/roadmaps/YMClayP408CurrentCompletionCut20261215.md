@@ -5758,3 +5758,20 @@ forward proof therefore requires this exact cluster-tail/native-marginal weld,
 followed by the existing dyadic Cauchy compiler; no total-variation estimate
 or independent coarse law is admissible.
 
+### Fixed R445 three-moment transport boundary — 19 December 2026
+
+`YMClayE1OriginalR445ThreeMomentCutoffTransportExact.agda` already pays the
+finite 3-to-1 instance for all three marks F, G, and FG. Each actual original
+fine-minus-bare moment is transported to the corresponding R445
+effective-minus-bare moment, and the quantitative three-moment compiler then
+bounds the connected-covariance discrepancy. This is a genuine same-source
+finite weld, stronger than a covariance-label assertion.
+
+It is not the required changing-cutoff theorem. The native continuum
+consumer needs the analogous identity for every indexed
+`m -> nextCutoff(m)` on the original variable Wilson family, with the full
+effective density, partition factors, moving mark, and spectator fibre. The
+fixed 3-to-1 owner cannot be reindexed by notation: its source carrier and
+R445 parameterization are fixed. The all-cutoff cluster-tail/native-marginal
+identity remains the exact next implementation target.
+
