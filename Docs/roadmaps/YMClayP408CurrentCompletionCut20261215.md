@@ -4646,6 +4646,14 @@ and constructs two legacy selected limits, `0` and `1`, both accepted by the
 reflexive convergence interface. A zero-error witness correctly rejects the
 false target `1`. This is a semantic non-implication, not a numerical issue.
 
+The corresponding formal source surface is now
+`YangMillsFinitePhysicalMeasureLimitExact.agda`: its
+`PhysicalSelectedTailWitness` derives convergence through
+`Seq.limitFromVanishingError`, and `asPhysicalTailCylinderLimitData` feeds the
+existing cylinder-limit consumer with the witnessed target. The legacy
+`asCylinderLimitData` path remains explicitly historical and must not be used
+as evidence of physical tail convergence.
+
 Accordingly, the same-family tail coordinate in the shared middle must be a
 physical target/error/vanishing witness for the actual changing-cutoff Wilson
 expectations (and their reflected products), not merely an arbitrary
