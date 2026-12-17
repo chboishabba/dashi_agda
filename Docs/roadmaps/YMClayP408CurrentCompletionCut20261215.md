@@ -5342,3 +5342,14 @@ tail witness.  The module also exposes the equality as a rewrite theorem for
 terminal consumers.  This closes the proof-object identity at the junction
 while leaving the three physical analytic gates fail-closed.
 
+### Direct Route-S terminal projection — 18 December 2026
+
+The official `LiteralWilsonRouteSPhysicalInputs` consumer previously had no
+constructor from the shared middle and stored its three fields at `Set` level,
+which could not carry the existing proof-bearing `Set₁` source objects.  It is
+now `Set₂`-valued and `routeSPhysicalInputsFromSharedMiddle` projects the same
+middle witnesses directly into its P1/P2/P3 fields: localization, same-family
+tail, and OS transfer-spectrum identification.  This is a direct consumer
+construction, not a new adapter or an analytic promotion.  The three fields
+remain open unless the shared middle itself is inhabited.
+

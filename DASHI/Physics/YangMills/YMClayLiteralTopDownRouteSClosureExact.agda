@@ -119,7 +119,7 @@ round78StandardSameHNontrivialityConsequenceLevel = standardImported
 record RouteSLiteralMassGapIntegration
     {C : Top.LiteralYangMillsCarriers}
     {S : Top.LiteralYangMillsSemantics C}
-    (Y : Top.LiteralYangMillsConstruction C S) : Set₁ where
+    (Y : Top.LiteralYangMillsConstruction C S) : Set₂ where
   field
     routeSPhysicalInputs : RouteS.LiteralWilsonRouteSPhysicalInputs
 
@@ -223,7 +223,7 @@ literalClaySolutionFromRouteSAndLiteralLocalFields
 record RouteSLiteralMassGapCertificateIntegration
     {C : Top.LiteralYangMillsCarriers}
     {S : Top.LiteralYangMillsSemantics C}
-    (Y : Top.LiteralYangMillsConstruction C S) : Set₁ where
+    (Y : Top.LiteralYangMillsConstruction C S) : Set₂ where
   field
     routeSPhysicalInputs :
       RouteS.LiteralWilsonRouteSPhysicalInputs

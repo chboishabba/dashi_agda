@@ -232,6 +232,17 @@ def main() -> None:
     assert "routeSBidiTailWitnessAgreement" in shared_middle
     assert "routeSBidiPhysicalPromotion = false" in shared_middle
     assert terminal.compiler_ready
+    boundary = (
+        ROOT
+        / "DASHI/Physics/YangMills/YMClayLiteralWilsonRouteSThreeInputBoundaryExact.agda"
+    ).read_text(encoding="utf-8")
+    assert "routeSPhysicalInputsFromSharedMiddle" in boundary
+    assert "routeSPhysicalInputsFromSharedMiddleCompilerLevel = machineChecked" in boundary
+    closure = (
+        ROOT
+        / "DASHI/Physics/YangMills/YMClayLiteralTopDownRouteSClosureExact.agda"
+    ).read_text(encoding="utf-8")
+    assert "(Y : Top.LiteralYangMillsConstruction C S) : Set₂ where" in closure
 
     # BIDI must preserve, rather than erase, each endpoint's requirements.
     assert middle.same_indexed_wilson_carrier == forward.finite_same_carrier
@@ -282,6 +293,7 @@ def main() -> None:
     print("PASS: Route-S BIDI middle preserves all endpoint requirements")
     print("PASS: Agda shared-middle constructor carries proof witnesses to both terminal edges")
     print("PASS: shared tail proofs are equal after explicit type transport")
+    print("PASS: shared BIDI middle projects directly into the Route-S terminal consumer")
     print("PASS: finite same-carrier receipt does not discharge analytic gates")
     print("OPEN: uniform CMP116/Wilson localization")
     print("OPEN: same-family literal Wilson tail/presentation (includes the scalar weld)")
