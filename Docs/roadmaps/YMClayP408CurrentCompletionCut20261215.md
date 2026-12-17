@@ -4660,6 +4660,14 @@ expectations (and their reflected products), not merely an arbitrary
 `Seq.limit` authority. This tightens P2's acceptance condition and identifies
 the exact repair surface without adding a new terminal adapter.
 
+The existing generic T5 tail object is now connected to that surface by
+`BalabanClayT5PhysicalSelectedTailWeldExact.agda`. Its
+`PhysicalAbsoluteTailFamily` requires the real absolute-distance/order
+interpretation and physical vanishing of the target tail; the compiler then
+constructs `PhysicalSelectedTailWitness` for the existing CMP119 carrier.
+Thus the remaining P2 work is one concrete same-family T5 witness, not a
+second convergence theory or a new measure.
+
 ### P2 route correction — real CMP119 carrier
 
 The rational native/R445 interface is not the only P2 route. The repository's
