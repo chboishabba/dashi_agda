@@ -5637,3 +5637,32 @@ exists and is exact once a single parametric physical continuation supplies
 those fields; the missing step is the analytic producer, not another BIDI
 adapter or a classification quantifier.
 
+### Direct source-constructor audit — 19 December 2026
+
+The direct route was checked against the source-facing owners rather than the
+generic H5 wrapper:
+
+* `BalabanT5DirectSelectedMarkedDecayRound320Exact.agda` has the correct
+  one-field selected-carrier target, but
+  `round320DirectSelectedMarkedDecayLevel` is `conditional`; its
+  `mixedDerivativeMagnitudeBelowSelectedShell` field is the physical theorem,
+  not a derived finite identity.
+* `BalabanCMP116CanonicalCommonDomainSourceRound338Exact.agda` and
+  `BalabanCMP116Equation126129ToRound406Round422Exact.agda` transport an
+  already inhabited CMP116 source theorem into the canonical domain and R406
+  carrier. Their source theorem/physical coordinate attachment remains an
+  input, so this chain cannot manufacture the Wilson localization estimate.
+* `BalabanCMP116SelectedJCommonDomainRound327Exact.agda` closes common-radius
+  and selected-domain membership once the physical J-coordinate equality and
+  localization application are supplied. Those are precisely the same-source
+  fields still absent from the original Wilson carrier.
+* `YMClayF3SprintConstructionFrontierExact.agda` independently keeps the
+  actual sampling/interpolation, gauge-quotient, residual, energy-recovery,
+  vacuum-stability, and literal Wilson measure-convergence inputs conditional.
+
+Therefore the direct source path and the discrete-to-wave path meet at the
+same proof-theoretic boundary: no existing constructor inhabits the original
+Wilson uniform estimate or the continuum OS producer. This is a constructor
+audit result, not a promotion of the Clay flag and not permission to replace
+those inputs with a vacuous record.
+
