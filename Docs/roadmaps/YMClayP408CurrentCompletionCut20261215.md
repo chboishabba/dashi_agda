@@ -1398,6 +1398,29 @@ source/operator and BIDI compositions are regression-tested, while the
 cutoff-uniform source producer remains uninhabited and both Clay flags remain
 false.
 
+### Route-S analytic min-cut — 17 December 2026
+
+The terminal three-gate audit is recorded in
+[`scripts/check_ym_three_analytic_gates.py`](../../scripts/check_ym_three_analytic_gates.py).
+It checks the exact forward/middle/backward reduction without promoting any
+physical input:
+
+1. **Forward:** `OriginalRealCMP116PhysicalSelection` and its full-Wilson
+   small/large-field refinement must provide cutoff-uniform localization in
+   physical units for the actual original Wilson covariance.
+2. **Middle:** `NativeWilsonThermodynamicInputs` must provide finite-volume,
+   thermodynamic, continuum, and diagonal tails on that same literal Wilson
+   family and normalization.
+3. **Backward:** `OSIndexedContinuumCovarianceSpectrum` must identify the R281
+   covariance carrier with the spectrum of the actual reconstructed
+   Hamiltonian.
+
+The existing BIDI middle already accepts these three faces and enforces the
+tail-witness equality. The remaining work is therefore to inhabit the
+existing analytic fields on one indexed family; another adapter or a weaker
+proposition-shaped substitute is not progress. The regression is structural
+only and must not be reported as an analytic proof.
+
 ## Operator-owner search — 17 December 2026
 
 The CMP116 and selected-tangent owners were searched as candidate sources for
