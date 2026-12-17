@@ -1421,6 +1421,14 @@ existing analytic fields on one indexed family; another adapter or a weaker
 proposition-shaped substitute is not progress. The regression is structural
 only and must not be reported as an analytic proof.
 
+The core-H5 route now has a direct backward consumer in
+`YangMillsClayCMP119CorePhysicalH5Exact.agda`:
+`coreGroupPhysicalMassGapCertificate` feeds each group’s existing
+`coreSameOSH3` record into `H3Core.physicalCoreMassGapCertificate`, and the
+companion equality keeps the resulting gap equal to the same H2 transfer
+energy. This removes a genuine consumer mismatch; it does not construct the
+core H5 package or discharge its forward localization/tail inputs.
+
 ## Operator-owner search — 17 December 2026
 
 The CMP116 and selected-tangent owners were searched as candidate sources for

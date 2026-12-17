@@ -38,6 +38,7 @@ def main() -> None:
     native_tail = read("BalabanLiteralWilsonNativeThermodynamicProducerExact.agda")
     p3 = read("YMClayLiteralWilsonP3SameOSCorrelationExact.agda")
     r281 = read("BalabanContinuumCovarianceSpectrumConstructorRound281Exact.agda")
+    core_h5 = read("YangMillsClayCMP119CorePhysicalH5Exact.agda")
 
     # The shared middle has exactly the forward, middle, and backward faces.
     require(
@@ -104,6 +105,13 @@ def main() -> None:
         "ContinuumCovarianceSpectrumData",
         "spectralRepresentationLowerBound",
         "slowSubgapEnvelopeContradictsFastClustering",
+    )
+    require(
+        core_h5,
+        "coreSameOSH3",
+        "coreGroupPhysicalMassGapCertificate",
+        "coreGroupPhysicalMassGapCertificateGapIsSameHTransferEnergy",
+        "coreH5BackwardOSConsumerCompilerLevel = machineChecked",
     )
 
     # Guard against accidental promotion by interface churn.
