@@ -3430,3 +3430,24 @@ residuals retained.
 identification.  These are still required before `m^T C^dagger m` can be
 promoted to the Clay completion flag.
 
+### Overlap Cauchy-to-reserve reverse solve — 17 December 2026
+
+The route-neutral BIDI now contains the exact scalar compiler
+`overlapCauchyEnergyCapToGramReserve`.  Given the same-witness two-pin identity
+
+`4 D^2 <= E * (m^T C^dagger m)`
+
+and the physical relative cap `delta_G * E <= 4 D`, it derives
+`delta_G * D - residual <= m^T C^dagger m` by positive cancellation.  The new
+`OverlapGramEnergyCapBidiInput` retains the literal marked normalization,
+nonnegative residual, moving terminal family, signed response, and backward
+pullback; `overlapGramEnergyCapBidi` compiles it directly into the existing
+Gram-cost BIDI consumer.
+
+This is a genuine reduction of the P0 estimate, not a promotion: the remaining
+physical source theorem is now the cutoff-uniform same-witness energy cap and
+the original-Wilson/physical response identification.  The exact regression is
+[`check_ym_p408_overlap_energy_cap_reserve.py`](../../scripts/check_ym_p408_overlap_energy_cap_reserve.py),
+which passes 451 checks including the failed-cap negative control.  The Clay
+flag remains false until those source fields are inhabited.
+

@@ -1695,6 +1695,9 @@ record OverlapGramEnergyCapBidiInput : Set₁ where
       0ℚ ≤ overlapGramCostAt cutoff
     energyNonnegativeAt : ∀ cutoff →
       0ℚ ≤ energyAt cutoff
+    residualNonnegativeAt : ∀ cutoff →
+      0ℚ ≤ SameWitnessSignedMarginFamily.residualAt
+        marginData cutoff
 
     -- Exact same-witness two-pin Cauchy/Gram identity.
     overlapCauchyAt : ∀ cutoff →
@@ -1744,9 +1747,11 @@ overlapGramEnergyCapToGramCostInput data = record
   ; overlapGramCostNonnegativeAt = overlapGramCostNonnegativeAt data
   ; reserveToOverlapGramCostAt = λ cutoff →
       overlapCauchyEnergyCapToGramReserve
-        (sameWitnessGrossMarginPositive (marginData data))
-        (sameWitnessMarkedNormalizationPositive (marginData data) cutoff)
-        (sameWitnessResidualNonnegative (marginData data) cutoff)
+        (grossMarginPositive (marginData data))
+        (ℚP.<-≤-trans
+          (commonNormalizationFloorPositive (marginData data))
+          (commonNormalizationFloorAt (marginData data) cutoff))
+        (residualNonnegativeAt data cutoff)
         (overlapGramCostNonnegativeAt data cutoff)
         (overlapCauchyAt data cutoff)
         (energyCapAt data cutoff)

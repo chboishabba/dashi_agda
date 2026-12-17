@@ -36,6 +36,7 @@ def main() -> None:
     terminal = source("BalabanP408WilsonTerminalConsumerBidiExact.agda")
     master = source("BalabanSelectedRegionSignedG2MasterExact.agda")
     uniform = source("BalabanP33UniformSelectedMinimizerDegreeEnvelopeExact.agda")
+    bidi = source("BalabanBidiPhysicalTransferGapExact.agda")
 
     # Forward edge: literal physical P.33/curl control reaches the indexed
     # Wilson transfer carrier on the same cutoff witness.
@@ -93,6 +94,17 @@ def main() -> None:
         "selectedMinimizerCorrelatedResidualClosesFromSharedDegreeEndpoint",
     )
     require(master, "SignedSelectedRegionG2Master", "signedResidualAbsorbed")
+
+    # Reverse-solve hyperfabric: the exact overlap Cauchy identity plus the
+    # same-witness relative energy cap now constructs the P0 reserve field.
+    require(
+        bidi,
+        "overlapCauchyEnergyCapToGramReserve",
+        "record OverlapGramEnergyCapBidiInput",
+        "energyCapAt",
+        "overlapGramEnergyCapToGramCostInput",
+        "overlapGramEnergyCapBidi",
+    )
 
     # Exact coefficient used by the existing signed selected-background route.
     target = Fraction(55, 18874368)
