@@ -3174,10 +3174,14 @@ defect is also already summed exactly by
 `physicalWilsonSignedGlobalThirteenTwentyFourths`.
 
 The remaining physical source leaf is therefore narrower than the former
-generic “P.33 projection” label: construct
-`LiteralSelectedPlaquetteFamily` for the selected background and tangent, then
-identify its original-Wilson transfer feature response and Gram with that
-same field while retaining the moving `M+epsilon` mark.  The finite-family
+generic “P.33 projection” label: inhabit
+`CertifiedCorrelatedSingletonCoreFamily` (or its certified-owner equivalent)
+for the selected background and tangent.  The repository already converts
+that family definitionally into `LiteralSelectedPlaquetteFamily`, then into
+the signed Wilson local/global floor.  The still-open numerical theorem is
+the jointly signed owner enclosure for `R₁-G₁₁` and the higher-degree tail,
+with the literal original-Wilson transfer feature response/Gram and moving
+`M+epsilon` mark identified on the same witness.  The finite-family
 Fisher/Hessian theorem above is the algebraic assembly to use inside that
-construction; it is not itself a substitute for the source family.
+construction; it is not itself a substitute for the certified core.
 
