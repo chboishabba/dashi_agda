@@ -5291,3 +5291,23 @@ No alternate branch contains an inhabiting constructor for those fields. This
 closes the branch-recovery search and confirms that the current shared middle,
 rather than stale branch material, is the authoritative route.
 
+### Three-gate normalization — 18 December 2026
+
+The BIDI surface and executable audit were normalized to the actual analytic
+min-cut.  The rational/real expectation triple is retained as an explicit
+same-carrier attachment, but it is not counted as a fourth physical theorem:
+it belongs to the literal Wilson presentation whose tail must converge on the
+same changing-cutoff family.  The remaining analytic gates are exactly:
+
+1. cutoff-uniform CMP116/Wilson localization on the original family;
+2. same-family thermodynamic/continuum tail convergence for that literal
+   Wilson presentation; and
+3. one same-H OS transfer, Wilson matrix-element, overlap/cyclicity, and
+   physical-spectrum authority indexed by the same family.
+
+This is a classification repair, not a promotion.  The shared-middle
+constructor still requires the carrier weld and exact carrier/tail equalities,
+and `routeSBidiPhysicalPromotion` remains false.  R278 remains the compiler
+for expectation limits after the exact carrier is inhabited; it does not
+inhabit the Wilson source, CMP116 localization, or OS authority.
+

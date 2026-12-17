@@ -115,7 +115,6 @@ FINITE_RECEIPTS = {
 }
 
 ANALYTIC_GATES = {
-    "same_carrier_expectation_triple_weld",
     "uniform_cmp116_wilson_localization",
     "same_family_tail_convergence",
     "os_transfer_spectrum_identification",
@@ -125,7 +124,6 @@ ANALYTIC_GATES = {
 TERMINAL_REQUIREMENTS = {
     "forward": frozenset(
         {
-            "same_carrier_expectation_triple_weld",
             "uniform_cmp116_wilson_localization",
             "same_family_tail_convergence",
         }
@@ -276,9 +274,8 @@ def main() -> None:
     print("PASS: Route-S BIDI middle preserves all endpoint requirements")
     print("PASS: Agda shared-middle constructor projects to both terminal edges")
     print("PASS: finite same-carrier receipt does not discharge analytic gates")
-    print("OPEN: same-carrier rational/real expectation triple weld")
     print("OPEN: uniform CMP116/Wilson localization")
-    print("OPEN: physical R556/WEXT source inhabitation, not a second limit compiler")
+    print("OPEN: same-family literal Wilson tail/presentation (includes the scalar weld)")
     print("OPEN: inhabit Round580's same-H transfer/spectrum authority on the physical family")
     print("NOTE: CSK10 is an optional forward producer; it is not the terminal owner")
 

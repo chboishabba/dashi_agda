@@ -29,6 +29,9 @@ open import DASHI.Physics.YangMills.CompactLieProofLevel
 record RouteSBidiForward (Carrier : Set) : Set₁ where
   field
     carrier : Carrier
+    -- Structural carrier attachment.  This is not a fourth analytic gate:
+    -- the literal rational/real expectation weld is part of inhabiting the
+    -- same Wilson presentation whose thermodynamic tail is required below.
     sameCarrierExpectationTripleWeld : Set
     uniformCMP116WilsonLocalization : Set
     sameFamilyTailConvergence : Set
@@ -132,7 +135,8 @@ routeSBidiSharedMiddleCompilerLevel : ProofLevel
 routeSBidiSharedMiddleCompilerLevel = machineChecked
 
 -- Fail-closed status: the normalized junction does not assert that any of the
--- three physical propositions has an inhabitant.
+-- three physical propositions has an inhabitant.  The carrier weld remains
+-- explicit because endpoint equality must not be inferred from a shared type.
 routeSBidiPhysicalPromotion : Bool
 routeSBidiPhysicalPromotion = false
 

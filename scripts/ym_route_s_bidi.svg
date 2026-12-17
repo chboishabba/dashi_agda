@@ -50,9 +50,9 @@
 <rect x="500" y="475" width="845" height="245" rx="14" fill="#fde8e8" stroke="#243447" stroke-width="2"/>
 <text x="518" y="505" class="title">Remaining shared-middle gates</text>
 <text x="518" y="533" class="body">1. Uniform CMP116/Wilson localization on the actual cutoff family</text>
-<text x="518" y="555" class="body">2. Literal Wilson presentation/provenance for the H2/OS package</text>
+<text x="518" y="555" class="body">2. Same-family thermodynamic/continuum tail for the literal Wilson presentation</text>
 <text x="518" y="577" class="body">3. OS transfer-semigroup / matrix-element / overlap / physical-spectrum identification</text>
-<text x="518" y="599" class="body">The real pinned-carrier expectation tails are already paid by R278.</text>
+<text x="518" y="599" class="body">R278 supplies the limit compiler once this exact carrier is inhabited.</text>
 <text x="518" y="621" class="body">Each remaining gate must still be a theorem on the shared object.</text>
 
 <text x="55" y="760" class="small">Source surface: scripts/check_ym_route_s_bidi_terminal_middle.py and Docs/roadmaps/YMClayP408CurrentCompletionCut20261215.md.  Red means open analytic evidence.</text>
