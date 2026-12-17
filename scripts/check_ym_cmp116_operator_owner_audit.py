@@ -183,6 +183,8 @@ require(r556_native, "record LiteralTwoWilsonR415NativeFamily")
 require(r556_native, "finiteCovarianceBelowCanonicalDyadicShellFromR415")
 require(r556_native, "asR556FromR415NativeFamily")
 require(r556_native, "r415NativeFamilySameCarrierCompilerLevel")
+require(r556_native, "quarterDyadicSourceToR415")
+require(r556_native, "quarterDyadicFamilyToR415NativeFamily")
 
 print("CMP116/original-Wilson operator-owner audit PASS")
 print("owned: source tangent -> substituted physical background tangent")

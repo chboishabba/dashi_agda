@@ -13,7 +13,7 @@ module DASHI.Physics.YangMills.BalabanLiteralTwoWilsonR556CompletionExact where
 -- This is foundational scalar transport, not Yang--Mills physics.
 ------------------------------------------------------------------------
 
-open import Agda.Builtin.Equality using (_≡_)
+open import Agda.Builtin.Equality using (_≡_; refl)
 open import Agda.Builtin.Nat using (Nat)
 open import Agda.Builtin.Unit using (⊤; tt)
 open import Data.Rational.Base as ℚ using (ℚ; _*_; _≤_)
@@ -29,6 +29,7 @@ import DASHI.Physics.YangMills.BalabanCMP116R429MixedLogResponseRound445Exact as
 import DASHI.Physics.YangMills.BalabanCMP116CanonicalPhysicalSeparationRound450Exact as R450
 import DASHI.Physics.YangMills.BalabanFederbushRationalMatrixRealImageRound208Exact as Ring
 import DASHI.Physics.YangMills.BalabanLiteralTwoWilsonQuarterDyadicCompletionExact as Quarter
+import DASHI.Physics.YangMills.BalabanLiteralTwoWilsonResidualDyadicCalibrationExact as Dyadic
 import DASHI.Physics.YangMills.BalabanCanonicalDyadicTraversalShellExact as DyadicShell
 import DASHI.Physics.YangMills.BalabanLiteralWilsonMarkedLocalizationSourceExact as Downstream
 import DASHI.Physics.YangMills.BalabanClayT2TraversalRootedShellExact as Shell
@@ -340,6 +341,85 @@ record LiteralTwoWilsonR415NativeFamily
       target ≤ upper
 
 open LiteralTwoWilsonR415NativeFamily public
+
+quarterDyadicSourceToR415 :
+  ∀ {Measure Observable dataSet extension base ringEmbedding cutoff left right}
+    (family :
+      LiteralTwoWilsonQuarterDyadicFamily
+        {Measure = Measure} {Observable = Observable}
+        dataSet extension base ringEmbedding) →
+  R415.LiteralTwoWilsonR415Source
+    {Measure = Measure}
+    {Observable = Observable}
+    {dataSet = dataSet}
+    {extension = extension}
+    {base = base}
+    (dataAt family cutoff left right)
+    (Quarter.orderedEmbedding ringEmbedding)
+quarterDyadicSourceToR415 family =
+  let source = Quarter.sourceAt family cutoff left right
+  in record
+    { R415.LiteralTwoWilsonR415Source.response =
+        Quarter.mixedLog source
+    ; R415.LiteralTwoWilsonR415Source.connectedCore =
+        Quarter.connected source
+    ; R415.LiteralTwoWilsonR415Source.physicalDecay =
+        Dyadic.asCanonicalPhysicalDecay
+          (Quarter.sourceDyadic source)
+          (Quarter.physical source)
+    }
+
+quarterDyadicFamilyToR415NativeFamily :
+  ∀ {Measure Observable dataSet extension base ringEmbedding}
+    (family :
+      LiteralTwoWilsonQuarterDyadicFamily
+        {Measure = Measure} {Observable = Observable}
+        dataSet extension base ringEmbedding) →
+  LiteralTwoWilsonR415NativeFamily
+    {Measure = Measure} {Observable = Observable}
+    dataSet extension base ringEmbedding
+quarterDyadicFamilyToR415NativeFamily family = record
+  { LiteralTwoWilsonR415NativeFamily.physicalDistance =
+      physicalDistance family
+  ; LiteralTwoWilsonR415NativeFamily.dataAt =
+      dataAt family
+  ; LiteralTwoWilsonR415NativeFamily.sourceAt =
+      λ cutoff left right →
+        quarterDyadicSourceToR415
+          {cutoff = cutoff} {left = left} {right = right} family
+  ; LiteralTwoWilsonR415NativeFamily.leftObservableExact =
+      leftObservableExact family
+  ; LiteralTwoWilsonR415NativeFamily.rightObservableExact =
+      rightObservableExact family
+  ; LiteralTwoWilsonR415NativeFamily.cutoffExact =
+      cutoffExact family
+  ; LiteralTwoWilsonR415NativeFamily.euclideanTimeExact =
+      euclideanTimeExact family
+  ; LiteralTwoWilsonR415NativeFamily.sourceAmplitudeBelowQuarter =
+      λ cutoff left right →
+        Quarter.sourceAmplitudeBelowQuarter
+          (sourceAt family cutoff left right)
+  ; LiteralTwoWilsonR415NativeFamily.orderReflection =
+      orderReflection family
+  ; LiteralTwoWilsonR415NativeFamily.physicalEnvelopeIsHalfPowerAtTime =
+      λ cutoff left right → refl
+  ; LiteralTwoWilsonR415NativeFamily.ConnectingClusterMeetsBothWilsonSupports =
+      ConnectingClusterMeetsBothWilsonSupports family
+  ; LiteralTwoWilsonR415NativeFamily.timeTranslate =
+      Downstream.timeTranslate (downstream family)
+  ; LiteralTwoWilsonR415NativeFamily.leftBounded =
+      Downstream.leftBounded (downstream family)
+  ; LiteralTwoWilsonR415NativeFamily.translatedRightBounded =
+      Downstream.translatedRightBounded (downstream family)
+  ; LiteralTwoWilsonR415NativeFamily.translatedProductBounded =
+      Downstream.translatedProductBounded (downstream family)
+  ; LiteralTwoWilsonR415NativeFamily.supportDistanceIsEuclideanTime =
+      Downstream.supportDistanceIsEuclideanTime
+        (downstream family)
+        (physicalDistance family)
+  ; LiteralTwoWilsonR415NativeFamily.upperOrderClosed =
+      Downstream.upperOrderClosed (downstream family)
+  }
 
 finiteCovarianceBelowCanonicalDyadicShellFromR415 :
   ∀ {Measure Observable dataSet extension base ringEmbedding}

@@ -5242,3 +5242,10 @@ bound, physical half-power calibration, support/time identity, bounded tests,
 and order closure.  No alternate expectation measure or independent tail
 compiler is introduced.
 
+The existing `LiteralTwoWilsonQuarterDyadicFamily` now compiles directly into
+this native family through `quarterDyadicFamilyToR415NativeFamily`: its R445
+response, R453 path, R450 separation, quarter-amplitude bound, order
+reflection, and downstream test semantics are reused on the same R444 index.
+Thus the R415-native family is not a new conditional source owner; it is a
+consumer-facing normalization of the existing quarter-dyadic source.
+
