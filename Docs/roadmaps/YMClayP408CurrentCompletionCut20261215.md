@@ -3300,3 +3300,21 @@ family from the original Wilson transfer, identify its moving response and
 marked normalization (M+\varepsilon), and prove one cutoff-uniform physical
 P.33 floor before the backward terminal consumer can be promoted.
 
+### Original Wilson transfer insertion calculus — 17 December 2026
+
+`DASHI/Physics/YangMills/BalabanP408WilsonTransferInsertionExact.agda`
+now proves the finite noncommutative identity
+
+`D(K^L) = sum_{r=0}^{L-1} K^r (D K) K^(L-1-r)`.
+
+With the endpoint derivative of the symmetric transfer supplied, the exact
+rational regression expands this into the two endpoint terms plus every
+interior insertion. The regression is
+[`scripts/check_ym_p408_transfer_insertion.py`](../../scripts/check_ym_p408_transfer_insertion.py)
+and passes 16 exact matrix cases.
+
+This pays the algebraic forward-transfer geometry only. It does not identify
+the abstract derivation with the original continuous-Haar moving Wilson state,
+nor does it prove the cutoff-uniform signed reserve. Those remain the source
+producer obligations for the same P408/P.33/BIDI witness.
+
