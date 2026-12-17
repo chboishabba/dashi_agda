@@ -51,7 +51,7 @@ svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="820" view
 </defs>
 <rect width="1400" height="820" fill="#f7fafc"/>
 <text x="48" y="48" class="title">Route-S: one physical Wilson family must pass both terminal consumers</text>
-<text x="48" y="78" class="caption">Read left-to-right: finite geometry is the carrier; the red gates are actual analytic theorems, not adapters.</text>
+<text x="48" y="78" class="caption">Read left-to-right: one direct source/H2/H3 object supplies the middle; red items are still physical inputs.</text>
 
 {box(55, 145, 300, 205, "Forward edge", [
     "Original Wilson family", "same marked M+ε normalization", "CMP116 localization", "same-family tails"], "#e7f1fb")}
@@ -65,12 +65,12 @@ svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="820" view
 
 <text x="55" y="450" class="title">What is already paid</text>
 {box(55, 475, 400, 185, "Paid carrier facts", [
-    "finite Wilson insertion identities", "same-carrier rational/real rewrites", "real pinned-carrier expectation tails", "P.408/P.33 conditional welds"], "#e8f5e9")}
+    "finite Wilson insertion identities", "same-carrier rational/real rewrites", "R278 three-limit compiler on one Wilson carrier", "P.408/P.33 conditional welds"], "#e8f5e9")}
 <text x="500" y="450" class="title">What is not paid by those receipts</text>
 {box(500, 475, 845, 245, "Remaining physical source gates", [
-    "1. Uniform CMP116/Wilson localization on the actual cutoff family", "2. Same-family thermodynamic/continuum tail for the literal Wilson presentation", "3. OS transfer-semigroup / matrix-element / overlap / physical-spectrum identification", "R278 supplies the limit compiler once this exact carrier is inhabited.", "Each remaining gate must still be a theorem on the shared object."], "#fde8e8")}
+    "1. Uniform CMP116/Wilson localization on the actual cutoff family", "2. Literal Wilson presentation on the same carrier", "   (R278 then supplies all three expectation limits)", "3. OS transfer-semigroup / matrix-element / overlap / physical-spectrum identification", "The direct source/H2 compiler joins these fields by refl."], "#fde8e8")}
 
-<text x="55" y="760" class="small">Source surface: scripts/check_ym_route_s_bidi_terminal_middle.py and Docs/roadmaps/YMClayP408CurrentCompletionCut20261215.md.  Red means open analytic evidence.</text>
+<text x="55" y="760" class="small">Source surface: YangMillsDirectSourceOSSelectedWilsonH2Exact.agda, scripts/check_ym_route_s_bidi_terminal_middle.py, and the roadmap. Red means open physical evidence.</text>
 </svg>
 '''
 

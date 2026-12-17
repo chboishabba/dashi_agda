@@ -12,7 +12,7 @@
 </defs>
 <rect width="1400" height="820" fill="#f7fafc"/>
 <text x="48" y="48" class="title">Route-S: one physical Wilson family must pass both terminal consumers</text>
-<text x="48" y="78" class="caption">Read left-to-right: finite geometry is the carrier; the red gates are actual analytic theorems, not adapters.</text>
+<text x="48" y="78" class="caption">Read left-to-right: one direct source/H2/H3 object supplies the middle; red items are still physical inputs.</text>
 
 <rect x="55" y="145" width="300" height="205" rx="14" fill="#e7f1fb" stroke="#243447" stroke-width="2"/>
 <text x="73" y="175" class="title">Forward edge</text>
@@ -44,16 +44,16 @@
 <text x="73" y="505" class="title">Paid carrier facts</text>
 <text x="73" y="533" class="body">finite Wilson insertion identities</text>
 <text x="73" y="555" class="body">same-carrier rational/real rewrites</text>
-<text x="73" y="577" class="body">real pinned-carrier expectation tails</text>
+<text x="73" y="577" class="body">R278 three-limit compiler on one Wilson carrier</text>
 <text x="73" y="599" class="body">P.408/P.33 conditional welds</text>
 <text x="500" y="450" class="title">What is not paid by those receipts</text>
 <rect x="500" y="475" width="845" height="245" rx="14" fill="#fde8e8" stroke="#243447" stroke-width="2"/>
 <text x="518" y="505" class="title">Remaining physical source gates</text>
 <text x="518" y="533" class="body">1. Uniform CMP116/Wilson localization on the actual cutoff family</text>
-<text x="518" y="555" class="body">2. Same-family thermodynamic/continuum tail for the literal Wilson presentation</text>
-<text x="518" y="577" class="body">3. OS transfer-semigroup / matrix-element / overlap / physical-spectrum identification</text>
-<text x="518" y="599" class="body">R278 supplies the limit compiler once this exact carrier is inhabited.</text>
-<text x="518" y="621" class="body">Each remaining gate must still be a theorem on the shared object.</text>
+<text x="518" y="555" class="body">2. Literal Wilson presentation on the same carrier</text>
+<text x="518" y="577" class="body">   (R278 then supplies all three expectation limits)</text>
+<text x="518" y="599" class="body">3. OS transfer-semigroup / matrix-element / overlap / physical-spectrum identification</text>
+<text x="518" y="621" class="body">The direct source/H2 compiler joins these fields by refl.</text>
 
-<text x="55" y="760" class="small">Source surface: scripts/check_ym_route_s_bidi_terminal_middle.py and Docs/roadmaps/YMClayP408CurrentCompletionCut20261215.md.  Red means open analytic evidence.</text>
+<text x="55" y="760" class="small">Source surface: YangMillsDirectSourceOSSelectedWilsonH2Exact.agda, scripts/check_ym_route_s_bidi_terminal_middle.py, and the roadmap. Red means open physical evidence.</text>
 </svg>
