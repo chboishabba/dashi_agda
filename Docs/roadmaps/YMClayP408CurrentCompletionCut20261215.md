@@ -3388,3 +3388,18 @@ cutoff-uniform original-Wilson construction must still prove that premise for
 the actual moving `M+epsilon` mark, and must still identify the resulting
 physical Wilson energy with the literal `m^T C^dagger m` on that same witness.
 
+### Signed physical reserve to feature Gram — 17 December 2026
+
+`physicalSignedCurlReserveToFeatureGram` now composes the physical signed-curl
+reserve, the marked-normalization transport, and the existing exact
+Hessian-to-feature-Gram identity.  It retains explicit same-witness norm,
+field, and Wilson-Hessian equalities; no scalar renaming can satisfy the weld.
+The signed-curl regression now checks the presence of this boundary and the
+68 exact rational controls continue to pass.
+
+The remaining inputs are consequently source-side rather than BIDI wiring:
+an inhabited cutoff-uniform original-Wilson construction must provide the
+marked-to-physical norm bound and the literal Wilson-Hessian/transfer response
+identification.  These are still required before `m^T C^dagger m` can be
+promoted to the Clay completion flag.
+

@@ -18,6 +18,7 @@ checks = 0
 
 ROOT = Path(__file__).resolve().parents[1]
 AGDA = ROOT / "DASHI/Physics/YangMills/BalabanP408WilsonSignedCurlReserveExact.agda"
+FEATURE_AGDA = ROOT / "DASHI/Physics/YangMills/BalabanP408WilsonFeatureGramIdentificationExact.agda"
 
 
 def check(value, label):
@@ -72,8 +73,13 @@ check(kernel_margin > margin, "gauge-kernel margin exceeds conservative P33 marg
 check(Q(1, 32) <= Q(10739, 196608),
       "signed curl coefficient dominates P.33 floor")
 source = AGDA.read_text(encoding="utf-8")
+feature_source = FEATURE_AGDA.read_text(encoding="utf-8")
 check("physicalWilsonGaugeKernelReserveImpliesP33" in source,
       "physical signed-curl reserve is exposed at P.33 consumer boundary")
+check("physicalWilsonSignedCurlReserveAtMarkedNormalization" in source,
+      "marked-normalization physical transport theorem is present")
+check("physicalSignedCurlReserveToFeatureGram" in feature_source,
+      "signed physical reserve to feature-Gram weld is present")
 for norm in (Q(1), Q(5, 11), Q(37, 3)):
     divergence = divergence_leak * norm
     curl = reference_floor * norm - divergence
@@ -86,4 +92,5 @@ for norm in (Q(1), Q(5, 11), Q(37, 3)):
 print(f"P408 signed curl reserve: {checks} exact rational checks PASS")
 print("scope: gauge-kernel Hodge floor, signed Wilson defect, same witness")
 print("scope extension: marked-normalization transport requires D <= physical norm")
-print("remaining: local Wilson producer and marked Gram identification")
+print("scope extension: signed physical reserve reaches the feature-Gram boundary")
+print("remaining: cutoff-uniform producer premises and literal response identification")

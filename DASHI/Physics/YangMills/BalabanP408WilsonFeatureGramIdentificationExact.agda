@@ -54,6 +54,7 @@ import DASHI.Physics.YangMills.BalabanP33Path4SignedRemainderCoercivityExact as 
 import DASHI.Physics.YangMills.BalabanP33NonorthogonalPhysicalFrameExact as Frame
 import DASHI.Physics.YangMills.BalabanP33LiteralWilsonFPHaarFourthJetExact as P33Bridge
 import DASHI.Physics.YangMills.YMClayP408PhysicalSameWitnessBidiExact as PhysicalBidi
+import DASHI.Physics.YangMills.BalabanP408WilsonSignedCurlReserveExact as SignedCurl
 import DASHI.Physics.YangMills.BalabanP408PhysicalWilsonReserveReductionExact as Reserve
 import DASHI.Physics.YangMills.BalabanP408WilsonBackgroundCurlDecompositionExact as BackgroundCurl
 import DASHI.Physics.YangMills.YMClayP408SameWitnessGramCertificateExact as Same
@@ -347,6 +348,80 @@ physicalFeatureGramCostHasP33FloorAtWitness data witnessFloor =
       ≤ value)
     (sym (physicalFeatureGramCostIsWilsonHessianEnergy data))
     witnessFloor
+
+------------------------------------------------------------------------
+-- Signed physical reserve -> physical Hessian -> literal Gram.
+------------------------------------------------------------------------
+--
+-- This is the direct forward BIDI composition for the physical route.  The
+-- signed curl producer is evaluated on one physical field, its marked
+-- normalization is transported by the explicit norm comparison, and the
+-- resulting Wilson second variation is joined to the P.408 feature Gram by
+-- one same-witness Hessian equality.  The two equalities are retained as
+-- premises because neither may be replaced by equality of scalar names.
+
+physicalSignedCurlReserveToFeatureGram :
+  ∀ {Multiplier : Set}
+    (feature : PhysicalWilsonFeatureGramCalibration Multiplier)
+    (physical : SignedCurl.PhysicalWilsonSignedCurlReserveInput)
+    (markedNormalization delta : ℚ) →
+  0ℚ ≤ markedNormalization →
+  markedNormalization
+    ≤ Coordinates.physicalSU2BondNormSq (physicalField feature) →
+  Coordinates.physicalSU2BondNormSq (SignedCurl.fieldValue physical)
+    ≡ Coordinates.physicalSU2BondNormSq (physicalField feature) →
+  delta
+    ≤ SignedCurl.curlFloor physical - SignedCurl.defectBudget physical →
+  SignedCurl.fieldValue physical ≡ physicalField feature →
+  Wilson.physicalWilsonSecondVariation
+      (SignedCurl.background physical) (SignedCurl.fieldValue physical)
+    ≡ WilsonMatrix.physicalEnergy
+        (physicalHessian feature) (physicalField feature) →
+  delta * markedNormalization
+    ≤ featureGramCost (finiteCalibration feature)
+physicalSignedCurlReserveToFeatureGram
+    feature physical markedNormalization delta markedNonnegative
+    markedBelowFeatureNorm normMatch deltaBelowMargin fieldMatch
+    wilsonHessianMatch =
+  let
+    markedBelowPhysicalNorm :
+      markedNormalization
+      ≤ Coordinates.physicalSU2BondNormSq (SignedCurl.fieldValue physical)
+    markedBelowPhysicalNorm =
+      subst
+        (λ value → markedNormalization ≤ value)
+        (sym normMatch)
+        markedBelowFeatureNorm
+
+    signedToWilson :
+      delta * markedNormalization
+      ≤ Wilson.physicalWilsonSecondVariation
+          (SignedCurl.background physical) (SignedCurl.fieldValue physical)
+    signedToWilson =
+      SignedCurl.physicalWilsonSignedCurlReserveAtMarkedNormalization
+        physical markedNormalization delta markedNonnegative
+        markedBelowPhysicalNorm deltaBelowMargin
+
+    wilsonToHessian :
+      delta * markedNormalization
+      ≤ WilsonMatrix.physicalEnergy
+          (physicalHessian feature) (physicalField feature)
+    wilsonToHessian =
+      subst
+        (λ value → delta * markedNormalization ≤ value)
+        wilsonHessianMatch
+        signedToWilson
+
+    hessianToGram :
+      delta * markedNormalization
+      ≤ featureGramCost (finiteCalibration feature)
+    hessianToGram =
+      subst
+        (λ value → delta * markedNormalization ≤ value)
+        (sym (physicalFeatureGramCostIsWilsonHessianEnergy feature))
+        wilsonToHessian
+  in
+  hessianToGram
 
 ------------------------------------------------------------------------
 -- Explicit transfer-to-curl square.
