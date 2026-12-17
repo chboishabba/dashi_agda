@@ -129,6 +129,55 @@ slowWitnessP33ToLiteral
   ℚP.≤-trans literalToFactor
     (ℚP.≤-trans factorBoundOnD floorAt)
 
+------------------------------------------------------------------------
+-- Signed-residual form consumed by the route-neutral P.408 middle.
+------------------------------------------------------------------------
+--
+-- The physical floor is normally carried with moving-mark and normalization
+-- losses.  Preserve that subtraction explicitly instead of silently
+-- replacing the target by the larger unresidualized reserve.
+
+slowWitnessP33ToLiteralWithResidual :
+  ∀ D E epsilon p delta rho eta residual value →
+  0ℚ ≤ D →
+  0ℚ ≤ delta →
+  0ℚ ≤ epsilon →
+  0ℚ ≤ residual →
+  E ≤ rho * D →
+  epsilon ≤ eta * D →
+  delta * (1ℚ + rho * oneQuarter + eta) ≤ p →
+  p * D ≤ value →
+  delta * (D + E * oneQuarter + epsilon) - residual ≤ value
+slowWitnessP33ToLiteralWithResidual
+    D E epsilon p delta rho eta residual value DNonnegative
+    deltaNonnegative epsilonNonnegative residualNonnegative slowRatio
+    epsilonBudget margin floorAt =
+  let
+    literalFloor :
+      delta * (D + E * oneQuarter + epsilon) ≤ value
+    literalFloor =
+      slowWitnessP33ToLiteral
+        D E epsilon p delta rho eta value
+        DNonnegative deltaNonnegative epsilonNonnegative
+        slowRatio epsilonBudget margin floorAt
+
+    residualNonpositive :
+      - residual ≤ 0ℚ
+    residualNonpositive =
+      ℚP.neg-antimono-≤ residualNonnegative
+
+    subtractBelow :
+      delta * (D + E * oneQuarter + epsilon) - residual
+      ≤ delta * (D + E * oneQuarter + epsilon)
+    subtractBelow =
+      subst
+        (λ right →
+          delta * (D + E * oneQuarter + epsilon) - residual ≤ right)
+        (ℚRing.solve [])
+        (ℚP.+-mono-≤ ℚP.≤-refl residualNonpositive)
+  in
+  ℚP.≤-trans subtractBelow literalFloor
+
 slowWitnessP33ToLiteralLevel : Set₁
 slowWitnessP33ToLiteralLevel =
   ∀ D E epsilon p delta rho eta value →

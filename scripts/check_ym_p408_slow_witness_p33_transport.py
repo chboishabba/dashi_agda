@@ -48,6 +48,9 @@ for v in (Q(9, 10), Q(99, 100), Q(999, 1000), Q(9999, 10000)):
         gram = p33 * D
         check(delta * literal <= gram,
               "literal M+epsilon reserve follows from physical D-floor")
+        for residual in (Q(0), Q(1, 100000), gram / 10):
+            check(delta * literal - residual <= gram,
+                  "signed residual remains below the same Gram cost")
 
 # The transport is homogeneous in D.  Rescaling the same witness cannot
 # change the admissible delta.
@@ -58,6 +61,10 @@ left = delta * (D + ratio * D / 4 + eta * D)
 right = p33 * D
 check(left < right, "transport is strict under the chosen margin")
 
+source = open("DASHI/Physics/YangMills/BalabanP408SlowWitnessP33TransportExact.agda", encoding="utf-8").read()
+check("slowWitnessP33ToLiteralWithResidual" in source,
+      "signed-residual slow-witness theorem is present")
 print(f"P408 slow-witness P33-to-M+epsilon transport: {checks} exact checks PASS")
 print("scope: same witness, GB1 E/D ratio, epsilon/D budget, literal denominator")
-print("remaining: cutoff-uniform Wilson floor, physical projection, signed residual")
+print("scope extension: signed residual is retained on the same literal reserve")
+print("remaining: cutoff-uniform Wilson floor, physical projection, literal response")

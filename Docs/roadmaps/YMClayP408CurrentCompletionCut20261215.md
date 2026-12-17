@@ -2953,10 +2953,18 @@ This is implemented in
 [`BalabanP408SlowWitnessP33TransportExact.agda`](../../DASHI/Physics/YangMills/BalabanP408SlowWitnessP33TransportExact.agda)
 and checked independently by
 [`check_ym_p408_slow_witness_p33_transport.py`](../../scripts/check_ym_p408_slow_witness_p33_transport.py),
-with 21 exact rational checks.  It removes the denominator-scale mismatch
+with 70 exact rational checks.  It removes the denominator-scale mismatch
 from the P0 weld.  It does not supply `pD <= V`: the actual cutoff-uniform
 original-Wilson physical projection, signed response, and residual allowance
 remain to be inhabited on the same witness.
+
+The slow-witness module now also exposes
+`slowWitnessP33ToLiteralWithResidual`. It transports the same floor while
+retaining an explicit nonnegative signed residual, so the result has the
+shape consumed by `OverlapGramCostBidiInput` rather than silently dropping
+the loss term. The exact regression passes 70 checks. This closes the
+denominator-plus-residual arithmetic sub-weld; it still requires the actual
+cutoff-uniform Wilson/P.33 floor and literal Gram-response producer.
 
 ## Signed curl-reserve BIDI middle — 18 December 2026
 
