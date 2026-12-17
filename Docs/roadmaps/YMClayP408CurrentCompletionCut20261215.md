@@ -5375,6 +5375,27 @@ same-H object with (i) cutoff-uniform original-Wilson CMP116 localization,
 (ii) thermodynamic/continuum convergence on the identical family, and (iii)
 OS transfer-spectrum identification with the reconstructed H.
 
+### Direct source/H2/H3 BIDI inhabitant — 18 December 2026
+
+The existing direct source route was then wired into the canonical weld in
+`YangMillsDirectSourceOSSelectedWilsonH2Exact.agda`.
+`directSourceOSSelectedWilsonBidiWeld` takes the existing
+`LiteralGroupDirectSourceSameHGap` and its literal Wilson presentation, and
+constructs one `RouteSSameHPhysicalWeld` whose fields are:
+
+* the exact CMP116 selected-localization record already carried by `direct`;
+* all three same-carrier expectation limits, obtained pointwise from R278's
+  `selectedWilsonExpectationLimits` on the same `Direct.dataSet`; and
+* the existing physical-spectrum interpretation on the R281 spectrum.
+
+`directSourceOSSelectedWilsonBidiMiddle` derives the forward edge, shared
+middle, and backward edge from that single object.  Thus the P2 expectation
+tail is now directly inhabited by an existing owner once the literal Wilson
+presentation exists; it is not an independent missing tail theorem.  The
+remaining uninhabited inputs are precisely the direct source/H1 localization
+application and the physical spectrum interpretation themselves.  No new
+expectation-limit or OS adapter was introduced.
+
 ### BIDI carrier-universe repair — 18 December 2026
 
 The shared-middle audit found a real universe mismatch: the BIDI carrier had

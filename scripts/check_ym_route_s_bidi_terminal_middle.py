@@ -198,6 +198,10 @@ def main() -> None:
         ROOT
         / "DASHI/Physics/YangMills/YMClayRouteSBidiSharedMiddleExact.agda"
     ).read_text(encoding="utf-8")
+    direct_h2 = (
+        ROOT
+        / "DASHI/Physics/YangMills/YangMillsDirectSourceOSSelectedWilsonH2Exact.agda"
+    ).read_text(encoding="utf-8")
     terminal = TerminalConsumer(
         indexed_p408_calibration=True,
         p33_same_object_weld=True,
@@ -238,6 +242,11 @@ def main() -> None:
     assert "routeSSameHSharedMiddle" in shared_middle
     assert "routeSSameHSharedMiddlePreservesWitnesses" in shared_middle
     assert "routeSSameHPhysicalPromotion = false" in shared_middle
+    assert "directSourceOSSelectedWilsonBidiWeld" in direct_h2
+    assert "directSourceOSSelectedWilsonBidiMiddle" in direct_h2
+    assert "selectedWilsonExpectationLimits application index" in direct_h2
+    assert "Direct.literalCMP116 direct" in direct_h2
+    assert "Direct.physicalSpectrum direct" in direct_h2
     assert "routeSBidiPhysicalPromotion = false" in shared_middle
     assert terminal.compiler_ready
     boundary = (
@@ -292,6 +301,7 @@ def main() -> None:
     print("PASS: one same-H OS authority can replace four duplicated H3 leaves")
     print("PASS: P.408/P.33 indexed same-witness terminal compiler is present")
     print("PASS: R278/R556 compiler supplies same-family limits once its carrier is inhabited")
+    print("PASS: direct source/H2 Wilson owner supplies all three R278 expectation limits on one carrier")
     print("PASS: Round580 compiles selected R281 spectrum into the H2 endpoint shape")
     assert middle.real_carrier_expectation_tail
     assert not middle.literal_wilson_presentation
@@ -306,7 +316,7 @@ def main() -> None:
     print("PASS: shared BIDI middle projects directly into the Route-S terminal consumer")
     print("PASS: finite same-carrier receipt does not discharge analytic gates")
     print("OPEN: uniform CMP116/Wilson localization")
-    print("OPEN: same-family literal Wilson tail/presentation (includes the scalar weld)")
+    print("OPEN: same-carrier literal Wilson presentation; its R278 tail compiler is already wired")
     print("OPEN: inhabit Round580's same-H transfer/spectrum authority on the physical family")
     print("NOTE: CSK10 is an optional forward producer; it is not the terminal owner")
 
