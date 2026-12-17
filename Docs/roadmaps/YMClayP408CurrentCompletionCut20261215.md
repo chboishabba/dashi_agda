@@ -3163,3 +3163,21 @@ projection or a cutoff-uniform signed floor: those still require the same
 physical tangent, its P.33 projection, and the moving `M+epsilon` response
 budget on the full transfer.
 
+## Global producer audit — 18 December 2026
+
+The existing terminal route was re-audited against the actual source owners.
+`BalabanP408WilsonTerminalConsumerBidiExact.agda` already constructs the
+terminal P.33 consumer from `SelectedP408WilsonTangentInput`; the selected
+background route already supplies the same-background Wilson defect, gauge
+residual, mean-zero field, and literal terminal jet.  The global signed Wilson
+defect is also already summed exactly by
+`physicalWilsonSignedGlobalThirteenTwentyFourths`.
+
+The remaining physical source leaf is therefore narrower than the former
+generic “P.33 projection” label: construct
+`LiteralSelectedPlaquetteFamily` for the selected background and tangent, then
+identify its original-Wilson transfer feature response and Gram with that
+same field while retaining the moving `M+epsilon` mark.  The finite-family
+Fisher/Hessian theorem above is the algebraic assembly to use inside that
+construction; it is not itself a substitute for the source family.
+
