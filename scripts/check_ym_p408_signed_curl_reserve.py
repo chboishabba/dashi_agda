@@ -41,6 +41,21 @@ for norm in (Q(1), Q(3, 7), Q(19, 5), Q(2) ** 12):
         check(-sharp * norm <= defect, "signed Wilson defect floor")
         check(margin * norm <= energy, "same-witness reserve")
 
+# The newly explicit marked-normalization transport is valid only when the
+# literal D is no larger than the physical bond norm on the same witness.
+for physical_norm in (Q(1), Q(5, 11), Q(37, 3)):
+    for marked in (Q(0), physical_norm / 3, physical_norm):
+        check(marked <= physical_norm, "marked normalization below physical norm")
+        check(margin * marked <= margin * physical_norm,
+              "signed margin transports to literal marked normalization")
+
+# Negative control: the algebra cannot transport a physical floor when the
+# marked normalization exceeds the physical norm.
+physical_norm = Q(1)
+marked = Q(2)
+check(not (margin * marked <= margin * physical_norm),
+      "oversized marked normalization is rejected")
+
 # Gauge-kernel route already present in the physical owners:
 # one-sixteenth open-reference floor, at most 64*rho flat-divergence leakage,
 # then the signed Wilson defect budget.  This is the nontrivial forward
@@ -70,5 +85,5 @@ for norm in (Q(1), Q(5, 11), Q(37, 3)):
 
 print(f"P408 signed curl reserve: {checks} exact rational checks PASS")
 print("scope: gauge-kernel Hodge floor, signed Wilson defect, same witness")
-print("scope extension: direct P.33 physical projection")
+print("scope extension: marked-normalization transport requires D <= physical norm")
 print("remaining: local Wilson producer and marked Gram identification")

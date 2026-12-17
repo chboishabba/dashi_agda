@@ -345,6 +345,65 @@ physicalWilsonSignedCurlReserve data =
       (signedDefectLower data))
 
 ------------------------------------------------------------------------
+-- Marked-normalization transport into the physical P.33 edge.
+------------------------------------------------------------------------
+--
+-- The signed curl theorem is stated in the physical bond norm.  The P.408
+-- middle is stated in the literal marked normalization D=M+epsilon.  These
+-- are not definitionally equal.  This lemma performs the only valid scalar
+-- transport: the producer must establish D <= ||h||^2 on the same witness;
+-- positivity of the surviving signed curl margin then preserves the order.
+-- No Gram or response identification is hidden here.
+
+physicalWilsonSignedCurlReserveAtMarkedNormalization :
+  ∀ (data : PhysicalWilsonSignedCurlReserveInput)
+    (markedNormalization delta : ℚ) →
+  0ℚ ≤ markedNormalization →
+  markedNormalization
+    ≤ normSq data →
+  delta
+    ≤ curlFloor data - defectBudget data →
+  delta * markedNormalization
+    ≤ Wilson.physicalWilsonSecondVariation
+        (background data) (fieldValue data)
+physicalWilsonSignedCurlReserveAtMarkedNormalization
+    data markedNormalization delta markedNonnegative
+    markedBelowPhysical deltaBelowMargin =
+  let
+    instance markedNN = nonNegative markedNonnegative
+
+    deltaBelowMarginOnMarked :
+      delta * markedNormalization
+      ≤ (curlFloor data - defectBudget data) * markedNormalization
+    deltaBelowMarginOnMarked =
+      ℚP.*-monoʳ-≤-nonNeg
+        markedNormalization deltaBelowMargin
+
+    marginNonnegative :
+      0ℚ ≤ curlFloor data - defectBudget data
+    marginNonnegative = curlMinusDefectPositive data
+
+    instance marginNN = nonNegative marginNonnegative
+
+    markedBelowPhysicalMargin :
+      (curlFloor data - defectBudget data) * markedNormalization
+      ≤ (curlFloor data - defectBudget data) * normSq data
+    markedBelowPhysicalMargin =
+      ℚP.*-monoˡ-≤-nonNeg
+        (curlFloor data - defectBudget data)
+        markedBelowPhysical
+
+    physicalReserve :
+      (curlFloor data - defectBudget data) * normSq data
+      ≤ Wilson.physicalWilsonSecondVariation
+          (background data) (fieldValue data)
+    physicalReserve = physicalWilsonSignedCurlReserve data
+  in
+  ℚP.≤-trans
+    deltaBelowMarginOnMarked
+    (ℚP.≤-trans markedBelowPhysicalMargin physicalReserve)
+
+------------------------------------------------------------------------
 -- The exact P.33 Wilson-only margin arithmetic.
 ------------------------------------------------------------------------
 

@@ -3372,3 +3372,19 @@ normalization, prove the physical P.33 projection/transfer lower bound on that
 same family, and discharge the signed relative `M+epsilon` reserve.  The Clay
 completion flag remains false until those source fields are inhabited.
 
+### Signed-curl reserve to literal marked normalization — 17 December 2026
+
+`physicalWilsonSignedCurlReserveAtMarkedNormalization` in
+[`BalabanP408WilsonSignedCurlReserveExact.agda`](../../DASHI/Physics/YangMills/BalabanP408WilsonSignedCurlReserveExact.agda)
+now makes the physical P.33 projection explicit at the correct interface. It
+transports the existing signed curl reserve from the physical bond norm to the
+literal marked normalization only under the same-witness premise
+`D <= ||h||^2`, retaining the signed Wilson defect and the surviving margin.
+The exact regression now passes 68 rational checks, including rejection of an
+oversized marked normalization.
+
+This closes the scalar physical-normalization weld, but not its producer: the
+cutoff-uniform original-Wilson construction must still prove that premise for
+the actual moving `M+epsilon` mark, and must still identify the resulting
+physical Wilson energy with the literal `m^T C^dagger m` on that same witness.
+
