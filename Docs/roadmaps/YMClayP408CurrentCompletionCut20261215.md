@@ -5267,3 +5267,9 @@ CMP116/Wilson localization, same-family tail inhabitation, and OS
 transfer-spectrum identification—then the existing P.408 and H3 consumers
 compose.  This is a genuine boundary normalization, not a Clay promotion.
 
+The junction is explicitly same-witness: it requires equality of the forward
+and backward carrier witnesses and equality of their same-family tail
+propositions.  Merely sharing a carrier type was insufficient for the BIDI
+invariant.  The backward projection transports the shared tail through that
+equality, so an unrelated limit theorem cannot enter by type coincidence.
+

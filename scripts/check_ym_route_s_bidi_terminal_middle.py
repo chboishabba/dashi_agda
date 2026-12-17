@@ -220,6 +220,8 @@ def main() -> None:
     assert "asEndpointH3" in round580
     assert "round580ExactSelectedSpectrumCompilerLevel" in round580
     assert "routeSBidiSharedMiddle" in shared_middle
+    assert "carrierAgreement" in shared_middle
+    assert "tailAgreement" in shared_middle
     assert "forwardEdgeAcceptsSharedMiddle" in shared_middle
     assert "backwardEdgeAcceptsSharedMiddle" in shared_middle
     assert "routeSBidiPhysicalPromotion = false" in shared_middle
