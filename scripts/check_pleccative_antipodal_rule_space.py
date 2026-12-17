@@ -78,6 +78,35 @@ def check_chart():
     print("PASS 9 original SSP chart cases; 5 quotient classes, 3+1+1 action; 361 rational reconstructions")
 
 
+def bishop_observe(a, b):
+    return ((a + abs(a-b) - abs(b))/2, (b + abs(b-a) - abs(a))/2)
+
+
+def check_real_chambers():
+    chamber_hits = 0
+    grid = tuple(Q(i, 7) for i in range(-9, 10))
+    for a, b in product(grid, repeat=2):
+        actual = bishop_observe(a, b)
+        for admitted, expected in (
+            (a <= b <= 0, (b, b)),
+            (b <= a <= 0, (a, a)),
+            (a <= 0 <= b, (0, b)),
+            (b <= 0 <= a, (a, 0)),
+            (0 <= a <= b, (0, b-a)),
+            (0 <= b <= a, (a-b, 0)),
+        ):
+            if admitted:
+                assert actual == expected
+                chamber_hits += 1
+    rays = ((1, 0), (0, 1), (-1, -1))
+    magnitudes = tuple(Q(i, 7) for i in range(10))
+    for i, j, p, q in product(SIGNS, SIGNS, magnitudes, magnitudes):
+        a, b = tuple(p*x+q*y for x, y in zip(rays[i], rays[j]))
+        index, size = (i, p+q) if i == j else ((i, p-q) if p >= q else (j, q-p))
+        assert bishop_observe(a, b) == tuple(size*v for v in rays[index])
+    print(f"PASS {chamber_hits} weak-order chamber instances including ties, 900 exact directional additions")
+
+
 def mul(t, a, b):
     return t[INDEX[tuple(sorted((a, b)))]]
 
@@ -200,5 +229,6 @@ def check_f4():
 
 if __name__ == "__main__":
     check_chart()
+    check_real_chambers()
     check_tables()
     check_f4()
