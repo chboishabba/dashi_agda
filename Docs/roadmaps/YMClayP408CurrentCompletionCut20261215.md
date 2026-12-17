@@ -3209,3 +3209,23 @@ The remaining constructive input is exactly one same-witness family-level
 certificate supplying all three edges at every cutoff; no further BIDI
 adapter is required.
 
+## P.33 same-object weld — 17 December 2026
+
+The direct P.33 route is now exposed in
+[`YMClayP408P33SameObjectWeldExact.agda`](../../DASHI/Physics/YangMills/YMClayP408P33SameObjectWeldExact.agda).
+`P33SameObjectProducer` is the single source-side producer surface: it retains
+the indexed Wilson calibration, identifies the gross and physical floors with
+the literal P.33 constant, and requires the cutoff-uniform comparison
+`p33Floor * (M+epsilon) ≤ physical bond norm` on that same witness.  The
+module then transports that field through the existing P.33-to-Gram theorem
+and constructs the existing `SameWitnessGramCertificate`; it does not create
+an alternate normalization or a second Gram.
+
+[`check_ym_p408_global_same_object_weld.py`](../../scripts/check_ym_p408_global_same_object_weld.py)
+passes 512 exact rational cases and a negative control showing that dropping
+the physical normalization-to-bond premise invalidates the conclusion.  The
+composition is therefore closed; the remaining Clay obligation is now the
+inhabitant of this producer, including the original-Wilson response identity
+and the uniform moving-mark residual budget.  No Clay flag is promoted by
+this algebraic weld.
+
