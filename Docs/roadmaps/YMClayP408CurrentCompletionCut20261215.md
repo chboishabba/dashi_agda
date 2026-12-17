@@ -5733,3 +5733,28 @@ cancellation, the fine/bare partition cross factor, and a deliberately
 nonzero signed residual.  It is a finite algebra regression only; it supplies
 no cutoff-uniform tail or continuum estimate.
 
+### Cluster-tail to native-marginal square — 19 December 2026
+
+The T5/WEXT audit identifies the remaining forward square precisely.  The
+existing `BalabanLiteralTwoWilsonCMP116ConnectingTailExact.agda` compiler
+turns a same-carrier two-mark CMP116 shell payment into an absolute connecting
+cluster tail and hence a Wilson covariance bound.  The existing
+`BalabanClayT5ConfiguredGeometricTailExact.agda` and
+`BalabanClayT5ConfiguredPhysicalTailMomentInstanceExact.agda` then reduce the
+configured boundary/continuum arithmetic to the explicit
+`1/4 * 2^{-depth}` majorant.
+
+What is still absent is the source-preserving square from that cluster tail to
+the native normalized refinement marginal used by
+`iteratedCauchyFromLocalMarginalTail`: an equality or one-sided estimate that
+expresses the changing-cutoff density
+
+    Z_b effective_m - Z_f bare_m
+
+against the same two-mark boundary-crossing cluster family, retaining the
+moving local mark and the full interacting spectator fibre.  A covariance
+bound for fixed observables does not provide this identity.  The terminal
+forward proof therefore requires this exact cluster-tail/native-marginal weld,
+followed by the existing dyadic Cauchy compiler; no total-variation estimate
+or independent coarse law is admissible.
+
