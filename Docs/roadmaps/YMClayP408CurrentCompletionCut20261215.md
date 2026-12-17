@@ -3475,3 +3475,22 @@ fields: moving-mark `D <= ||h||^2`, signed response identification, and the
 weighted P.33 floor on the same continuous-Haar witness.  The Clay flag remains
 false.
 
+### Scope correction — one producer, not another adapter layer — 18 December 2026
+
+The preceding sections describe several equivalent consumers of the same
+forward edge.  They are not separate obligations.  The minimum completion
+surface is one inhabited cutoff-indexed original-Wilson producer carrying,
+together and on the same moving marked witness:
+
+1. `D <= ||h||^2` with the literal `D = M + epsilon` normalization;
+2. the physical P.33/Hodge lower bound on that same tangent family; and
+3. the signed response identity to the conditional Fisher/Hessian and hence to
+   the feature Gram `m^T C^dagger m`.
+
+The existing Perron/Fisher/P.33 composition, overlap reverse solve, terminal
+consumer, and GB1 receiver are downstream uses of this single object. No new
+finite adapter, alternate Gram, or route-specific weld is needed for the Clay
+edge. Work should therefore target the source producer directly; finite
+regressions remain guards against direction and normalization errors, not
+substitutes for its cutoff-uniform proof.
+

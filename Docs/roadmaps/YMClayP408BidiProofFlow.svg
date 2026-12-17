@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
   <title id="title">P.408 same-witness bidi proof flow</title>
-  <desc id="desc">The forward Wilson estimate and backward slow-witness estimate must meet at one literal intermediate object. The exact overlap compiler reduces the forward reserve to a same-witness energy cap and response identification, but the physical Wilson owner enclosure remains open.</desc>
+  <desc id="desc">The forward Wilson estimate and backward slow-witness estimate must meet at one literal intermediate object. Existing algebraic welds are complete; one cutoff-uniform original-Wilson producer remains open and must supply the moving-mark norm, physical P.33 floor, and signed response-to-Gram identification together.</desc>
   <defs>
     <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
       <path d="M0,0 L10,3 L0,6 z" fill="#355c7d"/>
@@ -43,9 +43,9 @@
 
   <rect class="box open" x="220" y="460" width="760" height="150"/>
   <text class="label" x="250" y="500">Open P0 source leaf</text>
-  <text class="body" x="250" y="535">1. Prove δG E ≤ 4D for the same original-Wilson marked witness</text>
-  <text class="body" x="250" y="562">2. Identify the physical response and P.33 projection with the overlap Gram</text>
-  <text class="small" x="250" y="590">Then 4D² ≤ E·(mᵀC†m) gives δG D − residual ≤ mᵀC†m by exact positive cancellation.</text>
+  <text class="body" x="250" y="535">Construct one cutoff-uniform original-Wilson producer with:</text>
+  <text class="body" x="270" y="562">D ≤ ||h||², physical P.33 floor, and signed response = Fisher = mᵀC†m</text>
+  <text class="small" x="250" y="590">All algebraic joins and the backward receiver already consume this object; no further adapter is required.</text>
   <path class="dash" d="M510 360 V450"/>
   <text class="small" x="530" y="410">missing inhabitant</text>
 
