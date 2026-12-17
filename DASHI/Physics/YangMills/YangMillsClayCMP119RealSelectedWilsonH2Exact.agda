@@ -291,6 +291,13 @@ cmp119CoreSelectedWilsonCompilerLevel = machineChecked
 cmp119RealSelectedWilsonH2CompilerLevel : ProofLevel
 cmp119RealSelectedWilsonH2CompilerLevel = machineChecked
 
+-- This is the direct same-family expectation-tail payment on the pinned real
+-- carrier.  It is the R278 bounded-weak-convergence theorem, not a Wilson
+-- product-presentation theorem.
+cmp119RealSelectedExpectationTailLevel : ProofLevel
+cmp119RealSelectedExpectationTailLevel =
+  R278.round278ConnectedCovarianceLimitCompilerLevel
+
 -- Physical H2b is exactly this same-object Wilson-cylinder presentation.
 -- Boundedness and all three expectation limits are compiler-owned on the
 -- actual CMP119 convergence carrier.  They do not depend on the stronger

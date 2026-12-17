@@ -5141,4 +5141,5 @@ It has been removed from that consumer.  This discharges the real-carrier
 expectation-tail sub-obligation on the actual pinned family.  The stronger
 singleton Wilson presentation remains separate physical provenance for the
 literal H2/OS package and is not silently claimed by this reduction.
+The formal level is exposed as `cmp119RealSelectedExpectationTailLevel`.
 
