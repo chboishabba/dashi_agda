@@ -4928,3 +4928,35 @@ identity together.  A P.408-only middle is intentionally rejected as
 insufficient.  The exact Python boundary audit is
 [`check_ym_clay_route_s_boundary_audit.py`](../../scripts/check_ym_clay_route_s_boundary_audit.py).
 
+### Route-wide terminal audit — 17 December 2026
+
+The older Balaban RG route was re-audited as a possible bypass of the three
+Route-S physical inputs.  It is not a bypass.  `BalabanRGStepVLane.agda`
+consumes the Step-V certificate through explicitly imported or postulated
+DLR-LSI, lattice-gap, A2/B6, and RG-Cauchy witnesses.  Its state deliberately
+retains `clayYangMillsPromoted ≡ false`.  `YMMassGapRoute.agda` likewise records
+the physical action/Hamiltonian, common-core, OS evolution, finite-to-continuum,
+and continuum OS/Wightman fields as false, with equality proofs to false.
+
+The current owner-to-obligation map is therefore:
+
+* P1: `BalabanCMP116DifferentiatedLocalizationSourceExact.agda` owns the
+  source theorem ABI and Cauchy lift, while the selected physical
+  coordinate/radius calibration remains conditional.  The direct R320 and
+  W1/W3 routes are alternative producers of this one WEXT shell, not extra
+  adapters.
+* P2: `BalabanClayT5MarkedPreferredExpectationRound445Exact.agda` and
+  `YMClayLiteralWilsonP2NativeMeasureExact.agda` compile the marked moments and
+  native Wilson expectations.  The bounded-observable tail and same-family
+  convergence fields remain conditional.
+* P3: `YangMillsH3ExactSelectedSpectrumRound580Exact.agda` removes the
+  representation mismatch and compiles the endpoint, but its exact R281
+  spectrum-to-H2 Hamiltonian equality remains a physical input.
+
+The acceptance middle must consequently carry, in one indexed object, the
+literal Wilson field and moving mark, the cutoff family, the continuum limit,
+and the reconstructed OS Hamiltonian identity.  A finite P.408/P.33 square,
+an imported RG theorem with postulated physical witnesses, or a scalar equality
+between differently indexed gaps cannot inhabit that middle.  No promotion
+flag was changed by this audit.
+
