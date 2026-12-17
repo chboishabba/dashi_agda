@@ -5523,3 +5523,28 @@ This closes the shared-middle construction on the existing real H5 owner.
 The H5 continuation object itself remains the upstream physical input; no
 claim is made that its analytic fields were manufactured by this projection.
 
+### Discrete-to-wave route boundary — 18 December 2026
+
+The repository's discrete-to-wave formalism was audited as a candidate source
+for the Route-S shared middle.  `Base369WaveContinuousSymbolicCodingExact`
+proves lossless payload retention, and `ShiftWaveRefinementSeam` plus
+`ShiftWaveScalingInterface` prove finite projection/transport identities on a
+shared carrier.  These are valid finite BIDI components.
+
+They do not, however, supply the original Wilson physical measure, a changing-
+mesh gauge-equivariant continuum limit, a continuum generator, or a same-source
+OS transfer/spectrum identification.  `DiscreteContinuumKernelTargets` leaves
+stability, generator identification, and convergence as theorem-facing inputs,
+and its explicit depth boundary keeps generic continuum convergence and
+reversible/dissipative operator identification false.  The existing
+`YMClaySUNDiscreteWaveExistingProducerCrosswalk20261123` makes the same
+promotion boundary explicit.
+
+The executable guard is
+`scripts/check_ym_discrete_wave_h5_boundary.py`.  It confirms that the
+discrete-to-wave route may preserve the original carrier inside a future
+physical weld, but cannot currently inhabit any of the three H5 analytic fields
+or set the Clay promotion flag.  No wave adapter was added; the next producer
+must still be a same-Wilson analytic construction consumed directly by the
+existing Route-S middle.
+
