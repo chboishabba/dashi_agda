@@ -3185,3 +3185,27 @@ with the literal original-Wilson transfer feature response/Gram and moving
 Fisher/Hessian theorem above is the algebraic assembly to use inside that
 construction; it is not itself a substitute for the certified core.
 
+## Global BIDI acceptance surface — 18 December 2026
+
+The forward/middle/backward route is now recorded as one fail-closed surface,
+not as a collection of scalar adapters.  The structural receipt is
+[`check_ym_p408_global_bidi_acceptance.py`](../../scripts/check_ym_p408_global_bidi_acceptance.py).
+
+* Forward edge: the same cutoff-indexed physical P.33/curl witness reaches the
+  Wilson transfer Gram through `PhysicalWilsonTransferCurlSquare` and
+  `indexedPhysicalWilsonCurlFloorToGram`.
+* Middle: `IndexedPhysicalWilsonP408Calibration` retains the literal
+  `M+epsilon` normalization, moving/normalization/collective/ordered-limit
+  residual identity, signed residual budget, and `gramCostAt` together.
+* Backward edge: `P408TerminalConsumerInput` consumes that same indexed jet,
+  including mean-zero, exact gauge and constraint residuals, and the signed
+  coupled lower bound.
+
+The receipt deliberately keeps the physical feature calibration, the signed
+selected-region degree endpoint, and the Clay promotion levels conditional.
+It therefore proves that the existing BIDI middle accepts both requirements,
+but does not pretend that the global source producer has been constructed.
+The remaining constructive input is exactly one same-witness family-level
+certificate supplying all three edges at every cutoff; no further BIDI
+adapter is required.
+
