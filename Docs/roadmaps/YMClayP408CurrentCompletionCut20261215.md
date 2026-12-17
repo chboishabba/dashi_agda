@@ -4960,3 +4960,21 @@ an imported RG theorem with postulated physical witnesses, or a scalar equality
 between differently indexed gaps cannot inhabit that middle.  No promotion
 flag was changed by this audit.
 
+### Direct H3 owner audit — 17 December 2026
+
+The H3 search also checked the older real CMP119 route rather than treating
+Round580 as the only endpoint.  `YangMillsClayCMP119CoreSemigroupH3Exact.agda`
+already provides `coreH3AsLegacy`: once one `CMP119CoreSemigroupH3` witness is
+present, it constructs the legacy same-OS H3 record directly.  Its selected
+R281 covariance equality is definitionally attached to the H2 core
+semigroup, and the physical Hamiltonian is the reconstructed one; no further
+representation adapter is warranted.
+
+The remaining fields of that same witness are the actual physical theorem:
+the OS transfer-semigroup realization, exact Wilson matrix-element identity,
+nonzero selected overlap/cyclicity, and physical-sector spectrum completeness.
+Thus the H3 gate is reduced to one existing consumer input, not an additional
+source-coordinate weld.  The Round580 compiler remains useful for the rational
+source route, but neither route inhabits the physical H3 field on its own.  The
+Clay flag remains false.
+
