@@ -5451,6 +5451,11 @@ that exact package into the shared middle.  The joins are reflexive and use
 the package's own carrier, so this is a genuine same-object construction, not
 another rational-to-real adapter.
 
+The tail field is the actual R278
+`CMP119RealSelectedExpectationLimits` family on the package's real selected
+tests, not merely the Wilson presentation record.  The presentation remains
+the same-carrier source used by that compiler.
+
 This closes the shared-middle construction on the existing real H5 owner.
 The H5 continuation object itself remains the upstream physical input; no
 claim is made that its analytic fields were manufactured by this projection.

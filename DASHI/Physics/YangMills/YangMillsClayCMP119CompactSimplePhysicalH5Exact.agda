@@ -33,6 +33,7 @@ import DASHI.Physics.YangMills.YangMillsClayCMP119RealSelectedWilsonH2Exact as H
 import DASHI.Physics.YangMills.YangMillsClayCMP119RealSameOSH3Exact as H3
 import DASHI.Physics.YangMills.YangMillsClayPinnedCMP119RealCovarianceExact as Cov
 import DASHI.Physics.YangMills.BalabanCMP116DifferentiatedLocalizationSourceExact as CMP116
+import DASHI.Physics.YangMills.BalabanConnectedCovarianceExpectationLimitRound278Exact as R278
 import DASHI.Physics.YangMills.BalabanContinuumCovarianceSpectrumConstructorRound281Exact as R281
 import DASHI.Physics.YangMills.BalabanClayT5ClusteringToTransferGapExact as Gap
 import DASHI.Physics.YangMills.BalabanRealSequenceLimitByVanishingErrorExact as Seq
@@ -208,19 +209,11 @@ legacyGroupPhysicalBidiWeld {h2 = h2} covarianceLaws package = record
   ; Bidi.RouteSSameHPhysicalWeld.uniformCMP116WilsonLocalizationWitness =
       publishedCMP116 package
   ; Bidi.RouteSSameHPhysicalWeld.sameFamilyTailConvergence =
-      H2Wilson.CMP119RealSelectedWilsonPresentation
-        G X Configuration Position CurvaturePolynomial LocalOperator
-        OPECoefficient StressTensor Hilbert Hamiltonian Vector
-        (Loop package)
-        {sequenceLimit = sequenceLimit}
-        {limitLaws = limitLaws}
-        {quotient = quotient}
-        {division = division}
-        {S = S}
-        (H2.osInputs h2) covarianceLaws group
-        (RealGap.tests (realSelected package))
+      ∀ index →
+        H2Wilson.CMP119RealSelectedExpectationLimits
+          (index : R278.Index (RealGap.tests (realSelected package)))
   ; Bidi.RouteSSameHPhysicalWeld.sameFamilyTailConvergenceWitness =
-      selectedWilson package
+      λ index → H2Wilson.selectedExpectationLimits index
   ; Bidi.RouteSSameHPhysicalWeld.transferSpectrumIdentification =
       H3.CMP119RealSameOSH3
         G X Configuration Position CurvaturePolynomial LocalOperator
