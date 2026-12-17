@@ -3336,3 +3336,19 @@ retaining the pressure, moving-mark, normalization, and signed residual terms.
 That bound must then instantiate `PhysicalSameWitnessBidi`; TG153 itself
 explicitly does not claim it, so the Clay flag remains false.
 
+### Finite original-Wilson Perron/Fisher same-witness realization — 18 December 2026
+
+[`check_ym_p408_perron_fisher_same_witness.py`](../../scripts/check_ym_p408_perron_fisher_same_witness.py)
+is a finite exact regression for the selected middle object.  It uses one
+bridge law from the original transfer, the complete endpoint/interior Wilson
+insertion family, signed mark coefficients, the centered covariance `C`, and
+the literal response `m = C c`.  For nonsingular fixtures it checks
+`m^T C^-1 m = Var(mark)` exactly, and checks that omitting any insertion
+changes the seam score.  It passes 16 checks.
+
+This is source calibration and a finite same-witness geometry test, not the
+cutoff-uniform theorem: the remaining global leaves are still the continuous
+Haar/P.33 lower-visibility estimate and the signed relative `M+epsilon`
+reserve with moving marks and normalization.  No Clay completion flag is
+changed by this regression.
+
