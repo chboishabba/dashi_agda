@@ -819,7 +819,7 @@ csk10TypedSpanIsTyped data = scoreInElementaryPlaquetteSpan (span data)
 record CSK10TypedPhysicalInsertionBridge (State Mark : Set) : Set₁ where
   field
     identification : CSK10TypedResponseIdentification State Mark
-    D E alpha beta probeVariance effectiveCost gNormSq : ℚ
+    D E alpha beta probeVariance effectiveCost gramQuadratic gNormSq : ℚ
     normalization M epsilon : ℚ
     movingMarkResidual normalizationResidual orderedLimitResidual : ℚ
     typedResponse : ℚ
@@ -838,6 +838,11 @@ record CSK10TypedPhysicalInsertionBridge (State Mark : Set) : Set₁ where
     probeVarianceNonnegative : 0ℚ ≤ probeVariance
     probeVarianceUpper : probeVariance ≤ beta * D
     effectiveCostNonnegative : 0ℚ ≤ effectiveCost
+    -- Same-object P.408 weld: the CSK10 effective cost is the literal
+    -- quadratic accepted by the Gram consumer, not merely a scalar with a
+    -- comparable upper bound.  This mirrors the typed Lean contract in
+    -- `YangMills/CSK10/P408CSK10TypedSpan.lean`.
+    effectiveCostIsGramQuadratic : effectiveCost ≡ gramQuadratic
     variationalCertificate : typedResponse * typedResponse
       ≤ effectiveCost * probeVariance
     featureToDual : effectiveCost ≤ gNormSq
@@ -926,6 +931,25 @@ csk10TypedBridgePreservesForwardFloor :
   ≤ E data
 csk10TypedBridgePreservesForwardFloor data =
   csk10InsertionSpanForwardFloor (csk10TypedBridgeToLegacy data)
+
+-- Direct P.408 Gram edge.  The legacy bridge preserves the quantitative
+-- Ward-frame floor, while the explicit same-object equality above transports
+-- it to the literal Gram quadratic before any terminal BIDI handoff.
+csk10TypedBridgePreservesGramFloor :
+  {State Mark : Set} →
+  (data : CSK10TypedPhysicalInsertionBridge State Mark) →
+  Quotient.dividePositive (alpha data * alpha data) (beta data)
+    (positiveBeta data) * D data
+  ≤ gramQuadratic data
+csk10TypedBridgePreservesGramFloor data =
+  subst
+    (λ value →
+      Quotient.dividePositive (alpha data * alpha data) (beta data)
+        (positiveBeta data) * D data
+      ≤ value)
+    (effectiveCostIsGramQuadratic data)
+    (csk10InsertionSpanRelativeEffectiveCostFloor
+      (csk10TypedBridgeToLegacy data))
 
 record CSK10TypedInsertionSpanBidiInput (State Mark : Set) : Set₁ where
   field

@@ -50,6 +50,9 @@ import DASHI.Physics.YangMills.BalabanKKTGramPseudoinversePositiveExact as Posit
 import DASHI.Physics.YangMills.BalabanSelectedVariationKKTMultiplierExact as Stationary
 import DASHI.Physics.YangMills.BalabanP33PhysicalSU2FiniteCoordinatesExact as Coordinates
 import DASHI.Physics.YangMills.BalabanP33PhysicalSU2MatrixCoercivityExact as WilsonMatrix
+import DASHI.Physics.YangMills.BalabanP33RationalQuaternionWilsonSecondVariationExact as Q
+import DASHI.Physics.YangMills.BalabanP33PhysicalRationalWilsonPlaquetteJetExact as Physical
+import DASHI.Physics.YangMills.BalabanP33PhysicalPlaquetteFirstVariationExact as First
 import DASHI.Physics.YangMills.BalabanP33Path4SignedRemainderCoercivityExact as P33
 import DASHI.Physics.YangMills.BalabanP33NonorthogonalPhysicalFrameExact as Frame
 import DASHI.Physics.YangMills.BalabanP33LiteralWilsonFPHaarFourthJetExact as P33Bridge
@@ -59,6 +62,7 @@ import DASHI.Physics.YangMills.BalabanP408PhysicalWilsonReserveReductionExact as
 import DASHI.Physics.YangMills.BalabanP408WilsonBackgroundCurlDecompositionExact as BackgroundCurl
 import DASHI.Physics.YangMills.YMClayP408SameWitnessGramCertificateExact as Same
 import DASHI.Physics.YangMills.BalabanPath4SU2LiteralPlaquetteLiftExact as Curl
+import DASHI.Physics.YangMills.BalabanP33PhysicalCovariantPlaquetteCurlExact as Covariant
 
 record WilsonFeatureGramCalibration (Multiplier : Set) : Set₁ where
   field
@@ -118,6 +122,95 @@ record PhysicalWilsonFrameWitness (Multiplier : Set) : Set₁ where
 
 open PhysicalWilsonFrameWitness public
 
+------------------------------------------------------------------------
+-- Canonical physical source-coordinate map.
+------------------------------------------------------------------------
+--
+-- The P.33 KKT state carrier is not an abstract duplicate of the physical
+-- finite field: `KKT.State` is literally `PhysicalSU2Coordinate4`.  Therefore
+-- the only sound physical-to-source map at this boundary is the existing
+-- coordinate encoding.  Exposing it here makes the BIDI square explicit and
+-- prevents a later producer from introducing a second, scalar-only tangent
+-- adapter.
+
+physicalTangentToP408State :
+  Coordinates.PhysicalSU2BondField4 → KKT.StateVector
+physicalTangentToP408State = Coordinates.encodePhysicalSU2
+
+p408StateToPhysicalTangent :
+  KKT.StateVector → Coordinates.PhysicalSU2BondField4
+p408StateToPhysicalTangent = Coordinates.decodePhysicalSU2
+
+physicalTangentToP408StateRoundTrip :
+  ∀ tangent coordinate bond →
+  p408StateToPhysicalTangent
+    (physicalTangentToP408State tangent)
+    coordinate bond
+  ≡ tangent coordinate bond
+physicalTangentToP408StateRoundTrip tangent coordinate bond =
+  Coordinates.decodeAfterEncodePointwise tangent coordinate bond
+
+p408StateToPhysicalTangentRoundTrip :
+  ∀ state coordinate →
+  physicalTangentToP408State
+    (p408StateToPhysicalTangent state)
+    coordinate
+  ≡ state coordinate
+p408StateToPhysicalTangentRoundTrip state coordinate =
+  Coordinates.encodeAfterDecodePointwise state coordinate
+
+physicalTangentNormIsP408StateNorm :
+  ∀ tangent →
+  KKT.stateNormSq (physicalTangentToP408State tangent)
+  ≡ Coordinates.physicalSU2BondNormSq tangent
+physicalTangentNormIsP408StateNorm tangent =
+  trans
+    refl
+    (Coordinates.encodePhysicalSU2NormSqExact tangent)
+
+physicalSourceCoordinateMapLevel : ProofLevel
+physicalSourceCoordinateMapLevel = machineChecked
+
+------------------------------------------------------------------------
+-- Existing physical original-Wilson tangent source owner.
+------------------------------------------------------------------------
+--
+-- The P.408 surface does not manufacture a second tangent observable.  The
+-- P.33 covariant-plaquette owner already supplies the original Wilson
+-- product-rule insertion and proves its right-trivialized covariant-curl
+-- identity.  Re-exporting that exact owner here makes the forward BIDI edge
+-- visible at the P.408 boundary while retaining the distinction between the
+-- finite source map and the still-open transfer/Gram identification.
+
+physicalOriginalWilsonTangentInsertion :
+  Physical.RationalSU2Background4 →
+  Coordinates.PhysicalSU2BondField4 →
+  Physical.Plaquette4 →
+  Q.RationalQuaternion
+physicalOriginalWilsonTangentInsertion =
+  Covariant.physicalPlaquetteFirstVariationRaw
+
+physicalOriginalWilsonTangentInsertionIsCovariantCurl :
+  ∀ background field plaquette →
+  physicalOriginalWilsonTangentInsertion background field plaquette
+    Q.*q
+      (Covariant.physicalPlaquetteRightInverse background plaquette)
+  ≡ Covariant.physicalCovariantPlaquetteCurl background field plaquette
+physicalOriginalWilsonTangentInsertionIsCovariantCurl
+    background field plaquette =
+  trans
+    (cong
+      (λ selected → selected Q.*q
+        (Covariant.physicalPlaquetteRightInverse background plaquette))
+      (sym
+        (Covariant.physicalFirstVariationIsRightExponentialRaw
+          background field plaquette)))
+    (Covariant.physicalPlaquetteFirstVariationIsCovariantCurl
+      background field plaquette)
+
+physicalOriginalWilsonTangentSourceOwnerLevel : ProofLevel
+physicalOriginalWilsonTangentSourceOwnerLevel = machineChecked
+
 physicalFrameToWilsonFeatureCalibration :
   ∀ {Multiplier : Set} →
   PhysicalWilsonFrameWitness Multiplier →
@@ -165,6 +258,98 @@ literalSeamResponseExact :
     (data : WilsonFeatureGramCalibration Multiplier) →
   featureResponse data ≡ literalSeamResponse data
 literalSeamResponseExact data = featureResponseIsLiteralSeam data
+
+------------------------------------------------------------------------
+-- Canonical source-response -> KKT tangent operator.
+------------------------------------------------------------------------
+--
+-- The finite KKT API already gives the actual operator required on the
+-- source side.  For a multiplier response m, the canonical state/tangent is
+--
+--                 h_m = L* K† m.
+--
+-- This is not a new projection adapter: it is the Moore--Penrose Riesz
+-- representative of the literal response in the existing P.408 Gram
+-- carrier.  The response is recovered exactly when m is in im(L).  The
+-- remaining physical theorem is consequently the identification of this
+-- canonical tangent with the selected physical tangent, not another inverse
+-- or Gram construction.
+
+canonicalSourceTangent :
+  ∀ {Multiplier : Set} →
+  Pseudo.FiniteKKTPseudoinverseData Multiplier →
+  Pseudo.MultiplierVector Multiplier →
+  KKT.StateVector
+canonicalSourceTangent pseudoData response =
+  Pseudo.constraintAdjointApply pseudoData
+    (Pseudo.pseudoApply pseudoData response)
+
+canonicalSourceTangentResponseOnImage :
+  ∀ {Multiplier : Set}
+    (pseudoData : Pseudo.FiniteKKTPseudoinverseData Multiplier)
+    (state : KKT.StateVector) →
+  Pseudo.constraintApply pseudoData
+      (canonicalSourceTangent pseudoData
+        (Pseudo.constraintApply pseudoData state))
+    ≡ Pseudo.constraintApply pseudoData state
+canonicalSourceTangentResponseOnImage pseudoData state =
+  funext λ row →
+    Pseudo.gramPseudoFixesConstraintImage pseudoData state row
+
+canonicalSourceTangentOnAdjointImage :
+  ∀ {Multiplier : Set}
+    (pseudoData : Pseudo.FiniteKKTPseudoinverseData Multiplier)
+    (multiplier : Pseudo.MultiplierVector Multiplier) coordinate →
+  canonicalSourceTangent pseudoData
+      (Pseudo.constraintApply pseudoData
+        (Pseudo.constraintAdjointApply pseudoData multiplier))
+      coordinate
+    ≡ Pseudo.constraintAdjointApply pseudoData multiplier coordinate
+canonicalSourceTangentOnAdjointImage pseudoData multiplier coordinate =
+  Pseudo.repairOfAdjointExact pseudoData multiplier coordinate
+
+canonicalSourceTangentOnAdjointRange :
+  ∀ {Multiplier : Set}
+    (pseudoData : Pseudo.FiniteKKTPseudoinverseData Multiplier)
+    (state : KKT.StateVector)
+    (range : Pseudo.AdjointRange pseudoData state) coordinate →
+  canonicalSourceTangent pseudoData
+      (Pseudo.constraintApply pseudoData state) coordinate
+    ≡ state coordinate
+canonicalSourceTangentOnAdjointRange pseudoData state range coordinate =
+  trans
+    (canonicalSourceTangentOnAdjointImage
+      pseudoData (Pseudo.multiplier range) coordinate)
+    (sym (Pseudo.representedByAdjoint range coordinate))
+
+selectedStationaryCanonicalSourceTangent :
+  ∀ {Multiplier : Set}
+    (data : Stationary.SelectedKKTStationaryData Multiplier) coordinate →
+  canonicalSourceTangent
+      (Pseudo.fullInverseToPseudoinverse
+        (Stationary.projectorData data))
+      (Pseudo.constraintApply
+        (Pseudo.fullInverseToPseudoinverse
+          (Stationary.projectorData data))
+        (Stationary.firstVariationCovector data))
+      coordinate
+    ≡ Stationary.firstVariationCovector data coordinate
+selectedStationaryCanonicalSourceTangent data coordinate =
+  canonicalSourceTangentOnAdjointRange
+    (Pseudo.fullInverseToPseudoinverse (Stationary.projectorData data))
+    (Stationary.firstVariationCovector data)
+    (selectedStationaryAdjointRange data)
+    coordinate
+
+canonicalSourceTangentEnergy :
+  ∀ {Multiplier : Set}
+    (pseudoData : Pseudo.FiniteKKTPseudoinverseData Multiplier)
+    (response : Pseudo.MultiplierVector Multiplier) →
+  Positive.pseudoQuadratic pseudoData response
+    ≡ KKT.stateNormSq
+        (canonicalSourceTangent pseudoData response)
+canonicalSourceTangentEnergy pseudoData response =
+  Positive.pseudoQuadraticAsAdjointNormSq pseudoData response
 
 featureGramCost :
   ∀ {Multiplier : Set} →
@@ -256,6 +441,48 @@ record PhysicalWilsonFeatureGramCalibration (Multiplier : Set) : Set₁ where
       ≡ WilsonMatrix.physicalEnergy physicalHessian physicalField
 
 open PhysicalWilsonFeatureGramCalibration public
+
+------------------------------------------------------------------------
+-- Canonical KKT-state -> physical bond-field realization.
+------------------------------------------------------------------------
+--
+-- `KKT.StateVector` is the same finite coordinate carrier as
+-- `PhysicalSU2Coordinate4`.  The existing coordinate module supplies the
+-- inverse encoding laws, so the physical field attached to a KKT tangent is
+-- not an additional witness: it is its literal decode.
+
+canonicalKKTPhysicalField :
+  ∀ {Multiplier : Set}
+    (data : WilsonFeatureGramCalibration Multiplier) →
+  Coordinates.PhysicalSU2BondField4
+canonicalKKTPhysicalField data =
+  Coordinates.decodePhysicalSU2 (tangent data)
+
+canonicalKKTPhysicalFieldEncoding :
+  ∀ {Multiplier : Set}
+    (data : WilsonFeatureGramCalibration Multiplier) physicalCoordinate →
+  Coordinates.encodePhysicalSU2 (canonicalKKTPhysicalField data)
+      physicalCoordinate
+    ≡ tangent data physicalCoordinate
+canonicalKKTPhysicalFieldEncoding data physicalCoordinate =
+  Coordinates.encodeAfterDecodePointwise
+    (tangent data) physicalCoordinate
+
+canonicalPhysicalWilsonFeatureGramCalibration :
+  ∀ {Multiplier : Set}
+    (data : WilsonFeatureGramCalibration Multiplier)
+    (physicalHessian : WilsonMatrix.PhysicalSU2MatrixHessian) →
+  KKT.stateNormSq (tangent data)
+    ≡ WilsonMatrix.physicalEnergy physicalHessian
+        (canonicalKKTPhysicalField data) →
+  PhysicalWilsonFeatureGramCalibration Multiplier
+canonicalPhysicalWilsonFeatureGramCalibration
+    data physicalHessian tangentEnergy = record
+  { finiteCalibration = data
+  ; physicalHessian = physicalHessian
+  ; physicalField = canonicalKKTPhysicalField data
+  ; tangentNormIsPhysicalHessian = tangentEnergy
+  }
 
 physicalWilsonQuadraticEqualsHessianEnergy :
   ∀ {Multiplier : Set}

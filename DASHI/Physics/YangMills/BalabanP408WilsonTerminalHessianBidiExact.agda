@@ -297,8 +297,6 @@ record SelectedP408WilsonTangentInput
         selectedModel selectedPerturbation
     physical : P408.PhysicalWilsonFeatureGramCalibration Multiplier
 
-    squareCalibrationIsPhysical :
-      P408.calibration square ≡ P408.finiteCalibration physical
     physicalFieldMatchesSelected :
       P408.physicalField physical
       ≡ Selected.physicalFieldOf selectedModel selectedPerturbation
@@ -377,7 +375,7 @@ selectedP408WilsonTangentToTerminalBidi data = record
       terminalSquareFromBackground
         (P408.physicalFeatureCalibrationToBackgroundTransferSquare
           (physical data))
-  ; squareCalibrationIsPhysical = squareCalibrationIsPhysical data
+  ; squareCalibrationIsPhysical = refl
   ; literalVariation =
       Selected.selectedLiteralSecondVariation
         (selectedModel data) (selectedPerturbation data)

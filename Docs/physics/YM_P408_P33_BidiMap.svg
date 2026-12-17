@@ -39,10 +39,11 @@
   <rect class="middle" x="430" y="155" width="340" height="295"/>
   <text class="label" x="455" y="198">Same physical middle</text>
   <text class="small" x="455" y="232">one witness at every cutoff</text>
-  <text class="tiny" x="455" y="270">Wilson field + moving marks</text>
-  <text class="tiny" x="455" y="298">literal normalization M+ε</text>
-  <text class="tiny" x="455" y="326">centered insertion response</text>
-  <text class="tiny" x="455" y="354">signed residual budget</text>
+  <text class="tiny" x="455" y="264">h = centered Wilson transfer score</text>
+  <text class="tiny" x="455" y="288">m = C h,  C = feature Gram</text>
+  <text class="tiny" x="455" y="312">b = T h,  Tᵀ Hphys T = C</text>
+  <text class="tiny" x="455" y="336">D = M+ε ≤ ‖b‖²</text>
+  <text class="tiny" x="455" y="360">signed residual budget retained</text>
   <text class="small" x="455" y="402">BIDI acceptance point</text>
   <path class="meet" d="M375 290 L430 290"/>
   <path class="meet" d="M770 290 L825 290"/>

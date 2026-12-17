@@ -42,9 +42,12 @@ def main() -> None:
         "record CSK10TypedConditionalInsertionSpan",
         "record CSK10TypedResponseIdentification",
         "record CSK10TypedPhysicalInsertionBridge",
+        "gramQuadratic",
+        "effectiveCostIsGramQuadratic",
         "csk10TypedBridgeLiteralNormalization",
         "csk10TypedBridgeResponseIsInserted",
         "csk10TypedBridgeToLegacy",
+        "csk10TypedBridgePreservesGramFloor",
         "record CSK10TypedInsertionSpanBidiInput",
         "csk10TypedBridgeTerminalBidi",
     ]

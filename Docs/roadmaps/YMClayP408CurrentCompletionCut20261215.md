@@ -308,6 +308,64 @@ receivers; none can be promoted into step 4 without the same physical reserve.
 
 
 
+### Route-S owner min-cut — 18 December 2026
+
+The terminal three-input boundary was audited against its downstream owners.
+This removes stale overcounting without promoting any conditional input:
+
+* **P1 finite clustering** is a compiler theorem once the exact selected-J
+  CMP116/R320 source payment and same-carrier Wilson presentation are supplied.
+  The remaining source leaf is `selectedPhysicalJEqualsCMP116SourceCoordinate`
+  together with the published localization application on that carrier.
+* **P2 expectation limits** are not three independent limits. The native
+  Wilson measure owner constructs all three from bounded-observable convergence
+  on one physical carrier; the remaining input is the existing R445 marked
+  preferred-expectation/thermodynamic source. The native path does not need a
+  new support-distance theorem.
+* **P3 covariance = spectrum correlation** is already definitional in R281.
+  The remaining input is only the actual equality between that R281 spectrum
+  and the Hamiltonian produced by the OS reconstruction.
+
+The exact regression is
+`scripts/check_ym_clay_route_s_boundary_audit.py`. Its min-cut output is now
+explicit: CMP116 applicability, R445/native marked inputs, and OS-spectrum
+identification. This is a reduction of the proof obligations, not a Clay
+promotion; all three remain physical inputs and the broader same-family,
+all-group, local-field, and verification gates remain downstream.
+
+The OS-owner sweep confirms the P3 endpoint is already correctly shaped:
+`YangMillsDirectSourceOSReconstructedSpectrumH3Exact.agda` and
+`YangMillsClayCMP119RealSameOSH3Exact.agda` compile the exact R281 source into
+the exact CMP119 OS reconstruction. Their remaining fields are the physical
+spectral/cyclicity statement, not a missing representation adapter. Likewise,
+`YangMillsDirectSourceOSCompactSimpleH5Exact.agda` already maps the package
+over every classified compact simple group; its remaining field is the actual
+direct-source continuation for each group. These compiler surfaces therefore
+cannot be promoted by re-wrapping them.
+
+The regression additionally checks these H3/H5 owners and reports the terminal
+owner state alongside the P1/P2/P3 min-cut.
+
+The P2 carrier audit also checked the tempting shortcut through
+`YangMillsClayPinnedCMP119CovarianceCarrierExact.agda`. That owner does give a
+same-family real CMP119 expectation carrier with definitional finite/continuum
+expectation convergence, but its observable carrier is
+`Configuration → ℝ`, not the native rational Wilson cylinder carrier consumed
+by the Route-S P2 endpoint. The native Wilson endpoint remains the correct
+consumer; its `R445.MarkedPreferredExpectationInputs` still requires the
+same-family moment realization, bounded-observable tail, and
+uniform-integrability witnesses. Identifying the two carriers by type would be
+an invalid cross-family substitution.
+
+For P1, the preferred same-family owner is instead the real pinned CMP119
+route. `YangMillsClayPinnedCMP119RealCMP116ClusteringExact.agda` proves the
+finite response-to-covariance and covariance-to-continuum transport on the
+actual CMP119 family. `YangMillsClayPinnedCMP119RealCMP116PhysicalUpperExact.agda`
+then compiles that route into the existing upper consumer. The remaining
+physical fields at this owner boundary are selected CMP116 source applicability
+and source-envelope-to-physical-upper calibration. This is the direct P1
+route; it does not solve native rational-Wilson P2 or H3.
+
 ## GB6–8 follow-up — same-F OPE adapter and exact parity obstruction
 
 [Analytical owner](../physics/YMClayP408GB3SameWitness20261215.md).
@@ -1280,6 +1338,41 @@ moment extension. 1745 local checks PASS, executed checker blob
 8ddbc5896e0c0c34deea4d33a441a9b5ab57ac8b.
 No complete physical matching, kernel or CI. L5.b/c OPEN.
 Both Clay flags false.
+
+## Operator-owner search — 17 December 2026
+
+The CMP116 and selected-tangent owners were searched as candidate sources for
+the missing physical map. The finite operator chain is already owned:
+
+`source tangent -> substituted physical tangent -> original plaquette insertion
+-> covariant curl -> physical P.33 Hessian -> finite P.408 Gram`.
+
+`BalabanCMP116SharedFirstVariationCoordinateRound256Exact.agda` explicitly
+stops before identifying a physical tangent with a CMP116 source coordinate;
+`BalabanCMP116SelectedJCommonDomainRound327Exact.agda` records that same-object
+identification as debt. The selected-background curl instantiation and
+`BalabanP408SU2ConditionalFisherHessianExact.agda` pay only the finite
+physical insertion/Fisher-to-Hessian identities. The original varying-cutoff
+Wilson owner pays the finite transfer derivative, including both endpoints,
+all interior insertions, moving marks, and the actual normalization, but does
+not identify that response with the P.408 feature operator.
+
+The P.49 opposite-edge Ward frame is a genuine additional result: its signed
+conditional contact covariance is uniformly comparable to the incident
+plaquette coefficient norm on the admitted finite periodic law. Its own
+terminal statement leaves the coherent latent response, selected-family
+visibility, and continuum/noncollapse margin open. Therefore it cannot be
+used as the missing transfer-to-curl square without a new same-object
+factorisation theorem. No sound constructor was found in this audit; the
+remaining P0 weld is still the original-Wilson response-to-P.408 Gram
+identification together with the relative `M+epsilon` reserve.
+
+Exact verification: `scripts/check_ym_signed_plaquette_ward.py` (31,276
+assertions), `scripts/check_ym_cmp116_operator_owner_audit.py`,
+`scripts/check_ym_p408_original_source_owner_audit.py`,
+`scripts/check_ym_p408_terminal_bidi_target.py`, and
+`scripts/check_ym_p408_original_wilson_p0_source.py` all pass. These checks
+are finite/source-level evidence only; both Clay flags remain false.
 
 
 ### PM52–54: original cubic matching and reflected signed physical return
@@ -2287,7 +2380,35 @@ different.  A valid producer must first supply the typed transfer-to-curl
 intertwining (or an explicitly constructed quotient/image carrier with its
 metric equality); the pseudoinverse API then supplies only the final algebraic
 identity.  This audit rules out a false `C = L_curl L_curl*` promotion and
-leaves the physical reserve at `openState`.
+leaves the interacting transfer-to-Gram identification at `openState`.
+
+The selected-tangent physical edge is now constructed directly in
+`BalabanSelectedBackgroundActualCorrelatedSingletonProducerExact.agda`.
+`selectedPhysicalConstraintTangentGaugeEnergyZero` transports the selected
+gauge-first-zero witness through the existing residual-to-energy identity.
+`selectedPhysicalConstraintTangentSignedCurlReserveInput` then combines that
+zero gauge energy, the selected mean-zero field, the existing shared-minimizer
+W-local family, and the signed flat-curl theorem into one
+`PhysicalWilsonSignedCurlReserveInput`.  The resulting
+`selectedPhysicalConstraintTangentSignedCurlReserveToP33` supplies the P.33
+floor on the same background and physical field.  The exact margin is
+
+`7/128 - 13/(24*8192) = 10739/196608 > 0`.
+
+This closes the forward physical reserve/P.33 edge; it does not identify that
+same witness with the P.408 transfer Gram.  The exact audit is
+`scripts/check_ym_selected_tangent_signed_reserve.py`.
+
+The original transfer derivative has also been instantiated on an exact
+rational matrix carrier in `scripts/check_ym_p408_original_transfer_insertion.py`.
+For `L=4` it verifies
+
+`d(K^L) = 1/2(OK^L + K^LO) + sum(r=1..L-1) K^r O K^(L-r)`,
+
+including both endpoint terms and all three interior insertions.  This
+confirms that the forward Wilson calculus is complete at the finite operator
+level.  It does not identify the resulting insertion carrier with the
+physical P.408 curl/Gram uniformly; that remains the middle weld.
 
 The named `PhysicalWilsonTransferCurlSquare` surface is now present in
 `BalabanP408WilsonFeatureGramIdentificationExact.agda`.  Its composition
@@ -2332,6 +2453,36 @@ lemma: it must provide, on the actual Wilson witness, (i) the square's
 calibration equality, (ii) the curl-cost floor relative to `M + epsilon`, and
 (iii) the signed moving-mark residual budget. The new adapters are exact
 consumers of those fields, not placeholders for them.
+
+### Operator-owner audit — 17 December 2026
+
+The existing physical operator owners were inspected before adding another
+map. `BalabanPath4SU2LiteralWilsonOperatorRieszExact.agda` does provide a
+genuine physical Riesz operator: `literalWilsonOperator` is paired exactly
+with `literalDiscreteCurlEnergy`. Its periodic companion
+`BalabanPath4SU2PeriodicHodgeProducerExact.agda` proves the curl-plus-gauge
+Hodge identity, and `BalabanPath4SU2LiteralGaugeFixedHessianAdapterExact.agda`
+already consumes that operator. These are machine-checked flat/literal
+constructors.
+
+They do not provide the missing interacting P.408 map. The CMP116 owners still
+export `Source.Tangent -> Chain.BackgroundTangent`; the local substitution
+tangent is a sequential composition through the substituted activity, not a
+reverse map from the original Wilson transfer feature carrier. The selected-J
+owner explicitly retains the physical-J/source-coordinate identification as a
+conditional debt, and the original-Wilson terminal consumer still requires
+`physicalFieldProjection`, `terminalFieldIsRealPhysical`, and the same-witness
+`physicalGapIsTerminalConsumerGap` fields. The exact owner audit is
+`scripts/check_ym_cmp116_operator_owner_audit.py`.
+
+This closes the search phase without inventing an adapter: the flat operator
+can be reused for the curl corner, but it cannot be promoted to the P.408
+transfer operator. The next producer must construct the interacting
+transfer-feature/source-coordinate map and prove its metric and seam-response
+equalities on the same moving `M + epsilon` witness. The finite congruence
+check is `scripts/check_ym_p408_operator_congruence.py`; it validates the
+target `T = L^*`, `T^*T = C` construction only, not the interacting source
+identification.
 
 The concrete constructor `physicalFeatureCalibrationToTransferCurlSquare`
 also reuses the existing `p33AsConfiguredTangent` coordinate map. Thus the
@@ -3502,4 +3653,1278 @@ interior insertion, then uses one normalized transfer state for the signed
 moving mark and its singular-Gram Moore--Penrose cost.  The P.33 floor is
 applied to that same finite witness.  This closes the finite source algebra
 test; it does not promote the interacting cutoff-uniform Haar estimate.
+
+### Source-owner audit — 18 December 2026
+
+The source-side audit checked the existing selected-background owners before
+opening another P.408 adapter.  `BalabanSelectedBackgroundLiteralPlaquetteFamilyProducerExact`
+and `BalabanSelectedCorrelatedSingletonCertifiedCoreExact` already convert a
+certified same-background, same-field correlated plaquette family into the
+literal selected family consumed by the physical P.33 Hessian theorem.  The
+corresponding owner-enclosure and interval-to-slack conversions are
+machine-checked.  Their family inputs remain the analytic/local source leaf;
+they do not construct the original-Wilson transfer family or its moving-mark
+score.
+
+Consequently the live P0 producer is one object with two coupled source
+components, not three independent adapter obligations:
+
+1. construct the cutoff-uniform original-Wilson marked transfer family and
+   its complete endpoint/interior insertion;
+2. identify its projected score with the same selected physical/KKT tangent,
+   so that the certified correlated plaquette family supplies the P.33 floor,
+   `D <= ||h||^2`, and the signed Fisher/Gram response on the identical
+   `M + epsilon` normalization.
+
+The terminal Hessian, overlap reverse solve, Perron/Fisher composition, and
+backward GB1 receiver are already downstream consumers of this object.  No
+additional consumer weld is justified by this audit; the next implementation
+target is the original-Wilson-to-certified-physical-family source construction.
+
+The finite source audit separates two already-available pieces that must not
+be conflated: `YMClayOriginalWilsonFiniteTwoSourceJetExact` anchors normalized
+moments and connected source jets on the actual finite Wilson measure, while
+`check_ym_p408_original_wilson_p0_source.py` verifies the symmetric transfer
+derivative, moving mark, and singular endpoint Gram.  The remaining typed
+equality is therefore the map from that transfer/source score to the selected
+physical/KKT tangent and its certified P.33 family, uniformly in cutoff.  A
+finite jet identity or a renamed response field cannot discharge this map.
+
+### Operator audit — 18 December 2026
+
+The CMP116 and selected-tangent search was completed before adding another
+surface. The repository does contain two concrete finite operators:
+
+* `BalabanP33PhysicalCoordinateProjectorExact` supplies the diagonal physical
+  coordinate projector, its self-adjointness, and the projected Hessian
+  quadratic identity;
+* `BalabanP408WilsonTransferInsertionExact`, together with the original-Wilson
+  source checks, supplies the complete endpoint/interior derivative of the
+  symmetric transfer power.
+
+They are not already the same operator. `BalabanSelectedWilsonFirstVariation-
+PlaquetteSupportExact` proves support of a physical plaquette first-variation
+covector, but does not identify that covector with the original transfer score.
+The CMP116 source-coordinate/stress surfaces are likewise explicitly
+conditional and use a different source metric. The finite regression
+[`check_ym_p408_original_wilson_score_weld.py`](../../scripts/check_ym_p408_original_wilson_score_weld.py)
+records the correct finite join and its scope boundary: the remaining source
+theorem is the cutoff-uniform equality between the original-Wilson score
+carrier and the selected physical/KKT tangent, including the signed
+`M + epsilon` reserve.
+
+This rules out wiring the existing projector directly into the P.408 Gram
+identity by type or scalar equality. The next implementation must construct
+the source-side operator map and prove its response, energy, and normalization
+identities on one cutoff-indexed witness. No additional projection adapter is
+justified.
+
+### Domain correction — the missing map is tangent-valued, not state-valued — 18 December 2026
+
+The terminal carrier was audited against the actual source types.  In
+`BalabanP408OriginalWilsonRealMarkedCarrierExact.agda`,
+`OriginalState cutoff` is a full periodic link configuration, whereas the
+P.33/P.408 physical carrier is a perturbation/tangent bond field.  The current
+field
+
+`physicalFieldProjection : OriginalState cutoff -> PhysicalSU2BondField4`
+
+is therefore only an unchecked interface premise; it is not the source
+derivative/operator required by the Wilson insertion.  The nearby concrete
+owners confirm the distinction: `BalabanP33LiteralPhysicalPerturbationAdapterExact`
+constructs a physical field from a perturbation, and
+`BalabanP408WilsonTerminalHessianBidiExact` consumes a selected perturbation and
+its tangent, but neither module supplies a map from the original Wilson state
+to that perturbation.
+
+The correct P0 producer boundary is consequently a single cutoff-indexed
+source tangent operator, with four same-witness obligations:
+
+1. source state/mark -> tangent derivative semantics for the complete
+   endpoint/interior Wilson insertion;
+2. tangent -> physical bond field through the selected P.33 gauge/Hodge
+   projector;
+3. equality of the resulting Wilson response and physical Hessian/Gram
+   response; and
+4. the literal moving `M + epsilon` reserve, including signed residuals.
+
+The existing state-to-field field must not be treated as a proof of (1) or
+(2).  This is a correction to the producer domain, not a new adapter layer.
+The four obligations remain open, so the Clay completion flag remains false.
+
+### Cross-owner audit — finite source jets do not supply the physical tangent — 18 December 2026
+
+The two nearest owners were read together after the domain correction:
+
+* `YMClayOriginalWilsonFiniteTwoSourceJetExact.agda` owns the actual finite
+  Wilson measure and the normalized one-/two-source cumulant algebra.  Its
+  `OriginalObservable` is a scalar function on the full link carrier.  The
+  module explicitly labels the jet as formal and leaves analytic derivative
+  semantics open.
+* `BalabanSelectedPhysicalTangentHessianExact.agda` owns the exact P.33
+  penalty collapse and physical Wilson Hessian floor, but its input is already
+  a `SelectedPhysicalConstraintTangent` attached to a supplied perturbation
+  `h`.
+
+There is no common source/tangent constructor between these owners.  The
+existing CMP116 transport is also sequential (`Source.Tangent ->
+BackgroundTangent -> LocalTangent`) and explicitly leaves derivative semantics
+conditional.  Therefore the missing P0 theorem cannot be obtained by
+identifying the finite source observable with a selected tangent, nor by
+reusing the physical projector on the source state.  The implementation target
+remains the one genuine source derivative-to-tangent operator described above;
+all downstream BIDI surfaces are already correctly shaped to consume it.
+
+### Canonical finite source operator — 18 December 2026
+
+`BalabanP408WilsonFeatureGramIdentificationExact.agda` now exposes the actual
+finite KKT operator
+
+`canonicalSourceTangent(m) = L* K† m`.
+
+It proves exact response recovery on `im(L)` and the energy identity
+`mᵀK†m = ||L* K†m||²`.  This is the constructive source-side step available
+from the existing pseudoinverse API; no additional inverse or projection
+adapter is required.
+
+The remaining physical weld is now one sharply typed statement: the literal
+original-Wilson insertion response must lie in the same Gram image, and its
+canonical tangent must equal the selected P.33 physical tangent, including
+moving-mark derivative semantics and the uniform reserve.  The finite KKT
+operator alone cannot establish that source/physical equality, so no Clay
+promotion is claimed.
+
+The same module now also proves the adjoint-range specialization: for an
+existing `SelectedKKTStationaryData` witness, the canonical tangent generated
+from its constraint response is definitionally the stationary first-variation
+covector.  Thus the selected KKT owner does supply the finite Gram-image and
+canonical-tangent algebra.  It still does not identify that response with the
+original-Wilson moving-mark insertion or provide the cutoff-uniform physical
+reserve; those remain the single source-side analytic weld.
+
+The physical realization is now canonical as well: `canonicalKKTPhysicalField`
+decodes the KKT tangent through the existing verified
+`encodePhysicalSU2`/`decodePhysicalSU2` inverse laws, and
+`canonicalPhysicalWilsonFeatureGramCalibration` constructs the physical
+calibration from that decoded field.  This removes the independent physical
+field choice from the finite operator route.  Its sole remaining premise is
+the same-witness Hessian energy identity; the original-Wilson response and
+cutoff-uniform signed reserve are still not supplied by the repository.
+
+### Conditional Fisher audit — 18 December 2026
+
+`BalabanP408SU2ConditionalFisherHessianExact.agda` closes the local identity
+
+`conditional Fisher = Wilson Hessian`
+
+and its weighted finite-list transport.  Its indexed family nevertheless
+requires `entriesAt` and a cutoff-uniform `floorAt` as producer fields.  No
+constructor in that owner builds those entries from the literal original-
+Wilson transfer insertion, nor does it identify the family response with
+`canonicalSourceTangent`.  The Fisher route is therefore a downstream
+consumer of the canonical operator, not an independent completion path.
+
+### Metric-factor audit — 18 December 2026
+
+The remaining operator construction was checked against the repository's
+factor and frame owners. `BalabanP33NonorthogonalPhysicalFrameExact` proves
+the generalized quadratic identity
+
+`vᵀ (Bᵀ H B) v = (Bv)ᵀ H (Bv)`
+
+and transports a P.33 floor without requiring a rational square root. It does
+not produce a factor `T` with `Tᵀ H T = C`, nor does it identify the Wilson
+transfer carrier with such a frame. `BalabanP33ReducedPhysicalHessianExact`
+has the same scope: it accepts an explicitly supplied isometric frame and
+ambient Hessian, but supplies neither from CMP116 or the original transfer.
+
+The apparently stronger owner
+`BalabanClayGate4PhysicalHessianFromFactorizationsExact` only transports
+self-adjointness from five channel factorizations. Its literal channel
+factorizations remain conditional and it contains no quadratic-form square
+root. `BalabanP33PhysicalOperatorMatrixRepresentationExact` constructs a
+matrix Hessian from an already supplied physical quadratic operator, but its
+physical operator producer is explicitly conditional.
+
+Thus the search found no existing physical projection or source-coordinate
+map that can be wired into P.408. The exact forward-middle weld is one
+operator theorem, not another projection wrapper: construct one
+cutoff-uniform rational (or explicitly algebraic) transport `T` from the
+original Wilson insertion carrier to the selected physical tangent, prove
+`Tᵀ H_phys T = C` on the same moving witness, and prove the signed
+`M + epsilon` reserve there. The nonorthogonal-frame generalized floor can
+then serve the backward edge. Until that operator and its physical source
+semantics are constructed, the Clay flag remains false.
+
+### Shared-minimizer family compiler — 18 December 2026
+
+The existing joint selected-minimizer producer was audited for a subtle
+hyperfabric mismatch: its extraction is parameterized by one plaquette, while
+the P.33 consumer requires a family over all plaquettes at one identical
+background and tangent. `BalabanP33UniformSelectedMinimizerJointProducerExact`
+now exposes `UniformLiteralJointPlaquetteFamilyProducer` and
+`uniformLiteralJointFamilyAtSharedMinimizer`. The latter transports every
+plaquette witness along an explicit equality of selected minimizers and
+constructs the existing `LiteralSelectedPlaquetteFamily` directly.
+
+This closes the family assembly/map gap without changing the metric or adding
+another consumer wrapper. The exact surface regression is
+[`check_ym_p408_uniform_joint_family.py`](../../scripts/check_ym_p408_uniform_joint_family.py).
+It does not prove the uniform enclosure itself, and it does not identify the
+original-Wilson transfer score or moving `M + epsilon` reserve; those remain
+the genuine P0 source theorem.
+
+`BalabanSelectedBackgroundActualCorrelatedSingletonProducerExact.agda` now
+also exposes `uniformJointFamilyGivesPhysicalWilsonSignedLocal`, composing
+that shared family directly into the existing physical signed-local consumer.
+This removes the last family-to-P.33 wiring ambiguity; it leaves the analytic
+uniform enclosure and original-Wilson Gram/mark identification untouched.
+
+### CMP116/operator-owner audit — 18 December 2026
+
+The operator search was run against the actual owner modules, not inferred
+from filenames. `BalabanBC1PhysicalCompositeChainRuleRound118Exact.agda`
+provides the forward map
+
+`Source.Tangent -> Chain.BackgroundTangent`.
+
+`BalabanCMP116SelectedJCommonDomainRound327Exact.agda` consumes CMP116 source
+directions, but explicitly records that identifying the selected physical J
+with that source-coordinate carrier is still a same-object debt. The original
+finite Wilson jet does provide the literal source carrier with
+`sourceDirectionOf = identity`; that closes the finite source representation
+side, not the analytic CMP116 derivative side.
+
+No owner provides a reverse physical-tangent-to-CMP116-source map, nor the
+same-carrier derivative equality needed to feed the P.408 Gram. The terminal
+consumer independently still requires `reserveToGram`,
+`normalizationIsMPlusEpsilon`, and the physical-field projection on the same
+state/mark. These are the exact remaining operator obligations, not an adapter
+gap. The executable audit is
+[`check_ym_cmp116_operator_owner_audit.py`](../../scripts/check_ym_cmp116_operator_owner_audit.py).
+
+The finite operator construction is now explicit in
+[`check_ym_p408_operator_congruence.py`](../../scripts/check_ym_p408_operator_congruence.py):
+on the configured curl carrier, `T = L^T`, `H = I`, and
+`T^T H T = L L^T = C`; for `m` in the range, the exact pseudoinverse cost is
+the physical tangent energy. The wrong-scale negative control is rejected.
+This is the concrete finite target for the missing source construction. It
+does not identify the interacting original-Wilson transfer with this operator
+uniformly, so it does not populate the P.408 producer or change the Clay flag.
+
+### Producer owner sweep — 18 December 2026
+
+The current source tree was re-audited across the conditional-score Gram,
+Perron/Fisher, overlap, spectral, and terminal routes. The exact regressions
+for the conditional-score Gram, score weld, score-coordinate route, curl
+factorization, global BIDI, and Perron/Fisher weld all pass. They expose the
+same unresolved producer boundary rather than distinct missing adapters:
+
+1. the original transfer conditional-score carrier must be identified with the
+   projected physical tangent on one moving witness;
+2. the weighted P.33/Fisher floor must hold uniformly for that same carrier;
+3. the literal `D = M + epsilon`, including moving-mark and ordered-limit
+   terms, must be bounded by the resulting Gram cost.
+
+The existing `GeometricDualVisibilityInput` already makes the equivalent
+physical reserve inequality explicit as `dualReserveToCostAt`; its Cauchy
+identity and absolute norm budget do not derive that field. No current owner
+inhabits it. This confirms that the next implementation target is one
+cutoff-indexed original-Wilson producer carrying these three fields together,
+not another BIDI or metric adapter.
+
+### Perron/Fisher and projection-owner audit — 17 December 2026
+
+The Perron/Fisher route was checked as a possible direct consumer of the new
+selected-tangent reserve. `BalabanP408PerronFisherP33SameWitnessExact.agda`
+requires `floorAt` for abstract weighted Fisher entries and separately
+requires `gramIsFisherAt`. The selected reserve proves a bound for the
+physical Wilson Hessian of the selected tangent; it does not identify those
+Fisher entries, their weighted Hessian, or their Gram with the original
+transfer insertion. Therefore it cannot be substituted into `floorAt` by
+rewriting.
+
+The existing coordinate projector and projected-Hamiltonian BIDI are also
+terminal consumers: they accept a supplied physical quadratic operator and
+explicit projected-energy equalities. They do not construct the operator
+from CMP116 or the original Wilson transfer. The existing finite curl
+factorization remains valid and useful as the target identity, but it is not
+the missing interacting transfer-to-curl intertwiner.
+
+The selected physical reserve is nevertheless now a genuine same-witness
+machine-level surface: selected background, physical field, gauge-zero
+tangent, shared plaquette family, Wilson signed-local witness, curl floor,
+defect budget, and positive margin are all retained in one input. Exact
+regressions report `7/128` curl floor, `13/196608` defect budget, and
+`10739/196608` positive margin. The remaining construction is consequently
+precise: define the cutoff-indexed original-Wilson insertion-to-physical
+tangent map, prove its Gram/Hessian equality and response equality on the
+same moving witness, then prove the literal `M + epsilon` reserve. No existing
+projection or Fisher owner supplies those three fields.
+
+### Terminal-owner repair — 17 December 2026
+
+The selected constrained-tangent terminal owner contained an actual source
+defect: `SelectedP408WilsonTangentInput` referred to an undeclared `square`
+while its constructor canonically built the background transfer square from
+`physical`. The input also carried an equality for a square that the
+constructor discarded. The owner now uses the canonical square and closes its
+calibration equality by definitional reflexivity. This repairs the existing
+P.408/P.33 terminal BIDI surface without adding an adapter or weakening any
+physical premise. The terminal-target, global-BIDI, and Q8 same-witness
+regressions pass after the repair.
+
+### Original-Wilson reserve-constructor sweep — 17 December 2026
+
+A repository-wide constructor search found no inhabitant of either
+`OriginalWilsonRealSameWitnessReserve` or
+`PhysicalWilsonReserveCalibration`. The finite source-jet owner supplies the
+actual normalized Wilson measure, source directions, and formal connected
+covariance, but no equality to the P.408 Gram carrier. The real marked owner
+therefore remains an explicit input boundary rather than a hidden producer.
+
+The finite source geometry regression verifies the complete symmetric Wilson
+insertion, the common normalized state, the moving-mark response, the
+singular Moore–Penrose range identity, and a finite P.33 reserve. Its scope is
+strictly finite; it cannot be promoted to the cutoff-uniform producer. The
+remaining construction is exactly the quantified inhabitant of
+`reserveToGram`/`gramIsPhysicalWilsonAt`, with the same state, mark, and
+physical tangent at every cutoff.
+
+### Relative-margin direction audit — 17 December 2026
+
+The route-neutral compiler in `BalabanBidiPhysicalTransferGapExact.agda` was
+checked as a possible reverse solve. Its `OverlapGramEnergyCapBidiInput`
+reduces the reserve to the exact Cauchy pair
+
+`4 D^2 <= energy * gram` and `grossMargin * energy <= 4 D`.
+
+The second inequality is an upper energy cap relative to the literal marked
+normalization. The selected Wilson/P.33 construction proves the opposite
+coercive direction, `p33Floor * physicalNorm <= WilsonEnergy`, together with
+the defect margin. Thus that reserve cannot be reused as `energyCapAt` by
+orientation or scalar renaming. The direct `OverlapGramCostBidiInput` still
+requires the same missing `reserveToOverlapGramCostAt` field. This closes the
+reverse-solve audit and identifies the remaining physical theorem as a signed
+upper/visibility estimate, not another lower-floor transport.
+
+### GB17/TB3 direct-response owner sweep — 17 December 2026
+
+The higher-level joint-response and TB3 owners were searched for an existing
+inhabitant of `signedResponseToPhysicalGapAt`, `uniformLocalDelta`, or an
+equivalent common-band/contrast floor. None exists. Their records are
+consumer-facing contracts: the original-law integration-by-parts and local
+conditional decompositions supply finite identities, but the complete signed
+physical response on the ordered `[s_*, beta]` interval remains an explicit
+L5.b/L5.c input. Consequently the direct GB17/TB3 route does not bypass the
+P.408 reserve; it reaches the same missing physical relative estimate.
+
+### Canonical physical-coordinate square — 17 December 2026
+
+The P.408 KKT state carrier is literally the existing finite physical
+SU(2) coordinate carrier (`KKT.State = PhysicalSU2Coordinate4`).  The
+P.408 owner now exposes the canonical encode/decode maps
+`physicalTangentToP408State` and `p408StateToPhysicalTangent`, with both
+pointwise round trips and the exact physical/state norm identity.  This is
+the valid physical projection/source-coordinate construction and is covered
+by `scripts/check_ym_cmp116_operator_owner_audit.py`.
+
+This closes only the finite coordinate leg.  It does not identify the
+P.408 transfer-feature matrix with the original Wilson insertion, nor does
+it supply the analytic CMP116 reverse derivative.  The remaining forward
+square is therefore specifically:
+
+```text
+original Wilson marked insertion
+  -> P.408 transfer-feature response on the same encoded state
+  -> KKT Gram / physical Wilson quadratic equality
+```
+
+The current status remains conditional: no Clay promotion is claimed.
+
+### Four-dimensional finite curl operator regression — 17 December 2026
+
+`scripts/check_ym_p408_operator_congruence.py` now checks the actual
+four-dimensional periodic `N=2` carrier with all three SU(2) components.
+For the incidence operator `L` and its adjoint `T = Lᵀ`, it verifies
+`TᵀT = LLᵀ`, solves the same-source equation `C x = m` for `m = L(Tu)`,
+and checks the exact pseudoinverse cost `mᵀC†m = ||Tu||²` independently in
+each component.  The wrong-scale negative control is also retained.
+
+This pays the finite curl/KKT operator substrate only.  The regression
+deliberately leaves the required interacting original-Wilson transfer
+realization of that `T/H` pair open; it is not a cutoff-uniform P.408
+producer and does not change the Clay status.
+
+### Original source-owner audit — 17 December 2026
+
+The actual varying-cutoff source owners were checked directly.  They do
+provide the original Wilson measure at every cutoff, gauge-invariant local
+plaquette marks, and exact same-measure connected covariance identities.  They
+do not provide a map from a physical tangent field to the corresponding
+original source observable/response, nor the response-factorisation and Gram
+identity required by the P.408 consumer.  This distinction is now covered by
+`scripts/check_ym_p408_original_source_owner_audit.py`.
+
+The next forward weld is consequently the concrete tangent-to-original-source
+map.  A covariance theorem for already-selected plaquette marks is not
+substitutable for that map.
+
+### Existing finite tangent-source owner wired into P.408 — 17 December 2026
+
+The owner search found that the finite map was already present rather than
+missing.  `BalabanP33PhysicalCovariantPlaquetteCurlExact.agda` computes the
+ordered original Wilson plaquette first variation from the physical bond
+tangent, proves the four insertion terms including the inverse-link signs,
+proves the physical plaquette right inverse on unit links, and identifies the
+right-trivialized insertion with the covariant plaquette curl.  Its source
+calibration is Wilson (DOI: 10.1103/PhysRevD.10.2445), Hall (DOI:
+10.1007/978-3-319-13467-3), and Bałaban (DOI: 10.1007/BF01240355).
+
+The P.408 owner now re-exports this same-object finite source map as
+`physicalOriginalWilsonTangentInsertion` and exposes the existing covariant-
+curl equality as `physicalOriginalWilsonTangentInsertionIsCovariantCurl`.
+This is a direct owner weld, not a new scalar adapter.  The audit is covered
+by `scripts/check_ym_p408_original_source_owner_audit.py` and the independent
+Q8 regressions are in `scripts/check_ym_original_tangent_source_map.py` and
+`scripts/check_ym_original_family_tangent_source_map.py`.  The latter checks
+411,648 exact periodic-family cases on the complete one-site carrier and
+deterministic two-site four-dimensional tori, including transported links,
+transported tangents, every plaquette location, and all inverse-link signs.
+
+This closes the exact periodic SU(2) family tangent-to-original-plaquette
+leg.  It does not yet prove the continuous varying-cutoff SUN/Haar derivative,
+nor that its seam response factors through the P.408 transfer matrix with the
+KKT Gram metric.  Those are now the exact forward BIDI obligations; the signed
+M+epsilon reserve remains downstream of that response/Gram weld.
+
+### CMP109 derivative-kernel owner audit — 17 December 2026
+
+The next owner search found that the generic varying-cutoff path derivative
+kernel is also already present in
+`BalabanP33CMP109PeriodicContourEdgeKernelExact.agda`.  It enumerates the
+actual periodic oriented bond occurrences, applies the positive/inverse-link
+insertion rule, proves support localization, and
+`BalabanP33CMP109PeriodicPathHolonomyBridgeExact.agda` identifies the
+occurrence holonomy with the repository's literal periodic path holonomy.
+
+Therefore the remaining derivative leaf is narrower than “invent a source
+coordinate map”: it is the physical identification of the repository's
+curve-valued link exponential with that already-owned left-trivialized kernel.
+The module labels precisely this leaf `physicalLinkCurveDerivativeIdentification`
+as conditional.  After that identification, the still-independent obligations
+are the transfer-feature response factorization, the P.408 KKT Gram equality,
+and the signed relative `M+epsilon` reserve on the same moving marked witness.
+
+### P0 regression revalidation — 17 December 2026
+
+The complete finite control set was rerun after the family/kernel audit:
+
+* `check_ym_p408_original_wilson_p0_source.py`: 31 exact same-source checks;
+* `check_ym_seam_insertions.py`: 84 exact insertion checks;
+* `check_ym_signed_window.py`: signed rank-two/regulator algebra, 216 signed
+  windows, and 32 moving-mark derivative cases;
+* `check_ym_p408_operator_congruence.py`: the four-dimensional `N=2`,
+  three-component incidence/Gram congruence with its wrong-scale control;
+* `check_ym_p408_original_source_owner_audit.py`: all finite and periodic
+  source owners present, with only the continuous physical derivative and
+  transfer/Gram factorization still open.
+
+These regressions establish the algebraic and finite-family surfaces only.
+They do not promote the Clay completion flag: no cutoff-uniform original
+SUN/Haar transfer-to-P.408 Gram theorem or same-witness signed relative floor
+has been added.
+
+### CMP116 / selected-tangent operator search — 17 December 2026
+
+The requested operator-owner search was run before adding another map.  It
+found four existing, non-equivalent constructions:
+
+* `BalabanCMP116SharedFirstVariationCoordinateRound256Exact.agda` owns the
+  forward source-tangent to substituted-background-tangent map.  Its own
+  boundary note explicitly does not provide the reverse physical-to-source
+  derivative identification.
+* `BalabanP408WilsonFeatureGramIdentificationExact.agda` owns the literal
+  finite physical-field ↔ P.408 KKT coordinate encoding, including both
+  round trips and the norm equality.
+* `BalabanSelectedPhysicalTangentHessianExact.agda` and
+  `BalabanSelectedCombinedConstraintTangentProjectorExact.agda` own selected
+  tangent/kernel projectors.  The latter is indexed by a full selected Gram
+  inverse; neither projector is the original Wilson transfer response.
+  `BalabanP33PhysicalCoordinateProjectorExact.agda` is a finite
+  self-adjoint coordinate-mask projector, not a transfer map.
+* `BalabanP408WilsonProjectedHamiltonianBidiExact.agda` is already the correct
+  BIDI middle accepted by both terminal and operator consumers.  It retains,
+  correctly, the two producer equalities `projectedEnergyIsLiteral` and
+  `projectedEnergyIsProjectedQuadratic`; they cannot be derived from the
+  coordinate projectors.
+
+The audit is now executable in
+`scripts/check_ym_cmp116_operator_owner_audit.py`.  This search therefore
+does not justify a new adapter.  The exact forward weld is the original
+varying-cutoff Wilson response factored through the existing P.408 operator
+energy on the encoded same field, followed by the signed `M+epsilon` reserve.
+The Clay completion flag remains false until those producer equalities are
+inhabited uniformly.
+
+### Finite Wilson Hessian operator realization — 17 December 2026
+
+The physical operator search found a direct finite construction that was not
+previously surfaced at the P.408 boundary.  The literal Wilson second
+variation is a homogeneous quadratic form in the three-component bond
+tangent.  `scripts/check_ym_p408_wilson_hessian_operator.py` constructs its
+matrix by exact polarization of the actual four-link Wilson jets, including
+the positive and inverse-link first/second derivatives, and checks the sparse
+matrix quadratic form against the original jet evaluator on N=2
+four-dimensional periodic SU(2) backgrounds.  It also checks independent
+bilinear polarization pairs and the non-flat-versus-flat distinction.  The
+checker reports 3,520 exact checks PASS.
+
+This pays the finite plaquette-local physical-Hessian → sparse symmetric-
+operator realization as a concrete mathematical object.  It does not
+identify that operator with the
+P.408 transfer feature matrix, nor does it supply the cutoff-uniform Haar/SUN
+response factorization or the signed relative `M+epsilon` reserve.  Those
+remain genuine producer obligations; the new regression is therefore a
+forward-edge construction, not a Clay promotion.
+
+### CSK10 typed Gram weld synchronization — 17 December 2026
+
+The sibling Lean typed-span contract was re-audited before changing the
+Agda surface.  `YangMills/CSK10/P408CSK10TypedSpan.lean` already carries
+`gramQuadratic` and the same-object equality
+`effectiveCostIsGramQuadratic`; its `gramQuadraticFloor` theorem sends the
+Ward-frame reserve directly to that quadratic.  The Agda typed bridge had
+previously discarded this equality when projecting to the legacy span.
+
+The field and its direct theorem
+`csk10TypedBridgePreservesGramFloor` are now present in
+`BalabanP408PhysicalWilsonReserveReductionExact.agda`.  This closes the
+formal forward edge from the typed CSK10 effective cost to the named Gram
+quadratic without adding a new consumer or changing normalization.  It does
+not create an inhabitant: the physical producer must still prove that its
+`gramQuadratic` is the literal original-Wilson `mᵀ C† m` on the same moving
+`M+epsilon` witness, uniformly in the cutoff.
+
+### Operator-owner search resolved by reuse — 17 December 2026
+
+The follow-up search was performed before writing a new construction.  The
+operator object already exists at the correct boundary:
+
+* `PhysicalWilsonTransferCurlSquare` is the finite transfer-feature/operator
+  square. It retains the P.408 calibration, literal curl feature, transfer
+  Gram cost, curl cost, Wilson-energy equality, and literal seam-response
+  equality in one witness.
+* `PhysicalWilsonBackgroundTransferSquare` is the non-flat variant. It keeps
+  background Wilson energy distinct from flat curl energy and joins them only
+  through the signed background decomposition.
+* `indexedPhysicalWilsonCurlFloorToGram` and
+  `indexedPhysicalWilsonCurlResponseToLiteral` are the family-level forward
+  welds consumed by the existing same-witness P.408 middle.
+* `canonicalSourceTangent` is already the Moore--Penrose operator
+  `L* C† m`, with exact recovery on the constraint image and exact energy
+  identity. The finite physical coordinate encoding/decoding is also already
+  proved in both directions.
+
+The CMP116 and selected-tangent owners do not provide a second, hidden
+operator map: their source-coordinate and projector surfaces stop before the
+original varying-cutoff Wilson response is identified with the P.408
+constraint application. Therefore adding another adapter would duplicate the
+existing square. The remaining implementation target is precisely one
+inhabitation of the existing square for the original Wilson family, uniformly
+in the cutoff, including the response equality and the signed relative
+`M+epsilon` reserve. No Clay flag is promoted by this audit.
+
+### ZKP control card for the terminal producer — 17 December 2026
+
+**O:** The authoritative owners are the original Wilson finite measure and
+marked carrier, the existing P.408 transfer/Gram square, the P.33 physical
+Hessian/curl owners, and the terminal BIDI consumer. This roadmap is the
+governance surface; no scalar checker can promote the Clay flag.
+
+**R:** Inhabit the existing indexed P.408 producer for the literal original
+Wilson family at every cutoff, retaining the same state, moving mark, response,
+operator metric, and `M+epsilon` normalization.
+
+**C:** The executable/formal surfaces are
+`BalabanP408OriginalWilsonRealMarkedCarrierExact.agda`,
+`BalabanP408WilsonFeatureGramIdentificationExact.agda`,
+`BalabanP408SU2ConditionalFisherHessianExact.agda`,
+`BalabanP408PerronFisherP33SameWitnessExact.agda`, and the P.408 terminal BIDI
+modules. Existing exact Python checks remain regression evidence only.
+
+**S:** The finite insertion calculus, physical Hessian operator, coordinate
+encoding, curl decomposition, Gram algebra, and terminal forward/backward
+composition are closed. The original transfer insertion has not yet been
+identified with the physical/KKT response on the same varying-cutoff carrier.
+
+**L:** `finite operator` → `same-witness operator square` → `indexed uniform
+producer` → `terminal BIDI` → `Clay promotion`. A lower state cannot be
+promoted by renaming fields or by importing a stronger conditional record.
+
+**P:** Construct the original-Wilson response operator and prove, on the same
+cutoff witness, (i) response equals `constraintApply`, (ii) its Gram metric
+equals the physical Wilson/Hessian operator, and (iii) the signed reserve is
+relative to literal `M+epsilon`. Then feed that object into the existing
+`PhysicalWilsonTransferCurlSquare` and indexed P.408 weld.
+
+**G:** Promotion requires a source-attributed formal inhabitant of all three
+equalities/inequalities, a uniform cutoff quantifier, and exact regressions
+covering the same object. Numerical or finite-only checks cannot satisfy this
+gate; Agda/Lean typechecking remains intentionally deferred per workflow.
+
+**F:** The remaining distance is the missing original-Wilson-to-P.408
+intertwining and its relative signed normalization estimate. The finite curl
+operator is not an acceptable substitute because the non-flat defect and the
+literal seam response are separate fields in the existing square.
+
+### Source-native Riesz owner re-audit — 17 December 2026
+
+The broader source-native physical surface was rechecked.  The repository
+already owns `literalWilsonOperator` and its exact Riesz pairing in
+`BalabanPath4SU2LiteralWilsonOperatorRieszExact.agda`.  The same-background
+perturbation owner `BalabanP33LiteralPhysicalPerturbationAdapterExact.agda`
+also constructs the literal Wilson second variation from the actual background
+and field and transports the signed P.33 floor on that same perturbation.
+
+This is a real strengthening of the physical forward edge, but it does not
+close the P.408 weld: the Riesz operator is the source-native physical curl
+operator, while the P.408 feature response is still only constrained by
+`transferFeatureMatrixIsKKT` and `featureResponseIsLiteralSeam`.  No existing
+theorem identifies the original varying-cutoff transfer insertion with that
+Riesz operator or proves the literal `M+epsilon` reserve.  The owner audit now
+checks these source-native surfaces explicitly, preventing them from being
+mistaken for the missing transfer intertwining.
+
+### Historical P.408 retained-response route audit — 17 December 2026
+
+The older analytical route was checked before adding any operator wrapper.  The
+source document `Docs/physics/YMClayTerminalFixedSmearUrsellCylinder20261208.md`
+does contain substantial original-Wilson work: retained forest-family
+composition, temporal-holonomy cancellation, positive full-slice transfer,
+complete signed determinant propagation, and exact local signed identities.
+Its own scope statements are decisive, however: the retained low-action and
+neutral coherent response remain open, and the common positive physical
+exponent is not proved.  The route therefore does not provide an inhabitant of
+`PhysicalWilsonTransferCurlSquare` or
+`OriginalWilsonRealSameWitnessReserve`.
+
+The correspondence is explicit:
+
+* historical retained-response estimates are evidence about the original
+  measure, not a source-to-P.408 coordinate map;
+* the finite insertion and Hessian checks establish the endpoint/interior
+  formulas and physical operator assembly, but are not uniform in the
+  varying-cutoff carrier;
+* the existing indexed weld accepts the physical floor only after the same
+  response, metric, and `M+epsilon` reserve are supplied.
+
+This closes the search phase without manufacturing a false constructor.  The
+active P0 is still the one same-object original-Wilson producer: an indexed,
+cutoff-uniform inhabitant proving the original response/intertwining, the
+physical operator/Gram equality, and the signed relative reserve.  The exact
+regressions passed after the audit: CMP116/operator-owner audit, original
+transfer insertion, 3520 finite Wilson-Hessian checks, terminal BIDI target,
+and whitespace validation.  No Clay flag is promoted.
+
+### P0 re-centering after the operator search — 17 December 2026
+
+The follow-up finite controls confirm that the remaining work is an
+interacting source theorem, not another representation defect:
+
+* the native side-four SU(2) state preserves the original plaquette words and
+  gauge covariance (45,056 exact checks);
+* the local continuous-Haar score/Fisher/Hessian square passes (32 symbolic
+  checks);
+* the score-coordinate, dual-visibility, and normalized-probe implications
+  pass, including their negative controls (15, 32, and 608 checks);
+* the original-Wilson endpoint/interior insertion plus flat P.33 curl anchor
+  passes (65 exact rational checks).
+
+These results establish the finite forward edge and its algebraic BIDI middle.
+They do not establish the required family-level implication on the literal
+Wilson measure.  The active P0 is therefore the following single theorem on
+the same moving witness, uniformly in cutoff:
+
+`complete seam insertion = C h`, `hᵀ C h = projected Wilson Hessian`, and
+`grossMargin * (M + epsilon) - residual ≤ mᵀ C† m`.
+
+The first two equalities must be transported through the full marked transfer;
+the last inequality must retain the signed physical response and all moving
+normalization terms.  No further CSK, projection, or terminal adapter is
+justified until this producer is inhabited.
+
+### Certified-core and five-block owner audit — 18 December 2026
+
+The concrete selected-background source leaf was audited with
+[`check_ym_p408_certified_core_owner_audit.py`](../../scripts/check_ym_p408_certified_core_owner_audit.py).
+The existing chain is complete after its inputs are supplied:
+
+`CorrelatedSingletonExtractionCore`
+→ certified interval owner budgets
+→ literal selected plaquette family
+→ five-block signed residual compiler
+→ selected P.33 Wilson reserve.
+
+The missing inputs are not hidden in that chain.  They are the physical
+`coreAt`/interval enclosures and the charge-relative bounds for `R₁`, `R₂`,
+`R₃`, `R₄`, and the lower bound for `G₁₁`.  The only numeric Round-40
+coefficient fixture is explicitly tagged `synthetic_checker_fixture`; it is
+not admissible evidence for the original Wilson family.  The audit therefore
+closes another owner-search branch while preserving the actual P0: construct
+those signed bounds on the same selected moving witness, then identify their
+response/Gram carrier with the full original transfer and literal
+`M+epsilon` normalization.
+
+### Cross-language P.408 consumer audit — 18 December 2026
+
+The sibling Lean workset was checked before treating it as a possible source
+of the missing operator construction.  `YangMills/CSK10/P408CSK10P33Bridge.lean`
+and `YangMills/CSK10/P408CSK10Bidi.lean` reproduce the existing terminal
+consumer and its same-object algebra, but deliberately leave the physical
+inputs explicit: the same-object response lower bound, the probe-variance
+upper bound, the physical visibility estimate, and the P.33-to-CSK10 carrier
+identification.  They therefore confirm the Agda boundary rather than
+providing a hidden inhabitant.
+
+The authoritative finite operator remains the existing P.408 coordinate/KKT
+construction (`T = L*`, `C = L L*`) and the source-native Wilson Riesz
+operator.  The unresolved theorem is their identification with the complete
+original varying-cutoff transfer insertion on one Haar/SUN witness, together
+with the signed `M+epsilon` reserve.  No additional map or adapter is
+justified by the sibling Lean surface.
+
+### Original finite-jet derivative boundary — 18 December 2026
+
+`YMClayOriginalWilsonFiniteTwoSourceJetExact.agda` was inspected as the next
+possible source of the transfer map.  It does provide the actual changing-
+cutoff Wilson measure, same-measure one- and two-insertion expectations, and
+the formal connected two-source jet.  Its module contract explicitly stops
+short of identifying that formal jet with an analytic derivative of the
+exponential generating functional.  Consequently it cannot yet produce the
+conditional seam score `g`, its centered transfer feature, or the equality of
+that feature's Gram with the physical P.33 Hessian.
+
+The remaining forward theorem is therefore narrower than “find a source
+coordinate”: establish finite-Haar differentiation for the original transfer
+on the same marked witness, transport the full endpoint/interior insertion
+sum into the physical P.33 operator, and retain the signed `M+epsilon`
+normalization in the resulting relative lower bound.  The finite jet and
+finite operator regressions are prerequisites, not substitutes for this
+derivative-to-transfer theorem.
+
+### Reflected-response bypass re-audit — 18 December 2026
+
+The strongest non-P.408 alternative, [`YMClayP408ReflectedResponse20261214.md`](../physics/YMClayP408ReflectedResponse20261214.md),
+was checked against the current BIDI target. Its reflected positive-transfer
+square and visible-energy identities are valid finite controls, and its
+continuous slice argument supplies nonzero spectral crossings at every fixed
+cutoff. The crossing estimate still contains the normalized far-band weight
+`D_far / D`; the source explicitly leaves open a cutoff-uniform positive lower
+bound for that weight. Without it, the visible-energy lower bound can shrink
+with the cutoff and cannot furnish the common `delta_G` required by the
+same-witness consumer.
+
+Thus the bypass reaches the same P0 requirement rather than replacing it: a
+uniform physical reserve on the actual marked Wilson witness, with the moving
+normalization retained. The finite reflected-response square is reusable
+evidence, not a promotion route.
+
+### Physical-forward-edge reduction — 18 December 2026
+
+The selected physical owner was re-run against the shared BIDI consumers.  The
+following edge is now closed on one actual selected background, field, and
+gauge-zero tangent:
+
+`selected physical tangent`
+`→ literal Wilson Hessian ≥ (7/128 - 13/196608) ||h||²`
+`→ P.33 terminal forward edge`.
+
+This is supplied by
+`BalabanSelectedBackgroundActualCorrelatedSingletonProducerExact.agda`,
+`BalabanP408WilsonSignedCurlReserveExact.agda`, and the existing P.33
+incidence identity.  The exact regressions `check_ym_selected_tangent_signed_reserve.py`
+and `check_ym_p408_global_same_object_weld.py` pass; this is a physical-edge
+result, not a Clay promotion.
+
+Accordingly the P0 is reduced to one same-object transfer square, not another
+CSK10 or terminal adapter:
+
+1. On the same varying-cutoff Wilson witness, prove that the complete
+   endpoint/interior insertion derivative is the literal P.408 feature
+   response, including the moving marks and normalization `D=M+epsilon`.
+2. Prove that its centered response Gram is the physical Wilson Hessian (or
+   an explicitly equivalent projected P.33 quadratic) with one cutoff-uniform
+   constant.
+3. Transport the signed residual ledger through that equality, yielding
+   `grossMargin * (M+epsilon) - residual ≤ mᵀ C† m`.
+
+The existing selected physical reserve cannot discharge these items by itself:
+it has the physical Hessian and curl floor, but not the original-transfer
+response/Gram identification.  Conversely, the transfer insertion calculus
+has the full endpoint/interior formula, but not the physical identification.
+The admissible completion is therefore their direct same-witness square;
+inventing a path-carrier or a second KKT metric would be a new object and is
+out of scope.  Until this square is inhabited uniformly, both Clay flags
+remain false.
+
+### Route-S terminal boundary audit — 18 December 2026
+
+The canonical endgame was audited with
+[`check_ym_clay_route_s_boundary_audit.py`](../../scripts/check_ym_clay_route_s_boundary_audit.py).
+
+### Restored H3 same-source compiler — 18 December 2026
+
+The historical Round580 owner was audited and restored as
+[`YangMillsH3ExactSelectedSpectrumRound580Exact.agda`](../../DASHI/Physics/YangMills/YangMillsH3ExactSelectedSpectrumRound580Exact.agda).
+It constructs the P3 indexed spectrum with `source = Direct.spectrumSource`
+definitionally and compiles it into the existing
+`H3.LiteralSelectedSpectrumIsSameOSHamiltonian` consumer. This discharges
+source-selection representation debt only; its two physical fields remain
+explicit: the selected R281 spectrum must be the H2 reconstructed spectrum,
+and the selected physical Hamiltonian must equal that H2 Hamiltonian. The
+physical H3 level therefore remains conditional.
+
+## Historical source-owner audit — 18 December 2026
+
+The likely completion branches were checked directly, including the W1
+source-normalization branch, the source-compilers branch, coherent-universal-
+inhabitation, automated-factory-proof-weld, source-drain-consumer, and
+canonical-convergence refs.  They all resolve to the same source-first
+records already present in this worktree.  None contains an inhabiting
+constructor for `PublishedLiteralTerminalKP`, pointwise literal-Wilson jet
+localization plus the rooted charge tail, or the R281-spectrum to reconstructed
+OS-Hamiltonian identification.  The branch audit therefore found no
+recoverable completed proof to merge and no justification for promoting a
+conditional field.
+
+The restored R413/R415/R556 modules are genuine compiler owners and now form
+the explicit finite chain
+
+`R413 path replay → R444 carrier → R415 finite decay → R556 covariance shell`.
+
+They still consume source-specific scalarization, physical calibration, and
+same-carrier downstream fields.  Exact route regressions pass after the audit;
+the three terminal physical obligations and `clayPromotion = false` are
+unchanged.
+
+The consumer-level regression set was rerun after this audit.  The Route-S
+boundary, CMP116 owner, CSK10 five-role boundary/source handoff, P.408 global
+BIDI, finite original-Wilson insertion, and 65-check score-weld regressions
+all pass.  Their common result is fail-closed: the finite algebra and BIDI
+compiler surfaces are present, while the physical source producer is not.
+In particular, the score weld still reports the uniform source seam
+
+`Wilson tangent norm = projected P.33 Hessian floor`
+
+as open; the finite endpoint/interior insertion identity does not discharge
+that cutoff-uniform statement.
+
+### R338 producer audit — 18 December 2026
+
+The existing R438/R435/R444 objects were checked as possible inhabitants of
+the shared BIDI middle. They do not provide one. R438 supplies only the
+literal CMP116 (1.26)--(1.29) rate split, while R435/R444 supply selected
+marks, retained-fibre structure, and support coordinates. None supplies the
+R338 fields still proof-bearing on the physical family:
+
+* the differentiated response on the same varying-cutoff Wilson carrier;
+* source-coordinate/root and source-distance identification;
+* a positive tree-decaying source envelope; and
+* the response-to-envelope inequality on the canonical common domain.
+
+Therefore the R438/R435 route is a valid forward support compiler but cannot
+be coerced into the backward physical source object. After an R338 source is
+supplied, Route-S still requires the same-carrier Wilson expectation limits
+and identification of the limiting R281 spectrum with the reconstructed OS
+Hamiltonian. The P.408/P.33 weld, and even a completed R338 source, do not by
+themselves set the Clay completion flag true.
+
+The native-owner audit gives the corresponding P2/P1 split.  The native
+Wilson algebra and thermodynamic producer compile directly to the exact
+`PhysicalMeasureConvergenceData` carrier, and the source-first Wilson jet
+route compiles directly to the exact R556 covariance carrier.  Their physical
+leaves are still explicit: the R445 marked-tail/moment witnesses for P2, and
+the source-first bidegree germ, pointwise localization, and rooted shell-charge
+sum for P1.  These are terminal producer obligations, not further interface
+work.
+
+### R320/CMP116 backward trace — 18 December 2026
+
+The P1 route was traced through its terminal consumer rather than treated as
+an undifferentiated applicability gap. `R327` and `R338` already compile
+
+`finite normalized demands`
+`→ canonical common radius/domain`
+`→ selected-J membership`
+`→ R320 marked-decay payment`.
+
+The first missing inhabitant is the source theorem on that exact physical
+family: `CanonicalCommonDomainCMP116Source`. Its required fields are the
+same-family differentiated magnitude, source root/distance, source envelope,
+positive exponential tree-decay witness, and localization inequality on the
+canonical domain. No active constructor supplies those fields. In particular,
+`R327` cannot be promoted by itself, and the existing real original-Wilson
+carrier cannot be substituted because its link-curve/source-coordinate and
+envelope calibrations remain independent fields.
+
+This closes the P1 backward audit: the next admissible implementation is a
+source theorem on the literal family (or an equivalent direct original-Wilson
+uniform envelope), not another domain, R320, P.408, or scalar adapter.
+
+### R445 native-tail closure attempt — 18 December 2026
+
+The tempting P2 shortcut was audited against the actual native Wilson
+interfaces. `NativeWilsonThermodynamicInputs` supplies only reflected
+pair-tail convergence, while `R445.MarkedPreferredExpectationInputs` requires
+single-observable convergence for every bounded observable, a bounded-tail
+witness, and the corresponding weak-convergence/uniform-integrability
+obligation. The literal Wilson algebra does provide an identity observable and
+pointwise unit bounds, but `NativeWilsonOSOperationsInputs` does not expose the
+laws needed to identify `reflect(one)` with `one`, nor the expectation law that
+would turn `(reflect(one) * observable)` into the individual observable tail.
+Thus the pair-tail fields do not inhabit the R445 fields by definition or by
+an existing theorem.
+
+This is a genuine missing same-object input, not a missing import or an adapter
+opportunity. The valid next weld must add either the actual reflection/unit and
+expectation laws together with the specialization of native pair tails to the
+R445 single-observable tail, or a direct R445 bounded-observable tail and
+uniform-integrability certificate on the same selected family. Until that
+certificate is supplied, P2 remains conditional and the Clay flag remains
+false. The existing P.408 middle does not discharge this P2 obligation.
+
+### P2 route correction — real CMP119 carrier
+
+The rational native/R445 interface is not the only P2 route. The repository's
+`YangMillsClayPinnedCMP119CovarianceCarrierExact.agda` constructs the actual
+real CMP119 expectation carrier from the pinned finite normalized family, with
+boundedness and uniform integrability definitionally attached. On that same
+carrier, `YangMillsClayCMP119RealSelectedWilsonH2Exact.agda` constructs all
+three selected expectation limits through `selectedExpectationLimits`; no
+R445 single-observable tail theorem is needed.
+
+This changes the P2 min-cut, but does not pay it: the real route still needs
+an inhabitant of `CMP119RealSelectedWilsonPresentation`, namely the selected
+left/right observables as products of the literal Wilson cylinder and the
+same multiplication operation. Therefore P2 is now an alternative choice:
+
+* rational native route: R445 marked tail/UI inputs;
+* real CMP119 route: same-object Wilson presentation on the pinned carrier.
+
+The second route is the preferred bidi middle for the terminal OS consumer,
+because it retains the actual finite family and makes the three limits
+compiler-owned. Its remaining physical field is narrower than the rational
+route but still uninhabited in the current repository. The audit regression
+now checks both routes explicitly.
+
+### Real-carrier P2 backward audit — 18 December 2026
+
+The real-carrier option was traced one level further through
+`YangMillsClayCMP119H1OS4AttachmentRound583Exact.agda`. The upstream OS4
+meaning provides finite Wilson-*span* density and selected-test span
+representations. The terminal `CMP119RealSelectedWilsonPresentation`, however,
+requires a stronger object: every selected R281 left and right test must be a
+single product of loop observables, with the same Wilson multiplication as the
+CMP119 cylinder algebra. No active constructor supplies that product
+representation; the only occurrence of the presentation is as a required
+field of the physical H5 package.
+
+Consequently the real route removes the R445 tail/UI obligation but does not
+remove P2. Its exact remaining witness is the span-to-product same-object
+identification (or a direct change to the terminal consumer, which is not
+admissible without preserving the stronger physical statement). The audit
+rejects the tempting degenerate construction that labels arbitrary selected
+tests as Wilson loops: it would satisfy the weak `WilsonCylinderBoundData`
+shape while losing the literal Wilson provenance and would not be a valid BIDI
+middle.
+
+The terminal boundary check confirms the distinction: `LiteralWilsonSelectedExpectationLimits`
+is parameterized by an `R315.PairwiseWilsonCylinderPresentation`, so the real
+carrier's arbitrary-test convergence theorem cannot be substituted directly.
+`CMP119RealSelectedExpectationLimits` is useful evidence that expectation
+limits themselves are cheap on the real carrier, but it is not an inhabitant
+of the literal Route-S P2 proposition until the Wilson presentation is welded
+to the selected tests.
+
+### Direct original-Wilson middle audit — 17 December 2026
+
+The direct source search found a stronger existing middle; this is a material
+reduction, not another adapter.  The pair
+`YMClayD1OriginalRealCMP116VariableCutoffExact.agda` and
+`YMClayD1OriginalFullWilsonSmallLargeFieldExact.agda` is already the actual
+changing-cutoff original-Wilson route.  Its forward compiler is:
+
+`actual original Wilson jet`
+`→ original connected covariance`
+`→ cutoff-uniform geometric shell`
+`→ full original-Wilson clustering consumer`.
+
+The reverse audit is equally important.  The middle is inhabited only from a
+`OriginalRealCMP116PhysicalSelection`, whose theorem-bearing fields include:
+
+* selected CMP116 pair admissibility and same-original-Wilson jet
+  identification;
+* the cutoff/volume-uniform source envelope; and
+* the physical, cutoff-independent geometric-rate calibration.
+
+The full-Wilson compiler then sets the large-field remainder to zero only
+because those fields already assert the full original covariance bound.  It
+does not manufacture the estimate.  Therefore this route removes the
+possibility that the remaining P1 issue is a representation mismatch, but it
+does not pay the physical source estimate.  The exact remaining forward ↔
+middle ↔ backward cut is the pair of analytic source fields above, followed
+by the already-compiled continuum and same-H consumers.
+
+This is guarded by the Route-S boundary audit.  It must continue to report the
+direct original-Wilson compiler as present while reporting its source estimate
+and geometric calibration as conditional.  Promoting either flag without
+those fields would be a false completion.
+
+### All-times BIDI owner audit — 17 December 2026
+
+The exact shared middle is already implemented in
+`YMClayOriginalWilsonMarkedOS1AllTimesProducerWeldExact.agda`.  Its object is
+not a new representation: it keeps one literal Wilson marked source, one
+R556 covariance carrier, one R551 continuum limit, and one R281 all-pairs/all-
+times spectrum.  Its forward and reverse consumers are therefore correctly
+joined:
+
+`literal W1/W3 source`
+`↔ one all-times R556/R551 carrier`
+`↔ one R281 same-H spectrum`.
+
+This resolves the earlier concern that a separate spectrum or a separate
+test family might be selected for each time or pair.  It does not supply the
+source itself.  `OriginalWilsonMarkedOS1PhysicalInputs` still requires the
+bounded Wilson test family, exact original decoding/translation geometry, and
+the `LiteralWilsonMarkedLocalizationSource` W1/W3 fields.  The latter are the
+actual mixed-log response and connecting-cluster localization estimates, not
+formal carrier equalities.  The H3 same-spectrum witness remains the final
+same-H physical field.
+
+The Route-S audit now guards this all-times owner directly.  The remaining
+proof target is consequently source construction plus the H3 same-H witness,
+not another BIDI or carrier adapter.
+
+### H3 type-level min-cut — 17 December 2026
+
+The H3 search was checked against the existing physical-spectrum owners.  The
+available `PhysicalSpectrumInterpretation` records prove only
+
+`no positive R281 subgap`
+`→ separation for a supplied physical Hamiltonian`.
+
+That is weaker than the P3 field actually consumed by the terminal route:
+
+`SpectrumOfReconstructedHamiltonian H₂.reconstruction R281-spectrum`.
+
+The direct same-H mass-gap record and the real CMP119 H3 record both retain
+this relation as an explicit field.  Their Hamiltonian-equality fields can
+identify a supplied physical Hamiltonian with the literal/H2 Hamiltonian, but
+they do not prove that the R281 spectrum is the spectrum of that Hamiltonian.
+Thus no existing constructor can be wired into P3 by definitional equality;
+the missing H3 theorem is exactly the spectrum-to-H2-OS identification, not a
+generic Hamiltonian adapter or another gap estimate.
+
+### P1 source-owner min-cut — 17 December 2026
+
+The literal WEXT route was traced one level deeper.  The repository already
+has the complete source-side compiler chain:
+
+`literal two-Wilson KP family`
+`→ normalized source-first Wilson jet`
+`→ CMP116 pointwise charge/two-support tail`
+`→ R556/R551 WEXT carrier`.
+
+The remaining source fields are exactly the ones carried by
+`BalabanLiteralTwoWilsonSourceFirstJetLocalizationExact.agda` and
+`BalabanLiteralTwoWilsonCMP116ConnectingTailExact.agda`: the normalized
+physical log jet must be the sum of the actual KP cluster germs, each literal
+cluster jet must obey its physical shell charge, and the integrated charge
+sum must fit the physical rooted shell.  The underlying six-factor activity
+producer is present, but its `literalSixComponentAnalyticInputsLevel` remains
+conditional.  Therefore “finite literal-Wilson clustering” is not an
+unshaped missing theorem: its exact remaining physical min-cut is pointwise
+jet localization + charge-tail summation + the six-component analytic input,
+or an equivalent direct original-CMP116 envelope/rate proof.
+
+The constructor-instance audit found no concrete inhabitant of
+`LiteralTwoWilsonSourceFirstKoteckyPreissFamily` in the active Yang--Mills
+source lane.  The repository contains its records, projections, and exact
+downstream compilers, but no source-family value that supplies the analytic
+fields.  The similarly named CMP98 path-family records are a different
+observable/source object and cannot be reused as this Wilson P1 witness.
+
+A whole-repository search confirms this is not a directory-routing miss: the
+only occurrences of the YM source-family type are its definitions and
+projections.  The alternate `ConcreteEndpointSourceBundle` / reconstructed-
+Hamiltonian route is likewise only a required-input record; no concrete bundle
+instantiates its clustering and spectrum authorities.  The next proof must
+therefore inhabit the Wilson source estimates or the equivalent direct
+original-CMP116 envelope, rather than import an overlooked constructor.
+
+### Source-first owner reconciliation — 18 December 2026
+
+The later source-first files were audited against the Route-S list.  They do
+not open a second route; they refine the same route into seven source families
+tracked by `YangMillsClayCriticalPathRound558Exact.agda`:
+
+`A3 selected cylinder`
+`→ T1 finite/OS same family`
+`→ T5 quantitative source`
+`→ B1 source-first Wilson WEXT`
+`→ B2 same-H transfer coordinate`
+`→ G1 actual compact-simple source`
+`→ H6 Ward/nontriviality kernel`.
+
+The reconciliation is:
+
+* R573–R576 make the normalized cumulant, rational absolute covariance,
+  mixed-log expansion, and WEXT assembly compiler-owned once the actual W1/W3
+  Wilson source is supplied.
+* R577 makes the Hamiltonian identity definitional by indexing the transfer
+  coordinate from the OS reconstruction; it does not prove the transfer
+  semigroup calibration.
+* R571 packages the actual-group quantitative and five-block owners, but its
+  source-first level remains conditional.
+* R558 explicitly retains the conservative C-layer and H6 route; the seven
+  family path is therefore a dependency reduction, not a completed Clay
+  witness.
+
+The next direct implementation target is consequently the original W1/W3
+source inhabiting `YangMillsPreferredWilsonWEXTSourceRound576Exact.agda`, with
+the same physical family reused by R577, R551, and the terminal OS consumer.
+The P.408 square is useful only if it supplies that W1/W3 source on the
+identical carrier; otherwise it remains evidence for an intermediate edge and
+must not be promoted.
+
+The human-readable route map is
+[`YM_SourceFirst_BIDI_20261218.svg`](../physics/YM_SourceFirst_BIDI_20261218.svg).
+The imported Route-S Lean artifact pays the literal Wilson compiler and
+terminal assembly, but explicitly does not manufacture physical inputs.  The
+Agda boundary contains exactly three required physical classes:
+
+* finite literal-Wilson clustering;
+* the three same-carrier Wilson expectation limits;
+* identification of the R281 spectrum with the actual reconstructed OS
+  Hamiltonian.
+
+The audit passes and confirms all three remain conditional.  It also confirms
+that the P.408/P.33 same-object weld is a genuine intermediate construction,
+not a Route-S completion witness.  Therefore the current ZKP frame is:
+
+`O`: the original Wilson finite family, the OS reconstruction, and the
+terminal Route-S consumer are the authoritative owners.
+
+`R`: inhabit the three physical Route-S inputs on one literal Wilson family,
+then assemble the already-paid terminal theorem.
+
+`C`: the P.408 same-witness source square, the Route-S three-input boundary,
+and the F1/F3/F4 frontier records.
+
+`S`: finite P.408 algebra and Route-S compiler surfaces are paid; the physical
+family-level inputs and continuum/reconstruction identifications are not.
+
+`L`: finite same-object weld → uniform physical producer → continuum/OS
+identification → terminal Clay conclusion.
+
+`P`: use the existing literal Wilson/T5 carrier and direct Route-S consumers;
+do not create another KKT or path-carrier adapter.
+
+`G`: promotion requires inhabited same-family physical fields, exact source
+attribution, and a terminal consumer whose proof level is no longer
+conditional.
+
+`F`: the remaining distance is not merely CSK10.  It is the physical
+inhabitation of the Route-S boundary (or a stronger existing F1/F3/F4 route)
+after the P.408 square is closed.
+
+### Terminal route selection and completion test — 18 December 2026
+
+### Recovered literal two-Wilson theorem owners — 18 December 2026
+
+The TOE import audit exposed three zero-byte theorem-owner modules:
+`BalabanLiteralTwoWilsonR413FourStageConstructorExact.agda`,
+`BalabanLiteralTwoWilsonR415CompletionExact.agda`, and
+`BalabanLiteralTwoWilsonR556CompletionExact.agda`.  Their last theorem-bearing
+repository versions were restored verbatim into the working tree.  The
+restored chain is now explicit:
+
+`R413 path replay`
+`→ R444 twice-marked carrier`
+`→ R415 finite covariance decay`
+`→ R556 quarter-dyadic Wilson carrier`.
+
+The Route-S audit now guards the three owner declarations and all exact
+Python/SymPy route regressions pass.  This repairs a terminal import defect;
+it does not inhabit the physical R413/R445/R451 inputs and therefore does not
+change the Clay promotion flag.  In particular, it is not evidence for the
+same-witness P.408 reserve or for the R281-to-reconstructed-Hamiltonian H3
+identification.
+
+The current route choice is now explicit.  The P.408/P.33 construction is an
+intermediate BIDI object, not the Clay terminal.  It proves a useful forward
+physical reserve and exposes the exact same-witness transfer square, but the
+Route-S terminal consumes a different object: a continuum literal-Wilson
+clustering bound attached to the same reconstructed OS Hamiltonian.
+
+The shortest admissible completion path is therefore:
+
+`original Wilson family`
+`→ finite WEXT shell on the exact selected covariance`
+`→ same-family continuum Wilson limit`
+`→ half-rate bound on the reconstructed Hamiltonian`
+`→ physical mass-gap certificate`
+`→ literal-Y attachment`
+`→ Route-S terminal theorem`
+`→ Clay solution`.
+
+The existing owners already compile every arrow after the physical inputs:
+
+* `YangMillsSourceFirstWilsonCovarianceExact.agda` makes finite-to-continuum
+  covariance convergence compiler-owned once the exact WEXT carrier is given.
+* `YangMillsWilsonContinuumClusteringExact.agda` transfers the finite shell to
+  the continuum half-rate bound.
+* `YangMillsWilsonSameHMassGapRound552Exact.agda` and
+  `YangMillsSourceFirstWilsonMassGapRound557Exact.agda` compile that bound to
+  a mass-gap certificate, subject to the same-H transfer coordinate.
+* `YMClayRouteSToLiteralYGapAttachmentExact.agda` performs the literal-Y
+  transport once the certificate has the same Hamiltonian and gap.
+* `YMClayLiteralTopDownRouteSClosureExact.agda` assembles the official Clay
+  solution from the Route-S integration and the already-paid structural/local
+  field inputs.
+
+Consequently, the completion test is not “P.408 `clayPromotion` becomes true”.
+It is the conjunction of these three same-object physical obligations.  P1
+has two admissible existing owners, which are alternative source proofs of the
+same requirement rather than additional obligations:
+
+1. `WEXT` shell: the original Wilson covariance is bounded by the half-rate
+   shell on the exact physical marked family, uniformly in cutoff.  This can
+   be supplied either by the direct original-CMP116 covariance envelope/rate
+   route, or by the literal W1 mixed-log plus W3 connecting-cluster
+   localization route.  Both compile to the same R556/R551 middle.
+2. Continuum carrier: the same Wilson pair, translation, support distance, and
+   scalar order converge on the same carrier.
+3. Same-H attachment: the resulting decay coordinate is the spectrum/transfer
+   coordinate of the OS Hamiltonian used by the literal-Y endpoint.
+
+The P.408 square remains reusable evidence for obligation 1 only if its
+response/Gram identification is proved on that same carrier.  It cannot be
+used as a substitute for obligations 2 or 3, and no generic adapter may be
+promoted as their inhabitant.  Until all three obligations are inhabited, the
+Clay completion flag must remain false.
+
+This is the bidirectional acceptance rule for the next implementation round:
+
+`forward Wilson shell`
+`↔ one exact physical Wilson/OS middle`
+`↔ backward same-H spectral consumer`.
+
+The middle is accepted only when it carries the literal field, moving
+normalization, cutoff family, continuum limit, and reconstructed Hamiltonian
+identity together.  A P.408-only middle is intentionally rejected as
+insufficient.  The exact Python boundary audit is
+[`check_ym_clay_route_s_boundary_audit.py`](../../scripts/check_ym_clay_route_s_boundary_audit.py).
 
