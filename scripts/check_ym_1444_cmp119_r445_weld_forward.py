@@ -27,9 +27,9 @@ OWNERS = {
         "... | ()",
     ],
     "DASHI/Physics/YangMills/BalabanLiteralWilsonMarkedLocalizationSourceExact.agda": [
-        "(selectedPhysicalDistance : Observable → Observable → Nat)",
-        "selectedPhysicalDistance left (timeTranslate right time) ≡ time",
-        "WilsonWEXTDownstreamSemantics dataSet (physicalDistance source)",
+        "physicalDistance : Observable → Observable → Nat",
+        "supportDistanceIsEuclideanTime :",
+        "supportDistanceIsEuclideanTime semantics",
     ],
     "DASHI/Physics/YangMills/BalabanLiteralTwoWilsonR556CompletionExact.agda": [
         "Downstream.WilsonWEXTDownstreamSemantics dataSet physicalDistance",

@@ -4998,3 +4998,16 @@ BIDI result: the common middle is now normalized, but no endpoint implication
 has been inverted into an analytic estimate.  The Clay completion flag remains
 false until one genuine same-family physical witness supplies all three gates.
 
+### Selected-distance BIDI interface repair — 17 December 2026
+
+The focused owner audit found a genuine contract defect in
+`BalabanLiteralWilsonMarkedLocalizationSourceExact.agda`: its downstream
+semantic record quantified over every candidate distance function.  That is
+the impossible universal rejected by
+`YMClayWilsonWEXTSelectedDistanceNonVacuityExact.agda` (the zero distance
+would force `0 ≡ 1`).  The record now carries one selected physical distance as
+part of its type and requires Euclidean-time support only for that distance.
+The OS1 producer and R445 two-mark family were updated to pass the selected
+metric directly.  This repairs the forward-to-middle carrier contract; it does
+not prove the selected metric, the CMP116 rate, or the OS spectrum theorem.
+

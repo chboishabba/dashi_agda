@@ -134,6 +134,7 @@ record WilsonWEXTDownstreamSemantics
     {Measure Observable : Set}
     (dataSet :
       Gram.PhysicalMeasureConvergenceData Measure Observable ℚ)
+    (selectedDistance : Observable → Observable → Nat)
     : Set₁ where
   field
     timeTranslate : Observable → Nat → Observable
@@ -152,10 +153,12 @@ record WilsonWEXTDownstreamSemantics
         (Gram.multiplyObservable (Gram.operations dataSet)
           left (timeTranslate right time))
 
+    -- One selected physical Wilson metric belongs to this downstream
+    -- carrier.  Quantifying over every metric is impossible (the zero metric
+    -- would force 0 ≡ 1) and is not the physical theorem.
     supportDistanceIsEuclideanTime :
-      (physicalDistance : Observable → Observable → Nat) →
       ∀ left right time →
-      physicalDistance left (timeTranslate right time) ≡ time
+      selectedDistance left (timeTranslate right time) ≡ time
 
     upperOrderClosed :
       ∀ sequence target upper →
@@ -178,7 +181,7 @@ literalMarkedLocalizationCompilesToR556 :
         {Cluster = Cluster}
         dataSet laws)
     (semantics :
-      WilsonWEXTDownstreamSemantics dataSet) →
+      WilsonWEXTDownstreamSemantics dataSet (physicalDistance source)) →
   R556.IndexedSourceFirstWilsonCovarianceData
     {Measure = Measure}
     {Observable = Observable}
@@ -207,7 +210,7 @@ literalMarkedLocalizationCompilesToR556 source semantics =
     (leftBounded semantics)
     (translatedRightBounded semantics)
     (translatedProductBounded semantics)
-    (supportDistanceIsEuclideanTime semantics (physicalDistance source))
+    (supportDistanceIsEuclideanTime semantics)
     (upperOrderClosed semantics)
 
 ------------------------------------------------------------------------

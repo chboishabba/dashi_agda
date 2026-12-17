@@ -107,7 +107,7 @@ record LiteralTwoWilsonQuarterDyadicFamily
       RationalImageOrderReflection ringEmbedding
 
     downstream :
-      Downstream.WilsonWEXTDownstreamSemantics dataSet
+      Downstream.WilsonWEXTDownstreamSemantics dataSet physicalDistance
 
 open LiteralTwoWilsonQuarterDyadicFamily public
 
