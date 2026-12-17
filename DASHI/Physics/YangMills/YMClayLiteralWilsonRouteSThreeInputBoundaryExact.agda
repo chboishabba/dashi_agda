@@ -12,6 +12,10 @@ import DASHI.Physics.YangMills.YMClayLiteralWilsonP3SameOSCorrelationExact as P3
 import DASHI.Physics.YangMills.YMClayLiteralWilsonS2CanonicalProductPresentationExact as S2Product
 import DASHI.Physics.YangMills.YMClayLiteralWilsonS2SameAlgebraBoundExact as S2
 import DASHI.Physics.YangMills.YMClayRouteSBidiSharedMiddleExact as Bidi
+import DASHI.Physics.YangMills.YangMillsDirectSourceOSCompactSimpleH5Exact as H5
+import DASHI.Physics.YangMills.YangMillsClayLiteralTopDownConstructionExact as Top
+import DASHI.Physics.YangMills.YangMillsDirectSourceOSRationalContinuumH2Exact as H2Continuum
+import DASHI.Physics.YangMills.YangMillsDirectSourceOSSelectedWilsonH2Exact as H2
 
 ------------------------------------------------------------------------
 -- LITERAL WILSON ROUTE-S: EXACT THREE-PHYSICAL-INPUT BOUNDARY
@@ -83,6 +87,37 @@ routeSPhysicalInputsFromSharedMiddle forward backward middle = record
 
 routeSPhysicalInputsFromSharedMiddleCompilerLevel : ProofLevel
 routeSPhysicalInputsFromSharedMiddleCompilerLevel = machineChecked
+
+------------------------------------------------------------------------
+-- DIRECT H5 PACKAGE -> TERMINAL ROUTE-S CONSUMER
+------------------------------------------------------------------------
+
+-- This is the concrete terminal projection for the existing compact-simple
+-- H5 package.  The package already owns the H1/H2/H3 same-object fields; the
+-- BIDI middle above is therefore the only object passed to Route-S.  No
+-- physical proposition is weakened or re-selected here.
+routeSPhysicalInputsFromDirectSourcePackage :
+  ∀ {C S}
+    {Y : Top.LiteralYangMillsConstruction C S}
+    {continuum :
+      H2Continuum.RationalLiteralContinuumSameObjectBridge Y}
+    {G : Top.CompactSimpleGroup C} →
+  H5.LiteralGroupDirectSourcePackage Y continuum G →
+  LiteralWilsonRouteSPhysicalInputs
+routeSPhysicalInputsFromDirectSourcePackage package =
+  routeSPhysicalInputsFromSharedMiddle
+    (Bidi.routeSSameHForward
+      (H2.directSourceOSSelectedWilsonBidiWeld
+        (H5.h1h3 package)
+        (H5.h2SelectedWilson package)))
+    (Bidi.routeSSameHBackward
+      (H2.directSourceOSSelectedWilsonBidiWeld
+        (H5.h1h3 package)
+        (H5.h2SelectedWilson package)))
+    (H5.sameHPackageBidiMiddle package)
+
+routeSDirectSourcePackageCompilerLevel : ProofLevel
+routeSDirectSourcePackageCompilerLevel = machineChecked
 
 ------------------------------------------------------------------------
 -- Exact min-cut classification.

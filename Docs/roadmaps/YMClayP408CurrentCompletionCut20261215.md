@@ -5407,3 +5407,22 @@ carrier and live at `Set₃`, preserving the same-witness/reflexive construction
 at the level where the existing physical records reside.  This is an
 interface repair; all three analytic promotion fields remain explicit.
 
+### Compact-simple H5 terminal projection — 18 December 2026
+
+The existing `LiteralGroupDirectSourcePackage` already owns the selected H1,
+Wilson H2, and H3 same-OS fields for one compact-simple group.  The missing
+terminal composition has now been added directly in
+`YangMillsDirectSourceOSCompactSimpleH5Exact.agda`:
+`sameHPackageBidiMiddle` feeds that package's `h1h3` and `h2SelectedWilson`
+members into `directSourceOSSelectedWilsonBidiMiddle`.  The Route-S boundary
+then exposes `routeSPhysicalInputsFromDirectSourcePackage`, so the actual H5
+terminal consumer receives the shared middle rather than a parallel set of
+three proposition-shaped inputs.
+
+This closes the package-to-consumer weld by exact projection.  It does not
+construct the H5 package itself: `continueLiteralDirectSource` remains the
+physical parametric continuation carrying CMP116 applicability, the literal
+Wilson presentation, and the same-OS spectrum authority.  Therefore the
+promotion flags remain false and the remaining gap is still analytic source
+inhabitation, not terminal BIDI plumbing.
+

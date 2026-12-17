@@ -202,6 +202,10 @@ def main() -> None:
         ROOT
         / "DASHI/Physics/YangMills/YangMillsDirectSourceOSSelectedWilsonH2Exact.agda"
     ).read_text(encoding="utf-8")
+    h5 = (
+        ROOT
+        / "DASHI/Physics/YangMills/YangMillsDirectSourceOSCompactSimpleH5Exact.agda"
+    ).read_text(encoding="utf-8")
     terminal = TerminalConsumer(
         indexed_p408_calibration=True,
         p33_same_object_weld=True,
@@ -247,6 +251,8 @@ def main() -> None:
     assert "selectedWilsonExpectationLimits application index" in direct_h2
     assert "Direct.literalCMP116 direct" in direct_h2
     assert "Direct.physicalSpectrum direct" in direct_h2
+    assert "sameHPackageBidiMiddle" in h5
+    assert "sameHPackageBidiCompilerLevel = machineChecked" in h5
     assert "routeSBidiPhysicalPromotion = false" in shared_middle
     assert terminal.compiler_ready
     boundary = (
@@ -314,6 +320,7 @@ def main() -> None:
     print("PASS: one same-H weld derives forward edge, middle, and backward edge")
     print("PASS: same-H constructor preserves the literal tail witness by refl")
     print("PASS: shared BIDI middle projects directly into the Route-S terminal consumer")
+    print("PASS: compact-simple H5 package projects directly into the shared BIDI middle")
     print("PASS: finite same-carrier receipt does not discharge analytic gates")
     print("OPEN: uniform CMP116/Wilson localization")
     print("OPEN: same-carrier literal Wilson presentation; its R278 tail compiler is already wired")
