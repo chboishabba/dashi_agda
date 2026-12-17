@@ -35,6 +35,9 @@ p408 = read(
 r415 = read(
     "DASHI/Physics/YangMills/BalabanLiteralTwoWilsonR415CompletionExact.agda"
 )
+r556 = read(
+    "DASHI/Physics/YangMills/YangMillsSourceFirstWilsonCovarianceExact.agda"
+)
 p408_gram = read(
     "DASHI/Physics/YangMills/BalabanP408WilsonFeatureGramIdentificationExact.agda"
 )
@@ -167,6 +170,13 @@ require(r415, "R413.asCanonicalTwiceMarkedFourStage source")
 require(r415, "asLiteralTwoWilsonR415SourceFromR413")
 require(r415, "literalTwoWilsonR415SameFamilyCompilerLevel")
 
+# The continuum-limit compiler is already owned by the exact R278/R556
+# carrier.  Keep that paid compiler distinct from the still-open WEXT/source
+# inhabitant and literal Wilson provenance.
+require(r556, "indexedAsContinuumClustering")
+require(r556, "R278.selectedConnectedCovarianceMagnitudeConverges")
+require(r556, "sameFamilyCovarianceConvergenceCompilerLevel")
+
 print("CMP116/original-Wilson operator-owner audit PASS")
 print("owned: source tangent -> substituted physical background tangent")
 print("owned: original Wilson sourceDirectionOf = identity")
@@ -179,9 +189,11 @@ print("owned: P.408 projected-Hamiltonian BIDI shared-middle interface")
 print("owned: finite physical Wilson Hessian -> symmetric operator matrix regression")
 print("owned: source-native Wilson Riesz operator and same-background physical perturbation")
 print("owned: one R413-derived R444 index for the R415 response/geometry/decay triple")
+print("owned: R278/R556 same-family continuum-limit compiler on the exact carrier")
 print("owned: complete finite Wilson insertion calculus (no physical/Gram map)")
 print("owned: diagonal physical projector composition (no Wilson transfer map)")
 print("open: reverse physical tangent -> CMP116 source coordinate")
 print("open: original-Wilson response -> P.408 transfer feature/operator energy")
 print("open: analytic derivative equality on that same varying-cutoff carrier")
 print("open: same-witness M+epsilon reserve -> P408 Gram")
+print("open: R556/WEXT physical carrier inhabitation and literal Wilson presentation")

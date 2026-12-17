@@ -5185,3 +5185,17 @@ This closes the source-index weld only.  It does not prove the R413 source,
 the R445 mixed-log estimate, the R451 physical calibration, or the original
 Wilson thermodynamic limit; those remain analytic producer inputs.
 
+### R278/R556 tail compiler boundary — 18 December 2026
+
+The same-family limit theorem is not an additional independent analytic
+construction once the exact R556 carrier exists.  `indexedAsContinuumClustering`
+constructs the R551 consumer from the literal R278 covariance carrier, and its
+three-moment convergence is supplied by R278.  The BIDI audit now records this
+compiler as paid while keeping the physical R556/WEXT source and literal
+Wilson presentation separate.
+
+Thus the tail gate is reduced to inhabiting one source-side carrier with its
+finite WEXT bound, bounded Wilson tests, support-time identity, and order
+closure.  No second continuum-limit adapter or independent expectation limit
+is permitted.
+
