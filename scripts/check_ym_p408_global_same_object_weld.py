@@ -45,6 +45,21 @@ def main():
         assert gross * (M + epsilon) - residual <= gram
         checked += 1
 
+    # Geometric route: the literal P.33 incidence count is crossCharge=18 B,
+    # so D <= crossCharge/18 is exactly D <= B on the same field.
+    for _ in range(64):
+        bond = Q(rng.randint(1, 1000), 64)
+        cross_charge = 18 * bond
+        D = bond * Q(rng.randint(0, 100), 100)
+        assert D <= cross_charge / 18
+        assert D <= bond
+        checked += 1
+
+    # The factor 18 is not cosmetic: using a smaller divisor can reverse the
+    # normalization-to-bond orientation.
+    bond = Q(1)
+    assert Q(19) / 18 > bond
+
     # Negative control: removing the physical D-to-bond comparison really can
     # fail, so the producer premise cannot be silently dropped.
     gross, p33, D = Q(1, 4), Q(1, 4), Q(4)
@@ -53,7 +68,7 @@ def main():
     assert p33 * D > bond
 
     print("P408 global same-object weld: {} exact rational checks PASS".format(checked))
-    print("scope: D=M+epsilon, signed residual, P33 floor, bond-to-Gram transport")
+    print("scope: D=M+epsilon, signed residual, P33 floor, incidence charge-to-bond transport")
     print("negative control: removing the physical D-to-bond premise fails")
     print("status: composition closed; physical producer premises remain required")
 

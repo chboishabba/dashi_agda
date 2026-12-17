@@ -3229,3 +3229,12 @@ inhabitant of this producer, including the original-Wilson response identity
 and the uniform moving-mark residual budget.  No Clay flag is promoted by
 this algebraic weld.
 
+The same module also exposes a geometry-forward route through
+`P33ChargeEighteenthProducer`: the existing physical incidence theorem gives
+`sum crossCharge = 18 * physicalBondNormSq`, so a same-witness source bound
+`D ≤ crossCharge / 18` derives the required `D ≤ physicalBondNormSq` exactly.
+The new Python receipt exercises this factor-18 transport.  This narrows the
+source-side work to the literal charge-normalization estimate and the indexed
+P.33 Hessian/response identification; it does not silently count the indexed
+`physicalFloorAt` field as proved.
+
