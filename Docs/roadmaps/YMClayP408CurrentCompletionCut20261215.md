@@ -3408,6 +3408,25 @@ The signed-curl regression now checks the presence of this boundary and the
 The remaining inputs are consequently source-side rather than BIDI wiring:
 an inhabited cutoff-uniform original-Wilson construction must provide the
 marked-to-physical norm bound and the literal Wilson-Hessian/transfer response
+
+### P.33 producer to shared physical BIDI middle — 17 December 2026
+
+`YMClayP408P33SameObjectWeldExact.agda` now exposes
+`p33SameObjectToPhysicalSameWitnessBidi`, together with the named forward edge
+`p33SameObjectBidiForwardEdge` and the same-witness middle identity
+`p33SameObjectBidiMiddleIdentity`.  This is the terminal junction for the
+forward/middle/backward architecture: one indexed P.33/Wilson producer feeds
+the shared physical quadratic, while the exact Gram equality remains attached
+to that same object.  The global producer is still conditional; this change
+does not promote the Clay flag.
+
+The structural and exact regression is
+[`check_ym_p408_global_same_object_weld.py`](../../scripts/check_ym_p408_global_same_object_weld.py),
+which now passes 580 checks.  The remaining constructive fields are unchanged
+and global: an original-Wilson cutoff-uniform marked-to-bond/charge estimate,
+the physical P.33 projection and transfer-response identification on that
+same witness, and the signed relative `M+epsilon` reserve with all moving
+residuals retained.
 identification.  These are still required before `m^T C^dagger m` can be
 promoted to the Clay completion flag.
 

@@ -24,6 +24,7 @@ import DASHI.Physics.YangMills.BalabanP33PhysicalSU2FiniteCoordinatesExact as Co
 import DASHI.Physics.YangMills.BalabanP33PhysicalWilsonPlaquetteIncidenceExact as Incidence
 import DASHI.Physics.YangMills.BalabanP408WilsonFeatureGramIdentificationExact as P408
 import DASHI.Physics.YangMills.YMClayP408SameWitnessGramCertificateExact as Same
+import DASHI.Physics.YangMills.YMClayP408PhysicalSameWitnessBidiExact as PhysicalBidi
 import Data.Rational.Tactic.RingSolver as ℚRing
 
 record P33SameObjectProducer (Multiplier : Set) : Set₁ where
@@ -94,6 +95,43 @@ p33SameObjectCertificateReserve :
 p33SameObjectCertificateReserve producer =
   Same.sameWitnessReserveIsGramCostBound
     (sameObjectCertificate producer)
+
+-- Canonical terminal BIDI compiler.  The P.33 producer, the indexed Wilson
+-- transfer, and the physical quadratic remain one witness on every cutoff;
+-- the backward receiver therefore consumes the same `PhysicalSameWitnessBidi`
+-- object rather than a separately named terminal norm.
+p33SameObjectToPhysicalSameWitnessBidi :
+  ∀ {Multiplier : Set} →
+  P33SameObjectProducer Multiplier →
+  PhysicalBidi.PhysicalSameWitnessBidi
+p33SameObjectToPhysicalSameWitnessBidi producer =
+  P408.indexedPhysicalWilsonToPhysicalSameWitnessBidi (indexed producer)
+
+p33SameObjectBidiForwardEdge :
+  ∀ {Multiplier : Set}
+    (producer : P33SameObjectProducer Multiplier) →
+  ∀ cutoff →
+    P408.grossMargin (indexed producer)
+      * P408.markedNormalizationAt (indexed producer) cutoff
+      - P408.residualAt (indexed producer) cutoff
+    ≤ PhysicalBidi.physicalQuadraticAt
+        (p33SameObjectToPhysicalSameWitnessBidi producer) cutoff
+p33SameObjectBidiForwardEdge producer cutoff =
+  PhysicalBidi.physicalFloorAt
+    (p33SameObjectToPhysicalSameWitnessBidi producer)
+    cutoff
+
+p33SameObjectBidiMiddleIdentity :
+  ∀ {Multiplier : Set}
+    (producer : P33SameObjectProducer Multiplier) →
+  ∀ cutoff →
+    Same.gramCostAt (sameObjectCertificate producer) cutoff
+    ≡ PhysicalBidi.physicalQuadraticAt
+        (p33SameObjectToPhysicalSameWitnessBidi producer) cutoff
+p33SameObjectBidiMiddleIdentity producer cutoff =
+  PhysicalBidi.gramCostIsPhysicalQuadraticAt
+    (p33SameObjectToPhysicalSameWitnessBidi producer)
+    cutoff
 
 ------------------------------------------------------------------------
 -- Charge-normalized physical route.

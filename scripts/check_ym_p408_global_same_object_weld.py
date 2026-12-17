@@ -12,6 +12,10 @@ formal reconstruction, not a theorem attributed to those sources.
 """
 
 from fractions import Fraction as Q
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[1]
 from random import Random
 
 
@@ -44,6 +48,19 @@ def main():
         # The conclusion is the exact signed relative reserve target.
         assert gross * (M + epsilon) - residual <= gram
         checked += 1
+
+    # The source-side P33 object is also compiled into the shared physical
+    # BIDI middle.  This is the terminal junction: one indexed witness carries
+    # the forward floor and the Gram/physical-quadratic identity together.
+    weld_source = (ROOT / "DASHI/Physics/YangMills/YMClayP408P33SameObjectWeldExact.agda").read_text(encoding="utf-8")
+    for needle in (
+        "p33SameObjectToPhysicalSameWitnessBidi",
+        "p33SameObjectBidiForwardEdge",
+        "p33SameObjectBidiMiddleIdentity",
+        "PhysicalBidi.PhysicalSameWitnessBidi",
+    ):
+        assert needle in weld_source, needle
+    checked += 4
 
     # Geometric route: the literal P.33 incidence count is crossCharge=18 B,
     # so D <= crossCharge/18 is exactly D <= B on the same field.
