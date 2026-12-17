@@ -1,5 +1,14 @@
 # Papers Index
 
+## Submission-ready collection
+
+The clean editorial collection now lives under
+[`submission-ready/`](submission-ready/README.md). It is separate from the
+historical/working corpus below and contains the manuscript inventory, Clay
+coverage matrix, 369 crosswalk, PR oversight register, and submission roadmap.
+Existing files under `papers/` remain source material and are not replaced by
+the editorial copies.
+
 ### Portfolio pass 67 — 13 December 2026
 
 Pass67 updates all confirmed lineages, current owners, exact local tests and proof ledger. Historical intake and collaborative ESD remain distinct.

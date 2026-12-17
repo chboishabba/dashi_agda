@@ -18,7 +18,7 @@ module DASHI.Mathematics.Complexity.PNotEqualsNPDirectSATLowerBoundExact where
 open import Agda.Builtin.Bool using (Bool; false; true)
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import Agda.Builtin.Nat using (zero)
-open import Data.Empty using (⊥)
+open import Data.Empty using (⊥; ⊥-elim)
 open import Data.Sum.Base using (_⊎_; inj₁; inj₂)
 open import Relation.Binary.PropositionalEquality using (sym; trans)
 
@@ -103,12 +103,19 @@ inPToAnchoredPolynomialSATDeciderCandidate satP =
   where
     rejectsContradiction :
       PR.decide satP contradictionFormula ≡ false
-    rejectsContradiction with PR.decide satP contradictionFormula
-    ... | true =
-      absurd
-        (contradictionFormulaIsUnsatisfiable
-          (PR.sound satP contradictionFormula refl))
-    ... | false = refl
+    rejectsContradiction = rejectBit
+      (PR.decide satP contradictionFormula)
+      refl
+      where
+        rejectBit :
+          (bit : Bool) →
+          PR.decide satP contradictionFormula ≡ bit →
+          PR.decide satP contradictionFormula ≡ false
+        rejectBit true decisionTrue =
+          absurd
+            (contradictionFormulaIsUnsatisfiable
+              (PR.sound satP contradictionFormula decisionTrue))
+        rejectBit false decisionFalse = decisionFalse
 
 ------------------------------------------------------------------------
 -- Concrete extensional failure modes.
@@ -148,31 +155,44 @@ candidateIsAnchoredOrAlreadyFails :
     (candidate : PolynomialSATDeciderCandidate cost) →
   AnchoredPolynomialSATDeciderCandidate cost
   ⊎ SATDecisionFailure candidate
-candidateIsAnchoredOrAlreadyFails candidate
-    with decide candidate Cook.excludedMiddleFormula
-       | decide candidate contradictionFormula
-... | true | false =
-  inj₁
-    (anchored-polynomial-sat-decider-candidate
-      candidate refl refl)
-... | true | true =
-  inj₂
-    (falsePositive
-      contradictionFormula
-      refl
-      contradictionFormulaIsUnsatisfiable)
-... | false | false =
-  inj₂
-    (falseNegative
-      Cook.excludedMiddleFormula
-      Cook.excludedMiddleFormulaIsSatisfiable
-      refl)
-... | false | true =
-  inj₂
-    (falseNegative
-      Cook.excludedMiddleFormula
-      Cook.excludedMiddleFormulaIsSatisfiable
-      refl)
+candidateIsAnchoredOrAlreadyFails candidate =
+  classify
+    (decide candidate Cook.excludedMiddleFormula)
+    (decide candidate contradictionFormula)
+    refl
+    refl
+  where
+    classify :
+      (middleBit contradictionBit : Bool) →
+      decide candidate Cook.excludedMiddleFormula ≡ middleBit →
+      decide candidate contradictionFormula ≡ contradictionBit →
+      AnchoredPolynomialSATDeciderCandidate _
+      ⊎ SATDecisionFailure candidate
+    classify true false middleTrue contradictionFalse =
+      inj₁
+        record
+          { candidate = candidate
+          ; acceptsKnownSatisfiable = middleTrue
+          ; rejectsKnownUnsatisfiable = contradictionFalse
+          }
+    classify true true middleTrue contradictionTrue =
+      inj₂
+        (falsePositive
+          contradictionFormula
+          contradictionTrue
+          contradictionFormulaIsUnsatisfiable)
+    classify false false middleFalse contradictionFalse =
+      inj₂
+        (falseNegative
+          Cook.excludedMiddleFormula
+          Cook.excludedMiddleFormulaIsSatisfiable
+          middleFalse)
+    classify false true middleFalse contradictionTrue =
+      inj₂
+        (falseNegative
+          Cook.excludedMiddleFormula
+          Cook.excludedMiddleFormulaIsSatisfiable
+          middleFalse)
 
 failureContradictsCorrectSATDecision :
   ∀ {cost : PR.PolynomialCostModel Cook.BooleanFormula}
@@ -223,7 +243,7 @@ universalDecisionFailureGivesSATLowerBoundProducer :
   UniversalPolynomialSATDecisionFailure cost →
   Clay.SATLowerBoundProducer cost
 universalDecisionFailureGivesSATLowerBoundProducer universalFailure = record
-  { Clay.satNotPolynomialTime =
+  { satNotPolynomialTime =
       universalDecisionFailureGivesSATNotInP universalFailure
   }
 
@@ -269,22 +289,55 @@ collisionGivesDecisionFailure :
     {anchored : AnchoredPolynomialSATDeciderCandidate cost} →
   SATDecisionCollision anchored →
   SATDecisionFailure (candidate anchored)
-collisionGivesDecisionFailure {anchored = anchored} collision
-    with decide (candidate anchored) (satisfiableFormula collision)
-       | decide (candidate anchored) (unsatisfiableFormula collision)
-       | sameDecision collision
-... | true | true | _ =
-  falsePositive
-    (unsatisfiableFormula collision)
+collisionGivesDecisionFailure {anchored = anchored} collision =
+  classify
+    (decide (candidate anchored) (satisfiableFormula collision))
+    (decide (candidate anchored) (unsatisfiableFormula collision))
     refl
-    (unsatisfiableWitness collision)
-... | true | false | ()
-... | false | true | ()
-... | false | false | _ =
-  falseNegative
-    (satisfiableFormula collision)
-    (satisfiableWitness collision)
     refl
+    (sameDecision collision)
+  where
+    classify :
+      (satBit unsatBit : Bool) →
+      decide (candidate anchored) (satisfiableFormula collision) ≡ satBit →
+      decide (candidate anchored) (unsatisfiableFormula collision) ≡ unsatBit →
+      decide (candidate anchored) (satisfiableFormula collision)
+        ≡ decide (candidate anchored) (unsatisfiableFormula collision) →
+      SATDecisionFailure (candidate anchored)
+    impossibleTrueFalse :
+      decide (candidate anchored) (satisfiableFormula collision) ≡ true →
+      decide (candidate anchored) (unsatisfiableFormula collision) ≡ false →
+      decide (candidate anchored) (satisfiableFormula collision)
+        ≡ decide (candidate anchored) (unsatisfiableFormula collision) →
+      SATDecisionFailure (candidate anchored)
+    impossibleTrueFalse satTrue unsatFalse same =
+      ⊥-elim
+        (falseNotTrue
+          (sym (trans (sym satTrue) (trans same unsatFalse))))
+    impossibleFalseTrue :
+      decide (candidate anchored) (satisfiableFormula collision) ≡ false →
+      decide (candidate anchored) (unsatisfiableFormula collision) ≡ true →
+      decide (candidate anchored) (satisfiableFormula collision)
+        ≡ decide (candidate anchored) (unsatisfiableFormula collision) →
+      SATDecisionFailure (candidate anchored)
+    impossibleFalseTrue satFalse unsatTrue same =
+      ⊥-elim
+        (falseNotTrue
+          (trans (sym satFalse) (trans same unsatTrue)))
+    classify true true satTrue unsatTrue same =
+      falsePositive
+        (unsatisfiableFormula collision)
+        unsatTrue
+        (unsatisfiableWitness collision)
+    classify true false satTrue unsatFalse same =
+      impossibleTrueFalse satTrue unsatFalse same
+    classify false true satFalse unsatTrue same =
+      impossibleFalseTrue satFalse unsatTrue same
+    classify false false satFalse unsatFalse same =
+      falseNegative
+        (satisfiableFormula collision)
+        (satisfiableWitness collision)
+        satFalse
 
 decisionFailureGivesAnchoredCollision :
   ∀ {cost : PR.PolynomialCostModel Cook.BooleanFormula}
@@ -346,7 +399,7 @@ universalAnchoredCollisionGivesSATLowerBoundProducer :
   UniversalAnchoredPolynomialSATDecisionCollision cost →
   Clay.SATLowerBoundProducer cost
 universalAnchoredCollisionGivesSATLowerBoundProducer universalCollision = record
-  { Clay.satNotPolynomialTime =
+  { satNotPolynomialTime =
       universalAnchoredCollisionGivesSATNotInP universalCollision
   }
 

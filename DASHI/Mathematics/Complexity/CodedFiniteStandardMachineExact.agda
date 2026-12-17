@@ -86,12 +86,12 @@ canonicalFinEnumeration :
   (n : Nat) →
   Local.FiniteEnumeration (Fin.Fin n)
 canonicalFinEnumeration n = record
-  { Local.values = allFin n
-  ; Local.occurs = λ x → ⊤
-  ; Local.complete = λ x → tt
-  ; Local.decideEqual = finEqual
-  ; Local.decideEqualRefl = finEqualRefl
-  ; Local.decideEqualSound = finEqualSound
+  { values = allFin n
+  ; occurs = λ x → ⊤
+  ; complete = λ x → tt
+  ; decideEqual = finEqual
+  ; decideEqualRefl = finEqualRefl
+  ; decideEqualSound = finEqualSound
   }
 
 ------------------------------------------------------------------------
@@ -118,7 +118,7 @@ canonicalFinCoverage :
   (n : Nat) →
   Canonical.EnumerationCoverage (canonicalFinEnumeration n)
 canonicalFinCoverage n = record
-  { Canonical.listed = allFinMember }
+  { listed = allFinMember }
 
 ------------------------------------------------------------------------
 -- Set-level finite program text.
@@ -160,15 +160,15 @@ decodeCodedStandardTM :
   CodedFiniteStandardTM →
   Presented.FinitePresentedStandardTM
 decodeCodedStandardTM code = record
-  { Presented.State = Fin.Fin (stateCount code)
-  ; Presented.Symbol = Fin.Fin (symbolCount code)
-  ; Presented.finiteState = canonicalFinEnumeration (stateCount code)
-  ; Presented.finiteSymbol = canonicalFinEnumeration (symbolCount code)
-  ; Presented.blank = blank code
-  ; Presented.initialState = initialState code
-  ; Presented.acceptingState = acceptingState code
-  ; Presented.rules = rules code
-  ; Presented.dispatchUnique = dispatchUnique code
+  { State = Fin.Fin (stateCount code)
+  ; Symbol = Fin.Fin (symbolCount code)
+  ; finiteState = canonicalFinEnumeration (stateCount code)
+  ; finiteSymbol = canonicalFinEnumeration (symbolCount code)
+  ; blank = blank code
+  ; initialState = initialState code
+  ; acceptingState = acceptingState code
+  ; rules = rules code
+  ; dispatchUnique = dispatchUnique code
   }
 
 codedStateCoverage :
@@ -316,13 +316,55 @@ compileFiniteStandard {q} {a} m = record
   ; acceptingState = Standard.acceptingState m
   ; rules = tabulate (Standard.transition m) (keys (allFin q) (allFin a))
   ; dispatchUnique = λ h k e f → sameRule e f
-      (trans (sym (tabulateSound (Standard.transition m) _ h))
-        (trans (cong₂Transition e f) (tabulateSound (Standard.transition m) _ k)))
+      (trans
+        (sym (tabulateSound (Standard.transition m)
+          (keys (allFin q) (allFin a)) h))
+        (trans (cong₂Transition e f)
+          (tabulateSound (Standard.transition m)
+            (keys (allFin q) (allFin a)) k)))
   }
   where
     cong₂Transition : ∀ {r s : Fin.Fin q} {x y : Fin.Fin a} →
       r ≡ s → x ≡ y → Standard.transition m r x ≡ Standard.transition m s y
     cong₂Transition refl refl = refl
+
+compiledTransitionJustCase : ∀ {q a : Nat}
+    (m : Standard.StandardSingleTapeMachine (Fin.Fin q) (Fin.Fin a))
+    (s : Fin.Fin q) (x : Fin.Fin a) {t : Standard.StandardTransition (Fin.Fin q) (Fin.Fin a)} →
+    Standard.transition m s x ≡ just t →
+    Standard.transition (Presented.finitePresentedStandardMachine
+      (decodeCodedStandardTM (compileFiniteStandard m))) s x ≡
+      Standard.transition m s x
+compiledTransitionJustCase m s x {t} eq
+  with Standard.listedRuleDeterminesStandardTransition
+    (Presented.finitePresentedStandardToConcrete_dispatchUnique
+      (decodeCodedStandardTM (compileFiniteStandard m)))
+    (tabulateComplete (Standard.transition m)
+      (keysMember (allFinMember s) (allFinMember x)) eq)
+    refl refl
+... | matched , fetch , exact with t
+...   | Standard.standard-transition z b d = trans exact (sym eq)
+
+compiledTransitionNothingCase : ∀ {q a : Nat}
+    (m : Standard.StandardSingleTapeMachine (Fin.Fin q) (Fin.Fin a))
+    (s : Fin.Fin q) (x : Fin.Fin a) →
+    Standard.transition m s x ≡ nothing →
+    Standard.transition (Presented.finitePresentedStandardMachine
+      (decodeCodedStandardTM (compileFiniteStandard m))) s x ≡
+      Standard.transition m s x
+compiledTransitionNothingCase {q} {a} m s x eq
+  with Interpreter.fetchConcreteRule
+    (Presented.finitePresentedStandardToConcrete
+      (decodeCodedStandardTM (compileFiniteStandard m))) s x in fetch
+... | nothing =
+  trans
+    refl
+    (sym eq)
+... | just (Interpreter.matched-rule rule occurs refl refl)
+  with trans (sym eq)
+    (tabulateSound (Standard.transition m)
+      (keys (allFin q) (allFin a)) occurs)
+...   | ()
 
 compiledTransitionExact : ∀ {q a : Nat}
     (m : Standard.StandardSingleTapeMachine (Fin.Fin q) (Fin.Fin a))
@@ -331,19 +373,6 @@ compiledTransitionExact : ∀ {q a : Nat}
     (decodeCodedStandardTM (compileFiniteStandard m))) s x ≡
       Standard.transition m s x
 compiledTransitionExact {q} {a} m s x with Standard.transition m s x in eq
-... | just t with Standard.listedRuleDeterminesStandardTransition
-    (Presented.finitePresentedStandardToConcrete_dispatchUnique
-      (decodeCodedStandardTM (compileFiniteStandard m)))
-    (tabulateComplete (Standard.transition m)
-      (keysMember (allFinMember s) (allFinMember x)) eq)
-    refl refl
-...   | matched , fetch , exact with t
-...     | Standard.standard-transition z b d = exact
-... | nothing with Interpreter.fetchConcreteRule
-    (Presented.finitePresentedStandardToConcrete
-      (decodeCodedStandardTM (compileFiniteStandard m))) s x in fetch
-...   | nothing = Standard.concreteControlTransition_nothing fetch
-...   | just (Interpreter.matched-rule rule occurs refl refl)
-      with trans (sym eq) (tabulateSound (Standard.transition m) _ occurs)
-...     | ()
+... | just t = trans (compiledTransitionJustCase m s x eq) eq
+... | nothing = trans (compiledTransitionNothingCase m s x eq) eq
 

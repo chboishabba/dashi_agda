@@ -485,10 +485,10 @@ reverseWitnessEq : (p : SearchCode)
   BlankTail.ConfigurationBlankTailEq x y →
   BlankTail.ConfigurationBlankTailEq y x
 reverseWitnessEq p eq = record
-  { BlankTail.stateEq = sym (BlankTail.stateEq eq)
-  ; BlankTail.scannedEq = sym (BlankTail.scannedEq eq)
-  ; BlankTail.leftEq = BlankTail.listBlankTailEqSym (BlankTail.leftEq eq)
-  ; BlankTail.rightEq = BlankTail.listBlankTailEqSym (BlankTail.rightEq eq) }
+  { stateEq = sym (BlankTail.stateEq eq)
+  ; scannedEq = sym (BlankTail.scannedEq eq)
+  ; leftEq = BlankTail.listBlankTailEqSym (BlankTail.leftEq eq)
+  ; rightEq = BlankTail.listBlankTailEqSym (BlankTail.rightEq eq) }
 
 canonicalToGuardedWitnessHalt : (p : SearchCode) (f : Leaves.Source) (fuel : Nat) →
   (h : HaltReceipt (machine p) fuel (initial p f)) →
@@ -687,10 +687,10 @@ patchOneMachine : (p : SearchCode) (word output : Leaves.Word) →
         (suc (L.length word) + (suc (L.length output) + suc (L.length output)))))))
     (Fin.Fin (Code.symbolCount (program p)))
 patchOneMachine p word output = record
-  { TM.blank = Code.blank (program p)
-  ; TM.initialState = Mode.embedRight {m = oldCount} {n = extra} (Fin.suc Fin.zero)
-  ; TM.acceptingState = Mode.embedRight {m = oldCount} {n = extra} Fin.zero
-  ; TM.transition = step
+  { blank = Code.blank (program p)
+  ; initialState = Mode.embedRight {m = oldCount} {n = extra} (Fin.suc Fin.zero)
+  ; acceptingState = Mode.embedRight {m = oldCount} {n = extra} Fin.zero
+  ; transition = step
   }
   where
     len = L.length word

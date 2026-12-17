@@ -255,10 +255,10 @@ module Recovery (Code : Set)
     (∀ e c k → PR.polynomialTimeDecider cost (observed e c k)) →
     C → PR.InP cost Clay.SATLanguage
   searchToSATInP cost compiled (e , c , k , complete) = record
-    { PR.decide = observed e c k
-    ; PR.sound = sound e c k
-    ; PR.complete = complete
-    ; PR.polynomialDecision = compiled e c k
+    { decide = observed e c k
+    ; sound = sound e c k
+    ; complete = complete
+    ; polynomialDecision = compiled e c k
     }
 
   -- The converse is the paid search/decision self-reduction, not
@@ -481,7 +481,13 @@ module FunctionalPort where
   forced true b c true ()
 
   reverse : ∀ a b c u → split a b c u ≡ true → clause a b c ≡ true
-  reverse a b c u h rewrite forced a b c u h | lift-exact a b c = h
+  reverse a b c u h =
+    subst (λ value → value ≡ true)
+      (lift-exact a b c)
+      (subst
+        (λ privateBit → split a b c privateBit ≡ true)
+        (forced a b c u h)
+        h)
 
   -- Pointwise family transport: no function extensionality postulate.
   family-forced : ∀ {I : Set} (a b c u : I → Bool) →

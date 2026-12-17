@@ -638,8 +638,9 @@ module CutF3 where
     Satisfies x row3 → Satisfies x row4 → Satisfies x selector
   selectorSound {x} h1 h2 h3 h4 =
     subst (Satisfies x) selectorCombination
-      (addSound (add row1 row2) (add row3 row4)
-        (addSound row1 row2 h1 h2) (addSound row3 row4 h3 h4))
+      (addSound {x = x} (add row1 row2) (add row3 row4)
+        (addSound {x = x} row1 row2 h1 h2)
+        (addSound {x = x} row3 row4 h3 h4))
 
   zeroRow : ∀ xs → L3.dotList
     (T.tri-low ∷ T.tri-low ∷ T.tri-low ∷ T.tri-low ∷ []) xs ≡ T.tri-low
@@ -951,9 +952,11 @@ module CoverBoundaryFibre (Row Var : Set) (Inc : Row → Var → Set) where
   targetDetermined {k} {l} ck cl fk fl cols j =
     sameBool (remaining k j) (remaining l j)
       (λ live → unionToLive cl j
-        (transportUnion cols j (liveToUnion fk j live)))
+        (transportUnion {k = k} {l = l} cols j
+          (liveToUnion {k = k} fk j live)))
       (λ live → unionToLive ck j
-        (transportUnion (λ v → sym (cols v)) j (liveToUnion fl j live)))
+        (transportUnion {k = l} {l = k} (λ v → sym (cols v)) j
+          (liveToUnion {k = l} fl j live)))
 
 -- The existing SelectedCore.blockedAlternative and rowExhaust
 -- constructors authorize a freshly rebuilt original proof. A same-key
@@ -1115,8 +1118,9 @@ module ComponentTargetKey146 (Row Var : Set) (Inc : Row → Var → Set)
     (rows : ∀ j → t j ≡ u j) (cols : ∀ v → a v ≡ b v)
     (w : F.Fibre (localKey t a)) →
     proj₁ (reopen rows cols w) ≡ proj₁ w
-  reopenOriginal rows cols w =
-    F.reopenPreservesAssignment (sameLocalKey rows cols) w
+  reopenOriginal {t} {u} {a} {b} rows cols w =
+    F.reopenPreservesAssignment
+      (sameLocalKey {t = t} {u = u} {a = a} {b = b} rows cols) w
 
 -- Original support equality transports actual conflict witnesses.
 -- Distinct equal-support alternatives may share a continuation, but
@@ -1804,10 +1808,15 @@ module DisjointCycleConstituents (Owner Column : Set)
   rightThenLeft i = select (L i) (left i) (select (R i) (right i) (old i))
 
   commutePoint : ∀ i → leftThenRight i ≡ rightThenLeft i
-  commutePoint i with L i | R i | compat i
-  ... | false | false | MultiRowPayment.neither = refl
-  ... | true | false | MultiRowPayment.leftOnly = refl
-  ... | false | true | MultiRowPayment.rightOnly = refl
+  commutePoint i with L i | R i | join i | compat i
+  ... | false | false | false | MultiRowPayment.neither = refl
+  ... | false | false | true | ()
+  ... | true | false | false | ()
+  ... | true | false | true | MultiRowPayment.leftOnly = refl
+  ... | false | true | false | ()
+  ... | false | true | true | MultiRowPayment.rightOnly = refl
+  ... | true | true | false | ()
+  ... | true | true | true | ()
 
 -- Exact neutral-plus-neutral example: counts (2,1,0), moves
 -- excess -> intermediate and intermediate -> missing. Both neutral,
@@ -1927,7 +1936,7 @@ module CollectiveTwoBoundary (Original PairBoundary ColourBoundary : Set)
   (pairRead : Original → PairBoundary)
   (colourRead : Original → ColourBoundary) where
 
-  Complete (p : PairBoundary) (c : ColourBoundary) : Original → Set
+  Complete : (p : PairBoundary) (c : ColourBoundary) → Original → Set
   Complete p c x = (pairRead x ≡ p) × (colourRead x ≡ c)
 
   backwardRefinesForward :
@@ -2157,12 +2166,12 @@ module RankedAmbientFibrePull (Address Original : Set)
     encode x , subst P (sym (decodeEncode x)) h
 
   sourceValueRoundTrip : ∀ {P} (s : Source P) →
-    proj₁ (toSource (toAddress s)) ≡ proj₁ s
-  sourceValueRoundTrip (x , h) = decodeEncode x
+    proj₁ (toSource {P = P} (toAddress {P = P} s)) ≡ proj₁ s
+  sourceValueRoundTrip {P} (x , h) = decodeEncode x
 
   addressValueRoundTrip : ∀ {P} (s : Pulled P) →
-    proj₁ (toAddress (toSource s)) ≡ proj₁ s
-  addressValueRoundTrip (i , h) = encodeDecode i
+    proj₁ (toAddress {P = P} (toSource {P = P} s)) ≡ proj₁ s
+  addressValueRoundTrip {P} (i , h) = encodeDecode i
 
   pullTogether : ∀ {P Q : Original → Set} →
     Pulled (λ x → P x × Q x) → Pulled P × Pulled Q

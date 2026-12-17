@@ -145,46 +145,52 @@ satisfiableSplits :
   Satisfying formula →
   Satisfying (restrictHead false formula) ⊎
   Satisfying (restrictHead true formula)
-satisfiableSplits formula witness
-    with assignment witness Fin.zero
-... | false =
-  inj₁
-    (satisfying
-      (tailAssignment (assignment witness))
-      (trans
-        (restrictionEvaluation
-          false formula
-          (tailAssignment (assignment witness)))
-        (trans
-          (evaluateExtensional formula rebuild)
-          (evaluatesTrue witness))))
+satisfiableSplits {variables} formula witness =
+  splitHead (assignment witness Fin.zero) refl
   where
-    rebuild :
-      (index : Fin.Fin (suc variables)) →
-      extendAssignment false
-        (tailAssignment (assignment witness)) index
-      ≡ assignment witness index
-    rebuild Fin.zero = refl
-    rebuild (Fin.suc index) = refl
-... | true =
-  inj₂
-    (satisfying
-      (tailAssignment (assignment witness))
-      (trans
-        (restrictionEvaluation
-          true formula
-          (tailAssignment (assignment witness)))
-        (trans
-          (evaluateExtensional formula rebuild)
-          (evaluatesTrue witness))))
-  where
-    rebuild :
-      (index : Fin.Fin (suc variables)) →
-      extendAssignment true
-        (tailAssignment (assignment witness)) index
-      ≡ assignment witness index
-    rebuild Fin.zero = refl
-    rebuild (Fin.suc index) = refl
+    splitHead :
+      (bit : Bool) →
+      assignment witness Fin.zero ≡ bit →
+      Satisfying (restrictHead false formula) ⊎
+      Satisfying (restrictHead true formula)
+    splitHead false headEq =
+      inj₁
+        (satisfying
+          (tailAssignment (assignment witness))
+          (trans
+            (restrictionEvaluation
+              false formula
+              (tailAssignment (assignment witness)))
+            (trans
+              (evaluateExtensional formula rebuild)
+              (evaluatesTrue witness))))
+      where
+        rebuild :
+          (index : Fin.Fin (suc variables)) →
+          extendAssignment false
+            (tailAssignment (assignment witness)) index
+          ≡ assignment witness index
+        rebuild Fin.zero = sym headEq
+        rebuild (Fin.suc index) = refl
+    splitHead true headEq =
+      inj₂
+        (satisfying
+          (tailAssignment (assignment witness))
+          (trans
+            (restrictionEvaluation
+              true formula
+              (tailAssignment (assignment witness)))
+            (trans
+              (evaluateExtensional formula rebuild)
+              (evaluatesTrue witness))))
+      where
+        rebuild :
+          (index : Fin.Fin (suc variables)) →
+          extendAssignment true
+            (tailAssignment (assignment witness)) index
+          ≡ assignment witness index
+        rebuild Fin.zero = sym headEq
+        rebuild (Fin.suc index) = refl
 
 liftFalse :
   ∀ {variables}
@@ -218,15 +224,15 @@ liftTrue formula witness =
 
 booleanSATSelfReduction : Search.BinarySelfReduction
 booleanSATSelfReduction = record
-  { Search.Node = BooleanFormula
-  ; Search.SatisfiableAt = Satisfying
-  ; Search.Solution = Satisfying
-  ; Search.chooseFalse = restrictHead false
-  ; Search.chooseTrue = restrictHead true
-  ; Search.satisfiableSplits = satisfiableSplits
-  ; Search.terminalSolution = λ formula witness → witness
-  ; Search.liftFalseSolution = liftFalse
-  ; Search.liftTrueSolution = liftTrue
+  { Node = BooleanFormula
+  ; SatisfiableAt = Satisfying
+  ; Solution = Satisfying
+  ; chooseFalse = restrictHead false
+  ; chooseTrue = restrictHead true
+  ; satisfiableSplits = satisfiableSplits
+  ; terminalSolution = λ formula witness → witness
+  ; liftFalseSolution = liftFalse
+  ; liftTrueSolution = liftTrue
   }
 
 SATDecisionOracle : Set₁

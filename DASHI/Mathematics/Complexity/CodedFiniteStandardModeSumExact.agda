@@ -204,54 +204,64 @@ sumFragments {symbols} left right = record
       Local.readSymbol first ≡ Local.readSymbol second →
       first ≡ second
     combinedUnique {first} {second} firstOccurs secondOccurs sourceEq readEq
-      with splitAppendOccurrence
+      = combine
+          (splitAppendOccurrence
             (mapRules leftMap (rules left))
             (mapRules rightMap (rules right))
-            firstOccurs
-         | splitAppendOccurrence
+            firstOccurs)
+          (splitAppendOccurrence
             (mapRules leftMap (rules left))
             (mapRules rightMap (rules right))
-            secondOccurs
-    ... | occursLeft firstLeft | occursLeft secondLeft
-      with mappedRulePreimage leftMap firstLeft
-         | mappedRulePreimage leftMap secondLeft
-    ... | firstRule , firstRuleOccurs , refl
-        | secondRule , secondRuleOccurs , refl =
-      cong (mapStateRule leftMap)
-        (dispatchUnique left
-          firstRuleOccurs secondRuleOccurs
-          (embedLeftInjective sourceEq)
-          readEq)
-    ... | occursRight firstRight | occursRight secondRight
-      with mappedRulePreimage rightMap firstRight
-         | mappedRulePreimage rightMap secondRight
-    ... | firstRule , firstRuleOccurs , refl
-        | secondRule , secondRuleOccurs , refl =
-      cong (mapStateRule rightMap)
-        (dispatchUnique right
-          firstRuleOccurs secondRuleOccurs
-          (embedRightInjective sourceEq)
-          readEq)
-    ... | occursLeft firstLeft | occursRight secondRight
-      with mappedRulePreimage leftMap firstLeft
-         | mappedRulePreimage rightMap secondRight
-    ... | firstRule , firstRuleOccurs , refl
-        | secondRule , secondRuleOccurs , refl =
-      ⊥-elim
-        (embedLeftRightDisjoint
-          (Local.sourceState firstRule)
-          (Local.sourceState secondRule)
-          sourceEq)
-    ... | occursRight firstRight | occursLeft secondLeft
-      with mappedRulePreimage rightMap firstRight
-         | mappedRulePreimage leftMap secondLeft
-    ... | firstRule , firstRuleOccurs , refl
-        | secondRule , secondRuleOccurs , refl =
-      ⊥-elim
-        (embedLeftRightDisjoint
-          (Local.sourceState secondRule)
-          (Local.sourceState firstRule)
-          (sym sourceEq))
+            secondOccurs)
+      where
+        combine :
+          AppendOccurrence first
+            (mapRules leftMap (rules left))
+            (mapRules rightMap (rules right)) →
+          AppendOccurrence second
+            (mapRules leftMap (rules left))
+            (mapRules rightMap (rules right)) →
+          first ≡ second
+        combine (occursLeft firstLeft) (occursLeft secondLeft)
+          with mappedRulePreimage leftMap firstLeft
+             | mappedRulePreimage leftMap secondLeft
+        ... | firstRule , firstRuleOccurs , refl
+            | secondRule , secondRuleOccurs , refl =
+          cong (mapStateRule leftMap)
+            (dispatchUnique left
+              firstRuleOccurs secondRuleOccurs
+              (embedLeftInjective sourceEq)
+              readEq)
+        combine (occursRight firstRight) (occursRight secondRight)
+          with mappedRulePreimage rightMap firstRight
+             | mappedRulePreimage rightMap secondRight
+        ... | firstRule , firstRuleOccurs , refl
+            | secondRule , secondRuleOccurs , refl =
+          cong (mapStateRule rightMap)
+            (dispatchUnique right
+              firstRuleOccurs secondRuleOccurs
+              (embedRightInjective sourceEq)
+              readEq)
+        combine (occursLeft firstLeft) (occursRight secondRight)
+          with mappedRulePreimage leftMap firstLeft
+             | mappedRulePreimage rightMap secondRight
+        ... | firstRule , firstRuleOccurs , refl
+            | secondRule , secondRuleOccurs , refl =
+          ⊥-elim
+            (embedLeftRightDisjoint
+              (Local.sourceState firstRule)
+              (Local.sourceState secondRule)
+              sourceEq)
+        combine (occursRight firstRight) (occursLeft secondLeft)
+          with mappedRulePreimage rightMap firstRight
+             | mappedRulePreimage leftMap secondLeft
+        ... | firstRule , firstRuleOccurs , refl
+            | secondRule , secondRuleOccurs , refl =
+          ⊥-elim
+            (embedLeftRightDisjoint
+              (Local.sourceState secondRule)
+              (Local.sourceState firstRule)
+              (sym sourceEq))
 
 ------------------------------------------------------------------------
 -- Close a fragment into literal low-universe coded standard syntax.
@@ -264,13 +274,13 @@ closeFragment :
   (initial accepting : Fin.Fin (stateCount fragment)) →
   Coded.CodedFiniteStandardTM
 closeFragment {symbols} fragment blank initial accepting = record
-  { Coded.stateCount = stateCount fragment
-  ; Coded.symbolCount = symbols
-  ; Coded.blank = blank
-  ; Coded.initialState = initial
-  ; Coded.acceptingState = accepting
-  ; Coded.rules = rules fragment
-  ; Coded.dispatchUnique = dispatchUnique fragment
+  { stateCount = stateCount fragment
+  ; symbolCount = symbols
+  ; blank = blank
+  ; initialState = initial
+  ; acceptingState = accepting
+  ; rules = rules fragment
+  ; dispatchUnique = dispatchUnique fragment
   }
 
 ------------------------------------------------------------------------

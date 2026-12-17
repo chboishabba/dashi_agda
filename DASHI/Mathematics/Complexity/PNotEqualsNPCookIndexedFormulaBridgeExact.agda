@@ -654,18 +654,18 @@ indexedOracleFromCookInP :
   Search.ExactDecisionOracle
     SAT.booleanSATSelfReduction
 indexedOracleFromCookInP satP = record
-  { Search.decide =
+  { decide =
       λ formula →
         PR.decide satP
           (indexedToCook formula)
-  ; Search.sound =
+  ; sound =
       λ formula decidedTrue →
         cookSatisfiableIndexedFormulaGivesIndexedSatisfying
           formula
           (PR.sound satP
             (indexedToCook formula)
             decidedTrue)
-  ; Search.complete =
+  ; complete =
       λ formula satisfiable →
         PR.complete satP
           (indexedToCook formula)

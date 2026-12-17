@@ -1,5 +1,26 @@
 # Compactified Context
 
+## Submission-ready manuscript collection — 2026-12-16
+
+- A separate editorial collection now lives under
+  `Docs/papers/submission-ready/`; existing paper, proof, archive, and
+  changelog surfaces remain untouched.
+- Clean research bodies cover the substantive Paper 1/2b/3/8/9/10/11 lanes,
+  with Paper 2 split into finite antecedent and revived Einstein–Israel
+  lineages. Paper 0, Paper 2a, and Papers 4–7 are support-only; Paper 7 is an
+  internal composition/governance note, not a journal paper. RH, BSD, and Hodge
+  have explicit candidate dossiers; a bounded 369 Clay-variant companion and
+  crosswalk are included.
+- The collection also contains a Clay coverage matrix, manuscript inventory,
+  PR/contribution oversight register, and editorial roadmap.
+- The initial GitHub REST audit recovered 1,584 Agda PRs and 132 Lean PRs; the
+  register records the high-value Clay, 369, manuscript, and formal-methods
+  contributions rather than copying all PR titles into prose.
+- Clean-body acceptance checks currently show 23 Markdown files, no broken
+  relative links, and no portfolio-pass/worker-diary tokens in the manuscript
+  bodies. Source-specific theorem extraction and full machine-readable PR
+  inventory remain the next editorial cuts.
+
 ## Semantic naming migration checkpoint — 2026-11-23
 
 - Lean Bishop/Machin mirror batch is now applied in sibling `dashi_lean4` with

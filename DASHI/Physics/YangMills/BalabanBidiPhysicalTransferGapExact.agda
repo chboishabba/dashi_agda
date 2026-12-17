@@ -105,6 +105,107 @@ geometricDualReserveToCostFromNormalizedProbe
     costInstance : NonNegative cost
     costInstance = ℚ.nonNegative costNN
 
+------------------------------------------------------------------------
+-- Overlap Cauchy + energy-cap compiler.
+------------------------------------------------------------------------
+--
+-- The two-pin construction supplies the exact same-witness inequality
+--
+--   4 D² ≤ E · (mᵀ C† m).
+--
+-- A relative energy cap δ E ≤ 4 D then gives δ D ≤ mᵀ C† m by two
+-- positive cancellations.  This is the reverse-solve hyperfabric for the
+-- signed relative reserve; D remains the literal marked normalization.
+overlapCauchyEnergyCapToGramReserve :
+  ∀ {delta markedNormalization energy gram residual : ℚ} →
+  0ℚ < delta →
+  0ℚ < markedNormalization →
+  0ℚ ≤ residual →
+  0ℚ ≤ gram →
+  fourℚ * (markedNormalization * markedNormalization)
+    ≤ energy * gram →
+  delta * energy ≤ fourℚ * markedNormalization →
+  delta * markedNormalization - residual ≤ gram
+overlapCauchyEnergyCapToGramReserve
+  {delta = delta} {markedNormalization = markedNormalization}
+  {energy = energy} {gram = gram} {residual = residual}
+  deltaPositive markedPositive residualNonnegative gramNonnegative
+  cauchy energyCap =
+  ℚP.≤-trans subtractResidual cancelMarked
+  where
+  deltaNN : NonNegative delta
+  deltaNN = ℚP.<⇒≤ deltaPositive
+
+  markedNN : NonNegative markedNormalization
+  markedNN = ℚP.<⇒≤ markedPositive
+
+  instance
+    deltaInstance : NonNegative delta
+    deltaInstance = deltaNN
+
+  instance
+    markedInstance : NonNegative markedNormalization
+    markedInstance = markedNN
+
+  instance
+    gramInstance : NonNegative gram
+    gramInstance = ℚ.nonNegative gramNonnegative
+
+  subtractResidual :
+    delta * markedNormalization - residual
+    ≤ delta * markedNormalization
+  subtractResidual =
+    ℚP.+-mono-≤ ℚP.≤-refl
+      (ℚP.neg-antimono-≤ residualNonnegative)
+
+  scaledCauchy :
+    delta * (fourℚ * (markedNormalization * markedNormalization))
+    ≤ delta * (energy * gram)
+  scaledCauchy = ℚP.*-monoˡ-≤-nonNeg delta cauchy
+
+  energyScaled :
+    delta * (energy * gram)
+    ≤ (fourℚ * markedNormalization) * gram
+  energyScaled = ℚP.*-monoʳ-≤-nonNeg gram energyCap
+
+  fourScaled :
+    fourℚ * (markedNormalization * (delta * markedNormalization))
+    ≤ fourℚ * (markedNormalization * gram)
+  fourScaled =
+    let
+      leftEquality :
+        delta * (fourℚ * (markedNormalization * markedNormalization))
+        ≡ fourℚ * (markedNormalization * (delta * markedNormalization))
+      leftEquality = ℚRing.solve-∀ delta markedNormalization fourℚ
+
+      rightEquality :
+        (fourℚ * markedNormalization) * gram
+        ≡ fourℚ * (markedNormalization * gram)
+      rightEquality = ℚRing.solve-∀ markedNormalization gram fourℚ
+
+      combined :
+        delta * (fourℚ * (markedNormalization * markedNormalization))
+        ≤ (fourℚ * markedNormalization) * gram
+      combined = ℚP.≤-trans scaledCauchy energyScaled
+    in
+    subst
+      (λ value → value ≤ fourℚ * (markedNormalization * gram))
+      rightEquality
+      (subst
+        (λ value → fourℚ * (markedNormalization * (delta * markedNormalization)) ≤ value)
+        (sym leftEquality)
+        combined)
+
+  cancelFour :
+    markedNormalization * (delta * markedNormalization)
+    ≤ markedNormalization * gram
+  cancelFour =
+    ℚP.*-cancelˡ-≤-pos fourℚ fourScaled
+
+  cancelMarked :
+    delta * markedNormalization ≤ gram
+  cancelMarked = ℚP.*-cancelˡ-≤-pos markedNormalization cancelFour
+
 record BidiPhysicalTransferGap : Set₁ where
   field
     -- The literal same family is indexed once.  Forward and backward data
@@ -1559,6 +1660,122 @@ overlapGramCostReserveToPhysicalGapAt data cutoff =
     (ℚP.≤-trans
       (overlapGramCostToSignedResponseAt data cutoff)
       (signedResponseToPhysicalGapAt data cutoff))
+
+------------------------------------------------------------------------
+-- Direct OD3/OG4 producer reduction.
+------------------------------------------------------------------------
+--
+-- This record removes the reserve inequality from the source contract.  A
+-- physical producer now has one explicit quantitative task: prove the
+-- same-witness energy cap against the literal marked normalization.  The
+-- finite two-pin Cauchy identity is retained separately, and the compiler
+-- below manufactures the exact `reserveToOverlapGramCostAt` field consumed
+-- by the existing terminal BIDI.
+record OverlapGramEnergyCapBidiInput : Set₁ where
+  field
+    marginData : SameWitnessSignedMarginFamily
+    overlapGramCostAt : Nat → ℚ
+    energyAt : Nat → ℚ
+    terminalGapAt : Nat → ℚ
+    lossesAt : Nat → List ℚ
+    physicalGapAt : Nat → ℚ
+
+    transferChainAt : ∀ cutoff →
+      Pullback.GapTransferChain
+        (physicalGapAt cutoff)
+        (lossesAt cutoff)
+        (terminalGapAt cutoff)
+
+    strictLossBudgetAt : ∀ cutoff →
+      Pullback.discountedLossBudgetStrictlyAdmissible
+        (terminalGapAt cutoff)
+        (lossesAt cutoff)
+
+    overlapGramCostNonnegativeAt : ∀ cutoff →
+      0ℚ ≤ overlapGramCostAt cutoff
+    energyNonnegativeAt : ∀ cutoff →
+      0ℚ ≤ energyAt cutoff
+
+    -- Exact same-witness two-pin Cauchy/Gram identity.
+    overlapCauchyAt : ∀ cutoff →
+      fourℚ *
+        (SameWitnessSignedMarginFamily.markedNormalizationAt
+          marginData cutoff
+          * SameWitnessSignedMarginFamily.markedNormalizationAt
+            marginData cutoff)
+      ≤ energyAt cutoff * overlapGramCostAt cutoff
+
+    -- The remaining physical source estimate, now isolated in its sharp
+    -- relative form.  It is equivalent to the missing visibility lower edge
+    -- after the exact Cauchy identity, and retains the literal M+epsilon D.
+    energyCapAt : ∀ cutoff →
+      SameWitnessSignedMarginFamily.grossMargin marginData
+        * energyAt cutoff
+      ≤ fourℚ *
+        SameWitnessSignedMarginFamily.markedNormalizationAt
+          marginData cutoff
+
+    overlapGramCostToSignedResponseAt : ∀ cutoff →
+      overlapGramCostAt cutoff
+      ≤ SameWitnessSignedMarginFamily.signedResponseAt
+          marginData cutoff
+
+    signedResponseToPhysicalGapAt : ∀ cutoff →
+      SameWitnessSignedMarginFamily.signedResponseAt marginData cutoff
+      ≤ physicalGapAt cutoff
+
+    backwardFloorAt : ∀ cutoff →
+      sameWitnessCommonFloor marginData
+      ≤ Pullback.pullBackGap
+          (terminalGapAt cutoff) (lossesAt cutoff)
+
+open OverlapGramEnergyCapBidiInput public
+
+overlapGramEnergyCapToGramCostInput :
+  OverlapGramEnergyCapBidiInput → OverlapGramCostBidiInput
+overlapGramEnergyCapToGramCostInput data = record
+  { marginData = marginData data
+  ; overlapGramCostAt = overlapGramCostAt data
+  ; terminalGapAt = terminalGapAt data
+  ; lossesAt = lossesAt data
+  ; physicalGapAt = physicalGapAt data
+  ; transferChainAt = transferChainAt data
+  ; strictLossBudgetAt = strictLossBudgetAt data
+  ; overlapGramCostNonnegativeAt = overlapGramCostNonnegativeAt data
+  ; reserveToOverlapGramCostAt = λ cutoff →
+      overlapCauchyEnergyCapToGramReserve
+        (sameWitnessGrossMarginPositive (marginData data))
+        (sameWitnessMarkedNormalizationPositive (marginData data) cutoff)
+        (sameWitnessResidualNonnegative (marginData data) cutoff)
+        (overlapGramCostNonnegativeAt data cutoff)
+        (overlapCauchyAt data cutoff)
+        (energyCapAt data cutoff)
+  ; overlapGramCostToSignedResponseAt =
+      overlapGramCostToSignedResponseAt data
+  ; signedResponseToPhysicalGapAt = signedResponseToPhysicalGapAt data
+  ; backwardFloorAt = backwardFloorAt data
+  }
+
+overlapGramEnergyCapBidi :
+  OverlapGramEnergyCapBidiInput → BidiPhysicalTransferGap
+overlapGramEnergyCapBidi data =
+  overlapGramCostBidi (overlapGramEnergyCapToGramCostInput data)
+
+overlapGramEnergyCapForwardEdge :
+  (data : OverlapGramEnergyCapBidiInput) → ∀ cutoff →
+  sameWitnessCommonFloor (marginData data) ≤ physicalGapAt data cutoff
+overlapGramEnergyCapForwardEdge data =
+  BidiPhysicalTransferGap.forwardFloorAt
+    (overlapGramEnergyCapBidi data)
+
+overlapGramEnergyCapBackwardEdge :
+  (data : OverlapGramEnergyCapBidiInput) → ∀ cutoff →
+  sameWitnessCommonFloor (marginData data)
+  ≤ Pullback.pullBackGap
+      (terminalGapAt data cutoff) (lossesAt data cutoff)
+overlapGramEnergyCapBackwardEdge data =
+  BidiPhysicalTransferGap.backwardFloorAt
+    (overlapGramEnergyCapBidi data)
 
 bidiCompilerLevel : ProofLevel
 bidiCompilerLevel = machineChecked

@@ -1,5 +1,17 @@
 # FOR TODO GO TO '# TODO'
 
+## Submission-ready manuscript collection — 2026-12-16
+
+- [ ] Replace the initial clean manuscript shells under
+  `Docs/papers/submission-ready/manuscripts/` with source-specific abstracts,
+  theorem statements, proof architecture, limitations, and references.
+- [ ] Complete RH, BSD, Hodge, and X369 candidate dossiers from their current
+  Agda/Lean owners before deciding standalone publication status.
+- [ ] Generate and review the complete Agda/Lean PR-title inventory against
+  `Docs/papers/submission-ready/pr-contribution-register.md`.
+- [ ] Expand each 369 crosswalk row only after its base object, variant object,
+  source owner, and acceptance boundary are explicit.
+
 Current NS Gate 1 / Gate 2 roadmap note for `2026-07-02`:
 - Gate 1 finite-shell scouting is no longer the bottleneck. The live helical
   coupling certificate now repeats on `N = 6, 8, 10, 12, 14, 16` with

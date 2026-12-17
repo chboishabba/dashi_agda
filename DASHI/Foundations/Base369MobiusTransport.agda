@@ -1,3 +1,4 @@
+{-# OPTIONS --safe #-}
 module DASHI.Foundations.Base369MobiusTransport where
 
 open import Agda.Builtin.Equality using (_≡_; refl)

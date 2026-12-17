@@ -678,3 +678,9 @@ This is the latest truth ledger and supersedes earlier bullets in this document 
 - Existing Lean #78 executable frontend was optimized IN PLACE: deterministic ordered insertion of bounded-width literal codes and normalized clauses, no opaque Python hash-set/sort; for source m clauses, at most 6m+m(m−1)/2 explicit comparison calls. Actual checkout-native regression added; independent Python executed PASS for 10,735 arbitrary CNF cases + 2,430 original circuit gate templates. This operation-count bound is not a primitive TM bit-time certificate.
 - Genuine adjacent original Golden #1438 graph reuse: generated 27-input shared DAG for all 54 native ternary grid edges, with 27 shared NOTs, 162 XOR subgates, 53 conjunctions = **242 gates**, **700 source and 700 normalized clauses**, actual OAI-style unary/framed bitstream **1,515,935 bits**. Connectivity gives exactly two proper checkerboard cuts; independent Python execution passed witness/2,500 seeded negative/positive input valuations (2,502 total). This shows a same-**fixture** SAT/graph bridge, but the source-to-Agda **kernel same-object theorem** and exact source #SAT=2 proof remain open; no blanket Max-Cut tractability theorem.
 - New source-only Lean 378 machine runtime and every-prefix visited-space envelopes substitute the proven quadratic input encoding bound. Original OpenAI 378 theorem, Cook/Levin/Tseitin, DASHI original #1040/#1212/#1438, Ibrahim/Monster3B attribution retained. Current fixed original vendor pin 4.28 versus newer upstream Lean4.34.1 has no verified kernel bridge. ESD untouched; no CI modifications.
+## 2026-12-16 — submission-ready manuscript collection
+
+- Added a separate editorial collection under `Docs/papers/submission-ready/`
+  for concise manuscript bodies, Clay coverage, 369 variants, PR oversight,
+  and publication planning. Existing historical and proof-first paper files
+  remain untouched.
