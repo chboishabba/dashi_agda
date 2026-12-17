@@ -951,6 +951,40 @@ csk10TypedBridgePreservesGramFloor data =
     (csk10InsertionSpanRelativeEffectiveCostFloor
       (csk10TypedBridgeToLegacy data))
 
+-- The terminal consumer sees the complete relative reserve, not merely its
+-- unspent floor.  Retain the same literal D and subtract the indexed
+-- moving/normalisation residual on the same witness.  This is a pure order
+-- weld: it adds no slack and does not replace M+epsilon by a surrogate.
+csk10TypedBridgePreservesGramReserve :
+  {State Mark : Set} →
+  (data : CSK10TypedPhysicalInsertionBridge State Mark) →
+  (residual : ℚ) →
+  0ℚ ≤ residual →
+  Quotient.dividePositive (alpha data * alpha data) (beta data)
+    (positiveBeta data) * D data - residual
+  ≤ gramQuadratic data
+csk10TypedBridgePreservesGramReserve data residual residualNonnegative =
+  let
+    floorAt :
+      Quotient.dividePositive (alpha data * alpha data) (beta data)
+        (positiveBeta data) * D data
+      ≤ gramQuadratic data
+    floorAt = csk10TypedBridgePreservesGramFloor data
+
+    subtractResidual :
+      Quotient.dividePositive (alpha data * alpha data) (beta data)
+        (positiveBeta data) * D data - residual
+      ≤ Quotient.dividePositive (alpha data * alpha data) (beta data)
+        (positiveBeta data) * D data
+    subtractResidual =
+      ℚP.+-mono-≤
+        (ℚP.≤-refl
+          (Quotient.dividePositive (alpha data * alpha data)
+            (beta data) (positiveBeta data) * D data))
+        (ℚP.neg-antimono-≤ residualNonnegative)
+
+  in ℚP.≤-trans subtractResidual floorAt
+
 record CSK10TypedInsertionSpanBidiInput (State Mark : Set) : Set₁ where
   field
     bridgeAt : Nat → CSK10TypedPhysicalInsertionBridge State Mark

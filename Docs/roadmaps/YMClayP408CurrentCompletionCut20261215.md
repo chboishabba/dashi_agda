@@ -5212,3 +5212,17 @@ cyclic overlap and physical-sector spectral completeness.
 The BIDI audit now records the Round580 compiler as paid while keeping its
 physical authority open.
 
+### CSK10 relative-reserve weld — 18 December 2026
+
+The typed CSK10 route now has an exact consumer-facing reserve theorem:
+`csk10TypedBridgePreservesGramReserve` in
+`BalabanP408PhysicalWilsonReserveReductionExact.agda` transports
+`δ·D ≤ Gram` to `δ·D − residual ≤ Gram` on the same literal witness.  The
+residual is required to be nonnegative, and no replacement of `D=M+ε` is
+introduced.  The global BIDI audit checks this weld and its rational order
+instance.
+
+This is a completed algebraic middle, not a physical promotion.  The theorem
+still requires the actual cutoff-uniform typed CSK10 bridge; it does not prove
+CMP116 localization, the literal Wilson tail, or the same-H OS authority.
+

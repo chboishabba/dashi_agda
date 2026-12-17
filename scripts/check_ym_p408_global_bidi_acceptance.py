@@ -38,6 +38,7 @@ def main() -> None:
     uniform = source("BalabanP33UniformSelectedMinimizerDegreeEnvelopeExact.agda")
     bidi = source("BalabanBidiPhysicalTransferGapExact.agda")
     fisher = source("BalabanP408PerronFisherP33SameWitnessExact.agda")
+    reserve = source("BalabanP408PhysicalWilsonReserveReductionExact.agda")
 
     # Forward edge: literal physical P.33/curl control reaches the indexed
     # Wilson transfer carrier on the same cutoff witness.
@@ -119,6 +120,20 @@ def main() -> None:
         "perronFisherReserveAt",
         "perronFisherToSameWitnessGram",
     )
+
+    # The CSK10 route must expose the full relative reserve after retaining
+    # the indexed residual, not only the unspent Gram floor.
+    require(
+        reserve,
+        "csk10TypedBridgePreservesGramFloor",
+        "csk10TypedBridgePreservesGramReserve",
+        "Retain the same literal D and subtract the indexed",
+    )
+    floor = Fraction(7, 13)
+    residual = Fraction(2, 13)
+    gram = Fraction(3, 4)
+    assert Fraction(0) <= residual
+    assert floor - residual <= floor <= gram
 
     # Exact coefficient used by the existing signed selected-background route.
     target = Fraction(55, 18874368)
