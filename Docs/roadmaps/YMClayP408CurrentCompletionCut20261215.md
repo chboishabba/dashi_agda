@@ -5147,3 +5147,28 @@ singleton Wilson presentation remains separate physical provenance for the
 literal H2/OS package and is not silently claimed by this reduction.
 The formal level is exposed as `cmp119RealSelectedExpectationTailLevel`.
 
+### Terminal-consumer BIDI ownership audit — 18 December 2026
+
+The terminal route is normalized around the existing indexed compiler, not
+around CSK10.  `IndexedPhysicalWilsonP408Calibration` feeds
+`indexedPhysicalWilsonToPhysicalSameWitnessBidi`, and the P.33
+`P33SameObjectProducer`/charge-eighteenth route feeds the same physical
+same-witness middle.  This is the forward-edge/intermediate-object/backward-
+edge junction consumed by the P.408 reserve and terminal transfer machinery.
+
+The executable route audit records that this terminal compiler is present and
+separately reports the remaining producer obligations.  CSK10 remains a valid
+finite insertion/algebra route, but it is not the terminal owner and cannot
+discharge the indexed physical calibration by itself.
+
+The remaining analytic gates are therefore precisely:
+
+1. cutoff-uniform CMP116/Wilson localization on the original family;
+2. same-family thermodynamic/continuum tail convergence for the literal
+   Wilson presentation; and
+3. one same-H OS transfer/matrix-element/overlap-spectrum authority indexed
+   by that same family.
+
+The route audit is intentionally fail-closed: the existing terminal compiler
+does not promote any of these physical inputs.
+

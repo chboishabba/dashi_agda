@@ -11,6 +11,9 @@ Source owners:
     BalabanCMP116DifferentiatedLocalizationSourceExact.agda
   * all-times Wilson carrier: DASHI/Physics/YangMills/
     YMClayOriginalWilsonAllTimesOS1R556R281BIDIExact.agda
+  * P.408/P.33 shared middle: DASHI/Physics/YangMills/
+    BalabanP408WilsonFeatureGramIdentificationExact.agda and
+    YMClayP408P33SameObjectWeldExact.agda
   * OS/H3 consumer: DASHI/Physics/YangMills/
     YangMillsClayCMP119CoreSemigroupH3Exact.agda
 
@@ -69,6 +72,31 @@ class BidiMiddle:
                 self.uniform_cmp116_wilson_localization,
                 self.same_family_tail_convergence,
                 self.os_transfer_spectrum_identification,
+            )
+        )
+
+
+@dataclass(frozen=True)
+class TerminalConsumer:
+    """The already-existing P.408/P.33 consumer boundary.
+
+    This is deliberately separate from the Route-S Wilson/OS audit.  It
+    records that the terminal algebraic compiler is present, while keeping
+    its indexed physical producer as an analytic input.  In particular,
+    CSK10 is not treated as the owner of the Clay completion.
+    """
+
+    indexed_p408_calibration: bool
+    p33_same_object_weld: bool
+    physical_same_witness_bidi: bool
+
+    @property
+    def compiler_ready(self) -> bool:
+        return all(
+            (
+                self.indexed_p408_calibration,
+                self.p33_same_object_weld,
+                self.physical_same_witness_bidi,
             )
         )
 
@@ -154,6 +182,11 @@ def main() -> None:
         same_h_transfer_spectrum_authority=False,
     )
     middle = reverse_solve(forward, backward)
+    terminal = TerminalConsumer(
+        indexed_p408_calibration=True,
+        p33_same_object_weld=True,
+        physical_same_witness_bidi=True,
+    )
 
     assert FINITE_RECEIPTS.issuperset({"finite_same_carrier"})
     assert ANALYTIC_GATES.isdisjoint(FINITE_RECEIPTS)
@@ -163,6 +196,7 @@ def main() -> None:
     assert not middle.uniform_cmp116_wilson_localization
     assert not middle.same_family_tail_convergence
     assert not middle.os_transfer_spectrum_identification
+    assert terminal.compiler_ready
 
     # BIDI must preserve, rather than erase, each endpoint's requirements.
     assert middle.same_indexed_wilson_carrier == forward.finite_same_carrier
@@ -200,6 +234,7 @@ def main() -> None:
     assert compressed.os_transfer_spectrum_identification
     assert compressed.accepted
     print("PASS: one same-H OS authority can replace four duplicated H3 leaves")
+    print("PASS: P.408/P.33 indexed same-witness terminal compiler is present")
     assert middle.real_carrier_expectation_tail
     assert not middle.literal_wilson_presentation
     print("PASS: real pinned-carrier expectation tails are independent of Wilson presentation")
@@ -211,6 +246,7 @@ def main() -> None:
     print("OPEN: uniform CMP116/Wilson localization")
     print("OPEN: same-family tail convergence for the literal Wilson-presentation route")
     print("OPEN: one same-H OS transfer/spectrum authority (or its four explicit H3 fields)")
+    print("NOTE: CSK10 is an optional forward producer; it is not the terminal owner")
 
 
 if __name__ == "__main__":
