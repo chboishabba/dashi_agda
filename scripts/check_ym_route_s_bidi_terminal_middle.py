@@ -230,6 +230,12 @@ def main() -> None:
     assert "RouteSBidiForwardAcceptance" in shared_middle
     assert "RouteSBidiBackwardAcceptance" in shared_middle
     assert "routeSBidiTailWitnessAgreement" in shared_middle
+    assert "record RouteSSameHPhysicalWeld" in shared_middle
+    assert "routeSSameHForward" in shared_middle
+    assert "routeSSameHBackward" in shared_middle
+    assert "routeSSameHSharedMiddle" in shared_middle
+    assert "routeSSameHSharedMiddlePreservesWitnesses" in shared_middle
+    assert "routeSSameHPhysicalPromotion = false" in shared_middle
     assert "routeSBidiPhysicalPromotion = false" in shared_middle
     assert terminal.compiler_ready
     boundary = (
@@ -293,6 +299,8 @@ def main() -> None:
     print("PASS: Route-S BIDI middle preserves all endpoint requirements")
     print("PASS: Agda shared-middle constructor carries proof witnesses to both terminal edges")
     print("PASS: shared tail proofs are equal after explicit type transport")
+    print("PASS: one same-H weld derives forward edge, middle, and backward edge")
+    print("PASS: same-H constructor preserves the literal tail witness by refl")
     print("PASS: shared BIDI middle projects directly into the Route-S terminal consumer")
     print("PASS: finite same-carrier receipt does not discharge analytic gates")
     print("OPEN: uniform CMP116/Wilson localization")

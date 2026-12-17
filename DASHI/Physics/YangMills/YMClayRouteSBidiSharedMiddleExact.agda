@@ -111,6 +111,110 @@ record RouteSBidiBackwardAcceptance
     transferSpectrumWitness :
       RouteSBidiBackward.transferSpectrumIdentification backward
 
+------------------------------------------------------------------------
+-- SAME-H PHYSICAL WELD
+------------------------------------------------------------------------
+
+-- The generic endpoint records are useful for auditing independently
+-- supplied routes.  The terminal construction must be stronger: one
+-- physical Wilson/OS object owns every analytic witness.  In particular,
+-- propositionally equal tails from two independently selected objects are
+-- not accepted as a substitute for same-object identity.
+--
+-- This is a DASHI normalization of the same-H requirement.  It is not an
+-- analytic theorem and deliberately has no inhabitant in this module.
+record RouteSSameHPhysicalWeld (Carrier : Set₁) : Set₂ where
+  field
+    carrier : Carrier
+    sameCarrierExpectationTripleWeld : Set₁
+    sameCarrierExpectationTripleWeldWitness :
+      sameCarrierExpectationTripleWeld
+    uniformCMP116WilsonLocalization : Set₁
+    uniformCMP116WilsonLocalizationWitness :
+      uniformCMP116WilsonLocalization
+    sameFamilyTailConvergence : Set₁
+    sameFamilyTailConvergenceWitness :
+      sameFamilyTailConvergence
+    transferSpectrumIdentification : Set₁
+    transferSpectrumIdentificationWitness :
+      transferSpectrumIdentification
+
+open RouteSSameHPhysicalWeld public
+
+routeSSameHForward :
+  ∀ {Carrier : Set₁} →
+  RouteSSameHPhysicalWeld Carrier →
+  RouteSBidiForward Carrier
+routeSSameHForward weld = record
+  { RouteSBidiForward.carrier = carrier weld
+  ; RouteSBidiForward.sameCarrierExpectationTripleWeld =
+      sameCarrierExpectationTripleWeld weld
+  ; RouteSBidiForward.sameCarrierExpectationTripleWeldWitness =
+      sameCarrierExpectationTripleWeldWitness weld
+  ; RouteSBidiForward.uniformCMP116WilsonLocalization =
+      uniformCMP116WilsonLocalization weld
+  ; RouteSBidiForward.uniformCMP116WilsonLocalizationWitness =
+      uniformCMP116WilsonLocalizationWitness weld
+  ; RouteSBidiForward.sameFamilyTailConvergence =
+      sameFamilyTailConvergence weld
+  ; RouteSBidiForward.sameFamilyTailConvergenceWitness =
+      sameFamilyTailConvergenceWitness weld
+  }
+
+routeSSameHBackward :
+  ∀ {Carrier : Set₁} →
+  RouteSSameHPhysicalWeld Carrier →
+  RouteSBidiBackward Carrier
+routeSSameHBackward weld = record
+  { RouteSBidiBackward.carrier = carrier weld
+  ; RouteSBidiBackward.sameFamilyTailConvergence =
+      sameFamilyTailConvergence weld
+  ; RouteSBidiBackward.sameFamilyTailConvergenceWitness =
+      sameFamilyTailConvergenceWitness weld
+  ; RouteSBidiBackward.transferSpectrumIdentification =
+      transferSpectrumIdentification weld
+  ; RouteSBidiBackward.transferSpectrumIdentificationWitness =
+      transferSpectrumIdentificationWitness weld
+  }
+
+-- The forward edge, intermediate object, and backward edge are projections
+-- of one record.  The generic constructor therefore receives only refl,
+-- retaining the original physical witness rather than a replacement proof.
+routeSSameHSharedMiddle :
+  ∀ {Carrier : Set₁} (weld : RouteSSameHPhysicalWeld Carrier) →
+  RouteSBidiSharedMiddle
+    (routeSSameHForward weld)
+    (routeSSameHBackward weld)
+routeSSameHSharedMiddle weld =
+  routeSBidiSharedMiddle
+    (routeSSameHForward weld)
+    (routeSSameHBackward weld)
+    refl
+    refl
+    refl
+
+routeSSameHSharedMiddlePreservesWitnesses :
+  ∀ {Carrier : Set₁} (weld : RouteSSameHPhysicalWeld Carrier) →
+  subst (λ tail → tail)
+    (RouteSBidiSharedMiddle.tailAgreement
+      (routeSSameHSharedMiddle weld))
+    (RouteSBidiSharedMiddle.sameFamilyTailWitness
+      (routeSSameHSharedMiddle weld))
+    ≡ sameFamilyTailConvergenceWitness weld
+routeSSameHSharedMiddlePreservesWitnesses weld = refl
+
+routeSSameHPhysicalWeldCompilerLevel : ProofLevel
+routeSSameHPhysicalWeldCompilerLevel = machineChecked
+
+-- Interface completion is not physical promotion.  This remains false until
+-- a genuine same-H object supplies all four fields above.
+routeSSameHPhysicalPromotion : Bool
+routeSSameHPhysicalPromotion = false
+
+routeSSameHPhysicalPromotionIsFalse :
+  routeSSameHPhysicalPromotion ≡ false
+routeSSameHPhysicalPromotionIsFalse = refl
+
 -- Reverse-solve the two endpoint requirements into one typed middle.  The
 -- equality is intentionally explicit: a tail theorem on another carrier is
 -- not silently accepted as a same-family limit theorem.

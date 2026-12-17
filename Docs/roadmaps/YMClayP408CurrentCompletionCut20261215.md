@@ -5353,3 +5353,25 @@ tail, and OS transfer-spectrum identification.  This is a direct consumer
 construction, not a new adapter or an analytic promotion.  The three fields
 remain open unless the shared middle itself is inhabited.
 
+### Same-H weld normalization — 18 December 2026
+
+The generic BIDI constructor is retained for auditing independently supplied
+edges, but it is not the preferred physical route: it can require separate
+tail equalities from separate endpoint records.  The canonical physical
+surface is now `RouteSSameHPhysicalWeld` in
+`YMClayRouteSBidiSharedMiddleExact.agda`.  One record owns the indexed carrier,
+the CMP116/Wilson localization witness, the same-family tail witness, and the
+same-H transfer/spectrum witness.  `routeSSameHForward`,
+`routeSSameHBackward`, and `routeSSameHSharedMiddle` derive both edges and the
+intermediate object from that record; the carrier and tail joins are therefore
+reflexive and preserve the literal witness.
+
+This is the requested forward edge ↔ one intermediate object ↔ backward edge
+construction.  It removes a genuine interface loophole, but it is not a proof
+of the physical weld: `routeSSameHPhysicalPromotion` remains false until a
+same-family analytic source inhabits all four fields.  The remaining
+substantive work is therefore unchanged and sharply typed: construct that
+same-H object with (i) cutoff-uniform original-Wilson CMP116 localization,
+(ii) thermodynamic/continuum convergence on the identical family, and (iii)
+OS transfer-spectrum identification with the reconstructed H.
+
