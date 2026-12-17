@@ -24,6 +24,7 @@ from dataclasses import dataclass
 @dataclass(frozen=True)
 class ForwardEdge:
     finite_same_carrier: bool
+    same_carrier_expectation_triple_weld: bool
     uniform_cmp116_wilson_localization: bool
     same_family_tail_convergence: bool
 
@@ -46,6 +47,7 @@ class BidiMiddle:
     """
 
     same_indexed_wilson_carrier: bool
+    same_carrier_expectation_triple_weld: bool
     uniform_cmp116_wilson_localization: bool
     same_family_tail_convergence: bool
     os_transfer_spectrum_identification: bool
@@ -55,6 +57,7 @@ class BidiMiddle:
         return all(
             (
                 self.same_indexed_wilson_carrier,
+                self.same_carrier_expectation_triple_weld,
                 self.uniform_cmp116_wilson_localization,
                 self.same_family_tail_convergence,
                 self.os_transfer_spectrum_identification,
@@ -81,6 +84,9 @@ def reverse_solve(forward: ForwardEdge, backward: BackwardEdge) -> BidiMiddle:
 
     return BidiMiddle(
         same_indexed_wilson_carrier=forward.finite_same_carrier,
+        same_carrier_expectation_triple_weld=(
+            forward.same_carrier_expectation_triple_weld
+        ),
         uniform_cmp116_wilson_localization=(
             forward.uniform_cmp116_wilson_localization
         ),
@@ -102,6 +108,7 @@ def main() -> None:
     # the three physical analytic gates are intentionally not asserted.
     forward = ForwardEdge(
         finite_same_carrier=True,
+        same_carrier_expectation_triple_weld=False,
         uniform_cmp116_wilson_localization=False,
         same_family_tail_convergence=False,
     )
@@ -123,6 +130,10 @@ def main() -> None:
 
     # BIDI must preserve, rather than erase, each endpoint's requirements.
     assert middle.same_indexed_wilson_carrier == forward.finite_same_carrier
+    assert (
+        middle.same_carrier_expectation_triple_weld
+        == forward.same_carrier_expectation_triple_weld
+    )
     assert middle.same_family_tail_convergence == (
         forward.same_family_tail_convergence
         and backward.same_family_tail_convergence
@@ -136,6 +147,7 @@ def main() -> None:
 
     print("PASS: Route-S BIDI middle preserves all endpoint requirements")
     print("PASS: finite same-carrier receipt does not discharge analytic gates")
+    print("OPEN: same-carrier rational/real expectation triple weld")
     print("OPEN: uniform CMP116/Wilson localization")
     print("OPEN: same-family thermodynamic/continuum tail convergence")
     print("OPEN: OS transfer semigroup realization")

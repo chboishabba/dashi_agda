@@ -5022,3 +5022,12 @@ and H5 provide the reconstructed Hamiltonian and package plumbing, but
 `coreSameOSH3` remains an explicit field; none of those four premises is
 silently inherited from H2.
 
+For P2, the exact algebraic middle is the existing
+`SelectedExpectationTripleWeld` in
+`BalabanRationalRealConnectedCovarianceExact.agda`.  Its compiler proves the
+rational-to-real connected covariance and magnitude identities from the three
+same-observable expectations.  The missing physical input is therefore the
+producer of that triple on the same changing-cutoff Wilson family; finite
+R445/W1 identities do not supply it automatically.  The BIDI checker now
+tracks this triple separately from tail convergence.
+
