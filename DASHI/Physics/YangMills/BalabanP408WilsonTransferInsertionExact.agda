@@ -99,9 +99,14 @@ wilsonTransferDerivativeWithEndpoint :
   (n : Nat) →
   derivation A (power A (transfer data) n)
   ≡ insertionSum A (transfer data)
-      (derivation A (transfer data)) n
+      (half data * O data * transfer data
+        + half data * transfer data * O data) n
 wilsonTransferDerivativeWithEndpoint A data n =
-  derivativePower A (transfer data) n
+  trans
+    (derivativePower A (transfer data) n)
+    (cong
+      (λ value → insertionSum A (transfer data) value n)
+      (derivativeAtZero data))
 
 wilsonTransferInsertionCalculusLevel : Set
 wilsonTransferInsertionCalculusLevel =
