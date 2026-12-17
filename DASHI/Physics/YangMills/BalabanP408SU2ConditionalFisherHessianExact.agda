@@ -24,6 +24,7 @@ module DASHI.Physics.YangMills.BalabanP408SU2ConditionalFisherHessianExact where
 
 open import Agda.Builtin.Equality using (_≡_)
 open import Agda.Builtin.List using (List; []; _∷_)
+open import Data.Product using (_×_; _,_; proj₁; proj₂)
 open import Data.List.Base using (map)
 open import Data.Rational.Base using (ℚ; 0ℚ; _*_; _≤_; _<_)
 import Data.Rational.Properties as ℚP
@@ -136,4 +137,85 @@ sumConditionalFisherEqualsWilsonHessian (certificate ∷ certificates) =
 
 sumConditionalFisherEqualsWilsonHessianLevel : ProofLevel
 sumConditionalFisherEqualsWilsonHessianLevel = machineChecked
+
+------------------------------------------------------------------------
+-- Indexed weighted family assembly.
+------------------------------------------------------------------------
+--
+-- The unweighted list theorem above is not the object used by the original
+-- Wilson transfer: link fibres carry cutoff- and witness-dependent weights.
+-- This is the exact finite-family transport needed before any uniform
+-- estimate is attempted.  It deliberately keeps the physical floor as an
+-- input; no independent-fibre or product-law assumption is introduced.
+------------------------------------------------------------------------
+
+weightedFisher : List (ℚ × SU2ConditionalFisherHessianCertificate) → ℚ
+weightedFisher [] = 0ℚ
+weightedFisher ((weight , certificate) ∷ entries) =
+  weight * fisher certificate + weightedFisher entries
+
+weightedHessian : List (ℚ × SU2ConditionalFisherHessianCertificate) → ℚ
+weightedHessian [] = 0ℚ
+weightedHessian ((weight , certificate) ∷ entries) =
+  weight * hessian certificate + weightedHessian entries
+
+weightedConditionalFisherEqualsWilsonHessian :
+  (entries : List (ℚ × SU2ConditionalFisherHessianCertificate)) →
+  weightedFisher entries ≡ weightedHessian entries
+weightedConditionalFisherEqualsWilsonHessian [] = refl
+weightedConditionalFisherEqualsWilsonHessian
+  ((weight , certificate) ∷ entries) =
+  trans
+    (cong (λ value → weight * value + weightedFisher entries)
+      (conditionalFisherEqualsWilsonHessian certificate))
+    (cong (λ value → weight * hessian certificate + value)
+      (weightedConditionalFisherEqualsWilsonHessian entries))
+
+-- A global floor may now be stated against the weighted Wilson Hessian and
+-- transported to the weighted Fisher/Gram side on the identical finite
+-- family.  This is the bidi middle consumed by a later original-transfer
+-- producer: the producer must still inhabit `physicalWeightedFloor`.
+record WeightedSU2ConditionalPhysicalFamily : Set₁ where
+  field
+    entries : List (ℚ × SU2ConditionalFisherHessianCertificate)
+    physicalWeightedFloor : ℚ
+    floorAtWilsonHessian : physicalWeightedFloor ≤ weightedHessian entries
+
+open WeightedSU2ConditionalPhysicalFamily public
+
+weightedConditionalFisherFloor :
+  (data : WeightedSU2ConditionalPhysicalFamily) →
+  physicalWeightedFloor data ≤ weightedFisher (entries data)
+weightedConditionalFisherFloor data =
+  subst
+    (λ value → physicalWeightedFloor data ≤ value)
+    (weightedConditionalFisherEqualsWilsonHessian (entries data))
+    (floorAtWilsonHessian data)
+
+weightedConditionalFisherHessianAssemblyLevel : ProofLevel
+weightedConditionalFisherHessianAssemblyLevel = machineChecked
+
+-- The cutoff-uniform shape is just the indexed version of the same middle.
+-- It is intentionally a producer interface: `floorAt` must be proved on the
+-- original Wilson witness with one fixed `physicalWeightedFloor`.
+record IndexedWeightedSU2ConditionalPhysicalFamily : Set₁ where
+  field
+    entriesAt : Nat → List (ℚ × SU2ConditionalFisherHessianCertificate)
+    physicalWeightedFloor : ℚ
+    floorAt : ∀ cutoff →
+      physicalWeightedFloor ≤ weightedHessian (entriesAt cutoff)
+
+open IndexedWeightedSU2ConditionalPhysicalFamily public
+
+indexedWeightedConditionalFisherFloor :
+  (data : IndexedWeightedSU2ConditionalPhysicalFamily) → ∀ cutoff →
+  physicalWeightedFloor data ≤ weightedFisher (entriesAt data cutoff)
+indexedWeightedConditionalFisherFloor data cutoff =
+  subst
+    (λ value → physicalWeightedFloor data ≤ value)
+    (weightedConditionalFisherEqualsWilsonHessian (entriesAt data cutoff))
+    (floorAt data cutoff)
+
+indexedWeightedConditionalFisherHessianAssemblyLevel : ProofLevel
+indexedWeightedConditionalFisherHessianAssemblyLevel = machineChecked
 

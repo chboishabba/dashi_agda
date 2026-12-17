@@ -3281,3 +3281,22 @@ This closes the physical projection sub-lemma, but does not identify that
 physical quadratic with the original marked Gram or prove the uniform signed
 `M+epsilon` reserve.
 
+### Indexed weighted Fisher/Hessian middle — 17 December 2026
+
+The conditional SU(2) Fisher/Hessian identity previously assembled only an
+unweighted list.  `BalabanP408SU2ConditionalFisherHessianExact.agda` now also
+defines the exact weighted finite-family transport and its indexed
+cutoff-uniform shape, together with a single-family floor compiler.  This preserves
+the literal indexed weights and does not assume independent fibres.
+
+The regression is
+[`scripts/check_ym_p408_weighted_fisher_assembly.py`](../../scripts/check_ym_p408_weighted_fisher_assembly.py).
+It verifies the weighted equality and a floor transport, plus the negative
+control that pointwise positive local floors do not yield a uniform floor.
+
+This is a genuine forward-to-middle algebraic weld, not the missing physical
+producer.  The remaining global leaves are unchanged: construct the weighted
+family from the original Wilson transfer, identify its moving response and
+marked normalization (M+\varepsilon), and prove one cutoff-uniform physical
+P.33 floor before the backward terminal consumer can be promoted.
+
