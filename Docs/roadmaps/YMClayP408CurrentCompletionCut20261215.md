@@ -5615,3 +5615,25 @@ source-specific localization/renormalization theorem on the changing Wilson
 carrier.  No finite regression or BIDI compiler can be promoted as that
 theorem.
 
+### Same-carrier continuum transport calibration — 18 December 2026
+
+[`check_ym_continuum_transport_h5.py`](../../scripts/check_ym_continuum_transport_h5.py)
+adds the exact transport algebra that the forward and backward edges require:
+one positive projective cylinder family, exact pushforward under refinement,
+preservation of normalized cylinder observables, and the nonzero-denominator
+quotient stability inequality.  It passes 16 exact rational checks.  The
+generated [shared-middle diagram](../../scripts/ym_continuum_transport_h5.svg)
+shows the source/normalization edge and the transported-observable edge meeting
+on the same carrier.
+
+This is a genuine finite transport weld, but it is not the continuum producer:
+the projective family is a calibration object and is not identified with the
+original Wilson Haar measure uniformly in cutoff.  In particular, the current
+repository still has no inhabitant for the three fields required by
+`CMP119CompactSimplePhysicalH5`: uniform CMP116/Wilson localization, a
+same-family thermodynamic/continuum tail theorem on that Wilson family, and
+OS transfer-semigroup/spectrum identification.  The all-group compiler already
+exists and is exact once a single parametric physical continuation supplies
+those fields; the missing step is the analytic producer, not another BIDI
+adapter or a classification quantifier.
+
