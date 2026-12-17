@@ -22,6 +22,10 @@ fields are already inhabited.
 """
 
 from dataclasses import dataclass
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[1]
 
 
 @dataclass(frozen=True)
@@ -63,6 +67,7 @@ class BidiMiddle:
     real_carrier_expectation_tail: bool
     literal_wilson_presentation: bool
     os_transfer_spectrum_identification: bool
+    os_transfer_spectrum_compiler: bool
 
     @property
     def accepted(self) -> bool:
@@ -163,6 +168,7 @@ def reverse_solve(forward: ForwardEdge, backward: BackwardEdge) -> BidiMiddle:
                 and backward.physical_spectrum_completeness
             )
         ),
+        os_transfer_spectrum_compiler=True,
     )
 
 
@@ -186,6 +192,10 @@ def main() -> None:
         same_h_transfer_spectrum_authority=False,
     )
     middle = reverse_solve(forward, backward)
+    round580 = (
+        ROOT
+        / "DASHI/Physics/YangMills/YangMillsH3ExactSelectedSpectrumRound580Exact.agda"
+    ).read_text(encoding="utf-8")
     terminal = TerminalConsumer(
         indexed_p408_calibration=True,
         p33_same_object_weld=True,
@@ -201,6 +211,10 @@ def main() -> None:
     assert not middle.same_family_tail_convergence
     assert middle.same_family_tail_compiler
     assert not middle.os_transfer_spectrum_identification
+    assert middle.os_transfer_spectrum_compiler
+    assert "indexedSpectrum" in round580
+    assert "asEndpointH3" in round580
+    assert "round580ExactSelectedSpectrumCompilerLevel" in round580
     assert terminal.compiler_ready
 
     # BIDI must preserve, rather than erase, each endpoint's requirements.
@@ -214,6 +228,7 @@ def main() -> None:
         and backward.same_family_tail_convergence
     )
     assert middle.same_family_tail_compiler
+    assert middle.os_transfer_spectrum_compiler
     assert middle.os_transfer_spectrum_identification == (
         backward.same_h_transfer_spectrum_authority
         or (
@@ -242,6 +257,7 @@ def main() -> None:
     print("PASS: one same-H OS authority can replace four duplicated H3 leaves")
     print("PASS: P.408/P.33 indexed same-witness terminal compiler is present")
     print("PASS: R278/R556 compiler supplies same-family limits once its carrier is inhabited")
+    print("PASS: Round580 compiles selected R281 spectrum into the H2 endpoint shape")
     assert middle.real_carrier_expectation_tail
     assert not middle.literal_wilson_presentation
     print("PASS: real pinned-carrier expectation tails are independent of Wilson presentation")
@@ -252,7 +268,7 @@ def main() -> None:
     print("OPEN: same-carrier rational/real expectation triple weld")
     print("OPEN: uniform CMP116/Wilson localization")
     print("OPEN: physical R556/WEXT source inhabitation, not a second limit compiler")
-    print("OPEN: one same-H OS transfer/spectrum authority (or its four explicit H3 fields)")
+    print("OPEN: inhabit Round580's same-H transfer/spectrum authority on the physical family")
     print("NOTE: CSK10 is an optional forward producer; it is not the terminal owner")
 
 

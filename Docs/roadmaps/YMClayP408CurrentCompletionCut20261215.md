@@ -5199,3 +5199,16 @@ finite WEXT bound, bounded Wilson tests, support-time identity, and order
 closure.  No second continuum-limit adapter or independent expectation limit
 is permitted.
 
+### Round580 OS compiler boundary — 18 December 2026
+
+The selected-spectrum side has the same shape.  `YangMillsH3ExactSelectedSpectrumRound580Exact.agda`
+already compiles the selected R281 source into the H2-reconstructed endpoint
+shape and exposes `asEndpointH3`; its compiler level is machine-checked.
+Therefore the remaining OS obligation is not another R281/H3 representation
+adapter.  It is one physical same-H authority inhabiting that endpoint: the
+Wilson transfer semigroup/matrix-element identity together with the selected
+cyclic overlap and physical-sector spectral completeness.
+
+The BIDI audit now records the Round580 compiler as paid while keeping its
+physical authority open.
+
