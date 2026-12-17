@@ -355,6 +355,37 @@ legacyH5GroupPhysicalBidiMiddle h5 group quantitative =
   Bidi.routeSSameHSharedMiddle
     (legacyH5GroupPhysicalBidiWeld h5 group quantitative)
 
+physicalPackageBidiMiddle :
+  ∀ {G X Configuration Position CurvaturePolynomial LocalOperator
+      OPECoefficient StressTensor Hilbert Vector Hamiltonian Algebra
+      EuclideanAction Permutation Epsilon Witness LieElement GroupElement
+      sequenceLimit limitLaws quotient division S h2 covarianceLaws}
+    (h5 :
+      CMP119CompactSimplePhysicalH5
+        G X Configuration Position CurvaturePolynomial LocalOperator
+        OPECoefficient StressTensor Hilbert Vector Hamiltonian Algebra
+        EuclideanAction Permutation Epsilon Witness
+        LieElement GroupElement
+        {sequenceLimit = sequenceLimit}
+        limitLaws quotient division S h2 covarianceLaws)
+    group →
+  Bidi.RouteSBidiSharedMiddle
+    (Bidi.routeSSameHForward
+      (legacyH5GroupPhysicalBidiWeld
+        h5 group
+        (Compact.compactSimpleHasQuantitativePackage
+          (authority h5) (literalToClassified h5 group))))
+    (Bidi.routeSSameHBackward
+      (legacyH5GroupPhysicalBidiWeld
+        h5 group
+        (Compact.compactSimpleHasQuantitativePackage
+          (authority h5) (literalToClassified h5 group))))
+physicalPackageBidiMiddle h5 group =
+  legacyH5GroupPhysicalBidiMiddle
+    h5 group
+    (Compact.compactSimpleHasQuantitativePackage
+      (authority h5) (literalToClassified h5 group))
+
 
 literalCompactSimple :
   ∀ {G X Configuration Position CurvaturePolynomial LocalOperator

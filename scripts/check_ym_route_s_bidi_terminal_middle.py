@@ -269,6 +269,7 @@ def main() -> None:
     assert "legacyGroupPhysicalBidiWeld" in real_h5
     assert "legacyH5GroupPhysicalBidiWeld" in real_h5
     assert "legacyH5GroupPhysicalBidiMiddle" in real_h5
+    assert "physicalPackageBidiMiddle" in real_h5
     assert "routeSBidiPhysicalPromotion = false" in shared_middle
     assert terminal.compiler_ready
     boundary = (
@@ -340,6 +341,7 @@ def main() -> None:
     print("PASS: the H5 BIDI projection is quantified over every literal compact-simple group")
     print("PASS: the literal Clay capstone exposes the same BIDI middle to Route-S")
     print("PASS: the actual real CMP119/H5 package supplies the BIDI weld and middle")
+    print("PASS: compact-simple classification selects the real H5 BIDI middle without a second carrier")
     print("PASS: finite same-carrier receipt does not discharge analytic gates")
     print("OPEN: uniform CMP116/Wilson localization")
     print("OPEN: same-carrier literal Wilson presentation; its R278 tail compiler is already wired")

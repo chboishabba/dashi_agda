@@ -5456,6 +5456,11 @@ The tail field is the actual R278
 tests, not merely the Wilson presentation record.  The presentation remains
 the same-carrier source used by that compiler.
 
+`physicalPackageBidiMiddle` additionally performs the existing compact-simple
+classification/package lookup and returns the BIDI middle directly for each
+literal group.  No second carrier or independently selected quantitative
+package is introduced at this terminal boundary.
+
 This closes the shared-middle construction on the existing real H5 owner.
 The H5 continuation object itself remains the upstream physical input; no
 claim is made that its analytic fields were manufactured by this projection.
