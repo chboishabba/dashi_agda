@@ -3238,3 +3238,20 @@ source-side work to the literal charge-normalization estimate and the indexed
 P.33 Hessian/response identification; it does not silently count the indexed
 `physicalFloorAt` field as proved.
 
+## Physical Hessian to indexed Gram — 18 December 2026
+
+`BalabanP408WilsonFeatureGramIdentificationExact.agda` now contains
+`indexedPhysicalWilsonHessianFloorToGram` and its family form
+`indexedPhysicalWilsonHessianFloorToGramFromNormalization`. These compose,
+on the same `PhysicalWilsonFeatureGramCalibration`, the terminal P.33 Hessian
+floor, the explicit marked-normalization-to-field comparison, and the exact
+feature-to-indexed-Gram equality. The new receipt is
+[`check_ym_p408_hessian_to_gram_bidi.py`](../../scripts/check_ym_p408_hessian_to_gram_bidi.py).
+
+This closes a real middle join in the forward edge. It does not discharge
+either physical premise: a selected-family producer must still provide the
+terminal Hessian floor and the uniform `M+epsilon` to physical-field bound,
+as well as the signed response/residual certificate. The remaining global
+leaf is consequently the same-witness source construction, not another
+representation-layer adapter.
+

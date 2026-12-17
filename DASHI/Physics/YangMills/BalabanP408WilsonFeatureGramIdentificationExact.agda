@@ -37,7 +37,7 @@ module DASHI.Physics.YangMills.BalabanP408WilsonFeatureGramIdentificationExact w
 open import Agda.Builtin.Equality using (_≡_)
 open import Agda.Builtin.Nat using (Nat)
 open import Data.Rational.Base using
-  (ℚ; 0ℚ; _+_; _-_; _*_; _≤_; _<_; nonNegative)
+  (ℚ; 0ℚ; _+_; _-_; _*_; _≤_; _<_; NonNegative; nonNegative)
 import Data.Rational.Properties as ℚP
 open import Relation.Binary.PropositionalEquality using (cong; sym; trans)
 
@@ -945,6 +945,91 @@ indexedPhysicalWilsonP33FloorFromNormalization data bondNormBoundAt cutoff =
       (sym (gramCostIsFeatureAt data cutoff))
       (ℚP.≤-refl
         (featureGramCost (finiteCalibration (featureAt data cutoff)))))
+
+------------------------------------------------------------------------
+-- Physical-Hessian -> indexed-Gram bidi composition.
+------------------------------------------------------------------------
+--
+-- The terminal consumer proves the P.33 floor on the literal physical
+-- Hessian.  The indexed P.408 consumer needs the same floor against its
+-- literal marked normalization and then against the indexed Gram.  These are
+-- two different comparisons; compose them without identifying the marked
+-- normalization with the field norm by definition.
+indexedPhysicalWilsonHessianFloorToGram :
+  ∀ {Multiplier : Set}
+    (data : IndexedPhysicalWilsonP408Calibration Multiplier)
+    (cutoff : Nat) →
+  markedNormalizationAt data cutoff
+    ≤ Coordinates.physicalSU2BondNormSq
+        (physicalField (featureAt data cutoff)) →
+  P33.p33PhysicalFloor
+    * Coordinates.physicalSU2BondNormSq
+        (physicalField (featureAt data cutoff))
+    ≤ WilsonMatrix.physicalEnergy
+        (physicalHessian (featureAt data cutoff))
+        (physicalField (featureAt data cutoff)) →
+  P33.p33PhysicalFloor * markedNormalizationAt data cutoff
+    ≤ gramCostAt data cutoff
+indexedPhysicalWilsonHessianFloorToGram data cutoff normalizationToField hessianFloor =
+  let
+    fieldToHessian :
+      P33.p33PhysicalFloor
+      * Coordinates.physicalSU2BondNormSq
+          (physicalField (featureAt data cutoff))
+      ≤ featureGramCost (finiteCalibration (featureAt data cutoff))
+    fieldToHessian =
+      physicalFeatureGramCostHasP33FloorAtWitness
+        (featureAt data cutoff)
+        hessianFloor
+
+    markedToField :
+      P33.p33PhysicalFloor * markedNormalizationAt data cutoff
+      ≤ P33.p33PhysicalFloor
+        * Coordinates.physicalSU2BondNormSq
+            (physicalField (featureAt data cutoff))
+    markedToField =
+      let
+        instance
+          floorNN : NonNegative P33.p33PhysicalFloor
+          floorNN = nonNegative
+            (ℚP.nonNegative⁻¹ P33.p33PhysicalFloor)
+      in
+      ℚP.*-monoˡ-≤-nonNeg
+        P33.p33PhysicalFloor normalizationToField
+
+    markedToFeature :
+      P33.p33PhysicalFloor * markedNormalizationAt data cutoff
+      ≤ featureGramCost (finiteCalibration (featureAt data cutoff))
+    markedToFeature = ℚP.≤-trans markedToField fieldToHessian
+  in
+  subst
+    (λ value →
+      P33.p33PhysicalFloor * markedNormalizationAt data cutoff ≤ value)
+    (sym (gramCostIsFeatureAt data cutoff))
+    markedToFeature
+
+indexedPhysicalWilsonHessianFloorToGramFromNormalization :
+  ∀ {Multiplier : Set}
+    (data : IndexedPhysicalWilsonP408Calibration Multiplier)
+    (hessianFloorAt : ∀ cutoff →
+      P33.p33PhysicalFloor
+      * Coordinates.physicalSU2BondNormSq
+          (physicalField (featureAt data cutoff))
+      ≤ WilsonMatrix.physicalEnergy
+          (physicalHessian (featureAt data cutoff))
+          (physicalField (featureAt data cutoff)))
+    (normalizationToFieldAt : ∀ cutoff →
+      markedNormalizationAt data cutoff
+      ≤ Coordinates.physicalSU2BondNormSq
+          (physicalField (featureAt data cutoff))) →
+  ∀ cutoff →
+  P33.p33PhysicalFloor * markedNormalizationAt data cutoff
+    ≤ gramCostAt data cutoff
+indexedPhysicalWilsonHessianFloorToGramFromNormalization
+    data hessianFloorAt normalizationToFieldAt cutoff =
+  indexedPhysicalWilsonHessianFloorToGram data cutoff
+    (normalizationToFieldAt cutoff)
+    (hessianFloorAt cutoff)
 
 ------------------------------------------------------------------------
 -- Indexed transfer/curl weld.
