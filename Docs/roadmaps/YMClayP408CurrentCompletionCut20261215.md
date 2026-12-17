@@ -5548,3 +5548,37 @@ or set the Clay promotion flag.  No wave adapter was added; the next producer
 must still be a same-Wilson analytic construction consumed directly by the
 existing Route-S middle.
 
+### All-times original-Wilson/OS BIDI audit — 18 December 2026
+
+`YMClayOriginalWilsonAllTimesOS1R556R281BIDIExact.agda` was audited as the
+highest-value existing middle because it uses one indexed carrier for every
+Wilson pair and Euclidean time.  Its forward side is genuine: the R278
+expectation-limit compiler and the R551 half-rate bound are transported through
+the same R556 source, and the OS1 time/distance equality is composed from the
+existing R332 and R304 identities.  Its reverse side is also correctly shaped:
+R281 is required to index the same pair/time family rather than selecting a
+separate spectrum for each observable.
+
+The audit nevertheless finds no inhabitant for the terminal physical inputs.
+The R556 carrier is over the rational CMP119/T5 presentation, while the
+original finite Wilson source is real; the file explicitly leaves their
+same-source measure/carrier identification open.  The R281 spectrum record and
+its equality with the reconstructed OS Hamiltonian are likewise premises, not
+constructors.  Therefore this module is a valid BIDI compiler but cannot be
+promoted into the P0 middle without proving the original-Wilson localization,
+the real-to-rational same-carrier transport, and the OS spectral
+identification.
+
+The exact regression set passed after this audit:
+
+* `check_ym_discrete_wave_h5_boundary.py`;
+* `check_ym_three_analytic_gates.py`;
+* `check_ym_route_s_bidi_terminal_middle.py`;
+* `check_ym_p408_global_same_object_weld.py`;
+* `check_ym_selected_tangent_signed_reserve.py`.
+
+These checks establish finite carrier preservation, BIDI composition, and the
+selected physical reserve.  They do not establish the missing uniform
+transfer-feature/Gram equality or the signed `M+epsilon` reserve.  The Clay
+completion flag therefore remains false; no conditional field was promoted.
+
