@@ -5666,3 +5666,25 @@ Wilson uniform estimate or the continuum OS producer. This is a constructor
 audit result, not a promotion of the Clay flag and not permission to replace
 those inputs with a vacuous record.
 
+### Finite original-Wilson carrier weld confirmed — 19 December 2026
+
+The finite source side is stronger than the continuum audit wording alone
+suggests. `YMClayOriginalR445NativeF19WeightedPhysicalSourceBIDIExact.agda`
+and `YMClayOriginalWilsonCanonicalBlockedMarkF19Exact.agda` retain the full
+original Wilson weight on the canonical 1,024-link carrier, including the 896
+spectator links, and prove the marked numerator and partition identities for
+every blocked observable through the same Haar/Fubini disintegration. This is
+the finite forward edge and its normalized source semantics; it is not a bare
+coarse Wilson replacement.
+
+The exact remaining transport is therefore narrower and explicit. The finite
+F19 identity must be extended along the actual changing-cutoff family by an
+adjacent normalized expectation increment with a uniform vanishing tail. The
+repository already has the exact telescope consumer in
+`YMClayE1OriginalNormalizedRefinementCauchyExact.agda` and the rational
+same-family summable-increment compiler in
+`BalabanTopDownSummableRGIncrementExact.agda`, but no theorem identifies a
+uniform real increment for the original Wilson family with that compiler's
+source-native increment. This is the same-source continuum weld, not a missing
+finite normalization lemma.
+
