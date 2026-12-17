@@ -19,7 +19,8 @@ module DASHI.Physics.YangMills.BalabanP408WilsonSignedCurlReserveExact where
 ------------------------------------------------------------------------
 
 open import Agda.Builtin.Equality using (_≡_)
-open import Data.Rational.Base using (ℚ; 0ℚ; _+_; _-_; _*_; -_; _≤_)
+open import Data.Rational.Base using
+  (ℚ; 0ℚ; _+_; _-_; _*_; -_; _≤_; NonNegative; nonNegative)
 import Data.Rational.Properties as ℚP
 import Data.Rational.Tactic.RingSolver as ℚRing
 open import Relation.Binary.PropositionalEquality using (subst; sym; trans)
@@ -38,6 +39,7 @@ import DASHI.Physics.YangMills.BalabanP33WilsonSharpBudgetCoercivityExact as Bud
 import DASHI.Physics.YangMills.BalabanP33PhysicalRationalWilsonPlaquetteJetExact as Wilson
 import DASHI.Physics.YangMills.BalabanP33PhysicalWilsonSignedGlobalExact as Signed
 import DASHI.Physics.YangMills.BalabanP33PhysicalBackgroundGaugeResidualExact as GaugeResidual
+import DASHI.Physics.YangMills.BalabanP33PhysicalTerminalHessianCoercivityExact as Terminal
 
 ------------------------------------------------------------------------
 -- Algebraic BIDI middle.
@@ -271,6 +273,39 @@ physicalWilsonGaugeKernelReserveMarginExact :
   (+ 7 / 128) - (+ 13 / 24) * (+ 1 / 8192)
   ≡ (+ 10739 / 196608)
 physicalWilsonGaugeKernelReserveMarginExact = ℚRing.solve []
+
+-- The signed curl route is already stronger than the conservative P.33 floor.
+-- Expose that comparison at the physical Wilson consumer boundary so the
+-- forward projection can be joined directly to the terminal P.33 edge.
+physicalWilsonGaugeKernelReserveImpliesP33 :
+  ∀ background fieldValue →
+  GaugeSigned.ConfiguredInverseLinkRadius background →
+  PhysicalHodge.PhysicalBondComponentMeanZero fieldValue →
+  GaugeSigned.backgroundGaugeEnergy background fieldValue ≡ 0ℚ →
+  Signed.PhysicalWilsonSignedLocal background fieldValue →
+  P33.p33PhysicalFloor
+    * Coordinates.physicalSU2BondNormSq fieldValue
+  ≤ Wilson.physicalWilsonSecondVariation background fieldValue
+physicalWilsonGaugeKernelReserveImpliesP33
+    background fieldValue radius meanZero gaugeEnergyZero local =
+  let
+    normSq = Coordinates.physicalSU2BondNormSq fieldValue
+    p33Scaled :
+      P33.p33PhysicalFloor * normSq
+      ≤ Terminal.terminalPhysicalCoefficient * normSq
+    p33Scaled =
+      let
+        instance normNN : NonNegative normSq
+        normNN = nonNegative
+          (Budget.physicalBondNormSqNonnegative fieldValue)
+      in
+      ℚP.*-monoʳ-≤-nonNeg normSq
+          Terminal.oneThirtySecondBelowTerminalCoefficient
+  in
+  ℚP.≤-trans
+    p33Scaled
+    (physicalWilsonGaugeKernelReserve
+      background fieldValue radius meanZero gaugeEnergyZero local)
 
 physicalWilsonEnergySplit :
   ∀ (data : PhysicalWilsonSignedCurlReserveInput) →

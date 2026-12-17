@@ -3271,3 +3271,13 @@ literal plaquette family, original-Wilson P.408 feature calibration, or the
 signed relative `M+epsilon` reserve. Those remain one global source theorem,
 not independent adapter work.
 
+The signed-curl source now also exposes
+`physicalWilsonGaugeKernelReserveImpliesP33` directly at the P.33 consumer
+boundary. It transports the already-proved `10739/196608` same-field reserve
+to the conservative `1/32` P.33 floor using the existing exact coefficient
+comparison. The regression is included in
+[`check_ym_p408_signed_curl_reserve.py`](../../scripts/check_ym_p408_signed_curl_reserve.py).
+This closes the physical projection sub-lemma, but does not identify that
+physical quadratic with the original marked Gram or prove the uniform signed
+`M+epsilon` reserve.
+

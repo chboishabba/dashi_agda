@@ -10,9 +10,14 @@ Sources: Wilson, DOI 10.1103/PhysRevD.10.2445; Bałaban, DOI
 """
 
 from fractions import Fraction as Q
+from pathlib import Path
 
 
 checks = 0
+
+
+ROOT = Path(__file__).resolve().parents[1]
+AGDA = ROOT / "DASHI/Physics/YangMills/BalabanP408WilsonSignedCurlReserveExact.agda"
 
 
 def check(value, label):
@@ -49,6 +54,11 @@ check(curl_floor == Q(7, 128), "gauge-kernel flat curl floor")
 check(kernel_margin == Q(10739, 196608),
       "gauge-kernel Wilson reserve margin")
 check(kernel_margin > margin, "gauge-kernel margin exceeds conservative P33 margin")
+check(Q(1, 32) <= Q(10739, 196608),
+      "signed curl coefficient dominates P.33 floor")
+source = AGDA.read_text(encoding="utf-8")
+check("physicalWilsonGaugeKernelReserveImpliesP33" in source,
+      "physical signed-curl reserve is exposed at P.33 consumer boundary")
 for norm in (Q(1), Q(5, 11), Q(37, 3)):
     divergence = divergence_leak * norm
     curl = reference_floor * norm - divergence
@@ -60,4 +70,5 @@ for norm in (Q(1), Q(5, 11), Q(37, 3)):
 
 print(f"P408 signed curl reserve: {checks} exact rational checks PASS")
 print("scope: gauge-kernel Hodge floor, signed Wilson defect, same witness")
+print("scope extension: direct P.33 physical projection")
 print("remaining: local Wilson producer and marked Gram identification")
