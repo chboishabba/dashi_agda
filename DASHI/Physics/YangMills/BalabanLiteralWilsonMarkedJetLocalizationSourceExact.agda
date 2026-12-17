@@ -106,6 +106,7 @@ record WilsonJetDownstreamSemantics
     {Measure Observable : Set}
     (dataSet :
       Gram.PhysicalMeasureConvergenceData Measure Observable ℚ)
+    (selectedDistance : Observable → Observable → Nat)
     : Set₁ where
   field
     timeTranslate : Observable → Nat → Observable
@@ -125,9 +126,8 @@ record WilsonJetDownstreamSemantics
           left (timeTranslate right time))
 
     supportDistanceIsEuclideanTime :
-      (physicalDistance : Observable → Observable → Nat) →
       ∀ left right time →
-      physicalDistance left (timeTranslate right time) ≡ time
+      selectedDistance left (timeTranslate right time) ≡ time
 
     upperOrderClosed :
       ∀ sequence target upper →
@@ -148,7 +148,8 @@ literalWilsonMarkedJetsCompileToR556 :
         {Volume = Volume}
         {Root = Root}
         dataSet laws)
-    (semantics : WilsonJetDownstreamSemantics dataSet) →
+    (semantics :
+      WilsonJetDownstreamSemantics dataSet (physicalDistance source)) →
   R556.IndexedSourceFirstWilsonCovarianceData
     {Measure = Measure}
     {Observable = Observable}
@@ -174,7 +175,7 @@ literalWilsonMarkedJetsCompileToR556 source semantics =
     (leftBounded semantics)
     (translatedRightBounded semantics)
     (translatedProductBounded semantics)
-    (supportDistanceIsEuclideanTime semantics (physicalDistance source))
+    (supportDistanceIsEuclideanTime semantics)
     (upperOrderClosed semantics)
 
 
@@ -377,7 +378,8 @@ directLiteralWilsonMarkedJetsCompileToR556 :
         {Volume = Volume}
         {Root = Root}
         dataSet laws)
-    (semantics : WilsonJetDownstreamSemantics dataSet) →
+    (semantics :
+      WilsonJetDownstreamSemantics dataSet (physicalDistance source)) →
   R556.IndexedSourceFirstWilsonCovarianceData
     {Measure = Measure}
     {Observable = Observable}
@@ -410,7 +412,7 @@ directLiteralWilsonMarkedJetsCompileToR556 source semantics = record
   ; R556.IndexedSourceFirstWilsonCovarianceData.translatedProductBounded =
       translatedProductBounded semantics
   ; R556.IndexedSourceFirstWilsonCovarianceData.supportDistanceIsEuclideanTime =
-      supportDistanceIsEuclideanTime semantics (physicalDistance source)
+      supportDistanceIsEuclideanTime semantics
   ; R556.IndexedSourceFirstWilsonCovarianceData.upperOrderClosed =
       upperOrderClosed semantics
   }

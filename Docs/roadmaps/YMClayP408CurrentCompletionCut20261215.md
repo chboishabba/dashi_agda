@@ -5010,4 +5010,7 @@ part of its type and requires Euclidean-time support only for that distance.
 The OS1 producer and R445 two-mark family were updated to pass the selected
 metric directly.  This repairs the forward-to-middle carrier contract; it does
 not prove the selected metric, the CMP116 rate, or the OS spectrum theorem.
+The parallel normalized marked-jet producer was repaired to carry the same
+selected-distance parameter, and its source-first caller now passes that exact
+metric as well.
 

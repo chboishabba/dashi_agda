@@ -201,7 +201,8 @@ sourceFirstLiteralWilsonJetsCompileToR556 :
         {PhysicalIncompatible = PhysicalIncompatible}
         family dataSet laws)
     (semantics :
-      JetLocalization.WilsonJetDownstreamSemantics dataSet) →
+      JetLocalization.WilsonJetDownstreamSemantics dataSet
+        (physicalDistance source)) →
   R556.IndexedSourceFirstWilsonCovarianceData
     {Measure = Measure}
     {Observable = Observable}
