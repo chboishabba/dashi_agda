@@ -2,13 +2,9 @@
 module DASHI.Physics.YangMills.YMClayRouteSOSReconstructedHamiltonianGapExact where
 
 open import Agda.Builtin.Nat using (Nat)
-open import Data.Rational.Base using (ℚ)
-open import DASHI.Foundations.RealAnalysisAxioms using (ℝ)
-
 open import DASHI.Physics.YangMills.CompactLieProofLevel
 import DASHI.Physics.YangMills.BalabanOSMassGapClosure as Gap
 import DASHI.Physics.YangMills.BalabanOSReconstructionMassGapProduction as OS
-import DASHI.Physics.YangMills.YangMillsConcreteEndpointSemanticsRound511Exact as Endpoint
 
 ------------------------------------------------------------------------
 -- ROUTE-S S3 / USE THE RICH OS RECONSTRUCTION PRODUCER DIRECTLY.
@@ -94,53 +90,3 @@ routeSEuclideanToHamiltonianTransferLevel =
 routeSHamiltonianClusteringToSpectrumLevel : ProofLevel
 routeSHamiltonianClusteringToSpectrumLevel =
   OS.clusteringSpectrumTransferLevel
-
-------------------------------------------------------------------------
--- Direct source-bundle consumer.
-------------------------------------------------------------------------
---
--- `ConcreteEndpointSourceBundle` already stores the correlation decay and
--- both OS authorities on the represented Schwinger system.  Feed those
--- fields directly to Route-S.  This is deliberately a consumer theorem,
--- not a new endpoint record: if the bundle is inhabited, the Hamiltonian
--- identification is the bundle's own typed equality.
-
-concreteEndpointToRouteSInputs :
-  ∀ {G X Configuration Position CurvaturePolynomial LocalOperator
-      OPECoefficient StressTensor Hilbert Hamiltonian Vacuum Algebra Event
-      Projection sequenceLimit limitLaws quotient division} →
-    (bundle :
-      Endpoint.ConcreteEndpointSourceBundle
-        G X Configuration Position CurvaturePolynomial LocalOperator
-        OPECoefficient StressTensor Hilbert Hamiltonian Vacuum Algebra Event
-        Projection
-        {sequenceLimit = sequenceLimit}
-        limitLaws quotient division) →
-    (group : G) →
-  ReconstructedHamiltonianRouteSInputs
-    (Configuration → ℝ) Position ℝ Hilbert Vacuum Hamiltonian Algebra ℚ
-    (Endpoint.reconstruction bundle group)
-concreteEndpointToRouteSInputs bundle group = record
-  { correlationDecay = Endpoint.clusteringData bundle group
-  ; decayUsesReconstructedHamiltonian =
-      Endpoint.clusteringHamiltonianIsReconstructed bundle group
-  ; euclideanTimeAuthority = Endpoint.clusteringTimeAuthority bundle group
-  ; spectrumAuthority = Endpoint.clusteringSpectrumAuthority bundle group
-  }
-
-concreteEndpointGapCertificate :
-  ∀ {G X Configuration Position CurvaturePolynomial LocalOperator
-      OPECoefficient StressTensor Hilbert Hamiltonian Vacuum Algebra Event
-      Projection sequenceLimit limitLaws quotient division} →
-    (bundle :
-      Endpoint.ConcreteEndpointSourceBundle
-        G X Configuration Position CurvaturePolynomial LocalOperator
-        OPECoefficient StressTensor Hilbert Hamiltonian Vacuum Algebra Event
-        Projection
-        {sequenceLimit = sequenceLimit}
-        limitLaws quotient division) →
-    (group : G) →
-  Gap.PhysicalMassGapCertificate Hamiltonian ℚ
-concreteEndpointGapCertificate bundle group =
-  routeSPhysicalGapOnDecayHamiltonian
-    (concreteEndpointToRouteSInputs bundle group)
