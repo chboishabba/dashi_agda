@@ -5599,3 +5599,19 @@ identity uniformly through changing cutoffs, or provide the continuum and
 all-group quantifiers.  Those remain the required physical theorem rather
 than being inferred from the finite regression.
 
+### Cutoff-uniformity boundary control — 18 December 2026
+
+[`check_ym_cutoff_uniformity_boundary.py`](../../scripts/check_ym_cutoff_uniformity_boundary.py)
+now records the precise limitation of the finite route.  On one fixed strictly
+positive rational transfer kernel and one fixed source generator, the complete
+endpoint/interior insertion identity holds for every tested transfer length,
+while the conditional insertion response grows with that length (24 exact
+checks pass).  This is not a Yang--Mills counterexample.  It proves that the
+finite P.408 algebra and positivity alone do not entail a cutoff-uniform
+physical response bound.
+
+The remaining uniform estimate must therefore come from an actual
+source-specific localization/renormalization theorem on the changing Wilson
+carrier.  No finite regression or BIDI compiler can be promoted as that
+theorem.
+
