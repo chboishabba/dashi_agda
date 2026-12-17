@@ -5725,3 +5725,11 @@ absolute local bound, but does not prove that decay.  No global-TV surrogate
 or independent coarse measure may be substituted for this source-native
 quantity.
 
+The finite guard
+[`check_ym_native_centered_marginal.py`](../../scripts/check_ym_native_centered_marginal.py)
+replays this exact reduction on a fine carrier with an interacting spectator:
+six rational checks pass, including zero cross mass, constant-shift
+cancellation, the fine/bare partition cross factor, and a deliberately
+nonzero signed residual.  It is a finite algebra regression only; it supplies
+no cutoff-uniform tail or continuum estimate.
+
