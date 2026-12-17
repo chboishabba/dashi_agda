@@ -72,6 +72,11 @@ record RouteSBidiSharedMiddle
     tailAgreement :
       RouteSBidiForward.sameFamilyTailConvergence forward
       ≡ RouteSBidiBackward.sameFamilyTailConvergence backward
+    tailWitnessAgreement :
+      subst (λ tail → tail)
+        tailAgreement
+        (RouteSBidiForward.sameFamilyTailConvergenceWitness forward)
+      ≡ RouteSBidiBackward.sameFamilyTailConvergenceWitness backward
     transferSpectrumIdentification : Set₁
     transferSpectrumIdentificationWitness :
       transferSpectrumIdentification
@@ -114,10 +119,16 @@ routeSBidiSharedMiddle :
   (forward : RouteSBidiForward Carrier) →
   (backward : RouteSBidiBackward Carrier) →
   RouteSBidiForward.carrier forward ≡ RouteSBidiBackward.carrier backward →
-  RouteSBidiForward.sameFamilyTailConvergence forward
-    ≡ RouteSBidiBackward.sameFamilyTailConvergence backward →
+  (tailAgreement :
+    RouteSBidiForward.sameFamilyTailConvergence forward
+      ≡ RouteSBidiBackward.sameFamilyTailConvergence backward) →
+  subst (λ tail → tail)
+    tailAgreement
+    (RouteSBidiForward.sameFamilyTailConvergenceWitness forward)
+    ≡ RouteSBidiBackward.sameFamilyTailConvergenceWitness backward →
   RouteSBidiSharedMiddle forward backward
-routeSBidiSharedMiddle forward backward carrierAgreement tailAgreement = record
+routeSBidiSharedMiddle forward backward carrierAgreement tailAgreement
+    tailWitnessAgreement = record
   { RouteSBidiSharedMiddle.carrier =
       RouteSBidiForward.carrier forward
   ; RouteSBidiSharedMiddle.carrierAgreement = carrierAgreement
@@ -134,6 +145,7 @@ routeSBidiSharedMiddle forward backward carrierAgreement tailAgreement = record
   ; RouteSBidiSharedMiddle.sameFamilyTailWitness =
       RouteSBidiForward.sameFamilyTailConvergenceWitness forward
   ; RouteSBidiSharedMiddle.tailAgreement = tailAgreement
+  ; RouteSBidiSharedMiddle.tailWitnessAgreement = tailWitnessAgreement
   ; RouteSBidiSharedMiddle.transferSpectrumIdentification =
       RouteSBidiBackward.transferSpectrumIdentification backward
   ; RouteSBidiSharedMiddle.transferSpectrumIdentificationWitness =
@@ -169,24 +181,44 @@ backwardEdgeAcceptsSharedMiddle forward backward middle = record
   { RouteSBidiBackwardAcceptance.carrierMatches =
       sym (RouteSBidiSharedMiddle.carrierAgreement middle)
   ; RouteSBidiBackwardAcceptance.tailWitness =
-      subst (λ tail → tail)
-        (RouteSBidiSharedMiddle.tailAgreement middle)
-        (RouteSBidiSharedMiddle.sameFamilyTailWitness middle)
+      RouteSBidiBackward.sameFamilyTailConvergenceWitness backward
   ; RouteSBidiBackwardAcceptance.transferSpectrumWitness =
       RouteSBidiSharedMiddle.transferSpectrumIdentificationWitness middle
   }
+
+-- The endpoint projection exposes the same-witness equation itself.  This is
+-- useful to terminal consumers that need to rewrite a forward tail proof into
+-- the backward tail type without losing proof-object identity.
+routeSBidiTailWitnessAgreement :
+  ∀ {Carrier : Set₁}
+  (forward : RouteSBidiForward Carrier) →
+  (backward : RouteSBidiBackward Carrier) →
+  (middle : RouteSBidiSharedMiddle forward backward) →
+  subst (λ tail → tail)
+    (RouteSBidiSharedMiddle.tailAgreement middle)
+    (RouteSBidiSharedMiddle.sameFamilyTailWitness middle)
+    ≡ RouteSBidiBackward.sameFamilyTailConvergenceWitness backward
+routeSBidiTailWitnessAgreement forward backward middle =
+  RouteSBidiSharedMiddle.tailWitnessAgreement middle
 
 routeSBidiSharedMiddlePreservesCarrier :
   ∀ {Carrier : Set₁}
   (forward : RouteSBidiForward Carrier)
   (backward : RouteSBidiBackward Carrier) →
   RouteSBidiForward.carrier forward ≡ RouteSBidiBackward.carrier backward →
-  RouteSBidiForward.sameFamilyTailConvergence forward
-    ≡ RouteSBidiBackward.sameFamilyTailConvergence backward →
+  (tailAgreement :
+    RouteSBidiForward.sameFamilyTailConvergence forward
+      ≡ RouteSBidiBackward.sameFamilyTailConvergence backward) →
+  subst (λ tail → tail)
+    tailAgreement
+    (RouteSBidiForward.sameFamilyTailConvergenceWitness forward)
+    ≡ RouteSBidiBackward.sameFamilyTailConvergenceWitness backward →
   RouteSBidiSharedMiddle.carrier
-    (routeSBidiSharedMiddle forward backward carrierAgreement tailAgreement)
+    (routeSBidiSharedMiddle forward backward carrierAgreement tailAgreement
+      tailWitnessAgreement)
   ≡ RouteSBidiForward.carrier forward
-routeSBidiSharedMiddlePreservesCarrier forward backward carrierAgreement tailAgreement = refl
+routeSBidiSharedMiddlePreservesCarrier forward backward carrierAgreement
+    tailAgreement tailWitnessAgreement = refl
 
 routeSBidiSharedMiddleCompilerLevel : ProofLevel
 routeSBidiSharedMiddleCompilerLevel = machineChecked

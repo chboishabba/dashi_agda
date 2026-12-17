@@ -5330,3 +5330,15 @@ This repairs a genuine formal defect in the intermediate object.  It does not
 invent any of the three physical witnesses: the promotion flag remains false
 and the executable audit still reports the same three analytic gates open.
 
+### Same-witness tail equality repair — 18 December 2026
+
+The first witness-carrying repair still equated only the forward and backward
+tail proposition types.  That was insufficient for the stated same-witness
+BIDI invariant: two inhabitants of the same transported tail type could still
+be joined without an equality between those inhabitants.  The constructor now
+requires the transported forward tail proof to equal the backward tail proof,
+stores that equality in the shared middle, and returns the backward edge's own
+tail witness.  The module also exposes the equality as a rewrite theorem for
+terminal consumers.  This closes the proof-object identity at the junction
+while leaving the three physical analytic gates fail-closed.
+
