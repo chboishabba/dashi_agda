@@ -27,6 +27,8 @@ class ForwardEdge:
     same_carrier_expectation_triple_weld: bool
     uniform_cmp116_wilson_localization: bool
     same_family_tail_convergence: bool
+    real_carrier_expectation_tail: bool
+    literal_wilson_presentation: bool
 
 
 @dataclass(frozen=True)
@@ -54,6 +56,8 @@ class BidiMiddle:
     same_carrier_expectation_triple_weld: bool
     uniform_cmp116_wilson_localization: bool
     same_family_tail_convergence: bool
+    real_carrier_expectation_tail: bool
+    literal_wilson_presentation: bool
     os_transfer_spectrum_identification: bool
 
     @property
@@ -116,6 +120,8 @@ def reverse_solve(forward: ForwardEdge, backward: BackwardEdge) -> BidiMiddle:
             forward.same_family_tail_convergence
             and backward.same_family_tail_convergence
         ),
+        real_carrier_expectation_tail=forward.real_carrier_expectation_tail,
+        literal_wilson_presentation=forward.literal_wilson_presentation,
         os_transfer_spectrum_identification=(
             backward.same_h_transfer_spectrum_authority
             or (
@@ -136,6 +142,8 @@ def main() -> None:
         same_carrier_expectation_triple_weld=False,
         uniform_cmp116_wilson_localization=False,
         same_family_tail_convergence=False,
+        real_carrier_expectation_tail=True,
+        literal_wilson_presentation=False,
     )
     backward = BackwardEdge(
         same_family_tail_convergence=False,
@@ -187,17 +195,21 @@ def main() -> None:
         same_h_transfer_spectrum_authority=True,
     )
     compressed = reverse_solve(
-        ForwardEdge(True, True, True, True), same_h_authority
+        ForwardEdge(True, True, True, True, True, True), same_h_authority
     )
     assert compressed.os_transfer_spectrum_identification
     assert compressed.accepted
     print("PASS: one same-H OS authority can replace four duplicated H3 leaves")
+    assert middle.real_carrier_expectation_tail
+    assert not middle.literal_wilson_presentation
+    print("PASS: real pinned-carrier expectation tails are independent of Wilson presentation")
+    print("OPEN: literal Wilson presentation/provenance for the OS package")
 
     print("PASS: Route-S BIDI middle preserves all endpoint requirements")
     print("PASS: finite same-carrier receipt does not discharge analytic gates")
     print("OPEN: same-carrier rational/real expectation triple weld")
     print("OPEN: uniform CMP116/Wilson localization")
-    print("OPEN: same-family thermodynamic/continuum tail convergence")
+    print("OPEN: same-family tail convergence for the literal Wilson-presentation route")
     print("OPEN: one same-H OS transfer/spectrum authority (or its four explicit H3 fields)")
 
 

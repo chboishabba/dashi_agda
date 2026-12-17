@@ -5132,3 +5132,13 @@ bridge is needed.  The P3 obligation is the inhabitation of that existing
 same-family source bundle (or an equivalent same-H Wilson authority), not
 another terminal adapter.
 
+### Real-carrier expectation-tail reduction — 18 December 2026
+
+`CMP119RealSelectedExpectationLimits` was audited as an actual consumer.  Its
+three convergence fields are produced directly by the R278 carrier theorem;
+the Wilson presentation argument was phantom and unused in the proof body.
+It has been removed from that consumer.  This discharges the real-carrier
+expectation-tail sub-obligation on the actual pinned family.  The stronger
+singleton Wilson presentation remains separate physical provenance for the
+literal H2/OS package and is not silently claimed by this reduction.
+
