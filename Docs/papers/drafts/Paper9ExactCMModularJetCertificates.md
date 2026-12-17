@@ -1,5 +1,8 @@
 # Paper 9 — Exact CM derivative certificates from modular polynomial slices
 
+For a positive primitive triple with $a+b=c$, put $H^2=a^2+ab+b^2$ and $R=\operatorname{rad}(abc)$. The project 11 bound of Alpöge, Anonymous and Claude gives $(n+2)\deg M\ge -\log c-(n+1)\log K_n$ since $H\le c$. This external comparison concerns the logarithmic line alone. A CM jet certificate needs a separate evaluation map. [Proof and scope](../../proofs/SharedBitFrames.md).
+
+
 ### Portfolio pass 67 — 13 December 2026
 
 Actual ramified phase carrier has normalized cyclotomic trace norm sum(a²-ab+b²), and exact finite Fourier Parseval averaged over Galois embeddings. This is an exact rational arithmetic receiver on the selected D quotient, not the actual CM analytic gate, prime population admission or independent RH proof.

@@ -4,7 +4,7 @@ Keep the legacy transpose as the independent row comparator.
 """
 from random import Random
 from time import monotonic
-from check_monic_fm_fibres import Mixed,chart,shapes,nondegenerate,clean
+from check_monic_fm_fibres import Mixed,diff,chart,shapes,nondegenerate,clean
 from check_monic_fm_midpoint import Midpoint,odd_receiver,OddCancel
 from check_monic_fm_phase_tensor import PhaseTensor
 from check_monic_fm_pullback import Pullback

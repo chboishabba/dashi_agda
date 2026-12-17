@@ -1,5 +1,8 @@
 # Paper 8 Draft: Closure Grammar, Jordan-von Neumann Recovery, and Controlled Consumers
 
+On four labelled bits the three pairings share a global section by decoding to the same word. Each pair of partition modules has saturated sum by an incidence forest minor. Three parity modules can have index two in their saturation. The missing product direction is therefore a joint condition on the arithmetic model. [Proof and scope](../../proofs/SharedBitFrames.md).
+
+
 ### Portfolio pass 67 — 13 December 2026
 
 Actual cyclotomic trace norm is sum of Eisenstein pair norms a²-ab+b², invariant under phases and exact rational Fourier Parseval. Latest CORE/Leech report host22/22 and accepted cold boot, GPU blocked before commands by display manager; new 81-class payload/block and GLSL repair source-written, no physical performance or quality acceptance.

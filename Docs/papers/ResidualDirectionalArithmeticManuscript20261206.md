@@ -1,5 +1,8 @@
 # Residual-Preserving Directional Arithmetic: Antipodal Reconstruction, Contextual Completeness and Higher-Order Phase Transport
 
+For $x=b_1\oplus b_2$, $y=b_1\oplus b_3$, $w=b_2\oplus b_3$, the identity $w=x+y-2xy$ exhibits an integral reconstruction cost. At precision $2^d$ the equation alone leaves two choices for the product coordinate. Retaining $xy$ restores a primitive basis on the four joint cells. [Proof and scope](../proofs/SharedBitFrames.md).
+
+
 ### Portfolio pass 67 — 13 December 2026
 
 For actual phase z of order3^m and L=3^(m-1), normalized field trace tau(z^e) is 0 unless L divides e, then 1 or -1/2. Exact norm tau(c conjugate(c))=sum_j(a_j²-a_j b_j+b_j²). Literal ramified FFT Parseval holds in this rational norm by Galois-character permutation; no measured native cost.
