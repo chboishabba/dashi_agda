@@ -31,8 +31,10 @@ class ForwardEdge:
 @dataclass(frozen=True)
 class BackwardEdge:
     same_family_tail_convergence: bool
-    transfer_semigroup_matrix_element: bool
-    overlap_and_spectrum_completeness: bool
+    transfer_semigroup_realization: bool
+    exact_wilson_matrix_element: bool
+    selected_overlap_cyclicity: bool
+    physical_spectrum_completeness: bool
 
 
 @dataclass(frozen=True)
@@ -87,8 +89,10 @@ def reverse_solve(forward: ForwardEdge, backward: BackwardEdge) -> BidiMiddle:
             and backward.same_family_tail_convergence
         ),
         os_transfer_spectrum_identification=(
-            backward.transfer_semigroup_matrix_element
-            and backward.overlap_and_spectrum_completeness
+            backward.transfer_semigroup_realization
+            and backward.exact_wilson_matrix_element
+            and backward.selected_overlap_cyclicity
+            and backward.physical_spectrum_completeness
         ),
     )
 
@@ -103,8 +107,10 @@ def main() -> None:
     )
     backward = BackwardEdge(
         same_family_tail_convergence=False,
-        transfer_semigroup_matrix_element=False,
-        overlap_and_spectrum_completeness=False,
+        transfer_semigroup_realization=False,
+        exact_wilson_matrix_element=False,
+        selected_overlap_cyclicity=False,
+        physical_spectrum_completeness=False,
     )
     middle = reverse_solve(forward, backward)
 
@@ -122,15 +128,20 @@ def main() -> None:
         and backward.same_family_tail_convergence
     )
     assert middle.os_transfer_spectrum_identification == (
-        backward.transfer_semigroup_matrix_element
-        and backward.overlap_and_spectrum_completeness
+        backward.transfer_semigroup_realization
+        and backward.exact_wilson_matrix_element
+        and backward.selected_overlap_cyclicity
+        and backward.physical_spectrum_completeness
     )
 
     print("PASS: Route-S BIDI middle preserves all endpoint requirements")
     print("PASS: finite same-carrier receipt does not discharge analytic gates")
     print("OPEN: uniform CMP116/Wilson localization")
     print("OPEN: same-family thermodynamic/continuum tail convergence")
-    print("OPEN: OS transfer-spectrum identification")
+    print("OPEN: OS transfer semigroup realization")
+    print("OPEN: exact Wilson matrix-element identity")
+    print("OPEN: selected overlap/cyclicity")
+    print("OPEN: physical-sector spectrum completeness")
 
 
 if __name__ == "__main__":

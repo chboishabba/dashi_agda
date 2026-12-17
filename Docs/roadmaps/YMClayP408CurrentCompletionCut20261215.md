@@ -5014,3 +5014,11 @@ The parallel normalized marked-jet producer was repaired to carry the same
 selected-distance parameter, and its source-first caller now passes that exact
 metric as well.
 
+The backward coordinate is now audited at the actual H3 field granularity:
+the shared middle must contain (i) the OS transfer-semigroup realization,
+(ii) the exact Wilson matrix-element identity, (iii) selected overlap/cyclicity
+for the physical sector, and (iv) physical-sector spectrum completeness.  H2
+and H5 provide the reconstructed Hamiltonian and package plumbing, but
+`coreSameOSH3` remains an explicit field; none of those four premises is
+silently inherited from H2.
+
