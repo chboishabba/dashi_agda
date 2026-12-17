@@ -4629,6 +4629,29 @@ uniform-integrability certificate on the same selected family. Until that
 certificate is supplied, P2 remains conditional and the Clay flag remains
 false. The existing P.408 middle does not discharge this P2 obligation.
 
+### Selected-limit authority negative control — 18 December 2026
+
+The real CMP119 carrier has an additional semantic defect that the BIDI middle
+must not hide. `YangMillsFinitePhysicalMeasureLimitExact` defines the continuum
+expectation as `Seq.limit sequenceLimit finiteSequence`, while the canonical
+selected-convergence field is then discharged by `refl`. Since
+`RealSequenceLimitByVanishingError` supplies the limit operation as an
+authority and only constrains it when a vanishing error witness is provided,
+the finite Wilson family alone does not determine its continuum expectation.
+
+The exact negative control is
+[`check_ym_selected_limit_authority.py`](../../scripts/check_ym_selected_limit_authority.py):
+it holds every finite normalization, positivity, and reflection receipt fixed
+and constructs two legacy selected limits, `0` and `1`, both accepted by the
+reflexive convergence interface. A zero-error witness correctly rejects the
+false target `1`. This is a semantic non-implication, not a numerical issue.
+
+Accordingly, the same-family tail coordinate in the shared middle must be a
+physical target/error/vanishing witness for the actual changing-cutoff Wilson
+expectations (and their reflected products), not merely an arbitrary
+`Seq.limit` authority. This tightens P2's acceptance condition and identifies
+the exact repair surface without adding a new terminal adapter.
+
 ### P2 route correction — real CMP119 carrier
 
 The rational native/R445 interface is not the only P2 route. The repository's
