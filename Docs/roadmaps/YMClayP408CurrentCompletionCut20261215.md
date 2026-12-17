@@ -5121,3 +5121,19 @@ indexed Wilson family, while the three analytic gates remain explicit.  The
 executable route check remains
 [`scripts/check_ym_route_s_bidi_terminal_middle.py`](../../scripts/check_ym_route_s_bidi_terminal_middle.py).
 
+### Direct concrete-endpoint Route-S consumer — 18 December 2026
+
+`YMClayRouteSOSReconstructedHamiltonianGapExact.agda` now consumes the
+existing `ConcreteEndpointSourceBundle` directly.  The new
+`concreteEndpointToRouteSInputs` projection uses the bundle's own
+`clusteringData`, Euclidean-to-Hamiltonian authority, spectrum authority, and
+typed `clusteringHamiltonianIsReconstructed` equality; it does not introduce
+a second Hamiltonian or a new predicate.  `concreteEndpointGapCertificate`
+then invokes the existing Route-S OS compiler.
+
+This closes the backward representation path whenever the concrete source
+bundle is inhabited.  It does not manufacture that bundle: its physical
+clustering data and authorities remain the analytic source obligation.  The
+P3 gap is therefore the construction of the same-family source bundle (or an
+equivalent same-H Wilson authority), not another H3 adapter.
+
