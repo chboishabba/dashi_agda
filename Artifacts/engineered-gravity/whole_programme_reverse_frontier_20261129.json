@@ -1,0 +1,922 @@
+{
+  "schema": "engineered-gravity-whole-programme-reverse-frontier-v1",
+  "reference_head": "c53a2b1db987f51c0456952e71e4c25f6dd686a2",
+  "scope": "Reconciled all twelve manifest lanes and all 36 original unpaid endpoints; targeted source review, not exhaustive master/all PR search or full execution",
+  "reviewed_donor_heads": [
+    {
+      "pr": 1554,
+      "head": "adb00c674590351169dc769501c8e2d34f19cc4b",
+      "inspected": [
+        [
+          "scripts/check_hopf369_br56_tame_graph_energy.py",
+          "c5897f13118f993e89f91cb0776bb03c680f0a09",
+          "Derivative-paid graph energy conditional on actual trace/tame bounds"
+        ],
+        [
+          "scripts/check_hopf369_br76_adm_moving_energy_flux.py",
+          "6d80e88d7e917e8803240a0674e38737a29db1ac",
+          "Physical ADM wave normal flux with nonzero tilt"
+        ],
+        [
+          "scripts/check_hopf369_br305_sourced_subsidiary.py",
+          "4dc8e4b3cab9c10107a6fe1c3840ef6467634715",
+          "4/5D FLRW sourced harmonic subsidiary; not full PDE"
+        ]
+      ]
+    },
+    {
+      "pr": 1241,
+      "head": "219f7962b36f30342bb27935cfeaa2ecd82dd97d",
+      "inspected": [
+        [
+          "scripts/check_kk_source_matching_gate.py",
+          "b53ce453f76d7c6a3426485a0a168419de26e37f",
+          "Matter-frame weak-field source match gate; no Earth match"
+        ]
+      ]
+    },
+    {
+      "pr": 1527,
+      "head": "d19a9525968ec2fee92a6e3f73027df05396d497",
+      "scope": "PR changed-file inventory only; original F8 actual pair and capture owners reopened on #1547"
+    },
+    {
+      "pr": 1555,
+      "head": "be212eec07c0475117c8985f08fdd7a21e4907e7",
+      "scope": "PR metadata solar RMHD donor; no same-source transport established"
+    }
+  ],
+  "master": {
+    "verified": [
+      [
+        "scripts/check_kk_same_action_stress.py",
+        "edeaa4fe11313ad0611cb741883366f0ffa902c3"
+      ]
+    ],
+    "not_found": [
+      "scripts/check_engineered_gravity_g3_harmonic.py",
+      "five TOV second-order/master owners in prior W3.9 audit"
+    ],
+    "limit": "Targeted search and owner reads; all branches not exhaustively enumerated; connector call cap encountered."
+  },
+  "lanes": [
+    {
+      "lane": "A_shielding",
+      "original_owners": [
+        "scripts/check_kk_same_action_stress.py",
+        "scripts/check_engineered_gravity_reciprocal_action_shell.py",
+        "scripts/check_engineered_gravity_nonlinear_shell.py"
+      ],
+      "existing": "Reciprocal shell and signed inverse owned; actual dynamical material/support action and physical source/receiver unpaid.; W12.4 #1537 exact multiport access inverse conditional work-budget donor",
+      "reverse_completion": "Same-source physical susceptibility, stress, controller and Earth scalar/tensor interface; independent neutral receiver.; actual R,v,K and source/receiver calibration, no promotion from finite access cap.",
+      "original_unpaid": [
+        "physical material susceptibility and conserved stress",
+        "Earth source scalar/tensor junction",
+        "neutral clock/tide versus support and EM pickup"
+      ],
+      "unpaid_stages": [
+        "S0_source",
+        "S1_constraints",
+        "S4_receiver",
+        "S5_certification"
+      ],
+      "physical_paid": false,
+      "coarse_first": "actual common material/EM/support action and Earth match",
+      "coarse_receiver": "neutral clock/tide inverse",
+      "coarse_branch": "apparatus_same_action"
+    },
+    {
+      "lane": "B_bulk",
+      "original_owners": [
+        "scripts/check_engineered_gravity_hopf_axial_trajectory.py",
+        "scripts/check_engineered_gravity_g3_harmonic_receiver.py"
+      ],
+      "existing": "W12.1 global G3 seed, local Cauchy and causal horizontal/fibre receiver candidates.; W12.2 executable approximate original seed and analytic truncation bounds; W12.3 opt-in original finite-box seed integration written, unexecuted; W13.1 original owner history capture and same-metric observer source-written",
+      "reverse_completion": "Verify global seed and Cauchy argument; native contained slab, same-event receiver convergence; same-horizontal shortcut refused.; wire seed packet into literal evolution owner with discrete gauge and numerical/curvature residual verification; execute opt-in integration and actual numerical/curvature convergence.",
+      "original_unpaid": [
+        "original full spacetime same-event null path",
+        "constraint-compatible physical causal boundary",
+        "converged receiver with source backreaction"
+      ],
+      "unpaid_stages": [
+        "S1_constraints",
+        "S2_interface",
+        "S3_evolution",
+        "S4_receiver",
+        "S5_certification"
+      ],
+      "physical_paid": false,
+      "coarse_first": "Execute source-pinned original owner and shared receiver; inspect signed constraint residual and retained path. No new source model.",
+      "coarse_receiver": "same-event null and backreaction",
+      "coarse_branch": "G3_vacuum"
+    },
+    {
+      "lane": "C_radion",
+      "original_owners": [
+        "scripts/check_kk_casimir_bidi_consumer.py",
+        "scripts/check_kk_radion_spherical_match.py",
+        "scripts/check_engineered_gravity_source_receiver_inverse.py"
+      ],
+      "existing": "Radion/Casimir matter-frame owners; W11.11–13 separate completion controls.",
+      "reverse_completion": "Actual spectrum and source coupling, matched Earth, PPN/EM/clock/tide; no isometric lift compensation.",
+      "original_unpaid": [
+        "physical complete KK action and stabilized source",
+        "curved matched Earth/material configuration",
+        "fifth-force and clock/tide physical budgets"
+      ],
+      "unpaid_stages": [
+        "S0_source",
+        "S1_constraints",
+        "S4_receiver",
+        "S5_certification"
+      ],
+      "physical_paid": false,
+      "coarse_first": "vertical/transverse physical equations and genuine causal non-isometric sector; actual spectrum",
+      "coarse_receiver": "matched Earth and fifth force",
+      "coarse_branch": "KK_physical_alternative"
+    },
+    {
+      "lane": "D_active_stress_TOV",
+      "original_owners": [
+        "scripts/check_engineered_gravity_tov_material.py",
+        "scripts/check_tov_covariant_matter_hessian.py",
+        "scripts/check_tov_polar_ritz_search.py",
+        "scripts/check_tov_second_israel_shape.py",
+        "scripts/check_tov_two_face_canonical_second.py"
+      ],
+      "existing": "W10.7 radial, W11.8–13 moved material, constraints and reduced phase candidates; adverse witness retained.; W12.2 curved TT/conformal bulk ADM coefficient written; W12.5 local TOV regular singular wall selection conditional on reconstructed equations; W13.2 executed original bare/repaired radial short finite path and moving exterior comparator",
+      "reverse_completion": "Verify full ADM domain/AF boundary, gauge multiplier and weak-to-smooth coupled spectrum/trace; original radial and new action separate.; global ADM gauge/trace reconstruction to apply local lemma (general warp distinct).",
+      "original_unpaid": [
+        "second-order bulk Einstein Cauchy source and solution",
+        "GHY/corner and moving graph-domain Hessian",
+        "full free-metric nonlinear branch and physical receiver"
+      ],
+      "unpaid_stages": [
+        "S1_constraints",
+        "S2_interface",
+        "S3_evolution",
+        "S4_receiver",
+        "S5_certification"
+      ],
+      "physical_paid": false,
+      "coarse_first": "Verify global exact Cauchy/domain, time-time Israel and full physical matching; nonspherical physical mode independent.",
+      "coarse_receiver": "exterior mass/tide/clock",
+      "coarse_branch": "TOV_bare_or_repaired_distinct"
+    },
+    {
+      "lane": "E_coherent_OCT369",
+      "original_owners": [
+        "scripts/check_oct369_p024_dynamic_controller_ward.py",
+        "scripts/check_engineered_gravity_shell_compliance.py"
+      ],
+      "existing": "Effective controller Ward and compliance owned; microscopic same-state stress absent.; W12.4 #1537 exact multiport access inverse conditional work-budget donor",
+      "reverse_completion": "Actual microscopic Hamiltonian/current/stress, controller work, calibrated neutral receiver.; actual R,v,K and source/receiver calibration, no promotion from finite access cap.",
+      "original_unpaid": [
+        "same-state microscopic Hamiltonian/current/stress",
+        "Maxwell-metric-controller joint evolution",
+        "calibrated independent gravity discriminator"
+      ],
+      "unpaid_stages": [
+        "S0_source",
+        "S1_constraints",
+        "S3_evolution",
+        "S4_receiver",
+        "S5_certification"
+      ],
+      "physical_paid": false,
+      "coarse_first": "actual microscopic Hamiltonian/current/stress and support action",
+      "coarse_receiver": "independent neutral discriminator",
+      "coarse_branch": "apparatus_same_action"
+    },
+    {
+      "lane": "F_EM_GW",
+      "original_owners": [
+        "scripts/check_f8_quadratic_einstein.py",
+        "scripts/check_f8_full_pair_source.py"
+      ],
+      "existing": "Original F8 quadratic source and Maxwell work; G4 source distinct.; W12.3 continuum smoothness and exact FV centre high-graph obstruction; W12.4 original mode3 reverse source receiver implemented and uniform weak semidiscrete projection stability proof written; W12.5 written coupled CFL fully discrete homogeneous/forced source-projection stability; W13.2 original all-sector short-slab bulk packet samples",
+      "reverse_completion": "Actual emitter/support action, retarded full scalar/vector/TT and neutral receiver convergence.; actual weaker/local receiver norm for signed FV-vs-graph residual, not uniform high source graph norm.; execute pinned stage/96 production dual, prove actual pointwise receiver refinement and full stability; weak window is distinct.; separate CFL-safe original-source refinement identity, actual producer parity, homogeneous consistency and strong Weyl/causal-null.",
+      "original_unpaid": [
+        "original Maxwell/material source work and support",
+        "fully retarded sourced Einstein metric",
+        "static vs radiative neutral receiver"
+      ],
+      "unpaid_stages": [
+        "S0_source",
+        "S2_interface",
+        "S3_evolution",
+        "S4_receiver",
+        "S5_certification"
+      ],
+      "physical_paid": false,
+      "coarse_first": "Actual Maxwell/material emitter/support, full retarded compatible scalar/vector/TT and zero, same-clock receiver.",
+      "coarse_receiver": "same-clock curvature",
+      "coarse_branch": "original_em_source_to_F8_conditional"
+    },
+    {
+      "lane": "G_warp_junction",
+      "original_owners": [
+        "scripts/check_f8_gauss_israel_energy_weld.py",
+        "scripts/check_f8_two_level_israel_trace_closure.py",
+        "scripts/check_tov_two_face_canonical_second.py"
+      ],
+      "existing": "Israel/geometric trace and W11 moved source tests owned; general warp distinct.; W12.2 curved TT/conformal bulk ADM coefficient written; W12.5 local TOV regular singular wall selection conditional on reconstructed equations; W13.2 TOV moving two-face trace comparator donor",
+      "reverse_completion": "Actual moving physical source, uniform curved/glancing boundary and exterior observer; TOV curved bulk Hessian donor only.; global ADM gauge/trace reconstruction to apply local lemma (general warp distinct).",
+      "original_unpaid": [
+        "same-object physical moving source/geometry",
+        "uniform curved differentiated boundary/glancing estimate",
+        "global exterior observer and energy conditions"
+      ],
+      "unpaid_stages": [
+        "S0_source",
+        "S1_constraints",
+        "S2_interface",
+        "S3_evolution",
+        "S4_receiver",
+        "S5_certification"
+      ],
+      "physical_paid": false,
+      "coarse_first": "Actual distinct moving conserved source, full Israel/GHY and causal receiver; TOV is not general warp.",
+      "coarse_receiver": "exterior causal observer",
+      "coarse_branch": "declared_moving_worldtube"
+    },
+    {
+      "lane": "H_lift",
+      "original_owners": [
+        "scripts/check_engineered_gravity_source_receiver_inverse.py",
+        "scripts/check_engineered_gravity_l4_budget.py"
+      ],
+      "existing": "Signed inverse and source budgets exist.; W12.4 #1537 exact multiport access inverse conditional work-budget donor",
+      "reverse_completion": "Actual apparatus current/work/reaction, independent same-event neutral measurement and uncertainty.; actual R,v,K and source/receiver calibration, no promotion from finite access cap.",
+      "original_unpaid": [
+        "actual apparatus EM work/reaction",
+        "independent neutral free-fall/clock/tide",
+        "measured source/calibration uncertainty"
+      ],
+      "unpaid_stages": [
+        "S0_source",
+        "S4_receiver",
+        "S5_certification"
+      ],
+      "physical_paid": false,
+      "coarse_first": "actual apparatus work/reaction and source identity",
+      "coarse_receiver": "independent neutral free fall",
+      "coarse_branch": "apparatus_same_action"
+    },
+    {
+      "lane": "I_hybrid",
+      "original_owners": [
+        "scripts/check_engineered_gravity_shell_ward_hessian.py",
+        "scripts/check_engineered_gravity_shell_compliance.py",
+        "scripts/check_kk_same_action_stress.py"
+      ],
+      "existing": "Reciprocal Hessian, support Ward, compliance owned.; W12.4 #1537 exact multiport access inverse conditional work-budget donor",
+      "reverse_completion": "Dynamical orientation/support, uniform source branch, same-source Einstein response/work.; actual R,v,K and source/receiver calibration, no promotion from finite access cap.",
+      "original_unpaid": [
+        "physical same-source orientation/support",
+        "a posteriori continuum branch bound",
+        "Einstein observer and total work ledger"
+      ],
+      "unpaid_stages": [
+        "S0_source",
+        "S1_constraints",
+        "S3_evolution",
+        "S4_receiver",
+        "S5_certification"
+      ],
+      "physical_paid": false,
+      "coarse_first": "same action orientation/support and actual coupled branch",
+      "coarse_receiver": "work ledger and neutral curvature",
+      "coarse_branch": "apparatus_same_action"
+    },
+    {
+      "lane": "J_F8",
+      "original_owners": [
+        "scripts/run_f8_p0_integrated_local.py",
+        "scripts/check_f8_p0_original_same_clock_state.py",
+        "scripts/check_f8_quadratic_einstein.py"
+      ],
+      "existing": "Original full ordered source, graph and native same-clock runner/consumer owned.; W12.3 continuum smoothness and exact FV centre high-graph obstruction; W12.4 original mode3 reverse source receiver implemented and uniform weak semidiscrete projection stability proof written; W12.5 written coupled CFL fully discrete homogeneous/forced source-projection stability; W13.2 executed original all-sector short-slab bulk packet samples",
+      "reverse_completion": "Run pinned preflight/native/compare 96 signed; full constrained response incl zero; uniform bulk trace/curvature and causal-null.; actual weaker/local receiver norm for signed FV-vs-graph residual, not uniform high source graph norm.; execute pinned stage/96 production dual, prove actual pointwise receiver refinement and full stability; weak window is distinct.; separate CFL-safe original-source refinement identity, actual producer parity, homogeneous consistency and strong Weyl/causal-null.",
+      "original_unpaid": [
+        "original source-hash-pinned native same-time capture",
+        "full scalar/vector/TT Israel constrained response",
+        "96 signed receiver and causal-null continuum"
+      ],
+      "unpaid_stages": [
+        "S1_constraints",
+        "S2_interface",
+        "S3_evolution",
+        "S4_receiver",
+        "S5_certification"
+      ],
+      "physical_paid": false,
+      "coarse_first": "Connect full bulk and wall/controller source histories to existing retarded sectors, Bianchi/Israel and native same-clock receiver.",
+      "coarse_receiver": "96 signed original readouts and causal null",
+      "coarse_branch": "original_F8_effective"
+    },
+    {
+      "lane": "G3_vacuum",
+      "original_owners": [
+        "scripts/check_engineered_gravity_g3_harmonic.py",
+        "scripts/check_engineered_gravity_g3_harmonic_receiver.py"
+      ],
+      "existing": "W12.1 literal global Hopf seed, initial gauge/constraint and local physical Cauchy candidate, invariant receiver.; W12.2 executable approximate original seed and analytic truncation bounds; W12.3 opt-in original finite-box seed integration written, unexecuted; W13.1 original owner history capture and same-metric observer source-written",
+      "reverse_completion": "Independent analytic review; native validated causal slab, same-event curvature observer convergence.; wire seed packet into literal evolution owner with discrete gauge and numerical/curvature residual verification; execute opt-in integration and actual numerical/curvature convergence.",
+      "original_unpaid": [
+        "physical subsidiary constraints and boundary",
+        "same-event invariant matched observer",
+        "PDE continuation/convergence"
+      ],
+      "unpaid_stages": [
+        "S1_constraints",
+        "S2_interface",
+        "S3_evolution",
+        "S4_receiver",
+        "S5_certification"
+      ],
+      "physical_paid": false,
+      "coarse_first": "Execute source-pinned original owner and shared receiver; inspect signed constraint residual and retained path. No new source model.",
+      "coarse_receiver": "same-event curvature and continuum",
+      "coarse_branch": "G3_vacuum"
+    },
+    {
+      "lane": "G4_Einstein_RMHD",
+      "original_owners": [
+        "scripts/check_engineered_gravity_g3_harmonic.py",
+        "scripts/check_f8_material_momentum_frame_weld.py"
+      ],
+      "existing": "W12.1 original BR280 global York/Newton/primitive, stiff RMHD principal and local Cauchy route.; W12.2 executable approximate original seed and analytic truncation bounds; W12.3 opt-in original finite-box seed integration written, unexecuted; G4 original owners corrected, previous G3/F8 cross-lane donors retained in roadmap; W13.1 original owner history capture and same-metric observer source-written",
+      "reverse_completion": "Verify covariant extension, global seed residual/derivatives, nonlinear evolution/receiver convergence; shock entropy separate.; wire seed packet into literal evolution owner with discrete gauge and numerical/curvature residual verification; execute opt-in integration and actual numerical/curvature convergence.",
+      "original_unpaid": [
+        "York physical matter initial data",
+        "nonlinear coupled Einstein-RMHD energy/entropy",
+        "matched source-receiver convergence"
+      ],
+      "unpaid_stages": [
+        "S1_constraints",
+        "S2_interface",
+        "S3_evolution",
+        "S4_receiver",
+        "S5_certification"
+      ],
+      "physical_paid": false,
+      "coarse_first": "Execute source-pinned original owner and shared receiver; inspect signed constraint residual and retained path. No new source model.",
+      "coarse_receiver": "matched source/receiver and convergence",
+      "coarse_branch": "BR280_BR283_original"
+    }
+  ],
+  "shared_max_cut": [
+    {
+      "id": "P0_SOURCE_IDENTITY",
+      "owner": "original variational action plus explicit stress/current/support",
+      "necessary": "Same physical state and action produce stress, equations and boundary work; bare/repaired distinction is mandatory.",
+      "lanes": [
+        "A_shielding",
+        "C_radion",
+        "D_active_stress_TOV",
+        "E_coherent_OCT369",
+        "F_EM_GW",
+        "G_warp_junction",
+        "H_lift",
+        "I_hybrid",
+        "J_F8",
+        "G4_Einstein_RMHD"
+      ]
+    },
+    {
+      "id": "P0_CONSTRAINT_EVOLUTION",
+      "owner": "original harmonic/York, scalar/Euler, F8 and RMHD",
+      "necessary": "On-shell source divergence, reduced Einstein and subsidiary equations, gauge/constraint initial and incoming traces, actual continuation; no duplicate static algebra.",
+      "lanes": [
+        "B_bulk",
+        "D_active_stress_TOV",
+        "F_EM_GW",
+        "G_warp_junction",
+        "J_F8",
+        "G3_vacuum",
+        "G4_Einstein_RMHD"
+      ]
+    },
+    {
+      "id": "P0_BOUNDARY_GRAPH",
+      "owner": "original Israel, ADM flux, moving material and master owners",
+      "necessary": "Same-event induced metric and K, corner work, full incoming/outgoing characteristic law, source-specific graph energy and derivative control; fixed-radius symplectic does not equal moving energy.",
+      "lanes": [
+        "B_bulk",
+        "D_active_stress_TOV",
+        "G_warp_junction",
+        "J_F8",
+        "G3_vacuum",
+        "G4_Einstein_RMHD"
+      ]
+    },
+    {
+      "id": "P0_RECEIVER_INVERSE",
+      "owner": "original same-source receiver and signed native F8",
+      "necessary": "Same-clock metric and source hash, invariant neutral receiver plus independent null alternatives; exact obstruction is valid terminal result.",
+      "lanes": [
+        "A_shielding",
+        "B_bulk",
+        "C_radion",
+        "D_active_stress_TOV",
+        "E_coherent_OCT369",
+        "F_EM_GW",
+        "G_warp_junction",
+        "H_lift",
+        "I_hybrid",
+        "J_F8",
+        "G3_vacuum",
+        "G4_Einstein_RMHD"
+      ]
+    },
+    {
+      "id": "P0_ACCEPTANCE",
+      "owner": "local checkpointed runners and formal kernels",
+      "necessary": "Literal source execution, mesh/continuum estimates, actual source and receiver identity, independent empirical calibration when relevant; symbolic check is not physical closure.",
+      "lanes": [
+        "A_shielding",
+        "B_bulk",
+        "C_radion",
+        "D_active_stress_TOV",
+        "E_coherent_OCT369",
+        "F_EM_GW",
+        "G_warp_junction",
+        "H_lift",
+        "I_hybrid",
+        "J_F8",
+        "G3_vacuum",
+        "G4_Einstein_RMHD"
+      ]
+    }
+  ],
+  "w4_cut": {
+    "implemented": [
+      "check_tov_repaired_radial_action_weld.py",
+      "check_tov_material_coordinate_evolution.py",
+      "check_tov_repaired_static_graph_domain.py",
+      "check_tov_repaired_compatible_initial_data.py",
+      "check_tov_repaired_noether_receiver_closure.py"
+    ],
+    "next": "Construct higher-compatible fixed-label repaired radial evolution in the actual graph domain; parallel source/support and native F8 same-clock acceptance, G3/G4 source-specific subsidiary and exterior trace. No positive-effect requirement for a mathematically obstructed branch."
+  },
+  "unpaid_physical_count": 36,
+  "w9_recut": {
+    "reference_head": "0c2f7efb0b164a83126c456dd055c523b45aab3b",
+    "scope": "Written proof candidate; literal-source symbolic checker PASS, not analytic/kernel/native/physical acceptance; 36 original unpaid physical obligations preserved",
+    "roadmap": "Docs/roadmaps/EngineeredGravityWholeProgrammeGeometryClosure20261129.md",
+    "checker": "scripts/check_tov_prepared_global_radial_weld.py",
+    "checker_git_blob_sha1": "bb2dc8698ba6ef18f27a24ed3e555e6be432f658",
+    "donor_head_1554": "48230dcfc4cc3b2f096ac46fb91565af3840f5ab",
+    "prepared_radial": "All-order compatible data by mass IFT, regular annulus anchored-lapse comparison and gluing; general weighted data, long-time and global analytic matching not paid",
+    "linear_repaired": "Compact Friedrichs resolvent and analytic endpoint eigenmodes, not a nonlinear periodic theorem",
+    "remaining_shared": [
+      "W10 general weighted graph tame and continuation",
+      "W11 source-identical all-parity trace and action",
+      "W12 F8/G3/G4 causal full-source evolution and physical source/receiver welds",
+      "W13 literal/native/formal/physical acceptance"
+    ]
+  },
+  "w10_w11_recut": {
+    "reference_head": "16fb059066da455f76be77f1ae06b5c2d5c94fd8",
+    "roadmap": "Docs/roadmaps/EngineeredGravityWholeProgrammeGeometryClosure20261129.md",
+    "checkers": [
+      "scripts/check_tov_common_nonlinear_graph_energy.py",
+      "scripts/check_tov_analytic_vacuum_trace_range.py"
+    ],
+    "checker_git_blob_sha1": [
+      "a842b1f00c8cfea008abebfd02655bf5d57f5c5c",
+      "e5a0a865e1b104b70af3e5749f1b0de4ccf00ed2"
+    ],
+    "donor_1554": {
+      "head": "cc9c73dd99a898637e9abeb4e71be833f881d3f4",
+      "path": "scripts/check_hopf369_br336_339_action_boundary.py",
+      "blob": "8e12bda0c3ca0b182d006684b96badcda293652f",
+      "scope": "Maxwell metric variation and source split, light characteristic and Ward, not full RMHD"
+    },
+    "written": [
+      "conditional all-order nonlinear weighted graph a priori estimate with low norm criterion and no top lapse trace",
+      "analytic local all-parity vacuum trace range and normal subsidiary proof",
+      "conditional common nonspherical corner cancellation",
+      "flat linear smooth sideways refusal and causal trace symbol"
+    ],
+    "remaining": [
+      "low continuation norm closure and nonlinear compatible iteration",
+      "source-identical all-parity interior attainment and curved causal/glancing trace",
+      "W12 original full-band and physical sources",
+      "W13 independent acceptance"
+    ],
+    "physical_paid": false
+  },
+  "w10_w11_rh_recut": {
+    "reference_head": "f0e1283455f76df6644bdd44506995a2e65c6012",
+    "roadmap": "Docs/roadmaps/EngineeredGravityWholeProgrammeGeometryClosure20261129.md",
+    "checker": "scripts/check_tov_rh_harmonic_causal_weld.py",
+    "checker_git_blob_sha1": "b0605c4a0cb7e12725c5bc30cbbdf8d252fe9cac",
+    "rh_head": "f2398bfa5266191c81c7a90b44d30b2c6d68bc6c",
+    "written": [
+      "paired harmonic closed-domain spatial embedding",
+      "wall incompatible parity jet packet and W8 recurrence",
+      "actual curved fixed-wall passive resolvent",
+      "prescribed moving-wall master causal energy and conormal construction"
+    ],
+    "remaining": [
+      "mixed time-to-space graph estimates and wall trace packet closure",
+      "compatible nonlinear iteration and differences",
+      "actual interior physical/gauge/constraint trace and controlled causal master coupling",
+      "original F8/G3/G4 and physical source/receiver convergence",
+      "formal/native/physical acceptance"
+    ],
+    "physical_paid": false
+  },
+  "w10_5_recut": {
+    "reference_head": "b6d15581d743c05a95ac372d4e2ac0fb0e663674",
+    "roadmap": "Docs/roadmaps/EngineeredGravityWholeProgrammeGeometryClosure20261129.md",
+    "checker": "scripts/check_tov_mixed_volterra_continuation.py",
+    "checker_git_blob_sha1": "895b05dc5c1e56b3915b2fabc9b2f2f67c33a2e8",
+    "written": [
+      "scaled centre regular nonlinear source and isometric energy",
+      "weighted Volterra Lp mixed time-normal bootstrap for smooth admitted solutions",
+      "finite actual wall trace and jet packet",
+      "same-equation smooth weighted L2 difference estimate",
+      "conditional signed causal port residual and scattering graph"
+    ],
+    "remaining": [
+      "construct compatible approximants or direct common-domain existence, bound approximate defects and pass to limit",
+      "actual source-relative all-parity interior trace and causal coupling",
+      "original F8/G3/G4 and physical sources/receivers",
+      "formal/native/continuum/physical acceptance"
+    ],
+    "physical_paid": false
+  },
+  "w10_6_recut": {
+    "reference_head": "1b72fa50d5c9144fd00d96b9550d2f38d3f04309",
+    "roadmap": "Docs/roadmaps/EngineeredGravityWholeProgrammeGeometryClosure20261129.md",
+    "checker": "scripts/check_tov_compatible_germ_density.py",
+    "checker_git_blob_sha1": "6670978b0ca290a983b3fee76cfdc159ba478ac6",
+    "written": [
+      "finite endpoint time/normal jet matching using W8",
+      "smooth constrained initial-data density with exact scalar wall mass correction",
+      "local prepared gluing for each approximant",
+      "all-parity moved induced/extrinsic trace and first-jet reverse",
+      "material moved vacuum stress and linearized Gauss/Codazzi"
+    ],
+    "remaining": [
+      "uniform positive lifetime via direct compatible regularized evolution or finite-norm continuation theorem",
+      "approximate defects and common-domain limit",
+      "actual material/gauge trace attainment and causal exterior coupling",
+      "original F8/G3/G4 and physical source/receiver realization",
+      "formal/native/continuum/physical acceptance"
+    ],
+    "physical_paid": false
+  },
+  "w10_7_recut": {
+    "reference_head": "3ce1bf8be1ef4fe5ef5fac21fc7866df36584d86",
+    "roadmap": "Docs/roadmaps/EngineeredGravityWholeProgrammeGeometryClosure20261129.md",
+    "checker": "scripts/check_tov_common_domain_picard.py",
+    "checker_git_blob_sha1": "d121fca87cbc84975460b66675cbdaa6821dd632",
+    "written": [
+      "global fixed material chart and averaged radius reconstruction",
+      "closed first graph and frozen linear common-domain group candidate",
+      "uniform compatible smooth Picard lifespan, defect contraction and smooth limit candidate",
+      "exact original on-shell radius/mass defect recovery"
+    ],
+    "remaining": [
+      "independent verification of common-domain theorem and all-order regularity proof, formal/native execution",
+      "actual all-parity interior material/gauge trace and coupled causal exterior",
+      "original F8/G3/G4 and physical source/receiver realization",
+      "formal/native/continuum/physical acceptance"
+    ],
+    "physical_paid": false
+  },
+  "w11_7_recut": {
+    "reference_head": "f139a963b9fc3ace8ca485643f700d4c2f882ee6",
+    "roadmap": "Docs/roadmaps/EngineeredGravityWholeProgrammeGeometryClosure20261129.md",
+    "checker": "scripts/check_tov_all_parity_principal_transmission.py",
+    "checker_git_blob_sha1": "ac6125f9874d685518f3b75070e853affcb6b229",
+    "written": [
+      "static original all-parity block principal symbol and uniform normalized speeds",
+      "actual wall full-gradient coercivity and regular interior null-minor weighted Garding argument",
+      "rank-three material source residue and local normal slope chart",
+      "rank-ten common-gauge Israel/harmonic normal jet transmission",
+      "conditional no-delta Ward and global subsidiary"
+    ],
+    "remaining": [
+      "full moved material Hessian lower terms and three-residue evolution with uniform tangential/normal energy",
+      "actual common-gauge reduced coupled evolution, compatible initial constraints and trace attainment",
+      "master/gauge reconstruction, canonical moving coupling and nonlinear iteration",
+      "original F8/G3/G4 and physical source/receiver realization; formal/native/continuum/physical acceptance"
+    ],
+    "physical_paid": false
+  },
+  "w11_7_triadic_crosswalk": {
+    "reference_head": "437ca20e8a0bc1ec492b1b35870d1894af184363",
+    "checker": "scripts/check_tov_triadic_trace_6plus4.py",
+    "checker_git_blob_sha1": "318861e8983df3e9815d5fd81e15cd5d16ae8dd0",
+    "roadmap": "Docs/roadmaps/EngineeredGravityWholeProgrammeGeometryClosure20261129.md",
+    "scope": "Exact algebraic coordinate weld only; previous W11.8/9 PDE obligations remain",
+    "physical_paid": false
+  },
+  "w11_8_moved_surface_recut": {
+    "reference_head": "c95e6de403362e08112cb8c4f4fc6c544b243d4f",
+    "checker": "scripts/check_tov_moved_material_surface_symbol.py",
+    "checker_git_blob_sha1": "90c93bf2615e161d865e28de362edec3f25a7e01",
+    "roadmap": "Docs/roadmaps/EngineeredGravityWholeProgrammeGeometryClosure20261129.md",
+    "written": [
+      "fixed-label moved material Hessian including deformation determinant",
+      "actual linear fixed-metric normal residue variational chart",
+      "negative high-tangential-frequency surface-layer form candidate both actions"
+    ],
+    "remaining": [
+      "actual constrained Einstein correction and canonical energy of adverse layer",
+      "coupled regular boundary dispersion/trace attainment",
+      "if required distinct new action repair and all-mode verification",
+      "W12/13 source realization and independent acceptance"
+    ],
+    "physical_paid": false
+  },
+  "w11_10_conformal_surface_recut": {
+    "reference_head": "533515cc6d60249167e689da7f358092b17b7e02",
+    "checker": "scripts/check_tov_conformal_surface_reduction.py",
+    "checker_git_blob_sha1": "2f854c726281a1021dfb561a3d16e13235a74c5d",
+    "roadmap": "Docs/roadmaps/EngineeredGravityWholeProgrammeGeometryClosure20261129.md",
+    "written": [
+      "actual conformal linearized constraints and high-l inverse bound",
+      "single spherical harmonic adverse trial and static ADM mixed-energy correction candidate",
+      "non-pure-gauge strain and first residue compatibility candidate",
+      "frozen variational pencil and exact negative Rayleigh witnesses",
+      "same-action extended physical lift and correction-scale acceptance conditions"
+    ],
+    "remaining": [
+      "independent analytic review and nonlinear constraint family/all-order compatibility",
+      "actual coupled physical kinetic/symplectic operator and spectrum with causal exterior",
+      "original same-action KK/string physical lift or separately justified new source",
+      "W12/13 source realization and independent acceptance"
+    ],
+    "physical_paid": false
+  },
+  "w11_11_constraint_kk_surface_recut": {
+    "reference_head": "e8482596ae795f6a442254577e4bde41a172e455",
+    "checker": "scripts/check_tov_constraint_kk_surface_completion.py",
+    "checker_git_blob_sha1": "9040f5673d05a041bcc1eeceb1368852f8e5ebcd",
+    "roadmap": "Docs/roadmaps/EngineeredGravityWholeProgrammeGeometryClosure20261129.md",
+    "written": [
+      "nonlinear original time-symmetric constraint branch via global ground-state inverse and moving-support C1 map",
+      "stationary ADM mass second variation on the exact constraint branch candidate",
+      "global maximal York time-odd constraint lift and positive restricted kinetic energy",
+      "frozen surface negative isolated spectrum and regular residue candidate",
+      "explicit separate 5D compensated winding action and consistent inherited-sector negative control"
+    ],
+    "remaining": [
+      "independent analytic review and original all-order compatibility, reduced symplectic/kinetic operator",
+      "actual coupled curved angular spectrum, causal trace and physical phase-space evolution",
+      "non-isometric source-derived higher-dimensional completion or justified physical constraint, all original consumers",
+      "W12/13 source realization and independent acceptance"
+    ],
+    "physical_paid": false
+  },
+  "w11_12_reduced_phase_causal_repair_recut": {
+    "reference_head": "89ac7bd2a69a8547b9bddb49e8c2ad1d7397ebf7",
+    "checker": "scripts/check_tov_reduced_phase_causal_repair.py",
+    "checker_git_blob_sha1": "cad20ff9e434cb7ebb29bfc167b9d0e98be37dc0",
+    "roadmap": "Docs/roadmaps/EngineeredGravityWholeProgrammeGeometryClosure20261129.md",
+    "written": [
+      "full TT plus original even/odd constraint graphs and ADM symplectic pairing candidate",
+      "positive bounded reduced kinetic operator and fixed-ell coupled weak form/spectral candidate",
+      "exact universal rational profile negative throughout causal scalar repair interval",
+      "arbitrary local same-kinetic causal strain-only planar envelope",
+      "necessary kinetic allowance and simple clock sign discriminator"
+    ],
+    "remaining": [
+      "independent full ADM TT/lapse/boundary Hessian and gauge-domain verification",
+      "actual weak-to-smooth coupled eigenmode and causal exterior/physical quotient",
+      "genuine non-isometric source-derived physical lift or new inertia/stiffness action with all-field causality and source receivers",
+      "W12/13 source realization and independent acceptance"
+    ],
+    "physical_paid": false
+  },
+  "w11_13_boost_gradient_recut": {
+    "reference_head": "8fc12675d0f966b06cc742892d3414e512dcf450",
+    "checker": "scripts/check_tov_boost_strain_gradient_completion.py",
+    "checker_git_blob_sha1": "b1deb35c60c7cb3f50ac973c89d03432365fada5",
+    "roadmap": "Docs/roadmaps/EngineeredGravityWholeProgrammeGeometryClosure20261129.md",
+    "written": [
+      "general local Gram boost identity and stress-preserving symmetric-strain difference",
+      "same-stress healthy scalar admitted-slice obstruction",
+      "separate derivative-strain action and KK horizontal lift candidate",
+      "weighted planar high-k positive fixed-metric form and frozen dispersion",
+      "strict finite-propagation counterexample in repaired transverse frozen branch",
+      "planar TT ADM principal coefficient"
+    ],
+    "remaining": [
+      "actual curved ADM reduced Hessian/gauge and coupled eigenmode trace lift",
+      "genuine non-isometric causal physical constraint or propagating additional sector, not instantaneous derivative kinetic inversion",
+      "W12/13 original source realization and independent acceptance"
+    ],
+    "physical_paid": false
+  },
+  "w12_1_global_g3_g4_recut": {
+    "reference_head": "743613dff2f555f1f30f067d77c4827d085cc0a2",
+    "checker": "scripts/check_engineered_gravity_global_g3_g4.py",
+    "checker_git_blob_sha1": "41a7704dfffb1537a094dbee3a3e8446c439facf",
+    "roadmap": "Docs/roadmaps/EngineeredGravityWholeProgrammeGeometryClosure20261129.md",
+    "external_sources": [
+      {
+        "pr": 1554,
+        "head": "65222a9482532575578af355d48fc207149e87c5",
+        "path": "scripts/check_hopf369_br280_g4_york.py",
+        "blob": "337567e5b8857423f2a09a2ae55e03aca9c986e3"
+      },
+      {
+        "pr": 1554,
+        "head": "65222a9482532575578af355d48fc207149e87c5",
+        "path": "scripts/check_hopf369_br283_284_g4_coupled.py",
+        "blob": "a694b4895b40839b69ca1cc6a28e8b23ad73ff16"
+      }
+    ],
+    "written": [
+      "G3 global Volterra conformal seed",
+      "BR280 global York/Newton and primitive margins",
+      "barotropic ideal RMHD causal symmetrization including stiff limit",
+      "initial subsidiary and local Cauchy route",
+      "same-event Routh inverse and conditional convergence",
+      "all 12 lanes recut"
+    ],
+    "remaining": [
+      "independent analytic review and actual global seed enclosure/native evolution",
+      "causal receiver and continuation/convergence",
+      "parallel D/G and non-isometric completion, F8 native same clock, actual measured source lanes"
+    ],
+    "physical_paid": false
+  },
+  "w12_2_seed_curved_hessian_recut": {
+    "reference_head": "423304d785246b7cb9f5644bd7c36324b0aa556b",
+    "roadmap": "Docs/roadmaps/EngineeredGravityWholeProgrammeGeometryClosure20261129.md",
+    "checkers": [
+      {
+        "path": "scripts/check_engineered_gravity_global_seed_enclosure.py",
+        "blob": "0a72cf0a940540c94b09623f17fece1092e17e8b"
+      },
+      {
+        "path": "scripts/check_tov_curved_adm_tt_hessian.py",
+        "blob": "661570107881102c7674b7f70f9a0f93fc9400c9"
+      }
+    ],
+    "written": [
+      "compactified rational G3 global polynomial residual bound",
+      "G4 exact first Newton sup/gradient error and numerical full-space multipole evaluator",
+      "original storage and analytical harmonic initial gauge packets with grid export",
+      "general curved TT and conformal mixed bulk ADM Hessian",
+      "F8 existing quadratic source and hierarchy reused, uniform actual source trace remains"
+    ],
+    "remaining": [
+      "certify numerical evaluation, wire native initial seed consumer, actual PDE/curvature receiver",
+      "original ADM boundary/domain/gauge and smooth coupled eigenmode",
+      "F8 original source trace and same-clock native acceptance, genuine extra sector and measured lanes"
+    ],
+    "physical_paid": false
+  },
+  "w12_3_f8_graph_seed_bridge": {
+    "reference_head": "f1ed665d031ec7dd2642711eeadeef561c7df49c",
+    "roadmap": "Docs/roadmaps/EngineeredGravityWholeProgrammeGeometryClosure20261129.md",
+    "checker": "scripts/check_f8_original_radial_graph_projection.py",
+    "checker_git_blob_sha1": "cab227c05aa8987fc661a41cbfc441cd7f179db9",
+    "adapter": "scripts/run_engineered_gravity_global_seed_evolution.py",
+    "adapter_git_blob_sha1": "87e92d4e30a80b200a9650427433744563b781ed",
+    "donor_pr": 1554,
+    "donor_head": "65222a9482532575578af355d48fc207149e87c5",
+    "written": [
+      "exact original source smoothness all continuum orders",
+      "literal FV high-graph centre norm lower bound",
+      "graph-compatible comparison and signed residual",
+      "original G3/G4 opt-in finite comparator seed interfaces"
+    ],
+    "remaining": [
+      "original residual response and both-Weyl trace, same-clock native",
+      "execute seed adapters, certify actual numerical curvature and continuum/receiver",
+      "global ADM mode closure and higher-dimensional/physical lanes"
+    ],
+    "physical_paid": false
+  },
+  "w12_4_whole_receiver_reverse_recut": {
+    "reference_head": "4332b8df005f270cc17a2d1e111e42f21d7325c7",
+    "roadmap": "Docs/roadmaps/EngineeredGravityWholeProgrammeGeometryClosure20261129.md",
+    "checkers": [
+      {
+        "path": "scripts/check_f8_mode3_receiver_dual.py",
+        "blob": "8064462c1af446ef9ae848acf9452d416f813c34",
+        "status": "LOCAL_ALGEBRA_PASS"
+      },
+      {
+        "path": "scripts/check_f8_mode3_actual_receiver_dual.py",
+        "blob": "3d3bdb3656c3a33cc9ec2b90f58e50f126a79639",
+        "status": "SOURCE_WRITTEN_NOT_EXECUTED"
+      }
+    ],
+    "donor": {
+      "pr": 1537,
+      "head": "23bb67e876135cf761d674fa3caf9d835b9b916a",
+      "path": "scripts/solar_multiport_access_geometry.py",
+      "blob": "730106fe3ff49d784f0e0073fde60c1e6f541c57"
+    },
+    "written": [
+      "exact finite original mode3 three-stage source adjoint and original 96-row clock map",
+      "resumable pointwise residual sensitivity consumer",
+      "uniform weak wall trace and weak semidiscrete source projection response candidate",
+      "multiport work inverse donor attachment and all 36 proof gates recut"
+    ],
+    "remaining": [
+      "actual pinned stage parity, 96 production dual and original native sidecars",
+      "uniform full SSPRK3 stability and strong receiver/causal-null continuum",
+      "G3/G4 integration execution/curvature; original TOV physical mode/domain; genuine causal completion and measured sources"
+    ],
+    "physical_paid": false
+  },
+  "w12_5_coupled_cfl_wall_recut": {
+    "reference_head": "54d9079bed0185c241a1fcaa55e7ffca49447ced",
+    "roadmap": "Docs/roadmaps/EngineeredGravityWholeProgrammeGeometryClosure20261129.md",
+    "checkers": [
+      {
+        "path": "scripts/check_f8_mode3_coupled_cfl.py",
+        "blob": "ef4fe5ee98f89f26649d1cab988896c67bdc2822"
+      },
+      {
+        "path": "scripts/check_tov_wall_fuchsian_weld.py",
+        "blob": "fdf08220913f4c4e7a0eea4b3639052aa30419f0"
+      }
+    ],
+    "written": [
+      "unweighted equivalent energy and conservative coupled norm/CFL",
+      "nonautonomous RK3 product stability and exact discrete affine lift defects",
+      "fully discrete weak source-projection estimate under CFL",
+      "local three-flux regular singular branch selection"
+    ],
+    "remaining": [
+      "actual original stage parity and separate CFL-safe native refinement; homogeneous consistency and strong Weyl/causal null",
+      "TOV global ADM multiplier/domain and actual physical mode/Israel/exterior",
+      "G3/G4 adapter execution, genuine completion and measured lanes"
+    ],
+    "physical_paid": false
+  },
+  "w13_0_coarse_whole_system": {
+    "reference_head": "224bab185252c333221e60deb04f8cd472b99d88",
+    "roadmap": "Docs/roadmaps/EngineeredGravityWholeProgrammeGeometryClosure20261129.md",
+    "contract": "Artifacts/engineered-gravity/whole_system_coarse_source_fibres_20261201.json",
+    "checker": "scripts/check_engineered_gravity_coarse_action.py",
+    "checker_git_blob_sha1": "ae067612aef16871a2aebf4c5986e298f3bfed67",
+    "written": [
+      "same-action variation and transverse reverse lift criterion",
+      "typed source-indexed family with signed residuals and weakest authority",
+      "explicit integrated effective action, exact homogeneous constraints and evolution, physical stress receiver inverse",
+      "all twelve original coarse branch targets and priority reset"
+    ],
+    "remaining": [
+      "original branch-specific action/constraint/evolution/receiver inhabitation; no replacement with homogeneous example",
+      "actual calibrated apparatus and genuine higher-dimensional physical source",
+      "independent verification and original execution"
+    ],
+    "physical_paid": false
+  },
+  "w13_1_original_history_receiver": {
+    "reference_head": "879191be3320edc17ecbbb6ad838b481031720f3",
+    "roadmap": "Docs/roadmaps/EngineeredGravityWholeProgrammeGeometryClosure20261129.md",
+    "checker": "scripts/check_engineered_gravity_original_history_receiver.py",
+    "checker_git_blob_sha1": "0ddcf0ba76ab9d4c6c58a1e5ab8c83011400004e",
+    "written": [
+      "original G3/G4 optional capture",
+      "same metric interpolated geodesic and transported frame",
+      "signed grid-centre constraint and full observer phase history",
+      "source hash gate"
+    ],
+    "remaining": [
+      "execute actual original paths and inspect residuals",
+      "common physical tube, continuum and physical acceptance",
+      "remaining W13.0 original coarse source fibres"
+    ],
+    "physical_paid": false
+  },
+  "w13_2_original_radial_all_sector": {
+    "reference_head": "20a38dd78b9ffd7393d49afd795a5d009adeed7c",
+    "roadmap": "Docs/roadmaps/EngineeredGravityWholeProgrammeGeometryClosure20261129.md",
+    "checkers": [
+      {
+        "path": "scripts/check_tov_original_radial_history.py",
+        "blob": "3ce93aa4a12b17d7f3edf15f3f8c3316f7659a9b"
+      },
+      {
+        "path": "scripts/check_f8_original_all_sector_packet.py",
+        "blob": "8968f911e060f6ba5551bb82f7d253be38e670c9"
+      }
+    ],
+    "executed": [
+      "six radial original bare/repaired static and signed moving finite paths at two matched resolutions",
+      "six actual zero/nonzero all-sector bulk source packets at two resolutions"
+    ],
+    "remaining": [
+      "actual global radial constraints/Israel and physical observer; nonspherical mode",
+      "full F8 compatible bulk+wall retarded response and same clock",
+      "G3/G4 original integrated execution; C and apparatus original source attachments; G distinct moving source"
+    ],
+    "physical_paid": false
+  }
+}

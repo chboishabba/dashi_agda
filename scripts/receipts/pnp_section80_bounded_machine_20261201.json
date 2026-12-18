@@ -1,0 +1,17 @@
+{
+  "scope": "Exact campaign and Section65 original tape replay executed in connector JS runtime; bounded-window controls, no unrestricted magnification or native acceptance",
+  "donor": "e535b91b3ea969b25f48cfe150ac42138816199c",
+  "script": "3b36b7ad51d085d590be48a91b997785f2ad7edc",
+  "status": "PASS",
+  "graphs": 64,
+  "machines": 22,
+  "targetChecks": 2064,
+  "reps": 1389,
+  "addresses": 40543,
+  "maxStored": 16,
+  "maxGates": 210,
+  "originalRuns": 6116,
+  "originalRejects": 2726,
+  "macroReps": 76,
+  "sinks": 1309
+}

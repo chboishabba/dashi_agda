@@ -1,0 +1,64 @@
+{
+  "fixtures": 86,
+  "certs": 548,
+  "points": 39580,
+  "mutants": 548,
+  "spaces": 72,
+  "cosets": 1092,
+  "controls": [
+    {
+      "name": "pair AND parity",
+      "N": 2,
+      "certs": 1,
+      "rank": 2,
+      "patch": 2,
+      "terms": 1,
+      "degree": 2
+    },
+    {
+      "name": "pair AND parity",
+      "N": 4,
+      "certs": 6,
+      "rank": 3,
+      "patch": 2,
+      "terms": 2,
+      "degree": 2
+    },
+    {
+      "name": "pair AND parity",
+      "N": 8,
+      "certs": 120,
+      "rank": 5,
+      "patch": 2,
+      "terms": 4,
+      "degree": 2
+    },
+    {
+      "name": "pair AND parity",
+      "N": 16,
+      "certs": 2,
+      "rank": 9,
+      "patch": 2,
+      "terms": 8,
+      "degree": 2
+    },
+    {
+      "name": "pair AND parity",
+      "N": 32,
+      "certs": 2,
+      "rank": 17,
+      "patch": 2,
+      "terms": 16,
+      "degree": 2
+    },
+    {
+      "name": "pair AND parity",
+      "N": 64,
+      "certs": 2,
+      "rank": 33,
+      "patch": 2,
+      "terms": 32,
+      "degree": 2
+    }
+  ]
+}

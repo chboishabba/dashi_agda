@@ -1,0 +1,79 @@
+{
+  "scope": "NORMALIZED_DIFFERENTIAL_FLUX_RIBBONS_NOT_EARTH_CALIBRATION",
+  "solver_blob": "f8632987f6915cc5bd5c157bbbca50bd23dd0037",
+  "viewer_blob": "b7752a756ffdd5ac9d006f4ff55dcaf054b42dea",
+  "refinement_blob": "6706341dceca621ae16f4f4641be8d7a85c4f1e5",
+  "donor_shell_blob": "13daf2bed085414df0ab890f69c0d13a471ca527",
+  "vertices": 1026,
+  "faces": 2048,
+  "ribbons": 1112,
+  "frequency_sweep": {
+    "count": 25,
+    "omega": "0 and 24 geometric points 0.08 to 5",
+    "cases": 50,
+    "max_ledger": 8.491471414906471e-16,
+    "max_continuity": 2.0736363540820907e-15,
+    "max_independent_line_quadrature_residual": 2.236166980751353e-19,
+    "peak_sampled_line_loss": {
+      "omega": 3.489848103266449,
+      "baseline": 0.0008031745713511936,
+      "variant": 0.0009355243893955762
+    }
+  },
+  "omega_1": {
+    "baseline": {
+      "source_work": 1.8186137774308933,
+      "source_loss": 1.6548724964362176,
+      "sheet_loss": 0.16326263521642434,
+      "line_loss": 0.00047864577825142856,
+      "mid_signed": -2.2246284069098784e-19
+    },
+    "variant": {
+      "source_work": 1.8034211583148974,
+      "source_loss": 1.6301218404784046,
+      "sheet_loss": 0.17273395063984875,
+      "line_loss": 0.0005653671966443091,
+      "mid_signed": 0.00003198261509225317
+    }
+  },
+  "refinement": {
+    "levels": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "ribbons": [
+      40,
+      232,
+      1112,
+      4812
+    ],
+    "area_metric_variant_mid": [
+      0.00022918614259203712,
+      0.00008847687802106317,
+      0.00003198261509225317,
+      0.000008842377060615747
+    ],
+    "gradient_metric_variant_mid": [
+      0.0008956039187353465,
+      0.0013516488343063749,
+      0.0015543625482890761,
+      0.0016369499672727055
+    ],
+    "area_metric_variant_line_loss": [
+      0.003629574980418827,
+      0.0008005947987270777,
+      0.0005653671966443091,
+      0.0001632544747817891
+    ],
+    "gradient_metric_variant_line_loss": [
+      0.01005829696404928,
+      0.009357495198055874,
+      0.0220724502740628,
+      0.02481725589622282
+    ],
+    "verdict": "area weights weaken coupling under refinement; gradient weights not certified continuum quadrature; no physical inference"
+  },
+  "physical_admission": false
+}

@@ -1,0 +1,131 @@
+{
+  "scope": "INERTIAL_PATH_REFERENCE_NOT_PHYSICAL_ADMISSION",
+  "initial_head": "f24c7f9f6235b344f377d76ab504745b2931e948",
+  "solver": {
+    "commit": "ac7d093c393d2fb6933fd94eee5cbe7854c4ab0f",
+    "blob": "acdc1994946cfc833109269c4f095329f8c794b2"
+  },
+  "local_test": {
+    "commit": "c2a85404d82b8233e2f95e02bd3c6f0e9b8d9c58",
+    "blob": "a132053ae8ed8c411c09390e088fad7cc0a50503"
+  },
+  "global_test": {
+    "commit": "8e3c5e4fb188a89649854ca7fdc363d11076f35b",
+    "blob": "358a493ba57ad4e64b5c47f249c993735e7dca31"
+  },
+  "formal": {
+    "commit": "635d7c196c00fa8e97bebc7b9d20686a25432780",
+    "kernel_executed": false
+  },
+  "inputs": {
+    "mapping_sha256": "9e3ca77b5754618a66080e28b5ddfb949e8a97ea04b22208b93a0b93c701ea68",
+    "profile_blob": "2c2a78dd99f18eec06f6d72725b488615eb585d9",
+    "local_extracted_donor_blobs": {
+      "causal": "60c6ae62cee2ebe78d8f78406a024ed870db0300",
+      "path": "18844fc8c00fe0d4fd04bb29fa47c68666e40ecb",
+      "multifluid": "c23d0325e58c9ec8db7fe449d9fc6a58f803cff8",
+      "transport": "35904303ab0e2b6e1fd336ca6a8c2d518f2f67b0",
+      "fixture": "a00e639a24d356f6be93601b29bc9dacf2c3e366"
+    },
+    "note": "Extracted/reconstructed original function bodies with equivalent angular vector basis from path harmonics, not exact full donor module replay. Cached P0.28 field-line geometry, not fresh quadrature."
+  },
+  "local": {
+    "checks": 548,
+    "steps": 64,
+    "vertices": 21,
+    "edges": 35,
+    "rows": [
+      {
+        "lmax": 1,
+        "states": 258,
+        "weak_modes": 6,
+        "steps": 16,
+        "max_relative_step_energy": 1.801825613232779e-13,
+        "max_relative_step_gauss": 1.5430164611470014e-9
+      },
+      {
+        "lmax": 2,
+        "states": 373,
+        "weak_modes": 16,
+        "steps": 16,
+        "max_relative_step_energy": 7.111653413083195e-14,
+        "max_relative_step_gauss": 2.008488110757643e-9
+      },
+      {
+        "lmax": 3,
+        "states": 534,
+        "weak_modes": 30,
+        "steps": 16,
+        "max_relative_step_energy": 1.4569665461516871e-13,
+        "max_relative_step_gauss": 1.436282791821165e-9
+      },
+      {
+        "lmax": 5,
+        "states": 994,
+        "weak_modes": 70,
+        "steps": 16,
+        "max_relative_step_energy": 2.4749081259442838e-12,
+        "max_relative_step_gauss": 4.09231170563026e-9
+      }
+    ],
+    "max_energy_abs": 1.0921369025114194e-23,
+    "max_energy_relative": 2.4749081259442838e-12,
+    "max_gauss_abs": 2.896824158632952e-19,
+    "max_gauss_relative": 4.09231170563026e-9,
+    "max_force_work_abs": 5.169878828456423e-26,
+    "max_current_abs": 3.3094510830414053e-20,
+    "max_momentum_remap_abs": 1.1024334759853419e-23,
+    "max_history_relative": 3.70332579513682e-16
+  },
+  "global": {
+    "states": 19981,
+    "field_states": 19792,
+    "velocity_states": 189,
+    "labels": 43,
+    "weak_modes": 15,
+    "steps": 16,
+    "histories": [
+      {
+        "initial_velocity": false,
+        "steps": 8,
+        "history_relative_error": 2.152654182477411e-16,
+        "max_relative_energy": 7.709636087064952e-12,
+        "max_relative_gauss": 8.993459077581547e-9,
+        "max_energy_abs": 9.004676839142322e-24,
+        "max_gauss_abs": 1.632697202984587e-19
+      },
+      {
+        "initial_velocity": true,
+        "steps": 8,
+        "history_relative_error": 2.649513489928123e-16,
+        "max_relative_energy": 9.586000815966637e-14,
+        "max_relative_gauss": 2.562636621231558e-9,
+        "max_energy_abs": 5.2555301901016995e-24,
+        "max_gauss_abs": 2.3802695410313043e-19
+      }
+    ]
+  },
+  "static_limit": {
+    "scope": "Frozen neutral, zero-B charged drag, no physical coefficient admission",
+    "off_diagonal_frobenius_fraction": 0.48510070231768593,
+    "omega": [
+      1000,
+      100,
+      10
+    ],
+    "relative_errors": [
+      0.09950371902099892,
+      0.009999500037496877,
+      0.0009999995000003752
+    ]
+  },
+  "limits": [
+    "80 source-free steps; no useful load, forcing, pressure, reactions, physical coefficient calibration or restoration.",
+    "Face areas, volume, masses, charges, fixed B and collisions manufactured; path tangents and Maxwell assembly reference geometry only.",
+    "Selected weak gradient moments and background charge ledger, not full Gauss constraints or continuum.",
+    "Mixed absolute-relative floating diagnostic, not certified interval bounds.",
+    "Momentum conserved during conservative remap, not a global mechanical momentum conservation claim under prescribed background B.",
+    "New three exact Git blobs verified; no full checkout, CI or Agda kernel. Earlier impressed-current regression remains unrun."
+  ],
+  "physical_admission": false
+}

@@ -1,0 +1,3 @@
+# Ownership and migration
+
+This standalone Rust experimental/reference engine belongs to the DASHI Sudoku formal-and-bridge lane, not SensibLaw. Migrated from the superseded unmerged SLR PR #88 at a4642565522f8ee3cd5c08140b399ecedf4671f2. All 16 original source files are imported unchanged in this commit; their historical commits remain recoverable at https://github.com/chboishabba/slr/tree/a4642565522f8ee3cd5c08140b399ecedf4671f2/crates/sl-sudoku . No unrelated SLR source is migrated or changed. The proof owner is dashi_agda PR #1583. No dependency on SLR is permitted. No compiler acceptance is implied by the move.

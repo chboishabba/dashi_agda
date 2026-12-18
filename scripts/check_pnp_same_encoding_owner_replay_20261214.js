@@ -1,0 +1,7 @@
+'use strict';
+// Johl Brown / DASHI, agent-assisted. Reproduce original same-encoding owner requirement contraction.
+const G=require('./check_pnp_bidi_partition_synthesis_20261214.js'),J=require('./check_pnp_collective_anchored_demand_20261214.js'),ret=require('./receipts/pnp_collective_retained_escape_20261214.json').results,prior=require('./receipts/pnp_bidi_owner_pair_pull3_20261214.json').results,closed=require('./receipts/pnp_bidi_closed_owner_pair_20261214.json').results;
+function replay(){
+ let results=[];G.wideCampaign({},0,(n,C,_,o)=>{if(n===192&&C.length===576&&o.seed<=370){let q=ret.find(x=>x.seed===o.seed).closure.queue;for(let L of [8,10,12])for(let i=0;i<q.length;i++){let a=prior.find(x=>x.seed===o.seed&&x.i===i&&x.L===L),b=closed.find(x=>x.seed===o.seed&&x.i===i&&x.L===L),row={seed:o.seed,i,L,modes:{}};for(let m of ["pairDomain","pairPull3","closedPair"]){let z=J.anchored(n,C,q[i].P,L,1000000,m),p=m==="closedPair"?b[m]:a[m];if(z.status!==p.status||z.work!==p.work)throw Error("prior replay "+m+" "+JSON.stringify({seed:o.seed,i,L,status:z.status,work:z.work,priorStatus:p.status,priorWork:p.work}));row.modes[m]=z}results.push(row)}}return {}});return results
+}
+module.exports={replay};if(require.main===module)console.log(JSON.stringify({tests:Object.fromEntries(['base','bitDomain','pairDomain','anti2','anti3','anti4','pairPull3','closedPair'].map(m=>[m,J.campaign(m)])),results:replay()}));

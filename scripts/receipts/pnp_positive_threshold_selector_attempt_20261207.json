@@ -1,0 +1,123 @@
+{
+  "source": "296d009c8dfa4007b98790b448620e3a33eae558",
+  "index": "hierarchical",
+  "q": "[\"sub\",\"chain/decodeBridge/start\",0]",
+  "h": 44563,
+  "t": 10544696385,
+  "cursor": 2,
+  "extent": 103790,
+  "dispatch": 4048370,
+  "lookups": 18337320,
+  "skips": 10540648015,
+  "shifts": 0,
+  "work": {
+    "cellReads": 82486673,
+    "cellWrites": 1945102,
+    "indexUpdates": 3890204,
+    "blockTests": 1255364,
+    "symbolTests": 16847496,
+    "cacheHits": 171527,
+    "blockSkips": 82045465,
+    "skippedCells": 10467623020,
+    "treeUpdates": 6988097,
+    "treeTests": 9960500
+  },
+  "mode": "success",
+  "reads": [
+    {
+      "h": 1,
+      "t": 3219,
+      "cursor": 2,
+      "view": [
+        "D:W/H",
+        "D:W/0",
+        "D:W/e",
+        "D:W/S",
+        "D:W/e",
+        "D:W/old",
+        "D:W/c:o",
+        "D:W/c:e",
+        "D:W/end"
+      ]
+    }
+  ],
+  "stages": [
+    {
+      "name": "outer/base/A/",
+      "q": "chain/outer/base/A/exec/0",
+      "h": 10,
+      "t": 4434,
+      "cursor": 2,
+      "update": 1
+    },
+    {
+      "name": "outer/base/D/",
+      "q": "chain/outer/base/D/g/exec/0",
+      "h": 588,
+      "t": 787661,
+      "cursor": 2,
+      "update": 1
+    },
+    {
+      "name": "outer/base/B/",
+      "q": "chain/outer/base/B/start",
+      "h": 3462,
+      "t": 13341929,
+      "cursor": 2,
+      "update": 1
+    },
+    {
+      "name": "outer/base/T/",
+      "q": "chain/outer/base/T/exec/0",
+      "h": 7972,
+      "t": 44182905,
+      "cursor": 2,
+      "update": 1
+    },
+    {
+      "name": "outer/base/J/",
+      "q": "chain/outer/base/J/exec/0",
+      "h": 14555,
+      "t": 140431720,
+      "cursor": 2,
+      "update": 1
+    },
+    {
+      "name": "outer/outer/",
+      "q": "chain/outer/outer/scanO",
+      "h": 14555,
+      "t": 255913519,
+      "cursor": 2,
+      "update": 1
+    },
+    {
+      "name": "outer/sel/",
+      "q": "chain/outer/sel/init",
+      "h": 44556,
+      "t": 1185852620,
+      "cursor": 2,
+      "update": 1
+    },
+    {
+      "name": "decodeBridge/",
+      "q": "chain/decodeBridge/start",
+      "h": 44563,
+      "t": 10544696385,
+      "cursor": 2,
+      "update": 1
+    }
+  ],
+  "fixture": {
+    "n": 1,
+    "s": 1,
+    "b": 101,
+    "word": [
+      0,
+      1
+    ],
+    "synthetic": true
+  },
+  "checked": 0,
+  "complete": false,
+  "bounded": false
+}

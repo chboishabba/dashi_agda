@@ -1,0 +1,23 @@
+@startuml
+title Exact root-grade pushforward and original certificate replay
+skinparam monochrome true
+rectangle "Nonzero grade orbit\na -> 5a -> 25a -> 0 (mod 125)" as A
+rectangle "Cancel filtered pairs\nK^3=0; inverse=-(I+K+K^2)" as K
+rectangle "Retain grade zero and low filtration" as L
+rectangle "Original source cycle" as S
+rectangle "Shared mixed precision equations\nCorrected chain projection" as R
+rectangle "Original marked demand" as T
+rectangle "Member: restore eliminated boundary" as W
+rectangle "Nonmember: subtract source-cycle charge" as N
+rectangle "Replay all original constraints\nUnverified or resource limit = unresolved" as O
+A --> K
+A --> L
+K --> R
+L --> R
+S <--> R
+R <--> T
+R --> W
+R --> N
+W --> O
+N --> O
+@enduml

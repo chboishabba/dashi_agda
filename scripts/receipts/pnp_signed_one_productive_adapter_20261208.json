@@ -1,0 +1,114 @@
+{
+  "source": "75c54a8c052c03309770d631d68d35c5cdc85ac3",
+  "logicalMeters": true,
+  "data": [
+    {
+      "n": 64,
+      "label": "planted-signed-one",
+      "adapter": "WITNESS",
+      "work": 43811,
+      "affineFactor": {
+        "status": "WITNESS",
+        "work": 414014
+      },
+      "walk": {
+        "status": "WITNESS",
+        "work": 16195
+      },
+      "productive": {
+        "status": "UNKNOWN",
+        "work": 999999
+      }
+    },
+    {
+      "n": 96,
+      "label": "planted-signed-one",
+      "adapter": "WITNESS",
+      "work": 106263,
+      "affineFactor": {
+        "status": "WITNESS",
+        "work": 973850
+      },
+      "walk": {
+        "status": "WITNESS",
+        "work": 28814
+      },
+      "productive": {
+        "status": "UNKNOWN",
+        "work": 999999
+      }
+    },
+    {
+      "n": 128,
+      "label": "planted-signed-one",
+      "adapter": "WITNESS",
+      "work": 178089,
+      "affineFactor": {
+        "status": "UNKNOWN",
+        "work": 999980
+      },
+      "walk": {
+        "status": "WITNESS",
+        "work": 38838
+      },
+      "productive": {
+        "status": "UNKNOWN",
+        "work": 999999
+      }
+    },
+    {
+      "n": 160,
+      "label": "planted-signed-one",
+      "adapter": "WITNESS",
+      "work": 299124,
+      "affineFactor": {
+        "status": "UNKNOWN",
+        "work": 999984
+      },
+      "walk": {
+        "status": "WITNESS",
+        "work": 51803
+      },
+      "productive": {
+        "status": "UNKNOWN",
+        "work": 999999
+      }
+    },
+    {
+      "n": 24,
+      "label": "planted-general-3CNF",
+      "adapter": "UNKNOWN",
+      "work": 3752,
+      "affineFactor": {
+        "status": "WITNESS",
+        "work": 519957
+      },
+      "walk": {
+        "status": "WITNESS",
+        "work": 3033
+      },
+      "productive": {
+        "status": "UNKNOWN",
+        "work": 999999
+      }
+    },
+    {
+      "n": 32,
+      "label": "planted-general-3CNF",
+      "adapter": "UNKNOWN",
+      "work": 5000,
+      "affineFactor": {
+        "status": "UNKNOWN",
+        "work": 999986
+      },
+      "walk": {
+        "status": "WITNESS",
+        "work": 6294
+      },
+      "productive": {
+        "status": "UNKNOWN",
+        "work": 999999
+      }
+    }
+  ]
+}

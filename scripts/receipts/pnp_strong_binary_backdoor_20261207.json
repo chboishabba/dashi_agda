@@ -1,0 +1,49 @@
+{
+  "source": "a8df5e1c4a98f7a1a16cc9578c577752bbd863c1",
+  "status": "PASS",
+  "scope": "bounded original one-defect acquisition, complete finite candidates on fixtures, parameterized guarantee only; not uniform polynomial SAT",
+  "cases": 224,
+  "positive": 50,
+  "negative": 174,
+  "points": 8128,
+  "maxWidth": 3,
+  "maxCandidates": 8,
+  "refusals": 224,
+  "rows": [
+    {
+      "n": 8,
+      "width": 1,
+      "candidates": 2,
+      "work": 1772,
+      "liftedWork": 6381
+    },
+    {
+      "n": 16,
+      "width": 1,
+      "candidates": 2,
+      "work": 6124,
+      "liftedWork": 26837
+    },
+    {
+      "n": 32,
+      "width": 1,
+      "candidates": 2,
+      "work": 22124,
+      "liftedWork": 109605
+    },
+    {
+      "n": 64,
+      "width": 1,
+      "candidates": 2,
+      "work": 83308,
+      "liftedWork": 442565
+    },
+    {
+      "n": 128,
+      "width": 1,
+      "candidates": 2,
+      "work": 322412,
+      "liftedWork": 1778181
+    }
+  ]
+}

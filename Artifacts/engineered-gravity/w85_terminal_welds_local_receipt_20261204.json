@@ -1,0 +1,28 @@
+{
+  "angular": {
+    "rr": "exact_zero",
+    "K_derivative": "exact_zero",
+    "pressure_defect_multiplier": 2,
+    "W75_forcing": "exact_zero",
+    "stationary_only": true
+  },
+  "transient": {
+    "radius_m": "69/500",
+    "mu_per_m": "16/11",
+    "aperture_radius_m": "1/100",
+    "duration_s": "55/2",
+    "dual": [
+      "-10275473/1000000000",
+      "1",
+      "-1102818551/5000000000"
+    ],
+    "modes": 24,
+    "tail_upper": 1.0497103818769211e-39,
+    "dual_gram_upper": 3.048816363428542e-08,
+    "window_correction": 7.40094694712684e-16,
+    "static_lower_J_integer": "1736058255658688",
+    "transient_sup_energy_lower_J_integer": "1736058255643971",
+    "physical_admission": false
+  },
+  "physical_admission": false
+}

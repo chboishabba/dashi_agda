@@ -1,0 +1,12 @@
+{
+  "sources": 250,
+  "subsets": 879368,
+  "queries": 1000,
+  "phaseRefusals": 792,
+  "phaseWitnesses": 208,
+  "exactNodes": 351,
+  "exactResolutions": 184,
+  "integralCertificates": 138,
+  "restores": 250,
+  "tamper": 1
+}

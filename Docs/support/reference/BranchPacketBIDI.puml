@@ -1,0 +1,20 @@
+@startuml
+title Original branch geometry and exact retained charges
+skinparam monochrome true
+rectangle "Prime 3: original 369 pants path" as T
+rectangle "Append zero digit: monomial inclusion" as I
+rectangle "Two complementary branches\nExact minimum defect" as D
+rectangle "Prime 5: midpoint phase packet" as P
+rectangle "Endpoint shift with exp(L) wrap" as W
+rectangle "Zero moments can acquire a nonzero boundary" as B
+rectangle "Direct phase and root differential transpose" as R
+rectangle "Original witness and separator replay" as V
+T --> I
+I --> D
+P --> W
+W --> B
+P --> R
+D ..> V : shared retention principle
+B --> V
+R --> V
+@enduml

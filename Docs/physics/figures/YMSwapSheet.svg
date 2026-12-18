@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="306" viewBox="0 0 760 306"><rect width="760" height="306" fill="#f7fafc"/>
+<text x="25" y="30" font-family="DejaVu Sans" font-size="21" fill="#17334a">What the exterior can recover</text>
+<rect x="30" y="60" width="115" height="161" rx="6" fill="#e2e8f0"/>
+<path d="M50 82L87 82" stroke="#849bb0" stroke-width="2"/>
+<path d="M50 82L50 121" stroke="#849bb0" stroke-width="2"/>
+<circle cx="50" cy="82" r="5" fill="#056464"/>
+<path d="M50 121L87 121" stroke="#849bb0" stroke-width="2"/>
+<path d="M50 121L50 160" stroke="#849bb0" stroke-width="2"/>
+<circle cx="50" cy="121" r="5" fill="#056464"/>
+<path d="M50 121L61 105" stroke="#bf560c" stroke-width="3"/>
+<circle cx="61" cy="105" r="5" fill="#bf560c"/>
+<path d="M50 160L87 160" stroke="#849bb0" stroke-width="2"/>
+<path d="M50 160L50 199" stroke="#849bb0" stroke-width="2"/>
+<circle cx="50" cy="160" r="5" fill="#056464"/>
+<path d="M50 199L87 199" stroke="#849bb0" stroke-width="2"/>
+<circle cx="50" cy="199" r="5" fill="#056464"/>
+<path d="M87 82L124 82" stroke="#849bb0" stroke-width="2"/>
+<path d="M87 82L87 121" stroke="#849bb0" stroke-width="2"/>
+<circle cx="87" cy="82" r="5" fill="#056464"/>
+<path d="M87 121L124 121" stroke="#849bb0" stroke-width="2"/>
+<path d="M87 121L87 160" stroke="#849bb0" stroke-width="2"/>
+<circle cx="87" cy="121" r="5" fill="#056464"/>
+<path d="M87 160L124 160" stroke="#849bb0" stroke-width="2"/>
+<path d="M87 160L87 199" stroke="#849bb0" stroke-width="2"/>
+<circle cx="87" cy="160" r="5" fill="#056464"/>
+<path d="M87 199L124 199" stroke="#849bb0" stroke-width="2"/>
+<circle cx="87" cy="199" r="5" fill="#056464"/>
+<path d="M124 82L124 121" stroke="#849bb0" stroke-width="2"/>
+<circle cx="124" cy="82" r="5" fill="#056464"/>
+<path d="M124 121L124 160" stroke="#849bb0" stroke-width="2"/>
+<circle cx="124" cy="121" r="5" fill="#056464"/>
+<path d="M124 160L124 199" stroke="#849bb0" stroke-width="2"/>
+<circle cx="124" cy="160" r="5" fill="#056464"/>
+<path d="M124 160L135 144" stroke="#bf560c" stroke-width="3"/>
+<circle cx="135" cy="144" r="5" fill="#bf560c"/>
+<circle cx="124" cy="199" r="5" fill="#056464"/>
+<text x="41" y="247" font-family="DejaVu Sans" font-size="16" fill="#17334a">Patch 1</text>
+<rect x="160" y="60" width="115" height="161" rx="6" fill="#e2e8f0"/>
+<path d="M180 82L217 82" stroke="#849bb0" stroke-width="2"/>
+<path d="M180 82L180 121" stroke="#849bb0" stroke-width="2"/>
+<circle cx="180" cy="82" r="5" fill="#056464"/>
+<path d="M180 121L217 121" stroke="#849bb0" stroke-width="2"/>
+<path d="M180 121L180 160" stroke="#849bb0" stroke-width="2"/>
+<circle cx="180" cy="121" r="5" fill="#056464"/>
+<path d="M180 121L191 105" stroke="#bf560c" stroke-width="3"/>
+<circle cx="191" cy="105" r="5" fill="#bf560c"/>
+<path d="M180 160L217 160" stroke="#849bb0" stroke-width="2"/>
+<path d="M180 160L180 199" stroke="#849bb0" stroke-width="2"/>
+<circle cx="180" cy="160" r="5" fill="#056464"/>
+<path d="M180 199L217 199" stroke="#849bb0" stroke-width="2"/>
+<circle cx="180" cy="199" r="5" fill="#056464"/>
+<path d="M217 82L254 82" stroke="#849bb0" stroke-width="2"/>
+<path d="M217 82L217 121" stroke="#849bb0" stroke-width="2"/>
+<circle cx="217" cy="82" r="5" fill="#056464"/>
+<path d="M217 121L254 121" stroke="#849bb0" stroke-width="2"/>
+<path d="M217 121L217 160" stroke="#849bb0" stroke-width="2"/>
+<circle cx="217" cy="121" r="5" fill="#056464"/>
+<path d="M217 160L254 160" stroke="#849bb0" stroke-width="2"/>
+<path d="M217 160L217 199" stroke="#849bb0" stroke-width="2"/>
+<circle cx="217" cy="160" r="5" fill="#056464"/>
+<path d="M217 199L254 199" stroke="#849bb0" stroke-width="2"/>
+<circle cx="217" cy="199" r="5" fill="#056464"/>
+<path d="M254 82L254 121" stroke="#849bb0" stroke-width="2"/>
+<circle cx="254" cy="82" r="5" fill="#056464"/>
+<path d="M254 121L254 160" stroke="#849bb0" stroke-width="2"/>
+<circle cx="254" cy="121" r="5" fill="#056464"/>
+<path d="M254 160L254 199" stroke="#849bb0" stroke-width="2"/>
+<circle cx="254" cy="160" r="5" fill="#056464"/>
+<path d="M254 160L265 144" stroke="#bf560c" stroke-width="3"/>
+<circle cx="265" cy="144" r="5" fill="#bf560c"/>
+<circle cx="254" cy="199" r="5" fill="#056464"/>
+<text x="171" y="247" font-family="DejaVu Sans" font-size="16" fill="#17334a">Patch 2</text>
+<rect x="290" y="60" width="115" height="161" rx="6" fill="#e2e8f0"/>
+<path d="M310 82L347 82" stroke="#849bb0" stroke-width="2"/>
+<path d="M310 82L310 121" stroke="#849bb0" stroke-width="2"/>
+<circle cx="310" cy="82" r="5" fill="#056464"/>
+<path d="M310 121L347 121" stroke="#849bb0" stroke-width="2"/>
+<path d="M310 121L310 160" stroke="#849bb0" stroke-width="2"/>
+<circle cx="310" cy="121" r="5" fill="#056464"/>
+<path d="M310 121L321 105" stroke="#bf560c" stroke-width="3"/>
+<circle cx="321" cy="105" r="5" fill="#bf560c"/>
+<path d="M310 160L347 160" stroke="#849bb0" stroke-width="2"/>
+<path d="M310 160L310 199" stroke="#849bb0" stroke-width="2"/>
+<circle cx="310" cy="160" r="5" fill="#056464"/>
+<path d="M310 199L347 199" stroke="#849bb0" stroke-width="2"/>
+<circle cx="310" cy="199" r="5" fill="#056464"/>
+<path d="M347 82L384 82" stroke="#849bb0" stroke-width="2"/>
+<path d="M347 82L347 121" stroke="#849bb0" stroke-width="2"/>
+<circle cx="347" cy="82" r="5" fill="#056464"/>
+<path d="M347 121L384 121" stroke="#849bb0" stroke-width="2"/>
+<path d="M347 121L347 160" stroke="#849bb0" stroke-width="2"/>
+<circle cx="347" cy="121" r="5" fill="#056464"/>
+<path d="M347 160L384 160" stroke="#849bb0" stroke-width="2"/>
+<path d="M347 160L347 199" stroke="#849bb0" stroke-width="2"/>
+<circle cx="347" cy="160" r="5" fill="#056464"/>
+<path d="M347 199L384 199" stroke="#849bb0" stroke-width="2"/>
+<circle cx="347" cy="199" r="5" fill="#056464"/>
+<path d="M384 82L384 121" stroke="#849bb0" stroke-width="2"/>
+<circle cx="384" cy="82" r="5" fill="#056464"/>
+<path d="M384 121L384 160" stroke="#849bb0" stroke-width="2"/>
+<circle cx="384" cy="121" r="5" fill="#056464"/>
+<path d="M384 160L384 199" stroke="#849bb0" stroke-width="2"/>
+<circle cx="384" cy="160" r="5" fill="#056464"/>
+<path d="M384 160L395 144" stroke="#bf560c" stroke-width="3"/>
+<circle cx="395" cy="144" r="5" fill="#bf560c"/>
+<circle cx="384" cy="199" r="5" fill="#056464"/>
+<text x="301" y="247" font-family="DejaVu Sans" font-size="16" fill="#17334a">Patch 3</text>
+<text x="435" y="82" font-family="DejaVu Sans" font-size="18" fill="#17334a">One sign per patch</text>
+<text x="435" y="111" font-family="DejaVu Sans" font-size="14" fill="#17334a">Green dots are parallel sheet links.</text>
+<text x="435" y="136" font-family="DejaVu Sans" font-size="14" fill="#17334a">Orange dots are exterior probes.</text>
+<text x="435" y="168" font-family="DejaVu Sans" font-size="14" fill="#17334a">Each connector uses a face with</text>
+<text x="435" y="189" font-family="DejaVu Sans" font-size="14" fill="#17334a">two fixed tree edges. The other</text>
+<text x="435" y="210" font-family="DejaVu Sans" font-size="14" fill="#17334a">incident faces stay in the field.</text>
+<text x="25" y="285" font-family="DejaVu Sans" font-size="15" fill="#17334a">OS7 retains the relative pattern within each patch. The drawing omits periodic edges.</text>
+</svg>

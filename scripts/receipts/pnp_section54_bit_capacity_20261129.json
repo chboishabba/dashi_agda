@@ -1,0 +1,113 @@
+{
+  "sourceCommit": "cdebf1459a95607d251994a60323e916ecc877a0",
+  "execution": "exact JS function in tool runtime",
+  "status": "PASS",
+  "stats": {
+    "cases": [
+      {
+        "l": 1,
+        "h": 2,
+        "p": 2,
+        "n": 2,
+        "m": 2,
+        "status": "WITNESS",
+        "work": 46,
+        "receiptBytes": 0
+      },
+      {
+        "l": 1,
+        "h": 2,
+        "p": 3,
+        "n": 3,
+        "m": 6,
+        "status": "EMPTY",
+        "work": 89,
+        "receiptBytes": 52
+      },
+      {
+        "l": 2,
+        "h": 4,
+        "p": 4,
+        "n": 8,
+        "m": 24,
+        "status": "WITNESS",
+        "work": 769,
+        "receiptBytes": 0
+      },
+      {
+        "l": 2,
+        "h": 4,
+        "p": 5,
+        "n": 10,
+        "m": 40,
+        "status": "EMPTY",
+        "work": 986,
+        "receiptBytes": 71
+      },
+      {
+        "l": 3,
+        "h": 8,
+        "p": 8,
+        "n": 24,
+        "m": 224,
+        "status": "WITNESS",
+        "work": 9852,
+        "receiptBytes": 0
+      },
+      {
+        "l": 3,
+        "h": 8,
+        "p": 9,
+        "n": 27,
+        "m": 288,
+        "status": "EMPTY",
+        "work": 10165,
+        "receiptBytes": 130
+      },
+      {
+        "l": 4,
+        "h": 16,
+        "p": 16,
+        "n": 64,
+        "m": 1920,
+        "status": "WITNESS",
+        "work": 103221,
+        "receiptBytes": 0
+      },
+      {
+        "l": 4,
+        "h": 16,
+        "p": 17,
+        "n": 68,
+        "m": 2176,
+        "status": "EMPTY",
+        "work": 95248,
+        "receiptBytes": 269
+      },
+      {
+        "l": 5,
+        "h": 32,
+        "p": 32,
+        "n": 160,
+        "m": 15872,
+        "status": "WITNESS",
+        "work": 968620,
+        "receiptBytes": 0
+      },
+      {
+        "l": 5,
+        "h": 32,
+        "p": 33,
+        "n": 165,
+        "m": 16896,
+        "status": "EMPTY",
+        "work": 837043,
+        "receiptBytes": 658
+      }
+    ],
+    "renamed": 10,
+    "negative": 5,
+    "extensionChecks": 124
+  },
+  "scope": "new typed code-label capacity rule, not original Section53 nor Res-parity"
+}

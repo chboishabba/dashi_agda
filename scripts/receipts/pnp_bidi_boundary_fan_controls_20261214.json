@@ -1,0 +1,12 @@
+{
+  "implementation": "a903443d1acabfca96fadc2db47c82dcbf9af9b4",
+  "T": {
+    "sources": 180,
+    "queries": 720,
+    "subsets": 282816,
+    "cores": 387,
+    "witnesses": 333,
+    "unknown": 333,
+    "partialChildren": 667
+  }
+}

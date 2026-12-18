@@ -1,0 +1,51 @@
+{
+  "scope": "Actual full JS sources executed; reference restricted-family bit-tape and arbitrary finite clocked table counterexamples, not Agda or full SAT.",
+  "source": "2bb2b71e682847574d83db9922a899979cb5dd2a",
+  "campaign": "acd81fb33eab855e71ab6d002092c5145ecafd25",
+  "status": "PASS",
+  "cases": 238,
+  "points": 1700,
+  "inject": 3450,
+  "events": 212222,
+  "splices": 6512,
+  "counts": [
+    {
+      "k": 1,
+      "m": 2,
+      "inputBits": 84,
+      "population": 2,
+      "cuts": 11,
+      "minDiagonal": 808,
+      "meanDiagonal": 808
+    },
+    {
+      "k": 2,
+      "m": 4,
+      "inputBits": 216,
+      "population": 6,
+      "cuts": 23,
+      "minDiagonal": 3706,
+      "meanDiagonal": 3706
+    },
+    {
+      "k": 3,
+      "m": 8,
+      "inputBits": 492,
+      "population": 70,
+      "cuts": 47,
+      "minDiagonal": 15760,
+      "meanDiagonal": 15760
+    }
+  ],
+  "failures": {
+    "FALSE_POSITIVE": 65,
+    "FALSE_NEGATIVE": 95,
+    "UNKNOWN": 0
+  },
+  "localChecks": 998,
+  "timeout": 29,
+  "constantRejectFailure": {
+    "witness": 3,
+    "bits": 492
+  }
+}

@@ -1,0 +1,24 @@
+@startuml
+title Sparse recursive 369 synthesis and situated reopening
+skinparam monochrome true
+skinparam shadowing false
+start
+:Retain original signed source and sparse F3 equations;
+if (Wide local equation?) then (yes)
+  :Select direct, chain or balanced synthesis chart;
+  :Keep each derived ternary sum and occurrence map;
+endif
+:Build local exact relation tables;
+:Index sparse incidence and boundary sizes;
+repeat
+  :Select smallest current joint boundary;
+  :Join all incident factors;
+  :Sum or existentially eliminate selected coordinate;
+  :Reuse exactly identical local table and choice map;
+  :Replace incident factors with synthesized face;
+  :Update only affected incidence;
+repeat while (Original or auxiliary coordinates remain?) is (yes)
+:Reopen synthesis choices in reverse order;
+:Verify original homogeneous rows and signed clauses;
+stop
+@enduml

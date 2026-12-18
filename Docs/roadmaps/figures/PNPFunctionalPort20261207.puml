@@ -1,0 +1,17 @@
+@startuml
+title Functional private-port reconstruction
+skinparam monochrome true
+skinparam shadowing false
+left to right direction
+rectangle "Original port assignment\n(a, b, c)" as original
+rectangle "Forced private bit\nu = not a" as private
+rectangle "Original clause\na or b or c" as clause
+rectangle "Exact lifted clause\n(a or u) and (not a or not u)\nand (b or c or not u)" as lift
+rectangle "Exactly one lift if satisfied;\nno lift otherwise" as result
+original --> private : deterministic
+original --> clause : evaluate
+original --> lift
+private --> lift
+clause --> result
+lift --> result : same decision
+@enduml

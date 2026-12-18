@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-01",
+  "reference_head": "4332b8df005f270cc17a2d1e111e42f21d7325c7",
+  "checks": [
+    {
+      "path": "scripts/check_f8_mode3_receiver_dual.py",
+      "git_blob_sha1": "8064462c1af446ef9ae848acf9452d416f813c34",
+      "sha256": "bcdc98a20c0ea79e6775ca3ca56589a6176f037fd0180a760e27cedbcacae2f8",
+      "stdout_sha256": "ee8edffc6f7bc815c73ead95feedca7aa8dc9a2710dc221351e1c45b43628470",
+      "status": "PASS",
+      "exit_code": 0,
+      "local_replays": 2,
+      "timeout_seconds": 90
+    }
+  ],
+  "unexecuted": [
+    {
+      "path": "scripts/check_f8_mode3_actual_receiver_dual.py",
+      "git_blob_sha1": "3d3bdb3656c3a33cc9ec2b90f58e50f126a79639",
+      "status": "SOURCE_WRITTEN_NOT_EXECUTED"
+    }
+  ],
+  "scope": "50 finite trace tests, dense affine RK reverse algebra and 12 independently differentiated cubic rows; not actual native stage or production replay. Weak semidiscrete argument source-written. No continuum, physical, formal kernel or aggregate acceptance.",
+  "physical_paid": false
+}

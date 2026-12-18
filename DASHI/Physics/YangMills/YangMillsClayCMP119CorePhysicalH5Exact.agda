@@ -39,10 +39,12 @@ import DASHI.Physics.YangMills.YangMillsClayPinnedCMP119RealCovarianceExact as C
 import DASHI.Physics.YangMills.BalabanCMP116DifferentiatedLocalizationSourceExact as CMP116
 import DASHI.Physics.YangMills.BalabanContinuumCovarianceSpectrumConstructorRound281Exact as R281
 import DASHI.Physics.YangMills.BalabanClayT5ClusteringToTransferGapExact as Gap
+import DASHI.Physics.YangMills.BalabanOSMassGapClosure as OS
 import DASHI.Physics.YangMills.BalabanRealSequenceLimitByVanishingErrorExact as Seq
 import DASHI.Physics.YangMills.BalabanCanonicalRealLimitAlgebraExact as RealLimit
 import DASHI.Physics.YangMills.BalabanNormalizedExpectationConvergenceExact as Quotient
 import DASHI.Physics.YangMills.BalabanNormalizedCylinderExpectationLimitExact as Division
+import DASHI.Physics.YangMills.YMClayRouteSBidiSharedMiddleExact as Bidi
 
 record CMP119CoreGroupPhysicalPackage
     (G X Configuration Position CurvaturePolynomial LocalOperator
@@ -356,6 +358,71 @@ coreGroupGapIsSameHTransferEnergy h5 group =
   H3Core.selectedGapIsTransferCandidate
     (coreSameOSH3 (corePhysicalPackageForGroup h5 group))
 
+------------------------------------------------------------------------
+-- DIRECT CORE-H5 -> PHYSICAL MASS-GAP CONSUMER
+------------------------------------------------------------------------
+--
+-- The core H5 package already carries the complete same-object H3 record.
+-- Do not route that record through the older opaque `physicalSpectrum`
+-- field: `H3Core.physicalCoreMassGapCertificate` consumes the actual R281
+-- positive candidate and returns the certificate for the same reconstructed
+-- H2 Hamiltonian.  This is the backward BIDI face for the core route.
+--
+-- The theorem does not manufacture `CMP119CoreGroupPhysicalPackage`; its
+-- input remains the physical all-group continuation.  It removes one real
+-- consumer mismatch that previously made an already-populated H3 object look
+-- like a separate R387 interpretation obligation.
+
+coreGroupPhysicalMassGapCertificate :
+  ∀ {G X Configuration Position CurvaturePolynomial LocalOperator
+      OPECoefficient StressTensor Hilbert Vector Hamiltonian Algebra
+      EuclideanAction Permutation Epsilon Witness LieElement GroupElement
+      sequenceLimit limitLaws quotient division S h2 covarianceLaws}
+    (h5 :
+      CMP119CompactSimplePhysicalH5Core
+        G X Configuration Position CurvaturePolynomial LocalOperator
+        OPECoefficient StressTensor Hilbert Vector Hamiltonian Algebra
+        EuclideanAction Permutation Epsilon Witness
+        LieElement GroupElement
+        {sequenceLimit = sequenceLimit}
+        limitLaws quotient division S h2 covarianceLaws)
+    group →
+  let package = corePhysicalPackageForGroup h5 group
+  in OS.PhysicalMassGapCertificate Hamiltonian ℚ
+coreGroupPhysicalMassGapCertificate h5 group =
+  let package = corePhysicalPackageForGroup h5 group
+  in H3Core.physicalCoreMassGapCertificate
+       (coreSameOSH3 package)
+       (positiveGapCandidate package)
+
+coreGroupPhysicalMassGapCertificateGapIsSameHTransferEnergy :
+  ∀ {G X Configuration Position CurvaturePolynomial LocalOperator
+      OPECoefficient StressTensor Hilbert Vector Hamiltonian Algebra
+      EuclideanAction Permutation Epsilon Witness LieElement GroupElement
+      sequenceLimit limitLaws quotient division S h2 covarianceLaws}
+    (h5 :
+      CMP119CompactSimplePhysicalH5Core
+        G X Configuration Position CurvaturePolynomial LocalOperator
+        OPECoefficient StressTensor Hilbert Vector Hamiltonian Algebra
+        EuclideanAction Permutation Epsilon Witness
+        LieElement GroupElement
+        {sequenceLimit = sequenceLimit}
+        limitLaws quotient division S h2 covarianceLaws)
+    group →
+  OS.gap (coreGroupPhysicalMassGapCertificate h5 group)
+  ≡
+  R302.candidateEnergy
+    (R331.coordinateCore
+      (H3Core.indexedTransfer
+        (coreSameOSH3 (corePhysicalPackageForGroup h5 group))))
+coreGroupPhysicalMassGapCertificateGapIsSameHTransferEnergy h5 group =
+  H3Core.coreCertificateGapIsSelectedTransferEnergy
+    (coreSameOSH3 (corePhysicalPackageForGroup h5 group))
+    (positiveGapCandidate (corePhysicalPackageForGroup h5 group))
+
+coreH5BackwardOSConsumerCompilerLevel : ProofLevel
+coreH5BackwardOSConsumerCompilerLevel = machineChecked
+
 coreH5OS4Attachment :
   ∀ {G X Configuration Position CurvaturePolynomial LocalOperator
       OPECoefficient StressTensor Hilbert Vector Hamiltonian Algebra
@@ -470,6 +537,49 @@ coreH5AllGroupOS4AssemblyLevel = machineChecked
 
 coreH5LegacyCompatibilityLevel : ProofLevel
 coreH5LegacyCompatibilityLevel = machineChecked
+
+------------------------------------------------------------------------
+-- DIRECT CORE-H5 -> SAME-H BIDI MIDDLE
+------------------------------------------------------------------------
+--
+-- `coreH5AsLegacy` is a presentation change of the same per-group package:
+-- it copies the core H1/H2/H3 fields and retains the exact Wilson carrier.
+-- Expose the existing terminal BIDI projection at the core boundary as well.
+-- This is deliberately a projection, not a producer: it cannot manufacture
+-- CMP116 localization, a Wilson tail, or the OS transfer identification.
+
+coreH5PhysicalPackageBidiMiddle :
+  ∀ {G X Configuration Position CurvaturePolynomial LocalOperator
+      OPECoefficient StressTensor Hilbert Vector Hamiltonian Algebra
+      EuclideanAction Permutation Epsilon Witness LieElement GroupElement
+      sequenceLimit limitLaws quotient division S h2 covarianceLaws}
+    (h5 :
+      CMP119CompactSimplePhysicalH5Core
+        G X Configuration Position CurvaturePolynomial LocalOperator
+        OPECoefficient StressTensor Hilbert Vector Hamiltonian Algebra
+        EuclideanAction Permutation Epsilon Witness
+        LieElement GroupElement
+        {sequenceLimit = sequenceLimit}
+        limitLaws quotient division S h2 covarianceLaws)
+    group →
+  Bidi.RouteSBidiSharedMiddle
+    (Bidi.routeSSameHForward
+      (LegacyH5.legacyH5GroupPhysicalBidiWeld
+        (coreH5AsLegacy h5)
+        group
+        (Compact.compactSimpleHasQuantitativePackage
+          (authority h5) (literalToClassified h5 group))))
+    (Bidi.routeSSameHBackward
+      (LegacyH5.legacyH5GroupPhysicalBidiWeld
+        (coreH5AsLegacy h5)
+        group
+        (Compact.compactSimpleHasQuantitativePackage
+          (authority h5) (literalToClassified h5 group))))
+coreH5PhysicalPackageBidiMiddle h5 group =
+  LegacyH5.physicalPackageBidiMiddle (coreH5AsLegacy h5) group
+
+coreH5PhysicalBidiProjectionCompilerLevel : ProofLevel
+coreH5PhysicalBidiProjectionCompilerLevel = machineChecked
 
 -- Physical continuation includes actual all-G quantitative estimates, exact
 -- real selected R281 application, full Wilson test-class closure to OS4,

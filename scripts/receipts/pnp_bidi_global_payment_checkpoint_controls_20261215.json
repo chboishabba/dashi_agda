@@ -1,0 +1,9 @@
+{
+  "sources": 200,
+  "comparisons": 400,
+  "subsets": 341852,
+  "imports": 2,
+  "guardImports": 82,
+  "tamperRejected": 1,
+  "aliases": 0
+}

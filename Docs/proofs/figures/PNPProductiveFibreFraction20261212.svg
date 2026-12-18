@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="590" viewBox="0 0 1000 590" role="img" aria-labelledby="title desc">
+<title id="title">Choose an original bit by checking every retained local key</title>
+<desc id="desc">Actual five-variable mixed CNF and ternary equation control. Six boundary and syndrome keys each admit bit one, with minimum conditional fraction one third. The exterior need not be solved to establish the bound.</desc>
+<rect width="1000" height="590" fill="#fff"/>
+<g font-family="sans-serif" fill="#162b3b">
+<text x="32" y="37" font-size="24" font-weight="bold">A productive choice without a global model count</text>
+<text x="32" y="64" font-size="15">Actual five-variable CNF/F₃ control: choose x₁; retain x₄ and the local ternary sum.</text>
+<rect x="32" y="87" width="936" height="337" rx="10" fill="#f3f6f8" stroke="#bccbd5"/>
+<text x="50" y="114" font-size="17" font-weight="bold">1. Enumerate the four local variables; retain the exterior key.</text>
+<g font-size="14" font-weight="bold"><text x="56" y="148">x₄</text><text x="132" y="148">Local sum</text><text x="277" y="148">x₁ = 0</text><text x="427" y="148">x₁ = 1</text><text x="588" y="148">Fraction x₁ = 1</text><text x="816" y="148">Global target</text></g>
+<g font-size="15">
+<rect x="45" y="160" width="910" height="36" rx="4" fill="#e6f0f6"/><text x="65" y="183">0</text><text x="162" y="183">0</text><text x="297" y="183">0</text><text x="447" y="183">2</text><text x="629" y="183">1</text><text x="837" y="183">not used</text>
+<rect x="45" y="199" width="910" height="36" rx="4" fill="#e3f3ed"/><text x="65" y="222">0</text><text x="162" y="222">1</text><text x="297" y="222">0</text><text x="447" y="222">1</text><text x="629" y="222">1</text><text x="837" y="222">compatible</text>
+<rect x="45" y="238" width="910" height="36" rx="4" fill="#fff0d9"/><text x="65" y="261">0</text><text x="162" y="261">2</text><text x="297" y="261">2</text><text x="447" y="261">1</text><text x="629" y="261" font-weight="bold">1/3</text><text x="837" y="261">not used</text>
+<rect x="45" y="277" width="910" height="36" rx="4" fill="#e3f3ed"/><text x="65" y="300">1</text><text x="162" y="300">0</text><text x="297" y="300">2</text><text x="447" y="300">1</text><text x="629" y="300" font-weight="bold">1/3</text><text x="837" y="300">compatible</text>
+<rect x="45" y="316" width="910" height="36" rx="4" fill="#e6f0f6"/><text x="65" y="339">1</text><text x="162" y="339">1</text><text x="297" y="339">0</text><text x="447" y="339">1</text><text x="629" y="339">1</text><text x="837" y="339">not used</text>
+<rect x="45" y="355" width="910" height="36" rx="4" fill="#e6f0f6"/><text x="65" y="378">1</text><text x="162" y="378">2</text><text x="297" y="378">1</text><text x="447" y="378">2</text><text x="629" y="378">2/3</text><text x="837" y="378">not used</text>
+</g><text x="51" y="413" font-size="13">Target shown for inspection only; the producer does not need to know which keys are globally inhabited.</text>
+<rect x="32" y="440" width="936" height="119" rx="10" fill="#e9f5f1" stroke="#a9d1c4"/>
+<text x="50" y="469" font-size="17" font-weight="bold" fill="#006b64">2. Every compatible exterior has a local completion with x₁ = 1.</text>
+<text x="50" y="496" font-size="15">Minimum local fraction ρ = 1/3. Any nonnegative mixture of the rows retains at least that fraction.</text>
+<text x="50" y="524" font-size="16" font-weight="bold">Choose x₁ = 1; signed contrast estimate = -1/3; strict error at most 2/3.</text>
+<text x="50" y="547" font-size="13">No claim of global inhabitation is needed. If the parent is inhabited, the selected child is inhabited.</text>
+<text x="32" y="580" font-size="12">Source: actual conditional-autarky projection table, original assignment replay, and weighted fraction inequality.</text>
+</g></svg>

@@ -1,0 +1,61 @@
+{
+  "tables": 120,
+  "checks": 1368,
+  "points": 13032,
+  "hits": 842,
+  "empty": 526,
+  "timeouts": 1255,
+  "early": 11665,
+  "rows": [
+    {
+      "N": 8,
+      "status": "WITNESS",
+      "reason": null,
+      "patch": 2,
+      "terms": 4,
+      "frontier": 6,
+      "peak": 17,
+      "work": 16019
+    },
+    {
+      "N": 16,
+      "status": "WITNESS",
+      "reason": null,
+      "patch": 2,
+      "terms": 8,
+      "frontier": 6,
+      "peak": 65,
+      "work": 177907
+    },
+    {
+      "N": 32,
+      "status": "WITNESS",
+      "reason": null,
+      "patch": 2,
+      "terms": 16,
+      "frontier": 6,
+      "peak": 257,
+      "work": 2349203
+    },
+    {
+      "N": 64,
+      "status": "WITNESS",
+      "reason": null,
+      "patch": 2,
+      "terms": 32,
+      "frontier": 6,
+      "peak": 1025,
+      "work": 34044755
+    },
+    {
+      "N": 128,
+      "status": "UNKNOWN",
+      "reason": "cap",
+      "patch": null,
+      "terms": null,
+      "frontier": 6,
+      "peak": 2164,
+      "work": 199999967
+    }
+  ]
+}

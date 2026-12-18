@@ -1,0 +1,34 @@
+{
+  "date": "2026-11-29",
+  "cut": "W8 nonlinear analytic endpoint normal forms and reverse centre-wall matching",
+  "reference_head": "42141548ca68e6d972412eecedc6eba84b332820",
+  "checks": [
+    {
+      "path": "scripts/check_tov_analytic_endpoint_normal_form.py",
+      "status": "PASS",
+      "exit_code": 0,
+      "git_blob_sha1": "43a6807661bae274f7b80de18bbe8c8052d0fc25",
+      "sha256": "ca1c9e56c5ffd88027bddfb0f3e16e1bcad7b538f23786c705a9f50199c15016",
+      "stdout_sha256": "b980e4e681ca4ca6badb59e1c77438d1b09d6db1444649f998255116a002c303",
+      "local_replays": 2,
+      "timeout_seconds": 90
+    }
+  ],
+  "written_proofs": [
+    "Analytic regular-singular normal lemma via coefficientwise scalar ordinary CK majorant",
+    "Actual local nonlinear moving material/vacuum wall germ for either original action, with positive margins and specified analytic wall trajectory; W7 homogeneous defects anchored at the wall",
+    "Actual local regular centre germ for either original action, with analytic positive central scale and lapse, nonresonant residue and reflection parity",
+    "Necessary and sufficient full analytic trace match at common interior section conditional on reaching it with nondegenerate margins"
+  ],
+  "scope": "Symbolic source checks executed; analytic proof written in controlling roadmap, not independently kernel-checked. No nonstatic global matched solution, macroscopic continuation radius, smooth Cauchy wellposedness or all-parity physical solution.",
+  "reused": [
+    "W4 bare/repaired action split and fixed label equations",
+    "W5 formal normal recurrence",
+    "W6 central source isotropy",
+    "W7 nonlinear flux inverse, radial constraint reconstruction, radius and mass time-defect ODE"
+  ],
+  "negative_controls_declared": 65,
+  "full_aggregate_run": false,
+  "physical_obligations_open": 36,
+  "physical_paid": false
+}

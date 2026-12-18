@@ -6,11 +6,9 @@ open import Agda.Builtin.Equality using (_≡_; refl)
 
 open import DASHI.Physics.YangMills.CompactLieProofLevel
 import DASHI.Physics.YangMills.Balaban1989BetaDrivenCompleteDensityFlowExact as BetaDensity
-import DASHI.Physics.YangMills.BalabanCMP116SubstitutedActivityHessianRound103Exact as Chain
 import DASHI.Physics.YangMills.BalabanCMP116CanonicalMetricSourceDomainRound106Exact as Domain
 import DASHI.Physics.YangMills.BalabanCMP116CanonicalMetricStressRepresentationRound106Exact as StressRep
 import DASHI.Physics.YangMills.BalabanDensityAnchoredStressLaneRound123Exact as R123
-import DASHI.Physics.YangMills.BalabanLiteralSchwingerStressRecoveryRound126Exact as R126
 import DASHI.Physics.YangMills.BalabanOSLiteralSchwingerWeldRound127Exact as R127
 import DASHI.Physics.YangMills.BalabanSameFamilyOSStressRecoveryRound128Exact as R128
 import DASHI.Physics.YangMills.BalabanSectorQFTRecoveryExportRound129Exact as R129

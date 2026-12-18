@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-01",
+  "reference_head": "437ca20e8a0bc1ec492b1b35870d1894af184363",
+  "checks": [
+    {
+      "path": "scripts/check_tov_triadic_trace_6plus4.py",
+      "git_blob_sha1": "318861e8983df3e9815d5fd81e15cd5d16ae8dd0",
+      "sha256": "5b50dda0be974a62cd65c1510c74bbfb26a996731e6df7f13fe486e1c84e99b0",
+      "stdout_sha256": "8fe25649511fdfd2d1aac8b294435da99c43713fdaa1080ce5a0ecf7f93ee21d",
+      "status": "PASS",
+      "exit_code": 0,
+      "local_replays": 2,
+      "timeout_seconds": 90
+    }
+  ],
+  "scope": "Two diagnostic groups; exact finite symbolic algebra only, not formal kernel or physical acceptance.",
+  "physical_paid": false
+}

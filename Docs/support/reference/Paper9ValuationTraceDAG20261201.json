@@ -1,0 +1,108 @@
+{
+  "schema": "paper9-valuation-trace-dag-native-v1",
+  "entry_head": "84a569041bb4097612a19a42b5aa08a0a001655a",
+  "intervening_owner_head": "ac038e7c3fca7890629d66fb17574bb9ec924cf7",
+  "source_blobs": {
+    "original_gmp": "28f4657e5bdbfc27ebb7cc3690f6144590ba2d5e",
+    "shared_valuation_midpoint": "4c436f100a304b3ef1f14aa95b481b1ba6f86855",
+    "valuation_trace_dag": "84552dc396aa141eb16d2b77f8a19327a00d3aa7",
+    "native_referee": "36b44dea3a179905ed53a8850619629803560485"
+  },
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "gmp": "6.3.0",
+  "openssl": "3.5.7",
+  "flags": "-O3 -std=c++17 -Wall -Wextra -pthread -lgmpxx -lgmp -lcrypto",
+  "timeout_seconds": 45,
+  "acceptance": {
+    "stages": 27,
+    "seed_cutoffs": [
+      2,
+      7,
+      32,
+      127,
+      716,
+      2048,
+      4097,
+      7144,
+      16384
+    ],
+    "stages_per_cutoff": 3,
+    "trace_bytes_per_reference_sum": 866626,
+    "reused_merges": 7336,
+    "computed_merges": 90155,
+    "all_coordinates_and_factor_bytes_equal": true,
+    "comparison": "sequential original leaf + cross GCD recurrence versus 1-worker fresh and 4-worker retained DAG"
+  },
+  "samples": [
+    {
+      "n": 7144,
+      "trace_factor_bytes": 62450,
+      "gcd_ms": [
+        19.1631,
+        18.7418,
+        18.7339
+      ],
+      "valuation4_ms": [
+        10.9297,
+        9.99939,
+        10.0969
+      ]
+    },
+    {
+      "n": 71430,
+      "trace_factor_bytes": 713248,
+      "gcd_ms": [
+        440.909,
+        457.671,
+        435.474
+      ],
+      "valuation4_ms": [
+        187.633,
+        186.764,
+        171.933
+      ]
+    },
+    {
+      "n": 357144,
+      "trace_factor_bytes": 3877510,
+      "gcd_ms": [
+        3583.31,
+        3633.9,
+        3614.7
+      ],
+      "valuation4_ms": [
+        1185.51,
+        1259,
+        1254.5
+      ]
+    }
+  ],
+  "timing_scope": "in-memory root and postorder factor-stream producer only; no cache retention requested during timing arms; equality of complete stream and triple checked outside timer; no final floor, disk, independent proof bundle replay, RSS or GPU measurement",
+  "earlier_attempt": "90-second wrapper timeout during initial timing sweep with extra reference split per sample; not counted in final timings; bounded final source completed",
+  "known_warning": "original renamed benchmark main lacks explicit return; not invoked",
+  "integrated_adapter_source_written": true,
+  "integrated_adapter_executed": false,
+  "proof_bundle_campaign_executed": false,
+  "formal_kernel_checked": false,
+  "external_sota_compared": false,
+  "sanitizer": {
+    "status": "pass",
+    "flags": "-O1 -g -std=c++17 -Wall -Wextra -pthread -fsanitize=address,undefined -fno-omit-frame-pointer",
+    "scope": "27-stage exact coordinate/trace/reuse campaign, no timed samples",
+    "counts_identical": true
+  },
+  "shared_kernel_regression": {
+    "benchmark_blob": "42fd9b8b674d95d0acdfe42775809903b783e6d8",
+    "coordinate_checks": 448,
+    "status": "pass",
+    "digits": 1000000,
+    "mode": "valuation4-power5",
+    "attempts": 1,
+    "sha": "130203eb055a962b8441af76c22b75627ec18c672a485904e567f59251e8ee18",
+    "total_ms": 392.1554,
+    "split_ms": 179.5157,
+    "process_vmhwm_kib": 16860,
+    "carrier_bits": 9034322,
+    "single_observation": true
+  }
+}

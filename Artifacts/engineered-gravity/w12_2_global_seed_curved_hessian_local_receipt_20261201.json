@@ -1,0 +1,72 @@
+{
+  "date": "2026-12-01",
+  "reference_head": "423304d785246b7cb9f5644bd7c36324b0aa556b",
+  "checks": [
+    {
+      "path": "scripts/check_engineered_gravity_global_seed_enclosure.py",
+      "git_blob_sha1": "0a72cf0a940540c94b09623f17fece1092e17e8b",
+      "sha256": "f1e388af8c7ed5ae803ada546ea0499a7f5830b2c072615aa356345033232533",
+      "stdout_sha256": "420cdcd0c3bc118e9e88d9466f1cdabec395b8d4674b921eaaae059a8ed2daa4",
+      "status": "PASS",
+      "exit_code": 0,
+      "local_replays": 2,
+      "timeout_seconds": 90
+    },
+    {
+      "path": "scripts/check_tov_curved_adm_tt_hessian.py",
+      "git_blob_sha1": "661570107881102c7674b7f70f9a0f93fc9400c9",
+      "sha256": "9fe417f7f6d6a16c91661dd2700b142bbc9e7ceffeaabbcec46207cbfec93017",
+      "stdout_sha256": "f64d6c1dcf493726f99a7ca401b03d219eec81e351d19f3adbbcfef4d227216e",
+      "status": "PASS",
+      "exit_code": 0,
+      "local_replays": 2,
+      "timeout_seconds": 90
+    }
+  ],
+  "additional_local_grid_tests": {
+    "G3": {
+      "n": 3,
+      "g": [
+        3,
+        3,
+        3,
+        5,
+        5
+      ],
+      "v": [
+        3,
+        3,
+        3,
+        5,
+        5
+      ],
+      "finite": true
+    },
+    "G4": {
+      "n": 3,
+      "g": [
+        3,
+        3,
+        3,
+        4,
+        4
+      ],
+      "v": [
+        3,
+        3,
+        3,
+        4,
+        4
+      ],
+      "U": [
+        3,
+        3,
+        3,
+        7
+      ],
+      "finite": true
+    }
+  },
+  "scope": "Exact analytic truncation arithmetic and curved algebra plus non-certified floating initial packet tests, no native PDE, coupled spectrum, formal kernel, or physical acceptance.",
+  "physical_paid": false
+}

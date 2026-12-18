@@ -1,0 +1,79 @@
+{
+  "date": "2026-11-29",
+  "model": "original 48-cell normalized Whitney/mediator first [0,1/100] coefficient polynomial, 599 ambient, 451 exact leaf",
+  "inputs_sha256": {
+    "matrix": "26b38d3af9a229961354b815a691a91303317db405444f2d8a20e13342f5f9d2",
+    "leaf": "e334ae4c05a0ec2e2467fe0a9c4387c15d1579072d98ab210e5e4f204aa1ca40",
+    "metric": "156ad9672a43d16da81bfdef2e6c4596042bd06d5614b48d519022aa4ef67c25",
+    "mediator": "9eedfc278d0e5578d08803af2ba0104211453d6e1baa22bbe412dae0ee948e74"
+  },
+  "primes": [
+    65537,
+    104729
+  ],
+  "clock_samples_normalized_s": [
+    "0",
+    "1/2",
+    "1"
+  ],
+  "clock_samples_physical": [
+    "0",
+    "1/200",
+    "1/100"
+  ],
+  "facts": {
+    "frozen_A_leaf_rank_at_0": {
+      "65537": 369,
+      "104729": 369
+    },
+    "selected_port_plus_rotor_Krylov_rank_at_0": {
+      "65537": 369,
+      "104729": 369
+    },
+    "joint_rows_A0_Ahalf_Aend": {
+      "65537": 451,
+      "104729": 451
+    },
+    "source_port_rotor_frozen_Krylov_for_all_three_individually": {
+      "65537": [
+        369,
+        369,
+        369
+      ],
+      "104729": [
+        369,
+        369,
+        369
+      ]
+    },
+    "mixed_algebraic_words_from_original_port_rotor_observation": {
+      "65537": [
+        369,
+        417,
+        451
+      ],
+      "104729": [
+        369,
+        417,
+        451
+      ]
+    },
+    "material_augmented_frozen_Krylov": {
+      "65537": 451,
+      "104729": 451
+    },
+    "minimal_greedy_material_coordinate_extensions_over_prime65537": 82
+  },
+  "exact_implications": [
+    "Full modular column rank of a RATIONAL specialized stacked matrix implies full column rank over the rationals for that rational polynomial centre.",
+    "Mixed time-slice word span of the rational polynomial centre is full column rank, with 48 then 34 additional directions.",
+    "Frozen rank shortfall modulo a prime by itself does NOT prove rational or true physical invisibility."
+  ],
+  "not_proved": [
+    "The mixed algebraic word span is not the actual fixed-clock time-ordered fundamental-solution observation Gramian.",
+    "Coefficient polynomial balls have nonzero errors, so rank of centre alone does not certify the true Fourier generator or a robust singular gap.",
+    "No full retarded delay history observability or strict contraction, no positive source/controller work paid by this rank calculation.",
+    "The greedy 82 material coordinates are a diagnostic observation basis, NOT an installed physical sensor or free material damper."
+  ],
+  "status": "EXECUTED_FROZEN_AND_MIXED_TIME_RATIONAL_CENTRE_ALGEBRAIC_RANK_ONLY"
+}

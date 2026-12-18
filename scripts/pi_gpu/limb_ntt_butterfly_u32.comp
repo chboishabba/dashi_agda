@@ -1,0 +1,41 @@
+#version 450
+// Classical radix-2 DIT butterfly, one exclusive pair per invocation.
+// Host validates prime/root, power-of-two N, half-stage h, Montgomery
+// inverse and twiddle table; initial bit reversal and inverse scaling
+// remain explicit separate stages. No shaderInt64.
+layout(local_size_x=64) in;
+layout(std430,set=0,binding=0) buffer Data { uint a[]; };
+layout(std430,set=0,binding=1) readonly buffer Twiddle { uint w[]; };
+layout(push_constant) uniform PC { uint n; uint halfStage; uint p; uint negativeInverse; uint twiddleBase; } pc;
+uint mont(uint x,uint y){
+ uint hi,lo,qhi,qlo,c;
+ umulExtended(x,y,hi,lo);uint q=lo*pc.negativeInverse;
+ umulExtended(q,pc.p,qhi,qlo);uint zero=uaddCarry(lo,qlo,c);
+ uint t=hi+qhi+c;return t>=pc.p?t-pc.p:t;
+}
+uint addmod(uint x,uint y){uint s=x+y;return s>=pc.p?s-pc.p:s;}
+uint submod(uint x,uint y){return x>=y?x-y:x+pc.p-y;}
+void main(){
+ // Same five-word ABI: the high bit selects two adjacent original stages.
+ // Each invocation owns four slots, reads them all before writing any.
+ if((pc.halfStage&0x80000000u)!=0u){
+  uint h=pc.halfStage&0x7fffffffu;
+  uint i=gl_GlobalInvocationID.x;if(i>=pc.n/4u)return;
+  uint j=i%h,k=(i/h)*(4u*h)+j;
+  uint x=a[k],y=a[k+h],z=a[k+2u*h],v=a[k+3u*h];
+  if(j!=0u){uint t=w[pc.twiddleBase+j];y=mont(y,t);v=mont(v,t);}
+  uint s=addmod(x,y),d=submod(x,y),u=addmod(z,v),e=submod(z,v);
+  // The next stage starts h words after the first in the original atlas.
+  uint base=pc.twiddleBase+h;
+  if(j!=0u)u=mont(u,w[base+j]);
+  e=mont(e,w[base+h+j]);
+  a[k]=addmod(s,u);a[k+h]=addmod(d,e);
+  a[k+2u*h]=submod(s,u);a[k+3u*h]=submod(d,e);
+  return;
+ }
+ uint i=gl_GlobalInvocationID.x;if(i>=pc.n/2u)return;
+ uint j=i%pc.halfStage,k=(i/pc.halfStage)*(2u*pc.halfStage)+j;
+ uint x=a[k],y=mont(a[k+pc.halfStage],w[pc.twiddleBase+j]),s=x+y;
+ a[k]=s>=pc.p?s-pc.p:s;
+ a[k+pc.halfStage]=x>=y?x-y:x+pc.p-y;
+}

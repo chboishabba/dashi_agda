@@ -1,0 +1,26 @@
+{
+  "status": "exact_source_host_artifact_selection_pass",
+  "node": "22.16.0",
+  "blobs": {
+    "select_host_test.js": "9f271c85cc9528bab43ed9b616fc9ad7e5a06500",
+    "check_host_test_selection.js": "71dae20112ca6f0985aeae5bfb597a269f25094d"
+  },
+  "checks": {
+    "positive": 4,
+    "negative": 16,
+    "actual_local_bin_true_elf": {
+      "format": "ELF64-LE",
+      "machine": "x86_64",
+      "type": 3
+    }
+  },
+  "scope": "synthetic Cargo JSON compiler-artifact records and ELF headers, real filesystem paths including symlink escape, actual /bin/true header inspected; exact Git blob equality to committed Node source",
+  "not_executed": [
+    "pinned Cargo workspace metadata and build",
+    "Rust exporter",
+    "Blaze JIT",
+    "full capture shell campaign",
+    "Agda kernel"
+  ],
+  "no_ci": true
+}

@@ -1,0 +1,41 @@
+#version 450
+// Exact two-prime CRT, followed by grouping adjacent radix-2^16
+// coefficients into one three-word radix-2^32 coefficient.
+// The original carry-init/scan/emit stages normalize those coefficients.
+// No shaderInt64. Explicit refusal for all invalid or padded residues.
+layout(local_size_x=64) in;
+layout(std430,set=0,binding=0) readonly buffer Prime0 { uint x[]; };
+layout(std430,set=0,binding=1) readonly buffer Prime1 { uint y[]; };
+layout(std430,set=0,binding=2) writeonly buffer Out { uvec4 coefficient[]; };
+layout(push_constant) uniform PC {
+ uint n; uint coeff; uint boundLo; uint boundHi;
+ uint negativeInverse; uint inverseEncoded;
+} pc;
+const uint p0=998244353u,p1=1004535809u;
+uint mont(uint a,uint b){
+ uint hi,lo,qhi,qlo,c;
+ umulExtended(a,b,hi,lo);uint q=lo*pc.negativeInverse;
+ umulExtended(q,p1,qhi,qlo);uint zero=uaddCarry(lo,qlo,c);
+ uint v=hi+qhi+c;return v>=p1?v-p1:v;
+}
+uvec2 reconstruct(uint k,inout uint refused){
+ uint a=x[k],b=y[k];
+ if(a>=p0||b>=p1){refused|=1u;return uvec2(0u);}
+ if(k>=pc.coeff){if(a!=0u||b!=0u)refused|=2u;return uvec2(0u);}
+ uint d=b>=a?b-a:b+p1-a;
+ uint h,l,c;
+ umulExtended(p0,mont(d,pc.inverseEncoded),h,l);
+ l=uaddCarry(l,a,c);h+=c;
+ if(h>pc.boundHi||(h==pc.boundHi&&l>pc.boundLo)){refused|=4u;return uvec2(0u);}
+ return uvec2(l,h);
+}
+void main(){
+ uint i=gl_GlobalInvocationID.x;if(i>=pc.n/2u)return;
+ uint refused=0u;
+ uvec2 a=reconstruct(2u*i,refused),b=reconstruct(2u*i+1u,refused);
+ uint c0,c1,c2;
+ uint lo=uaddCarry(a.x,b.x<<16u,c0);
+ uint hi=uaddCarry(a.y,(b.x>>16u)|(b.y<<16u),c1);
+ hi=uaddCarry(hi,c0,c2);
+ coefficient[i]=uvec4(lo,hi,(b.y>>16u)+c1+c2,refused);
+}

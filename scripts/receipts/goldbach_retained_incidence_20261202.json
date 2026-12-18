@@ -1,0 +1,59 @@
+{
+  "status": "finite_JS_mirror",
+  "kernelAccepted": false,
+  "universalConjectureProved": false,
+  "joinChecks": 54470,
+  "debtChecks": 258,
+  "gainChecks": 3447,
+  "occurrenceChecks": 45728,
+  "base": {
+    "witness": 121,
+    "unresolved": 0,
+    "visits": 195052,
+    "crtTrials": 2428933
+  },
+  "next": {
+    "witness": 121,
+    "unresolved": 0,
+    "c": {
+      "joins": 169233,
+      "euclid": 57147,
+      "inverseHits": 155310,
+      "observe": 27012,
+      "edges": 2968,
+      "incidences": 12496,
+      "updates": 11430,
+      "selection": 717,
+      "visits": 169233,
+      "factorDivisions": 54201,
+      "supportBuilds": 11512,
+      "supportHits": 31500,
+      "capacityChecks": 305193,
+      "splits": 1072
+    },
+    "steps": 68
+  },
+  "large": {
+    "witness": 25,
+    "unresolved": 0,
+    "c": {
+      "joins": 815706,
+      "euclid": 139552,
+      "inverseHits": 787732,
+      "observe": 96646,
+      "edges": 14027,
+      "incidences": 61597,
+      "updates": 75628,
+      "selection": 1108,
+      "visits": 815706,
+      "factorDivisions": 131493,
+      "supportBuilds": 25014,
+      "supportHits": 96751,
+      "capacityChecks": 1544371,
+      "splits": 309
+    },
+    "steps": 44
+  },
+  "capControl": "unresolved",
+  "observeControl": "unresolved"
+}

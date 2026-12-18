@@ -1,5 +1,171 @@
 # Paper 2 Draft: DCHoTT Bridge and Finite GR Geometry
 
+### Portfolio pass 67 — 13 December 2026
+
+Revived Paper2 gains conditional Gevrey2 product receiver with L1 time integrability. Historical finite GR not equivalent to full coupled continuum.
+
+[Proof and source ledger](../../proofs/Portfolio67EnergyAllocationGevreyTraceCycleWitness20261213.md).
+
+### Portfolio pass 64 — 13 December 2026
+
+The revived Paper2 conditional zeroth-order spectral envelope now controls every fixed spatial derivative in L² time and uniform space by annular summation. No finite-to-continuum or coupled physical solver promotion.
+
+[Proof and source ledger](../../proofs/Portfolio64CubicProjectionRamifiedFFTPlaneSaturation20261213.md).
+
+Author: Johl Brown
+
+Revised 7 December 2026. Historical/support manuscript; no promotion to live submission corpus.
+
+## Abstract
+
+Finite DCHoTT and valuation-metric geometry stages connection, curvature and Einstein tensors. The separate revived continuum manuscript contains numerical neutral equilibria, finite current, fixed-count monopole and coupled quadrupole diagnostics, and a restricted accessibility obstruction. Neither establishes continuum DCHoTT equivalence or physical unification. This older draft remains the finite antecedent.
+
+The revived source-preserving manuscript separately carries W101–W102 joint Airy, tensor/vector energy and reduced forced results.
+
+## Main results and proof dependencies
+
+### Portfolio pass 66 — 13 December 2026
+
+Revived Paper2 conditional scalar receiver supports finite directional Taylor transport with exponentially small remainder in inverse displacement; finite GR antecedent is not full coupled continuum.
+
+[Proof and source ledger](../../proofs/Portfolio66SignedEnergyCircleProjectionCyclotomicTransversal20261213.md).
+
+### Portfolio pass 65 — 13 December 2026
+
+Revived Paper2's conditional 3D scalar wall receiver has Gevrey-2 spatial derivatives in L2 time from a single zeroth-order tail. This is not identification of finite GR with the full coupled continuum.
+
+[Proof and source ledger](../../proofs/Portfolio65DiffuseHelicityPhaseRepairRadixSaturation20261213.md).
+
+### Portfolio pass 63 — 13 December 2026
+
+Revived Paper2 conditional Fourier tail now yields L2-time uniform-spatial derivative tolerance on its actual admitted 3D reconstruction. The finite historical GR antecedent remains distinct.
+
+[Proof and source ledger](../../proofs/Portfolio63CubicIncidenceMinimalCarryComponentReachability20261213.md).
+
+### Portfolio pass 62 — 13 December 2026
+
+Revived Paper2 now has an explicit conditional tolerance-to-frequency cutoff on the prescribed F8 wall tail; this does not identify the finite DCHoTT antecedent with the continuum.
+
+[Proof and source ledger](../../proofs/Portfolio62EnergyResolvedWeightIncidenceCarry20261213.md).
+
+### Portfolio pass 61 — 13 December 2026
+
+The revived Paper 2 gains a conditional explicit F8 frequency-tail cutoff, not continuum equivalence of this finite historical antecedent.
+
+[Proof and source ledger](../../proofs/Portfolio61EnergyAllocationRootSystemRamifiedSmith20261213.md).
+
+### Portfolio pass 60 — 13 December 2026
+
+Original radial bump Cauchy radius delta/2 and partial fractions yield |F^(p)|<=e 4^p(p!)², improves Fourier exponential coefficient by 4/sqrt3 over pass59. Original conditional scalar hierarchy, not continuum GR equivalence.
+
+[Proof and scope](../../proofs/Portfolio60EnergyJumpCompactRootsLocalInverse20261213.md).
+
+### Portfolio pass 59 — 13 December 2026
+
+Original F8 compact radial source has explicit Gevrey-2 bound |F^(p)|<=e(64/3)^p(p!)² by Cauchy disks of radius (1-u²)/8. Optimized original odd Fourier integration yields |c(k)|<=32pi e epsilon^6 |k|³ exp[-b sqrt(|k|)], b=(log4)sqrt(epsilon/(4*(64/3))). Conditional scalar short-slab only.
+
+[Proof and scope](../../proofs/Portfolio59HarmonicCompactCoset20261213.md).
+
+### Portfolio pass 58 — 13 December 2026
+
+Actual radial coefficient c(k)=4pi epsilon^6 k³ int uF(u)sin(k epsilon u)du has explicit p-fold integration-by-parts bound 4pi epsilon^(6-p) k^(3-p)(B_p+p B_(p-1)). Original scalar F8 tail conditional, not continuum GR equivalence.
+
+[Proof and scope](../../proofs/Portfolio58EnergyGapCubicJointReadout20261213.md).
+
+### Portfolio pass 57 — 13 December 2026
+
+Original scalar F8 short-collar lifted time hierarchy has exact B_mm=M+m(N_t/N)I, retaining k-independent diagonal energy. Scale jet U_m by (1+|k|)^(-m) to bound the lower triangular coupling uniformly; polynomial original modal and wall L²-time H7 tail follows from compact source. No full coupled physical GR equivalence.
+
+[Proof and scope](../../proofs/Portfolio57FrequencyStableSourceSelection20261213.md).
+
+### Portfolio pass 56 — 13 December 2026
+
+Original F8 normal graph collar trace improves to |v(0)|²<=5875/9 X_j from prior worst coefficient 3500/3, using actual A,B lower bounds and direct-sum weighted Cauchy. Conditional on existing graph energy, not physical GR equivalence.
+
+[Detailed proof and scope](../../proofs/Portfolio56SourceTraceSectorPhase20261213.md).
+
+### Whole-manuscript pass 55 — continuum donor boundary
+
+The revived Paper 2 and merged F8 #1547 retain original Gaussian-normal characteristic-to-wave transport and independently signed normal differentiated boundary fluxes. Actual three-grid k=10 H-derived acceleration residual is nonmonotone; falling first-order H_n-V does not certify higher derivatives. Keep original normal trace and PDE residual enclosure, actual scalar/longitudinal joint range and physical continuum equivalence distinct. [F8 actual source](https://github.com/chboishabba/dashi_agda/blob/4733536ef9b0c38ab797ac7dc13e02f9432deae6/Docs/physics/KSW668F8GeometryWeylRoadmapMaxCut20261117.md).
+
+### Pass 30 — source reconciliation (8 December 2026)
+
+**GR F8 W102.** Localized outer harmonic hierarchy gives trace margins 55/512 and 23/128; the original two vector sectors admit a k-independent variable-time energy estimate with complete inner derivative flux cancellation, given stated forcing and homogeneous mixed data. Frozen non-turning high-frequency charts give a reduced forced normal amplitude inverse. The restricted scalar/longitudinal local positive flux ansatz is obstructed by diag(8K,-6w), not physical instability. Intermediate clock detuning, turning/glancing, finite-frequency complement, scalar constrained symmetrizer, joint Gauss/harmonic/skew compatibility, nonlinear coupled source and actual native replay remain. Eight source-reported grouped SymPy controls, not full coupled run. [W102 original ledger](https://github.com/chboishabba/dashi_agda/blob/4733536ef9b0c38ab797ac7dc13e02f9432deae6/Docs/roadmaps/EngineeredGravityTerminalClosureW85_20261204.md).
+
+
+### Current source reconciliation — portfolio pass 28 (8 December 2026)
+
+The finite GR antecedent must retain its original constrained metric/clock rather than inherit the E8 phase or YM factor radius as a physical Hessian. For a continuous nonzero complex path with witnessed lower norm m, Lipschitz modulus L and rational samples of error eps<=m/8, choose n>=max(1,4L/m). The polygon is within 3m/8 of the true path; straight homotopy avoids zero, and adjacent segment ratios have positive real part. Closed paths with common endpoint sample have the true winding; open lifted argument has endpoint error <=2eps/(m-eps). A branch-cut integer of the polygon need not be a stable true endpoint coordinate. Actual rotating Loewner transition exp(-iaTt) uses a certified rate box and rational Taylor remainder; no inference of Berry holonomy/Chern number or full PDE. Source reports 25 atlas bases, 14 closed lifts and six rotation lifts; Bishop real/path topology and native replay remain. [Attributed Loewner/Hopf proof and receipts](https://github.com/chboishabba/dashi_agda/blob/eb54965ac4ba7f2fcad6e64df461cfe7d43ff57a/Docs/roadmaps/LoewnerPleccativeResidualWeld20261207.md). A certified nonzero path lift can support a future geometric chart transition only with an actual GR source map and witnessed norm/modulus. No new Einstein source was inspected in this pass; existing coupled backreaction, intermediate clock, physical scalar/vector stability and nonlinear matching remain at their recorded scopes.
+
+
+### Original finite antecedent and separate physical source
+
+The [revived source-preserving Paper 2](../drafts/Paper2SourcePreservingEinsteinIsraelGeometry.md) consolidates W101 joint Airy poles and W102 tensor/vector energy, non-turning forced estimates and the remaining scalar/turning/joint-range obligations. The finite DCHoTT carrier is distinct from the F8 dynamic and W71 static physical sources. [Relative row and contextual chart proof](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md) distinguishes reversible rechart, exact admitted local squares, joint a priori norm estimates and full physical compatible evolution. Do not infer the latter from the former.
+
+The actual residual-cube telescoping in the six-lane donor compares transported differences in a common target, not curvature-free physical commutation. The separate revived draft retains the literal W102 physical range and constrained scalar obligations.
+
+The separate dynamic source-preserving draft retains W102; the new shared time-dependent comparison and kinetic block arguments do not establish a scalar constrained physical symmetrizer or joint forced range. Preserve the original finite carrier and static source distinction.
+
+### Scope of inherited mathematical tools — 6 December
+
+The [joint-residual mathematical example](../ResidualDirectionalArithmeticManuscript20261206.md) distinguishes exact scalar readback from global relational compatibility. It is a supporting observation for source-preserving reduction; no physical GR, stress or Einstein closure follows. The revived independent Paper 2 retains its own original source.
+
+### Finite and continuum source distinction
+The finite B0 and Gate 4 carrier is an antecedent, not identification of a continuum metric. The [revived Paper 2](../drafts/Paper2SourcePreservingEinsteinIsraelGeometry.md) now contains the complete independent gravity draft through BR229 and complementary W48–51 source comparison. Do not conflate finite zero-table curvature, conditional local analytic development and physical source admission.
+
+W50 retains the failed n=1 occupation control. The newer W51 independently solves n=1..4 on the same existing tower, with sampled n=3,4 passing the semiclassical occupation bound at g=6 (n=3 also passes g=2). Full quantum-state and lifetime, global constrained stability, self-consistent finite-current backreaction, receiver/work and spectrum remain separate. See [W51 source correction](https://github.com/chboishabba/dashi_agda/blob/eaa2a0c0842bc18f97098728bbc312a612b792a8/Docs/proofs/EngineeredGravityTowerOccupationCorrection20261203.md). The finite DCHoTT continuum equivalence and physical W4 stress remain independent.
+
+### Prepared finite-current family and accessible stability
+
+W52 constructs finite-amplitude fixed-background current. [W53](https://github.com/chboishabba/dashi_agda/blob/485e487ddfa2f9623d912a289dcb59f1459b8d29/Docs/proofs/EngineeredGravityFixedCountBackreaction20261203.md) reports executed fixed-count monopole, four fixed-metric quadrupole BVPs and four ordinary-circle reference rate campaigns. Fine count residuals ~2.56e−17; same-Jordan-radius inward acceleration changes +2.4368e−9/+2.4438e−9, not attenuation. [W54](https://github.com/chboishabba/dashi_agda/blob/485e487ddfa2f9623d912a289dcb59f1459b8d29/Docs/proofs/EngineeredGravityCoupledQuadrupoleAccessibility20261203.md) derives coupled static l=2 metric/scalar equations and reports four forced and sixteen homogeneous BVPs, fine residuals below 1e−8 and sampled interface singular values near (5.00085,4.66368). These are finite-domain prepared-family diagnostics, not global nonlinear existence.
+
+Under neutral isotropic decreasing equilibrium, smooth canonical rearrangements, skew-adjoint occupied transport and no boundary work, the W54 obstruction ∫ NZ|δB|²+Σ∫(−φ′)h_s²=0 excludes a nonzero first-order stationary accessible magnetic tangent. W53 fixed-count family changes quadratic Casimir by ~2.10e−4. Prepared ensemble and collisionless accessible path are distinct; no smooth stationary magnetic bifurcation from this reference.
+
+W55 [orbit projection](https://github.com/chboishabba/dashi_agda/blob/eb90474d26d6949cb218fb8a004311bb4cdc6743/scripts/check_engineered_gravity_w55_orbits.py) and [Volterra kinetic bound](https://github.com/chboishabba/dashi_agda/blob/eb90474d26d6949cb218fb8a004311bb4cdc6743/scripts/check_engineered_gravity_w55_kinetic_bound.py) implement n=3,4 orbit/momentum measure and fixed-metric l=0,2 projected Ritz comparison plus sampled radial kinetic-only lower bound 1−cross−square. The later orbit-projection/kinetic-bound execution receipt below supersedes this earlier source-only classification. Rigorous all-mode accessible Hessian, metric constraints, spectral enclosures, full prepared inverse, actual preparation/lifetime/receiver remain.
+
+### Orbit-projected accessible response and kinetic-block coercivity
+
+[Executed orbit-projection and radial kinetic-bound receipt](https://github.com/chboishabba/dashi_agda/blob/46b5d334c244f45e3f9c2d188eb309bd60c70c9d/Docs/proofs/EngineeredGravityOrbitProjectedKineticBound20261203.md) (210b6645) supersedes the earlier implementation-only status. At fixed fields the kinetic quadratic terms are ||v−h||²−||h||². For v in closure ran D=(ker D)^⊥, the infimum is −||h||²+||Πh||², where Π projects onto ker D. A known invariant subspace supplies a lower correction, not an assertion of exact orbit ergodicity or actual generator range. The original local and invariant-orbit measures agree to reported relative discrepancy ≤1.815e−8; in the three-dimensional fixed-metric trial spaces n=3,4, the l=0 lowest generalized Ritz values change from −2.66896/−2.66917 to +.480269/+.480225, and l=2 from .558947/.558926 to .662803/.662786. This is not a full scalar or gravitational coercivity theorem.
+
+For the time-symmetric spherical kinetic-only block with scalar variation zero, the original mass Volterra constraint and weighted Cauchy–Schwarz give Q_kin≥(1−α−β)||d||². Fine sampled lower margins .9517113091 and .9520399329, with max refinement change ~3.2e−9. The actual checked scripts' remote blobs match (orbit 499967db, kinetic edaa2ead); reported timeout-90 local passes, not independently rerun here. For the full coupled radial quadratic form Q(d,η)=〈d,A d〉+2〈d,Bη〉+G[η], if A is coercive on the accessible closed subspace S, elimination gives G[η]−〈P_S Bη,(P_S A|_S)^−1 P_S Bη〉. This is the appropriate projected mixed block, not addition of the fixed-metric correction to the prior Hessian. Need rigorous central/infinity integration and uniform bounds, actual mixed block and generator range, nonspherical metric/momentum constraints, full prepared nonlinear continuation, preparation/work and actual augmented spectrum. The restricted stationary magnetic accessibility obstruction remains.
+
+### Coupled projected radial Schur, complement and boundary estimates
+
+[Actual mixed radial Schur](https://github.com/chboishabba/dashi_agda/blob/087a938b27454da740e77e0276d8432fd98cbfc8/Docs/proofs/EngineeredGravityProjectedRadialSchur20261203.md) reports executed sampled lower-form minima .45281096/.45296253 on the three scalar profiles, conditional on kinetic coercivity, with arbitrary accessible kinetic directions. [Coarse/complement source](https://github.com/chboishabba/dashi_agda/blob/087a938b27454da740e77e0276d8432fd98cbfc8/Docs/proofs/EngineeredGravityRadialComplement20261203.md) removes the scalar Volterra solve exactly using U_eta=−r q′ eta; in y=r eta the mixed field has no y derivative. The actual 79-coarse-DOF nodal criterion covers arbitrary finite-interval complement directions conditional on certified coefficients. Reported sampled finite Dirichlet lower .41591798/.41608037, not rigorous coercivity or half-line admission.
+
+[New source ODE enclosures](https://github.com/chboishabba/dashi_agda/blob/3169528eaec6435693a35c6bd2fded8d3cb34783/Docs/proofs/EngineeredGravityRadialCentralExteriorBounds20261203.md) supplies exact regular-center flux and vacuum identities. Outside support D=W[V″−V+2m/r³−(1−r²V)q′²+2r q′V′], d=−2[V′/F−(1/r+A′/A)q′]. Given actual ADM M, tail mass Delta, f=1−2M/R>0, positive potential bounds v0 q²≤V≤v2 q², 0≤V′≤v1 q, W∞=1 and q≥0 tending to zero, the tail has ∫ r²q′²≤4Delta/f, W≥exp(−2Delta/(fR)), |q′|≤L/r² and q≤L/r from the exact flux. With H=1+(2M/R+v2 L²)/f,
+
+    ∫_R^∞ d² ≤ 16 v1² Delta/(f² v0 R²)+32 H² Delta/(f R⁴).
+
+The same proof gives explicit sup |D−c mu²| and central q′/r, q″, D,d,b0,b2 bounds and the omitted Volterra numerator; no singular center assumption or artificial zero outer trace. The remaining task is validated actual BVP/ADM/moment enclosures and the massive-norm half-line coarse matrix, then nonspherical/dynamical constraints. This new analytic work is conditional on exact background intervals, not numerical half-line acceptance; actual preparation/work, augmented spectrum and full physical receiver remain.
+
+## Original source owners and evidence
+
+Latest #1547 [W47–W50 source ledger](https://github.com/chboishabba/dashi_agda/blob/58708aad02d28905f2b815025dd9df964db6a3e0/Docs/roadmaps/EngineeredGravityWholeProgrammeGeometryClosure20261129.md) supersedes a blanket demand to construct the first nonlinear neutral equilibrium, first nonzero current or first constrained Hessian. W48 reports six finite-domain numerical nonlinear Einstein–scalar–Vlasov BVP solutions, max RMS 9.999e-9; W49 reports linear stationary azimuthal current and charge-odd conserved energy, not finite-amplitude current or W42 distinct topology. W50 [EngineeredGravityRadialCasimirOccupation20261203.md](https://github.com/chboishabba/dashi_agda/blob/58708aad02d28905f2b815025dd9df964db6a3e0/Docs/proofs/EngineeredGravityRadialCasimirOccupation20261203.md) derives radial time-symmetric charge-even mass-eliminated Hessian; four finite Ritz tests positive (minimum sampled .254995311), not full coercivity. Crucially the selected classical donor is Pauli-inadmissible: required peak degeneracy ~145.03 per sign vs 6 or generous 12, hence occupations ~24.17 or 12.09. Not universal no-go; rebuild self-consistent bounded-statistics equilibrium in the same vacuum, then full constrained/dynamical stability and nonzero-current nonlinear continuation, asymptotic/central enclosure, physical receiver/spectrum/work. W50 checker exact blob matched; reconstructed W48 dependency hash differed. No exact full dependency or native kernel acceptance.
+
+W51 supersedes the blanket W50 failure wording; see the revived manuscript's current mathematical contribution.
+
+## Current proof-frontier recheck — 3 December 2026 (post-consolidation)
+
+[W52](https://github.com/chboishabba/dashi_agda/blob/763dc48780e3638771427ed0d83118fe8ec87fe5/Docs/proofs/EngineeredGravityKKInteractionsFiniteCurrent20261203.md) constructs a finite-amplitude stationary Maxwell–Vlasov solution on the fixed W51 metric/scalar background: f_s=C(Ecut−E)_+(1+sτL_s)/2 with actual canonical L_s. Pairing (s,pφ)↦(−s,−pφ) cancels charge and net mechanical momentum; the azimuthal current is exactly linear in τ and the source shifts at O(τ²). At τ=1, sampled occupation upper bounds .311851913 and .0985567463 for n=3,4, g=6, count shifts +4.26536e−7/+4.28020e−7, dipole residual <9.85e−11. Thus finite-amplitude current exists in the fixed-background subsystem, not a coupled gravitating equilibrium. W52 also derives allowed opposite-momentum mode transitions and computes nonzero ordinary flat-circle EH tree reference amplitudes (seven channels); these are not the augmented W41 propagator or an integrated lifetime. Both local scripts reported exact-blob-matched execution. Actual remaining: augmented interaction and population kinetics, fixed-count metric/scalar nonspherical continuation, full constrained stability, independent W42 topology, physical spectrum/receiver/work.
+
+This later source-specific correction controls conflicting earlier status text; source-written or reported prior execution is not fresh kernel acceptance.
+
+## Further primitive source-owner contraction — 3 December 2026
+
+Latest W53 source [matched-count monopole and scalar quadrupole solver](https://github.com/chboishabba/dashi_agda/blob/fbe7d1b15dc08a0490e08b906cd4096fe007e0d2/scripts/check_engineered_gravity_w53_monopole.py) (blob 4cc24325) imports the existing W51 and W52 solvers and implements the O(tau²) monopole metric/scalar response with a normalization parameter enforcing conserved particle count, plus a separate fixed-metric l=2 scalar inverse. It contains numerical boundary conditions, count-error and refinement checks and a scalar energy/work check; the commit title reports solve, but no numeric execution receipt was recovered in this audit. Treat as implemented source, not a fresh executed pass or full nonlinear stationary solution. The full coupled l=2 metric constraints/axisymmetric inverse, rigorous asymptotic closure, higher-order nonlinear continuation, full constrained stability and actual augmented collision lifetime remain. W52 finite-current and W51 sampled occupation controls retained.
+
+This source-body recheck supersedes earlier conflicting absence language; native acceptance is not inferred from the source definitions.
+
+## Terminal-first owner status — latest 3 December
+
+W53 execution receipt [fixed-count backreaction](https://github.com/chboishabba/dashi_agda/blob/485e487ddfa2f9623d912a289dcb59f1459b8d29/Docs/proofs/EngineeredGravityFixedCountBackreaction20261203.md) supersedes previous source-only W53 classification: four monopole and four fixed-metric quadrupole BVPs and four ordinary-circle reference rate campaigns reported exact-script local acceptance. Fine fixed-count residuals ~2.56e-17, monopole same-Jordan-radius inward acceleration relative changes +2.4368e-9/+2.4438e-9 for n=3,4; finite-radius mass and reference rates are not preparation work or physical lifetime. [W54 coupled quadrupole](https://github.com/chboishabba/dashi_agda/blob/485e487ddfa2f9623d912a289dcb59f1459b8d29/Docs/proofs/EngineeredGravityCoupledQuadrupoleAccessibility20261203.md) now supplies static even l=2 metric/scalar equations, four forced and sixteen homogeneous subdomain BVPs, fine RMS 9.96905e-9/9.72575e-9 and D-to-N jump singular values near (5.00085,4.66368) on both backgrounds. Thus the coupled quadrupole is no longer an unimplemented subsystem; rigorous all-mode constrained inverse, center/infinity enclosure and nonlinear continuation remain. Important reverse correction: W54 proves a restricted first-order stationary magnetic accessibility obstruction, under neutral isotropic phi'<0, smooth canonical rearrangement, skew-adjoint occupied transport and no boundary work: integral N Z |delta B|² + sum integral (-phi') h_s²=0. W52/53 prepared family changes Casimir leaf (sampled quadratic Casimir changes ~2.10e-4); fixed count does not imply collisionless reachability. Pursue explicitly prepared ensemble with work/entropy accounting, or a genuinely different accessible dynamic source, not a claimed smooth stationary bifurcation from this reference. W54 W42 cold two-stream obstruction at nonzero interior flux extremum is restricted; pressure-supported kinetics/material stress remain alternative. Actual augmented KK spectrum/lifetime, all-mode accessible Hessian, same-event receiver, preparation/work remain. No fresh replay in this audit.
+
+
+## Technical derivations and historical source record
+
+Full [pinned source manuscript](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/Docs/papers/legacy/Paper2GRGeometryDraft.md) (blob `e4ecc0d51a6836b35042f6a23841205ca5d8815a`) retained below. Earlier abstracts and status/priority statements are historical where superseded above. Branch-specific source links pinned. No fresh local execution, kernel acceptance or physical promotion asserted.
+
 Status: complete working draft; fail-closed; non-promoting.
 
 Scope: Paper 2 packages the current geometry and Gate 4 GR surfaces as an
@@ -494,3 +660,171 @@ geometry/GR staging map: constructed pro-object semantics, typed B0 bridge
 obligations, finite Lorentzian valuation-metric tensor staging, Wald authority
 boundary, and a blocker map precise enough for Paper 3 to execute without
 silent promotion.
+
+
+## 2026-12-04 — Finite curvature and internal geometry (cross-programme supplement)
+
+For a closed equilateral triangulation, r_v=6-degree(v), and sum r_v=6 chi. Thus sum r_v² >= 6|chi|, with equality on a sphere exactly for twelve degree-five vertices and all other vertices degree six, if such a triangulation is available. The [golden cut-project module](../../../DASHI/Foundations/GoldenIcosahedralCutProjectActionExact.agda) supplies orthogonal conjugate three-dimensional row spaces of a six-dimensional lattice representation and common signed generator lifts. Internal cut-project space is not automatically a compact physical direction. The Lorentz cone and YM engineering-dimension argument remains conditional, not a continuum Einstein or causal-metric selection proof.
+
+Source-level additions from PR #1573; new native kernel acceptance has not been run. Historical statements and publication status are preserved.
+
+### Updated finite-to-continuum distinction (3 December 2026)
+
+The [revived continuum manuscript](../drafts/Paper2SourcePreservingEinsteinIsraelGeometry.md) now consumes independently constructed local centre and decaying exterior, exact regular cutoff moment factors and exterior sensitivity bounds, and reported numerical two-ended matching residuals near 1e-12. No global interval root or physical equilibrium is certified. Do not require a separate exterior existence proof or infer continuum DCHoTT equivalence from that selected analytic construction. The historical finite antecedent remains scoped.
+
+
+### Current continuum source correction (3 December 2026)
+
+The [revived Paper 2](../drafts/Paper2SourcePreservingEinsteinIsraelGeometry.md) now retains actual matter-surface exterior existence and validated finite interior tubes. Three central parameters suffice for matching instead of five; source-reported mode-3 kinetic lower bound .945468 conditional on matched background, not a global certified equilibrium. Finite DCHoTT antecedent remains distinct.
+
+
+### Selected continuum matching correction (4 December 2026)
+
+The revived Paper 2 now reports W65 strict interval contraction existence and local uniqueness of selected neutral mathematical equilibria, subject to inherited center/exterior/surface certificates, and a posteriori reduced root cubes. No independent matching search remains for these selected certified models; complete stability and physical continuum DCHoTT identification still distinct.
+
+
+### Selected mathematical continuum update (4 December 2026)
+
+[W69/W70](https://github.com/chboishabba/dashi_agda/blob/fd13da455a687ab4408180206ca7068b64c7562d/Docs/proofs/EngineeredGravityCenteredRadialCertificate20261204.md) reports actual two-mode radial residual certificates and .131 radial joint coercivity on inherited matched neutral mathematical backgrounds, and explicitly instantiates all-angular weak momentum geometry. Extracted execution provenance, not byte-identical integrated replay or native kernel. Actual nonspherical Hamiltonian/dynamics and physical realization remain distinct from this historical finite antecedent.
+
+
+## 14 December 2026 — portfolio pass 68
+
+The revived scalar Gevrey receiver admits conditional L-infinity-time multiplier and small-inverse bounds. The finite antecedent is not a physical continuum metric identification.
+
+[Proof, source and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio68SignedSeamsConductorDetail20261214.md).
+
+
+## 14 December 2026 — portfolio pass 69
+
+The revived scalar F8 receiver admits a Gevrey2 inverse at a nonvanishing uniform-time scalar, with enlarged derivative radius. This is an additional conditional continuum scalar estimate, not finite DCHoTT identification.
+
+[Proof, source and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio69PredecessorQuotientWeightedTransport20261214.md).
+
+
+## 14 December 2026 — portfolio pass 70
+
+The conditional Gevrey inversion receiver now covers noncommuting matrices with uniform inverse norm. It does not establish the continuum correspondence of the finite antecedent.
+
+[Proof, source and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio70AffineGuardQuadraticTransport20261214.md).
+
+
+## 14 December 2026 — portfolio pass 71 (TOE-first)
+
+Original H06 rechart remains owner. On matched pulled-back chart g'=J^TgJ gives conditional Gevrey bound 9 N(J)^2 N(g), inverse analogous. Actual chart and physical adapters not inferred.
+
+[Proof, original owners and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio71TOEFirstBoundaryDemand20261214.md).
+
+
+### Portfolio pass 72 — costed bidirectional reopening (14 December 2026)
+
+On a common admitted pullback chart, the resolvent identity gives N(g_new^-1-g_old^-1) ≤ 9 N(g_new^-1) N(g_new-g_old) N(g_old^-1) in the pass71 Gevrey-2 norm. Telescoping the three Jacobian/metric factors gives the corresponding conditional chart-change bound. Actual pullback regularity, nondegeneracy and continuum evolution remain open. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/ef78bb0d9af463630ec6b016ce08cab5ee5a4c91/Docs/proofs/Portfolio72CostedBidirectionalReopening20261214.md).
+
+
+### Portfolio pass 73 — source-paid certified rejection (14 December 2026)
+
+On the admitted common Gevrey-2 Banach norm N, B=g0^-1(g1-g0), 3N(B)<1 implies N((I+B)^-1)≤1+N(B)/(1-3N(B)). Thus small original metric perturbation preserves invertibility and symmetric inertia along the segment, without assuming a new inverse bound in advance. Actual common-chart regularity and continuum evolution remain open. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/864672459b2287c9a2990385ef0ac900120bc150/Docs/proofs/Portfolio73SourcePaidCertifiedRejection20261214.md).
+
+
+### Portfolio pass 74 — collective phase and overlap geometry (14 December 2026)
+
+On admitted common chart, inverse nonlinear remainder g1^-1-g0^-1+g0^-1 Delta g0^-1=g0^-1 Delta g0^-1 Delta g1^-1, Delta=g1-g0. Common Gevrey-2 norm bounds remainder by81 N(g0^-1)^2 N(Delta)^2 N(g1^-1), using pass73 small-change admission if applicable. Actual chart and continuum evolution remain open. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/ceb7dde0c911aaeafc2089038787642ea985ed84/Docs/proofs/Portfolio74CollectivePhaseOverlapGeometry20261214.md).
+
+
+### Portfolio pass 75 — joint backward certificates and chronological geometry (14 December 2026)
+
+Actual approximate inverse X on admitted finite square chart, R=I-gX. 3N(R)<1 admits g^-1=X(I-R)^-1 and N(g^-1-X)<=3N(X)N(R)/(1-3N(R)) under existing complete Gevrey product norm. 300 exact noncommuting residual identities, analytical norm admission. Actual chart, physical nondegeneracy and continuum evolution remain open. [Proof and source scope](https://github.com/chboishabba/dashi_agda/blob/31b20f9e5b9ac3033732ca59dde62c6caf4a158c/Docs/proofs/Portfolio75JointBackwardChronologicalGeometry20261214.md).
+
+
+### Portfolio pass 76 — joint defect and sharp phase contraction (14 December 2026)
+
+Admitted chart inverse refinement X+=2X-XgX preserves symmetry and squares actual residual R+=R², both left/right. Existing Gevrey product norm yields 3N(R_j)<=(3N(R_0))^(2^j) under small residual guard. 300 exact noncommuting symmetric matrix controls; actual chart norms, signature and continuum dynamics separate. [Proof and source scope](https://github.com/chboishabba/dashi_agda/blob/a42710d18a386e74d1e16dea72b02bd44daa81cc/Docs/proofs/Portfolio76JointDefectSharpPhase20261214.md).
+
+
+### Portfolio pass 77 — released demand and cut-stable phase deficit (14 December 2026)
+
+Admitted finite symmetric g and symmetric approximate inverse X, R=I-gX, norm guard ||R||op<1 or admitted Neumann condition. Symmetric nonsingular path X(t)=g^-1(I-tR) certifies X has same inertia as g. 279 exact nonsingular matrix determinant controls, 21 singular inputs skipped; physical chart and continuum admission separate. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/38a752388f904cb068eb2575d43d6d9b813c4ecb/Docs/proofs/Portfolio77ReleasedDemandContrastStability20261214.md).
+
+### Portfolio pass 78 — protected repair and terminal-relative acquisition (14 December 2026)
+
+For an admitted symmetric finite metric revision g'=g+alpha uu^T, d=1+alpha u^T g^-1 u gives exact determinant/inverse and inertia transport: d>0 preserves inertia; d<0 changes negative count by -sign(alpha); d=0 singular. Finite chart guard, no continuum equivalence.
+
+[Proof and acceptance ledger](../../proofs/Portfolio78ProtectedRepairTerminalRelative20261214.md).
+
+### Portfolio pass 79 — balanced potentials and collective acquisition (14 December 2026)
+
+Finite-rank metric updates admit exact inertia via the two Schur complements of [[g,U],[U^T,-C^-1]]. Small interaction matrix determines signature, not independent rank-one effects.
+
+[Proof and source ledger](../../proofs/Portfolio79BalancedPotentialCollectiveAcquisition20261214.md).
+
+### Portfolio pass 80 — constructive compatibility (14 December 2026)
+
+For admitted invertible g,C, the kernel of g+U C U^T is isomorphic to the kernel of S=C^-1+U^T g^-1 U via y -> -g^-1 U y, inverse x -> C U^T x. Conditional classical Schur complement, no continuum claim.
+
+[Proof and source ledger](../../proofs/Portfolio80ConstructiveCompatibility20261214.md).
+
+### Portfolio pass 81 — optimal realization (14 December 2026)
+
+The admitted finite-rank singular Schur direction maps remain unchanged. Positive definite weighted repair yields unique constrained optimum and strict tangent energy split on the literal cubic chart, not a Lorentzian norm or continuum metric claim.
+
+[Proof and source ledger](../../proofs/Portfolio81OptimalRealization20261214.md).
+
+### Portfolio pass 82 — adaptive realization (14 December 2026)
+
+For a fixed admitted positive metric on the literal cubic repair chart, a new lock is lowered through the old constrained tangent with exact energy increment delta^2/sigma. This is not a positive definite replacement for the physical Lorentzian metric. Existing singular Schur kernel maps preserved.
+
+[Proof and source ledger](../../proofs/Portfolio82AdaptiveRealization20261214.md).
+
+### Portfolio pass 83 — indexed joint acquisition (14 December 2026 UTC)
+
+Cached constrained inverse on admitted SPD cubic chart gives exact rank-one lock update and PGP=P. This is not a positive definite replacement for the original Lorentzian metric or a continuum evolution. Existing finite-rank singular Schur witnesses retained.
+
+[Proof and source ledger](../../proofs/Portfolio83IndexedAcquisition20261214.md).
+
+### Portfolio pass 84 — integral obstruction transport (15 December 2026)
+
+Original source/image residual kernel and integer witness/refusal certificates apply to supplied integral presentations, not automatically to Lorentzian geometry or physical metric realization. Existing Schur and cached positive tangent guards preserved.
+
+[Proof and source ledger](../../proofs/Portfolio84IntegralObstruction20261215.md).
+
+### Portfolio pass 85 — actual shtuka programme / TOE crosswalk (15 December 2026)
+
+CP087-O actual monic overlap retains off-diagonal derived extension invisible in separate Tor maps. New compositional carry is an arithmetic specialization of retained fine path data, not Lorentzian geometry or a physical identification.
+
+[Proof and source ledger](../../proofs/Portfolio85ShtukaTOECrosswalk20261215.md).
+
+### Portfolio pass 86 — released rank geometry and original parity payment (15 December 2026)
+
+Explicit seven-subspace graph defect budget detects failure of joint incidence despite local graph projections; actual Lorentzian source and metric admission remain separate.
+
+[Proof and source ledger](../../proofs/Portfolio86RankFrobeniusParity20261215.md).
+
+### Portfolio pass 88 — joint arithmetic shadows (15 December 2026)
+
+One common parameter inhabits multiple observer depths without independent transport. The nested residue intersection test is exact on an unguarded arithmetic chart, not DCHoTT-to-continuum Lorentzian equivalence.
+
+[Proof and source ledger](../../proofs/Portfolio88JointDecimalSpectralTransport20261215.md).
+
+### Portfolio pass 90 — optimal retained defects and original demand compression (15 December 2026)
+
+A chart-dependent minimum-rank reopening differs from the original normalized trace on actual arithmetic rings. This gives an explicit source-choice negative control: optimal rechart does not imply equivalence of original geometry. No finite-to-continuum Lorentzian promotion.
+
+[Proof and scope](../../proofs/Portfolio90RetainedDefectAffineDemand20261215.md).
+
+### Portfolio pass 95 — dual original 369 pants arithmetic (15 December 2026)
+
+Original 369 pants indexing now carries a reflection involution on oriented monomial addresses, and the actual arithmetic socle pairs complementary branches. The involution is not the arithmetic coordinate inversion or cyclic antipode. Do not replace original Lorentzian metric, signature or boundary geometry by this bilinear arithmetic form.
+
+[Proof and scope](../../proofs/Portfolio95DualPantsArithmetic20261215.md).
+
+### Portfolio pass 96 — charged Kummer/369 duality (15 December 2026)
+
+On the actual Kummer standard root lattice the index-three discriminant is detectable at the ramified residue, where the metric Gram acquires a hidden radical. An orientation-sign-valued alternating dual remains perfect; the original cyclotomic socle is independently odd under root inversion. A diagonal sign-cancelling tensor is algebraically constructed, not a GR metric, connection, Einstein equation or Lorentzian source identification.
+
+[Source and exact acceptance ledger](../../proofs/Portfolio96ChargedKummerDual20261215.md).
+
+### Portfolio pass 97 — integral Kummer/discriminant cohomology (15 December 2026)
+
+The original Kummer integral Gram and cubic difference operator factor as G=U(T-I), with U unimodular and root/weight discriminant Z/3. The Bockstein generator maps to a genuine fractional fundamental weight (1,2)/3, and the induced H¹ reflection is J=-S T^-1 rather than naive S. The rational discriminant linking form is not an Einstein metric, space-time orientation, tetrad or physical gauge connection; no GR equations or global source maps are inferred.
+
+[Exact source proof and acceptance](../../proofs/Portfolio97IntegralDiscriminant20261215.md).

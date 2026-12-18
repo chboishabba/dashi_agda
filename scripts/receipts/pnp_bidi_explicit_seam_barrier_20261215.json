@@ -1,0 +1,199 @@
+{
+  "T": {
+    "orders": 140,
+    "states": 3136,
+    "matrixChecks": 139904,
+    "profiles": [
+      {
+        "k": 2,
+        "cut": 1,
+        "processedPairs": 1,
+        "processedSingles": 0,
+        "statesLower": "2",
+        "crossStates": "2",
+        "samples": 2,
+        "affineIndependent": 1,
+        "matrixChecks": 4,
+        "query": {
+          "status": "REFUSED",
+          "work": 54,
+          "checks": 2
+        },
+        "refusal": {
+          "status": "REFUSED",
+          "work": 53,
+          "checks": 2
+        }
+      },
+      {
+        "k": 4,
+        "cut": 2,
+        "processedPairs": 2,
+        "processedSingles": 0,
+        "statesLower": "4",
+        "crossStates": "6",
+        "samples": 4,
+        "affineIndependent": 2,
+        "matrixChecks": 16,
+        "query": {
+          "status": "REFUSED",
+          "work": 189,
+          "checks": 6
+        },
+        "refusal": {
+          "status": "REFUSED",
+          "work": 190,
+          "checks": 4
+        }
+      },
+      {
+        "k": 8,
+        "cut": 4,
+        "processedPairs": 2,
+        "processedSingles": 2,
+        "statesLower": "16",
+        "crossStates": "225",
+        "samples": 16,
+        "affineIndependent": 4,
+        "matrixChecks": 256,
+        "query": {
+          "status": "WITNESS",
+          "work": 500,
+          "checks": 24
+        },
+        "refusal": {
+          "status": "REFUSED",
+          "work": 625,
+          "checks": 8
+        }
+      },
+      {
+        "k": 12,
+        "cut": 6,
+        "processedPairs": 5,
+        "processedSingles": 1,
+        "statesLower": "64",
+        "crossStates": "3234",
+        "samples": 64,
+        "affineIndependent": 6,
+        "matrixChecks": 4096,
+        "query": {
+          "status": "REFUSED",
+          "work": 1555,
+          "checks": 40
+        },
+        "refusal": {
+          "status": "REFUSED",
+          "work": 1578,
+          "checks": 12
+        }
+      },
+      {
+        "k": 16,
+        "cut": 8,
+        "processedPairs": 6,
+        "processedSingles": 2,
+        "statesLower": "256",
+        "crossStates": "135135",
+        "samples": 10,
+        "affineIndependent": 8,
+        "matrixChecks": 0,
+        "query": {
+          "status": "REFUSED",
+          "work": 2746,
+          "checks": 66
+        },
+        "refusal": {
+          "status": "REFUSED",
+          "work": 2403,
+          "checks": 16
+        }
+      },
+      {
+        "k": 32,
+        "cut": 16,
+        "processedPairs": 10,
+        "processedSingles": 6,
+        "statesLower": "65536",
+        "crossStates": "396324483555",
+        "samples": 18,
+        "affineIndependent": 16,
+        "matrixChecks": 0,
+        "query": {
+          "status": "WITNESS",
+          "work": 6911,
+          "checks": 96
+        },
+        "refusal": {
+          "status": "REFUSED",
+          "work": 10928,
+          "checks": 32
+        }
+      },
+      {
+        "k": 64,
+        "cut": 33,
+        "processedPairs": 20,
+        "processedSingles": 12,
+        "statesLower": "4294967296",
+        "crossStates": "2657312707858237849174755",
+        "samples": 34,
+        "affineIndependent": 32,
+        "matrixChecks": 0,
+        "query": {
+          "status": "WITNESS",
+          "work": 26847,
+          "checks": 192
+        },
+        "refusal": {
+          "status": "REFUSED",
+          "work": 37251,
+          "checks": 64
+        }
+      },
+      {
+        "k": 128,
+        "cut": 67,
+        "processedPairs": 43,
+        "processedSingles": 21,
+        "statesLower": "18446744073709551616",
+        "crossStates": "69526957818192742896821888671756578922952439886875",
+        "samples": 66,
+        "affineIndependent": 64,
+        "matrixChecks": 0,
+        "query": {
+          "status": "REFUSED",
+          "work": 170264,
+          "checks": 3698
+        },
+        "refusal": {
+          "status": "REFUSED",
+          "work": 152977,
+          "checks": 128
+        }
+      }
+    ],
+    "switchControl": {
+      "rows": 75,
+      "columns": 105,
+      "oneDeficit": 24,
+      "forcedSwitch": 17,
+      "sourceStatesLower": "16"
+    },
+    "scope": "All row orders have a cut with k/2 first-activated twin/single tokens. Explicit compatible states and identity submatrix lower bound, not a bound on implicit matching or general algorithms."
+  },
+  "actual": {
+    "seed": 370,
+    "fingerprint": 2953556593,
+    "status": "UNKNOWN",
+    "T": {
+      "work": 0,
+      "edges": 576,
+      "augments": 0,
+      "scans": 0,
+      "chargeColumns": 0,
+      "returnChecks": 0
+    },
+    "reason": "not recognized twin matching source"
+  }
+}

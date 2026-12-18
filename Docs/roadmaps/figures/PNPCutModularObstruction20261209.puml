@@ -1,0 +1,32 @@
+@startuml
+title §136 — Exact signed obstruction and generation-bound lookup
+skinparam shadowing false
+skinparam activityBackgroundColor #E8F2F1
+skinparam activityBorderColor #456B70
+start
+:Original signed Boolean rows;
+:Construct actual cut and retained units;
+if (Replayed F2/F3 contradiction?) then (yes)
+  :Reject original prefix;
+  stop
+else (no)
+  :Continue original Boolean consumer;
+endif
+:Parent P has completed a negative core lookup;
+:Add one selected coordinate v;
+if (Same active index generation?) then (yes)
+  :Check incidence posting of v;
+  note right
+    A newly contained core must contain v.
+    Preserve original first-hit order.
+  end note
+else (no)
+  :Complete original index lookup;
+endif
+if (Verified contained core?) then (yes)
+  :Reject or backjump using original core;
+else (no)
+  :Continue exact search;
+endif
+stop
+@enduml

@@ -1,0 +1,120 @@
+{
+  "source": "e2e280aa5a346b17741ae57a248b4a6a021a039f",
+  "method": "local V8 full acquisition, partial negative DAG replay, original signed guard archive",
+  "cases": 280,
+  "positive": 81,
+  "multi": 5,
+  "learned": 1,
+  "fixture": {
+    "baseline": {
+      "status": "WITNESS",
+      "witness": "53",
+      "work": 2304,
+      "stats": {
+        "moves": 2,
+        "queries": 2,
+        "remaining": 0,
+        "empty": false,
+        "cubes": 2,
+        "axes": 2,
+        "joins": 0,
+        "supportNodes": 8,
+        "supportForced": 2,
+        "supportBranches": 2,
+        "maxSupportActive": 3,
+        "supportFallbacks": 0,
+        "maxSupportBranchDepth": 1,
+        "maxSupportBranchProduct": "2",
+        "supportCalls": 8,
+        "coreHits": 0,
+        "binaryNodes": 0
+      }
+    },
+    "retained": {
+      "status": "WITNESS",
+      "witness": "53",
+      "work": 2546,
+      "stats": {
+        "moves": 2,
+        "queries": 2,
+        "remaining": 0,
+        "empty": false,
+        "cubes": 2,
+        "axes": 2,
+        "joins": 0,
+        "supportNodes": 7,
+        "supportForced": 1,
+        "supportBranches": 2,
+        "maxSupportActive": 3,
+        "supportFallbacks": 0,
+        "maxSupportBranchDepth": 1,
+        "maxSupportBranchProduct": "2",
+        "supportCalls": 7,
+        "retainedGuards": 1,
+        "coreHits": 0,
+        "binaryNodes": 0
+      },
+      "ledger": [
+        {
+          "x": "0",
+          "y": "5",
+          "proof": {
+            "nodes": [
+              {
+                "mask": "11",
+                "clause": 2,
+                "children": [],
+                "core": "8"
+              },
+              {
+                "mask": "3",
+                "clause": 1,
+                "children": [
+                  {
+                    "v": 4,
+                    "id": 0
+                  }
+                ],
+                "core": "2"
+              }
+            ],
+            "roots": [],
+            "learned": true
+          },
+          "guards": [
+            [
+              -2
+            ]
+          ]
+        },
+        {
+          "x": "5",
+          "y": "53",
+          "proof": {
+            "nodes": [
+              {
+                "mask": "18",
+                "clause": 5,
+                "children": [],
+                "core": "2"
+              }
+            ],
+            "roots": [],
+            "learned": true
+          },
+          "guards": []
+        }
+      ]
+    },
+    "replay": {
+      "x": "53",
+      "guards": [
+        [
+          -2
+        ]
+      ],
+      "complete": true
+    }
+  },
+  "tamper": 1
+}

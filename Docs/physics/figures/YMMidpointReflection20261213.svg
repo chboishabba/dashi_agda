@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="720" viewBox="0 0 1040 720" role="img" aria-labelledby="title desc">
+<title id="title">One physical bridge, two different contrasts</title><desc id="desc">Five equally spaced marks inside a coherently padded bridge. Reflection reverses the sign of the middle curvature contrast but leaves the first contrast unchanged when the endpoints are related by a spatial reflection.</desc>
+<rect width="1040" height="720" fill="#fff"/><g font-family="DejaVu Sans, sans-serif" fill="#172b3a">
+<text x="38" y="48" font-size="29" font-weight="bold">One physical bridge, two different contrasts</text>
+<text x="38" y="82" font-size="17">The same Wilson path law carries all five mark placements and both outer pads.</text>
+<rect x="38" y="111" width="964" height="180" rx="12" fill="#f1f5f7"/>
+<path d="M100 185 H940" stroke="#4b6575" stroke-width="3"/><path d="M100 185 H210 M830 185 H940" stroke="#8796a1" stroke-width="8" stroke-dasharray="8 6"/>
+<g font-size="17" text-anchor="middle"><text x="100" y="160">x</text><text x="940" y="160">y</text><text x="155" y="215">pad u</text><text x="885" y="215">pad v</text><text x="210" y="159">h₀</text><text x="365" y="159">h₁</text><text x="520" y="159">h₂</text><text x="675" y="159">h₃</text><text x="830" y="159">h₄</text></g>
+<g fill="#177d75"><circle cx="210" cy="185" r="9"/><circle cx="520" cy="185" r="9"/><circle cx="830" cy="185" r="9"/></g><g fill="#b06a22"><circle cx="365" cy="185" r="9"/><circle cx="675" cy="185" r="9"/></g>
+<text x="220" y="252" font-size="17" fill="#177d75">U = h₀ − 2h₂ + h₄  (midpoint defect)</text><text x="615" y="252" font-size="17" fill="#925417">V = h₁ − h₃  (first contrast)</text>
+<text x="38" y="334" font-size="22" font-weight="bold">Exact cancellation on reflected endpoint pairs</text>
+<text x="38" y="363" font-size="16">If the spatial reflection g reverses the mark and y = gx, every path has an equally weighted partner.</text>
+<rect x="38" y="385" width="464" height="162" rx="10" fill="#eef6f4"/><rect x="538" y="385" width="464" height="162" rx="10" fill="#f4f3f1"/>
+<g font-size="18"><text x="58" y="414" font-weight="bold">Path</text><text x="558" y="414" font-weight="bold">Partner: reverse time, reflect space</text><text x="58" y="448">h₀, h₁, h₂, h₃, h₄</text><text x="558" y="448">−h₄, −h₃, −h₂, −h₁, −h₀</text><text x="58" y="491" fill="#177d75">U</text><text x="558" y="491" fill="#177d75">−U</text><text x="58" y="525" fill="#925417">V</text><text x="558" y="525" fill="#925417">V</text></g>
+<path d="M482 482 H558 M482 516 H558" stroke="#4b6575" stroke-width="2" stroke-dasharray="5 5"/>
+<text x="38" y="590" font-size="22" font-weight="bold">What this proves — and what it does not</text>
+<text x="38" y="623" font-size="17">The conditional mean of U is exactly zero on those pairs (equal outer pads).</text>
+<text x="38" y="650" font-size="17">The first contrast need not vanish. Local midpoint variance is not the relative loss.</text>
+<text x="38" y="677" font-size="17">A bound after integration over all endpoint pairs remains open; no mass-gap claim.</text>
+</g></svg>

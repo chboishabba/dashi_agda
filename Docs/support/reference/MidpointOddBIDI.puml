@@ -1,0 +1,18 @@
+@startuml
+title Original arithmetic midpoint parity
+skinparam monochrome true
+rectangle "Original monic bar" as O
+rectangle "Integral midpoint S^2=T and log phase" as M
+rectangle "Signed pairs and odd fixed cells" as P
+rectangle "Average cutoff lift\nRetain boundary J" as J
+rectangle "Coefficient-included original odd mark" as T
+rectangle "Persistent odd receiver\nExact forward and transpose" as R
+rectangle "Original replay\nBoundary or source-cycle charge" as V
+O --> M
+M --> P
+M --> J
+P --> R
+J --> R
+T --> R
+R --> V
+@enduml

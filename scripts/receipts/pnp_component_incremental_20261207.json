@@ -1,0 +1,55 @@
+{
+  "source": "5bcb4dee06be8498e13f86e0a30f20ee221ef414",
+  "blob": "0e3fed553c58b2a6985edf96e20c4f5483f2d0b5",
+  "method": "local V8 exact committed-source readback; original component vs retained index; original Work charges, not hardware time",
+  "cases": 280,
+  "positive": 84,
+  "unknown": 196,
+  "cohorts": [
+    {
+      "k": 4,
+      "n": 16,
+      "bridged": false,
+      "baselineWork": 29929,
+      "indexedWork": 29050,
+      "ingress": 27,
+      "joins": 12,
+      "moves": 4,
+      "width": 4
+    },
+    {
+      "k": 4,
+      "n": 16,
+      "bridged": true,
+      "baselineWork": 19517,
+      "indexedWork": 19281,
+      "ingress": 26,
+      "joins": 14,
+      "moves": 2,
+      "width": 12
+    },
+    {
+      "k": 16,
+      "n": 64,
+      "bridged": false,
+      "baselineWork": 1520251,
+      "indexedWork": 1501384,
+      "ingress": 111,
+      "joins": 48,
+      "moves": 16,
+      "width": 4
+    },
+    {
+      "k": 16,
+      "n": 64,
+      "bridged": true,
+      "baselineWork": 1590598,
+      "indexedWork": 1573393,
+      "ingress": 111,
+      "joins": 63,
+      "moves": 14,
+      "width": 64
+    }
+  ],
+  "refused": true
+}

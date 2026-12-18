@@ -1,0 +1,55 @@
+{
+  "schema": "engineered-gravity-local-execution-v1",
+  "cut": "W5",
+  "date": "2026-11-29",
+  "checks": [
+    {
+      "path": "scripts/check_tov_fixed_label_singular_symmetrizer.py",
+      "git_blob_sha1": "182f5a9ce382ce4c54d0bac70eaa50ec1c09575c",
+      "sha256": "a7f4264c68d9c39348945c450d4e2a0bbea0185f51435f89a009c7327b213a5b",
+      "exit_code": 0,
+      "status": "PASS",
+      "timeout_seconds": 90,
+      "scope": "literal local source-byte exact symbolic/finite check; not full proof"
+    },
+    {
+      "path": "scripts/check_tov_fixed_label_constraint_energy.py",
+      "git_blob_sha1": "779f643e78a11f00a4cacb3fc3a55e9c16ecb455",
+      "sha256": "162d3899614386799221efbc0817d443ed7794f869a083687ddb643a7306552e",
+      "exit_code": 0,
+      "status": "PASS",
+      "timeout_seconds": 90,
+      "scope": "literal local source-byte exact symbolic/finite check; not full proof"
+    },
+    {
+      "path": "scripts/check_tov_fixed_label_wall_taylor.py",
+      "git_blob_sha1": "ac246659b1d14bd2ecd0352c80435e063a274143",
+      "sha256": "59308bd3adf2c7f32b098b1a19240c3cb38c6908f71eaf301bce17abaa8ae03e",
+      "exit_code": 0,
+      "status": "PASS",
+      "timeout_seconds": 90,
+      "scope": "literal local source-byte exact symbolic/finite check; not full proof"
+    }
+  ],
+  "formal_taylor_cases": {
+    "order": 5,
+    "actions": [
+      "bare",
+      "repaired"
+    ],
+    "signed_velocities": [
+      "-1/10",
+      "1/10"
+    ],
+    "exact_residual_replay": true,
+    "analytic_convergence": "OPEN"
+  },
+  "physical_paid": false,
+  "unpaid_physical_count": 36,
+  "full_aggregate_run": false,
+  "negative_controls_declared": 55,
+  "negative_controls_executed_in_this_cut": false,
+  "formal_kernel": "NOT_RUN",
+  "native_receiver": "NOT_RUN",
+  "scope": "Conditional moving-collar first energy and formal normal wall recurrence; global nonlinear existence and physical certification OPEN."
+}

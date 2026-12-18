@@ -1,0 +1,79 @@
+{
+  "spaces": 2897,
+  "cosets": 26705,
+  "points": 87380,
+  "rows": [
+    {
+      "N": 2,
+      "m": 1,
+      "rejects": 1,
+      "maxAffineSize": 1,
+      "minRank": 2,
+      "minCover": 1,
+      "maximalRejectingCosets": 1
+    },
+    {
+      "N": 4,
+      "m": 2,
+      "rejects": 6,
+      "maxAffineSize": 2,
+      "minRank": 3,
+      "minCover": 3,
+      "maximalRejectingCosets": 15
+    },
+    {
+      "N": 6,
+      "m": 3,
+      "rejects": 28,
+      "maxAffineSize": 4,
+      "minRank": 4,
+      "minCover": 7,
+      "maximalRejectingCosets": 315
+    },
+    {
+      "N": 8,
+      "m": 4,
+      "rejects": 120,
+      "maxAffineSize": 8,
+      "minRank": 5,
+      "minCover": 15,
+      "explicitCover": true
+    },
+    {
+      "N": 10,
+      "m": 5,
+      "rejects": 496,
+      "maxAffineSize": 16,
+      "minRank": 6,
+      "minCover": 31,
+      "explicitCover": true
+    },
+    {
+      "N": 12,
+      "m": 6,
+      "rejects": 2016,
+      "maxAffineSize": 32,
+      "minRank": 7,
+      "minCover": 63,
+      "explicitCover": true
+    },
+    {
+      "N": 14,
+      "m": 7,
+      "rejects": 8128,
+      "maxAffineSize": 64,
+      "minRank": 8,
+      "minCover": 127,
+      "explicitCover": true
+    },
+    {
+      "N": 16,
+      "m": 8,
+      "rejects": 32640,
+      "maxAffineSize": 128,
+      "minRank": 9,
+      "minCover": 255,
+      "explicitCover": true
+    }
+  ]
+}

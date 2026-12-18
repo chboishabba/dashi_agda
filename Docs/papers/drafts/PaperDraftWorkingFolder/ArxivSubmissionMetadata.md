@@ -1,5 +1,7 @@
 # Paper 1 arXiv Submission Metadata
 
+6 December 2026 manuscript-body revision: the archive/tag below is historical, not a regenerated source package. The Markdown and TeX mathematical narrative and bibliography have been updated; author identity confirmation, full source-package rebuild, typesetting, and exact-head kernel checks remain before submission. No archive or submission was created.
+
 Date prepared: 2026-05-29
 Source candidate: `paper1-submission-candidate` tag (`1ef8e39`)
 Prepared flattened source archive:
@@ -23,33 +25,7 @@ acceptable under the submitter's account and arXiv policy.
 
 ## Abstract
 
-Background: physics-unification programs often state target equations before
-making explicit which carrier, quotient, source, and calibration obligations
-are actually inhabited. Objective: this paper constructs a typed ultrametric
-carrier geometry for staging those obligations without collapsing theorem,
-target, obstruction, and empirical receipt into one status. Methods: DASHI
-combines a ternary/refinement carrier, `FactorVec` valuation coordinates,
-projection-defect decomposition, filtered operator surfaces, local transport,
-root-shell boundaries, UFT/motif compression, and mechanized admissibility
-receipts. Results: the manuscript derives a carrier spine from unresolvedness
-through recursive refinement, ultrametric distance, tracked lane commutation,
-projection residuals, and quotient-sensitive filtration; then applies that
-spine to gauge curvature, Yang-Mills ordering defects, QFT commutator targets,
-GR curvature/Bianchi targets, measurement residuals, sector splitting,
-compression admissibility, and a P5' anomaly-candidate empirical contact
-surface: `empiricalContactReached = true` for
-`p5PrimeBorderlineAnomalyCandidate`, with residuals -2.8 sigma and -3.0 sigma
-in the q^2 bins [4,6] and [6,8] GeV^2/c^4, under digest-bound SHA256 artifact
-discipline using `flavio 2.7.0` and the BSZ baseline. The same typed
-discipline blocks stronger readings: no new physics is claimed, no
-`acceptedResidualCandidate` is inhabited, no full covariance matrix has been
-found, upstream E8 completion is not promoted, and accepted empirical
-authority, sourced non-flat GR, continuum recovery, GRQFT closure, and
-completed unification remain open. Conclusion: DASHI proposes a constructive
-ultrametric carrier geometry in which admissible refinement, compression,
-transport, and quotient structure generate staged physics-facing derivation
-surfaces, while typed closure semantics track the residual obligations that
-block stronger promotion.
+We develop a constructive carrier architecture in which observations, residuals, refinement and controlled consumers are distinguished by their actual mathematical laws. An explicit three-direction Eisenstein observation reproduces selected spider/multisign addition and fails coarse-only additive descent, yet admits exact antipodal reconstruction. Sectioned observation completeness, contextual congruence, arbitrary-base coordinate charts, higher-order relational obstructions, diagonal wave characters and coherent phase histories provide concrete mathematical instances of the original indexed hyperfabric and multiscale residual architecture. The separate analytic and physical programme uses ultrametric refinement, FactorVec lane coordinates, filtered operators, local transport and projection-defect decompositions. Existing finite examples and bounded empirical receipts do not supply physical continuum, common action, accepted empirical authority or completed unification. Native proof bodies, mathematical derivations and executed finite checks are distinguished from proof-kernel acceptance. The contribution is a mathematical carrier and reconstruction architecture with explicit closure frontiers, not a completed theory of physics.
 
 ## Categories
 

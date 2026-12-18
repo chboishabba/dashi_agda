@@ -1,0 +1,72 @@
+{
+  "date": "2026-11-29",
+  "baseline": "ccdd3d8916427852f6bea9e50522ea92f8a4b93e",
+  "kind": "local_container_executed",
+  "runtime": "Python 3.13 SymPy 1.14.0 SciPy 1.17.0 NumPy 2.3.5",
+  "source_verification": "Git blob SHA1 of reconstructed raw bytes",
+  "timeout_seconds": 90,
+  "modules": [
+    {
+      "name": "residual",
+      "git_blob": "e3558c646f18c5089f2e5e9dcc33042b70f0021a",
+      "elapsed_seconds": 0.809,
+      "stdout": "PASS three exact propagation fixtures",
+      "exit_code": 0
+    },
+    {
+      "name": "defect_replay",
+      "git_blob": "269f25635dcbcc52f5bec9f7318d787a8b8692b8",
+      "elapsed_seconds": 0.803,
+      "stdout": "PASS partial-slab and discontinuity error fixtures",
+      "exit_code": 0
+    },
+    {
+      "name": "polynomial_defect",
+      "git_blob": "053df1b13f02e684c3c84b9ea4517d51e95ea774",
+      "elapsed_seconds": 1.139,
+      "stdout": "PASS polynomial defect fixtures",
+      "exit_code": 0
+    },
+    {
+      "name": "harmonic_enclosure",
+      "git_blob": "34ba06c4f9e163c87a5a4449ae4609fcc35451b8",
+      "elapsed_seconds": 1.269,
+      "stdout": "PASS exact harmonic enclosure primitives",
+      "exit_code": 0
+    },
+    {
+      "name": "clock",
+      "git_blob": "695591916bc8675c6b2282e2f5ee49ba0cfee4b0",
+      "elapsed_seconds": 0.818,
+      "stdout": "PASS 4 exact clock and block coverage fixtures",
+      "exit_code": 0
+    },
+    {
+      "name": "local_growth",
+      "git_blob": "1d40064fb0aed00ef68e2ca442ed15a4a57614e2",
+      "elapsed_seconds": 1.294,
+      "stdout": "PASS local growth envelope controls",
+      "exit_code": 0
+    }
+  ],
+  "extra_controls": {
+    "rounding_polynomials": 100,
+    "exp_upper": 7,
+    "growth_trajectories": 4,
+    "float_rejection": 1,
+    "invalid_window_rejection": 1
+  },
+  "controls_passed": 113,
+  "python_harness_sha256": "8d26f927daa7b1ee4070eebd021c861bcbc3397642f908ebf0bb3e54a4d849c8",
+  "local_receipt_sha256": "1de456459dff3bf38db59250a12c9b773266459101575cf29291bc97ab4448fd",
+  "failure_count": 0,
+  "unexecuted": [
+    "full original Whitney geometry and mediator",
+    "distributed sparse matrix construction",
+    "coefficient parity against RHS",
+    "exact leaf tangency in full model",
+    "full delay trace certificate",
+    "strict return contraction and nonlinear tube"
+  ],
+  "limitation": "Six original fixtures plus 113 additional independent controls. The 18 individual fixture assertions are not separately logged; module outputs only. No distributed stability or physical claim."
+}

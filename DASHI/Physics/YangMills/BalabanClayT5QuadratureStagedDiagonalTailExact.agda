@@ -82,16 +82,14 @@ record QuadratureStagedDiagonalTailData
       LessEqual (cutoffTail right)
         (cutoffTail (earlier left right))
 
-    doubledCombinedTailVanishes : Set
-
-    cauchyCompletionFromTail :
-      (∀ left right →
-        LessEqual
-          (Distance
-            (quadratureDiagonal left)
-            (quadratureDiagonal right))
-          (doubledCombinedTailAt (earlier left right))) →
-      doubledCombinedTailVanishes →
+    TailVanishes : (Nat → Scalar) → Set
+    combinedTailVanishes : TailVanishes (λ cutoff → add (quadratureTail cutoff) (add (volumeTail cutoff) (cutoffTail cutoff)))
+    doubledCombinedTailVanishes :
+      TailVanishes (λ cutoff → add (add (quadratureTail cutoff) (add (volumeTail cutoff) (cutoffTail cutoff))) (add (quadratureTail cutoff) (add (volumeTail cutoff) (cutoffTail cutoff))))
+    convergenceFromTargetTail :
+      (∀ cutoff → LessEqual (Distance (quadratureDiagonal cutoff) continuum)
+        (add (quadratureTail cutoff) (add (volumeTail cutoff) (cutoffTail cutoff)))) →
+      TailVanishes (λ cutoff → add (quadratureTail cutoff) (add (volumeTail cutoff) (cutoffTail cutoff))) →
       Converges quadratureDiagonal continuum
 
   combinedTailAt : Nat → Scalar
@@ -226,10 +224,17 @@ quadratureStagedTailControlledConvergence dataSet = record
       earlier dataSet
   ; Thermo.TailControlledConvergence.differenceControlled =
       quadratureDifferenceBelowEarlierTail dataSet
+  ; Thermo.TailControlledConvergence.targetTail =
+      combinedTailAt dataSet
+  ; Thermo.TailControlledConvergence.targetDistanceControlled =
+      quadratureToContinuum dataSet
+  ; Thermo.TailControlledConvergence.TailVanishes = TailVanishes dataSet
   ; Thermo.TailControlledConvergence.tailVanishes =
       doubledCombinedTailVanishes dataSet
-  ; Thermo.TailControlledConvergence.cauchyCompletionFromTail =
-      cauchyCompletionFromTail dataSet
+  ; Thermo.TailControlledConvergence.targetTailVanishes =
+      combinedTailVanishes dataSet
+  ; Thermo.TailControlledConvergence.convergenceFromTargetTail =
+      convergenceFromTargetTail dataSet
   }
 
 quadratureDiagonalConvergesToContinuum :

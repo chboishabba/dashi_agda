@@ -1,0 +1,99 @@
+{
+  "scope": "PASSIVE_PATH_DRIFT_NOT_PHYSICAL_ADMISSION",
+  "initial_head": "4e279710c90438644a4c4a61c3527eb29d840d5c",
+  "solver": {
+    "commit": "32458906c8c6b94a088926ce5e02bd53bfd34c73",
+    "blob": "086f746e9d7dc8f0a8f90ecf17aeb92a2573f38b"
+  },
+  "test": {
+    "commit": "bd19ecec665a6ad07b4dbaa72c71b243edfe38ad",
+    "blob": "652f2ec1f3b48e791d49fe44ebdefdac1c5997a4"
+  },
+  "formal": {
+    "commit": "a85bf19865876908203594ce55e31a522163af9e",
+    "kernel_executed": false
+  },
+  "inputs": {
+    "retained_mapping_sha256": "9e3ca77b5754618a66080e28b5ddfb949e8a97ea04b22208b93a0b93c701ea68",
+    "profile_blob": "2c2a78dd99f18eec06f6d72725b488615eb585d9",
+    "path_current_blob": "7781910d53fb7bcc02a27dba6587af9b0142cbfb",
+    "path_fixture_blob": "b31498eea470d80204120e47b540afc6d9f3a5ed",
+    "local_extracted_assembly_blob": "5785000a0aab87100bb1a69d67834563e2588efa",
+    "local_extracted_transport_blob": "e31278922a5c15620bcd230c3974f5b456993523",
+    "note": "Retained P0.28 mapping arrays; not newly traced P0.35 quadrature. Original causal assembly extracted/reconstructed and equivalent vector basis from path harmonics; original complete donor modules not executed."
+  },
+  "local": [
+    {
+      "lmax": 1,
+      "states": 69,
+      "weak_modes": 6,
+      "steps": 8,
+      "max_step_relative_energy_error": 0.000017838328628253656,
+      "max_step_relative_gauss_error": 0.000013019324190119386,
+      "max_absolute_energy_error": 4.715131770299251e-16,
+      "max_absolute_gauss_error": 1.7165556157113195e-15
+    },
+    {
+      "lmax": 2,
+      "states": 184,
+      "weak_modes": 16,
+      "steps": 8,
+      "max_step_relative_energy_error": 0.000016625949721790785,
+      "max_step_relative_gauss_error": 0.0000185844586391909,
+      "max_absolute_energy_error": 3.548998102602921e-16,
+      "max_absolute_gauss_error": 2.1811078080085168e-15
+    },
+    {
+      "lmax": 3,
+      "states": 345,
+      "weak_modes": 30,
+      "steps": 8,
+      "max_step_relative_energy_error": 0.00007909818800334485,
+      "max_step_relative_gauss_error": 0.00002004268583821459,
+      "max_absolute_energy_error": 1.1180292546244532e-15,
+      "max_absolute_gauss_error": 2.561748223056131e-15
+    },
+    {
+      "lmax": 5,
+      "states": 805,
+      "weak_modes": 70,
+      "steps": 8,
+      "max_step_relative_energy_error": 0.0000843705560795283,
+      "max_step_relative_gauss_error": 0.00005751406162073109,
+      "max_absolute_energy_error": 5.982524115752189e-16,
+      "max_absolute_gauss_error": 3.5075166709557023e-15
+    }
+  ],
+  "global": {
+    "states": 19792,
+    "labels": 43,
+    "steps": 8,
+    "weak_modes": 15,
+    "initial_field_energy_J": 4.4270939094e-9,
+    "final_field_energy_J": 4.4265580715002185e-9,
+    "background_loss_J": 5.355351267224364e-13,
+    "material_heat_J": 3.0277306110036046e-16,
+    "max_step_relative_energy_error": 3.189943578547695e-9,
+    "max_step_relative_gauss_error": 3.918731681602352e-10,
+    "max_absolute_energy_error_J": 1.1989802235145532e-23,
+    "max_absolute_gauss_error_C": 4.190565436728113e-25,
+    "history_relative_energy_error": 9.988182035342064e-16,
+    "relative_inventory_change": 0.00000124341259059906
+  },
+  "total_steps": 40,
+  "negative_mobility_rejections": 5,
+  "donor_exhaustion_rejections": 5,
+  "failed_initial_diagnostics": [
+    "Pure relative 1e-6 energy gate failed at lmax=1 (1.3530603228349586e-6 relative, 4.715131770299251e-16 absolute).",
+    "Reduced initial thermal inventory control then failed pure relative charge gate (2.1520485597802583e-6 relative, 1.0698643333878604e-15 absolute).",
+    "Final histories use original initial stores and explicit mixed relative/endpoint roundoff floors; not certified error bounds."
+  ],
+  "limits": [
+    "Source-free initial-field relaxation, manufactured positive count-dependent mobility, no pressure, inertia, chemistry, physical actuator, useful load or restoration.",
+    "Only selected compact gradient moments, no l=0 or complete boundary/IGRF charge complex. Background conductivity moments separately accumulated, not resolved physical species.",
+    "No fresh mapping quadrature or convergence; 43 retained old paths vs P0.35 integrated quadrature.",
+    "Both new executed blobs verified; local donor functions reconstructed/extracted; P0.40 original full impressed-current regression remains unexecuted.",
+    "No CI, full checkout or Agda kernel. CPU timeout 90s, per-history receipt checkpoint."
+  ],
+  "physical_admission": false
+}

@@ -1,0 +1,15 @@
+{
+  "sources": 250,
+  "subsets": 11960320,
+  "queries": 1000,
+  "external": 118,
+  "units": 4,
+  "conflicts": 0,
+  "partial": 0,
+  "dependencies": 17,
+  "watchedDependencies": 17,
+  "phaseDependencies": 0,
+  "restores": 250,
+  "tamper": 1,
+  "orderTamper": 1
+}

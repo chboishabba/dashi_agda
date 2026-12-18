@@ -1,0 +1,36 @@
+{
+  "date": "2026-11-29",
+  "cut": "W3.4 original sigma-model Noether to Einstein mass and angular residual dependence",
+  "scope": "Local source-equivalent exact SymPy 45s executions; literal committed-source and full repo aggregate not replayed",
+  "checks": [
+    {
+      "name": "original material Euler/Eintein mass constraint propagation",
+      "checker": "scripts/check_tov_mass_constraint_noether_propagation.py",
+      "commit": "7533fd830032c9fabe995e553dc19d8706186025",
+      "blob": "1a5b58f153e6d226b3f9271af07ebf1062f03e8c",
+      "status": "PASS",
+      "negative_controls": 4
+    },
+    {
+      "name": "independent four-dimensional Bianchi angular residual dependency",
+      "checker": "scripts/check_tov_bianchi_angular_dependency.py",
+      "commit": "5840c4a3c6b38422ff7ec2af0129e685f6b42f9c",
+      "blob": "867ebc628657440f1599101d779af0ac253a59ba",
+      "status": "PASS",
+      "negative_controls": 1,
+      "first_fixture": "symbolic subs set C=0 before preserving Ct; test corrected before source commit"
+    }
+  ],
+  "mathematical_endpoint": "Compatible smooth original Euler and radial Einstein equations yield mass integrability; angular Einstein equation follows when momentum residual propagates through time. No initial-slice-only promotion.",
+  "acceptance": {
+    "physical_paid": false,
+    "full_aggregate": false,
+    "full_original_native": false,
+    "continuum_time_evolution": false,
+    "GHY_corners": false,
+    "physical_observer": false,
+    "CI": false
+  },
+  "unpaid_physical_lanes": 12,
+  "unpaid_primary_obligations": 36
+}

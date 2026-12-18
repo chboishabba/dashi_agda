@@ -1,0 +1,177 @@
+{
+  "sourceHead": "b1269e4c16c4873273ec0d8a1ac6ff1bf2526a6f",
+  "implementation": "476636a64ccfc7729e782cc609dd80de0a11af05",
+  "scope": "Code-mode execution; GF(2) support normal proposes exact rank-one half-sum integer cuts; numerical primal and dual only proposals, exact original verification; warm/cold comparisons not clock.",
+  "fixture": {
+    "n": 15,
+    "C": [
+      [
+        0,
+        1,
+        12
+      ],
+      [
+        0,
+        3,
+        4
+      ],
+      [
+        3,
+        6,
+        7
+      ],
+      [
+        6,
+        9,
+        10
+      ],
+      [
+        9,
+        12,
+        13
+      ],
+      [
+        1,
+        2,
+        11
+      ],
+      [
+        4,
+        5,
+        14
+      ],
+      [
+        2,
+        7,
+        8
+      ],
+      [
+        5,
+        10,
+        11
+      ],
+      [
+        8,
+        13,
+        14
+      ]
+    ],
+    "base": {
+      "status": "OPEN",
+      "work": 1648,
+      "forced": 0,
+      "scans": 15,
+      "dualWork": 0
+    },
+    "warm": {
+      "status": "CORE",
+      "work": 3294,
+      "forced": 0,
+      "scans": 15,
+      "dualWork": 0,
+      "kind": "capacity",
+      "plus": [],
+      "minus": [],
+      "certificate": {
+        "scale": 6,
+        "terms": [
+          {
+            "row": 5,
+            "w": 3
+          },
+          {
+            "row": 9,
+            "w": 3
+          },
+          {
+            "row": 10,
+            "w": 3
+          },
+          {
+            "row": 13,
+            "w": 3
+          },
+          {
+            "row": 14,
+            "w": 3
+          },
+          {
+            "rows": [
+              0,
+              1,
+              2,
+              3,
+              7
+            ],
+            "w": 6
+          }
+        ]
+      },
+      "capacityKind": "parity",
+      "capacityWork": 3089
+    },
+    "cold": {
+      "status": "CORE",
+      "work": 3911,
+      "forced": 0,
+      "scans": 15,
+      "dualWork": 0,
+      "kind": "capacity",
+      "plus": [],
+      "minus": [],
+      "certificate": {
+        "scale": 6,
+        "terms": [
+          {
+            "row": 5,
+            "w": 3
+          },
+          {
+            "row": 9,
+            "w": 3
+          },
+          {
+            "row": 10,
+            "w": 3
+          },
+          {
+            "row": 13,
+            "w": 3
+          },
+          {
+            "row": 14,
+            "w": 3
+          },
+          {
+            "rows": [
+              0,
+              1,
+              2,
+              3,
+              7
+            ],
+            "w": 6
+          }
+        ]
+      },
+      "capacityKind": "parity",
+      "capacityWork": 3706
+    }
+  },
+  "T": {
+    "sources": 300,
+    "queries": 900,
+    "subsets": 394080,
+    "cores": 736,
+    "unit": 729,
+    "row": 7,
+    "parity": 0,
+    "witness": 164,
+    "open": 0,
+    "openUnsat": 0,
+    "caps": 900,
+    "globalChecks": 497,
+    "warmWork": 203461,
+    "coldWork": 207520
+  }
+}

@@ -1,0 +1,282 @@
+{
+  "status": "PASS",
+  "pairs": 35,
+  "packedChecks": 8804,
+  "pathChecks": 15360,
+  "originalInputs": 3696,
+  "comparisons": 36960,
+  "overflows": 3840,
+  "trimSaved": 0,
+  "controls": [
+    {
+      "N": 4,
+      "K": 0,
+      "machine": "write-only parity",
+      "trimWidth": 1,
+      "rawWidth": 1,
+      "reject": 0,
+      "overflow": 16
+    },
+    {
+      "N": 4,
+      "K": 1,
+      "machine": "write-only parity",
+      "trimWidth": 2,
+      "rawWidth": 2,
+      "reject": 0,
+      "overflow": 16
+    },
+    {
+      "N": 4,
+      "K": 2,
+      "machine": "write-only parity",
+      "trimWidth": 4,
+      "rawWidth": 4,
+      "reject": 0,
+      "overflow": 16
+    },
+    {
+      "N": 4,
+      "K": 4,
+      "machine": "write-only parity",
+      "trimWidth": 8,
+      "rawWidth": 8,
+      "reject": 8,
+      "overflow": 0
+    },
+    {
+      "N": 4,
+      "K": 14,
+      "machine": "write-only parity",
+      "trimWidth": 8,
+      "rawWidth": 8,
+      "reject": 8,
+      "overflow": 0
+    },
+    {
+      "N": 4,
+      "K": 0,
+      "machine": "reverse equality",
+      "trimWidth": 1,
+      "rawWidth": 1,
+      "reject": 0,
+      "overflow": 16
+    },
+    {
+      "N": 4,
+      "K": 1,
+      "machine": "reverse equality",
+      "trimWidth": 2,
+      "rawWidth": 2,
+      "reject": 0,
+      "overflow": 16
+    },
+    {
+      "N": 4,
+      "K": 2,
+      "machine": "reverse equality",
+      "trimWidth": 5,
+      "rawWidth": 5,
+      "reject": 12,
+      "overflow": 0
+    },
+    {
+      "N": 4,
+      "K": 4,
+      "machine": "reverse equality",
+      "trimWidth": 5,
+      "rawWidth": 5,
+      "reject": 12,
+      "overflow": 0
+    },
+    {
+      "N": 4,
+      "K": 14,
+      "machine": "reverse equality",
+      "trimWidth": 5,
+      "rawWidth": 5,
+      "reject": 12,
+      "overflow": 0
+    },
+    {
+      "N": 6,
+      "K": 0,
+      "machine": "write-only parity",
+      "trimWidth": 1,
+      "rawWidth": 1,
+      "reject": 0,
+      "overflow": 64
+    },
+    {
+      "N": 6,
+      "K": 1,
+      "machine": "write-only parity",
+      "trimWidth": 2,
+      "rawWidth": 2,
+      "reject": 0,
+      "overflow": 64
+    },
+    {
+      "N": 6,
+      "K": 2,
+      "machine": "write-only parity",
+      "trimWidth": 4,
+      "rawWidth": 4,
+      "reject": 0,
+      "overflow": 64
+    },
+    {
+      "N": 6,
+      "K": 4,
+      "machine": "write-only parity",
+      "trimWidth": 16,
+      "rawWidth": 16,
+      "reject": 0,
+      "overflow": 64
+    },
+    {
+      "N": 6,
+      "K": 18,
+      "machine": "write-only parity",
+      "trimWidth": 32,
+      "rawWidth": 32,
+      "reject": 32,
+      "overflow": 0
+    },
+    {
+      "N": 6,
+      "K": 0,
+      "machine": "reverse equality",
+      "trimWidth": 1,
+      "rawWidth": 1,
+      "reject": 0,
+      "overflow": 64
+    },
+    {
+      "N": 6,
+      "K": 1,
+      "machine": "reverse equality",
+      "trimWidth": 2,
+      "rawWidth": 2,
+      "reject": 0,
+      "overflow": 64
+    },
+    {
+      "N": 6,
+      "K": 2,
+      "machine": "reverse equality",
+      "trimWidth": 4,
+      "rawWidth": 4,
+      "reject": 0,
+      "overflow": 64
+    },
+    {
+      "N": 6,
+      "K": 4,
+      "machine": "reverse equality",
+      "trimWidth": 9,
+      "rawWidth": 9,
+      "reject": 56,
+      "overflow": 0
+    },
+    {
+      "N": 6,
+      "K": 18,
+      "machine": "reverse equality",
+      "trimWidth": 9,
+      "rawWidth": 9,
+      "reject": 56,
+      "overflow": 0
+    },
+    {
+      "N": 8,
+      "K": 0,
+      "machine": "write-only parity",
+      "trimWidth": 1,
+      "rawWidth": 1,
+      "reject": 0,
+      "overflow": 256
+    },
+    {
+      "N": 8,
+      "K": 1,
+      "machine": "write-only parity",
+      "trimWidth": 2,
+      "rawWidth": 2,
+      "reject": 0,
+      "overflow": 256
+    },
+    {
+      "N": 8,
+      "K": 2,
+      "machine": "write-only parity",
+      "trimWidth": 4,
+      "rawWidth": 4,
+      "reject": 0,
+      "overflow": 256
+    },
+    {
+      "N": 8,
+      "K": 4,
+      "machine": "write-only parity",
+      "trimWidth": 16,
+      "rawWidth": 16,
+      "reject": 0,
+      "overflow": 256
+    },
+    {
+      "N": 8,
+      "K": 22,
+      "machine": "write-only parity",
+      "trimWidth": 128,
+      "rawWidth": 128,
+      "reject": 128,
+      "overflow": 0
+    },
+    {
+      "N": 8,
+      "K": 0,
+      "machine": "reverse equality",
+      "trimWidth": 1,
+      "rawWidth": 1,
+      "reject": 0,
+      "overflow": 256
+    },
+    {
+      "N": 8,
+      "K": 1,
+      "machine": "reverse equality",
+      "trimWidth": 2,
+      "rawWidth": 2,
+      "reject": 0,
+      "overflow": 256
+    },
+    {
+      "N": 8,
+      "K": 2,
+      "machine": "reverse equality",
+      "trimWidth": 4,
+      "rawWidth": 4,
+      "reject": 0,
+      "overflow": 256
+    },
+    {
+      "N": 8,
+      "K": 4,
+      "machine": "reverse equality",
+      "trimWidth": 17,
+      "rawWidth": 17,
+      "reject": 240,
+      "overflow": 0
+    },
+    {
+      "N": 8,
+      "K": 22,
+      "machine": "reverse equality",
+      "trimWidth": 17,
+      "rawWidth": 17,
+      "reject": 240,
+      "overflow": 0
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "T": {
+    "sources": 400,
+    "subsets": 861462,
+    "queries": 1200,
+    "refusals": 967,
+    "witnesses": 185,
+    "unknown": 48,
+    "globalChecks": 594,
+    "capChecks": 1200
+  },
+  "controls": [
+    {
+      "d": 2,
+      "witness": {
+        "work": 81,
+        "charts": 0,
+        "slots": 2,
+        "augments": 2,
+        "arcScans": 3,
+        "deficits": 0,
+        "chargeChecks": 0,
+        "twinCharts": 1
+      },
+      "refusal": {
+        "work": 80,
+        "charts": 1,
+        "slots": 6,
+        "augments": 0,
+        "arcScans": 0,
+        "deficits": 1,
+        "chargeChecks": 4,
+        "twinCharts": 0
+      },
+      "width": 2
+    },
+    {
+      "d": 8,
+      "witness": {
+        "work": 1116,
+        "charts": 0,
+        "slots": 8,
+        "augments": 8,
+        "arcScans": 36,
+        "deficits": 0,
+        "chargeChecks": 0,
+        "twinCharts": 1
+      },
+      "refusal": {
+        "work": 1025,
+        "charts": 0,
+        "slots": 8,
+        "augments": 3,
+        "arcScans": 18,
+        "deficits": 1,
+        "chargeChecks": 64,
+        "twinCharts": 1
+      },
+      "width": 20
+    },
+    {
+      "d": 32,
+      "witness": {
+        "work": 17136,
+        "charts": 0,
+        "slots": 32,
+        "augments": 32,
+        "arcScans": 528,
+        "deficits": 0,
+        "chargeChecks": 0,
+        "twinCharts": 1
+      },
+      "refusal": {
+        "work": 16487,
+        "charts": 0,
+        "slots": 32,
+        "augments": 15,
+        "arcScans": 360,
+        "deficits": 1,
+        "chargeChecks": 1024,
+        "twinCharts": 1
+      },
+      "width": 272
+    },
+    {
+      "d": 64,
+      "witness": {
+        "work": 68064,
+        "charts": 0,
+        "slots": 64,
+        "augments": 64,
+        "arcScans": 2080,
+        "deficits": 0,
+        "chargeChecks": 0,
+        "twinCharts": 1
+      },
+      "refusal": {
+        "work": 65999,
+        "charts": 0,
+        "slots": 64,
+        "augments": 31,
+        "arcScans": 1488,
+        "deficits": 1,
+        "chargeChecks": 4096,
+        "twinCharts": 1
+      },
+      "width": 1056
+    }
+  ],
+  "gap": {
+    "status": "UNKNOWN",
+    "certs": [],
+    "T": {
+      "work": 976,
+      "charts": 20,
+      "slots": 80,
+      "augments": 80,
+      "arcScans": 160,
+      "deficits": 0,
+      "chargeChecks": 0,
+      "twinCharts": 0
+    }
+  }
+}

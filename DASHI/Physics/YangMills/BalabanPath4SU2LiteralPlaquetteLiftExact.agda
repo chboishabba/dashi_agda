@@ -1,7 +1,7 @@
 module DASHI.Physics.YangMills.BalabanPath4SU2LiteralPlaquetteLiftExact where
 
 open import Agda.Builtin.Equality using (_≡_; refl)
-open import Data.Rational using (ℚ)
+open import Data.Rational using (ℚ; _+_; -_)
 import Data.Rational.Tactic.RingSolver as ℚRing
 open import Relation.Binary.PropositionalEquality using (cong; trans)
 
@@ -81,8 +81,8 @@ literalPlaquetteLinearCurl tangent plane site =
 
 forwardDifferenceLie3 :
   Axis4 → (PhysicalBlockL side4 → Lie3) → PhysicalBlockL side4 → Lie3
-forwardDifferenceLie3 axis field site =
-  field (shiftForward4 axis site) +v negV (field site)
+forwardDifferenceLie3 axis fld site =
+  fld (shiftForward4 axis site) +v negV (fld site)
 
 literalForwardDifferenceCurl :
   PhysicalSU2Tangent4 → PositivePlaquettePlane4 →
@@ -98,17 +98,25 @@ literalForwardDifferenceCurl tangent plane site =
       (physicalTangentAtSiteAxisAsLie3 tangent (positivePlaneFirst plane))
       site)
 
+curlComponentRearrangeRaw : ∀ a b c d →
+  (a + b) + (- c + - d) ≡ (b + - d) + - (c + - a)
+curlComponentRearrangeRaw = ℚRing.solve-∀
+
 literalPlaquetteLinearCurlEqualsForwardDifferenceCurl :
   ∀ tangent plane site →
   literalPlaquetteLinearCurl tangent plane site
   ≡ literalForwardDifferenceCurl tangent plane site
 literalPlaquetteLinearCurlEqualsForwardDifferenceCurl tangent plane site =
   lie3Ext
-    (ℚRing.solve-∀)
-    (ℚRing.solve-∀)
-    (ℚRing.solve-∀)
+    (curlComponentRearrangeRaw (x a) (x b) (x c) (x d))
+    (curlComponentRearrangeRaw (y a) (y b) (y c) (y d))
+    (curlComponentRearrangeRaw (z a) (z b) (z c) (z d))
   where
   links = literalPlaquetteFourLinks tangent plane site
+  a = firstLink links
+  b = secondLink links
+  c = thirdLink links
+  d = fourthLink links
 
 ------------------------------------------------------------------------
 -- Lift the exact one-plaquette Wilson theorem through sites and six planes.
@@ -150,13 +158,59 @@ literalDiscreteCurlEnergy tangent =
   sumRational positivePlaquettePlanes4
     (λ plane → siteSum4 (literalPlaquetteCurlNormSq tangent plane))
 
+------------------------------------------------------------------------
+-- Explicit physical Wilson feature carrier.
+------------------------------------------------------------------------
+--
+-- The Wilson quadratic is the squared norm of one concrete feature map,
+-- not merely a scalar name.  This carrier is the finite plaquette-curl
+-- target of the physical tangent map.  The P.408 transfer-feature map is
+-- intentionally not identified with it here: that identification is the
+-- remaining same-witness producer obligation.
+------------------------------------------------------------------------
+
+PhysicalWilsonCurlFeature : Set
+PhysicalWilsonCurlFeature =
+  PositivePlaquettePlane4 → PhysicalBlockL side4 → Lie3
+
+literalPhysicalWilsonCurlFeature :
+  PhysicalSU2Tangent4 → PhysicalWilsonCurlFeature
+literalPhysicalWilsonCurlFeature tangent plane site =
+  literalForwardDifferenceCurl tangent plane site
+
+physicalWilsonCurlFeatureNormSq :
+  PhysicalWilsonCurlFeature → ℚ
+physicalWilsonCurlFeatureNormSq feature =
+  sumRational positivePlaquettePlanes4
+    (λ plane → siteSum4
+      (λ site → normSqV (feature plane site)))
+
+literalPhysicalWilsonCurlFeatureNormSqExact : ∀ tangent →
+  physicalWilsonCurlFeatureNormSq
+    (literalPhysicalWilsonCurlFeature tangent)
+  ≡ literalDiscreteCurlEnergy tangent
+literalPhysicalWilsonCurlFeatureNormSqExact tangent = refl
+
+literalPhysicalWilsonCurlFeatureIsWilsonHessian : ∀ tangent →
+  physicalWilsonCurlFeatureNormSq
+    (literalPhysicalWilsonCurlFeature tangent)
+  ≡ literalWilsonHessianPositivePlaneFold tangent
+literalPhysicalWilsonCurlFeatureIsWilsonHessian tangent =
+  trans
+    (literalPhysicalWilsonCurlFeatureNormSqExact tangent)
+    (sym (literalWilsonHessianPositivePlaneFoldExact tangent))
+
 literalWilsonHessianPositivePlaneFoldExact : ∀ tangent →
   literalWilsonHessianPositivePlaneFold tangent
   ≡ literalDiscreteCurlEnergy tangent
 literalWilsonHessianPositivePlaneFoldExact tangent =
-  sumRationalCong positivePlaquettePlanes4 _ _
+  sumRationalCong positivePlaquettePlanes4
+    (λ plane → siteSum4 (literalPlaquetteWilsonSecondVariation tangent plane))
+    (λ plane → siteSum4 (literalPlaquetteCurlNormSq tangent plane))
     (λ plane →
-      sumRationalCong (physicalBlockSites side4) _ _
+      sumRationalCong (physicalBlockSites side4)
+        (literalPlaquetteWilsonSecondVariation tangent plane)
+        (literalPlaquetteCurlNormSq tangent plane)
         (literalPlaquetteWilsonSecondVariationExact tangent plane))
 
 literalWilsonHessianEqualsCurlEnergy : ∀ tangent →

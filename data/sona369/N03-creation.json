@@ -1,0 +1,52 @@
+{
+  "id": "N03",
+  "source": {
+    "cultural_owner": "Cokwe Sona tradition",
+    "record": "Rambane and Mashige, The role of mathematics and scientific thought in Africa: A Renaissance perspective, pp.194–195, figure 3",
+    "url": "https://www.academia.edu/4251248/The_role_of_mathematics_and_scientific_thought_in_Africa_A_Renaissance_perspective",
+    "secondary": "https://www.endangeredalphabets.net/alphabets/sona/"
+  },
+  "alignments": {
+    "top": "God",
+    "left": "Sun",
+    "right": "Moon",
+    "bottom": "human"
+  },
+  "reported_branches": [
+    {
+      "actor": "Sun",
+      "gift": "chicken",
+      "consumption": "not eaten",
+      "return": {
+        "kind": "periodic",
+        "days": 1
+      }
+    },
+    {
+      "actor": "Moon",
+      "gift": "chicken",
+      "consumption": "not eaten",
+      "return": {
+        "kind": "periodic",
+        "days": 28
+      }
+    },
+    {
+      "actor": "human",
+      "gift": "chicken",
+      "consumption": "eaten in two portions",
+      "return": {
+        "kind": "event-triggered",
+        "event": "death"
+      }
+    }
+  ],
+  "unknown": [
+    "absolute epoch",
+    "human lifetime",
+    "future state after death",
+    "exact drawing path",
+    "complete cultural interpretation"
+  ],
+  "boundary": "Narrative-internal assertions only; no astronomical measurement or historical claims inferred."
+}

@@ -1,0 +1,118 @@
+{
+  "scope": "Exact native recursive dense versus padded frame policies and durable wide history; no Agda, Blaze or full aggregate CLI acceptance",
+  "compiler": "GCC 14.2.0, C++20 -O2 -Wall -Wextra -Werror",
+  "source_blobs": {
+    "signed_fractran.hpp": "3fa7ed1be5a0e299a0f96b3ed9aa8b6a6deb4e19",
+    "typed_state.hpp": "cada116f49d3ae423ea7c80af6eef2de0ad2de61",
+    "graph_fractran.hpp": "fe870cde1607694784ce44d7b1d733612c2f454a",
+    "typed_cfg_fractran.hpp": "bcea29981f742818c92b3e35ee5a7804082bc5fa",
+    "wide_affine_transfer.hpp": "7c1827a7b5b97ca864e4d533bde327b2205da6b9",
+    "literal_continuation_cfg.hpp": "f463b0256c1ae595e61b4a7b46a78226e9a13a2f",
+    "graph_fractran_literal.hpp": "ca72b0ce9876e22d83c7b5ed9dffa4beed66b540",
+    "check_literal_continuation_cfg.cpp": "c7e1bb73c8b3092bf82f6566589dab5cf7da3527",
+    "signed_graph_wire_core.hpp": "f3441cb04fe4ac516e3d479616fd071aca21c5a7",
+    "typed_cfg_wire.hpp": "093eab60973d38408ed71352f7e2293b27216c03",
+    "tape_checkpoint.hpp": "25da1559ec26418a682f21378fa0905b5184685a",
+    "wide_cfg_checkpoint.hpp": "a7797b37a9efa191aa0c210485fc2ca26fe6e5b5",
+    "wide_cfg_cli.hpp": "9a6b10bbf76c94ec330cfb880e68f6dc8789dff9",
+    "check_wide_cfg_checkpoint.cpp": "b2eae8e7393a4901dc226d94e0fdcce0f717f7c4",
+    "check_wide_cfg_process.js": "2eb83106ea57a11810e9a89d04aafa7aedcde1f1"
+  },
+  "materialization": "Exact Git connector source reconstructed locally, git hash-object matched all compiled/test sources.",
+  "recursive": {
+    "command": "g++ -std=c++20 -O2 -Wall -Wextra -Werror check_literal_continuation_cfg.cpp -o check_packing",
+    "order": [
+      "dense",
+      "padded",
+      "padded",
+      "dense",
+      "dense",
+      "padded"
+    ],
+    "wall_seconds": [
+      2.61,
+      3.44,
+      3.43,
+      2.7,
+      2.61,
+      3.28
+    ],
+    "rss_kib": [
+      2180,
+      2060,
+      2180,
+      2180,
+      2180,
+      2180
+    ],
+    "exit_status": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "dense": {
+      "word_radix": 256,
+      "site_radix": 2,
+      "max_stack_trits": 1027,
+      "max_clock_bits": 1628
+    },
+    "padded": {
+      "word_radix": 729,
+      "site_radix": 3,
+      "max_stack_trits": 1236,
+      "max_clock_bits": 1960
+    },
+    "each": {
+      "seeds": 7,
+      "macros": 779,
+      "calls": 131,
+      "returns": 131,
+      "rules": 374,
+      "lanes": 14,
+      "segments": 13371,
+      "points": 1806,
+      "refused": 1034,
+      "wide": 236,
+      "traps": 2,
+      "literal": 6
+    }
+  },
+  "checkpoint": {
+    "command": "g++ -std=c++20 -O2 -Wall -Wextra -Werror check_wide_cfg_checkpoint.cpp -o check_wide; timeout 90s ./check_wide",
+    "exit_status": 0,
+    "wall_seconds": 2.44,
+    "rss_kib": 12340,
+    "histories": 4,
+    "source_points": 12,
+    "micro_points": 6,
+    "refused": 20,
+    "disk": 2,
+    "dense_bytes": 87604,
+    "padded_bytes": 93984
+  },
+  "process": {
+    "command": "node check_wide_cfg_process.js ./check_wide ./check_wide process-01",
+    "schema": "hf-wide-process-v1",
+    "calls": 14,
+    "part_macros": 40,
+    "part_stack": 10,
+    "part_clock_bits": 253,
+    "end_macros": 101,
+    "end_clock_bits": 428,
+    "segments": 1733,
+    "checkpoint_bytes": 30557,
+    "byte_equal_direct_restart": true,
+    "negative_controls": 3,
+    "exit_status": 0,
+    "scope": "The exact shared wide_cfg_cli.hpp implementation exercised via check_wide regression executable, not aggregate hf_run.cpp."
+  },
+  "limits": [
+    "Native current compiler only admitted statically valid fixed u8 CFG with calls, no general arrays/borrows.",
+    "Uniform full-frame cardinality optimum only, not nonuniform source or complete wire entropy optimum.",
+    "Wire explicitly retains table and original segments; replay cost and physical resource caps charged.",
+    "New formal proof source not kernel checked. New full hf_run compilation and refactored bounded CFG regression pending. No CI, GPU, Blaze, new sanitizer run, or self-hosting."
+  ]
+}

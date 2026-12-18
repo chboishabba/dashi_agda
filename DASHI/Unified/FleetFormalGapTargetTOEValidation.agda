@@ -85,6 +85,9 @@ unifierContradictionGapsRemainSeparate =
 fleetTargetIsExactly58 :
   Fleet.unformalisedFormalGaps Fleet.canonicalFleetFormalGapTargetReceipt ≡ 58
 fleetTargetIsExactly58 = refl
+toeFleetPlanningBoundaryMatchesOwner :
+  TOE.toeFleetPlanningBoundary ≡ Fleet.fleetPlanningBoundary
+toeFleetPlanningBoundaryMatchesOwner = refl
 
 previouslyDischarged584RemainSeparate :
   Fleet.dischargedCoreKnowledgeFibres Fleet.canonicalFleetFormalGapTargetReceipt ≡ 584
@@ -194,13 +197,13 @@ unifierFleetPlanningTextStillNotResidual =
   Unifier.unifierFleetPlanningTextDoesNotCreateFormalResidual
 
 toeSpectralLabelStillNotOwnerIdentity :
-  Fleet.spectralLabelsIdentifyTheoremOwners
+  Fleet.spectralLabelIdentifiesTheoremOwner
     Fleet.canonicalFleetFormalGapTargetReceipt ≡ false
 toeSpectralLabelStillNotOwnerIdentity =
   TOE.toeFleetSpectralLabelDoesNotIdentifyTheoremOwner
 
 unifierSpectralLabelStillNotOwnerIdentity :
-  Fleet.spectralLabelsIdentifyTheoremOwners
+  Fleet.spectralLabelIdentifiesTheoremOwner
     Fleet.canonicalFleetFormalGapTargetReceipt ≡ false
 unifierSpectralLabelStillNotOwnerIdentity =
   Unifier.unifierFleetSpectralLabelDoesNotIdentifyTheoremOwner
@@ -264,6 +267,47 @@ toeResidualFieldStillNotPromoted :
 toeResidualFieldStillNotPromoted =
   TOE.toeFleetResidualFieldPromotionImpossible
 
+------------------------------------------------------------------------
+-- Fleet R5 ordinal max-cut regression.
+------------------------------------------------------------------------
+
+fleetFormalGapOrdinalCountIsExactly58 :
+  Fleet.fleetFormalGapOrdinalCount ≡ 58
+fleetFormalGapOrdinalCountIsExactly58 =
+  Fleet.fleetFormalGapOrdinalCountIs58
+
+fleetDischargedOrdinalCountIsExactly584 :
+  Fleet.fleetDischargedOrdinalCount ≡ 584
+fleetDischargedOrdinalCountIsExactly584 =
+  Fleet.fleetDischargedOrdinalCountIs584
+
+fleetContradictionOrdinalCountIsExactly44 :
+  Fleet.fleetContradictionOrdinalCount ≡ 44
+fleetContradictionOrdinalCountIsExactly44 =
+  Fleet.fleetContradictionOrdinalCountIs44
+
+fleetOrdinalDoesNotClaimPersistedRowIdentity :
+  Fleet.fleetOrdinalCarriesPersistedRowIdentity ≡ false
+fleetOrdinalDoesNotClaimPersistedRowIdentity =
+  Fleet.fleetOrdinalCarriesPersistedRowIdentityIsFalse
+
+toeFleetOrdinalCutMatchesOwner :
+  TOE.toeFleetR5OrdinalCutReceipt ≡ Fleet.canonicalFleetR5OrdinalCutReceipt
+toeFleetOrdinalCutMatchesOwner = refl
+
+unifierFleetOrdinalCutMatchesOwner :
+  Unifier.unifierFleetR5OrdinalCutReceipt ≡ Fleet.canonicalFleetR5OrdinalCutReceipt
+unifierFleetOrdinalCutMatchesOwner = refl
+
+toeSharedCardinalityStillDoesNotCreateIdentity :
+  Fleet.FleetSharedCardinalityCreatesIdentity → ⊥
+toeSharedCardinalityStillDoesNotCreateIdentity =
+  TOE.toeFleetSharedCardinalityDoesNotCreateIdentity
+
+unifierSharedCardinalityStillDoesNotCreateIdentity :
+  Fleet.FleetSharedCardinalityCreatesIdentity → ⊥
+unifierSharedCardinalityStillDoesNotCreateIdentity =
+  Unifier.unifierFleetSharedCardinalityDoesNotCreateIdentity
 
 ------------------------------------------------------------------------
 -- Named-gap dispatch must fail closed until the external producer supplies

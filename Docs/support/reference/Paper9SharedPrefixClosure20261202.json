@@ -1,0 +1,230 @@
+{
+  "schema": "paper9-shared-prefix-closure-v1",
+  "entry_head": "e589b468661e9bd25460da85e3c28a587c15b516",
+  "audited_pr_heads": {
+    "1546": "e589b468661e9bd25460da85e3c28a587c15b516",
+    "1548": "d6d6d4b815b4bf50180fd6681cb54141ae17610e",
+    "1559": "1c62130b9116554e8064f0d862d404b97390ad26",
+    "1560": "1ba6645df6876c11cd7c57a63bc82884d8f52d4e",
+    "1561": "e707b9d369521aee9852ac142df8f14ef1acc3c6"
+  },
+  "compiler": "GCC 14.2.0",
+  "gmp": "6.3.0",
+  "trace": {
+    "source_blobs": {
+      "midpoint": "c3b4b90bf351e3916cac6f0994c556d3e06d2acb",
+      "forest": "f4af28f350536a6b355499aff75a198c9d5f047c",
+      "prior_dag": "b86386e896a3f0dc52ab063e695d52cedc304503",
+      "cache": "54385dfde94797b77b27af42b53f20acd3d2a429",
+      "referee": "182a79996c22d93543f8fc8e7576143de21dbfed"
+    },
+    "all_core_and_referee_blob_hashes_verified": true,
+    "translation_unit": "Original GCD reference helpers reconstructed locally as in COMP6s; exact referee body and core header blobs. Not full original repository include graph.",
+    "flags": "-O3 -std=c++17 -Wall -Wextra -pthread -lgmpxx -lgmp",
+    "wrapper_timeout_seconds": 90,
+    "all_six_invocations_exit_zero": true,
+    "schedule": "base,base+floor(base/16),base+floor(base/8),same,base+floor(base/32),2*base",
+    "budget": 67108864,
+    "arithmetic_budget": 50331648,
+    "trace_budget": 16777216,
+    "tuple_fields": [
+      "base",
+      "rotation",
+      "mode",
+      "total_ms",
+      "separate_trace_ms"
+    ],
+    "modes": [
+      "prior canonical DAG",
+      "append forest fresh canonical ledger",
+      "append forest retained canonical spans"
+    ],
+    "rows": [
+      [
+        7144,
+        0,
+        0,
+        65.5129,
+        0
+      ],
+      [
+        7144,
+        0,
+        1,
+        80.2852,
+        24.625
+      ],
+      [
+        7144,
+        0,
+        2,
+        69.9619,
+        19.9075
+      ],
+      [
+        7144,
+        1,
+        1,
+        115.222,
+        65.4652
+      ],
+      [
+        7144,
+        1,
+        2,
+        76.4689,
+        26.8575
+      ],
+      [
+        7144,
+        1,
+        0,
+        58.8598,
+        0
+      ],
+      [
+        7144,
+        2,
+        2,
+        85.7764,
+        27.7877
+      ],
+      [
+        7144,
+        2,
+        0,
+        64.1982,
+        0
+      ],
+      [
+        7144,
+        2,
+        1,
+        83.469,
+        31.805
+      ],
+      [
+        71430,
+        0,
+        0,
+        1010.05,
+        0
+      ],
+      [
+        71430,
+        0,
+        1,
+        1138.15,
+        208.724
+      ],
+      [
+        71430,
+        0,
+        2,
+        1143.81,
+        207.473
+      ],
+      [
+        71430,
+        1,
+        1,
+        1152.16,
+        247.03
+      ],
+      [
+        71430,
+        1,
+        2,
+        1080.91,
+        194.062
+      ],
+      [
+        71430,
+        1,
+        0,
+        1092.87,
+        0
+      ],
+      [
+        71430,
+        2,
+        2,
+        1195.36,
+        238.234
+      ],
+      [
+        71430,
+        2,
+        0,
+        1081.6,
+        0
+      ],
+      [
+        71430,
+        2,
+        1,
+        1157.64,
+        264.96
+      ]
+    ],
+    "root_and_trace_checks": 108,
+    "controls": 36,
+    "accounting": [
+      {
+        "base": 7144,
+        "scheduled": 52457,
+        "prior_reused": 11359,
+        "forest_arithmetic_reused": 37297,
+        "trace_reused": 15179,
+        "trace_computed": 37278,
+        "prior_payload": 392789,
+        "uncached_payload": 2438536,
+        "combined_payload": 6543626,
+        "trace_bytes": 465333
+      },
+      {
+        "base": 71430,
+        "scheduled": 524556,
+        "prior_reused": 102933,
+        "forest_arithmetic_reused": 380686,
+        "trace_reused": 151786,
+        "trace_computed": 372770,
+        "prior_payload": 3528032,
+        "uncached_payload": 46855544,
+        "combined_payload": 63622570,
+        "trace_bytes": 5305329
+      }
+    ],
+    "scope": "Producer root and trace bytes only; oracle outside timer; no final floor, proof replay, disk or RSS measurement. No full-trace speedup against existing DAG established."
+  },
+  "carry": {
+    "source_blobs": {
+      "original": "fb800197225cc06059649c4f2a4be8288939b842",
+      "model": "85f568fd63e0cef6e2f3a680a2ca767eb9cc96b0",
+      "referee": "75df749c68b7dab8869cb61b31fe4c350ec2b4b4"
+    },
+    "all_exact_source_blob_hashes_verified": true,
+    "flags": "-O2 -std=c++17 -Wall -Wextra -lgmpxx -lgmp",
+    "exit_zero": true,
+    "products": 105,
+    "partials": 56190,
+    "coefficient_reductions": 31779,
+    "arbitrary_streams": 192,
+    "columns": 67125,
+    "negative_controls": 2,
+    "warning": "Unused renamed original main lacks explicit return; not invoked",
+    "scope": "CPU model only. Four new shader sources and hardware-only readback chain written; no glslang/spirv-val/Vulkan device execution. Separate stage buffers and transfers, not resident performance path."
+  },
+  "formal_source_written": [
+    "Paper9StablePrefixGaugeLiftExact",
+    "Paper9StablePrefixTreeExact",
+    "Paper9StablePrefixLiteralSourceExact",
+    "Paper9SPVCarryPrefixExact"
+  ],
+  "formal_kernel_checked": false,
+  "full_adapter_compiled": false,
+  "full_bundle_campaign_executed": false,
+  "ci_run": false,
+  "durable_cross_process_cache_implemented": false,
+  "external_sota_compared": false
+}

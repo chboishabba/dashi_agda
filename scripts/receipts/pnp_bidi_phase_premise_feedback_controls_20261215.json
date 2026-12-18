@@ -1,0 +1,12 @@
+{
+  "sources": 250,
+  "subsets": 5305344,
+  "comparisons": 500,
+  "returned": 123,
+  "exactRefusals": 207,
+  "exactWitnesses": 171,
+  "exactNodes": 540,
+  "partialDemands": 29,
+  "partialReturns": 8,
+  "crossings": 216
+}

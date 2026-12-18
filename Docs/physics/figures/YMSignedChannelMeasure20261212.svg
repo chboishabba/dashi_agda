@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="430" viewBox="0 0 980 430" role="img" aria-labelledby="title desc">
+<title id="title">Actual signed channels at the temporal anchor and a continuous one-plaquette limit</title><desc id="desc">The original collective lowest neutral band has adverse positive signed slope. Shared-link singlet has negative slope. The full sum is positive. A different continuous single-plaquette graph at isotropy has favourable negative drift, not a full lattice gap proof.</desc>
+<rect width="980" height="430" fill="#f8fafc"/>
+<g font-family="DejaVu Sans,sans-serif" fill="#203040">
+<text x="24" y="32" font-size="21" font-weight="bold">Signed interaction: where the favourable term actually occurs</text>
+<rect x="24" y="55" width="554" height="320" rx="10" fill="white" stroke="#cbd5e1"/>
+<rect x="590" y="55" width="366" height="320" rx="10" fill="white" stroke="#cbd5e1"/>
+<text x="43" y="83" font-size="15" font-weight="bold">Full spatial lattice: temporal anchor s = 0</text>
+<text x="43" y="105" font-size="12">Signed slope divided by temporal coupling, collective mode.</text>
+<path d="M351 125 V327" stroke="#64748b" stroke-width="1.5"/>
+<g font-size="13"><text x="43" y="145">First neutral band</text><rect x="351" y="130" width="159.43" height="20" fill="#bd7834"/><text x="517" y="145">+0.295</text>
+<text x="43" y="185">Same-face adjoint</text><rect x="351" y="170" width="9" height="20" fill="#bd7834"/><text x="367" y="185">+0.017</text>
+<text x="43" y="225">Shared-link singlet</text><rect x="216" y="210" width="135" height="20" fill="#168579"/><text x="230" y="225" fill="white">−0.250</text>
+<text x="43" y="265">Shared-link adjoint</text><rect x="351" y="250" width="57.86" height="20" fill="#bd7834"/><text x="416" y="265">+0.107</text>
+<text x="43" y="305" font-weight="bold">Total</text><rect x="351" y="290" width="91.29" height="20" fill="#bd7834"/><text x="450" y="305">+0.169</text></g>
+<text x="43" y="350" font-size="12">Positive consumes the anchor gap; disconnected pairs cancel.</text>
+<text x="609" y="83" font-size="15" font-weight="bold">Continuous SU(2) one plaquette</text>
+<text x="609" y="105" font-size="12">At isotropy, numerical nested character truncations.</text>
+<path d="M638 140 V300 H926" fill="none" stroke="#64748b"/>
+<path d="M638 269 H926" stroke="#168579" stroke-dasharray="5 4"/><text x="922" y="262" font-size="11" text-anchor="end">−√2 limit</text>
+<path d="M647 161 L686 212 L725 286 L764 278 L803 273 L842 271 L881 270 L920 269" stroke="#168579" stroke-width="2.5" fill="none"/>
+<g fill="#168579"><circle cx="647" cy="161" r="3"/><circle cx="686" cy="212" r="3"/><circle cx="725" cy="286" r="3"/><circle cx="764" cy="278" r="3"/><circle cx="803" cy="273" r="3"/><circle cx="842" cy="271" r="3"/><circle cx="881" cy="270" r="3"/><circle cx="920" cy="269" r="3"/></g>
+<g font-size="10"><text x="647" y="315" text-anchor="middle">1</text><text x="725" y="315" text-anchor="middle">4</text><text x="803" y="315" text-anchor="middle">16</text><text x="881" y="315" text-anchor="middle">64</text><text x="920" y="315" text-anchor="middle">128</text><text x="612" y="143">0</text><text x="598" y="302">−1.75</text></g>
+<text x="782" y="334" font-size="12" text-anchor="middle">β (log scale); vertical axis: β × score</text>
+<text x="609" y="355" font-size="12">Favourable, but not the full lattice.</text>
+<text x="24" y="401" font-size="14" font-weight="bold">The actual isotropic collective soft sign on the growing lattice remains unpaid.</text>
+<text x="24" y="419" font-size="11">Anchor values are analytic slopes; right panel is a reduced continuous-group calculation.</text>
+</g></svg>

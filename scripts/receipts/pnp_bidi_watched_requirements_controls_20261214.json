@@ -1,0 +1,15 @@
+{
+  "implementation": "85163e9adfdede22fb3d2c22f22eb87615e55535",
+  "controls": {
+    "sources": 240,
+    "queries": 1200,
+    "subsets": 574656,
+    "cores": 971,
+    "witnesses": 229,
+    "cutoffs": 1200,
+    "watchHits": 80,
+    "watchMoves": 560,
+    "learned": 12
+  },
+  "scope": "Exhaustive small exact-cover oracle and zero search cap; no uniform C1 or native clock."
+}

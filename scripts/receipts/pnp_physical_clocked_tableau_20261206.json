@@ -1,0 +1,18 @@
+{
+  "source_commit": "90166ef94daf2dcf5cca1c7fe62715784de697fd",
+  "execution": "V8 finite one-tape transition tables; exact source differential and deterministic unit propagation",
+  "fixtures": 4,
+  "comparisons": 10,
+  "counts": {
+    "accept": 2,
+    "nonaccept": 7,
+    "incomplete": 1
+  },
+  "clauses": 261,
+  "variables": 31,
+  "maxSteps": 22614838,
+  "maxExtent": 3725,
+  "states": 29169,
+  "rules": 1487619,
+  "program": 1768
+}

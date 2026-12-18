@@ -1,0 +1,57 @@
+# light101: actual native dyadic refinement source (relative-cross / iterated observable)
+# PR: https://github.com/chboishabba/dashi_agda/pull/1557
+# Base accepted head: 0340138b34 (merge of 6f08967b5d, 78eacf7921, 56fb7c1f39, 09ffd8bab0)
+# Status: KERNEL_ACCEPTED_LOCAL
+# Command: LC_ALL=C.utf8 LANG=C.utf8 DASHI_NO_TMUX=1 AGDA_JOBS=1 \
+#   AGDA_BIN=/nix/store/jv7cagyh8wm4cw8j94z5s2ffqmjv10dq-Agda-2.9.0-bin/bin/agda \
+#   DASHI_AGDA_RSS_LIMIT_MB=49152 bash scripts/run_agda29_parallel_check.sh \
+#   DASHI/Physics/YangMills/YMClayE1OriginalDyadicRefinementSourceExact.agda
+# Source SHA-256:
+#   bfd9d2394acfd69ad1a53a646be0eb351e74a59da3e5d90568a12247a6aabfad  YMClayE1OriginalDyadicRefinementSourceExact.agda
+# Declarations checked:
+#   nextCutoff / nextCutoffIsTowerIndex / dyadicCutoff / successorBelowNextCutoff / stageBelowDyadicCutoff
+#   SelectedNativeCylinderAlgebraHere
+#   coarsePullbackMoment / observableTransportResidual / normalizedMeasureResidual
+#   actualDyadicRefinementResidual / actualDyadicResidualSplit
+#   exactTransportKillsObservableResidual / actualDyadicResidualBound
+#   partitionCancellationFromExistingDivision
+#   sourcePartition / sourceNumerator / sourceMoment / sourceMomentTimesPartition
+#   nativeMomentCrossNumerator / nativeMomentCrossFactor
+#   actualCoarsePullbackNumerator / actualCoarseBareNumerator
+#   actualDyadicCrossNumerator / actualDyadicCrossNumeratorFactor
+#   divideMonotoneNumerator / divideScaledPartition / cancelPartitionOrder / sourcePartitionNonnegative
+#   nativeRelativeCrossBudgetBoundsMomentDefect / actualRelativeCrossBudgetBoundsMeasureResidual
+#   iteratedNativeTest / iteratedNativeTestTransport / iteratedNativeMoment / iteratedNativeCrossNumerator
+#   iteratedNativeCauchyFromRelativeCrossTail
+#   actualDyadicSequence / actualDyadicCauchyFromSourceBudgets / actualDyadicConvergenceFromFullConvergence
+# Scope: the actual dyadic subsequence and its signed residual split (observable
+#   transport + normalized measure residual) are constructed on the literal native
+#   Block.FineTail and existing finite-measure / quotient laws. Relative-cross and
+#   uniform-tail estimates are still explicit premises; there is no cutoff-uniform
+#   physical estimate, no continuum limit and no Clay promotion here.
+# Non-claims: no continuum observable algebra, no physical UV/IR limit, no
+#   reflection positivity, no spectral gap, no nontriviality, no Clay promotion.
+# Only warning: pre-existing PatternShadowsConstructor in
+#   BalabanClayGate4LiteralPeriodicPlaquetteWitnessExact.agda:218.
+
+Checking DASHI.Physics.YangMills.YMClayE1OriginalDyadicRefinementSourceExact (/home/c/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/YMClayE1OriginalDyadicRefinementSourceExact.agda).
+
+/home/c/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayGate4LiteralPeriodicPlaquetteWitnessExact.agda:218.31-40: warning: -W[no]PatternShadowsConstructor
+The pattern variable component has the same name as the constructor
+Geometry.component
+when checking the clause left hand side
+literalBadComponentAgreesWithLargeFieldReachability dataSet scale
+  configuration
+  component
+  block
+
+———— All done; warnings encountered ————————————————————————
+
+/home/c/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayGate4LiteralPeriodicPlaquetteWitnessExact.agda:218.31-40: warning: -W[no]PatternShadowsConstructor
+The pattern variable component has the same name as the constructor
+Geometry.component
+when checking the clause left hand side
+literalBadComponentAgreesWithLargeFieldReachability dataSet scale
+  configuration
+  component
+  block

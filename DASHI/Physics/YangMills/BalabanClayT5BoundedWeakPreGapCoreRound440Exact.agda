@@ -20,6 +20,7 @@ module DASHI.Physics.YangMills.BalabanClayT5BoundedWeakPreGapCoreRound440Exact w
 ------------------------------------------------------------------------
 
 open import Agda.Builtin.Bool using (Bool; false)
+open import Agda.Builtin.Equality using (_≡_; refl)
 
 open import DASHI.Physics.YangMills.CompactLieProofLevel
 
@@ -31,6 +32,8 @@ import DASHI.Physics.YangMills.BalabanClayT5SelectedWeakExpectationClosureExact 
 import DASHI.Physics.YangMills.BalabanClayT5SelectedContinuumOSExact as Selected
 import DASHI.Physics.YangMills.BalabanClayT5BoundedExpectationWeakTopologyRound438Exact as R438
 import DASHI.Physics.YangMills.BalabanClayT5BoundedWeakCompactnessRound439Exact as R439
+import DASHI.Physics.YangMills.BalabanClayT5SameFamilyContinuumRecoveryRound425Exact as R425
+import DASHI.Physics.YangMills.BalabanConnectedCovarianceExpectationLimitRound278Exact as R278
 
 record BoundedWeakPreGapCoreInputs
     (Measure Observable Scalar Schwinger : Set) : Set₂ where
@@ -235,3 +238,66 @@ round440ClusteringRequiredForPreGapCore = false
 
 round440IndependentMeasureContinuityTheoremRequired : Bool
 round440IndependentMeasureContinuityTheoremRequired = false
+
+------------------------------------------------------------------------
+-- The recovered R440 core is the actual selected successor to R428.
+-- Reconnect its SAME T5 measure/Gram/OS object to the existing R425
+-- reconstruction and R278 B consumer. No canonical total scalar limit,
+-- second continuum law, or prior clustering premise is involved.
+------------------------------------------------------------------------
+
+selectedPhysicalCovarianceData :
+  ∀ {Measure Observable Scalar Schwinger} →
+  BoundedWeakPreGapCoreInputs Measure Observable Scalar Schwinger →
+  Gram.PhysicalMeasureConvergenceData Measure Observable Scalar
+selectedPhysicalCovarianceData inputs =
+  Gram.convergenceData
+    (PreferredGram.compilePhysicalMeasureToOSGramData (gramInputs inputs))
+
+selectedSameFamilyCoreRecovery :
+  ∀ {Measure Observable Scalar Schwinger Reconstructed}
+    (inputs : BoundedWeakPreGapCoreInputs Measure Observable Scalar Schwinger) →
+  (Selected.SelectedContinuumOSCoreAxioms (selectedPreGapContinuumCore inputs) →
+    Reconstructed) →
+  R425.SameFamilyContinuumCoreRecovery Measure Observable Schwinger Scalar Reconstructed
+selectedSameFamilyCoreRecovery inputs reconstruct = record
+  { R425.SameFamilyContinuumCoreRecovery.physicalGramDataCore =
+      PreferredGram.compilePhysicalMeasureToOSGramData (gramInputs inputs)
+  ; R425.SameFamilyContinuumCoreRecovery.selectedCore =
+      selectedPreGapContinuumCore inputs
+  ; R425.SameFamilyContinuumCoreRecovery.physicalMeasureSequenceAgreesCore =
+      λ cutoff → refl
+  ; R425.SameFamilyContinuumCoreRecovery.physicalContinuumMeasureAgreesCore = refl
+  ; R425.SameFamilyContinuumCoreRecovery.gramReflectionImpliesSelectedReflectionCore =
+      gramReflectionImpliesSchwingerReflection inputs
+        (Gram.continuumMeasure (selectedPhysicalCovarianceData inputs))
+  ; R425.SameFamilyContinuumCoreRecovery.reconstructFromSelectedOSCore = reconstruct
+  }
+
+selectedCovarianceMagnitudeBelowEnvelope :
+  ∀ {Measure Observable Scalar Schwinger}
+    (inputs : BoundedWeakPreGapCoreInputs Measure Observable Scalar Schwinger)
+    (extension : R278.ScalarCovarianceConvergenceExtension
+      (selectedPhysicalCovarianceData inputs))
+    (tests : R278.SelectedConnectedCovarianceTests
+      (selectedPhysicalCovarianceData inputs))
+    (LessEqual : Scalar → Scalar → Set)
+    (upperClosed : ∀ sequence target bound →
+      Gram.Converges (Gram.scalarConvergence (selectedPhysicalCovarianceData inputs))
+        sequence target →
+      (∀ cutoff → LessEqual (sequence cutoff) bound) →
+      LessEqual target bound)
+    (envelope : R278.Index tests → Scalar) →
+    (∀ cutoff i → LessEqual
+      (R278.connectedCovarianceMagnitude extension
+        (Selected.finiteMeasuresCore (selectedPreGapContinuumCore inputs) cutoff)
+        (R278.left tests i) (R278.right tests i)) (envelope i)) →
+    ∀ i → LessEqual
+      (R278.connectedCovarianceMagnitude extension
+        (Selected.continuumMeasureCore (selectedPreGapContinuumCore inputs))
+        (R278.left tests i) (R278.right tests i)) (envelope i)
+selectedCovarianceMagnitudeBelowEnvelope inputs extension tests =
+  R278.selectedConnectedCovarianceMagnitudeUpper extension tests
+
+selectedCoreRecoveryNeedsTotalScalarLimit : Bool
+selectedCoreRecoveryNeedsTotalScalarLimit = false

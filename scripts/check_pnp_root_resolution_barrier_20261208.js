@@ -1,0 +1,31 @@
+'use strict';
+// Johl Brown / DASHI, ChatGPT assisted. Haken PHP resolution lower bound donor; original rooted support receiver and independent proof replay.
+function family(k){if(!Number.isSafeInteger(k)||k<2)throw Error("holes");let n=2+k*(k+1),p=(i,j)=>3+i*k+j,H=[];for(let i=0;i<=k;i++)H.push([-1,...Array.from({length:k},(_,j)=>p(i,j))]);for(let j=0;j<k;j++)for(let i=0;i<=k;i++)for(let t=i+1;t<=k;t++)H.push([-1,-p(i,j),-p(t,j)]);H.push([-2,-3]);return {n,F:[[1,2],...H]}}
+
+function fair(K,n,Q,x,B,learning="indexed-core"){
+ const start=B.left,done=new Set(),attempts=[];let quantum=64,round=0;
+ for(;;){let any=false;for(let i=0;i<Q.repair.length;i++){if(done.has(i)||B.left<2)continue;B.pay(1);const cap=Math.min(quantum,B.left),A=new K.Work(cap),l=Q.repair[i];let z={status:"UNKNOWN"};try{A.pay(1+Q.F.length+n+1);let q={...Q,F:Q.F.slice(0,-1).concat([[l]]),repair:[l]};z=K.supportDemand(n,q,x,A,Number.MAX_SAFE_INTEGER,true,learning);if(z.status==="EMPTY"&&!K.verifySupportDemand(n,q,x,z.receipt,A))throw Error("root replay");if(z.status==="WITNESS"){A.pay(1+n+Q.F.reduce((a,c)=>a+1+c.length*(n+1),0));if(!K.valid(Q.F,BigInt(z.witness)))throw Error("witness")}}catch(e){if(!(e instanceof K.Refusal)&&!(e instanceof RangeError))throw e;z={status:"UNKNOWN"}}B.pay(cap-A.left);attempts.push({round,root:i,cap,work:cap-A.left,status:z.status});any=true;if(z.status==="WITNESS")return {status:"WITNESS",witness:z.witness,root:i,attempts,work:start-B.left};if(z.status==="EMPTY")done.add(i)}
+ if(!any||done.size===Q.repair.length||B.left<2)break;quantum=Math.min(B.left,quantum<=Math.floor(Number.MAX_SAFE_INTEGER/2)?2*quantum:Number.MAX_SAFE_INTEGER);round++}
+ return {status:"UNKNOWN",checkedRoots:done.size,attempts,work:start-B.left}
+}
+
+function expand(n,H,x,P){
+ const ck=(b,m)=>{if(!b)throw Error(m)},norm=c=>[...new Set(c)].sort((a,b)=>a-b),same=(a,b)=>JSON.stringify(norm(a))===JSON.stringify(norm(b)),guard=k=>Array.from({length:n},(_,i)=>i+1).filter(i=>BigInt(k)&(1n<<BigInt(i-1))).map(i=>x&(1n<<BigInt(i-1))?i:-i);
+ let steps=[],refs=[];const put=(kind,clause,meta)=>{steps.push({kind,clause:norm(clause),...meta});return steps.length-1},ax=i=>put("ax",H[i],{i}),weak=(a,c)=>{ck(steps[a].clause.every(l=>c.includes(l)),"weakening");return same(steps[a].clause,c)?a:put("weak",c,{a})},res=(a,b,v)=>{ck(steps[a].clause.includes(v)&&steps[b].clause.includes(-v),"pivot");return put("res",steps[a].clause.filter(l=>l!==v).concat(steps[b].clause.filter(l=>l!==-v)),{a,b,v})};
+ for(let z of P.nodes){const target=guard(z.core);let a;if(z.binary){let p=z.binary.proof;if("empty" in p)a=weak(ax(p.empty),target);else{const path=P=>{let e=P[0],s=e.u,a=weak(ax(e.j),target.concat([-s,e.w]));for(let j=1;j<P.length;j++){let r=P[j],b=weak(ax(r.j),target.concat([-r.u,r.w]));a=weak(res(a,b,r.u),target.concat([-s,r.w]))}return a};let u=path(p.paths[0]),v=path(p.paths[1]);a=res(v,u,p.v)}}else{a=ax(z.clause);for(let e of z.children){let b=refs[e.id],v=x&(1n<<BigInt(e.v-1))?-e.v:e.v;b=weak(b,steps[b].clause.concat([-v]));a=res(a,b,v)}}ck(same(steps[a].clause,target),"exact core conclusion");refs.push(a)}
+ return {steps,refs}
+}
+
+function verify(H,P){const subset=(a,b)=>a.every(l=>b.includes(l)),same=(a,b)=>subset(a,b)&&subset(b,a);if(!P||!Array.isArray(P.steps))return false;let D=[];for(let z of P.steps){let c=z.clause;if(!Array.isArray(c)||new Set(c).size!==c.length||c.some(l=>!Number.isSafeInteger(l)||!l))return false;if(z.kind==="ax"){if(!H[z.i]||!same(c,H[z.i]))return false}else if(z.kind==="weak"){if(!D[z.a]||!subset(D[z.a],c))return false}else if(z.kind==="res"){if(!D[z.a]||!D[z.b]||!D[z.a].includes(z.v)||!D[z.b].includes(-z.v)||!same(c,D[z.a].filter(l=>l!==z.v).concat(D[z.b].filter(l=>l!==-z.v))))return false}else return false;D.push(c)}return true}
+
+function campaign(K){
+ const ck=(b,m)=>{if(!b)throw Error(m)};let rows=[],proofs=0,lines=0,tampered=0,random=0,binaryRandom=0;
+ for(let k of [2,3,4,5,6,8,12,16,24]){let {n,F}=family(k),Q=K.productiveSource(n,F,0n,new K.Work(100000000)),H=Q.F.slice(0,-1);ck(Q.defect===1&&JSON.stringify(Q.repair)==="[1,2]"&&K.valid(F,2n),"one defect");let arms=[];
+ if(k<=6)for(let mode of [false,"binary","indexed-core"]){let A=new K.Work(20000000),z;try{z=K.supportDemand(n,Q,0n,A,4096,true,mode)}catch(e){if(!(e instanceof K.Refusal)&&!(e instanceof RangeError))throw e;z={status:"UNKNOWN",reason:"meter"}}let a={mode,status:z.status,work:A.cap-A.left,stats:z.stats,reason:z.reason};if(z.status==="WITNESS"){ck(K.valid(F,BigInt(z.witness)),"witness");if(mode){ck(K.verifySupportDemand(n,Q,0n,z.partial,new K.Work(100000000),true),"receipt");let P=expand(n,H,0n,z.partial);ck(verify(H,P),"resolution");let i=z.partial.nodes.findIndex(v=>v.core==="1");ck(i>=0&&JSON.stringify(P.steps[P.refs[i]].clause)==="[-1]","root");a.lines=P.steps.length;a.nodes=z.partial.nodes.length;proofs++;lines+=P.steps.length;let bad={steps:P.steps.map(v=>({...v,clause:v.clause.slice()}))};bad.steps[P.refs[i]].clause=[1];ck(!verify(H,bad),"tamper");tampered++}}arms.push(a)}
+ let z=fair(K,n,Q,0n,new K.Work(20000000));if(z.status==="WITNESS")ck(z.root===1&&K.valid(F,BigInt(z.witness)),"fair witness");if(k<=12)ck(z.status==="WITNESS","fair positive "+k);rows.push({k,n,clauses:F.length,arms,fair:{status:z.status,work:z.work,attempts:z.attempts.length,root:z.root}})
+ }
+ let seed=126369,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return (seed>>>8)%n};for(let n=2;n<=7;n++)for(let j=0;j<80;j++){let F=Array.from({length:1+rnd(4*n)},()=>{let c=[];for(let k=0,l=1+rnd(4);k<l;k++){let v=1+rnd(n);if(!c.some(x=>Math.abs(x)===v))c.push(rnd(2)?v:-v)}return c}),x=BigInt(rnd(1<<n)),Q=K.productiveSource(n,F,x,new K.Work(10000000));if(!Q.defect)continue;let z=K.supportDemand(n,Q,x,new K.Work(10000000),4096,true,"indexed-core"),P=z.status==="EMPTY"?z.receipt:z.partial;if(!P||!P.nodes.length)continue;ck(K.verifySupportDemand(n,Q,x,P,new K.Work(10000000),z.status!=="EMPTY"),"random receipt");let q=expand(n,Q.F.slice(0,-1),x,P);ck(verify(Q.F.slice(0,-1),q),"random expansion");random++;binaryRandom+=P.nodes.filter(v=>v.binary).length;lines+=q.steps.length}
+ return {rows,proofs,lines,tampered,random,binaryRandom}
+}
+module.exports={family,fair,expand,verify,campaign};
+if(require.main===module)console.log(JSON.stringify(campaign(require('./check_pnp_mixed_source_certificate_20261129.js')),null,2));

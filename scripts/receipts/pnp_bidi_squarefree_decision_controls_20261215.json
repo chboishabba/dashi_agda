@@ -1,0 +1,104 @@
+{
+  "z": {
+    "T": {
+      "sources": 180,
+      "queries": 1080,
+      "positive": 414,
+      "negative": 666,
+      "subsets": 460096,
+      "proofs": 460,
+      "cuts": 346,
+      "filterCalls": 15707,
+      "acquired": 110,
+      "refused": 70,
+      "tamper": 1,
+      "caps": 180
+    },
+    "strict": {
+      "C": [
+        [
+          3,
+          4,
+          1
+        ],
+        [
+          2,
+          4,
+          5
+        ],
+        [
+          5,
+          4,
+          1
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          2,
+          1,
+          5
+        ],
+        [
+          5,
+          2,
+          4
+        ],
+        [
+          3,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          3,
+          4,
+          5
+        ]
+      ],
+      "n": 6,
+      "bank": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "pins": [],
+      "exists": true,
+      "cuts": 3
+    }
+  },
+  "regression": {
+    "sources": 160,
+    "subsets": 431248,
+    "queries": 960,
+    "positive": 426,
+    "zero": 534,
+    "acquired": 111,
+    "refused": 49,
+    "replay": 960,
+    "caps": 160,
+    "overlapCuts": 245,
+    "tamper": 1
+  },
+  "proof": {
+    "queries": 480,
+    "proofs": 212,
+    "zero": 279,
+    "positive": 201,
+    "work": 45647,
+    "checks": 3580,
+    "tamper": 1,
+    "caps": 212
+  }
+}

@@ -2,7 +2,6 @@
 module DASHI.Physics.YangMills.YMClayRouteSOSReconstructedHamiltonianGapExact where
 
 open import Agda.Builtin.Nat using (Nat)
-
 open import DASHI.Physics.YangMills.CompactLieProofLevel
 import DASHI.Physics.YangMills.BalabanOSMassGapClosure as Gap
 import DASHI.Physics.YangMills.BalabanOSReconstructionMassGapProduction as OS

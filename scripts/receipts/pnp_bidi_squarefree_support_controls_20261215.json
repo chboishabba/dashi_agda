@@ -1,0 +1,39 @@
+{
+  "T": {
+    "sources": 160,
+    "subsets": 431248,
+    "queries": 960,
+    "positive": 426,
+    "zero": 534,
+    "acquired": 111,
+    "refused": 49,
+    "replay": 960,
+    "caps": 160,
+    "overlapCuts": 245,
+    "tamper": 1
+  },
+  "alias": {
+    "status": "COUNT",
+    "T": {
+      "work": 196,
+      "rank": 1,
+      "order": [
+        0,
+        1,
+        2
+      ],
+      "nodes": 15,
+      "terminalNodes": 5,
+      "addCalls": 24,
+      "joinCalls": 19,
+      "splitCalls": 6,
+      "memoHits": 6,
+      "overlapCuts": 0,
+      "eliminated": 3,
+      "maxScope": 2,
+      "completed": true
+    },
+    "kind": "coefficient",
+    "count": "4"
+  }
+}

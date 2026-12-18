@@ -18,6 +18,7 @@ module DASHI.Physics.YangMills.BalabanCMP119Equation171WeightedStepApproximation
 
 open import Agda.Builtin.Equality using (_≡_)
 open import Agda.Builtin.Nat using (Nat)
+open import Agda.Builtin.List using (List)
 open import Relation.Binary.PropositionalEquality using (subst; sym; trans)
 
 open import DASHI.Foundations.RealAnalysisAxioms using
@@ -31,6 +32,8 @@ import DASHI.Physics.YangMills.BalabanCMP122Equation171WeightedGate4QuadratureSl
 import DASHI.Physics.YangMills.BalabanCompactHaarMassExactTaggedPartitionExact as Tagged
 import DASHI.Physics.YangMills.BalabanFederbushRationalMatrixRealImageRound208Exact as RingEmbed
 import DASHI.Physics.YangMills.BalabanRealSequenceLimitByVanishingErrorExact as Seq
+import DASHI.Physics.YangMills.BalabanCMP119FactorizedMarkedBudgetVanishesExact as Budget
+import DASHI.Physics.YangMills.BalabanRealVanishingFiniteAlgebraExact as Vanishing
 
 record CMP119Equation171WeightedStepApproximation
     {trajectory split SlowField Sequence Component Step}
@@ -147,6 +150,38 @@ markedMajorantNonnegative dataSet refinement scale sequence component step slow 
         refinement)
       scale slow)
 
+-- Common source error theorem: no coupling-history or all-Nat activity
+-- premise is required to transport this one selected component integral.
+equation171SelectedStepError :
+  ∀ {Scale Fine SlowField Component FunctionalValue : Set}
+    {sourceT : Eq171.CMP122Equation171TOperationSemantics Fine SlowField}
+    {embedding : RingEmbed.RationalRealRingEmbedding}
+    {sequenceLimit : Seq.RealSequenceLimitByVanishingError}
+    (quadrature :
+      Weighted.Equation171WeightedGate4RefinementLimit
+        {Scale = Scale} {Fine = Fine} {SlowField = SlowField}
+        {Component = Component} {Functional = FunctionalValue}
+        sourceT embedding sequenceLimit)
+    (refinement scale : Nat) (slow : SlowField) (selectedStep : ℝ) →
+  selectedStep ≡ Eq171.sourceTOperationMass sourceT scale slow →
+  absℝ
+    (selectedStep -ℝ
+      Weighted.weightedGate4MassAt quadrature refinement scale slow)
+  ≤ℝ Tagged.modulus
+        (Slice.taggedAt (Weighted.sliceAt quadrature refinement) scale slow)
+equation171SelectedStepError {sourceT = sourceT}
+  quadrature refinement scale slow selectedStep sourceIdentity =
+  subst
+    (λ sourceValue →
+      absℝ
+        (sourceValue -ℝ
+          Weighted.weightedGate4MassAt quadrature refinement scale slow)
+      ≤ℝ Tagged.modulus
+        (Slice.taggedAt (Weighted.sliceAt quadrature refinement) scale slow))
+    (sym (trans sourceIdentity
+      (Eq171.equation171DefinesTOperationMass sourceT scale slow)))
+    (Weighted.weightedSliceErrorBound quadrature refinement scale slow)
+
 sourceStepToWeightedQuadratureError :
   ∀ {trajectory split SlowField Sequence Component Step factorized
       Scale Fine FunctionalValue embedding sequenceLimit}
@@ -171,31 +206,10 @@ sourceStepToWeightedQuadratureError :
     dataSet refinement scale sequence component step slow
 sourceStepToWeightedQuadratureError
   dataSet refinement scale sequence component step slow =
-  let
-    sourceT = sourceTAt dataSet sequence component step
-    quadrature = quadratureAt dataSet sequence component step
-
-    eq171Error =
-      Weighted.weightedSliceErrorBound
-        quadrature refinement scale slow
-  in
-  subst
-    (λ sourceValue →
-      absℝ
-        (sourceValue
-          -ℝ
-         Weighted.weightedGate4MassAt
-           quadrature refinement scale slow)
-      ≤ℝ
-      markedMajorant
-        dataSet refinement scale sequence component step slow)
-    (sym
-      (trans
-        (sourceStepIsEquation171Mass
-          dataSet scale sequence component step slow)
-        (Eq171.equation171DefinesTOperationMass
-          sourceT scale slow)))
-    eq171Error
+  equation171SelectedStepError
+    (quadratureAt dataSet sequence component step)
+    refinement scale slow _
+    (sourceStepIsEquation171Mass dataSet scale sequence component step slow)
 
 asFactorizedDensityApproximation :
   ∀ {trajectory split SlowField Sequence Component Step factorized
@@ -263,3 +277,96 @@ literalCMP119StepIsEquation171OperationLevel = conditional
 
 literalCMP119StepUniformOrdinaryMajorantLevel : ProofLevel
 literalCMP119StepUniformOrdinaryMajorantLevel = conditional
+
+------------------------------------------------------------------------
+-- Preferred finite-history entry: the existing finite Equation218 evaluator
+-- supplies these lists and values directly. No impossible requirement that
+-- every Nat lies before a finite terminal scale. Total evaluator data can
+-- be extended off the active range without asserting physical admissibility
+-- there. The caller must still identify the actual selected source steps.
+-- The algebra below is the SAME Approx/Budget consumer, not a second RG.
+------------------------------------------------------------------------
+
+module _
+    {SlowField Sequence Component Step Scale Fine FunctionalValue : Set}
+    (embedding : RingEmbed.RationalRealRingEmbedding)
+    (sequenceLimit : Seq.RealSequenceLimitByVanishingError)
+    (sequences : Nat → List Sequence)
+    (components : Nat → Sequence → List Component)
+    (steps : Nat → Sequence → Component → List Step)
+    (stepValue : Nat → Sequence → Component → Step → SlowField → ℝ)
+    (residual : Nat → Sequence → SlowField → ℝ)
+    (sourceT : Sequence → Component → Step →
+      Eq171.CMP122Equation171TOperationSemantics Fine SlowField)
+    (quadrature : (sequence : Sequence) → (component : Component) →
+      (step : Step) →
+      Weighted.Equation171WeightedGate4RefinementLimit
+        {Scale = Scale} {Fine = Fine} {SlowField = SlowField}
+        {Component = Component} {Functional = FunctionalValue}
+        (sourceT sequence component step) embedding sequenceLimit)
+    (stepIdentity : ∀ scale sequence component step slow →
+      stepValue scale sequence component step slow ≡
+      Eq171.sourceTOperationMass (sourceT sequence component step) scale slow)
+    (ordinary : Nat → Sequence → Component → Step → SlowField → ℝ)
+    (ordinaryNN : ∀ scale sequence component step slow →
+      0ℝ ≤ℝ ordinary scale sequence component step slow)
+    (sourceBound : ∀ scale sequence component step slow →
+      absℝ (stepValue scale sequence component step slow) ≤ℝ
+      ordinary scale sequence component step slow)
+    (approxBound : ∀ refinement scale sequence component step slow →
+      absℝ (Weighted.weightedGate4MassAt
+        (quadrature sequence component step) refinement scale slow) ≤ℝ
+      ordinary scale sequence component step slow)
+    (residualMajor : Nat → Sequence → SlowField → ℝ)
+    (residualNN : ∀ scale sequence slow → 0ℝ ≤ℝ residualMajor scale sequence slow)
+    (residualBounded : ∀ scale sequence slow →
+      absℝ (residual scale sequence slow) ≤ℝ residualMajor scale sequence slow)
+  where
+
+  finiteWeightedFactorizedApproximation :
+    Approx.CMP119FactorizedDensityApproximation SlowField Sequence Component Step
+  finiteWeightedFactorizedApproximation = record
+    { Approx.CMP119FactorizedDensityApproximation.admissibleSequences = sequences
+    ; Approx.CMP119FactorizedDensityApproximation.componentsAt = components
+    ; Approx.CMP119FactorizedDensityApproximation.orderedStepsAt = steps
+    ; Approx.CMP119FactorizedDensityApproximation.sourceStep = stepValue
+    ; Approx.CMP119FactorizedDensityApproximation.approximateStep =
+        λ refinement scale sequence component step slow →
+          Weighted.weightedGate4MassAt
+            (quadrature sequence component step) refinement scale slow
+    ; Approx.CMP119FactorizedDensityApproximation.ordinaryMajorant = ordinary
+    ; Approx.CMP119FactorizedDensityApproximation.markedMajorant =
+        λ refinement scale sequence component step slow →
+          Tagged.modulus (Slice.taggedAt
+            (Weighted.sliceAt (quadrature sequence component step) refinement)
+            scale slow)
+    ; Approx.CMP119FactorizedDensityApproximation.residualFactor = residual
+    ; Approx.CMP119FactorizedDensityApproximation.residualMajorant = residualMajor
+    ; Approx.CMP119FactorizedDensityApproximation.ordinaryNonnegative = ordinaryNN
+    ; Approx.CMP119FactorizedDensityApproximation.markedNonnegative =
+        λ refinement scale sequence component step slow →
+          Tagged.modulusNonnegative (Slice.taggedAt
+            (Weighted.sliceAt (quadrature sequence component step) refinement)
+            scale slow)
+    ; Approx.CMP119FactorizedDensityApproximation.sourceStepBound = sourceBound
+    ; Approx.CMP119FactorizedDensityApproximation.approximateStepBound = approxBound
+    ; Approx.CMP119FactorizedDensityApproximation.stepDifferenceBound =
+        λ refinement scale sequence component step slow →
+          equation171SelectedStepError
+            (quadrature sequence component step) refinement scale slow _
+            (stepIdentity scale sequence component step slow)
+    ; Approx.CMP119FactorizedDensityApproximation.residualMajorantNonnegative =
+        residualNN
+    ; Approx.CMP119FactorizedDensityApproximation.residualBound = residualBounded
+    }
+
+  finiteWeightedFactorizedMarkedVanishing :
+    (algebra : Vanishing.RealVanishingFiniteAlgebra sequenceLimit) →
+    Budget.CMP119FactorizedStepMarkedVanishing
+      finiteWeightedFactorizedApproximation sequenceLimit algebra
+  finiteWeightedFactorizedMarkedVanishing algebra = record
+    { Budget.CMP119FactorizedStepMarkedVanishing.stepMarkedVanishes =
+        λ scale sequence component step slow →
+          Weighted.oscillationModulusVanishes
+            (quadrature sequence component step) scale slow
+    }

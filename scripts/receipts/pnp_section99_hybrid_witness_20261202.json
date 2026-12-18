@@ -1,0 +1,64 @@
+{
+  "small": {
+    "tested": 84,
+    "inhabited": 57,
+    "old": 57,
+    "new": 57,
+    "oldWork": 2134896,
+    "newWork": 908799,
+    "methods": {
+      "verified original zero word": 22,
+      "source projection after unit propagation": 32,
+      "exact sector representative": 3
+    }
+  },
+  "large": [
+    {
+      "n": 12,
+      "old": "UNKNOWN",
+      "new": "WITNESS",
+      "oldWork": 1999565,
+      "newWork": 9985,
+      "oldSteps": 81,
+      "newSteps": 1,
+      "bypass": "source projection after unit propagation"
+    },
+    {
+      "n": 20,
+      "old": "UNKNOWN",
+      "new": "WITNESS",
+      "oldWork": 2000000,
+      "newWork": 20867,
+      "oldSteps": 63,
+      "newSteps": 1,
+      "bypass": "source projection after unit propagation"
+    },
+    {
+      "n": 32,
+      "old": "UNKNOWN",
+      "new": "UNKNOWN",
+      "oldWork": 1999144,
+      "newWork": 2000000,
+      "oldSteps": 37,
+      "newSteps": 35,
+      "bypass": null
+    },
+    {
+      "n": 48,
+      "old": "UNKNOWN",
+      "new": "UNKNOWN",
+      "oldWork": 1999998,
+      "newWork": 1999751,
+      "oldSteps": 20,
+      "newSteps": 18,
+      "bypass": null
+    }
+  ],
+  "checks": 140,
+  "methods": {
+    "source projection after unit propagation": 80,
+    "exact sector representative": 31,
+    "intrinsic sector representative": 7
+  },
+  "nonzero": 107
+}

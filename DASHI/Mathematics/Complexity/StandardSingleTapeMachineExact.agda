@@ -25,6 +25,7 @@ module DASHI.Mathematics.Complexity.StandardSingleTapeMachineExact where
 ------------------------------------------------------------------------
 
 open import Agda.Builtin.Equality using (_≡_; refl)
+open import Relation.Binary.PropositionalEquality using (cong; trans)
 open import Agda.Builtin.List using (List; []; _∷_)
 open import Agda.Builtin.Maybe using (Maybe; nothing; just)
 open import Agda.Builtin.Nat using (Nat)
@@ -202,8 +203,16 @@ listedRuleDeterminesStandardTransition
     with Determinism.fetchConcreteRuleCompleteUnique
       deterministic occurs sourceEq readEq
 ... | matched , fetchEq , ruleEq
-    rewrite fetchEq | ruleEq =
-  matched , refl , refl
+    = matched , fetchEq ,
+      trans
+        (concreteControlTransition_of_fetch fetchEq)
+        (cong
+          (λ rule →
+            just (standard-transition
+              (Local.targetState rule)
+              (Local.writeSymbol rule)
+              (Local.direction rule)))
+          ruleEq)
 
 ------------------------------------------------------------------------
 -- Control-fetch cost is the literal concrete rule-table scan cost, hence a

@@ -7,7 +7,7 @@ import DASHI.Physics.YangMills.YMClayF1CanonicalSourceApplicationExact as F1Cano
 import DASHI.Physics.YangMills.YMClayCanonicalMassGapConclusionExact as Conclusion
 import DASHI.Physics.YangMills.YMClayCompleteDensityTransferMixingBoundaryExact as CompleteDensity
 import DASHI.Physics.YangMills.YMClayR387PhysicalMassGapCertificateExact as R387
-import DASHI.Physics.YangMills.YMClayR295MarkedSourceAdapterExact as R295
+import DASHI.Physics.YangMills.YMClayDenseMarkedSourceF1ProducerExact as R295
 import DASHI.Physics.YangMills.YMClayPhysicalF34TypedCompositionExact as F34
 
 -- Exact-head acceptance boundary for PR #996.  These modules contain explicit

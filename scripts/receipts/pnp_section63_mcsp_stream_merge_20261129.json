@@ -1,0 +1,91 @@
+{
+  "status": "PASS",
+  "scope": "finite B2 exact enumeration, canonical semantic representative (not lexicographically first syntactic circuit), ideal oracle; enumeration probes not tape time",
+  "stats": {
+    "campaigns": 9,
+    "streams": 6360,
+    "accepted": 1726,
+    "rejected": 4634,
+    "merges": 14840,
+    "oracleCandidateProbes": 444217,
+    "prefixComparisons": 14840,
+    "reopenings": 10206,
+    "quotientComparisons": 7188,
+    "strictQuotientCuts": 29,
+    "controls": 8
+  },
+  "rows": [
+    {
+      "n": 1,
+      "s": 0,
+      "functions": 3,
+      "maxAlive": 3,
+      "maxQuotient": 2,
+      "enumerationProbes": 37008
+    },
+    {
+      "n": 1,
+      "s": 1,
+      "functions": 4,
+      "maxAlive": 4,
+      "maxQuotient": 1,
+      "enumerationProbes": 37008
+    },
+    {
+      "n": 1,
+      "s": 2,
+      "functions": 4,
+      "maxAlive": 4,
+      "maxQuotient": 1,
+      "enumerationProbes": 37008
+    },
+    {
+      "n": 2,
+      "s": 0,
+      "functions": 4,
+      "maxAlive": 4,
+      "maxQuotient": 4,
+      "enumerationProbes": 102656
+    },
+    {
+      "n": 2,
+      "s": 1,
+      "functions": 16,
+      "maxAlive": 16,
+      "maxQuotient": 1,
+      "enumerationProbes": 102656
+    },
+    {
+      "n": 2,
+      "s": 2,
+      "functions": 16,
+      "maxAlive": 16,
+      "maxQuotient": 1,
+      "enumerationProbes": 102656
+    },
+    {
+      "n": 3,
+      "s": 0,
+      "functions": 5,
+      "maxAlive": 5,
+      "maxQuotient": 5,
+      "enumerationProbes": 230800
+    },
+    {
+      "n": 3,
+      "s": 1,
+      "functions": 38,
+      "maxAlive": 38,
+      "maxQuotient": 15,
+      "enumerationProbes": 230800
+    },
+    {
+      "n": 3,
+      "s": 2,
+      "functions": 152,
+      "maxAlive": 152,
+      "maxQuotient": 21,
+      "enumerationProbes": 230800
+    }
+  ]
+}

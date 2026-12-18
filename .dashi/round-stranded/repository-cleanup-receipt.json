@@ -1,0 +1,26 @@
+{
+  "agda_invoked": false,
+  "apply": true,
+  "completed_at": "2026-12-02T03:51:56.204984+00:00",
+  "inventory": {
+    "agda_files": 3284,
+    "agda_modules": 3284,
+    "closed_historical_modules": 0,
+    "historical_modules": 332,
+    "live_historical_modules": 332
+  },
+  "mathematical_declarations_moved": false,
+  "purpose": "checkpointed repository-wide mechanical cleanup receipt",
+  "quarantine": {
+    "applied": 0,
+    "attempted": 0,
+    "path": ".dashi/round-stranded/repository-cleanup-quarantine",
+    "results": []
+  },
+  "rollback_available": true,
+  "schema_version": 1,
+  "search_filter": {
+    "eligible_patterns": 2,
+    "updated": true
+  }
+}

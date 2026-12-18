@@ -1,0 +1,105 @@
+{
+  "cases": 240,
+  "positive": 91,
+  "negative": 149,
+  "points": 5040,
+  "work": {
+    "restricted": 380666,
+    "bucketed": 393761,
+    "race": 1132490
+  },
+  "witnessDifferences": 0,
+  "fixtures": [
+    {
+      "k": 2,
+      "blocked": false,
+      "work": [
+        2452,
+        2585,
+        6512
+      ]
+    },
+    {
+      "k": 2,
+      "blocked": true,
+      "work": [
+        2546,
+        2902,
+        10554
+      ]
+    },
+    {
+      "k": 4,
+      "blocked": false,
+      "work": [
+        8674,
+        8037,
+        24848
+      ]
+    },
+    {
+      "k": 4,
+      "blocked": true,
+      "work": [
+        9867,
+        9283,
+        42302
+      ]
+    },
+    {
+      "k": 8,
+      "blocked": false,
+      "work": [
+        37894,
+        27869,
+        78202
+      ]
+    },
+    {
+      "k": 8,
+      "blocked": true,
+      "work": [
+        48017,
+        33097,
+        130835
+      ]
+    },
+    {
+      "k": 16,
+      "blocked": false,
+      "work": [
+        199726,
+        103245,
+        305545
+      ]
+    },
+    {
+      "k": 16,
+      "blocked": true,
+      "work": [
+        282861,
+        128965,
+        521049
+      ]
+    },
+    {
+      "k": 32,
+      "blocked": false,
+      "work": [
+        1227262,
+        396845,
+        1205863
+      ]
+    },
+    {
+      "k": 32,
+      "blocked": true,
+      "work": [
+        1902821,
+        545917,
+        2116148
+      ]
+    }
+  ],
+  "refusal": 128
+}

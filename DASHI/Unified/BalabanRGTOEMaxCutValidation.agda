@@ -2,14 +2,18 @@
 module DASHI.Unified.BalabanRGTOEMaxCutValidation where
 
 open import Agda.Builtin.Equality using (_≡_; refl)
+open import Agda.Builtin.Bool using (false; true)
 open import Agda.Builtin.Bool using (false)
+open import Data.Empty using (⊥)
 
 open import DASHI.Physics.YangMills.CompactLieProofLevel using (ProofLevel)
 
 import DASHI.Unified.BalabanRGTOERegression as Balaban
+import DASHI.Unified.BalabanR559TOEMaxCutExact as BalabanR559
 import DASHI.EverythingTOESymmetryResolved369 as TOE
 import DASHI.Unifier as Unifier
 import DASHI.Unified.Physics as Physics
+import DASHI.Unified.FleetFormalGapTargetTOEExact as FleetGap
 
 ------------------------------------------------------------------------
 -- Receipt completeness.
@@ -651,6 +655,242 @@ unifierBalabanScaleTransferPromotionImpossible =
   Unifier.unifierBalabanScaleTransferPromotionImpossible
 
 ------------------------------------------------------------------------
+-- Direct scale-transfer non-promotion reachability.
+------------------------------------------------------------------------
+
+validationBalabanScaleTransferPromotionImpossible :
+  Balaban.BalabanScaleTransferPromotion → ⊥
+validationBalabanScaleTransferPromotionImpossible =
+  Balaban.balabanScaleTransferPromotionImpossible
+
+toeBalabanScaleTransferPromotionImpossible :
+  Balaban.BalabanScaleTransferPromotion → ⊥
+toeBalabanScaleTransferPromotionImpossible =
+  TOE.toeBalabanScaleTransferPromotionImpossible
+
+unifierBalabanScaleTransferPromotionImpossible :
+  Balaban.BalabanScaleTransferPromotion → ⊥
+unifierBalabanScaleTransferPromotionImpossible =
+  Unifier.unifierBalabanScaleTransferPromotionImpossible
+
+------------------------------------------------------------------------
+-- Direct scale-transfer non-promotion reachability.
+------------------------------------------------------------------------
+
+validationBalabanScaleTransferPromotionImpossible :
+  Balaban.BalabanScaleTransferPromotion → ⊥
+validationBalabanScaleTransferPromotionImpossible =
+  Balaban.balabanScaleTransferPromotionImpossible
+
+toeBalabanScaleTransferPromotionImpossible :
+  Balaban.BalabanScaleTransferPromotion → ⊥
+toeBalabanScaleTransferPromotionImpossible =
+  TOE.toeBalabanScaleTransferPromotionImpossible
+
+unifierBalabanScaleTransferPromotionImpossible :
+  Balaban.BalabanScaleTransferPromotion → ⊥
+unifierBalabanScaleTransferPromotionImpossible =
+  Unifier.unifierBalabanScaleTransferPromotionImpossible
+
+------------------------------------------------------------------------
+-- Typed continuum and depth-limit non-promotion reachability.
+-- Typed continuum/RG non-promotion reachability.
+------------------------------------------------------------------------
+
+toeBalabanContinuumLimitReceiptMatchesOwner :
+  TOE.toeBalabanContinuumLimitReceipt
+  ≡ Balaban.balabanContinuumLimitReceipt
+toeBalabanContinuumLimitReceiptMatchesOwner = refl
+
+unifierBalabanContinuumLimitReceiptMatchesOwner :
+  Unifier.unifierBalabanContinuumLimitReceipt
+  ≡ Balaban.balabanContinuumLimitReceipt
+unifierBalabanContinuumLimitReceiptMatchesOwner = refl
+
+physicsBalabanContinuumLimitReceiptMatchesOwner :
+  Physics.yangMillsBalabanContinuumLimitReceipt
+  ≡ Balaban.balabanContinuumLimitReceipt
+physicsBalabanContinuumLimitReceiptMatchesOwner = refl
+
+  TOE.toeBalabanContinuumLimitReceipt ≡ Balaban.balabanContinuumLimitReceipt
+toeBalabanContinuumLimitReceiptMatchesOwner = refl
+
+unifierBalabanContinuumLimitReceiptMatchesOwner :
+  Unifier.unifierBalabanContinuumLimitReceipt ≡ Balaban.balabanContinuumLimitReceipt
+unifierBalabanContinuumLimitReceiptMatchesOwner = refl
+
+toeBalabanContinuumLimitPromotionImpossible :
+  Balaban.BalabanContinuumLimitPromotion → ⊥
+toeBalabanContinuumLimitPromotionImpossible =
+  TOE.toeBalabanContinuumLimitPromotionImpossible
+
+unifierBalabanContinuumLimitPromotionImpossible :
+  Balaban.BalabanContinuumLimitPromotion → ⊥
+unifierBalabanContinuumLimitPromotionImpossible =
+  Unifier.unifierBalabanContinuumLimitPromotionImpossible
+
+physicsBalabanContinuumLimitPromotionImpossible :
+  Balaban.BalabanContinuumLimitPromotion → ⊥
+physicsBalabanContinuumLimitPromotionImpossible =
+  Physics.yangMillsBalabanContinuumLimitPromotionImpossible
+
+toeDepthContinuumLimitReceiptMatchesOwner :
+  TOE.toeDepthContinuumLimitReceipt
+  ≡ Balaban.depthContinuumLimitReceipt
+toeDepthContinuumLimitReceiptMatchesOwner = refl
+
+unifierDepthContinuumLimitReceiptMatchesOwner :
+  Unifier.unifierDepthContinuumLimitReceipt
+  ≡ Balaban.depthContinuumLimitReceipt
+unifierDepthContinuumLimitReceiptMatchesOwner = refl
+
+physicsDepthContinuumLimitReceiptMatchesOwner :
+  Physics.yangMillsDepthContinuumLimitReceipt
+  ≡ Balaban.depthContinuumLimitReceipt
+physicsDepthContinuumLimitReceiptMatchesOwner = refl
+
+toeDepthContinuumLimitReceiptMatchesOwner :
+  TOE.toeDepthContinuumLimitReceipt ≡ Balaban.depthContinuumLimitReceipt
+toeDepthContinuumLimitReceiptMatchesOwner = refl
+
+unifierDepthContinuumLimitReceiptMatchesOwner :
+  Unifier.unifierDepthContinuumLimitReceipt ≡ Balaban.depthContinuumLimitReceipt
+unifierDepthContinuumLimitReceiptMatchesOwner = refl
+
+toeDepthContinuumLimitPromotionImpossible :
+  Balaban.DepthContinuumLimitPromotion → ⊥
+toeDepthContinuumLimitPromotionImpossible =
+  TOE.toeDepthContinuumLimitPromotionImpossible
+
+unifierDepthContinuumLimitPromotionImpossible :
+  Balaban.DepthContinuumLimitPromotion → ⊥
+unifierDepthContinuumLimitPromotionImpossible =
+  Unifier.unifierDepthContinuumLimitPromotionImpossible
+
+physicsBalabanContinuumLimitReceiptMatchesOwner :
+  Physics.yangMillsBalabanContinuumLimitReceipt ≡ Balaban.balabanContinuumLimitReceipt
+physicsBalabanContinuumLimitReceiptMatchesOwner = refl
+
+physicsBalabanContinuumLimitPromotionImpossible :
+  Balaban.BalabanContinuumLimitPromotion → ⊥
+physicsBalabanContinuumLimitPromotionImpossible =
+  Physics.yangMillsBalabanContinuumLimitPromotionImpossible
+
+physicsDepthContinuumLimitReceiptMatchesOwner :
+  Physics.yangMillsDepthContinuumLimitReceipt ≡ Balaban.depthContinuumLimitReceipt
+physicsDepthContinuumLimitReceiptMatchesOwner = refl
+
+physicsDepthContinuumLimitPromotionImpossible :
+  Balaban.DepthContinuumLimitPromotion → ⊥
+physicsDepthContinuumLimitPromotionImpossible =
+  Physics.yangMillsDepthContinuumLimitPromotionImpossible
+
+------------------------------------------------------------------------
+-- Direct fleet planning-owner agreement.
+-- Fleet 58 remains distinct from Yang-Mills Gate-4 58.
+------------------------------------------------------------------------
+
+toeFleetFormalGapReceiptMatchesOwner :
+  TOE.toeFleetFormalGapTargetReceipt ≡
+  FleetGap.canonicalFleetFormalGapTargetReceipt
+toeFleetFormalGapReceiptMatchesOwner = refl
+
+unifierFleetFormalGapReceiptMatchesOwner :
+  Unifier.unifierFleetFormalGapTargetReceipt ≡
+  FleetGap.canonicalFleetFormalGapTargetReceipt
+unifierFleetFormalGapReceiptMatchesOwner = refl
+
+toeFleetRecordedGapCountIs58 :
+  FleetGap.unformalisedFormalGaps TOE.toeFleetFormalGapTargetReceipt ≡ 58
+toeFleetRecordedGapCountIs58 =
+  TOE.toeFleetRecordedUnformalisedGapCountIs58
+
+unifierFleetRecordedGapCountIs58 :
+  FleetGap.unformalisedFormalGaps Unifier.unifierFleetFormalGapTargetReceipt ≡ 58
+unifierFleetRecordedGapCountIs58 =
+  Unifier.unifierFleetRecordedUnformalisedGapCountIs58
+
+toeFleetDischargedCountIs584 :
+  FleetGap.dischargedCoreKnowledgeFibres TOE.toeFleetFormalGapTargetReceipt ≡ 584
+toeFleetDischargedCountIs584 =
+  TOE.toeFleetRecordedDischargedCountIs584
+
+unifierFleetDischargedCountIs584 :
+  FleetGap.dischargedCoreKnowledgeFibres Unifier.unifierFleetFormalGapTargetReceipt ≡ 584
+unifierFleetDischargedCountIs584 =
+  Unifier.unifierFleetRecordedDischargedCountIs584
+
+toeFleetContradictionCountIs44 :
+  FleetGap.polarityContradictionGaps TOE.toeFleetFormalGapTargetReceipt ≡ 44
+toeFleetContradictionCountIs44 =
+  TOE.toeFleetRecordedContradictionCountIs44
+
+unifierFleetContradictionCountIs44 :
+  FleetGap.polarityContradictionGaps Unifier.unifierFleetFormalGapTargetReceipt ≡ 44
+unifierFleetContradictionCountIs44 =
+  Unifier.unifierFleetRecordedContradictionCountIs44
+
+toeFleetMotifCountIs3 :
+  FleetGap.macroscopicEigenMotifCount TOE.toeFleetFormalGapTargetReceipt ≡ 3
+toeFleetMotifCountIs3 =
+  TOE.toeFleetRecordedMacroscopicMotifCountIs3
+
+unifierFleetMotifCountIs3 :
+  FleetGap.macroscopicEigenMotifCount Unifier.unifierFleetFormalGapTargetReceipt ≡ 3
+unifierFleetMotifCountIs3 =
+  Unifier.unifierFleetRecordedMacroscopicMotifCountIs3
+
+toeFleetTargetsOnlyFormalGaps :
+  FleetGap.targetOnlyUnformalisedFormalGaps TOE.toeFleetFormalGapTargetReceipt ≡ true
+toeFleetTargetsOnlyFormalGaps =
+  TOE.toeFleetTargetsOnlyUnformalisedFormalGaps
+
+unifierFleetTargetsOnlyFormalGaps :
+  FleetGap.targetOnlyUnformalisedFormalGaps Unifier.unifierFleetFormalGapTargetReceipt ≡ true
+unifierFleetTargetsOnlyFormalGaps =
+  Unifier.unifierFleetTargetsOnlyUnformalisedFormalGaps
+
+toeFleetSpectralLabelDoesNotIdentifyOwner :
+  FleetGap.spectralLabelsIdentifyTheoremOwners TOE.toeFleetFormalGapTargetReceipt ≡ false
+toeFleetSpectralLabelDoesNotIdentifyOwner =
+  TOE.toeFleetSpectralLabelDoesNotIdentifyTheoremOwner
+
+unifierFleetSpectralLabelDoesNotIdentifyOwner :
+  FleetGap.spectralLabelsIdentifyTheoremOwners Unifier.unifierFleetFormalGapTargetReceipt ≡ false
+unifierFleetSpectralLabelDoesNotIdentifyOwner =
+  Unifier.unifierFleetSpectralLabelDoesNotIdentifyTheoremOwner
+
+toeFleetBalabanOwnerMatchesSource :
+  TOE.toeFleetBalabanDischargedOwnerReceipt ≡
+  FleetGap.fleetBalabanDischargedOwnerReceipt
+toeFleetBalabanOwnerMatchesSource = refl
+
+unifierFleetBalabanOwnerMatchesSource :
+  Unifier.unifierFleetBalabanDischargedOwnerReceipt ≡
+  FleetGap.fleetBalabanDischargedOwnerReceipt
+unifierFleetBalabanOwnerMatchesSource = refl
+
+toeFleetNSM2StatusMatchesSource :
+  TOE.toeFleetNSPhysicalM2SummationCompilerStatus ≡
+  FleetGap.fleetNSPhysicalM2SummationCompilerStatus
+toeFleetNSM2StatusMatchesSource = refl
+
+unifierFleetNSM2StatusMatchesSource :
+  Unifier.unifierFleetNSPhysicalM2SummationCompilerStatus ≡
+  FleetGap.fleetNSPhysicalM2SummationCompilerStatus
+unifierFleetNSM2StatusMatchesSource = refl
+
+toeFleetQuantumMereologyMatchesSource :
+  TOE.toeFleetQuantumMereologyBoundary ≡
+  FleetGap.fleetQuantumMereologyBoundary
+toeFleetQuantumMereologyMatchesSource = refl
+
+unifierFleetQuantumMereologyMatchesSource :
+  Unifier.unifierFleetQuantumMereologyBoundary ≡
+  FleetGap.fleetQuantumMereologyBoundary
+unifierFleetQuantumMereologyMatchesSource = refl
+
+------------------------------------------------------------------------
 -- ZKP frame remains the existing typed contract.
 ------------------------------------------------------------------------
 
@@ -659,6 +899,54 @@ validationZKPFrame =
   Balaban.canonicalBalabanTOEZKPFrame
 
 
+------------------------------------------------------------------------
+-- Cross-root non-promotion coherence.
+-- The source owner defines each theorem.  Both roots reuse it.
+-- This adds no theorem authority and changes no ESD module.
+------------------------------------------------------------------------
+
+toeAndUnifierScaleDensityAgree :
+  TOE.toeBalabanScaleDensityFlowLevel
+  ≡ Unifier.toeBalabanScaleDensityFlowLevel
+toeAndUnifierScaleDensityAgree = refl
+
+toeAndUnifierRegularELocalizationAgree :
+  TOE.toeBalabanRegularELocalizationCarrierLevel
+  ≡ Unifier.toeBalabanRegularELocalizationCarrierLevel
+toeAndUnifierRegularELocalizationAgree = refl
+
+toeAndUnifierCasimirAgree :
+  TOE.toeBalabanHaarCasimirCoefficientLevel
+  ≡ Unifier.toeBalabanHaarCasimirCoefficientLevel
+toeAndUnifierCasimirAgree = refl
+
+toeAndUnifierStressAgree :
+  TOE.toeBalabanStressHilbertPhysicalShellLevel
+  ≡ Unifier.toeBalabanStressHilbertPhysicalShellLevel
+toeAndUnifierStressAgree = refl
+
+toeAndUnifierContinuumReceiptAgree :
+  TOE.toeBalabanContinuumLimitReceipt
+  ≡ Unifier.unifierBalabanContinuumLimitReceipt
+toeAndUnifierContinuumReceiptAgree = refl
+
+toeAndUnifierBlockSpinCannotPromote :
+  Balaban.balabanRGBlockSpinTransferOpenFlag ≡ false
+toeAndUnifierBlockSpinCannotPromote =
+  TOE.toeBalabanRGBlockSpinTransferStillOpen
+
+toeAndUnifierContinuumPromotionImpossible :
+  Balaban.BalabanContinuumLimitPromotion → ⊥
+toeAndUnifierContinuumPromotionImpossible =
+  Unifier.unifierBalabanContinuumLimitPromotionImpossible
+
+toeAndUnifierDepthPromotionImpossible :
+  Balaban.DepthContinuumLimitPromotion → ⊥
+toeAndUnifierDepthPromotionImpossible =
+  TOE.toeDepthContinuumLimitPromotionImpossible
+------------------------------------------------------------------------
+-- Same-family and C-package max-cut agreement.
+------------------------------------------------------------------------
 ------------------------------------------------------------------------
 -- Same-family Cauchy / Schwinger stress recovery agreement.
 ------------------------------------------------------------------------
@@ -688,6 +976,15 @@ receiptGoal1CSourceCutCompilerMatchesOwner :
   ≡ Balaban.balabanGoal1CSourceCutCompilerLevel
 receiptGoal1CSourceCutCompilerMatchesOwner = refl
 
+receiptCPhysicalPackageMaxCutMatchesOwner :
+  Balaban.cPhysicalPackageMaxCutCompiler Balaban.canonicalBalabanRGTOEReceipt
+  ≡ Balaban.balabanCPhysicalPackageMaxCutCompilerLevel
+receiptCPhysicalPackageMaxCutMatchesOwner = refl
+
+receiptCPackageCountMatchesOwner :
+  Balaban.cPhysicalPackageCount Balaban.canonicalBalabanRGTOEReceipt
+  ≡ Balaban.balabanCPhysicalPackageCount
+receiptCPackageCountMatchesOwner = refl
 receiptGoal1CContinuumStressCompilerMatchesOwner :
   Balaban.goal1CContinuumStressRecoveryCompiler Balaban.canonicalBalabanRGTOEReceipt
   ≡ Balaban.balabanGoal1CContinuumStressRecoveryCompilerLevel
@@ -713,6 +1010,30 @@ unifierSameFamilyRecoveryCompilerMatchesOwner :
   ≡ Balaban.balabanSameFamilyRecoveryCompilerLevel
 unifierSameFamilyRecoveryCompilerMatchesOwner = refl
 
+toeCPhysicalPackageMaxCutMatchesOwner :
+  TOE.toeBalabanCPhysicalPackageMaxCutCompilerLevel
+  ≡ Balaban.balabanCPhysicalPackageMaxCutCompilerLevel
+toeCPhysicalPackageMaxCutMatchesOwner = refl
+
+unifierCPhysicalPackageMaxCutMatchesOwner :
+  Unifier.toeBalabanCPhysicalPackageMaxCutCompilerLevel
+  ≡ Balaban.balabanCPhysicalPackageMaxCutCompilerLevel
+unifierCPhysicalPackageMaxCutMatchesOwner = refl
+
+toeCPackageCountMatchesOwner :
+  TOE.toeBalabanCPhysicalPackageCount
+  ≡ Balaban.balabanCPhysicalPackageCount
+toeCPackageCountMatchesOwner = refl
+
+unifierCPackageCountMatchesOwner :
+  Unifier.toeBalabanCPhysicalPackageCount
+  ≡ Balaban.balabanCPhysicalPackageCount
+unifierCPackageCountMatchesOwner = refl
+physicsSameFamilyRecoveryCompilerMatchesOwner :
+  Physics.yangMillsBalabanSameFamilyRecoveryCompilerLevel
+  ≡ Balaban.balabanSameFamilyRecoveryCompilerLevel
+physicsSameFamilyRecoveryCompilerMatchesOwner = refl
+
 toeGoal1CSourceCutCompilerMatchesOwner :
   TOE.toeBalabanGoal1CSourceCutCompilerLevel
   ≡ Balaban.balabanGoal1CSourceCutCompilerLevel
@@ -722,6 +1043,11 @@ unifierGoal1CSourceCutCompilerMatchesOwner :
   Unifier.toeBalabanGoal1CSourceCutCompilerLevel
   ≡ Balaban.balabanGoal1CSourceCutCompilerLevel
 unifierGoal1CSourceCutCompilerMatchesOwner = refl
+
+physicsGoal1CSourceCutCompilerMatchesOwner :
+  Physics.yangMillsBalabanGoal1CSourceCutCompilerLevel
+  ≡ Balaban.balabanGoal1CSourceCutCompilerLevel
+physicsGoal1CSourceCutCompilerMatchesOwner = refl
 
 toeLevel2ClayPromotionStillFalse :
   Balaban.balabanLevel2ClayPromotionFlag ≡ false
@@ -733,6 +1059,103 @@ unifierLevel2ClayPromotionStillFalse :
 unifierLevel2ClayPromotionStillFalse =
   Unifier.toeBalabanLevel2ClayPromotionStillFalse
 
+physicsLevel2ClayPromotionStillFalse :
+  Balaban.balabanLevel2ClayPromotionFlag ≡ false
+physicsLevel2ClayPromotionStillFalse =
+  Physics.yangMillsBalabanLevel2ClayPromotionStillFalse
+-- Direct canonical scale-transfer eliminator reachability.
+------------------------------------------------------------------------
+
+toeDirectScaleTransferPromotionImpossible :
+  Balaban.BalabanRGScaleTransferPromotion → ⊥
+toeDirectScaleTransferPromotionImpossible =
+  TOE.toeBalabanScaleTransferPromotionImpossible
+
+unifierDirectScaleTransferPromotionImpossible :
+  Balaban.BalabanRGScaleTransferPromotion → ⊥
+unifierDirectScaleTransferPromotionImpossible =
+  Unifier.unifierBalabanScaleTransferPromotionImpossible
+-- Direct H1 (R320) -> R313/R296 -> R333 route: exact owner agreement.
+------------------------------------------------------------------------
+
+toeR320DirectOSCompilerIsCanonical :
+  TOE.toeBalabanR320RouteSToOSCompilerLevel
+  ≡ Balaban.balabanR320RouteSToOSCompilerLevel
+toeR320DirectOSCompilerIsCanonical = refl
+
+unifierR320DirectOSCompilerIsCanonical :
+  Unifier.unifierBalabanR320RouteSToOSCompilerLevel
+  ≡ Balaban.balabanR320RouteSToOSCompilerLevel
+unifierR320DirectOSCompilerIsCanonical = refl
+
+physicsR320DirectOSCompilerIsCanonical :
+  Physics.yangMillsBalabanR320RouteSToOSCompilerLevel
+  ≡ Balaban.balabanR320RouteSToOSCompilerLevel
+physicsR320DirectOSCompilerIsCanonical = refl
+
+toeR320NoSecondMagnitudeLeaf :
+  TOE.toeBalabanR320RouteSNoDuplicateMagnitude
+  ≡ Balaban.balabanR320RouteSNoSecondAbsoluteMagnitudeInput
+toeR320NoSecondMagnitudeLeaf = refl
+
+unifierR320NoSecondMagnitudeLeaf :
+  Unifier.unifierBalabanR320RouteSNoDuplicateMagnitude
+  ≡ Balaban.balabanR320RouteSNoSecondAbsoluteMagnitudeInput
+unifierR320NoSecondMagnitudeLeaf = refl
+
+physicsR320NoSecondMagnitudeLeaf :
+  Physics.yangMillsBalabanR320RouteSNoDuplicateMagnitude
+  ≡ Balaban.balabanR320RouteSNoSecondAbsoluteMagnitudeInput
+physicsR320NoSecondMagnitudeLeaf = refl
+
+
+------------------------------------------------------------------------
+-- Rational SU2 P2 trace/S2 same-owner regression.
+------------------------------------------------------------------------
+
+toeP2TraceCompilerMatchesOwner :
+  TOE.toeBalabanRouteSP2TraceToS2Level
+  ≡ Balaban.balabanRouteSP2TraceToCanonicalS2CompilerLevel
+toeP2TraceCompilerMatchesOwner = refl
+
+unifierP2TraceCompilerMatchesOwner :
+  Unifier.unifierBalabanRouteSP2TraceToS2Level
+  ≡ Balaban.balabanRouteSP2TraceToCanonicalS2CompilerLevel
+unifierP2TraceCompilerMatchesOwner = refl
+
+physicsP2TraceCompilerMatchesOwner :
+  Physics.yangMillsBalabanRouteSP2TraceToS2Level
+  ≡ Balaban.balabanRouteSP2TraceToCanonicalS2CompilerLevel
+physicsP2TraceCompilerMatchesOwner = refl
+
+toeP2PhysicalInterpretationMatchesOwner :
+  TOE.toeBalabanRouteSP2PhysicalInterpretationLevel
+  ≡ Balaban.balabanRouteSP2TracePhysicalInterpretationLevel
+toeP2PhysicalInterpretationMatchesOwner = refl
+
+toeP2TracePaysPerLoopBoundsGivenInterpretation :
+  TOE.toeBalabanRouteSP2PerLoopBoundAfterInterpretation
+    ≡ Balaban.balabanRouteSP2TracePaysPerLoopBounds
+toeP2TracePaysPerLoopBoundsGivenInterpretation = refl
+
+
+toeR445NativeP2AgreesWithOwner :
+  TOE.toeBalabanRouteSP2R445CompilerLevel
+  ≡ Balaban.balabanRouteSP2R445NativeCompilerLevel
+toeR445NativeP2AgreesWithOwner = refl
+
+unifierR445NativeP2AgreesWithOwner :
+  Unifier.unifierBalabanRouteSP2R445CompilerLevel
+  ≡ Balaban.balabanRouteSP2R445NativeCompilerLevel
+unifierR445NativeP2AgreesWithOwner = refl
+
+physicsR445NativeP2AgreesWithOwner :
+  Physics.yangMillsBalabanRouteSP2R445CompilerLevel
+  ≡ Balaban.balabanRouteSP2R445NativeCompilerLevel
+physicsR445NativeP2AgreesWithOwner = refl
+
+------------------------------------------------------------------------
+-- Current five-package C max-cut agreement.
 ------------------------------------------------------------------------
 -- Canonical five-package C max-cut agreement.
 ------------------------------------------------------------------------
@@ -782,6 +1205,11 @@ unifierCPhysicalPackageMaxCutMatchesOwner :
   ≡ Balaban.balabanCPhysicalPackageMaxCutCompilerLevel
 unifierCPhysicalPackageMaxCutMatchesOwner = refl
 
+physicsCPhysicalPackageMaxCutMatchesOwner :
+  Physics.yangMillsBalabanCPhysicalPackageMaxCutCompilerLevel
+  ≡ Balaban.balabanCPhysicalPackageMaxCutCompilerLevel
+physicsCPhysicalPackageMaxCutMatchesOwner = refl
+
 toeCPackageCountMatchesOwner :
   TOE.toeBalabanCPhysicalPackageCount
   ≡ Balaban.balabanCPhysicalPackageCount
@@ -791,3 +1219,175 @@ unifierCPackageCountMatchesOwner :
   Unifier.toeBalabanCPhysicalPackageCount
   ≡ Balaban.balabanCPhysicalPackageCount
 unifierCPackageCountMatchesOwner = refl
+
+physicsCPackageCountMatchesOwner :
+  Physics.yangMillsBalabanCPhysicalPackageCount
+  ≡ Balaban.balabanCPhysicalPackageCount
+physicsCPackageCountMatchesOwner = refl
+
+
+------------------------------------------------------------------------
+-- Current shortest critical-path agreement.
+------------------------------------------------------------------------
+
+toeCriticalPathCompilerMatchesOwner :
+  TOE.toeBalabanCriticalPathCompilerLevel
+  ≡ Balaban.balabanCriticalPathCompilerLevel
+toeCriticalPathCompilerMatchesOwner = refl
+
+unifierCriticalPathCompilerMatchesOwner :
+  Unifier.toeBalabanCriticalPathCompilerLevel
+  ≡ Balaban.balabanCriticalPathCompilerLevel
+unifierCriticalPathCompilerMatchesOwner = refl
+
+physicsCriticalPathCompilerMatchesOwner :
+  Physics.yangMillsBalabanCriticalPathCompilerLevel
+  ≡ Balaban.balabanCriticalPathCompilerLevel
+physicsCriticalPathCompilerMatchesOwner = refl
+
+toeCriticalFamilyCountMatchesOwner :
+  TOE.toeBalabanCriticalFamilyCount
+  ≡ Balaban.balabanCriticalFamilyCount
+toeCriticalFamilyCountMatchesOwner = refl
+
+unifierCriticalFamilyCountMatchesOwner :
+  Unifier.toeBalabanCriticalFamilyCount
+  ≡ Balaban.balabanCriticalFamilyCount
+unifierCriticalFamilyCountMatchesOwner = refl
+
+physicsCriticalFamilyCountMatchesOwner :
+  Physics.yangMillsBalabanCriticalFamilyCount
+  ≡ Balaban.balabanCriticalFamilyCount
+physicsCriticalFamilyCountMatchesOwner = refl
+
+toeFullCNotRequiredForMassGapMatchesOwner :
+  TOE.toeBalabanFullCLayerRequiredForMassGapCompiler
+  ≡ Balaban.balabanFullCLayerRequiredForMassGapCompiler
+toeFullCNotRequiredForMassGapMatchesOwner = refl
+
+unifierFullCNotRequiredForMassGapMatchesOwner :
+  Unifier.toeBalabanFullCLayerRequiredForMassGapCompiler
+  ≡ Balaban.balabanFullCLayerRequiredForMassGapCompiler
+unifierFullCNotRequiredForMassGapMatchesOwner = refl
+
+physicsFullCNotRequiredForMassGapMatchesOwner :
+  Physics.yangMillsBalabanFullCLayerRequiredForMassGapCompiler
+  ≡ Balaban.balabanFullCLayerRequiredForMassGapCompiler
+physicsFullCNotRequiredForMassGapMatchesOwner = refl
+
+toeFullCNotRequiredForH6MatchesOwner :
+  TOE.toeBalabanFullCLayerRequiredForMinimalH6Contradiction
+  ≡ Balaban.balabanFullCLayerRequiredForMinimalH6Contradiction
+toeFullCNotRequiredForH6MatchesOwner = refl
+
+unifierFullCNotRequiredForH6MatchesOwner :
+  Unifier.toeBalabanFullCLayerRequiredForMinimalH6Contradiction
+  ≡ Balaban.balabanFullCLayerRequiredForMinimalH6Contradiction
+unifierFullCNotRequiredForH6MatchesOwner = refl
+
+physicsFullCNotRequiredForH6MatchesOwner :
+  Physics.yangMillsBalabanFullCLayerRequiredForMinimalH6Contradiction
+  ≡ Balaban.balabanFullCLayerRequiredForMinimalH6Contradiction
+physicsFullCNotRequiredForH6MatchesOwner = refl
+
+toeFullCRetainedForLocalFieldMatchesOwner :
+  TOE.toeBalabanFullCLayerRetainedForConservativeClayLocalFieldExistence
+  ≡ Balaban.balabanFullCLayerRetainedForConservativeClayLocalFieldExistence
+toeFullCRetainedForLocalFieldMatchesOwner = refl
+
+unifierFullCRetainedForLocalFieldMatchesOwner :
+  Unifier.toeBalabanFullCLayerRetainedForConservativeClayLocalFieldExistence
+  ≡ Balaban.balabanFullCLayerRetainedForConservativeClayLocalFieldExistence
+unifierFullCRetainedForLocalFieldMatchesOwner = refl
+
+physicsFullCRetainedForLocalFieldMatchesOwner :
+  Physics.yangMillsBalabanFullCLayerRetainedForConservativeClayLocalFieldExistence
+  ≡ Balaban.balabanFullCLayerRetainedForConservativeClayLocalFieldExistence
+physicsFullCRetainedForLocalFieldMatchesOwner = refl
+
+
+------------------------------------------------------------------------
+-- Joint Balaban/R559 receipt carries the typed continuum firewalls.
+------------------------------------------------------------------------
+
+jointBalabanR559ContinuumLimitPromotionImpossible :
+  Balaban.BalabanContinuumLimitPromotion → ⊥
+jointBalabanR559ContinuumLimitPromotionImpossible =
+  BalabanR559.continuumLimitPromotionEliminator
+    BalabanR559.canonicalBalabanR559TOEMaxCutReceipt
+
+jointBalabanR559DepthContinuumLimitPromotionImpossible :
+  Balaban.DepthContinuumLimitPromotion → ⊥
+jointBalabanR559DepthContinuumLimitPromotionImpossible =
+  BalabanR559.depthContinuumLimitPromotionEliminator
+    BalabanR559.canonicalBalabanR559TOEMaxCutReceipt
+
+toeJointContinuumLimitPromotionMatchesJointOwner :
+  Balaban.BalabanContinuumLimitPromotion → ⊥
+toeJointContinuumLimitPromotionMatchesJointOwner =
+  TOE.toeBalabanR559ContinuumLimitPromotionImpossible
+
+unifierJointContinuumLimitPromotionMatchesJointOwner :
+  Balaban.BalabanContinuumLimitPromotion → ⊥
+unifierJointContinuumLimitPromotionMatchesJointOwner =
+  Unifier.unifierBalabanR559ContinuumLimitPromotionImpossible
+-- Source-shaped summable RG increment boundary.
+--
+-- The compiler is machine checked.
+-- The physical source-to-same-family dyadic majorant remains conditional.
+------------------------------------------------------------------------
+
+summableRGIncrementCompilerMatchesOwner :
+  TOE.toeBalabanSummableRGIncrementCauchyCompilerLevel
+  ≡ Balaban.balabanSummableRGIncrementCauchyCompilerLevel
+summableRGIncrementCompilerMatchesOwner = refl
+
+unifierSummableRGIncrementCompilerMatchesOwner :
+  Unifier.toeBalabanSummableRGIncrementCauchyCompilerLevel
+  ≡ Balaban.balabanSummableRGIncrementCauchyCompilerLevel
+unifierSummableRGIncrementCompilerMatchesOwner = refl
+
+physicsSummableRGIncrementCompilerMatchesOwner :
+  Physics.yangMillsBalabanSummableRGIncrementCauchyCompilerLevel
+  ≡ Balaban.balabanSummableRGIncrementCauchyCompilerLevel
+physicsSummableRGIncrementCompilerMatchesOwner = refl
+
+physicalSameFamilyIncrementStatusMatchesOwner :
+  TOE.toeBalabanPhysicalSameFamilyNormalizedCharacteristicIncrementLevel
+  ≡ Balaban.balabanPhysicalSameFamilyNormalizedCharacteristicIncrementLevel
+physicalSameFamilyIncrementStatusMatchesOwner = refl
+
+unifierPhysicalSameFamilyIncrementStatusMatchesOwner :
+  Unifier.toeBalabanPhysicalSameFamilyNormalizedCharacteristicIncrementLevel
+  ≡ Balaban.balabanPhysicalSameFamilyNormalizedCharacteristicIncrementLevel
+unifierPhysicalSameFamilyIncrementStatusMatchesOwner = refl
+
+physicsPhysicalSameFamilyIncrementStatusMatchesOwner :
+  Physics.yangMillsBalabanPhysicalSameFamilyNormalizedCharacteristicIncrementLevel
+  ≡ Balaban.balabanPhysicalSameFamilyNormalizedCharacteristicIncrementLevel
+physicsPhysicalSameFamilyIncrementStatusMatchesOwner = refl
+
+toePhysicalSameFamilyIncrementStillConditional :
+  TOE.toeBalabanPhysicalSameFamilyNormalizedCharacteristicIncrementLevel ≡ conditional
+toePhysicalSameFamilyIncrementStillConditional =
+  TOE.toeBalabanPhysicalSameFamilyNormalizedCharacteristicIncrementStillConditional
+
+unifierPhysicalSameFamilyIncrementStillConditional :
+  Unifier.toeBalabanPhysicalSameFamilyNormalizedCharacteristicIncrementLevel ≡ conditional
+unifierPhysicalSameFamilyIncrementStillConditional =
+  Unifier.toeBalabanPhysicalSameFamilyNormalizedCharacteristicIncrementStillConditional
+
+physicsPhysicalSameFamilyIncrementStillConditional :
+  Physics.yangMillsBalabanPhysicalSameFamilyNormalizedCharacteristicIncrementLevel ≡ conditional
+physicsPhysicalSameFamilyIncrementStillConditional =
+  Physics.yangMillsBalabanPhysicalSameFamilyNormalizedCharacteristicIncrementStillConditional
+
+toeJointDepthContinuumLimitPromotionMatchesJointOwner :
+  Balaban.DepthContinuumLimitPromotion → ⊥
+toeJointDepthContinuumLimitPromotionMatchesJointOwner =
+  TOE.toeBalabanR559DepthContinuumLimitPromotionImpossible
+
+unifierJointDepthContinuumLimitPromotionMatchesJointOwner :
+  Balaban.DepthContinuumLimitPromotion → ⊥
+unifierJointDepthContinuumLimitPromotionMatchesJointOwner =
+  Unifier.unifierBalabanR559DepthContinuumLimitPromotionImpossible

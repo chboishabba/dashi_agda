@@ -1,0 +1,107 @@
+{
+  "checks": 750,
+  "extra": 0,
+  "refusals": 750,
+  "rows": [
+    {
+      "g": 4,
+      "n": 17,
+      "globalWeakLower": 4,
+      "old": "NO_BOUNDED_EXIT",
+      "oldWork": 3557,
+      "new": "WITNESS",
+      "newWork": 2308,
+      "depth": 2,
+      "stats": {
+        "nodes": 10,
+        "branches": 5,
+        "units": 1,
+        "twoSAT": 4,
+        "edgeVisits": 30,
+        "maxDepth": 2,
+        "articulations": 5,
+        "splits": 1
+      }
+    },
+    {
+      "g": 8,
+      "n": 33,
+      "globalWeakLower": 8,
+      "old": "NO_BOUNDED_EXIT",
+      "oldWork": 7165,
+      "new": "WITNESS",
+      "newWork": 7801,
+      "depth": 2,
+      "stats": {
+        "nodes": 18,
+        "branches": 9,
+        "units": 4,
+        "twoSAT": 8,
+        "edgeVisits": 56,
+        "maxDepth": 2,
+        "articulations": 9,
+        "splits": 1
+      }
+    },
+    {
+      "g": 16,
+      "n": 65,
+      "globalWeakLower": 16,
+      "old": "NO_BOUNDED_EXIT",
+      "oldWork": 14381,
+      "new": "WITNESS",
+      "newWork": 28387,
+      "depth": 2,
+      "stats": {
+        "nodes": 34,
+        "branches": 17,
+        "units": 10,
+        "twoSAT": 16,
+        "edgeVisits": 108,
+        "maxDepth": 2,
+        "articulations": 17,
+        "splits": 1
+      }
+    },
+    {
+      "g": 32,
+      "n": 129,
+      "globalWeakLower": 32,
+      "old": "NO_BOUNDED_EXIT",
+      "oldWork": 28813,
+      "new": "WITNESS",
+      "newWork": 107966,
+      "depth": 2,
+      "stats": {
+        "nodes": 66,
+        "branches": 33,
+        "units": 15,
+        "twoSAT": 32,
+        "edgeVisits": 226,
+        "maxDepth": 2,
+        "articulations": 33,
+        "splits": 1
+      }
+    },
+    {
+      "g": 64,
+      "n": 257,
+      "globalWeakLower": 64,
+      "old": "NO_BOUNDED_EXIT",
+      "oldWork": 57677,
+      "new": "WITNESS",
+      "newWork": 420715,
+      "depth": 2,
+      "stats": {
+        "nodes": 130,
+        "branches": 65,
+        "units": 34,
+        "twoSAT": 64,
+        "edgeVisits": 444,
+        "maxDepth": 2,
+        "articulations": 65,
+        "splits": 1
+      }
+    }
+  ]
+}

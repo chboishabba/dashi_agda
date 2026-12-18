@@ -1,0 +1,85 @@
+{
+  "status": "LOCAL_EXACT_AND_ORIGINAL_FINITE_REPLAY",
+  "scope": "Four actual local original-source executions; exact symbolic identities. No global continuum/kernel/physical acceptance.",
+  "script": {
+    "path": "scripts/check_engineered_gravity_w16_constraint_propagation.py",
+    "blob": "9b259c75365bb31ad3be28c66de775bc5eabd220",
+    "sha256": "dfb62ba04504992685c7cd8158394d822abc23a80a677c9a19d539fa00f2d683",
+    "exit_code": 0
+  },
+  "source_git_blobs": {
+    "check_tov_original_full_moving_trace.py": "4d404e0879cbc14018ecb68915919c635c592cf2",
+    "check_tov_original_radial_history.py": "3ce93aa4a12b17d7f3edf15f3f8c3316f7659a9b",
+    "check_tov_repaired_compatible_initial_data.py": "58400eb66a9620b3f9806688a1901d895fe40c57",
+    "check_tov_original_mass_flux_evolution.py": "c11c2d8309fc83c6d22c816b321c62c212955508"
+  },
+  "runs": [
+    {
+      "script": "check_tov_original_full_moving_trace.py",
+      "n": 128,
+      "steps": 2,
+      "dt": 0.0001,
+      "exit_code": 0,
+      "output_sha256": "72bc1718434cd39ebedbbf64ebfa63694f674120e6d72a41dae43a82d27458cb",
+      "prior_output_identical": true,
+      "log_sha256": "bde993c3ec4084b210ff7f2122e3a1aed728ee81738c56199d10172984ea560f"
+    },
+    {
+      "script": "check_tov_original_full_moving_trace.py",
+      "n": 256,
+      "steps": 4,
+      "dt": 0.00005,
+      "exit_code": 0,
+      "output_sha256": "6855930ad49facff6690bcca414093a8f8d8836a05ac2ba805806e8776fbfaa9",
+      "prior_output_identical": true,
+      "log_sha256": "671a219ff5f7c56f4da89df9a437fbabce9c1413c1047b6d55b5b9011f1ee511"
+    },
+    {
+      "script": "check_tov_original_mass_flux_evolution.py",
+      "n": 128,
+      "steps": 2,
+      "dt": 0.0001,
+      "exit_code": 0,
+      "output_sha256": "23973bf86ae11aa918afc616450322633a1ae2305dd851f75ffc50ff374515cc",
+      "log_sha256": "bb15d3fd09995d79a727f654bee6e76a4115218e4ff6dbe54ce8ccc84500cd1c",
+      "max": {
+        "mass_constraint": 1.940180655024548e-12,
+        "differential_mass_constraint": 0.00002099637733099513,
+        "lapse_constraint": 0.000010704809925928677,
+        "radial_metric_constraint": 0.00002025378817327797,
+        "label_constraint": 1.297068763506104e-8,
+        "wall_trace": 2.3174127061764693e-9,
+        "wall_mass_flux": 0,
+        "wall_mass_drift": 0,
+        "wall_stress": 0,
+        "clock_jump": 1.1102230246251565e-16
+      }
+    },
+    {
+      "script": "check_tov_original_mass_flux_evolution.py",
+      "n": 256,
+      "steps": 4,
+      "dt": 0.00005,
+      "exit_code": 0,
+      "output_sha256": "3259ba0befc0ec7364959fb498c6984d8f4c64f4a20cadd9319a89cfc5cbdd69",
+      "log_sha256": "90d80b5d50eb05c7ec7d59de0e2c66158d4dbc79827f90ca2224883492d78fcd",
+      "max": {
+        "mass_constraint": 4.835767203337227e-13,
+        "differential_mass_constraint": 0.000005298062520253666,
+        "lapse_constraint": 0.000002726087607731603,
+        "radial_metric_constraint": 0.00000510187636193829,
+        "label_constraint": 3.2426727969436797e-9,
+        "wall_trace": 6.865479296180865e-10,
+        "wall_mass_flux": 0,
+        "wall_mass_drift": 0,
+        "wall_stress": 0,
+        "clock_jump": 1.1102230246251565e-16
+      }
+    }
+  ],
+  "per_run_timeout_seconds": 90,
+  "trajectories": 24,
+  "history_samples": 96,
+  "raw_histories_committed": false,
+  "physical_paid": false
+}

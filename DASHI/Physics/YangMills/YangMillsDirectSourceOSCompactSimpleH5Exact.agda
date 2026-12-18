@@ -27,6 +27,7 @@ import DASHI.Physics.YangMills.YangMillsDirectSourceOSSameHGapExact as H1H3
 import DASHI.Physics.YangMills.YangMillsDirectSourceOSSelectedWilsonH2Exact as H2
 import DASHI.Physics.YangMills.YangMillsDirectSourceOSRationalContinuumH2Exact as H2Continuum
 import DASHI.Physics.YangMills.YangMillsDirectSourceOSReconstructedSpectrumH3Exact as H3
+import DASHI.Physics.YangMills.YMClayRouteSBidiSharedMiddleExact as Bidi
 
 record LiteralGroupDirectSourcePackage
     {C : Top.LiteralYangMillsCarriers}
@@ -268,6 +269,64 @@ h3ForEveryLiteralGroup :
 h3ForEveryLiteralGroup source G =
   h3SameOS
     (constructionForEveryLiteralCompactSimpleGroup source G)
+
+------------------------------------------------------------------------
+-- TERMINAL BIDI PROJECTION
+------------------------------------------------------------------------
+
+-- The compact-simple package is already the same-object H1/H2/H3 owner.
+-- Project that owner directly into the normalized Route-S middle.  This is
+-- the terminal consumer weld: it introduces no new carrier, no proposition
+-- transport, and no independent tail or spectrum witness.  The H2 compiler
+-- joins the existing H1/H3 fields by refl through the package's exact
+-- `h1h3` and `h2SelectedWilson` members.
+sameHPackageBidiMiddle :
+  ∀ {C S}
+    {Y : Top.LiteralYangMillsConstruction C S}
+    {continuum : H2Continuum.RationalLiteralContinuumSameObjectBridge Y}
+    {G : Top.CompactSimpleGroup C} →
+  (package : LiteralGroupDirectSourcePackage Y continuum G) →
+  Bidi.RouteSBidiSharedMiddle
+    (Bidi.routeSSameHForward
+      (H2.directSourceOSSelectedWilsonBidiWeld
+        (h1h3 package)
+        (h2SelectedWilson package)))
+    (Bidi.routeSSameHBackward
+      (H2.directSourceOSSelectedWilsonBidiWeld
+        (h1h3 package)
+        (h2SelectedWilson package)))
+sameHPackageBidiMiddle package =
+  H2.directSourceOSSelectedWilsonBidiMiddle
+    (h1h3 package)
+    (h2SelectedWilson package)
+
+sameHPackageBidiCompilerLevel : ProofLevel
+sameHPackageBidiCompilerLevel = machineChecked
+
+sameHPackageBidiMiddleForEveryLiteralGroup :
+  ∀ {C S}
+    {Y : Top.LiteralYangMillsConstruction C S}
+    (source : LiteralCompactSimpleDirectSourceContinuation Y)
+    G →
+  Bidi.RouteSBidiSharedMiddle
+    (Bidi.routeSSameHForward
+      (H2.directSourceOSSelectedWilsonBidiWeld
+        (h1h3
+          (constructionForEveryLiteralCompactSimpleGroup source G))
+        (h2SelectedWilson
+          (constructionForEveryLiteralCompactSimpleGroup source G))))
+    (Bidi.routeSSameHBackward
+      (H2.directSourceOSSelectedWilsonBidiWeld
+        (h1h3
+          (constructionForEveryLiteralCompactSimpleGroup source G))
+        (h2SelectedWilson
+          (constructionForEveryLiteralCompactSimpleGroup source G))))
+sameHPackageBidiMiddleForEveryLiteralGroup source G =
+  sameHPackageBidiMiddle
+    (constructionForEveryLiteralCompactSimpleGroup source G)
+
+sameHPackageBidiAllGroupCompilerLevel : ProofLevel
+sameHPackageBidiAllGroupCompilerLevel = machineChecked
 
 directH5ClassificationCompilerLevel : ProofLevel
 directH5ClassificationCompilerLevel =

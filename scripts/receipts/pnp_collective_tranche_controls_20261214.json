@@ -1,0 +1,25 @@
+{
+  "sourceHead": "ba81afdb0fb0ed958766eac77586d3b277a35658",
+  "scope": "Independent committed seed369 original incidence root replay and exhaustive synthetic oracle/cutoff controls. Not native machine or kernel acceptance.",
+  "seed369": {
+    "roots": [
+      186,
+      247,
+      246,
+      245
+    ],
+    "nodes": 15651
+  },
+  "controls": {
+    "sources": 300,
+    "queries": 1500,
+    "subsets": 771904,
+    "cores": 1228,
+    "witnesses": 272,
+    "unknown": 0,
+    "cutoffs": 1500,
+    "collectivePivots": 6,
+    "proofNodes": 323,
+    "negativeControls": 270
+  }
+}

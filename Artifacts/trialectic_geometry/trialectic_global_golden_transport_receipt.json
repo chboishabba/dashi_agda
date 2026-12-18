@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "sympy": "1.14.0",
+  "checks": {
+    "global_roundtrip": 19683,
+    "global_reverse_roundtrip": 19683,
+    "cyclic_transport": 19683,
+    "transpose_transport": 19683,
+    "cycle_order": 19683,
+    "commuting_actions": 19683,
+    "quadratic_basis_square_sum": 1,
+    "axis_tensor_square_identity": 1,
+    "anisotropy_norm_factor": 1,
+    "golden_score_gain_factor": 1,
+    "source_Cassini": 100,
+    "path_minimum": 100,
+    "strict_score_gain": 100,
+    "exact_gap": 100
+  },
+  "total": 118502,
+  "scope": "Exact finite rechart and symbolic golden observer transport; no kernel or physical energy acceptance."
+}

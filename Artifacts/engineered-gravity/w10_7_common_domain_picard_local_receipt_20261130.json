@@ -1,0 +1,20 @@
+{
+  "date": "2026-11-30",
+  "reference_head": "3ce1bf8be1ef4fe5ef5fac21fc7866df36584d86",
+  "cut": "W10.7 common-domain radial Picard and anchored constraint recovery",
+  "checks": [
+    {
+      "path": "scripts/check_tov_common_domain_picard.py",
+      "git_blob_sha1": "d121fca87cbc84975460b66675cbdaa6821dd632",
+      "sha256": "bd5564f7f23b5de1d40b7c535266ec234d21e7ae613a5e882b108b04e18af7b6",
+      "stdout_sha256": "1bb5c26a23ec12b441d5bc9dc7910ab34d1f332ba2369b1d0a414e0cb0d3df4d",
+      "status": "PASS",
+      "exit_code": 0,
+      "local_replays": 2,
+      "timeout_seconds": 90
+    }
+  ],
+  "source_custody": "Exact local file ran twice after final source edit; git hash-object matches uploaded blob; stdout compared byte-identical.",
+  "scope": "Three algebra/scalar majorant groups. Written analytic common-domain and Picard theorem candidate not independently checked. No numerical nonlinear trajectory, full aggregate, native or kernel acceptance.",
+  "physical_paid": false
+}

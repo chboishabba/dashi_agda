@@ -7,6 +7,8 @@ open import Agda.Builtin.Nat using (Nat)
 open import Agda.Builtin.String using (String)
 open import Data.Maybe using (Maybe; just; nothing)
 open import Data.Product using (_×_; _,_)
+open import Data.Unit using (⊤)
+open import Data.Empty using (⊥)
 
 open import DASHI.Interop.SeaMeInIt.Unwrap.Competitor.Core
 open import DASHI.Interop.SeaMeInIt.Unwrap.Competitor.Methods
@@ -50,6 +52,14 @@ PanelOK panel =
   × grainOK panel ≡ true
   × seamRiskOK panel ≡ true
 
+AllPanelsOK : List PanelReceipt → Set
+AllPanelsOK [] = ⊤
+AllPanelsOK (p ∷ ps) = PanelOK p × AllPanelsOK ps
+
+NonemptyPanels : List PanelReceipt → Set
+NonemptyPanels [] = ⊥
+NonemptyPanels (_ ∷ _) = ⊤
+
 record GarmentPatternReceipt : Set₁ where
   field
     bodyHash : String
@@ -60,14 +70,16 @@ record GarmentPatternReceipt : Set₁ where
     seamSetHash : String
     garmentSeverity : MethodSeverityReport
     manufacturingOK : Bool
-    notPromotedUnlessAllPanelsOK : Set
+    notPromotedUnlessAllPanelsOK :
+      manufacturingOK ≡ true → NonemptyPanels panels × AllPanelsOK panels
 
 open GarmentPatternReceipt public
 
 record GarmentPromoted
     (garment : GarmentPatternReceipt) : Set₁ where
   field
-    allPanelsOK : Set
+    allPanelsOK : AllPanelsOK (panels garment)
+    nonemptyPanels : NonemptyPanels (panels garment)
     manufacturingOKWitness :
       manufacturingOK garment ≡ true
     methodBoundaryOK :

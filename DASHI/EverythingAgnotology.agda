@@ -1,0 +1,33 @@
+module DASHI.EverythingAgnotology where
+
+-- Focused rollup; original owners remain independent.
+import DASHI.Governance.AgnotologySourceAtlasExact
+import DASHI.Governance.AgnotologyConsumerRelativeCoarseGrainingBidiExact
+
+import DASHI.Governance.AgnotologyTemporalClosureAuditExact
+
+import DASHI.Governance.AgnotologySituatedContestabilityBidiExact
+
+import DASHI.Governance.AgnotologyDistributedEpistemicAuditExact
+
+import DASHI.Governance.AgnotologyCyberneticSubsidiarityFeedbackExact
+
+import DASHI.Governance.AgnotologyRecursiveSubsidiarityExact
+
+import DASHI.Governance.AgnotologySituatedSheafInterfaceExact
+
+import DASHI.Governance.AgnotologyAdmissibleFaceSuccessorExact
+
+import DASHI.Governance.AgnotologyAdmissibleFaceTraceExact
+
+import DASHI.Governance.AgnotologyFaceSuccessorMatchingExact
+
+import DASHI.Governance.AgnotologyFiniteLanguageReplayExact
+
+import DASHI.Governance.AgnotologyFiniteLanguageStrictWitnessExact
+
+import DASHI.Governance.AgnotologyFiniteFutureSubsetExact
+
+import DASHI.Governance.AgnotologyGeneratedCertificateExact
+
+import DASHI.Governance.AgnotologyNativeAcquisitionExact

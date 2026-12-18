@@ -1,0 +1,234 @@
+{
+  "schema": "paper9-compact-trace-v1",
+  "source_blobs": {
+    "scripts/paper9_gmp_native_certificate.cpp": "9a65f8e24394f578b1937f8444b7502e638b4720",
+    "scripts/paper9_gmp_trace_to_lean.py": "e714ab4b8388592d4f73d3f0c0d1a07abcb9f13e",
+    "scripts/check_paper9_compact_trace.py": "dfd607ba0f879faae883c1ceddf1fb63503d8173",
+    "scripts/check_pi_gmp_quotient_residual.cpp": "28f4657e5bdbfc27ebb7cc3690f6144590ba2d5e",
+    "scripts/pi_p0_certified_prefix_batch.hpp": "34163f4d3f0adc34aef1ae27bab808e24f23c609",
+    "scripts/check_paper9_gmp_certificate_receipt.py": "c0080c97e4c1ee999ac7f923c9192ce1188493b3",
+    "scripts/paper9_native_receipt_to_agda.py": "ed5b2d3d3464c1fb9f16458c1aad311290606fa4"
+  },
+  "cases": [
+    {
+      "digits": 16,
+      "terms": 3,
+      "depths": 17,
+      "sha": "c4c1c837be9410185c6dd193d3605a5e77a6cc7ff63cd9adc43fe07c2906d648",
+      "trace_bytes": {
+        "text": 557,
+        "compact": 20
+      },
+      "emission_seconds": {
+        "full": [
+          0.005061984999997549,
+          0.004114492999974573,
+          0.0037377980000883326
+        ],
+        "text": [
+          0.005669866999937767,
+          0.004820601999995233,
+          0.0036643569999341707
+        ],
+        "compact": [
+          0.004298128999948858,
+          0.004291588999990381,
+          0.004153771999995115
+        ]
+      },
+      "replay_seconds": {
+        "full": [
+          0.00034859300001244264,
+          0.00015022599995972996,
+          0.000054101000046102854
+        ],
+        "text": [
+          0.00018142199996873387,
+          0.0002459989999579193,
+          0.0001460500000121101
+        ],
+        "compact": [
+          0.00014642899998307257,
+          0.00011678499993195146,
+          0.000129564999951981
+        ]
+      },
+      "median_emission_seconds": {
+        "full": 0.004114492999974573,
+        "text": 0.004820601999995233,
+        "compact": 0.004291588999990381
+      },
+      "median_replay_seconds": {
+        "full": 0.00015022599995972996,
+        "text": 0.00018142199996873387,
+        "compact": 0.000129564999951981
+      }
+    },
+    {
+      "digits": 1000,
+      "terms": 73,
+      "depths": 3,
+      "sha": "8a84d58d47f78c42a200ebfbbe7346426d4cdf4f2803d45c3590162865fcc0d2",
+      "trace_bytes": {
+        "text": 33258,
+        "compact": 464
+      },
+      "emission_seconds": {
+        "full": [
+          0.005067371999984971,
+          0.004273250999972333,
+          0.004357348000098682
+        ],
+        "text": [
+          0.00439696700004788,
+          0.004845741000053749,
+          0.004369576000044617
+        ],
+        "compact": [
+          0.004195735000052991,
+          0.00386399799992887,
+          0.005276075999972818
+        ]
+      },
+      "replay_seconds": {
+        "full": [
+          0.000925187999996524,
+          0.0006521180000618187,
+          0.000725077999959467
+        ],
+        "text": [
+          0.0013297550000288538,
+          0.001414462000070671,
+          0.0011958540000023277
+        ],
+        "compact": [
+          0.0009940819999201267,
+          0.000866801000029227,
+          0.0009270909999941068
+        ]
+      },
+      "median_emission_seconds": {
+        "full": 0.004357348000098682,
+        "text": 0.00439696700004788,
+        "compact": 0.004195735000052991
+      },
+      "median_replay_seconds": {
+        "full": 0.000725077999959467,
+        "text": 0.0013297550000288538,
+        "compact": 0.0009270909999941068
+      }
+    },
+    {
+      "digits": 10000,
+      "terms": 716,
+      "depths": 3,
+      "sha": "ab03bf7037718e1525340a0c43f0049ddbe99c6067ad3e08a4de5c591fedc524",
+      "trace_bytes": {
+        "text": 511889,
+        "compact": 5382
+      },
+      "emission_seconds": {
+        "full": [
+          0.009501525000018773,
+          0.009093122999956904,
+          0.008813152000016089
+        ],
+        "text": [
+          0.014026765000039632,
+          0.014980977000050189,
+          0.014206704999992326
+        ],
+        "compact": [
+          0.011344961000077092,
+          0.01127476499993918,
+          0.011958142000025873
+        ]
+      },
+      "replay_seconds": {
+        "full": [
+          0.023738135999906262,
+          0.020064563000005364,
+          0.021747828999991725
+        ],
+        "text": [
+          0.02874778199998218,
+          0.02841787700003806,
+          0.02848983399996996
+        ],
+        "compact": [
+          0.019894949999979872,
+          0.020591444000046977,
+          0.019919536000088556
+        ]
+      },
+      "median_emission_seconds": {
+        "full": 0.009093122999956904,
+        "text": 0.014206704999992326,
+        "compact": 0.011344961000077092
+      },
+      "median_replay_seconds": {
+        "full": 0.021747828999991725,
+        "text": 0.02848983399996996,
+        "compact": 0.019919536000088556
+      }
+    },
+    {
+      "digits": 100000,
+      "terms": 7144,
+      "depths": 3,
+      "sha": "79b862cc31ceb97bb3c39d05ae74664c99f0ff7670b3e08a4b21a31ef84d7711",
+      "trace_bytes": {
+        "text": 7214876,
+        "compact": 62461
+      },
+      "emission_seconds": {
+        "full": [
+          0.14975353099998756,
+          0.13080899400006274,
+          0.12349309100000028
+        ],
+        "text": [
+          0.27030761399998937,
+          0.24482770500003426,
+          0.23225373200000377
+        ],
+        "compact": [
+          0.1621321050000688,
+          0.15599462099999073,
+          0.1650162900000396
+        ]
+      },
+      "replay_seconds": {
+        "full": [
+          0.7536735600000384,
+          0.7285832360000768,
+          0.8113826789999621
+        ],
+        "text": [
+          0.8709102349999966,
+          0.8869022779999796,
+          0.8934295200000406
+        ],
+        "compact": [
+          0.6420782089999193,
+          0.6318966449999834,
+          0.625399678000008
+        ]
+      },
+      "median_emission_seconds": {
+        "full": 0.13080899400006274,
+        "text": 0.24482770500003426,
+        "compact": 0.1621321050000688
+      },
+      "median_replay_seconds": {
+        "full": 0.7536735600000384,
+        "text": 0.8869022779999796,
+        "compact": 0.6318966449999834
+      }
+    }
+  ],
+  "negative_controls": 27,
+  "repetitions": 3,
+  "kernel_checked": false,
+  "timing_scope": "emission includes separate process, actual source calculation and receipt/optional trace serialization; replay reads resident receipt text and optional trace file; excludes native source rendering/kernel. No RSS or significance claim."
+}

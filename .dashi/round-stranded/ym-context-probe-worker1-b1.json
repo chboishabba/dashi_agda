@@ -1,0 +1,1159 @@
+{
+  "consumer_count": 241,
+  "deletion_authorized": false,
+  "purpose": "Agda context probe receipts; batch evidence never authorizes deletion",
+  "receipt_count": 62,
+  "receipts": [
+    {
+      "authorization": "batch-evidence-only",
+      "batch_index": 0,
+      "command": "DASHI_NO_TMUX=1 AGDA_JOBS=1 DASHI_AGDA_RSS_LIMIT_MB=49152 scripts/run_agda29_parallel_check.sh DASHI/Physics/YangMills/BalabanCMP109DirectBetaSourceCutsetExact.agda",
+      "consumer": "DASHI.Physics.YangMills.BalabanCMP109DirectBetaSourceCutsetExact",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanCMP109DirectBetaSourceCutsetExact.agda",
+      "output_tail": "Logging Agda output to: /home/c/.gemini/antigravity/scratch/dashi-agda29-parallel-check-20261128-034520-DASHI__Physics__YangMills__BalabanCMP109DirectBetaSourceCutsetExact.agda.log\nAgda RSS guard: 49152 MiB\nChecking: DASHI/Physics/YangMills/BalabanCMP109DirectBetaSourceCutsetExact.agda\nChecking DASHI.Physics.YangMills.BalabanCMP109DirectBetaSourceCutsetExact (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanCMP109DirectBetaSourceCutsetExact.agda).\n Checking DASHI.Physics.YangMills.BalabanCMP109SourceTranscriptionExact (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanCMP109SourceTranscriptionExact.agda).\nerror: [UnsolvedConstraints]\nFailed to solve the following constraints:\n  piSort\n  (_38 (Scale = Scale) (Scalar = Scalar) (response = response)\n   (responseConstant = responseConstant) (contraction = contraction)\n   (responseIsLiteralBetaHistoryDerivative =\n    responseIsLiteralBetaHistoryDerivative)\n   (contractionStrictlyBelowOne = contractionStrictlyBelowOne))\n  (\u03bb j \u2192\n     funSort\n     (_40 (Scale = Scale) (Scalar = Scalar) (response = response)\n      (responseConstant = responseConstant) (contraction = contraction)\n      (responseIsLiteralBetaHistoryDerivative =\n       responseIsLiteralBetaHistoryDerivative)\n      (contractionStrictlyBelowOne = contractionStrictlyBelowOne)\n      (j = j))\n     Set\u2081)\n    =< Set\u2081\n    (blocked on all(_38, _40))\n  funSort\n  (_31 (Scale = Scale) (Scalar = Scalar) (coupling = coupling)\n   (betaInteraction = betaInteraction) (constant = constant)\n   (exponent = exponent)\n   (sourcePowerFromFluctuationIntegral =\n    sourcePowerFromFluctuationIntegral)\n   (twiceBackgroundDifferentiableUniformly =\n    twiceBackgroundDifferentiableUniformly))\n  Set\u2081\n    =< Set\u2081\n    (blocked on _31)\n\n/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanCMP109DirectBetaSourceCutsetExact.agda:120.30-142.33: error: [UnsolvedMetaVariables]\nUnsolved metas at the following locations:\n  /root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanCMP109DirectBetaSourceCutsetExact.agda:120.30-35\n  /root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanCMP109DirectBetaSourceCutsetExact.agda:142.30-31\n  /root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanCMP109DirectBetaSourceCutsetExact.agda:142.32-33\nAgda failed for: DASHI/Physics/YangMills/BalabanCMP109DirectBetaSourceCutsetExact.agda\n",
+      "removed_historical_modules": [
+        "DASHI.Physics.YangMills.BalabanClayHighestAlphaRound82FiveAnalyticLeafExact"
+      ],
+      "removed_line_count": 1,
+      "returncode": 42,
+      "status": "probe-fail"
+    },
+    {
+      "authorization": "batch-evidence-only",
+      "batch_index": 0,
+      "command": "DASHI_NO_TMUX=1 AGDA_JOBS=1 DASHI_AGDA_RSS_LIMIT_MB=49152 scripts/run_agda29_parallel_check.sh DASHI/Physics/YangMills/BalabanCMP98Equation119PointwiseSemanticSelectedCutExact.agda",
+      "consumer": "DASHI.Physics.YangMills.BalabanCMP98Equation119PointwiseSemanticSelectedCutExact",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanCMP98Equation119PointwiseSemanticSelectedCutExact.agda",
+      "output_tail": "Logging Agda output to: /home/c/.gemini/antigravity/scratch/dashi-agda29-parallel-check-20261128-034533-DASHI__Physics__YangMills__BalabanCMP98Equation119PointwiseSemanticSelectedCutExact.agda.log\nAgda RSS guard: 49152 MiB\nChecking: DASHI/Physics/YangMills/BalabanCMP98Equation119PointwiseSemanticSelectedCutExact.agda\n/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanCMP98Equation119PointwiseSemanticSelectedCutExact.agda:87.56: error: [ParseError]\n=<ERROR> \n      \u03bb step point \u2192\n        ...\nAgda failed for: DASHI/Physics/YangMills/BalabanCMP98Equation119PointwiseSemanticSelectedCutExact.agda\n",
+      "removed_historical_modules": [
+        "DASHI.Physics.YangMills.BalabanCMP98Equation119OneStepDerivativeRound146Exact"
+      ],
+      "removed_line_count": 1,
+      "returncode": 42,
+      "status": "probe-fail"
+    },
+    {
+      "authorization": "batch-evidence-only",
+      "batch_index": 0,
+      "command": "DASHI_NO_TMUX=1 AGDA_JOBS=1 DASHI_AGDA_RSS_LIMIT_MB=49152 scripts/run_agda29_parallel_check.sh DASHI/Physics/YangMills/BalabanCMP98Path13DirectCalculusSourceFamilyExact.agda",
+      "consumer": "DASHI.Physics.YangMills.BalabanCMP98Path13DirectCalculusSourceFamilyExact",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanCMP98Path13DirectCalculusSourceFamilyExact.agda",
+      "output_tail": "Logging Agda output to: /home/c/.gemini/antigravity/scratch/dashi-agda29-parallel-check-20261128-034545-DASHI__Physics__YangMills__BalabanCMP98Path13DirectCalculusSourceFamilyExact.agda.log\nAgda RSS guard: 49152 MiB\nChecking: DASHI/Physics/YangMills/BalabanCMP98Path13DirectCalculusSourceFamilyExact.agda\n/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanCMP98Path13DirectCalculusSourceFamilyExact.agda:99.58: error: [ParseError]\n=<ERROR> \n      \u03bb _ \u2192 R192.path13Physic...\nAgda failed for: DASHI/Physics/YangMills/BalabanCMP98Path13DirectCalculusSourceFamilyExact.agda\n",
+      "removed_historical_modules": [
+        "DASHI.Physics.YangMills.BalabanCMP98SelectedPhysicalUnitCarrierRound187Exact"
+      ],
+      "removed_line_count": 1,
+      "returncode": 42,
+      "status": "probe-fail"
+    },
+    {
+      "authorization": "batch-evidence-only",
+      "batch_index": 0,
+      "command": "DASHI_NO_TMUX=1 AGDA_JOBS=1 DASHI_AGDA_RSS_LIMIT_MB=49152 scripts/run_agda29_parallel_check.sh DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda",
+      "consumer": "DASHI.Physics.YangMills.BalabanClayCanonicalBCurrentExact",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda",
+      "output_tail": "Logging Agda output to: /home/c/.gemini/antigravity/scratch/dashi-agda29-parallel-check-20261128-042821-DASHI__Physics__YangMills__BalabanClayCanonicalBCurrentExact.agda.log\nAgda RSS guard: 49152 MiB\nChecking: DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda\nChecking DASHI.Physics.YangMills.BalabanClayCanonicalBCurrentExact (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda).\n Checking DASHI.Interop.IntrospectiveResidualNormalizationExact (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Interop/IntrospectiveResidualNormalizationExact.agda).\n/root/.cache/dashi-agda29/dashi-shadow/DASHI/Interop/IntrospectiveResidualNormalizationExact.agda:33.26: error: [ParseError]\nprimitive<ERROR>  \u2192\n      intermediatePayment (...\nAgda failed for: DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda\n",
+      "removed_historical_modules": [
+        "DASHI.Physics.YangMills.BalabanClayCanonicalMassGapConsumerRound270Exact",
+        "DASHI.Physics.YangMills.BalabanClayDirectQuantitativeClusteringRound274Exact",
+        "DASHI.Physics.YangMills.BalabanClayCanonicalBFrontierRound275Exact",
+        "DASHI.Physics.YangMills.BalabanClayOneSidedCorrelationLimitRound276Exact",
+        "DASHI.Physics.YangMills.BalabanFiniteRGToSpectrumCorrelationRound277Exact",
+        "DASHI.Physics.YangMills.BalabanConnectedCovarianceExpectationLimitRound278Exact",
+        "DASHI.Physics.YangMills.BalabanExpectationCovarianceSpectrumWeldRound279Exact",
+        "DASHI.Physics.YangMills.BalabanFiniteRGExpectationCovarianceSameObjectRound280Exact",
+        "DASHI.Physics.YangMills.BalabanContinuumCovarianceSpectrumConstructorRound281Exact",
+        "DASHI.Physics.YangMills.BalabanClayCanonicalBFrontierRound282Exact",
+        "DASHI.Physics.YangMills.BalabanFiniteVolumeReopeningPresentationRound283Exact",
+        "DASHI.Physics.YangMills.BalabanCMP116DirectT5ContinuumClusteringRound284Exact",
+        "DASHI.Physics.YangMills.BalabanClusteringDecayRatioToGapRound285Exact",
+        "DASHI.Physics.YangMills.BalabanDirectCanonicalBCompletionRound286Exact",
+        "DASHI.Physics.YangMills.BalabanCyclicContinuumCovarianceSpectrumRound287Exact",
+        "DASHI.Physics.YangMills.BalabanSubgapSeparatingTimeRound288Exact",
+        "DASHI.Physics.YangMills.BalabanClayCanonicalBFrontierRound289Exact",
+        "DASHI.Physics.YangMills.BalabanCMP116TwoPhysicalJInsertionNormalizationRound290Exact",
+        "DASHI.Physics.YangMills.BalabanDirectT5JInsertionShellAdapterRound291Exact",
+        "DASHI.Physics.YangMills.BalabanClayCanonicalBFrontierRound292Exact",
+        "DASHI.Physics.YangMills.BalabanCMP116StateFamilyTwoJNormalizationRound293Exact",
+        "DASHI.Physics.YangMills.BalabanSubgapGeometricSeparationRound293Exact",
+        "DASHI.Physics.YangMills.BalabanSubgapGeometricSeparationRound294Exact",
+        "DASHI.Physics.YangMills.BalabanClayCanonicalBFrontierRound294Exact",
+        "DASHI.Physics.YangMills.BalabanT5StateFamilySourceAlgebraRound295Exact",
+        "DASHI.Physics.YangMills.BalabanCMP116TwoJMagnitudeCorrectionRound295Exact",
+        "DASHI.Physics.YangMills.BalabanT5JMagnitudeDirectShellRound296Exact",
+        "DASHI.Physics.YangMills.BalabanCyclicSubgapNonzeroByConstructionRound297Exact",
+        "DASHI.Physics.YangMills.BalabanClayCanonicalBFrontierRound298Exact",
+        "DASHI.Physics.YangMills.BalabanAbsoluteTwoJSourceMinCutRound299Exact",
+        "DASHI.Physics.YangMills.BalabanQuantitativePositiveTimeCyclicityRound299Exact",
+        "DASHI.Physics.YangMills.BalabanPositiveSpectralComponentLowerRound300Exact",
+        "DASHI.Physics.YangMills.BalabanQuantitativeSubgapSpectralCoreRound301Exact",
+        "DASHI.Physics.YangMills.BalabanLocalEnergyDecayRatioRound301Exact",
+        "DASHI.Physics.YangMills.BalabanTransferEnergyDecayRatioCoordinateRound302Exact",
+        "DASHI.Physics.YangMills.BalabanModeIndexedSpectralContradictionRound302Exact",
+        "DASHI.Physics.YangMills.BalabanDirectPositiveSubgapExclusionRound303Exact",
+        "DASHI.Physics.YangMills.BalabanModeSelectedDirectT5ContinuumUpperRound304Exact",
+        "DASHI.Physics.YangMills.BalabanDirectT5PositiveSubgapExclusionRound305Exact",
+        "DASHI.Physics.YangMills.BalabanModeIndexedPositiveGapCoreRound306Exact",
+        "DASHI.Physics.YangMills.BalabanArbitraryPairContinuumClusteringRound304Exact",
+        "DASHI.Physics.YangMills.BalabanPairwiseClusteringStandardMassGapRound305Exact",
+        "DASHI.Physics.YangMills.BalabanClayCanonicalBFrontierRound306Exact",
+        "DASHI.Physics.YangMills.BalabanCMP116SelectedJApplicabilityRound309Exact",
+        "DASHI.Physics.YangMills.BalabanPairwiseEuclideanSemanticsRound310Exact",
+        "DASHI.Physics.YangMills.BalabanPairwiseMassRateFromTransferCoordinateRound311Exact",
+        "DASHI.Physics.YangMills.BalabanClayCanonicalBFrontierRound312Exact",
+        "DASHI.Physics.YangMills.BalabanDirectR295ToR296MagnitudeCompilerRound313Exact",
+        "DASHI.Physics.YangMills.BalabanClayCanonicalBFrontierRound314Exact",
+        "DASHI.Physics.YangMills.BalabanPairwiseWilsonBoundedTestsRound315Exact",
+        "DASHI.Physics.YangMills.BalabanHalfRateTransferCoordinateMassGapRound316Exact",
+        "DASHI.Physics.YangMills.BalabanClayCanonicalBFrontierRound317Exact",
+        "DASHI.Physics.YangMills.BalabanT5UnlocalizedJSourceLocalizationRound318Exact",
+        "DASHI.Physics.YangMills.BalabanClayCanonicalBFrontierRound319Exact",
+        "DASHI.Physics.YangMills.BalabanT5DirectSelectedMarkedDecayRound320Exact",
+        "DASHI.Physics.YangMills.BalabanClayCanonicalBFrontierRound320Exact",
+        "DASHI.Physics.YangMills.BalabanCMP109SelectedT5SameObjectRound321Exact",
+        "DASHI.Physics.YangMills.BalabanCMP116SelectedJDomainApplicationRound322Exact",
+        "DASHI.Physics.YangMills.BalabanClayCanonicalBFrontierRound323Exact",
+        "DASHI.Physics.YangMills.BalabanCMP116SelectedJSourceMinCutRound324Exact",
+        "DASHI.Physics.YangMills.BalabanClayCanonicalBFrontierRound325Exact",
+        "DASHI.Physics.YangMills.BalabanCMP116SelectedJApplicabilityMinCutRound326Exact",
+        "DASHI.Physics.YangMills.BalabanCMP116SelectedJCommonDomainRound327Exact",
+        "DASHI.Physics.YangMills.BalabanClayCanonicalBFrontierRound328Exact",
+        "DASHI.Physics.YangMills.BalabanClayCanonicalBFrontierRound329Exact",
+        "DASHI.Physics.YangMills.BalabanClayCanonicalBFrontierRound330Exact",
+        "DASHI.Physics.YangMills.BalabanOSIndexedTransferCoordinateRound331Exact",
+        "DASHI.Physics.YangMills.BalabanOSIndexedPairwiseEuclideanSemanticsRound332Exact",
+        "DASHI.Physics.YangMills.BalabanCanonicalBOSIndexedCompletionRound333Exact",
+        "DASHI.Physics.YangMills.BalabanCMP116SelectedJPairDomainWeldRound334Exact",
+        "DASHI.Physics.YangMills.BalabanCMP116SelectedJPairDomainSourceFactorRound335Exact",
+        "DASHI.Physics.YangMills.BalabanClayCanonicalBFrontierRound336Exact",
+        "DASHI.Physics.YangMills.BalabanClayCanonicalBFrontierRound337Exact",
+        "DASHI.Physics.YangMills.BalabanCMP116CanonicalCommonDomainSourceRound338Exact",
+        "DASHI.Physics.YangMills.BalabanCMP116CanonicalSelectedT5ApplicationRound339Exact",
+        "DASHI.Physics.YangMills.BalabanCMP116CanonicalModeSelectedApplicationRound340Exact",
+        "DASHI.Physics.YangMills.BalabanCMP116R281ModeSelectedDirectRound341Exact",
+        "DASHI.Physics.YangMills.BalabanCMP116LiteralTrajectorySourceRound342Exact",
+        "DASHI.Physics.YangMills.BalabanCMP116LiteralTrajectorySourceRound342Validation",
+        "DASHI.Physics.YangMills.BalabanCMP116MinimalFixedPointDistanceRound384Exact",
+        "DASHI.Physics.YangMills.BalabanCMP116MinimalDistanceLiteralHessianRound385Exact",
+        "DASHI.Physics.YangMills.BalabanCMP116ComparisonVsAbsoluteLocalizationRound386Exact",
+        "DASHI.Physics.YangMills.BalabanLangevinDirectInfluencePaymentRound271Exact",
+        "DASHI.Physics.YangMills.BalabanPreferredRowCSpatialFrontierRound272Exact",
+        "DASHI.Physics.YangMills.BalabanLangevinMarkedRowInfluenceAdapterRound273Exact",
+        "DASHI.Physics.YangMills.BalabanCMP116CanonicalPathMarkedReplayRound410Exact",
+        "DASHI.Physics.YangMills.BalabanCMP116CanonicalPathMarkedReplayRound410Validation"
+      ],
+      "removed_line_count": 87,
+      "returncode": 42,
+      "status": "probe-fail"
+    },
+    {
+      "authorization": "batch-evidence-only",
+      "batch_index": 1,
+      "command": "DASHI_NO_TMUX=1 AGDA_JOBS=1 DASHI_AGDA_RSS_LIMIT_MB=49152 scripts/run_agda29_parallel_check.sh DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda",
+      "consumer": "DASHI.Physics.YangMills.BalabanClayCanonicalBCurrentExact",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda",
+      "output_tail": "Logging Agda output to: /home/c/.gemini/antigravity/scratch/dashi-agda29-parallel-check-20261128-042822-DASHI__Physics__YangMills__BalabanClayCanonicalBCurrentExact.agda.log\nAgda RSS guard: 49152 MiB\nChecking: DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda\nChecking DASHI.Physics.YangMills.BalabanClayCanonicalBCurrentExact (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda).\n Checking DASHI.Interop.IntrospectiveResidualNormalizationExact (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Interop/IntrospectiveResidualNormalizationExact.agda).\n/root/.cache/dashi-agda29/dashi-shadow/DASHI/Interop/IntrospectiveResidualNormalizationExact.agda:33.26: error: [ParseError]\nprimitive<ERROR>  \u2192\n      intermediatePayment (...\nAgda failed for: DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda\n",
+      "removed_historical_modules": [
+        "DASHI.Physics.YangMills.BalabanClayCanonicalMassGapConsumerRound270Exact",
+        "DASHI.Physics.YangMills.BalabanClayDirectQuantitativeClusteringRound274Exact",
+        "DASHI.Physics.YangMills.BalabanClayCanonicalBFrontierRound275Exact",
+        "DASHI.Physics.YangMills.BalabanClayOneSidedCorrelationLimitRound276Exact",
+        "DASHI.Physics.YangMills.BalabanFiniteRGToSpectrumCorrelationRound277Exact",
+        "DASHI.Physics.YangMills.BalabanConnectedCovarianceExpectationLimitRound278Exact",
+        "DASHI.Physics.YangMills.BalabanExpectationCovarianceSpectrumWeldRound279Exact",
+        "DASHI.Physics.YangMills.BalabanFiniteRGExpectationCovarianceSameObjectRound280Exact",
+        "DASHI.Physics.YangMills.BalabanContinuumCovarianceSpectrumConstructorRound281Exact",
+        "DASHI.Physics.YangMills.BalabanClayCanonicalBFrontierRound282Exact",
+        "DASHI.Physics.YangMills.BalabanFiniteVolumeReopeningPresentationRound283Exact",
+        "DASHI.Physics.YangMills.BalabanCMP116DirectT5ContinuumClusteringRound284Exact",
+        "DASHI.Physics.YangMills.BalabanClusteringDecayRatioToGapRound285Exact",
+        "DASHI.Physics.YangMills.BalabanDirectCanonicalBCompletionRound286Exact",
+        "DASHI.Physics.YangMills.BalabanCyclicContinuumCovarianceSpectrumRound287Exact",
+        "DASHI.Physics.YangMills.BalabanSubgapSeparatingTimeRound288Exact",
+        "DASHI.Physics.YangMills.BalabanClayCanonicalBFrontierRound289Exact",
+        "DASHI.Physics.YangMills.BalabanCMP116TwoPhysicalJInsertionNormalizationRound290Exact",
+        "DASHI.Physics.YangMills.BalabanDirectT5JInsertionShellAdapterRound291Exact",
+        "DASHI.Physics.YangMills.BalabanClayCanonicalBFrontierRound292Exact",
+        "DASHI.Physics.YangMills.BalabanCMP116StateFamilyTwoJNormalizationRound293Exact",
+        "DASHI.Physics.YangMills.BalabanSubgapGeometricSeparationRound293Exact",
+        "DASHI.Physics.YangMills.BalabanSubgapGeometricSeparationRound294Exact",
+        "DASHI.Physics.YangMills.BalabanClayCanonicalBFrontierRound294Exact",
+        "DASHI.Physics.YangMills.BalabanT5StateFamilySourceAlgebraRound295Exact",
+        "DASHI.Physics.YangMills.BalabanCMP116TwoJMagnitudeCorrectionRound295Exact",
+        "DASHI.Physics.YangMills.BalabanT5JMagnitudeDirectShellRound296Exact",
+        "DASHI.Physics.YangMills.BalabanCyclicSubgapNonzeroByConstructionRound297Exact",
+        "DASHI.Physics.YangMills.BalabanClayCanonicalBFrontierRound298Exact",
+        "DASHI.Physics.YangMills.BalabanAbsoluteTwoJSourceMinCutRound299Exact",
+        "DASHI.Physics.YangMills.BalabanQuantitativePositiveTimeCyclicityRound299Exact",
+        "DASHI.Physics.YangMills.BalabanPositiveSpectralComponentLowerRound300Exact",
+        "DASHI.Physics.YangMills.BalabanQuantitativeSubgapSpectralCoreRound301Exact",
+        "DASHI.Physics.YangMills.BalabanLocalEnergyDecayRatioRound301Exact",
+        "DASHI.Physics.YangMills.BalabanTransferEnergyDecayRatioCoordinateRound302Exact",
+        "DASHI.Physics.YangMills.BalabanModeIndexedSpectralContradictionRound302Exact",
+        "DASHI.Physics.YangMills.BalabanDirectPositiveSubgapExclusionRound303Exact",
+        "DASHI.Physics.YangMills.BalabanModeSelectedDirectT5ContinuumUpperRound304Exact",
+        "DASHI.Physics.YangMills.BalabanDirectT5PositiveSubgapExclusionRound305Exact",
+        "DASHI.Physics.YangMills.BalabanModeIndexedPositiveGapCoreRound306Exact",
+        "DASHI.Physics.YangMills.BalabanArbitraryPairContinuumClusteringRound304Exact",
+        "DASHI.Physics.YangMills.BalabanPairwiseClusteringStandardMassGapRound305Exact",
+        "DASHI.Physics.YangMills.BalabanClayCanonicalBFrontierRound306Exact"
+      ],
+      "removed_line_count": 43,
+      "returncode": 42,
+      "status": "probe-fail"
+    },
+    {
+      "authorization": "batch-evidence-only",
+      "batch_index": 2,
+      "command": "DASHI_NO_TMUX=1 AGDA_JOBS=1 DASHI_AGDA_RSS_LIMIT_MB=49152 scripts/run_agda29_parallel_check.sh DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda",
+      "consumer": "DASHI.Physics.YangMills.BalabanClayCanonicalBCurrentExact",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda",
+      "output_tail": "Logging Agda output to: /home/c/.gemini/antigravity/scratch/dashi-agda29-parallel-check-20261128-042823-DASHI__Physics__YangMills__BalabanClayCanonicalBCurrentExact.agda.log\nAgda RSS guard: 49152 MiB\nChecking: DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda\nChecking DASHI.Physics.YangMills.BalabanClayCanonicalBCurrentExact (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda).\n Checking DASHI.Interop.IntrospectiveResidualNormalizationExact (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Interop/IntrospectiveResidualNormalizationExact.agda).\n/root/.cache/dashi-agda29/dashi-shadow/DASHI/Interop/IntrospectiveResidualNormalizationExact.agda:33.26: error: [ParseError]\nprimitive<ERROR>  \u2192\n      intermediatePayment (...\nAgda failed for: DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda\n",
+      "removed_historical_modules": [
+        "DASHI.Physics.YangMills.BalabanClayCanonicalMassGapConsumerRound270Exact",
+        "DASHI.Physics.YangMills.BalabanClayDirectQuantitativeClusteringRound274Exact",
+        "DASHI.Physics.YangMills.BalabanClayCanonicalBFrontierRound275Exact",
+        "DASHI.Physics.YangMills.BalabanClayOneSidedCorrelationLimitRound276Exact",
+        "DASHI.Physics.YangMills.BalabanFiniteRGToSpectrumCorrelationRound277Exact",
+        "DASHI.Physics.YangMills.BalabanConnectedCovarianceExpectationLimitRound278Exact",
+        "DASHI.Physics.YangMills.BalabanExpectationCovarianceSpectrumWeldRound279Exact",
+        "DASHI.Physics.YangMills.BalabanFiniteRGExpectationCovarianceSameObjectRound280Exact",
+        "DASHI.Physics.YangMills.BalabanContinuumCovarianceSpectrumConstructorRound281Exact",
+        "DASHI.Physics.YangMills.BalabanClayCanonicalBFrontierRound282Exact",
+        "DASHI.Physics.YangMills.BalabanFiniteVolumeReopeningPresentationRound283Exact",
+        "DASHI.Physics.YangMills.BalabanCMP116DirectT5ContinuumClusteringRound284Exact",
+        "DASHI.Physics.YangMills.BalabanClusteringDecayRatioToGapRound285Exact",
+        "DASHI.Physics.YangMills.BalabanDirectCanonicalBCompletionRound286Exact",
+        "DASHI.Physics.YangMills.BalabanCyclicContinuumCovarianceSpectrumRound287Exact",
+        "DASHI.Physics.YangMills.BalabanSubgapSeparatingTimeRound288Exact",
+        "DASHI.Physics.YangMills.BalabanClayCanonicalBFrontierRound289Exact",
+        "DASHI.Physics.YangMills.BalabanCMP116TwoPhysicalJInsertionNormalizationRound290Exact",
+        "DASHI.Physics.YangMills.BalabanDirectT5JInsertionShellAdapterRound291Exact",
+        "DASHI.Physics.YangMills.BalabanClayCanonicalBFrontierRound292Exact",
+        "DASHI.Physics.YangMills.BalabanCMP116StateFamilyTwoJNormalizationRound293Exact"
+      ],
+      "removed_line_count": 21,
+      "returncode": 42,
+      "status": "probe-fail"
+    },
+    {
+      "authorization": "batch-evidence-only",
+      "batch_index": 3,
+      "command": "DASHI_NO_TMUX=1 AGDA_JOBS=1 DASHI_AGDA_RSS_LIMIT_MB=49152 scripts/run_agda29_parallel_check.sh DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda",
+      "consumer": "DASHI.Physics.YangMills.BalabanClayCanonicalBCurrentExact",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda",
+      "output_tail": "Logging Agda output to: /home/c/.gemini/antigravity/scratch/dashi-agda29-parallel-check-20261128-042825-DASHI__Physics__YangMills__BalabanClayCanonicalBCurrentExact.agda.log\nAgda RSS guard: 49152 MiB\nChecking: DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda\nChecking DASHI.Physics.YangMills.BalabanClayCanonicalBCurrentExact (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda).\n Checking DASHI.Interop.IntrospectiveResidualNormalizationExact (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Interop/IntrospectiveResidualNormalizationExact.agda).\n/root/.cache/dashi-agda29/dashi-shadow/DASHI/Interop/IntrospectiveResidualNormalizationExact.agda:33.26: error: [ParseError]\nprimitive<ERROR>  \u2192\n      intermediatePayment (...\nAgda failed for: DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda\n",
+      "removed_historical_modules": [
+        "DASHI.Physics.YangMills.BalabanClayCanonicalMassGapConsumerRound270Exact",
+        "DASHI.Physics.YangMills.BalabanClayDirectQuantitativeClusteringRound274Exact",
+        "DASHI.Physics.YangMills.BalabanClayCanonicalBFrontierRound275Exact",
+        "DASHI.Physics.YangMills.BalabanClayOneSidedCorrelationLimitRound276Exact",
+        "DASHI.Physics.YangMills.BalabanFiniteRGToSpectrumCorrelationRound277Exact",
+        "DASHI.Physics.YangMills.BalabanConnectedCovarianceExpectationLimitRound278Exact",
+        "DASHI.Physics.YangMills.BalabanExpectationCovarianceSpectrumWeldRound279Exact",
+        "DASHI.Physics.YangMills.BalabanFiniteRGExpectationCovarianceSameObjectRound280Exact",
+        "DASHI.Physics.YangMills.BalabanContinuumCovarianceSpectrumConstructorRound281Exact",
+        "DASHI.Physics.YangMills.BalabanClayCanonicalBFrontierRound282Exact"
+      ],
+      "removed_line_count": 10,
+      "returncode": 42,
+      "status": "probe-fail"
+    },
+    {
+      "authorization": "batch-evidence-only",
+      "batch_index": 4,
+      "command": "DASHI_NO_TMUX=1 AGDA_JOBS=1 DASHI_AGDA_RSS_LIMIT_MB=49152 scripts/run_agda29_parallel_check.sh DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda",
+      "consumer": "DASHI.Physics.YangMills.BalabanClayCanonicalBCurrentExact",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda",
+      "output_tail": "Logging Agda output to: /home/c/.gemini/antigravity/scratch/dashi-agda29-parallel-check-20261128-042826-DASHI__Physics__YangMills__BalabanClayCanonicalBCurrentExact.agda.log\nAgda RSS guard: 49152 MiB\nChecking: DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda\nChecking DASHI.Physics.YangMills.BalabanClayCanonicalBCurrentExact (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda).\n Checking DASHI.Interop.IntrospectiveResidualNormalizationExact (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Interop/IntrospectiveResidualNormalizationExact.agda).\n/root/.cache/dashi-agda29/dashi-shadow/DASHI/Interop/IntrospectiveResidualNormalizationExact.agda:33.26: error: [ParseError]\nprimitive<ERROR>  \u2192\n      intermediatePayment (...\nAgda failed for: DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda\n",
+      "removed_historical_modules": [
+        "DASHI.Physics.YangMills.BalabanClayCanonicalMassGapConsumerRound270Exact",
+        "DASHI.Physics.YangMills.BalabanClayDirectQuantitativeClusteringRound274Exact",
+        "DASHI.Physics.YangMills.BalabanClayCanonicalBFrontierRound275Exact",
+        "DASHI.Physics.YangMills.BalabanClayOneSidedCorrelationLimitRound276Exact",
+        "DASHI.Physics.YangMills.BalabanFiniteRGToSpectrumCorrelationRound277Exact"
+      ],
+      "removed_line_count": 5,
+      "returncode": 42,
+      "status": "probe-fail"
+    },
+    {
+      "authorization": "batch-evidence-only",
+      "batch_index": 5,
+      "command": "DASHI_NO_TMUX=1 AGDA_JOBS=1 DASHI_AGDA_RSS_LIMIT_MB=49152 scripts/run_agda29_parallel_check.sh DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda",
+      "consumer": "DASHI.Physics.YangMills.BalabanClayCanonicalBCurrentExact",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda",
+      "output_tail": "Logging Agda output to: /home/c/.gemini/antigravity/scratch/dashi-agda29-parallel-check-20261128-042828-DASHI__Physics__YangMills__BalabanClayCanonicalBCurrentExact.agda.log\nAgda RSS guard: 49152 MiB\nChecking: DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda\nChecking DASHI.Physics.YangMills.BalabanClayCanonicalBCurrentExact (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda).\n Checking DASHI.Interop.IntrospectiveResidualNormalizationExact (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Interop/IntrospectiveResidualNormalizationExact.agda).\n/root/.cache/dashi-agda29/dashi-shadow/DASHI/Interop/IntrospectiveResidualNormalizationExact.agda:33.26: error: [ParseError]\nprimitive<ERROR>  \u2192\n      intermediatePayment (...\nAgda failed for: DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda\n",
+      "removed_historical_modules": [
+        "DASHI.Physics.YangMills.BalabanClayCanonicalMassGapConsumerRound270Exact",
+        "DASHI.Physics.YangMills.BalabanClayDirectQuantitativeClusteringRound274Exact"
+      ],
+      "removed_line_count": 2,
+      "returncode": 42,
+      "status": "probe-fail"
+    },
+    {
+      "authorization": "batch-evidence-only",
+      "batch_index": 6,
+      "command": "DASHI_NO_TMUX=1 AGDA_JOBS=1 DASHI_AGDA_RSS_LIMIT_MB=49152 scripts/run_agda29_parallel_check.sh DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda",
+      "consumer": "DASHI.Physics.YangMills.BalabanClayCanonicalBCurrentExact",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda",
+      "output_tail": "Logging Agda output to: /home/c/.gemini/antigravity/scratch/dashi-agda29-parallel-check-20261128-042829-DASHI__Physics__YangMills__BalabanClayCanonicalBCurrentExact.agda.log\nAgda RSS guard: 49152 MiB\nChecking: DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda\nChecking DASHI.Physics.YangMills.BalabanClayCanonicalBCurrentExact (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda).\n Checking DASHI.Interop.IntrospectiveResidualNormalizationExact (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Interop/IntrospectiveResidualNormalizationExact.agda).\n/root/.cache/dashi-agda29/dashi-shadow/DASHI/Interop/IntrospectiveResidualNormalizationExact.agda:33.26: error: [ParseError]\nprimitive<ERROR>  \u2192\n      intermediatePayment (...\nAgda failed for: DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda\n",
+      "removed_historical_modules": [
+        "DASHI.Physics.YangMills.BalabanClayCanonicalMassGapConsumerRound270Exact"
+      ],
+      "removed_line_count": 1,
+      "returncode": 42,
+      "status": "probe-fail"
+    },
+    {
+      "authorization": "batch-evidence-only",
+      "batch_index": 7,
+      "command": "DASHI_NO_TMUX=1 AGDA_JOBS=1 DASHI_AGDA_RSS_LIMIT_MB=49152 scripts/run_agda29_parallel_check.sh DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda",
+      "consumer": "DASHI.Physics.YangMills.BalabanClayCanonicalBCurrentExact",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda",
+      "output_tail": "Logging Agda output to: /home/c/.gemini/antigravity/scratch/dashi-agda29-parallel-check-20261128-042831-DASHI__Physics__YangMills__BalabanClayCanonicalBCurrentExact.agda.log\nAgda RSS guard: 49152 MiB\nChecking: DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda\nChecking DASHI.Physics.YangMills.BalabanClayCanonicalBCurrentExact (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda).\n Checking DASHI.Interop.IntrospectiveResidualNormalizationExact (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Interop/IntrospectiveResidualNormalizationExact.agda).\n/root/.cache/dashi-agda29/dashi-shadow/DASHI/Interop/IntrospectiveResidualNormalizationExact.agda:33.26: error: [ParseError]\nprimitive<ERROR>  \u2192\n      intermediatePayment (...\nAgda failed for: DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda\n",
+      "removed_historical_modules": [
+        "DASHI.Physics.YangMills.BalabanClayDirectQuantitativeClusteringRound274Exact"
+      ],
+      "removed_line_count": 1,
+      "returncode": 42,
+      "status": "probe-fail"
+    },
+    {
+      "authorization": "batch-evidence-only",
+      "batch_index": 8,
+      "command": "DASHI_NO_TMUX=1 AGDA_JOBS=1 DASHI_AGDA_RSS_LIMIT_MB=49152 scripts/run_agda29_parallel_check.sh DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda",
+      "consumer": "DASHI.Physics.YangMills.BalabanClayCanonicalBCurrentExact",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda",
+      "output_tail": "Logging Agda output to: /home/c/.gemini/antigravity/scratch/dashi-agda29-parallel-check-20261128-042832-DASHI__Physics__YangMills__BalabanClayCanonicalBCurrentExact.agda.log\nAgda RSS guard: 49152 MiB\nChecking: DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda\nChecking DASHI.Physics.YangMills.BalabanClayCanonicalBCurrentExact (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda).\n Checking DASHI.Interop.IntrospectiveResidualNormalizationExact (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Interop/IntrospectiveResidualNormalizationExact.agda).\n/root/.cache/dashi-agda29/dashi-shadow/DASHI/Interop/IntrospectiveResidualNormalizationExact.agda:33.26: error: [ParseError]\nprimitive<ERROR>  \u2192\n      intermediatePayment (...\nAgda failed for: DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda\n",
+      "removed_historical_modules": [
+        "DASHI.Physics.YangMills.BalabanClayCanonicalBFrontierRound275Exact",
+        "DASHI.Physics.YangMills.BalabanClayOneSidedCorrelationLimitRound276Exact",
+        "DASHI.Physics.YangMills.BalabanFiniteRGToSpectrumCorrelationRound277Exact"
+      ],
+      "removed_line_count": 3,
+      "returncode": 42,
+      "status": "probe-fail"
+    },
+    {
+      "authorization": "batch-evidence-only",
+      "batch_index": 9,
+      "command": "DASHI_NO_TMUX=1 AGDA_JOBS=1 DASHI_AGDA_RSS_LIMIT_MB=49152 scripts/run_agda29_parallel_check.sh DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda",
+      "consumer": "DASHI.Physics.YangMills.BalabanClayCanonicalBCurrentExact",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda",
+      "output_tail": "Logging Agda output to: /home/c/.gemini/antigravity/scratch/dashi-agda29-parallel-check-20261128-042834-DASHI__Physics__YangMills__BalabanClayCanonicalBCurrentExact.agda.log\nAgda RSS guard: 49152 MiB\nChecking: DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda\nChecking DASHI.Physics.YangMills.BalabanClayCanonicalBCurrentExact (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda).\n Checking DASHI.Interop.IntrospectiveResidualNormalizationExact (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Interop/IntrospectiveResidualNormalizationExact.agda).\n/root/.cache/dashi-agda29/dashi-shadow/DASHI/Interop/IntrospectiveResidualNormalizationExact.agda:33.26: error: [ParseError]\nprimitive<ERROR>  \u2192\n      intermediatePayment (...\nAgda failed for: DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda\n",
+      "removed_historical_modules": [
+        "DASHI.Physics.YangMills.BalabanClayCanonicalBFrontierRound275Exact"
+      ],
+      "removed_line_count": 1,
+      "returncode": 42,
+      "status": "probe-fail"
+    },
+    {
+      "authorization": "batch-evidence-only",
+      "batch_index": 10,
+      "command": "DASHI_NO_TMUX=1 AGDA_JOBS=1 DASHI_AGDA_RSS_LIMIT_MB=49152 scripts/run_agda29_parallel_check.sh DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda",
+      "consumer": "DASHI.Physics.YangMills.BalabanClayCanonicalBCurrentExact",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda",
+      "output_tail": "Logging Agda output to: /home/c/.gemini/antigravity/scratch/dashi-agda29-parallel-check-20261128-042835-DASHI__Physics__YangMills__BalabanClayCanonicalBCurrentExact.agda.log\nAgda RSS guard: 49152 MiB\nChecking: DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda\nChecking DASHI.Physics.YangMills.BalabanClayCanonicalBCurrentExact (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda).\n Checking DASHI.Interop.IntrospectiveResidualNormalizationExact (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Interop/IntrospectiveResidualNormalizationExact.agda).\n/root/.cache/dashi-agda29/dashi-shadow/DASHI/Interop/IntrospectiveResidualNormalizationExact.agda:33.26: error: [ParseError]\nprimitive<ERROR>  \u2192\n      intermediatePayment (...\nAgda failed for: DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda\n",
+      "removed_historical_modules": [
+        "DASHI.Physics.YangMills.BalabanClayOneSidedCorrelationLimitRound276Exact",
+        "DASHI.Physics.YangMills.BalabanFiniteRGToSpectrumCorrelationRound277Exact"
+      ],
+      "removed_line_count": 2,
+      "returncode": 42,
+      "status": "probe-fail"
+    },
+    {
+      "authorization": "batch-evidence-only",
+      "batch_index": 11,
+      "command": "DASHI_NO_TMUX=1 AGDA_JOBS=1 DASHI_AGDA_RSS_LIMIT_MB=49152 scripts/run_agda29_parallel_check.sh DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda",
+      "consumer": "DASHI.Physics.YangMills.BalabanClayCanonicalBCurrentExact",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda",
+      "output_tail": "Logging Agda output to: /home/c/.gemini/antigravity/scratch/dashi-agda29-parallel-check-20261128-042837-DASHI__Physics__YangMills__BalabanClayCanonicalBCurrentExact.agda.log\nAgda RSS guard: 49152 MiB\nChecking: DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda\nChecking DASHI.Physics.YangMills.BalabanClayCanonicalBCurrentExact (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda).\n Checking DASHI.Interop.IntrospectiveResidualNormalizationExact (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Interop/IntrospectiveResidualNormalizationExact.agda).\n/root/.cache/dashi-agda29/dashi-shadow/DASHI/Interop/IntrospectiveResidualNormalizationExact.agda:33.26: error: [ParseError]\nprimitive<ERROR>  \u2192\n      intermediatePayment (...\nAgda failed for: DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda\n",
+      "removed_historical_modules": [
+        "DASHI.Physics.YangMills.BalabanClayOneSidedCorrelationLimitRound276Exact"
+      ],
+      "removed_line_count": 1,
+      "returncode": 42,
+      "status": "probe-fail"
+    },
+    {
+      "authorization": "batch-evidence-only",
+      "batch_index": 12,
+      "command": "DASHI_NO_TMUX=1 AGDA_JOBS=1 DASHI_AGDA_RSS_LIMIT_MB=49152 scripts/run_agda29_parallel_check.sh DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda",
+      "consumer": "DASHI.Physics.YangMills.BalabanClayCanonicalBCurrentExact",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda",
+      "output_tail": "Logging Agda output to: /home/c/.gemini/antigravity/scratch/dashi-agda29-parallel-check-20261128-042838-DASHI__Physics__YangMills__BalabanClayCanonicalBCurrentExact.agda.log\nAgda RSS guard: 49152 MiB\nChecking: DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda\nChecking DASHI.Physics.YangMills.BalabanClayCanonicalBCurrentExact (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda).\n Checking DASHI.Interop.IntrospectiveResidualNormalizationExact (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Interop/IntrospectiveResidualNormalizationExact.agda).\n/root/.cache/dashi-agda29/dashi-shadow/DASHI/Interop/IntrospectiveResidualNormalizationExact.agda:33.26: error: [ParseError]\nprimitive<ERROR>  \u2192\n      intermediatePayment (...\nAgda failed for: DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda\n",
+      "removed_historical_modules": [
+        "DASHI.Physics.YangMills.BalabanFiniteRGToSpectrumCorrelationRound277Exact"
+      ],
+      "removed_line_count": 1,
+      "returncode": 42,
+      "status": "probe-fail"
+    },
+    {
+      "authorization": "batch-evidence-only",
+      "batch_index": 13,
+      "command": "DASHI_NO_TMUX=1 AGDA_JOBS=1 DASHI_AGDA_RSS_LIMIT_MB=49152 scripts/run_agda29_parallel_check.sh DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda",
+      "consumer": "DASHI.Physics.YangMills.BalabanClayCanonicalBCurrentExact",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda",
+      "output_tail": "Logging Agda output to: /home/c/.gemini/antigravity/scratch/dashi-agda29-parallel-check-20261128-042840-DASHI__Physics__YangMills__BalabanClayCanonicalBCurrentExact.agda.log\nAgda RSS guard: 49152 MiB\nChecking: DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda\nChecking DASHI.Physics.YangMills.BalabanClayCanonicalBCurrentExact (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda).\n Checking DASHI.Interop.IntrospectiveResidualNormalizationExact (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Interop/IntrospectiveResidualNormalizationExact.agda).\n/root/.cache/dashi-agda29/dashi-shadow/DASHI/Interop/IntrospectiveResidualNormalizationExact.agda:33.26: error: [ParseError]\nprimitive<ERROR>  \u2192\n      intermediatePayment (...\nAgda failed for: DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda\n",
+      "removed_historical_modules": [
+        "DASHI.Physics.YangMills.BalabanConnectedCovarianceExpectationLimitRound278Exact",
+        "DASHI.Physics.YangMills.BalabanExpectationCovarianceSpectrumWeldRound279Exact",
+        "DASHI.Physics.YangMills.BalabanFiniteRGExpectationCovarianceSameObjectRound280Exact",
+        "DASHI.Physics.YangMills.BalabanContinuumCovarianceSpectrumConstructorRound281Exact",
+        "DASHI.Physics.YangMills.BalabanClayCanonicalBFrontierRound282Exact"
+      ],
+      "removed_line_count": 5,
+      "returncode": 42,
+      "status": "probe-fail"
+    },
+    {
+      "authorization": "batch-evidence-only",
+      "batch_index": 14,
+      "command": "DASHI_NO_TMUX=1 AGDA_JOBS=1 DASHI_AGDA_RSS_LIMIT_MB=49152 scripts/run_agda29_parallel_check.sh DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda",
+      "consumer": "DASHI.Physics.YangMills.BalabanClayCanonicalBCurrentExact",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda",
+      "output_tail": "Logging Agda output to: /home/c/.gemini/antigravity/scratch/dashi-agda29-parallel-check-20261128-042841-DASHI__Physics__YangMills__BalabanClayCanonicalBCurrentExact.agda.log\nAgda RSS guard: 49152 MiB\nChecking: DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda\nChecking DASHI.Physics.YangMills.BalabanClayCanonicalBCurrentExact (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda).\n Checking DASHI.Interop.IntrospectiveResidualNormalizationExact (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Interop/IntrospectiveResidualNormalizationExact.agda).\n/root/.cache/dashi-agda29/dashi-shadow/DASHI/Interop/IntrospectiveResidualNormalizationExact.agda:33.26: error: [ParseError]\nprimitive<ERROR>  \u2192\n      intermediatePayment (...\nAgda failed for: DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda\n",
+      "removed_historical_modules": [
+        "DASHI.Physics.YangMills.BalabanConnectedCovarianceExpectationLimitRound278Exact",
+        "DASHI.Physics.YangMills.BalabanExpectationCovarianceSpectrumWeldRound279Exact"
+      ],
+      "removed_line_count": 2,
+      "returncode": 42,
+      "status": "probe-fail"
+    },
+    {
+      "authorization": "batch-evidence-only",
+      "batch_index": 15,
+      "command": "DASHI_NO_TMUX=1 AGDA_JOBS=1 DASHI_AGDA_RSS_LIMIT_MB=49152 scripts/run_agda29_parallel_check.sh DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda",
+      "consumer": "DASHI.Physics.YangMills.BalabanClayCanonicalBCurrentExact",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda",
+      "output_tail": "Logging Agda output to: /home/c/.gemini/antigravity/scratch/dashi-agda29-parallel-check-20261128-042843-DASHI__Physics__YangMills__BalabanClayCanonicalBCurrentExact.agda.log\nAgda RSS guard: 49152 MiB\nChecking: DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda\nChecking DASHI.Physics.YangMills.BalabanClayCanonicalBCurrentExact (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda).\n Checking DASHI.Interop.IntrospectiveResidualNormalizationExact (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Interop/IntrospectiveResidualNormalizationExact.agda).\n/root/.cache/dashi-agda29/dashi-shadow/DASHI/Interop/IntrospectiveResidualNormalizationExact.agda:33.26: error: [ParseError]\nprimitive<ERROR>  \u2192\n      intermediatePayment (...\nAgda failed for: DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda\n",
+      "removed_historical_modules": [
+        "DASHI.Physics.YangMills.BalabanConnectedCovarianceExpectationLimitRound278Exact"
+      ],
+      "removed_line_count": 1,
+      "returncode": 42,
+      "status": "probe-fail"
+    },
+    {
+      "authorization": "batch-evidence-only",
+      "batch_index": 16,
+      "command": "DASHI_NO_TMUX=1 AGDA_JOBS=1 DASHI_AGDA_RSS_LIMIT_MB=49152 scripts/run_agda29_parallel_check.sh DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda",
+      "consumer": "DASHI.Physics.YangMills.BalabanClayCanonicalBCurrentExact",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda",
+      "output_tail": "Logging Agda output to: /home/c/.gemini/antigravity/scratch/dashi-agda29-parallel-check-20261128-042844-DASHI__Physics__YangMills__BalabanClayCanonicalBCurrentExact.agda.log\nAgda RSS guard: 49152 MiB\nChecking: DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda\nChecking DASHI.Physics.YangMills.BalabanClayCanonicalBCurrentExact (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda).\n Checking DASHI.Interop.IntrospectiveResidualNormalizationExact (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Interop/IntrospectiveResidualNormalizationExact.agda).\n/root/.cache/dashi-agda29/dashi-shadow/DASHI/Interop/IntrospectiveResidualNormalizationExact.agda:33.26: error: [ParseError]\nprimitive<ERROR>  \u2192\n      intermediatePayment (...\nAgda failed for: DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda\n",
+      "removed_historical_modules": [
+        "DASHI.Physics.YangMills.BalabanExpectationCovarianceSpectrumWeldRound279Exact"
+      ],
+      "removed_line_count": 1,
+      "returncode": 42,
+      "status": "probe-fail"
+    },
+    {
+      "authorization": "batch-evidence-only",
+      "batch_index": 17,
+      "command": "DASHI_NO_TMUX=1 AGDA_JOBS=1 DASHI_AGDA_RSS_LIMIT_MB=49152 scripts/run_agda29_parallel_check.sh DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda",
+      "consumer": "DASHI.Physics.YangMills.BalabanClayCanonicalBCurrentExact",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda",
+      "output_tail": "Logging Agda output to: /home/c/.gemini/antigravity/scratch/dashi-agda29-parallel-check-20261128-042846-DASHI__Physics__YangMills__BalabanClayCanonicalBCurrentExact.agda.log\nAgda RSS guard: 49152 MiB\nChecking: DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda\nChecking DASHI.Physics.YangMills.BalabanClayCanonicalBCurrentExact (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda).\n Checking DASHI.Interop.IntrospectiveResidualNormalizationExact (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Interop/IntrospectiveResidualNormalizationExact.agda).\n/root/.cache/dashi-agda29/dashi-shadow/DASHI/Interop/IntrospectiveResidualNormalizationExact.agda:33.26: error: [ParseError]\nprimitive<ERROR>  \u2192\n      intermediatePayment (...\nAgda failed for: DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda\n",
+      "removed_historical_modules": [
+        "DASHI.Physics.YangMills.BalabanFiniteRGExpectationCovarianceSameObjectRound280Exact",
+        "DASHI.Physics.YangMills.BalabanContinuumCovarianceSpectrumConstructorRound281Exact",
+        "DASHI.Physics.YangMills.BalabanClayCanonicalBFrontierRound282Exact"
+      ],
+      "removed_line_count": 3,
+      "returncode": 42,
+      "status": "probe-fail"
+    },
+    {
+      "authorization": "batch-evidence-only",
+      "batch_index": 18,
+      "command": "DASHI_NO_TMUX=1 AGDA_JOBS=1 DASHI_AGDA_RSS_LIMIT_MB=49152 scripts/run_agda29_parallel_check.sh DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda",
+      "consumer": "DASHI.Physics.YangMills.BalabanClayCanonicalBCurrentExact",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda",
+      "output_tail": "Logging Agda output to: /home/c/.gemini/antigravity/scratch/dashi-agda29-parallel-check-20261128-042847-DASHI__Physics__YangMills__BalabanClayCanonicalBCurrentExact.agda.log\nAgda RSS guard: 49152 MiB\nChecking: DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda\nChecking DASHI.Physics.YangMills.BalabanClayCanonicalBCurrentExact (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda).\n Checking DASHI.Interop.IntrospectiveResidualNormalizationExact (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Interop/IntrospectiveResidualNormalizationExact.agda).\n/root/.cache/dashi-agda29/dashi-shadow/DASHI/Interop/IntrospectiveResidualNormalizationExact.agda:33.26: error: [ParseError]\nprimitive<ERROR>  \u2192\n      intermediatePayment (...\nAgda failed for: DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda\n",
+      "removed_historical_modules": [
+        "DASHI.Physics.YangMills.BalabanFiniteRGExpectationCovarianceSameObjectRound280Exact"
+      ],
+      "removed_line_count": 1,
+      "returncode": 42,
+      "status": "probe-fail"
+    },
+    {
+      "authorization": "batch-evidence-only",
+      "batch_index": 19,
+      "command": "DASHI_NO_TMUX=1 AGDA_JOBS=1 DASHI_AGDA_RSS_LIMIT_MB=49152 scripts/run_agda29_parallel_check.sh DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda",
+      "consumer": "DASHI.Physics.YangMills.BalabanClayCanonicalBCurrentExact",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda",
+      "output_tail": "Logging Agda output to: /home/c/.gemini/antigravity/scratch/dashi-agda29-parallel-check-20261128-042848-DASHI__Physics__YangMills__BalabanClayCanonicalBCurrentExact.agda.log\nAgda RSS guard: 49152 MiB\nChecking: DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda\nChecking DASHI.Physics.YangMills.BalabanClayCanonicalBCurrentExact (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda).\n Checking DASHI.Interop.IntrospectiveResidualNormalizationExact (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Interop/IntrospectiveResidualNormalizationExact.agda).\n/root/.cache/dashi-agda29/dashi-shadow/DASHI/Interop/IntrospectiveResidualNormalizationExact.agda:33.26: error: [ParseError]\nprimitive<ERROR>  \u2192\n      intermediatePayment (...\nAgda failed for: DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda\n",
+      "removed_historical_modules": [
+        "DASHI.Physics.YangMills.BalabanContinuumCovarianceSpectrumConstructorRound281Exact",
+        "DASHI.Physics.YangMills.BalabanClayCanonicalBFrontierRound282Exact"
+      ],
+      "removed_line_count": 2,
+      "returncode": 42,
+      "status": "probe-fail"
+    },
+    {
+      "authorization": "batch-evidence-only",
+      "batch_index": 20,
+      "command": "DASHI_NO_TMUX=1 AGDA_JOBS=1 DASHI_AGDA_RSS_LIMIT_MB=49152 scripts/run_agda29_parallel_check.sh DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda",
+      "consumer": "DASHI.Physics.YangMills.BalabanClayCanonicalBCurrentExact",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda",
+      "output_tail": "Logging Agda output to: /home/c/.gemini/antigravity/scratch/dashi-agda29-parallel-check-20261128-042850-DASHI__Physics__YangMills__BalabanClayCanonicalBCurrentExact.agda.log\nAgda RSS guard: 49152 MiB\nChecking: DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda\nChecking DASHI.Physics.YangMills.BalabanClayCanonicalBCurrentExact (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda).\n Checking DASHI.Interop.IntrospectiveResidualNormalizationExact (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Interop/IntrospectiveResidualNormalizationExact.agda).\n/root/.cache/dashi-agda29/dashi-shadow/DASHI/Interop/IntrospectiveResidualNormalizationExact.agda:33.26: error: [ParseError]\nprimitive<ERROR>  \u2192\n      intermediatePayment (...\nAgda failed for: DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda\n",
+      "removed_historical_modules": [
+        "DASHI.Physics.YangMills.BalabanContinuumCovarianceSpectrumConstructorRound281Exact"
+      ],
+      "removed_line_count": 1,
+      "returncode": 42,
+      "status": "probe-fail"
+    },
+    {
+      "authorization": "batch-evidence-only",
+      "batch_index": 21,
+      "command": "DASHI_NO_TMUX=1 AGDA_JOBS=1 DASHI_AGDA_RSS_LIMIT_MB=49152 scripts/run_agda29_parallel_check.sh DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda",
+      "consumer": "DASHI.Physics.YangMills.BalabanClayCanonicalBCurrentExact",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda",
+      "output_tail": "Logging Agda output to: /home/c/.gemini/antigravity/scratch/dashi-agda29-parallel-check-20261128-042851-DASHI__Physics__YangMills__BalabanClayCanonicalBCurrentExact.agda.log\nAgda RSS guard: 49152 MiB\nChecking: DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda\nChecking DASHI.Physics.YangMills.BalabanClayCanonicalBCurrentExact (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda).\n Checking DASHI.Interop.IntrospectiveResidualNormalizationExact (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Interop/IntrospectiveResidualNormalizationExact.agda).\n/root/.cache/dashi-agda29/dashi-shadow/DASHI/Interop/IntrospectiveResidualNormalizationExact.agda:33.26: error: [ParseError]\nprimitive<ERROR>  \u2192\n      intermediatePayment (...\nAgda failed for: DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda\n",
+      "removed_historical_modules": [
+        "DASHI.Physics.YangMills.BalabanClayCanonicalBFrontierRound282Exact"
+      ],
+      "removed_line_count": 1,
+      "returncode": 42,
+      "status": "probe-fail"
+    },
+    {
+      "authorization": "batch-evidence-only",
+      "batch_index": 22,
+      "command": "DASHI_NO_TMUX=1 AGDA_JOBS=1 DASHI_AGDA_RSS_LIMIT_MB=49152 scripts/run_agda29_parallel_check.sh DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda",
+      "consumer": "DASHI.Physics.YangMills.BalabanClayCanonicalBCurrentExact",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda",
+      "output_tail": "Logging Agda output to: /home/c/.gemini/antigravity/scratch/dashi-agda29-parallel-check-20261128-042853-DASHI__Physics__YangMills__BalabanClayCanonicalBCurrentExact.agda.log\nAgda RSS guard: 49152 MiB\nChecking: DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda\nChecking DASHI.Physics.YangMills.BalabanClayCanonicalBCurrentExact (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda).\n Checking DASHI.Interop.IntrospectiveResidualNormalizationExact (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Interop/IntrospectiveResidualNormalizationExact.agda).\n/root/.cache/dashi-agda29/dashi-shadow/DASHI/Interop/IntrospectiveResidualNormalizationExact.agda:33.26: error: [ParseError]\nprimitive<ERROR>  \u2192\n      intermediatePayment (...\nAgda failed for: DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda\n",
+      "removed_historical_modules": [
+        "DASHI.Physics.YangMills.BalabanFiniteVolumeReopeningPresentationRound283Exact",
+        "DASHI.Physics.YangMills.BalabanCMP116DirectT5ContinuumClusteringRound284Exact",
+        "DASHI.Physics.YangMills.BalabanClusteringDecayRatioToGapRound285Exact",
+        "DASHI.Physics.YangMills.BalabanDirectCanonicalBCompletionRound286Exact",
+        "DASHI.Physics.YangMills.BalabanCyclicContinuumCovarianceSpectrumRound287Exact",
+        "DASHI.Physics.YangMills.BalabanSubgapSeparatingTimeRound288Exact",
+        "DASHI.Physics.YangMills.BalabanClayCanonicalBFrontierRound289Exact",
+        "DASHI.Physics.YangMills.BalabanCMP116TwoPhysicalJInsertionNormalizationRound290Exact",
+        "DASHI.Physics.YangMills.BalabanDirectT5JInsertionShellAdapterRound291Exact",
+        "DASHI.Physics.YangMills.BalabanClayCanonicalBFrontierRound292Exact",
+        "DASHI.Physics.YangMills.BalabanCMP116StateFamilyTwoJNormalizationRound293Exact"
+      ],
+      "removed_line_count": 11,
+      "returncode": 42,
+      "status": "probe-fail"
+    },
+    {
+      "authorization": "batch-evidence-only",
+      "batch_index": 23,
+      "command": "DASHI_NO_TMUX=1 AGDA_JOBS=1 DASHI_AGDA_RSS_LIMIT_MB=49152 scripts/run_agda29_parallel_check.sh DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda",
+      "consumer": "DASHI.Physics.YangMills.BalabanClayCanonicalBCurrentExact",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda",
+      "output_tail": "Logging Agda output to: /home/c/.gemini/antigravity/scratch/dashi-agda29-parallel-check-20261128-042854-DASHI__Physics__YangMills__BalabanClayCanonicalBCurrentExact.agda.log\nAgda RSS guard: 49152 MiB\nChecking: DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda\nChecking DASHI.Physics.YangMills.BalabanClayCanonicalBCurrentExact (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda).\n Checking DASHI.Interop.IntrospectiveResidualNormalizationExact (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Interop/IntrospectiveResidualNormalizationExact.agda).\n/root/.cache/dashi-agda29/dashi-shadow/DASHI/Interop/IntrospectiveResidualNormalizationExact.agda:33.26: error: [ParseError]\nprimitive<ERROR>  \u2192\n      intermediatePayment (...\nAgda failed for: DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda\n",
+      "removed_historical_modules": [
+        "DASHI.Physics.YangMills.BalabanFiniteVolumeReopeningPresentationRound283Exact",
+        "DASHI.Physics.YangMills.BalabanCMP116DirectT5ContinuumClusteringRound284Exact",
+        "DASHI.Physics.YangMills.BalabanClusteringDecayRatioToGapRound285Exact",
+        "DASHI.Physics.YangMills.BalabanDirectCanonicalBCompletionRound286Exact",
+        "DASHI.Physics.YangMills.BalabanCyclicContinuumCovarianceSpectrumRound287Exact"
+      ],
+      "removed_line_count": 5,
+      "returncode": 42,
+      "status": "probe-fail"
+    },
+    {
+      "authorization": "batch-evidence-only",
+      "batch_index": 24,
+      "command": "DASHI_NO_TMUX=1 AGDA_JOBS=1 DASHI_AGDA_RSS_LIMIT_MB=49152 scripts/run_agda29_parallel_check.sh DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda",
+      "consumer": "DASHI.Physics.YangMills.BalabanClayCanonicalBCurrentExact",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda",
+      "output_tail": "Logging Agda output to: /home/c/.gemini/antigravity/scratch/dashi-agda29-parallel-check-20261128-042856-DASHI__Physics__YangMills__BalabanClayCanonicalBCurrentExact.agda.log\nAgda RSS guard: 49152 MiB\nChecking: DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda\nChecking DASHI.Physics.YangMills.BalabanClayCanonicalBCurrentExact (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda).\n Checking DASHI.Interop.IntrospectiveResidualNormalizationExact (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Interop/IntrospectiveResidualNormalizationExact.agda).\n/root/.cache/dashi-agda29/dashi-shadow/DASHI/Interop/IntrospectiveResidualNormalizationExact.agda:33.26: error: [ParseError]\nprimitive<ERROR>  \u2192\n      intermediatePayment (...\nAgda failed for: DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda\n",
+      "removed_historical_modules": [
+        "DASHI.Physics.YangMills.BalabanFiniteVolumeReopeningPresentationRound283Exact",
+        "DASHI.Physics.YangMills.BalabanCMP116DirectT5ContinuumClusteringRound284Exact"
+      ],
+      "removed_line_count": 2,
+      "returncode": 42,
+      "status": "probe-fail"
+    },
+    {
+      "authorization": "batch-evidence-only",
+      "batch_index": 25,
+      "command": "DASHI_NO_TMUX=1 AGDA_JOBS=1 DASHI_AGDA_RSS_LIMIT_MB=49152 scripts/run_agda29_parallel_check.sh DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda",
+      "consumer": "DASHI.Physics.YangMills.BalabanClayCanonicalBCurrentExact",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda",
+      "output_tail": "Logging Agda output to: /home/c/.gemini/antigravity/scratch/dashi-agda29-parallel-check-20261128-042857-DASHI__Physics__YangMills__BalabanClayCanonicalBCurrentExact.agda.log\nAgda RSS guard: 49152 MiB\nChecking: DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda\nChecking DASHI.Physics.YangMills.BalabanClayCanonicalBCurrentExact (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda).\n Checking DASHI.Interop.IntrospectiveResidualNormalizationExact (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Interop/IntrospectiveResidualNormalizationExact.agda).\n/root/.cache/dashi-agda29/dashi-shadow/DASHI/Interop/IntrospectiveResidualNormalizationExact.agda:33.26: error: [ParseError]\nprimitive<ERROR>  \u2192\n      intermediatePayment (...\nAgda failed for: DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda\n",
+      "removed_historical_modules": [
+        "DASHI.Physics.YangMills.BalabanFiniteVolumeReopeningPresentationRound283Exact"
+      ],
+      "removed_line_count": 1,
+      "returncode": 42,
+      "status": "probe-fail"
+    },
+    {
+      "authorization": "batch-evidence-only",
+      "batch_index": 26,
+      "command": "DASHI_NO_TMUX=1 AGDA_JOBS=1 DASHI_AGDA_RSS_LIMIT_MB=49152 scripts/run_agda29_parallel_check.sh DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda",
+      "consumer": "DASHI.Physics.YangMills.BalabanClayCanonicalBCurrentExact",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda",
+      "output_tail": "Logging Agda output to: /home/c/.gemini/antigravity/scratch/dashi-agda29-parallel-check-20261128-042859-DASHI__Physics__YangMills__BalabanClayCanonicalBCurrentExact.agda.log\nAgda RSS guard: 49152 MiB\nChecking: DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda\nChecking DASHI.Physics.YangMills.BalabanClayCanonicalBCurrentExact (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda).\n Checking DASHI.Interop.IntrospectiveResidualNormalizationExact (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Interop/IntrospectiveResidualNormalizationExact.agda).\n/root/.cache/dashi-agda29/dashi-shadow/DASHI/Interop/IntrospectiveResidualNormalizationExact.agda:33.26: error: [ParseError]\nprimitive<ERROR>  \u2192\n      intermediatePayment (...\nAgda failed for: DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda\n",
+      "removed_historical_modules": [
+        "DASHI.Physics.YangMills.BalabanCMP116DirectT5ContinuumClusteringRound284Exact"
+      ],
+      "removed_line_count": 1,
+      "returncode": 42,
+      "status": "probe-fail"
+    },
+    {
+      "authorization": "batch-evidence-only",
+      "batch_index": 27,
+      "command": "DASHI_NO_TMUX=1 AGDA_JOBS=1 DASHI_AGDA_RSS_LIMIT_MB=49152 scripts/run_agda29_parallel_check.sh DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda",
+      "consumer": "DASHI.Physics.YangMills.BalabanClayCanonicalBCurrentExact",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda",
+      "output_tail": "Logging Agda output to: /home/c/.gemini/antigravity/scratch/dashi-agda29-parallel-check-20261128-042900-DASHI__Physics__YangMills__BalabanClayCanonicalBCurrentExact.agda.log\nAgda RSS guard: 49152 MiB\nChecking: DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda\nChecking DASHI.Physics.YangMills.BalabanClayCanonicalBCurrentExact (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda).\n Checking DASHI.Interop.IntrospectiveResidualNormalizationExact (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Interop/IntrospectiveResidualNormalizationExact.agda).\n/root/.cache/dashi-agda29/dashi-shadow/DASHI/Interop/IntrospectiveResidualNormalizationExact.agda:33.26: error: [ParseError]\nprimitive<ERROR>  \u2192\n      intermediatePayment (...\nAgda failed for: DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda\n",
+      "removed_historical_modules": [
+        "DASHI.Physics.YangMills.BalabanClusteringDecayRatioToGapRound285Exact",
+        "DASHI.Physics.YangMills.BalabanDirectCanonicalBCompletionRound286Exact",
+        "DASHI.Physics.YangMills.BalabanCyclicContinuumCovarianceSpectrumRound287Exact"
+      ],
+      "removed_line_count": 3,
+      "returncode": 42,
+      "status": "probe-fail"
+    },
+    {
+      "authorization": "batch-evidence-only",
+      "batch_index": 28,
+      "command": "DASHI_NO_TMUX=1 AGDA_JOBS=1 DASHI_AGDA_RSS_LIMIT_MB=49152 scripts/run_agda29_parallel_check.sh DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda",
+      "consumer": "DASHI.Physics.YangMills.BalabanClayCanonicalBCurrentExact",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda",
+      "output_tail": "Logging Agda output to: /home/c/.gemini/antigravity/scratch/dashi-agda29-parallel-check-20261128-042902-DASHI__Physics__YangMills__BalabanClayCanonicalBCurrentExact.agda.log\nAgda RSS guard: 49152 MiB\nChecking: DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda\nChecking DASHI.Physics.YangMills.BalabanClayCanonicalBCurrentExact (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda).\n Checking DASHI.Interop.IntrospectiveResidualNormalizationExact (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Interop/IntrospectiveResidualNormalizationExact.agda).\n/root/.cache/dashi-agda29/dashi-shadow/DASHI/Interop/IntrospectiveResidualNormalizationExact.agda:33.26: error: [ParseError]\nprimitive<ERROR>  \u2192\n      intermediatePayment (...\nAgda failed for: DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda\n",
+      "removed_historical_modules": [
+        "DASHI.Physics.YangMills.BalabanClusteringDecayRatioToGapRound285Exact"
+      ],
+      "removed_line_count": 1,
+      "returncode": 42,
+      "status": "probe-fail"
+    },
+    {
+      "authorization": "batch-evidence-only",
+      "batch_index": 29,
+      "command": "DASHI_NO_TMUX=1 AGDA_JOBS=1 DASHI_AGDA_RSS_LIMIT_MB=49152 scripts/run_agda29_parallel_check.sh DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda",
+      "consumer": "DASHI.Physics.YangMills.BalabanClayCanonicalBCurrentExact",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda",
+      "output_tail": "Logging Agda output to: /home/c/.gemini/antigravity/scratch/dashi-agda29-parallel-check-20261128-042903-DASHI__Physics__YangMills__BalabanClayCanonicalBCurrentExact.agda.log\nAgda RSS guard: 49152 MiB\nChecking: DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda\nChecking DASHI.Physics.YangMills.BalabanClayCanonicalBCurrentExact (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda).\n Checking DASHI.Interop.IntrospectiveResidualNormalizationExact (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Interop/IntrospectiveResidualNormalizationExact.agda).\n/root/.cache/dashi-agda29/dashi-shadow/DASHI/Interop/IntrospectiveResidualNormalizationExact.agda:33.26: error: [ParseError]\nprimitive<ERROR>  \u2192\n      intermediatePayment (...\nAgda failed for: DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda\n",
+      "removed_historical_modules": [
+        "DASHI.Physics.YangMills.BalabanDirectCanonicalBCompletionRound286Exact",
+        "DASHI.Physics.YangMills.BalabanCyclicContinuumCovarianceSpectrumRound287Exact"
+      ],
+      "removed_line_count": 2,
+      "returncode": 42,
+      "status": "probe-fail"
+    },
+    {
+      "authorization": "batch-evidence-only",
+      "batch_index": 30,
+      "command": "DASHI_NO_TMUX=1 AGDA_JOBS=1 DASHI_AGDA_RSS_LIMIT_MB=49152 scripts/run_agda29_parallel_check.sh DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda",
+      "consumer": "DASHI.Physics.YangMills.BalabanClayCanonicalBCurrentExact",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda",
+      "output_tail": "Logging Agda output to: /home/c/.gemini/antigravity/scratch/dashi-agda29-parallel-check-20261128-042905-DASHI__Physics__YangMills__BalabanClayCanonicalBCurrentExact.agda.log\nAgda RSS guard: 49152 MiB\nChecking: DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda\nChecking DASHI.Physics.YangMills.BalabanClayCanonicalBCurrentExact (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda).\n Checking DASHI.Interop.IntrospectiveResidualNormalizationExact (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Interop/IntrospectiveResidualNormalizationExact.agda).\n/root/.cache/dashi-agda29/dashi-shadow/DASHI/Interop/IntrospectiveResidualNormalizationExact.agda:33.26: error: [ParseError]\nprimitive<ERROR>  \u2192\n      intermediatePayment (...\nAgda failed for: DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda\n",
+      "removed_historical_modules": [
+        "DASHI.Physics.YangMills.BalabanDirectCanonicalBCompletionRound286Exact"
+      ],
+      "removed_line_count": 1,
+      "returncode": 42,
+      "status": "probe-fail"
+    },
+    {
+      "authorization": "batch-evidence-only",
+      "batch_index": 31,
+      "command": "DASHI_NO_TMUX=1 AGDA_JOBS=1 DASHI_AGDA_RSS_LIMIT_MB=49152 scripts/run_agda29_parallel_check.sh DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda",
+      "consumer": "DASHI.Physics.YangMills.BalabanClayCanonicalBCurrentExact",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda",
+      "output_tail": "Logging Agda output to: /home/c/.gemini/antigravity/scratch/dashi-agda29-parallel-check-20261128-042906-DASHI__Physics__YangMills__BalabanClayCanonicalBCurrentExact.agda.log\nAgda RSS guard: 49152 MiB\nChecking: DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda\nChecking DASHI.Physics.YangMills.BalabanClayCanonicalBCurrentExact (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda).\n Checking DASHI.Interop.IntrospectiveResidualNormalizationExact (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Interop/IntrospectiveResidualNormalizationExact.agda).\n/root/.cache/dashi-agda29/dashi-shadow/DASHI/Interop/IntrospectiveResidualNormalizationExact.agda:33.26: error: [ParseError]\nprimitive<ERROR>  \u2192\n      intermediatePayment (...\nAgda failed for: DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda\n",
+      "removed_historical_modules": [
+        "DASHI.Physics.YangMills.BalabanCyclicContinuumCovarianceSpectrumRound287Exact"
+      ],
+      "removed_line_count": 1,
+      "returncode": 42,
+      "status": "probe-fail"
+    },
+    {
+      "authorization": "none",
+      "consumer": "DASHI.Physics.YangMills.BalabanClayCanonicalBCurrentExact",
+      "remaining_batch_count": 3,
+      "status": "probe-budget-exhausted"
+    },
+    {
+      "authorization": "batch-evidence-only",
+      "batch_index": 0,
+      "command": "DASHI_NO_TMUX=1 AGDA_JOBS=1 DASHI_AGDA_RSS_LIMIT_MB=49152 scripts/run_agda29_parallel_check.sh DASHI/Physics/YangMills/BalabanClayConstructiveProducerSevenGroupAdvance.agda",
+      "consumer": "DASHI.Physics.YangMills.BalabanClayConstructiveProducerSevenGroupAdvance",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanClayConstructiveProducerSevenGroupAdvance.agda",
+      "output_tail": "Logging Agda output to: /home/c/.gemini/antigravity/scratch/dashi-agda29-parallel-check-20261128-035249-DASHI__Physics__YangMills__BalabanClayConstructiveProducerSevenGroupAdvance.agda.log\nAgda RSS guard: 49152 MiB\nChecking: DASHI/Physics/YangMills/BalabanClayConstructiveProducerSevenGroupAdvance.agda\nChecking DASHI.Physics.YangMills.BalabanClayConstructiveProducerSevenGroupAdvance (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayConstructiveProducerSevenGroupAdvance.agda).\n Checking DASHI.Physics.YangMills.BalabanClayConstructiveProducerAttachment254Advance (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayConstructiveProducerAttachment254Advance.agda).\n  Checking DASHI.Physics.YangMills.BalabanClayConstructiveProducerAdvance (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayConstructiveProducerAdvance.agda).\n   Checking DASHI.Physics.YangMills.BalabanClayP1PicardBackgroundConstructionExact (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayP1PicardBackgroundConstructionExact.agda).\n    Checking DASHI.Physics.YangMills.BalabanClayP1BackgroundStabilityExact (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayP1BackgroundStabilityExact.agda).\n   Checking DASHI.Physics.YangMills.BalabanClayT1CommonAnalyticContractionExact (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayT1CommonAnalyticContractionExact.agda).\n/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayT1CommonAnalyticContractionExact.agda:140.13-24: error: [UnequalTerms]\nThe terms\n  state\nand\n  subtract dataSet state (zero dataSet)\nare not equal at type State\nwhen checking that the expression stateInBall has type\nnorm dataSet (subtract dataSet state (zero dataSet)) \u2264 _right_270\nAgda failed for: DASHI/Physics/YangMills/BalabanClayConstructiveProducerSevenGroupAdvance.agda\n",
+      "removed_historical_modules": [
+        "DASHI.Physics.YangMills.BalabanClayConstructiveProducerPhysicalClosureRound6Advance",
+        "DASHI.Physics.YangMills.BalabanClayConstructiveProducerSubmissionRound7Advance",
+        "DASHI.Physics.YangMills.BalabanClayConstructiveProducerSubmissionRound8Advance",
+        "DASHI.Physics.YangMills.BalabanClayConstructiveProducerSubmissionRound9Advance",
+        "DASHI.Physics.YangMills.BalabanClayConstructiveProducerSubmissionRound10Advance",
+        "DASHI.Physics.YangMills.BalabanClayGate4SevenGroupRound6AdvanceLedger",
+        "DASHI.Physics.YangMills.BalabanClayGate4SevenGroupRound6AdvanceReceipt"
+      ],
+      "removed_line_count": 7,
+      "returncode": 42,
+      "status": "probe-fail"
+    },
+    {
+      "authorization": "batch-evidence-only",
+      "batch_index": 1,
+      "command": "DASHI_NO_TMUX=1 AGDA_JOBS=1 DASHI_AGDA_RSS_LIMIT_MB=49152 scripts/run_agda29_parallel_check.sh DASHI/Physics/YangMills/BalabanClayConstructiveProducerSevenGroupAdvance.agda",
+      "consumer": "DASHI.Physics.YangMills.BalabanClayConstructiveProducerSevenGroupAdvance",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanClayConstructiveProducerSevenGroupAdvance.agda",
+      "output_tail": "Logging Agda output to: /home/c/.gemini/antigravity/scratch/dashi-agda29-parallel-check-20261128-035309-DASHI__Physics__YangMills__BalabanClayConstructiveProducerSevenGroupAdvance.agda.log\nAgda RSS guard: 49152 MiB\nChecking: DASHI/Physics/YangMills/BalabanClayConstructiveProducerSevenGroupAdvance.agda\nChecking DASHI.Physics.YangMills.BalabanClayConstructiveProducerSevenGroupAdvance (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayConstructiveProducerSevenGroupAdvance.agda).\n Checking DASHI.Physics.YangMills.BalabanClayConstructiveProducerAttachment254Advance (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayConstructiveProducerAttachment254Advance.agda).\n  Checking DASHI.Physics.YangMills.BalabanClayConstructiveProducerAdvance (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayConstructiveProducerAdvance.agda).\n   Checking DASHI.Physics.YangMills.BalabanClayT1CommonAnalyticContractionExact (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayT1CommonAnalyticContractionExact.agda).\n/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayT1CommonAnalyticContractionExact.agda:140.13-24: error: [UnequalTerms]\nThe terms\n  state\nand\n  subtract dataSet state (zero dataSet)\nare not equal at type State\nwhen checking that the expression stateInBall has type\nnorm dataSet (subtract dataSet state (zero dataSet)) \u2264 _right_270\nAgda failed for: DASHI/Physics/YangMills/BalabanClayConstructiveProducerSevenGroupAdvance.agda\n",
+      "removed_historical_modules": [
+        "DASHI.Physics.YangMills.BalabanClayConstructiveProducerPhysicalClosureRound6Advance",
+        "DASHI.Physics.YangMills.BalabanClayConstructiveProducerSubmissionRound7Advance",
+        "DASHI.Physics.YangMills.BalabanClayConstructiveProducerSubmissionRound8Advance"
+      ],
+      "removed_line_count": 3,
+      "returncode": 42,
+      "status": "probe-fail"
+    },
+    {
+      "authorization": "batch-evidence-only",
+      "batch_index": 2,
+      "command": "DASHI_NO_TMUX=1 AGDA_JOBS=1 DASHI_AGDA_RSS_LIMIT_MB=49152 scripts/run_agda29_parallel_check.sh DASHI/Physics/YangMills/BalabanClayConstructiveProducerSevenGroupAdvance.agda",
+      "consumer": "DASHI.Physics.YangMills.BalabanClayConstructiveProducerSevenGroupAdvance",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanClayConstructiveProducerSevenGroupAdvance.agda",
+      "output_tail": "Logging Agda output to: /home/c/.gemini/antigravity/scratch/dashi-agda29-parallel-check-20261128-035327-DASHI__Physics__YangMills__BalabanClayConstructiveProducerSevenGroupAdvance.agda.log\nAgda RSS guard: 49152 MiB\nChecking: DASHI/Physics/YangMills/BalabanClayConstructiveProducerSevenGroupAdvance.agda\nChecking DASHI.Physics.YangMills.BalabanClayConstructiveProducerSevenGroupAdvance (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayConstructiveProducerSevenGroupAdvance.agda).\n Checking DASHI.Physics.YangMills.BalabanClayConstructiveProducerAttachment254Advance (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayConstructiveProducerAttachment254Advance.agda).\n  Checking DASHI.Physics.YangMills.BalabanClayConstructiveProducerAdvance (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayConstructiveProducerAdvance.agda).\n   Checking DASHI.Physics.YangMills.BalabanClayT1CommonAnalyticContractionExact (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayT1CommonAnalyticContractionExact.agda).\n/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayT1CommonAnalyticContractionExact.agda:140.13-24: error: [UnequalTerms]\nThe terms\n  state\nand\n  subtract dataSet state (zero dataSet)\nare not equal at type State\nwhen checking that the expression stateInBall has type\nnorm dataSet (subtract dataSet state (zero dataSet)) \u2264 _right_270\nAgda failed for: DASHI/Physics/YangMills/BalabanClayConstructiveProducerSevenGroupAdvance.agda\n",
+      "removed_historical_modules": [
+        "DASHI.Physics.YangMills.BalabanClayConstructiveProducerPhysicalClosureRound6Advance"
+      ],
+      "removed_line_count": 1,
+      "returncode": 42,
+      "status": "probe-fail"
+    },
+    {
+      "authorization": "batch-evidence-only",
+      "batch_index": 3,
+      "command": "DASHI_NO_TMUX=1 AGDA_JOBS=1 DASHI_AGDA_RSS_LIMIT_MB=49152 scripts/run_agda29_parallel_check.sh DASHI/Physics/YangMills/BalabanClayConstructiveProducerSevenGroupAdvance.agda",
+      "consumer": "DASHI.Physics.YangMills.BalabanClayConstructiveProducerSevenGroupAdvance",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanClayConstructiveProducerSevenGroupAdvance.agda",
+      "output_tail": "Logging Agda output to: /home/c/.gemini/antigravity/scratch/dashi-agda29-parallel-check-20261128-035343-DASHI__Physics__YangMills__BalabanClayConstructiveProducerSevenGroupAdvance.agda.log\nAgda RSS guard: 49152 MiB\nChecking: DASHI/Physics/YangMills/BalabanClayConstructiveProducerSevenGroupAdvance.agda\nChecking DASHI.Physics.YangMills.BalabanClayConstructiveProducerSevenGroupAdvance (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayConstructiveProducerSevenGroupAdvance.agda).\n Checking DASHI.Physics.YangMills.BalabanClayConstructiveProducerAttachment254Advance (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayConstructiveProducerAttachment254Advance.agda).\n  Checking DASHI.Physics.YangMills.BalabanClayConstructiveProducerAdvance (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayConstructiveProducerAdvance.agda).\n   Checking DASHI.Physics.YangMills.BalabanClayT1CommonAnalyticContractionExact (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayT1CommonAnalyticContractionExact.agda).\n/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayT1CommonAnalyticContractionExact.agda:140.13-24: error: [UnequalTerms]\nThe terms\n  state\nand\n  subtract dataSet state (zero dataSet)\nare not equal at type State\nwhen checking that the expression stateInBall has type\nnorm dataSet (subtract dataSet state (zero dataSet)) \u2264 _right_270\nAgda failed for: DASHI/Physics/YangMills/BalabanClayConstructiveProducerSevenGroupAdvance.agda\n",
+      "removed_historical_modules": [
+        "DASHI.Physics.YangMills.BalabanClayConstructiveProducerSubmissionRound7Advance",
+        "DASHI.Physics.YangMills.BalabanClayConstructiveProducerSubmissionRound8Advance"
+      ],
+      "removed_line_count": 2,
+      "returncode": 42,
+      "status": "probe-fail"
+    },
+    {
+      "authorization": "batch-evidence-only",
+      "batch_index": 4,
+      "command": "DASHI_NO_TMUX=1 AGDA_JOBS=1 DASHI_AGDA_RSS_LIMIT_MB=49152 scripts/run_agda29_parallel_check.sh DASHI/Physics/YangMills/BalabanClayConstructiveProducerSevenGroupAdvance.agda",
+      "consumer": "DASHI.Physics.YangMills.BalabanClayConstructiveProducerSevenGroupAdvance",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanClayConstructiveProducerSevenGroupAdvance.agda",
+      "output_tail": "Logging Agda output to: /home/c/.gemini/antigravity/scratch/dashi-agda29-parallel-check-20261128-035400-DASHI__Physics__YangMills__BalabanClayConstructiveProducerSevenGroupAdvance.agda.log\nAgda RSS guard: 49152 MiB\nChecking: DASHI/Physics/YangMills/BalabanClayConstructiveProducerSevenGroupAdvance.agda\nChecking DASHI.Physics.YangMills.BalabanClayConstructiveProducerSevenGroupAdvance (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayConstructiveProducerSevenGroupAdvance.agda).\n Checking DASHI.Physics.YangMills.BalabanClayConstructiveProducerAttachment254Advance (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayConstructiveProducerAttachment254Advance.agda).\n  Checking DASHI.Physics.YangMills.BalabanClayConstructiveProducerAdvance (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayConstructiveProducerAdvance.agda).\n   Checking DASHI.Physics.YangMills.BalabanClayT1CommonAnalyticContractionExact (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayT1CommonAnalyticContractionExact.agda).\n/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayT1CommonAnalyticContractionExact.agda:140.13-24: error: [UnequalTerms]\nThe terms\n  state\nand\n  subtract dataSet state (zero dataSet)\nare not equal at type State\nwhen checking that the expression stateInBall has type\nnorm dataSet (subtract dataSet state (zero dataSet)) \u2264 _right_270\nAgda failed for: DASHI/Physics/YangMills/BalabanClayConstructiveProducerSevenGroupAdvance.agda\n",
+      "removed_historical_modules": [
+        "DASHI.Physics.YangMills.BalabanClayConstructiveProducerSubmissionRound7Advance"
+      ],
+      "removed_line_count": 1,
+      "returncode": 42,
+      "status": "probe-fail"
+    },
+    {
+      "authorization": "batch-evidence-only",
+      "batch_index": 5,
+      "command": "DASHI_NO_TMUX=1 AGDA_JOBS=1 DASHI_AGDA_RSS_LIMIT_MB=49152 scripts/run_agda29_parallel_check.sh DASHI/Physics/YangMills/BalabanClayConstructiveProducerSevenGroupAdvance.agda",
+      "consumer": "DASHI.Physics.YangMills.BalabanClayConstructiveProducerSevenGroupAdvance",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanClayConstructiveProducerSevenGroupAdvance.agda",
+      "output_tail": "Logging Agda output to: /home/c/.gemini/antigravity/scratch/dashi-agda29-parallel-check-20261128-035417-DASHI__Physics__YangMills__BalabanClayConstructiveProducerSevenGroupAdvance.agda.log\nAgda RSS guard: 49152 MiB\nChecking: DASHI/Physics/YangMills/BalabanClayConstructiveProducerSevenGroupAdvance.agda\nChecking DASHI.Physics.YangMills.BalabanClayConstructiveProducerSevenGroupAdvance (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayConstructiveProducerSevenGroupAdvance.agda).\n Checking DASHI.Physics.YangMills.BalabanClayConstructiveProducerAttachment254Advance (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayConstructiveProducerAttachment254Advance.agda).\n  Checking DASHI.Physics.YangMills.BalabanClayConstructiveProducerAdvance (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayConstructiveProducerAdvance.agda).\n   Checking DASHI.Physics.YangMills.BalabanClayT1CommonAnalyticContractionExact (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayT1CommonAnalyticContractionExact.agda).\n/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayT1CommonAnalyticContractionExact.agda:140.13-24: error: [UnequalTerms]\nThe terms\n  state\nand\n  subtract dataSet state (zero dataSet)\nare not equal at type State\nwhen checking that the expression stateInBall has type\nnorm dataSet (subtract dataSet state (zero dataSet)) \u2264 _right_270\nAgda failed for: DASHI/Physics/YangMills/BalabanClayConstructiveProducerSevenGroupAdvance.agda\n",
+      "removed_historical_modules": [
+        "DASHI.Physics.YangMills.BalabanClayConstructiveProducerSubmissionRound8Advance"
+      ],
+      "removed_line_count": 1,
+      "returncode": 42,
+      "status": "probe-fail"
+    },
+    {
+      "authorization": "batch-evidence-only",
+      "batch_index": 6,
+      "command": "DASHI_NO_TMUX=1 AGDA_JOBS=1 DASHI_AGDA_RSS_LIMIT_MB=49152 scripts/run_agda29_parallel_check.sh DASHI/Physics/YangMills/BalabanClayConstructiveProducerSevenGroupAdvance.agda",
+      "consumer": "DASHI.Physics.YangMills.BalabanClayConstructiveProducerSevenGroupAdvance",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanClayConstructiveProducerSevenGroupAdvance.agda",
+      "output_tail": "Logging Agda output to: /home/c/.gemini/antigravity/scratch/dashi-agda29-parallel-check-20261128-035433-DASHI__Physics__YangMills__BalabanClayConstructiveProducerSevenGroupAdvance.agda.log\nAgda RSS guard: 49152 MiB\nChecking: DASHI/Physics/YangMills/BalabanClayConstructiveProducerSevenGroupAdvance.agda\nChecking DASHI.Physics.YangMills.BalabanClayConstructiveProducerSevenGroupAdvance (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayConstructiveProducerSevenGroupAdvance.agda).\n Checking DASHI.Physics.YangMills.BalabanClayConstructiveProducerAttachment254Advance (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayConstructiveProducerAttachment254Advance.agda).\n  Checking DASHI.Physics.YangMills.BalabanClayConstructiveProducerAdvance (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayConstructiveProducerAdvance.agda).\n   Checking DASHI.Physics.YangMills.BalabanClayT1CommonAnalyticContractionExact (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayT1CommonAnalyticContractionExact.agda).\n/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayT1CommonAnalyticContractionExact.agda:140.13-24: error: [UnequalTerms]\nThe terms\n  state\nand\n  subtract dataSet state (zero dataSet)\nare not equal at type State\nwhen checking that the expression stateInBall has type\nnorm dataSet (subtract dataSet state (zero dataSet)) \u2264 _right_270\nAgda failed for: DASHI/Physics/YangMills/BalabanClayConstructiveProducerSevenGroupAdvance.agda\n",
+      "removed_historical_modules": [
+        "DASHI.Physics.YangMills.BalabanClayConstructiveProducerSubmissionRound9Advance",
+        "DASHI.Physics.YangMills.BalabanClayConstructiveProducerSubmissionRound10Advance",
+        "DASHI.Physics.YangMills.BalabanClayGate4SevenGroupRound6AdvanceLedger",
+        "DASHI.Physics.YangMills.BalabanClayGate4SevenGroupRound6AdvanceReceipt"
+      ],
+      "removed_line_count": 4,
+      "returncode": 42,
+      "status": "probe-fail"
+    },
+    {
+      "authorization": "batch-evidence-only",
+      "batch_index": 7,
+      "command": "DASHI_NO_TMUX=1 AGDA_JOBS=1 DASHI_AGDA_RSS_LIMIT_MB=49152 scripts/run_agda29_parallel_check.sh DASHI/Physics/YangMills/BalabanClayConstructiveProducerSevenGroupAdvance.agda",
+      "consumer": "DASHI.Physics.YangMills.BalabanClayConstructiveProducerSevenGroupAdvance",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanClayConstructiveProducerSevenGroupAdvance.agda",
+      "output_tail": "Logging Agda output to: /home/c/.gemini/antigravity/scratch/dashi-agda29-parallel-check-20261128-035452-DASHI__Physics__YangMills__BalabanClayConstructiveProducerSevenGroupAdvance.agda.log\nAgda RSS guard: 49152 MiB\nChecking: DASHI/Physics/YangMills/BalabanClayConstructiveProducerSevenGroupAdvance.agda\nChecking DASHI.Physics.YangMills.BalabanClayConstructiveProducerSevenGroupAdvance (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayConstructiveProducerSevenGroupAdvance.agda).\n Checking DASHI.Physics.YangMills.BalabanClayConstructiveProducerAttachment254Advance (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayConstructiveProducerAttachment254Advance.agda).\n  Checking DASHI.Physics.YangMills.BalabanClayConstructiveProducerAdvance (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayConstructiveProducerAdvance.agda).\n   Checking DASHI.Physics.YangMills.BalabanClayT1CommonAnalyticContractionExact (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayT1CommonAnalyticContractionExact.agda).\n/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayT1CommonAnalyticContractionExact.agda:140.13-24: error: [UnequalTerms]\nThe terms\n  state\nand\n  subtract dataSet state (zero dataSet)\nare not equal at type State\nwhen checking that the expression stateInBall has type\nnorm dataSet (subtract dataSet state (zero dataSet)) \u2264 _right_270\nAgda failed for: DASHI/Physics/YangMills/BalabanClayConstructiveProducerSevenGroupAdvance.agda\n",
+      "removed_historical_modules": [
+        "DASHI.Physics.YangMills.BalabanClayConstructiveProducerSubmissionRound9Advance",
+        "DASHI.Physics.YangMills.BalabanClayConstructiveProducerSubmissionRound10Advance"
+      ],
+      "removed_line_count": 2,
+      "returncode": 42,
+      "status": "probe-fail"
+    },
+    {
+      "authorization": "batch-evidence-only",
+      "batch_index": 8,
+      "command": "DASHI_NO_TMUX=1 AGDA_JOBS=1 DASHI_AGDA_RSS_LIMIT_MB=49152 scripts/run_agda29_parallel_check.sh DASHI/Physics/YangMills/BalabanClayConstructiveProducerSevenGroupAdvance.agda",
+      "consumer": "DASHI.Physics.YangMills.BalabanClayConstructiveProducerSevenGroupAdvance",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanClayConstructiveProducerSevenGroupAdvance.agda",
+      "output_tail": "Logging Agda output to: /home/c/.gemini/antigravity/scratch/dashi-agda29-parallel-check-20261128-035516-DASHI__Physics__YangMills__BalabanClayConstructiveProducerSevenGroupAdvance.agda.log\nAgda RSS guard: 49152 MiB\nChecking: DASHI/Physics/YangMills/BalabanClayConstructiveProducerSevenGroupAdvance.agda\nChecking DASHI.Physics.YangMills.BalabanClayConstructiveProducerSevenGroupAdvance (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayConstructiveProducerSevenGroupAdvance.agda).\n Checking DASHI.Physics.YangMills.BalabanClayConstructiveProducerAttachment254Advance (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayConstructiveProducerAttachment254Advance.agda).\n  Checking DASHI.Physics.YangMills.BalabanClayConstructiveProducerAdvance (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayConstructiveProducerAdvance.agda).\n   Checking DASHI.Physics.YangMills.BalabanClayT1CommonAnalyticContractionExact (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayT1CommonAnalyticContractionExact.agda).\n/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayT1CommonAnalyticContractionExact.agda:140.13-24: error: [UnequalTerms]\nThe terms\n  state\nand\n  subtract dataSet state (zero dataSet)\nare not equal at type State\nwhen checking that the expression stateInBall has type\nnorm dataSet (subtract dataSet state (zero dataSet)) \u2264 _right_270\nAgda failed for: DASHI/Physics/YangMills/BalabanClayConstructiveProducerSevenGroupAdvance.agda\n",
+      "removed_historical_modules": [
+        "DASHI.Physics.YangMills.BalabanClayConstructiveProducerSubmissionRound9Advance"
+      ],
+      "removed_line_count": 1,
+      "returncode": 42,
+      "status": "probe-fail"
+    },
+    {
+      "authorization": "batch-evidence-only",
+      "batch_index": 9,
+      "command": "DASHI_NO_TMUX=1 AGDA_JOBS=1 DASHI_AGDA_RSS_LIMIT_MB=49152 scripts/run_agda29_parallel_check.sh DASHI/Physics/YangMills/BalabanClayConstructiveProducerSevenGroupAdvance.agda",
+      "consumer": "DASHI.Physics.YangMills.BalabanClayConstructiveProducerSevenGroupAdvance",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanClayConstructiveProducerSevenGroupAdvance.agda",
+      "output_tail": "Logging Agda output to: /home/c/.gemini/antigravity/scratch/dashi-agda29-parallel-check-20261128-035534-DASHI__Physics__YangMills__BalabanClayConstructiveProducerSevenGroupAdvance.agda.log\nAgda RSS guard: 49152 MiB\nChecking: DASHI/Physics/YangMills/BalabanClayConstructiveProducerSevenGroupAdvance.agda\nChecking DASHI.Physics.YangMills.BalabanClayConstructiveProducerSevenGroupAdvance (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayConstructiveProducerSevenGroupAdvance.agda).\n Checking DASHI.Physics.YangMills.BalabanClayConstructiveProducerAttachment254Advance (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayConstructiveProducerAttachment254Advance.agda).\n  Checking DASHI.Physics.YangMills.BalabanClayConstructiveProducerAdvance (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayConstructiveProducerAdvance.agda).\n   Checking DASHI.Physics.YangMills.BalabanClayT1CommonAnalyticContractionExact (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayT1CommonAnalyticContractionExact.agda).\n/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayT1CommonAnalyticContractionExact.agda:140.13-24: error: [UnequalTerms]\nThe terms\n  state\nand\n  subtract dataSet state (zero dataSet)\nare not equal at type State\nwhen checking that the expression stateInBall has type\nnorm dataSet (subtract dataSet state (zero dataSet)) \u2264 _right_270\nAgda failed for: DASHI/Physics/YangMills/BalabanClayConstructiveProducerSevenGroupAdvance.agda\n",
+      "removed_historical_modules": [
+        "DASHI.Physics.YangMills.BalabanClayConstructiveProducerSubmissionRound10Advance"
+      ],
+      "removed_line_count": 1,
+      "returncode": 42,
+      "status": "probe-fail"
+    },
+    {
+      "authorization": "batch-evidence-only",
+      "batch_index": 10,
+      "command": "DASHI_NO_TMUX=1 AGDA_JOBS=1 DASHI_AGDA_RSS_LIMIT_MB=49152 scripts/run_agda29_parallel_check.sh DASHI/Physics/YangMills/BalabanClayConstructiveProducerSevenGroupAdvance.agda",
+      "consumer": "DASHI.Physics.YangMills.BalabanClayConstructiveProducerSevenGroupAdvance",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanClayConstructiveProducerSevenGroupAdvance.agda",
+      "output_tail": "Logging Agda output to: /home/c/.gemini/antigravity/scratch/dashi-agda29-parallel-check-20261128-035552-DASHI__Physics__YangMills__BalabanClayConstructiveProducerSevenGroupAdvance.agda.log\nAgda RSS guard: 49152 MiB\nChecking: DASHI/Physics/YangMills/BalabanClayConstructiveProducerSevenGroupAdvance.agda\nChecking DASHI.Physics.YangMills.BalabanClayConstructiveProducerSevenGroupAdvance (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayConstructiveProducerSevenGroupAdvance.agda).\n Checking DASHI.Physics.YangMills.BalabanClayConstructiveProducerAttachment254Advance (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayConstructiveProducerAttachment254Advance.agda).\n  Checking DASHI.Physics.YangMills.BalabanClayConstructiveProducerAdvance (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayConstructiveProducerAdvance.agda).\n   Checking DASHI.Physics.YangMills.BalabanClayT1CommonAnalyticContractionExact (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayT1CommonAnalyticContractionExact.agda).\n/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayT1CommonAnalyticContractionExact.agda:140.13-24: error: [UnequalTerms]\nThe terms\n  state\nand\n  subtract dataSet state (zero dataSet)\nare not equal at type State\nwhen checking that the expression stateInBall has type\nnorm dataSet (subtract dataSet state (zero dataSet)) \u2264 _right_270\nAgda failed for: DASHI/Physics/YangMills/BalabanClayConstructiveProducerSevenGroupAdvance.agda\n",
+      "removed_historical_modules": [
+        "DASHI.Physics.YangMills.BalabanClayGate4SevenGroupRound6AdvanceLedger",
+        "DASHI.Physics.YangMills.BalabanClayGate4SevenGroupRound6AdvanceReceipt"
+      ],
+      "removed_line_count": 2,
+      "returncode": 42,
+      "status": "probe-fail"
+    },
+    {
+      "authorization": "batch-evidence-only",
+      "batch_index": 11,
+      "command": "DASHI_NO_TMUX=1 AGDA_JOBS=1 DASHI_AGDA_RSS_LIMIT_MB=49152 scripts/run_agda29_parallel_check.sh DASHI/Physics/YangMills/BalabanClayConstructiveProducerSevenGroupAdvance.agda",
+      "consumer": "DASHI.Physics.YangMills.BalabanClayConstructiveProducerSevenGroupAdvance",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanClayConstructiveProducerSevenGroupAdvance.agda",
+      "output_tail": "Logging Agda output to: /home/c/.gemini/antigravity/scratch/dashi-agda29-parallel-check-20261128-035612-DASHI__Physics__YangMills__BalabanClayConstructiveProducerSevenGroupAdvance.agda.log\nAgda RSS guard: 49152 MiB\nChecking: DASHI/Physics/YangMills/BalabanClayConstructiveProducerSevenGroupAdvance.agda\nChecking DASHI.Physics.YangMills.BalabanClayConstructiveProducerSevenGroupAdvance (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayConstructiveProducerSevenGroupAdvance.agda).\n Checking DASHI.Physics.YangMills.BalabanClayConstructiveProducerAttachment254Advance (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayConstructiveProducerAttachment254Advance.agda).\n  Checking DASHI.Physics.YangMills.BalabanClayConstructiveProducerAdvance (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayConstructiveProducerAdvance.agda).\n   Checking DASHI.Physics.YangMills.BalabanClayT1CommonAnalyticContractionExact (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayT1CommonAnalyticContractionExact.agda).\n/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayT1CommonAnalyticContractionExact.agda:140.13-24: error: [UnequalTerms]\nThe terms\n  state\nand\n  subtract dataSet state (zero dataSet)\nare not equal at type State\nwhen checking that the expression stateInBall has type\nnorm dataSet (subtract dataSet state (zero dataSet)) \u2264 _right_270\nAgda failed for: DASHI/Physics/YangMills/BalabanClayConstructiveProducerSevenGroupAdvance.agda\n",
+      "removed_historical_modules": [
+        "DASHI.Physics.YangMills.BalabanClayGate4SevenGroupRound6AdvanceLedger"
+      ],
+      "removed_line_count": 1,
+      "returncode": 42,
+      "status": "probe-fail"
+    },
+    {
+      "authorization": "batch-evidence-only",
+      "batch_index": 12,
+      "command": "DASHI_NO_TMUX=1 AGDA_JOBS=1 DASHI_AGDA_RSS_LIMIT_MB=49152 scripts/run_agda29_parallel_check.sh DASHI/Physics/YangMills/BalabanClayConstructiveProducerSevenGroupAdvance.agda",
+      "consumer": "DASHI.Physics.YangMills.BalabanClayConstructiveProducerSevenGroupAdvance",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanClayConstructiveProducerSevenGroupAdvance.agda",
+      "output_tail": "Logging Agda output to: /home/c/.gemini/antigravity/scratch/dashi-agda29-parallel-check-20261128-035631-DASHI__Physics__YangMills__BalabanClayConstructiveProducerSevenGroupAdvance.agda.log\nAgda RSS guard: 49152 MiB\nChecking: DASHI/Physics/YangMills/BalabanClayConstructiveProducerSevenGroupAdvance.agda\nChecking DASHI.Physics.YangMills.BalabanClayConstructiveProducerSevenGroupAdvance (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayConstructiveProducerSevenGroupAdvance.agda).\n Checking DASHI.Physics.YangMills.BalabanClayConstructiveProducerAttachment254Advance (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayConstructiveProducerAttachment254Advance.agda).\n  Checking DASHI.Physics.YangMills.BalabanClayConstructiveProducerAdvance (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayConstructiveProducerAdvance.agda).\n   Checking DASHI.Physics.YangMills.BalabanClayT1CommonAnalyticContractionExact (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayT1CommonAnalyticContractionExact.agda).\n/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayT1CommonAnalyticContractionExact.agda:140.13-24: error: [UnequalTerms]\nThe terms\n  state\nand\n  subtract dataSet state (zero dataSet)\nare not equal at type State\nwhen checking that the expression stateInBall has type\nnorm dataSet (subtract dataSet state (zero dataSet)) \u2264 _right_270\nAgda failed for: DASHI/Physics/YangMills/BalabanClayConstructiveProducerSevenGroupAdvance.agda\n",
+      "removed_historical_modules": [
+        "DASHI.Physics.YangMills.BalabanClayGate4SevenGroupRound6AdvanceReceipt"
+      ],
+      "removed_line_count": 1,
+      "returncode": 42,
+      "status": "probe-fail"
+    },
+    {
+      "authorization": "batch-evidence-only",
+      "batch_index": 0,
+      "command": "DASHI_NO_TMUX=1 AGDA_JOBS=1 DASHI_AGDA_RSS_LIMIT_MB=49152 scripts/run_agda29_parallel_check.sh DASHI/Physics/YangMills/BalabanClayGate4SevenGroupValidation.agda",
+      "consumer": "DASHI.Physics.YangMills.BalabanClayGate4SevenGroupValidation",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanClayGate4SevenGroupValidation.agda",
+      "output_tail": "Logging Agda output to: /home/c/.gemini/antigravity/scratch/dashi-agda29-parallel-check-20261128-035649-DASHI__Physics__YangMills__BalabanClayGate4SevenGroupValidation.agda.log\nAgda RSS guard: 49152 MiB\nChecking: DASHI/Physics/YangMills/BalabanClayGate4SevenGroupValidation.agda\nChecking DASHI.Physics.YangMills.BalabanClayGate4SevenGroupValidation (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayGate4SevenGroupValidation.agda).\n Checking DASHI.Physics.YangMills.BalabanClayGate4Attachment254Validation (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayGate4Attachment254Validation.agda).\n  Checking DASHI.Physics.YangMills.BalabanClayGate4Validation (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayGate4Validation.agda).\n   Checking DASHI.Physics.YangMills.BalabanClayP3FiniteConstrainedIntegralExact (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayP3FiniteConstrainedIntegralExact.agda).\n    Checking DASHI.Physics.YangMills.BalabanClayP3PhysicalOneStepTransferExact (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayP3PhysicalOneStepTransferExact.agda).\n     Checking DASHI.Physics.YangMills.BalabanClayP4DyadicCoercivityBudgetExact (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayP4DyadicCoercivityBudgetExact.agda).\n      Checking DASHI.Physics.YangMills.BalabanTraceKoteckyPreissGeometricExact (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanTraceKoteckyPreissGeometricExact.agda).\n   Checking DASHI.Physics.YangMills.BalabanClayT2PeriodicTraversalDecoderExact (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayT2PeriodicTraversalDecoderExact.agda).\n   Checking DASHI.Physics.YangMills.BalabanClayT2TraversalRootedShellExact (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayT2TraversalRootedShellExact.agda).\n/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayT2TraversalRootedShellExact.agda:12.1-13.26: error: [CoInfectiveImport]\nImporting module\nDASHI.Physics.YangMills.BalabanTraceKoteckyPreissGeometricExact not\nusing the --safe flag from a module which does.\nwhen scope checking the declaration\n  open import DASHI.Physics.YangMills.BalabanTraceKoteckyPreissGeometricExact using (half;\n                                                                                     halfPower)\nAgda failed for: DASHI/Physics/YangMills/BalabanClayGate4SevenGroupValidation.agda\n",
+      "removed_historical_modules": [
+        "DASHI.Physics.YangMills.BalabanClayGate4SevenGroupRound6AdvanceLedger",
+        "DASHI.Physics.YangMills.BalabanClayGate4SevenGroupRound6AdvanceReceipt"
+      ],
+      "removed_line_count": 2,
+      "returncode": 42,
+      "status": "probe-fail"
+    },
+    {
+      "authorization": "batch-evidence-only",
+      "batch_index": 1,
+      "command": "DASHI_NO_TMUX=1 AGDA_JOBS=1 DASHI_AGDA_RSS_LIMIT_MB=49152 scripts/run_agda29_parallel_check.sh DASHI/Physics/YangMills/BalabanClayGate4SevenGroupValidation.agda",
+      "consumer": "DASHI.Physics.YangMills.BalabanClayGate4SevenGroupValidation",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanClayGate4SevenGroupValidation.agda",
+      "output_tail": "Logging Agda output to: /home/c/.gemini/antigravity/scratch/dashi-agda29-parallel-check-20261128-035715-DASHI__Physics__YangMills__BalabanClayGate4SevenGroupValidation.agda.log\nAgda RSS guard: 49152 MiB\nChecking: DASHI/Physics/YangMills/BalabanClayGate4SevenGroupValidation.agda\nChecking DASHI.Physics.YangMills.BalabanClayGate4SevenGroupValidation (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayGate4SevenGroupValidation.agda).\n Checking DASHI.Physics.YangMills.BalabanClayGate4Attachment254Validation (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayGate4Attachment254Validation.agda).\n  Checking DASHI.Physics.YangMills.BalabanClayGate4Validation (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayGate4Validation.agda).\n   Checking DASHI.Physics.YangMills.BalabanClayT2TraversalRootedShellExact (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayT2TraversalRootedShellExact.agda).\n/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayT2TraversalRootedShellExact.agda:12.1-13.26: error: [CoInfectiveImport]\nImporting module\nDASHI.Physics.YangMills.BalabanTraceKoteckyPreissGeometricExact not\nusing the --safe flag from a module which does.\nwhen scope checking the declaration\n  open import DASHI.Physics.YangMills.BalabanTraceKoteckyPreissGeometricExact using (half;\n                                                                                     halfPower)\nAgda failed for: DASHI/Physics/YangMills/BalabanClayGate4SevenGroupValidation.agda\n",
+      "removed_historical_modules": [
+        "DASHI.Physics.YangMills.BalabanClayGate4SevenGroupRound6AdvanceLedger"
+      ],
+      "removed_line_count": 1,
+      "returncode": 42,
+      "status": "probe-fail"
+    },
+    {
+      "authorization": "batch-evidence-only",
+      "batch_index": 2,
+      "command": "DASHI_NO_TMUX=1 AGDA_JOBS=1 DASHI_AGDA_RSS_LIMIT_MB=49152 scripts/run_agda29_parallel_check.sh DASHI/Physics/YangMills/BalabanClayGate4SevenGroupValidation.agda",
+      "consumer": "DASHI.Physics.YangMills.BalabanClayGate4SevenGroupValidation",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanClayGate4SevenGroupValidation.agda",
+      "output_tail": "Logging Agda output to: /home/c/.gemini/antigravity/scratch/dashi-agda29-parallel-check-20261128-035734-DASHI__Physics__YangMills__BalabanClayGate4SevenGroupValidation.agda.log\nAgda RSS guard: 49152 MiB\nChecking: DASHI/Physics/YangMills/BalabanClayGate4SevenGroupValidation.agda\nChecking DASHI.Physics.YangMills.BalabanClayGate4SevenGroupValidation (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayGate4SevenGroupValidation.agda).\n Checking DASHI.Physics.YangMills.BalabanClayGate4Attachment254Validation (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayGate4Attachment254Validation.agda).\n  Checking DASHI.Physics.YangMills.BalabanClayGate4Validation (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayGate4Validation.agda).\n   Checking DASHI.Physics.YangMills.BalabanClayT2TraversalRootedShellExact (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayT2TraversalRootedShellExact.agda).\n/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanClayT2TraversalRootedShellExact.agda:12.1-13.26: error: [CoInfectiveImport]\nImporting module\nDASHI.Physics.YangMills.BalabanTraceKoteckyPreissGeometricExact not\nusing the --safe flag from a module which does.\nwhen scope checking the declaration\n  open import DASHI.Physics.YangMills.BalabanTraceKoteckyPreissGeometricExact using (half;\n                                                                                     halfPower)\nAgda failed for: DASHI/Physics/YangMills/BalabanClayGate4SevenGroupValidation.agda\n",
+      "removed_historical_modules": [
+        "DASHI.Physics.YangMills.BalabanClayGate4SevenGroupRound6AdvanceReceipt"
+      ],
+      "removed_line_count": 1,
+      "returncode": 42,
+      "status": "probe-fail"
+    },
+    {
+      "authorization": "batch-evidence-only",
+      "batch_index": 0,
+      "batch_key": "654cb46fdfad53fe8a7ec202a6abfadcba300fdaf415ea6432db5557983383df",
+      "command": "DASHI_NO_TMUX=1 AGDA_JOBS=1 DASHI_AGDA_RSS_LIMIT_MB=49152 scripts/run_agda29_parallel_check.sh DASHI/Physics/YangMills/BalabanActiveSourceDiscriminator2026Exact.agda",
+      "consumer": "DASHI.Physics.YangMills.BalabanActiveSourceDiscriminator2026Exact",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanActiveSourceDiscriminator2026Exact.agda",
+      "output_tail": "scripts/run_agda29_parallel_check.sh: line 206: nix: command not found\n",
+      "removed_historical_modules": [
+        "DASHI.Physics.YangMills.BalabanUnifiedPresentCutSchwingerRecoveryRound140Exact"
+      ],
+      "removed_imports": [
+        {
+          "historical_module": "DASHI.Physics.YangMills.BalabanUnifiedPresentCutSchwingerRecoveryRound140Exact",
+          "line": 8
+        }
+      ],
+      "removed_line_count": 1,
+      "returncode": 127,
+      "source_sha256": "367a39732a89c711811d6778d6317e284505a559c46d2c6914083450fd2f0715",
+      "status": "probe-fail"
+    },
+    {
+      "authorization": "batch-evidence-only",
+      "batch_index": 0,
+      "batch_key": "e331327c676257d0be6d843a40ff79ba1eb856057dce7d6323bbe2d4d560f190",
+      "command": "DASHI_NO_TMUX=1 AGDA_JOBS=1 DASHI_AGDA_RSS_LIMIT_MB=49152 scripts/run_agda29_parallel_check.sh DASHI/Physics/YangMills/BalabanBetaDrivenCMP119Equation171FiniteVolumeExact.agda",
+      "consumer": "DASHI.Physics.YangMills.BalabanBetaDrivenCMP119Equation171FiniteVolumeExact",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanBetaDrivenCMP119Equation171FiniteVolumeExact.agda",
+      "output_tail": "scripts/run_agda29_parallel_check.sh: line 206: nix: command not found\n",
+      "removed_historical_modules": [
+        "DASHI.Physics.YangMills.BalabanBetaDrivenCMP119ResidualFamilyRound219Exact",
+        "DASHI.Physics.YangMills.BalabanFiniteVolumeReopeningPresentationRound283Exact"
+      ],
+      "removed_imports": [
+        {
+          "historical_module": "DASHI.Physics.YangMills.BalabanBetaDrivenCMP119ResidualFamilyRound219Exact",
+          "line": 12
+        },
+        {
+          "historical_module": "DASHI.Physics.YangMills.BalabanFiniteVolumeReopeningPresentationRound283Exact",
+          "line": 20
+        }
+      ],
+      "removed_line_count": 2,
+      "returncode": 127,
+      "source_sha256": "88f3d5508ea2f42146baf4186d2576584b67b9fde25211f690866feb2b7eb9c6",
+      "status": "probe-fail"
+    },
+    {
+      "authorization": "batch-evidence-only",
+      "batch_index": 1,
+      "batch_key": "e20b8c70ab25de12e57a6112366a5bd459df9c7dc0919ffd493e8d8dd47e6f10",
+      "command": "DASHI_NO_TMUX=1 AGDA_JOBS=1 DASHI_AGDA_RSS_LIMIT_MB=49152 scripts/run_agda29_parallel_check.sh DASHI/Physics/YangMills/BalabanBetaDrivenCMP119Equation171FiniteVolumeExact.agda",
+      "consumer": "DASHI.Physics.YangMills.BalabanBetaDrivenCMP119Equation171FiniteVolumeExact",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanBetaDrivenCMP119Equation171FiniteVolumeExact.agda",
+      "output_tail": "scripts/run_agda29_parallel_check.sh: line 206: nix: command not found\n",
+      "removed_historical_modules": [
+        "DASHI.Physics.YangMills.BalabanBetaDrivenCMP119ResidualFamilyRound219Exact"
+      ],
+      "removed_imports": [
+        {
+          "historical_module": "DASHI.Physics.YangMills.BalabanBetaDrivenCMP119ResidualFamilyRound219Exact",
+          "line": 12
+        }
+      ],
+      "removed_line_count": 1,
+      "returncode": 127,
+      "source_sha256": "88f3d5508ea2f42146baf4186d2576584b67b9fde25211f690866feb2b7eb9c6",
+      "status": "probe-fail"
+    },
+    {
+      "authorization": "batch-evidence-only",
+      "batch_index": 2,
+      "batch_key": "1d1b0e20e07e1e6eb73f1e0b91e4d074eeeb161b5723f0eeb77b9657385145fb",
+      "command": "DASHI_NO_TMUX=1 AGDA_JOBS=1 DASHI_AGDA_RSS_LIMIT_MB=49152 scripts/run_agda29_parallel_check.sh DASHI/Physics/YangMills/BalabanBetaDrivenCMP119Equation171FiniteVolumeExact.agda",
+      "consumer": "DASHI.Physics.YangMills.BalabanBetaDrivenCMP119Equation171FiniteVolumeExact",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanBetaDrivenCMP119Equation171FiniteVolumeExact.agda",
+      "output_tail": "scripts/run_agda29_parallel_check.sh: line 206: nix: command not found\n",
+      "removed_historical_modules": [
+        "DASHI.Physics.YangMills.BalabanFiniteVolumeReopeningPresentationRound283Exact"
+      ],
+      "removed_imports": [
+        {
+          "historical_module": "DASHI.Physics.YangMills.BalabanFiniteVolumeReopeningPresentationRound283Exact",
+          "line": 20
+        }
+      ],
+      "removed_line_count": 1,
+      "returncode": 127,
+      "source_sha256": "88f3d5508ea2f42146baf4186d2576584b67b9fde25211f690866feb2b7eb9c6",
+      "status": "probe-fail"
+    },
+    {
+      "authorization": "batch-evidence-only",
+      "batch_index": 0,
+      "batch_key": "2a89e710c2e6bf47f28a36b985807263e61965dfc6ffc2146077d764c47b60db",
+      "command": "DASHI_NO_TMUX=1 AGDA_JOBS=1 DASHI_AGDA_RSS_LIMIT_MB=49152 scripts/run_agda29_parallel_check.sh DASHI/Physics/YangMills/BalabanBetaDrivenCMP119Equation171StructuredFiniteVolumeExact.agda",
+      "consumer": "DASHI.Physics.YangMills.BalabanBetaDrivenCMP119Equation171StructuredFiniteVolumeExact",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanBetaDrivenCMP119Equation171StructuredFiniteVolumeExact.agda",
+      "output_tail": "scripts/run_agda29_parallel_check.sh: line 206: nix: command not found\n",
+      "removed_historical_modules": [
+        "DASHI.Physics.YangMills.BalabanBetaDrivenCMP119ResidualFamilyRound219Exact",
+        "DASHI.Physics.YangMills.BalabanFederbushRationalMatrixRealImageRound208Exact",
+        "DASHI.Physics.YangMills.BalabanFiniteVolumeReopeningPresentationRound283Exact"
+      ],
+      "removed_imports": [
+        {
+          "historical_module": "DASHI.Physics.YangMills.BalabanBetaDrivenCMP119ResidualFamilyRound219Exact",
+          "line": 12
+        },
+        {
+          "historical_module": "DASHI.Physics.YangMills.BalabanFederbushRationalMatrixRealImageRound208Exact",
+          "line": 17
+        },
+        {
+          "historical_module": "DASHI.Physics.YangMills.BalabanFiniteVolumeReopeningPresentationRound283Exact",
+          "line": 22
+        }
+      ],
+      "removed_line_count": 3,
+      "returncode": 127,
+      "source_sha256": "a8adae18a07ec1f6d39da050c1c46b8f4c7137b32562977d106d51fb6b592096",
+      "status": "probe-fail"
+    },
+    {
+      "authorization": "batch-evidence-only",
+      "batch_index": 1,
+      "batch_key": "e20b8c70ab25de12e57a6112366a5bd459df9c7dc0919ffd493e8d8dd47e6f10",
+      "command": "DASHI_NO_TMUX=1 AGDA_JOBS=1 DASHI_AGDA_RSS_LIMIT_MB=49152 scripts/run_agda29_parallel_check.sh DASHI/Physics/YangMills/BalabanBetaDrivenCMP119Equation171StructuredFiniteVolumeExact.agda",
+      "consumer": "DASHI.Physics.YangMills.BalabanBetaDrivenCMP119Equation171StructuredFiniteVolumeExact",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanBetaDrivenCMP119Equation171StructuredFiniteVolumeExact.agda",
+      "output_tail": "scripts/run_agda29_parallel_check.sh: line 206: nix: command not found\n",
+      "removed_historical_modules": [
+        "DASHI.Physics.YangMills.BalabanBetaDrivenCMP119ResidualFamilyRound219Exact"
+      ],
+      "removed_imports": [
+        {
+          "historical_module": "DASHI.Physics.YangMills.BalabanBetaDrivenCMP119ResidualFamilyRound219Exact",
+          "line": 12
+        }
+      ],
+      "removed_line_count": 1,
+      "returncode": 127,
+      "source_sha256": "a8adae18a07ec1f6d39da050c1c46b8f4c7137b32562977d106d51fb6b592096",
+      "status": "probe-fail"
+    },
+    {
+      "authorization": "batch-evidence-only",
+      "batch_index": 2,
+      "batch_key": "f2c174940b1fcfb9d443130834ca9ab87dd67629d9a6d7450d4d543406b57ab6",
+      "command": "DASHI_NO_TMUX=1 AGDA_JOBS=1 DASHI_AGDA_RSS_LIMIT_MB=49152 scripts/run_agda29_parallel_check.sh DASHI/Physics/YangMills/BalabanBetaDrivenCMP119Equation171StructuredFiniteVolumeExact.agda",
+      "consumer": "DASHI.Physics.YangMills.BalabanBetaDrivenCMP119Equation171StructuredFiniteVolumeExact",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanBetaDrivenCMP119Equation171StructuredFiniteVolumeExact.agda",
+      "output_tail": "scripts/run_agda29_parallel_check.sh: line 206: nix: command not found\n",
+      "removed_historical_modules": [
+        "DASHI.Physics.YangMills.BalabanFederbushRationalMatrixRealImageRound208Exact",
+        "DASHI.Physics.YangMills.BalabanFiniteVolumeReopeningPresentationRound283Exact"
+      ],
+      "removed_imports": [
+        {
+          "historical_module": "DASHI.Physics.YangMills.BalabanFederbushRationalMatrixRealImageRound208Exact",
+          "line": 17
+        },
+        {
+          "historical_module": "DASHI.Physics.YangMills.BalabanFiniteVolumeReopeningPresentationRound283Exact",
+          "line": 22
+        }
+      ],
+      "removed_line_count": 2,
+      "returncode": 127,
+      "source_sha256": "a8adae18a07ec1f6d39da050c1c46b8f4c7137b32562977d106d51fb6b592096",
+      "status": "probe-fail"
+    },
+    {
+      "authorization": "batch-evidence-only",
+      "batch_index": 3,
+      "batch_key": "4fac29afd8bee4d88ecd69e81bb116a581e32707e42cb899c8ab3ea6ab264d9f",
+      "command": "DASHI_NO_TMUX=1 AGDA_JOBS=1 DASHI_AGDA_RSS_LIMIT_MB=49152 scripts/run_agda29_parallel_check.sh DASHI/Physics/YangMills/BalabanBetaDrivenCMP119Equation171StructuredFiniteVolumeExact.agda",
+      "consumer": "DASHI.Physics.YangMills.BalabanBetaDrivenCMP119Equation171StructuredFiniteVolumeExact",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanBetaDrivenCMP119Equation171StructuredFiniteVolumeExact.agda",
+      "output_tail": "scripts/run_agda29_parallel_check.sh: line 206: nix: command not found\n",
+      "removed_historical_modules": [
+        "DASHI.Physics.YangMills.BalabanFederbushRationalMatrixRealImageRound208Exact"
+      ],
+      "removed_imports": [
+        {
+          "historical_module": "DASHI.Physics.YangMills.BalabanFederbushRationalMatrixRealImageRound208Exact",
+          "line": 17
+        }
+      ],
+      "removed_line_count": 1,
+      "returncode": 127,
+      "source_sha256": "a8adae18a07ec1f6d39da050c1c46b8f4c7137b32562977d106d51fb6b592096",
+      "status": "probe-fail"
+    },
+    {
+      "authorization": "none",
+      "consumer": "DASHI.Physics.YangMills.BalabanBetaDrivenCMP119Equation171StructuredFiniteVolumeExact",
+      "remaining_batch_count": 1,
+      "status": "probe-budget-exhausted"
+    },
+    {
+      "authorization": "batch-evidence-only",
+      "batch_index": 0,
+      "batch_key": "c3bfe78e6e1f6ddc3fc03958ef5c1d7a6391370ac9e4c3070e97a89f479cb66b",
+      "command": "DASHI_NO_TMUX=1 AGDA_JOBS=1 DASHI_AGDA_RSS_LIMIT_MB=49152 scripts/run_agda29_parallel_check.sh DASHI/Physics/YangMills/BalabanBetaDrivenCMP119FiniteDensityEvaluationExact.agda",
+      "consumer": "DASHI.Physics.YangMills.BalabanBetaDrivenCMP119FiniteDensityEvaluationExact",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanBetaDrivenCMP119FiniteDensityEvaluationExact.agda",
+      "output_tail": "scripts/run_agda29_parallel_check.sh: line 206: nix: command not found\n",
+      "removed_historical_modules": [
+        "DASHI.Physics.YangMills.BalabanBetaDrivenCMP119ResidualFamilyRound219Exact"
+      ],
+      "removed_imports": [
+        {
+          "historical_module": "DASHI.Physics.YangMills.BalabanBetaDrivenCMP119ResidualFamilyRound219Exact",
+          "line": 16
+        }
+      ],
+      "removed_line_count": 1,
+      "returncode": 127,
+      "source_sha256": "3a7328b29772d422a1614bc9ac282f90558450d1c97ee8c99d787c110486ddbf",
+      "status": "probe-fail"
+    }
+  ],
+  "schema_version": 2
+}

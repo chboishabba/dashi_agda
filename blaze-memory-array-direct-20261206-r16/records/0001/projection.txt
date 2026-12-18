@@ -1,0 +1,1 @@
+array:array scalar type; graph:block/loan/asm domain

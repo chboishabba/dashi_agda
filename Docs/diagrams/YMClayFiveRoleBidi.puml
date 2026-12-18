@@ -1,0 +1,110 @@
+@startuml
+title Yang--Mills five-role compiler and CSK10 bidi gate
+skinparam shadowing false
+skinparam defaultFontName sans-serif
+skinparam componentStyle rectangle
+skinparam backgroundColor transparent
+
+skinparam component {
+  BackgroundColor #F1F1F1
+  BorderColor #555555
+}
+
+skinparam rectangle {
+  BackgroundColor #F1F1F1
+  BorderColor #555555
+}
+
+component "Original Wilson family\nfinite measures and marks" as family
+component "CSK8--10 physical producer\ncomplete signed response E\nrelative to D=M+epsilon" as csk #FDE2E2
+component "P.33 true-score route\n||b_f||²/24 -> mᵀA†m\nrequires seam visibility" as score #E6F2FF
+component "Uniform feature route\ncommon net deltaG below signed reserve\nGram -> literal D, residuals paid" as feature #E6F2FF
+component "Signed Ward-frame route\nresponse² / probeVariance -> mᵀC†m\ncommon deltaG + same D budget" as ward #EAF7EA
+component "Uniform P33 route\ncommon deltaG below every local Hessian floor\nP33 bond -> literal D, residuals paid" as p33 #EAF7EA
+component "Uniform far-band route\ncommon deltaG below gain*kappa\nfar share -> literal D, residuals paid" as far #EAF7EA
+component "P33 Hessian -> constraint Gram\nshortcut rejected\n(kernel tangent can give m=0)" as reject #F8D7DA
+component "CSK10BidiIntermediate\nsame D, E, delta, residuals" as bidi #FFF2CC
+component "GB1 receiver\nslow witness E/D <= (1-v)^2/v + o(1)" as gb1
+component "Indexed GB1 receiver\ncommon v, rate residual, same D/E/delta\nconstructs an intermediate at every index" as gb1family #FFF2CC
+
+rectangle "T1  weak-coupling RG\nfinite family, positivity, gauge/locality" as t1 #E8F4E8
+rectangle "T2  cutoff-uniform physical mass gap\npositive Hamiltonian gap, no subgap pollution" as t2 #FDE2E2
+rectangle "T3  unified continuum\nsame measure -> Schwinger -> OS/Hamiltonian" as t3 #E8F4E8
+rectangle "T4  local fields / OPE / stress / Ward\nsame continuum family" as t4 #E8F4E8
+rectangle "T5  interacting nontriviality\nsame-limit non-Gaussian survival" as t5 #E8F4E8
+
+component "Clay evidence compiler\nall five roles on one Y, all compact-simple G" as clay #DDEBFF
+
+family --> csk : same finite Wilson object
+ csk --> score : literal seam mark / score covector
+score --> bidi : net floor (delta-r)D + paid residuals
+feature --> bidi : uniform feature route / same D
+ward --> bidi : indexed Ward route / same D
+p33 --> bidi : uniform P33 route / same D
+far --> bidi : uniform far-band route / same D
+reject ..> bidi : not a valid producer
+gb1 --> bidi : backward requirement
+gb1family --> bidi : family of same-witness intermediates
+bidi --> t2 : indexed contradiction / mass-gap input
+family --> t1 : ordered cutoff construction
+family --> t3 : continuum limit source
+t3 --> t4 : same continuum observables
+t3 --> t5 : same continuum measure
+t1 --> clay
+t2 --> clay
+t3 --> clay
+t4 --> clay
+t5 --> clay
+
+note right of csk
+  P0 unpaid weld:
+  identify the actual response E and
+  prove a uniform positive floor on
+  the literal moving normalization.
+end note
+
+note right of score
+  Valid candidate transport:
+  the true conditional score block
+  supplies m^T A-dagger m >= ||b_f||^2/24.
+  Still open: ||b_f||^2/24 >= (delta-r)D
+  for the literal moving witness.
+end note
+
+note right of ward
+  P.205--P.207 gives the actual
+  same-measure elementary-plaquette
+  Ward frame. The route is valid only
+  when the complete moving seam score
+  is in that span, one deltaG dominates
+  every index, and residuals are paid
+  relative to the same D=M+epsilon.
+end note
+
+note right of p33
+  Direct P33 transport is valid only after
+  one common deltaG dominates every local
+  floor and all moving/normalization/
+  asymptotic residuals are paid against it.
+  This is a family weld, not a physical proof.
+end note
+
+note right of far
+  TG142 supplies the crossing gain only
+  after a uniform same-witness far-band
+  share is proved. The common coefficient
+  is a route weld, not that physical share.
+end note
+
+note right of reject
+  P33 supplies a positive tangent Hessian,
+  but the tangent may lie in ker(L), so
+  m=Lh=0. It cannot be relabelled as
+  the CSK10 Gram reserve.
+end note
+
+note bottom of clay
+  The compiler is exact once T1--T5 are inhabited.
+  It does not manufacture the five physical inputs.
+end note
+@enduml

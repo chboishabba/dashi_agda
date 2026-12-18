@@ -1,0 +1,27 @@
+@startuml
+title Section 69 — short-query merge, ordinary work retained
+left to right direction
+skinparam componentStyle rectangle
+actor "Input stream" as Input
+rectangle "Actual merge query" {
+  component "Old B2 circuit\n+ prefix cursor\n+ incoming bits" as Query
+  component "Exact dyadic patch\ncheck gate budget" as Patch
+  component "Finite CEGIS\nretain counterexamples" as Loop
+  component "SAT synthesis\nshared gate choices" as Synth
+  component "SAT prefix verifier\nrange comparator + mismatch" as Verify
+  component "Original-source\nreopening" as Reopen
+}
+Input --> Query
+Query --> Patch
+Patch --> Reopen : within budget
+Patch --> Loop : refusal, not NO
+Loop --> Synth : sample constraints
+Synth --> Verify : candidate
+Verify --> Loop : actual mismatch
+Verify --> Reopen : no mismatch
+Synth --> Reopen : UNSAT on samples (NO)
+note bottom of Loop
+Every SAT call and failed candidate is work.
+No assumed unit-cost oracle or universal bound.
+end note
+@enduml

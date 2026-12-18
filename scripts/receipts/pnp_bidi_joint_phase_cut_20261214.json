@@ -1,0 +1,126 @@
+{
+  "sourceHead": "db2c8ba08376ae2297e66a1ccb9a145bb230bac7",
+  "sourceFingerprint": 2953556593,
+  "seed": 370,
+  "scope": "Container-local Python reference, original incidence, two retained63 origins; fixed node allowances not equal machine-time budgets. No full witness, kernel, native workstation, CI, merge, default or Clay claim.",
+  "origin": 117,
+  "exterior": 459,
+  "finalRuns": [
+    {
+      "mode": "path",
+      "status": "UNKNOWN",
+      "nodes": 10000,
+      "rounds": 10000,
+      "pathEdges": 1039188,
+      "branchOptions": 10145,
+      "refused": 9966,
+      "maxDepth": 43,
+      "seconds": 2.588164637999853
+    },
+    {
+      "mode": "joint",
+      "status": "UNKNOWN",
+      "nodes": 10000,
+      "rounds": 14899,
+      "pathEdges": 1249447,
+      "candidateChecks": 690444,
+      "excluded": 33253,
+      "branchOptions": 10146,
+      "refused": 9969,
+      "maxDepth": 41,
+      "sccVertices": 1103844,
+      "sccEdges": 2470295,
+      "sccUnions": 2319719,
+      "seconds": 6.4184887619999245
+    },
+    {
+      "mode": "pair-parallel",
+      "status": "UNKNOWN",
+      "nodes": 10000,
+      "rounds": 16105,
+      "pathEdges": 2000825,
+      "candidateChecks": 781604,
+      "excluded": 38540,
+      "branchOptions": 10136,
+      "refused": 9972,
+      "maxDepth": 38,
+      "pairChecks": 12844,
+      "pairExcluded": 16,
+      "extraPaths": 4803,
+      "parallelPaths": 583,
+      "sccVertices": 1296148,
+      "sccEdges": 2942466,
+      "sccUnions": 2565397,
+      "seconds": 9.958767434000038
+    },
+    {
+      "mode": "multi-parallel",
+      "status": "UNKNOWN",
+      "nodes": 10000,
+      "rounds": 16105,
+      "pathEdges": 2000825,
+      "candidateChecks": 781604,
+      "excluded": 38540,
+      "branchOptions": 10136,
+      "refused": 9972,
+      "maxDepth": 38,
+      "pairChecks": 12844,
+      "pairExcluded": 16,
+      "extraPaths": 4803,
+      "parallelPaths": 583,
+      "sccVertices": 1296148,
+      "sccEdges": 2942466,
+      "sccUnions": 2565397,
+      "transversalNodes": 2959,
+      "transversalChecks": 236547,
+      "transversalUnknown": 0,
+      "transversalExcluded": 0,
+      "seconds": 9.27424209999981
+    }
+  ],
+  "priorControls": {
+    "beforeParallel": {
+      "pairExcluded": 14,
+      "independentPartnerChecks": 19,
+      "transversalNodes": 59,
+      "transversalChecks": 24991,
+      "transversalExcluded": 0,
+      "scope": "Earlier configuration, not included in final matched totals"
+    },
+    "denseVsScc": {
+      "denseClosurePairs": 153986714,
+      "sccVertices": 1294006,
+      "sccEdges": 2937015,
+      "sccUnions": 2559821,
+      "sameCertificates": true,
+      "denseSeconds": 20.313213453000117,
+      "sccSeconds": 15.71679545500001,
+      "scope": "Earlier no-parallel configuration; wall times observational"
+    },
+    "directSAT": {
+      "rlimit": 10000000,
+      "status": "UNKNOWN",
+      "seconds": 18.83263556699967,
+      "scope": "Separate direct Z3 probe; joint attempt interrupted by outer time limit, no completed outcome"
+    }
+  },
+  "finalIndependentReplay": {
+    "verifiedScopedExclusions": 16,
+    "partnerChecks": 21,
+    "scope": "Supplied live-bank conditions verified, not entire upstream branch DAG; actual record files retained in local package"
+  },
+  "smallOracle": {
+    "sources": 300,
+    "subsets": 209808,
+    "oracleChecks": 1200,
+    "witnesses": 516,
+    "refusals": 684,
+    "zeroCaps": 1200,
+    "excluded": 393,
+    "pairExcluded": 84,
+    "transversalExcluded": 2,
+    "denseSccAgreementSources": 300
+  },
+  "C1": "OPEN",
+  "C2": "PARTIAL"
+}

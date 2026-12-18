@@ -1,0 +1,99 @@
+{
+  "scope": "PASSIVE_BOUNDARY_DIAGNOSTICS_NOT_EARTH_CONTROL",
+  "source": {
+    "doi": "10.1186/s40064-016-1742-3",
+    "table1": "PDF page 4",
+    "table2": "PDF page 10",
+    "profile_blob": "2c2a78dd99f18eec06f6d72725b488615eb585d9"
+  },
+  "local_blobs": {
+    "radial": "947909296e97cf900f271cee6aae61fe53a7d26d",
+    "differential": "3a86895999fd61ef5c841184eceaf5f4adda8efb",
+    "planar_donor": "c5b4e74f3766e04bb0814d138a25b5eaefd96e36",
+    "layer_donor": "698661913863b6363f729415fc8725c62c606887"
+  },
+  "radial": {
+    "cases": 27,
+    "steps_m": [
+      500,
+      250,
+      125
+    ],
+    "max_impedance_residual": 1.6601800160310997e-11,
+    "max_relative_attenuation_change_125m_six_benchmarks": 0.000843859055007723,
+    "max_250_to_125_relative_attenuation_change": 0.0000349864308966108,
+    "comparison": [
+      [
+        "median",
+        76,
+        1.1696937029910008,
+        1.17
+      ],
+      [
+        "median",
+        82,
+        1.2523440532111978,
+        1.25
+      ],
+      [
+        "day",
+        76,
+        0.7682599110268447,
+        1.31
+      ],
+      [
+        "day",
+        82,
+        0.8233906984721918,
+        1.38
+      ],
+      [
+        "night",
+        76,
+        0.7585229494521681,
+        1.02
+      ],
+      [
+        "night",
+        82,
+        0.807332013533188,
+        1.08
+      ]
+    ],
+    "verdict": "2/6 within 5%; curvature alone insufficient; local decaying top closure not full outgoing spherical condition"
+  },
+  "differential": {
+    "cases": 72,
+    "checks": 648,
+    "max_relative_work_error": 4.3445146866631736e-15,
+    "median_example": {
+      "f": 7.83,
+      "l": 1,
+      "step": 250,
+      "common_inward": [
+        0.06742888069075859,
+        1.2671533768703078
+      ],
+      "differential_inward": [
+        -0.0366883679827625,
+        1.1630361281967865
+      ],
+      "cross_work": -1.1997244961795492,
+      "scope": "equal Euclidean norm RMS electric traces, work per unit area for unit field norm, not equal incident source or available power"
+    }
+  },
+  "approximate_median_energy_decay_s": [
+    0.0758006602288878,
+    0.05396778914534233,
+    0.04256670972834547,
+    0.03514181574141626,
+    0.029858665464629855
+  ],
+  "natural_lightning_observation_sources": [
+    "10.1029/2012GL052765",
+    "10.1029/2012JA017567",
+    "10.1029/2006JA011887",
+    "10.5194/acp-24-8519-2024"
+  ],
+  "physical_admission": false
+}

@@ -1,0 +1,27 @@
+{
+  "source": "4f6f2da26ecd607ea2c7aec9d2a3a0657d3b1994",
+  "rows": [
+    {
+      "s": 0,
+      "states": 116,
+      "symbols": 53,
+      "checks": 18444,
+      "unknown": 3259
+    },
+    {
+      "s": 1,
+      "states": 117,
+      "symbols": 53,
+      "checks": 18603,
+      "unknown": 3415
+    },
+    {
+      "s": 2,
+      "states": 118,
+      "symbols": 53,
+      "checks": 18762,
+      "unknown": 3571
+    }
+  ],
+  "scope": "exhaustive local adapter fixture with two-state chain, not full composite audit"
+}

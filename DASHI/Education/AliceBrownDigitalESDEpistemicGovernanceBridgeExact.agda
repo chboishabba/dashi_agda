@@ -1,9 +1,11 @@
 module DASHI.Education.AliceBrownDigitalESDEpistemicGovernanceBridgeExact where
 
+open import Agda.Builtin.List using (List)
 open import Agda.Builtin.Bool using (Bool; false; true)
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import Data.Empty using (⊥)
 
+import DASHI.Biology.EducationCorpusSourceRegistry as Sources
 import DASHI.Biology.AliceBrownCorpusLoom as Loom
 import DASHI.Biology.StudentVoiceEpistemicAgencyBridge as Voice
 import DASHI.Biology.AliceBrownDiagnosisRepairSchedulerBidiExact as Diagnosis
@@ -114,3 +116,10 @@ canonicalAliceBrownRecursiveParetoBoundary :
   Recursive.AliceBrownRecursiveParetoBoundary
 canonicalAliceBrownRecursiveParetoBoundary =
   Recursive.canonicalAliceBrownRecursiveParetoBoundary
+
+
+-- The original governance bridge retains its historical canonical loom.
+-- The published source is reachable through that same loom's index.
+governanceCorpusPublicationIndex :
+  List Sources.PaperReference
+governanceCorpusPublicationIndex = Loom.corpusPublicationIndex

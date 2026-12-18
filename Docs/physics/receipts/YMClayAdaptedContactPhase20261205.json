@@ -1,0 +1,13 @@
+{
+  "entry": "7672a4b292ba7d8345b5aaf6b2de5fdadb66201c",
+  "scriptCommit": "136ce5ec1a953aa30df85e5e57048efc512618c5",
+  "scriptBlob": "7b264730a289606f78b217a4cb9986b2f5bf8c5c",
+  "contactProof": "197054e70383fad30eb7678a0a6bf4e4961d8ade",
+  "phaseProof": "d43e531b9323ba8be53cdb4ddcf9f56f62d49f53",
+  "command": "OPENBLAS_NUM_THREADS=1 timeout 90s python check_ym_adapted_contact_phase.py",
+  "exit": 0,
+  "assertions": 288,
+  "stdout": "288 exact assertions PASS",
+  "comparators": 16,
+  "scope": "Exact finite rational conditional projections and spectral moment comparators. No actual generated nonlinear Wilson integration, physical transfer, M48, kernel or CI."
+}

@@ -1,0 +1,82 @@
+{
+  "scope": "PUBLISHED_EVENT_SUMMARY_AND_EXACT_DISCRIMINATORS_NOT_RAW_EVENT_REPLAY",
+  "event": {
+    "doi": "10.5194/acp-24-8519-2024",
+    "date": "2021-09-25",
+    "orbit": 20239,
+    "altitude_km": 500,
+    "comparators": [
+      "2021-09-20",
+      "2021-10-15"
+    ],
+    "reported_band_Hz": [
+      6.34,
+      12.69,
+      18.07
+    ],
+    "reported_relative_increase_percent": [
+      300,
+      270,
+      130
+    ],
+    "reported_min_SNR_examples": [
+      1.9,
+      1.2
+    ],
+    "source_sections": [
+      "2",
+      "3",
+      "Data availability"
+    ],
+    "limits": "Reported band spectral energy, not signed Poynting, power delivered or isolated impulse recovery. Ongoing thunderstorm and moving observer confound time and space. Distinct epoch from 2017 EISCAT/IGRF reference."
+  },
+  "acquisition": [
+    {
+      "source": "CSES EFD and magnetometer",
+      "url": "https://leos.ac.cn",
+      "status": "registration required per paper; raw data not acquired"
+    },
+    {
+      "source": "USTC TLE catalog",
+      "doi": "10.12176/01.05.00070-V01",
+      "status": "DOI endpoint inaccessible via retrieval; not acquired"
+    },
+    {
+      "source": "USTC coordinated TLE observations",
+      "doi": "10.12176/01.05.00069-V01",
+      "status": "DOI endpoint inaccessible via retrieval; not acquired"
+    },
+    {
+      "source": "WWLLN",
+      "url": "https://wwlln.net/",
+      "status": "published data source identified; historical raw records not acquired"
+    }
+  ],
+  "clock": {
+    "instrument_source": "10.3390/instruments5010001",
+    "paper_approximate_ELF_sample_rate_Hz": 100,
+    "paper_interval_ms": 8,
+    "interval_implied_rate_Hz": 125,
+    "packet_samples": 256,
+    "conditional_bin_spacing_Hz": 0.48828125,
+    "paper_approximate_VLF_rate_Hz": 12000,
+    "paper_VLF_interval_us": 80,
+    "interval_implied_VLF_rate_Hz": 12500,
+    "gate": "verify exact product, sampling timestamps, instrument channel transfer functions and synchronization; ULF hardware band distinct from physical ELF label. No arbitrary FFT bin reinterpretation."
+  },
+  "existing_owners": {
+    "restored_cycle": "scripts/check_smith_filsinger_repeatable_cycle_replenishment.py",
+    "dual_source": "scripts/check_smith_filsinger_dual_source_exact.py",
+    "causal": "scripts/solar_earth_p0_causal.py"
+  },
+  "executed": {
+    "script": "scripts/check_natural_event_identifiability.py",
+    "blob": "20424817c87c69f8ad4c656e6dfabfbc293462c3",
+    "commit": "c4b12079208a6c6ecc60dc5d3c1ebfdc2bd42054",
+    "checks": 138,
+    "method": "local Python exact Fraction/SymPy; committed blob verified after whitespace reconciliation and rerun",
+    "CI": false,
+    "Agda": false
+  },
+  "physical_admission": false
+}

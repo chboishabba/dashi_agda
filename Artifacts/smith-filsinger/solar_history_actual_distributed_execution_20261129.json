@@ -1,0 +1,150 @@
+{
+  "date": "2026-11-29",
+  "classification": "ACTUAL_NORMALIZED_DISTRIBUTED_MODEL_EXECUTION__FIRST_SLAB_ONLY__NO_RETURN_CONTRACTION",
+  "scope": "Original 48-cell finite Whitney/Maxwell/material/mediator model reconstructed and evaluated in local Python with exact rational/SymPy checks and independent sampled numeric tangent.",
+  "geometry": {
+    "vertices": 18,
+    "edges": 72,
+    "faces": 104,
+    "tetrahedra": 48,
+    "material_trace_rank": 69,
+    "trace_obstruction": 3,
+    "enriched_rank": 72,
+    "material_kinetic_dimension": 147,
+    "physical_calibration": false
+  },
+  "loaded_model": {
+    "alpha": "1/2",
+    "high_receiver_R_approx": 86.670600963,
+    "low_receiver_R_approx": 1.06479925972,
+    "normalized_useful_power_each": "1",
+    "required_reaction_store_offset_approx": 68018.00828
+  },
+  "mediator": {
+    "cells": 48,
+    "tree_edges": 47,
+    "local_gram_reconstruction": "PASS",
+    "mean_transport": "PASS",
+    "arbitrary_state_energy_cancellation": "PASS",
+    "positive_store_sufficient_offset_approx": 68132.05871171414,
+    "real_physical_HF_law_admitted": false
+  },
+  "symbolic_geometry": {
+    "ambient_dim": 599,
+    "leaf_dim": 451,
+    "exact_left_inverse": "PASS",
+    "exact_tangency": [
+      "present",
+      "delay1",
+      "delay2"
+    ],
+    "residual": "exact zero",
+    "endpoint_cells_passed": 48,
+    "exact_algebraic_endpoint": true,
+    "rational_endpoint_ratio_majorant_approx": 38052.677644469346
+  },
+  "first_slab": {
+    "lo": "0",
+    "hi": "1/100",
+    "degree": 4,
+    "completed_real_cell_parts": 48,
+    "global_parts": 1,
+    "operator_shapes": [
+      [
+        599,
+        599
+      ],
+      [
+        599,
+        48
+      ],
+      [
+        599,
+        48
+      ],
+      [
+        48,
+        599
+      ]
+    ],
+    "nonzero_counts": [
+      22198,
+      188,
+      72,
+      192
+    ],
+    "certified_row_error_upper_approx": [
+      0.00047774880857116766,
+      2.5478751053409354e-18,
+      2.0057740190981832e-18,
+      3.290980655763602e-7
+    ],
+    "operator_coefficients": "exact rational polynomials and nonnegative outward error bounds",
+    "maxwell_material_core_dim": 323,
+    "core_weight": "diag(M,N,2H)",
+    "core_skew_exact": "PASS",
+    "core_skew_rechecked_local": {
+      "result": "PASS",
+      "dimension": 323,
+      "metric": "diag(M,N,2H)",
+      "symbolic_residual": "exact_zero",
+      "seconds": 7.4,
+      "global_partition_rational_enclosure_error_approx": 1.7098843015854286e-9,
+      "mode": "original normalized 48-cell checkpoint, real global-partition assembly, no synthetic substitute"
+    },
+    "computed_exact_coefficient_majorants": {
+      "method": "sparse cached exact Bernstein basis, signed infinity log norm",
+      "state_A_inf_upper_approx": 7852.649259215199,
+      "state_A_log_norm_upper_approx": 7852.649259215199,
+      "first_delay_B_inf_upper_approx": 203.17787270681677,
+      "second_delay_C_inf_upper_approx": 147.1041587478656,
+      "ratio_R_inf_upper_approx": 3.2744286029128267,
+      "elapsed_seconds": 2.66,
+      "interpretation": "Global ambient infinity logarithmic norm is strongly positive and too pessimistic for contraction; does NOT prove instability; signed/skew weighted geometry needed."
+    }
+  },
+  "sampled_independent_tangent": {
+    "checks": 12,
+    "passed": 12,
+    "clock_samples": [
+      "0",
+      "1/200",
+      "1/100"
+    ],
+    "operators": [
+      "present",
+      "delay1",
+      "delay2",
+      "ratio"
+    ],
+    "maximum_present_diff_approx": 0.0000020606180651441125,
+    "all_within_certified_polynomial_plus_numerical_allowance": true,
+    "kind": "sampled independent numerical cross-owner check, NOT a symbolic proof of RHS differentiation"
+  },
+  "provenance": {
+    "source_blobs": {
+      "solar_spherical_whitney": "3faf4f27b043936085465693f9d2a2d36b675a2d",
+      "solar_steelman_seven_edge": "5008ff23f66ec5a210256a996ba3f8e497e3604a",
+      "solar_steelman_material_metric": "c1329afadb6f8ea37f2cd2c9a964358f43e70595",
+      "solar_steelman_loaded_material": "e67a01c3cd5760ecfd94342c0db3e4dafeb9b878",
+      "solar_steelman_autonomous_mediator": "cdb9c59f2fa8978e6d7f4977367c8a46ffad85b1",
+      "matrix_enclosure_executed_equations": "ab89347b95ea25c011a9a76e1b6e0906a937f2e3"
+    },
+    "sha256": {
+      "seven": "75f72a5d0192c2afe8350d5c825cdf9ac300546e64143a5a771e4dce85602704",
+      "metric": "156ad9672a43d16da81bfdef2e6c4596042bd06d5614b48d519022aa4ef67c25",
+      "mediator": "9eedfc278d0e5578d08803af2ba0104211453d6e1baa22bbe412dae0ee948e74",
+      "first_slab_aggregate": "26b38d3af9a229961354b815a691a91303317db405444f2d8a20e13342f5f9d2",
+      "sample_parity_receipt": "c65edab239635f6bf6393d8e6ab3f60c7c578ea74e43501e090bd9ae5f8f536d"
+    }
+  },
+  "limitations": [
+    "Only first 0.01 of approximately 2pi, NOT continuous full-period return.",
+    "No complete trace-defect certificate, bounded finite-section power or strict contraction.",
+    "No nonlinear invariant neighbourhood or physical local HF constitutive law.",
+    "The exact Whitney-lift source in working container was transcribed rather than byte-identical to GitHub blob; its geometry was independently checked.",
+    "Sampled tangent parity is not a certified symbolic derivative-to-RHS identity.",
+    "Full-period slab growth naive expansion is prohibitively expensive; weighted metric / algebraic compressed cycle bound is outstanding."
+  ],
+  "status": "PARTIAL_GEOMETRY_AND_FIRST_SLAB_ACCEPTED_NOT_STABILITY"
+}

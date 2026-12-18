@@ -1,0 +1,49 @@
+{
+  "source": "a9a56c7c58f6e0797ba9e83769b33cb4d3aa6f04",
+  "rows": [
+    {
+      "k": 4,
+      "n": 36,
+      "work": 54916,
+      "negativeWork": 47942,
+      "localCases": 144,
+      "nonbinary": 16,
+      "pivots": 4,
+      "scope": 3,
+      "reversePivots": 4
+    },
+    {
+      "k": 8,
+      "n": 72,
+      "work": 208745,
+      "negativeWork": 186646,
+      "localCases": 288,
+      "nonbinary": 32,
+      "pivots": 8,
+      "scope": 4,
+      "reversePivots": 8
+    },
+    {
+      "k": 16,
+      "n": 144,
+      "work": 824072,
+      "negativeWork": 761786,
+      "localCases": 576,
+      "nonbinary": 64,
+      "pivots": 16,
+      "scope": 5,
+      "reversePivots": 16
+    },
+    {
+      "k": 32,
+      "n": 288,
+      "work": 3335751,
+      "negativeWork": 3194970,
+      "localCases": 1152,
+      "nonbinary": 128,
+      "pivots": 32,
+      "scope": 5,
+      "reversePivots": 32
+    }
+  ]
+}

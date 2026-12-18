@@ -74,11 +74,6 @@ compilePreferredDiagonalExpectationProducer :
   T5.PhysicalExpectationProducerData Measure Observable Scalar
 compilePreferredDiagonalExpectationProducer {thermodynamic = thermodynamic} inputs = record
   { thermodynamic = thermodynamic
-  ; diagonalMeasure = selectedFiniteVolumeSequence thermodynamic
-  ; diagonalMeasureDefinition = λ cutoff →
-      selectedFiniteVolumeSequence thermodynamic cutoff
-      ≡ T5.finiteVolumeMeasure thermodynamic cutoff
-          (T5.diagonalVolume thermodynamic cutoff)
   ; moments = moments inputs
   ; UniformlyIntegrable = UniformlyIntegrable inputs
   ; witnessImpliesUniformlyIntegrable = witnessImpliesUniformlyIntegrable inputs

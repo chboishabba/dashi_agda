@@ -1,0 +1,56 @@
+diff --git a/crates/blaze-machine/src/lease.rs b/crates/blaze-machine/src/lease.rs
+index 7b07cd8a1cd83da71d4eecb91aff6f7c61dd1b2e..24ff14cf8366bc9efe0e428bc98c91b6374b8694 100644
+--- a/crates/blaze-machine/src/lease.rs
++++ b/crates/blaze-machine/src/lease.rs
+@@ -74,6 +74,10 @@ impl<'io> LeasedBuf<'io> {
+         ReturnBuf { lease: self }
+     }
+ 
++    #[blaze::consumes]
++    #[inline]
++    pub fn discard(self) {}
++
+     #[cfg(test)]
+     #[inline]
+     pub(crate) const fn new_for_ring(
+@@ -267,7 +271,9 @@ impl<'io, A: Allocator> BufferRing<'io, A> {
+     ) -> Result<(), LeaseError> {
+         let lease = req.into_lease();
+         if lease.group != self.group || lease.buf_id.0 >= self.count {
+-            return Err(LeaseError::InvalidBufId { buf_id: lease.buf_id });
++            let buf_id = lease.buf_id;
++            lease.discard();
++            return Err(LeaseError::InvalidBufId { buf_id });
+         }
+         let idx = usize::from(lease.buf_id.0);
+         let word = idx / 64;
+@@ -275,12 +281,16 @@ impl<'io, A: Allocator> BufferRing<'io, A> {
+         let was_in_flight = (self.in_flight_bits[word] & bit) != 0;
+         if !was_in_flight {
+             if !plant.has(LeasePlant::SkipDoubleReturnCheck) {
+-                return Err(LeaseError::AlreadyReturned { buf_id: lease.buf_id });
++                let buf_id = lease.buf_id;
++                lease.discard();
++                return Err(LeaseError::AlreadyReturned { buf_id });
+             }
++            lease.discard();
+             return Ok(());
+         }
+         self.in_flight_bits[word] &= !bit;
+         self.outstanding = self.outstanding.saturating_sub(1);
++        lease.discard();
+         Ok(())
+     }
+ 
+diff --git a/crates/blaze-world/src/toolchain.rs b/crates/blaze-world/src/toolchain.rs
+index 965c1697b44cc4e5ac013254e05ebcae09c4305c..9f5e9f090f93cf715ee29d99717809e81b053379 100644
+--- a/crates/blaze-world/src/toolchain.rs
++++ b/crates/blaze-world/src/toolchain.rs
+@@ -44,6 +44,7 @@ const STD_SCRIPT_CFG: &[(&str, &[&str])] = &[
+     ("aarch64-apple-darwin", &["backtrace_in_libstd"]),
+     // build.rs:80 `println!("cargo:rustc-cfg=backtrace_in_libstd");`
+     ("aarch64-unknown-linux-gnu", &["backtrace_in_libstd"]),
++    ("x86_64-unknown-linux-gnu", &["backtrace_in_libstd"]),
+ ];
+ 
+ /// std's build-script cfg for `triple` ([`STD_SCRIPT_CFG`]); a target with no row is refused.

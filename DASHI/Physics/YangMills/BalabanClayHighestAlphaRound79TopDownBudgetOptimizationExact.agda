@@ -51,7 +51,6 @@ module DASHI.Physics.YangMills.BalabanClayHighestAlphaRound79TopDownBudgetOptimi
 open import Agda.Builtin.Nat using (Nat)
 
 open import DASHI.Physics.YangMills.CompactLieProofLevel
-import DASHI.Physics.YangMills.BalabanClayHighestAlphaRound78TopDownThreeAnalyticFrontierExact
 import DASHI.Physics.YangMills.BalabanTopDownPositiveCoercivityBudgetExact
 import DASHI.Physics.YangMills.BalabanTopDownOneLoopRemainderBudgetExact
 import DASHI.Physics.YangMills.BalabanCompactSimpleOneLoopRemainderBudgetExact

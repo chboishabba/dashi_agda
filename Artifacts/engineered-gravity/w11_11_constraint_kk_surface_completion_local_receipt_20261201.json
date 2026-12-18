@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-01",
+  "reference_head": "e8482596ae795f6a442254577e4bde41a172e455",
+  "checks": [
+    {
+      "path": "scripts/check_tov_constraint_kk_surface_completion.py",
+      "git_blob_sha1": "9040f5673d05a041bcc1eeceb1368852f8e5ebcd",
+      "sha256": "cf70efeea9cdee8f1e4d320e895e922782a5d79a8a8b4687aa25664231dca9ee",
+      "stdout_sha256": "fed1016c31ab7a58996af6d624d861331fbb7d7cbc3ba150ba33468337aad219",
+      "status": "PASS",
+      "exit_code": 0,
+      "local_replays": 2,
+      "timeout_seconds": 90
+    }
+  ],
+  "scope": "Three exact algebra groups. Actual local literal file twice run with identical output, git hash-object matches blob. Analytic nonlinear constraint IFT, ADM, York and isolated frozen spectral arguments not independently verified. No nonlinear constraint numerical solve, coupled spectral solve, formal kernel, or physical acceptance.",
+  "physical_paid": false
+}

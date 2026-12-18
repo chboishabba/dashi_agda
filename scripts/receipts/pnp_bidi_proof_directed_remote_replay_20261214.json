@@ -1,0 +1,133 @@
+{
+  "sourceHead": "0add74248a54c48896ef775c39009b88936beeb8",
+  "receiverHead": "8c4f5e2f9231aecfae781605fc1017cb40d450f5",
+  "scope": "Synthetic exhaustive oracle and independent remote set replay; actual proof receipts fetched from committed branch. Not native or kernel checked. Prior 31 retained; no full original source infeasibility or witness.",
+  "controls": {
+    "sources": 250,
+    "queries": 1000,
+    "subsets": 171008,
+    "cores": 770,
+    "excluded": 834,
+    "localProofNodes": 713,
+    "batchChecks": 1000,
+    "oracleWitnesses": 230
+  },
+  "remote": [
+    {
+      "seed": 369,
+      "independentAncestorNodes": 70262,
+      "priorRoots": 33,
+      "ancestorNew": [
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        116,
+        119,
+        120,
+        121
+      ],
+      "liftNew": [],
+      "completed": [
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243,
+        244
+      ],
+      "remaining": [
+        186,
+        245,
+        246,
+        247
+      ]
+    },
+    {
+      "seed": 370,
+      "independentAncestorNodes": 21037,
+      "priorRoots": 12,
+      "ancestorNew": [
+        102,
+        220
+      ],
+      "liftNew": [
+        51
+      ],
+      "completed": [
+        48,
+        49,
+        50,
+        51,
+        102,
+        103,
+        104,
+        105,
+        220,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226
+      ],
+      "remaining": [
+        52,
+        53,
+        54,
+        55,
+        56,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        227,
+        228,
+        229
+      ]
+    }
+  ]
+}

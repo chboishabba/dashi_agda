@@ -1,0 +1,28 @@
+{
+  "rpm_fit": [
+    "1/17500",
+    "-113/2100",
+    "48/49"
+  ],
+  "rf_fit": [
+    "1/5",
+    "-41/100",
+    "35/37"
+  ],
+  "endpoint_power": 1.354647580414682,
+  "conditional_null_min_power": 2.5884367011847544,
+  "quadratic_550_from_4000_percent": 0.0032140625,
+  "rf_endpoint_power": 2.5057788035425905,
+  "pressure_Pa": [
+    666.611937075,
+    1066.57909932
+  ],
+  "hydrostatic_3m_Pa": 35.30394,
+  "hypothetical_0p5pct_hydrostatic_change_Pa": 0.1765197,
+  "pressure_ratio": 3776.4166666666665,
+  "illustrative_force_N": 0.00196133,
+  "illustrative_effective_area_m2": 1.8388978381917012e-06,
+  "point_field_ratio_3m_0p1m": 0.0011111111111111111,
+  "static_null_ratio": 25000,
+  "raw_experimental_replay": false
+}

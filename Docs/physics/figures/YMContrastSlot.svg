@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="720" viewBox="0 0 1000 720" role="img" aria-labelledby="title desc">
+<title id="title">TG169 — commute the score through the original contrast before splitting</title>
+<desc id="desc">The first difference is a sum of aligned microscopic commutators. Moving an insertion along both second-difference placements leaves common terms proportional to the second difference and a short crossing region. A diagonal two-sector example shows why different occupation weights can still cause a signed response.</desc>
+<rect width="1000" height="720" fill="#f8fafc"/>
+<g font-family="DejaVu Sans,sans-serif" fill="#203949">
+<text x="32" y="40" font-size="25" font-weight="bold">TG169 — keep the contrast before moving the score</text>
+<text x="32" y="66" font-size="14">Original spatial restoration, fixed slice mark and the same periodic transfer.</text>
+<rect x="32" y="86" width="936" height="132" rx="10" fill="white" stroke="#cbd5e1"/>
+<text x="50" y="114" font-size="18" font-weight="bold">1. Differentiate the microscopic difference, not the raw mark</text>
+<rect x="58" y="135" width="240" height="45" rx="6" fill="#e3edf4" stroke="#63849b"/><text x="178" y="163" font-size="15" text-anchor="middle">H K − K H = C₁</text>
+<path d="M300 157 H355" stroke="#657b8b" stroke-width="2"/><path d="M355 152 L365 157 L355 162Z" fill="#657b8b"/>
+<rect x="366" y="135" width="562" height="45" rx="6" fill="#e2f1ee" stroke="#147d75"/><text x="647" y="163" font-size="15" text-anchor="middle">C₁′ = −(T C₁ + C₁ T)/2, since T and H commute</text>
+<text x="50" y="201" font-size="13">All b microscopic contributions align entry by entry. A partial sum cannot exceed the complete contrast norm.</text>
+<rect x="32" y="234" width="936" height="212" rx="10" fill="white" stroke="#cbd5e1"/>
+<text x="50" y="262" font-size="18" font-weight="bold">2. Follow the insertion through both second-difference placements</text>
+<text x="50" y="289" font-size="13">For a fixed microscopic contribution, the mark moves by b transfer steps.</text>
+<g stroke="#63849b" stroke-width="2" fill="#e3edf4">
+<rect x="160" y="308" width="758" height="22" rx="4"/><rect x="160" y="352" width="758" height="22" rx="4"/>
+</g>
+<g fill="#147d75"><rect x="370" y="302" width="18" height="34" rx="3"/><rect x="630" y="346" width="18" height="34" rx="3"/></g>
+<g fill="currentColor" font-size="11.5"><text x="53" y="323">First placement</text><text x="53" y="367">Second placement</text></g>
+<rect x="388" y="305" width="242" height="72" fill="#d97706" fill-opacity=".12" stroke="#b57d38" stroke-dasharray="4 3"/>
+<text x="509" y="398" text-anchor="middle" font-size="14" font-weight="bold" fill="#99611e">Crossing: insertion switches sides</text>
+<text x="50" y="424" font-size="13">Outside the union of crossings (2b−1 slots), each insertion acts on the second contrast itself.</text>
+<rect x="32" y="462" width="936" height="215" rx="10" fill="white" stroke="#cbd5e1"/>
+<text x="50" y="490" font-size="18" font-weight="bold">3. Relative bound and the surviving occupation response</text>
+<text x="50" y="520" font-size="15" fill="#147d75" font-weight="bold">Near-source ratio response ≤ M [4√2 n r + 4(2b−1)√(r(1+r/4))]</text>
+<text x="50" y="544" font-size="13">r = E/D, n = N/2. No raw mark norm or inverse D remains in this bound.</text>
+<g font-size="14"><rect x="55" y="566" width="260" height="61" rx="6" fill="#e3edf4" stroke="#63849b"/><text x="185" y="590" text-anchor="middle">Slow sector 1</text><text x="185" y="611" text-anchor="middle">relative energy δ, score 0</text><rect x="329" y="566" width="260" height="61" rx="6" fill="#fdf0de" stroke="#b57d38"/><text x="459" y="590" text-anchor="middle">Slow sector 2</text><text x="459" y="611" text-anchor="middle">relative energy 2δ, score 1</text><text x="610" y="590">Different occupations change r</text><text x="610" y="611">even without a contact commutator.</text></g>
+<text x="50" y="656" font-size="14" font-weight="bold" fill="#9a5028">Still needed: original Wilson signed occupation/crossing payment, and complementary source.</text>
+<text x="32" y="703" font-size="12" fill="#526579">Analytical diagram, not a simulation. The sector example is a finite positive-transfer control, not a Wilson model.</text>
+</g></svg>

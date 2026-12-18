@@ -1,0 +1,166 @@
+{
+  "seed": 370,
+  "fingerprint": 2953556593,
+  "scope": "Depth-scoped original exchange, no generator phase labels. Equal node caps, not equal all-in work.",
+  "results": [
+    {
+      "mode": "none",
+      "depth": 8,
+      "status": "REFUSED_AT_DEPTH",
+      "T": {
+        "nodes": 1093,
+        "choices": 26867,
+        "proofEdges": 8760,
+        "guards": 1093,
+        "exactHits": 0,
+        "guardHits": 0,
+        "guardChecks": 0,
+        "guardWords": 10308,
+        "maxDepth": 5,
+        "cap": 40000,
+        "depth": 8
+      },
+      "replay": {
+        "guards": 1093,
+        "edges": 8760
+      },
+      "root": {
+        "kind": "refused",
+        "id": 1092
+      },
+      "proofBytes": 660759
+    },
+    {
+      "mode": "exact",
+      "depth": 8,
+      "status": "REFUSED_AT_DEPTH",
+      "T": {
+        "nodes": 1093,
+        "choices": 26867,
+        "proofEdges": 8760,
+        "guards": 1093,
+        "exactHits": 0,
+        "guardHits": 0,
+        "guardChecks": 0,
+        "guardWords": 10308,
+        "maxDepth": 5,
+        "cap": 40000,
+        "depth": 8
+      },
+      "replay": {
+        "guards": 1093,
+        "edges": 8760
+      },
+      "root": {
+        "kind": "refused",
+        "id": 1092
+      },
+      "proofBytes": 660759
+    },
+    {
+      "mode": "guard",
+      "depth": 8,
+      "status": "REFUSED_AT_DEPTH",
+      "T": {
+        "nodes": 1073,
+        "choices": 25927,
+        "proofEdges": 8344,
+        "guards": 1041,
+        "exactHits": 0,
+        "guardHits": 32,
+        "guardChecks": 37009,
+        "guardWords": 10014,
+        "maxDepth": 5,
+        "cap": 40000,
+        "depth": 8
+      },
+      "replay": {
+        "guards": 1041,
+        "edges": 8344
+      },
+      "root": {
+        "kind": "refused",
+        "id": 1040
+      },
+      "proofBytes": 629178
+    },
+    {
+      "mode": "none",
+      "depth": 16,
+      "status": "UNKNOWN",
+      "T": {
+        "nodes": 30000,
+        "choices": 1507964,
+        "proofEdges": 240390,
+        "guards": 29991,
+        "exactHits": 0,
+        "guardHits": 0,
+        "guardChecks": 0,
+        "guardWords": 555279,
+        "maxDepth": 12,
+        "cap": 30000,
+        "depth": 16
+      },
+      "replay": {
+        "guards": 29991,
+        "edges": 240390
+      },
+      "root": {
+        "kind": "unknown"
+      },
+      "proofBytes": 23206492
+    },
+    {
+      "mode": "exact",
+      "depth": 16,
+      "status": "UNKNOWN",
+      "T": {
+        "nodes": 30000,
+        "choices": 1507964,
+        "proofEdges": 240390,
+        "guards": 29991,
+        "exactHits": 0,
+        "guardHits": 0,
+        "guardChecks": 0,
+        "guardWords": 555279,
+        "maxDepth": 12,
+        "cap": 30000,
+        "depth": 16
+      },
+      "replay": {
+        "guards": 29991,
+        "edges": 240390
+      },
+      "root": {
+        "kind": "unknown"
+      },
+      "proofBytes": 23206492
+    },
+    {
+      "mode": "guard",
+      "depth": 16,
+      "status": "UNKNOWN",
+      "T": {
+        "nodes": 30000,
+        "choices": 1486787,
+        "proofEdges": 228820,
+        "guards": 28545,
+        "exactHits": 0,
+        "guardHits": 1445,
+        "guardChecks": 7775781,
+        "guardWords": 535579,
+        "maxDepth": 12,
+        "cap": 30000,
+        "depth": 16
+      },
+      "replay": {
+        "guards": 28545,
+        "edges": 228820
+      },
+      "root": {
+        "kind": "unknown"
+      },
+      "proofBytes": 22020645
+    }
+  ]
+}

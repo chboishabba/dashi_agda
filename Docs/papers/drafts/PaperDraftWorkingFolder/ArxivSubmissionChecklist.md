@@ -1,5 +1,15 @@
 # Paper 1 arXiv Submission Checklist
 
+## Current 6 December 2026 gate
+
+The May tag, hashes, PDF, package and build receipts below are historical, not acceptance of the revised manuscript. The current Markdown, TeX, bibliography and metadata have changed. Before submission: rebuild the root-relative TeX and BibTeX from the exact revised head with all referenced figures; inspect output and citation warnings; regenerate the flattened source archive and its checksums; verify author identity, source declarations, and claim boundaries. No current PDF, archive, final submission or kernel receipt is claimed. The original author string remains unchanged pending confirmation.
+
+### Pinned local package builder
+
+Use the existing generator through `python scripts/check_manuscript_package.py --ref <commit> --out-dir <new-output-directory>` in a local repository with its Git objects and TeX/BibTeX installed. The tool stages pinned inputs, compares all six manifests byte-for-byte, builds the standalone directional paper, original root-relative manuscript and flattened manuscript, and only then creates a deterministic archive and JSON receipt. `--manifest-only` skips the builds. This route was tested with a synthetic Git fixture; actual historical-head build and visual review are still required. The standalone manuscript alone has a successful local build at source blob 193f8bf.
+
+## Historical 29 May candidate validation
+
 Date: 2026-05-29
 Owner note: Worker A6, package validation/prep only.
 Candidate source: `paper1-submission-candidate` tag (`1ef8e39`).

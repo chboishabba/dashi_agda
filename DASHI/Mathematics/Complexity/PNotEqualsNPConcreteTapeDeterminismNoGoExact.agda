@@ -57,17 +57,17 @@ boolEqualSound {true} {true} proof = refl
 boolEnumeration :
   Local.FiniteEnumeration Bool
 boolEnumeration = record
-  { Local.values =
+  { values =
       false ∷ true ∷ []
-  ; Local.occurs =
+  ; occurs =
       λ value → ⊤
-  ; Local.complete =
+  ; complete =
       λ value → tt
-  ; Local.decideEqual =
+  ; decideEqual =
       boolEqual
-  ; Local.decideEqualRefl =
+  ; decideEqualRefl =
       boolEqualRefl
-  ; Local.decideEqualSound =
+  ; decideEqualSound =
       boolEqualSound
   }
 
@@ -98,21 +98,21 @@ secondRule =
 conflictingMachine :
   Local.ConcreteTapeMachine
 conflictingMachine = record
-  { Local.State =
+  { State =
       Bool
-  ; Local.Symbol =
+  ; Symbol =
       Bool
-  ; Local.finiteState =
+  ; finiteState =
       boolEnumeration
-  ; Local.finiteSymbol =
+  ; finiteSymbol =
       boolEnumeration
-  ; Local.blank =
+  ; blank =
       false
-  ; Local.initialState =
+  ; initialState =
       false
-  ; Local.acceptingState =
+  ; acceptingState =
       true
-  ; Local.rules =
+  ; rules =
       firstRule ∷ secondRule ∷ []
   }
 
@@ -187,8 +187,7 @@ conflictingMachineIsNotDispatchUnique unique =
       firstRule ≡ secondRule →
       Local.targetState firstRule
       ≡ Local.targetState secondRule
-    congruenceTarget refl =
-      refl
+    congruenceTarget ()
 
 ------------------------------------------------------------------------
 -- Research consequence.

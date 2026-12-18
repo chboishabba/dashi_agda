@@ -1,0 +1,78 @@
+{
+  "codes": 242,
+  "mutants": 85,
+  "rows": [
+    {
+      "n": 1,
+      "s": 0,
+      "functions": 3,
+      "hits": 1,
+      "variables": 25,
+      "clauses": 68
+    },
+    {
+      "n": 1,
+      "s": 1,
+      "functions": 4,
+      "hits": 2,
+      "variables": 61,
+      "clauses": 152
+    },
+    {
+      "n": 1,
+      "s": 2,
+      "functions": 4,
+      "hits": 2,
+      "variables": 110,
+      "clauses": 272
+    },
+    {
+      "n": 2,
+      "s": 0,
+      "functions": 4,
+      "hits": 0,
+      "variables": 81,
+      "clauses": 236
+    },
+    {
+      "n": 2,
+      "s": 1,
+      "functions": 16,
+      "hits": 8,
+      "variables": 146,
+      "clauses": 404
+    },
+    {
+      "n": 2,
+      "s": 2,
+      "functions": 16,
+      "hits": 8,
+      "variables": 248,
+      "clauses": 680
+    },
+    {
+      "n": 3,
+      "s": 0,
+      "functions": 5,
+      "hits": 0,
+      "variables": 198,
+      "clauses": 584
+    },
+    {
+      "n": 3,
+      "s": 1,
+      "functions": 38,
+      "hits": 0,
+      "variables": 352,
+      "clauses": 1016
+    },
+    {
+      "n": 3,
+      "s": 2,
+      "functions": 152,
+      "hits": 64,
+      "variables": 554,
+      "clauses": 1592
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 630" width="980" height="630" role="img" aria-labelledby="title desc">
+<title id="title">Direct terminal test: the Gaussian reference does not supply a Wilson mass gap</title>
+<desc id="desc">On the same aspect-ratio torus, six first-shell momenta give twelve transverse real modes per colour. The colour-singlet projection retains 78 two-quantum states. The exact reference partition deficit exceeds the existing sufficient threshold, so the actual nonlinear Wilson pressure must differ by a finite signed amount.</desc>
+<rect width="980" height="630" fill="#f8fafc"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#173245">
+<text x="30" y="39" font-size="23" font-weight="bold">Terminal physical test: retain the nonlinear Wilson correction</text>
+<text x="30" y="65" font-size="14">Same spatial torus for both time periods. Gaussian transverse reference only; not a Wilson simulation.</text>
+<rect x="30" y="85" width="920" height="168" rx="9" fill="white" stroke="#cbd5e1"/>
+<text x="49" y="112" font-size="17" font-weight="bold">1. The colour-neutral reference still contains low-energy excitations</text>
+<g stroke="#60819b" stroke-width="2" fill="#e3edf4"><rect x="58" y="136" width="218" height="62" rx="5"/><rect x="380" y="136" width="218" height="62" rx="5"/><rect x="702" y="136" width="218" height="62" rx="5"/></g>
+<g font-size="14" text-anchor="middle"><text x="167" y="160" font-weight="bold">Six unit momenta</text><text x="167" y="180">± each spatial axis</text><text x="489" y="160" font-weight="bold">12 transverse modes</text><text x="489" y="180">2 polarizations each</text><text x="811" y="160" font-weight="bold">78 singlet pairs</text><text x="811" y="180">Colour dot products</text></g>
+<g stroke="#60819b" stroke-width="2" fill="#60819b"><path d="M276 167 H366"/><path d="M366 162 L376 167 L366 172Z"/><path d="M598 167 H688"/><path d="M688 162 L698 167 L688 172Z"/></g>
+<text x="49" y="229" font-size="13">These states survive linear gauge reduction and global colour-singlet projection; their dimensionless energy is at most 2π.</text>
+<rect x="30" y="270" width="920" height="197" rx="9" fill="white" stroke="#cbd5e1"/>
+<text x="49" y="298" font-size="17" font-weight="bold">2. Certified reference deficit, compared on a logarithmic scale</text>
+<g stroke="#d4dde4" stroke-width="1"><path d="M320 315 V433 M432 315 V433 M544 315 V433 M656 315 V433 M768 315 V433 M880 315 V433"/></g>
+<g font-size="12" text-anchor="middle"><text x="320" y="448">0.0001</text><text x="432" y="448">0.001</text><text x="544" y="448">0.01</text><text x="656" y="448">0.1</text><text x="768" y="448">1</text><text x="880" y="448">10</text></g>
+<g font-size="13"><text x="49" y="331">Existing sufficient threshold</text><text x="49" y="373">Global colour-singlet reference</text><text x="49" y="415">Unprojected transverse reference</text></g>
+<rect x="320" y="317" width="43.4" height="17" rx="3" fill="#58788d"/><rect x="320" y="359" width="456.5" height="17" rx="3" fill="#b5762c"/><rect x="320" y="401" width="533.8" height="17" rx="3" fill="#b5762c"/>
+<g font-size="13" font-weight="bold"><text x="371" y="331">0.000244</text><text x="784" y="373">1.191004</text><text x="862" y="415">5.829790</text></g>
+<rect x="30" y="483" width="920" height="113" rx="9" fill="white" stroke="#cbd5e1"/>
+<text x="49" y="511" font-size="17" font-weight="bold">3. Actual remaining physical payment</text>
+<text x="49" y="536" font-size="14">For the singlet reference, the signed nonlinear difference must remove more than 1.19075</text>
+<text x="49" y="556" font-size="14">from the matched two-period log-partition deficit. Bulk normalization cancels exactly.</text>
+<text x="49" y="581" font-size="14" font-weight="bold" fill="#99511f">This requirement is quantified, not proved for the original Wilson law. B2/L5 remains open.</text>
+<text x="30" y="617" font-size="11" fill="#526579">TG170 • exact rational enclosures on the massless free reference, not physical Wilson data.</text>
+</g></svg>

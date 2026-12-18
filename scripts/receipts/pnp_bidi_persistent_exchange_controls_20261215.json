@@ -1,0 +1,15 @@
+{
+  "sources": 350,
+  "subsets": 730744,
+  "comparisons": 2800,
+  "guards": 2479,
+  "edges": 3622,
+  "exactHits": 256,
+  "guardHits": 20,
+  "imports": 663,
+  "eligibleImports": 511,
+  "importHits": 250,
+  "tamperRejected": 1,
+  "backjumps": 0,
+  "zeroCaps": 350
+}

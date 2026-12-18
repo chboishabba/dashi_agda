@@ -1,0 +1,678 @@
+{
+  "nodes": {
+    "A.H": {
+      "deps": [],
+      "lane": "atomic",
+      "owner": "scripts/check_hopf369_br225_229_endpoint_welds.py",
+      "status": "executed_finite"
+    },
+    "A.endpoint": {
+      "deps": [
+        "A.literal"
+      ],
+      "endpoint": true,
+      "lane": "atomic",
+      "owner": "original H/He source, BR886",
+      "status": "held",
+      "unpaid": "BR300 execution, independent original physical interaction and calibration"
+    },
+    "A.inverse": {
+      "deps": [
+        "A.H"
+      ],
+      "lane": "atomic",
+      "owner": "scripts/check_hopf369_br275_atomic_marked.py",
+      "status": "executed_finite"
+    },
+    "A.literal": {
+      "deps": [
+        "A.inverse"
+      ],
+      "lane": "atomic",
+      "owner": "scripts/check_hopf369_br300_literal_atomic.py",
+      "status": "written_unrun"
+    },
+    "G3.endpoint": {
+      "deps": [
+        "G3.native"
+      ],
+      "endpoint": true,
+      "lane": "g3",
+      "owner": "original G3 Einstein vacuum",
+      "status": "held",
+      "unpaid": "Native proof, constraint propagation, continuation and exterior"
+    },
+    "G3.majorant": {
+      "deps": [],
+      "lane": "g3",
+      "owner": "scripts/check_hopf369_br281_uniform_analytic.py",
+      "status": "executed_finite"
+    },
+    "G3.native": {
+      "deps": [
+        "G3.majorant"
+      ],
+      "lane": "g3",
+      "owner": "G3 complex tube local CK argument, roadmap sections 77/85",
+      "status": "written_unrun"
+    },
+    "G4.data": {
+      "deps": [],
+      "lane": "g4",
+      "owner": "scripts/check_hopf369_br295_cmc_lift.py",
+      "status": "executed_finite"
+    },
+    "G4.endpoint": {
+      "deps": [
+        "G4.propagation"
+      ],
+      "endpoint": true,
+      "lane": "g4",
+      "owner": "original coupled Einstein RMHD",
+      "status": "held",
+      "unpaid": "Convergent source-preserving Einstein-RMHD trajectory and continuum certification"
+    },
+    "G4.history": {
+      "deps": [
+        "G4.data"
+      ],
+      "lane": "g4",
+      "owner": "scripts/check_hopf369_br302_boundary.py",
+      "status": "executed_finite"
+    },
+    "G4.maxwellSAT": {
+      "deps": [
+        "G4.sbp"
+      ],
+      "lane": "g4",
+      "owner": "scripts/check_hopf369_br311_maxwell_sbp_sat.py",
+      "status": "executed_finite"
+    },
+    "G4.propagation": {
+      "deps": [
+        "G4.midpointSAT",
+        "G4.reflectingDivCurl",
+        "G4.anisotropicCharacteristic",
+        "G4.exactProjectionWitness",
+        "G4.exactReservoirExchange",
+        "T.source",
+        "G4.allGridTraceFormula",
+        "G4.originalInductionSource",
+        "G4.generalSubsidiary",
+        "G4.conditionalCauchy",
+        "G4.transparentTrace",
+        "G4.originalTraceCompiler",
+        "G4.quantitativeContinuation",
+        "G4.fullConstraintSBP",
+        "G4.principalRefinement"
+      ],
+      "lane": "g4",
+      "owner": "BR305 sourced subsidiary and BR297 independent temporal jets",
+      "status": "held",
+      "unpaid": "Original continuum Cauchy injection and transparent interior trace argument written §98; native/analytic review, actual convergent source history and quantitative causal domain, independent physical exterior/constitutive source for stronger endpoint remain."
+    },
+    "G4.sbp": {
+      "deps": [
+        "G4.history"
+      ],
+      "lane": "g4",
+      "owner": "scripts/check_hopf369_br310_sbp_source_boundary.py",
+      "status": "executed_finite"
+    },
+    "H.cube": {
+      "deps": [],
+      "lane": "hyperfabric",
+      "owner": "DASHI/Core/GovernedIndexedResidualCubeExact.agda",
+      "status": "accepted_source"
+    },
+    "H.endpoint": {
+      "deps": [
+        "H.native"
+      ],
+      "endpoint": true,
+      "lane": "hyperfabric",
+      "owner": "BR145 original tidal readout and source index",
+      "status": "held",
+      "unpaid": "Kernel proof and genuine physical tidal observation/source attachment"
+    },
+    "H.native": {
+      "deps": [
+        "H.snapshot"
+      ],
+      "lane": "hyperfabric",
+      "owner": "DASHI/Physics/Foundations/Hopf369MarkedHistoryResidualExact.agda",
+      "status": "written_unrun"
+    },
+    "H.snapshot": {
+      "deps": [
+        "H.cube"
+      ],
+      "lane": "hyperfabric",
+      "owner": "scripts/check_hopf369_br301_snapshot.py",
+      "status": "executed_finite"
+    },
+    "M.endpoint": {
+      "deps": [
+        "M.packet"
+      ],
+      "endpoint": true,
+      "lane": "monster",
+      "owner": "Candidate PR #1545/#1250 (literal ownership audit pending) source trace-character and original FLM",
+      "status": "held",
+      "unpaid": "Authenticated cover class map, coherent scalar cochain, source 12+78 and VOA/FLM identification"
+    },
+    "M.packet": {
+      "deps": [
+        "M.source"
+      ],
+      "lane": "monster",
+      "owner": "Candidate PR #1545/#1250 (literal ownership audit pending) actual mmgroup source receipts",
+      "status": "held",
+      "unpaid": "Pinned MM modular frames, characteristic-zero columns and literal source words"
+    },
+    "M.source": {
+      "deps": [],
+      "lane": "monster",
+      "owner": "Candidate PR #1545/#1250 (literal ownership audit pending) cyclotomic rank/projector and quotient centralizer",
+      "status": "written_unrun"
+    },
+    "P.BN": {
+      "deps": [],
+      "lane": "periodic",
+      "owner": "scripts/check_hopf369_p0bn.py",
+      "status": "conditional",
+      "unpaid": "Original BN scalar existence and representative beyond interval barrier"
+    },
+    "P.corner": {
+      "deps": [
+        "P.BN"
+      ],
+      "lane": "periodic",
+      "owner": "scripts/check_hopf369_br84_bn_wall_corner.py",
+      "status": "executed_finite"
+    },
+    "P.endpoint": {
+      "deps": [
+        "P.time"
+      ],
+      "endpoint": true,
+      "lane": "periodic",
+      "owner": "original BN/P0 wall programme",
+      "status": "held",
+      "unpaid": "Nonlinear bulk/wall existence, variable-coefficient glancing estimate and physical exterior"
+    },
+    "P.normal": {
+      "deps": [
+        "P.corner"
+      ],
+      "lane": "periodic",
+      "owner": "scripts/check_hopf369_br307_wall_jet_transport.py",
+      "status": "executed_finite"
+    },
+    "P.time": {
+      "deps": [
+        "P.normal"
+      ],
+      "lane": "periodic",
+      "owner": "BR282 canonical time jet inverse",
+      "status": "held",
+      "unpaid": "Actually generated mixed wall time jets, source PDE and corner admissibility"
+    },
+    "T.adjoint": {
+      "deps": [],
+      "lane": "material",
+      "owner": "scripts/check_hopf369_br279_nodal_adjoint.py",
+      "status": "executed_finite"
+    },
+    "T.endpoint": {
+      "deps": [
+        "T.source"
+      ],
+      "endpoint": true,
+      "lane": "material",
+      "owner": "BR285 reciprocal material programme",
+      "status": "held",
+      "unpaid": "Physical constitutive calibration and source-coupled energy stable metric trajectory"
+    },
+    "T.source": {
+      "deps": [
+        "T.thermo",
+        "T.sourcePortDemand",
+        "T.symmetricStressInverse",
+        "T.physicalTraceIntertwiner",
+        "T.fullMaxwellAction",
+        "G4.originalStressSplit"
+      ],
+      "lane": "material",
+      "owner": "original BR241 material action",
+      "status": "held",
+      "unpaid": "Physical surface action, genuine heat/momentum/current and matched conservation; BR241 synthetic bath is not authenticated. Do not force a physical bath for weak-null numerical periods."
+    },
+    "T.thermo": {
+      "deps": [
+        "T.adjoint"
+      ],
+      "lane": "material",
+      "owner": "scripts/check_hopf369_br308_material_stress_exchange.py",
+      "status": "executed_finite"
+    },
+    "G4.conformalSAT": {
+      "lane": "g4",
+      "status": "executed_finite",
+      "deps": [
+        "G4.maxwellSAT"
+      ],
+      "owner": "scripts/check_hopf369_br312_conformal_adm_sbp.py"
+    },
+    "G4.midpointSAT": {
+      "lane": "g4",
+      "status": "executed_finite",
+      "deps": [
+        "G4.conformalSAT"
+      ],
+      "owner": "scripts/check_hopf369_br313_midpoint_conformal_sbp.py"
+    },
+    "G4.reflectingDivCurl": {
+      "lane": "g4",
+      "status": "executed_finite",
+      "deps": [
+        "G4.conformalSAT"
+      ],
+      "owner": "scripts/check_hopf369_br314_reflecting_divcurl.py"
+    },
+    "G4.anisotropicCharacteristic": {
+      "lane": "g4",
+      "status": "executed_finite",
+      "deps": [
+        "G4.conformalSAT"
+      ],
+      "owner": "scripts/check_hopf369_br315_spd_adm_characteristic.py"
+    },
+    "G4.globalDivfreeProjection": {
+      "lane": "g4",
+      "status": "executed_finite",
+      "deps": [
+        "G4.midpointSAT"
+      ],
+      "owner": "scripts/check_hopf369_br316_divfree_energy_projection.py"
+    },
+    "G4.exactProjectionWitness": {
+      "lane": "g4",
+      "status": "executed_finite",
+      "deps": [
+        "G4.globalDivfreeProjection"
+      ],
+      "owner": "scripts/check_hopf369_br317_exact_projection_lemma.py"
+    },
+    "G4.localCurlDamping": {
+      "lane": "g4",
+      "status": "executed_finite",
+      "deps": [
+        "G4.reflectingDivCurl",
+        "G4.anisotropicCharacteristic"
+      ],
+      "owner": "scripts/check_hopf369_br318_local_curl_boundary.py"
+    },
+    "G4.harmonicObstruction": {
+      "lane": "g4",
+      "status": "executed_finite",
+      "deps": [
+        "G4.localCurlDamping"
+      ],
+      "owner": "scripts/check_hopf369_br319_harmonic_cokernel.py"
+    },
+    "G4.signedHarmonicPorts": {
+      "lane": "g4",
+      "status": "executed_finite",
+      "deps": [
+        "G4.harmonicObstruction",
+        "G4.globalDivfreeProjection"
+      ],
+      "owner": "scripts/check_hopf369_br320_curl_harmonic_split.py"
+    },
+    "G4.dynamicalHarmonicPorts": {
+      "lane": "g4",
+      "status": "executed_finite",
+      "deps": [
+        "G4.signedHarmonicPorts",
+        "G4.localCurlDamping"
+      ],
+      "owner": "scripts/check_hopf369_br321_harmonic_energy_ports.py"
+    },
+    "G4.exactPortEnergy": {
+      "lane": "g4",
+      "status": "executed_finite",
+      "deps": [
+        "G4.dynamicalHarmonicPorts"
+      ],
+      "owner": "scripts/check_hopf369_br322_exact_port_lemma.py"
+    },
+    "G4.drivenReservoir": {
+      "lane": "g4",
+      "status": "executed_finite",
+      "deps": [
+        "G4.dynamicalHarmonicPorts"
+      ],
+      "owner": "scripts/check_hopf369_br323_driven_reservoir.py"
+    },
+    "G4.exactReservoirExchange": {
+      "lane": "g4",
+      "status": "executed_finite",
+      "deps": [
+        "G4.drivenReservoir",
+        "G4.exactPortEnergy"
+      ],
+      "owner": "scripts/check_hopf369_br324_reservoir_certificate.py"
+    },
+    "T.ADMStress": {
+      "lane": "material",
+      "status": "executed_finite",
+      "deps": [
+        "G4.data"
+      ],
+      "owner": "scripts/check_hopf369_br325_adm_port_stress.py"
+    },
+    "T.sourcePortDemand": {
+      "lane": "material",
+      "status": "executed_finite",
+      "deps": [
+        "T.ADMStress",
+        "G4.exactReservoirExchange"
+      ],
+      "owner": "scripts/check_hopf369_br326_source_admission.py"
+    },
+    "T.symmetricStressInverse": {
+      "lane": "material",
+      "status": "executed_finite",
+      "deps": [
+        "T.ADMStress"
+      ],
+      "owner": "scripts/check_hopf369_br327_stress_inverse.py"
+    },
+    "T.movingWorldtube": {
+      "lane": "material",
+      "status": "executed_finite",
+      "deps": [
+        "T.ADMStress",
+        "T.symmetricStressInverse"
+      ],
+      "owner": "scripts/check_hopf369_br328_moving_worldtube_exact.py"
+    },
+    "T.sixFacePacket": {
+      "lane": "material",
+      "status": "executed_finite",
+      "deps": [
+        "T.movingWorldtube"
+      ],
+      "owner": "scripts/check_hopf369_br329_full_face_packet.py"
+    },
+    "G4.parityTrace": {
+      "lane": "g4",
+      "status": "executed_finite",
+      "deps": [
+        "G4.signedHarmonicPorts"
+      ],
+      "owner": "scripts/check_hopf369_br330_parity_trace.py"
+    },
+    "G4.bidirectionalFaceTrace": {
+      "lane": "g4",
+      "status": "executed_finite",
+      "deps": [
+        "G4.parityTrace",
+        "T.sixFacePacket"
+      ],
+      "owner": "scripts/check_hopf369_br331_full_trace_bidirectional.py"
+    },
+    "G4.allGridTraceFormula": {
+      "lane": "g4",
+      "status": "executed_finite",
+      "deps": [
+        "G4.bidirectionalFaceTrace"
+      ],
+      "owner": "scripts/check_hopf369_br332_universal_parity_proof.py"
+    },
+    "T.physicalTraceIntertwiner": {
+      "lane": "material",
+      "status": "held",
+      "deps": [
+        "G4.allGridTraceFormula",
+        "T.sixFacePacket",
+        "T.sourcePortDemand",
+        "G4.originalInductionSource"
+      ],
+      "owner": "BR283 physical normal source, BR232 RMHD material primitive, BR50 moving-wall conormal",
+      "unpaid": "Derive source-identical physical characteristic and constitutive boundary; BR333 classifies BR319 weak-null numerical periods, so no forced stress-to-oscillatory-mode map. Independently authenticate any physical harmonic observation and retain actual induction/stress, divergence and signed residual."
+    },
+    "G4.continuumHarmonicChart": {
+      "lane": "g4",
+      "status": "written_unrun",
+      "deps": [
+        "G4.allGridTraceFormula"
+      ],
+      "owner": "scripts/check_hopf369_br333_335_source_hodge.py --part continuum"
+    },
+    "G4.fullHodgeBIDI": {
+      "lane": "g4",
+      "status": "written_unrun",
+      "deps": [
+        "G4.continuumHarmonicChart"
+      ],
+      "owner": "scripts/check_hopf369_br333_335_source_hodge.py --part finite"
+    },
+    "G4.originalInductionSource": {
+      "lane": "g4",
+      "status": "written_unrun",
+      "deps": [
+        "G4.fullHodgeBIDI",
+        "T.sixFacePacket",
+        "G4.history"
+      ],
+      "owner": "scripts/check_hopf369_br333_335_source_hodge.py --part original"
+    },
+    "T.fullMaxwellAction": {
+      "lane": "material",
+      "status": "written_unrun",
+      "deps": [
+        "T.ADMStress"
+      ],
+      "owner": "scripts/check_hopf369_br336_339_action_boundary.py --part action"
+    },
+    "G4.originalStressSplit": {
+      "lane": "g4",
+      "status": "written_unrun",
+      "deps": [
+        "G4.originalInductionSource",
+        "T.fullMaxwellAction"
+      ],
+      "owner": "scripts/check_hopf369_br336_339_action_boundary.py --part source"
+    },
+    "G4.movingLightCone": {
+      "lane": "g4",
+      "status": "written_unrun",
+      "deps": [
+        "G4.originalStressSplit",
+        "G4.anisotropicCharacteristic"
+      ],
+      "owner": "scripts/check_hopf369_br336_339_action_boundary.py --part source"
+    },
+    "G4.generalSubsidiary": {
+      "lane": "g4",
+      "status": "written_unrun",
+      "deps": [
+        "G4.movingLightCone"
+      ],
+      "owner": "scripts/check_hopf369_br336_339_action_boundary.py --part ward"
+    },
+    "G4.stiffRestPencil": {
+      "lane": "g4",
+      "status": "written_unrun",
+      "deps": [
+        "G4.originalStressSplit"
+      ],
+      "owner": "scripts/check_hopf369_br340_343_stiff_pencil.py --part exact"
+    },
+    "G4.boostedPencil": {
+      "lane": "g4",
+      "status": "written_unrun",
+      "deps": [
+        "G4.stiffRestPencil",
+        "G4.movingLightCone"
+      ],
+      "owner": "scripts/check_hopf369_br340_343_stiff_pencil.py --part controls"
+    },
+    "G4.originalPencil": {
+      "lane": "g4",
+      "status": "written_unrun",
+      "deps": [
+        "G4.boostedPencil"
+      ],
+      "owner": "scripts/check_hopf369_br340_343_stiff_pencil.py --part original"
+    },
+    "G4.conditionalCauchy": {
+      "lane": "g4",
+      "status": "conditional",
+      "deps": [
+        "G4.originalPencil",
+        "G4.generalSubsidiary"
+      ],
+      "owner": "roadmap §97 BR343",
+      "unpaid": "Exact compatible original continuum data, actual local domain/exterior and boundary/corner estimates; native proof and continuation"
+    },
+    "G4.continuumInitial": {
+      "lane": "g4",
+      "deps": [
+        "G4.data"
+      ],
+      "owner": "scripts/check_hopf369_br344_347_continuum_trace.py --part initial; roadmap §98",
+      "status": "written_unrun"
+    },
+    "G4.transparentTrace": {
+      "lane": "g4",
+      "deps": [
+        "G4.continuumInitial",
+        "G4.conditionalCauchy"
+      ],
+      "owner": "roadmap §98; scripts/check_hopf369_br344_347_continuum_trace.py --part controls",
+      "status": "conditional",
+      "unpaid": "Original local Cauchy proof acceptance, actual evolved source trace and quantitative causal domain"
+    },
+    "G4.tangentialInduction": {
+      "lane": "g4",
+      "deps": [
+        "G4.originalInductionSource"
+      ],
+      "owner": "scripts/check_hopf369_br344_347_continuum_trace.py --part gauss",
+      "status": "written_unrun"
+    },
+    "G4.originalTraceCompiler": {
+      "lane": "g4",
+      "deps": [
+        "G4.originalPencil",
+        "G4.tangentialInduction"
+      ],
+      "owner": "scripts/check_hopf369_br344_347_continuum_trace.py --part source",
+      "status": "written_unrun"
+    },
+    "G4.originalEvolutionCampaign": {
+      "lane": "g4",
+      "deps": [
+        "G4.originalTraceCompiler",
+        "G4.continuumInitial"
+      ],
+      "owner": "scripts/check_hopf369_br348_351_refinement.py --part space",
+      "status": "written_unrun"
+    },
+    "G4.independentRefinement": {
+      "lane": "g4",
+      "deps": [
+        "G4.originalEvolutionCampaign"
+      ],
+      "owner": "scripts/check_hopf369_br348_351_refinement.py --part time/collar/elliptic",
+      "status": "written_unrun"
+    },
+    "G4.quantitativeContinuation": {
+      "lane": "g4",
+      "deps": [
+        "G4.transparentTrace",
+        "G4.independentRefinement"
+      ],
+      "owner": "roadmap §99 BR351",
+      "status": "conditional",
+      "unpaid": "Actual Sobolev/coefficient bounds and stable discretization convergence, original numerical receipt"
+    },
+    "G4.symmetricSBP": {
+      "lane": "g4",
+      "deps": [
+        "G4.originalPencil",
+        "G4.sbp"
+      ],
+      "owner": "scripts/check_hopf369_br352_355_symmetric_sbp.py --part original",
+      "status": "written_unrun"
+    },
+    "G4.principalMidpoint": {
+      "lane": "g4",
+      "deps": [
+        "G4.symmetricSBP",
+        "G4.midpointSAT"
+      ],
+      "owner": "scripts/check_hopf369_br352_355_symmetric_sbp.py --part constant",
+      "status": "written_unrun"
+    },
+    "G4.principalRefinement": {
+      "lane": "g4",
+      "deps": [
+        "G4.principalMidpoint"
+      ],
+      "owner": "scripts/check_hopf369_br352_355_symmetric_sbp.py --part convergence",
+      "status": "written_unrun"
+    },
+    "G4.fullConstraintSBP": {
+      "lane": "g4",
+      "deps": [
+        "G4.principalMidpoint",
+        "G4.originalInductionSource",
+        "G4.coordinateCurlDamping",
+        "G4.metricTangentIdentities",
+        "G4.metricWavePrincipal"
+      ],
+      "owner": "roadmap §100",
+      "status": "held",
+      "unpaid": "Fixed-metric coordinate tangent and additive curl damping written; actual metric Q_g, chart time connection, full lower-order coupled tangent, physical constraint-compatible bulk and boundary, nonlinear energy/consistency still required."
+    },
+    "G4.coordinateTangent": {
+      "lane": "g4",
+      "deps": [
+        "G4.originalPencil",
+        "G4.originalInductionSource"
+      ],
+      "owner": "scripts/check_hopf369_br356_359_coordinate_tangent.py --part source",
+      "status": "written_unrun"
+    },
+    "G4.coordinateCurlDamping": {
+      "lane": "g4",
+      "deps": [
+        "G4.coordinateTangent",
+        "G4.localCurlDamping"
+      ],
+      "owner": "scripts/check_hopf369_br356_359_coordinate_tangent.py --part source",
+      "status": "written_unrun"
+    },
+    "G4.metricTangentIdentities": {
+      "lane": "g4",
+      "deps": [
+        "G4.originalStressSplit"
+      ],
+      "owner": "scripts/check_hopf369_br356_359_coordinate_tangent.py --part metric",
+      "status": "written_unrun"
+    },
+    "G4.metricWavePrincipal": {
+      "lane": "g4",
+      "deps": [
+        "G4.generalSubsidiary"
+      ],
+      "owner": "scripts/check_hopf369_br356_359_coordinate_tangent.py --part wave",
+      "status": "written_unrun"
+    }
+  },
+  "schema": "hopf369.proof-dependency.v1"
+}

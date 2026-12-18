@@ -1,0 +1,28 @@
+{
+  "date": "2026-11-30",
+  "reference_head": "16fb059066da455f76be77f1ae06b5c2d5c94fd8",
+  "cut": "W10/W11 nonlinear graph and analytic vacuum trace",
+  "local_replays_each": 2,
+  "timeout_seconds": 90,
+  "checks": [
+    {
+      "path": "scripts/check_tov_common_nonlinear_graph_energy.py",
+      "git_blob_sha1": "a842b1f00c8cfea008abebfd02655bf5d57f5c5c",
+      "sha256": "d6f829fc38d2b7e71188df9ddc44e694f4382f201450dbe526ee45efb43cfa55",
+      "stdout_sha256": "ca3b80e7d33175d0d0edcf117fc8dd9b8829c90f0032f571ddda5124dcbf10dd",
+      "status": "PASS",
+      "exit_code": 0
+    },
+    {
+      "path": "scripts/check_tov_analytic_vacuum_trace_range.py",
+      "git_blob_sha1": "e5a0a865e1b104b70af3e5749f1b0de4ccf00ed2",
+      "sha256": "a8de2aba2e25e81ecf46f68517f5644dcd53cd6c45081a8eae554ad10b4278f5",
+      "stdout_sha256": "680ca1fcb41182eab995ab2d88ad317ca8796bc6c2e931ccaf671b9d750bbabc",
+      "status": "PASS",
+      "exit_code": 0
+    }
+  ],
+  "source_custody": "Local git hash-object matched both uploaded blobs before commit. One formatting mismatch on W11 intermediate blob was corrected; only matching blob registered.",
+  "scope": "Six diagnostic groups of symbolic identities/model obstruction; written analytic and a priori arguments not independently formal checked, no global nonlinear trajectory, full aggregate or native F8. 36 original physical obligations preserved.",
+  "physical_paid": false
+}

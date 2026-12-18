@@ -1,0 +1,7 @@
+{
+  "source": "6108e22aa5c1e0376870fd55b005e962bd1783b0",
+  "reads": 9,
+  "checks": 90,
+  "refused": 5,
+  "scope": "finite table shape only; shared SAT correctness not established"
+}

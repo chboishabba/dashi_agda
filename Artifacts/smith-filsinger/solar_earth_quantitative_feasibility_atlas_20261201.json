@@ -1,0 +1,266 @@
+{
+  "status": "RECEIPT_ARITHMETIC_AND_CONDITIONAL_SCALAR_MODEL_SOURCE_WRITTEN",
+  "source_head": "f9c36ad113cf933535d16247f30433982b51a6d6",
+  "input_blobs": {
+    "solar_original_data_receipt_20261126.json": "59da4f2401858e3a08057a47d8a33fd6b4bdee14",
+    "solar_ground_p1_receipt_20261125.json": "d37b38d7bbb5baf1d328e9d5f78bd1b4a13df6e0",
+    "solar_si_covariance_receipt_20261126.json": "44d7508f74010144217aa82077d1cf5df48b7e88",
+    "solar_incident_port_replay_20261126.json": "beda2c089fdce7e93b93664e3fb07e2529604e33"
+  },
+  "execution": "Arithmetic on existing committed receipt values performed in connector JavaScript; no new physical-model, local Python, CI or kernel execution.",
+  "natural": {
+    "simulation_doi": "10.1029/2025GL118532",
+    "period_rows": [
+      {
+        "period_s": 50,
+        "natural_drive_Hz": 0.02,
+        "alfven_GW": 1.0502156300211043,
+        "quasistatic_GW": 7.001684991825153
+      },
+      {
+        "period_s": 100,
+        "natural_drive_Hz": 0.01,
+        "alfven_GW": 4.0064187960791875,
+        "quasistatic_GW": 7.144325144208468
+      },
+      {
+        "period_s": 200,
+        "natural_drive_Hz": 0.005,
+        "alfven_GW": 5.614449936095215,
+        "quasistatic_GW": 8.107237110958106
+      },
+      {
+        "period_s": 300,
+        "natural_drive_Hz": 0.0033333333333333335,
+        "alfven_GW": 4.718154471011989,
+        "quasistatic_GW": 13.280516005748545
+      },
+      {
+        "period_s": 500,
+        "natural_drive_Hz": 0.002,
+        "alfven_GW": 2.5622712130267677,
+        "quasistatic_GW": 8.64544100871631
+      },
+      {
+        "period_s": 1000,
+        "natural_drive_Hz": 0.001,
+        "alfven_GW": 1.489869849869266,
+        "quasistatic_GW": 6.296220440957162
+      },
+      {
+        "period_s": null,
+        "natural_drive_Hz": null,
+        "alfven_GW": 0.00044634069201534063,
+        "quasistatic_GW": 6.189617591027246
+      }
+    ],
+    "conductance_rows": [
+      {
+        "pedersen_S": 3,
+        "alfven_GW": 6.561084810974287,
+        "quasistatic_GW": 8.043491419729088
+      },
+      {
+        "pedersen_S": 5,
+        "alfven_GW": 5.614449936095215,
+        "quasistatic_GW": 8.107237110958106
+      },
+      {
+        "pedersen_S": 10,
+        "alfven_GW": 4.671236904926804,
+        "quasistatic_GW": 7.826604996151381
+      },
+      {
+        "pedersen_S": 20,
+        "alfven_GW": 4.1320686022203414,
+        "quasistatic_GW": 7.325664396673518
+      }
+    ],
+    "candidate": {
+      "baseline_S": 5,
+      "target_S": 3,
+      "conductance_relative_change": -0.4,
+      "alfven_delta_GW": 0.9466348748790718,
+      "alfven_relative_delta": 0.1686068779050233,
+      "quasistatic_delta_GW": -0.06374569122901796,
+      "sum_diagnostic_delta_GW": 0.8828891836500539
+    },
+    "baseline_peak_equivalent_area_m2": 3770915849773.715,
+    "area_scope": "Map integral/peak diagnostic; not an excitation footprint or physical effective aperture. Native map quadrature not authenticated."
+  },
+  "observation": {
+    "eiscat_doi": "10.1029/2024JA032633",
+    "duration_s": 8100,
+    "joule_J": 12400000000000,
+    "friction_J": 7300000000000,
+    "ionization_J": 8700000000000,
+    "joule_mean_W": 1530864197.5308642,
+    "friction_mean_W": 901234567.9012346,
+    "ionization_mean_W": 1074074074.074074,
+    "scope": "Extrapolated event dissipation; Joule and friction alternative EM estimators, not additive. Different event from Lin."
+  },
+  "extraction": {
+    "planar_rows": [
+      {
+        "wavelength_km": 100,
+        "load_W_per_1kW": 0.0000014400136460999704,
+        "pointwise_outer_W_per_1kW": 0.00002958307345988702,
+        "restricted_comparator_headroom_W_per_1kW": 0.0000011491857675171256
+      },
+      {
+        "wavelength_km": 1000,
+        "load_W_per_1kW": 0.8178690516654994,
+        "pointwise_outer_W_per_1kW": 1.099622316885473,
+        "restricted_comparator_headroom_W_per_1kW": 0.5870842624547755
+      },
+      {
+        "wavelength_km": 10000,
+        "load_W_per_1kW": 1.3412297344961808,
+        "pointwise_outer_W_per_1kW": 1.6085035272565231,
+        "restricted_comparator_headroom_W_per_1kW": 0.9422299802385873
+      }
+    ],
+    "planar_maximum": {
+      "f_Hz": 0.05,
+      "lambda_km": 10000,
+      "Pedersen_S": 3,
+      "Hall_S": 5,
+      "soil_S_m": 0.001,
+      "load_fraction": 0.022087688661131706,
+      "delta_natural_fraction": 0.02443231733074356,
+      "incremental_control_budget_fraction": 0.01543752545720391,
+      "conjugate_match_fraction": 0.02587465796597705
+    },
+    "planar_max_W_per_1kW": 22.087688661131708,
+    "spherical_best": {
+      "f": 3.915,
+      "area": 1000000,
+      "aspect": 1,
+      "angle_deg": 90,
+      "fixed_W": 3.924072919643929e-8,
+      "causal_W": 4.228984808556015e-8,
+      "full_W": 4.3510040327626636e-8,
+      "budget_W": 3.0491188891208573e-9
+    },
+    "spherical_best_gain": {
+      "f": 0.05,
+      "area": 1000000,
+      "aspect": 1.618033988749895,
+      "angle_deg": 90,
+      "fixed_W": 2.6505809436718446e-8,
+      "causal_W": 3.548523734274204e-8,
+      "full_W": 3.688887982111395e-8,
+      "budget_W": 8.979427906023592e-9,
+      "access_delta_W": -3.2321463283579988e-9,
+      "loss_delta_W": -1.2211574307308126e-8,
+      "switch_budget_J": 8.979427906023594e-8
+    },
+    "scope": "Independent normalized surrogate cases. Never scale simulated global hemispheric deposition with these local/geometry-specific fractions."
+  },
+  "recovery": {
+    "ideal_schedule_advantage": 0.08650893801572282,
+    "no_recovery_net": -0.03454998335164574,
+    "source_off_optimized_net": -0.05184638584996264,
+    "scope": "Synthetic normalized schedule only, not SI or strongest passive comparator."
+  },
+  "physical": {
+    "required_atmospheric_profile": null,
+    "excitation_frequency_Hz": null,
+    "excitation_area_m2": null,
+    "excitation_cost_W": null,
+    "terminal_useful_W": null,
+    "net_advantage_W": null,
+    "status": "UNIDENTIFIED_SAME_SOURCE_LOADED_ACTUATOR_COMPARISON",
+    "lower_positive_capture_certified": false
+  },
+  "conditional_scalar": {
+    "description": "Fixed common real effective source d, a>0, unavoidable loss b>=0, sheet g>=0, ideal independently matched direct shunt load L. Pmax=d²/[4(a+b+g)].",
+    "fixture": {
+      "d": 2,
+      "a": 1,
+      "b": 1,
+      "g_passive": 5,
+      "g_active": 3,
+      "passive_max": "1/7",
+      "active_max": "1/5",
+      "gross_headroom": "2/35",
+      "scope": "dimensionless conditional algebra, not a fit to Lin"
+    }
+  },
+  "same_incident_planar_state_comparison": {
+    "status": "CONDITIONAL_NUMERICAL_REEVALUATION",
+    "execution": "Independent JavaScript translation of donor 2x2 operator, 5 S candidate agrees with committed prior result; not Python execution, not certified rounded outer.",
+    "source_blob": "eda42de59671800c5601c8ade4a534feaf1fe6e7",
+    "conditions": {
+      "natural_drive_Hz": 0.005,
+      "hall_S": 5,
+      "soil_S_m": 0.01,
+      "altitude_m": 110000,
+      "alfven_speed_m_s": 1000000,
+      "source": "same fixed upper incident TM mode, 1 kW normalization only"
+    },
+    "rows": [
+      {
+        "wavelength_km": 100,
+        "passive": {
+          "pedersen_S": 5,
+          "rank_one_candidate_W_per_kW": 0.0000014400136460999704,
+          "full_pointwise_outer_W_per_kW": 0.000029583073459889106,
+          "ledger_relative_residual": -5.063805863351619e-14
+        },
+        "active": {
+          "pedersen_S": 3,
+          "rank_one_candidate_W_per_kW": 0.0000033572817053501237,
+          "full_pointwise_outer_W_per_kW": 0.00006897067278835655,
+          "ledger_relative_residual": -2.756169667932054e-15
+        },
+        "gross_advantage_interval_W_per_kW": [
+          -0.000026225791754538983,
+          0.00006753065914225658
+        ],
+        "ideal_full_matching_gain_W_per_kW": 0.000039387599328467437
+      },
+      {
+        "wavelength_km": 1000,
+        "passive": {
+          "pedersen_S": 5,
+          "rank_one_candidate_W_per_kW": 0.8178690516654992,
+          "full_pointwise_outer_W_per_kW": 1.0996223168854729,
+          "ledger_relative_residual": 5.2999251786146785e-17
+        },
+        "active": {
+          "pedersen_S": 3,
+          "rank_one_candidate_W_per_kW": 1.906060614620273,
+          "full_pointwise_outer_W_per_kW": 2.5621947412854396,
+          "ledger_relative_residual": -1.411496782787868e-16
+        },
+        "gross_advantage_interval_W_per_kW": [
+          0.8064382977348001,
+          1.7443256896199404
+        ],
+        "ideal_full_matching_gain_W_per_kW": 1.4625724243999667
+      },
+      {
+        "wavelength_km": 10000,
+        "passive": {
+          "pedersen_S": 5,
+          "rank_one_candidate_W_per_kW": 1.3412297344961803,
+          "full_pointwise_outer_W_per_kW": 1.6085035272592143,
+          "ledger_relative_residual": 5.0410599385281e-17
+        },
+        "active": {
+          "pedersen_S": 3,
+          "rank_one_candidate_W_per_kW": 3.124944670209505,
+          "full_pointwise_outer_W_per_kW": 3.7469529301596554,
+          "ledger_relative_residual": -2.528704661056258e-16
+        },
+        "gross_advantage_interval_W_per_kW": [
+          1.5164411429502906,
+          2.405723195663475
+        ],
+        "ideal_full_matching_gain_W_per_kW": 2.138449402900441
+      }
+    ],
+    "scope": "Rank-one resistive candidate lower, unrestricted pointwise matching relaxed upper; not broadband hardware. Difference intervals conditional on numerical surrogate, no atmospheric cost and no upstream load feedback. Same boundary fixed incident, NOT same exterior solar forcing."
+  }
+}

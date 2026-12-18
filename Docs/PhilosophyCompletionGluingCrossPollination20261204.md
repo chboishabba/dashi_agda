@@ -1,0 +1,104 @@
+# Completion, many-sidedness, determinate negation and paid acquisition
+
+**4 December 2026 — comparative extension of the existing DASHI philosophy corpus.** Source-written, not kernel-accepted. The supplied historical comparison is retained in substance below, integrated with the existing owners rather than treated as the origin of DASHI. The application to complexity theory is a modern methodological reconstruction, not a claim that an ancient school anticipated P versus NP.
+
+## 1. Attribution and historical layers
+
+Follow [SourceAttributionPolicy](SourceAttributionPolicy.md), [DialecticOriginSourceAtlasExact](../DASHI/Core/DialecticOriginSourceAtlasExact.agda), [DASHIDialecticGenealogyAttributionCorrectionExact](../DASHI/Culture/DASHIDialecticGenealogyAttributionCorrectionExact.agda) and [DialecticPluralismRepresentationSourceAtlasExact](../DASHI/Culture/DialecticPluralismRepresentationSourceAtlasExact.agda). Keep distinct: historical primary authors and traditions; translators, scholars and access carriers; user-reported bottom-up genealogy (nongin, screen splitting, observer nesting, remainder, discussion, Philosophy Tube, spiral-development material and cultural transmission); JMD/meta-introspector supplied Symposium/Republic and SOLFUNMEME constructions; their DASHI reconstruction; and this new comparative extension. In particular, do not retroactively ascribe DASHI's native trialectic synthesis to Hegel, Jain authors, Žižek, or JMD; conversely do not claim DASHI originated JMD's supplied work. Retain the existing historical chronology and evidence limits; this branch is not an audit of first implementation dates or private conversations.
+
+## 2. Greek: inquiry, potentiality, analysis and construction
+
+- **Plato, Meno 80d–86c, 97e–98a** ([dialogue access](https://adfonteslibrary.org/work-plato-meno), [secondary commentary](https://iep.utm.edu/meno-2/)): inquiry into what is not already known, geometrical elicitation, right opinion versus explained knowledge. Do not read recollection as a SAT algorithm. The existing JMD-sourced [Symposium philosophy bridge](../DASHI/Philosophy/PlatoSymposiumPhilosophyBridgeCompletionExact.agda) already separates seeking/lack, opinion/ignorance, role authority, ascent shape and meaning. Meno adds the operational question: who supplies each question, and at what cost? A witness may exist, while its discovery remains unpaid.
+- **Aristotle, Metaphysics Θ.9, 1051a21–33** ([primary work in translation](https://classics.mit.edu/Aristotle/metaphysics.9.ix.html)) considers discovery by actualizing geometrical divisions. **Posterior Analytics I.2** ([secondary scholarship](https://plato.stanford.edu/entries/aristotle-logic/)) distinguishes knowledge of the cause and demonstration. Map potentiality/actuality/form/demonstration to inhabited carrier/recovered witness/compatibility geometry/proof of correctness and cost only as a DASHI analogy. Distinguish an extensional function, literal compiled program, execution receipt and accepted theorem.
+- **Pappus, Collection VII** ([translated passage](https://mathshistory.st-andrews.ac.uk/Extras/Pappus_analysis_synthesis/)): assume the sought result, trace the causes or antecedents backwards, then synthesize forwards. A backwards necessary condition is not automatically sufficient. Use existing PartialTranslation/AtlasCompatibilityLaws, exact reverse reopening and consumer-specific factorisation; a reverse proof must supply the missing antecedent, not label it a constructor.
+- **Archimedes, The Method, introduction** ([translated extract](https://mathshistory.st-andrews.ac.uk/Extras/Archimedes_The_Method/)): mechanical investigation reveals candidate geometric relationships, then demonstration separately establishes them. The signed defect identity E(y)+make=E(x)+break is an example of a modern balance law. Local nonmonotonic moves are legitimate; the whole trajectory including discovery and rejected probes must be charged. Experiments, simulations and finite fixtures are discovery instruments, not universal proofs.
+
+## 3. Vedic and classical Indian sources: retain different traditions
+
+- **Śulbasūtras** ([MacTutor historical account](https://mathshistory.st-andrews.ac.uk/HistTopics/Indian_sulbasutras/)): altar construction transforms shape while preserving required area; distinguish exact from approximate constructions. Modern application: preserve the actual consumer (e.g. existence of a witness plus affordable recovery), not necessarily all assignments or all source coordinates. For another consumer such as counting, this weaker quotient may fail.
+- **Nyāya** ([Epistemology in Classical Indian Philosophy](https://plato.stanford.edu/entries/epistemology-india/), [Logic in Classical Indian Philosophy](https://plato.stanford.edu/entries/logic-India/)): pramāṇa, inference and dependable concomitance (vyāpti); tarka probes a supposition and its consequences, not a standalone proof of one's favoured alternative. A hidden enabling condition may explain why all successful instances possessed an affordable admission. Distinguish Nyāya's use of tarka from its use by particular Jain authors. Test for hidden conditions by comparing success and refusal on literal original carriers, not by inventing reasons after observing results.
+- **Ṛgveda 10.129 (Nāsadīya), especially v.7** ([Sanskrit/interpretation carrier](https://vedshala.org/rigveda/10/129)): the hymn raises a question about ultimate knowledge of origins. It does not supply a formal undecidability theorem; keep epistemic suspension distinct from negative proof.
+- **Jain sources are not Vedic, and Buddhist catuṣkoṭi is not the Jain sevenfold doctrine.** The existing ClaimComparisonEngine and ITIRPNFResidualLogicBridge already require a standpoint role and typed school-level interpretations. The next section refines that fixture, not a universal religious logic.
+
+## 4. Jain many-sidedness: a substantive synthesis, not merely pluralism
+
+See [Jaina Philosophy, §§3.4.2–4](https://plato.stanford.edu/archives/sum2024/entries/jaina-philosophy/) (secondary scholarship; discusses Samantabhadra, Āptamīmāṃsā 14–15, Haribhadra and later perspective theories). The decisive new cross-source is **Shree Nahata**, “In Some Ways: Syādvāda as the Synthesis of Anekāntavāda and Nayavāda in Akalaṅka’s Philosophical Treatises”, Journal of Indian Philosophy 54 (2026), 423–452, online 31 July 2024, [DOI 10.1007/s10781-024-09575-7](https://doi.org/10.1007/s10781-024-09575-7). This is Nahata's scholarly interpretation of Akalaṅka's Laghīyastraya and Nyāyaviniścaya, not a new primary translation by DASHI. LT 62, p.21, ll.14–15 distinguishes partial description from whole description; Nahata's analysis of the seven modes and the prasiddha (known/ascertained object) boundary is particularly relevant. The article identifies both the proposed integration and internal classification tensions. Do not generalize its particular interpretation to every Jain school or convert genuine/pseudo-viewpoint distinctions into blanket equal validity.
+
+- Anekāntavāda: many-sidedness of the object, not a claim that any opinion is valid.
+- Nayavāda: qualified, partial standpoints.
+- Syādvāda: conditional predication, with the seven modes (saptabhaṅgī) and their composition/iteration in Akalaṅka as interpreted by Nahata.
+
+| Mode | Register-incidence codec A,D,I | Scoped reading (not a truth table) |
+|---|---|---|
+| affirmation | 100 | in some respect affirmed |
+| denial | 010 | in some respect denied |
+| sequential both | 110 | qualified affirmation and denial in succession |
+| inexpressible | 001 | avaktavya, not merely absence of evidence |
+| affirmation and inexpressibility | 101 | combined qualified modes |
+| denial and inexpressibility | 011 | combined qualified modes |
+| all three | 111 | combined qualified modes |
+
+The incidence encoding is a DASHI construction: three register labels, seven nonempty combinations, with 000 reserved as *no selected register* in the codec. It is not an eighth Jain doctrine, a Boolean semantics for avaktavya, a universal logic of all traditions, or a claim of arbitrary union closure. In particular the third mode is sequential while the fourth concerns simultaneous expression; the bit mask stores mode identity only and does not implement these speech acts. A genuine comparison must carry same-object identification, predicate, time/locus/substance/state or other applicable scope, evidence and an explicit rule of composition. The three flags cannot replace them. No claim that historical Jain texts used binary numbers or hyperfabrics.
+
+The new [ConditionalPredicationTrialecticAcquisitionExact](../DASHI/Philosophy/ConditionalPredicationTrialecticAcquisitionExact.agda) implements the partial decoder and all seven round trips, demonstrates that forgetting I merges distinct modes, and proves that opposing Boolean evaluations in one fixed context cannot both be justified. Across different contexts the Boolean evaluations may legitimately differ. Distinguish:
+- EpistemicTrit: evidence supports / unresolved / contradicts the scoped claim.
+- LogicTlurey.Stage and TetralemmaBridge: four cyclic positions; PNF residual is an ordered join-semilattice, not the same topology.
+- SixfoldLogic.Stage6: six cyclic carrier positions, not sevenfold predication.
+- Base369 TriTruth/HexTruth/NonaryTruth: algebraic roles; no equality with named traditions based on cardinality.
+- Dialectic/trialectic: relational encounters, directed synthesis rule, attached faces and history; not a truth-value list.
+
+Use existing Base369DialecticRoleBoundaryExact, EpistemicTrit, TetralemmaBridge, SixfoldLogic, PolyphonicRelation, ContextValuation and AtlasCompatibilityLaws. A seven-mode codec is not a seven-valued truth-functional algebra; a meet, implication, transport or logical consequence rule would need independent semantics and proof.
+
+## 5. Islamic Golden Age: restoration, sufficient cause, criticism
+
+- **Al-Khwārizmī**, Hisab al-jabr wa-l-muqābala ([MacTutor historical account with square completion](https://mathshistory.st-andrews.ac.uk/Biographies/Al-Khwarizmi/)): restoration/balancing and geometrical completion. Modern operational hypothesis: enlarge a source with a complementary coordinate or factor before contraction, prove original existential equivalence and witness recovery, then prove discovery and solving cost. Do not attribute modern Boolean extension variables or hyperfabric to him.
+- **Ibn Sīnā**, metaphysics of possibility in itself and necessity through causes ([SEP, Ibn Sina's Metaphysics, Ilāhiyyāt I.6–7](https://plato.stanford.edu/entries/ibn-sina-metaphysics/)). A possibility does not supply its sufficient cause. In C2/H2 the whole executable chain must actually be realized. This is a modern comparison, not an identification of causal metaphysics with complexity theory.
+- **Ibn al-Haytham**, al-Shukūk ʿalā Baṭlamyūs ([catalogue](https://ptolemaeus.badw.de/work/268), [scholarly biographical account](https://ismi.mpiwg-berlin.mpg.de/biography/Ibn_al-Haytham_BEA.htm), [modern research on mathematical models](https://research.manchester.ac.uk/en/publications/value-in-medieval-islamic-science-ptolemy-and-ibn-al-haytham/)): scrutinize inherited models for internal conflicts and physical adequacy. The old all-positive-literal SAT fixture error illustrates why generator, source and test must be audited separately. Do not transfer authority or attribute an unverified quotation.
+
+## 6. Hegel, Žižek, polyphony and native trialectic
+
+Reopen [HegelDialecticPrimarySourceBoundaryExact](../DASHI/Culture/HegelDialecticPrimarySourceBoundaryExact.agda): Science of Logic, Doctrine of Essence, Contradiction §§955–959 and Introduction §44 in the existing transcription, plus Julie Maybee, [Hegel's Dialectics](https://plato.stanford.edu/entries/hegel-dialectics/). Hegel's determinate negation and contradictory development are not the textbook three-word recipe. Opposing determinations may expose a specific inadequacy of their own category, not a license to explode classical logic. In DASHI, the resulting residual must be represented, rather than erased by naming a synthesis. Source ownership stays distinct.
+
+Reopen [Žižek PNF formalism](../docs/zizek_pnf_formalism.md) and [ZizekPNFSourceAtlas](../DASHI/Reasoning/ZizekPNFSourceAtlas.agda): Less Than Nothing (Verso 2012), The Sublime Object of Ideology (1989), The Parallax View ([MIT Press 2006](https://mitpress.mit.edu/9780262512688/the-parallax-view/)), Incontinence of the Void (2017), Lenin 2017 (editor/essay author; Lenin owns collected texts). Existing mappings remain bounded source calibrations, not exhaustive readings or proof transfers:
+- surrogate closure/externalised exception: a tidy representation that silently exports unresolved obligations is not closure;
+- parallax: incompatible normalisations may expose a structural remainder; a local no-typed-meet does not prove global inconsistency;
+- surplus: retain the exact residual and distinguish surplus channels rather than flatten them;
+- repetition and working-through: the new construction must preserve the problem, not merely repeat a formerly successful operation.
+
+Compare Akalaṅka's whole/partial predication relation with Hegelian determinate negation and Žižek's parallax: all invite a question about relations between descriptions, but do not equate ontologies. Jain qualified description can aim at completeness; Hegel's contradiction drives category development; Žižek's parallax cautions against presuming a neutral common standpoint. DASHI PolyphonicRelation explicitly permits unresolved voices without final unity. Retain all three options: compatible gluing, typed residual requiring completion, genuine non-descent. A synthesis can change the category in which a question is asked; show that this preserves the authorised consumer, not that all perspectives collapse. Do not identify political, psychological or metaphysical semantics with finite graph shapes.
+
+### Actual native weld
+
+- TrialecticProductiveJoinDescentExact contains two original states with identical three productive edges and distinct attached triadic face. The new module consumes those literal states through QueryFactorisationSufficiency; proves no edge-only decoder answers the face question; retaining that face gives an exact query-specific repair. This is a real witness of non-descent, not just a named prohibition.
+- TrialecticSetEffectiveDescentExact.realizeCompatibleLocals already glues the structured compatible local family, with uniqueness only at the declared observational level. It does not derive the missing compatible family from arbitrary views, or higher-stack/morphism descent. TrialecticC3EdgeResidualRepairExact already proves exact residual completion for the rotated AB edge. TrialecticT27C3CompletionPolicyExact supplies one actual structural completion; it is not universal or physical.
+- Active [PR #1573, original reflection/synthesis transport at 7e70c681](https://github.com/chboishabba/dashi_agda/blob/7e70c681ba9db8644434d207fd3cecf0cd8da858/DASHI/Reasoning/TrialecticReflectionSynthesisTransportExact.agda) uses DialecticXYInteractionZTransportExact.transportXY with the declared synthesis rule, retains two directed residual trits and an old retained-coordinate trace for exact reopening. This is an actual native synthesis operation, not an allegory or a theorem of Hegel. It is cited by pinned source; not imported into this master-based branch before its owner is merged.
+
+## 7. Whole geometry: completion, gluing and model-wide obstruction
+
+Modern DASHI research synthesis (not historical doctrine). For source F, views pi_i, local relations R_i, actual consumer q:
+
+1. Determine which parts of F and q are invariant under each view. Exact query factorisation q=qbar∘pi does not prove world coverage.
+2. Compare local restrictions and order histories. The conjunction x=y, y=z, x≠z has all pairwise satisfiable subfamilies and no global witness. Pairwise satisfiability is not a matching family of sections; for a true compatible family the existing descent theorem may apply. For general CSP, verify the exact join, not just pairwise consistency.
+3. If the consumer fails to factor, acquire a separating complementary coordinate, rather than erase the discrepancy. Existing same-edge/different-face witnesses tell what must be retained; they do not give a bound on finding it.
+4. Complete before contraction if needed: F(x) iff exists y G(x,y); require a source-authorised lift and original verified reopening. Standard extension variables and local joins are established mathematics, not a new claim of novelty. Consumer-specific equisatisfiability may suffice for SAT search, whereas #SAT or complete MCSP language has different obligations.
+5. Charge the entire discovery, validation, construction, failed probes, overlap assembly, compilation, transport and reopening. A short path whose choices are known is not a uniform means of acquiring that path.
+
+Classical Greek constructibility is a useful *model-specific* analogy. Wantzel (1837), [Recherches ... règle et compas](https://www.numdam.org/item/?id=JMPA_1837_1_2__366_0), gave the algebraic necessity behind straightedge/compass impossibility; an iterated quadratic extension has power-of-two degree, whereas cube-root-of-two has irreducible degree three. The object exists but cannot be built using those operations. This does not prove a time lower bound. The modern H/S invariant must survive every actual transition in the specified model and the permitted time budget, including moving scratch, arbitrary symbolic recombination and direct decision. Test proposed methods against [Baker–Gill–Solovay 1975, DOI 10.1137/0204037](https://doi.org/10.1137/0204037), [Aaronson–Wigderson, Algebrization, ECCC TR08-005](https://eccc.weizmann.ac.il/report/2008/005/), natural-proofs and hardness-magnification locality barriers when applicable. Do not treat these barriers as ruling out all geometric reasoning. See Scott Aaronson, [Why Philosophers Should Care About Computational Complexity, arXiv:1108.1791](https://arxiv.org/abs/1108.1791), for modern resource-sensitive epistemology.
+
+## 8. Research contract: cross-pollinate back to P0, not a new endpoint
+
+Ontological: what exists? Epistemic: what is identifiable and verifiable? Operational: what can be acquired within the actual resource model? These are three distinct layers, not mutually exclusive truth values.
+
+| Terminal | Specific donor and next mathematical payment |
+|---|---|
+| C1 | Śulba/al-Khwārizmī completion, Jain scoped views, Hegel/Žižek residual, actual trialectic effective descent and consumer repair: discover a paid compatible family/complement or direct witness on arbitrary inhabited cores. Need uniform admission and all-in bounds; no cheap chart assumed. |
+| C2 | Aristotle/Pappus/Ibn Sīnā: actual finite-code tabulation, same-clock witness readback, exception scan/rewind/write receipt and independent verifier, then successful full policy. |
+| H1 | Wantzel/Nyāya: seek model-wide invariant under actual machine transitions, calibrated against strongest complete-language algorithms and barrier tests. Not an edge-only or local-representation lower bound. |
+| H2 | Pappus/Ibn Sīnā: conditional compact merge -> literal local program -> archive/scratch phase invariants -> exact small-threshold physical clock. Reuse CHMY STACS 2021 DOI 10.4230/LIPIcs.STACS.2021.23, not a new historical result. |
+| S1 | Tarka, Hegelian determinate negation and Ibn al-Haytham: negate a particular proposed universal recovery policy with an original inhabited miss; still must quantify over *every* program and polynomial bound, or derive calibrated H. A refusal is not a refutation. |
+
+Paper 11 (owner branch Agda #1548) retains C and S as competing outcomes, H a sufficient route after calibration. No new terminal, no promotion from historical sources, no inferred universal solution. The actual next attack is completion acquisition with consumer-relative gluing and resource transfer, opposed by representation-invariant causal obstruction. Do not require the whole ontology to be recovered when a sufficient consumer query is enough; do not confuse an available completion with acquisition of it.
+
+## 9. Acceptance / limits
+
+The new native module is registered in the philosophy aggregate. Source atlas entries and backlinks to the existing Jain fixture, Žižek and trialectic notes remain in their original owners. Native proofs are written, not run; no CI or user-run request. Public source review is targeted, not exhaustive historical scholarship; exact primary passages not recovered here remain source-recovery obligations. The seven-mode codec checks a finite representation only; not a historical inference calculus, full semantics of Jainism or a completed Clay theorem.
