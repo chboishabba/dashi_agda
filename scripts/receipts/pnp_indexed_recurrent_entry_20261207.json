@@ -1,0 +1,24 @@
+{
+  "source": "cec76e3982010658ab595f9f3572aab52c8ca991",
+  "status": "PASS",
+  "scope": "actual original shared synthetic decision table, sampled numeric product rows and prepared gate entry checkpoint; not full table materialization, full recurrence or SAT correctness",
+  "localStates": 164827,
+  "localSymbols": 2170,
+  "productStates": 991163,
+  "productSymbols": 21720,
+  "possibleRows": "64584181080",
+  "stateRoundtrips": 138,
+  "rowChecks": 4554,
+  "entry": {
+    "q": [
+      "sub",
+      "chain/outer/base/A/exec/0",
+      0
+    ],
+    "t": 4434,
+    "h": 10,
+    "cursor": 2,
+    "extent": 59,
+    "checkpointRuns": 59
+  }
+}

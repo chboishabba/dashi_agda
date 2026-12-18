@@ -1,0 +1,16 @@
+{
+  "base": "8fea1d159c2587be9eae5c6834f3cde3c3abe47e",
+  "execution": "BigInt JavaScript function body",
+  "receipt": {
+    "ambientChart": 6561,
+    "gramEntries": 6561,
+    "depth": 24,
+    "relativePhaseChecks": 240975,
+    "tailChecks": 240975,
+    "offsetsOutsideC3": 12122,
+    "reconstructionChecks": 2187,
+    "parsevalChecks": 27,
+    "zeroModeChecks": 27,
+    "detailEnergyChecks": 27
+  }
+}

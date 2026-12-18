@@ -1,0 +1,221 @@
+{
+  "checks": 1440,
+  "counts": {
+    "0": {
+      "old": 117,
+      "new": 119,
+      "oldWork": 59868,
+      "newWork": 61161
+    },
+    "1": {
+      "old": 119,
+      "new": 120,
+      "oldWork": 63235,
+      "newWork": 62557
+    },
+    "4": {
+      "old": 119,
+      "new": 120,
+      "oldWork": 66119,
+      "newWork": 62557
+    },
+    "16": {
+      "old": 120,
+      "new": 120,
+      "oldWork": 69088,
+      "newWork": 62557
+    }
+  },
+  "intrinsic": 30,
+  "balanced": 0,
+  "plateau": [
+    {
+      "n": 7,
+      "rows": [
+        {
+          "cap": 0,
+          "oldWidth": "6888",
+          "newWidth": "6888",
+          "oldChoose": [],
+          "newChoose": [],
+          "oldWork": 11810,
+          "newWork": 13531,
+          "intrinsic": 0
+        },
+        {
+          "cap": 1,
+          "oldWidth": "6888",
+          "newWidth": "6888",
+          "oldChoose": [],
+          "newChoose": [],
+          "oldWork": 14045,
+          "newWork": 16488,
+          "intrinsic": 0
+        },
+        {
+          "cap": 2,
+          "oldWidth": "5670",
+          "newWidth": "5376",
+          "oldChoose": [],
+          "newChoose": [],
+          "oldWork": 15149,
+          "newWork": 19173,
+          "intrinsic": 1
+        },
+        {
+          "cap": 4,
+          "oldWidth": "3120",
+          "newWidth": "2532",
+          "oldChoose": [],
+          "newChoose": [],
+          "oldWork": 17738,
+          "newWork": 23648,
+          "intrinsic": 2
+        },
+        {
+          "cap": 8,
+          "oldWidth": "1236",
+          "newWidth": "504",
+          "oldChoose": [],
+          "newChoose": [],
+          "oldWork": 22948,
+          "newWork": 29518,
+          "intrinsic": 3
+        },
+        {
+          "cap": 16,
+          "oldWidth": "0",
+          "newWidth": "0",
+          "oldChoose": [
+            2
+          ],
+          "newChoose": [
+            2
+          ],
+          "oldWork": 28788,
+          "newWork": 30551,
+          "intrinsic": 3
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "rows": [
+        {
+          "cap": 0,
+          "oldWidth": "445032",
+          "newWidth": "445032",
+          "oldChoose": [],
+          "newChoose": [],
+          "oldWork": 7762,
+          "newWork": 8858,
+          "intrinsic": 0
+        },
+        {
+          "cap": 1,
+          "oldWidth": "445032",
+          "newWidth": "445032",
+          "oldChoose": [],
+          "newChoose": [],
+          "oldWork": 9893,
+          "newWork": 11392,
+          "intrinsic": 0
+        },
+        {
+          "cap": 2,
+          "oldWidth": "368640",
+          "newWidth": "368640",
+          "oldChoose": [],
+          "newChoose": [],
+          "oldWork": 11063,
+          "newWork": 12678,
+          "intrinsic": 0
+        },
+        {
+          "cap": 4,
+          "oldWidth": "251712",
+          "newWidth": "251712",
+          "oldChoose": [],
+          "newChoose": [],
+          "oldWork": 13624,
+          "newWork": 17126,
+          "intrinsic": 1
+        },
+        {
+          "cap": 8,
+          "oldWidth": "45216",
+          "newWidth": "31104",
+          "oldChoose": [],
+          "newChoose": [],
+          "oldWork": 19485,
+          "newWork": 23136,
+          "intrinsic": 2
+        },
+        {
+          "cap": 16,
+          "oldWidth": "0",
+          "newWidth": "0",
+          "oldChoose": [
+            0,
+            1,
+            2
+          ],
+          "newChoose": [
+            0,
+            1,
+            2
+          ],
+          "oldWork": 23585,
+          "newWork": 26123,
+          "intrinsic": 2
+        }
+      ]
+    }
+  ],
+  "small": {
+    "tested": 84,
+    "inhabited": 57,
+    "old": 57,
+    "new": 57,
+    "oldWork": 2935474,
+    "newWork": 2134896
+  },
+  "large": [
+    {
+      "n": 12,
+      "old": "UNKNOWN",
+      "new": "UNKNOWN",
+      "oldWork": 1999862,
+      "newWork": 1999565,
+      "oldSteps": 81,
+      "newSteps": 81
+    },
+    {
+      "n": 20,
+      "old": "UNKNOWN",
+      "new": "UNKNOWN",
+      "oldWork": 1999997,
+      "newWork": 2000000,
+      "oldSteps": 63,
+      "newSteps": 63
+    },
+    {
+      "n": 32,
+      "old": "UNKNOWN",
+      "new": "UNKNOWN",
+      "oldWork": 1999144,
+      "newWork": 1999144,
+      "oldSteps": 37,
+      "newSteps": 37
+    },
+    {
+      "n": 48,
+      "old": "UNKNOWN",
+      "new": "UNKNOWN",
+      "oldWork": 1999998,
+      "newWork": 1999998,
+      "oldSteps": 20,
+      "newSteps": 20
+    }
+  ]
+}

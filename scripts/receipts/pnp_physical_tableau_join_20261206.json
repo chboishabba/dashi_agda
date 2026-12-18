@@ -1,0 +1,12 @@
+{
+  "source_commit": "f79b80b4831d54cf7714f5585e0c861215265ab8",
+  "execution": "V8 literal one-tape transitions; actual original outer source comparison",
+  "cases": 9,
+  "clauses": 49,
+  "selectors": 22,
+  "maxSteps": 101384,
+  "maxExtent": 278,
+  "states": 1691,
+  "rules": 72713,
+  "program": 135
+}

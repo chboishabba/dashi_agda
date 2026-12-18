@@ -1,0 +1,793 @@
+{
+  "checker": "0c1c74854ca249fe00ea9e4564232f811c4d5b22",
+  "receiver": "002b31e342147acec6ad2e4a7ca5d0cfb544fa24",
+  "execution": "isolated V8 source; mask/count word estimate, not native bit clock",
+  "result": {
+    "checks": 1000,
+    "refused": 969,
+    "coupledChecks": 40,
+    "tests": [
+      {
+        "n": 3,
+        "d": 1,
+        "weight": 1,
+        "target": [
+          0
+        ],
+        "rows": 9,
+        "columns": 15,
+        "status": "WITNESS",
+        "work": 528,
+        "peak": 3,
+        "states": 7,
+        "edges": 15,
+        "merges": 8,
+        "retired": 9,
+        "groups": 3,
+        "discovery": 350,
+        "count": "9",
+        "witness": "4105"
+      },
+      {
+        "n": 3,
+        "d": 1,
+        "weight": 2,
+        "target": [
+          0
+        ],
+        "rows": 9,
+        "columns": 20,
+        "status": "WITNESS",
+        "work": 670,
+        "peak": 3,
+        "states": 7,
+        "edges": 20,
+        "merges": 13,
+        "retired": 9,
+        "groups": 3,
+        "discovery": 441,
+        "count": "22",
+        "witness": "65553"
+      },
+      {
+        "n": 6,
+        "d": 1,
+        "weight": 1,
+        "target": [
+          0
+        ],
+        "rows": 21,
+        "columns": 42,
+        "status": "WITNESS",
+        "work": 2102,
+        "peak": 3,
+        "states": 16,
+        "edges": 42,
+        "merges": 26,
+        "retired": 21,
+        "groups": 6,
+        "discovery": 1353,
+        "count": "243",
+        "witness": "550831656969"
+      },
+      {
+        "n": 6,
+        "d": 1,
+        "weight": 2,
+        "target": [
+          0
+        ],
+        "rows": 21,
+        "columns": 56,
+        "status": "WITNESS",
+        "work": 3448,
+        "peak": 3,
+        "states": 16,
+        "edges": 56,
+        "merges": 40,
+        "retired": 21,
+        "groups": 6,
+        "discovery": 2172,
+        "count": "1366",
+        "witness": "4504699407499281"
+      },
+      {
+        "n": 9,
+        "d": 1,
+        "weight": 1,
+        "target": [
+          0
+        ],
+        "rows": 33,
+        "columns": 69,
+        "status": "WITNESS",
+        "work": 5436,
+        "peak": 3,
+        "states": 25,
+        "edges": 69,
+        "merges": 44,
+        "retired": 33,
+        "groups": 9,
+        "discovery": 3407,
+        "count": "6561",
+        "witness": "73931373508722429961"
+      },
+      {
+        "n": 9,
+        "d": 1,
+        "weight": 2,
+        "target": [
+          0
+        ],
+        "rows": 33,
+        "columns": 92,
+        "status": "WITNESS",
+        "work": 6949,
+        "peak": 3,
+        "states": 25,
+        "edges": 92,
+        "merges": 67,
+        "retired": 33,
+        "groups": 9,
+        "discovery": 4332,
+        "count": "87382",
+        "witness": "309560586136319756165251089"
+      },
+      {
+        "n": 27,
+        "d": 1,
+        "weight": 1,
+        "target": [
+          0
+        ],
+        "rows": 105,
+        "columns": 231,
+        "status": "WITNESS",
+        "work": 41526,
+        "peak": 3,
+        "states": 79,
+        "edges": 231,
+        "merges": 152,
+        "retired": 105,
+        "groups": 27,
+        "discovery": 25260,
+        "count": "2541865828329",
+        "witness": "432203293732481489624094300573120967668171207650591721654013258633225"
+      },
+      {
+        "n": 27,
+        "d": 1,
+        "weight": 2,
+        "target": [
+          0
+        ],
+        "rows": 105,
+        "columns": 308,
+        "status": "WITNESS",
+        "work": 61678,
+        "peak": 3,
+        "states": 79,
+        "edges": 308,
+        "merges": 229,
+        "retired": 105,
+        "groups": 27,
+        "discovery": 37173,
+        "count": "6004799503160662",
+        "witness": "32600534736277626410180428970841759990883768656237069138385860925247553812280838675564134417"
+      },
+      {
+        "n": 3,
+        "d": 2,
+        "weight": 1,
+        "target": [
+          0,
+          0
+        ],
+        "rows": 36,
+        "columns": 57,
+        "status": "WITNESS",
+        "work": 5418,
+        "peak": 9,
+        "states": 28,
+        "edges": 31,
+        "merges": 3,
+        "retired": 36,
+        "groups": 6,
+        "discovery": 3391,
+        "count": "2",
+        "witness": "5066566760669193"
+      },
+      {
+        "n": 3,
+        "d": 2,
+        "weight": 2,
+        "target": [
+          0,
+          0
+        ],
+        "rows": 36,
+        "columns": 62,
+        "status": "WITNESS",
+        "work": 7017,
+        "peak": 9,
+        "states": 28,
+        "edges": 37,
+        "merges": 9,
+        "retired": 36,
+        "groups": 6,
+        "discovery": 4343,
+        "count": "3",
+        "witness": "162129861463277585"
+      },
+      {
+        "n": 6,
+        "d": 2,
+        "weight": 1,
+        "target": [
+          0,
+          0
+        ],
+        "rows": 78,
+        "columns": 165,
+        "status": "WITNESS",
+        "work": 45767,
+        "peak": 24,
+        "states": 120,
+        "edges": 166,
+        "merges": 46,
+        "retired": 78,
+        "groups": 12,
+        "discovery": 19792,
+        "count": "54",
+        "witness": "1644194917186223876697122396281012871148358078473"
+      },
+      {
+        "n": 6,
+        "d": 2,
+        "weight": 2,
+        "target": [
+          0,
+          0
+        ],
+        "rows": 78,
+        "columns": 179,
+        "status": "WITNESS",
+        "work": 53299,
+        "peak": 24,
+        "states": 120,
+        "edges": 195,
+        "merges": 75,
+        "retired": 78,
+        "groups": 12,
+        "discovery": 23144,
+        "count": "192",
+        "witness": "26938443851214813702109547051617315932621823396552721"
+      },
+      {
+        "n": 9,
+        "d": 2,
+        "weight": 1,
+        "target": [
+          0,
+          0
+        ],
+        "rows": 120,
+        "columns": 273,
+        "status": "WITNESS",
+        "work": 125401,
+        "peak": 24,
+        "states": 216,
+        "edges": 310,
+        "merges": 94,
+        "retired": 120,
+        "groups": 18,
+        "discovery": 49273,
+        "count": "1436",
+        "witness": "533571756457810081516228247136990747625176240277353888421078724023880010640134153"
+      },
+      {
+        "n": 9,
+        "d": 2,
+        "weight": 2,
+        "target": [
+          0,
+          0
+        ],
+        "rows": 120,
+        "columns": 296,
+        "status": "WITNESS",
+        "work": 131739,
+        "peak": 24,
+        "states": 216,
+        "edges": 363,
+        "merges": 147,
+        "retired": 120,
+        "groups": 18,
+        "discovery": 52310,
+        "count": "12526",
+        "witness": "4475916716239344662712508749972736818508208187885999785089229621847389834978363183210513"
+      },
+      {
+        "n": 27,
+        "d": 2,
+        "weight": 1,
+        "target": [
+          0,
+          0
+        ],
+        "rows": 372,
+        "columns": 921,
+        "status": "WITNESS",
+        "work": 1349871,
+        "peak": 24,
+        "states": 792,
+        "edges": 1174,
+        "merges": 382,
+        "retired": 372,
+        "groups": 54,
+        "discovery": 478501,
+        "count": "556033152155",
+        "witness": "623203700244257422963645903538300628963800570605283974263861950798380253867896741321192136571181182076501979894633554735557219228514448139823230905806314943955704456820801124231658769527772110130143986770874578456303860438306860603326618379783854608158706244616132286667034633"
+      },
+      {
+        "n": 27,
+        "d": 2,
+        "weight": 2,
+        "target": [
+          0,
+          0
+        ],
+        "rows": 372,
+        "columns": 998,
+        "status": "WITNESS",
+        "work": 1483079,
+        "peak": 24,
+        "states": 792,
+        "edges": 1371,
+        "merges": 579,
+        "retired": 372,
+        "groups": 54,
+        "discovery": 531812,
+        "count": "836111542242203",
+        "witness": "94175720845724322867398188987237384107411574563802844462054183903241365575152200305624267192247848335647593146522011388665684297230211451485261709482291353492053942705462488710784031374510464282028304089218163786910703929755836420254467414786886132741964521994980053915459635966616108342422993379345"
+      },
+      {
+        "n": 3,
+        "d": 3,
+        "weight": 1,
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "rows": 63,
+        "columns": 99,
+        "status": "WITNESS",
+        "work": 16983,
+        "peak": 9,
+        "states": 48,
+        "edges": 49,
+        "merges": 1,
+        "retired": 63,
+        "groups": 9,
+        "discovery": 10528,
+        "count": "2",
+        "witness": "317260821283402182731294056457"
+      },
+      {
+        "n": 3,
+        "d": 3,
+        "weight": 2,
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "rows": 63,
+        "columns": 104,
+        "status": "WITNESS",
+        "work": 17538,
+        "peak": 9,
+        "states": 48,
+        "edges": 56,
+        "merges": 8,
+        "retired": 63,
+        "groups": 9,
+        "discovery": 10859,
+        "count": "3",
+        "witness": "10152346271624136740924513337361"
+      },
+      {
+        "n": 6,
+        "d": 3,
+        "weight": 1,
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "rows": 135,
+        "columns": 288,
+        "status": "WITNESS",
+        "work": 192535,
+        "peak": 57,
+        "states": 351,
+        "edges": 429,
+        "merges": 78,
+        "retired": 135,
+        "groups": 18,
+        "discovery": 61102,
+        "count": "39",
+        "witness": "248934806481030928079303592910574050795608059818469261601761973729246492803007183331337"
+      },
+      {
+        "n": 6,
+        "d": 3,
+        "weight": 2,
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "rows": 135,
+        "columns": 302,
+        "status": "WITNESS",
+        "work": 197948,
+        "peak": 57,
+        "states": 351,
+        "edges": 483,
+        "merges": 132,
+        "retired": 135,
+        "groups": 18,
+        "discovery": 63056,
+        "count": "124",
+        "witness": "4078547865590935488983779721599472585155957378444695781070406486512957212193039161439043601"
+      },
+      {
+        "n": 9,
+        "d": 3,
+        "weight": 1,
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "rows": 207,
+        "columns": 477,
+        "status": "WITNESS",
+        "work": 589510,
+        "peak": 60,
+        "states": 729,
+        "edges": 927,
+        "merges": 198,
+        "retired": 207,
+        "groups": 27,
+        "discovery": 151852,
+        "count": "1115",
+        "witness": "195323638220028348043832032909011776354999549142002040747826821230074349555280516954781156498825593590246224508019131838083197646243278614437897"
+      },
+      {
+        "n": 9,
+        "d": 3,
+        "weight": 2,
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "rows": 207,
+        "columns": 500,
+        "status": "WITNESS",
+        "work": 631514,
+        "peak": 60,
+        "states": 729,
+        "edges": 1041,
+        "merges": 312,
+        "retired": 207,
+        "groups": 27,
+        "discovery": 163298,
+        "count": "8503",
+        "witness": "1638493432637344253579564072075583956560420091517218041884759154188253385692239574014175193502008845538634725468336928652315080317563825398789449990161"
+      },
+      {
+        "n": 27,
+        "d": 3,
+        "weight": 1,
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "rows": 639,
+        "columns": 1611,
+        "status": "WITNESS",
+        "work": 7366095,
+        "peak": 60,
+        "states": 2997,
+        "edges": 3915,
+        "merges": 918,
+        "retired": 639,
+        "groups": 81,
+        "discovery": 1561483,
+        "count": "442677638561",
+        "witness": "45579534775886363033918519513868146597152665336779398421652491778161822987122920398490949775221159218036459407763504254746972175707445246797955843867861352186426219168977912844696065844007134465898893174920867810947190386031102474820119504656742960430059496814678623863716764079775620608780683354907906343035894643860896713170364198879106054525757237809248811560820720093221312231633710850701340886467734314030465813809364255219171262750257717147031426138422864862229105704605482754057"
+      },
+      {
+        "n": 27,
+        "d": 3,
+        "weight": 2,
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "rows": 639,
+        "columns": 1688,
+        "status": "WITNESS",
+        "work": 7768866,
+        "peak": 60,
+        "states": 2997,
+        "edges": 4389,
+        "merges": 1392,
+        "retired": 639,
+        "groups": 81,
+        "discovery": 1656026,
+        "count": "623721988982639",
+        "witness": "6887784548166279732177386050941086313903069108349549214258599451307095220750595178421950454183354834256862631907792740605686078164651686518357356767145523393563837885229656660751261223978572671688505900551978543296349696076902400727105856583304665810853884889641587906318632531361419241999289516608620234942699932134104729974116212596415479737406636695431321723384715903419658861866576198001935861232344435703166963565015775020838101515766139706001477338935891875674460265382369432869533724376182943289196561"
+      }
+    ]
+  },
+  "controls": [
+    {
+      "n": 3,
+      "d": 1,
+      "vars": 15,
+      "clauses": 144,
+      "count": "9",
+      "base": {
+        "status": "WITNESS",
+        "work": 10256
+      },
+      "opt": {
+        "status": "WITNESS",
+        "work": 8243,
+        "live": {
+          "status": "WITNESS",
+          "work": 528,
+          "peak": 3,
+          "states": 7,
+          "edges": 15,
+          "merges": 8,
+          "retired": 9,
+          "groups": 3,
+          "discovery": 350,
+          "count": "9",
+          "witness": "4105"
+        }
+      }
+    },
+    {
+      "n": 6,
+      "d": 1,
+      "vars": 42,
+      "clauses": 588,
+      "count": "243",
+      "base": {
+        "status": "WITNESS",
+        "work": 131484
+      },
+      "opt": {
+        "status": "WITNESS",
+        "work": 35295,
+        "live": {
+          "status": "WITNESS",
+          "work": 2102,
+          "peak": 3,
+          "states": 16,
+          "edges": 42,
+          "merges": 26,
+          "retired": 21,
+          "groups": 6,
+          "discovery": 1353,
+          "count": "243",
+          "witness": "550831656969"
+        }
+      }
+    },
+    {
+      "n": 9,
+      "d": 1,
+      "vars": 69,
+      "clauses": 1032,
+      "count": "6561",
+      "base": {
+        "status": "WITNESS",
+        "work": 3455021
+      },
+      "opt": {
+        "status": "WITNESS",
+        "work": 69710,
+        "live": {
+          "status": "WITNESS",
+          "work": 5436,
+          "peak": 3,
+          "states": 25,
+          "edges": 69,
+          "merges": 44,
+          "retired": 33,
+          "groups": 9,
+          "discovery": 3407,
+          "count": "6561",
+          "witness": "73931373508722429961"
+        }
+      }
+    },
+    {
+      "n": 3,
+      "d": 2,
+      "vars": 57,
+      "clauses": 2901,
+      "count": "2",
+      "base": {
+        "status": "WITNESS",
+        "work": 162290
+      },
+      "opt": {
+        "status": "WITNESS",
+        "work": 149644,
+        "live": {
+          "status": "WITNESS",
+          "work": 5375,
+          "peak": 9,
+          "states": 28,
+          "edges": 31,
+          "merges": 3,
+          "retired": 35,
+          "groups": 6,
+          "discovery": 3352,
+          "count": "2",
+          "witness": "5066566760669193"
+        }
+      }
+    },
+    {
+      "n": 6,
+      "d": 2,
+      "vars": 165,
+      "clauses": 11394,
+      "count": "54",
+      "base": {
+        "status": "WITNESS",
+        "work": 1197636
+      },
+      "opt": {
+        "status": "WITNESS",
+        "work": 689268,
+        "live": {
+          "status": "WITNESS",
+          "work": 45679,
+          "peak": 24,
+          "states": 120,
+          "edges": 166,
+          "merges": 46,
+          "retired": 77,
+          "groups": 12,
+          "discovery": 19713,
+          "count": "54",
+          "witness": "1644194917186223876697122396281012871148358078473"
+        }
+      }
+    },
+    {
+      "n": 9,
+      "d": 2,
+      "vars": 273,
+      "clauses": 19887,
+      "count": "1436",
+      "base": {
+        "status": "UNKNOWN",
+        "work": 3999991
+      },
+      "opt": {
+        "status": "WITNESS",
+        "work": 1383595,
+        "live": {
+          "status": "WITNESS",
+          "work": 125268,
+          "peak": 24,
+          "states": 216,
+          "edges": 310,
+          "merges": 94,
+          "retired": 119,
+          "groups": 18,
+          "discovery": 49154,
+          "count": "1436",
+          "witness": "533571756457810081516228247136990747625176240277353888421078724023880010640134153"
+        }
+      }
+    },
+    {
+      "n": 3,
+      "d": 3,
+      "vars": 99,
+      "clauses": 6639,
+      "count": "2",
+      "base": {
+        "status": "WITNESS",
+        "work": 394238
+      },
+      "opt": {
+        "status": "WITNESS",
+        "work": 360210,
+        "live": {
+          "status": "WITNESS",
+          "work": 14531,
+          "peak": 9,
+          "states": 48,
+          "edges": 49,
+          "merges": 1,
+          "retired": 60,
+          "groups": 9,
+          "discovery": 9016,
+          "count": "2",
+          "witness": "317260821283402182731294056457"
+        }
+      }
+    },
+    {
+      "n": 6,
+      "d": 3,
+      "vars": 288,
+      "clauses": 25746,
+      "count": "39",
+      "base": {
+        "status": "WITNESS",
+        "work": 3993843
+      },
+      "opt": {
+        "status": "WITNESS",
+        "work": 1825390,
+        "live": {
+          "status": "WITNESS",
+          "work": 192109,
+          "peak": 57,
+          "states": 351,
+          "edges": 429,
+          "merges": 78,
+          "retired": 132,
+          "groups": 18,
+          "discovery": 60721,
+          "count": "39",
+          "witness": "248934806481030928079303592910574050795608059818469261601761973729246492803007183331337"
+        }
+      }
+    },
+    {
+      "n": 9,
+      "d": 3,
+      "vars": 477,
+      "clauses": 44853,
+      "count": "1115",
+      "base": {
+        "status": "UNKNOWN",
+        "work": 4000000
+      },
+      "opt": {
+        "status": "UNKNOWN",
+        "work": 3999716,
+        "live": {
+          "status": "UNKNOWN",
+          "work": 545140,
+          "peak": 60,
+          "states": 648,
+          "edges": 861,
+          "merges": 170,
+          "retired": 173,
+          "groups": 27,
+          "discovery": 151279,
+          "reason": "budget"
+        }
+      }
+    }
+  ]
+}

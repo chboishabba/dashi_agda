@@ -1,0 +1,29 @@
+#version 450
+// Exact partial convolution in radix 2^32. dashiCORE deterministic
+// indexed dispatch / fixed ownership; not its float GEMV.
+layout(local_size_x=64,local_size_y=1) in;
+layout(std430,set=0,binding=0) readonly buffer A { uint a[]; };
+layout(std430,set=0,binding=1) readonly buffer B { uint b[]; };
+layout(std430,set=0,binding=2) writeonly buffer Out { uvec4 partial[]; };
+layout(push_constant) uniform PC { uint na; uint nb; uint coefficients; uint tiles; } pc;
+// Host validates nonempty lengths, coefficients=na+nb-1, tiles=ceil(na/256),
+// coefficients*tiles fits uint and actual descriptor/dispatch limits.
+// x=coefficient, y=tile of a; one exclusive output owner.
+void main(){
+ uint k=gl_GlobalInvocationID.x,tile=gl_GlobalInvocationID.y;
+ if(k>=pc.coefficients||tile>=pc.tiles)return;
+ uint begin=tile*256u,end=begin+min(256u,pc.na-begin);
+ uint lo=0u,mid=0u,hi=0u;
+ for(uint i=begin;i<end;++i){
+  if(i>k)break;
+  uint j=k-i;if(j>=pc.nb)continue;
+  uint ph,pl;umulExtended(a[i],b[j],ph,pl);
+  uint c0,c1,c2;
+  lo=uaddCarry(lo,pl,c0);
+  mid=uaddCarry(mid,ph,c1);
+  mid=uaddCarry(mid,c0,c2);
+  hi+=c1+c2;
+ }
+ // <=256*(2^32-1)^2 < 2^72, so high word fits 8 bits.
+ partial[k*pc.tiles+tile]=uvec4(lo,mid,hi,0u);
+}

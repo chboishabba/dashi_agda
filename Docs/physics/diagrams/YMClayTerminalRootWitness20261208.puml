@@ -1,0 +1,13 @@
+@startuml
+left to right direction
+skinparam shadowing false
+rectangle "Original Wilson law\nFine plaquette energies" as Fine
+rectangle "Existing §35 witness rows\nOne selected label per terminal root" as Rows
+rectangle "Column overlap D\nIndependent of prefix depth" as Charge
+rectangle "P.80 sparse root paths\nP.79 higher relative activations" as Paid
+rectangle "Coherent retained interaction\nOPEN" as Open
+Fine --> Rows : exact source bound
+Rows --> Charge : normalize rows
+Charge --> Paid : all-set moment + Cauchy–Schwarz
+Paid --> Open : low-order rows remain
+@enduml

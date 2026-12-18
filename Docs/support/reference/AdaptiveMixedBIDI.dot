@@ -1,0 +1,14 @@
+digraph G {
+ graph [rankdir=TB,bgcolor="white",pad=.25,nodesep=.35,ranksep=.4,labelloc=t,label="Acquire only the original arithmetic required by the mark",fontname="DejaVu Sans",fontsize=19];
+ node [shape=box,style="rounded,filled",fillcolor="#eff6ff",color="#64748b",fontcolor="#172033",fontname="DejaVu Sans",fontsize=12,margin=".20,.14"];
+ edge [fontname="DejaVu Sans",fontsize=10,color="#475569",arrowsize=.75];
+ mark [label="Requested marked row\nOriginal odd contraction"];
+ mod [label="Reduce target functional modulo h\nZero: skip restriction; exact odd/even: pull once\nMixed parity: retain both pulls"];
+ charge [label="Batched original lifted restriction\nKeep cutoff homotopy charge"];
+ inc [label="Aggregate complete original block row\nKeep every endpoint / derivative / Frobenius contribution"];
+ native [label="Native sparse coordinates\nKeep if packet does not reduce nonzeros",fillcolor="#fef3c7",color="#a16207"];
+ packet [label="Moment + residual coordinates\nChoose only if fewer nonzeros",fillcolor="#dcfce7",color="#2b8057"];
+ solve [label="Existing persistent Howell fibre\nFreeze block basis; retain original row charges"];
+ replay [label="Original witness / separator replay\nOr explicit unresolved frontier",fillcolor="#dcfce7",color="#2b8057"];
+ mark->mod->charge->inc; {rank=same;native;packet;} inc->native;inc->packet;native->solve;packet->solve;solve->replay;
+}

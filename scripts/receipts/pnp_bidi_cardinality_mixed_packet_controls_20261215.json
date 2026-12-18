@@ -1,0 +1,112 @@
+{
+  "regression": {
+    "sources": 180,
+    "queries": 1080,
+    "subsets": 187448,
+    "dualComparisons": 1078,
+    "positive": 436,
+    "zero": 644,
+    "acquired": 112,
+    "refused": 68,
+    "replays": 1080,
+    "caps": 180,
+    "tamper": 1
+  },
+  "mixed": {
+    "T": {
+      "queries": 180,
+      "points": 45198,
+      "localPackets": 1258,
+      "cubic": 273,
+      "quadratic": 226,
+      "caps": 180
+    },
+    "strict": {
+      "n": 6,
+      "k": 0,
+      "factors": [
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          4,
+          5
+        ],
+        [
+          1,
+          2,
+          5
+        ]
+      ],
+      "phases": [
+        {
+          "S": [
+            0,
+            1,
+            2
+          ],
+          "terms": [
+            [
+              [
+                0,
+                1,
+                2
+              ],
+              1
+            ]
+          ]
+        },
+        {
+          "S": [
+            1,
+            2
+          ],
+          "terms": [
+            [
+              [
+                0,
+                1
+              ],
+              2
+            ]
+          ]
+        }
+      ],
+      "result": {
+        "status": "VALUE",
+        "numerator": [
+          "135",
+          "0"
+        ],
+        "denominator": "243",
+        "T": {
+          "work": 433,
+          "rank": null,
+          "axes": 6,
+          "eliminated": 6,
+          "maxScope": 3,
+          "maxTerms": 27,
+          "pairs": 39,
+          "projections": 60,
+          "products": 2,
+          "free": 0,
+          "order": [
+            4,
+            3,
+            5,
+            0,
+            1,
+            2
+          ],
+          "completed": true
+        }
+      },
+      "reference": [
+        "405",
+        "0"
+      ]
+    }
+  }
+}

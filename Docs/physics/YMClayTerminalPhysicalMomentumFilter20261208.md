@@ -1,0 +1,37 @@
+# P.75 — actual physical momentum filtration and fixed-degree relative temporal Gram
+
+8 December 2026. Johl Brown / DASHI source-specific synthesis, ChatGPT-assisted. Distinct JMD, meta-introspector, Wilson/Balaban, October donor/review provenance retained. Classical spectral condition, Kallen–Lehmann, Fourier sampling, Vandermonde and spectral calculus are prior mathematics. Entry 2d88ba84; concurrent P.74 collar-integrated quotient response at 766cb028 preserved, renumber this work P.75. Read actual P.71, P.73, P.57, P.68, P.59 and original SU2 conditional variance, plus pinned yang-mills-group/YM@55ba9fc36293b3f4d52c6b1f813169a0be76ee98 checks/{AcceptanceSpec,CombinedAcceptance,CompleteOS,AFSourceBridge}.lean. The donor explicitly states OS integrability on ZeroDiagonalSchwartz and phase average on distinct words. No uniform overlapping raw lattice fourth moments recovered, so do not use this to pay P.71 reflected gate UI. Targeted search not exhaustive. Direct marked route, no duplicate UV contact or global swap estimate.
+
+## P.333 — actual alias-resolved temporal Gram
+
+Use P.301 actual selected or averaged trace shell measure nu and fixed nonnegative smooth product smear f, time support [delta,D], spatial support strictly inside (-d/2,d/2)^3 and small radius as there. Fix h,b>0 and v=(I-exp(-hH))theta(f)Omega. P.66/P.301 give compact positive invariant-mass-squared band I=[s0,s1], 0<s0<=s1, nu(I)>0 on selected and averaged trace, not uniformly every phase. For k in B=[-pi/d,pi/d]^3 and j in Z³ define
+ k_j=k+2pi j/d, E_j=sqrt(s+|k_j|²), z_j=exp(-b E_j),
+ W_j=|F(E_j,k_j)|²(1-exp(-h E_j))²/(2 E_j),
+ a_j=(1,z_j,...,z_j^N)^T.
+Here F is Laplace-Fourier transform of the same f. For fixed degree N,
+ G_N(k)=sum_j int W_j a_j a_j* nu(ds),
+ K_N(t;k)=sum_j int exp(-t E_j) W_j a_j a_j* nu(ds).
+For finite signed/complex coefficients alpha_(n,l) with 0<=n<=N, A_n(k)=sum_l alpha_(n,l)exp(i d l.k), exact physical norm and heat pairing of V=sum alpha_(n,l)exp(-nbH)U_space(dl)v are (2pi)^-3 int_B A*G_N A and A*K_N A. All aliases and distinct energies retained. P.301 exponential momentum majorant and high-s moment, and nu<=9s² sigma near zero with finite sigma, justify dominated convergence, uniform alias tails and continuity on closed B (extend integrand by zero at s=E=0, trace null atom excluded). G_N<=C_N I; P.302 actually supplies a coefficient upper independent of N. No growing-cutoff moment convergence assumed.
+
+## P.334 — genuine relative temporal comparison at every fixed degree
+
+At any fixed k, hat f_space(k+2pi j/d) are Fourier coefficients of the periodic extension of exp(-i k.x)f_space(x) on the cell. This smooth function is nonzero but vanishes on an open subset; it cannot be a finite trigonometric polynomial by analyticity. Infinitely many coefficients are nonzero, so select N+1 indices of distinct radial lengths |k_j|. At every s in I their energy nodes z_j are distinct, strictly between zero and one. The time Laplace factor of nonnegative normalized f_time is strictly positive, and h>0 makes the difference nonzero. The corresponding square Vandermonde is invertible, even if nu consists of a single atom. Nonzero Fourier values and distinct lengths persist on a neighborhood of k. Over a closed smaller neighborhood times I, all W_j have positive minimum and the Vandermonde least singular value has positive minimum. Finite subcover of compact B, multiplied by nu(I)>0, supplies eta_N>0 with
+ sum_j int_I W_j a_j a_j* nu(ds)>=eta_N I.
+Thus eta_N I<=G_N<=C_N I, and
+ G_N-K_N(t)>=(1-exp(-t sqrt(s0)))eta_N I,
+ K_N(t)<=q_N(t)G_N, q_N(t)=1-(1-exp(-t sqrt(s0)))eta_N/C_N<1.
+The factor d^-3 in Parseval affects both norm bounds equally. This is a true relative comparison on all signed spatial supports and arbitrary time polynomials of fixed degree, no coefficient absolute-value loss or cardinality penalty. It is NOT a time-invariant subspace: shifts increase degree. Cannot iterate q_N without controlling its dependence on N. For each fixed finite family use original ordered donor reflected moments and finite matrix convergence, not a uniform growing-cutoff estimate. Other registered words not shown to share the scalar shell formula.
+
+## P.335 — unrestricted filtering off central momentum tube and exact sector edge
+
+Let W be closed span of exp(-nbH)U_space(dl)v, n>=0,l in Z³. It reduces exp(-bH) by bounded self-adjoint invariance, and grid translations with their inverses. Its joint cyclic measure on E and Bloch momentum k is pushforward of the positive alias weights W_j nu(ds)dk. Polynomial functions of exp(-bE) and trigonometric polynomials in k are dense in the cyclic L2 measure: Stone–Weierstrass on [0,1] times the momentum torus, followed by finite-measure density. No atom at infinite E. This admits actual joint spectral projections on W, not an exact band-limited finite filter.
+
+Write s_*=inf supp nu. For any Bloch region B0 of positive Lebesgue measure, kappa=essinf_(B0)|k|. The central reciprocal alias minimizes |k_j| on B, so E>=sqrt(s_*+kappa²). Conversely central alias spatial Fourier modulus uniformly nonzero on B by P.301, time Laplace positive and difference nonzero for E>0. Every positive nu neighborhood of s_* contributes energies arbitrarily near sqrt(s_*+kappa²) on a positive-measure subset of B0 (if s_*=0 use positive s, no trace null atom). Therefore the exact norm on the cyclic sector is
+ ||exp(-tH)|_(1_B0 W)||=exp(-t sqrt(s_*+kappa²)).
+In particular all temporal filter degrees and norm limits outside |k|<kappa have strict exponential comparison exp(-t kappa), without mass assumption. On general registered physical vectors the forward spectral cone likewise gives H>=|P| and the actual nonzero physical momentum bound. This is not an invariant-mass gap, and trace cyclic space is not proved dense in entire physical space. Averaged trace can use its direct integral without identifying it with the selected phase.
+
+## P.336 — exact loss of fixed-degree contraction, remaining decisive producer
+
+Optimal relative heat constants on the degree<=N trace synthesis spaces increase to exp(-t sqrt(s_*)) by nested spaces, dense union in W and continuity of bounded heat quadratic form on unit vectors. In particular if s_*=0 the best constants tend to one: approximate normalized nonzero projections of v onto arbitrarily low positive energy using finite signed grid/time polynomials. This is the optimal constant, not monotonicity of the explicit bound in P.334. Thus fixed-degree positivity cannot supply a common exponent and nonzero momentum sectors can be removed exactly from the central low-energy question. Need actual interacting exclusion of low invariant mass across dense registered family; trace alone insufficient. P.45/55/56 remain terminal receiver. No new physical cube or gate UI claim. Preserve concurrent P.74 collar-integration/buffer restriction (reviewed roadmap, not independent replay). Native dense word, growing cutoff support, weighted gate and joint seam remain open. Both Clay flags false.
+
+Local OPENBLAS_NUM_THREADS=1 timeout 90s Python checker: 5643 exact rational/integer controls PASS, blob 0192f3d2db2db15e0ce4b58cb36c535027783a29. Finite moment/defect Vandermonde determinants, relative Gram bounds, central alias distances and near-unit temporal ratios. Not continuous Wilson integration or independent validation of inherited donor shell representation. No formal kernel, CI, master mutation or merge; no new postulates.

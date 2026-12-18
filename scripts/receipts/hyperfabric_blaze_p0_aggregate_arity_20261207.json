@@ -1,0 +1,206 @@
+{
+  "schema": "hf-blaze-p0-aggregate-arity-v1",
+  "scope": "Exact full native aggregate build, bounded CFG/graph and wide native process checks, synthetic keyed capture and scalar ABI. No actual new Blaze execution.",
+  "native": {
+    "source_head": "54273d2e49a294aa5bfa53aae5934d21c969d522",
+    "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+    "command": "timeout 90s g++ -std=c++20 -O2 -Wall -Wextra -Werror hf_run.cpp -o hf_run",
+    "exit_status": 0,
+    "build_seconds": 10.47,
+    "build_max_rss_kib": 682508,
+    "binary_sha256": "eb92c174f2007033ba4cde0a21d8b8f1422bcc29ebcb79a263f4b0e1ab97f374",
+    "source_blobs": {
+      "hf_run.cpp": "eb896f4ab83cc543795d2fdf8be64a96b0662cfd",
+      "indexed_checkpoint.hpp": "54401252e8a4040de4533f136e0b57ad19caa012",
+      "compiler_graph_checkpoint.hpp": "be07029b4765e6101cb4aa28a97e5e71edd15ec7",
+      "typed_cfg_checkpoint.hpp": "b967c5ba859aed93caaf9b1f63a9a488b0200ba8",
+      "wide_cfg_cli.hpp": "9a6b10bbf76c94ec330cfb880e68f6dc8789dff9",
+      "typed_cfg_fractran.hpp": "bcea29981f742818c92b3e35ee5a7804082bc5fa",
+      "cfg_network.hpp": "b3f221a05f575a35c1503f825e3626eb55d1b034",
+      "tape_checkpoint.hpp": "25da1559ec26418a682f21378fa0905b5184685a",
+      "signed_graph_wire_core.hpp": "f3441cb04fe4ac516e3d479616fd071aca21c5a7",
+      "graph_fractran_affine.hpp": "1facb8e1706b1f4bb51f1e6c71fb111c23044a46",
+      "typed_cfg_wire.hpp": "093eab60973d38408ed71352f7e2293b27216c03",
+      "wide_cfg_checkpoint.hpp": "a7797b37a9efa191aa0c210485fc2ca26fe6e5b5",
+      "graph_fractran.hpp": "fe870cde1607694784ce44d7b1d733612c2f454a",
+      "signed_fractran.hpp": "3fa7ed1be5a0e299a0f96b3ed9aa8b6a6deb4e19",
+      "affine_history.hpp": "8f54c2d9aeded56114efe0b7767b37334f66ad10",
+      "literal_continuation_cfg.hpp": "f463b0256c1ae595e61b4a7b46a78226e9a13a2f",
+      "typed_state.hpp": "cada116f49d3ae423ea7c80af6eef2de0ad2de61",
+      "wide_affine_transfer.hpp": "7c1827a7b5b97ca864e4d533bde327b2205da6b9"
+    },
+    "materialization": "Previous local exact sources plus manually reconstructed seven missing files from pinned GH connector output; git hash-object matched all exact blobs; raw public file transfer unavailable; no checkout or CI.",
+    "bounded_regression": {
+      "test_blob": "c7bdc093f7c3fdfd209a0592807d27b340de1c1b",
+      "literal_header_blob": "ca72b0ce9876e22d83c7b5ed9dffa4beed66b540",
+      "exit_status": 0,
+      "seeds": 84,
+      "macros": 761,
+      "micros": 201790,
+      "halts": 35,
+      "live_prefixes": 49,
+      "wraps": 42,
+      "outputs": 91,
+      "literal": 178,
+      "tamper": 726,
+      "budget": 726,
+      "refused": 7
+    },
+    "wide_process": {
+      "exact_js_blob": "2eb83106ea57a11810e9a89d04aafa7aedcde1f1",
+      "exit_status": 0,
+      "calls": 14,
+      "part_macros": 40,
+      "part_stack": 10,
+      "part_clock_bits": 253,
+      "end_macros": 101,
+      "end_clock_bits": 428,
+      "segments": 1733,
+      "checkpoint_bytes": 30557,
+      "byte_equal_direct_restart": true,
+      "negative_controls": 3
+    },
+    "bounded_cli": {
+      "scope": "Equivalent local Python orchestration of retained Node controls with exact V8-generated canonical wires, not execution of the Node wrapper",
+      "calls": 18,
+      "negative_exit_controls": 2,
+      "budget_refusal": true,
+      "cfg": {
+        "source_steps": 40,
+        "microclock": 13544,
+        "segments": 357,
+        "registers": [
+          39,
+          0,
+          39,
+          255
+        ]
+      },
+      "live": {
+        "source_steps": 100,
+        "microclock": 400
+      },
+      "graph": {
+        "output": 92,
+        "microclock": 1402
+      }
+    },
+    "linked_prior": {
+      "cases": 15,
+      "source_steps": 913,
+      "processes": 45,
+      "max_clock_bits": 2148,
+      "byte_equal_to_previous_standalone_checkpoints": true
+    },
+    "arity": {
+      "cases": 10,
+      "source_steps": 547,
+      "processes": 30,
+      "max_clock_bits": 1620,
+      "rows": [
+        {
+          "name": "multi0",
+          "steps": 26,
+          "clock_bits": 103,
+          "bytes": 10525
+        },
+        {
+          "name": "multi1",
+          "steps": 26,
+          "clock_bits": 103,
+          "bytes": 10406
+        },
+        {
+          "name": "multi2",
+          "steps": 26,
+          "clock_bits": 103,
+          "bytes": 10837
+        },
+        {
+          "name": "multi3",
+          "steps": 26,
+          "clock_bits": 103,
+          "bytes": 10057
+        },
+        {
+          "name": "zero0",
+          "steps": 17,
+          "clock_bits": 71,
+          "bytes": 7186
+        },
+        {
+          "name": "zero1",
+          "steps": 17,
+          "clock_bits": 71,
+          "bytes": 7449
+        },
+        {
+          "name": "recur0",
+          "steps": 10,
+          "clock_bits": 52,
+          "bytes": 5128
+        },
+        {
+          "name": "recur1",
+          "steps": 19,
+          "clock_bits": 101,
+          "bytes": 6852
+        },
+        {
+          "name": "recur8",
+          "steps": 82,
+          "clock_bits": 444,
+          "bytes": 30256
+        },
+        {
+          "name": "recur32",
+          "steps": 298,
+          "clock_bits": 1620,
+          "bytes": 258587
+        }
+      ],
+      "scope": "Exact fetched JS wire generation in isolated V8 Buffer adapter; hex transferred to local files; actual aggregate init/resume/verify. Register, memory, effect, wrap sequence, status, stack, fault, clock and verified endpoint checked."
+    }
+  },
+  "frontend": {
+    "execution": "Exact source JS in isolated V8, ASCII Buffer/assert shims; no filesystem-dependent transport harness acceptance",
+    "keyed_capture": {
+      "positive": 4,
+      "negative": 14,
+      "parser": "85bdaf87b9f26be595c40d7f8165a5d4946e921d",
+      "runtime": "464b535e430177e05166409311470ef1af5752e2",
+      "test": "aac295e47db25bf5ba9219515e2543b76f4da757"
+    },
+    "legacy_scalar": {
+      "inputs": 1024,
+      "negative": 7,
+      "test": "b26a3c365e2a2fd710213627b33442a5db7bfc86",
+      "lowerer_at_test": "d22abc2e2dc2ceac7dd901153b3622a5681e1f60"
+    },
+    "legacy_runtime": {
+      "positive": 3,
+      "negative": 10,
+      "test": "02ca991eb65abbc44e8000c43f3dc016eb1a4d3e"
+    },
+    "linked": {
+      "nested": 256,
+      "recursive": 256,
+      "refused": 9
+    },
+    "arity": {
+      "three_arg_nested": 3072,
+      "zero_arg": 256,
+      "two_arg_recursive": 768,
+      "refused": 4,
+      "lowerer": "fb2c0f0e5172af7c2e01b7b6146c9e40caba7bb7",
+      "linker": "1e335e783190cc9af3ce8607fc797c18237bf233",
+      "test": "ea4feb613e6fb8f0b3acc80dd7c70c7f1d1dfb30"
+    }
+  },
+  "limits": [
+    "No new actual Blaze keyed host build or capture; local rustc/cargo/nix/blaze absent, actual reviewed x86 host patch unavailable here.",
+    "No new sanitizer, Agda kernel, Colab or GPU run; no complete Node filesystem transport regression or integrated shell campaign invocation.",
+    "Multi-argument scalar ABI uses reserved internal finite-address memory, not general source arrays/borrow/lifetime semantics. Extra lowered CFG rows retained and charged. Full BodyRef-to-generated-rule proof open.",
+    "Three real fixture profiles source-written, not accepted. Legacy checked arithmetic still only admitted nonoverflow experiment; no general overflow trap claim."
+  ]
+}

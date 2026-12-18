@@ -1,0 +1,397 @@
+{
+  "source": "895a3bd9d3577b07401b4cc4edd2ab24039f763e",
+  "rows": [
+    {
+      "k": 2,
+      "n": 8,
+      "clauses": 11,
+      "arms": [
+        {
+          "mode": false,
+          "status": "WITNESS",
+          "work": 1750,
+          "stats": {
+            "visited": 12,
+            "forced": 0,
+            "branched": 5,
+            "cacheHits": 0,
+            "maxActive": 4,
+            "roots": 2,
+            "maxBranchDepth": 3,
+            "maxBranchProduct": "8",
+            "calls": 12
+          }
+        },
+        {
+          "mode": "binary",
+          "status": "WITNESS",
+          "work": 1981,
+          "stats": {
+            "visited": 2,
+            "forced": 0,
+            "branched": 0,
+            "cacheHits": 0,
+            "maxActive": 1,
+            "roots": 2,
+            "maxBranchDepth": 0,
+            "maxBranchProduct": "1",
+            "calls": 2,
+            "coreHits": 0,
+            "binaryNodes": 1
+          },
+          "lines": 23,
+          "nodes": 1
+        },
+        {
+          "mode": "indexed-core",
+          "status": "WITNESS",
+          "work": 2090,
+          "stats": {
+            "visited": 2,
+            "forced": 0,
+            "branched": 0,
+            "cacheHits": 0,
+            "maxActive": 1,
+            "roots": 2,
+            "maxBranchDepth": 0,
+            "maxBranchProduct": "1",
+            "calls": 2,
+            "coreHits": 0,
+            "binaryNodes": 1,
+            "coreLookups": 3,
+            "coreTests": 0,
+            "coreInsertions": 1,
+            "coreSubsumed": 0,
+            "coreRetired": 0,
+            "maxCoreFrontier": 1
+          },
+          "lines": 23,
+          "nodes": 1
+        }
+      ],
+      "fair": {
+        "status": "WITNESS",
+        "work": 6544,
+        "attempts": 12,
+        "root": 1
+      }
+    },
+    {
+      "k": 3,
+      "n": 14,
+      "clauses": 24,
+      "arms": [
+        {
+          "mode": false,
+          "status": "WITNESS",
+          "work": 10520,
+          "stats": {
+            "visited": 50,
+            "forced": 0,
+            "branched": 16,
+            "cacheHits": 0,
+            "maxActive": 5,
+            "roots": 2,
+            "maxBranchDepth": 4,
+            "maxBranchProduct": "81",
+            "calls": 50
+          }
+        },
+        {
+          "mode": "binary",
+          "status": "WITNESS",
+          "work": 48137,
+          "stats": {
+            "visited": 35,
+            "forced": 0,
+            "branched": 16,
+            "cacheHits": 0,
+            "maxActive": 5,
+            "roots": 2,
+            "maxBranchDepth": 4,
+            "maxBranchProduct": "81",
+            "calls": 50,
+            "coreHits": 15,
+            "binaryNodes": 0
+          },
+          "lines": 82,
+          "nodes": 34
+        },
+        {
+          "mode": "indexed-core",
+          "status": "WITNESS",
+          "work": 67240,
+          "stats": {
+            "visited": 35,
+            "forced": 0,
+            "branched": 16,
+            "cacheHits": 0,
+            "maxActive": 5,
+            "roots": 2,
+            "maxBranchDepth": 4,
+            "maxBranchProduct": "81",
+            "calls": 50,
+            "coreHits": 15,
+            "binaryNodes": 0,
+            "coreLookups": 84,
+            "coreTests": 761,
+            "coreInsertions": 34,
+            "coreSubsumed": 0,
+            "coreRetired": 33,
+            "maxCoreFrontier": 16
+          },
+          "lines": 82,
+          "nodes": 34
+        }
+      ],
+      "fair": {
+        "status": "WITNESS",
+        "work": 15045,
+        "attempts": 14,
+        "root": 1
+      }
+    },
+    {
+      "k": 4,
+      "n": 22,
+      "clauses": 47,
+      "arms": [
+        {
+          "mode": false,
+          "status": "WITNESS",
+          "work": 76467,
+          "stats": {
+            "visited": 262,
+            "forced": 0,
+            "branched": 65,
+            "cacheHits": 0,
+            "maxActive": 6,
+            "roots": 2,
+            "maxBranchDepth": 5,
+            "maxBranchProduct": "1024",
+            "calls": 262
+          }
+        },
+        {
+          "mode": "binary",
+          "status": "WITNESS",
+          "work": 600749,
+          "stats": {
+            "visited": 106,
+            "forced": 0,
+            "branched": 65,
+            "cacheHits": 0,
+            "maxActive": 6,
+            "roots": 2,
+            "maxBranchDepth": 5,
+            "maxBranchProduct": "1024",
+            "calls": 262,
+            "coreHits": 156,
+            "binaryNodes": 0
+          },
+          "lines": 365,
+          "nodes": 105
+        },
+        {
+          "mode": "indexed-core",
+          "status": "WITNESS",
+          "work": 655668,
+          "stats": {
+            "visited": 106,
+            "forced": 0,
+            "branched": 65,
+            "cacheHits": 0,
+            "maxActive": 6,
+            "roots": 2,
+            "maxBranchDepth": 5,
+            "maxBranchProduct": "1024",
+            "calls": 262,
+            "coreHits": 156,
+            "binaryNodes": 0,
+            "coreLookups": 367,
+            "coreTests": 7689,
+            "coreInsertions": 105,
+            "coreSubsumed": 0,
+            "coreRetired": 104,
+            "maxCoreFrontier": 34
+          },
+          "lines": 365,
+          "nodes": 105
+        }
+      ],
+      "fair": {
+        "status": "WITNESS",
+        "work": 58855,
+        "attempts": 18,
+        "root": 1
+      }
+    },
+    {
+      "k": 5,
+      "n": 32,
+      "clauses": 83,
+      "arms": [
+        {
+          "mode": false,
+          "status": "WITNESS",
+          "work": 669137,
+          "stats": {
+            "visited": 1632,
+            "forced": 0,
+            "branched": 326,
+            "cacheHits": 0,
+            "maxActive": 7,
+            "roots": 2,
+            "maxBranchDepth": 6,
+            "maxBranchProduct": "15625",
+            "calls": 1632
+          }
+        },
+        {
+          "mode": "binary",
+          "status": "WITNESS",
+          "work": 10201029,
+          "stats": {
+            "visited": 402,
+            "forced": 0,
+            "branched": 326,
+            "cacheHits": 0,
+            "maxActive": 7,
+            "roots": 2,
+            "maxBranchDepth": 6,
+            "maxBranchProduct": "15625",
+            "calls": 1632,
+            "coreHits": 1230,
+            "binaryNodes": 0
+          },
+          "lines": 2031,
+          "nodes": 401
+        },
+        {
+          "mode": "indexed-core",
+          "status": "WITNESS",
+          "work": 7598837,
+          "stats": {
+            "visited": 402,
+            "forced": 0,
+            "branched": 326,
+            "cacheHits": 0,
+            "maxActive": 7,
+            "roots": 2,
+            "maxBranchDepth": 6,
+            "maxBranchProduct": "15625",
+            "calls": 1632,
+            "coreHits": 1230,
+            "binaryNodes": 0,
+            "coreLookups": 2033,
+            "coreTests": 80568,
+            "coreInsertions": 401,
+            "coreSubsumed": 0,
+            "coreRetired": 400,
+            "maxCoreFrontier": 65
+          },
+          "lines": 2031,
+          "nodes": 401
+        }
+      ],
+      "fair": {
+        "status": "WITNESS",
+        "work": 118845,
+        "attempts": 20,
+        "root": 1
+      }
+    },
+    {
+      "k": 6,
+      "n": 44,
+      "clauses": 135,
+      "arms": [
+        {
+          "mode": false,
+          "status": "UNKNOWN",
+          "work": 2390168,
+          "stats": {
+            "visited": 4096,
+            "forced": 0,
+            "branched": 685,
+            "cacheHits": 0,
+            "maxActive": 8,
+            "roots": 1,
+            "maxBranchDepth": 7,
+            "maxBranchProduct": "279936",
+            "calls": 4097
+          }
+        },
+        {
+          "mode": "binary",
+          "status": "UNKNOWN",
+          "work": 19999994,
+          "reason": "meter"
+        },
+        {
+          "mode": "indexed-core",
+          "status": "UNKNOWN",
+          "work": 19999929,
+          "reason": "meter"
+        }
+      ],
+      "fair": {
+        "status": "WITNESS",
+        "work": 243477,
+        "attempts": 22,
+        "root": 1
+      }
+    },
+    {
+      "k": 8,
+      "n": 74,
+      "clauses": 299,
+      "arms": [],
+      "fair": {
+        "status": "WITNESS",
+        "work": 945280,
+        "attempts": 26,
+        "root": 1
+      }
+    },
+    {
+      "k": 12,
+      "n": 158,
+      "clauses": 951,
+      "arms": [],
+      "fair": {
+        "status": "WITNESS",
+        "work": 7592474,
+        "attempts": 32,
+        "root": 1
+      }
+    },
+    {
+      "k": 16,
+      "n": 274,
+      "clauses": 2195,
+      "arms": [],
+      "fair": {
+        "status": "UNKNOWN",
+        "work": 19999999,
+        "attempts": 47
+      }
+    },
+    {
+      "k": 24,
+      "n": 602,
+      "clauses": 7227,
+      "arms": [],
+      "fair": {
+        "status": "UNKNOWN",
+        "work": 19999999,
+        "attempts": 1631
+      }
+    }
+  ],
+  "proofs": 8,
+  "lines": 5973,
+  "tampered": 8,
+  "random": 214,
+  "binaryRandom": 26
+}

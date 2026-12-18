@@ -32,6 +32,7 @@ import DASHI.Physics.YangMills.BalabanCMP116CanonicalDomainRateSplitRound448Exac
 import DASHI.Physics.YangMills.BalabanCMP116ConnectedCorePathRound453Exact as R453
 import DASHI.Physics.YangMills.BalabanCMP116CanonicalPhysicalDecayRound451Exact as R451
 import DASHI.Physics.YangMills.BalabanCMP116CanonicalFiniteCovarianceDecayRound452Exact as R452
+import DASHI.Physics.YangMills.BalabanLiteralTwoWilsonR413FourStageConstructorExact as R413
 
 record LiteralTwoWilsonR415Source
     {Measure Observable : Set}
@@ -58,6 +59,66 @@ record LiteralTwoWilsonR415Source
         (R453.asCanonicalDomainSpecificRateSplit data connectedCore)
 
 open LiteralTwoWilsonR415Source public
+
+------------------------------------------------------------------------
+-- Same-family source compiler.
+------------------------------------------------------------------------
+--
+-- R413 already owns the literal source-native R444 carrier.  The previous
+-- R415 surface accepted its R445 response, R453 geometry, and R451 physical
+-- calibration as separately supplied fields, which left a representational
+-- opportunity to combine different four-stage objects.  This bundle fixes
+-- the index once: every downstream field is typed over the one R413-derived
+-- R444 object, and the compiler feeds that object directly to the existing
+-- R415 consumer.
+record LiteralTwoWilsonR415R413Bundle
+    {Measure Observable : Set}
+    {dataSet : Gram.PhysicalMeasureConvergenceData Measure Observable ℚ}
+    {extension : R278.ScalarCovarianceConvergenceExtension dataSet}
+    {base : R318.UnlocalizedT5StateFamilyJPresentation dataSet extension}
+    (source :
+      R413.LiteralTwoWilsonR413FourStageSource
+        {Measure = Measure} {Observable = Observable}
+        {dataSet = dataSet} {extension = extension} base)
+    (embedding : Embed.OrderedRationalRealEmbedding)
+    : Set₁ where
+  response :
+    R445.R429LiteralMixedLogResponse
+      (R444.asR429 (R413.asCanonicalTwiceMarkedFourStage source))
+      embedding
+
+  connectedCore :
+    R453.ConnectedCorePathGeometry
+      (R413.asCanonicalTwiceMarkedFourStage source)
+
+  physicalDecay :
+    R451.CanonicalPhysicalDecayCalibration
+      (R453.asCanonicalDomainSpecificRateSplit
+        (R413.asCanonicalTwiceMarkedFourStage source)
+        connectedCore)
+
+open LiteralTwoWilsonR415R413Bundle public
+
+asLiteralTwoWilsonR415SourceFromR413 :
+  ∀ {Measure Observable dataSet extension base source embedding} →
+  (bundle :
+    LiteralTwoWilsonR415R413Bundle
+      {Measure = Measure} {Observable = Observable}
+      {dataSet = dataSet} {extension = extension} {base = base}
+      source embedding) →
+  LiteralTwoWilsonR415Source
+    {Measure = Measure} {Observable = Observable}
+    {dataSet = dataSet} {extension = extension} {base = base}
+    (R413.asCanonicalTwiceMarkedFourStage source)
+    embedding
+asLiteralTwoWilsonR415SourceFromR413 bundle = record
+  { response = response bundle
+  ; connectedCore = connectedCore bundle
+  ; physicalDecay = physicalDecay bundle
+  }
+
+literalTwoWilsonR415SameFamilyCompilerLevel : ProofLevel
+literalTwoWilsonR415SameFamilyCompilerLevel = machineChecked
 
 geometry :
   ∀ {Measure Observable dataSet extension base data embedding} →

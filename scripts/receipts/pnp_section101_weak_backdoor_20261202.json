@@ -1,0 +1,70 @@
+{
+  "fixtures": 175,
+  "checks": 625,
+  "exhaustive": 48969,
+  "witnesses": 468,
+  "noExit": 157,
+  "refusals": 625,
+  "large": [
+    {
+      "n": 32,
+      "k": 3,
+      "status": "WITNESS",
+      "depth": 3,
+      "work": 5640,
+      "stats": {
+        "nodes": 5,
+        "branches": 4,
+        "units": 0,
+        "twoSAT": 2,
+        "edgeVisits": 548,
+        "maxDepth": 3
+      }
+    },
+    {
+      "n": 64,
+      "k": 4,
+      "status": "WITNESS",
+      "depth": 4,
+      "work": 1582431,
+      "stats": {
+        "nodes": 265,
+        "branches": 264,
+        "units": 2215,
+        "twoSAT": 11,
+        "edgeVisits": 5784,
+        "maxDepth": 4
+      }
+    },
+    {
+      "n": 128,
+      "k": 5,
+      "status": "WITNESS",
+      "depth": 5,
+      "work": 15990455,
+      "stats": {
+        "nodes": 1577,
+        "branches": 1576,
+        "units": 10288,
+        "twoSAT": 32,
+        "edgeVisits": 33088,
+        "maxDepth": 5
+      }
+    },
+    {
+      "n": 256,
+      "k": 6,
+      "status": "UNKNOWN",
+      "depth": null,
+      "work": 49997932,
+      "stats": {
+        "nodes": 1426,
+        "branches": 1426,
+        "units": 18187,
+        "twoSAT": 24,
+        "edgeVisits": 49568,
+        "maxDepth": 6
+      }
+    }
+  ]
+}

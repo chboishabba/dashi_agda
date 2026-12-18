@@ -1,0 +1,33 @@
+{
+  "date": "2026-11-29",
+  "cut": "W3.4 exact original material Noether/Euler Einstein mass constraint propagation",
+  "scope": "Standalone locally executed source-equivalent SymPy reproducing exact off-shell identity and negative controls, not literal committed file or aggregate/native acceptance",
+  "execution": {
+    "command": "OPENBLAS_NUM_THREADS=1 timeout 45 python /mnt/data/w34/check.py",
+    "exit_code": 0,
+    "stdout": "PASS exact Noether mass propagation + 4 negative controls",
+    "math": "rho_t-2/r^2*d_r(r^2*d*f*Y_t*Y_r)=Y_t*Euler+d*(Y_t*Y_r*(2*f*nu_r-f_r)+f_t*(Y_r^2+Y_t^2/(f*N^2)))",
+    "negative_controls": [
+      "no mixed Einstein flux",
+      "no Einstein lapse equation",
+      "no radial mass constraint",
+      "no scalar Euler equation"
+    ]
+  },
+  "source": {
+    "original_material": "scripts/check_engineered_gravity_tov_material.py",
+    "checker": "scripts/check_tov_mass_constraint_noether_propagation.py",
+    "commit": "7533fd830032c9fabe995e553dc19d8706186025",
+    "checker_git_blob_sha1": "1a5b58f153e6d226b3f9271af07ebf1062f03e8c"
+  },
+  "nonpromotion": {
+    "physical_paid": false,
+    "full_native": false,
+    "full_repo_aggregate": false,
+    "CI": false,
+    "finite_time_evolution": false,
+    "GHY_corners": false,
+    "continuum_graph_domain": false
+  },
+  "unpaid_physical_obligations": 36
+}

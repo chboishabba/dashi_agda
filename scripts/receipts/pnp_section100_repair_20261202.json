@@ -1,0 +1,73 @@
+{
+  "small": {
+    "n": 84,
+    "sat": 57,
+    "old": 57,
+    "new": 57,
+    "oldWork": 908799,
+    "newWork": 908799
+  },
+  "large": [
+    {
+      "n": 12,
+      "old": "WITNESS",
+      "new": "WITNESS",
+      "oldWork": 9985,
+      "newWork": 1460,
+      "bypass": "source-local defect repair",
+      "stats": {
+        "flips": 10,
+        "restarts": 1,
+        "visits": 546,
+        "checks": 1,
+        "best": 0
+      }
+    },
+    {
+      "n": 20,
+      "old": "WITNESS",
+      "new": "WITNESS",
+      "oldWork": 20867,
+      "newWork": 2099,
+      "bypass": "source-local defect repair",
+      "stats": {
+        "flips": 11,
+        "restarts": 1,
+        "visits": 605,
+        "checks": 1,
+        "best": 0
+      }
+    },
+    {
+      "n": 32,
+      "old": "UNKNOWN",
+      "new": "WITNESS",
+      "oldWork": 2000000,
+      "newWork": 18685,
+      "bypass": "source-local defect repair",
+      "stats": {
+        "flips": 256,
+        "restarts": 2,
+        "visits": 14409,
+        "checks": 1,
+        "best": 0
+      }
+    },
+    {
+      "n": 48,
+      "old": "UNKNOWN",
+      "new": "WITNESS",
+      "oldWork": 1999751,
+      "newWork": 7383,
+      "bypass": "source-local defect repair",
+      "stats": {
+        "flips": 65,
+        "restarts": 1,
+        "visits": 3537,
+        "checks": 1,
+        "best": 0
+      }
+    }
+  ],
+  "checks": 320
+}

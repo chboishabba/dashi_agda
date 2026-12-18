@@ -1,0 +1,24 @@
+{
+  "source": "782f4174512bc4b939626c60e9f8fc02569ccf68",
+  "checks": 2,
+  "rows": [
+    {
+      "n": 1,
+      "b": 101,
+      "s": 1,
+      "clock": 775729,
+      "extent": 588,
+      "outputSymbols": 437,
+      "localClock": 770238
+    },
+    {
+      "n": 2,
+      "b": 101,
+      "s": 1,
+      "clock": 3090898,
+      "extent": 1188,
+      "outputSymbols": 972,
+      "localClock": 3082607
+    }
+  ]
+}

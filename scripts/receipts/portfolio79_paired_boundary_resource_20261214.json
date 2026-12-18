@@ -1,0 +1,310 @@
+{
+  "sourceHead": "6a90fcc334bdc77b793946524cfbf22c1002bcb8",
+  "scope": "Original proof ancestors, 29 latest UNKNOWN conditioned states. Necessary release+admission lower bound only; 40 clauses selected by live size then total width; pair min over compatible original columns, same column allowed. No full search, no new witness or completed query.",
+  "results": [
+    {
+      "seed": 369,
+      "nodes": 70262,
+      "unique": 42516,
+      "records": [
+        {
+          "index": 186,
+          "pins": 14,
+          "bank": 280,
+          "single": 0,
+          "pair": 0,
+          "selected": 40,
+          "comparisons": 54682,
+          "certificate": null
+        },
+        {
+          "index": 245,
+          "pins": 15,
+          "bank": 265,
+          "single": 0,
+          "pair": 0,
+          "selected": 40,
+          "comparisons": 56001,
+          "certificate": null
+        },
+        {
+          "index": 246,
+          "pins": 15,
+          "bank": 269,
+          "single": 0,
+          "pair": 0,
+          "selected": 40,
+          "comparisons": 56001,
+          "certificate": null
+        },
+        {
+          "index": 247,
+          "pins": 15,
+          "bank": 273,
+          "single": 0,
+          "pair": 0,
+          "selected": 40,
+          "comparisons": 56001,
+          "certificate": null
+        }
+      ]
+    },
+    {
+      "seed": 370,
+      "nodes": 21037,
+      "unique": 21097,
+      "records": [
+        {
+          "index": 51,
+          "pins": 16,
+          "bank": 279,
+          "single": 0,
+          "pair": 0,
+          "selected": 40,
+          "comparisons": 44695,
+          "certificate": null
+        },
+        {
+          "index": 52,
+          "pins": 16,
+          "bank": 283,
+          "single": 0,
+          "pair": 0,
+          "selected": 40,
+          "comparisons": 44695,
+          "certificate": null
+        },
+        {
+          "index": 53,
+          "pins": 16,
+          "bank": 287,
+          "single": 0,
+          "pair": 0,
+          "selected": 40,
+          "comparisons": 44695,
+          "certificate": null
+        },
+        {
+          "index": 54,
+          "pins": 16,
+          "bank": 291,
+          "single": 0,
+          "pair": 0,
+          "selected": 40,
+          "comparisons": 44682,
+          "certificate": null
+        },
+        {
+          "index": 55,
+          "pins": 16,
+          "bank": 295,
+          "single": 0,
+          "pair": 0,
+          "selected": 40,
+          "comparisons": 44682,
+          "certificate": null
+        },
+        {
+          "index": 56,
+          "pins": 16,
+          "bank": 299,
+          "single": 0,
+          "pair": 0,
+          "selected": 40,
+          "comparisons": 44682,
+          "certificate": null
+        },
+        {
+          "index": 106,
+          "pins": 19,
+          "bank": 274,
+          "single": 0,
+          "pair": 0,
+          "selected": 40,
+          "comparisons": 44191,
+          "certificate": null
+        },
+        {
+          "index": 107,
+          "pins": 19,
+          "bank": 278,
+          "single": 0,
+          "pair": 0,
+          "selected": 40,
+          "comparisons": 44191,
+          "certificate": null
+        },
+        {
+          "index": 108,
+          "pins": 15,
+          "bank": 278,
+          "single": 0,
+          "pair": 0,
+          "selected": 40,
+          "comparisons": 44434,
+          "certificate": null
+        },
+        {
+          "index": 109,
+          "pins": 13,
+          "bank": 280,
+          "single": 0,
+          "pair": 0,
+          "selected": 40,
+          "comparisons": 44587,
+          "certificate": null
+        },
+        {
+          "index": 110,
+          "pins": 12,
+          "bank": 283,
+          "single": 0,
+          "pair": 0,
+          "selected": 40,
+          "comparisons": 45994,
+          "certificate": null
+        },
+        {
+          "index": 111,
+          "pins": 12,
+          "bank": 287,
+          "single": 0,
+          "pair": 0,
+          "selected": 40,
+          "comparisons": 48300,
+          "certificate": null
+        },
+        {
+          "index": 112,
+          "pins": 12,
+          "bank": 291,
+          "single": 0,
+          "pair": 0,
+          "selected": 40,
+          "comparisons": 48629,
+          "certificate": null
+        },
+        {
+          "index": 167,
+          "pins": 11,
+          "bank": 286,
+          "single": 0,
+          "pair": 0,
+          "selected": 40,
+          "comparisons": 56592,
+          "certificate": null
+        },
+        {
+          "index": 168,
+          "pins": 11,
+          "bank": 290,
+          "single": 0,
+          "pair": 0,
+          "selected": 40,
+          "comparisons": 56592,
+          "certificate": null
+        },
+        {
+          "index": 169,
+          "pins": 11,
+          "bank": 294,
+          "single": 0,
+          "pair": 0,
+          "selected": 40,
+          "comparisons": 56592,
+          "certificate": null
+        },
+        {
+          "index": 170,
+          "pins": 11,
+          "bank": 298,
+          "single": 0,
+          "pair": 0,
+          "selected": 40,
+          "comparisons": 56592,
+          "certificate": null
+        },
+        {
+          "index": 171,
+          "pins": 11,
+          "bank": 302,
+          "single": 0,
+          "pair": 0,
+          "selected": 40,
+          "comparisons": 56592,
+          "certificate": null
+        },
+        {
+          "index": 172,
+          "pins": 11,
+          "bank": 306,
+          "single": 0,
+          "pair": 0,
+          "selected": 40,
+          "comparisons": 56592,
+          "certificate": null
+        },
+        {
+          "index": 173,
+          "pins": 11,
+          "bank": 310,
+          "single": 0,
+          "pair": 0,
+          "selected": 40,
+          "comparisons": 56592,
+          "certificate": null
+        },
+        {
+          "index": 174,
+          "pins": 10,
+          "bank": 313,
+          "single": 0,
+          "pair": 0,
+          "selected": 40,
+          "comparisons": 57146,
+          "certificate": null
+        },
+        {
+          "index": 175,
+          "pins": 9,
+          "bank": 316,
+          "single": 0,
+          "pair": 0,
+          "selected": 40,
+          "comparisons": 50775,
+          "certificate": null
+        },
+        {
+          "index": 227,
+          "pins": 13,
+          "bank": 276,
+          "single": 0,
+          "pair": 0,
+          "selected": 40,
+          "comparisons": 46359,
+          "certificate": null
+        },
+        {
+          "index": 228,
+          "pins": 13,
+          "bank": 280,
+          "single": 0,
+          "pair": 0,
+          "selected": 40,
+          "comparisons": 46479,
+          "certificate": null
+        },
+        {
+          "index": 229,
+          "pins": 12,
+          "bank": 283,
+          "single": 0,
+          "pair": 0,
+          "selected": 40,
+          "comparisons": 46184,
+          "certificate": null
+        }
+      ]
+    }
+  ]
+}

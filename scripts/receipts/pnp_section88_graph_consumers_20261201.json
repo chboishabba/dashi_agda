@@ -1,0 +1,321 @@
+{
+  "scope": "Exact complete JS bodies executed in connector runtime; wire donor shebang stripped only for loading; logical cost estimates, physical key bytes, no native kernels.",
+  "source": "1dc8009ee53f78071e32431d3dc203ac036f5619",
+  "campaign": "5bc100be190f9bed620bc3963c31eb496d5fd4db",
+  "mixed": "20abeb7d5657a0be0497e195dd9dadc7e13d6a22",
+  "wire": "15fadc437473f122aca5012c728717c5259ed0a3",
+  "tape": "7fa87acbbf058b3845e73d0307a1e249fea24bca",
+  "status": "PASS",
+  "flatCases": 160,
+  "flatPoints": 5923,
+  "flatMoments": 732,
+  "wireChecks": 2566,
+  "verifiedGraphs": 137,
+  "verifiedEdges": 4858,
+  "tamper": 20,
+  "reopenedSteps": 1720,
+  "cnfCases": 120,
+  "cnfPoints": 4266,
+  "cnfDecided": 27,
+  "cnfWitnesses": 27,
+  "comparisons": 120,
+  "chain": [
+    {
+      "n": 16,
+      "clauses": 14,
+      "count": "10252",
+      "work": 46413,
+      "witnessWork": 47558,
+      "nodes": 45,
+      "keyBytes": 436,
+      "oldStatus": "MULTIPLE",
+      "oldWork": 2544908,
+      "oldBounds": [
+        "10020",
+        "11243"
+      ]
+    },
+    {
+      "n": 32,
+      "clauses": 30,
+      "count": "82938844",
+      "work": 170987,
+      "witnessWork": 175332,
+      "nodes": 93,
+      "keyBytes": 961,
+      "oldStatus": "UNKNOWN",
+      "oldWork": 29999973,
+      "oldBounds": null
+    },
+    {
+      "n": 64,
+      "clauses": 62,
+      "count": "5428215467030962",
+      "work": 626591,
+      "witnessWork": 643480,
+      "nodes": 189,
+      "keyBytes": 2074,
+      "oldStatus": "UNKNOWN",
+      "oldWork": 29999971,
+      "oldBounds": null
+    },
+    {
+      "n": 128,
+      "clauses": 126,
+      "count": "23251730400383733697176330098764",
+      "work": 2319244,
+      "witnessWork": 2385797,
+      "nodes": 381,
+      "keyBytes": 4355,
+      "oldStatus": "UNKNOWN",
+      "oldWork": 29999903,
+      "oldBounds": null
+    },
+    {
+      "n": 256,
+      "clauses": 254,
+      "count": "426630283662543769291700039188085359995574953193005874032361052",
+      "work": 8756902,
+      "witnessWork": 9021087,
+      "nodes": 765,
+      "keyBytes": 9250,
+      "oldStatus": "UNKNOWN",
+      "oldWork": 29999938,
+      "oldBounds": null
+    }
+  ],
+  "dense": [
+    {
+      "n": 12,
+      "status": "UNKNOWN",
+      "work": 1999990,
+      "bounds": null
+    },
+    {
+      "n": 20,
+      "status": "UNKNOWN",
+      "work": 1999990,
+      "bounds": null
+    },
+    {
+      "n": 32,
+      "status": "UNKNOWN",
+      "work": 1998699,
+      "bounds": null
+    },
+    {
+      "n": 48,
+      "status": "UNKNOWN",
+      "work": 1999988,
+      "bounds": null
+    },
+    {
+      "n": 72,
+      "status": "UNKNOWN",
+      "work": 1999954,
+      "bounds": null
+    },
+    {
+      "n": 96,
+      "status": "UNKNOWN",
+      "work": 1999868,
+      "bounds": null
+    }
+  ],
+  "tapeCases": 120,
+  "tapeInputs": 1572,
+  "folds": 360,
+  "replays": 129,
+  "trimmed": 235,
+  "merged": 11,
+  "large": [
+    {
+      "N": 64,
+      "states": 131,
+      "edges": 256,
+      "merges": 63,
+      "storedKeyBytes": 1546,
+      "build": 49289,
+      "foldWork": 8304,
+      "patch": 1,
+      "paths": "65",
+      "steps": 65
+    },
+    {
+      "N": 256,
+      "states": 515,
+      "edges": 1024,
+      "merges": 255,
+      "storedKeyBytes": 6906,
+      "build": 276385,
+      "foldWork": 34944,
+      "patch": 1,
+      "paths": "257",
+      "steps": 257
+    },
+    {
+      "N": 1024,
+      "states": 2051,
+      "edges": 4096,
+      "merges": 1023,
+      "storedKeyBytes": 30766,
+      "build": 1502018,
+      "foldWork": 147600,
+      "patch": 1,
+      "paths": "1025",
+      "steps": 1025
+    }
+  ],
+  "reverse": [
+    {
+      "N": 8,
+      "nodes": 29,
+      "peak": 5,
+      "merges": 4,
+      "dropped": 32,
+      "bytes": 342,
+      "build": 7324,
+      "foldWork": 624,
+      "patch": 1
+    },
+    {
+      "N": 16,
+      "nodes": 89,
+      "peak": 9,
+      "merges": 8,
+      "dropped": 120,
+      "bytes": 1572,
+      "build": 39575,
+      "foldWork": 1708,
+      "patch": 1
+    },
+    {
+      "N": 32,
+      "nodes": 305,
+      "peak": 17,
+      "merges": 16,
+      "dropped": 464,
+      "bytes": 9090,
+      "build": 270684,
+      "foldWork": 5244,
+      "patch": 1
+    },
+    {
+      "N": 64,
+      "nodes": 1121,
+      "peak": 33,
+      "merges": 32,
+      "dropped": 1824,
+      "bytes": 63459,
+      "build": 2176278,
+      "foldWork": 17740,
+      "patch": 1
+    }
+  ],
+  "clique": [
+    {
+      "n": 8,
+      "clauses": 56,
+      "treewidth": 7,
+      "status": "MULTIPLE",
+      "work": 121187,
+      "bounds": [
+        "37",
+        "37"
+      ],
+      "nodes": 36,
+      "keyBytes": 1260
+    },
+    {
+      "n": 12,
+      "clauses": 220,
+      "treewidth": 11,
+      "status": "MULTIPLE",
+      "work": 968873,
+      "bounds": [
+        "79",
+        "79"
+      ],
+      "nodes": 78,
+      "keyBytes": 6205
+    },
+    {
+      "n": 16,
+      "clauses": 560,
+      "treewidth": 15,
+      "status": "MULTIPLE",
+      "work": 4662338,
+      "bounds": [
+        "137",
+        "137"
+      ],
+      "nodes": 136,
+      "keyBytes": 20300
+    },
+    {
+      "n": 20,
+      "clauses": 1140,
+      "treewidth": 19,
+      "status": "MULTIPLE",
+      "work": 16635247,
+      "bounds": [
+        "211",
+        "211"
+      ],
+      "nodes": 210,
+      "keyBytes": 51399
+    },
+    {
+      "n": 24,
+      "clauses": 2024,
+      "treewidth": 23,
+      "status": "UNKNOWN",
+      "work": 29999987,
+      "bounds": null,
+      "nodes": null,
+      "keyBytes": null
+    }
+  ],
+  "full": [
+    {
+      "N": 16,
+      "nodes": 35,
+      "edges": 64,
+      "merges": 30,
+      "paths": "65536",
+      "reject": "32768",
+      "signedMarginal": "-32768",
+      "keyBytes": 353,
+      "build": 11448,
+      "foldWork": 13522
+    },
+    {
+      "N": 32,
+      "nodes": 67,
+      "edges": 128,
+      "merges": 62,
+      "paths": "4294967296",
+      "reject": "2147483648",
+      "signedMarginal": "-2147483648",
+      "keyBytes": 725,
+      "build": 27162,
+      "foldWork": 68208
+    },
+    {
+      "N": 64,
+      "nodes": 131,
+      "edges": 256,
+      "merges": 126,
+      "paths": "18446744073709551616",
+      "reject": "9223372036854775808",
+      "signedMarginal": "-9223372036854775808",
+      "keyBytes": 1546,
+      "build": 65299,
+      "foldWork": 393605
+    }
+  ],
+  "refusal": {
+    "status": "UNKNOWN",
+    "nodes": 0
+  }
+}

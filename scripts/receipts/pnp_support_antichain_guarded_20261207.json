@@ -1,0 +1,103 @@
+{
+  "source": "43736d4365d270e9c3042566dce109680131c84d",
+  "method": "local V8 exact source; budget fault injection, semantic frontier and existing differential regression",
+  "reverse": {
+    "refusals": 158,
+    "successes": 82,
+    "queries": 3840,
+    "families": [
+      {
+        "k": 1,
+        "n": 3,
+        "clauses": 3,
+        "literalOccurrences": 5,
+        "minimalCores": 3,
+        "factorNodes": 2,
+        "checks": 11,
+        "minimal": 3,
+        "work": 323
+      },
+      {
+        "k": 2,
+        "n": 6,
+        "clauses": 5,
+        "literalOccurrences": 10,
+        "minimalCores": 9,
+        "factorNodes": 5,
+        "checks": 73,
+        "minimal": 18,
+        "work": 4612
+      },
+      {
+        "k": 3,
+        "n": 9,
+        "clauses": 7,
+        "literalOccurrences": 15,
+        "minimalCores": 27,
+        "factorNodes": 8,
+        "checks": 539,
+        "minimal": 81,
+        "work": 71678
+      },
+      {
+        "k": 4,
+        "n": 12,
+        "clauses": 9,
+        "literalOccurrences": 20,
+        "minimalCores": 81,
+        "factorNodes": 11,
+        "checks": 4177,
+        "minimal": 324,
+        "work": 1476806
+      },
+      {
+        "k": 5,
+        "n": 15,
+        "clauses": 11,
+        "literalOccurrences": 25,
+        "minimalCores": 243,
+        "factorNodes": 14,
+        "checks": 243,
+        "minimal": 1215,
+        "work": 583071
+      },
+      {
+        "k": 6,
+        "n": 18,
+        "clauses": 13,
+        "literalOccurrences": 30,
+        "minimalCores": 729,
+        "factorNodes": 17,
+        "checks": 729,
+        "minimal": 4374,
+        "work": 5186267
+      },
+      {
+        "k": 7,
+        "n": 21,
+        "clauses": 15,
+        "literalOccurrences": 35,
+        "minimalCores": 2187,
+        "factorNodes": 20,
+        "checks": 2187,
+        "minimal": 15309,
+        "work": 49719424
+      }
+    ]
+  },
+  "campaign": {
+    "queries": 244800,
+    "insertions": 3840,
+    "retired": 523,
+    "subsumed": 2847,
+    "cases": 459,
+    "witnesses": 319,
+    "empty": 140,
+    "linearWork": 191559,
+    "indexedWork": 214639,
+    "linearCalls": 715,
+    "indexedCalls": 715,
+    "archiveWork": 2857,
+    "archiveGuards": 1
+  }
+}

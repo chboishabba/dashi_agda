@@ -1,0 +1,32 @@
+BR312–315 development and finite locally executed manufactured-coordinate receipts, 2026-11-29, separate from full original Hopf source acceptance.
+
+Local Python/NumPy equivalents executed under OPENBLAS_NUM_THREADS=1 and timeout 30s per invocation; each exit 0, no diagnostics suppressed. Repository versions were committed via GitHub connector from the tested construction, but their exact final bytes were not executed in the local sandbox (imports/path and variable names differ). They are registered in the bounded runner for exact original checkout acceptance; no native Agda/Lean, full runner or CI.
+
+BR312 local manufactured 7:
+k span 0.12014074257593199; magnetic divcurl 0.0
+raw energy derivative 0; outward net 1.0408340855860843e-17; SAT derivative -2.956994433444111, expected -2.9569944334441116; wrong sign +2.9569944334441107; missing grad(k) if naive k curl applied 0.022866677221859533.
+BR312 local manufactured 9:
+k span 0.12014074257593199; divcurl 3.0444397003392965e-16; raw 0; flux -5.898059818321144e-17; SAT -3.0809250031670232, expected -3.0809250031670237; wrong +3.0809250031670237; naive omitted grad(k) 0.026582574598006725.
+
+BR313 implicit midpoint 6 steps dt .002:
+n7 initial energy 1.8111923020447556; final 1.7767048936020857; accumulated boundary dissipation 0.034487408442669794; total ledger defect 0; maximum step defect 2.1163626406917047e-16; 6 Picard iterations; divB 0.012457401442730033.
+n9 initial 1.94655344255158; final 1.9108747184574855; accumulated boundary dissipation 0.03567872409409434; ledger 2.220446049250313e-16, maximum step defect 3.5041414214731503e-16, 7 iterations; divB 0.017295435856364835.
+This is a real negative result for the SBP-SAT's magnetic constraint; do not claim divB preservation merely because the energy decays.
+
+BR314 zero-electric-outer-node reflecting comparator, implicit midpoint 6 steps dt .002:
+n7 energy 1.2163360841578137 -> 1.2163360841578137, max step energy defect 2.220446049250313e-16, final divB 1.3877787807814457e-16, 6 iterations. Without imposed boundary the E derivative has max 0.2551672601382359.
+n9 energy 1.4784843663894416 -> 1.4784843663894414, max step 2.220446049250313e-16, final divB 3.3306690738754696e-16, 6 iterations. Unconstrained E boundary derivative max .3188837583589817.
+This fixed reflecting wall is intentionally stronger than tangential perfect conductor and not physical outgoing radiation.
+
+BR315 general SPD original BR273 Hamiltonian symmetrizer (beta=0, arbitrary positive lapse and spatial SPD metric with off-diagonal entries). Independently frozen manufactured metric n7: minimal eigenvalue energy metric 0.6349008206938581, flux signed net -3.144186300207963e-18, energy derivative with symmetrizer-characteristic penalty -4.506959557541233, theoretical -4.506959557541234, wrong sign +4.506959557541233. n9: net -7.873679464497074e-17, derivative -4.722345599819121, theory -4.7223455998191275, wrong +4.722345599819121. The generalized eigenvalues of the normal flux matrix, checked independently in local rerun, are [-c/2,-c/2,0,0,c/2,c/2] with c=alpha sqrt(h^{nn}); signed characteristic flux and 6-field energy penalty consistent to roundoff. No nonzero shift or coupled fluid included.
+
+BR312 original mode reconstructs the ACTUAL BR290 Hopf vector potential and recomputes B as curl with the new SBP derivative, rather than falsely asserting that BR290's centered-difference B has zero SBP divergence. Records maximum source resampling correction, and uses an independently declared electric probe (NOT an original fluid primitive). Requires full BR280/BR290 donor availability; not executed here. Same for BR313–315 original modes. Full original donor files unavailable in this container; no fabricated original source runs.
+
+GitHub commits:
+BR312 88ecc08625eb5554614286f3aaa0ebefaddaad90
+BR313 a5b4e77f2e8cbfeb9160e3005054b1c895553aa2
+BR314 d39cfaf688ff7cb3d13f9c0d72761ede0be8210b
+BR315 988fbe375932c07d0de2c0b2019e7bc78339f1c1 updated characteristic eigenvalue invariant a2edc706873880e720423a47bb05ff869b03ddf2.
+BR309 terminal dependency manifest updated to 33 nodes, seven source-closed endpoints still held; 16 new runner stages total 148. No full runner replay or native kernel tests.
+
+Exact remaining geometric weld: a jointly energy-stable and discrete divcurl-compatible outgoing Maxwell/Einstein-RMHD boundary, then actual matter/metric symmetrizer, nonzero shift, physical exterior/source and constraint subsidiary estimates. Original BR266/267 characteristic SAT and BR273 Hamiltonian are reused, not replaced by a new model. Source attributes unchanged.

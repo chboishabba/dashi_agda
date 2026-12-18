@@ -1,0 +1,247 @@
+{
+  "schema": "hf-blaze-memory-loan-cfg-v1",
+  "scope": "Guarded multi-array CFG joins and conservative local scalar loans; synthetic source readouts, retained actual array regression, native lowered wire execution. No new actual Blaze capture.",
+  "donors": {
+    "agda_1578": {
+      "head": "c2a15337755ee81bb187806f5445e36457d4d9be",
+      "path": "DASHI/Reasoning/TypedHyperfabricCompositionExact.agda",
+      "blob": "166a5f688209eeab15dc498ddfb7a00354d315b8"
+    },
+    "agda_1559": {
+      "head": "0a73da57efa3b4491382607abcf7e56a5876d430",
+      "path": "DASHI/Crypto/ModularHyperfabricFlatPrefixExact.agda",
+      "blob": "da911598badc0f4519b081feb5feefedb274c347"
+    },
+    "agda_1566": {
+      "head": "29df964a0da20122595f3dc252810c47a56d8204",
+      "path": "DASHI/Interop/AutomatedFactoryAttemptWeldExact.agda",
+      "blob": "798cebfd156c0e88aa858e2f4695cd740a39cae5"
+    },
+    "core_5": {
+      "head": "cd10f1f9a70eeb850ea5f0235dc71b85f9500d8f",
+      "path": "gpu_dashi_resident_successor.py",
+      "blob": "68020b9d32a9dc8fe88e2d102947a1a0d4133c6e"
+    }
+  },
+  "frontend": {
+    "execution": "Fetched exact JS modules, executed in V8 with Buffer.alloc/writeUInt32BE adapter",
+    "blobs": {
+      "cfg_wire.js": "b2732b4aab2b213225c41a9b7b3b4a1a4431d53f",
+      "lower_kept_cfg.js": "099c79b817290a39f14b4660d8754c39ff096e52",
+      "lower_kept_guarded_array.js": "146c0a683c0c21e5e0e6a4f58a5f730d0b2c43b3",
+      "check_guarded_blaze.js": "7b4621355cdf75d8d8da76132e28b208738d4d9c",
+      "check_guarded_array_cfg.js": "c7a120ee2a88deaf701ec0adfe2a9cff80043119",
+      "check_guarded_loans.js": "d6736a59b8820c9662540741c3e64e183c583364"
+    },
+    "retained_and_synthetic_guarded": {
+      "sums": 32896,
+      "overflows": 32640,
+      "scalar": 65536,
+      "indexed": 768,
+      "bounds": 64768,
+      "refused": 10,
+      "retainedRows": 41
+    },
+    "array_cfg": {
+      "joins": 2304,
+      "loops": 2304,
+      "faults": 3045,
+      "refused": 8,
+      "joinRows": 24,
+      "loopRows": 18,
+      "memory": 4
+    },
+    "local_scalar_loans": {
+      "cases": 4096,
+      "refused": 17
+    },
+    "legacy_link": {
+      "nested": 256,
+      "recursive": 256,
+      "refused": 9
+    },
+    "legacy_arity": {
+      "multi": 3072,
+      "zero": 256,
+      "recur": 768,
+      "refused": 4
+    },
+    "latest_wire_byte_parity": 13
+  },
+  "native": {
+    "command": "timeout 90s g++ -std=c++20 -O2 -Wall -Wextra -Werror hf_run.cpp -o hf_run_join",
+    "build_exit": 0,
+    "binary_sha256": "5b35bd471f903e0207d73f82df3224882bb2727357cf33a48b1b9e329672323f",
+    "source": "Recompiled existing local exact guarded native dependency cone; git hash-object matched previously committed header and aggregate blobs. Same binary hash as 3ea39b95 receipt. No native source modifications.",
+    "execution": "Exact V8 wire hex transcribed into local temporary files. Actual aggregate init/resume partial/resume finish/verify, complete state (registers, memory, pc, fault, status, wrap sequence, stack, effects), exact clock equality. Final frontend wire bytes re-compared against those generated from earlier executed adapter blobs.",
+    "rows": [
+      [
+        "join",
+        [
+          0,
+          2,
+          42
+        ],
+        22,
+        0,
+        "920",
+        6168
+      ],
+      [
+        "join",
+        [
+          1,
+          1,
+          255
+        ],
+        22,
+        0,
+        "240",
+        6081
+      ],
+      [
+        "join",
+        [
+          0,
+          3,
+          42
+        ],
+        12,
+        3,
+        "122",
+        5633
+      ],
+      [
+        "loop",
+        [
+          0,
+          0,
+          7
+        ],
+        15,
+        0,
+        "138",
+        4676
+      ],
+      [
+        "loop",
+        [
+          1,
+          2,
+          255
+        ],
+        19,
+        0,
+        "3262",
+        4945
+      ],
+      [
+        "loop",
+        [
+          32,
+          1,
+          42
+        ],
+        143,
+        0,
+        "46626",
+        12387
+      ],
+      [
+        "loop",
+        [
+          255,
+          2,
+          42
+        ],
+        1035,
+        0,
+        "597442",
+        67113
+      ],
+      [
+        "loop",
+        [
+          1,
+          255,
+          7
+        ],
+        12,
+        3,
+        "1634",
+        4588
+      ],
+      [
+        "mut",
+        [
+          7,
+          42
+        ],
+        7,
+        0,
+        "608",
+        1441
+      ],
+      [
+        "shared",
+        [
+          255,
+          17
+        ],
+        8,
+        0,
+        "5152",
+        1484
+      ],
+      [
+        "join-loan",
+        [
+          0,
+          7
+        ],
+        9,
+        0,
+        "150",
+        1708
+      ],
+      [
+        "join-loan",
+        [
+          1,
+          42
+        ],
+        8,
+        0,
+        "582",
+        1748
+      ],
+      [
+        "recurrent",
+        [
+          32,
+          42
+        ],
+        198,
+        0,
+        "49680",
+        9026
+      ]
+    ],
+    "columns": [
+      "kind",
+      "input",
+      "source_steps",
+      "fault",
+      "clock",
+      "checkpoint_bytes"
+    ],
+    "cases": 13,
+    "processes": 52,
+    "steps": 1510
+  },
+  "limits": [
+    "Static scalar local loans only: no escaped reference, reference movement or reborrow, projected loans, two-phase activation, pointer identity, general NLL/Polonius, or interprocedural memory. No runtime loan coordinates or original loan-history recovery; native execution validates the admitted lowered wire, not the original Rust borrow checker.",
+    "All reachable blocks and conservative finite CFG fact convergence required; no arbitrary switch or usize arithmetic, array extent <=255 frontend, scalar args/results, no calls in this memory adapter. Existing scalar call linker remains separate.",
+    "Actual joined-memory and loan Rust fixtures source-written, not compiled or captured. Local Agda proof not kernel checked. Full shell and Node filesystem wrappers not executed as a whole; equivalent native orchestration and actual V8 tests recorded. No GPU, CI, Colab, sanitizer or master changes."
+  ]
+}

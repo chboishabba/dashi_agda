@@ -1,0 +1,25 @@
+{
+  "query": {
+    "sources": 300,
+    "subsets": 1287388,
+    "queries": 1200,
+    "crossings": 812,
+    "crossHits": 806,
+    "guardDemands": 149,
+    "learned": 54,
+    "learnedAliases": 0,
+    "tamperRejected": 1,
+    "allTilingChecks": 8168,
+    "zeroCaps": 300
+  },
+  "feedback": {
+    "sources": 300,
+    "subsets": 756552,
+    "comparisons": 600,
+    "returnedComparisons": 18,
+    "refusals": 18,
+    "witnesses": 185,
+    "crossings": 18,
+    "tamper": 1
+  }
+}

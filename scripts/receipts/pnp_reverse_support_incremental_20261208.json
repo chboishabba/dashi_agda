@@ -1,0 +1,308 @@
+{
+  "source": "fc6f78ab913ba8a4f9946bcc69c93bbea2fb9d97",
+  "cases": 717,
+  "negative": 218,
+  "positive": 499,
+  "rows": [
+    {
+      "k": 8,
+      "t": 0,
+      "status": "WITNESS",
+      "work": 403434,
+      "stats": {
+        "nodes": 295,
+        "forced": 242,
+        "branches": 153,
+        "deletions": 536,
+        "incidences": 7378,
+        "leaves": 141,
+        "maxDepth": 17
+      }
+    },
+    {
+      "k": 8,
+      "t": 1,
+      "status": "WITNESS",
+      "work": 18306,
+      "stats": {
+        "nodes": 15,
+        "forced": 5,
+        "branches": 13,
+        "deletions": 19,
+        "incidences": 134,
+        "leaves": 1,
+        "maxDepth": 13
+      }
+    },
+    {
+      "k": 8,
+      "t": 2,
+      "status": "WITNESS",
+      "work": 19454,
+      "stats": {
+        "nodes": 17,
+        "forced": 4,
+        "branches": 15,
+        "deletions": 20,
+        "incidences": 156,
+        "leaves": 1,
+        "maxDepth": 15
+      }
+    },
+    {
+      "k": 8,
+      "t": 3,
+      "status": "WITNESS",
+      "work": 24113,
+      "stats": {
+        "nodes": 17,
+        "forced": 10,
+        "branches": 14,
+        "deletions": 26,
+        "incidences": 240,
+        "leaves": 2,
+        "maxDepth": 14
+      }
+    },
+    {
+      "k": 16,
+      "t": 0,
+      "status": "WITNESS",
+      "work": 584650,
+      "stats": {
+        "nodes": 295,
+        "forced": 238,
+        "branches": 160,
+        "deletions": 532,
+        "incidences": 9323,
+        "leaves": 134,
+        "maxDepth": 32
+      }
+    },
+    {
+      "k": 16,
+      "t": 1,
+      "status": "UNKNOWN",
+      "work": 999970,
+      "stats": {
+        "nodes": 505,
+        "forced": 432,
+        "branches": 262,
+        "deletions": 936,
+        "incidences": 16300,
+        "leaves": 243,
+        "maxDepth": 32
+      }
+    },
+    {
+      "k": 16,
+      "t": 2,
+      "status": "UNKNOWN",
+      "work": 999980,
+      "stats": {
+        "nodes": 418,
+        "forced": 535,
+        "branches": 216,
+        "deletions": 952,
+        "incidences": 16358,
+        "leaves": 202,
+        "maxDepth": 29
+      }
+    },
+    {
+      "k": 16,
+      "t": 3,
+      "status": "WITNESS",
+      "work": 386440,
+      "stats": {
+        "nodes": 215,
+        "forced": 143,
+        "branches": 119,
+        "deletions": 357,
+        "incidences": 5965,
+        "leaves": 95,
+        "maxDepth": 30
+      }
+    },
+    {
+      "k": 32,
+      "t": 0,
+      "status": "UNKNOWN",
+      "work": 999947,
+      "stats": {
+        "nodes": 311,
+        "forced": 280,
+        "branches": 177,
+        "deletions": 590,
+        "incidences": 14172,
+        "leaves": 133,
+        "maxDepth": 57
+      }
+    },
+    {
+      "k": 32,
+      "t": 1,
+      "status": "UNKNOWN",
+      "work": 999984,
+      "stats": {
+        "nodes": 305,
+        "forced": 296,
+        "branches": 175,
+        "deletions": 600,
+        "incidences": 14155,
+        "leaves": 129,
+        "maxDepth": 60
+      }
+    },
+    {
+      "k": 32,
+      "t": 2,
+      "status": "UNKNOWN",
+      "work": 999946,
+      "stats": {
+        "nodes": 280,
+        "forced": 331,
+        "branches": 159,
+        "deletions": 610,
+        "incidences": 14159,
+        "leaves": 121,
+        "maxDepth": 59
+      }
+    },
+    {
+      "k": 32,
+      "t": 3,
+      "status": "UNKNOWN",
+      "work": 999921,
+      "stats": {
+        "nodes": 288,
+        "forced": 324,
+        "branches": 166,
+        "deletions": 611,
+        "incidences": 14155,
+        "leaves": 121,
+        "maxDepth": 61
+      }
+    },
+    {
+      "k": 64,
+      "t": 0,
+      "status": "UNKNOWN",
+      "work": 999986,
+      "stats": {
+        "nodes": 222,
+        "forced": 149,
+        "branches": 157,
+        "deletions": 370,
+        "incidences": 11595,
+        "leaves": 65,
+        "maxDepth": 109
+      }
+    },
+    {
+      "k": 64,
+      "t": 1,
+      "status": "UNKNOWN",
+      "work": 999966,
+      "stats": {
+        "nodes": 233,
+        "forced": 134,
+        "branches": 166,
+        "deletions": 366,
+        "incidences": 11613,
+        "leaves": 67,
+        "maxDepth": 120
+      }
+    },
+    {
+      "k": 64,
+      "t": 2,
+      "status": "UNKNOWN",
+      "work": 999976,
+      "stats": {
+        "nodes": 229,
+        "forced": 130,
+        "branches": 161,
+        "deletions": 358,
+        "incidences": 11645,
+        "leaves": 67,
+        "maxDepth": 112
+      }
+    },
+    {
+      "k": 64,
+      "t": 3,
+      "status": "UNKNOWN",
+      "work": 999976,
+      "stats": {
+        "nodes": 241,
+        "forced": 111,
+        "branches": 172,
+        "deletions": 351,
+        "incidences": 11699,
+        "leaves": 69,
+        "maxDepth": 116
+      }
+    },
+    {
+      "k": 96,
+      "t": 0,
+      "status": "UNKNOWN",
+      "work": 999981,
+      "stats": {
+        "nodes": 220,
+        "forced": 84,
+        "branches": 185,
+        "deletions": 303,
+        "incidences": 8925,
+        "leaves": 35,
+        "maxDepth": 169
+      }
+    },
+    {
+      "k": 96,
+      "t": 1,
+      "status": "UNKNOWN",
+      "work": 999958,
+      "stats": {
+        "nodes": 215,
+        "forced": 100,
+        "branches": 181,
+        "deletions": 314,
+        "incidences": 8870,
+        "leaves": 34,
+        "maxDepth": 170
+      }
+    },
+    {
+      "k": 96,
+      "t": 2,
+      "status": "UNKNOWN",
+      "work": 999941,
+      "stats": {
+        "nodes": 227,
+        "forced": 71,
+        "branches": 192,
+        "deletions": 297,
+        "incidences": 8926,
+        "leaves": 35,
+        "maxDepth": 173
+      }
+    },
+    {
+      "k": 96,
+      "t": 3,
+      "status": "UNKNOWN",
+      "work": 999970,
+      "stats": {
+        "nodes": 220,
+        "forced": 88,
+        "branches": 186,
+        "deletions": 307,
+        "incidences": 8854,
+        "leaves": 34,
+        "maxDepth": 171
+      }
+    }
+  ]
+}

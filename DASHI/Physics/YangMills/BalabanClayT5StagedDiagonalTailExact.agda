@@ -99,19 +99,14 @@ record StagedDiagonalTailData
           (volumeTail (earlier left right))
           (cutoffTail (earlier left right)))
 
-    doubledCombinedTailVanishes : Set
-    cauchyCompletionFromTail :
-      (∀ left right →
-        LessEqual
-          (Distance (finiteDiagonal left) (finiteDiagonal right))
-          (add
-            (add
-              (volumeTail (earlier left right))
-              (cutoffTail (earlier left right)))
-            (add
-              (volumeTail (earlier left right))
-              (cutoffTail (earlier left right))))) →
-      doubledCombinedTailVanishes →
+    TailVanishes : (Nat → Scalar) → Set
+    combinedTailVanishes : TailVanishes (λ cutoff → add (volumeTail cutoff) (cutoffTail cutoff))
+    doubledCombinedTailVanishes :
+      TailVanishes (λ cutoff → add (add (volumeTail cutoff) (cutoffTail cutoff)) (add (volumeTail cutoff) (cutoffTail cutoff)))
+    convergenceFromTargetTail :
+      (∀ cutoff → LessEqual (Distance (finiteDiagonal cutoff) continuum)
+        (add (volumeTail cutoff) (cutoffTail cutoff))) →
+      TailVanishes (λ cutoff → add (volumeTail cutoff) (cutoffTail cutoff)) →
       Converges finiteDiagonal continuum
 
 open StagedDiagonalTailData public
@@ -205,10 +200,17 @@ stagedTailsGiveDiagonalTail dataSet = record
   ; Thermo.TailControlledConvergence.earlier = earlier dataSet
   ; Thermo.TailControlledConvergence.differenceControlled =
       diagonalDifferenceBelowEarlierTail dataSet
+  ; Thermo.TailControlledConvergence.targetTail =
+      combinedTail dataSet
+  ; Thermo.TailControlledConvergence.targetDistanceControlled =
+      finiteDiagonalToContinuum dataSet
+  ; Thermo.TailControlledConvergence.TailVanishes = TailVanishes dataSet
   ; Thermo.TailControlledConvergence.tailVanishes =
       doubledCombinedTailVanishes dataSet
-  ; Thermo.TailControlledConvergence.cauchyCompletionFromTail =
-      cauchyCompletionFromTail dataSet
+  ; Thermo.TailControlledConvergence.targetTailVanishes =
+      combinedTailVanishes dataSet
+  ; Thermo.TailControlledConvergence.convergenceFromTargetTail =
+      convergenceFromTargetTail dataSet
   }
 
 stagedDiagonalSequenceConverges :

@@ -1,0 +1,76 @@
+{
+  "status": "PASS",
+  "scope": "exact committed JS bodies in V8 module shim; exact integer comparisons, no proof kernel or asymptotic lower bound",
+  "source_commit": "9372caa0df11ffe201e7982598fc4f847f2ef220",
+  "blobs": [
+    "4de4d969f8bdae61a2f302f256cf4cdf7ddedca2",
+    "7fa87acbbf058b3845e73d0307a1e249fea24bca",
+    "e5b1c65cfe85d7220ffe1f6e6531b550e826ac46"
+  ],
+  "machines": 37,
+  "cutChecks": 888,
+  "fibres": 2305,
+  "replays": 62304,
+  "conflicts": 767,
+  "positive": 8,
+  "adaptivePositive": 27,
+  "commonLawChecks": 37,
+  "correctMCSP": 6,
+  "negative": 3,
+  "rows": [
+    {
+      "N": 4,
+      "name": "pair",
+      "accept": 4,
+      "I": 2,
+      "H": 2,
+      "averageCross": 4,
+      "averageTime": 5
+    },
+    {
+      "N": 4,
+      "name": "adaptive",
+      "accept": 16,
+      "I": 0,
+      "maskH": 2,
+      "averageCross": 2,
+      "averageTime": 5
+    },
+    {
+      "N": 6,
+      "name": "pair",
+      "accept": 8,
+      "I": 3,
+      "H": 3,
+      "averageCross": 6,
+      "averageTime": 7
+    },
+    {
+      "N": 6,
+      "name": "adaptive",
+      "accept": 64,
+      "I": 0,
+      "maskH": 3,
+      "averageCross": 3,
+      "averageTime": 7
+    },
+    {
+      "N": 8,
+      "name": "pair",
+      "accept": 16,
+      "I": 4,
+      "H": 4,
+      "averageCross": 8,
+      "averageTime": 9
+    },
+    {
+      "N": 8,
+      "name": "adaptive",
+      "accept": 256,
+      "I": 0,
+      "maskH": 4,
+      "averageCross": 4,
+      "averageTime": 9
+    }
+  ]
+}

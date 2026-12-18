@@ -1,0 +1,84 @@
+{
+  "scope": "PUBLISHED_OBSERVATIONAL_SCALE_AND_STATIC_CATALOGUE_OUTER_ENVELOPE_NOT_PHYSICAL_ACCESS",
+  "lin_blob": "2cdba12216bc6ad0e804a7c89554cfb6cf71f4df",
+  "lin_model_doi": "10.1029/2025GL118532",
+  "static_catalogue": {
+    "source_period_s": 200,
+    "conductance_S": [
+      3,
+      5,
+      10,
+      20
+    ],
+    "transfer_GW": [
+      {
+        "S": 3,
+        "wave": 6.561084810974287,
+        "quasistatic": 8.043491419729088,
+        "total": 14.604576230703376
+      },
+      {
+        "S": 5,
+        "wave": 5.614449936095215,
+        "quasistatic": 8.107237110958106,
+        "total": 13.721687047053322
+      },
+      {
+        "S": 10,
+        "wave": 4.671236904926804,
+        "quasistatic": 7.826604996151381,
+        "total": 12.497841901078186
+      },
+      {
+        "S": 20,
+        "wave": 4.1320686022203414,
+        "quasistatic": 7.325664396673518,
+        "total": 11.45773299889386
+      }
+    ],
+    "dominated_S": [
+      10,
+      20
+    ],
+    "nondominated_S": [
+      3,
+      5
+    ],
+    "switch_qD_over_qW": 14.850178210133674,
+    "best_equal_fraction_S": 3,
+    "conditional_max_total_GW": 14.604576230703376,
+    "static_mixture_increment_upper_vs_best_catalogue_at_same_fixed_fractions_W": 0,
+    "scope": "only if all catalogue states are admissible static comparators, same fixed forcing and fractions, time mixing without memory or extra coupling; not real best passive"
+  },
+  "observational": {
+    "paper": "Kilcommons et al. (2022), DMSP Poynting Flux: Data Processing and Inter-Spacecraft Comparisons, Table 2",
+    "doi": "10.1029/2022JA030299",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9539472/",
+    "dataset": "https://doi.org/10.5281/zenodo.5829535",
+    "rows": [
+      {
+        "instrument": "IDM only",
+        "total_GW": 22.8,
+        "dayside_sector_GW": 6.8,
+        "other_sector_GW": 15.9
+      },
+      {
+        "instrument": "IDM+RPA",
+        "total_GW": 31.9,
+        "dayside_sector_GW": 11.3,
+        "other_sector_GW": 20.6
+      }
+    ],
+    "full_minus_single_GW": 9.099999999999998,
+    "relative_difference_percent": 39.91228070175437,
+    "full_vector_fraction_for_99MW": 0.0031034482758620693,
+    "single_component_fraction_for_99MW": 0.0043421052631578945,
+    "scope": "integrated bin-average northern hemisphere quasi-steady Poynting flux, not bounds, not same epoch or driver as Lin, not extractable work; instrument processing alternatives not additive; no raw dataset replay"
+  },
+  "physical_admission": false,
+  "actual_source_cap_W": null,
+  "actual_best_passive_net_W": null,
+  "actual_control_metric": null,
+  "actual_net_W": null,
+  "method": "connector arithmetic on committed Lin receipt and separately published DMSP Table 2"
+}

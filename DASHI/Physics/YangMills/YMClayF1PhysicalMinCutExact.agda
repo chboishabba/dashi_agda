@@ -6,7 +6,6 @@ open import Agda.Builtin.Equality using (_≡_; refl)
 
 open import DASHI.Physics.YangMills.CompactLieProofLevel
 import DASHI.Physics.YangMills.BalabanCMP116R281SelectedSourceUpperRound343Exact as R343
-import DASHI.Physics.YangMills.BalabanCMP116SharedMarkedDirectCalibrationRound344Exact as R344
 import DASHI.Physics.YangMills.BalabanCMP116SharedMarkedAmplitudeDirectRound346Exact as R346
 import DASHI.Physics.YangMills.YMClayF1WilsonR295SameObjectWeldExact as WilsonR295
 import DASHI.Physics.YangMills.YMClayF1TranslatedPairL2CalibrationExact as F1C

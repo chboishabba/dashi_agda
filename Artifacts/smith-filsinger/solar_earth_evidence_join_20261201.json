@@ -1,0 +1,62 @@
+{
+  "status": "PRIOR_EXECUTED_RECEIPT_JOIN_AND_NUMERICAL_COMPARISON",
+  "head_before": "1376d27f3555b9cb94c612c3e2cef0dbee8be4e3",
+  "pinned_receipts": {
+    "solar_population_energy_radar_replay_receipt_20261126.json": "7008e9ffde457f3148e351d12564ecec0fa7301c",
+    "solar_model_input_geometry_receipt_20261126.json": "00f122a945f98199a16bd0f8516995765b0a53ef",
+    "solar_physical_model_replay_20261126.json": "910aad4c61f10db2d56fd6462822576aef363d61",
+    "solar_retarded_current_replay_20261126.json": "a7c387e4526e6b6f38ca5ae14fe667a4489a3034",
+    "solar_material_exterior_weld_receipt_20261128.json": "31a1b4fcc3fd80a40ba9c8be168763896395ca66",
+    "solar_original_data_receipt_20261126.json": "59da4f2401858e3a08057a47d8a33fd6b4bdee14",
+    "solar_fieldline_correspondence_receipt_20261126.json": "6e8e1905fcf4a6b761929be2be526bd029794fc3",
+    "solar_lower_boundary_receipt_20261126.json": "0ad3aebca08e36ff2155835b59cebe7594c7acac",
+    "solar_ground_bridge_receipt_20261126.json": "9dd2a7c4375ed689fffa8a857b1df6b8f52d6c02"
+  },
+  "join": {
+    "radar_geometry_sha256": "d62180251bf74884910831c522ada43d9bec084d3f9ca6323f67c575ee05708d",
+    "model_retarded_packet_sha256": "d771b81b3498e4cf9424325afe9e27f1c3f8125d0ba6c608c175cb62bd955fb6",
+    "rows": 3087,
+    "records": 208,
+    "model_frequency_Hz": [
+      0,
+      3.915,
+      7.83,
+      7800
+    ],
+    "scope": "digest equality of recorded derived packet, not rehash of original packet; contextual observations not full vector or common exterior field"
+  },
+  "model": {
+    "iri_ne_over_observed_ne": [
+      0.000052627640267296236,
+      0.010011556696082636,
+      1.0313360424663052
+    ],
+    "msis_daily_history_relative_difference": 0.30967037281673176
+  },
+  "conditional_loaded_comparison": {
+    "gross_relaxation_minus_passive_witness_W": 1.0354352649354669e-13,
+    "conditional_same_mean_heater_W": 0.0031256084942118123,
+    "conditional_margin_W": -0.003125608494108269,
+    "heater_to_gross_ratio": 30186421112.541637,
+    "scope": "arithmetic on reported floating model outputs; not outward-certified, not general exclusion; supplied synthetic material and thermal assumptions; no complete controller or restoration"
+  },
+  "event_budget": {
+    "proxy_min_common_absolute_error_TJ": 2.55,
+    "observer_rank": 4,
+    "nullity": 5,
+    "basal_not_identified": true,
+    "scope": "two rounded alternative proxies; minimax discrepancy not statistical uncertainty"
+  },
+  "lin_join": {
+    "figure_hashes_match": true,
+    "fieldline_direct_index_match": "REFUSED_BY_CONDITIONAL_CHORD_CHECK",
+    "lower_boundary": "gauge/area and missing side/storage terms",
+    "scope": "same simulation diagnostics, not physical measured source"
+  },
+  "ground_join": {
+    "archive_hash_match": true,
+    "scope": "Queensland impedance archive; no polar event mapping"
+  },
+  "physical_net": null,
+  "physical_admission": false
+}

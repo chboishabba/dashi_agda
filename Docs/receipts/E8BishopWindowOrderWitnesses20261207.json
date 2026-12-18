@@ -1,0 +1,81 @@
+{
+  "checked": 2737,
+  "zeroByExactCoefficient": 282,
+  "strictByRationalBracket": 2455,
+  "maxDyadicPrecisionBits": 6,
+  "examples": [
+    {
+      "label": "zero margin",
+      "scalar": [
+        "4",
+        "0",
+        "1"
+      ],
+      "lower": [
+        "2",
+        "1"
+      ],
+      "upper": [
+        "3",
+        "1"
+      ],
+      "positiveNumerator": "4",
+      "denominator": "1"
+    },
+    {
+      "label": "original shell orbit 0 root 0",
+      "scalar": [
+        "0",
+        "12",
+        "5"
+      ],
+      "lower": [
+        "2",
+        "1"
+      ],
+      "upper": [
+        "3",
+        "1"
+      ],
+      "positiveNumerator": "24",
+      "denominator": "5"
+    },
+    {
+      "label": "original shell orbit 0 root 1",
+      "scalar": [
+        "-2",
+        "2",
+        "1"
+      ],
+      "lower": [
+        "2",
+        "1"
+      ],
+      "upper": [
+        "3",
+        "1"
+      ],
+      "positiveNumerator": "2",
+      "denominator": "1"
+    },
+    {
+      "label": "original shell orbit 0 root 2",
+      "scalar": [
+        "10",
+        "6",
+        "5"
+      ],
+      "lower": [
+        "2",
+        "1"
+      ],
+      "upper": [
+        "3",
+        "1"
+      ],
+      "positiveNumerator": "22",
+      "denominator": "5"
+    }
+  ],
+  "scope": "actual receipt signs; native Bishop proof bodies not kernel-run"
+}

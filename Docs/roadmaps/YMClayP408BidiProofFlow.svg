@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+  <title id="title">P.408 same-witness bidi proof flow</title>
+  <desc id="desc">The forward Wilson estimate and backward slow-witness estimate must meet at one literal intermediate object. Existing algebraic welds are complete; one cutoff-uniform original-Wilson producer remains open and must supply the moving-mark norm, physical P.33 floor, and signed response-to-Gram identification together.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,3 L0,6 z" fill="#355c7d"/>
+    </marker>
+    <style>
+      .bg{fill:#f7f5ef}.title{font:700 28px sans-serif;fill:#17324d}.label{font:600 18px sans-serif;fill:#17324d}.body{font:16px sans-serif;fill:#253746}.small{font:14px sans-serif;fill:#425466}.box{stroke:#355c7d;stroke-width:3;rx:18}.closed{fill:#dcefe5}.open{fill:#fff0cf;stroke:#a66b00}.join{fill:#e5e8f5}.arrow{stroke:#355c7d;stroke-width:4;fill:none;marker-end:url(#arrow)}.dash{stroke:#a66b00;stroke-width:4;stroke-dasharray:10 8;fill:none;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect class="bg" width="1200" height="720"/>
+  <text class="title" x="60" y="58">P.408: one witness, two edges</text>
+  <text class="body" x="60" y="88">The contradiction is valid only when every quantity below refers to the same Wilson family, marks, and D = M + ε.</text>
+
+  <rect class="box closed" x="60" y="145" width="300" height="190"/>
+  <text class="label" x="85" y="182">Forward physical edge</text>
+  <text class="body" x="85" y="218">Original Wilson transfer</text>
+  <text class="body" x="85" y="246">CSK10 insertion sum</text>
+  <text class="body" x="85" y="274">signed moving marks</text>
+  <text class="body" x="85" y="302">target: δG D ≤ mᵀ C† m</text>
+
+  <rect class="box join" x="445" y="125" width="310" height="235"/>
+  <text class="label" x="475" y="165">Shared intermediate</text>
+  <text class="body" x="475" y="202">literal D = M + ε</text>
+  <text class="body" x="475" y="230">same response / same Gram</text>
+  <text class="body" x="475" y="258">moving + normalization residuals</text>
+  <text class="body" x="475" y="286">same cutoff and witness</text>
+  <text class="small" x="475" y="326">Lean exact? verifies the joins;</text>
+  <text class="small" x="475" y="347">it does not create the physical fields.</text>
+
+  <rect class="box closed" x="840" y="145" width="300" height="190"/>
+  <text class="label" x="865" y="182">Backward receiver</text>
+  <text class="body" x="865" y="218">GB1 slow witness</text>
+  <text class="body" x="865" y="246">E / D ≤ (1 − v)²/v + o(1)</text>
+  <text class="body" x="865" y="274">rate + residual budgets</text>
+  <text class="body" x="865" y="302">contradiction as v → 1</text>
+
+  <path class="arrow" d="M360 240 H435"/>
+  <path class="arrow" d="M765 240 H830"/>
+  <text class="small" x="367" y="222">construct</text>
+  <text class="small" x="773" y="222">consume</text>
+
+  <rect class="box open" x="220" y="460" width="760" height="150"/>
+  <text class="label" x="250" y="500">Open P0 source leaf</text>
+  <text class="body" x="250" y="535">Construct one cutoff-uniform original-Wilson producer with:</text>
+  <text class="body" x="270" y="562">D ≤ ||h||², physical P.33 floor, and signed response = Fisher = mᵀC†m</text>
+  <text class="small" x="250" y="590">All algebraic joins and the backward receiver already consume this object; no further adapter is required.</text>
+  <path class="dash" d="M510 360 V450"/>
+  <text class="small" x="530" y="410">missing inhabitant</text>
+
+  <text class="small" x="60" y="675">Status: formal bidi surfaces checked locally; physical producer and both Clay completion flags remain open.</text>
+</svg>

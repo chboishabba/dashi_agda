@@ -1,0 +1,95 @@
+{
+  "scope": "FULL_TANGENT_REFERENCE_AND_FINITE_PERIODIC_WORK_NOT_PHYSICAL_ADMISSION",
+  "initial_head": "900deaff35404db311843671caf0eb8ed8e4726f",
+  "vector": {
+    "script": "scripts/solar_earth_p0_vector_trace.py",
+    "blob": "4cdaa2af807d98a56972268ff8f95f90d3a11b03",
+    "commit": "4e18d885f6fa8682debbdbe23308271a4bded897",
+    "base_trace_blob": "9cbcb68348d53c94483d03557cc2fe77f852a68b",
+    "profile_blob": "2c2a78dd99f18eec06f6d72725b488615eb585d9",
+    "basis_dimension": 30,
+    "gram_error": 3.8866067214301315e-15,
+    "te_excitations": 81,
+    "te_max_loss_error": 1.150969636204667e-11,
+    "te_split_checks": 27,
+    "te_split_error": 1.1339569777111132e-13,
+    "rows": [
+      {
+        "admission": 0.7193004906449515,
+        "radial_loss": 0.6713970018927069,
+        "tube_loss": 0.047903488752244684,
+        "work_residual": 1.700029006457271e-15,
+        "adjoint": 7.333088843603584e-15,
+        "cross_block_relative": 0.3553985893084689,
+        "upper_toroidal_squared_coordinate_fraction": 0.3311475008257854,
+        "labels": 144,
+        "segments": 48,
+        "radial_step": 250,
+        "max_flux_error": 7.952986091908087e-8
+      },
+      {
+        "admission": 0.7272125042247233,
+        "radial_loss": 0.6734048927347337,
+        "tube_loss": 0.053807611489988943,
+        "work_residual": 1.2698175844150228e-15,
+        "adjoint": 8.067909089027844e-15,
+        "cross_block_relative": 0.3454092125765658,
+        "upper_toroidal_squared_coordinate_fraction": 0.3166412677213347,
+        "labels": 576,
+        "segments": 96,
+        "radial_step": 125,
+        "max_flux_error": 9.270898804203398e-8,
+        "relative_matrix_change": 0.15380840989253966
+      }
+    ],
+    "limits": "Same P0.35 declared label band, near-vacuum 98–150 km, PEC, normalized line with reference 1-ohm scale, manufactured two incident channels. TM and new TE isotropic radial ports; not full anisotropic constitutive tensor or calibrated magnetosphere. No angular convergence, full-band proof or physical source. Tor/pol fractions are basis-coordinate measures not energy. Local extracted mapping, line and layer donor functions from P0.35, no full checkout."
+  },
+  "periodic": {
+    "owner": "scripts/solar_earth_p0_causal.py",
+    "owner_commit": "ddd52f7741be3c8b78f53cd17b31ece85ecb94ba",
+    "owner_blob": "e042b4d612110407e76b3136c13dda692ba497fc",
+    "local_extension_blob": "e04a7d1c2bb81321106389f6e5210551ef30fbb0",
+    "test": "scripts/test_metric_midpoint.py",
+    "test_commit": "655414f1d3765ffda973f24316c414500a30183f",
+    "test_blob": "1818356034003d3ee9351344167f1ba460acb459",
+    "floquet_blob": "a5accb7c08bd627059ae07cd9af00a503fc0a2a6",
+    "checks": 731,
+    "max_relative_residual": 1.1368683772161603e-13,
+    "periodic_histories": 12,
+    "all_source_off_zero": true,
+    "constant_source_useful_both": 0.06122448979591836,
+    "nyquist_midpoint_null": true,
+    "nonblind_real_input": {
+      "stationary": {
+        "natural": 0.010559139209335936,
+        "controller": 0,
+        "modulation": 0,
+        "loss": 0.007949466020716792,
+        "useful": 0.0026096731886191484,
+        "storage": -5.204170427930421e-18,
+        "monodromy_norm": 0.3624339893249073
+      },
+      "switched": {
+        "natural": 0.0038815259816105015,
+        "controller": 0,
+        "modulation": 0.004666030229932063,
+        "loss": 0.0064246545900298055,
+        "useful": 0.0021229016215127574,
+        "storage": -1.734723475976807e-18,
+        "monodromy_norm": 0.37687356509855946
+      }
+    },
+    "limits": "Prescribed finite symmetric metric, fixed dimensionless synthetic tests only, no optimization. Periodic endpoint states return within each history, not identical initial states across histories. Signed modulation work not actual controller cost. Actual causal attachment to vector admittance not paid; no frequency-to-time inference from single phasor. Exact Floquet donor and test blob match; causal local extension and reconstructed old midpoint, not full module replay."
+  },
+  "formal": {
+    "owner": "DASHI/Physics/Plasma/SolarEarthModalWorkWeldExact.agda",
+    "commit": "6ec71a4a41f0b1c0340112bec67d36df75ccb4bf",
+    "names": [
+      "endpointMetricDiagonal",
+      "endpointMetricSymmetricPair"
+    ],
+    "kernel_executed": false
+  },
+  "physical_admission": false,
+  "CI": false
+}

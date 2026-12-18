@@ -1,0 +1,101 @@
+{
+  "date": "2026-12-05",
+  "sourceHeads": {
+    "encoder": "93796485ddee38731635e90de47d748d20d686a7",
+    "nested": "1aa16d0aa3a552b69edd490dbf3c4c0f04f62397"
+  },
+  "basis": "Original FixedWidthCNFToCookFormulaExact clauseToCook/cnfToCook and three-bit prefix/binary codec. Independent structural AST in JS compared against finite local table and symbolic input template.",
+  "encoder": {
+    "states": 53,
+    "alphabet": 18,
+    "checks": 260,
+    "bitChecks": 57753,
+    "maxSteps": 87002000,
+    "rows": [
+      {
+        "sourceCells": 114,
+        "bits": 459,
+        "steps": 72640
+      },
+      {
+        "sourceCells": 354,
+        "bits": 1299,
+        "steps": 630768
+      },
+      {
+        "sourceCells": 1218,
+        "bits": 4131,
+        "steps": 6832592
+      },
+      {
+        "sourceCells": 4482,
+        "bits": 14403,
+        "steps": 87002000
+      }
+    ]
+  },
+  "composed": {
+    "checks": 160,
+    "bitChecks": 6813,
+    "counts": {
+      "doneA": 57,
+      "doneN": 63,
+      "doneI": 40
+    },
+    "maxSteps": 629989,
+    "maxPhase": {
+      "enc": 7329,
+      "clk": 96403,
+      "pack": 383932,
+      "core": 142325
+    },
+    "maxExtent": 807
+  },
+  "nested": {
+    "checks": 2184,
+    "innerChecks": 564,
+    "words": 564,
+    "tableaux": 3,
+    "templates": [
+      {
+        "n": 1,
+        "bits": 36,
+        "vars": 2,
+        "clauses": 4
+      },
+      {
+        "n": 2,
+        "bits": 1266,
+        "vars": 3,
+        "clauses": 4
+      }
+    ]
+  },
+  "outer": {
+    "checks": 24,
+    "queries": 80,
+    "low": 17,
+    "high": 7,
+    "countercontrols": [
+      "WITNESS",
+      "TABLEAU_EMPTY",
+      "TABLEAU_EMPTY",
+      "UNKNOWN: inner machine false rejection"
+    ]
+  },
+  "standardOuter": [
+    "WITNESS",
+    "TABLEAU_EMPTY",
+    "TABLEAU_EMPTY",
+    "UNKNOWN: inner machine false rejection"
+  ],
+  "standardClock": {
+    "checks": 1728,
+    "counts": {
+      "accept": 236,
+      "nonaccept": 950,
+      "incomplete": 542
+    }
+  },
+  "scope": "Fetched JS V8 campaigns executed before commits. The old §61 receipt is preserved and applies to its original compact AST, not the corrected byte stream. Unchanged independent simulator/clock campaigns were retained, not rerun here. Explicit constant-padded selector pin formula is not the literal unit-clause syntax, but a defined valid Cook AST with same assignment truth. Test machines not certified polynomial SAT deciders. No kernel acceptance."
+}

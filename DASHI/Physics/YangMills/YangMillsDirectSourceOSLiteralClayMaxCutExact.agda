@@ -38,6 +38,8 @@ import DASHI.Physics.YangMills.YangMillsDirectSourceOSSelectedWilsonH2Exact as H
 import DASHI.Physics.YangMills.YangMillsDirectSourceOSRationalContinuumH2Exact as H2Continuum
 import DASHI.Physics.YangMills.YangMillsDirectSourceOSReconstructedSpectrumH3Exact as H3OS
 import DASHI.Physics.YangMills.YangMillsDirectSourceOSCompactSimpleH5Exact as H5
+import DASHI.Physics.YangMills.YMClayLiteralWilsonRouteSThreeInputBoundaryExact as RouteS
+import DASHI.Physics.YangMills.YMClayRouteSBidiSharedMiddleExact as Bidi
 import DASHI.Physics.YangMills.YangMillsClayGoal1CanonicalCSourceRound437Exact as Local
 import DASHI.Physics.YangMills.YangMillsDirectSourceOSSameSystemH6Exact as H6
 
@@ -108,6 +110,54 @@ compiledMassGap inputs =
   H1H3.asCutoffUniformPhysicalMassGap
     (H5.sameHGapForEveryLiteralGroup
       (compactSimpleDirectSource inputs))
+
+------------------------------------------------------------------------
+-- CAPSTONE -> ROUTE-S BIDI TERMINAL
+------------------------------------------------------------------------
+
+-- The capstone's compact-simple continuation and the Route-S consumer now
+-- meet through the same H5 package.  This exposes the exact shared middle for
+-- each literal compact-simple group without selecting a second Wilson family
+-- or reintroducing a separate terminal hypothesis record.
+compiledRouteSBidiMiddle :
+  ∀ {C S}
+    {Y : Top.LiteralYangMillsConstruction C S}
+    (inputs : DirectSourceOSLiteralClayInputs Y)
+    G →
+  Bidi.RouteSBidiSharedMiddle
+    (Bidi.routeSSameHForward
+      (H2Wilson.directSourceOSSelectedWilsonBidiWeld
+        (H5.h1h3
+          (H5.constructionForEveryLiteralCompactSimpleGroup
+            (compactSimpleDirectSource inputs) G))
+        (H5.h2SelectedWilson
+          (H5.constructionForEveryLiteralCompactSimpleGroup
+            (compactSimpleDirectSource inputs) G))))
+    (Bidi.routeSSameHBackward
+      (H2Wilson.directSourceOSSelectedWilsonBidiWeld
+        (H5.h1h3
+          (H5.constructionForEveryLiteralCompactSimpleGroup
+            (compactSimpleDirectSource inputs) G))
+        (H5.h2SelectedWilson
+          (H5.constructionForEveryLiteralCompactSimpleGroup
+            (compactSimpleDirectSource inputs) G))))
+compiledRouteSBidiMiddle inputs G =
+  H5.sameHPackageBidiMiddleForEveryLiteralGroup
+    (compactSimpleDirectSource inputs) G
+
+compiledRouteSPhysicalInputs :
+  ∀ {C S}
+    {Y : Top.LiteralYangMillsConstruction C S}
+    (inputs : DirectSourceOSLiteralClayInputs Y)
+    G →
+  RouteS.LiteralWilsonRouteSPhysicalInputs
+compiledRouteSPhysicalInputs inputs G =
+  RouteS.routeSPhysicalInputsFromDirectSourcePackage
+    (H5.constructionForEveryLiteralCompactSimpleGroup
+      (compactSimpleDirectSource inputs) G)
+
+directSourceOSLiteralClayBidiCompilerLevel : ProofLevel
+directSourceOSLiteralClayBidiCompilerLevel = machineChecked
 
 compiledLocalQFT :
   ∀ {C S} {Y : Top.LiteralYangMillsConstruction C S} →

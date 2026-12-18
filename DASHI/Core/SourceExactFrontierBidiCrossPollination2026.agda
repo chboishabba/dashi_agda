@@ -6,8 +6,8 @@ open import Data.Empty using (⊥)
 
 import DASHI.Core.IntersectionalNonFactorability as INF
 import DASHI.Analysis.RiemannAristotleG2CurrentCutExact as RH
-import DASHI.Physics.Closure.NSTriadKNHighestAlphaFrontierRound285Exact as NS
-import DASHI.Physics.YangMills.BalabanUnifiedPresentCutSchwingerRecoveryRound140Exact as YM
+import DASHI.Physics.Closure.NSCriticalConeAristotleRouteHypergraph2026Exact as NS
+import DASHI.Physics.YangMills.BalabanActiveSourceDiscriminator2026Exact as YM
 import DASHI.Analysis.DeBruijnNewman2026SourceWeldExact as DBN
 import DASHI.Mathematics.NumberTheory.PrimePowerDiophantineTuple2026SourceExact as Dujella
 import DASHI.Core.ExternalAutoformalizationProvenanceExact as Auto

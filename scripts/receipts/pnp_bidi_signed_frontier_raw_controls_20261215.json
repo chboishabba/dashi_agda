@@ -1,0 +1,48 @@
+{
+  "T": {
+    "sources": 240,
+    "subsets": 2614896,
+    "queries": 480,
+    "witness": 258,
+    "refused": 222,
+    "forced": 483,
+    "proofNodes": 779,
+    "alternatives": 501,
+    "components": 286,
+    "neutralDropped": 0,
+    "twoDefect": 11,
+    "tamper": 1,
+    "caps": 240,
+    "demandBranches": 17
+  },
+  "chains": [
+    {
+      "k": 8,
+      "release": 7,
+      "nodes": 8,
+      "forced": 7,
+      "work": 132
+    },
+    {
+      "k": 32,
+      "release": 31,
+      "nodes": 32,
+      "forced": 31,
+      "work": 619
+    },
+    {
+      "k": 128,
+      "release": 127,
+      "nodes": 128,
+      "forced": 127,
+      "work": 3301
+    },
+    {
+      "k": 256,
+      "release": 255,
+      "nodes": 256,
+      "forced": 255,
+      "work": 8669
+    }
+  ]
+}

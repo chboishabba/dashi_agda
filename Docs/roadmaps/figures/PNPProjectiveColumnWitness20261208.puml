@@ -1,0 +1,24 @@
+@startuml
+title §105 — exact projective-column witness acquisition
+skinparam monochrome true
+start
+:Read original sparse equations;
+:Group proportional nonzero columns;
+:Keep original IDs and sign scales;
+:Groups of size >= 2 admit every F3 sum;
+:Eliminate unrestricted column span;
+if (Singleton residual constraints?) then (yes)
+  :Existing recursive hyperfabric receiver;
+  if (Witness?) then (yes)
+  else (empty or unknown)
+    :Return original status without promotion;
+    stop
+  endif
+else (no)
+  :Select positive singleton signs;
+endif
+:Reverse pivot substitution;
+:Reopen each group with its two-sign section;
+:Verify original equations and clauses;
+stop
+@enduml

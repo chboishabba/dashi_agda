@@ -1,0 +1,53 @@
+{
+  "id": "N04",
+  "source": {
+    "cultural_owner": "Cokwe Sona tradition",
+    "record": "Paulus Gerdes, Drawings from Angola: Living Mathematics, 2007, p.10",
+    "url": "https://www.academia.edu/6922002/Drawnigs_From_Angola_Living_Mathematics"
+  },
+  "alignments": {
+    "dots": "swamp through which Kumbi ran"
+  },
+  "facts": [
+    [
+      "Kajama",
+      "requests",
+      "Kumbi",
+      "feathers"
+    ],
+    [
+      "Kumbi",
+      "later_requests",
+      "Kajama",
+      "skin"
+    ],
+    [
+      "Kajama",
+      "complies"
+    ],
+    [
+      "Kajama",
+      "dies"
+    ],
+    [
+      "sons of Kajama",
+      "attempt revenge"
+    ],
+    [
+      "Kumbi",
+      "knows",
+      "swamp"
+    ],
+    [
+      "Kumbi",
+      "escapes"
+    ]
+  ],
+  "unknown": [
+    "first request fulfilment in this account",
+    "exact path",
+    "counterfactual escape without familiarity",
+    "complete cultural interpretation"
+  ],
+  "boundary": "Endpoint reversal is not outcome equivalence; no causal necessity inferred."
+}

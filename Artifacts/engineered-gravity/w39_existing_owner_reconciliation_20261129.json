@@ -1,0 +1,141 @@
+{
+  "schema": "tov-w39-existing-owner-reconciliation-v1",
+  "date": "2026-11-29",
+  "branch": "agent/f8-p0-integrated-geometry-20261123",
+  "reference_head": "9e092bc43b72b211aedeb88b249a63896bb48f25",
+  "status_policy": "Existing identity and symbolic PASS do not pay full moving Einstein-material IBVP",
+  "owners": [
+    {
+      "path": "scripts/check_tov_two_face_canonical_second.py",
+      "git_blob_sha1": "932df2da6bbdd9ec4d0bf3acf7008a659f89dda8",
+      "status": "EXISTS",
+      "exact_contribution": "common induced metric canonical second variation; independent extrinsic K2 jump",
+      "physical_paid": false
+    },
+    {
+      "path": "scripts/check_tov_second_israel_shape.py",
+      "git_blob_sha1": "1bca8a1c7eb6e90b755153f3837030a927f6e29d",
+      "status": "EXISTS",
+      "exact_contribution": "second displaced-background Israel shape obstruction",
+      "physical_paid": false
+    },
+    {
+      "path": "scripts/check_tov_second_order_junction_inverse.py",
+      "git_blob_sha1": "585397079601b5df36e6b1884fa9e4cd13264062",
+      "status": "EXISTS",
+      "exact_contribution": "reverse first and second f/nu Cauchy matching jets",
+      "physical_paid": false
+    },
+    {
+      "path": "scripts/check_tov_moving_second_shape.py",
+      "git_blob_sha1": "85b1c6c4d2f203db4b2613479233a8cd7bfbcb12",
+      "status": "EXISTS",
+      "exact_contribution": "moving material level set, second shape, critical form-trace counterexample",
+      "physical_paid": false
+    },
+    {
+      "path": "scripts/check_tov_master_trace_reconstruction.py",
+      "git_blob_sha1": "3fede8804af524ea5b2907b061994776ebe2f661",
+      "status": "EXISTS",
+      "exact_contribution": "vacuum even/odd master algebraic trace reconstruction",
+      "physical_paid": false
+    },
+    {
+      "path": "scripts/check_tov_polar_master_flux.py",
+      "git_blob_sha1": "b3449caac3fc672c7cb067fa0ffe3cb537901a2b",
+      "status": "EXISTS",
+      "exact_contribution": "polar fixed-radius canonical master current",
+      "physical_paid": false
+    },
+    {
+      "path": "scripts/check_tov_axial_master_flux.py",
+      "git_blob_sha1": "78f37c178cd464092e217c3cdbbb8651c8e3235b",
+      "status": "EXISTS",
+      "exact_contribution": "axial fixed-radius canonical master current",
+      "physical_paid": false
+    },
+    {
+      "path": "scripts/check_tov_polar_york.py",
+      "git_blob_sha1": "063417159cfd6d21f89e902502be80446a8d29ce",
+      "status": "EXISTS",
+      "exact_contribution": "polar York trace-free quadratic form and lapse local bound",
+      "physical_paid": false
+    },
+    {
+      "path": "scripts/check_tov_global_york_axial_shear.py",
+      "git_blob_sha1": "3ca83d727bd05105ed993c55e00d7c27cbd5d759",
+      "status": "EXISTS",
+      "exact_contribution": "conformal York covariance, axial shear and radius bound",
+      "physical_paid": false
+    },
+    {
+      "path": "scripts/check_tov_harmonic_gauge_boundary.py",
+      "git_blob_sha1": "fc129b60d80d32eb32eab45e1c2b49d03e7b5db1",
+      "status": "EXISTS",
+      "exact_contribution": "harmonic gauge transport and first canonical junction, exterior positive master potentials",
+      "physical_paid": false
+    },
+    {
+      "path": "scripts/check_tov_einstein_harmonic_jets.py",
+      "git_blob_sha1": "674382671a795fe2ba7ee3c569080d3600efc1ae",
+      "status": "EXISTS",
+      "exact_contribution": "local 4D Einstein second metric/Hessian and EH boundary-current jets",
+      "physical_paid": false
+    },
+    {
+      "path": "scripts/check_tov_graph_trace.py",
+      "git_blob_sha1": "1d54e83ff00073806822626e5c6ceb43f07d5b62",
+      "status": "EXISTS_CONDITIONAL",
+      "exact_contribution": "source graph trace depends on unproven actual coefficient and unweighted-L2 bounds",
+      "physical_paid": false
+    },
+    {
+      "path": "scripts/check_tov_causal_tube_and_junction.py",
+      "git_blob_sha1": "39cd1960063b8127ccfdcb17cd7f49de9cf03c75",
+      "status": "EXISTS_CONDITIONAL",
+      "exact_contribution": "causal material margin, first linear moving Israel and model conormal",
+      "physical_paid": false
+    }
+  ],
+  "cross_welds_to_verify": [
+    {
+      "id": "W39_common_moving_second",
+      "already_owned_by": [
+        "scripts/check_tov_two_face_canonical_second.py",
+        "scripts/check_tov_second_order_junction_inverse.py"
+      ],
+      "new_checker": "scripts/check_tov_moving_canonical_second_weld.py",
+      "paid": "common embedding pullback, second canonical mismatch algebra",
+      "open": "physical evolved K2, full GHY/corner and exact source-matched moving metric"
+    },
+    {
+      "id": "W39_exterior_moving_energy",
+      "already_owned_by": [
+        "scripts/check_tov_master_trace_reconstruction.py",
+        "scripts/check_tov_harmonic_gauge_boundary.py"
+      ],
+      "new_checker": "scripts/check_tov_moving_exterior_master_energy.py",
+      "paid": "moving tortoise exterior energy and characteristic sign",
+      "open": "actual interior trace range, moving boundary/corner physical normalization"
+    },
+    {
+      "id": "W39_canonical_worldtube_transport",
+      "already_owned_by": [
+        "scripts/check_tov_polar_master_flux.py",
+        "scripts/check_tov_axial_master_flux.py"
+      ],
+      "new_checker": "scripts/check_tov_moving_master_canonical_balance.py",
+      "paid": "transport correction to static symplectic-energy comparison",
+      "open": "actual moving canonical energy normalization and full junction"
+    }
+  ],
+  "genuinely_open": [
+    "Common original action Einstein/York harmonic gauge plus scalar principal hyperbolic symmetrizer on evolving spacetime",
+    "Source-identical moving exterior master-trace range, gauge/constraint incoming modes and uniform Lopatinski/incoming control",
+    "Uniform strengthened unweighted-L2 plus weighted graph-domain estimate for material degenerate wall",
+    "Actual evolved second extrinsic-curvature matching and full EH+GHY/corners for moving embedded worldtube",
+    "Finite-time source-consistent Einstein–material hyperbolic IBVP with regular centre and timelike wall",
+    "Native Agda/Lean golden proofs and independently accepted physical source-to-receiver conclusions"
+  ],
+  "master_audit": "Five target owner files were separately checked on master and returned NOT_FOUND; those owners exist on PR #1547, not master. Full master file tree and unrelated PRs not exhaustively scanned."
+}

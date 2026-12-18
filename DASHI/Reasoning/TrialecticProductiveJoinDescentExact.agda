@@ -21,7 +21,9 @@ data TriadicFaceKind : Set where
   unresolvedTriadicResidual : TriadicFaceKind
   coerciveTriadicConfiguration : TriadicFaceKind
 
-record TrialecticDescentState (View : Set) : Set₁ where
+-- All fields are small types; keep the state in Set so the existing
+-- QueryFactorisationSufficiency consumers can use it without a universe mismatch.
+record TrialecticDescentState (View : Set) : Set where
   constructor trialectic-descent-state
   field
     vertexA vertexB vertexC : Self.SelfStalk View

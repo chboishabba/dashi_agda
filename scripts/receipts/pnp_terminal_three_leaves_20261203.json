@@ -1,0 +1,81 @@
+{
+  "status": "PASS",
+  "scope": "exact committed JS source bodies in V8 module shim; finite semantics and Section65 clamped tape; not native Agda/Lean or CHMY model transport",
+  "source_commit": "f31330a93db503171ce6a0ee79b10443247d88b5",
+  "blobs": [
+    "6e5e6342a2758c8286f05b634808745b83a4faac",
+    "6721d516f869487a95cabbe2ed3083be165bf613",
+    "7fa87acbbf058b3845e73d0307a1e249fea24bca",
+    "e5b1c65cfe85d7220ffe1f6e6531b550e826ac46"
+  ],
+  "sources": 336,
+  "sourceChecks": 5376,
+  "completeControls": 4,
+  "missCollisions": 876,
+  "orientationControls": 48,
+  "masks": 0,
+  "basisSeparation": 158,
+  "dnfChecks": 276,
+  "tapeChecks": 13248,
+  "timeout": 7452,
+  "falseNegative": 275,
+  "falsePositive": 2585,
+  "correct": 2936,
+  "finalCapChecks": 2484,
+  "rows": [
+    {
+      "n": 1,
+      "s": 0,
+      "standard": 1,
+      "b2": 3
+    },
+    {
+      "n": 1,
+      "s": 1,
+      "standard": 2,
+      "b2": 4
+    },
+    {
+      "n": 1,
+      "s": 2,
+      "standard": 4,
+      "b2": 4
+    },
+    {
+      "n": 2,
+      "s": 0,
+      "standard": 2,
+      "b2": 4
+    },
+    {
+      "n": 2,
+      "s": 1,
+      "standard": 6,
+      "b2": 16
+    },
+    {
+      "n": 2,
+      "s": 2,
+      "standard": 14,
+      "b2": 16
+    },
+    {
+      "n": 3,
+      "s": 0,
+      "standard": 3,
+      "b2": 5
+    },
+    {
+      "n": 3,
+      "s": 1,
+      "standard": 12,
+      "b2": 38
+    },
+    {
+      "n": 3,
+      "s": 2,
+      "standard": 40,
+      "b2": 152
+    }
+  ]
+}

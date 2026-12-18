@@ -1,0 +1,11 @@
+{
+  "acquired_from_local_downloads": true,
+  "sources": [
+    {"local_file": "PF_fig_PF.nc", "sha256": "8ff495be1ebdd6609813061880b8faf08ac8365540e8ac2d2d64961c9b3b6880"},
+    {"local_file": "PF_fig_JH.nc", "sha256": "2213a4fbcf2f3f7354dd16b53699decbcca5d4043b3ec71f73d2ae8fb9528255"},
+    {"local_file": "Lin25_PF_fig_PF.m", "sha256": "03c65aac070842225bf705a82f6b7a82649f9a11f409ee1769166a655bd7e1aa"},
+    {"local_file": "Lin25_PF_fig_JH.m", "sha256": "cd9193d648601c69f85c31e185214555df690ef5c8ee2ae72ff1321344a8d552"},
+    {"local_file": "auslamp-qld-phase-3-edi.zip", "sha256": "26020ec6a1db00359a8703fad30219e6e2e9b20e8b87e968633576525b4fab49"},
+    {"local_file": "omni_min201712.asc", "sha256": "d18cb7e46efff4e00e319d879de65978c5ae40fd81b034dc0a9c3ec900e47300"}
+  ]
+}

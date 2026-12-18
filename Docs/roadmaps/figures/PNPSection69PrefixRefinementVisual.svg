@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="760" viewBox="0 0 1040 760" role="img" aria-labelledby="title desc">
+  <title id="title">A compact circuit update versus point-only checking</title>
+  <desc id="desc">Three input bits give eight truth-table positions. The old prefix contains seven zeros and the new final bit is one. A two-gate AND circuit solves the update. A rival can agree everywhere except at one untested old position. Every untested position has such a rival. A symbolic patch sets only the final position, so the loop of point checks is not unavoidable computation.</desc>
+  <defs><style>text{font-family:DejaVu Sans,sans-serif;fill:#14243a;font-size:18px}.h{font-size:28px;font-weight:700}.sub{font-size:20px;font-weight:700}.small{font-size:15px}.cell{stroke:#59718a;stroke-width:1.3;fill:#edf3f8}.good{fill:#daf2e4;stroke:#20734c;stroke-width:1.5}.bad{fill:#ffe3d0;stroke:#a14512;stroke-width:1.5}.panel{fill:white;stroke:#b5c5d5;stroke-width:1.4}</style></defs>
+  <rect width="1040" height="760" fill="#f4f7fa"/>
+  <text x="30" y="42" class="h">Why checking points is not the same as solving the update</text>
+  <text x="30" y="72">Example: 3 input bits, 8 truth-table positions. A circuit with 2 AND gates is enough.</text>
+  <rect x="25" y="92" width="990" height="180" rx="10" class="panel"/>
+  <text x="44" y="122" class="sub">1 · Keep the old prefix; read one new bit</text>
+  <text x="44" y="151" class="small">Each box is one truth-table position. Seven old positions must stay zero.</text>
+  <g transform="translate(282 171)">
+    <rect x="0" y="0" width="70" height="43" class="cell"/><rect x="76" y="0" width="70" height="43" class="cell"/><rect x="152" y="0" width="70" height="43" class="cell"/><rect x="228" y="0" width="70" height="43" class="cell"/><rect x="304" y="0" width="70" height="43" class="cell"/><rect x="380" y="0" width="70" height="43" class="cell"/><rect x="456" y="0" width="70" height="43" class="cell"/><rect x="532" y="0" width="70" height="43" class="good"/>
+    <g text-anchor="middle"><text x="35" y="28">0</text><text x="111" y="28">0</text><text x="187" y="28">0</text><text x="263" y="28">0</text><text x="339" y="28">0</text><text x="415" y="28">0</text><text x="491" y="28">0</text><text x="567" y="28">1</text><text x="35" y="66" class="small">000</text><text x="111" y="66" class="small">001</text><text x="187" y="66" class="small">010</text><text x="263" y="66" class="small">011</text><text x="339" y="66" class="small">100</text><text x="415" y="66" class="small">101</text><text x="491" y="66" class="small">110</text><text x="567" y="66" class="small">111</text></g>
+  </g>
+  <text x="44" y="198" class="sub">Required output</text><text x="44" y="239" class="small">old circuit = zero</text>
+  <rect x="25" y="286" width="990" height="245" rx="10" class="panel"/>
+  <text x="44" y="317" class="sub">2 · A point-only search can keep finding fresh mistakes</text>
+  <text x="44" y="345" class="small">For each unchecked old position j, a rival circuit can output one at j and at the new position.</text>
+  <g transform="translate(282 361)">
+    <g class="cell"><rect x="0" y="0" width="70" height="36"/><rect x="76" y="0" width="70" height="36"/><rect x="152" y="0" width="70" height="36"/><rect x="228" y="0" width="70" height="36"/><rect x="304" y="0" width="70" height="36"/><rect x="380" y="0" width="70" height="36"/><rect x="456" y="0" width="70" height="36"/></g><rect x="152" y="0" width="70" height="36" class="bad"/><rect x="532" y="0" width="70" height="36" class="good"/>
+    <g text-anchor="middle"><text x="35" y="24">0</text><text x="111" y="24">0</text><text x="187" y="24">1</text><text x="263" y="24">0</text><text x="339" y="24">0</text><text x="415" y="24">0</text><text x="491" y="24">0</text><text x="567" y="24">1</text></g>
+    <g transform="translate(0 48)"><g class="cell"><rect x="0" y="0" width="70" height="36"/><rect x="76" y="0" width="70" height="36"/><rect x="152" y="0" width="70" height="36"/><rect x="228" y="0" width="70" height="36"/><rect x="304" y="0" width="70" height="36"/><rect x="380" y="0" width="70" height="36"/><rect x="456" y="0" width="70" height="36"/></g><rect x="380" y="0" width="70" height="36" class="bad"/><rect x="532" y="0" width="70" height="36" class="good"/><g text-anchor="middle"><text x="35" y="24">0</text><text x="111" y="24">0</text><text x="187" y="24">0</text><text x="263" y="24">0</text><text x="339" y="24">0</text><text x="415" y="24">1</text><text x="491" y="24">0</text><text x="567" y="24">1</text></g></g>
+  </g>
+  <text x="44" y="386">Rival A (j = 2)</text><text x="44" y="434">Rival B (j = 5)</text>
+  <rect x="44" y="471" width="16" height="16" class="bad"/><text x="70" y="485" class="small">Wrong old bit</text><rect x="230" y="471" width="16" height="16" class="good"/><text x="256" y="485" class="small">Correct new bit</text>
+  <text x="44" y="511" class="small">At budget 5, all seven rivals exist. A legal adversarial refinement can require seven point checks.</text>
+  <rect x="25" y="545" width="990" height="190" rx="10" class="panel"/>
+  <text x="44" y="576" class="sub">3 · Use the geometry of the change instead</text>
+  <g fill="none" stroke="#536b83" stroke-width="2"><path d="M95 610H177V632H215"/><path d="M95 655H177V632H215"/><path d="M310 632H350V655H420"/><path d="M95 704H350V677H420"/><path d="M515 666H620"/></g>
+  <text x="44" y="615">x0</text><text x="44" y="660">x1</text><text x="44" y="709">x2</text>
+  <rect x="215" y="610" width="95" height="44" rx="6" class="good"/><text x="262" y="638" text-anchor="middle">AND</text><rect x="420" y="644" width="95" height="44" rx="6" class="good"/><text x="467" y="672" text-anchor="middle">AND</text>
+  <text x="631" y="656" class="sub">One at 111 only</text><text x="631" y="681" class="small">All seven old bits stay zero.</text><text x="631" y="705" class="small">2 gates; no point-search loop.</text>
+</svg>

@@ -1,0 +1,2000 @@
+{
+  "sourceCommit": "02c7b02a9b9ad199a2848988ad4927bbe6243eba",
+  "scope": "Original forward retention and backward unbacked row requirements, exact scoped source receiver. Same 19 states L8/L10, 1M per mode/query, earlier acquisition excluded.",
+  "tests": {
+    "fixtures": 450,
+    "subsets": 421880,
+    "queries": 6312,
+    "caps": 6312,
+    "positive": 1956,
+    "negative": 4356,
+    "locks": 3341,
+    "forwardBranches": 1859
+  },
+  "summary": [
+    {
+      "seed": 369,
+      "L": 8,
+      "modes": {
+        "bidi": {
+          "complete": 8,
+          "work": 2700268,
+          "nodes": 8936,
+          "locks": 197624,
+          "forward": 0,
+          "witnesses": 0
+        },
+        "global": {
+          "complete": 0,
+          "work": 8000000,
+          "nodes": 19751,
+          "locks": 140961,
+          "forward": 5116,
+          "witnesses": 0
+        },
+        "backward": {
+          "complete": 8,
+          "work": 1113976,
+          "nodes": 31490,
+          "locks": 0,
+          "forward": 0,
+          "witnesses": 0
+        }
+      }
+    },
+    {
+      "seed": 369,
+      "L": 10,
+      "modes": {
+        "bidi": {
+          "complete": 0,
+          "work": 8000000,
+          "nodes": 25966,
+          "locks": 507994,
+          "forward": 0,
+          "witnesses": 0
+        },
+        "global": {
+          "complete": 0,
+          "work": 8000000,
+          "nodes": 17677,
+          "locks": 142742,
+          "forward": 5101,
+          "witnesses": 0
+        },
+        "backward": {
+          "complete": 1,
+          "work": 7989438,
+          "nodes": 207110,
+          "locks": 0,
+          "forward": 0,
+          "witnesses": 0
+        }
+      }
+    },
+    {
+      "seed": 370,
+      "L": 8,
+      "modes": {
+        "bidi": {
+          "complete": 11,
+          "work": 4168093,
+          "nodes": 13622,
+          "locks": 282451,
+          "forward": 0,
+          "witnesses": 0
+        },
+        "global": {
+          "complete": 0,
+          "work": 11000000,
+          "nodes": 25565,
+          "locks": 209382,
+          "forward": 7426,
+          "witnesses": 0
+        },
+        "backward": {
+          "complete": 11,
+          "work": 1615734,
+          "nodes": 46268,
+          "locks": 0,
+          "forward": 0,
+          "witnesses": 0
+        }
+      }
+    },
+    {
+      "seed": 370,
+      "L": 10,
+      "modes": {
+        "bidi": {
+          "complete": 0,
+          "work": 11000000,
+          "nodes": 37106,
+          "locks": 660062,
+          "forward": 0,
+          "witnesses": 0
+        },
+        "global": {
+          "complete": 0,
+          "work": 11000000,
+          "nodes": 23196,
+          "locks": 181334,
+          "forward": 7273,
+          "witnesses": 0
+        },
+        "backward": {
+          "complete": 0,
+          "work": 11000000,
+          "nodes": 288402,
+          "locks": 0,
+          "forward": 0,
+          "witnesses": 0
+        }
+      }
+    }
+  ],
+  "results": [
+    {
+      "seed": 369,
+      "i": 0,
+      "L": 8,
+      "modes": {
+        "bidi": {
+          "status": "SCOPED_REFUSED",
+          "work": 345181,
+          "nodes": 1205,
+          "rows": 2671,
+          "updates": 2287,
+          "locks": 24663,
+          "forced": 24663,
+          "dead": 1023,
+          "memo": 0,
+          "backwardBranches": 182,
+          "forwardBranches": 0,
+          "bypass": 0
+        },
+        "global": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 2446,
+          "rows": 134512,
+          "updates": 4284,
+          "locks": 18313,
+          "forced": 18310,
+          "dead": 1506,
+          "memo": 0,
+          "backwardBranches": 247,
+          "forwardBranches": 692,
+          "bypass": 0
+        },
+        "backward": {
+          "status": "SCOPED_REFUSED",
+          "work": 139844,
+          "nodes": 3959,
+          "rows": 12042,
+          "updates": 7428,
+          "locks": 0,
+          "forced": 0,
+          "dead": 3338,
+          "memo": 0,
+          "backwardBranches": 621,
+          "forwardBranches": 0,
+          "bypass": 0
+        }
+      }
+    },
+    {
+      "seed": 369,
+      "i": 1,
+      "L": 8,
+      "modes": {
+        "bidi": {
+          "status": "SCOPED_REFUSED",
+          "work": 367898,
+          "nodes": 1329,
+          "rows": 2865,
+          "updates": 2520,
+          "locks": 27765,
+          "forced": 27765,
+          "dead": 1129,
+          "memo": 0,
+          "backwardBranches": 200,
+          "forwardBranches": 0,
+          "bypass": 0
+        },
+        "global": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 2468,
+          "rows": 123598,
+          "updates": 4755,
+          "locks": 21942,
+          "forced": 21942,
+          "dead": 1695,
+          "memo": 0,
+          "backwardBranches": 156,
+          "forwardBranches": 616,
+          "bypass": 0
+        },
+        "backward": {
+          "status": "SCOPED_REFUSED",
+          "work": 155369,
+          "nodes": 4492,
+          "rows": 13087,
+          "updates": 8443,
+          "locks": 0,
+          "forced": 0,
+          "dead": 3786,
+          "memo": 0,
+          "backwardBranches": 706,
+          "forwardBranches": 0,
+          "bypass": 0
+        }
+      }
+    },
+    {
+      "seed": 369,
+      "i": 2,
+      "L": 8,
+      "modes": {
+        "bidi": {
+          "status": "SCOPED_REFUSED",
+          "work": 334148,
+          "nodes": 1016,
+          "rows": 2277,
+          "updates": 1937,
+          "locks": 25065,
+          "forced": 25065,
+          "dead": 862,
+          "memo": 0,
+          "backwardBranches": 154,
+          "forwardBranches": 0,
+          "bypass": 0
+        },
+        "global": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 2470,
+          "rows": 132601,
+          "updates": 4416,
+          "locks": 17340,
+          "forced": 17340,
+          "dead": 1527,
+          "memo": 0,
+          "backwardBranches": 245,
+          "forwardBranches": 697,
+          "bypass": 0
+        },
+        "backward": {
+          "status": "SCOPED_REFUSED",
+          "work": 142485,
+          "nodes": 4022,
+          "rows": 12204,
+          "updates": 7566,
+          "locks": 0,
+          "forced": 0,
+          "dead": 3384,
+          "memo": 0,
+          "backwardBranches": 638,
+          "forwardBranches": 0,
+          "bypass": 0
+        }
+      }
+    },
+    {
+      "seed": 369,
+      "i": 3,
+      "L": 8,
+      "modes": {
+        "bidi": {
+          "status": "SCOPED_REFUSED",
+          "work": 348513,
+          "nodes": 1355,
+          "rows": 3015,
+          "updates": 2571,
+          "locks": 24678,
+          "forced": 24678,
+          "dead": 1145,
+          "memo": 0,
+          "backwardBranches": 210,
+          "forwardBranches": 0,
+          "bypass": 0
+        },
+        "global": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 2439,
+          "rows": 130955,
+          "updates": 4306,
+          "locks": 18657,
+          "forced": 18654,
+          "dead": 1507,
+          "memo": 0,
+          "backwardBranches": 236,
+          "forwardBranches": 695,
+          "bypass": 0
+        },
+        "backward": {
+          "status": "SCOPED_REFUSED",
+          "work": 139488,
+          "nodes": 3959,
+          "rows": 12101,
+          "updates": 7457,
+          "locks": 0,
+          "forced": 0,
+          "dead": 3330,
+          "memo": 0,
+          "backwardBranches": 629,
+          "forwardBranches": 0,
+          "bypass": 0
+        }
+      }
+    },
+    {
+      "seed": 369,
+      "i": 4,
+      "L": 8,
+      "modes": {
+        "bidi": {
+          "status": "SCOPED_REFUSED",
+          "work": 336023,
+          "nodes": 1130,
+          "rows": 2503,
+          "updates": 2130,
+          "locks": 24070,
+          "forced": 24070,
+          "dead": 959,
+          "memo": 0,
+          "backwardBranches": 171,
+          "forwardBranches": 0,
+          "bypass": 0
+        },
+        "global": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 2446,
+          "rows": 130753,
+          "updates": 4335,
+          "locks": 17818,
+          "forced": 17818,
+          "dead": 1522,
+          "memo": 0,
+          "backwardBranches": 271,
+          "forwardBranches": 652,
+          "bypass": 0
+        },
+        "backward": {
+          "status": "SCOPED_REFUSED",
+          "work": 136772,
+          "nodes": 3862,
+          "rows": 11767,
+          "updates": 7225,
+          "locks": 0,
+          "forced": 0,
+          "dead": 3252,
+          "memo": 0,
+          "backwardBranches": 610,
+          "forwardBranches": 0,
+          "bypass": 0
+        }
+      }
+    },
+    {
+      "seed": 369,
+      "i": 5,
+      "L": 8,
+      "modes": {
+        "bidi": {
+          "status": "SCOPED_REFUSED",
+          "work": 316406,
+          "nodes": 933,
+          "rows": 2090,
+          "updates": 1782,
+          "locks": 23834,
+          "forced": 23834,
+          "dead": 791,
+          "memo": 0,
+          "backwardBranches": 142,
+          "forwardBranches": 0,
+          "bypass": 0
+        },
+        "global": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 2627,
+          "rows": 128584,
+          "updates": 5159,
+          "locks": 12826,
+          "forced": 12826,
+          "dead": 1844,
+          "memo": 0,
+          "backwardBranches": 188,
+          "forwardBranches": 594,
+          "bypass": 0
+        },
+        "backward": {
+          "status": "SCOPED_REFUSED",
+          "work": 132754,
+          "nodes": 3725,
+          "rows": 11042,
+          "updates": 7005,
+          "locks": 0,
+          "forced": 0,
+          "dead": 3135,
+          "memo": 0,
+          "backwardBranches": 590,
+          "forwardBranches": 0,
+          "bypass": 0
+        }
+      }
+    },
+    {
+      "seed": 369,
+      "i": 6,
+      "L": 8,
+      "modes": {
+        "bidi": {
+          "status": "SCOPED_REFUSED",
+          "work": 344961,
+          "nodes": 1070,
+          "rows": 2369,
+          "updates": 2018,
+          "locks": 24836,
+          "forced": 24836,
+          "dead": 909,
+          "memo": 0,
+          "backwardBranches": 161,
+          "forwardBranches": 0,
+          "bypass": 0
+        },
+        "global": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 2359,
+          "rows": 130529,
+          "updates": 4270,
+          "locks": 17870,
+          "forced": 17870,
+          "dead": 1507,
+          "memo": 0,
+          "backwardBranches": 217,
+          "forwardBranches": 634,
+          "bypass": 0
+        },
+        "backward": {
+          "status": "SCOPED_REFUSED",
+          "work": 139830,
+          "nodes": 3938,
+          "rows": 12124,
+          "updates": 7370,
+          "locks": 0,
+          "forced": 0,
+          "dead": 3313,
+          "memo": 0,
+          "backwardBranches": 625,
+          "forwardBranches": 0,
+          "bypass": 0
+        }
+      }
+    },
+    {
+      "seed": 369,
+      "i": 7,
+      "L": 8,
+      "modes": {
+        "bidi": {
+          "status": "SCOPED_REFUSED",
+          "work": 307138,
+          "nodes": 898,
+          "rows": 1999,
+          "updates": 1726,
+          "locks": 22713,
+          "forced": 22713,
+          "dead": 760,
+          "memo": 0,
+          "backwardBranches": 138,
+          "forwardBranches": 0,
+          "bypass": 0
+        },
+        "global": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 2496,
+          "rows": 123630,
+          "updates": 5016,
+          "locks": 16195,
+          "forced": 16195,
+          "dead": 1821,
+          "memo": 0,
+          "backwardBranches": 138,
+          "forwardBranches": 536,
+          "bypass": 0
+        },
+        "backward": {
+          "status": "SCOPED_REFUSED",
+          "work": 127434,
+          "nodes": 3533,
+          "rows": 10777,
+          "updates": 6633,
+          "locks": 0,
+          "forced": 0,
+          "dead": 2968,
+          "memo": 0,
+          "backwardBranches": 565,
+          "forwardBranches": 0,
+          "bypass": 0
+        }
+      }
+    },
+    {
+      "seed": 369,
+      "i": 0,
+      "L": 10,
+      "modes": {
+        "bidi": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 3835,
+          "rows": 10316,
+          "updates": 7191,
+          "locks": 64202,
+          "forced": 64184,
+          "dead": 3200,
+          "memo": 0,
+          "backwardBranches": 634,
+          "forwardBranches": 0,
+          "bypass": 0
+        },
+        "global": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 2158,
+          "rows": 137059,
+          "updates": 3575,
+          "locks": 17181,
+          "forced": 17181,
+          "dead": 1147,
+          "memo": 0,
+          "backwardBranches": 349,
+          "forwardBranches": 661,
+          "bypass": 0
+        },
+        "backward": {
+          "status": "UNKNOWN",
+          "work": 999998,
+          "nodes": 25934,
+          "rows": 99608,
+          "updates": 47992,
+          "locks": 0,
+          "forced": 0,
+          "dead": 21562,
+          "memo": 0,
+          "backwardBranches": 4372,
+          "forwardBranches": 0,
+          "bypass": 0
+        }
+      }
+    },
+    {
+      "seed": 369,
+      "i": 1,
+      "L": 10,
+      "modes": {
+        "bidi": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 3839,
+          "rows": 9964,
+          "updates": 7218,
+          "locks": 65650,
+          "forced": 65650,
+          "dead": 3204,
+          "memo": 0,
+          "backwardBranches": 634,
+          "forwardBranches": 0,
+          "bypass": 0
+        },
+        "global": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 2377,
+          "rows": 138489,
+          "updates": 3946,
+          "locks": 17746,
+          "forced": 17746,
+          "dead": 1349,
+          "memo": 0,
+          "backwardBranches": 308,
+          "forwardBranches": 719,
+          "bypass": 0
+        },
+        "backward": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 26395,
+          "rows": 97718,
+          "updates": 49026,
+          "locks": 0,
+          "forced": 0,
+          "dead": 21927,
+          "memo": 0,
+          "backwardBranches": 4467,
+          "forwardBranches": 0,
+          "bypass": 0
+        }
+      }
+    },
+    {
+      "seed": 369,
+      "i": 2,
+      "L": 10,
+      "modes": {
+        "bidi": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 2703,
+          "rows": 7237,
+          "updates": 5091,
+          "locks": 64654,
+          "forced": 64654,
+          "dead": 2259,
+          "memo": 0,
+          "backwardBranches": 443,
+          "forwardBranches": 0,
+          "bypass": 0
+        },
+        "global": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 2150,
+          "rows": 133284,
+          "updates": 3560,
+          "locks": 17461,
+          "forced": 17461,
+          "dead": 1152,
+          "memo": 0,
+          "backwardBranches": 339,
+          "forwardBranches": 658,
+          "bypass": 0
+        },
+        "backward": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 25798,
+          "rows": 98870,
+          "updates": 47802,
+          "locks": 0,
+          "forced": 0,
+          "dead": 21459,
+          "memo": 0,
+          "backwardBranches": 4339,
+          "forwardBranches": 0,
+          "bypass": 0
+        }
+      }
+    },
+    {
+      "seed": 369,
+      "i": 3,
+      "L": 10,
+      "modes": {
+        "bidi": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 3737,
+          "rows": 10205,
+          "updates": 7016,
+          "locks": 65003,
+          "forced": 65002,
+          "dead": 3111,
+          "memo": 0,
+          "backwardBranches": 625,
+          "forwardBranches": 0,
+          "bypass": 0
+        },
+        "global": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 2168,
+          "rows": 134074,
+          "updates": 3624,
+          "locks": 17532,
+          "forced": 17528,
+          "dead": 1169,
+          "memo": 0,
+          "backwardBranches": 342,
+          "forwardBranches": 656,
+          "bypass": 0
+        },
+        "backward": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 26082,
+          "rows": 99190,
+          "updates": 48430,
+          "locks": 0,
+          "forced": 0,
+          "dead": 21658,
+          "memo": 0,
+          "backwardBranches": 4423,
+          "forwardBranches": 0,
+          "bypass": 0
+        }
+      }
+    },
+    {
+      "seed": 369,
+      "i": 4,
+      "L": 10,
+      "modes": {
+        "bidi": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 3126,
+          "rows": 8359,
+          "updates": 5853,
+          "locks": 62658,
+          "forced": 62658,
+          "dead": 2615,
+          "memo": 0,
+          "backwardBranches": 510,
+          "forwardBranches": 0,
+          "bypass": 0
+        },
+        "global": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 2190,
+          "rows": 133029,
+          "updates": 3637,
+          "locks": 17785,
+          "forced": 17785,
+          "dead": 1195,
+          "memo": 0,
+          "backwardBranches": 354,
+          "forwardBranches": 640,
+          "bypass": 0
+        },
+        "backward": {
+          "status": "UNKNOWN",
+          "work": 999997,
+          "nodes": 25827,
+          "rows": 99518,
+          "updates": 47763,
+          "locks": 0,
+          "forced": 0,
+          "dead": 21479,
+          "memo": 0,
+          "backwardBranches": 4348,
+          "forwardBranches": 0,
+          "bypass": 0
+        }
+      }
+    },
+    {
+      "seed": 369,
+      "i": 5,
+      "L": 10,
+      "modes": {
+        "bidi": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 2918,
+          "rows": 8211,
+          "updates": 5445,
+          "locks": 63376,
+          "forced": 63376,
+          "dead": 2436,
+          "memo": 0,
+          "backwardBranches": 481,
+          "forwardBranches": 0,
+          "bypass": 0
+        },
+        "global": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 2315,
+          "rows": 120210,
+          "updates": 4260,
+          "locks": 17712,
+          "forced": 17712,
+          "dead": 1533,
+          "memo": 0,
+          "backwardBranches": 211,
+          "forwardBranches": 570,
+          "bypass": 0
+        },
+        "backward": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 25663,
+          "rows": 97935,
+          "updates": 47468,
+          "locks": 0,
+          "forced": 0,
+          "dead": 21324,
+          "memo": 0,
+          "backwardBranches": 4338,
+          "forwardBranches": 0,
+          "bypass": 0
+        }
+      }
+    },
+    {
+      "seed": 369,
+      "i": 6,
+      "L": 10,
+      "modes": {
+        "bidi": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 3089,
+          "rows": 8483,
+          "updates": 5740,
+          "locks": 61709,
+          "forced": 61709,
+          "dead": 2579,
+          "memo": 0,
+          "backwardBranches": 509,
+          "forwardBranches": 0,
+          "bypass": 0
+        },
+        "global": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 2117,
+          "rows": 129066,
+          "updates": 3551,
+          "locks": 17408,
+          "forced": 17408,
+          "dead": 1193,
+          "memo": 0,
+          "backwardBranches": 315,
+          "forwardBranches": 608,
+          "bypass": 0
+        },
+        "backward": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 25850,
+          "rows": 100606,
+          "updates": 47630,
+          "locks": 0,
+          "forced": 0,
+          "dead": 21490,
+          "memo": 0,
+          "backwardBranches": 4359,
+          "forwardBranches": 0,
+          "bypass": 0
+        }
+      }
+    },
+    {
+      "seed": 369,
+      "i": 7,
+      "L": 10,
+      "modes": {
+        "bidi": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 2719,
+          "rows": 7543,
+          "updates": 5099,
+          "locks": 60742,
+          "forced": 60741,
+          "dead": 2279,
+          "memo": 0,
+          "backwardBranches": 439,
+          "forwardBranches": 0,
+          "bypass": 0
+        },
+        "global": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 2202,
+          "rows": 121076,
+          "updates": 3922,
+          "locks": 19917,
+          "forced": 19917,
+          "dead": 1419,
+          "memo": 0,
+          "backwardBranches": 193,
+          "forwardBranches": 589,
+          "bypass": 0
+        },
+        "backward": {
+          "status": "SCOPED_REFUSED",
+          "work": 989443,
+          "nodes": 25561,
+          "rows": 96767,
+          "updates": 47090,
+          "locks": 0,
+          "forced": 0,
+          "dead": 21254,
+          "memo": 0,
+          "backwardBranches": 4307,
+          "forwardBranches": 0,
+          "bypass": 0
+        }
+      }
+    },
+    {
+      "seed": 370,
+      "i": 0,
+      "L": 8,
+      "modes": {
+        "bidi": {
+          "status": "SCOPED_REFUSED",
+          "work": 401716,
+          "nodes": 1517,
+          "rows": 3253,
+          "updates": 2888,
+          "locks": 27364,
+          "forced": 27364,
+          "dead": 1285,
+          "memo": 0,
+          "backwardBranches": 232,
+          "forwardBranches": 0,
+          "bypass": 0
+        },
+        "global": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 2286,
+          "rows": 124509,
+          "updates": 4046,
+          "locks": 20386,
+          "forced": 20386,
+          "dead": 1418,
+          "memo": 0,
+          "backwardBranches": 196,
+          "forwardBranches": 671,
+          "bypass": 0
+        },
+        "backward": {
+          "status": "SCOPED_REFUSED",
+          "work": 157396,
+          "nodes": 4528,
+          "rows": 13664,
+          "updates": 8512,
+          "locks": 0,
+          "forced": 0,
+          "dead": 3809,
+          "memo": 0,
+          "backwardBranches": 719,
+          "forwardBranches": 0,
+          "bypass": 0
+        }
+      }
+    },
+    {
+      "seed": 370,
+      "i": 1,
+      "L": 8,
+      "modes": {
+        "bidi": {
+          "status": "SCOPED_REFUSED",
+          "work": 402383,
+          "nodes": 1334,
+          "rows": 3108,
+          "updates": 2514,
+          "locks": 25289,
+          "forced": 25289,
+          "dead": 1130,
+          "memo": 0,
+          "backwardBranches": 204,
+          "forwardBranches": 0,
+          "bypass": 0
+        },
+        "global": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 2256,
+          "rows": 128500,
+          "updates": 3852,
+          "locks": 16868,
+          "forced": 16868,
+          "dead": 1354,
+          "memo": 0,
+          "backwardBranches": 190,
+          "forwardBranches": 711,
+          "bypass": 0
+        },
+        "backward": {
+          "status": "SCOPED_REFUSED",
+          "work": 148588,
+          "nodes": 4231,
+          "rows": 13157,
+          "updates": 7881,
+          "locks": 0,
+          "forced": 0,
+          "dead": 3565,
+          "memo": 0,
+          "backwardBranches": 666,
+          "forwardBranches": 0,
+          "bypass": 0
+        }
+      }
+    },
+    {
+      "seed": 370,
+      "i": 2,
+      "L": 8,
+      "modes": {
+        "bidi": {
+          "status": "SCOPED_REFUSED",
+          "work": 381733,
+          "nodes": 1199,
+          "rows": 2747,
+          "updates": 2244,
+          "locks": 23953,
+          "forced": 23953,
+          "dead": 1015,
+          "memo": 0,
+          "backwardBranches": 184,
+          "forwardBranches": 0,
+          "bypass": 0
+        },
+        "global": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 2294,
+          "rows": 127810,
+          "updates": 3988,
+          "locks": 16758,
+          "forced": 16758,
+          "dead": 1412,
+          "memo": 0,
+          "backwardBranches": 201,
+          "forwardBranches": 680,
+          "bypass": 0
+        },
+        "backward": {
+          "status": "SCOPED_REFUSED",
+          "work": 138669,
+          "nodes": 3957,
+          "rows": 11919,
+          "updates": 7381,
+          "locks": 0,
+          "forced": 0,
+          "dead": 3328,
+          "memo": 0,
+          "backwardBranches": 629,
+          "forwardBranches": 0,
+          "bypass": 0
+        }
+      }
+    },
+    {
+      "seed": 370,
+      "i": 3,
+      "L": 8,
+      "modes": {
+        "bidi": {
+          "status": "SCOPED_REFUSED",
+          "work": 408178,
+          "nodes": 1485,
+          "rows": 3155,
+          "updates": 2825,
+          "locks": 29072,
+          "forced": 29072,
+          "dead": 1259,
+          "memo": 0,
+          "backwardBranches": 226,
+          "forwardBranches": 0,
+          "bypass": 0
+        },
+        "global": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 2352,
+          "rows": 127861,
+          "updates": 4272,
+          "locks": 20254,
+          "forced": 20254,
+          "dead": 1482,
+          "memo": 0,
+          "backwardBranches": 205,
+          "forwardBranches": 664,
+          "bypass": 0
+        },
+        "backward": {
+          "status": "SCOPED_REFUSED",
+          "work": 166501,
+          "nodes": 4897,
+          "rows": 14306,
+          "updates": 9207,
+          "locks": 0,
+          "forced": 0,
+          "dead": 4118,
+          "memo": 0,
+          "backwardBranches": 779,
+          "forwardBranches": 0,
+          "bypass": 0
+        }
+      }
+    },
+    {
+      "seed": 370,
+      "i": 4,
+      "L": 8,
+      "modes": {
+        "bidi": {
+          "status": "SCOPED_REFUSED",
+          "work": 345263,
+          "nodes": 1157,
+          "rows": 2526,
+          "updates": 2206,
+          "locks": 24026,
+          "forced": 24026,
+          "dead": 983,
+          "memo": 0,
+          "backwardBranches": 174,
+          "forwardBranches": 0,
+          "bypass": 0
+        },
+        "global": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 2305,
+          "rows": 126029,
+          "updates": 4157,
+          "locks": 21124,
+          "forced": 21116,
+          "dead": 1443,
+          "memo": 0,
+          "backwardBranches": 196,
+          "forwardBranches": 665,
+          "bypass": 0
+        },
+        "backward": {
+          "status": "SCOPED_REFUSED",
+          "work": 137474,
+          "nodes": 3886,
+          "rows": 12136,
+          "updates": 7252,
+          "locks": 0,
+          "forced": 0,
+          "dead": 3281,
+          "memo": 0,
+          "backwardBranches": 605,
+          "forwardBranches": 0,
+          "bypass": 0
+        }
+      }
+    },
+    {
+      "seed": 370,
+      "i": 5,
+      "L": 8,
+      "modes": {
+        "bidi": {
+          "status": "SCOPED_REFUSED",
+          "work": 373530,
+          "nodes": 1483,
+          "rows": 3263,
+          "updates": 2815,
+          "locks": 25575,
+          "forced": 25575,
+          "dead": 1254,
+          "memo": 0,
+          "backwardBranches": 229,
+          "forwardBranches": 0,
+          "bypass": 0
+        },
+        "global": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 2316,
+          "rows": 128131,
+          "updates": 4198,
+          "locks": 20093,
+          "forced": 20092,
+          "dead": 1446,
+          "memo": 0,
+          "backwardBranches": 191,
+          "forwardBranches": 678,
+          "bypass": 0
+        },
+        "backward": {
+          "status": "SCOPED_REFUSED",
+          "work": 143719,
+          "nodes": 4084,
+          "rows": 12563,
+          "updates": 7680,
+          "locks": 0,
+          "forced": 0,
+          "dead": 3437,
+          "memo": 0,
+          "backwardBranches": 647,
+          "forwardBranches": 0,
+          "bypass": 0
+        }
+      }
+    },
+    {
+      "seed": 370,
+      "i": 6,
+      "L": 8,
+      "modes": {
+        "bidi": {
+          "status": "SCOPED_REFUSED",
+          "work": 337011,
+          "nodes": 825,
+          "rows": 1851,
+          "updates": 1567,
+          "locks": 23035,
+          "forced": 23035,
+          "dead": 704,
+          "memo": 0,
+          "backwardBranches": 121,
+          "forwardBranches": 0,
+          "bypass": 0
+        },
+        "global": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 2343,
+          "rows": 127388,
+          "updates": 4224,
+          "locks": 19037,
+          "forced": 19037,
+          "dead": 1479,
+          "memo": 0,
+          "backwardBranches": 197,
+          "forwardBranches": 666,
+          "bypass": 0
+        },
+        "backward": {
+          "status": "SCOPED_REFUSED",
+          "work": 132000,
+          "nodes": 3697,
+          "rows": 11481,
+          "updates": 6894,
+          "locks": 0,
+          "forced": 0,
+          "dead": 3123,
+          "memo": 0,
+          "backwardBranches": 574,
+          "forwardBranches": 0,
+          "bypass": 0
+        }
+      }
+    },
+    {
+      "seed": 370,
+      "i": 7,
+      "L": 8,
+      "modes": {
+        "bidi": {
+          "status": "SCOPED_REFUSED",
+          "work": 362253,
+          "nodes": 1140,
+          "rows": 2467,
+          "updates": 2166,
+          "locks": 25830,
+          "forced": 25830,
+          "dead": 966,
+          "memo": 0,
+          "backwardBranches": 174,
+          "forwardBranches": 0,
+          "bypass": 0
+        },
+        "global": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 2477,
+          "rows": 129487,
+          "updates": 4683,
+          "locks": 18815,
+          "forced": 18815,
+          "dead": 1635,
+          "memo": 0,
+          "backwardBranches": 161,
+          "forwardBranches": 680,
+          "bypass": 0
+        },
+        "backward": {
+          "status": "SCOPED_REFUSED",
+          "work": 141971,
+          "nodes": 4067,
+          "rows": 11965,
+          "updates": 7643,
+          "locks": 0,
+          "forced": 0,
+          "dead": 3421,
+          "memo": 0,
+          "backwardBranches": 646,
+          "forwardBranches": 0,
+          "bypass": 0
+        }
+      }
+    },
+    {
+      "seed": 370,
+      "i": 8,
+      "L": 8,
+      "modes": {
+        "bidi": {
+          "status": "SCOPED_REFUSED",
+          "work": 416634,
+          "nodes": 1331,
+          "rows": 2836,
+          "updates": 2531,
+          "locks": 30063,
+          "forced": 30063,
+          "dead": 1130,
+          "memo": 0,
+          "backwardBranches": 201,
+          "forwardBranches": 0,
+          "bypass": 0
+        },
+        "global": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 2308,
+          "rows": 124481,
+          "updates": 4169,
+          "locks": 20835,
+          "forced": 20835,
+          "dead": 1451,
+          "memo": 0,
+          "backwardBranches": 204,
+          "forwardBranches": 652,
+          "bypass": 0
+        },
+        "backward": {
+          "status": "SCOPED_REFUSED",
+          "work": 168705,
+          "nodes": 4979,
+          "rows": 14184,
+          "updates": 9387,
+          "locks": 0,
+          "forced": 0,
+          "dead": 4193,
+          "memo": 0,
+          "backwardBranches": 786,
+          "forwardBranches": 0,
+          "bypass": 0
+        }
+      }
+    },
+    {
+      "seed": 370,
+      "i": 9,
+      "L": 8,
+      "modes": {
+        "bidi": {
+          "status": "SCOPED_REFUSED",
+          "work": 384453,
+          "nodes": 1099,
+          "rows": 2558,
+          "updates": 2071,
+          "locks": 24885,
+          "forced": 24885,
+          "dead": 933,
+          "memo": 0,
+          "backwardBranches": 166,
+          "forwardBranches": 0,
+          "bypass": 0
+        },
+        "global": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 2344,
+          "rows": 132714,
+          "updates": 4035,
+          "locks": 15205,
+          "forced": 15205,
+          "dead": 1418,
+          "memo": 0,
+          "backwardBranches": 189,
+          "forwardBranches": 736,
+          "bypass": 0
+        },
+        "backward": {
+          "status": "SCOPED_REFUSED",
+          "work": 145080,
+          "nodes": 4149,
+          "rows": 12586,
+          "updates": 7703,
+          "locks": 0,
+          "forced": 0,
+          "dead": 3488,
+          "memo": 0,
+          "backwardBranches": 661,
+          "forwardBranches": 0,
+          "bypass": 0
+        }
+      }
+    },
+    {
+      "seed": 370,
+      "i": 10,
+      "L": 8,
+      "modes": {
+        "bidi": {
+          "status": "SCOPED_REFUSED",
+          "work": 354939,
+          "nodes": 1052,
+          "rows": 2335,
+          "updates": 2008,
+          "locks": 23359,
+          "forced": 23359,
+          "dead": 892,
+          "memo": 0,
+          "backwardBranches": 160,
+          "forwardBranches": 0,
+          "bypass": 0
+        },
+        "global": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 2284,
+          "rows": 120784,
+          "updates": 4141,
+          "locks": 20007,
+          "forced": 20007,
+          "dead": 1447,
+          "memo": 0,
+          "backwardBranches": 213,
+          "forwardBranches": 623,
+          "bypass": 0
+        },
+        "backward": {
+          "status": "SCOPED_REFUSED",
+          "work": 135631,
+          "nodes": 3793,
+          "rows": 11547,
+          "updates": 7158,
+          "locks": 0,
+          "forced": 0,
+          "dead": 3195,
+          "memo": 0,
+          "backwardBranches": 598,
+          "forwardBranches": 0,
+          "bypass": 0
+        }
+      }
+    },
+    {
+      "seed": 370,
+      "i": 0,
+      "L": 10,
+      "modes": {
+        "bidi": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 4299,
+          "rows": 10997,
+          "updates": 8056,
+          "locks": 62925,
+          "forced": 62904,
+          "dead": 3580,
+          "memo": 0,
+          "backwardBranches": 718,
+          "forwardBranches": 0,
+          "bypass": 0
+        },
+        "global": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 2118,
+          "rows": 130480,
+          "updates": 3537,
+          "locks": 18041,
+          "forced": 18041,
+          "dead": 1156,
+          "memo": 0,
+          "backwardBranches": 321,
+          "forwardBranches": 640,
+          "bypass": 0
+        },
+        "backward": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 26218,
+          "rows": 99973,
+          "updates": 48415,
+          "locks": 0,
+          "forced": 0,
+          "dead": 21759,
+          "memo": 0,
+          "backwardBranches": 4458,
+          "forwardBranches": 0,
+          "bypass": 0
+        }
+      }
+    },
+    {
+      "seed": 370,
+      "i": 1,
+      "L": 10,
+      "modes": {
+        "bidi": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 3557,
+          "rows": 9988,
+          "updates": 6641,
+          "locks": 57128,
+          "forced": 57128,
+          "dead": 2959,
+          "memo": 0,
+          "backwardBranches": 597,
+          "forwardBranches": 0,
+          "bypass": 0
+        },
+        "global": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 1885,
+          "rows": 130146,
+          "updates": 2979,
+          "locks": 13954,
+          "forced": 13954,
+          "dead": 956,
+          "memo": 0,
+          "backwardBranches": 285,
+          "forwardBranches": 643,
+          "bypass": 0
+        },
+        "backward": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 26136,
+          "rows": 101530,
+          "updates": 48115,
+          "locks": 0,
+          "forced": 0,
+          "dead": 21692,
+          "memo": 0,
+          "backwardBranches": 4443,
+          "forwardBranches": 0,
+          "bypass": 0
+        }
+      }
+    },
+    {
+      "seed": 370,
+      "i": 2,
+      "L": 10,
+      "modes": {
+        "bidi": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 3323,
+          "rows": 9241,
+          "updates": 6137,
+          "locks": 58232,
+          "forced": 58230,
+          "dead": 2764,
+          "memo": 0,
+          "backwardBranches": 558,
+          "forwardBranches": 0,
+          "bypass": 0
+        },
+        "global": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 1929,
+          "rows": 129746,
+          "updates": 3067,
+          "locks": 14017,
+          "forced": 14017,
+          "dead": 1003,
+          "memo": 0,
+          "backwardBranches": 292,
+          "forwardBranches": 633,
+          "bypass": 0
+        },
+        "backward": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 26162,
+          "rows": 99789,
+          "updates": 48087,
+          "locks": 0,
+          "forced": 0,
+          "dead": 21688,
+          "memo": 0,
+          "backwardBranches": 4473,
+          "forwardBranches": 0,
+          "bypass": 0
+        }
+      }
+    },
+    {
+      "seed": 370,
+      "i": 3,
+      "L": 10,
+      "modes": {
+        "bidi": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 3565,
+          "rows": 8816,
+          "updates": 6721,
+          "locks": 67018,
+          "forced": 66996,
+          "dead": 2970,
+          "memo": 0,
+          "backwardBranches": 594,
+          "forwardBranches": 0,
+          "bypass": 0
+        },
+        "global": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 2153,
+          "rows": 132940,
+          "updates": 3614,
+          "locks": 17960,
+          "forced": 17960,
+          "dead": 1176,
+          "memo": 0,
+          "backwardBranches": 320,
+          "forwardBranches": 656,
+          "bypass": 0
+        },
+        "backward": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 26853,
+          "rows": 98357,
+          "updates": 49859,
+          "locks": 0,
+          "forced": 0,
+          "dead": 22268,
+          "memo": 0,
+          "backwardBranches": 4584,
+          "forwardBranches": 0,
+          "bypass": 0
+        }
+      }
+    },
+    {
+      "seed": 370,
+      "i": 4,
+      "L": 10,
+      "modes": {
+        "bidi": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 3703,
+          "rows": 9988,
+          "updates": 6912,
+          "locks": 60765,
+          "forced": 60765,
+          "dead": 3093,
+          "memo": 0,
+          "backwardBranches": 609,
+          "forwardBranches": 0,
+          "bypass": 0
+        },
+        "global": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 2151,
+          "rows": 132186,
+          "updates": 3629,
+          "locks": 17720,
+          "forced": 17718,
+          "dead": 1182,
+          "memo": 0,
+          "backwardBranches": 302,
+          "forwardBranches": 666,
+          "bypass": 0
+        },
+        "backward": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 26091,
+          "rows": 100840,
+          "updates": 48033,
+          "locks": 0,
+          "forced": 0,
+          "dead": 21724,
+          "memo": 0,
+          "backwardBranches": 4366,
+          "forwardBranches": 0,
+          "bypass": 0
+        }
+      }
+    },
+    {
+      "seed": 370,
+      "i": 5,
+      "L": 10,
+      "modes": {
+        "bidi": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 4139,
+          "rows": 11091,
+          "updates": 7726,
+          "locks": 63264,
+          "forced": 63264,
+          "dead": 3444,
+          "memo": 0,
+          "backwardBranches": 694,
+          "forwardBranches": 0,
+          "bypass": 0
+        },
+        "global": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 2169,
+          "rows": 134610,
+          "updates": 3676,
+          "locks": 16658,
+          "forced": 16658,
+          "dead": 1188,
+          "memo": 0,
+          "backwardBranches": 290,
+          "forwardBranches": 690,
+          "bypass": 0
+        },
+        "backward": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 26291,
+          "rows": 100060,
+          "updates": 48783,
+          "locks": 0,
+          "forced": 0,
+          "dead": 21822,
+          "memo": 0,
+          "backwardBranches": 4468,
+          "forwardBranches": 0,
+          "bypass": 0
+        }
+      }
+    },
+    {
+      "seed": 370,
+      "i": 6,
+      "L": 10,
+      "modes": {
+        "bidi": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 2444,
+          "rows": 6965,
+          "updates": 4543,
+          "locks": 53285,
+          "forced": 53280,
+          "dead": 2049,
+          "memo": 0,
+          "backwardBranches": 394,
+          "forwardBranches": 0,
+          "bypass": 0
+        },
+        "global": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 2217,
+          "rows": 135380,
+          "updates": 3732,
+          "locks": 17042,
+          "forced": 17042,
+          "dead": 1226,
+          "memo": 0,
+          "backwardBranches": 311,
+          "forwardBranches": 679,
+          "bypass": 0
+        },
+        "backward": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 25682,
+          "rows": 102031,
+          "updates": 47108,
+          "locks": 0,
+          "forced": 0,
+          "dead": 21390,
+          "memo": 0,
+          "backwardBranches": 4291,
+          "forwardBranches": 0,
+          "bypass": 0
+        }
+      }
+    },
+    {
+      "seed": 370,
+      "i": 7,
+      "L": 10,
+      "modes": {
+        "bidi": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 3529,
+          "rows": 9286,
+          "updates": 6604,
+          "locks": 62169,
+          "forced": 62169,
+          "dead": 2942,
+          "memo": 0,
+          "backwardBranches": 586,
+          "forwardBranches": 0,
+          "bypass": 0
+        },
+        "global": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 2367,
+          "rows": 139255,
+          "updates": 4069,
+          "locks": 15482,
+          "forced": 15482,
+          "dead": 1357,
+          "memo": 0,
+          "backwardBranches": 276,
+          "forwardBranches": 733,
+          "bypass": 0
+        },
+        "backward": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 26194,
+          "rows": 97912,
+          "updates": 48506,
+          "locks": 0,
+          "forced": 0,
+          "dead": 21745,
+          "memo": 0,
+          "backwardBranches": 4448,
+          "forwardBranches": 0,
+          "bypass": 0
+        }
+      }
+    },
+    {
+      "seed": 370,
+      "i": 8,
+      "L": 10,
+      "modes": {
+        "bidi": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 3545,
+          "rows": 8673,
+          "updates": 6702,
+          "locks": 68561,
+          "forced": 68561,
+          "dead": 2951,
+          "memo": 0,
+          "backwardBranches": 593,
+          "forwardBranches": 0,
+          "bypass": 0
+        },
+        "global": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 2092,
+          "rows": 129174,
+          "updates": 3536,
+          "locks": 18433,
+          "forced": 18433,
+          "dead": 1148,
+          "memo": 0,
+          "backwardBranches": 297,
+          "forwardBranches": 646,
+          "bypass": 0
+        },
+        "backward": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 26771,
+          "rows": 97335,
+          "updates": 49704,
+          "locks": 0,
+          "forced": 0,
+          "dead": 22213,
+          "memo": 0,
+          "backwardBranches": 4558,
+          "forwardBranches": 0,
+          "bypass": 0
+        }
+      }
+    },
+    {
+      "seed": 370,
+      "i": 9,
+      "L": 10,
+      "modes": {
+        "bidi": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 2622,
+          "rows": 7445,
+          "updates": 4887,
+          "locks": 53880,
+          "forced": 53880,
+          "dead": 2192,
+          "memo": 0,
+          "backwardBranches": 429,
+          "forwardBranches": 0,
+          "bypass": 0
+        },
+        "global": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 1942,
+          "rows": 131895,
+          "updates": 3054,
+          "locks": 13773,
+          "forced": 13773,
+          "dead": 994,
+          "memo": 0,
+          "backwardBranches": 287,
+          "forwardBranches": 660,
+          "bypass": 0
+        },
+        "backward": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 26259,
+          "rows": 99538,
+          "updates": 48316,
+          "locks": 0,
+          "forced": 0,
+          "dead": 21794,
+          "memo": 0,
+          "backwardBranches": 4464,
+          "forwardBranches": 0,
+          "bypass": 0
+        }
+      }
+    },
+    {
+      "seed": 370,
+      "i": 10,
+      "L": 10,
+      "modes": {
+        "bidi": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 2380,
+          "rows": 6806,
+          "updates": 4455,
+          "locks": 52835,
+          "forced": 52809,
+          "dead": 1993,
+          "memo": 0,
+          "backwardBranches": 386,
+          "forwardBranches": 0,
+          "bypass": 0
+        },
+        "global": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 2173,
+          "rows": 127924,
+          "updates": 3673,
+          "locks": 18254,
+          "forced": 18254,
+          "dead": 1225,
+          "memo": 0,
+          "backwardBranches": 320,
+          "forwardBranches": 627,
+          "bypass": 0
+        },
+        "backward": {
+          "status": "UNKNOWN",
+          "work": 1000000,
+          "nodes": 25745,
+          "rows": 99108,
+          "updates": 47689,
+          "locks": 0,
+          "forced": 0,
+          "dead": 21410,
+          "memo": 0,
+          "backwardBranches": 4334,
+          "forwardBranches": 0,
+          "bypass": 0
+        }
+      }
+    }
+  ]
+}

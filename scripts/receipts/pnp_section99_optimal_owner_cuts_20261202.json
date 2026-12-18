@@ -1,0 +1,209 @@
+{
+  "generic": 300,
+  "brute": 900,
+  "words": 1584,
+  "cutChecks": 9744,
+  "compressed": 9744,
+  "ownership": 9744,
+  "gridChecks": 383,
+  "maxEdges": 268,
+  "controls": [
+    {
+      "name": "stationary parity",
+      "N": 4,
+      "T": 5,
+      "max": 1,
+      "min": 1,
+      "maxSum": 3,
+      "maxCompressed": 9
+    },
+    {
+      "name": "stationary written parity",
+      "N": 4,
+      "T": 5,
+      "max": 2,
+      "min": 2,
+      "maxSum": 4,
+      "maxCompressed": 14
+    },
+    {
+      "name": "reject-all sweep",
+      "N": 4,
+      "T": 8,
+      "max": 2,
+      "min": 2,
+      "maxSum": 4,
+      "maxCompressed": 17
+    },
+    {
+      "name": "reject-all sweep",
+      "N": 4,
+      "T": 12,
+      "max": 2,
+      "min": 2,
+      "maxSum": 4,
+      "maxCompressed": 25
+    },
+    {
+      "name": "reject-all sweep",
+      "N": 4,
+      "T": 16,
+      "max": 2,
+      "min": 2,
+      "maxSum": 4,
+      "maxCompressed": 33
+    },
+    {
+      "name": "stationary parity",
+      "N": 8,
+      "T": 9,
+      "max": 1,
+      "min": 1,
+      "maxSum": 7,
+      "maxCompressed": 17
+    },
+    {
+      "name": "stationary written parity",
+      "N": 8,
+      "T": 9,
+      "max": 2,
+      "min": 2,
+      "maxSum": 12,
+      "maxCompressed": 26
+    },
+    {
+      "name": "reject-all sweep",
+      "N": 8,
+      "T": 16,
+      "max": 2,
+      "min": 2,
+      "maxSum": 12,
+      "maxCompressed": 33
+    },
+    {
+      "name": "reject-all sweep",
+      "N": 8,
+      "T": 24,
+      "max": 3,
+      "min": 3,
+      "maxSum": 15,
+      "maxCompressed": 49
+    },
+    {
+      "name": "reject-all sweep",
+      "N": 8,
+      "T": 32,
+      "max": 4,
+      "min": 4,
+      "maxSum": 16,
+      "maxCompressed": 65
+    }
+  ],
+  "grids": [
+    {
+      "N": 8,
+      "k": 1,
+      "center": 2,
+      "minCentral": 1,
+      "max": 2
+    },
+    {
+      "N": 8,
+      "k": 2,
+      "center": 3,
+      "minCentral": 2,
+      "max": 3
+    },
+    {
+      "N": 8,
+      "k": 4,
+      "center": 4,
+      "minCentral": 4,
+      "max": 4
+    },
+    {
+      "N": 16,
+      "k": 1,
+      "center": 2,
+      "minCentral": 1,
+      "max": 2
+    },
+    {
+      "N": 16,
+      "k": 2,
+      "center": 3,
+      "minCentral": 2,
+      "max": 3
+    },
+    {
+      "N": 16,
+      "k": 4,
+      "center": 5,
+      "minCentral": 4,
+      "max": 5
+    },
+    {
+      "N": 16,
+      "k": 8,
+      "center": 8,
+      "minCentral": 8,
+      "max": 8
+    },
+    {
+      "N": 32,
+      "k": 1,
+      "center": 2,
+      "minCentral": 1,
+      "max": 2
+    },
+    {
+      "N": 32,
+      "k": 2,
+      "center": 3,
+      "minCentral": 2,
+      "max": 3
+    },
+    {
+      "N": 32,
+      "k": 4,
+      "center": 5,
+      "minCentral": 4,
+      "max": 5
+    },
+    {
+      "N": 32,
+      "k": 8,
+      "center": 9,
+      "minCentral": 8,
+      "max": 9
+    },
+    {
+      "N": 64,
+      "k": 1,
+      "center": 2,
+      "minCentral": 1,
+      "max": 2
+    },
+    {
+      "N": 64,
+      "k": 2,
+      "center": 3,
+      "minCentral": 2,
+      "max": 3
+    },
+    {
+      "N": 64,
+      "k": 4,
+      "center": 5,
+      "minCentral": 4,
+      "max": 5
+    },
+    {
+      "N": 64,
+      "k": 8,
+      "center": 9,
+      "minCentral": 8,
+      "max": 9
+    }
+  ]
+}

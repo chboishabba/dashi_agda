@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-01",
+  "reference_head": "89ac7bd2a69a8547b9bddb49e8c2ad1d7397ebf7",
+  "checks": [
+    {
+      "path": "scripts/check_tov_reduced_phase_causal_repair.py",
+      "git_blob_sha1": "cad20ff9e434cb7ebb29bfc167b9d0e98be37dc0",
+      "sha256": "dbdf0b5aff31dc91961ed1fffe93609349c00a16232f6ba5b2fd1e18105cc752",
+      "stdout_sha256": "6ee2ef446a93664e3cdc995ea92885248ac01702716bccbe3b99668160340540",
+      "status": "PASS",
+      "exit_code": 0,
+      "local_replays": 2,
+      "timeout_seconds": 90
+    }
+  ],
+  "scope": "Four exact local diagnostic output groups; literal source twice executed, byte-identical stdout and git hash-object verified. Analytic ADM phase/gauge, closed-form spectral and localization arguments written, not independently verified; no actual coupled eigenmode, stabilized action, formal kernel or physical acceptance.",
+  "physical_paid": false
+}

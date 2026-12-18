@@ -1,0 +1,16 @@
+{
+  "agda_invoked": false,
+  "applied": [],
+  "candidate_count": 0,
+  "candidates": [],
+  "deferred_row_count": 654,
+  "deferred_status_counts": {
+    "mapping-incomplete": 653,
+    "unused-import-remove-or-recheck": 1
+  },
+  "deletion_authorized": false,
+  "purpose": "fail-closed canonical import rewrite plan",
+  "review_queue": [],
+  "review_queue_count": 0,
+  "schema_version": 1
+}

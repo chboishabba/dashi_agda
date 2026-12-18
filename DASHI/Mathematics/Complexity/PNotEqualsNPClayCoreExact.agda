@@ -30,7 +30,7 @@ import DASHI.Mathematics.Complexity.PolynomialReductionExact as PR
 
 SATLanguage : PR.Language Cook.BooleanFormula
 SATLanguage = record
-  { PR.accepts = Cook.Satisfiable
+  { accepts = Cook.Satisfiable
   }
 
 SATNotInP :
@@ -112,6 +112,6 @@ satLowerBoundProducerClosesClayCore :
   SATLowerBoundProducer cost →
   PNotEqualsNP cost
 satLowerBoundProducerClosesClayCore background producer =
-  satLowerBoundToSeparation
+  PNotEqualsNPClayCoreEquivalence.satLowerBoundToSeparation
     (pNotEqualsNPClayCoreIsExactlySATNotInP background)
     (satNotPolynomialTime producer)

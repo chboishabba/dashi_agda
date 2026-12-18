@@ -1,0 +1,94 @@
+{
+  "schema": "paper9-host-selected-cpu-evidence-v1",
+  "scope": "Six original plan steps executed on exact materialized source closure; not full 31-step CLI campaign or actual full GMP production/publication.",
+  "base": "752f73b6546892918b2de3b4b696bd82ba76ef8e",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "python": "Python 3.13.5",
+  "timeout_seconds": 90,
+  "physical_execution": false,
+  "kernel_checked": false,
+  "ci": false,
+  "source_blobs": {
+    "Docs/support/reference/Paper9NativeBatch16.receipt": "6a34d216c058dc39a4ffa7fd9ab898c3642fcc74",
+    "scripts/check_paper9_cpu_bundle_integration.py": "a02acf720542bddafc7adb81f891301b26b19816",
+    "scripts/check_paper9_gmp_certificate_receipt.py": "c0080c97e4c1ee999ac7f923c9192ce1188493b3",
+    "scripts/check_paper9_host_acceptance.py": "7c198c9370ab7ed8e3f6bd5763c0f10f9df3542c",
+    "scripts/check_paper9_receipt_fixtures.py": "16cb2d66dd601d0df5e0aff53a2995afa8f4dbff",
+    "scripts/check_pi_gmp_quotient_residual.cpp": "28f4657e5bdbfc27ebb7cc3690f6144590ba2d5e",
+    "scripts/paper9_gmp_trace_to_lean.py": "e714ab4b8388592d4f73d3f0c0d1a07abcb9f13e",
+    "scripts/paper9_host_acceptance.py": "9893f82f2b0a050eaa756e9b89449987d0a9a343",
+    "scripts/paper9_native_receipt_format.hpp": "86b3e4bb71da969890c06f869915aa2b5f553c83",
+    "scripts/paper9_native_receipt_to_agda.py": "397c30f5051281ac6b74b4ac90f9c142547dff7c",
+    "scripts/paper9_native_replay.cpp": "c3c1112a8cf95dc6e8283ecb8da404abb85da039",
+    "scripts/paper9_native_replay_cache.hpp": "46dc50737ec216ddbbcfba19a9eb3d314f382918",
+    "scripts/paper9_native_replay_cut.hpp": "9b185f7f7334f69dbcb8a180e04cfce0390e47a7",
+    "scripts/paper9_native_replay_residual.hpp": "c262fee397f0f2f594175ad58e2fcabc70381a8a",
+    "scripts/pi_gpu/check_pi_gpu_receipt_format.cpp": "6392b7f537357dd442a0e4ee1bb1865971730da0",
+    "scripts/pi_p0_certified_prefix_batch.hpp": "34163f4d3f0adc34aef1ae27bab808e24f23c609",
+    "scripts/pi_p0_factorized_endpoint.hpp": "6e0a6e637ef0426538c7925c9f364345bfebfac0"
+  },
+  "steps": [
+    {
+      "name": "build-fixture",
+      "status": "PASS_STEP",
+      "returncode": 0,
+      "seconds": 1.579730803999837,
+      "log_sha256": "01affed192dc2436a07e3b76e56b1615d6e22c174850bf55655913d8597a8282"
+    },
+    {
+      "name": "expanded-writer",
+      "status": "PASS_STEP",
+      "returncode": 0,
+      "seconds": 0.015654978999918967,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "expanded-reference",
+      "status": "PASS_STEP",
+      "returncode": 0,
+      "seconds": 0.6684525050000047,
+      "log_sha256": "c9b5dfc504a2c60ff4fb81b69bd354a3017732699448c0426311aad77e722b83"
+    },
+    {
+      "name": "build-replay",
+      "status": "PASS_STEP",
+      "returncode": 0,
+      "seconds": 1.9208502110000154,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "factorized-writer",
+      "status": "PASS_STEP",
+      "returncode": 0,
+      "seconds": 0.023614677000068696,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "factorized-expansion",
+      "status": "PASS_STEP",
+      "returncode": 0,
+      "seconds": 0.8192204409999704,
+      "log_sha256": "06d37f7a74acfd5b749a162346a1fb8d4e88117835a1ecef2c355402f92e450d"
+    }
+  ],
+  "artifact_sha256": {
+    "fixture_binary": "f3796884e1046911e0cb5ba826fc4abdc3f2dc414591406d02af655984daae6e",
+    "native_replay_binary": "14c7616c9635abda1babeb04011d39fbcfd639a4f542d8a530124b2d6a377d35",
+    "reference_16_receipt": "2b2d0fef91876b3de0e5405fcf865572273a35291f618b86fdfd1e82694f23f7"
+  },
+  "log": "P9_WRITER_REFERENCE_PASS format=factorized depths=7 native_cases=42 refusals=4",
+  "fixture_depths": [
+    0,
+    16,
+    32,
+    128,
+    512,
+    1024,
+    3000
+  ],
+  "cross_engine_comparisons": 42,
+  "lexical_refusals": 4,
+  "full_plan_executed": false,
+  "full_native_producer_executed": false,
+  "full_publication_executed": false
+}

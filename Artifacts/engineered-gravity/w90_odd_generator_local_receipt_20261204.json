@@ -1,0 +1,26 @@
+{
+  "canonical_checks": 5,
+  "inherited_coefficient_bound": {
+    "Z_lower": "4/5",
+    "Z_upper": "57/50",
+    "coupling_norm_squared_upper": "7028042028007/13732910156250",
+    "coupling_norm_upper": "3/4"
+  },
+  "finite_algebra_control": {
+    "dimension": 24,
+    "reciprocal_skew": "exact",
+    "gauss_and_magnetic_divergence": "exact",
+    "two_sided_resolvent": "exact",
+    "cayley_energy_and_constraints": "exact",
+    "unpaired_current_negative_control": "rejected"
+  },
+  "F8_prescribed_boundary_lift": {
+    "principal_cancellation": "exact",
+    "mixed_reflection": "isometric",
+    "true_boundary_work_retained": "exact",
+    "feedback_closure": false
+  },
+  "actual_native_evolution": false,
+  "continuum_kernel_verified": false,
+  "physical_admission": false
+}

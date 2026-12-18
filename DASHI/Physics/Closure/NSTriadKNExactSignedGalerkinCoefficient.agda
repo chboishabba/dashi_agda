@@ -1,3 +1,4 @@
+{-# OPTIONS --safe #-}
 module DASHI.Physics.Closure.NSTriadKNExactSignedGalerkinCoefficient where
 
 open import Agda.Primitive using (Level; _⊔_; lsuc)

@@ -1,4 +1,7 @@
-{-# OPTIONS --safe #-}
+-- TRUST BOUNDARY: legacy RealAnalysisAxioms / dependent abstract-real analysis.
+-- This module is NOT --safe. A source-written proof is not a postulate-free
+-- Agda --safe receipt. See BalabanCMP109116ConstructiveScalarCoreExact for
+-- a genuinely safe carrier-parametric replacement of the algebraic core.
 module DASHI.Physics.YangMills.BalabanCMP109Equation51LocalizedHessianRound103Exact where
 
 ------------------------------------------------------------------------
@@ -44,9 +47,9 @@ asCMP109E2 :
   Finite.CMP109E2FromSamePotential
     (Source.atScaleVolume source scale volume) calculus
 asCMP109E2 eq51 scale volume = record
-  { Finite.CMP109E2FromSamePotential.cmp109E2 =
+  { cmp109E2 =
       polarizationSecondVariation eq51 scale volume
-  ; Finite.CMP109E2FromSamePotential.cmp109E2IsSecondVariation =
+  ; cmp109E2IsSecondVariation =
       equation51 eq51 scale volume
   }
 

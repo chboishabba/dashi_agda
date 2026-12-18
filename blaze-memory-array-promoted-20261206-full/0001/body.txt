@@ -1,0 +1,29 @@
+types t2 l0
+tylists t0 t1
+ty t2 = tuple <0,2>
+local _0: t0 return mut
+local _1: t0 arg 0
+local _2: t0 arg 1
+local _3: t1 temp e2 value mut
+local _4: t2 temp e5 value mut
+local _5: t2 temp e9 value mut
+bb0:
+  live _3 @40..45
+  _3 = gt(copy _1, copy _2) @40..45
+  switch copy _3 [0 -> bb2] else bb1 @37..70
+bb1:
+  dead _3 @37..70
+  _4 = checked sub(copy _1, copy _2) @48..53
+  assert copy _4.1:t1 == false, overflow_sub(copy _1, copy _2) then bb4 unwind continue @48..53
+bb4:
+  _0 = copy _4.0:t0 @48..53
+  goto bb3 @37..70
+bb2:
+  dead _3 @37..70
+  _5 = checked sub(copy _2, copy _1) @63..68
+  assert copy _5.1:t1 == false, overflow_sub(copy _2, copy _1) then bb5 unwind continue @63..68
+bb5:
+  _0 = copy _5.0:t0 @63..68
+  goto bb3 @37..70
+bb3:
+  return @31..72

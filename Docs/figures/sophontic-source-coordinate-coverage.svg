@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="520" viewBox="0 0 1000 520" role="img" aria-labelledby="title desc">
+<title id="title">Valid answers are not automatically a valid joint revision</title>
+<desc id="desc">Thirteen axes and a separately appraised face must share the target revision and consumer to establish historical coordinate coverage. A face from another revision cannot complete that group. Even a coherent group does not establish current permission.</desc>
+<rect width="1000" height="520" rx="16" fill="#fafafa"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#17232e">
+<text x="40" y="42" font-size="25" font-weight="bold">One source revision, many distinct observations</text>
+<text x="40" y="72" font-size="16">Think of 13 measurements and a separate assessment of their collective relationship.</text>
+<g transform="translate(40,100)">
+<rect width="440" height="278" rx="14" fill="#fff" stroke="#aab5bd"/>
+<text x="20" y="31" font-size="19" font-weight="bold">A. Mixed historical inventory</text>
+<text x="20" y="62" font-size="15">Revision 0 · Consumer A</text>
+<g fill="#376b9d" stroke="#234b73">
+<rect x="20" y="79" width="22" height="22" rx="4"/><rect x="48" y="79" width="22" height="22" rx="4"/><rect x="76" y="79" width="22" height="22" rx="4"/><rect x="104" y="79" width="22" height="22" rx="4"/><rect x="132" y="79" width="22" height="22" rx="4"/><rect x="160" y="79" width="22" height="22" rx="4"/><rect x="188" y="79" width="22" height="22" rx="4"/><rect x="216" y="79" width="22" height="22" rx="4"/><rect x="244" y="79" width="22" height="22" rx="4"/><rect x="272" y="79" width="22" height="22" rx="4"/><rect x="300" y="79" width="22" height="22" rx="4"/><rect x="328" y="79" width="22" height="22" rx="4"/><rect x="356" y="79" width="22" height="22" rx="4"/>
+</g><text x="20" y="124" font-size="15">All 13 axes available</text>
+<path d="M20 145H420" stroke="#aab5bd" stroke-dasharray="6 5"/>
+<text x="20" y="174" font-size="15">Revision 1 · Consumer A</text>
+<path d="M25 214L42 185L59 214Z" fill="#bb7a2a" stroke="#71471b"/>
+<text x="73" y="207" font-size="15">Independent face available</text>
+<text x="20" y="251" font-size="17" font-weight="bold" fill="#a13d26">No joint historical coverage</text>
+</g>
+<g transform="translate(520,100)">
+<rect width="440" height="278" rx="14" fill="#fff" stroke="#aab5bd"/>
+<text x="20" y="31" font-size="19" font-weight="bold">B. Same revision and consumer</text>
+<text x="20" y="62" font-size="15">Revision 0 · Consumer A</text>
+<g fill="#376b9d" stroke="#234b73">
+<rect x="20" y="79" width="22" height="22" rx="4"/><rect x="48" y="79" width="22" height="22" rx="4"/><rect x="76" y="79" width="22" height="22" rx="4"/><rect x="104" y="79" width="22" height="22" rx="4"/><rect x="132" y="79" width="22" height="22" rx="4"/><rect x="160" y="79" width="22" height="22" rx="4"/><rect x="188" y="79" width="22" height="22" rx="4"/><rect x="216" y="79" width="22" height="22" rx="4"/><rect x="244" y="79" width="22" height="22" rx="4"/><rect x="272" y="79" width="22" height="22" rx="4"/><rect x="300" y="79" width="22" height="22" rx="4"/><rect x="328" y="79" width="22" height="22" rx="4"/><rect x="356" y="79" width="22" height="22" rx="4"/>
+</g><text x="20" y="124" font-size="15">13 distinct observation slots</text>
+<path d="M25 175L42 146L59 175Z" fill="#bb7a2a" stroke="#71471b"/>
+<text x="73" y="168" font-size="15">Independent face in same group</text>
+<text x="20" y="216" font-size="17" font-weight="bold" fill="#28664a">Joint historical coverage</text>
+<text x="20" y="245" font-size="15">Still not current action permission.</text>
+</g>
+<rect x="40" y="399" width="920" height="82" rx="10" fill="#eaf0f4"/>
+<text x="58" y="428" font-size="17" font-weight="bold">Rule: group by source revision and consumer, not by observation identity.</text>
+<text x="58" y="455" font-size="15">A fresh governed decision must still bind evidence, objective, allowed edits and actual state.</text>
+</g></svg>

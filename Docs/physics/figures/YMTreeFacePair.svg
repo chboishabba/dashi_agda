@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="240" viewBox="0 0 620 240">
+<rect width="620" height="240" fill="#f8fafc"/>
+<g font-family="DejaVu Sans" font-size="16" fill="#192f46" >
+<text x="90" y="28" font-weight="bold">Two faces conditioned on the shared bit</text>
+<g stroke-width="6" fill="none"><path stroke="#126a76" d="M310 56H97V178H310"/><path stroke="#5945a3" d="M310 56H523V178H310"/><path stroke="#c05315" d="M310 53V181"/></g>
+<text x="144" y="110">3 private bits</text><text x="144" y="135">8 assignments</text>
+<text x="358" y="110">3 private bits</text><text x="358" y="135">8 assignments</text>
+<text x="284" y="205" fill="#a34314">z = ±1</text>
+<text x="98" y="229" font-size="14">Each exterior plaquette touches at most one coloured link.</text></g></svg>

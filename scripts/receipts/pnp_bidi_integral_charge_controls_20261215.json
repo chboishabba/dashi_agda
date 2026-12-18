@@ -1,0 +1,13 @@
+{
+  "sources": 450,
+  "subsets": 1687568,
+  "oracleComparisons": 1802,
+  "priceRemoved": 765,
+  "affineRemoved": 1319,
+  "affineRefusals": 82,
+  "zeroCaps": 450,
+  "tampered": 3,
+  "identityChecks": 646,
+  "strictChain": 1,
+  "fracControl": 1
+}

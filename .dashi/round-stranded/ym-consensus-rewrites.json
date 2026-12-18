@@ -1,0 +1,14 @@
+{
+  "applied_count": 0,
+  "apply": true,
+  "candidate_count": 0,
+  "cumulative_applied_count": 12,
+  "deletion_authorized": false,
+  "kernel_agda_invoked": false,
+  "previous_applied_count": 12,
+  "purpose": "checkpointed baseline-clean unique-owner module substitutions",
+  "results": [],
+  "rolled_back_count": 0,
+  "schema_version": 1,
+  "timeout_seconds": 10.0
+}

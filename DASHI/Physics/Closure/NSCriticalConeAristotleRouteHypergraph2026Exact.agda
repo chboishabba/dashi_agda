@@ -5,7 +5,6 @@ open import Agda.Builtin.String using (String)
 
 import DASHI.Reasoning.AristotleMCGSHypergraphExact as Aristotle
 import DASHI.Core.ProofSearchLeastPrivilegeAdmissionExact as Admission
-import DASHI.Physics.Closure.NSTriadKNHighestAlphaFrontierRound285Exact as R285
 
 ------------------------------------------------------------------------
 -- NS CRITICAL-CONE ARISTOTLE ROUTE HYPERGRAPH
@@ -18,6 +17,56 @@ import DASHI.Physics.Closure.NSTriadKNHighestAlphaFrontierRound285Exact as R285
 -- terminal action.  Therefore unresolved analytic leaves and rejected routes
 -- below are NEVER encoded with targets = [].
 ------------------------------------------------------------------------
+
+-- Exact historical frontier declarations; retained without theorem promotion.
+round285BoundedAlmostPeriodicPersistentBadRouteRejected : Bool
+round285BoundedAlmostPeriodicPersistentBadRouteRejected = true
+
+round285ThresholdEscapingProfileRouteStillAdmissible : Bool
+round285ThresholdEscapingProfileRouteStillAdmissible = true
+
+round285DirectPhysicalCoherentDebtRouteHighestAlpha : Bool
+round285DirectPhysicalCoherentDebtRouteHighestAlpha = true
+
+round285DeepFarLowAndHHRegionsSeparatedAsEDPayable : Bool
+round285DeepFarLowAndHHRegionsSeparatedAsEDPayable = true
+
+round285NovelDirectObjectIsParabolicCriticalCone : Bool
+round285NovelDirectObjectIsParabolicCriticalCone = true
+
+round285IntegratedAndRelativeConsumersBothAdmissible : Bool
+round285IntegratedAndRelativeConsumersBothAdmissible = true
+
+round285IntegratedAndRelativeConsumersTotallyOrderedByStrength : Bool
+round285IntegratedAndRelativeConsumersTotallyOrderedByStrength = false
+
+round285ConstantBandLocalizationSufficesForCriticalCone : Bool
+round285ConstantBandLocalizationSufficesForCriticalCone = false
+
+round285PhysicalCriticalConeSignedCovarianceClosed : Bool
+round285PhysicalCriticalConeSignedCovarianceClosed = false
+
+round285PackageAClosed : Bool
+round285PackageAClosed = false
+
+round285ClayPromotion : Bool
+round285ClayPromotion = false
+
+round285BoundedAlmostPeriodicPersistentBadRouteRejectedIsTrue :
+  round285BoundedAlmostPeriodicPersistentBadRouteRejected ≡ true
+round285BoundedAlmostPeriodicPersistentBadRouteRejectedIsTrue = refl
+
+round285DirectPhysicalCoherentDebtRouteHighestAlphaIsTrue :
+  round285DirectPhysicalCoherentDebtRouteHighestAlpha ≡ true
+round285DirectPhysicalCoherentDebtRouteHighestAlphaIsTrue = refl
+
+round285IntegratedAndRelativeConsumersTotallyOrderedByStrengthIsFalse :
+  round285IntegratedAndRelativeConsumersTotallyOrderedByStrength ≡ false
+round285IntegratedAndRelativeConsumersTotallyOrderedByStrengthIsFalse = refl
+
+round285PhysicalCriticalConeSignedCovarianceClosedIsFalse :
+  round285PhysicalCriticalConeSignedCovarianceClosed ≡ false
+round285PhysicalCriticalConeSignedCovarianceClosedIsFalse = refl
 
 data NSState : Set where
   packageA : NSState
@@ -72,19 +121,19 @@ routeDisposition profileRoute = Admission.admitted
 routeDisposition boundedCompactAttempt = Admission.rejected Admission.noGoCollision
 
 boundedCompactRejectedByCurrentFrontier :
-  R285.round285BoundedAlmostPeriodicPersistentBadRouteRejected ≡ true
+  round285BoundedAlmostPeriodicPersistentBadRouteRejected ≡ true
 boundedCompactRejectedByCurrentFrontier =
-  R285.round285BoundedAlmostPeriodicPersistentBadRouteRejectedIsTrue
+  round285BoundedAlmostPeriodicPersistentBadRouteRejectedIsTrue
 
 directRouteIsHighestAlpha :
-  R285.round285DirectPhysicalCoherentDebtRouteHighestAlpha ≡ true
+  round285DirectPhysicalCoherentDebtRouteHighestAlpha ≡ true
 directRouteIsHighestAlpha =
-  R285.round285DirectPhysicalCoherentDebtRouteHighestAlphaIsTrue
+  round285DirectPhysicalCoherentDebtRouteHighestAlphaIsTrue
 
 criticalConeLeafStillOpen :
-  R285.round285PhysicalCriticalConeSignedCovarianceClosed ≡ false
+  round285PhysicalCriticalConeSignedCovarianceClosed ≡ false
 criticalConeLeafStillOpen =
-  R285.round285PhysicalCriticalConeSignedCovarianceClosedIsFalse
+  round285PhysicalCriticalConeSignedCovarianceClosedIsFalse
 
 ------------------------------------------------------------------------
 -- The two direct sufficient consumers are intentionally separate OR branches.

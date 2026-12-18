@@ -375,3 +375,94 @@ finiteWeightedInfluenceAllPowerRowLevel = machineChecked
 -- then propagates through all finite Dyson powers automatically.
 literalYMWeightedDerivativeGeneratorLevel : ProofLevel
 literalYMWeightedDerivativeGeneratorLevel = conditional
+
+
+------------------------------------------------------------------------
+-- Terminal Perron half-cylinder: inhomogeneous positive comparison.
+-- Reuse the same finite sums and nonnegative row algebra. The physical
+-- left-boundary forcing is not silently discarded in a homogeneous
+-- power estimate. A positive geometric/Perron supersolution bounds every
+-- finite Neumann iterate, even when the unweighted row exceeds one.
+------------------------------------------------------------------------
+
+affineInfluenceIterate :
+  ∀ {Site : Set} → List Site → (Site → Site → ℚ) →
+  (Site → ℚ) → Nat → Site → ℚ
+affineInfluenceIterate sites influence source zero x = 0ℚ
+affineInfluenceIterate sites influence source (suc n) x =
+  source x + Sums.sumRational sites
+    (λ y → influence x y * affineInfluenceIterate sites influence source n y)
+
+affineInfluenceNonnegative :
+  ∀ {Site : Set} (sites : List Site) (influence : Site → Site → ℚ)
+    (source : Site → ℚ) →
+  (∀ x y → 0ℚ ≤ influence x y) →
+  (∀ x → 0ℚ ≤ source x) →
+  ∀ n x → 0ℚ ≤ affineInfluenceIterate sites influence source n x
+affineInfluenceNonnegative sites influence source inn snn zero x = ℚP.≤-refl
+affineInfluenceNonnegative sites influence source inn snn (suc n) x =
+  subst (λ lower → lower ≤ affineInfluenceIterate sites influence source (suc n) x)
+    (ℚP.+-identityˡ 0ℚ)
+    (ℚP.+-mono-≤ (snn x)
+      (Positive.sumRationalNonnegative sites _
+        (λ y → mulNN (inn x y)
+          (affineInfluenceNonnegative sites influence source inn snn n y))))
+
+affineInfluenceBelowSupersolution :
+  ∀ {Site : Set} (sites : List Site) (influence : Site → Site → ℚ)
+    (source barrier : Site → ℚ) →
+  (∀ x y → 0ℚ ≤ influence x y) →
+  (∀ x → 0ℚ ≤ barrier x) →
+  (∀ x → source x + Sums.sumRational sites
+      (λ y → influence x y * barrier y) ≤ barrier x) →
+  ∀ n x → affineInfluenceIterate sites influence source n x ≤ barrier x
+affineInfluenceBelowSupersolution sites influence source barrier inn bnn super zero x =
+  bnn x
+affineInfluenceBelowSupersolution sites influence source barrier inn bnn super (suc n) x =
+  ℚP.≤-trans
+    (ℚP.+-mono-≤ ℚP.≤-refl
+      (sumMono sites _ _
+        (λ y → Norm.scaleNonnegative (influence x y) (inn x y)
+          (affineInfluenceBelowSupersolution
+            sites influence source barrier inn bnn super n y))))
+    (super x)
+
+
+------------------------------------------------------------------------
+-- Paper 0 scale-graph barrier: arbitrary original trajectory and
+-- time-dependent rows, forcing, and comparison profile.
+-- Reuse the exact finite sum monotonicity and scaling laws above.
+-- No equality with a freshly constructed zero-start Neumann iterate
+-- is required; the physical trajectory supplies its actual row inequality.
+------------------------------------------------------------------------
+
+affineTrajectoryBelowSupersolution :
+  ∀ {Site : Set} (sites : List Site)
+    (influence : Nat → Site → Site → ℚ)
+    (source trajectory barrier : Nat → Site → ℚ) →
+  (∀ n x y → 0ℚ ≤ influence n x y) →
+  (∀ x → trajectory zero x ≤ barrier zero x) →
+  (∀ n x → trajectory (suc n) x ≤
+    source n x + Sums.sumRational sites
+      (λ y → influence n x y * trajectory n y)) →
+  (∀ n x → source n x + Sums.sumRational sites
+    (λ y → influence n x y * barrier n y) ≤ barrier (suc n) x) →
+  ∀ n x → trajectory n x ≤ barrier n x
+affineTrajectoryBelowSupersolution sites influence source trajectory barrier
+  inn initial step super zero x = initial x
+affineTrajectoryBelowSupersolution sites influence source trajectory barrier
+  inn initial step super (suc n) x =
+  ℚP.≤-trans (step n x)
+    (ℚP.≤-trans
+      (ℚP.+-mono-≤ ℚP.≤-refl
+        (sumMono sites _ _
+          (λ y → Norm.scaleNonnegative (influence n x y) (inn n x y)
+            (affineTrajectoryBelowSupersolution sites influence source
+              trajectory barrier inn initial step super n y))))
+      (super n x))
+
+-- For Paper 0, choose a constant barrier strictly below one, or a
+-- varying positive weighted profile with each entry below one.
+-- The actual ratio update, projection fidelity and lane-specific
+-- supersolution inequalities remain physical/source obligations.
+-- Source-written extension; no fresh native acceptance.

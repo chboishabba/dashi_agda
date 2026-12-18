@@ -1,0 +1,16 @@
+digraph G {
+ graph [rankdir=TB,bgcolor="white",pad=.25,nodesep=.35,ranksep=.42,labelloc=t,label="Exact parity of the original arithmetic overlap",fontname="DejaVu Sans",fontsize=20];
+ node [shape=box,style="rounded,filled",fillcolor="#eff6ff",color="#64748b",fontcolor="#172033",fontname="DejaVu Sans",fontsize=12,margin=".19,.13"];
+ edge [fontname="DejaVu Sans",fontsize=10,color="#475569",arrowsize=.75];
+ orig [label="Original overlap: X at Z or ZT\nReversal: T → 1/T, Xᵢ → Xₙ₊₁₋ᵢ/T"];
+ mid [label="Midpoint S² = T, Yᵢ = Xᵢ/S\nOriginal endpoints become Z/S and ZS\nLogarithm L changes sign; Y coordinates reverse"];
+ pair [label="Signed coordinate pairs\nKeep one coefficient and its sign",fillcolor="#dcfce7"];
+ fixed [label="Fixed coordinates\nKeep odd fixed cells; even fixed cells vanish",fillcolor="#dcfce7"];
+ defect [label="Cutoff lift may not respect reversal\nAverage lift and retain boundary J",fillcolor="#fef3c7"];
+ mark [label="Odd original mark\nProject only after coefficient inclusion"];
+ receiver [label="Shared original equations\n169,013 source coordinates; 21,046 target rows\nExact implicit transpose and persistent acquisition"];
+ replay [label="Replay in the original presentation\nRestore witness boundary or source-cycle charge",fillcolor="#dcfce7"];
+ orig -> mid;mid -> pair;mid -> fixed;mid -> defect;
+ {rank=same;pair;fixed;defect;}
+ pair -> receiver;fixed -> receiver;defect -> receiver;mark -> receiver;receiver -> replay;
+}

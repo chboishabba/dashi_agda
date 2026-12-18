@@ -1,0 +1,132 @@
+{
+  "source": "7839a0b5aad4a8245fafbb2d0390051d5fd171c3",
+  "method": "local V8 exact original productive query; independent core and factored replay",
+  "cases": 450,
+  "points": 17556,
+  "witnesses": 302,
+  "empty": 148,
+  "coreHits": 40,
+  "binaryNodes": 15,
+  "baselineWork": 167529,
+  "learnedWork": 186795,
+  "baselineCalls": 775,
+  "learnedCalls": 722,
+  "tamper": 2,
+  "strictReuse": {
+    "baseline": {
+      "visited": 5,
+      "forced": 2,
+      "branched": 1,
+      "cacheHits": 0,
+      "maxActive": 3,
+      "roots": 1,
+      "maxBranchDepth": 1,
+      "maxBranchProduct": "2",
+      "calls": 5
+    },
+    "learned": {
+      "visited": 4,
+      "forced": 2,
+      "branched": 1,
+      "cacheHits": 0,
+      "maxActive": 3,
+      "roots": 1,
+      "maxBranchDepth": 1,
+      "maxBranchProduct": "2",
+      "calls": 5,
+      "coreHits": 1,
+      "binaryNodes": 0
+    },
+    "receipt": {
+      "nodes": [
+        {
+          "mask": "11",
+          "clause": 3,
+          "children": [],
+          "core": "8"
+        },
+        {
+          "mask": "3",
+          "clause": 1,
+          "children": [
+            {
+              "v": 4,
+              "id": 0
+            }
+          ],
+          "core": "2"
+        },
+        {
+          "mask": "5",
+          "clause": 2,
+          "children": [
+            {
+              "v": 4,
+              "id": 0
+            }
+          ],
+          "core": "4"
+        },
+        {
+          "mask": "1",
+          "clause": 0,
+          "children": [
+            {
+              "v": 2,
+              "id": 1
+            },
+            {
+              "v": 3,
+              "id": 2
+            }
+          ],
+          "core": "1"
+        }
+      ],
+      "roots": [
+        {
+          "v": 1,
+          "id": 3
+        }
+      ],
+      "learned": true
+    }
+  },
+  "opposingPaths": {
+    "visited": 1,
+    "forced": 0,
+    "branched": 0,
+    "cacheHits": 0,
+    "maxActive": 1,
+    "roots": 1,
+    "maxBranchDepth": 0,
+    "maxBranchProduct": "1",
+    "calls": 1,
+    "coreHits": 0,
+    "binaryNodes": 1
+  },
+  "policy": {
+    "status": "WITNESS",
+    "witness": "5",
+    "work": 425,
+    "stats": {
+      "moves": 1,
+      "queries": 1,
+      "remaining": 0,
+      "empty": false,
+      "cubes": 1,
+      "axes": 1,
+      "joins": 0,
+      "supportNodes": 3,
+      "supportForced": 0,
+      "supportBranches": 1,
+      "maxSupportActive": 2,
+      "supportFallbacks": 0,
+      "maxSupportBranchDepth": 1,
+      "maxSupportBranchProduct": "2",
+      "supportCalls": 3,
+      "coreHits": 0,
+      "binaryNodes": 0
+    }
+  }
+}

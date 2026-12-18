@@ -1,0 +1,64 @@
+{
+  "sourceCommit": "323aa5cda13f8d713a4e401bef77695c284afa10",
+  "sourceBlob": "8d4ca7fa2d72469b01f6867bab2c07404bf7ac2e",
+  "execution": "exact JS bodies in connector tool runtime; no kernel",
+  "status": "PASS",
+  "stats": {
+    "resCases": 34,
+    "resLines": 4260,
+    "combos": 1349,
+    "skippedHall": 0,
+    "tamper": 39,
+    "cp": [
+      {
+        "h": 4,
+        "n": 35,
+        "clauses": 75,
+        "lines": 188,
+        "bytes": 10530,
+        "maxCoeff": "4"
+      },
+      {
+        "h": 8,
+        "n": 99,
+        "clauses": 351,
+        "lines": 840,
+        "bytes": 57892,
+        "maxCoeff": "8"
+      },
+      {
+        "h": 16,
+        "n": 323,
+        "clauses": 2295,
+        "lines": 5120,
+        "bytes": 461323,
+        "maxCoeff": "16"
+      },
+      {
+        "h": 24,
+        "n": 675,
+        "clauses": 7375,
+        "lines": 15928,
+        "bytes": 1708535,
+        "maxCoeff": "24"
+      },
+      {
+        "h": 40,
+        "n": 1763,
+        "clauses": 33087,
+        "lines": 69416,
+        "bytes": 9655826,
+        "maxCoeff": "40"
+      }
+    ],
+    "maskedRestriction": 5,
+    "syntaxLines": 5456,
+    "rupLines": 8,
+    "rupSyntax": 14,
+    "xorLines": 31,
+    "xorSyntax": 41,
+    "nonCoordinateLines": 28,
+    "nonCoordinateSyntax": 34
+  },
+  "scope": "semantic two-premise parity DAG and integer CP; Hall-free fragment only"
+}

@@ -1,0 +1,25 @@
+{
+  "active_proofs_checked": 26767,
+  "agda_invoked": false,
+  "archive_files_checked": 612,
+  "campaign": {
+    "campaign_count": 1033,
+    "identity_reconciliation": "not-available",
+    "original_reported_candidates": 1143,
+    "reported_already_absent": 421,
+    "reported_difference": 110
+  },
+  "errors": [],
+  "head": "125278563121745ccaa1bbe07daaf10fc446f15f",
+  "removed_live_imports": [],
+  "status": "partial",
+  "upstream": {
+    "changed_archived_sources": [],
+    "head": "57e509d29202b85cbea10964911bd100fa818d81",
+    "ref": "origin/master",
+    "status": "checked"
+  },
+  "warnings": [
+    "Original full candidate inventories not supplied; aggregate counts are not identity reconciliation."
+  ]
+}

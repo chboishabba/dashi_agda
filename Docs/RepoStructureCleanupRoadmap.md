@@ -534,6 +534,12 @@ A cleanup batch is promotable only if:
 - [x] Add or refresh `ROOT_INDEX.md`.
 - [x] Add `Docs/LiveSurfaceIndex.md`.
 - [x] Add repo-local default search-noise reduction through `.rgignore`.
+- [x] Generate evidence-backed search-noise rules while retaining historical
+      Agda source files (`scripts/round_search_filter.py`).
+- [x] Add repository-wide checkpointed mechanical cleanup and recoverable
+      quarantine (`scripts/round_migration_repository_cleanup.py`).
+- [x] Execute the consolidated cleanup in the PR worktree and retain its JSON
+      receipt; no live historical source was quarantined.
 - [ ] Classify tracked generated-looking files into `archive`,
       `untrack-future-generated`, or `keep tracked`.
 - [ ] Decide the archive location convention:
@@ -563,3 +569,7 @@ A cleanup batch is promotable only if:
 - Do not rename concepts to change mathematical status.
 - Do not physically move high-use root Agda modules until wrapper/import
   migration is complete.
+
+## Final mechanical acceptance (Round cleanup)
+
+Run `python scripts/round_cleanup_acceptance.py` from a full clean checkout of the PR. It checks the committed campaign archive against its pre-campaign Git tree, live import references, default/hidden rg visibility, and the upstream ref. It emits a JSON receipt without changing sources or invoking Agda. Historical baseline/campaign counts require the original path inventories for identity-level reconciliation; use `--baseline-inventory` and `--campaign-inventory` if available. A partial reconciliation must remain explicit, not be silently counted as success. No further mathematical migration is required for this hygiene task.

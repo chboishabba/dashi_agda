@@ -26,7 +26,7 @@ open import DASHI.Foundations.RealAnalysisAxioms using
   (ℝ; 1ℝ; _+ℝ_; _*ℝ_; absℝ; _-ℝ_; _≤ℝ_;
    *-comm; *-distribʳ-+; mulOneʳ; mulZeroˡ; +-identityʳ)
 
-import DASHI.Physics.YangMills.BalabanFederbushRationalMatrixRealImageRound208Exact as Sums
+import DASHI.Physics.YangMills.BalabanCMP119Equation218FactorizedFunctionalDensityExact as Sums
 import DASHI.Physics.YangMills.BalabanCompactHaarFiniteQuadratureErrorExact as Quad
 import DASHI.Physics.YangMills.BalabanCompactHaarExactMassQuadratureExact as ExactMass
 

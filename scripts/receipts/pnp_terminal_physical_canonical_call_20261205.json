@@ -1,0 +1,234 @@
+{
+  "standardScratch": {
+    "checks": 1728,
+    "cellChecks": 20288,
+    "counts": {
+      "exitA": 398,
+      "exitN": 717,
+      "exitI": 613
+    },
+    "maxSteps": 178
+  },
+  "archive": {
+    "states": 234,
+    "symbols": 940,
+    "calls": 254,
+    "rows": [
+      {
+        "n": 1,
+        "N": 2,
+        "steps": 116,
+        "maxScratch": 5,
+        "calls": 2
+      },
+      {
+        "n": 2,
+        "N": 4,
+        "steps": 292,
+        "maxScratch": 6,
+        "calls": 4
+      },
+      {
+        "n": 3,
+        "N": 8,
+        "steps": 728,
+        "maxScratch": 7,
+        "calls": 8
+      },
+      {
+        "n": 4,
+        "N": 16,
+        "steps": 1822,
+        "maxScratch": 8,
+        "calls": 16
+      },
+      {
+        "n": 5,
+        "N": 32,
+        "steps": 4526,
+        "maxScratch": 9,
+        "calls": 32
+      },
+      {
+        "n": 6,
+        "N": 64,
+        "steps": 11104,
+        "maxScratch": 10,
+        "calls": 64
+      },
+      {
+        "n": 7,
+        "N": 128,
+        "steps": 26868,
+        "maxScratch": 11,
+        "calls": 128
+      }
+    ]
+  },
+  "encoder": {
+    "states": 61,
+    "alphabet": 18,
+    "checks": 260,
+    "bitChecks": 52023,
+    "maxSteps": 85681476,
+    "rows": [
+      {
+        "sourceCells": 114,
+        "bits": 405,
+        "steps": 67948
+      },
+      {
+        "sourceCells": 354,
+        "bits": 1197,
+        "steps": 604244
+      },
+      {
+        "sourceCells": 1218,
+        "bits": 3933,
+        "steps": 6653604
+      },
+      {
+        "sourceCells": 4482,
+        "bits": 14013,
+        "steps": 85681476
+      }
+    ]
+  },
+  "clock": {
+    "checks": 108,
+    "markers": 14184,
+    "rows": [
+      {
+        "L": 0,
+        "T": 3,
+        "steps": 21,
+        "states": 18,
+        "alphabet": 28
+      },
+      {
+        "L": 1,
+        "T": 24,
+        "steps": 329,
+        "states": 18,
+        "alphabet": 28
+      },
+      {
+        "L": 2,
+        "T": 81,
+        "steps": 2681,
+        "states": 18,
+        "alphabet": 28
+      },
+      {
+        "L": 3,
+        "T": 192,
+        "steps": 13563,
+        "states": 18,
+        "alphabet": 28
+      },
+      {
+        "L": 4,
+        "T": 375,
+        "steps": 49589,
+        "states": 18,
+        "alphabet": 28
+      },
+      {
+        "L": 5,
+        "T": 648,
+        "steps": 145061,
+        "states": 18,
+        "alphabet": 28
+      },
+      {
+        "L": 6,
+        "T": 1029,
+        "steps": 361689,
+        "states": 18,
+        "alphabet": 28
+      },
+      {
+        "L": 7,
+        "T": 1536,
+        "steps": 800471,
+        "states": 18,
+        "alphabet": 28
+      },
+      {
+        "L": 8,
+        "T": 2187,
+        "steps": 1615733,
+        "states": 18,
+        "alphabet": 28
+      }
+    ]
+  },
+  "composed": {
+    "checks": 160,
+    "bitChecks": 4953,
+    "counts": {
+      "doneA": 59,
+      "doneN": 61,
+      "doneI": 40
+    },
+    "maxSteps": 451054,
+    "maxPhase": {
+      "enc": 6546,
+      "clk": 68899,
+      "pack": 274180,
+      "core": 101429
+    },
+    "maxExtent": 687,
+    "rows": [
+      {
+        "states": 109,
+        "alphabet": 113,
+        "c": 1,
+        "d": 0
+      },
+      {
+        "states": 121,
+        "alphabet": 116,
+        "c": 2,
+        "d": 1
+      },
+      {
+        "states": 116,
+        "alphabet": 113,
+        "c": 1,
+        "d": 0
+      },
+      {
+        "states": 119,
+        "alphabet": 116,
+        "c": 2,
+        "d": 1
+      },
+      {
+        "states": 109,
+        "alphabet": 113,
+        "c": 1,
+        "d": 0
+      },
+      {
+        "states": 121,
+        "alphabet": 116,
+        "c": 2,
+        "d": 1
+      },
+      {
+        "states": 114,
+        "alphabet": 113,
+        "c": 1,
+        "d": 0
+      },
+      {
+        "states": 117,
+        "alphabet": 116,
+        "c": 2,
+        "d": 1
+      }
+    ]
+  },
+  "scope": "Executed fetched JS in V8 on immutable finite transition tables. Prepared ordered unary CNF frame is an external input, not an implemented general nested tableau producer. Test tables are arbitrary standard machines, not certified polynomial SAT deciders. Finite diagnostics only; no native proof acceptance."
+}

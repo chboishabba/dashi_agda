@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="360" viewBox="0 0 860 360">
+ <rect width="860" height="360" fill="#fff"/>
+ <g font-family="DejaVu Sans, sans-serif" fill="#172b3d">
+ <text x="25" y="30" font-size="20" font-weight="bold">A commuting observation need not preserve backward support</text>
+ <rect x="24" y="48" width="397" height="265" rx="8" fill="#f2f5f8" stroke="#9aaaba"/>
+ <rect x="439" y="48" width="397" height="265" rx="8" fill="#f2f5f8" stroke="#9aaaba"/>
+ <text x="42" y="75" font-size="16" font-weight="bold">1. Initial observation</text>
+ <text x="457" y="75" font-size="16" font-weight="bold">2. Predecessor-complete refinement</text>
+ <g fill="#dce8f5" stroke="#527da5" stroke-width="1.5">
+ <rect x="56" y="102" width="106" height="130" rx="7"/><rect x="282" y="102" width="106" height="130" rx="7"/>
+ <rect x="471" y="102" width="106" height="130" rx="7"/>
+ <rect x="697" y="102" width="106" height="57" rx="7"/><rect x="697" y="175" width="106" height="57" rx="7" fill="#f8e6e4" stroke="#b34a40"/>
+ </g>
+ <g font-size="12"><text x="63" y="96">Source block</text><text x="289" y="96">Target block</text><text x="478" y="96">Source block</text><text x="701" y="96">Target blocks</text></g>
+ <g fill="white" stroke="#527da5" stroke-width="1.5"><circle cx="109" cy="130" r="16"/><circle cx="109" cy="202" r="16"/><circle cx="335" cy="130" r="16"/><circle cx="335" cy="202" r="16"/><circle cx="524" cy="130" r="16"/><circle cx="524" cy="202" r="16"/><circle cx="750" cy="130" r="16"/><circle cx="750" cy="202" r="16" stroke="#b34a40"/></g>
+ <g font-size="13" text-anchor="middle"><text x="109" y="134">s₁</text><text x="109" y="206">s₂</text><text x="335" y="134">a</text><text x="335" y="206">b</text><text x="524" y="134">s₁</text><text x="524" y="206">s₂</text><text x="750" y="134">a</text><text x="750" y="206">b</text></g>
+ <defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#168273"/></marker></defs>
+ <g stroke="#168273" stroke-width="2" fill="none" marker-end="url(#arrow)"><path d="M125 130 H318"/><path d="M125 202 Q220 130 318 130"/><path d="M540 130 H733"/><path d="M540 202 Q635 130 733 130"/></g>
+ <g font-size="13"><text x="42" y="258">Both fine sources map to a.</text><text x="42" y="280" fill="#a13328">The merged target hides b's missing predecessor.</text><text x="457" y="258">Incoming block sets: a = {source}, b = ∅.</text><text x="457" y="280">Refinement separates a and b; pruning rejects b.</text></g>
+ <text x="25" y="340" font-size="13">Stable signatures preserve outgoing blocks AND incoming predecessor-block sets, not merely observed values.</text>
+ </g>
+</svg>

@@ -1,0 +1,16 @@
+@startuml
+title Direct centered bar-face acquisition
+skinparam monochrome true
+rectangle "Original centered monomial" as O
+rectangle "Endpoint or interior face" as F
+rectangle "Original root carry fibre" as R
+rectangle "Integral signed phase and PD charge" as C
+rectangle "Exact centered incidence" as I
+rectangle "Odd contraction and persistent original replay" as V
+O --> F
+F --> R
+F --> C
+R --> I
+C --> I
+I --> V
+@enduml

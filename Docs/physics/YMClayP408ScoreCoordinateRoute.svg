@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 430" role="img" aria-labelledby="title desc">
+  <title id="title">Same-witness score-coordinate route</title>
+  <desc id="desc">The original Wilson marked transfer produces a centered physical score. Its covariance Gram maps the score coordinate to the seam response. The pseudoinverse cost equals the score energy, which must then be identified with the P33 physical Hessian and passed to terminal consumers.</desc>
+  <style>
+    .bg{fill:#f7f8fa}.box{fill:#fff;stroke:#243447;stroke-width:2;rx:16}.paid{fill:#e7f5ec;stroke:#1f7a4d}.open{fill:#fff4d6;stroke:#9a6b00}.text{font:18px sans-serif;fill:#18212b}.small{font:15px sans-serif;fill:#344454}.arrow{stroke:#40566d;stroke-width:3;fill:none;marker-end:url(#a)}.tag{font:14px sans-serif;font-weight:bold}
+  </style>
+  <defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#40566d"/></marker></defs>
+  <rect class="bg" width="1200" height="430"/>
+  <text class="text" x="40" y="42" font-weight="bold">P.408 same-witness weld: one physical score carrier</text>
+  <rect class="box paid" x="40" y="85" width="220" height="185"/>
+  <text class="text" x="60" y="120">Original Wilson</text><text class="text" x="60" y="146">marked transfer</text>
+  <text class="small" x="60" y="185">Kₜ, moving marks</text><text class="small" x="60" y="210">g = Ḱᴸ / Kᴸ</text><text class="small" x="60" y="235">literal M + ε</text>
+  <text class="tag" x="60" y="252" fill="#1f7a4d">SOURCE ASSETS PAID</text>
+  <path class="arrow" d="M260 178 H330"/>
+  <rect class="box open" x="330" y="85" width="235" height="185"/>
+  <text class="text" x="350" y="120">Shared middle</text><text class="text" x="350" y="146">score coordinates h</text>
+  <text class="small" x="350" y="185">C = E[ξ ξᵀ]</text><text class="small" x="350" y="210">m = E[ξ (ξᵀh)] = C h</text><text class="small" x="350" y="235">moving derivative retained</text>
+  <text class="tag" x="350" y="252" fill="#9a6b00">P0 CONSTRUCTION</text>
+  <path class="arrow" d="M565 178 H635"/>
+  <rect class="box paid" x="635" y="85" width="220" height="185"/>
+  <text class="text" x="655" y="120">Exact Gram cost</text><text class="text" x="655" y="146">same witness</text>
+  <text class="small" x="655" y="185">m ∈ range(C)</text><text class="small" x="655" y="210">mᵀC⁺m = hᵀCh</text><text class="small" x="655" y="235">singular-safe</text>
+  <text class="tag" x="655" y="252" fill="#1f7a4d">FINITE ALGEBRA PAID</text>
+  <path class="arrow" d="M855 178 H925"/>
+  <rect class="box open" x="925" y="85" width="235" height="185"/>
+  <text class="text" x="945" y="120">P.33 → terminal</text><text class="text" x="945" y="146">consumer chain</text>
+  <text class="small" x="945" y="185">hᵀCh = Wilson Hessian</text><text class="small" x="945" y="210">uniform physical floor</text><text class="small" x="945" y="235">RG / continuum / gap</text>
+  <text class="tag" x="945" y="252" fill="#9a6b00">REQUIRES SOURCE WELD</text>
+  <path class="arrow" d="M1042 270 V345 H150 V270"/>
+  <text class="small" x="430" y="335">BIDI acceptance condition: both edges use the identical marked witness, normalization, and score carrier.</text>
+  <text class="small" x="410" y="375">No second curl metric, renamed margin, or conditional adapter closes this arrow.</text>
+</svg>

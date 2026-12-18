@@ -1,0 +1,8 @@
+{
+  "donor": "07cda3bbe709d0a4b557ff3c36df6ea3cc2e49d7",
+  "finite81ChildComparisons": 166,
+  "analyticTailComparisons": 72,
+  "bitMaskComparisons": 256,
+  "generationComparisons": 1024,
+  "scope": "independent exact arithmetic; no Agda, Lean, Rust or physical execution"
+}

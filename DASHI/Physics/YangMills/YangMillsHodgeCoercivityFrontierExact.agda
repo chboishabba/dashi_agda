@@ -33,7 +33,6 @@ open import Data.Empty using (⊥)
 import DASHI.Physics.YangMills.FiniteAbelianGaugeHodgeExact as Gauge
 import DASHI.Physics.Closure.FiniteHodgePhysicsCrossPollinationExact as HodgeBridge
 import DASHI.Physics.YangMills.YangMillsStrongCouplingAlternativeGateExact as Existing
-import DASHI.Physics.YangMills.BalabanClayHighestAlphaRound30StrongCouplingFunctionalValidation
 
 localCoercivityStageNowInhabited : Existing.LatticeResultStage
 localCoercivityStageNowInhabited = Existing.localFiniteCoercivity

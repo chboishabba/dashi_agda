@@ -1,0 +1,12 @@
+{
+  "donor": "43278665555b1f016702a471384f0c1b16b367fa",
+  "actualOriginalStates": 6561,
+  "fixedObserverNonDescentFibres": 81,
+  "actualInnovationCoordinates": 13122,
+  "actualPairEnergyAndScoreIdentities": 4,
+  "representedActors": 98304,
+  "sectorLocalityChecks": 393216,
+  "compositionChecks": 294912,
+  "signedZeroChecks": 98304,
+  "scope": "exact independent JS arithmetic against original Agda forward and Python U; no Rust/Agda execution"
+}

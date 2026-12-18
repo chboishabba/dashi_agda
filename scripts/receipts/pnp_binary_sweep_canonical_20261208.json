@@ -1,0 +1,60 @@
+{
+  "source": "16c45951706d696e43e1f4df875d3136f1def827",
+  "cases": 480,
+  "merged": 7,
+  "steps": 10589543,
+  "core": 5540265,
+  "post": 5049278,
+  "tables": [
+    {
+      "d": 1,
+      "coreStates": 432,
+      "postStates": 67,
+      "alphabet": 335,
+      "coreRows": 125712,
+      "postRows": 22445
+    },
+    {
+      "d": -1,
+      "coreStates": 448,
+      "postStates": 75,
+      "alphabet": 335,
+      "coreRows": 130368,
+      "postRows": 25125
+    }
+  ],
+  "wide": [
+    {
+      "bits": 32,
+      "steps": 103353,
+      "core": 57022,
+      "post": 46331,
+      "cells": 291,
+      "clockBits": 34
+    },
+    {
+      "bits": 64,
+      "steps": 351801,
+      "core": 194686,
+      "post": 157115,
+      "cells": 547,
+      "clockBits": 66
+    },
+    {
+      "bits": 128,
+      "steps": 1291065,
+      "core": 715774,
+      "post": 575291,
+      "cells": 1059,
+      "clockBits": 130
+    },
+    {
+      "bits": 256,
+      "steps": 4939065,
+      "core": 2740990,
+      "post": 2198075,
+      "cells": 2083,
+      "clockBits": 258
+    }
+  ]
+}

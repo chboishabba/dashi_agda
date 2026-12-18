@@ -1,0 +1,998 @@
+{
+  "controls": {
+    "cases": 448,
+    "subsets": 16394,
+    "reopens": 13072,
+    "witnesses": 352,
+    "removed": 650,
+    "deficient": 179,
+    "conditional": 335,
+    "rejected": 1279,
+    "stars": [
+      {
+        "n": 9,
+        "k": 4,
+        "density": "1/2^4",
+        "local": 17234,
+        "global": "UNKNOWN",
+        "stats": {
+          "nodes": 0,
+          "depth": 0,
+          "maxRank": 0,
+          "cuts": 0,
+          "branches": 0,
+          "sourceRank": 0,
+          "transversalCalls": 2,
+          "transversalRank": 17,
+          "removedFlats": 8,
+          "maxCore": 12,
+          "separatorTrials": 1
+        }
+      },
+      {
+        "n": 17,
+        "k": 8,
+        "density": "1/2^8",
+        "local": 67252,
+        "global": "UNKNOWN",
+        "stats": {
+          "nodes": 0,
+          "depth": 0,
+          "maxRank": 0,
+          "cuts": 0,
+          "branches": 0,
+          "sourceRank": 0,
+          "transversalCalls": 2,
+          "transversalRank": 33,
+          "removedFlats": 16,
+          "maxCore": 24,
+          "separatorTrials": 1
+        }
+      },
+      {
+        "n": 33,
+        "k": 16,
+        "density": "1/2^16",
+        "local": 300648,
+        "global": "UNKNOWN",
+        "stats": {
+          "nodes": 0,
+          "depth": 0,
+          "maxRank": 0,
+          "cuts": 0,
+          "branches": 0,
+          "sourceRank": 0,
+          "transversalCalls": 2,
+          "transversalRank": 65,
+          "removedFlats": 32,
+          "maxCore": 48,
+          "separatorTrials": 1
+        }
+      },
+      {
+        "n": 65,
+        "k": 32,
+        "density": "1/2^32",
+        "local": 1544592,
+        "global": "UNKNOWN",
+        "stats": {
+          "nodes": 0,
+          "depth": 0,
+          "maxRank": 0,
+          "cuts": 0,
+          "branches": 0,
+          "sourceRank": 0,
+          "transversalCalls": 2,
+          "transversalRank": 129,
+          "removedFlats": 64,
+          "maxCore": 96,
+          "separatorTrials": 1
+        }
+      }
+    ]
+  },
+  "matched": {
+    "sums": {
+      "conditional-normal": {
+        "witness": 0,
+        "work": 47998337
+      },
+      "switch-factored-wide": {
+        "witness": 22,
+        "work": 9039588
+      }
+    },
+    "rows": [
+      {
+        "n": 16,
+        "t": 0,
+        "m": 68,
+        "conditional-normal": {
+          "status": "UNKNOWN",
+          "work": 1999991
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 33958,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 8,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 32887,
+                "status": "WITNESS"
+              }
+            ],
+            "ledgerReplay": {
+              "expanded": 493,
+              "compact": 493
+            }
+          }
+        }
+      },
+      {
+        "n": 16,
+        "t": 1,
+        "m": 68,
+        "conditional-normal": {
+          "status": "UNKNOWN",
+          "work": 1999992
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 5141,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 4,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 4070,
+                "status": "WITNESS"
+              }
+            ],
+            "ledgerReplay": {
+              "expanded": 493,
+              "compact": 493
+            }
+          }
+        }
+      },
+      {
+        "n": 16,
+        "t": 2,
+        "m": 68,
+        "conditional-normal": {
+          "status": "UNKNOWN",
+          "work": 1999997
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 5419,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 11,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 4348,
+                "status": "WITNESS"
+              }
+            ],
+            "ledgerReplay": {
+              "expanded": 493,
+              "compact": 493
+            }
+          }
+        }
+      },
+      {
+        "n": 16,
+        "t": 3,
+        "m": 68,
+        "conditional-normal": {
+          "status": "UNKNOWN",
+          "work": 1999999
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 7428,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 16,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 6357,
+                "status": "WITNESS"
+              }
+            ],
+            "ledgerReplay": {
+              "expanded": 493,
+              "compact": 493
+            }
+          }
+        }
+      },
+      {
+        "n": 24,
+        "t": 0,
+        "m": 102,
+        "conditional-normal": {
+          "status": "UNKNOWN",
+          "work": 1999989
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 62599,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 14,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 60994,
+                "status": "WITNESS"
+              }
+            ],
+            "ledgerReplay": {
+              "expanded": 739,
+              "compact": 739
+            }
+          }
+        }
+      },
+      {
+        "n": 24,
+        "t": 1,
+        "m": 102,
+        "conditional-normal": {
+          "status": "UNKNOWN",
+          "work": 1999997
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 17950,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 12,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 16345,
+                "status": "WITNESS"
+              }
+            ],
+            "ledgerReplay": {
+              "expanded": 739,
+              "compact": 739
+            }
+          }
+        }
+      },
+      {
+        "n": 24,
+        "t": 2,
+        "m": 102,
+        "conditional-normal": {
+          "status": "UNKNOWN",
+          "work": 1999996
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 12666,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 12,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 11061,
+                "status": "WITNESS"
+              }
+            ],
+            "ledgerReplay": {
+              "expanded": 739,
+              "compact": 739
+            }
+          }
+        }
+      },
+      {
+        "n": 24,
+        "t": 3,
+        "m": 102,
+        "conditional-normal": {
+          "status": "UNKNOWN",
+          "work": 1999997
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 11516,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 15,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 9911,
+                "status": "WITNESS"
+              }
+            ],
+            "ledgerReplay": {
+              "expanded": 739,
+              "compact": 739
+            }
+          }
+        }
+      },
+      {
+        "n": 32,
+        "t": 0,
+        "m": 136,
+        "conditional-normal": {
+          "status": "UNKNOWN",
+          "work": 1999983
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 24220,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 23,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 22081,
+                "status": "WITNESS"
+              }
+            ],
+            "ledgerReplay": {
+              "expanded": 985,
+              "compact": 985
+            }
+          }
+        }
+      },
+      {
+        "n": 32,
+        "t": 1,
+        "m": 136,
+        "conditional-normal": {
+          "status": "UNKNOWN",
+          "work": 1999967
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 95181,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 21,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 93042,
+                "status": "WITNESS"
+              }
+            ],
+            "ledgerReplay": {
+              "expanded": 985,
+              "compact": 985
+            }
+          }
+        }
+      },
+      {
+        "n": 32,
+        "t": 2,
+        "m": 136,
+        "conditional-normal": {
+          "status": "UNKNOWN",
+          "work": 1999984
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 20180,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 19,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 18041,
+                "status": "WITNESS"
+              }
+            ],
+            "ledgerReplay": {
+              "expanded": 985,
+              "compact": 985
+            }
+          }
+        }
+      },
+      {
+        "n": 32,
+        "t": 3,
+        "m": 136,
+        "conditional-normal": {
+          "status": "UNKNOWN",
+          "work": 1999973
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 87908,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 17,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 85769,
+                "status": "WITNESS"
+              }
+            ],
+            "ledgerReplay": {
+              "expanded": 985,
+              "compact": 985
+            }
+          }
+        }
+      },
+      {
+        "n": 48,
+        "t": 0,
+        "m": 204,
+        "conditional-normal": {
+          "status": "UNKNOWN",
+          "work": 1999941
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 56070,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 31,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 52863,
+                "status": "WITNESS"
+              }
+            ],
+            "ledgerReplay": {
+              "expanded": 1477,
+              "compact": 1477
+            }
+          }
+        }
+      },
+      {
+        "n": 48,
+        "t": 1,
+        "m": 204,
+        "conditional-normal": {
+          "status": "UNKNOWN",
+          "work": 2000000
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 52884,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 17,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 49677,
+                "status": "WITNESS"
+              }
+            ],
+            "ledgerReplay": {
+              "expanded": 1477,
+              "compact": 1477
+            }
+          }
+        }
+      },
+      {
+        "n": 48,
+        "t": 2,
+        "m": 204,
+        "conditional-normal": {
+          "status": "UNKNOWN",
+          "work": 1999952
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 186496,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 25,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 183289,
+                "status": "WITNESS"
+              }
+            ],
+            "ledgerReplay": {
+              "expanded": 1477,
+              "compact": 1477
+            }
+          }
+        }
+      },
+      {
+        "n": 48,
+        "t": 3,
+        "m": 204,
+        "conditional-normal": {
+          "status": "UNKNOWN",
+          "work": 2000000
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 1492175,
+          "arm": "learned-demand",
+          "stats": {
+            "learned": 1,
+            "rounds": 2,
+            "forest": 2,
+            "binary": 2,
+            "best": 1,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 1198594,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 197126,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 71215,
+                "status": "WITNESS"
+              }
+            ],
+            "factored": 1,
+            "wideRoots": 0,
+            "ledgerReplay": {
+              "expanded": 1541,
+              "compact": 4412
+            }
+          }
+        }
+      },
+      {
+        "n": 64,
+        "t": 0,
+        "m": 273,
+        "conditional-normal": {
+          "status": "UNKNOWN",
+          "work": 1999951
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 117845,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 29,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 113555,
+                "status": "WITNESS"
+              }
+            ],
+            "ledgerReplay": {
+              "expanded": 1976,
+              "compact": 1976
+            }
+          }
+        }
+      },
+      {
+        "n": 64,
+        "t": 1,
+        "m": 273,
+        "conditional-normal": {
+          "status": "UNKNOWN",
+          "work": 1999756
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 126392,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 39,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 122102,
+                "status": "WITNESS"
+              }
+            ],
+            "ledgerReplay": {
+              "expanded": 1976,
+              "compact": 1976
+            }
+          }
+        }
+      },
+      {
+        "n": 64,
+        "t": 2,
+        "m": 273,
+        "conditional-normal": {
+          "status": "UNKNOWN",
+          "work": 1999909
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 1683879,
+          "arm": "learned-demand",
+          "stats": {
+            "learned": 2,
+            "rounds": 3,
+            "forest": 3,
+            "binary": 3,
+            "best": 1,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 1198120,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 195748,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 142873,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 96974,
+                "status": "WITNESS"
+              }
+            ],
+            "factored": 2,
+            "wideRoots": 0,
+            "ledgerReplay": {
+              "expanded": 2195,
+              "compact": 12227
+            }
+          }
+        }
+      },
+      {
+        "n": 64,
+        "t": 3,
+        "m": 273,
+        "conditional-normal": {
+          "status": "UNKNOWN",
+          "work": 1999305
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 133993,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 46,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 129703,
+                "status": "WITNESS"
+              }
+            ],
+            "ledgerReplay": {
+              "expanded": 1976,
+              "compact": 1976
+            }
+          }
+        }
+      },
+      {
+        "n": 96,
+        "t": 0,
+        "m": 409,
+        "conditional-normal": {
+          "status": "UNKNOWN",
+          "work": 1999858
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 276463,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 46,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 270037,
+                "status": "WITNESS"
+              }
+            ],
+            "ledgerReplay": {
+              "expanded": 2960,
+              "compact": 2960
+            }
+          }
+        }
+      },
+      {
+        "n": 96,
+        "t": 1,
+        "m": 409,
+        "conditional-normal": {
+          "status": "UNKNOWN",
+          "work": 1999878
+        },
+        "switch-factored-wide": {
+          "status": "UNKNOWN",
+          "work": 1999998,
+          "stats": {
+            "learned": 4,
+            "rounds": 10,
+            "forest": 9,
+            "binary": 9,
+            "best": 1,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 1197184,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 193699,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 139426,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 99286,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 68399,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 46003,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 29139,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 16998,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 6059,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 0,
+                "status": "UNKNOWN"
+              }
+            ],
+            "factored": 4,
+            "wideRoots": 0,
+            "ledgerReplay": {
+              "expanded": 4868,
+              "compact": 50692
+            }
+          }
+        }
+      },
+      {
+        "n": 96,
+        "t": 2,
+        "m": 409,
+        "conditional-normal": {
+          "status": "UNKNOWN",
+          "work": 1999990
+        },
+        "switch-factored-wide": {
+          "status": "UNKNOWN",
+          "work": 2000000,
+          "stats": {
+            "learned": 5,
+            "rounds": 10,
+            "forest": 9,
+            "binary": 9,
+            "best": 1,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 1197184,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 194286,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 140399,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 99522,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 68858,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 45830,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 29097,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 16600,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 5933,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 0,
+                "status": "UNKNOWN"
+              }
+            ],
+            "factored": 5,
+            "wideRoots": 0,
+            "ledgerReplay": {
+              "expanded": 4094,
+              "compact": 58870
+            }
+          }
+        }
+      },
+      {
+        "n": 96,
+        "t": 3,
+        "m": 409,
+        "conditional-normal": {
+          "status": "UNKNOWN",
+          "work": 1999932
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 529227,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 42,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 522801,
+                "status": "WITNESS"
+              }
+            ],
+            "ledgerReplay": {
+              "expanded": 2960,
+              "compact": 2960
+            }
+          }
+        }
+      }
+    ]
+  },
+  "scope": "Fetched JS in V8, independent source-bound transversal receiver; logical work, not physical time. Previous pre-replay results retained in parent commit."
+}

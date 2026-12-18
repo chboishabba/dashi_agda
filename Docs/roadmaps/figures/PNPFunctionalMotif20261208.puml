@@ -1,0 +1,21 @@
+@startuml
+title Original Boolean source to ternary code acquisition
+skinparam monochrome true
+skinparam shadowing false
+rectangle "Original signed CNF" as F
+rectangle "Functional 27-point motif\n4 Boolean lifts, unique residual" as M
+rectangle "Guarded affine F3 system\noriginal inputs retained" as A
+rectangle "Original collective-normal fold" as N
+rectangle "Homogeneous full-support code\none reference sign" as C
+rectangle "Centered-rank dual character sum\nMacWilliams top coefficient" as D
+rectangle "Original input-only reopening\ncheck original source" as W
+F --> M
+M --> A
+F --> N : direct comparator
+A --> N
+A --> C
+C --> D
+N --> W
+D --> W
+W --> F : verified witness
+@enduml

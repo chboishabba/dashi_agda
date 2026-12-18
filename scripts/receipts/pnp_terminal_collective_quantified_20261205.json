@@ -1,0 +1,444 @@
+{
+  "corridor": {
+    "cases": 448,
+    "inhabited": 251,
+    "witnesses": 250,
+    "steps": 308,
+    "stalls": 198,
+    "missesWithModel": 1,
+    "points": 16256,
+    "collective": 155,
+    "traps": [
+      {
+        "n": 4,
+        "work": 909,
+        "stats": {
+          "moves": 1,
+          "attempts": 1,
+          "maxMove": 4,
+          "initial": 1,
+          "remaining": 0
+        }
+      },
+      {
+        "n": 16,
+        "work": 10461,
+        "stats": {
+          "moves": 1,
+          "attempts": 1,
+          "maxMove": 16,
+          "initial": 1,
+          "remaining": 0
+        }
+      },
+      {
+        "n": 64,
+        "work": 146589,
+        "stats": {
+          "moves": 1,
+          "attempts": 1,
+          "maxMove": 64,
+          "initial": 1,
+          "remaining": 0
+        }
+      },
+      {
+        "n": 128,
+        "work": 571805,
+        "stats": {
+          "moves": 1,
+          "attempts": 1,
+          "maxMove": 128,
+          "initial": 1,
+          "remaining": 0
+        }
+      },
+      {
+        "n": 256,
+        "work": 2257821,
+        "stats": {
+          "moves": 1,
+          "attempts": 1,
+          "maxMove": 256,
+          "initial": 1,
+          "remaining": 0
+        }
+      }
+    ],
+    "reverse": {
+      "fixedRefused": true,
+      "alternate": {
+        "status": "WITNESS",
+        "witness": "5",
+        "work": 551,
+        "stats": {
+          "moves": 1,
+          "attempts": 2,
+          "maxMove": 2,
+          "initial": 1,
+          "remaining": 0
+        }
+      }
+    }
+  },
+  "reverse": {
+    "cases": 200,
+    "points": 7748,
+    "models": 1303,
+    "lifts": 2480
+  },
+  "quantified": {
+    "matrices": 56,
+    "checks": 35464,
+    "queries": 226,
+    "low": 38,
+    "high": 18,
+    "scales": [
+      {
+        "n": 8,
+        "s": 2,
+        "nv": 205,
+        "clauses": 523,
+        "selectors": 22,
+        "universal": 8,
+        "work": 4102
+      },
+      {
+        "n": 16,
+        "s": 2,
+        "nv": 352,
+        "clauses": 925,
+        "selectors": 27,
+        "universal": 16,
+        "work": 7241
+      },
+      {
+        "n": 32,
+        "s": 2,
+        "nv": 635,
+        "clauses": 1711,
+        "selectors": 32,
+        "universal": 32,
+        "work": 13364
+      },
+      {
+        "n": 64,
+        "s": 2,
+        "nv": 1190,
+        "clauses": 3265,
+        "selectors": 37,
+        "universal": 64,
+        "work": 25455
+      },
+      {
+        "n": 128,
+        "s": 2,
+        "nv": 2289,
+        "clauses": 6355,
+        "selectors": 42,
+        "universal": 128,
+        "work": 49482
+      },
+      {
+        "n": 256,
+        "s": 2,
+        "nv": 4476,
+        "clauses": 12517,
+        "selectors": 47,
+        "universal": 256,
+        "work": 97381
+      }
+    ]
+  },
+  "stream": {
+    "counts": {
+      "LOW": 11,
+      "HIGH": 29,
+      "UNKNOWN": 0
+    },
+    "calls": 185,
+    "rows": [
+      {
+        "n": 1,
+        "s": 0,
+        "x": "0",
+        "status": "HIGH",
+        "work": 53
+      },
+      {
+        "n": 1,
+        "s": 0,
+        "x": "1",
+        "status": "HIGH",
+        "work": 49
+      },
+      {
+        "n": 1,
+        "s": 0,
+        "x": "2",
+        "status": "LOW",
+        "work": 8
+      },
+      {
+        "n": 1,
+        "s": 0,
+        "x": "3",
+        "status": "HIGH",
+        "work": 49
+      },
+      {
+        "n": 1,
+        "s": 1,
+        "x": "0",
+        "status": "HIGH",
+        "work": 3806
+      },
+      {
+        "n": 1,
+        "s": 1,
+        "x": "1",
+        "status": "LOW",
+        "work": 6156
+      },
+      {
+        "n": 1,
+        "s": 1,
+        "x": "2",
+        "status": "LOW",
+        "work": 8
+      },
+      {
+        "n": 1,
+        "s": 1,
+        "x": "3",
+        "status": "HIGH",
+        "work": 9955
+      },
+      {
+        "n": 2,
+        "s": 0,
+        "x": "0",
+        "status": "HIGH",
+        "work": 2769
+      },
+      {
+        "n": 2,
+        "s": 0,
+        "x": "1",
+        "status": "HIGH",
+        "work": 581
+      },
+      {
+        "n": 2,
+        "s": 0,
+        "x": "2",
+        "status": "HIGH",
+        "work": 785
+      },
+      {
+        "n": 2,
+        "s": 0,
+        "x": "3",
+        "status": "HIGH",
+        "work": 581
+      },
+      {
+        "n": 2,
+        "s": 0,
+        "x": "4",
+        "status": "HIGH",
+        "work": 2636
+      },
+      {
+        "n": 2,
+        "s": 0,
+        "x": "5",
+        "status": "HIGH",
+        "work": 581
+      },
+      {
+        "n": 2,
+        "s": 0,
+        "x": "6",
+        "status": "HIGH",
+        "work": 918
+      },
+      {
+        "n": 2,
+        "s": 0,
+        "x": "7",
+        "status": "HIGH",
+        "work": 581
+      },
+      {
+        "n": 2,
+        "s": 0,
+        "x": "8",
+        "status": "HIGH",
+        "work": 2769
+      },
+      {
+        "n": 2,
+        "s": 0,
+        "x": "9",
+        "status": "HIGH",
+        "work": 581
+      },
+      {
+        "n": 2,
+        "s": 0,
+        "x": "10",
+        "status": "LOW",
+        "work": 24
+      },
+      {
+        "n": 2,
+        "s": 0,
+        "x": "11",
+        "status": "HIGH",
+        "work": 581
+      },
+      {
+        "n": 2,
+        "s": 0,
+        "x": "12",
+        "status": "LOW",
+        "work": 1875
+      },
+      {
+        "n": 2,
+        "s": 0,
+        "x": "13",
+        "status": "HIGH",
+        "work": 581
+      },
+      {
+        "n": 2,
+        "s": 0,
+        "x": "14",
+        "status": "HIGH",
+        "work": 918
+      },
+      {
+        "n": 2,
+        "s": 0,
+        "x": "15",
+        "status": "HIGH",
+        "work": 581
+      },
+      {
+        "n": 2,
+        "s": 1,
+        "x": "0",
+        "status": "HIGH",
+        "work": 477070
+      },
+      {
+        "n": 2,
+        "s": 1,
+        "x": "1",
+        "status": "HIGH",
+        "work": 282649
+      },
+      {
+        "n": 2,
+        "s": 1,
+        "x": "2",
+        "status": "HIGH",
+        "work": 104056
+      },
+      {
+        "n": 2,
+        "s": 1,
+        "x": "3",
+        "status": "LOW",
+        "work": 366013
+      },
+      {
+        "n": 2,
+        "s": 1,
+        "x": "4",
+        "status": "HIGH",
+        "work": 219993
+      },
+      {
+        "n": 2,
+        "s": 1,
+        "x": "5",
+        "status": "LOW",
+        "work": 142976
+      },
+      {
+        "n": 2,
+        "s": 1,
+        "x": "6",
+        "status": "HIGH",
+        "work": 364674
+      },
+      {
+        "n": 2,
+        "s": 1,
+        "x": "7",
+        "status": "HIGH",
+        "work": 505686
+      },
+      {
+        "n": 2,
+        "s": 1,
+        "x": "8",
+        "status": "LOW",
+        "work": 373037
+      },
+      {
+        "n": 2,
+        "s": 1,
+        "x": "9",
+        "status": "HIGH",
+        "work": 282649
+      },
+      {
+        "n": 2,
+        "s": 1,
+        "x": "10",
+        "status": "LOW",
+        "work": 24
+      },
+      {
+        "n": 2,
+        "s": 1,
+        "x": "11",
+        "status": "HIGH",
+        "work": 470046
+      },
+      {
+        "n": 2,
+        "s": 1,
+        "x": "12",
+        "status": "LOW",
+        "work": 115960
+      },
+      {
+        "n": 2,
+        "s": 1,
+        "x": "13",
+        "status": "HIGH",
+        "work": 247009
+      },
+      {
+        "n": 2,
+        "s": 1,
+        "x": "14",
+        "status": "LOW",
+        "work": 255242
+      },
+      {
+        "n": 2,
+        "s": 1,
+        "x": "15",
+        "status": "HIGH",
+        "work": 505686
+      }
+    ]
+  },
+  "scope": "Fetched JavaScript executed in V8, finite controls only; quantified decision reference enumerates selectors and addresses. Logical work, not native physical acceptance. No universal constructive or separation endpoint."
+}

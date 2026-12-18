@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="700" viewBox="0 0 1160 700">
+<rect width="1160" height="700" fill="#fff"/><g font-family="DejaVu Sans, sans-serif" fill="#182839">
+<text x="32" y="42" font-size="28" font-weight="bold">Neutral interaction after eliminating a Wilson link</text>
+<text x="32" y="73" font-size="17">The leading Haar correction survives in the effective action, but cancels in its isotropic coupling derivative.</text>
+<rect x="32" y="101" width="532" height="370" rx="12" fill="#f0f4f8"/><rect x="584" y="101" width="544" height="370" rx="12" fill="#f0f4f8"/>
+<text x="52" y="135" font-size="20" font-weight="bold">1. Eliminate the internal direction</text>
+<g stroke="#8197a8" stroke-width="2" fill="none"><ellipse cx="166" cy="250" rx="92" ry="38"/><path d="M166 341 V161" stroke-dasharray="5 5"/><path d="M166 250 L218 184 M166 250 L115 184 M166 250 L252 244 M166 250 L79 254 M166 250 L207 310 M166 250 L125 310"/></g>
+<path d="M166 250 V163" stroke="#167b78" stroke-width="5"/><path d="M160 174 L166 162 L172 174" stroke="#167b78" stroke-width="3" fill="none"/>
+<text x="181" y="169" font-size="14">resultant S</text><circle cx="166" cy="250" r="6" fill="#167b78"/>
+<text x="285" y="194" font-size="16">Six unit staples</text><text x="285" y="220" font-size="16">define the reference axis.</text><text x="285" y="263" font-size="16">Three transverse directions</text><text x="285" y="289" font-size="16">average to zero in the</text><text x="285" y="315" font-size="16">complete isotropic score.</text>
+<text x="52" y="389" font-size="17" font-weight="bold">Only the radial response remains in that score.</text><text x="52" y="419" font-size="15">All six plaquette marks retain their exterior geometry.</text><text x="52" y="446" font-size="15">The retained action is still interacting across the lattice.</text>
+<text x="604" y="135" font-size="20" font-weight="bold">2. Compare action and coupling response</text>
+<path d="M642 365 V176 M642 365 H1086" stroke="#667b8c" stroke-width="2" fill="none"/>
+<path d="M642 365 L1070 183" stroke="#8090a0" stroke-dasharray="6 5" stroke-width="2.5" fill="none"/>
+<path d="M642 365 C790 307 960 255 1070 249" stroke="#c17835" stroke-width="3.5" fill="none"/>
+<path d="M642 365 C820 290 985 223 1070 201" stroke="#167b78" stroke-width="3.5" fill="none"/>
+<text x="654" y="170" font-size="13">aligned-reference value</text><text x="866" y="389" font-size="14">local classical deficit B</text>
+<text x="665" y="191" font-size="14" fill="#64778a">classical B</text><text x="805" y="216" font-size="14" fill="#167b78">isotropic score</text><text x="873" y="277" font-size="14" fill="#b0622e">effective action</text>
+<text x="604" y="421" font-size="15" font-weight="bold">Relative correction: O(1/β) → O(1/β²)</text><text x="604" y="446" font-size="14">Regular staples, fixed exterior. Curves schematic.</text>
+<rect x="32" y="493" width="1096" height="172" rx="12" fill="#f7f8fa"/>
+<text x="52" y="525" font-size="20" font-weight="bold">3. What actually reaches the physical paired-history calculation?</text>
+<text x="52" y="559" font-size="17">Moving neutral marks  −  covariance with the retained action  +  covariance with the signed quantum correction</text>
+<text x="52" y="594" font-size="16">The local cancellation is exact in its sign and improves the regular score budget.</text>
+<text x="52" y="625" font-size="16" font-weight="bold">The collective covariance is not determined by this pointwise sign.</text>
+<text x="52" y="648" font-size="14">No physical midpoint gap is asserted until the coherently propagated, normalized neutral witness is controlled.</text>
+</g></svg>

@@ -1,0 +1,73 @@
+types t4 l0
+tylists t0 t1
+ty t4 = tuple <0,2>
+local _0: t0 return mut
+local _1: t0 arg 0
+local _2: t0 binding pat1 mut
+local _3: t0 binding pat2 mut
+local _4: t2 temp e18 value mut
+local _5: t2 temp e17 value mut
+local _6: t1 temp e4 value mut
+local _7: t2 temp e7 value mut
+local _8: t4 temp e7 value mut
+local _9: t2 temp e12 value mut
+local _10: t0 temp e11 value mut
+local _11: t4 temp e11 value mut
+local _12: t3 temp e15 value mut
+local _13: t2 temp e14 value mut
+local _14: t3 temp e14 value mut
+const c0 = scalar 0x0: t0
+const c1 = scalar 0x1: t0
+bb0:
+  live _2 @60..69
+  _2 = const c0 @72..73
+  live _3 @83..88
+  _3 = const c1 @91..92
+  live _4 @98..157
+  goto bb1 @98..157
+bb1:
+  live _5 @98..157
+  live _6 @104..110
+  _6 = le(copy _3, copy _1) @104..110
+  switch copy _6 [0 -> bb4] else bb3 @98..157
+bb3:
+  dead _6 @98..157
+  live _7 @121..131
+  _8 = checked add(copy _2, copy _3) @121..131
+  assert copy _8.1:t1 == false, overflow_add(copy _2, copy _3) then bb6 unwind continue @121..131
+bb6:
+  _2 = copy _8.0:t0 @121..131
+  _7 = tuple t2() @121..131
+  dead _7 @121..131
+  live _9 @141..150
+  live _10 @145..150
+  _11 = checked add(copy _3, const c1) @145..150
+  assert copy _11.1:t1 == false, overflow_add(copy _3, const c1) then bb7 unwind continue @145..150
+bb7:
+  _10 = copy _11.0:t0 @145..150
+  _3 = copy _10 @141..150
+  _9 = tuple t2() @141..150
+  dead _10 @141..150
+  dead _9 @141..150
+  _5 = tuple t2() @111..157
+  goto bb5 @98..157
+bb4:
+  dead _6 @98..157
+  live _13 @98..157
+  _4 = tuple t2() @98..157
+  dead _13 @98..157
+  dead _6 @98..157
+  dead _5 @98..157
+  goto bb2 @98..157
+bb8:
+  dead _13 @98..157
+  goto bb5 @98..157
+bb5:
+  dead _5 @98..157
+  goto bb1 @98..157
+bb2:
+  dead _4 @98..157
+  _0 = copy _2 @162..167
+  dead _3 @50..169
+  dead _2 @50..169
+  return @50..169

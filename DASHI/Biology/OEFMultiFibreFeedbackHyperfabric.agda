@@ -499,6 +499,58 @@ canonicalBehaviouralRecall :
 canonicalBehaviouralRecall = refl
 
 ------------------------------------------------------------------------
+-- Source-reported Table 2 arithmetic firewall (DASHI, 13 Dec 2026).
+-- Under ordinary binary balanced accuracy = (recall + specificity)/2
+-- with the SAME population/denominators, specificity <= 1. Units:
+-- recall hundredths of proportion, BA tenths of percent.
+-- Add 6 units to RHS for nearest rounding of both reported values:
+-- +5 from recall, +1 from twice BA. This is a necessary, not sufficient,
+-- check; no reconstructed confusion matrix or corrected source value.
+
+metricLeq : Nat → Nat → Bool
+metricLeq zero _ = true
+metricLeq (suc _) zero = false
+metricLeq (suc n) (suc m) = metricLeq n m
+
+metricAdd : Nat → Nat → Nat
+metricAdd zero m = m
+metricAdd (suc n) m = suc (metricAdd n m)
+
+metricTimes : Nat → Nat → Nat
+metricTimes zero _ = zero
+metricTimes (suc n) m = metricAdd m (metricTimes n m)
+
+samePopulationRoundedBANecessary : ClassifierPerformanceRow → Bool
+samePopulationRoundedBANecessary row =
+  metricLeq (metricTimes 2 (balancedAccuracyTenthsPercent row))
+    (metricAdd (metricTimes 10 (recallHundredths row)) 1006)
+
+behaviouralPassesBANecessary :
+  samePopulationRoundedBANecessary behaviouralPerformance ≡ true
+behaviouralPassesBANecessary = refl
+
+cognitivePassesBANecessary :
+  samePopulationRoundedBANecessary cognitivePerformance ≡ true
+cognitivePassesBANecessary = refl
+
+emotionalFailsBANecessary :
+  samePopulationRoundedBANecessary emotionalPerformance ≡ false
+emotionalFailsBANecessary = refl
+
+socialPassesBANecessary :
+  samePopulationRoundedBANecessary socialPerformance ≡ true
+socialPassesBANecessary = refl
+
+collaborativePassesBANecessary :
+  samePopulationRoundedBANecessary collaborativePerformance ≡ true
+collaborativePassesBANecessary = refl
+
+-- Preserve the author-reported 93.1, not silently correct it. The result
+-- is conditional on standard definition and matching evaluation scope.
+-- Actual discrepancy resolution requires original denominator/confusion
+-- matrix and metric implementation or author clarification.
+
+------------------------------------------------------------------------
 -- Residual decomposition.
 
 data FeedbackResidualKind : Set where

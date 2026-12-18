@@ -1,0 +1,9 @@
+# Explicit finite prefix for original calibrated H2 clock
+
+7 December 2026 — Johl Brown / DASHI, agent-assisted; original JMD/DASHI archive, threshold and calibratedLocalUpper retained. Classical exponential domination and integer arithmetic prior art.
+
+Use original fixed b>=1, n>=1, s=floor(2^(n/b)), N=2^n and X=n+s+1. For k=floor(n/b), n+1<=b(k+1). For k>=4b, 2^k>=b(k+1): base 2^(4b)>=b(4b+1) by induction on b (base 16>=5; 16*b*(4b+1)>=(b+1)*(4b+5) for b>=1), then induction on k since 2(k+1)>=k+2. Therefore every n>=4b² has s>=2^k>=n+1 and X<=2s<=2 N^(1/b). The explicit finite prefix is n<4b² (sufficient, not minimal). No need to derive an n-dependent exponent or to assume asymptotic dominance without a threshold.
+
+Under the source-stage bound of 9a3c5c94, if all actual native per-stage and wrapper invariants hold and aggregate T<=A N X^D with fixed D=1440 max(1,p)^2 and fixed A after b chosen, then T<=A 2^D N^(1+D/b) on that tail. Choose b>=100D to get exponent <=1.01; if a strict exponent margin is needed choose b>100D. To absorb A 2^D into a larger exponent requires additional positive slack and an explicit later threshold. This is a conditional calibration consequence, NOT an unconditional resource theorem. The original finite patch must implement correct results on the actual finite prefix, including encoding and clock constants, not hide it. Arbitrary p finite lowering, same correct total SAT table, native reachability, all-phase run/extent induction, original H1/C1/C2/S1 remain. No claim of a polynomial SAT solver or Clay resolution.
+
+Exact BigInt checks {"cases":5280} (b<=80, k from 4b through 4b+32, both residue endpoints); ordinary induction supplies the general claim.

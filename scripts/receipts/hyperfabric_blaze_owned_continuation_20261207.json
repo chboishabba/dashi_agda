@@ -1,0 +1,197 @@
+{
+  "schema": "hf-blaze-owned-continuation-v1",
+  "scope": "Frame-local memory native execution, unified synthetic linked memory/loan frontend, direct table synthetic admission and recovered master host patch. Not new actual Blaze capture.",
+  "native": {
+    "compiler": "g++ C++20 -O2 -Wall -Wextra -Werror",
+    "source_blobs": {
+      "typed_state.hpp": "64dc76c14c600bd8297064bc12fbffe393c616ed",
+      "typed_cfg_wire.hpp": "4762ea7e81145056283a53b9e12e2e4132c60676",
+      "literal_continuation_cfg.hpp": "d306789eb11715218c3f901a5a2bb4ac0eb70380",
+      "wide_cfg_cli.hpp": "cc7cf53adc81234c2ae309bccf6ebc3d49b754c8",
+      "check_frame_memory.cpp": "b77b296a5c06beb5f80177a843ed20fa1d1b214b"
+    },
+    "materialization": "Patched retained exact native sources from previous aggregate receipt; checked all changed native blob hashes against committed connector results. All other dependency files retained.",
+    "aggregate_sha256": "bc513ca95c9e9340219ab07daab82e8c464ad576005a7c1b929a7750003e79cd",
+    "frame_test_sha256": "7915927e045372f9e512c7c029763325ce7d77bffc8095124f03ac9106d89994",
+    "frame_regression": {
+      "exit": 0,
+      "histories": 25,
+      "steps": 2268,
+      "points": 46,
+      "refusals": 25,
+      "wide": 20,
+      "faults": 12,
+      "scope": "steps count 24 matched dense/padded depth/fault histories, excludes extra mixed legacy/local call history"
+    },
+    "legacy": {
+      "bounded": "seeds=84 macros=761 micros=201790 halts=35 live_prefixes=49 wraps=42 outputs=91 literal=178 tamper=726 budget=726 refused=7",
+      "guarded": "arithmetic=4608 indexed=2560 success=2865 faults=4303 budgets=7168 points=7168 checkpoints=2 literal=5 invalid=2",
+      "wide": "histories=4 source_points=12 micro_points=6 refused=20 disk=2 dense_bytes=87604 padded_bytes=93984",
+      "wide_process": {
+        "calls": 14,
+        "end_macros": 101,
+        "clock_bits": 428,
+        "bytes": 30557,
+        "byte_equal_previous_checkpoint": true
+      },
+      "dense_padded_each": {
+        "seeds": 7,
+        "macros": 779,
+        "calls": 131,
+        "returns": 131,
+        "rules": 374,
+        "lanes": 14,
+        "segments": 13371,
+        "points": 1806,
+        "refused": 1034,
+        "wide": 236,
+        "traps": 2,
+        "literal": 6
+      }
+    }
+  },
+  "frontend": {
+    "execution": "Exact fetched modules in V8 Buffer/ASCII adapter; native wire bytes transcribed from emitted hex into local files; actual CLI separate process tests. No full Node wrapper run.",
+    "blobs": {
+      "cfg_wire.js": "5ac4f25b89a4453ccfa7cf9590f7ec28459ff5ad",
+      "lower_kept_guarded_array.js": "e8f57dcad13473b5d06773e1a1b6bc3603c51293",
+      "link_kept_calls.js": "6e98e329d74c85c8975d8abb0dd4344776dc1fd6",
+      "check_linked_memory.js_at_generation": "8f4f2d6dc124d4b601fa5d217a228e2bb2f3712c",
+      "bodyref_coordinates.js": "b042f80301a5a85e6e771beeb8cfe1975b95fab0",
+      "blaze_kept_capture.js": "373e1a69d3c37ce0133b2ad83f1f4efabf307ba6",
+      "extract_runtime_blaze.js": "6b530c143d577b160eac2713ed63c500c4f0860f",
+      "coordinate_test_at_execution": "8880251a10b9a9e56589de0f30619008942e33ca"
+    },
+    "combined": {
+      "cases": 2048,
+      "refused": 4,
+      "midFrames": 7,
+      "recursiveRows": 24,
+      "loanRows": 35
+    },
+    "prior_guarded": 196608,
+    "prior_array_cfg": 4608,
+    "prior_loans": 4096,
+    "prior_linked_arity": 4608,
+    "table_structural": {
+      "passed": 2,
+      "refused": 13
+    },
+    "table_framing": {
+      "passed": 1,
+      "refused": 4
+    },
+    "legacy_keyed": {
+      "positive": 4,
+      "negative": 14
+    }
+  },
+  "linked_native": {
+    "cases": 6,
+    "source_steps": 1061,
+    "successful_campaign_processes": 24,
+    "scope": "Independent expected triangular sum modulo 256, complete terminal regs/memory/wraps/stack/pc/status/fault/effects and verify equality; selected active frame memory inspected at partial prefix. Equivalent local orchestration, not retained Node wrapper invocation.",
+    "rows": [
+      [
+        "recursive",
+        [
+          0,
+          42
+        ],
+        18,
+        140,
+        0,
+        13630
+      ],
+      [
+        "recursive",
+        [
+          1,
+          255
+        ],
+        37,
+        285,
+        0,
+        21015
+      ],
+      [
+        "recursive",
+        [
+          8,
+          42
+        ],
+        170,
+        1300,
+        3,
+        162321
+      ],
+      [
+        "recursive",
+        [
+          32,
+          42
+        ],
+        626,
+        4780,
+        3,
+        1832506
+      ],
+      [
+        "loan",
+        [
+          0,
+          7
+        ],
+        29,
+        286,
+        0,
+        25176
+      ],
+      [
+        "loan",
+        [
+          8,
+          42
+        ],
+        181,
+        1451,
+        3,
+        201609
+      ]
+    ],
+    "columns": [
+      "kind",
+      "input",
+      "steps",
+      "clock_bits",
+      "partial_frames",
+      "bytes"
+    ],
+    "budget_control": {
+      "default_cap_bits": 4096,
+      "held_steps": 449,
+      "held_frames": 28,
+      "held_status": "live_prefix",
+      "explicit_cap_bits": 8192,
+      "final_steps": 626,
+      "byte_equal_to_direct": true,
+      "actual_held_reopen_and_resume": true
+    }
+  },
+  "host_patch": {
+    "master": "93c2af06b69397a9791666b99d539d7b6485a124",
+    "blob": "4985c2185d2f1b2ea3a7dd2fb8e2790a6cbe7574",
+    "upstream": "6ccd12aa99b0c70890c699aa4feb8dc712295ff3",
+    "preimages": {
+      "crates/blaze-machine/src/lease.rs": "7b07cd8a1cd83da71d4eecb91aff6f7c61dd1b2e",
+      "crates/blaze-world/src/toolchain.rs": "965c1697b44cc4e5ac013254e05ebcae09c4305c"
+    },
+    "preimages_match": true,
+    "actual_apply_or_host_build_in_this_turn": false
+  },
+  "limits": [
+    "Frame-local prefix is selected by call site; linked adapter uses common max owned region with separate ABI suffix, not minimum per-site layout. Root wrapper deliberately ordinary call to retain root result-memory observation. Static nonescaping scalar loans may suspend, no reference argument/result or alias to suspended caller region.",
+    "Direct table exporter source-written (no Rust compiler here); sidecar checks call and loan statement incidence, does not yet prove all operand, projection or full BodyRef semantics; no generic resolution, heap or complete Rust lifetime semantics.",
+    "New actual fixtures and unified host runner unexecuted; existing master patch recovered but actual new hook build/capture pending. Agda proof bodies unexecuted. No CI, GPU, master write, Colab or new sanitizer acceptance."
+  ]
+}

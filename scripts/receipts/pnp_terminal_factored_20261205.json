@@ -1,0 +1,2051 @@
+{
+  "date": "2026-12-05",
+  "sourceCommit": "bdb63189deaf2d433d0f1194c117732c2f50f268",
+  "sourceBlob": "37fedfededdc3c69c466a2fcd9ca8199253c6ffa",
+  "execution": "Exact fetched JS mixedKernel evaluated in V8; not Node CLI, checkout, kernel or CI",
+  "factored": {
+    "cases": 706,
+    "views": 2258,
+    "models": 25852,
+    "tamper": 1412,
+    "wide": [
+      {
+        "k": 4,
+        "root": 4,
+        "nodes": 18,
+        "narrow": 8,
+        "work": 932
+      },
+      {
+        "k": 16,
+        "root": 16,
+        "nodes": 66,
+        "narrow": 29,
+        "work": 7068
+      },
+      {
+        "k": 32,
+        "root": 32,
+        "nodes": 130,
+        "narrow": 57,
+        "work": 23072
+      },
+      {
+        "k": 64,
+        "root": 64,
+        "nodes": 258,
+        "narrow": 113,
+        "work": 81508
+      },
+      {
+        "k": 128,
+        "root": 128,
+        "nodes": 514,
+        "narrow": 225,
+        "work": 303464
+      }
+    ]
+  },
+  "reverse": {
+    "rows": [
+      {
+        "k": 1,
+        "variables": 4,
+        "clauses": 4,
+        "roots": 2,
+        "maxNodes": 6,
+        "work": 430
+      },
+      {
+        "k": 2,
+        "variables": 7,
+        "clauses": 6,
+        "roots": 4,
+        "maxNodes": 10,
+        "work": 1724
+      },
+      {
+        "k": 3,
+        "variables": 10,
+        "clauses": 8,
+        "roots": 8,
+        "maxNodes": 14,
+        "work": 5448
+      },
+      {
+        "k": 4,
+        "variables": 13,
+        "clauses": 10,
+        "roots": 16,
+        "maxNodes": 18,
+        "work": 15856
+      },
+      {
+        "k": 5,
+        "variables": 16,
+        "clauses": 12,
+        "roots": 32,
+        "maxNodes": 22,
+        "work": 43072
+      },
+      {
+        "k": 6,
+        "variables": 19,
+        "clauses": 14,
+        "roots": 64,
+        "maxNodes": 26,
+        "work": 111552
+      },
+      {
+        "k": 7,
+        "variables": 22,
+        "clauses": 16,
+        "roots": 128,
+        "maxNodes": 30,
+        "work": 276864
+      },
+      {
+        "k": 8,
+        "variables": 25,
+        "clauses": 18,
+        "roots": 256,
+        "maxNodes": 34,
+        "work": 678656
+      }
+    ],
+    "pointChecks": 5460,
+    "privateChecks": 87380,
+    "roots": 510
+  },
+  "totals": {
+    "switch-acquire": {
+      "witnesses": 22,
+      "work": 9038027,
+      "unknown": [
+        {
+          "n": 96,
+          "t": 1
+        },
+        {
+          "n": 96,
+          "t": 2
+        }
+      ]
+    },
+    "switch-factored": {
+      "witnesses": 21,
+      "work": 9355370,
+      "unknown": [
+        {
+          "n": 64,
+          "t": 2
+        },
+        {
+          "n": 96,
+          "t": 1
+        },
+        {
+          "n": 96,
+          "t": 2
+        }
+      ]
+    },
+    "switch-factored-wide": {
+      "witnesses": 22,
+      "work": 9039588,
+      "unknown": [
+        {
+          "n": 96,
+          "t": 1
+        },
+        {
+          "n": 96,
+          "t": 2
+        }
+      ]
+    }
+  },
+  "matched": {
+    "small": 180,
+    "deltaChecks": 97263,
+    "rows": [
+      {
+        "n": 16,
+        "t": 0,
+        "m": 68,
+        "switch-acquire": {
+          "status": "WITNESS",
+          "work": 33958,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 8,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 32887,
+                "status": "WITNESS"
+              }
+            ]
+          }
+        },
+        "switch-factored": {
+          "status": "WITNESS",
+          "work": 33958,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 8,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 32887,
+                "status": "WITNESS"
+              }
+            ]
+          }
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 33958,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 8,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 32887,
+                "status": "WITNESS"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "n": 16,
+        "t": 1,
+        "m": 68,
+        "switch-acquire": {
+          "status": "WITNESS",
+          "work": 5141,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 4,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 4070,
+                "status": "WITNESS"
+              }
+            ]
+          }
+        },
+        "switch-factored": {
+          "status": "WITNESS",
+          "work": 5141,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 4,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 4070,
+                "status": "WITNESS"
+              }
+            ]
+          }
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 5141,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 4,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 4070,
+                "status": "WITNESS"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "n": 16,
+        "t": 2,
+        "m": 68,
+        "switch-acquire": {
+          "status": "WITNESS",
+          "work": 5419,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 11,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 4348,
+                "status": "WITNESS"
+              }
+            ]
+          }
+        },
+        "switch-factored": {
+          "status": "WITNESS",
+          "work": 5419,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 11,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 4348,
+                "status": "WITNESS"
+              }
+            ]
+          }
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 5419,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 11,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 4348,
+                "status": "WITNESS"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "n": 16,
+        "t": 3,
+        "m": 68,
+        "switch-acquire": {
+          "status": "WITNESS",
+          "work": 7428,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 16,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 6357,
+                "status": "WITNESS"
+              }
+            ]
+          }
+        },
+        "switch-factored": {
+          "status": "WITNESS",
+          "work": 7428,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 16,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 6357,
+                "status": "WITNESS"
+              }
+            ]
+          }
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 7428,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 16,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 6357,
+                "status": "WITNESS"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "n": 24,
+        "t": 0,
+        "m": 102,
+        "switch-acquire": {
+          "status": "WITNESS",
+          "work": 62599,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 14,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 60994,
+                "status": "WITNESS"
+              }
+            ]
+          }
+        },
+        "switch-factored": {
+          "status": "WITNESS",
+          "work": 62599,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 14,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 60994,
+                "status": "WITNESS"
+              }
+            ]
+          }
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 62599,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 14,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 60994,
+                "status": "WITNESS"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "n": 24,
+        "t": 1,
+        "m": 102,
+        "switch-acquire": {
+          "status": "WITNESS",
+          "work": 17950,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 12,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 16345,
+                "status": "WITNESS"
+              }
+            ]
+          }
+        },
+        "switch-factored": {
+          "status": "WITNESS",
+          "work": 17950,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 12,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 16345,
+                "status": "WITNESS"
+              }
+            ]
+          }
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 17950,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 12,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 16345,
+                "status": "WITNESS"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "n": 24,
+        "t": 2,
+        "m": 102,
+        "switch-acquire": {
+          "status": "WITNESS",
+          "work": 12666,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 12,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 11061,
+                "status": "WITNESS"
+              }
+            ]
+          }
+        },
+        "switch-factored": {
+          "status": "WITNESS",
+          "work": 12666,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 12,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 11061,
+                "status": "WITNESS"
+              }
+            ]
+          }
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 12666,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 12,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 11061,
+                "status": "WITNESS"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "n": 24,
+        "t": 3,
+        "m": 102,
+        "switch-acquire": {
+          "status": "WITNESS",
+          "work": 11516,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 15,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 9911,
+                "status": "WITNESS"
+              }
+            ]
+          }
+        },
+        "switch-factored": {
+          "status": "WITNESS",
+          "work": 11516,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 15,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 9911,
+                "status": "WITNESS"
+              }
+            ]
+          }
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 11516,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 15,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 9911,
+                "status": "WITNESS"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "n": 32,
+        "t": 0,
+        "m": 136,
+        "switch-acquire": {
+          "status": "WITNESS",
+          "work": 24220,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 23,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 22081,
+                "status": "WITNESS"
+              }
+            ]
+          }
+        },
+        "switch-factored": {
+          "status": "WITNESS",
+          "work": 24220,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 23,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 22081,
+                "status": "WITNESS"
+              }
+            ]
+          }
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 24220,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 23,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 22081,
+                "status": "WITNESS"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "n": 32,
+        "t": 1,
+        "m": 136,
+        "switch-acquire": {
+          "status": "WITNESS",
+          "work": 95181,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 21,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 93042,
+                "status": "WITNESS"
+              }
+            ]
+          }
+        },
+        "switch-factored": {
+          "status": "WITNESS",
+          "work": 95181,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 21,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 93042,
+                "status": "WITNESS"
+              }
+            ]
+          }
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 95181,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 21,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 93042,
+                "status": "WITNESS"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "n": 32,
+        "t": 2,
+        "m": 136,
+        "switch-acquire": {
+          "status": "WITNESS",
+          "work": 20180,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 19,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 18041,
+                "status": "WITNESS"
+              }
+            ]
+          }
+        },
+        "switch-factored": {
+          "status": "WITNESS",
+          "work": 20180,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 19,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 18041,
+                "status": "WITNESS"
+              }
+            ]
+          }
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 20180,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 19,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 18041,
+                "status": "WITNESS"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "n": 32,
+        "t": 3,
+        "m": 136,
+        "switch-acquire": {
+          "status": "WITNESS",
+          "work": 87908,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 17,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 85769,
+                "status": "WITNESS"
+              }
+            ]
+          }
+        },
+        "switch-factored": {
+          "status": "WITNESS",
+          "work": 87908,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 17,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 85769,
+                "status": "WITNESS"
+              }
+            ]
+          }
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 87908,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 17,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 85769,
+                "status": "WITNESS"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "n": 48,
+        "t": 0,
+        "m": 204,
+        "switch-acquire": {
+          "status": "WITNESS",
+          "work": 56070,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 31,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 52863,
+                "status": "WITNESS"
+              }
+            ]
+          }
+        },
+        "switch-factored": {
+          "status": "WITNESS",
+          "work": 56070,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 31,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 52863,
+                "status": "WITNESS"
+              }
+            ]
+          }
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 56070,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 31,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 52863,
+                "status": "WITNESS"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "n": 48,
+        "t": 1,
+        "m": 204,
+        "switch-acquire": {
+          "status": "WITNESS",
+          "work": 52884,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 17,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 49677,
+                "status": "WITNESS"
+              }
+            ]
+          }
+        },
+        "switch-factored": {
+          "status": "WITNESS",
+          "work": 52884,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 17,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 49677,
+                "status": "WITNESS"
+              }
+            ]
+          }
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 52884,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 17,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 49677,
+                "status": "WITNESS"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "n": 48,
+        "t": 2,
+        "m": 204,
+        "switch-acquire": {
+          "status": "WITNESS",
+          "work": 186496,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 25,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 183289,
+                "status": "WITNESS"
+              }
+            ]
+          }
+        },
+        "switch-factored": {
+          "status": "WITNESS",
+          "work": 186496,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 25,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 183289,
+                "status": "WITNESS"
+              }
+            ]
+          }
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 186496,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 25,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 183289,
+                "status": "WITNESS"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "n": 48,
+        "t": 3,
+        "m": 204,
+        "switch-acquire": {
+          "status": "WITNESS",
+          "work": 1491890,
+          "arm": "learned-demand",
+          "stats": {
+            "learned": 1,
+            "rounds": 2,
+            "forest": 2,
+            "binary": 2,
+            "best": 1,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 1198594,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 197126,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 71215,
+                "status": "WITNESS"
+              }
+            ]
+          }
+        },
+        "switch-factored": {
+          "status": "WITNESS",
+          "work": 1492175,
+          "arm": "learned-demand",
+          "stats": {
+            "learned": 1,
+            "rounds": 2,
+            "forest": 2,
+            "binary": 2,
+            "best": 1,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 1198594,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 197126,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 71215,
+                "status": "WITNESS"
+              }
+            ],
+            "factored": 1,
+            "wideRoots": 0
+          }
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 1492175,
+          "arm": "learned-demand",
+          "stats": {
+            "learned": 1,
+            "rounds": 2,
+            "forest": 2,
+            "binary": 2,
+            "best": 1,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 1198594,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 197126,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 71215,
+                "status": "WITNESS"
+              }
+            ],
+            "factored": 1,
+            "wideRoots": 0
+          }
+        }
+      },
+      {
+        "n": 64,
+        "t": 0,
+        "m": 273,
+        "switch-acquire": {
+          "status": "WITNESS",
+          "work": 117845,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 29,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 113555,
+                "status": "WITNESS"
+              }
+            ]
+          }
+        },
+        "switch-factored": {
+          "status": "WITNESS",
+          "work": 117845,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 29,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 113555,
+                "status": "WITNESS"
+              }
+            ]
+          }
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 117845,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 29,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 113555,
+                "status": "WITNESS"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "n": 64,
+        "t": 1,
+        "m": 273,
+        "switch-acquire": {
+          "status": "WITNESS",
+          "work": 126392,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 39,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 122102,
+                "status": "WITNESS"
+              }
+            ]
+          }
+        },
+        "switch-factored": {
+          "status": "WITNESS",
+          "work": 126392,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 39,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 122102,
+                "status": "WITNESS"
+              }
+            ]
+          }
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 126392,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 39,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 122102,
+                "status": "WITNESS"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "n": 64,
+        "t": 2,
+        "m": 273,
+        "switch-acquire": {
+          "status": "WITNESS",
+          "work": 1683339,
+          "arm": "learned-demand",
+          "stats": {
+            "learned": 2,
+            "rounds": 3,
+            "forest": 3,
+            "binary": 3,
+            "best": 1,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 1198120,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 195836,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 143053,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 96974,
+                "status": "WITNESS"
+              }
+            ]
+          }
+        },
+        "switch-factored": {
+          "status": "UNKNOWN",
+          "work": 1999661,
+          "stats": {
+            "learned": 8,
+            "rounds": 11,
+            "forest": 10,
+            "binary": 11,
+            "best": 1,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 1198120,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 195748,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 142866,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 103553,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 74148,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 52044,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 35587,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 23102,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 13260,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 4109,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 3441,
+                "status": "UNKNOWN"
+              }
+            ],
+            "factored": 3,
+            "wideRoots": 0
+          }
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 1683879,
+          "arm": "learned-demand",
+          "stats": {
+            "learned": 2,
+            "rounds": 3,
+            "forest": 3,
+            "binary": 3,
+            "best": 1,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 1198120,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 195748,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 142873,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 96974,
+                "status": "WITNESS"
+              }
+            ],
+            "factored": 2,
+            "wideRoots": 0
+          }
+        }
+      },
+      {
+        "n": 64,
+        "t": 3,
+        "m": 273,
+        "switch-acquire": {
+          "status": "WITNESS",
+          "work": 133993,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 46,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 129703,
+                "status": "WITNESS"
+              }
+            ]
+          }
+        },
+        "switch-factored": {
+          "status": "WITNESS",
+          "work": 133993,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 46,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 129703,
+                "status": "WITNESS"
+              }
+            ]
+          }
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 133993,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 46,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 129703,
+                "status": "WITNESS"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "n": 96,
+        "t": 0,
+        "m": 409,
+        "switch-acquire": {
+          "status": "WITNESS",
+          "work": 276463,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 46,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 270037,
+                "status": "WITNESS"
+              }
+            ]
+          }
+        },
+        "switch-factored": {
+          "status": "WITNESS",
+          "work": 276463,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 46,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 270037,
+                "status": "WITNESS"
+              }
+            ]
+          }
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 276463,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 46,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 270037,
+                "status": "WITNESS"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "n": 96,
+        "t": 1,
+        "m": 409,
+        "switch-acquire": {
+          "status": "UNKNOWN",
+          "work": 1999262,
+          "stats": {
+            "learned": 4,
+            "rounds": 10,
+            "forest": 9,
+            "binary": 10,
+            "best": 1,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 1197184,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 193821,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 139771,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 99544,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 68987,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 46409,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 29433,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 17229,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 6059,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 0,
+                "status": "UNKNOWN"
+              }
+            ]
+          }
+        },
+        "switch-factored": {
+          "status": "UNKNOWN",
+          "work": 2000000,
+          "stats": {
+            "learned": 12,
+            "rounds": 10,
+            "forest": 9,
+            "binary": 9,
+            "best": 1,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 1197184,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 193699,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 139383,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 99235,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 69148,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 46555,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 29593,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 17271,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 6281,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 0,
+                "status": "UNKNOWN"
+              }
+            ],
+            "factored": 3,
+            "wideRoots": 0
+          }
+        },
+        "switch-factored-wide": {
+          "status": "UNKNOWN",
+          "work": 1999998,
+          "stats": {
+            "learned": 4,
+            "rounds": 10,
+            "forest": 9,
+            "binary": 9,
+            "best": 1,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 1197184,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 193699,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 139426,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 99286,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 68399,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 46003,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 29139,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 16998,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 6059,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 0,
+                "status": "UNKNOWN"
+              }
+            ],
+            "factored": 4,
+            "wideRoots": 0
+          }
+        }
+      },
+      {
+        "n": 96,
+        "t": 2,
+        "m": 409,
+        "switch-acquire": {
+          "status": "UNKNOWN",
+          "work": 2000000,
+          "stats": {
+            "learned": 5,
+            "rounds": 10,
+            "forest": 9,
+            "binary": 9,
+            "best": 1,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 1197184,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 194286,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 140399,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 99644,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 69150,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 46124,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 29391,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 16970,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 5933,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 0,
+                "status": "UNKNOWN"
+              }
+            ]
+          }
+        },
+        "switch-factored": {
+          "status": "UNKNOWN",
+          "work": 1999998,
+          "stats": {
+            "learned": 11,
+            "rounds": 10,
+            "forest": 9,
+            "binary": 9,
+            "best": 1,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 1197184,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 194286,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 140399,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 99522,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 68833,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 45837,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 28713,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 16322,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 6111,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 0,
+                "status": "UNKNOWN"
+              }
+            ],
+            "factored": 5,
+            "wideRoots": 0
+          }
+        },
+        "switch-factored-wide": {
+          "status": "UNKNOWN",
+          "work": 2000000,
+          "stats": {
+            "learned": 5,
+            "rounds": 10,
+            "forest": 9,
+            "binary": 9,
+            "best": 1,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 1197184,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 194286,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 140399,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 99522,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 68858,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 45830,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 29097,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 16600,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 5933,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 0,
+                "status": "UNKNOWN"
+              }
+            ],
+            "factored": 5,
+            "wideRoots": 0
+          }
+        }
+      },
+      {
+        "n": 96,
+        "t": 3,
+        "m": 409,
+        "switch-acquire": {
+          "status": "WITNESS",
+          "work": 529227,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 42,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 522801,
+                "status": "WITNESS"
+              }
+            ]
+          }
+        },
+        "switch-factored": {
+          "status": "WITNESS",
+          "work": 529227,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 42,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 522801,
+                "status": "WITNESS"
+              }
+            ]
+          }
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 529227,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 42,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 522801,
+                "status": "WITNESS"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

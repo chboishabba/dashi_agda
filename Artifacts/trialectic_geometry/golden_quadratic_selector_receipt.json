@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "sympy": "1.14.0",
+  "checks": {
+    "orthonormal_basis": 1,
+    "frame_operator_formula": 1,
+    "constant_trace": 1,
+    "isotropy_equation": 1,
+    "golden_isotropy": 2,
+    "golden_simplex_gram": 2,
+    "golden_reconstruction": 2,
+    "golden_equiangular_lines": 30,
+    "native_face_diagonal_anisotropy": 1,
+    "coordinate_axis_frame": 1,
+    "NV_axis_frame": 1,
+    "seven_line_weighted_isotropy": 1,
+    "thirteen_line_weighted_isotropy": 1,
+    "golden_macro_intertwining_scalar": 1,
+    "golden_polynomial_factor": 1
+  },
+  "total": 47,
+  "optimal_min_eigenvalue": "4/5",
+  "native_min_eigenvalue": "1/2",
+  "scope": "Finite exact quadratic observer, not physical energy or kernel acceptance."
+}

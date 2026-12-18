@@ -1,0 +1,82 @@
+{
+  "status": "RECEIVER_GAP_PRIOR_EVIDENCE_DISCRIMINATED",
+  "head_before": "12fc748b717ecd421739cc31e8f2ba067c84e79f",
+  "pins": {
+    "solar_finite_aperture_receipt_20261125.json": "8359d496e77c79bf057126a4c5518809039b174b",
+    "solar_aperture_current_budget_receipt_20261125.json": "0e209aa0603f46bec1a627b9702af1a23b5b7672",
+    "solar_finite_return_refinement_receipt_20261125.json": "c6135d949d21911ca668d59f64f1df705b902cd8",
+    "solar_metric_charge_weld_receipt_20261125.json": "6da6e105a421c79b740228f23fd625ee36559abc",
+    "solar_s2_distributed_port_receipt_20261125.json": "a30f55346d45126e93423af6dacb6b517dd2f735",
+    "xciv_loaded_admittance_receipt_20261125.json": "8dfc5eca58dda36c89f97db50de23213f9019a27",
+    "xcii_passive_fixed_source_receipt_20261125.json": "ce91e97529be5cdd25906a66508921cc5bd5c2fe"
+  },
+  "audit": {
+    "modal_refinement": {
+      "ideal_ratio_l2_over_l1": 0.19971012167693197,
+      "useful_ratio_l2_over_l1": 0.8830031012348856,
+      "scope": "paired original normalized unclamped cases; changes to exterior operator and trace, not basis-only change"
+    },
+    "finite_return": {
+      "load_increment": 8.510094134487975e-15,
+      "reported_return_heat": 8.510094134483996e-15,
+      "increment_minus_return_heat": 3.9790144059347835e-27,
+      "useful_relative_change": 2.1080929929327407e-13,
+      "last_over_first_useful": 0.8779984056920651,
+      "scope": "selected l1 finite-return versus original no-return case; different boundary, diagnostic only; not universal return penalty or physical resource"
+    },
+    "global_ledger_scale": {
+      "original_campaign_max": 2.0188885285765679e-13,
+      "selected_low_output": 4.656342227112109e-16,
+      "ratio": 433.5782101284026,
+      "finite_return_campaign_max": 1.0037137137056118e-15,
+      "scope": "campaign maximum across cases, not per-row error or error bound; neither establishes nor disproves selected output accuracy"
+    },
+    "distributed": {
+      "fine_edges": 6084,
+      "port_rank": 7,
+      "dc_pole_rank": 5,
+      "dc_cycle_nullity": 2,
+      "max_port_error": [
+        0.12586306483786364,
+        0.06119977000247026,
+        0.09604506855597496
+      ],
+      "scope": "Flat constant-metric finite reflecting box, distributed translated-chain surrogate, positive real Laplace line, no actual finite conductor, loaded original circuit, interval rounding, noncompact radiation, raw source data, CI or kernel"
+    },
+    "inner_boundary": {
+      "exact_series_rc_fraction": 0.7311975582596744,
+      "exact_magnetic_loss_fraction": 0.9788478151963477,
+      "scope": "separate prescribed inner pulse source, exact finite model; no exterior source coupling or physical hardware realization"
+    },
+    "metric_cycle": {
+      "baseline_useful": 0.0000036374856477035215,
+      "other_rows": [
+        {
+          "useful": 0.0000036374859083491186,
+          "net_without_recovery": -0.00001147303582512637
+        },
+        {
+          "useful": 0.000003637487646023052,
+          "net_without_recovery": -0.0001645577081041667
+        }
+      ],
+      "scope": "separate source boundary and prescribed metric change; no gravity funding"
+    }
+  },
+  "decision": {
+    "excluded_explanations_as_sole_universal_cause": [
+      "coordinate normalization",
+      "return heat in selected matched finite-return comparison",
+      "internal conversion efficiency alone"
+    ],
+    "not_identified": [
+      "same-carrier physical source impedance and conductor properties",
+      "per-row validated small-signal numerical accuracy",
+      "causal attribution of restricted ideal to realized work gap",
+      "physical terminal useful work"
+    ],
+    "physical_useful_upper": null,
+    "physical_admission": false
+  },
+  "execution": "connector arithmetic on prior executed receipts only; source-written extension; no new raw data/local solver/CI/kernel; no new fixture family"
+}

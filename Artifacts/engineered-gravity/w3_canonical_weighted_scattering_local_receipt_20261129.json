@@ -1,0 +1,37 @@
+{
+  "date": "2026-11-29",
+  "cut": "W3.7 canonical EH+GHY two-face symplectic interface and degenerate gravitational/material boundary scattering",
+  "scope": "Two exact committed-source-byte verified local SymPy scripts, not original full Einstein-Matter IBVP or full aggregate native runner",
+  "checks": [
+    {
+      "path": "scripts/check_tov_canonical_interface_energy_weld.py",
+      "result": "PASS",
+      "exit_code": 0,
+      "git_blob_sha1": "73434ffa7038f2e0670650a36607d7a9822ee455",
+      "source_sha256": "5832f9fa57ca90c98dcdbc2e5ec40e55a8912dc9532ccfcd0382a9ef4e65b30b",
+      "commit": "06451c5fd698064239c6c39645c4d22a6cfc6b06",
+      "scope": "exact 3D Lorentzian trace-reversed canonical momentum inverse, matched paired EH+GHY variations and symplectic cancellation; Israel scalar incoming nullspace and mismatched two-face negative control"
+    },
+    {
+      "path": "scripts/check_tov_weighted_interface_scattering_guard.py",
+      "result": "PASS",
+      "exit_code": 0,
+      "git_blob_sha1": "d3bf93a630c777615e59b926c8c9845edcfc6d60",
+      "source_sha256": "8846d08970c169971bf413be81940d98c18462234761650ab1958281c8ca546f",
+      "commit": "b22f2c3423a1b8d640e3a60e6ba70962b737a77c",
+      "scope": "exact 2-sector positive weighted scattering isometry and O(epsilon^-1/2) unweighted scalar gain with fixed mixing; bounded mixing condition O(sqrt(epsilon)), non-isometric injection negative control, mathematical comparator not physically derived interface"
+    }
+  ],
+  "acceptance": {
+    "complete_EH_GHY_corners": false,
+    "original_coupled_characteristic_boundary_matrix": false,
+    "unweighted_material_trace": false,
+    "full_nonlinear_Einstein_IBVP": false,
+    "physical_paid": false,
+    "full_dependency_suite": false,
+    "original_F8_native": false,
+    "CI": false
+  },
+  "negative_controls_declared": 40,
+  "unpaid_physical_obligations": 36
+}

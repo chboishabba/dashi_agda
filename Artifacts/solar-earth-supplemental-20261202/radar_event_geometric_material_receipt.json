@@ -1,0 +1,160 @@
+{
+  "status": "ORIGINAL_ROWS_JOINED_CANDIDATE_GEOMETRY_IGRF13",
+  "geometry": "WGS84 monostatic candidate; official EISCAT site coordinates, 30m from rounded Madrigal metadata; not exact antenna phase center",
+  "site_alternatives": [
+    {
+      "site": [
+        69.5863888888889,
+        19.2272222222222,
+        0.03
+      ],
+      "residual_m": {
+        "n": 5187,
+        "min": -259.1463237854441,
+        "median": -11.963222503425186,
+        "p95": 25.18067201872043,
+        "max": 25.943687071929844
+      },
+      "absolute_residual_m": {
+        "n": 5187,
+        "min": 1.391386905794434,
+        "median": 24.70529210039274,
+        "p95": 243.8818882067153,
+        "max": 259.1463237854441
+      }
+    },
+    {
+      "site": [
+        69.6,
+        19.2,
+        0.03
+      ],
+      "residual_m": {
+        "n": 5187,
+        "min": -259.26101768027365,
+        "median": -11.982531271485186,
+        "p95": 25.178315770787663,
+        "max": 25.941694821057126
+      },
+      "absolute_residual_m": {
+        "n": 5187,
+        "min": 1.4060174368353273,
+        "median": 24.70270431784627,
+        "p95": 243.99122415820784,
+        "max": 259.26101768027365
+      }
+    },
+    {
+      "site": [
+        69.58,
+        19.23,
+        0.086
+      ],
+      "residual_m": {
+        "n": 5187,
+        "min": -203.83184610409444,
+        "median": 43.932262813370926,
+        "p95": 81.16838791629277,
+        "max": 81.93331663002823
+      },
+      "absolute_residual_m": {
+        "n": 5187,
+        "min": 0.39204505321777106,
+        "median": 71.98358519229942,
+        "p95": 188.53244716433437,
+        "max": 203.83184610409444
+      }
+    }
+  ],
+  "source_coeff_blob": "9b362e0641b9f9b0c4ce7dd66e3619c2c6bc0449",
+  "source_rows": 5187,
+  "geometry_rows": 5187,
+  "density_rows": 2793,
+  "stats": {
+    "lat_deg": {
+      "n": 2793,
+      "min": 71.10369899744987,
+      "median": 72.38629972434371,
+      "p95": 74.5039477633427,
+      "max": 74.79648803508435
+    },
+    "lon_deg": {
+      "n": 2793,
+      "min": 19.036899408622077,
+      "median": 19.13850054951843,
+      "p95": 19.17987699558104,
+      "max": 19.182287856986086
+    },
+    "alt_km": {
+      "n": 2793,
+      "min": 101.5880172144598,
+      "median": 193.65635845537872,
+      "p95": 359.1048367965823,
+      "max": 383.3547692031534
+    },
+    "altitude_residual_m": {
+      "n": 2793,
+      "min": -56.9495468465675,
+      "median": 5.530015298688795,
+      "p95": 22.192671616622306,
+      "max": 22.922396335005146
+    },
+    "B_T": {
+      "n": 2793,
+      "min": 0.00004654828401287401,
+      "median": 0.00004985790409231412,
+      "p95": 0.000051455251512925546,
+      "max": 0.00005155347193454538
+    },
+    "pedersen_ceiling_nominal_S_m": {
+      "n": 2793,
+      "min": 0.000026054051280555426,
+      "median": 0.00021526604606225886,
+      "p95": 0.0005140490186458451,
+      "max": 0.0009621527525549328
+    },
+    "electron_plasma_frequency_Hz": {
+      "n": 2793,
+      "min": 781370.8937056435,
+      "median": 2315108.445501989,
+      "p95": 3639181.51673017,
+      "max": 4995760.478439901
+    },
+    "electron_cyclotron_Hz": {
+      "n": 2793,
+      "min": 1303002.369019417,
+      "median": 1395646.8755896697,
+      "p95": 1440360.6070910953,
+      "max": 1443110.0412489972
+    },
+    "conditional_ion_magnetization_Oplus": {
+      "n": 2793,
+      "min": 0.12238425481787328,
+      "median": 200.92310259588763,
+      "p95": 296.94877971281755,
+      "max": 297.6943736279654
+    },
+    "conditional_ion_magnetization_molecular32": {
+      "n": 2793,
+      "min": 0.06119212740893664,
+      "median": 100.46155129794381,
+      "p95": 148.47438985640878,
+      "max": 148.8471868139827
+    }
+  },
+  "hsa": {
+    "n": 5187,
+    "min": 1.5707963705062866,
+    "median": 1.5707963705062866,
+    "p95": 1.5707963705062866,
+    "max": 1.5707963705062866
+  },
+  "fit_codes": {
+    "0": 4970,
+    "1": 13,
+    "2": 42,
+    "3": 162
+  },
+  "caveat": "nominal pointwise collisional Pedersen ceiling under quasineutral singly charged plasma, main field only, not confidence bound; effective CO applied as illustrative species collision only; no physical admission, no quality cut",
+  "physical_admission": false
+}

@@ -1,0 +1,20 @@
+{
+  "scope": "Executed exact JS linked-call lowering and independent source referee over synthetic printed bodies only",
+  "source_blobs": {
+    "cfg_wire.js": "74ab3f1ae45f58f8cabdcab329bf0d85d5f21cd0",
+    "lower_kept_cfg.js": "dd614e0f4f25c5d55781716767a71246c2c2e60c",
+    "link_kept_calls.js": "db28f61498f99a81dc8a8fddbcc223e8fd81f72e",
+    "check_link_kept_calls.js": "02d5da3497618c128e4eafc2ea62e2317509afc0"
+  },
+  "execution": "Loaded exact fetched source modules into isolated V8 and executed exported check()",
+  "nested": 256,
+  "recursive": 256,
+  "refused": 9,
+  "functions": 3,
+  "callSites": 4,
+  "recursivePrefixFrames": 8,
+  "actual_blaze": false,
+  "native_widecfg": false,
+  "aggregate_cli": false,
+  "kernel": false
+}

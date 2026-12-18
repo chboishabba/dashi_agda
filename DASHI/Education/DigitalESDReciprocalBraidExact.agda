@@ -12,6 +12,7 @@ import DASHI.Interop.PNFHyperfabric369 as PNF369
 import DASHI.Cognition.PNF.MemoryFibre as Memory
 import DASHI.Cognition.PNF.LearningAlgebra as Learning
 import DASHI.Cognition.PNF.TraumaMemoryHypervoxelAuthorityBoundaryExact as Trauma
+import DASHI.Biology.EducationCorpusSourceRegistry as Sources
 import DASHI.Biology.RelationalQiBodyMemoryBridge as PatternMind
 import DASHI.Biology.Agriculture.SevenGenerationBNFBoundaryExact as Seven
 import DASHI.Culture.KimmererBraidTransferResidualBoundaryExact as Kimmerer
@@ -206,3 +207,9 @@ canonicalDigitalESDReciprocalBraid =
     false refl
     false refl
     false refl
+
+
+-- The reciprocal braid inherits the publication index from the existing
+-- Alice governance bridge, rather than duplicating the source registry.
+reciprocalBraidPublicationIndex : List Sources.PaperReference
+reciprocalBraidPublicationIndex = Alice.governanceCorpusPublicationIndex

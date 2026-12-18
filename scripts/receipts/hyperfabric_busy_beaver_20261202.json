@@ -1,0 +1,103 @@
+{
+  "status": "finite_JS_replay",
+  "kernelAccepted": false,
+  "rows": [
+    {
+      "n": 1,
+      "total": 25,
+      "reps": 15,
+      "kinds": {
+        "halt": 5,
+        "cycle": 0,
+        "ray": 2,
+        "total-table": 8,
+        "unresolved": 0
+      },
+      "raw": {
+        "halt": 5,
+        "cycle": 0,
+        "ray": 4,
+        "total-table": 16,
+        "unresolved": 0
+      },
+      "maxSteps": 1,
+      "maxOnes": 1,
+      "maxProof": 1,
+      "stepChampion": {
+        "table": [
+          4,
+          0
+        ],
+        "c": {
+          "kind": "halt",
+          "steps": 1,
+          "ones": 1
+        }
+      },
+      "onesChampion": {
+        "table": [
+          4,
+          0
+        ],
+        "c": {
+          "kind": "halt",
+          "steps": 1,
+          "ones": 1
+        }
+      },
+      "certified": true
+    },
+    {
+      "n": 2,
+      "total": 6561,
+      "reps": 3645,
+      "kinds": {
+        "halt": 947,
+        "cycle": 22,
+        "ray": 628,
+        "total-table": 2048,
+        "unresolved": 0
+      },
+      "raw": {
+        "halt": 1165,
+        "cycle": 44,
+        "ray": 1256,
+        "total-table": 4096,
+        "unresolved": 0
+      },
+      "maxSteps": 6,
+      "maxOnes": 4,
+      "maxProof": 5,
+      "stepChampion": {
+        "table": [
+          7,
+          8,
+          4,
+          1
+        ],
+        "c": {
+          "kind": "halt",
+          "steps": 6,
+          "ones": 2
+        }
+      },
+      "onesChampion": {
+        "table": [
+          7,
+          5,
+          1,
+          8
+        ],
+        "c": {
+          "kind": "halt",
+          "steps": 6,
+          "ones": 4
+        }
+      },
+      "certified": true
+    }
+  ],
+  "reflectionChecks": 2926,
+  "mutations": 5,
+  "capControl": "unresolved"
+}

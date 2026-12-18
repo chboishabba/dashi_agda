@@ -1,0 +1,22 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+actor "Original source and incumbent" as Source
+rectangle "Forward: two retained region witnesses" as Forward
+rectangle "Shared original conflict carrier\ncondition mixed owners" as Shared
+rectangle "Backward: complete matching-leaf bounds" as Back
+rectangle "Common exterior payment\nwhole-block loss + fixed-owner guard" as Charge
+rectangle "Exact residual original search\npositive witness or scoped refusal" as Result
+Source --> Forward
+Forward --> Shared
+Shared --> Back
+Back --> Charge : retain blocks and branch provenance
+Source --> Charge : original outside rows
+Charge --> Result : surviving admission
+Result --> Forward : positive reconstruction or stronger requirement
+note bottom of Charge
+Do not add marginal losses.
+Incomplete branches and unverified solver
+negatives cannot certify a full-source refusal.
+end note
+@enduml

@@ -1,0 +1,17 @@
+@startuml
+title Section101 - consumer and source constraints
+rectangle "Original rejecting execution" as T
+rectangle "Backward demanded symbols" as D
+rectangle "Local affine restrictions" as A
+rectangle "Original rank and sparse completion" as H
+rectangle "Original 3-CNF" as F
+rectangle "Deletion or weak backdoor discovery" as B
+rectangle "Section76 implication graph" as S
+rectangle "Verified original witness" as W
+T --> D
+D --> A : projected local transition
+A --> H : exact rank loss
+F --> B
+B --> S : binary residual
+S --> W : lift and verify
+@enduml

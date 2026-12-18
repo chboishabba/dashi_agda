@@ -1,0 +1,100 @@
+{
+  "status": "COARSE_STEELMEN_AND_MODEL_CONTRACT_AUDIT",
+  "head_before": "c3374fc8bbb75f4749811e786539f4898a6e5864",
+  "pins": {
+    "solar_ground_p1_receipt_20261125.json": "d37b38d7bbb5baf1d328e9d5f78bd1b4a13df6e0",
+    "solar_si_covariance_receipt_20261126.json": "44d7508f74010144217aa82077d1cf5df48b7e88",
+    "solar_finite_return_refinement_receipt_20261125.json": "c6135d949d21911ca668d59f64f1df705b902cd8",
+    "solar_earth_physical_boundary_decision_20261201.json": "f62e3918d2ac0fe22ad4a94c6f17119ac0759a11",
+    "solar_earth_joint_feasibility_gate_20261201.json": "b89b168fb5592f958be9cb811c3d0b480421f415",
+    "solar_material_exterior_weld_receipt_20261128.json": "31a1b4fcc3fd80a40ba9c8be168763896395ca66"
+  },
+  "model_reconciliation": {
+    "planar": "RMS incident amplitude 1 V/m for scale cancellation only; incident power density 0.7957747154594768 W/m² in surrogate, NOT natural observed amplitude. All output fractions refer to the upper boundary incident mode, not solar wind upstream.",
+    "spherical": {
+      "incident_global_modal_W": 1,
+      "states": [
+        "TE_x",
+        "TE_y",
+        "TM_x"
+      ],
+      "persistence": 0.9,
+      "block_seconds_for_switch_budget": 1,
+      "conditional_source_information": "previous state selects subspace; instantaneous within-subspace ideal matching assumed for both fixed and causal",
+      "expected_current_norm_limit_A": 0.001
+    },
+    "reference_admittance_S": 0.7957747154594768,
+    "angular_power_factor_S": 10,
+    "common_frequency_values_Hz": [
+      0.005,
+      0.05
+    ],
+    "reported_ratio": 30825.75250210855,
+    "planar_within_chart_spread": 931400.7114645552,
+    "spherical_reported_area_case_ratio": 999.9954362628287,
+    "refinement_relative_useful_changes": {
+      "denominator": "earlier order useful >1e-30, paired nonzero-source configurations; max and upper middle median",
+      "six_to_sixteen": {
+        "max": 0.2179044283132202,
+        "median": 0.10835175741747949
+      },
+      "sixteen_to_thirty": {
+        "max": 0.25077422654380965,
+        "median": 0.008228974949800127
+      },
+      "thirty_to_fortyeight": {
+        "max": 0.2723616374754584,
+        "median": 0.002148623776435876
+      }
+    },
+    "scope": "Ratios of reported numbers only; unmatched support, material, covariance, frequency, load and constraints; neither physical efficiency nor attribution."
+  },
+  "lanes": [
+    {
+      "id": "A",
+      "steelman": "Both conditional models are internally power normalized; re-express coordinate changes by congruence and compare only same physical source and boundary. Ideal load relaxations retain their distinct classes.",
+      "available": "same reference admittance, exact access projection donor, prior ledger checks, reported within-chart sensitivities",
+      "falsifier": "A coordinate-only change cannot change physical power; residual must be assigned to changed operator, support, covariance or resource set",
+      "next": "existing receipt consumer and matched-contract audit; no physical design optimization",
+      "status": "PARTIALLY_RECONCILED"
+    },
+    {
+      "id": "B",
+      "steelman": "Natural electromagnetic ground response independently measured; simultaneous calibrated E/H can identify local signed flux without inferring terminal work.",
+      "available": "published passive E/B observations, radar and retarded packet, Lin conditional boundary envelope",
+      "falsifier": "missing signed vector/time/area and return terms leave physical upper unidentified",
+      "next": "historical passive observation acquisition and uncertainty; no intervention",
+      "status": "PHYSICAL_RESPONSE_OBSERVED_UPPER_UNKNOWN"
+    },
+    {
+      "id": "C",
+      "steelman": "An already available naturally favourable state is a passive comparator; evaluate usefulness across observed histories rather than assuming control needed.",
+      "available": "conditional source and DC passive bounds, no-load baseline, prior source-off controls",
+      "falsifier": "rare high amplitudes not sustained energy; no arbitrary state availability or unmeasured output",
+      "next": "historical availability and persistence on observed passive field records, independently measured terminal evidence",
+      "status": "CONDITIONAL_ONLY"
+    },
+    {
+      "id": "D",
+      "steelman": "W0-W6 compared within their own independent source boundary, with optional active mechanisms not required for passive lanes.",
+      "available": "source-separation ledger, conditional W0 gradient null, W1 controller-only loss, W5 attained passive bound, prior W4 cost negative",
+      "falsifier": "internal transfer cannot add independent funding; conditional negative control not a global exclusion",
+      "next": "independent source and terminal evidence, no summation across incompatible events",
+      "status": "CONDITIONAL_DISCRIMINATORS_RECOVERED"
+    }
+  ],
+  "physical_useful_bound": {
+    "exterior_upper_J": null,
+    "other_input_upper_J": null,
+    "storage_release_upper_J": null,
+    "mandatory_loss_lower_J": 0,
+    "useful_lower_J": 0,
+    "useful_upper_J": null,
+    "status": "UNIDENTIFIED_UPPER",
+    "interpretation": "0 is a trivial nonnegative useful-work bound, not a measured zero. No finite upper identified from current observations; not physically infinite energy."
+  },
+  "physical_net": null,
+  "physical_admission": false,
+  "execution": "connector arithmetic and source inspection only; new consumer source-written; no new raw acquisition, local solver, CI or kernel",
+  "attribution": "User proposed Sun-Earth whole-system hypotheses; classical power normalization, port congruence and energy conservation are prior art; DASHI existing signed projection and ledger owners reused, no new JMD attribution."
+}

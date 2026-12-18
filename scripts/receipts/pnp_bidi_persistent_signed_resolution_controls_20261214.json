@@ -1,0 +1,20 @@
+{
+  "sourceHead": "eb7b78af4ba7a857d15e59b7b2952e88242405c7",
+  "implementation": "a6639fa997f050271c468d5c210af6e332799001",
+  "scope": "Code-mode JS; original exhaustive cover oracle, independent named resolution replay, source-global core checks, first-query cutoff; no native clock or universal C1.",
+  "tests": {
+    "sources": 300,
+    "queries": 1200,
+    "subsets": 683776,
+    "witness": 208,
+    "core": 992,
+    "global": 551,
+    "unknown": 0,
+    "seedCores": 435,
+    "learned": 434,
+    "resolutions": 1142,
+    "proofs": 300,
+    "globalChecks": 844,
+    "capChecks": 300
+  }
+}

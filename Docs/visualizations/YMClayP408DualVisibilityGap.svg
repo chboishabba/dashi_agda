@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 620" role="img" aria-labelledby="title desc">
+  <title id="title">P.408 dual visibility: the remaining same-witness weld</title>
+  <desc id="desc">The physical Wilson floor reaches the physical tangent energy. The P.408 receiver consumes a pseudoinverse feature energy. They become the same middle only when response factorization, feature metric identity, and adjoint-range membership are all proved on the original witness.</desc>
+  <style>
+    .bg { fill: #f7f5ef; }
+    .box { fill: #fffdf8; stroke: #2f4858; stroke-width: 3; rx: 18; }
+    .paid { stroke: #147d92; stroke-width: 7; fill: none; marker-end: url(#arrowPaid); }
+    .need { stroke: #b45f06; stroke-width: 7; fill: none; marker-end: url(#arrowNeed); }
+    .exact { stroke: #4a7c59; stroke-width: 5; fill: none; stroke-dasharray: 12 9; marker-end: url(#arrowExact); }
+    .title { font: 700 28px sans-serif; fill: #183642; }
+    .label { font: 700 22px sans-serif; fill: #183642; }
+    .body { font: 18px sans-serif; fill: #27343a; }
+    .small { font: 16px sans-serif; fill: #42545b; }
+    .warn { fill: #fff0d8; stroke: #b45f06; stroke-width: 2; rx: 12; }
+    .ok { fill: #dceff1; stroke: #147d92; stroke-width: 2; rx: 12; }
+  </style>
+  <defs>
+    <marker id="arrowPaid" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,0 L12,6 L0,12 Z" fill="#147d92"/></marker>
+    <marker id="arrowNeed" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,0 L12,6 L0,12 Z" fill="#b45f06"/></marker>
+    <marker id="arrowExact" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,0 L12,6 L0,12 Z" fill="#4a7c59"/></marker>
+  </defs>
+  <rect class="bg" width="1280" height="620"/>
+  <text class="title" x="640" y="46" text-anchor="middle">Same witness, two energies: what still has to meet</text>
+
+  <rect class="box" x="40" y="105" width="340" height="205"/>
+  <text class="label" x="210" y="145" text-anchor="middle">Forward: physical Wilson</text>
+  <text class="body" x="70" y="188">P.33 gives</text>
+  <text class="body" x="70" y="216">δ · (M + ε) ≤ hᵀ H h</text>
+  <text class="small" x="70" y="261">same transfer, physical tangent h</text>
+  <path class="paid" d="M380 207 C430 207 450 207 500 207"/>
+
+  <rect class="box" x="500" y="88" width="280" height="240"/>
+  <text class="label" x="640" y="130" text-anchor="middle">Required middle</text>
+  <text class="body" x="530" y="176">δ · (M + ε)</text>
+  <text class="body" x="530" y="206">≤ mᵀ C⁺ m</text>
+  <text class="small" x="530" y="252">the literal P.408</text>
+  <text class="small" x="530" y="277">same-witness Gram cost</text>
+  <path class="exact" d="M640 328 C640 366 640 375 640 413"/>
+
+  <rect class="box" x="900" y="105" width="340" height="205"/>
+  <text class="label" x="1070" y="145" text-anchor="middle">Backward: P.408 receiver</text>
+  <text class="body" x="930" y="188">accepts mᵀ C⁺ m</text>
+  <text class="body" x="930" y="216">and sends it to the</text>
+  <text class="body" x="930" y="244">terminal gap</text>
+  <path class="need" d="M780 207 C830 207 850 207 900 207"/>
+
+  <rect class="warn" x="105" y="398" width="1070" height="132"/>
+  <text class="label" x="640" y="436" text-anchor="middle">The three exact identities still needed on the original Wilson witness</text>
+  <text class="body" x="145" y="475">1. m = Lh (CSK10 response factors through the physical insertion)</text>
+  <text class="body" x="145" y="503">2. C = LLᵀ (P.408 feature metric is the same physical metric)</text>
+  <text class="body" x="710" y="475">3. h ∈ im(Lᵀ) (no invisible physical component)</text>
+  <text class="body" x="710" y="503">plus the literal moving-mark residual budget</text>
+
+  <rect class="ok" x="245" y="550" width="790" height="48"/>
+  <text class="body" x="640" y="581" text-anchor="middle">Finite KKT/pseudoinverse algebra proves the implication once these fields are inhabited.</text>
+</svg>

@@ -1,0 +1,23 @@
+{
+  "sourceHead": "75a61fff7957fc337627f22737a098fba1ef0d9e",
+  "implementation": "1a32c9869d495de23d0932a709f0d6094526ef98",
+  "scope": "Code-mode JS; independent plain-set closure, exhaustive original cover oracle, signed provenance and composed branch query tests. No C1 totality or native clock.",
+  "tests": {
+    "sources": 500,
+    "queries": 2000,
+    "subsets": 1482240,
+    "witness": 248,
+    "core": 1610,
+    "open": 142,
+    "unknown": 0,
+    "seedCores": 1079,
+    "compatibility": 1705,
+    "seedCompatibility": 0,
+    "strictClosure": 147,
+    "globalChecks": 1331,
+    "capChecks": 2000,
+    "composed": 2000,
+    "composedCore": 1610,
+    "composedWitness": 390
+  }
+}

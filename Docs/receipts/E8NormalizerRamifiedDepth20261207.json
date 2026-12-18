@@ -1,0 +1,134 @@
+{
+  "base": "c183afce4efcc3224e90d7b253081ebd56fa84ae",
+  "execution": "JS BigInt function body",
+  "receipt": {
+    "depth": 24,
+    "matrixChecks": 200,
+    "tailChecks": 1600,
+    "phaseChecks": 1600,
+    "dualRefinementChecks": 1600,
+    "nontrivialTwist": 20,
+    "actors": [
+      {
+        "name": "centralizer A",
+        "wordLength": 10,
+        "firstLayerAction": [
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            2,
+            0,
+            2,
+            1
+          ]
+        ]
+      },
+      {
+        "name": "centralizer B",
+        "wordLength": 28,
+        "firstLayerAction": [
+          [
+            1,
+            1,
+            0,
+            2
+          ],
+          [
+            2,
+            2,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            2,
+            1
+          ]
+        ]
+      },
+      {
+        "name": "w",
+        "wordLength": 80,
+        "firstLayerAction": [
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      {
+        "name": "normalizer",
+        "wordLength": 12,
+        "firstLayerAction": [
+          [
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            2,
+            2,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            2,
+            0
+          ],
+          [
+            1,
+            2,
+            1,
+            1
+          ]
+        ]
+      }
+    ]
+  }
+}

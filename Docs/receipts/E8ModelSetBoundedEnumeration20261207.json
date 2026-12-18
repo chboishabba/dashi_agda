@@ -1,0 +1,30 @@
+{
+  "donor": "363ca16a514749aacafc207f470f1126455a8ac6",
+  "origin": {
+    "nodes": 928,
+    "lattice": 241,
+    "physical": 1,
+    "interior": 1,
+    "boundary": 0,
+    "outside": 0
+  },
+  "shell": {
+    "nodes": 2578,
+    "lattice": 241,
+    "physical": 241,
+    "interior": 121,
+    "boundary": 0,
+    "outside": 120
+  },
+  "acceptedShell": 121,
+  "shifted": {
+    "nodes": 476,
+    "lattice": 80,
+    "physical": 1,
+    "interior": 1,
+    "boundary": 0,
+    "outside": 0
+  },
+  "limitControl": true,
+  "scope": "exact field bounded enumeration; no kernel acceptance"
+}

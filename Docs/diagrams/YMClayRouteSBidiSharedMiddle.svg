@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">Yang–Mills Route S: forward and backward edges meet at one shared middle</title>
+  <desc id="desc">A plain-language proof map. The forward Wilson edge supplies a same-carrier response weld, uniform localization, and a family tail. The backward OS edge supplies the same family tail and transfer-spectrum identification. Both meet at one indexed carrier. Three red gates remain unproved: uniform localization, same-family tail inhabitation, and OS transfer-spectrum identification.</desc>
+  <style>
+    .bg{fill:#f7fafc}.panel{fill:#fff;stroke:#243b53;stroke-width:2}.forward{fill:#e6fffa;stroke:#087f5b;stroke-width:3}.backward{fill:#ebf8ff;stroke:#1971c2;stroke-width:3}.middle{fill:#fff4e6;stroke:#d9480f;stroke-width:3}.gate{fill:#fff5f5;stroke:#c92a2a;stroke-width:2}.ok{fill:#ebfbee;stroke:#2b8a3e;stroke-width:2}.txt{font:19px sans-serif;fill:#102a43}.small{font:16px sans-serif;fill:#334e68}.head{font:700 25px sans-serif;fill:#102a43}.arrow{stroke:#334e68;stroke-width:3;fill:none;marker-end:url(#arrow)}.dash{stroke:#c92a2a;stroke-width:2;stroke-dasharray:8 7;fill:none}
+  </style>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L10,3 L0,6 z" fill="#334e68"/></marker></defs>
+  <rect class="bg" width="1200" height="760"/>
+  <text class="head" x="40" y="48">Route S bidi: one physical Wilson family, two terminal consumers</text>
+  <text class="small" x="40" y="78">Read left → right for the forward estimate; right → left for the OS contradiction. The middle must be the same object.</text>
+  <rect class="forward" x="40" y="130" width="300" height="280" rx="18"/>
+  <text class="head" x="65" y="170">Forward Wilson edge</text>
+  <text class="txt" x="65" y="215">• same-carrier response weld</text>
+  <text class="txt" x="65" y="255">• CMP116 localization</text>
+  <text class="txt" x="65" y="295">• cutoff-family tail</text>
+  <text class="small" x="65" y="350">Owner: original Wilson/R556</text>
+  <text class="small" x="65" y="378">plus the CMP116 source ABI</text>
+  <rect class="backward" x="860" y="130" width="300" height="280" rx="18"/>
+  <text class="head" x="885" y="170">Backward OS edge</text>
+  <text class="txt" x="885" y="215">• same-family tail</text>
+  <text class="txt" x="885" y="255">• same-H transfer semigroup</text>
+  <text class="txt" x="885" y="295">• Wilson matrix element</text>
+  <text class="txt" x="885" y="335">• physical spectrum completeness</text>
+  <text class="small" x="885" y="378">Owner: CMP119/H3</text>
+  <rect class="middle" x="380" y="115" width="440" height="330" rx="18"/>
+  <text class="head" x="405" y="155">Shared indexed middle</text>
+  <text class="txt" x="405" y="200">One carrier, one normalization, one time index</text>
+  <rect class="ok" x="405" y="225" width="390" height="48" rx="8"/><text class="txt" x="420" y="256">same-carrier expectation identity</text>
+  <rect class="gate" x="405" y="285" width="390" height="48" rx="8"/><text class="txt" x="420" y="316">uniform CMP116/Wilson localization  OPEN</text>
+  <rect class="gate" x="405" y="345" width="390" height="48" rx="8"/><text class="txt" x="420" y="376">same-family tail inhabitation  OPEN</text>
+  <rect class="gate" x="405" y="405" width="390" height="48" rx="8"/><text class="txt" x="420" y="436">OS transfer–spectrum ID  OPEN</text>
+  <path class="arrow" d="M340 270 H375"/><path class="arrow" d="M860 270 H825"/>
+  <path class="dash" d="M190 420 C300 520 900 520 1010 420"/>
+  <text class="small" x="385" y="505">The tail must be literally the same family on both edges; a second limit theorem is not enough.</text>
+  <rect class="panel" x="40" y="570" width="1120" height="130" rx="14"/>
+  <text class="head" x="65" y="610">Completion condition</text>
+  <text class="txt" x="65" y="650">Populate all three OPEN gates on the original Wilson witness, then the existing P.408 and H3 consumers compose.</text>
+  <text class="small" x="65" y="680">This diagram records the exact dependency boundary; it is not itself an analytic estimate or a Clay promotion.</text>
+</svg>
