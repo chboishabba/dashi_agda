@@ -60,13 +60,14 @@ data Paid {R : Set} (pot : R → Nat) : R → Nat → R → Set where
     Paid pot s d t → Paid pot r (c + d) t
 
 open import Data.Nat.Properties using (+-assoc)
+open import Relation.Binary.PropositionalEquality using (subst; sym)
 
 paidBudget : ∀ {R : Set} (pot : R → Nat) {r t c} →
   Paid pot r c t → c + pot t ≤ pot r
 paidBudget pot done = ≤-refl
-paidBudget pot (next {c = c} {d = d} hs rest)
-  rewrite +-assoc c d _ =
-  ≤-trans (+-mono-≤ ≤-refl (paidBudget pot rest)) hs
+paidBudget pot (next {s = s} {t = t} {c = c} {d = d} hs rest) =
+  let ih = +-mono-≤ (≤-refl {x = c}) (paidBudget pot rest) in
+  ≤-trans (subst (λ x → x ≤ c + pot s) (sym (+-assoc c d (pot t))) ih) hs
 
 
 ------------------------------------------------------------------------

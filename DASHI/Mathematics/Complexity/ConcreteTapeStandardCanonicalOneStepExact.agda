@@ -30,22 +30,21 @@ import DASHI.Mathematics.Complexity.StandardSingleTapeMachineExact as Standard
 import DASHI.Mathematics.Complexity.ConcreteTapeStandardOneStepExact as OneStep
 import DASHI.Mathematics.Complexity.ConcreteTapeStandardCanonicalProjectionExact as Canonical
 
-rightStandardConfigTransport :
-  ∀ {machine : Local.ConcreteTapeMachine}
-    {left left' right right' write : Local.Symbol machine}
-    {target : Local.State machine}
-    {prefix prefix' suffix suffix' : List (Local.Symbol machine)} →
+standardConfigTransport :
+  ∀ {State Symbol : Set}
+    {standardMachine : Standard.StandardSingleTapeMachine State Symbol}
+    {left left' right right' write : Symbol}
+    {target : State}
+    {prefix prefix' suffix suffix' : List Symbol} →
   left ≡ left' → prefix ≡ prefix' → right ≡ right' → suffix ≡ suffix' →
   Standard.standard-configuration
-    {State = Local.State machine} {Symbol = Local.Symbol machine}
-    {machine = Standard.standardControlOfConcrete machine}
+    {machine = standardMachine}
     (write ∷ left ∷ prefix) target right suffix
   ≡
   Standard.standard-configuration
-    {State = Local.State machine} {Symbol = Local.Symbol machine}
-    {machine = Standard.standardControlOfConcrete machine}
+    {machine = standardMachine}
     (write ∷ left' ∷ prefix') target right' suffix'
-rightStandardConfigTransport refl refl refl refl = refl
+standardConfigTransport refl refl refl refl = refl
 
 ------------------------------------------------------------------------
 -- The two proof-directed plain-symbol erasures are definitionally coherent.
@@ -689,7 +688,22 @@ canonicalProjectionAfterWellFormedConfigured-byWitness {machine = machine}
             {left = left} {right = right} {write = write} {target = target}
             (WF.prefixPlain (WF.wellFormedOccurrence wellFormed))
             (WF.suffixPlain (WF.wellFormedOccurrence wellFormed)))
-          (rightStandardConfigTransport {machine = machine}
+          (rightStandardConfigTransport
+            {standardMachine = Standard.standardControlOfConcrete machine}
+            {left = left}
+            {left' = Character.leftSymbol interior}
+            {right = right}
+            {right' = Character.rightSymbol interior}
+            {write = write}
+            {target = target}
+            {prefix = OneStep.farLeftSymbols
+              (WF.prefixPlain (WF.wellFormedOccurrence wellFormed))}
+            {prefix' = OneStep.farLeftSymbols
+              (Character.prefixPlain interior)}
+            {suffix = OneStep.plainSymbols
+              (WF.suffixPlain (WF.wellFormedOccurrence wellFormed))}
+            {suffix' = OneStep.plainSymbols
+              (Character.suffixPlain interior)}
             leftEq farLeftEq rightEq suffixSymbolsEq)))
 
 canonicalProjectionAfterWellFormedConfigured wellFormed afterUnique configured =
