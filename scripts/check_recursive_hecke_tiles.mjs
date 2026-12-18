@@ -94,6 +94,29 @@ function check(row, depth, previous, priorTau) {
   assert.equal(row.ogg, [5,11,71].includes(n-1));
 }
 
+// DASHI shared-index extension. Attribution and boundaries in GliderIndexTriangle.md.
+function checkBinding(row, depth, prior) {
+  const {epoch, labels, values, edge} = row.binding;
+  assert.equal(epoch, depth, 'wrong epoch');
+  const indices = [0,1,2,3];
+  assert.deepEqual([...edge].sort(), indices, 'nonbijective edge');
+  assert.deepEqual([...labels].sort(), [1,2,3,6], 'missing label');
+  const factors = new Map([[1,1],[2,7],[3,11],[6,49]]);
+  assert.deepEqual(values, labels.map(g => polynomial(row.place, factors.get(g))),
+    'false chart');
+  if (!depth) {
+    assert.deepEqual(edge, indices);
+    assert.deepEqual(labels, [1,2,3,6]);
+    return;
+  }
+  for (const i of indices) {
+    const j = edge[i];
+    assert.equal(prior.labels[i], labels[j], 'shared index changed');
+    assert.equal(polynomial(prior.values[i],row.multiplier), values[j],
+      'register transport failed');
+  }
+}
+
 function spawn(data) {
   return new Promise((resolve,reject) => {
     const worker = new Worker(new URL(import.meta.url), {workerData: data});
@@ -107,14 +130,15 @@ function spawn(data) {
   });
 }
 
-async function host({blocks, expected, key, depth, remaining, allow, previous, priorTau}) {
+async function host({blocks, expected, key, depth, remaining, allow, previous, priorTau, priorBinding}) {
   assert.ok(Number.isInteger(remaining) && remaining>0 && depth<4, 'depth exhausted');
   const [head, ...tail] = blocks;
   const {row, child, require} = open(head, expected, key);
   assert.ok(require.every(r => allow.includes(r)), 'denied capability');
   assert.ok(require.includes('compute'));
   check(row, depth, previous, priorTau);
-  const receipt = {n: row.n, tau: row.tau, cid: expected};
+  checkBinding(row, depth, priorBinding);
+  const receipt = {binding: row.binding, n: row.n, tau: row.tau, cid: expected};
   if (depth===3) {
     assert.equal(child, null);
     assert.equal(tail.length, 0);
@@ -123,14 +147,14 @@ async function host({blocks, expected, key, depth, remaining, allow, previous, p
   assert.ok(require.includes('spawn') && child && tail.length, 'missing child grant');
   const next = await spawn({blocks: tail, expected: child, key, depth: depth+1,
     remaining: remaining-1, allow: require.filter(r => depth<2 || r!=='spawn'),
-    priorTau: BigInt(row.tau), previous: row.place});
+    priorBinding: row.binding, priorTau: BigInt(row.tau), previous: row.place});
   return [receipt, ...next];
 }
 
 if (!isMainThread) {
   parentPort.postMessage(await host(workerData));
 } else {
-  const script = fileURLToPath(new URL('./check_hecke_glider_tiles.py', import.meta.url));
+  const script = fileURLToPath(new URL('./check_glider_index_triangle.py', import.meta.url));
   const rows = JSON.parse(execFileSync(process.env.PYTHON || 'python3', [script], {encoding:'utf8'}));
   const key = randomBytes(32);
   function pack(data) {
@@ -145,6 +169,10 @@ if (!isMainThread) {
   const result = await spawn(root);
   assert.deepEqual(result.map(r => r.n), stages);
   assert.deepEqual(result.map(r => r.cid), root.blocks.map(b => b.id));
+  for (let i=0; i<4; i++) {
+    const j = result.reduce((slot, item) => item.binding.edge[slot], i);
+    assert.equal(result[3].binding.labels[j], result[0].binding.labels[i]);
+  }
   const damaged = structuredClone(root);
   damaged.blocks[1].bytes[29] ^= 1;
   await assert.rejects(spawn(damaged), /CID mismatch/);
@@ -157,5 +185,24 @@ if (!isMainThread) {
   const missing = structuredClone(rows);
   missing[2].corrections = [];
   await assert.rejects(spawn(pack(missing)), /incorrect Hecke corrections/);
-  console.log('Validated recursive stages', result.map(r=>r.n), 'and six rejection tests');
+  const swap = structuredClone(rows);
+  // Swap two intermediate slots, then undo it on the next edge.
+  // This preserves both the terminal permutation and the token count.
+  const [a,b] = swap[1].binding.edge;
+  swap[1].binding.edge.splice(0,2,b,a);
+  const e = swap[2].binding.edge;
+  [e[a],e[b]] = [e[b],e[a]];
+  const end = data => [0,1,2,3].map(i => data.reduce((s,r)=>r.binding.edge[s],i));
+  assert.deepEqual(end(swap), end(rows));
+  await assert.rejects(spawn(pack(swap)), /shared index changed/);
+  const duplicate = structuredClone(rows);
+  duplicate[1].binding.edge[0] = duplicate[1].binding.edge[1];
+  await assert.rejects(spawn(pack(duplicate)), /nonbijective edge/);
+  const stale = structuredClone(rows);
+  stale[3].binding.epoch = 2;
+  await assert.rejects(spawn(pack(stale)), /wrong epoch/);
+  const falseChart = structuredClone(rows);
+  falseChart[2].binding.values[1] += 1;
+  await assert.rejects(spawn(pack(falseChart)), /false chart/);
+  console.log('Validated recursive stages', result.map(r=>r.n), 'and ten rejection tests');
 }
