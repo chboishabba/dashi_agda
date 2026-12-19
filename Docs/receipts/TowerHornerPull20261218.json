@@ -1,0 +1,87 @@
+{
+  "literal_prefix_checks": 2565,
+  "tower": {
+    "addresses": 387420489,
+    "field_count": "9^(9^9)",
+    "requested_digits": 3,
+    "pulled": 2,
+    "table": 729,
+    "base": 0,
+    "last_only_correct": 9,
+    "both_correct": 81,
+    "samples": 81
+  },
+  "incidence_cases": 140,
+  "dense": [
+    {
+      "n": 6,
+      "histories": 720,
+      "histories_per_suffix": 24,
+      "outputs": 30,
+      "table": 729,
+      "rounds": 17,
+      "input_edges": 36,
+      "attempts": 30,
+      "edge_visits": 840
+    },
+    {
+      "n": 8,
+      "histories": 40320,
+      "histories_per_suffix": 720,
+      "outputs": 56,
+      "table": 729,
+      "rounds": 18,
+      "input_edges": 64,
+      "attempts": 56,
+      "edge_visits": 4032
+    },
+    {
+      "n": 10,
+      "histories": 3628800,
+      "histories_per_suffix": 40320,
+      "outputs": 73,
+      "table": 729,
+      "rounds": 20,
+      "input_edges": 100,
+      "attempts": 90,
+      "edge_visits": 10956,
+      "duplicate": 17
+    },
+    {
+      "n": 12,
+      "histories": 479001600,
+      "histories_per_suffix": 3628800,
+      "outputs": 75,
+      "table": 729,
+      "rounds": 22,
+      "input_edges": 144,
+      "attempts": 132,
+      "edge_visits": 20528,
+      "duplicate": 57
+    },
+    {
+      "n": 16,
+      "histories": 20922789888000,
+      "histories_per_suffix": 87178291200,
+      "outputs": 79,
+      "table": 729,
+      "rounds": 24,
+      "input_edges": 256,
+      "attempts": 240,
+      "edge_visits": 53844,
+      "duplicate": 161
+    },
+    {
+      "n": 20,
+      "histories": 2432902008176640000,
+      "histories_per_suffix": 6402373705728000,
+      "outputs": 81,
+      "table": 729,
+      "rounds": 24,
+      "input_edges": 400,
+      "attempts": 380,
+      "edge_visits": 110094,
+      "duplicate": 299
+    }
+  ]
+}
