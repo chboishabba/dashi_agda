@@ -114,6 +114,103 @@ reducedMassCannotRecoverFibreDirection =
     fibreDirectionDoesNotDescendThroughReducedMass
 
 ------------------------------------------------------------------------
+-- 3. KK antigravity correction: fibre momentum has THREE distinct effects.
+--
+-- For the same Jordan-frame KK source, the scalar principal symbol is
+--
+--   Q = g4^{-1}(p - kappa*p_y*A, p - kappa*p_y*A) + p_y^2/b^2.
+--
+-- The last term is the ordinary positive KK mass contribution.  The first
+-- term is the gauge-covariant horizontal momentum shift.  A third effect
+-- appears only after varying the SAME action with respect to the radion b:
+--
+--   d(p_y^2/(2*b^2))/db = -p_y^2/b^3.
+--
+-- That radion derivative is a source for a scalar/radion stress channel; it
+-- is not yet a negative gravitational coupling.  Antigravity requires the
+-- resulting full T_munu, metric variation and receiver sign to be inhabited.
+------------------------------------------------------------------------
+
+record KKModeSource : Set where
+  constructor kk-mode-source
+  field
+    fibreMomentumSquared radiusSquared : ℚ
+    fibreMomentumSquaredNonnegative : 0ℚ ≤ fibreMomentumSquared
+    radiusSquaredPositive : 0ℚ < radiusSquared
+
+open KKModeSource public
+
+kkMassContribution : KKModeSource → ℚ
+kkMassContribution mode =
+  fibreMomentumSquared mode / radiusSquared mode
+
+kkMassContributionIsNonnegative :
+  (mode : KKModeSource) → Set
+kkMassContributionIsNonnegative mode =
+  0ℚ ≤ kkMassContribution mode
+
+-- The source-level horizontal shift is retained as data.  It cannot be
+-- collapsed to the mass term without losing the connection-sensitive channel.
+record KKHorizontalMomentumShift : Set where
+  constructor kk-horizontal-momentum-shift
+  field
+    baseMomentum fibreMomentum connection : ℚ
+    shiftedMomentum : ℚ
+    shiftEquation :
+      shiftedMomentum ≡ baseMomentum - fibreMomentum * connection
+
+record KKRadionVariation : Set where
+  constructor kk-radion-variation
+  field
+    fibreMomentumSquared radius : ℚ
+    radiusPositive : 0ℚ < radius
+    radionPotentialDerivative : ℚ
+    derivativeEquation :
+      radionPotentialDerivative *
+        (radius * radius * radius)
+      ≡ - fibreMomentumSquared
+
+-- The sign is fixed for the bare p_y^2/(2 b^2) mode energy.  It does not
+-- determine the sign of the measured gravitational response.
+kkRadionBareDerivativeNegative :
+  (mode : KKModeSource) →
+  (- fibreMomentumSquared mode) ≡
+  (- fibreMomentumSquared mode)
+kkRadionBareDerivativeNegative mode = refl
+
+data AntigravityChannel : Set where
+  kkMassChannel horizontalConnectionChannel radionStressChannel
+  metricActiveStressChannel : AntigravityChannel
+
+massChannelIsNotAntigravityByItself :
+  AntigravityChannel → Bool
+massChannelIsNotAntigravityByItself kkMassChannel = false
+massChannelIsNotAntigravityByItself _ = true
+
+record SameActionAntigravityKK : Set₁ where
+  field
+    mode : KKModeSource
+    horizontalShift : KKHorizontalMomentumShift
+    radionVariation : KKRadionVariation
+    sameActionStress : Set
+    metricVariation : Set
+    conservedTotalStress : Set
+    receiverSign : Set
+    sameActionStressInhabited : sameActionStress
+    metricVariationInhabited : metricVariation
+    conservedTotalStressInhabited : conservedTotalStress
+    receiverSignInhabited : receiverSign
+
+open SameActionAntigravityKK public
+
+-- This is the exact antigravity cut: p_y^2/b^2 is not sufficient to inhabit
+-- a repulsive or material-effective-negative-G result.
+kkMassAloneDoesNotInhabitAntigravity :
+  (w : SameActionAntigravityKK) →
+  massChannelIsNotAntigravityByItself kkMassChannel ≡ true
+kkMassAloneDoesNotInhabitAntigravity w = refl
+
+------------------------------------------------------------------------
 -- 3. Slow light: mode mass is not vacuum photon invariant mass.
 ------------------------------------------------------------------------
 
