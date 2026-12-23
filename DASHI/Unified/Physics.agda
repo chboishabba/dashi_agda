@@ -2022,6 +2022,13 @@ open CFrameNullKK public using
   ; fiveZeroIsNotLorentzCircleKK
   ; bulkSignalBeforeBranePhoton
   ; bulkReceiverResponseIsPositiveOneEighth
+  ; BulkRoute
+  ; ReceiverArrival
+  ; commonReceiverClock
+  ; receiverArrival
+  ; bulkRoutesUseIdenticalReceiverClock
+  ; bulkScalarReceiverNonDescent
+  ; bulkScalarArrivalDoesNotFactorThroughCommonClock
   ; NullKillingLift
   ; SameSourceDirectionalCoupling
   ; sameSourceCouplingBlocksCoarseFactorization
