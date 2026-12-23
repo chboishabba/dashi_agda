@@ -2034,4 +2034,14 @@ open CFrameNullKK public using
   ; sameSourceCouplingBlocksCoarseFactorization
   ; NullKKOSReceiverWeld
   ; nullKKOSReceiverBlocksSynchronizationQuotient
+  ; KKModeSource
+  ; kkMassContribution
+  ; kkMassContributionNonnegativeClaim
+  ; KKHorizontalMomentumShift
+  ; KKRadionVariation
+  ; kkRadionBareDerivativeNegative
+  ; AntigravityChannel
+  ; massChannelIsNotAntigravityByItself
+  ; SameActionAntigravityKK
+  ; kkMassAloneDoesNotInhabitAntigravity
   )
