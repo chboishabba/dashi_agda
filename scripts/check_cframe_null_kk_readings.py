@@ -27,6 +27,18 @@ def main() -> None:
     assert m2_plus == m2_minus
     assert n != -n
 
+    # KK/radion split: p_y contributes a positive reduced mass term,
+    # while the same bare mode energy has a radion derivative with the
+    # opposite algebraic sign.  Neither sign alone is an antigravity claim.
+    b, py = symbols("b py", positive=True)
+    kk_mass = simplify(py**2 / b**2)
+    kk_radion_derivative = simplify((kk_mass / 2).diff(b))
+    assert kk_mass > 0
+    assert kk_radion_derivative == -py**2 / b**3
+    p, kappa, A = symbols("p kappa A", real=True)
+    horizontal = simplify(p - kappa * py * A)
+    assert horizontal == p - kappa * py * A
+
     # Slow light / constrained mode: massive dispersion has group velocity
     # below c, but setting the mode mass to zero restores the vacuum branch.
     k, mode_mass = symbols("k mode_mass", positive=True)
