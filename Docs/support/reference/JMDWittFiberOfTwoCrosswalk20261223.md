@@ -26,19 +26,18 @@ Witt vectors, Teichmüller lifts, Verschiebung, or CRT.
 
 ## New implementation
 
-`DASHI/Algebra/JMDWittFiberOfTwoExact.agda` supplies the missing narrow bridge:
+`DASHI/Algebra/JMDWittShtukaFibrePullbackExact.agda` supplies the missing integrated bridge and is attached to `DASHI/EverythingTOESymmetryResolved369.agda`:
 
-1. canonical digits `0`, `1`, `2` and finite towers `DigitTower n`;
-2. the first-digit fibre constructor and its exact tail characterization;
-3. the explicit fibre `2 + 3W` at finite depth;
-4. the depth shift `shiftByThree`, with first digit `0`;
-5. the exact transition
-   `shiftByThree (fiberTwo x) = 0 ∷ 2 ∷ x`;
-6. the finite witnesses for `2`, `3`, and `6` at every depth.
+1. the existing `BT.neg`/`Base369.tri-high` interpretation of residue `2`;
+2. the existing `RecursivePhaseFibre` as the full observed fibre carrier;
+3. `pullTwoFibre`, which retains the hidden `Phase3` coordinate;
+4. exact projection and fibre-preservation proofs;
+5. the three explicit second-coordinate branches;
+6. the all-depth `twoFibrePath`, linked to the existing ternary tetration owner.
 
 ## Boundary
 
-This is a canonical finite digit/fibre interface. It does not assert the
+This is an integrated finite fibre/pullback consumer over the repository's existing carriers. It does not assert the
 universal property of p-typical Witt vectors, analytic \\(\mathbb Z_3\\)
 completeness, character-table extrusion, or a global CRT decomposition. Those
 remain separate obligations and cannot be inferred from the visualisation or
