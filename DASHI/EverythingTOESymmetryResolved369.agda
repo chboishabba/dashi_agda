@@ -1,6 +1,8 @@
 import DASHI.Unified.GovernedLegalWorkflowComplianceTOEExact as LegalCompliance
 module DASHI.EverythingTOESymmetryResolved369 where
 
+import DASHI.Algebra.JMDWittShtukaFibrePullbackExact
+
 import DASHI.Reasoning.QEFGCPEDProceduralRelayExact
 import DASHI.Reasoning.QEFGCPEDAntipodalFiveWeldExact
 import DASHI.Reasoning.QEFGCPEDConnectedTransportExact
@@ -11765,4 +11767,3 @@ import DASHI.Unified.Physics
 import DASHI.Reasoning.IndexedHistoryOverlapExact
 
 -- JMD-attributed Shtuka fibre consumer; underlying owners remain imported by that module.
-import DASHI.Algebra.JMDWittShtukaFibrePullbackExact
