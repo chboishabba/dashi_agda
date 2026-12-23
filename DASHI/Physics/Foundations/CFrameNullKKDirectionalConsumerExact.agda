@@ -25,7 +25,7 @@ open import Agda.Builtin.Bool using (Bool; true; false)
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import Agda.Builtin.Unit using (⊤; tt)
 open import Data.Empty using (⊥)
-open import Data.Rational.Base using (ℚ)
+open import Data.Rational.Base using (ℚ; 0ℚ; _≤_; _-_; _*_; _/_)
 
 import DASHI.Core.ConsumerDescentMinimalObserverExact as Descent
 import DASHI.Reasoning.ZetaRetainedPacketExact as Zeta
@@ -144,9 +144,9 @@ kkMassContribution : KKModeSource → ℚ
 kkMassContribution mode =
   fibreMomentumSquared mode / radiusSquared mode
 
-kkMassContributionIsNonnegative :
+kkMassContributionNonnegativeClaim :
   (mode : KKModeSource) → Set
-kkMassContributionIsNonnegative mode =
+kkMassContributionNonnegativeClaim mode =
   0ℚ ≤ kkMassContribution mode
 
 -- The source-level horizontal shift is retained as data.  It cannot be
