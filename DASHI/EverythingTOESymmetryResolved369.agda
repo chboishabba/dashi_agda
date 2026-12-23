@@ -11763,3 +11763,6 @@ import DASHI.Unified.Physics
 -- Chronological history/overlap specialization of original typed fabric
 -- and coherent resolution tower; source-written, kernel acceptance separate.
 import DASHI.Reasoning.IndexedHistoryOverlapExact
+
+-- JMD-attributed Shtuka fibre consumer; underlying owners remain imported by that module.
+import DASHI.Algebra.JMDWittShtukaFibrePullbackExact
