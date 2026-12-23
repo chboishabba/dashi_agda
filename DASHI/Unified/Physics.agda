@@ -1978,3 +1978,53 @@ yangMillsBalabanTerminalPromotionBlocked :
   BalabanTOE.terminalPromotion yangMillsBalabanRGTOESurface ≡ false
 yangMillsBalabanTerminalPromotionBlocked =
   BalabanTOE.terminalPromotionIsFalse yangMillsBalabanRGTOESurface
+
+
+------------------------------------------------------------------------
+-- C-frame / null-KK / directional receiver consumer.
+--
+-- Canonical owner tests Einstein synchrony, preferred-clock, invariant-cone,
+-- null-Killing KK, spacelike-KK, curved-brane bulk-null, Euclidean 5+0,
+-- slow-medium and Wick/OS readings without identifying their carriers.
+-- The physical same-source null-lift/OS/receiver record remains explicit.
+------------------------------------------------------------------------
+
+import DASHI.Physics.Foundations.CFrameNullKKDirectionalConsumerExact as CFrameNullKK
+
+open CFrameNullKK public using
+  ( NullOrientation
+  ; isotropicRoundtripTrace
+  ; directionalRecord
+  ; directionalPacketDoesNotDescendThroughIsotropicTrace
+  ; isotropicTraceCannotFactorDirectionalRecord
+  ; FibreMomentum
+  ; ReducedMassClass
+  ; reducedMass
+  ; fibreDirectionDoesNotDescendThroughReducedMass
+  ; reducedMassCannotRecoverFibreDirection
+  ; OpticalCarrier
+  ; PropagationClass
+  ; ModeMassClass
+  ; propagationClass
+  ; modeMassClass
+  ; underlyingVacuumPhotonMass
+  ; slowedPolaritonDoesNotMakeVacuumPhotonMassive
+  ; EmissionTrigger
+  ; emissive
+  ; nearVacuumCAloneDoesNotForceEmission
+  ; mediumPhaseThresholdCanProduceEmission
+  ; Reading
+  ; Verdict
+  ; testReading
+  ; nullKKReadingSurvivesAsCandidate
+  ; spacelikeKKReadingForbidsProjectedShortcut
+  ; bulkNullReadingUsesSameReceiverDiscriminator
+  ; fiveZeroIsNotLorentzCircleKK
+  ; bulkSignalBeforeBranePhoton
+  ; bulkReceiverResponseIsPositiveOneEighth
+  ; NullKillingLift
+  ; SameSourceDirectionalCoupling
+  ; sameSourceCouplingBlocksCoarseFactorization
+  ; NullKKOSReceiverWeld
+  ; nullKKOSReceiverBlocksSynchronizationQuotient
+  )
