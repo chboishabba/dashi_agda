@@ -17,10 +17,14 @@ Witt vectors, Teichmüller lifts, Verschiebung, or CRT.
 
 ## Existing owners reused
 
-- `DASHI/Foundations/TriadicFiniteQuotient.agda` owns the finite depth and
-  inverse-limit carrier pattern.
-- `DASHI/Algebra/TriadicFiniteArithmetic.agda` owns the existing balanced-trit
-  carry arithmetic.
+- `DASHI/Cognition/RecursiveFibreTower.agda` owns the recursive phase fibre,
+  projection, inverse-limit shape, and ternary tetration recurrence.
+- `DASHI/Cognition/Base369ZeroFibre.agda` owns the existing 3/6/9 common-base
+  fibre and balanced-trit projection.
+- `DASHI/Cognition/PhaseEnrichedTrit.agda` owns the finite three-phase hidden
+  coordinate above the observed trit.
+- The underlying finite quotient/carry owners remain `TriadicFiniteQuotient`
+  and `TriadicFiniteArithmetic`; they are not duplicated here.
 - `DASHI/Physics/Closure/ArithmeticCohomologyReceiptSurface.agda` remains a
   target-only receipt and is not promoted into a Witt construction.
 
