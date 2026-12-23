@@ -97,6 +97,39 @@ shiftByThree :
   DigitTower (suc n)
 shiftByThree xs = zeroDigit ∷ xs
 
+------------------------------------------------------------------------
+-- Numeric interpretation of the canonical digits.
+--
+-- This is the finite residue interpretation only.  It gives the prepend
+-- operation its exact arithmetic meaning without claiming a completed
+-- p-adic or universal Witt construction.
+
+digitValue : Digit → Nat
+digitValue zeroDigit = zero
+digitValue oneDigit = suc zero
+digitValue twoDigit = suc (suc zero)
+
+_+ⁿ_ : Nat → Nat → Nat
+zero +ⁿ y = y
+suc x +ⁿ y = suc (x +ⁿ y)
+
+_×ⁿ_ : Nat → Nat → Nat
+zero ×ⁿ y = zero
+suc x ×ⁿ y = y +ⁿ (x ×ⁿ y)
+
+towerValue : ∀ {n : Nat} → DigitTower n → Nat
+towerValue [] = zero
+towerValue (d ∷ ds) =
+  digitValue d +ⁿ (suc (suc (suc zero)) ×ⁿ towerValue ds)
+
+timesThree : Nat → Nat
+timesThree x = x +ⁿ (x +ⁿ (x +ⁿ zero))
+
+shiftByThreeValue :
+  ∀ {n : Nat} (xs : DigitTower n) →
+  towerValue (shiftByThree xs) ≡ timesThree (towerValue xs)
+shiftByThreeValue xs = refl
+
 shiftHasZeroFirstDigit :
   ∀ {n : Nat} (xs : DigitTower n) →
   FirstDigitFiber zeroDigit (shiftByThree xs)
