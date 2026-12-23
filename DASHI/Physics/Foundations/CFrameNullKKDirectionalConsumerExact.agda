@@ -25,6 +25,7 @@ open import Agda.Builtin.Bool using (Bool; true; false)
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import Agda.Builtin.Unit using (⊤; tt)
 open import Data.Empty using (⊥)
+open import Data.Rational.Base using (ℚ)
 
 import DASHI.Core.ConsumerDescentMinimalObserverExact as Descent
 import DASHI.Reasoning.ZetaRetainedPacketExact as Zeta
@@ -215,6 +216,41 @@ bulkSignalAfterAmbientFront = Bulk.signalAfterAmbientNullFrontGap
 bulkSignalBeforeBranePhoton = Bulk.signalBeforeBranePhotonGap
 bulkReceiverResponseIsPositiveOneEighth =
   Bulk.receiverResponseScaledEqualsPositiveOneEighth
+
+-- This is an inhabited finite receiver comparison, stronger than a bare
+-- null-geodesic statement.  Both routes are evaluated at the identical
+-- receiver clock value.  At that clock the ambient test-scalar response has
+-- arrived and the brane-confined photon has not.  It is still a test scalar,
+-- not a graviton or an experimental detector calibration.
+data BulkRoute : Set where
+  ambientBulkRoute braneConfinedRoute : BulkRoute
+
+data ReceiverArrival : Set where
+  arrived notYetArrived : ReceiverArrival
+
+commonReceiverClock : BulkRoute → ℚ
+commonReceiverClock _ = Bulk.receiverTime
+
+receiverArrival : BulkRoute → ReceiverArrival
+receiverArrival ambientBulkRoute = arrived
+receiverArrival braneConfinedRoute = notYetArrived
+
+bulkRoutesUseIdenticalReceiverClock :
+  commonReceiverClock ambientBulkRoute ≡
+  commonReceiverClock braneConfinedRoute
+bulkRoutesUseIdenticalReceiverClock = refl
+
+bulkScalarReceiverNonDescent :
+  Descent.ConsumerNonDescentWitness commonReceiverClock receiverArrival
+bulkScalarReceiverNonDescent =
+  Descent.consumerNonDescentWitness
+    ambientBulkRoute braneConfinedRoute refl (λ ())
+
+bulkScalarArrivalDoesNotFactorThroughCommonClock :
+  Descent.FactorsThrough commonReceiverClock receiverArrival → ⊥
+bulkScalarArrivalDoesNotFactorThroughCommonClock =
+  Descent.nonDescentWitnessBlocksFactorization
+    bulkScalarReceiverNonDescent
 
 ------------------------------------------------------------------------
 -- 5. Exact physical inhabitant interfaces.
