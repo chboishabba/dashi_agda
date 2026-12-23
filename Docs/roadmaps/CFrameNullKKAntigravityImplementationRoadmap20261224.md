@@ -47,7 +47,7 @@ External and historical KK, GR, OS/Wick, antigravity and bulk-shortcut mathemati
 
 - DASHI/Physics/Foundations/TSFVKKSelectedHorizontalMetricSchurExact.agda owns the finite KK horizontal/Schur identity.
 - DASHI/Physics/YangMills/YMClayLorentz31DirectionalKKHodgeExact.agda owns the selected source-level KK/YM continuation contract.
-- KSW668 owners own the curved-brane bulk-null geometry and receiver fixtures.
+- KSW668/Caldwell–Langlois owners own the AdS5 bulk, moving-brane, Israel and bulk-shortcut geometry; this remains attributed to the original source paper and repository owner.
 - DASHI/Reasoning/ZetaRetainedPacketExact.agda owns the retained C3/zeta packet and coarse/fine commuting square.
 - AntigravityStrongestConditionalTheoremExact.agda owns the conditional material-effective negative-G theorem.
 - CMP119AntigravityTraceVsActiveStressFirewallExact.agda owns the trace-versus-active-stress obstruction.
@@ -65,6 +65,7 @@ No current item promotes a measured preferred frame, a physical null-Killing fie
 | Fibre parity | +p_y and -p_y have equal reduced mass | Implemented |
 | Radion channel | Bare derivative -p_y^2/b^3 | Symbolically checked |
 | Direction packet | C3/zeta retained packet; round-trip closure does not erase fine direction | Reused |
+| AdS5 bulk/brane | Einstein+Lambda source, moving brane, induced cone and same-receiver bulk arrival | Existing exact/source-owned fixtures |
 | Bulk shortcut | Same-receiver bulk-null/brane-confined comparison | Existing exact fixtures |
 | Finite receiver | Ambient test-scalar response arrives at the same clock before brane photon | Implemented non-descent witness |
 | Antigravity firewall | Negative trace is not active stress; same-action stress and receiver required | Reused |
@@ -115,6 +116,55 @@ Remaining lemmas:
 Deliverable: an inhabited null-KK lift record, not a photon observer frame.
 
 Acceptance: same ambient metric/source object supplies G, xi, quotient and reduction; no independent labels.
+
+## Phase P0.3 — AdS bulk/brane embedding weld
+
+AdS is a critical concrete ambient realization, but it must not be silently identified with the compact KK circle. Its role is to provide an actual warped Lorentzian bulk and moving brane in which a bulk-null path can project to a slower brane-confined path.
+
+Existing owners:
+
+- scripts/ksw668_caldwell_langlois_original_eq19.py
+- scripts/ksw668_brane_bulk_shortcut_same_metric.py
+- DASHI/Physics/Gravity/KSW668BulkScalarReceiverRationalSliceExact.agda
+- Docs/physics/KSW668CrossProgrammeMaxCut.md
+- Docs/physics/KSW668BraneBulkLevinStringTSFVMaxCut20261115.md
+
+Already paid:
+
+- AdS5 Einstein-plus-cosmological-constant source equations and local Israel junction checks;
+- induced 3+1 brane metric/cone from the selected embedding;
+- bulk null chord versus brane-confined null path;
+- same receiver proper-time ordering;
+- exact finite test-scalar front/response witness.
+
+AdS does not yet pay:
+
+- a compact null-Killing fibre or identification of the AdS radial direction with p_y;
+- a stabilized radion with the same matter/controller action;
+- a physical tensor Green function and graviton detector response;
+- calibrated physical units, source emission and full boundary conditions;
+- antigravity or negative-G sign.
+
+Remaining lemmas:
+
+- ads5SourceAndIsraelSameMetric
+  - Bind the selected AdS5 metric, moving brane and Israel source as one source object.
+- adsInduced31Cone
+  - Derive the selected brane cone from the same embedding and clock.
+- adsBulkNullFrontBeforeBranePhoton
+  - Preserve the exact common-receiver causal ordering.
+- adsReceiverProperTimeInvariant
+  - Express the comparison using receiver proper time, not remote synchronization.
+- adsRadialDirectionIsNotAutomaticallyKKFibre
+  - Keep AdS radial geometry distinct from a compact KK p_y sector.
+- adsRetardedTensorGreenFunctionNonzero
+  - Upgrade the test-scalar front to an actual tensor/source transfer.
+- adsToKKModeCoupling
+  - Supply, rather than assume, the map from the selected AdS carrier to the KK mode/radion record.
+
+Deliverable: an AdS-backed ambient null carrier and induced brane receiver that can consume the P0.1 mode shell without conflating bulk radial propagation, compact fibre momentum and ordinary brane light.
+
+Acceptance: same metric, source, brane embedding and receiver clock; no path-only promotion. A null geodesic is a geometric prerequisite, not a detector result.
 
 ## Phase P1 — same-action radion and antigravity weld
 
@@ -223,11 +273,13 @@ Only after P0-P4:
 ## Priority order
 
 1. Complete P0.1 mode shell and attach the existing KK Schur identities.
-2. Locate or construct the actual null-Killing quotient owner.
-3. Derive same-action radion stress and active-stress control.
-4. Upgrade the finite scalar receiver witness to a physical tensor/source transfer.
-5. Add the directional Light Compass consumer.
-6. Weld Wick/OS only after the same physical source and receiver exist.
-7. Treat universal antigravity promotion as the final, not initial, gate.
+2. Bind that shell to the existing AdS5/moving-brane source without identifying AdS radial motion with compact p_y.
+3. Use the AdS same-receiver proper-time construction as the ambient propagation consumer.
+4. Locate or construct the actual null-Killing quotient owner.
+5. Derive same-action radion stress and active-stress control.
+6. Upgrade the finite scalar receiver witness to a physical tensor/source transfer.
+7. Add the directional Light Compass consumer.
+8. Weld Wick/OS only after the same physical source and receiver exist.
+9. Treat universal antigravity promotion as the final, not initial, gate.
 
 The highest-alpha implementation is therefore the null-KK mode/radion/receiver weld, not another generic discussion of soft photons, metamaterials or photon rest frames.
