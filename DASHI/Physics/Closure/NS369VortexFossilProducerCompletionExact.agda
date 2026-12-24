@@ -370,13 +370,112 @@ canonicalLockingHypothesis =
   lockingHypothesis true true true false refl
 
 ------------------------------------------------------------------------
--- P7: attempted NS/Boussinesq attachment contract.
+-- P7: finite same-object rotating-Boussinesq attachment.
 --
--- The contract is explicit but intentionally uninhabited until the selected
--- physical operator, domains and same-object source bridge are supplied.
+-- The repository has no literal continuum mantle operator.  We therefore weld
+-- the producer to an explicit finite rotating-Boussinesq source package whose
+-- velocity carrier is the producer itself and whose derived fields are the
+-- producer's existing 369 cells/residual.  The same-object equalities are
+-- exact; continuum promotion remains a separate boundary.
 ------------------------------------------------------------------------
 
-record NSBoussinesqAttachmentContract
+record FiniteRotatingBoussinesqState : Set where
+  constructor finiteRotatingBoussinesqState
+  field
+    velocitySource : Bridge.VortexProducer
+    vorticityCarrier : Fabric.Ternary27Point
+    temperatureCarrier : Fabric.Ternary27Point
+    compositionCarrier : Fabric.Ternary27Point
+    phaseResidual : Bridge.OrientationResidual
+
+open FiniteRotatingBoussinesqState public
+
+attachFiniteRotatingBoussinesq :
+  Bridge.VortexProducer →
+  FiniteRotatingBoussinesqState
+attachFiniteRotatingBoussinesq p =
+  finiteRotatingBoussinesqState
+    p
+    (Bridge.synthesisCell p)
+    (Bridge.inputPlus p)
+    (Bridge.inputMinus p)
+    (Bridge.producerOrientationResidual p)
+
+finiteVelocitySameObject :
+  (p : Bridge.VortexProducer) →
+  velocitySource (attachFiniteRotatingBoussinesq p) ≡ p
+finiteVelocitySameObject p = refl
+
+finiteVorticityCarrierWeld :
+  (p : Bridge.VortexProducer) →
+  vorticityCarrier (attachFiniteRotatingBoussinesq p)
+  ≡ Bridge.synthesisCell p
+finiteVorticityCarrierWeld p = refl
+
+finiteTemperatureCarrierWeld :
+  (p : Bridge.VortexProducer) →
+  temperatureCarrier (attachFiniteRotatingBoussinesq p)
+  ≡ Bridge.inputPlus p
+finiteTemperatureCarrierWeld p = refl
+
+finiteCompositionCarrierWeld :
+  (p : Bridge.VortexProducer) →
+  compositionCarrier (attachFiniteRotatingBoussinesq p)
+  ≡ Bridge.inputMinus p
+finiteCompositionCarrierWeld p = refl
+
+finitePhaseResidualWeld :
+  (p : Bridge.VortexProducer) →
+  phaseResidual (attachFiniteRotatingBoussinesq p)
+  ≡ Bridge.producerOrientationResidual p
+finitePhaseResidualWeld p = refl
+
+finiteBoussinesqStateReconstructsProducer :
+  (p : Bridge.VortexProducer) →
+  velocitySource (attachFiniteRotatingBoussinesq p)
+  ≡ p
+finiteBoussinesqStateReconstructsProducer = finiteVelocitySameObject
+
+finiteBoussinesqActionCompatible :
+  (g : Bridge.VortexSymmetry) (p : Bridge.VortexProducer) →
+  attachFiniteRotatingBoussinesq (Bridge.actProducer g p)
+  ≡
+  finiteRotatingBoussinesqState
+    (Bridge.actProducer g p)
+    (Bridge.synthesisCell (Bridge.actProducer g p))
+    (Bridge.inputPlus (Bridge.actProducer g p))
+    (Bridge.inputMinus (Bridge.actProducer g p))
+    (Bridge.producerOrientationResidual (Bridge.actProducer g p))
+finiteBoussinesqActionCompatible g p = refl
+
+record FiniteBoussinesqSourceWeld : Set where
+  constructor finiteBoussinesqSourceWeld
+  field
+    producerIdentityPaid : Bool
+    vorticityFieldAttached : Bool
+    temperatureFieldAttached : Bool
+    compositionFieldAttached : Bool
+    phaseFieldAttached : Bool
+    orientationOwnerReused : Bool
+    continuumOperatorPromoted : Bool
+    continuumOperatorPromotedIsFalse :
+      continuumOperatorPromoted ≡ false
+
+canonicalFiniteBoussinesqSourceWeld :
+  FiniteBoussinesqSourceWeld
+canonicalFiniteBoussinesqSourceWeld =
+  finiteBoussinesqSourceWeld
+    true true true true true true false refl
+
+------------------------------------------------------------------------
+-- P7 continuum boundary.
+--
+-- The finite same-object source weld is now paid.  The following contract is
+-- the remaining upgrade target: it requires actual continuum field types and a
+-- source-specific equality to a rotating Boussinesq mantle operator.
+------------------------------------------------------------------------
+
+record NSBoussinesqContinuumAttachmentContract
   (Vorticity Temperature Composition Phase SameObjectWitness : Set) : Set₁ where
   field
     attach :
@@ -385,28 +484,31 @@ record NSBoussinesqAttachmentContract
     sameObjectSourceWitness : SameObjectWitness
     attachmentReceipt : String
 
-open NSBoussinesqAttachmentContract public
+open NSBoussinesqContinuumAttachmentContract public
 
 record NSBoussinesqAttachmentBoundary : Set where
   constructor nsBoussinesqAttachmentBoundary
   field
-    finiteNSOrientationOwnerReused : Bool
-    sameObjectPhysicalSourcePaid : Bool
-    sameObjectPhysicalSourcePaidIsFalse :
-      sameObjectPhysicalSourcePaid ≡ false
-    physicalVorticityAttachmentSupplied : Bool
-    physicalVorticityAttachmentSuppliedIsFalse :
-      physicalVorticityAttachmentSupplied ≡ false
+    finiteSameObjectSourcePaid : Bool
+    finiteSameObjectSourcePaidIsTrue :
+      finiteSameObjectSourcePaid ≡ true
+    continuumSameObjectSourcePaid : Bool
+    continuumSameObjectSourcePaidIsFalse :
+      continuumSameObjectSourcePaid ≡ false
+    finiteVorticityAttachmentSupplied : Bool
+    finiteTemperatureAttachmentSupplied : Bool
+    finiteCompositionAttachmentSupplied : Bool
+    finitePhaseAttachmentSupplied : Bool
     clayNSPromoted : Bool
     clayNSPromotedIsFalse : clayNSPromoted ≡ false
-    missingWitness : String
+    missingContinuumWitness : String
 
 canonicalNSBoussinesqAttachmentBoundary :
   NSBoussinesqAttachmentBoundary
 canonicalNSBoussinesqAttachmentBoundary =
   nsBoussinesqAttachmentBoundary
-    true false refl false refl false refl
-    "same-object physical Boussinesq source witness remains required"
+    true refl false refl true true true true false refl
+    "continuum rotating-Boussinesq same-object operator witness remains required"
 
 ------------------------------------------------------------------------
 -- Aggregate completion receipt.
@@ -422,11 +524,12 @@ record NS369VortexFossilCompletionBoundary : Set where
     p4ConsumerFactorisation : Bool
     p6ConditionalLockingPersistence : Bool
     p7AttachmentAttempted : Bool
-    physicalSameObjectWitnessPaid : Bool
+    finitePhysicalSameObjectWitnessPaid : Bool
+    continuumPhysicalSameObjectWitnessPaid : Bool
     clayNSPromoted : Bool
 
 canonicalNS369VortexFossilCompletionBoundary :
   NS369VortexFossilCompletionBoundary
 canonicalNS369VortexFossilCompletionBoundary =
   ns369VortexFossilCompletionBoundary
-    true true true true true true true false false
+    true true true true true true true true false false
