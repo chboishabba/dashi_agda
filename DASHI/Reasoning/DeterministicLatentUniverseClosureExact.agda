@@ -51,13 +51,14 @@ latentTrajectoryUnique C f f0 fs (suc n) =
 deterministicLatentEvolution :
   (C : LatentCarrier) →
   (f g : Nat → State C) →
-  f zero ≡ g zero →
+  f zero ≡ initial C →
+  g zero ≡ initial C →
   ((n : Nat) → f (suc n) ≡ next C (f n)) →
   ((n : Nat) → g (suc n) ≡ next C (g n)) →
   (n : Nat) → f n ≡ g n
-deterministicLatentEvolution C f g fg fs gs n =
-  trans (latentTrajectoryUnique C f refl fs n)
-    (sym (latentTrajectoryUnique C g refl gs n))
+deterministicLatentEvolution C f g f0 g0 fs gs n =
+  trans (latentTrajectoryUnique C f f0 fs n)
+    (sym (latentTrajectoryUnique C g g0 gs n))
 
 record CarrierCoverageReceipt (C : LatentCarrier) : Set₁ where
   constructor carrierCoverageReceipt
@@ -74,7 +75,8 @@ record DeterministicLatentUniverseClosure : Set₁ where
     coverage : CarrierCoverageReceipt carrier
     uniqueTrajectories :
       (f g : Nat → State carrier) →
-      f zero ≡ g zero →
+      f zero ≡ initial carrier →
+      g zero ≡ initial carrier →
       ((n : Nat) → f (suc n) ≡ next carrier (f n)) →
       ((n : Nat) → g (suc n) ≡ next carrier (g n)) →
       (n : Nat) → f n ≡ g n
@@ -226,8 +228,21 @@ record FusedObservation
       (s : State C) → firstProjection (fusedObserve s) ≡ observe O₁ s
     secondProjectionCorrect :
       (s : State C) → secondProjection (fusedObserve s) ≡ observe O₂ s
+    fusedReconstruct :
+      Surface O₁ → Surface O₂ → fusedSurface
+    fusedObserveCorrect :
+      (s : State C) →
+      fusedObserve s ≡ fusedReconstruct (observe O₁ s) (observe O₂ s)
 
 open FusedObservation public
+
+cong₂ :
+  {A B C : Set} →
+  (f : A → B → C) →
+  {x x' : A} → x ≡ x' →
+  {y y' : B} → y ≡ y' →
+  f x y ≡ f x' y'
+cong₂ f refl refl = refl
 
 fusionNarrowsObservationQuotient :
   {C : LatentCarrier} {O₁ O₂ : ObservationMap C} →
@@ -275,7 +290,10 @@ fusionStillManyToOneWhenResidualMissing :
   SharedObservationCollision C O₁ O₂ →
   FusedObservationWitness C O₁ O₂ F
 fusionStillManyToOneWhenResidualMissing F X =
-  fusedObservationWitness X refl
+  fusedObservationWitness X
+    (trans (fusedObserveCorrect F (left₂ X))
+      (trans (cong₂ (fusedReconstruct F) (firstSame X) (secondSame X))
+        (sym (fusedObserveCorrect F (right₂ X)))))
 
 record JointLatentRecovery
     (C : LatentCarrier) (O₁ O₂ : ObservationMap C)
@@ -317,8 +335,9 @@ legacyScienceBoundary = Legacy.canonicalMultiObserverScienceBoundary
 
 finiteHistoryHiddenWitness :
   History.hiddenHistory History.chooseMinusBoundary
-  ≡ History.hiddenHistory History.chooseMinusBoundary
-finiteHistoryHiddenWitness = refl
+  ≡ History.hiddenHistory History.choosePlusBoundary → ⊥
+finiteHistoryHiddenWitness =
+  History.futureBoundaryCanChangeHiddenHistory
 
 consumerDescentOwnerRetained :
   (Descent.ConsumerSufficient (λ (x : Nat) → x) (λ x → x))
