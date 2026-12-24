@@ -56,18 +56,18 @@ actPointInvolution horizontalReflection = Signed.flipYInvolutive
 actPointInvolution antipodalInvolution =
   Orbit.strictAntipodeTripleInvolutive
 
-data OrientationResidual : Set where
-  directOrientation counterOrientation : OrientationResidual
+OrientationResidual : Set
+OrientationResidual = Residual.Orientation2
 
 flipOrientation : OrientationResidual → OrientationResidual
-flipOrientation directOrientation = counterOrientation
-flipOrientation counterOrientation = directOrientation
+flipOrientation Residual.direct = Residual.counter
+flipOrientation Residual.counter = Residual.direct
 
 flipOrientationInvolutive :
   (r : OrientationResidual) →
   flipOrientation (flipOrientation r) ≡ r
-flipOrientationInvolutive directOrientation = refl
-flipOrientationInvolutive counterOrientation = refl
+flipOrientationInvolutive Residual.direct = refl
+flipOrientationInvolutive Residual.counter = refl
 
 record RelationalResidual : Set where
   constructor relationalResidual
