@@ -663,3 +663,5 @@ import DASHI.Physics.Closure.NSTriadKNR650PhysicalReserveFeasibilityRound825Exac
 import DASHI.Physics.Closure.NS369VortexFossilAnalyticalFalsificationExact
 
 import DASHI.Physics.Closure.NS369VortexFossilContinuumReceiptExact
+
+import DASHI.Physics.Closure.NS369VortexFossilTidalRotatingBoussinesqContractExact
