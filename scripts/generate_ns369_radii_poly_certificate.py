@@ -84,6 +84,7 @@ def synthetic_linear_certificate() -> dict[str, Any]:
     i1_center = Fraction(1)
     i2_center = Fraction(-1)
     i3_center = Fraction(1)
+    xbar_norm = Fraction(1)
     i1_norm = Fraction(1, 10)
     i2_norm = Fraction(1, 10)
     helicity_constant = Fraction(1, 10)
@@ -91,7 +92,7 @@ def synthetic_linear_certificate() -> dict[str, Any]:
     i1_error = i1_norm * radius
     i2_error = i2_norm * radius
     i3_error = helicity_constant * (
-        2 * abs(i3_center) * radius + radius * radius
+        2 * xbar_norm * radius + radius * radius
     )
 
     channels = [
@@ -178,6 +179,7 @@ def synthetic_linear_certificate() -> dict[str, Any]:
             "I1_center": q(i1_center),
             "I2_center": q(i2_center),
             "I3_center": q(i3_center),
+            "xbar_norm": q(xbar_norm),
             "thresholds": {
                 "tau1": q(Fraction(1, 2)),
                 "tau2": q(Fraction(1, 2)),
@@ -214,6 +216,64 @@ def synthetic_linear_certificate() -> dict[str, Any]:
     }
 
 
+def _agda_rational(value: Fraction) -> str:
+    value = Fraction(value)
+    if value == 0:
+        return "0ℚ"
+    magnitude = f"(+ {abs(value.numerator)}) / {value.denominator}"
+    if value < 0:
+        return f"(0ℚ - {magnitude})"
+    return magnitude
+
+
+def emit_agda_adapter(certificate: dict[str, Any], module_name: str) -> str:
+    """Emit exact RadiiPolyInput data plus a reducible input-check theorem.
+
+    The proof-carrying strict inequalities and channel interval proofs remain
+    separate fields in the Agda certificate.  This adapter deliberately emits
+    the data and the decidable input check; it never inserts postulates.
+    """
+    values = certificate["radii_poly_input"]
+    cutoffs = values["cutoffs"]
+
+    def fraction_from_json(value: dict[str, Any]) -> Fraction:
+        return Fraction(value["numerator"], value["denominator"])
+
+    thresholds = values["thresholds"]
+    return f"""module {module_name} where
+
+open import Agda.Builtin.Bool using (Bool; true)
+open import Agda.Builtin.Equality using (_≡_; refl)
+open import Data.Rational using (ℚ; 0ℚ; _-_; _/_)
+open import Data.Integer.Base using (+_)
+import DASHI.Physics.Closure.NS369VortexFossilRadiiPolyCertificateExact as C
+
+syntheticRadiiPolyInput : C.RadiiPolyInput
+syntheticRadiiPolyInput =
+  C.radiiPolyInput
+    {cutoffs["K"]} {cutoffs["L"]} {cutoffs["N"]}
+    {_agda_rational(fraction_from_json(values["nu"]))}
+    {_agda_rational(fraction_from_json(values["Y0"]))}
+    {_agda_rational(fraction_from_json(values["Z0"]))}
+    {_agda_rational(fraction_from_json(values["Z1"]))}
+    {_agda_rational(fraction_from_json(values["Z2"]))}
+    {_agda_rational(fraction_from_json(values["r0"]))}
+    {_agda_rational(fraction_from_json(values["I1_dual_norm"]))}
+    {_agda_rational(fraction_from_json(values["I2_dual_norm"]))}
+    {_agda_rational(fraction_from_json(values["helicity_constant"]))}
+    {_agda_rational(fraction_from_json(values["I1_center"]))}
+    {_agda_rational(fraction_from_json(values["I2_center"]))}
+    {_agda_rational(fraction_from_json(values["I3_center"]))}
+    {_agda_rational(fraction_from_json(values["xbar_norm"]))}
+    {_agda_rational(fraction_from_json(thresholds["tau1"]))}
+    {_agda_rational(fraction_from_json(thresholds["tau2"]))}
+    {_agda_rational(fraction_from_json(thresholds["tau3"]))}
+
+syntheticRadiiPolyInputChecks :
+  C.verifyRadiiPolyInput syntheticRadiiPolyInput ≡ true
+syntheticRadiiPolyInputChecks = refl
+"""
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument(
@@ -222,6 +282,8 @@ def main() -> int:
         default="synthetic-linear",
     )
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--emit-agda", type=Path)
+    parser.add_argument("--agda-module", default="NS369VortexFossilSyntheticBenchmarkWitness")
     parser.add_argument("--self-test", action="store_true")
     args = parser.parse_args()
 
@@ -232,6 +294,10 @@ def main() -> int:
         assert certificate["all_thresholds_clear"] is True
 
     payload = json.dumps(certificate, indent=2, sort_keys=True) + "\n"
+    if args.emit_agda:
+        args.emit_agda.write_text(
+            emit_agda_adapter(certificate, args.agda_module), encoding="utf-8"
+        )
     if args.output:
         args.output.write_text(payload, encoding="utf-8")
     else:
