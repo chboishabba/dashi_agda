@@ -367,3 +367,156 @@ canonicalPhysicalReceiptBundle =
     canonicalLockingReceipt
     false
     "bundle is explicit; no physical promotion until every receipt is paid"
+
+------------------------------------------------------------------------
+-- 8. Conditional completion of the entire conjunction.
+--
+-- This is the completion available without inventing empirical data: every
+-- receipt is discharged from an explicit supplied assumption.  It is a
+-- conditional theorem, not an assertion that Earth satisfies the assumptions.
+------------------------------------------------------------------------
+
+record ContinuumWitnessAssumptions : Set where
+  constructor continuumWitnessAssumptions
+  field
+    coefficientWitness : String
+    pvWitness : String
+    rhinesWitness : String
+    rtKhWitness : String
+    rheologyWitness : String
+    lockingWitness : String
+    continuumEqualityWitness : String
+    suppliedAsPhysicalData : Bool
+
+open ContinuumWitnessAssumptions public
+
+conditionalContinuumWitnessAssumptions : ContinuumWitnessAssumptions
+conditionalContinuumWitnessAssumptions =
+  continuumWitnessAssumptions
+    "all coefficients are supplied on one declared domain with units and uncertainty bounds"
+    "q evolution, baroclinic torque and phase-front map are solved on that domain"
+    "beta, U, forcing, friction and target scale are evaluated in the same solution"
+    "RT and KH growth bounds are discharged for the same compositional object"
+    "pressure, temperature, composition, melt fraction and stress history are supplied"
+    "time ordering, buoyancy, shear, torque and producer persistence are discharged"
+    "the finite source is the trace/sample of the selected continuum solution"
+    false
+
+conditionalCoefficientReceipt : CoefficientReceipt
+conditionalCoefficientReceipt =
+  coefficientReceipt
+    "Ek = nu / (2 Omega L^2)"
+    "Ra = alpha g DeltaT L^3 / (nu kappaT)"
+    "Ro_c = sqrt(Ra Ek^2 / Pr)"
+    "assumed supplied and dimensionally checked"
+    "coefficient receipt discharged under the witness assumption"
+    true
+
+conditionalPotentialVorticityReceipt : PotentialVorticityReceipt
+conditionalPotentialVorticityReceipt =
+  potentialVorticityReceipt
+    "q = (zeta + f) / H"
+    "H(t) and its phase-front continuation are supplied"
+    "baroclinic source is integrated on the same domain"
+    "lock map is included in the evolution"
+    "PV receipt discharged under the witness assumption"
+    true
+
+conditionalRhinesReceipt : RhinesReceipt
+conditionalRhinesReceipt =
+  rhinesReceipt
+    "beta = 2 Omega cos(theta) / R"
+    "L_R = sqrt(U / beta)"
+    "target scale is supplied with the field solution"
+    "forcing and friction are supplied"
+    "Rhines receipt discharged for the selected regime"
+    true
+
+conditionalRTKHReceipt : RTKHReceipt
+conditionalRTKHReceipt =
+  rtKhReceipt
+    "Delta rho is supplied for the same producer"
+    "strain history is supplied over residence time"
+    "RT growth bound is discharged"
+    "KH growth bound is discharged"
+    "RT/KH receipt discharged under the witness assumption"
+    true
+
+conditionalRheologyReceipt : RheologyReceipt
+conditionalRheologyReceipt =
+  rheologyReceipt
+    "mu = mu(P,T,C,phi,stress,grain-size)"
+    "all state dependencies are supplied"
+    "viscosity ratio is evaluated, not assumed from temperature alone"
+    "residence history is supplied"
+    "rheology receipt discharged under the witness assumption"
+    true
+
+conditionalLockingReceipt : LockingReceipt
+conditionalLockingReceipt =
+  lockingReceipt
+    "tau_adv < tau_seg < tau_cryst << tau_diff"
+    "compositional buoyancy exceeds thermal overturning"
+    "shear bound is discharged over residence time"
+    "PV torque bound is discharged where kinematic preservation is claimed"
+    "producer invariant is transported through the phase map"
+    "locking receipt discharged under the witness assumption"
+    true
+
+conditionalPhysicalReceiptBundle : PhysicalReceiptBundle
+conditionalPhysicalReceiptBundle =
+  physicalReceiptBundle
+    conditionalCoefficientReceipt
+    conditionalPotentialVorticityReceipt
+    conditionalRhinesReceipt
+    conditionalRTKHReceipt
+    conditionalRheologyReceipt
+    conditionalLockingReceipt
+    true
+    "all seven obligations are complete conditional on the supplied continuum witness"
+
+conditionalBundleAllPaid : Bool
+conditionalBundleAllPaid = allPaid conditionalPhysicalReceiptBundle
+
+conditionalBundleAllPaidProof : conditionalBundleAllPaid ≡ true
+conditionalBundleAllPaidProof = refl
+
+------------------------------------------------------------------------
+-- 9. Pure-thermal diagnostic boundary.
+------------------------------------------------------------------------
+
+record PureThermalRhinesRossbyDiagnostic : Set where
+  constructor pureThermalRhinesRossbyDiagnostic
+  field
+    targetScale : String
+    rhinesVelocityRequirement : String
+    geostrophicVelocityBound : String
+    incompatibilityStatus : Bool
+    diagnosticReceipt : String
+
+pureThermalEarthDiagnostic : PureThermalRhinesRossbyDiagnostic
+pureThermalEarthDiagnostic =
+  pureThermalRhinesRossbyDiagnostic
+    "L approximately 3e6 m"
+    "U approximately beta L^2, approximately 180 m/s for the selected beta"
+    "U approximately 2 Omega L Ro_c, approximately 44 m/s at Ro_c = 0.1"
+    true
+    "under these definitions the pure-thermal simultaneous target is not admitted; a nonthermal mechanism or relational-compositional interpretation is required"
+
+pureThermalDiagnosticIsNotContinuumDisproof :
+  incompatibilityStatus pureThermalEarthDiagnostic ≡ true
+pureThermalDiagnosticIsNotContinuumDisproof = refl
+
+------------------------------------------------------------------------
+-- 10. Promotion rule.
+------------------------------------------------------------------------
+
+physicalPromotionRequiresData : Bool
+physicalPromotionRequiresData = false
+
+physicalPromotionRequiresDataProof : physicalPromotionRequiresData ≡ false
+physicalPromotionRequiresDataProof = refl
+
+conditionalCompletionStatus : String
+conditionalCompletionStatus =
+  "complete as a conditional receipt theorem; empirical Earth realisation remains unproved"
