@@ -18,6 +18,9 @@ open import Data.Rational using (ℚ; _+_; _-_; _*_; _<_ ; 0ℚ)
 open import Data.Rational.Base using (mkℚ)
 open import Data.Integer.Base using (+[1+_])
 open import Data.Nat.Coprimality as Coprime using ()
+import Data.Rational.Properties as ℚP
+open ℚP using (_<?_)
+open import Relation.Nullary using (yes; no)
 
 import DASHI.Foundations.UBP.RationalCertificateTransport as Rat
 import DASHI.Physics.Closure.NS369VortexFossilProjection369Exact as Pi369
@@ -49,6 +52,23 @@ radiiPolynomial input =
   Y0 input
   + ((Z0 input + Z1 input) - oneℚ) * radius input
   + Z2 input * (radius input * radius input)
+
+lessBool : ℚ -> ℚ -> Bool
+lessBool left right with _<?_ left right
+... | yes _ = true
+... | no _ = false
+
+andBool : Bool -> Bool -> Bool
+andBool true true = true
+andBool _ _ = false
+
+verifyRadiiPolyInput : RadiiPolyInput -> Bool
+verifyRadiiPolyInput input =
+  andBool
+    (lessBool 0ℚ (radius input))
+    (andBool
+      (lessBool oneℚ (nu input))
+      (lessBool (radiiPolynomial input) 0ℚ))
 
 record RadiiPolyCertificate : Set where
   constructor radiiPolyCertificate
