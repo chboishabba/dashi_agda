@@ -1,0 +1,282 @@
+# NS369 Vortex-Fossil Producer Bridge — Roadmap and Remaining Lemmas
+
+Date: 24 December 2026  
+Branch: agent/vortex-fossil-369-producer-bridge-20261224  
+Owner: DASHI NS369 producer/interface lane  
+Status: finite producer-interface bridge is source-written and attached to the physics closure import graph; Agda kernel acceptance is pending.
+
+## 1. Scope and attribution
+
+The external motivating hypothesis is:
+
+- Lays Schneider, Mike Wofsey and L. Merritt, Coherent Vortices in the Mantle: A Scaling Theory for LLSVPs and the Iceland Plume, Qeios, 10 July 2026, https://www.qeios.com/read/PAQZHD
+
+The mantle-vortex, fossilisation, LLSVP, Iceland, and geological interpretation claims remain Schneider, Wofsey and Merritt's external claims. This roadmap does not present them as DASHI results.
+
+Retained prior-art owners:
+
+- Fabian Waleffe, The Nature of Triad Interactions in Homogeneous Turbulence, Physics of Fluids A 4 (1992), 350–363, DOI 10.1063/1.858309, for helical-triad transfer.
+- Serre, Linear Representations of Finite Groups, GTM 42 (1977), DOI 10.1007/978-1-4684-9458-7, for orbit/stabiliser vocabulary.
+- Duta, Cassarà, Silvestri and Liò, Sheaf Hypergraph Networks, arXiv:2309.17116, DOI 10.48550/arXiv.2309.17116, for the general stalk/restriction pattern.
+- Atiyah, Topological Quantum Field Theory, IHÉS 68 (1988), DOI 10.1007/BF02698547, for boundary/gluing vocabulary only.
+
+DASHI-owned content is limited to the stated cross-domain composition, finite carrier instantiation, source-written lemmas, tests, and explicit boundaries.
+
+## 2. Existing reused owners
+
+The bridge reuses:
+
+- BalancedTernaryAntipodalOrbitExact and BalancedTernaryAntipodalResidualCodecExact;
+- Base369Ternary27SignedSymmetryMonsterIntertwinerExact;
+- TrialecticThreeCellHyperformSynthesisExact;
+- TernaryComparisonSynthesisExact and TernarySynthesisCellComplexExact;
+- TypedHyperfabricCore and TypedHyperfabricPantsGluingBridgeExact;
+- NSCross369OrientationBridgeExact and the NS369/R734/R92 owners.
+
+New source:
+
+DASHI/Physics/Closure/NS369VortexFossilProducerBridgeExact.agda
+
+## 3. Current finite bridge
+
+The current producer is
+
+[
+P=(x_+,x_-,s,epsilon),
+]
+
+where x+ and x− are input cells, s is the synthesis cell, and epsilon is the relational orientation residual.
+
+Already source-written:
+
+- vertical reflection;
+- horizontal reflection;
+- antipodal involution;
+- residual involution;
+- producer equivariance;
+- producer/369-carrier round trips;
+- explicit non-promotion boundaries for the vortex hypothesis and Clay NS.
+
+The bridge is an interface construction. Its current G consumes a relational residual containing the synthesis cell; it does not yet compute that cell from a specified physical interaction of x+ and x−.
+
+## 4. Roadmap and exact remaining lemmas
+
+### P0 — Source, ownership and graph lock
+
+Deliverables:
+
+- retain Schneider et al. as the external vortex-fossil source;
+- retain Waleffe and the existing DASHI owners;
+- keep the new module attached to the physics closure graph;
+- do not import or edit ESD surfaces;
+- record source-written versus kernel-accepted status.
+
+Status: implemented at documentation/import level.
+
+### P1 — Typed admissible producer contract
+
+Define an AdmissibleProducerInput(x+, x−, r) record containing the selected input cells, relational residual, realised branch channels, InterfaceMatch, and provenance receipt.
+
+Exact lemmas:
+
+1. producerInputsRecover  
+   inputs(G(w)) = (x+, x−).
+
+2. producerResidualRecovers  
+   residual(G(w)) = r.
+
+3. transportAdmissibility  
+   every admitted symmetry g transports an admissible witness w to an admissible witness g·w.
+
+4. witnessedProducerEquivariant  
+   G(g·w) = gP(G(w)).
+
+Status: open. The current bridge proves only the carrier-level version.
+
+### P2 — Generated reflection/antipodal action
+
+The three generator involutions exist. The generated action object and quotient descent remain open.
+
+Exact lemmas:
+
+1. actionClosure
+
+   actPoint(g ∘ h, x) =
+   actPoint(g, actPoint(h, x)).
+
+2. residualActionClosure
+
+   actResidual(g ∘ h, r) =
+   actResidual(g, actResidual(h, r)).
+
+3. producerActionClosure
+
+   actProducer(g ∘ h, P) =
+   actProducer(g, actProducer(h, P)).
+
+4. producerQuotientDescent
+
+   P ~P P' implies gP(P) ~P gP(P').
+
+Status: partially implemented.
+
+### P3 — Actual synthesis law
+
+This is the central remaining gap. The current bridge stores s in r; it does not compute s.
+
+Deliverables:
+
+- locate and reuse the existing admissible synthesis-rule owner;
+- instantiate it on the 27-cell carrier;
+- define G from the two input states and relational fibre;
+- preserve the comparison boundary that generated the synthesis.
+
+Exact lemmas:
+
+1. totalSynthesis  
+   For every admitted pair, an admissible synthesis witness exists, or the precise partial domain is stated.
+
+2. comparisonBoundaryRetained  
+   comparisonBoundary(G(x+, x−, r)) =
+   comparisonBoundary(x+, x−).
+
+3. synthesisEquivariant  
+   S(gx+, gx−, gr) = gS(S(x+, x−, r)).
+
+4. synthesisCellMatchesRule  
+   synthesisCell(G(x+, x−, r)) = S(x+, x−, r).
+
+5. synthesisNonCollapse  
+   the synthesis cell is not definitionally identified with either input in the general case, while allowing special fixed-point cases.
+
+Status: open and highest priority.
+
+### P4 — 369 carrier and residual factorisation
+
+Once P3 computes s, make the 369 carrier the authorised coarse producer surface.
+
+Exact lemmas:
+
+1. producerReconstruction  
+   rebuild(projection(P), residual(P)) = P.
+
+2. consumerFactorisation  
+   for each declared consumer q, q(P) =
+   qbar(projection(P), residual(P)).
+
+3. residualNecessity  
+   consumers depending on orientation cannot factor through the bare carrier but do factor through the carrier plus residual.
+
+4. actionCompatibility  
+   projection(gP P) = g369 projection(P), and residual(gP P) = gr residual(P).
+
+Status: carrier round-trip is implemented; consumer-specific factorisation is open.
+
+### P5 — Hyperfabric seam and admissible gluing
+
+Use the existing TypedHyperfabricPantsGluingBridgeExact owner.
+
+Exact lemmas:
+
+1. sectionCompatibility  
+   restrict(v,e)(v*) = e*.
+
+2. channelRealisation  
+   every selected producer edge stalk has a branch-channel realisation.
+
+3. interfaceMatch  
+   the two realised channels satisfy the existing InterfaceMatch.
+
+4. seamToProducer  
+   an admitted seam yields an AdmissibleProducerInput.
+
+5. provenancePreservation  
+   gluing preserves input-edge provenance and does not erase path memory.
+
+Status: generic owner exists; vortex-specific channel realisation is open.
+
+### P6 — Conditional fossilisation/locking
+
+This is the physical interpretation layer and remains conditional.
+
+Define a locking transition
+
+[
+L:(P_{m fluid},T,C,phi)	o P_{m locked}.
+]
+
+Exact lemmas:
+
+1. lockingTransition is well-typed on the admitted domain.
+2. producerGeometryPreserved under the declared locking hypotheses.
+3. lockingMonotonicity for an explicitly defined stability measure Lambda.
+4. trappingPersistence: P0 in V implies Pt in V for the stated invariant set V.
+5. residualTransportThroughLocking.
+
+Status: not started. No physical persistence claim is currently made.
+
+### P7 — NS/Boussinesq attachment
+
+Attach the finite producer to vorticity, shear, temperature, composition and
+phase fields without claiming a global Clay solution.
+
+Exact lemmas:
+
+1. physicalCarrierAttachment  
+   attach(P) = (omega, sigma, T, C, phi).
+
+2. orientationCompatibility  
+   attach(gP P) = gphysical attach(P).
+
+3. sameObjectSourceCompatibility  
+   the finite 369 source and selected physical operator are the same object before transport.
+
+4. continuumBridge  
+   cutoff, measure and normalisation limits are explicitly supplied.
+
+Status: open. Existing NS orientation and finite-triad material are supporting
+owners, not this attachment theorem.
+
+### P8 — Verification and promotion
+
+Required receipts:
+
+- Agda kernel check of producerEquivariant;
+- Agda kernel check of producerActionInvolution;
+- Agda kernel check of both 369 round trips;
+- P1 admissibility transport receipt;
+- P3 actual synthesis receipt;
+- P5 seam-realisation receipt;
+- P6 persistence receipt, if constructed;
+- P7 same-object physical attachment receipt, if constructed.
+
+No physical or Clay claim is promoted without its own receipt.
+
+Status: pending.
+
+## 5. Pareto order
+
+The shortest honest path is:
+
+1. P1: make admissibility explicit.
+2. P2: close the generated action interface.
+3. P3: make G compute the synthesis cell.
+4. P5: attach the existing typed seam.
+5. P4: prove consumer-specific 369 factorisation.
+6. P6: add conditional locking/persistence.
+7. P7: attempt the NS/Boussinesq attachment only after the same-object source
+   obligation is paid.
+
+Do not spend priority on another antipodal codec, reflection formalism,
+hyperfabric seam formalism, unrestricted Clay NS, or empirical promotion of the
+external vortex hypothesis.
+
+## 6. Bottom line
+
+The finite symmetry, equivariance, and 369 carrier layer is present. The central
+remaining obligation is the actual admissible synthesis law that computes the
+producer from the two input states and relational fibre. After that, the next
+substantive obligation is the conditional locking transition.
+
+Until P3 is paid, this is a correct producer interface with a witnessed
+synthesis cell, not yet a physical vortex-fossil producer theorem.
