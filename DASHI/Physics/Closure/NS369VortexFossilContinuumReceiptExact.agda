@@ -217,3 +217,153 @@ continuumReceiptModuleIsBoundaryHonest = true
 continuumReceiptModuleIsBoundaryHonestProof :
   continuumReceiptModuleIsBoundaryHonest ≡ true
 continuumReceiptModuleIsBoundaryHonestProof = refl
+
+------------------------------------------------------------------------
+-- 7. Individual receipt records.
+------------------------------------------------------------------------
+
+record CoefficientReceipt : Set where
+  constructor coefficientReceipt
+  field
+    ekmanFormula : String
+    rayleighFormula : String
+    convectiveRossbyFormula : String
+    suppliedInputs : String
+    evaluatedConclusion : String
+    paid : Bool
+
+record PotentialVorticityReceipt : Set where
+  constructor potentialVorticityReceipt
+  field
+    pvFormula : String
+    layerTrajectory : String
+    baroclinicSource : String
+    phaseMap : String
+    evaluatedConclusion : String
+    paid : Bool
+
+record RhinesReceipt : Set where
+  constructor rhinesReceipt
+  field
+    betaFormula : String
+    rhinesFormula : String
+    targetScale : String
+    forcingAndFriction : String
+    evaluatedConclusion : String
+    paid : Bool
+
+record RTKHReceipt : Set where
+  constructor rtKhReceipt
+  field
+    densityContrast : String
+    shearHistory : String
+    rayleighTaylorCriterion : String
+    kelvinHelmholtzCriterion : String
+    evaluatedConclusion : String
+    paid : Bool
+
+record RheologyReceipt : Set where
+  constructor rheologyReceipt
+  field
+    viscosityLaw : String
+    pressureTemperatureCompositionTerms : String
+    viscosityRatio : String
+    residenceHistory : String
+    evaluatedConclusion : String
+    paid : Bool
+
+record LockingReceipt : Set where
+  constructor lockingReceipt
+  field
+    timeOrdering : String
+    buoyancyBound : String
+    shearBound : String
+    pvTorqueBound : String
+    producerInvariant : String
+    evaluatedConclusion : String
+    paid : Bool
+
+canonicalCoefficientReceipt : CoefficientReceipt
+canonicalCoefficientReceipt =
+  coefficientReceipt
+    "Ek = nu / (2 Omega L^2)"
+    "Ra = alpha g DeltaT L^3 / (nu kappaT)"
+    "Ro_c = sqrt(Ra Ek^2 / Pr)"
+    "Omega and target geometry only; U, nu, kappaT, alpha, rho0, DeltaT absent"
+    "no source-specific coefficient witness"
+    false
+
+canonicalPotentialVorticityReceipt : PotentialVorticityReceipt
+canonicalPotentialVorticityReceipt =
+  potentialVorticityReceipt
+    "q = (zeta + f) / H"
+    "H(t) tends to zero across crystallisation"
+    "(grad rho cross grad p) / rho^2"
+    "explicit crystallisation and lock map required"
+    "no automatic destruction conclusion"
+    false
+
+canonicalRhinesReceipt : RhinesReceipt
+canonicalRhinesReceipt =
+  rhinesReceipt
+    "beta = 2 Omega cos(theta) / R"
+    "L_R = sqrt(U / beta)"
+    "target L approximately 3e6 m"
+    "forcing, friction, domain geometry and U absent"
+    "no universal hard-ceiling conclusion"
+    false
+
+canonicalRTKHReceipt : RTKHReceipt
+canonicalRTKHReceipt =
+  rtKhReceipt
+    "Delta rho and compositional buoyancy"
+    "ambient mantle strain history over residence time"
+    "specified RT growth or suppression criterion required"
+    "specified KH growth or suppression criterion required"
+    "no coupled instability conclusion"
+    false
+
+canonicalRheologyReceipt : RheologyReceipt
+canonicalRheologyReceipt =
+  rheologyReceipt
+    "mu = mu0 exp((E* + P V*) / (R T)) with composition and melt corrections"
+    "P, T, composition, melt fraction, stress and grain-size dependence absent"
+    "gamma = mu_pile / mu_mantle not supplied"
+    "four-billion-year strain/residence history absent"
+    "no Arrhenius-only contradiction conclusion"
+    false
+
+canonicalLockingReceipt : LockingReceipt
+canonicalLockingReceipt =
+  lockingReceipt
+    "tau_adv < tau_seg < tau_cryst << tau_diff"
+    "Delta rhoC / (rho alpha DeltaT) > 1"
+    "Delta rhoC g L / (mu_pile epsilon-dot) >> 1"
+    "integrated baroclinic torque << initial vorticity, if kinematic preservation is claimed"
+    "producer invariant transported through phase map"
+    "no physical persistence conclusion"
+    false
+
+record PhysicalReceiptBundle : Set where
+  constructor physicalReceiptBundle
+  field
+    coefficient : CoefficientReceipt
+    pv : PotentialVorticityReceipt
+    rhines : RhinesReceipt
+    rtKh : RTKHReceipt
+    rheology : RheologyReceipt
+    locking : LockingReceipt
+    allPaid : Bool
+    allPaidReceipt : String
+
+canonicalPhysicalReceiptBundle : PhysicalReceiptBundle
+canonicalPhysicalReceiptBundle =
+  physicalReceiptBundle
+    canonicalCoefficientReceipt
+    canonicalPotentialVorticityReceipt
+    canonicalRhinesReceipt
+    canonicalRTKHReceipt
+    canonicalRheologyReceipt
+    canonicalLockingReceipt
+    false
+    "bundle is explicit; no physical promotion until every receipt is paid"
