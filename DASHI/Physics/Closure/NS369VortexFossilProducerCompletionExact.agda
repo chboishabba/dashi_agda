@@ -260,7 +260,8 @@ computedProducerEquivariant :
   (witness : AdmissibleProducerInput plus minus r) →
   computedProduce (transportAdmissibility g witness)
   ≡ Bridge.actProducer g (computedProduce witness)
-computedProducerEquivariant g witness =
+computedProducerEquivariant g
+  (admissibleProducerInput seam seamProof receipt r rProof) =
   rewrite midpointCellActionEquivariant g _ _ = refl
 
 ------------------------------------------------------------------------
