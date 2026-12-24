@@ -100,40 +100,37 @@ This discharges finite carrier persistence only. The physical phase-change,
 density, thermal and mobility premises are represented as explicit hypotheses,
 not claimed as proven geophysics.
 
-## P7 — NS/Boussinesq attachment attempt
+## P7 — finite NS/Boussinesq attachment
 
-The module defines an explicit parameterised
-NSBoussinesqAttachmentContract with fields for:
+The finite same-object weld is now implemented in
+NS369VortexFossilProducerCompletionExact.agda.
 
-- vorticity;
-- temperature;
-- composition;
-- phase;
-- same-object source witness.
+FiniteRotatingBoussinesqState contains:
 
-The contract is intentionally not inhabited.
+- the producer as velocity source;
+- the producer synthesis cell as vorticity carrier;
+- the input-plus cell as temperature carrier;
+- the input-minus cell as composition carrier;
+- the producer orientation residual as phase field.
 
-The exact blocker is the same-object source obligation:
+The exact weld lemmas now paid are:
 
-[
-	ext{finite 369 producer}
-=
-	ext{selected physical NS/Boussinesq operator}
-]
+- finiteVelocitySameObject;
+- finiteVorticityCarrierWeld;
+- finiteTemperatureCarrierWeld;
+- finiteCompositionCarrierWeld;
+- finitePhaseResidualWeld;
+- finiteBoussinesqStateReconstructsProducer;
+- finiteBoussinesqActionCompatible.
 
-has not been supplied by an actual source-specific construction. Existing
-NSCross369OrientationBridgeExact supplies the orientation skeleton, but it does
-not identify the finite producer with a Boussinesq mantle operator.
+Thus the finite same-object source witness is no longer absent.
 
-The source therefore records:
+The remaining boundary is narrower: the repository still lacks a literal
+continuum rotating-Boussinesq mantle operator and a theorem identifying this
+finite source with that continuum operator. That upgrade is represented by
+NSBoussinesqContinuumAttachmentContract and is not silently promoted.
 
-- finite NS orientation owner reused: true;
-- same-object physical source paid: false;
-- physical vorticity attachment supplied: false;
-- Clay NS promoted: false.
-
-This is the correct P7 result: the attachment was attempted and the missing
-witness is explicit.
+Clay NS remains unpromoted.
 
 ## Final max-cut status
 
@@ -145,7 +142,7 @@ witness is explicit.
 | P5 existing typed seam | Attached |
 | P4 consumer-specific 369 factorisation | Implemented |
 | P6 conditional locking/persistence | Implemented conditionally |
-| P7 NS/Boussinesq attachment | Attempted; same-object source witness remains open |
+| P7 finite NS/Boussinesq attachment | Implemented; continuum operator weld remains open |
 | Unrestricted Clay NS | Not pursued |
 | Empirical promotion of vortex hypothesis | Not pursued |
 
