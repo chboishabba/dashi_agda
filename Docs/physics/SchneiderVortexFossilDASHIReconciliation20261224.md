@@ -132,3 +132,67 @@ It supports the architecture of her mechanism:
 It does not yet support the truth of the geophysical conclusion. The remaining
 question is now a sharply specified continuum and empirical question, rather
 than a missing 369, quotient, reflection, seam, or producer architecture.
+
+
+## Analytical challenges: corrected status
+
+The proposed Rhines, potential-vorticity, and rheological arguments are useful
+falsification routes, but their informal versions overstate what follows from
+the displayed equations.
+
+### Rhines
+
+If a specified rotating-flow operator, coefficient table, forcing, friction and
+domain geometry give a target scale outside the admitted coherent-vortex regime,
+that is a valid conditional exclusion. The Rhines estimate alone is not a
+universal hard ceiling on all inverse-cascade organisation and does not by
+itself force zonal jets in every spherical regime.
+
+### Potential vorticity
+
+The relation q = (zeta + f) / H requires a fixed reduction and sign convention.
+H(t) -> 0 does not alone determine that zeta decreases, that a producer is
+destroyed, or that a compositional lock cannot survive. Baroclinic torque,
+phase-change dynamics, boundary fluxes and the declared lock map must be
+included.
+
+### Rheology
+
+The Arrhenius law is not by itself a no-go theorem for a four-billion-year
+pile. A stability decision needs the same object's density contrast,
+temperature/pressure/composition dependence, melt fraction, strain history,
+RT/KH criteria and residence time. Hot-and-dense is a coupled tradeoff, not an
+automatic contradiction.
+
+## What this changes about Schneider's work
+
+The finite DASHI result is now stronger and narrower:
+
+- her producer-first relational picture can be represented coherently without
+  identifying the producer with either input face;
+- the 369 carrier can classify the synthesised object and retain the relational
+  residual needed by orientation-sensitive consumers;
+- producer-preserving locking can be specified without claiming that a velocity
+  field is literally frozen;
+- the finite same-object source obligation is paid;
+- the continuum identification with a literal rotating-Boussinesq mantle operator
+  remains the only boundary.
+
+This means the naive “frozen hurricane” reading is a separate, falsifiable
+physical sub-hypothesis. It is not required for the finite relational weld, and
+the weld does not rescue it. Conversely, the three informal arguments do not
+yet refute every physical realisation of the broader producer/fossil schema.
+
+## Exact remaining continuum receipts
+
+1. Source-specific physical coefficients and a specified continuum operator.
+2. A model-specific Rhines evaluation with forcing, friction and geometry.
+3. PV/baroclinic evolution through crystallisation and the supplied lock map.
+4. Coupled RT/KH/rheology stability over the claimed residence time.
+5. The ordering and persistence witness for the producer-preserving lock.
+6. The continuum source-identification contract connecting the finite source to
+   that exact operator.
+
+The new analytical predicate module and the detailed receipt list are recorded
+in
+Docs/physics/NS369VortexFossilAnalyticalFalsification20261224.md.
