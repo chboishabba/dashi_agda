@@ -12,6 +12,7 @@ import DASHI.Physics.Closure.NSTriadKNBKMContinuation
 import DASHI.Physics.Closure.NSTriadKNLuoScalingExact
 import DASHI.Physics.Closure.NSTriadKNResonantNullGain
 import DASHI.Physics.Closure.Base369Ternary27Z3TriadRegressionExact
+import DASHI.Physics.Closure.NS369VortexFossilProducerBridgeExact
 import DASHI.Physics.Closure.NSTriadKNDataOperatorSchurCrossPollination2026Exact
 import DASHI.Physics.Closure.NSTriadKNPhysicalGramProducerFrontier2026Exact
 import DASHI.Physics.Closure.NSTriadKNGramControlFallbackHierarchy2026Exact
