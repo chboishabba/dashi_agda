@@ -347,3 +347,24 @@ frozen velocity fields. Attribution remains with the cited authors.
 
 Status: alternative-route literature receipts attached; physical continuation
 still requires a same-object numerical/continuum witness.\n### P14 — Tidal rotating-Boussinesq continuation\n\nThe literal frozen-velocity-vortex reading is now superseded as the default\ninterpretation.  It may be reopened only by the new\nNS369VortexFossilTidalRotatingBoussinesqContractExact.agda contract.\n\nThe contract retains Coriolis, nonlinear advection, degree-2 tidal forcing,\nfinite amplitude, viscous damping, phase-front coupling, same-object source\ntrace and dynamo compatibility as separate obligations.\n\nExact remaining lemmas:\n\n1. rotating degree-2 mode existence with Coriolis retained;\n2. finite-amplitude nonlinear continuation;\n3. viscous resonance width and phase-lag bound;\n4. coupling to crystallisation and composition;\n5. same-object trace from the finite NS369 source;\n6. coupled magnetic Reynolds/conductivity/thermal-history receipt.\n\nStatus: tidal route literature-supported; rotating nonlinear continuum and\ndynamo receipts open. Relational thermochemical route remains the admitted\nformal interpretation.\n### P15 — Explicit Pi369 continuum projection\n\nThe target of sameObjectTrace is now pinned by\nNS369VortexFossilProjection369Exact.agda.\n\nIt defines the three weighted channels I1, I2 and I3; odd dead-zone\nquantisation into Carrier 27; quarter-turn and inversion parity receipts;\ninterval threshold-clearance obligations; and conditional producer equality\nplus synthesis noncollapse.\n\nThis is the correct predecessor to the radii-polynomial PDE certificate:\nthe continuum proof now has an exact discrete target.\n\nStatus: projection contract source-written; analytic integral intervals,\nvalidated parity and noncollapse receipts remain to be supplied.\n### P16 — Rational radii-polynomial certificate\n\nThe PDE-to-projection certificate contract is now source-written in\nNS369VortexFossilRadiiPolyCertificateExact.agda.\n\nIt reuses the repository's rational interval carrier and defines:\n\n- Galerkin cutoffs, decay weight and Y0/Z0/Z1/Z2/r0 input;\n- exact rational radii polynomial;\n- proof-carrying positivity, weight and negativity obligations;\n- linear I1/I2 and quadratic-helicity I3 error formulas;\n- transport to Pi369IntervalBundle;\n- conditional continuation and same-object trace discharge;\n- a synthetic degree-two benchmark interface.\n\nThe remaining numerical deliverable is external certificate generation:\nproduce the rational Galerkin center, validated tail bounds and channel\nintervals, then instantiate the proof fields. No continuum measure theory is\nduplicated inside Agda.\n\nStatus: certificate schema complete; numerical Galerkin/radii data open.
+### P17 — External rational certificate generator
+
+`scripts/generate_ns369_radii_poly_certificate.py` now emits the complete
+certificate tuple as exact numerator/denominator JSON using
+`fractions.Fraction`.
+
+The synthetic degree-two benchmark is self-tested with:
+
+- `p(r0) = -699/100000 < 0`;
+- positive radius and `nu > 1`;
+- `I1` positive, `I2` negative and `I3` positive intervals;
+- all three threshold-clearance flags true.
+
+This is a pipeline certificate, not an Earth/PDE result. The physical
+generator boundary is now explicit: replace the synthetic Galerkin centre,
+validated residual/tail bounds and channel values with external
+Fourier–Chebyshev–spherical-harmonic interval output, then instantiate the
+Agda proof fields.
+
+Status: deterministic external generator complete; physical numerical input
+open.
