@@ -249,4 +249,4 @@ this as a model-dependent range, not a universal 10–30 law.
 
 The corresponding Agda literature records are in
 NS369VortexFossilContinuumReceiptExact.agda. They witness route selection,
-not Schneider's full hypothesis.
+not Schneider's full hypothesis.\n## Final claim boundary\n\nThe literal frozen-velocity-vortex postulate is superseded as the default\ninterpretation of the formalism. This is not a theorem that every forced\nrotating continuum vortex is impossible; it means that Schneider's literal\nmagma-ocean-to-rock reading has no paid receipt under the current bundle.\n\nThe relational/compositional fossil interpretation is the admitted formal\nroute: the producer invariant and thermochemical geometry may persist without\npreserving a velocity field.\n\nThe tidal route remains open only behind\nNS369VortexFossilTidalRotatingBoussinesqContractExact.agda. Its missing\nreceipts are Coriolis-retained rotating mode existence, nonlinear finite\namplitude, viscous resonance balance, phase-front coupling, same-object trace\nand coupled dynamo compatibility.
