@@ -381,3 +381,4 @@ containing exact `RadiiPolyInput` data plus the decidable input-check theorem.
 
 Status: formula boundary repaired; synthetic data emission complete;
 external Galerkin interval proofs remain the only numerical input.
+\n### P19 — Proof lifting; kernel check deferred\n\nThe Boolean radii check now lifts to a full `RadiiPolyCertificate` through\n`verifyRadiiPolyInput→Certificate`. The Agda exporter emits that constructor\nrather than stopping at raw input data.\n\nPer current execution policy, kernel checking is deferred. The next check\nmust cover the generated synthetic witness and the full `Everything.agda`\nclosure graph, with no promotion before the receipt is recorded.\n\nThe FCSH Galerkin solver remains a separate physical numerical deliverable;\nit is not started in this patch.
