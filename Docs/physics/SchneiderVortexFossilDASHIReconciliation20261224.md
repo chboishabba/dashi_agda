@@ -208,3 +208,45 @@ geographic null-model, multiple-testing, geological and linguistic receipts.
 This is a boundary, not a verdict on every cultural claim: no cultural
 narrative is transported into the finite or continuum formalism merely because
 it resembles the producer geometry.
+
+## Literature receipts for the two surviving routes
+
+### Route 1: non-thermal tidal forcing
+
+Kiernan et al., *Journal of Fluid Mechanics* 1048 A13 (2026),
+https://doi.org/10.1017/jfm.2026.12319, derives a resonant degree-2
+core–BMO interfacial response. Near resonance, its inviscid core flow is
+formally identical to a canonical elliptical vortex. The main theory is
+linear and omits Coriolis, so this is a forcing receipt and route witness,
+not a completed rotating turbulent Boussinesq solution.
+
+Schaeffer, Labrosse and Aurnou, *PNAS* (2025),
+https://doi.org/10.1073/pnas.2507575122, finds that rotating thin-shell BMO
+dynamo action is more demanding than earlier estimates and remains sensitive
+to conductivity, velocity and coupled thermal evolution. This supports the
+thermal-parameter caution, not the fossil-vortex hypothesis itself.
+
+### Route 2: compositional/centrifugal fossilisation
+
+Shi, Li and Zhu, EGU26-12628 (2026),
+https://doi.org/10.5194/egusphere-egu26-12628, reports StagYY models in which
+centrifugal forcing accelerates degree-2 antipodal basal structures during
+spin-down. This supports an antipodal thermochemical route, not frozen
+kinematic swirl.
+
+Deng et al., *Nature Geoscience* 18 (2025),
+https://doi.org/10.1038/s41561-025-01797-y, models a core-exsolution-contaminated
+basal magma ocean and obtains deep structures consistent with LLSVPs and ULVZs.
+This is a concrete compositional source route.
+
+### Rheology receipt
+
+Li et al., *Nature Communications* 15, 10000 (2024),
+https://doi.org/10.1038/s41467-024-54416-6, uses chemical viscosity contrast
+10 in its preferred Earth-like model and reports two piles below contrast 30
+within its model series, with three piles above 30. The reconciliation records
+this as a model-dependent range, not a universal 10–30 law.
+
+The corresponding Agda literature records are in
+NS369VortexFossilContinuumReceiptExact.agda. They witness route selection,
+not Schneider's full hypothesis.
