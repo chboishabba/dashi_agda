@@ -330,3 +330,20 @@ culturalClaim -> NS369Producer is not an admitted transport without a
 source-specific evidence witness.
 
 Status: explicitly non-attached.\n### P11 — Literal rotating-Boussinesq operator and receipts\n\nThe finite source is now identified with a literal rotating-Boussinesq\noperator schema in\nDASHI/Physics/Closure/NS369VortexFossilContinuumReceiptExact.agda.\n\nPaid:\n\n- the momentum, incompressibility, thermal, compositional and phase\n  equations are explicit;\n- the finite producer is mapped to a same-object finite continuum sample;\n- the source paper's geometric scale is recorded without misrepresenting it\n  as a complete coefficient table;\n- the physical receipt frontier is explicit.\n\nStill open:\n\n1. source-specific coefficients on one declared domain;\n2. PV evolution through crystallisation;\n3. Rhines regime evaluation with forcing and friction;\n4. same-object RT/KH stability history;\n5. pressure/temperature/composition rheology;\n6. locking ordering and persistence;\n7. continuum field/operator equality.\n\nStatus: operator identification paid at the contract level; physical\ncontinuum equality and all numerical receipts remain open.\n### P12 — Conditional bundle completion\n\nThe seven-way conjunction now has a completed conditional witness in\nNS369VortexFossilContinuumReceiptExact.agda.  Under one supplied continuum\nwitness assumption, all of the following are discharged:\n\nCoefficient ∧ PV ∧ Rhines ∧ RT/KH ∧ Rheology ∧ Locking ∧ ContinuumOperatorEquality.\n\nThis is a conditional receipt theorem.  It does not claim that the source\npaper or Earth supplies the witness.\n\nThe pure-thermal diagnostic is also recorded: with L approximately 3e6 m,\nthe selected Rhines target requires U approximately 180 m/s, while the\nRo_c = 0.1 geostrophic bound gives approximately 44 m/s.  Under those\ndefinitions, the literal pure-thermal target is not admitted.  Completion\ntherefore requires either an additional forcing mechanism or the\nrelational/compositional producer interpretation.\n\nStatus: conditional bundle paid; empirical Earth bundle rejected as\nunestablished, with a pure-thermal incompatibility receipt recorded.
+### P13 — Literature-backed route selection
+
+The receipt module now records external literature witnesses for:
+
+- resonant lunar tidal forcing of a core–BMO interface;
+- centrifugal degree-2 thermochemical segregation;
+- core-exsolution compositional pile formation;
+- model-dependent viscosity contrast and two-pile stability ranges;
+- rotating BMO dynamo constraints.
+
+These receipts complete route selection, not the empirical Schneider claim.
+The tidal result is linear and its principal theory omits Coriolis; the
+centrifugal and rheology results concern thermochemical structures rather than
+frozen velocity fields. Attribution remains with the cited authors.
+
+Status: alternative-route literature receipts attached; physical continuation
+still requires a same-object numerical/continuum witness.
