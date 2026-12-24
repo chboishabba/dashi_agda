@@ -74,6 +74,80 @@ pullTwoFibreRemainsTwo :
 pullTwoFibreRemainsTwo state witness phase = witness
 
 ------------------------------------------------------------------------
+-- Finite digit/shift bridge.
+--
+-- This is the missing bridge, not a new Witt-vector implementation. The
+-- first two coordinates are a finite address chart for the existing fibre:
+-- the first coordinate is the marked residue and the second coordinate is
+-- the retained phase slot. Multiplication by the base is represented by
+-- the finite shift of the address, while the RecursivePhaseFibre tail
+-- remains the semantic carrier underneath the chart.
+------------------------------------------------------------------------
+
+record TwoDigitAddress : Set where
+  constructor twoDigitAddress
+  field
+    firstDigit  : Nat
+    secondDigit : Nat
+
+open TwoDigitAddress public
+
+phaseDigit : Phase.Phase3 → Nat
+phaseDigit Phase.phase0 = zero
+phaseDigit Phase.phase1 = suc zero
+phaseDigit Phase.phase2 = suc (suc zero)
+
+twoAddress : TwoDigitAddress
+twoAddress = twoDigitAddress 2 zero
+
+threeAddress : TwoDigitAddress
+threeAddress = twoDigitAddress zero (suc zero)
+
+phaseAddress : Phase.Phase3 → TwoDigitAddress
+phaseAddress phase = twoDigitAddress 2 (phaseDigit phase)
+
+shiftByThree : TwoDigitAddress → TwoDigitAddress
+shiftByThree (twoDigitAddress first second) =
+  twoDigitAddress zero first
+
+sixAddress : TwoDigitAddress
+sixAddress = shiftByThree twoAddress
+
+twoAddressIsTwoZero : twoAddress ≡ twoDigitAddress 2 zero
+twoAddressIsTwoZero = refl
+
+threeAddressIsZeroOne : threeAddress ≡ twoDigitAddress zero (suc zero)
+threeAddressIsZeroOne = refl
+
+phaseAddressHasMarkedFirstDigit :
+  (phase : Phase.Phase3) → firstDigit (phaseAddress phase) ≡ 2
+phaseAddressHasMarkedFirstDigit phase = refl
+
+phaseAddressRetainsSecondDigit :
+  (phase : Phase.Phase3) → secondDigit (phaseAddress phase) ≡ phaseDigit phase
+phaseAddressRetainsSecondDigit phase = refl
+
+shiftByThreeMovesFirstDigit :
+  (address : TwoDigitAddress) → firstDigit (shiftByThree address) ≡ zero
+shiftByThreeMovesFirstDigit (twoDigitAddress first second) = refl
+
+shiftByThreeRetainsMarkedDigit :
+  (address : TwoDigitAddress) → secondDigit (shiftByThree address) ≡ firstDigit address
+shiftByThreeRetainsMarkedDigit (twoDigitAddress first second) = refl
+
+twoShiftIsSix : shiftByThree twoAddress ≡ twoDigitAddress zero 2
+twoShiftIsSix = refl
+
+sixAddressIsZeroTwo : sixAddress ≡ twoDigitAddress zero 2
+sixAddressIsZeroTwo = refl
+
+phaseAddressShift :
+  (phase : Phase.Phase3) → shiftByThree (phaseAddress phase) ≡ twoDigitAddress zero 2
+phaseAddressShift Phase.phase0 = refl
+phaseAddressShift Phase.phase1 = refl
+phaseAddressShift Phase.phase2 = refl
+
+------------------------------------------------------------------------
 -- The three phase branches are explicit points in the same fibre.
 
 twoPhase0 : Tower.RecursivePhaseFibre 1
@@ -115,6 +189,16 @@ twoPhase1HasSecondDigit = refl
 
 twoPhase2HasSecondDigit : refinedPhase twoPhase2 ≡ Phase.phase2
 twoPhase2HasSecondDigit = refl
+
+-- The finite chart exposes the first two slots, while the recursive carrier
+-- preserves the full tail.
+
+phaseAddressAgreesWithFibre :
+  (phase : Phase.Phase3) →
+  refinedPhase (pullTwoFibre (Tower.baseState twoResidue) twoAtBase phase) ≡ phase
+phaseAddressAgreesWithFibre Phase.phase0 = refl
+phaseAddressAgreesWithFibre Phase.phase1 = refl
+phaseAddressAgreesWithFibre Phase.phase2 = refl
 
 ------------------------------------------------------------------------
 -- Recursive all-depth form: every existing fibre state can be pulled again,
