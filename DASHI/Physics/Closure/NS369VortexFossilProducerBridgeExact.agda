@@ -132,7 +132,7 @@ producerEquivariant g plus minus (relationalResidual cell orientation) = refl
 producerActionInvolution :
   (g : VortexSymmetry) (p : VortexProducer) →
   actProducer g (actProducer g p) ≡ p
-actProducerInvolution g (vortexProducer plus minus synthesis orientation)
+producerActionInvolution g (vortexProducer plus minus synthesis orientation)
   rewrite actPointInvolution g plus
         | actPointInvolution g minus
         | actPointInvolution g synthesis
