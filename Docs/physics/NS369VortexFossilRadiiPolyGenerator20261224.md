@@ -55,3 +55,27 @@ tidal-Boussinesq solution. Physical promotion requires replacing the synthetic
 `xbar`, residual bounds, tail bounds and channel centres with independently
 validated Galerkin/interval output. The generated JSON is then consumed by
 `NS369VortexFossilRadiiPolyCertificateExact.agda` as proof-field data.
+
+## Corrected helicity and Agda emission
+
+The certificate now carries `xbar_norm` explicitly. The helicity error is:
+
+`C_hel * (2 * xbar_norm * r0 + r0^2)`.
+
+`centerAndErrorsFromInput` returns the three error radii:
+
+`(||I1||_* r0, ||I2||_* r0, C_hel(2 ||xbar||_nu r0 + r0^2))`.
+
+The generator accepts:
+
+```bash
+python3 scripts/generate_ns369_radii_poly_certificate.py \
+  --self-test \
+  --output /tmp/ns369-radii-poly.json \
+  --emit-agda /tmp/NS369VortexFossilSyntheticBenchmarkWitness.agda
+```
+
+The emitted Agda adapter contains exact `RadiiPolyInput` data and a
+reducible `verifyRadiiPolyInput ... ≡ true` check. It does not synthesize
+strict interval or continuum proofs that are absent from the external
+certificate.
