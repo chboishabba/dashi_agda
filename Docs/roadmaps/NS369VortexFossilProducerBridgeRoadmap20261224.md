@@ -273,10 +273,45 @@ external vortex hypothesis.
 
 ## 6. Bottom line
 
-The finite symmetry, equivariance, and 369 carrier layer is present. The central
-remaining obligation is the actual admissible synthesis law that computes the
-producer from the two input states and relational fibre. After that, the next
-substantive obligation is the conditional locking transition.
+The finite symmetry, equivariance, 369 carrier, computed producer, typed seam,
+consumer factorisation, conditional locking, and finite same-object source weld
+are present on the branch. The remaining boundary is the continuum upgrade:
+identifying this exact finite source with a literal rotating-Boussinesq mantle
+operator and paying its physical coefficient/stability receipts.
 
-Until P3 is paid, this is a correct producer interface with a witnessed
-synthesis cell, not yet a physical vortex-fossil producer theorem.
+The analytical challenges are now represented as falsification predicates, not
+as unproved universal disproofs. The correct claim is therefore a complete
+finite relational weld with a conditional physical attachment—not a theorem
+that Schneider's literal geophysical hypothesis is true or false.
+
+
+### P9 — Analytical falsification boundary
+
+The Rhines, potential-vorticity, Rayleigh–Taylor/Kelvin–Helmholtz and Arrhenius
+arguments are now formalised as explicit predicates in
+DASHI/Physics/Closure/NS369VortexFossilAnalyticalFalsificationExact.agda.
+
+This lane deliberately does not promote:
+
+- a Rhines scale into a universal inverse-cascade ceiling;
+- layer thinning into automatic PV destruction;
+- Arrhenius temperature dependence into an automatic viscosity contradiction;
+- a finite producer weld into a physical mantle witness.
+
+Exact remaining lemmas:
+
+1. evaluatedRhinesObstruction: evaluate the selected operator, geometry,
+   forcing, friction and coefficient source, then decide whether the target
+   coherent-vortex regime is excluded.
+2. phaseTransitionPVObstruction: solve the stated PV/baroclinic evolution
+   through the supplied phase-transition and locking map.
+3. coupledRheologyExclusion: attach RT, KH, rheology and slab-history data to
+   the same object and decide the residence-time stability predicate.
+4. producerLockParameterWitness: discharge
+   tau_adv < tau_seg < tau_cryst << tau_diff together with buoyancy, shear,
+   torque and producer-preservation bounds.
+5. continuumSourceIdentification: identify the finite source with the selected
+   rotating-Boussinesq continuum operator before any physical conclusion.
+
+Status: predicates formalised; physical coefficient and operator receipts open.
+See Docs/physics/NS369VortexFossilAnalyticalFalsification20261224.md.
