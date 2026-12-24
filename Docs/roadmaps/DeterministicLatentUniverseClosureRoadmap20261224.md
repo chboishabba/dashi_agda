@@ -183,3 +183,23 @@ Until these are inhabited, the correct statement is: DASHI proves deterministic 
 - globalFullLatentStateRecovery: false whenever a declared observation collision exists.
 
 This is the shortest honest closure path: formalize the deterministic carrier and unique trajectories, convert existing quotient collisions into proof-relevant latent witnesses, and reuse observer-join/recovery machinery to prove recovery exactly where injectivity is paid.
+
+## Implementation update — P1-P5 source cut
+
+The canonical owner is now present at:
+
+DASHI/Reasoning/DeterministicLatentUniverseClosureExact.agda
+
+It is attached to DASHI.Reasoning.Everything and implements the following source-level proof surfaces:
+
+- P1: LatentCarrier, trajectory recurrence, trajectory uniqueness, deterministicLatentEvolution, CarrierCoverageReceipt, and DeterministicLatentUniverseClosure.
+- P2: ObservationMap, LatentObservationCollision, quotient ambiguity, and observer-relative hidden-state witnesses.
+- P3: ConditionalLatentWitness and non-injective observation to latent-witness transport.
+- P4: AdmissibleSlice, LatentRecovery, injectivity from recovery, recovery round trips, and global recovery obstruction under quotient collision.
+- P5: FusedObservation, projection/refinement lemmas, shared-collision persistence, and joint recovery/separation.
+
+The fusion owner requires an explicit fusedReconstruct map. Two projections alone are insufficient to prove that equal component observations imply equal fused observations.
+
+The implementation deliberately retains physicalUniversePromotionOpen. P1-P5 close the mathematical carrier/quotient/recovery cut; they do not identify the declared carrier with all physical reality, supply a physical observation calibration, or prove a universal physical hidden-variable ontology.
+
+Verification status: source-written and attached to the reasoning rollup. A pinned Agda kernel receipt is still required before marking the module kernel-accepted.
