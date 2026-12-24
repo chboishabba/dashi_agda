@@ -14,6 +14,8 @@ open import Agda.Builtin.Bool using (Bool; false; true)
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import Agda.Builtin.String using (String)
 
+import DASHI.Physics.Closure.NS369VortexFossilProjection369Exact as Pi369
+
 ------------------------------------------------------------------------
 -- 1. Operator contract.
 ------------------------------------------------------------------------
