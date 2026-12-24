@@ -315,3 +315,18 @@ Exact remaining lemmas:
 
 Status: predicates formalised; physical coefficient and operator receipts open.
 See Docs/physics/NS369VortexFossilAnalyticalFalsification20261224.md.
+
+### P10 — Cultural/geological non-attachment boundary
+
+Schneider's Atlantis, Mu, megalithic-alignment and related cultural claims are
+not evidence for the NS369 producer or its continuum attachment. They remain a
+separate external-claim lane requiring their own provenance, geographic null
+models, multiple-testing correction and geological/linguistic evidence.
+
+No priority is assigned to promoting that lane into the physical formalism.
+The exact boundary is:
+
+culturalClaim -> NS369Producer is not an admitted transport without a
+source-specific evidence witness.
+
+Status: explicitly non-attached.
