@@ -368,3 +368,16 @@ Agda proof fields.
 
 Status: deterministic external generator complete; physical numerical input
 open.
+
+### P18 — Certificate formula repair and Agda data emission
+
+Two certificate-layer bugs are repaired:
+
+- helicity uses the full `xbarNorm`, not `I3Center`;
+- channel error extraction returns error radii, not upper endpoints.
+
+The Python generator now emits `xbar_norm` and can write an Agda adapter
+containing exact `RadiiPolyInput` data plus the decidable input-check theorem.
+
+Status: formula boundary repaired; synthetic data emission complete;
+external Galerkin interval proofs remain the only numerical input.
