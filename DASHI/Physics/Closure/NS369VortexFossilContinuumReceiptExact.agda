@@ -520,3 +520,102 @@ physicalPromotionRequiresDataProof = refl
 conditionalCompletionStatus : String
 conditionalCompletionStatus =
   "complete as a conditional receipt theorem; empirical Earth realisation remains unproved"
+
+------------------------------------------------------------------------
+-- 11. Literature-backed alternative routes.
+--
+-- These are external literature receipts, not DASHI physical theorems.
+------------------------------------------------------------------------
+
+record TidalForcingLiteratureReceipt : Set where
+  constructor tidalForcingLiteratureReceipt
+  field
+    citation : String
+    mechanism : String
+    operatorRelation : String
+    modelLimitation : String
+    supportsNonThermalRoute : Bool
+
+canonicalTidalForcingLiteratureReceipt : TidalForcingLiteratureReceipt
+canonicalTidalForcingLiteratureReceipt =
+  tidalForcingLiteratureReceipt
+    "Kiernan, Hay, Rees Jones, Bryson and Katz, JFM 1048 A13 (2026), doi:10.1017/jfm.2026.12319"
+    "lunar tidal potential drives a resonant degree-2 core-BMO interfacial mode"
+    "near resonance the inviscid core response is formally identical to a canonical elliptical vortex"
+    "main theory is linear and omits Coriolis; rotating calculations are preliminary"
+    true
+
+record CentrifugalCompositionLiteratureReceipt : Set where
+  constructor centrifugalCompositionLiteratureReceipt
+  field
+    citation : String
+    mechanism : String
+    simulatedOutcome : String
+    sourceObject : String
+    supportsCompositionalRoute : Bool
+
+canonicalCentrifugalCompositionLiteratureReceipt :
+  CentrifugalCompositionLiteratureReceipt
+canonicalCentrifugalCompositionLiteratureReceipt =
+  centrifugalCompositionLiteratureReceipt
+    "Shi, Li and Zhu, EGU26-12628 (2026), doi:10.5194/egusphere-egu26-12628"
+    "centrifugal forcing acts on an initially dense basal layer during spin-down"
+    "StagYY models produce accelerated degree-2 antipodal basal structures"
+    "thermochemical basal structures, not frozen velocity vortices"
+    true
+
+record BMOThermalConstraintLiteratureReceipt : Set where
+  constructor bmoThermalConstraintLiteratureReceipt
+  field
+    citation : String
+    reportedConstraint : String
+    implication : String
+    supportsThermalCaution : Bool
+
+canonicalBMOThermalConstraintLiteratureReceipt :
+  BMOThermalConstraintLiteratureReceipt
+canonicalBMOThermalConstraintLiteratureReceipt =
+  bmoThermalConstraintLiteratureReceipt
+    "Schaeffer, Labrosse and Aurnou, PNAS 123 (2025), doi:10.1073/pnas.2507575122"
+    "rotating thin-shell BMO dynamos require larger conductivity-times-velocity than current estimates"
+    "thermal BMO dynamics are parameter-sensitive; this is not evidence for a fossil vortex"
+    true
+
+record LiteratureRheologyRangeReceipt : Set where
+  constructor literatureRheologyRangeReceipt
+  field
+    citation : String
+    preferredModelContrast : String
+    reportedTwoPileRange : String
+    reportedThreePileThreshold : String
+    interpretation : String
+    universalTheorem : Bool
+
+canonicalLiteratureRheologyRangeReceipt : LiteratureRheologyRangeReceipt
+canonicalLiteratureRheologyRangeReceipt =
+  literatureRheologyRangeReceipt
+    "Li et al., Sluggish thermochemical basal mantle structures, Nature Communications 15 (2024) 10000, doi:10.1038/s41467-024-54416-6"
+    "chemical viscosity contrast 10 in the preferred Earth-like model"
+    "two piles occur in the reported model range below contrast 30"
+    "contrast above 30 produces three piles in the reported model series"
+    "encode as a model-dependent receipt for compositional persistence, not a universal ceiling"
+    false
+
+record AlternativeRouteLiteratureBundle : Set where
+  constructor alternativeRouteLiteratureBundle
+  field
+    tidal : TidalForcingLiteratureReceipt
+    centrifugal : CentrifugalCompositionLiteratureReceipt
+    bmoThermal : BMOThermalConstraintLiteratureReceipt
+    rheology : LiteratureRheologyRangeReceipt
+    literatureSupportsRouteSelection : Bool
+    doesNotProveSchneiderHypothesis : Bool
+
+canonicalAlternativeRouteLiteratureBundle : AlternativeRouteLiteratureBundle
+canonicalAlternativeRouteLiteratureBundle =
+  alternativeRouteLiteratureBundle
+    canonicalTidalForcingLiteratureReceipt
+    canonicalCentrifugalCompositionLiteratureReceipt
+    canonicalBMOThermalConstraintLiteratureReceipt
+    canonicalLiteratureRheologyRangeReceipt
+    true true
