@@ -39,6 +39,19 @@ Witt vectors, Teichmüller lifts, Verschiebung, or CRT.
 5. the three explicit second-coordinate branches;
 6. the all-depth `twoFibrePath`, linked to the existing ternary tetration owner.
 
+The finite digit/shift portion is now explicit in the same consumer:
+
+- `TwoDigitAddress` and `phaseAddress` expose `(2, phase)` without claiming a
+  universal Witt coordinate model;
+- `shiftByThree` is the finite base-shift chart;
+- `twoShiftIsSix` and `sixAddressIsZeroTwo` prove the concrete `(2,0)` to
+  `(0,2)` transition;
+- `phaseAddressShift` proves that every retained phase branch has the same
+  shifted marked address while the recursive fibre keeps its tail.
+
+This is the finite fibre/shift weld. It is intentionally not a claim that the
+existing `RecursivePhaseFibre` is definitionally the full ring `W(F_3)`.
+
 ## Boundary
 
 This is an integrated finite fibre/pullback consumer over the repository's existing carriers. It does not assert the
