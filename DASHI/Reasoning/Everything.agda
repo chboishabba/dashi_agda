@@ -184,3 +184,7 @@ import DASHI.Reasoning.RelationRepresentationRegression
 -- Canonical Lee/SensibLaw rollup including the PNF -> WrongType -> controversy
 -- adapter and receipt-indexed runtime-closure successor.
 import DASHI.Reasoning.JusticeLeeSensibLawEverything
+
+
+-- Deterministic latent universe P1-P5 closure.
+import DASHI.Reasoning.DeterministicLatentUniverseClosureExact
