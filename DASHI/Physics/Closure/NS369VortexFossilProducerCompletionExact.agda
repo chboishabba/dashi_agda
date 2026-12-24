@@ -26,6 +26,7 @@ import DASHI.Physics.Closure.NS369VortexFossilProducerBridgeExact as Bridge
 import DASHI.Foundations.Base369Ternary27HypervoxelFabricGeometryExact as Fabric
 import DASHI.Foundations.SSPTritCarrier as SSP
 import DASHI.Foundations.BalancedTernaryAntipodalResidualCodecExact as Residual
+import DASHI.Foundations.BalancedTernaryAntipodalOrbitExact as Orbit
 import DASHI.Reasoning.TypedHyperfabricPantsGluingBridgeExact as Pants
 import DASHI.Core.QueryFactorisationSufficiency as Factor
 import DASHI.Physics.Closure.NSCross369OrientationBridgeExact as NS369
@@ -61,28 +62,39 @@ midpointCell
     (midpointTrit b y)
     (midpointTrit c z)
 
-midpointTritOdd :
+midpointTritAntipodal :
   (a b : SSP.SSPTrit) →
-  midpointTrit
-    (Residual.Orientation2-directAction a)
-    (Residual.Orientation2-directAction b)
-  ≡ Residual.Orientation2-directAction (midpointTrit a b)
-midpointTritOdd a b = refl
+  midpointTrit (Orbit.strictAntipode a) (Orbit.strictAntipode b)
+  ≡ Orbit.strictAntipode (midpointTrit a b)
+midpointTritAntipodal SSP.sspNegOne SSP.sspNegOne = refl
+midpointTritAntipodal SSP.sspNegOne SSP.sspZero = refl
+midpointTritAntipodal SSP.sspNegOne SSP.sspPosOne = refl
+midpointTritAntipodal SSP.sspZero SSP.sspNegOne = refl
+midpointTritAntipodal SSP.sspZero SSP.sspZero = refl
+midpointTritAntipodal SSP.sspZero SSP.sspPosOne = refl
+midpointTritAntipodal SSP.sspPosOne SSP.sspNegOne = refl
+midpointTritAntipodal SSP.sspPosOne SSP.sspZero = refl
+midpointTritAntipodal SSP.sspPosOne SSP.sspPosOne = refl
 
--- Explicit oddness for the repository's canonical strict antipode.
-midpointTritAntipode :
-  (a b : SSP.SSPTrit) →
-  midpointTrit
-    (Bridge.flipOrientation (Bridge.flipOrientation
-      (Bridge.relationalResidual
-        (Fabric.ternary27Point a a a)
-        Residual.direct) .Bridge.residualOrientation))
-    (Bridge.flipOrientation (Bridge.flipOrientation
-      (Bridge.relationalResidual
-        (Fabric.ternary27Point b b b)
-        Residual.direct) .Bridge.residualOrientation))
-  ≡ midpointTrit a b
-midpointTritAntipode a b = refl
+midpointCellActionEquivariant :
+  (g : Bridge.VortexSymmetry)
+  (plus minus : Fabric.Ternary27Point) →
+  midpointCell
+    (Bridge.actPoint g plus)
+    (Bridge.actPoint g minus)
+  ≡ Bridge.actPoint g (midpointCell plus minus)
+midpointCellActionEquivariant verticalReflection
+  (Fabric.ternary27Point a b c)
+  (Fabric.ternary27Point x y z) = refl
+midpointCellActionEquivariant horizontalReflection
+  (Fabric.ternary27Point a b c)
+  (Fabric.ternary27Point x y z) = refl
+midpointCellActionEquivariant antipodalInvolution
+  (Fabric.ternary27Point a b c)
+  (Fabric.ternary27Point x y z)
+  rewrite midpointTritAntipodal a x
+        | midpointTritAntipodal b y
+        | midpointTritAntipodal c z = refl
 
 ------------------------------------------------------------------------
 -- P1/P5: explicit admissibility and existing typed seam.
@@ -248,7 +260,8 @@ computedProducerEquivariant :
   (witness : AdmissibleProducerInput plus minus r) →
   computedProduce (transportAdmissibility g witness)
   ≡ Bridge.actProducer g (computedProduce witness)
-computedProducerEquivariant g witness = refl
+computedProducerEquivariant g witness =
+  rewrite midpointCellActionEquivariant g _ _ = refl
 
 ------------------------------------------------------------------------
 -- P4: consumer-specific 369 factorisation.
