@@ -79,3 +79,4 @@ The emitted Agda adapter contains exact `RadiiPolyInput` data and a
 reducible `verifyRadiiPolyInput ... ≡ true` check. It does not synthesize
 strict interval or continuum proofs that are absent from the external
 certificate.
+\n## Proof lifting and verification status\n\nThe Agda layer now exposes\n`verifyRadiiPolyInput→Certificate`, which extracts the three propositional\nstrict-inequality proofs from the decidable Boolean check and constructs a\nfull `RadiiPolyCertificate`.\n\nThe `--emit-agda` exporter now emits both the exact input and the full\ncertificate constructor.\n\nKernel execution is deliberately deferred. The source has been wired, but\nno kernel-acceptance claim is made until the branch is checked with the\nrepository's Agda command.
