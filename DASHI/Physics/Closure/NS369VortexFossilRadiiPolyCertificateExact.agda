@@ -12,6 +12,7 @@ module DASHI.Physics.Closure.NS369VortexFossilRadiiPolyCertificateExact where
 open import DASHI.Core.Prelude
 open import Agda.Builtin.Bool using (Bool; false; true)
 open import Agda.Builtin.Equality using (_≡_; refl)
+open import Agda.Builtin.Empty using (⊥; ⊥-elim)
 open import Agda.Builtin.String using (String)
 open import Agda.Builtin.Nat using (Nat)
 open import Data.Rational using (ℚ; _+_; _-_; _*_; _<_ ; 0ℚ)
@@ -79,6 +80,23 @@ record RadiiPolyCertificate : Set where
     radiiPolynomialNegative : radiiPolynomial input < 0ℚ
 
 open RadiiPolyCertificate public
+falseNotTrue : false ≡ true -> ⊥
+falseNotTrue ()
+
+verifyRadiiPolyInput→Certificate :
+  (input : RadiiPolyInput) ->
+  verifyRadiiPolyInput input ≡ true ->
+  RadiiPolyCertificate
+verifyRadiiPolyInput→Certificate input proof
+  with _<?_ 0ℚ (radius input)
+     | _<?_ oneℚ (nu input)
+     | _<?_ (radiiPolynomial input) 0ℚ
+... | yes radiusProof | yes weightProof | yes polynomialProof =
+  radiiPolyCertificate input radiusProof weightProof polynomialProof
+... | no _ | _ | _ = ⊥-elim (falseNotTrue proof)
+... | yes _ | no _ | _ = ⊥-elim (falseNotTrue proof)
+... | yes _ | yes _ | no _ = ⊥-elim (falseNotTrue proof)
+
 
 verifyRadiiPoly : RadiiPolyCertificate -> Bool
 verifyRadiiPoly certificate = true
