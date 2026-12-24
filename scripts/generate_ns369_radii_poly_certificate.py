@@ -272,6 +272,11 @@ syntheticRadiiPolyInput =
 syntheticRadiiPolyInputChecks :
   C.verifyRadiiPolyInput syntheticRadiiPolyInput ≡ true
 syntheticRadiiPolyInputChecks = refl
+
+syntheticRadiiPolyCertificate : C.RadiiPolyCertificate
+syntheticRadiiPolyCertificate =
+  C.verifyRadiiPolyInput→Certificate
+    syntheticRadiiPolyInput syntheticRadiiPolyInputChecks
 """
 
 def main() -> int:
