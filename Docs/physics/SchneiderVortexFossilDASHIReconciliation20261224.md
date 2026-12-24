@@ -196,3 +196,15 @@ yet refute every physical realisation of the broader producer/fossil schema.
 The new analytical predicate module and the detailed receipt list are recorded
 in
 Docs/physics/NS369VortexFossilAnalyticalFalsification20261224.md.
+
+
+## Cultural and mythological claims
+
+Atlantis, Mu, megalithic-alignment and related cultural claims are explicitly
+non-attached to the NS369 producer and to the rotating-Boussinesq contract.
+They cannot serve as physical source evidence without separate provenance,
+geographic null-model, multiple-testing, geological and linguistic receipts.
+
+This is a boundary, not a verdict on every cultural claim: no cultural
+narrative is transported into the finite or continuum formalism merely because
+it resembles the producer geometry.
