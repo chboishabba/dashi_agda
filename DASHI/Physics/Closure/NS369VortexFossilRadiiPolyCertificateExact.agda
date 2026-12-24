@@ -39,6 +39,7 @@ record RadiiPolyInput : Set where
     radius : ℚ
     I1DualNorm I2DualNorm helicityConstant : ℚ
     I1Center I2Center I3Center : ℚ
+    xbarNorm : ℚ
     tau1 tau2 tau3 : ℚ
 
 open RadiiPolyInput public
@@ -87,9 +88,9 @@ record RationalChannelEnclosure : Set where
 
 open RationalChannelEnclosure public
 
-helicityError : (center constant radius : ℚ) -> ℚ
-helicityError center constant radius =
-  constant * ((oneℚ + oneℚ) * center * radius + radius * radius)
+helicityError : (xbarNorm constant radius : ℚ) -> ℚ
+helicityError xbarNorm constant radius =
+  constant * ((oneℚ + oneℚ) * xbarNorm * radius + radius * radius)
 
 record RadiiPolyChannels : Set where
   constructor radiiPolyChannels
@@ -159,9 +160,9 @@ canonicalChannelErrorFormulas =
 centerAndErrorsFromInput : RadiiPolyInput ->
   ℚ × ℚ × ℚ
 centerAndErrorsFromInput input =
-  I1Center input + I1DualNorm input * radius input
-  , I2Center input + I2DualNorm input * radius input
-  , helicityError (I3Center input) (helicityConstant input) (radius input)
+  I1DualNorm input * radius input
+  , I2DualNorm input * radius input
+  , helicityError (xbarNorm input) (helicityConstant input) (radius input)
 
 ------------------------------------------------------------------------
 -- 5. Continuation and same-object trace discharge.
