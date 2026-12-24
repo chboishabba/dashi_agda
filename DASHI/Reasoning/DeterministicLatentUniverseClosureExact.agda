@@ -130,15 +130,15 @@ nonInjectiveObservationHasHiddenStatePair C O X =
 
 observationCollisionYieldsLatentWitness :
   {C : LatentCarrier} {O : ObservationMap C} →
-  LatentObservationCollision C O →
-  left ≡ right → ⊥
+  (X : LatentObservationCollision C O) →
+  left X ≡ right X → ⊥
 observationCollisionYieldsLatentWitness X = distinct X
 
 apparentRandomnessIsQuotientAmbiguity :
   {C : LatentCarrier} {O : ObservationMap C} →
-  LatentObservationCollision C O →
+  (X : LatentObservationCollision C O) →
   observe O (left X) ≡ observe O (right X)
-apparentRandomnessIsQuotientAmbiguity = sameObservation
+apparentRandomnessIsQuotientAmbiguity X = sameObservation X
 
 ------------------------------------------------------------------------
 -- P4 conditional recovery and exact obstruction.
