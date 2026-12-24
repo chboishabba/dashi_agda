@@ -85,10 +85,12 @@ midpointCellActionEquivariant :
   ≡ Bridge.actPoint g (midpointCell plus minus)
 midpointCellActionEquivariant verticalReflection
   (Fabric.ternary27Point a b c)
-  (Fabric.ternary27Point x y z) = refl
+  (Fabric.ternary27Point x y z)
+  rewrite midpointTritAntipodal a x = refl
 midpointCellActionEquivariant horizontalReflection
   (Fabric.ternary27Point a b c)
-  (Fabric.ternary27Point x y z) = refl
+  (Fabric.ternary27Point x y z)
+  rewrite midpointTritAntipodal b y = refl
 midpointCellActionEquivariant antipodalInvolution
   (Fabric.ternary27Point a b c)
   (Fabric.ternary27Point x y z)
