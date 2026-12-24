@@ -659,3 +659,5 @@ import DASHI.Physics.Closure.NSTriadKNR650CCTouchedSignedRowsRound822Exact
 import DASHI.Physics.Closure.NSTriadKNR650SignedComparableReserveRound823Exact
 import DASHI.Physics.Closure.NSTriadKNR650PhysicalCCGradedReserveRound824Exact
 import DASHI.Physics.Closure.NSTriadKNR650PhysicalReserveFeasibilityRound825Exact
+
+import DASHI.Physics.Closure.NS369VortexFossilAnalyticalFalsificationExact
