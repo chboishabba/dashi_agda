@@ -1,12 +1,67 @@
 {
+  "si_anchors": {
+    "c_m_s": 299792458,
+    "cs133_frequency_hz": 9192631770,
+    "planck_j_s": 6.62607015e-34,
+    "derived_omega0_rad_s": 57759008871.57627,
+    "derived_Phi_m": 0.0051904017028161055,
+    "derived_cs133_wavelength_m": 0.03261225571749406,
+    "derived_m_eff_kg": 6.777265312312068e-41,
+    "interpretation": "SI-derived model calibration; not measured atomic structure"
+  },
   "thresholds": {
     "clock_fractional_noise": null,
     "acceleration_noise_m_s2": null,
     "momentum_flux_uncertainty_kg_m_s": null
   },
   "configurations": [
-    {"platform": "trapped-ion-qutrit", "parameters": {}},
-    {"platform": "superconducting-ring", "parameters": {}},
-    {"platform": "helical-rf-plasma-cavity", "parameters": {}}
+    {
+      "platform": "trapped-ion-qutrit",
+      "parameters": {
+        "kappa": null,
+        "rphase_rate_hz": null,
+        "rphase_accel_m_s2": null,
+        "interrogation_time_s": null,
+        "drive_frequency_hz": null,
+        "spectral_gap_hz": null,
+        "drive_matrix_element": null,
+        "geometry_gain": null,
+        "temperature_K": null,
+        "decoherence_rate_hz": null,
+        "lock_bandwidth_hz": null
+      }
+    },
+    {
+      "platform": "superconducting-ring",
+      "parameters": {
+        "kappa": null,
+        "rphase_rate_hz": null,
+        "rphase_accel_m_s2": null,
+        "interrogation_time_s": null,
+        "drive_frequency_hz": null,
+        "spectral_gap_hz": null,
+        "drive_matrix_element": null,
+        "geometry_gain": null,
+        "temperature_K": null,
+        "decoherence_rate_hz": null,
+        "lock_bandwidth_hz": null
+      }
+    },
+    {
+      "platform": "helical-rf-plasma-cavity",
+      "parameters": {
+        "kappa": null,
+        "rphase_rate_hz": null,
+        "rphase_accel_m_s2": null,
+        "interrogation_time_s": null,
+        "drive_frequency_hz": null,
+        "spectral_gap_hz": null,
+        "drive_matrix_element": null,
+        "geometry_gain": null,
+        "temperature_K": null,
+        "decoherence_rate_hz": null,
+        "lock_bandwidth_hz": null
+      }
+    }
   ]
 }
