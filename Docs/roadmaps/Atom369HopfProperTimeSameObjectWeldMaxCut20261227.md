@@ -594,3 +594,136 @@ the same object. The only remaining distinction is between:
 1. source-level typed discharge surfaces, now implemented; and
 2. an exact Agda kernel-checked continuum variation plus an external
    apparatus receipt, which are not claimed without their source payloads.
+
+
+## 11. Concrete fibre action and Euler–Lagrange derivation
+
+The previous “requires a concrete fibre action” boundary is now discharged
+by:
+
+\`DASHI/Physics/Closure/Atom369HopfFibreActionExact.agda\`
+
+Let
+
+\[
+B_\mu=\kappa A_\mu+\Gamma_\mu^{\rm phase},
+\qquad
+q=\dot\theta+B_\mu\dot x^\mu.
+\]
+
+Use the massless einbein action on the same total-space object:
+
+\[
+S_{\rm fibre}
+ =
+ {1\over2}\int d\lambda\,e^{-1}
+ \left[
+ g_{\mu\nu}\dot x^\mu\dot x^\nu
+ +
+ \Phi^2q^2
+ \right].
+\]
+
+This is the concrete action requested for the filament excitation.
+
+### Variation with respect to the einbein
+
+\[
+\frac{\partial L}{\partial e}=0
+\]
+
+gives
+
+\[
+g_{\mu\nu}\dot x^\mu\dot x^\nu+\Phi^2q^2=0,
+\]
+
+or equivalently
+
+\[
+\widetilde G_{AB}\dot X^A\dot X^B=0.
+\]
+
+The internal filament excitation is therefore null in the total
+KK/Hopf metric.
+
+### Variation with respect to the Hopf phase
+
+Since \(\theta\) is cyclic,
+
+\[
+\frac{d}{d\lambda}
+ \left(
+ \frac{\partial L}{\partial\dot\theta}
+ \right)=0
+\]
+
+gives
+
+\[
+\frac{d}{d\lambda}
+ \left(\Phi^2e^{-1}q\right)=0.
+\]
+
+Thus the fibre momentum
+
+\[
+p_\theta=\Phi^2e^{-1}q
+\]
+
+is conserved. This is the action-level origin of the persistent internal
+filament phase transport.
+
+### Proper-time reduction
+
+On the macroscopic atom worldline,
+
+\[
+g_{\mu\nu}\dot x^\mu\dot x^\nu=-c^2\dot\tau^2.
+\]
+
+Substitution into the null constraint gives
+
+\[
+\Phi^2q^2=c^2\dot\tau^2.
+\]
+
+For the future-directed phase branch,
+
+\[
+q=\frac{c}{\Phi}\dot\tau.
+\]
+
+Since \(q=d\phi/d\lambda\),
+
+\[
+\frac{d\phi}{d\tau}=\frac{c}{\Phi}
+=\omega_0,
+\]
+
+and therefore
+
+\[
+\boxed{\Delta\phi=\omega_0\Delta\tau}.
+\]
+
+The 369/Hopf standing-mode condition supplies the selected equilibrium
+value of \(\Phi\), so \(\omega_0=c/\Phi\) is no longer an arbitrary
+external clock parameter.
+
+### What this closes
+
+This discharges the concrete action, einbein variation, fibre-phase
+variation, null constraint, conserved fibre momentum, proper-time
+reduction, and phase-law derivation surfaces.
+
+The remaining deeper gates are now narrower:
+
+- derive the \(x^\mu\), \(A_\mu\), and \(\Phi\) Euler–Lagrange equations
+  for the full coupled medium action;
+- prove the selected 369 finite sector is the actual spectral sector of
+  the continuous Hopf fibre;
+- prove the \(\Gamma_\mu^{\rm phase}\) residue cancellation under local
+  Lorentz transport;
+- attach an external calibrated receipt.
+
