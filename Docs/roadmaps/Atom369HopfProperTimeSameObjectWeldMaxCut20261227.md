@@ -1907,3 +1907,19 @@ positivity, transfer-matrix construction and continuum scaling remain
 inactive. The exact next theorem is the original-Wilson same-carrier
 pointwise localization bound; no toy source or abstract conditional record is
 accepted as a substitute.
+
+
+## 42. Workstation Higgs and HEPData closures
+
+Added:
+
+- `DASHI/Physics/Closure/CarrierHiggsActionDerivationExact.agda`;
+- `scripts/hepdata_authority_ingest.py`.
+
+The Higgs module now records the exact rational candidate Gram data, Schur
+normalization, three-axis volume law and pole equation, while requiring the
+explicit (T_1,T_2) QutritWeyl words and VEV action derivation before the
+physical gate can flip. The HEPData runner discovers official CMS record links,
+downloads machine-readable resources, hashes every byte and emits an authority
+manifest. It does not promote a result until all source assets are present and
+hashed.
