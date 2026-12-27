@@ -1006,3 +1006,118 @@ parameters are not present as authoritative inputs. The protocol now
 states the equations needed to compute them immediately once those
 inputs are supplied.
 
+
+
+## 16. Remaining-lemma max-cut implementation
+
+The previously listed remaining items now have dedicated owners and an
+aggregate same-object surface.
+
+### Bulk metric variation and stress-energy exchange
+
+Owner:
+`DASHI/Physics/Closure/Atom369HopfBulkVariationExact.agda`
+
+Implemented the coupled variation ledger for:
+
+- (g_{mu\nu});
+- (B_mu=\kappa A_mu+\Gamma_mu^{phase});
+- (Phi);
+- (psi_{369}).
+
+The surface records the Einstein, connection, modulus, and carrier
+Euler–Lagrange equations, component exchange currents, the total
+conservation target, and
+
+[
+\Delta P_{receiver}+\Delta P_{field}+\Delta P_{boundary}=0.
+]
+
+The symbolic same-action variation surface is closed. The existing sourced
+matter authority receipt remains explicitly absent; no physical Einstein
+solution is promoted.
+
+### Continuous-to-27 spectral intertwiner
+
+Owner:
+`DASHI/Physics/Closure/Atom369HopfSpectralIntertwinerExact.agda`
+
+Implemented the exact data model for:
+
+- (P_{369}:H_{cont}\to H_{369});
+- (I_{369}:H_{369}\to H_{cont});
+- (P_{369}L_{Hopf}=H_{369}P_{369});
+- (H_{369}\cong H_3\otimes H_3\otimes H_3);
+- (Delta\omega_{369}=c(\sqrt{\lambda_1}-\sqrt{\lambda_0}));
+- (B_{crit}) from the drive matrix element versus the spectral gap.
+
+The existing Base369 27-state and QutritWeyl owners are attached. The
+actual invariant-subspace and operator-equality proof remains the exact
+mathematical frontier; it is not replaced by identifying the finite cube
+spectrum with the (S^1) spectrum.
+
+### Numerical and experimental instantiation
+
+Owner:
+`DASHI/Physics/Closure/Atom369HopfExperimentalInstantiationExact.agda`
+
+Implemented an explicit 14-input parameter seam covering:
+
+- (\kappa,Phi,\omega_0,R^{phase});
+- interrogation time and drive frequency;
+- (Delta\omega_{369}) and drive matrix element;
+- carrier mass and geometry;
+- temperature, decoherence rate, lock bandwidth;
+- uncertainty model.
+
+The SI equations for phase beat, fractional frequency, differential
+acceleration, impulse, drive threshold, and decoherence are present.
+Inputs remain `UNSUPPLIED`, so no numerical SI claim is fabricated.
+
+### Back-reaction telemetry
+
+Owner:
+`DASHI/Physics/Closure/Atom369HopfBackreactionTelemetryExact.agda`
+
+Implemented the synchronized receipt schema for:
+
+- receiver momentum;
+- connection, modulus, metric-boundary, and environmental flux;
+- phase trace;
+- null, Hopf-on, and Hopf-off traces;
+- uncertainty budget and raw-data digest.
+
+Momentum balance remains closed only as a target until both receiver and
+field/boundary channels are measured.
+
+### Signed empirical promotion
+
+Owner:
+`DASHI/Physics/Closure/Atom369HopfSignedPromotionReceiptExact.agda`
+
+Implemented the final signed-hash receipt gate. It requires protocol,
+apparatus, raw-data, calibration, uncertainty, null-control, and Hopf
+differential signatures plus independent reproduction. Both
+`promotesKappa` and `promotesRphase` remain false.
+
+### Aggregate owner
+
+`DASHI/Physics/Closure/Atom369HopfRemainingMaxCutExact.agda` now binds
+all five surfaces to the same coupled Atom369-Hopf route and exposes the
+remaining path as a finite list rather than scattered prose.
+
+## 17. Final max-cut boundary
+
+The symbolic implementation cut is complete. The only remaining items
+are authority- or execution-dependent:
+
+1. inhabit the existing sourced-matter authority receipt;
+2. construct the actual (P_{369}) invariant subspace and prove the
+   operator intertwiner;
+3. supply authoritative SI/model parameters and run the numerical
+   protocol;
+4. acquire synchronized receiver/field/boundary telemetry;
+5. attach signed independent reproduction receipts.
+
+These are not generic interface gaps. They are the exact source,
+spectral, measurement, and authority inputs required for promotion.
