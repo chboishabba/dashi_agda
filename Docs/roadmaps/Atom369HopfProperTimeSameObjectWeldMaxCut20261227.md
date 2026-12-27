@@ -1121,3 +1121,56 @@ are authority- or execution-dependent:
 
 These are not generic interface gaps. They are the exact source,
 spectral, measurement, and authority inputs required for promotion.
+
+
+## 18. Existing spectral-intertwiner reuse and post-PR max-cut
+
+The repo audit found that the finite spectral work already has canonical
+owners:
+
+- `DASHI.Moonshine.Base369Ternary27SpectralSymmetryIrrepBridgeExact`;
+- `DASHI.Moonshine.Base369Ternary27CharacterAdjacencyEquivarianceExact`;
+- `DASHI.Moonshine.Base369Ternary27SignedSymmetryMonsterIntertwinerExact`;
+- `DASHI.Moonshine.Base369Ternary27PathCubeSpectralBandsExact`.
+
+The Atom369 spectral owner now reuses these directly. The finite
+(C_3^3)/27-sector spectral weld is therefore closed at the existing
+repo level. The source owners explicitly distinguish (C_3^3) from
+(\mathbb Z/27\mathbb Z), and finite cube spectra from an (S^1)
+continuum spectrum.
+
+The remaining spectral statement is narrower:
+
+- finite 369 spectral/intertwiner surface: reused and attached;
+- physical (S^1\to27) Galerkin realization: still requires an explicit
+  differential operator, boundary condition, and unitary projection.
+
+No duplicate spectral theorem was added.
+
+## 19. Feasibility sweep and external packet
+
+Added:
+
+- `scripts/atom369_hopf_feasibility_sweep.py`;
+- `Docs/experimental/Atom369HopfFeasibilityInputTemplate20261227.json`;
+- `Docs/experimental/Atom369HopfExperimentalSpecification20261227.md`;
+- `Docs/experimental/Atom369HopfExperimentalSpecification20261227.json`.
+
+The sweep evaluates all three candidate platform labels:
+
+1. trapped-ion qutrit;
+2. superconducting ring;
+3. helical RF/plasma cavity.
+
+It computes fractional phase shift, acceleration, impulse, adiabaticity,
+locking, clock detectability, acceleration detectability, and momentum
+flux. It refuses to invent missing values and reports `undetermined`
+until authoritative parameters and thresholds are supplied.
+
+The scalar (rphase\_rate\_hz) and (rphase\_accel\_m\_s2) inputs are
+declared calibrated projections of the tensor (R^{phase}_{\mu\nu}).
+They do not silently replace the tensor-level experimental receipt.
+
+The pre-registration packet now matches the Agda telemetry/promotion
+fields, including Maxwell-null, Hopf-on/off, symmetry-reversed, sham,
+raw digest, uncertainty, and independent reproduction controls.
