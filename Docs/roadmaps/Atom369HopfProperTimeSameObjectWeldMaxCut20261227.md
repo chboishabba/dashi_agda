@@ -1482,3 +1482,84 @@ The CMS remaining gates are:
 4. propagate the resulting bound into the tabletop likelihood.
 
 The fit output remains conditional and non-promotional by construction.
+
+
+## 30. Fusion-reactor same-object uncertainty cut
+
+Added:
+DASHI/Physics/Closure/Atom369HopfFusionReactorBridgeExact.agda
+
+The adapter attaches the Atom369 phase/fibre channels to the existing
+fusion-relevant owners without replacing them:
+
+- FRC formation, burn, nozzle, coil reaction and engineering-Q route 1126;
+- magnetic-confinement and Greenwald operating-envelope owners;
+- stellarator/SOTA benchmark and coil-optimization owners;
+- commercial-confinement bookkeeping and plant-level accounting.
+
+The reactor chain is explicit:
+
+fuel
+-> formation
+-> confinement
+-> heating
+-> stability
+-> burn
+-> product distribution
+-> extraction
+-> materials
+-> engineering Q.
+
+The Atom369 contribution is presently a candidate phase/connection channel:
+
+- phase transport: D_tau psi_369;
+- ordinary electromagnetic force: J x B;
+- candidate Hopf force: c Phi R_phase(u);
+- total momentum closure: receiver plus field/plasma/boundary flux equals zero.
+
+## 31. Does PR #1602 eliminate the previous reactor uncertainty?
+
+No. It eliminates a class of bookkeeping and interface ambiguity, not the
+physical reactor uncertainty.
+
+Closed or improved:
+
+- a common SI and phase-calibration interface;
+- same-object action and stress-energy bookkeeping;
+- explicit distinction between plasma Q and engineering/net-electric Q;
+- explicit attribution and source-regime boundaries;
+- a place to test a measured phase-curl channel against ordinary J x B.
+
+Still open:
+
+1. same-action derivation of the Atom369 coupling to a kinetic/MHD plasma;
+2. density, temperature, current, pressure and magnetic-profile calibration;
+3. transport and confinement time;
+4. MHD and kinetic stability spectrum and nonlinear saturation;
+5. burn, radiation, alpha-heating and product-loss accounting;
+6. first-wall, divertor, coil, neutron and shielding loads;
+7. direct conversion or thermal-cycle efficiency;
+8. recirculating power, availability and net-electric Q;
+9. same-regime experiment-model validation;
+10. independent Hopf-on/off, field-null, reversal and back-reaction telemetry.
+
+A clock-law proof does not solve Lawson's criterion, Greenwald-envelope
+operation, anomalous transport, or plant engineering. A CMS bound on kappa
+can constrain a shared coupling only after a physical scale map is derived;
+it cannot by itself certify a reactor operating point.
+
+## 32. Max-cut reactor route
+
+The highest-alpha reactor route is now:
+
+1. choose one native architecture first (FRC, tokamak or stellarator);
+2. import its measured state and source-owned equations;
+3. add the Atom369 phase/connection term to the same action;
+4. derive the modified force, heating, transport and stress-energy terms;
+5. prove the ordinary limit (R_phase -> 0) returns the native model;
+6. fit or bound the new channel using same-shot telemetry;
+7. propagate the bound through confinement, burn and plant accounting;
+8. promote only if the full energy/momentum ledger and independent
+   reproduction close.
+
+Until step 6, the framework can organize uncertainty but cannot remove it.
