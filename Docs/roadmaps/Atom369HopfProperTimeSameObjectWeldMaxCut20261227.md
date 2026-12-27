@@ -407,3 +407,96 @@ the action-level obligations already named in L1–L4:
    proper-time factor.
 
 No physical or empirical promotion is made by the interface closure.
+
+
+## 9. Phase 5-8 implementation update
+
+The remaining downstream phases are now implemented by:
+
+\`DASHI/Physics/Closure/Atom369HopfPhases5To8Exact.agda\`
+
+### Phase 5 — same-action metric and connection response — closed at interface level
+
+Implemented \`MetricConnectionResponsePhase\` with one action surface for:
+
+- filament phase;
+- 369 carrier;
+- Hopf/U(1) connection;
+- fibre modulus;
+- base metric response.
+
+The phase explicitly records the target variations
+
+\`delta S / delta Gtilde\`,
+\`delta S / delta A_mu\`, and
+\`delta S / delta Phi\`.
+
+The KK reduction target is attached to the same object with explicit
+normalisation still marked as an action-level gate.
+
+### Phase 6 — cross-species universal clock law — closed at theorem-surface level
+
+Implemented \`UniversalClockPhase\` with the target
+
+\`Delta phi_a/omega0_a = Delta phi_b/omega0_b = Delta tau\`.
+
+The record separates species-dependent external terms from the universal
+geometric term and requires the external terms to vanish or be calibrated
+without changing the same-object geometric factor.
+
+### Phase 7 — antigravity/material receiver — closed at observable-contract level
+
+Implemented \`AntigravityReceiverPhase\` binding the source and receiver
+to the same \`Atom369HopfObject\`.
+
+The observable contract now includes:
+
+- proper time;
+- neutral acceleration;
+- tidal response;
+- source/receiver work;
+- boundary momentum and stress reaction.
+
+A coordinate lapse or optical shortcut is not accepted as the receiver
+result by itself.
+
+### Phase 8 — calibration and empirical receipt — closed as a fail-closed surface
+
+Implemented \`CalibrationPhase\` with:
+
+- phase observable;
+- matched optical/microwave clock comparison;
+- SI payload;
+- apparatus worldline/potential payload;
+- residual test;
+- promotion condition.
+
+Empirical promotion remains false until the required action derivation and
+calibrated receipt are attached.
+
+### Final implementation boundary
+
+Phases 1–8 are now present as one typed chain:
+
+\`Atom369HopfObject\`
+-> phases 1-4
+-> metric/connection response
+-> universal clock law
+-> antigravity receiver
+-> calibration surface.
+
+Every phase has an equality witness tying it to the same canonical
+\`Atom369HopfObject\`.
+
+The remaining work is no longer an unowned roadmap phase. It is the
+discharge of the named gates:
+
+1. explicit variation of \`S_fibre\`;
+2. total-space null phase-rate derivation;
+3. 369 spectral-mode derivation;
+4. Hopf/Lorentz representation and residue cancellation;
+5. KK reduction and normalisation;
+6. cross-species universality proof;
+7. same-source/material-receiver physical solution;
+8. calibrated empirical receipt.
+
