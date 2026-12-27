@@ -1784,3 +1784,71 @@ Still requiring exact or external inhabitation:
 
 The master deliverable is therefore a complete dependency roadmap, not a
 claim that all downstream physical predictions have already been proved.
+
+
+## 36. Five-item execution cut
+
+The requested five-item cut has now been implemented as reusable, fail-closed repository surfaces.
+
+### 36.1 Higgs kinetic/Hessian surface
+
+Added:
+
+- `DASHI/Physics/Closure/CarrierHiggsCubeRootAndGramExact.agda`
+- `DASHI/Physics/Closure/JointColliderHiggsLikelihoodExact.agda`
+
+The first records the proposed (G_2), three-axis volume, (D^{1/3}), coupling-vector and pole-mass contract. The second records the source-hash, authority, nuisance, frozen-parameter and untouched-holdout gates. Both keep physical derivation and promotion false until their action-level inputs are inhabited.
+
+### 36.2 Joint likelihood runner
+
+Added:
+
+- `scripts/joint_collider_higgs_likelihood.py`
+
+It accepts explicit source files, SHA-256 expectations, observed vectors, SM vectors, covariance matrices, declared partitions and the frozen carrier (D). It validates covariance invertibility, profiles no theory parameters, computes train/holdout diagnostics, and emits a non-promoting receipt unless authority and holdout conditions are actually present.
+
+### 36.3 NV-diamond benchmark
+
+Added:
+
+- conditional `nv-diamond-qutrit-ensemble` entry to `Docs/experimental/Atom369HopfSOTABenchmarkInputs20261227.json`;
+- `scripts/atom369_hopf_nv_snr_audit.py`.
+
+The audit is ordinary dipole magnetostatics only. It preserves the (r^{-3}) law, requires an explicit source moment and receiver noise, and rejects unsupported remote biological or Hopf-signal inference.
+
+### 36.4 FRC closure and sweep
+
+Added:
+
+- `DASHI/Physics/Closure/Atom369HopfFRCMHDClosureExact.agda`;
+- `scripts/atom369_hopf_frc_sweep.py`.
+
+The adapter reuses existing MHD/Navier–Stokes/FRC owners and declares the two-fluid phase-current, coherence, ordinary-force, phase-curl, and energy-momentum interfaces. The sweep exposes (C_{mathrm{lock}}), ordinary (J\times B), the candidate phase channel, and all unsolved transport, stability, burn and telemetry gates.
+
+### 36.5 Ordinary-limit regression
+
+Added:
+
+- `scripts/atom369_hopf_frc_regression.py`.
+
+The regression checks that (R_{mathrm{phase}}=0) produces zero candidate phase force, while nonzero (R_{mathrm{phase}}) remains a conditional channel and never promotes a reactor result.
+
+## 37. Five-item status boundary
+
+Implemented this round:
+
+- type-level contracts and fail-closed promotion boundaries;
+- deterministic numerical runners;
+- explicit input seams;
+- ordinary-limit regression;
+- reuse and attribution links to existing native owners.
+
+Not yet physically discharged:
+
+- derivation of (G_2), the VEV and the Higgs pole from the action;
+- authoritative HEPData/PDG payloads and untouched validation data;
+- NV source moment, receiver noise and apparatus receipt;
+- FRC transport, stability, burn, wall/coil and same-shot phase-coupling telemetry;
+- independent reproduction.
+
+The five-item cut is therefore implementation-complete at the interface and diagnostic level, but it does not promote an unmeasured Higgs deviation, Hopf force, reactor improvement or biological signal.
