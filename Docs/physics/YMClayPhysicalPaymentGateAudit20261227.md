@@ -77,3 +77,21 @@ substituted for the missing physical estimate.
 The next legitimate proof target is therefore the original-Wilson
 same-source pointwise localization theorem, with the CMP116 payment held
 downstream until that theorem is available.
+
+
+## Character-expansion proof skeleton
+
+Added `DASHI/Physics/YangMills/SameCarrierOriginalWilsonLocalizationExact.agda` and wired its canonical conditional object into `BalabanPhysicalPaymentGateAuditExact.agda`.
+
+The skeleton separates:
+
+1. character coefficient bounds for the actual SU(2)/SU(3) Wilson plaquette weight;
+2. Haar-link selection and connected surface/area lower bounds;
+3. surface-animal and representation-sum counting;
+4. the resulting pointwise and shell exponential formulas.
+
+The object is explicitly marked strong-coupling-only and unproved. A finite
+strong-coupling localization theorem would not by itself close the Clay
+weak-coupling continuum limit, so KP, OS, transfer-matrix and continuum flags
+remain false until the same-source estimates and the RG scaling bridge are
+actually inhabited.
