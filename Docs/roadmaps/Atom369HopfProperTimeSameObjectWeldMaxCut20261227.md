@@ -1323,3 +1323,129 @@ The remaining work is now sharply partitioned:
 
 The external-facing deliverable is the executive brief plus the JSON
 pre-registration packet. Promotion remains false by construction.
+
+
+## 24. CMS cross-regime adapter
+
+Added:
+DASHI/Physics/Closure/Atom369HopfCMSCrossRegimeExact.agda
+
+The adapter reuses the existing CMS-SMP-20-003 and HEPData owners and
+attaches their measured angular/covariance payload to the same Atom369
+tuple (kappa, eta, R_phase, Phi, omega0, Q2). It declares conditional
+C3 angular and width response surfaces without relabelling CMS data as a
+new-physics observation.
+
+Closed:
+- existing CMS correspondence attached;
+- same parameter tuple declared;
+- attribution boundary preserved.
+
+Remaining:
+- a physical scale-dependent map for kappa(Q2), eta(Q2), and R_phase(Q2);
+- a source-faithful CMS covariance fit;
+- a joint collider/tabletop likelihood;
+- any positive anomaly receipt.
+
+The adapter is therefore structurally complete and physically
+uninhabited, as required by the fail-closed gate.
+
+## 25. Wannier and self-adjointness certificate surface
+
+Added:
+scripts/atom369_hopf_wannier_certificate.py
+
+For rational eta and the SI-derived Phi, the script emits exact SymPy
+expressions for the harmonic Gaussian width, nearest-neighbour overlap,
+kinetic matrix element, hopping estimate, and 369 gap estimate. It
+records the exact assumptions used:
+
+- normalized harmonic Gaussian Wannier basis;
+- three wells separated by 2*pi/3;
+- periodic boundary identification;
+- periodic H2 domain as the self-adjointness condition.
+
+This closes the symbolic certificate for the approximation surface, not the
+exact Mathieu problem. The remaining lemmas are:
+
+1. prove the periodic self-adjoint domain for the selected operator;
+2. replace Gaussian approximants with normalized exact Wannier/Mathieu
+   states or prove an explicit error bound;
+3. prove the projected matrix equality P27 L369 P27 = H27;
+4. export the error certificate into the Agda owner;
+5. prove the drive threshold against the measured off-diagonal matrix
+   element.
+
+## 26. CMS-to-tabletop and dual-species experimental net
+
+Added:
+DASHI/Physics/Closure/Atom369HopfDualSpeciesDifferentialExact.agda
+
+The preferred low-energy observable is now a co-located two-species
+differential clock:
+delta_y = delta_nu_A/nu_A - delta_nu_B/nu_B
+
+with a common cavity, matched interrogation schedule, Maxwell-null
+receiver field, Hopf-on/off, and symmetry reversal. Ordinary Zeeman,
+Stark, collisional, refractive, thermal, and servo terms are explicit
+nuisance channels. The proposed phase-curl contribution remains
+conditional as R_phase/omega_A - R_phase/omega_B.
+
+This gives the cross-regime falsification net:
+
+CMS angular/covariance data
+ -> conditional (kappa, eta, R_phase, Q2) surface
+ -> dual-species clock and force protocol
+ -> back-reaction telemetry
+ -> signed promotion gate.
+
+No collider-to-tabletop running law is asserted without a fitted
+renormalization prescription.
+
+## 27. Primary-source metrology audit
+
+Added:
+Docs/experimental/Atom369HopfPrimarySourceAudit20261227.md
+
+The benchmark JSON now carries primary-paper metadata for:
+
+- NIST-F4 Cs fountain: Gerginov et al., Metrologia 62 (2025),
+  DOI 10.1088/1681-7575/adc7bd; source-reported stability
+  1.5e-13/sqrt(tau) and type-B uncertainty 2.2e-16.
+- 27Al+ quantum-logic clock: Brewer et al., PRL 123 (2019),
+  DOI 10.1103/PhysRevLett.123.033201; source-reported stability
+  1.2e-15/sqrt(tau) and systematic uncertainty 9.4e-19.
+- One-milligram torsional pendulum cross-check: DOI
+  10.1038/s42005-026-02514-w; source-reported minimum torque noise
+  1.2e-18 N m/sqrt(Hz) for that apparatus.
+
+These are primary instrument facts, not evidence for the Atom369 coupling.
+The earlier 7.7e-14 torsion candidate remains explicitly unverified for
+the proposed helical geometry, and combined campaign floors remain
+analysis choices until their transfer functions are supplied.
+
+## 28. Updated attribution and promotion boundary
+
+Existing repository owners retain attribution for:
+
+- CMS and HEPData source records;
+- Base369, QutritWeyl, and finite spectral intertwiners;
+- Ning Li source diligence;
+- Amy Eskridge/HAL5 claim and evidence records;
+- Brown patent and Winterhaven source registries;
+- Tajmar anomalous-force null/control records.
+
+The new files are adapters, certificate generators, protocol surfaces, and
+roadmap ownership. They do not reassign source authorship, turn public
+claims into measurements, or promote a model-specific coupling.
+
+The remaining max-cut is now:
+
+1. inhabit the CMS scale map and joint fit;
+2. prove exact periodic self-adjointness and Galerkin error bounds;
+3. attach a second-species calibration;
+4. instantiate apparatus parameters and field-null maps;
+5. collect receiver/field/boundary telemetry;
+6. obtain independent signed reproduction.
+
+Promotion remains false by construction.
