@@ -106,6 +106,50 @@
         "reported_min_torque_noise_n_m_sqrt_hz": 1.2e-18,
         "source_status": "primary paper verified for a different apparatus; 7.7e-14 candidate remains unverified for this geometry"
       }
+    },
+    {
+      "id": "nv-diamond-qutrit-ensemble",
+      "source_status": "conditional benchmark; NV transition and apparatus parameters require source-specific calibration",
+      "noise_floors": {
+        "transition_hz": 2870000000,
+        "double_quantum_ramsey_fractional_floor": "UNSUPPLIED",
+        "magnetic_noise_tesla_sqrt_hz": "UNSUPPLIED",
+        "temperature_K": 300
+      },
+      "derived": {
+        "omega_rad_s": 18032741831.60541,
+        "phi_m": 0.01662489602521583,
+        "field_model": "ordinary axial dipole B = mu0/(4*pi)*2*m/r^3",
+        "remote_100m_claim": "rejected without source moment and receiver noise",
+        "preferred_range_m": [
+          0.01,
+          0.02,
+          0.05,
+          0.1,
+          0.5,
+          1
+        ]
+      },
+      "unknowns": [
+        "source magnetic moment",
+        "receiver magnetic noise",
+        "contrast and interrogation time",
+        "gradient baseline",
+        "R_phase projection",
+        "independent apparatus receipt"
+      ],
+      "controls": [
+        "double-quantum versus single-quantum",
+        "source polarity reversal",
+        "distance sweep",
+        "source-off sham",
+        "temperature and vibration logging"
+      ],
+      "primary_source": {
+        "title": "NV-diamond spin-1 zero-field splitting benchmark",
+        "doi": "UNSUPPLIED",
+        "source_status": "apparatus-specific primary-source receipt required"
+      }
     }
   ],
   "apparatus_scenarios": [
@@ -145,5 +189,11 @@
         "thermal-sham"
       ]
     }
-  ]
+  ],
+  "nv_audit": {
+    "script": "scripts/atom369_hopf_nv_snr_audit.py",
+    "status": "conditional-ordinary-magnetostatics-only",
+    "invariant": "field and SNR scale as r^-3 for a point dipole",
+    "promotion": false
+  }
 }
