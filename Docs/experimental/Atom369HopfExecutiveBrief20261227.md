@@ -81,3 +81,32 @@ The historical lanes are source context, not evidence of the proposed effect:
 The new contribution is the same-object test protocol, conservation
 ledger, parameter seam, and fail-closed promotion receipt. Historical
 authors retain attribution; attributed claims are not promoted as facts.
+
+
+### Dual-species common-mode extension
+
+The preferred first protocol is a co-located Cs reference and a second
+clock species (Rb-87 or an optical clock) interrogated in the same cavity
+and schedule. The differential observable is
+
+    delta_y = delta_nu_A/nu_A - delta_nu_B/nu_B
+
+with common cavity, timing, vibration, and environmental channels
+regressed before testing the residual. A candidate phase-curl contribution
+has the species dependence
+
+    R_phase/omega_A - R_phase/omega_B
+
+while ordinary Zeeman, Stark, collisional, and refractive terms are
+measured as explicit nuisance regressors. This protocol is encoded in
+Atom369HopfDualSpeciesDifferentialExact.agda and remains unpromoted until
+the second clock's calibration receipt is attached.
+
+### Source ledger
+
+The benchmark package now attaches primary-paper metadata for NIST-F4
+(DOI 10.1088/1681-7575/adc7bd), the 27Al+ quantum-logic clock
+(DOI 10.1103/PhysRevLett.123.033201), and a torsional-pendulum
+cross-check (DOI 10.1038/s42005-026-02514-w). These verify instrument
+performance statements only; they do not verify an Atom369 signal or
+authorize a model-specific coupling.
