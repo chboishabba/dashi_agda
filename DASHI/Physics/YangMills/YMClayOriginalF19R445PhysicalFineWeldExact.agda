@@ -89,3 +89,29 @@ module _
         interior)
   f19PairsAndSpectatorsEqualsNativeFlat coarse relative interior = refl
 
+  -- Exact same-object transport to the R445 decoder.  The premise is
+  -- intentionally the missing source identification: the current
+  -- commuting-square theorem identifies the actual sorted vector with
+  -- R445, but does not identify an arbitrary locally reconstructed
+  -- (coarse, relative, interior) flat vector with that decoder.  Once
+  -- that source-owned equality is available, the physical F19 surface
+  -- follows without a cast, postulate, or surrogate observable.
+  originalNativeF19SurfaceEqualsR445CanonicalDecoder :
+    ∀ (coarse relative : Vec.Vec Link 64)
+      (interior : Vec.Vec Link 896)
+      (canonical : Vec.Vec Link (Codec.originalPositiveBondCount 4)) →
+    subst (Vec.Vec Link)
+      (sym Codec.originalSideFourCountIs1024)
+      (Flat.appendVec
+        (Flat.flattenPairs (nativePairReconstitute coarse relative))
+        interior)
+    ≡ R445.originalR445CanonicalToPairResidual canonical →
+    F19Physical.originalPairsAndSpectators
+      (toF19Pairs (nativePairReconstitute coarse relative)) interior
+    ≡ R445.originalR445CanonicalToPairResidual canonical
+  originalNativeF19SurfaceEqualsR445CanonicalDecoder
+    coarse relative interior canonical flatIsR445 =
+    trans
+      (f19PairsAndSpectatorsEqualsNativeFlat coarse relative interior)
+      flatIsR445
+
