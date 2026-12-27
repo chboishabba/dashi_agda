@@ -867,3 +867,142 @@ The ideal universal lane sets the final term to zero. Metric
 antigravity is not promoted; gauge/Hopf compensation remains an allowed
 non-gravitational force channel.
 
+
+
+## 13. Phase 9–12 max-cut implementation
+
+This update completes the remaining roadmap phases as explicit, reusable
+implementation surfaces. It preserves the repository's fail-closed
+promotion rules: a typed contract is not presented as a measured result.
+
+### Phase 9 — bulk back-reaction and momentum closure
+
+Owner:
+`DASHI/Physics/Closure/Atom369HopfFieldBackreactionExact.agda`
+
+Implemented:
+
+- bulk action surface
+  `S_EH + S_B + S_Phi + S_Hopf`;
+- Einstein, unified connection, fibre modulus, and 369 matter sectors;
+- decomposition
+  `T_total = T_EM/Hopf + T_Phi + T_369 + T_material`;
+- contracted-Bianchi plus matter-Noether conservation route;
+- total conservation target
+  `nabla^mu T_total_(mu nu) = 0`;
+- explicit no-free-impulse condition equating receiver impulse to
+  opposite field/Hopf momentum flux.
+
+The existing conditional Bianchi owner is reused. The sourced matter
+receipt remains false because the repository's matter/stress-energy
+authority boundary is still missing. The exact remaining lemma is metric
+variation of the complete bulk-plus-fibre action and cancellation of
+component exchange currents.
+
+### Phase 10 — continuum-to-27-state spectral reduction
+
+Owner:
+`DASHI/Physics/Closure/Atom369HopfSpectralReductionExact.agda`
+
+Implemented:
+
+- periodic Hopf-fibre Sturm–Liouville operator
+  `L_Hopf = -Phi^-2 D_theta^2 + V_369(Phi)`;
+- covariant mode-domain and holonomy-sector declaration;
+- reuse of
+  `Base369Ternary27HypervoxelFabricGeometryExact`;
+- reuse of `QutritWeyl`;
+- exact 27-state factorisation `27 = 3^3`;
+- projection target `P_369 : H_continuous -> H_27`;
+- intertwiner target `P_369 L_Hopf = H_369 P_369`;
+- gap definition `Delta omega_369 = omega_1 - omega_0`;
+- breakdown threshold definition as the first drive that couples across
+  the measured gap.
+
+Important distinction: the existing ternary-cube spectrum is not silently
+identified with the circle spectrum. The missing proof is the actual
+projection/intertwiner, with Phi, V_369, connection sector, and boundary
+data supplied.
+
+### Phase 11 — differential observable and interferometry protocol
+
+Owner:
+`DASHI/Physics/Closure/Atom369HopfDifferentialClockProtocolExact.agda`
+
+Implemented:
+
+- co-located 369-locked arm and matched unlocked/control arm;
+- Maxwell-null condition `F_EM = 0` in the interaction region;
+- Hopf-on condition `R_phase u != 0` or non-trivial holonomy;
+- Hopf-off and symmetry-reversed controls;
+- universal-lane condition `partial_mu Phi = 0`;
+- adiabatic drive condition relative to `Delta omega_369`;
+- differential phase observable
+  `y_phi = (phi_locked - phi_control)/(2 pi T)`;
+- fractional frequency and differential acceleration laws;
+- impulse with equal-and-opposite field/Hopf momentum bookkeeping;
+- SI anchor `9,192,631,770` cycles per second.
+
+The prediction is deliberately conditional:
+
+- if `F_EM = 0`, `R_phase = 0), and `partial Phi = 0`, the matched
+  differential result is exactly null after calibration;
+- if `F_EM = 0` and `R_phase != 0`, a non-zero differential phase or
+  impulse is the falsifiable alternative.
+
+No coupling, geometry, gap, or telemetry values are invented. The exact
+remaining lemma is numerical instantiation from supplied apparatus
+parameters and an uncertainty model.
+
+### Phase 12 — empirical apparatus receipt
+
+Owner:
+`DASHI/Physics/Closure/Atom369HopfEmpiricalReceiptExact.agda`
+
+Implemented a fail-closed receipt requiring:
+
+- apparatus identifier;
+- SI/calibration receipt;
+- raw telemetry digest;
+- uncertainty budget;
+- environmental controls;
+- blinded/unblinded record;
+- null, Hopf-on, and Hopf-off control receipts;
+- signed authority.
+
+All receipt fields are currently `UNSUPPLIED`; coupling promotion is
+explicitly false. This is the correct boundary between formal
+falsifiability and physical execution.
+
+## 14. Exact remaining lemmas after Phases 9–12
+
+1. **Bulk metric variation:** derive (T_{\mu\nu}^{\rm Hopf}) from the
+   same bulk-plus-fibre action and prove exchange-current cancellation.
+2. **Sourced Einstein receipt:** satisfy the repository's existing matter
+   stress-energy authority interface; do not bypass it with a symbolic
+   label.
+3. **369 intertwiner:** construct (P_{369}), prove
+   (P_{369}L_{\rm Hopf}=H_{369}P_{369}), and evaluate the selected gap.
+4. **Drive threshold:** provide the off-diagonal drive matrix element and
+   solve the first coupling-across-gap condition for (B_{\rm crit}).
+5. **Protocol instantiation:** supply (\kappa,\Phi,\omega_0,R^{\rm phase}),
+   geometry, interrogation time, lock bandwidth, and uncertainty.
+6. **Back-reaction telemetry:** measure both receiver impulse and
+   compensating field/Hopf momentum flux.
+7. **Promotion receipt:** attach an independently signed raw-data receipt
+   before promoting any non-zero coupling.
+
+## 15. Verification and attribution boundary
+
+The four new files are source-level Agda bridge modules using existing
+repo owners and exact constructor/equality witnesses. They do not claim
+that absent continuum analysis or laboratory data has been silently
+discharged. Classical KK, GR/Bianchi, QutritWeyl, Base369, and SI
+calibration content remains attributed to its existing owners.
+
+No new numerical SI prediction is promoted in this cut because the
+coupling, modulus, phase-curvature geometry, gap, apparatus, and noise
+parameters are not present as authoritative inputs. The protocol now
+states the equations needed to compute them immediately once those
+inputs are supplied.
+
