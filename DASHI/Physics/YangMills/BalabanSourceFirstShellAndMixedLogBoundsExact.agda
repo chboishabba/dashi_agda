@@ -5,7 +5,7 @@ open import Agda.Builtin.Bool using (Bool; false; true)
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import Agda.Builtin.Nat using (Nat)
 open import Agda.Builtin.String using (String)
-open import DASHI.Physics.Closure.CompactLieProofLevel using (ProofLevel; conditional; machineChecked)
+open import DASHI.Physics.YangMills.CompactLieProofLevel using (ProofLevel; conditional; machineChecked)
 
 ------------------------------------------------------------------------
 -- Steps 1--3 finite shell/mixed-log contract.
