@@ -73,3 +73,24 @@ is independently verified, the locked/control differential survives the
 nuisance model, receiver and field/boundary momentum balance closes,
 uncertainty is below the claimed effect, raw telemetry is hashed, and an
 independent reproduction is signed.
+
+
+## SI-derived calibration defaults
+
+The repo supplies exact anchors (c=299792458 {m m,s^{-1}}),
+(
+u_{Cs}=9192631770 {m Hz}), and
+(h=6.62607015\times10^{-34} {m J,s}).
+
+Using (omega_0=2\pi
+u_{Cs}), the registered model calibration is:
+
+- (omega_0=57759008871.57627 {m rad,s^{-1}});
+- (Phi=0.0051904017028161055 {m m});
+- (c/
+u_{Cs}=0.03261225571749406 {m m});
+- (m_{eff}=6.777265312312068\times10^{-41} {m kg}) for (p_\theta=\hbar).
+
+These values are derived calibration values, not measured atomic-structure
+claims. The sweep fills them automatically; only model-specific coupling,
+phase-curl, gap, drive, decoherence, and noise values remain to be supplied.
