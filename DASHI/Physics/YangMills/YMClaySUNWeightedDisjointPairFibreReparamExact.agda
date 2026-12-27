@@ -707,21 +707,21 @@ module AdmittedFibre
   private
     module H = Product.AdmittedHaarProduct haar
 
-  tailHolonomy : ∀ {n} → Vec Carrier n → Carrier
-  tailHolonomy [] = Core.identity groupHere
-  tailHolonomy (x ∷ xs) = Core.multiply groupHere x (tailHolonomy xs)
+  admittedTailHolonomy : ∀ {n} → Vec Carrier n → Carrier
+  admittedTailHolonomy [] = Core.identity groupHere
+  admittedTailHolonomy (x ∷ xs) = Core.multiply groupHere x (admittedTailHolonomy xs)
 
   reopen : ∀ {n} → Vec Carrier (suc n) → Vec Carrier (suc n)
   reopen (w ∷ tail) =
-    Core.multiply groupHere w (Core.inverse groupHere (tailHolonomy tail)) ∷ tail
+    Core.multiply groupHere w (Core.inverse groupHere (admittedTailHolonomy tail)) ∷ tail
 
   reopenedBlock : ∀ {n} (w : Carrier) (tail : Vec Carrier n) →
-    tailHolonomy (reopen (w ∷ tail)) ≡ w
+    admittedTailHolonomy (reopen (w ∷ tail)) ≡ w
   reopenedBlock w tail =
     trans (Core.multiplyAssociative groupHere w
-      (Core.inverse groupHere (tailHolonomy tail)) (tailHolonomy tail))
+      (Core.inverse groupHere (admittedTailHolonomy tail)) (admittedTailHolonomy tail))
       (trans (cong (Core.multiply groupHere w)
-        (Core.inverseLeft groupHere (tailHolonomy tail)))
+        (Core.inverseLeft groupHere (admittedTailHolonomy tail)))
         (Core.identityRight groupHere w))
 
   admittedAxialChange :
@@ -733,14 +733,14 @@ module AdmittedFibre
       (pg : H.ProductAdmitted (suc n) g) →
     H.PermutationAdmission (H.moveLastFirst n) f pf rotated pr →
     (∀ v → translated v ≡ rotated
-      (H.finalRightTranslate n (λ tail → Core.inverse groupHere (tailHolonomy tail)) v)) →
+      (H.finalRightTranslate n (λ tail → Core.inverse groupHere (admittedTailHolonomy tail)) v)) →
     H.PermutationAdmission (H.moveFirstLast n) translated pt g pg →
     H.admittedIntegral (suc n) g pg ≡ H.admittedIntegral (suc n) f pf
   admittedAxialChange ext swap bilateral n f rotated translated g pf pr pt pg
       first middle last =
     trans (H.admittedPermutationInvariant ext swap last)
       (trans (H.admittedFinalRightInvariant ext bilateral n
-        (λ tail → Core.inverse groupHere (tailHolonomy tail))
+        (λ tail → Core.inverse groupHere (admittedTailHolonomy tail))
         rotated translated pr pt middle)
         (H.admittedPermutationInvariant ext swap first))
 
@@ -752,12 +752,12 @@ module AdmittedFibre
       (pg : H.ProductAdmitted (suc n) g) →
     H.PermutationAdmission (H.moveLastFirst n) f pf rotated pr →
     (∀ v → translated v ≡ rotated
-      (H.finalRightTranslate n (λ tail → Core.inverse groupHere (tailHolonomy tail)) v)) →
+      (H.finalRightTranslate n (λ tail → Core.inverse groupHere (admittedTailHolonomy tail)) v)) →
     H.PermutationAdmission (H.moveFirstLast n) translated pt g pg →
     ∀ v → g v ≡ f (reopen v)
   admittedAxialChangeIsOriginal n f rotated translated g pf pr pt pg
       first middle last (w ∷ tail) =
-    let r = λ t → Core.inverse groupHere (tailHolonomy t)
+    let r = λ t → Core.inverse groupHere (admittedTailHolonomy t)
         moved = H.snoc tail w
         shifted = H.snoc tail (Core.multiply groupHere w (r tail))
     in trans (H.admittedPermutationPointwise last (w ∷ tail))
@@ -804,7 +804,7 @@ module AdmittedFibre
                 (sym (cong₂ _∷_
                   (cong (λ u → Core.multiply groupHere u (Core.inverse groupHere v))
                     (Core.identityLeft groupHere w))
-                  (identityVectorActs n xs))))) })))
+                  (identityVectorActs n xs)))) })))
         (H.admittedSwapHead ext swap n rotated f pr pf
           (λ v u xs → first u v xs)))
     where
@@ -896,7 +896,9 @@ module AdmittedFibre
     H.OneExtensional → H.OneSwap → H.OneBilateral →
     ∀ {f pf g pg} → PairAdmission 896 64 f pf g pg →
     H.admittedIntegral 1024 g pg ≡ H.admittedIntegral 1024 f pf
-  admitted64Pair896SpectatorChange = admittedAllPairsChange
+  admitted64Pair896SpectatorChange ext swap bilateral =
+    admittedAllPairsChange ext swap bilateral
+      {spectators = 896} {count = 64}
 
 
   -- Coarse-first order expressed on the original flattened pair vector.
@@ -931,14 +933,14 @@ module AdmittedFibre
   swapAt (suc i) rest = Product.fixHead (swapAt i rest)
 
 
-  boundedSwapAt : ∀ size index → Product.LinkPermutation size
+  boundedSwapAt : (size index : Nat) → Product.LinkPermutation size
   boundedSwapAt zero index = Product.identity
   boundedSwapAt (suc zero) index = Product.identity
   boundedSwapAt (suc (suc rest)) zero = Product.swapHead
   boundedSwapAt (suc (suc rest)) (suc index) =
     Product.fixHead (boundedSwapAt (suc rest) index)
 
-  bubbleLeft : ∀ size position steps → Product.LinkPermutation size
+  bubbleLeft : (size position steps : Nat) → Product.LinkPermutation size
   bubbleLeft size zero steps = Product.identity
   bubbleLeft size (suc position) zero = Product.identity
   bubbleLeft size (suc position) (suc steps) =
@@ -946,7 +948,7 @@ module AdmittedFibre
 
   -- Process the next coarse coordinate at slot 2i, moving it left i
   -- times; all earlier coarse slots and all spectators remain fixed.
-  coarseFirstLoop : ∀ size remaining next → Product.LinkPermutation size
+  coarseFirstLoop : (size remaining next : Nat) → Product.LinkPermutation size
   coarseFirstLoop size zero next = Product.identity
   coarseFirstLoop size (suc remaining) next =
     Product.compose (coarseFirstLoop size remaining (suc next))
