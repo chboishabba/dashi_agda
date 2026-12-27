@@ -1,0 +1,24 @@
+{
+  "schema": "Atom369HopfFRCSweepInputs",
+  "status": "conditional-input-template",
+  "native_owner": "existing MHD/Navier-Stokes/FRC/confinement/Greenwald owners",
+  "inputs": {
+    "density_m3": 1e20,
+    "temperature_kev": 10.0,
+    "current_a_m2": 1e6,
+    "magnetic_t": 1.0,
+    "pressure_pa": 1e5,
+    "phi_m": 0.0051904017028161055,
+    "drive_s_inverse": 1.0,
+    "collision_s_inverse": 1.0,
+    "R_phase_s_inverse": [0.0, 1e-6]
+  },
+  "required_native_receipts": [
+    "same-shot formation",
+    "transport and stability spectrum",
+    "burn and product distribution",
+    "wall and coil loads",
+    "energy and momentum telemetry"
+  ],
+  "promotion": false
+}
