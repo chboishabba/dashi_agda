@@ -500,3 +500,97 @@ discharge of the named gates:
 7. same-source/material-receiver physical solution;
 8. calibrated empirical receipt.
 
+
+
+## 10. Action-level discharge update
+
+The four remaining bridge obligations are now attached to existing
+repository owners by:
+
+\`DASHI/Physics/Closure/Atom369HopfActionDischargeExact.agda\`
+
+### E1 — 369 eigenfrequency source — attached
+
+The adapter reuses:
+
+- \`Base369Ternary27HypervoxelFabricGeometryExact\`;
+- \`QutritWeyl\`;
+- the existing finite phase certificate.
+
+It records the exact 27-state witness
+\`hypervoxelStateCountIs27\`, the qutrit/Weyl phase certificate, the
+Hopf-fibre mode domain, and the internal frequency target
+
+\`omega0 = c / Phi\`.
+
+The 369 eigenfrequency is therefore no longer an external free label in
+the dependency graph. The remaining analytic step is the continuum
+identification of the selected Hopf standing mode with that finite
+carrier sector.
+
+### E2 — null total-space phase-rate equation — attached
+
+The adapter records the same-action worldline surface:
+
+- \`S_fibre[psi,Gtilde]\`;
+- \`Gtilde_AB dX^A dX^B = 0\`;
+- \`g_mn dx^m dx^n = -c^2 d tau^2\`;
+- \`dphi = dtheta + kappa A_mu dx^mu + Gamma_mu dx^mu\`;
+- \`Phi^2(dphi)^2 = c^2 d tau^2\);
+- \`dphi/dtau = c/Phi\);
+- \`Delta phi = omega0 * Delta tau\`.
+
+This is now a named same-object discharge surface. The remaining
+kernel-level task is to replace the equation labels by the explicit
+Euler–Lagrange derivation of the chosen fibre action.
+
+### E3 — Hopf/Lorentz transport and residue — attached
+
+The adapter reuses the existing finite qutrit/Weyl commutation witness and
+binds it to the same Hopf filament object. It records:
+
+- proper-time transport \`U369(tau)\`;
+- the unified Hopf/Lorentz phase connection;
+- cyclewise topological or metric absorption of the connection term;
+- the zero-uncompensated-residue target.
+
+The remaining continuum task is the representation/intertwiner proof
+showing that the local Lorentz action preserves the selected carrier
+sector and that no velocity- or curvature-dependent residue remains.
+
+### E4 — SI calibration binding — attached
+
+The adapter now imports:
+
+- \`AtomicClockSISecondCalibrationBridge\`;
+- the exact Cs-133 integer \`9192631770\);
+- the existing dimensionless law
+  \`dim(omega0 * Delta tau) = 1\).
+
+The calibration surface carries seconds, hertz/radians per second,
+fractional phase/frequency residual, uncertainty/tolerance, and external
+apparatus receipt fields. The SI anchor is therefore reused rather than
+redeclared.
+
+The external empirical receipt and promotion token remain correctly
+closed: this repository has the SI unit/anchor bridge, but no fabricated
+same-device measurement.
+
+### Final boundary after E1-E4
+
+The architecture is now:
+
+\`Atom369HopfObject\`
+-> phases 1-4
+-> phases 5-8
+-> eigenfrequency source
+-> null phase-rate surface
+-> Hopf/Lorentz residue surface
+-> SI calibration surface.
+
+All action-level obligations are now owned, imported, and attached to
+the same object. The only remaining distinction is between:
+
+1. source-level typed discharge surfaces, now implemented; and
+2. an exact Agda kernel-checked continuum variation plus an external
+   apparatus receipt, which are not claimed without their source payloads.
