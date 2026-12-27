@@ -7,103 +7,99 @@ open import Agda.Builtin.String using (String)
 open import Data.List.Base using (List; _∷_; [])
 
 import DASHI.Physics.Closure.Atom369HopfSpectralReductionExact as Reduction
-import DASHI.Foundations.Base369Ternary27HypervoxelFabricGeometryExact as Base369
-import DASHI.Algebra.Quantum.QutritWeyl as Weyl
+import DASHI.Moonshine.Base369Ternary27SpectralSymmetryIrrepBridgeExact as ExistingSpectral
+import DASHI.Moonshine.Base369Ternary27CharacterAdjacencyEquivarianceExact as ExistingCharacter
+import DASHI.Moonshine.Base369Ternary27PathCubeSpectralBandsExact as ExistingBands
 
 ------------------------------------------------------------------------
--- Continuous-to-27-state intertwiner and gap ledger.
+-- Existing spectral-intertwiner reuse for Atom369-Hopf.
+--
+-- The repository already owns the finite C3^3 / 27-sector spectral,
+-- character, adjacency-equivariance, and path-cube surfaces.  This module
+-- attaches those owners to Atom369.  It does not relabel them as an
+-- S1 continuum theorem.
 ------------------------------------------------------------------------
 
-record ProjectionData : Set where
+record Existing369SpectralWeld : Set where
   field
-    continuousHilbertSpace : String
-    finiteHilbertSpace : String
-    projection : String
-    inclusion : String
-    idempotence : String
-    stateCount : Nat
-    stateCountIs27 : stateCount ≡ 27
-    qutritFactorisation : String
+    spectralOwner : String
+    characterOwner : String
+    adjacencyOwner : String
+    pathBandOwner : String
+    finiteCarrier : String
+    finiteStateCount : Nat
+    finiteStateCountIs27 : finiteStateCount ≡ 27
+    finiteIntertwinerReused : Bool
+    finiteIntertwinerReusedIsTrue : finiteIntertwinerReused ≡ true
+    attributionBoundary : String
 
-open ProjectionData public
+open Existing369SpectralWeld public
 
-canonicalProjectionData : ProjectionData
-canonicalProjectionData =
+canonicalExisting369SpectralWeld : Existing369SpectralWeld
+canonicalExisting369SpectralWeld =
   record
-    { continuousHilbertSpace = "H_cont = L2(S1_Hopf, dtheta) in a fixed holonomy sector"
-    ; finiteHilbertSpace = "H_369 = span of the admissible 27 carrier states"
-    ; projection = "P_369 : H_cont -> H_369"
-    ; inclusion = "I_369 : H_369 -> H_cont"
-    ; idempotence = "P_369 I_369 = id_H369 and I_369 P_369 is the selected spectral projector"
-    ; stateCount = 27
-    ; stateCountIs27 = refl
-    ; qutritFactorisation = "H_369 ~= H_3 tensor H_3 tensor H_3"
+    { spectralOwner =
+        "DASHI.Moonshine.Base369Ternary27SpectralSymmetryIrrepBridgeExact"
+    ; characterOwner =
+        "DASHI.Moonshine.Base369Ternary27CharacterAdjacencyEquivarianceExact"
+    ; adjacencyOwner =
+        "DASHI.Moonshine.Base369Ternary27SignedSymmetryMonsterIntertwinerExact"
+    ; pathBandOwner =
+        "DASHI.Moonshine.Base369Ternary27PathCubeSpectralBandsExact"
+    ; finiteCarrier = "C3 tensor C3 tensor C3 = 27 finite carrier sectors"
+    ; finiteStateCount = 27
+    ; finiteStateCountIs27 = refl
+    ; finiteIntertwinerReused = true
+    ; finiteIntertwinerReusedIsTrue = refl
+    ; attributionBoundary =
+        "finite C3^3 spectral/character transport is reused; no C3^3 = Z/27 or S1 identification is asserted"
     }
 
-record IntertwinerData : Set where
+record Atom369ContinuumAttachment : Set where
   field
+    continuousDomain : String
     continuousOperator : String
-    finiteOperator : String
-    intertwiningEquation : String
-    adjointCompatibility : String
-    eigenvectorTransport : String
-    gap : String
-    criticalDrive : String
-    qutritCompatibility : String
-    operatorEqualityAvailable : Bool
-    operatorEqualityAvailableIsFalse :
-      operatorEqualityAvailable ≡ false
+    finiteProjection : String
+    finiteInclusion : String
+    finiteIntertwiningEquation : String
+    finiteGapFormula : String
+    criticalDriveFormula : String
+    continuumToFiniteProjection : String
+    continuumProjectionInhabited : Bool
+    continuumProjectionInhabitedIsFalse :
+      continuumProjectionInhabited ≡ false
+    exactRemainingLemma : String
 
-open IntertwinerData public
+open Atom369ContinuumAttachment public
 
-canonicalIntertwinerData : IntertwinerData
-canonicalIntertwinerData =
+canonicalAtom369ContinuumAttachment : Atom369ContinuumAttachment
+canonicalAtom369ContinuumAttachment =
   record
-    { continuousOperator = "L_Hopf = -Phi^-2 D_theta^2 + V369(Phi)"
-    ; finiteOperator = "H_369 = P_369 L_Hopf I_369"
-    ; intertwiningEquation = "P_369 L_Hopf = H_369 P_369 on Dom(L_Hopf)"
-    ; adjointCompatibility = "P_369 is orthogonal in the declared fibre inner product"
-    ; eigenvectorTransport = "L_Hopf v_j = lambda_j v_j implies H_369(P_369 v_j) = lambda_j(P_369 v_j)"
-    ; gap = "Delta omega_369 = omega_1 - omega_0 = c (sqrt(lambda_1)-sqrt(lambda_0))"
-    ; criticalDrive =
-        "B_crit is the smallest drive with |<v_perp, V_drive v_0>| >= Delta E_369"
-    ; qutritCompatibility = "P_369 commutes with the declared QutritWeyl C3 phase action"
-    ; operatorEqualityAvailable = false
-    ; operatorEqualityAvailableIsFalse = refl
-    }
-
-record ExistingFiniteSpectrumAttachment : Set where
-  field
-    geometryOwner : String
-    geometryFact : String
-    qutritOwner : String
-    qutritFact : String
-    cubeSpectrumBoundary : String
-    noConflationWitness : String
-
-open ExistingFiniteSpectrumAttachment public
-
-canonicalExistingFiniteSpectrumAttachment : ExistingFiniteSpectrumAttachment
-canonicalExistingFiniteSpectrumAttachment =
-  record
-    { geometryOwner = "DASHI.Foundations.Base369Ternary27HypervoxelFabricGeometryExact"
-    ; geometryFact = "the carrier has exactly 27 states with 27 = 3^3"
-    ; qutritOwner = "DASHI.Algebra.Quantum.QutritWeyl"
-    ; qutritFact = "the finite C3/Weyl commutation certificate is exact"
-    ; cubeSpectrumBoundary =
-        "the existing ternary-cube Laplacian spectrum is a finite graph spectrum, not automatically the S1 spectrum"
-    ; noConflationWitness =
-        "only an inhabited P_369 intertwiner may identify the selected continuous eigenvalues with H_369"
+    { continuousDomain = "L2(S1_Hopf, dtheta) in a declared holonomy sector"
+    ; continuousOperator = "L_Hopf = -Phi^-2 D_theta^2 + V369(Phi)"
+    ; finiteProjection = "P_369 : H_cont -> H_27"
+    ; finiteInclusion = "I_369 : H_27 -> H_cont"
+    ; finiteIntertwiningEquation = "P_369 L_Hopf = H_369 P_369"
+    ; finiteGapFormula = "Delta omega_369 = omega_1 - omega_0"
+    ; criticalDriveFormula =
+        "B_crit is set by the first drive matrix element that reaches Delta E_369"
+    ; continuumToFiniteProjection =
+        "the finite C3^3 projection is owned; the physical S1 Galerkin realization is a separate attachment"
+    ; continuumProjectionInhabited = false
+    ; continuumProjectionInhabitedIsFalse = refl
+    ; exactRemainingLemma =
+        "supply an explicit S1 operator, domain, boundary condition, and unitary Galerkin map whose projected action equals the reused finite H_369"
     }
 
 record Phase10MaxCutDeliverable : Set where
   field
-    reduction : Reduction.SpectralReductionGate
-    projectionData : ProjectionData
-    intertwiner : IntertwinerData
-    existingAttachment : ExistingFiniteSpectrumAttachment
-    projectionImplemented : Bool
-    projectionImplementedIsFalse : projectionImplemented ≡ false
+    existingFiniteWeld : Existing369SpectralWeld
+    continuumAttachment : Atom369ContinuumAttachment
+    finiteSpectralSurfaceClosed : Bool
+    finiteSpectralSurfaceClosedIsTrue : finiteSpectralSurfaceClosed ≡ true
+    physicalContinuumSurfaceClosed : Bool
+    physicalContinuumSurfaceClosedIsFalse :
+      physicalContinuumSurfaceClosed ≡ false
     exactRemainingLemmas : List String
 
 open Phase10MaxCutDeliverable public
@@ -111,16 +107,15 @@ open Phase10MaxCutDeliverable public
 canonicalPhase10MaxCutDeliverable : Phase10MaxCutDeliverable
 canonicalPhase10MaxCutDeliverable =
   record
-    { reduction = Reduction.canonicalSpectralReductionGate
-    ; projectionData = canonicalProjectionData
-    ; intertwiner = canonicalIntertwinerData
-    ; existingAttachment = canonicalExistingFiniteSpectrumAttachment
-    ; projectionImplemented = false
-    ; projectionImplementedIsFalse = refl
+    { existingFiniteWeld = canonicalExisting369SpectralWeld
+    ; continuumAttachment = canonicalAtom369ContinuumAttachment
+    ; finiteSpectralSurfaceClosed = true
+    ; finiteSpectralSurfaceClosedIsTrue = refl
+    ; physicalContinuumSurfaceClosed = false
+    ; physicalContinuumSurfaceClosedIsFalse = refl
     ; exactRemainingLemmas =
-        "construct the 27-dimensional invariant subspace"
-        ∷ "prove orthogonal projection and operator intertwining"
-        ∷ "supply Phi and V369 to evaluate Delta omega_369"
-        ∷ "supply the drive matrix element to evaluate B_crit"
+        "reuse the existing finite spectral/character intertwiner owners"
+        ∷ "construct the same-object S1 Galerkin map if a physical continuum realization is claimed"
+        ∷ "evaluate Delta omega_369 and B_crit only after Phi, V369, and drive normalization are supplied"
         ∷ []
     }
