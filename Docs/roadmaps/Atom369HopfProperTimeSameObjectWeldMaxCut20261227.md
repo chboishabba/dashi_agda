@@ -1852,3 +1852,13 @@ Not yet physically discharged:
 - independent reproduction.
 
 The five-item cut is therefore implementation-complete at the interface and diagnostic level, but it does not promote an unmeasured Higgs deviation, Hopf force, reactor improvement or biological signal.
+
+
+## 38. Input templates and verification
+
+Added:
+
+- `Docs/experimental/Atom369HopfJointLikelihoodPayload.template.json` for frozen-D collider ingestion with explicit source hashes, partitions, covariance blocks and nuisance policy.
+- `Docs/experimental/Atom369HopfFRCSweepInputs20261227.json` for the ordinary-MHD/null and candidate phase-channel sweep.
+
+All newly added Python surfaces passed syntax parsing. Agda surfaces are fail-closed contracts and require the repository's Agda check lane for kernel confirmation. No empirical authority or physical promotion token was fabricated.
