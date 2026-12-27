@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Parameterised Atom369-Hopf feasibility sweep.
 
-Fail-closed: no guessed values for kappa, R_phase, clock noise, or platform
-performance are embedded. Supply a JSON configuration with authoritative
-values, then it emits CSV and JSON results.
+Exact SI defaults are filled from the repository anchors c, Cs-133, and h.
+Model-specific values, noise, and platform performance remain fail-closed.
+Supply a JSON configuration with authoritative values for those fields.
 
 R_phase is represented by two calibrated scalar projections:
   rphase_rate_hz: phase-curl contribution to internal phase rate [s^-1]
@@ -19,6 +19,20 @@ import math
 import sys
 from pathlib import Path
 from typing import Any
+
+
+C_M_S = 299_792_458.0
+CS133_HZ = 9_192_631_770.0
+PLANCK_J_S = 6.626_070_15e-34
+
+
+def apply_si_defaults(params: dict[str, Any]) -> dict[str, Any]:
+    """Fill only values derivable from exact repo SI anchors."""
+    result = dict(params)
+    result.setdefault("omega0_hz", CS133_HZ)
+    result.setdefault("Phi_m", C_M_S / (2.0 * math.pi * CS133_HZ))
+    result.setdefault("carrier_mass_kg", PLANCK_J_S * CS133_HZ / (C_M_S * C_M_S))
+    return result
 
 REQUIRED = [
     "kappa", "Phi_m", "omega0_hz", "rphase_rate_hz",
@@ -37,7 +51,7 @@ def as_float(value: Any, name: str) -> float:
     return result
 
 def evaluate(params: dict[str, Any], thresholds: dict[str, Any]) -> dict[str, Any]:
-    values = {name: as_float(params.get(name), name) for name in REQUIRED}
+    params = apply_si_defaults(params)\n    values = {name: as_float(params.get(name), name) for name in REQUIRED}
     clock_noise = as_float(thresholds.get("clock_fractional_noise"), "clock_fractional_noise")
     acceleration_noise = as_float(
         thresholds.get("acceleration_noise_m_s2"), "acceleration_noise_m_s2"
