@@ -28,7 +28,7 @@ def sha256(data: bytes) -> str:
 
 def links_from_html(base: str, data: bytes) -> list[str]:
     text = data.decode("utf-8", errors="ignore")
-    raw = re.findall(r'https?://[^"\\s<>]+|href=["\\']([^"\\']+)["\\']', text)
+    raw = re.findall(r"""https?://[^"\\s<>]+|href=["']([^"']+)["']""", text)
     links = []
     for item in raw:
         candidate = item if isinstance(item, str) else item[0]
