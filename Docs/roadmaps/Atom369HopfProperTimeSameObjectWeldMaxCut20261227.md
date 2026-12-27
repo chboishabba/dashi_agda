@@ -1449,3 +1449,36 @@ The remaining max-cut is now:
 6. obtain independent signed reproduction.
 
 Promotion remains false by construction.
+
+
+## 29. Exact Mathieu and CMS fit extension
+
+The post-seal numerical cut adds two reproducible tools:
+
+- `scripts/atom369_hopf_wannier_certificate.py` now evaluates SciPy
+  Mathieu characteristic values `a0(q)`, `b1(q)`, and `a1(q)`, plus
+  periodic Mathieu-function norms after the coordinate change
+  (x=3	heta/2). The output is an exact band-edge certificate for the
+  selected periodic problem, not an assertion that the three-cell Floquet
+  sector is already the 27-state intertwiner.
+- `scripts/atom369_hopf_cms_tabletop_fit.py` reads a source-owned CMS CSV
+  and computes conditional five-sigma bounds on (kappa) and
+  (R_{m phase}) for an explicitly supplied (F_{m CMS}(Q^2,Phi)).
+  It refuses to infer the response normalization from the data.
+
+The exact Mathieu remaining gates are now:
+
+1. prove the periodic (H^2) domain and self-adjointness;
+2. establish the three-cell Floquet sampling;
+3. normalize and project the exact Mathieu/Wannier states;
+4. prove the 27-state operator equality and error bound.
+
+The CMS remaining gates are:
+
+1. select a source-owned observable and covariance column;
+2. supply the physical response factor (F_{m CMS});
+3. fit the shared parameter tuple without treating a null measurement as a
+   positive anomaly;
+4. propagate the resulting bound into the tabletop likelihood.
+
+The fit output remains conditional and non-promotional by construction.
