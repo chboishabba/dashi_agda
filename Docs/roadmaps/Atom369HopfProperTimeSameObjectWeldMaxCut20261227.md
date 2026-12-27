@@ -1878,3 +1878,19 @@ The module records the exact finite (d=4) shell majorant
 for (q=e^{-m_0}), the elementary mixed-log inequalities, and the source-first carrier identity. The Python checker validates the finite rational partial sum, shell closed form, subadditivity of (log(1+u+v)), and (log(1+x)le x).
 
 The physical pointwise Wilson localization, physical shell-charge payment, CMP116 source identification, KP convergence, OS reflection positivity, continuum scaling and Clay promotion remain separate conditional gates. This is a reusable finite bound, not a mass-gap proof.
+
+
+## 40. Final physical-gate audit
+
+Added:
+
+- `DASHI/Physics/Closure/Atom369HopfPhysicalGateClosureExact.agda`;
+- `Docs/experimental/Atom369HopfPhysicalGateAudit20261227.md`.
+
+The audit checked the branch for raw HEPData payloads, NV apparatus traces,
+FRC shot telemetry and independent signed receipts. None is present. Official
+CMS publication and HepData targets are recorded, but source pages are not
+substituted for hashed machine-readable payloads. The five physical gates
+therefore remain false by construction. This is the correct fail-closed result;
+software cannot create an action derivation, a laboratory trace or an
+independent receipt.
