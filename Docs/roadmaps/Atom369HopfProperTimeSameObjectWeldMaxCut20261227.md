@@ -1894,3 +1894,16 @@ substituted for hashed machine-readable payloads. The five physical gates
 therefore remain false by construction. This is the correct fail-closed result;
 software cannot create an action derivation, a laboratory trace or an
 independent receipt.
+
+
+## 41. Yang-Mills physical-payment boundary
+
+Added `DASHI/Physics/YangMills/BalabanPhysicalPaymentGateAuditExact.agda` and `Docs/physics/YMClayPhysicalPaymentGateAudit20261227.md`.
+
+The existing finite shell/mixed-log results and compiler adapters do not
+inhabit the literal same-source Wilson localization, shell-charge, CMP116
+response, or envelope fields. Consequently physical KP, OS reflection
+positivity, transfer-matrix construction and continuum scaling remain
+inactive. The exact next theorem is the original-Wilson same-carrier
+pointwise localization bound; no toy source or abstract conditional record is
+accepted as a substitute.
