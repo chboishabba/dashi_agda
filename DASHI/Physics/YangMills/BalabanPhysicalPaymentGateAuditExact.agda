@@ -5,6 +5,8 @@ open import Agda.Builtin.Bool using (Bool; false; true)
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import Agda.Builtin.String using (String)
 
+import DASHI.Physics.YangMills.SameCarrierOriginalWilsonLocalizationExact as Localization
+
 -- Fail-closed status of the literal physical payments. Existing compiler
 -- adapters are not inhabitants of these source-specific fields.
 
@@ -42,6 +44,7 @@ record LiteralPhysicalPaymentStatus : Set where
     continuumScalingIsFalse :
       continuumScaling ≡ false
 
+    localizationSkeleton : Localization.SameCarrierOriginalWilsonLocalization
     exactSourceObligation : String
     promotion : Bool
     promotionIsFalse : promotion ≡ false
