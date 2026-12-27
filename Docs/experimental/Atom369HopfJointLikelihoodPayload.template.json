@@ -1,0 +1,42 @@
+{
+  "schema": "Atom369HopfJointColliderHiggsLikelihoodPayload",
+  "authority_token": false,
+  "holdout_untouched": false,
+  "carrier": {
+    "D": 0.9592076413,
+    "source": "DASHI/Physics/Closure/CarrierHiggsCubeRootAndGramExact.agda"
+  },
+  "mass": {
+    "m0": 0.0,
+    "observed": 0.0,
+    "sigma": 0.0,
+    "source": "UNSUPPLIED"
+  },
+  "sources": [
+    {
+      "path": "raw/source.json",
+      "sha256": "UNSUPPLIED",
+      "authority": false
+    }
+  ],
+  "blocks": [
+    {
+      "name": "cms_drell_yan",
+      "partition": "train",
+      "observed": [],
+      "sm": [],
+      "covariance": []
+    },
+    {
+      "name": "higgs_fiducial_holdout",
+      "partition": "holdout",
+      "observed": [],
+      "sm": [],
+      "covariance": []
+    }
+  ],
+  "nuisance_policy": {
+    "allowed": ["luminosity", "PDF", "photon_energy_scale", "jet_energy_scale"],
+    "theory_parameters_fitted": 0
+  }
+}
