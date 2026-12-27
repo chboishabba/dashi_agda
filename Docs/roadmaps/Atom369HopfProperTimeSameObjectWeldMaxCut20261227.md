@@ -1222,3 +1222,104 @@ The feasibility sweep now fills these SI-derived defaults automatically.
 Only genuinely model- and apparatus-specific values remain external:
 (\kappa), (R^{phase}) projections, drive/gap data, decoherence,
 locking, and noise thresholds.
+
+
+## 21. Continuum operator and conditional closed forms
+
+Added:
+`DASHI/Physics/Closure/Atom369HopfContinuumGalerkinExact.agda`.
+
+The module declares the proposed three-axis operator
+
+[
+\mathcal L_{369}
+=
+\sum_\alpha
+\left[
+-\frac{c^2}{\Phi^2}D_{\theta_\alpha}^2
++V_0(1-\cos 3\theta_\alpha)
+\right]
++
+J_{cross}\sum_{\alpha<\beta}
+\cos 3(\theta_\alpha-\theta_\beta),
+]
+
+with (D_{\theta_\alpha}=\partial_{\theta_\alpha}
++i\kappa\Phi A_\alpha), commuting (C_3^3) translations, and a
+27-dimensional Wannier/Galerkin candidate.
+
+It records the conditional formulas:
+
+[
+t_{hop}
+=
+\frac{8}{\sqrt\pi}\omega_0\eta^{3/4}
+e^{-\frac83\sqrt{2\eta}},
+qquad
+\Delta\omega_{369}=3t_{hop},
+]
+
+[
+\Delta\omega_{lock}
+=
+2\Omega_{drive}
+\sqrt{1-(\gamma_{dec}/\Omega_{drive})^2},
+]
+
+[
+B_{crit}=\frac{3}{4\kappa\Phi}
+=\frac{3\omega_0}{4\kappa c}.
+]
+
+These are conditional harmonic/WKB and cell-twist formulas. The physical
+Galerkin equality remains false until the self-adjoint domain, normalized
+Wannier basis, exact projector, and Mathieu-spectrum comparison are
+inhabited.
+
+## 22. SI benchmark and apparatus max-cut
+
+Added:
+
+- `Docs/experimental/Atom369HopfSOTABenchmarkInputs20261227.json`;
+- `Docs/experimental/Atom369HopfExecutiveBrief20261227.md`.
+
+The benchmark file uses the exact SI-derived values already attached to
+the repo and records the proposed Cs-fountain, trapped-ion, and
+torsion-pendulum floors as **user-supplied candidate benchmark inputs**.
+They are not promoted SOTA claims until primary instrument records and
+uncertainty transfer functions are attached.
+
+The three apparatus scenarios are now registered:
+
+1. **Ning Li superconducting-ring lane:** attributed historical proposal
+   context; cryogenic phase-locked ring with torsion receiver.
+2. **Amy Eskridge helical-plasma lane:** attributed talk/research-history
+   context; low-pressure RF filament cell with clock and recoil receiver.
+3. **Brown/Winterhaven vacuum-resonator lane:** patent/program lineage;
+   shielded asymmetric resonator with vacuum torsion balance.
+
+Existing repo source owners retain attribution:
+
+- Ning Li source-diligence and exotic-gravity owners;
+- Amy Eskridge HAL5 attribution/evidence owners;
+- Thomas Townsend Brown patent/source-registry owners;
+- existing Project Winterhaven/electrogravitics audit owners.
+
+The roadmap does not convert a patent, talk, allegation, or historical
+programme reference into experimental validation.
+
+## 23. Updated final boundary
+
+The remaining work is now sharply partitioned:
+
+- **Closed/reused:** finite (C_3^3)/27 spectral owners, exact SI anchor
+  derivations, bulk symbolic conservation ledger, test equations,
+  telemetry schema, attribution map, and conditional continuum formula
+  surface.
+- **Still requiring inhabitation:** physical (S^1\to27) projector and
+  exact operator equality; primary-source verification of candidate
+  metrology floors; apparatus-specific (R^{phase}), drive, damping,
+  and noise measurements; signed independent replication.
+
+The external-facing deliverable is the executive brief plus the JSON
+pre-registration packet. Promotion remains false by construction.
