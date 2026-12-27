@@ -110,3 +110,19 @@ The benchmark package now attaches primary-paper metadata for NIST-F4
 cross-check (DOI 10.1038/s42005-026-02514-w). These verify instrument
 performance statements only; they do not verify an Atom369 signal or
 authorize a model-specific coupling.
+
+
+### Reproducible ingestion tools
+
+The repo now includes:
+
+- `atom369_hopf_wannier_certificate.py`, with a periodic-Mathieu
+  band-edge lane in addition to the harmonic Gaussian certificate;
+- `atom369_hopf_cms_tabletop_fit.py`, which accepts a source-owned CMS
+  CSV, Q2 column, measured value, uncertainty, eta, trial R_phase, and an
+  explicitly supplied response factor.
+
+The CMS tool does not infer a new response law or treat a null CMS result
+as a positive signal. It outputs conditional five-sigma exclusion tables
+for the shared parameter seam and feeds the result into the existing
+fail-closed experimental workflow.
