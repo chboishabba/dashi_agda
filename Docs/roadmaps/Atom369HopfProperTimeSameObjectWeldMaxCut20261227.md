@@ -1174,3 +1174,51 @@ They do not silently replace the tensor-level experimental receipt.
 The pre-registration packet now matches the Agda telemetry/promotion
 fields, including Maxwell-null, Hopf-on/off, symmetry-reversed, sham,
 raw digest, uncertainty, and independent reproduction controls.
+
+
+## 20. SI-derived parameter completion
+
+The SI seam is no longer entirely external. Existing repo SI owners provide:
+
+- (c=299792458 {m m,s^{-1}});
+- (
+u_{Cs}=9192631770 {m Hz});
+- (h=6.62607015\times10^{-34} {m J,s}).
+
+Under the declared angular-frequency convention:
+
+[
+\omega_0=2\pi\nu_{Cs}
+ = 57759008871.57627\ {m rad\,s^{-1}},
+]
+
+[
+\Phi=\frac{c}{\omega_0}
+ = 0.0051904017028161055\ {m m},
+]
+
+[
+\lambda_{Cs}=\frac{c}{\nu_{Cs}}
+ = 0.03261225571749406\ {m m},
+]
+
+and with (p_\theta=\hbar),
+
+[
+m_{eff}=\frac{h\nu_{Cs}}{c^2}
+ = 6.777265312312068\times10^{-41}\ {m kg}.
+]
+
+These are exact-anchor-derived model calibration values. They are not a
+claim that a Cs atom has a measured filament radius or that the model's
+effective mass equals the Cs atomic mass.
+
+Added:
+
+- `DASHI/Physics/Closure/Atom369HopfSIInstantiationExact.agda`;
+- `scripts/atom369_hopf_si_derive.py`.
+
+The feasibility sweep now fills these SI-derived defaults automatically.
+Only genuinely model- and apparatus-specific values remain external:
+(\kappa), (R^{phase}) projections, drive/gap data, decoherence,
+locking, and noise thresholds.
