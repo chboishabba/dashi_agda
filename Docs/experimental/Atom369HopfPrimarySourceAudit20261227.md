@@ -41,3 +41,19 @@ receipt. Until then:
 - physicalRGMapInhabited = false
 - positiveAnomalyReceipt = false
 - promotion = false
+
+
+## Primary-paper attachments checked in this cut
+
+The benchmark seam now records these source-owned anchors:
+
+| Platform | Primary source | Reported result | Use in benchmark |
+|---|---|---|---|
+| NIST-F4 Cs fountain | Gerginov et al., Metrologia 62 (2025), DOI 10.1088/1681-7575/adc7bd | Allan deviation 1.5e-13/sqrt(tau); type-B uncertainty 2.2e-16 | Replaces the earlier unqualified 1.4e-14 candidate as the source-reported NIST-F4 value; any combined campaign floor remains a protocol calculation |
+| 27Al+ quantum-logic clock | Brewer et al., PRL 123, 033201, DOI 10.1103/PhysRevLett.123.033201 | Stability 1.2e-15/sqrt(tau); systematic uncertainty 9.4e-19 | Source anchor; the JSON combined threshold is still an analysis choice |
+| One-milligram torsional pendulum | Nature Communications Physics, DOI 10.1038/s42005-026-02514-w | Minimum observed torque noise 1.2e-18 N m/sqrt(Hz) for that apparatus | Primary cross-check only; it does not validate the 7.7e-14 candidate for the proposed helical RF geometry |
+
+These papers verify instrument-specific metrology facts, not the Atom369
+coupling, the phase-curl term, or the proposed cross-regime interpretation.
+The JSON therefore records source metadata while retaining fail-closed
+promotion and apparatus-transfer obligations.
