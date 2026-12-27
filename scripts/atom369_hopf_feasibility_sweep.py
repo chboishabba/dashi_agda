@@ -1,0 +1,114 @@
+#!/usr/bin/env python3
+"""Parameterised Atom369-Hopf feasibility sweep.
+
+Fail-closed: no guessed values for kappa, R_phase, clock noise, or platform
+performance are embedded. Supply a JSON configuration with authoritative
+values, then it emits CSV and JSON results.
+
+R_phase is represented by two calibrated scalar projections:
+  rphase_rate_hz: phase-curl contribution to internal phase rate [s^-1]
+  rphase_accel_m_s2: centre-of-mass acceleration [m s^-2]
+The tensor-to-scalar projection is part of the experimental calibration.
+"""
+
+from __future__ import annotations
+import argparse
+import csv
+import json
+import math
+import sys
+from pathlib import Path
+from typing import Any
+
+REQUIRED = [
+    "kappa", "Phi_m", "omega0_hz", "rphase_rate_hz",
+    "rphase_accel_m_s2", "interrogation_time_s", "drive_frequency_hz",
+    "spectral_gap_hz", "drive_matrix_element", "carrier_mass_kg",
+    "geometry_gain", "temperature_K", "decoherence_rate_hz",
+    "lock_bandwidth_hz",
+]
+
+def as_float(value: Any, name: str) -> float:
+    if value is None:
+        raise ValueError(f"{name} is UNSUPPLIED")
+    result = float(value)
+    if not math.isfinite(result):
+        raise ValueError(f"{name} is not finite")
+    return result
+
+def evaluate(params: dict[str, Any], thresholds: dict[str, Any]) -> dict[str, Any]:
+    values = {name: as_float(params.get(name), name) for name in REQUIRED}
+    clock_noise = as_float(thresholds.get("clock_fractional_noise"), "clock_fractional_noise")
+    acceleration_noise = as_float(
+        thresholds.get("acceleration_noise_m_s2"), "acceleration_noise_m_s2"
+    )
+    flux_uncertainty = as_float(
+        thresholds.get("momentum_flux_uncertainty_kg_m_s"),
+        "momentum_flux_uncertainty_kg_m_s",
+    )
+    phase_rate = values["rphase_rate_hz"] * values["geometry_gain"]
+    fractional_shift = phase_rate / values["omega0_hz"]
+    acceleration = values["rphase_accel_m_s2"] * values["geometry_gain"]
+    impulse = acceleration * values["carrier_mass_kg"] * values["interrogation_time_s"]
+    critical_drive_ratio = values["drive_matrix_element"] / values["spectral_gap_hz"]
+    adiabatic = values["drive_frequency_hz"] < values["spectral_gap_hz"]
+    locked = (
+        values["lock_bandwidth_hz"] > values["decoherence_rate_hz"]
+        and adiabatic
+    )
+    clock_detectable = abs(fractional_shift) > clock_noise
+    acceleration_detectable = abs(acceleration) > acceleration_noise
+    momentum_closed = abs(impulse) > flux_uncertainty
+    status = (
+        "candidate"
+        if adiabatic and locked and (clock_detectable or acceleration_detectable)
+        else "below-threshold-or-not-locked"
+    )
+    return {
+        **values,
+        "phase_rate_hz": phase_rate,
+        "fractional_shift": fractional_shift,
+        "acceleration_m_s2": acceleration,
+        "impulse_kg_m_s": impulse,
+        "critical_drive_ratio": critical_drive_ratio,
+        "adiabatic": adiabatic,
+        "locked": locked,
+        "clock_detectable": clock_detectable,
+        "acceleration_detectable": acceleration_detectable,
+        "momentum_flux_exceeds_uncertainty": momentum_closed,
+        "status": status,
+    }
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("config", type=Path, help="JSON configuration")
+    parser.add_argument("--csv", type=Path, default=Path("atom369_hopf_sweep.csv"))
+    parser.add_argument("--json", type=Path, default=Path("atom369_hopf_sweep.json"))
+    args = parser.parse_args()
+    document = json.loads(args.config.read_text())
+    thresholds = document.get("thresholds", {})
+    configurations = document.get("configurations", [])
+    if not configurations:
+        print("No configurations supplied; refusing to invent platform parameters.", file=sys.stderr)
+        return 2
+    rows = []
+    for item in configurations:
+        platform = item.get("platform", "unlabelled")
+        try:
+            row = evaluate(item.get("parameters", {}), thresholds)
+            row["platform"] = platform
+        except ValueError as exc:
+            row = {"platform": platform, "status": "undetermined", "reason": str(exc)}
+        rows.append(row)
+    fieldnames = sorted({key for row in rows for key in row})
+    with args.csv.open("w", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=fieldnames)
+        writer.writeheader()
+        writer.writerows(rows)
+    args.json.write_text(json.dumps({"thresholds": thresholds, "results": rows}, indent=2))
+    for row in rows:
+        print(row["platform"], row["status"])
+    return 0
+
+if __name__ == "__main__":
+    raise SystemExit(main())
