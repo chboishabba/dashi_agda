@@ -67,6 +67,7 @@ canonicalLiteralPhysicalPaymentStatus = record
   ; transferMatrixConstructionIsFalse = refl
   ; continuumScaling = false
   ; continuumScalingIsFalse = refl
+  ; localizationSkeleton = Localization.canonicalSameCarrierOriginalWilsonLocalization
   ; exactSourceObligation =
       "same original SU(N) Wilson Gibbs source; absolute localization; CMP116 source equality and envelope calibration"
   ; promotion = false
