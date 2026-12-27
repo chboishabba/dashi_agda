@@ -42,6 +42,9 @@ REQUIRED = [
     "lock_bandwidth_hz",
 ]
 
+OPTIONAL_MODEL = ["eta", "drive_rate_rad_s", "decoherence_rate_rad_s"]
+
+
 def as_float(value: Any, name: str) -> float:
     if value is None:
         raise ValueError(f"{name} is UNSUPPLIED")
@@ -60,7 +63,7 @@ def evaluate(params: dict[str, Any], thresholds: dict[str, Any]) -> dict[str, An
         thresholds.get("momentum_flux_uncertainty_kg_m_s"),
         "momentum_flux_uncertainty_kg_m_s",
     )
-    phase_rate = values["rphase_rate_hz"] * values["geometry_gain"]
+    omega0_rad_s = 2.0 * math.pi * values["omega0_hz"]\n    eta = float(params.get("eta", 0.0) or 0.0)\n    drive_rate_rad_s = float(params.get("drive_rate_rad_s", 0.0) or 0.0)\n    decoherence_rate_rad_s = float(params.get("decoherence_rate_rad_s", 0.0) or 0.0)\n    derived_gap_rad_s = (24.0 / math.sqrt(math.pi)) * omega0_rad_s * (eta ** 0.75) * math.exp(-(8.0 / 3.0) * math.sqrt(2.0 * eta)) if eta > 0.0 else 0.0\n    derived_lock_rad_s = (2.0 * drive_rate_rad_s * math.sqrt(1.0 - (decoherence_rate_rad_s / drive_rate_rad_s) ** 2) if drive_rate_rad_s > decoherence_rate_rad_s > 0.0 else 0.0)\n    bcrit_inv_m = 3.0 / (4.0 * values["kappa"] * values["Phi_m"]) if values["kappa"] != 0.0 else math.inf\n    phase_rate = values["rphase_rate_hz"] * values["geometry_gain"]
     fractional_shift = phase_rate / values["omega0_hz"]
     acceleration = values["rphase_accel_m_s2"] * values["geometry_gain"]
     impulse = acceleration * values["carrier_mass_kg"] * values["interrogation_time_s"]
@@ -80,7 +83,7 @@ def evaluate(params: dict[str, Any], thresholds: dict[str, Any]) -> dict[str, An
     )
     return {
         **values,
-        "phase_rate_hz": phase_rate,
+        "phase_rate_hz": phase_rate,\n        "omega0_rad_s": omega0_rad_s,\n        "eta": eta,\n        "derived_gap_rad_s": derived_gap_rad_s,\n        "derived_gap_hz": derived_gap_rad_s / (2.0 * math.pi),\n        "derived_lock_rad_s": derived_lock_rad_s,\n        "derived_lock_hz": derived_lock_rad_s / (2.0 * math.pi),\n        "Bcrit_connection_inv_m": bcrit_inv_m,
         "fractional_shift": fractional_shift,
         "acceleration_m_s2": acceleration,
         "impulse_kg_m_s": impulse,
@@ -90,7 +93,7 @@ def evaluate(params: dict[str, Any], thresholds: dict[str, Any]) -> dict[str, An
         "clock_detectable": clock_detectable,
         "acceleration_detectable": acceleration_detectable,
         "momentum_flux_exceeds_uncertainty": momentum_closed,
-        "status": status,
+        "status": status,\n        "formula_status": "conditional harmonic/WKB model; validate against exact Mathieu/Galerkin spectrum",
     }
 
 def main() -> int:
