@@ -1,0 +1,89 @@
+{
+  "schema": "Atom369HopfSOTABenchmarkInputs",
+  "version": "2026-12-27",
+  "status": "benchmark-input-only",
+  "provenance": {
+    "values": "user-supplied benchmark candidates in the current workstream",
+    "verification": "primary-source and apparatus-receipt verification pending",
+    "promotion": false
+  },
+  "si_anchors": {
+    "c_m_s": 299792458.0,
+    "nu_cs_hz": 9192631770.0,
+    "h_j_s": 6.62607015e-34,
+    "omega_0_rad_s": 57759008871.57627,
+    "phi_m": 0.0051904017028161055,
+    "lambda_cs_m": 0.03261225571749406,
+    "c_phi_m2_s": 1556144.895,
+    "m_eff_kg": 6.777265312312068e-41
+  },
+  "integration_campaign": {
+    "tau_int_s": 10000.0,
+    "detection_snr_target": 5.0
+  },
+  "platforms": [
+    {
+      "id": "cs133-fountain-benchmark",
+      "source_status": "candidate benchmark; verify NIST-F4/HUST-CsF1 source and configuration",
+      "noise_floors": {
+        "allan_dev_1s": 1.4e-14,
+        "systematic_fractional_uncertainty": 2.2e-16,
+        "combined_fractional_floor": 2.5e-16
+      },
+      "derived": {
+        "min_detectable_R_phase_rad_s": 1.4439752217894067e-5,
+        "max_allowable_grad_log_phi_inv_m": "requires independent acceleration bound"
+      },
+      "unknowns": ["kappa", "R_phase_projection", "drive_matrix_element", "spectral_gap", "decoherence", "lock_bandwidth"]
+    },
+    {
+      "id": "trapped-ion-qutrit-benchmark",
+      "source_status": "candidate benchmark; verify primary clock and qutrit apparatus source",
+      "noise_floors": {
+        "allan_dev_1s": 3.5e-16,
+        "systematic_fractional_uncertainty": 5.5e-19,
+        "combined_fractional_floor": 5.0e-18
+      },
+      "derived": {
+        "min_detectable_R_phase_rad_s": 2.8879504435788137e-7,
+        "max_allowable_grad_log_phi_inv_m": "requires independent acceleration bound"
+      },
+      "unknowns": ["kappa", "R_phase_projection", "drive_matrix_element", "spectral_gap", "decoherence", "lock_bandwidth"]
+    },
+    {
+      "id": "torsion-pendulum-helical-rf-benchmark",
+      "source_status": "candidate benchmark; verify torque ASD, integration transfer, and coherent mass",
+      "noise_floors": {
+        "force_asd_n_sqrt_hz": 7.7e-14,
+        "force_floor_10000s_n": 7.7e-16,
+        "coherent_inertial_mass_kg": 1.0e-3
+      },
+      "derived": {
+        "acceleration_floor_m_s2": 7.7e-13,
+        "min_detectable_R_phase_rad_s": 4.948e-19,
+        "effective_carrier_count_using_m_eff": 1.475522e37
+      },
+      "unknowns": ["kappa", "R_phase_projection", "drive_matrix_element", "spectral_gap", "decoherence", "lock_bandwidth"]
+    }
+  ],
+  "apparatus_scenarios": [
+    {
+      "id": "ning-li-superconducting-ring",
+      "historical_source_role": "attributed prior proposal; not experimental confirmation",
+      "test_mode": "cryogenic phase-locked ring on torsion balance",
+      "controls": ["Maxwell-null", "Hopf-on", "Hopf-off", "symmetry-reversed", "thermal-sham"]
+    },
+    {
+      "id": "amy-eskridge-helical-plasma",
+      "historical_source_role": "attributed talk/research-history lane; claims remain source-qualified",
+      "test_mode": "low-pressure helical RF discharge with co-located clock and recoil receiver",
+      "controls": ["field-null", "drive-off", "filament-unlocked", "pressure-sham", "mechanical-sham"]
+    },
+    {
+      "id": "brown-winterhaven-vacuum-resonator",
+      "historical_source_role": "Brown patent/apparatus lineage; patent is not replication",
+      "test_mode": "shielded asymmetric resonator in vacuum torsion balance",
+      "controls": ["polarity-reversal", "mass-swapped", "field-null", "ionic-wind-exclusion", "thermal-sham"]
+    }
+  ]
+}
