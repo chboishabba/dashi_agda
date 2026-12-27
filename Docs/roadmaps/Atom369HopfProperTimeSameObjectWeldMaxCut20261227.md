@@ -1,0 +1,331 @@
+# Atom369–Hopf filament / proper-time same-object weld
+
+Date: 2026-12-27
+
+## Executive result
+
+This cut performs the requested same-object weld for the mechanical
+filament interpretation of time dilation.
+
+The repository now has one typed bridge object,
+
+[
+\mathsf{Atom}_{369\text{-Hopf}}
+ =
+ (\mathcal E\to M,;S^1_{\rm Hopf},;\widetilde G,;
+   \text{369 carrier},;\text{phase connection},;\text{clock readout}),
+]
+
+with the existing 369/YM/Hopf donor package and the existing
+proper-time/redshift observable package attached to that same object.
+
+The implementation is deliberately a structural weld. It does not
+pretend that the continuum action variation, full Lorentz representation,
+or apparatus calibration have already been proved.
+
+New owner:
+
+`DASHI/Physics/Closure/Atom369HopfProperTimeWeldExact.agda`
+
+## 1. Same object
+
+The total coherent medium `E` is primary. Its projection to the
+macroscopic spacetime chart is
+
+[
+\pi:\mathcal E\to M.
+]
+
+The internal phase fibre is the Hopf circle, and the selected total-space
+metric surface is
+
+[
+\widetilde G
+ =
+ \pi^*g
+ +
+ \Phi^2(d\theta+\kappa A)^2.
+]
+
+The object record binds together:
+
+- the coherent filamentary medium;
+- the base projection;
+- the Hopf (S^1) phase fibre;
+- the Kaluza–Klein total metric form;
+- the existing 369/YM/Hopf carrier;
+- the 3-axis / 27-state carrier label;
+- the internal phase connection;
+- the clock readout on the same worldline.
+
+This closes the former type-level gap: the Hopf, 369, metric, and clock
+surfaces are no longer presented as unrelated donor records.
+
+## 2. Reuse and attribution
+
+The new Agda owner imports, without duplicating or relabelling:
+
+- `DASHI.Physics.YangMills.YM369KKHopfC3DonorWeldExact`;
+- `DASHI.Physics.Closure.QuantumClockProperTimeRedshiftBridge`.
+
+The KK total-space metric is classical Kaluza–Klein/Gibbons–Hawking
+geometry. The 369/YM/Hopf donor identities remain their existing DASHI
+owners. The proper-time and redshift laws remain their existing
+observable bridge. This cut contributes the same-object attachment and
+the exact remaining-lemma ledger.
+
+The plasma-globe language is interpreted constructively: a visible
+filament is the macroscopic excitation/channel picture of the same
+phase-carrying medium, not an unrelated external plasma correction.
+
+## 3. Constitutive target
+
+The intended fibre action is a reparameterisation-invariant action on
+the total medium. Along an atom worldline (x^mu(lambda)), with
+internal phase coordinate (	heta(lambda)), define
+
+[
+d\phi
+ =
+ d\theta+\kappa A_mu dx^mu+\Gamma_mu dx^mu.
+]
+
+The target constitutive equation is
+
+[
+\frac{d\phi}{d\tau}=\omega_0,
+qquad
+\Delta\phi=\omega_0\Delta\tau,
+]
+
+where (	au) is the proper-time parameter induced by the same total
+object.
+
+The action must make the phase rate arise from the fibre modulus
+(Phi), the 369 standing-mode condition, and the induced metric—not
+insert (omega_0) as an unrelated clock postulate.
+
+## 4. Max-cut implementation
+
+### P0 — source and identity audit — closed
+
+- Reused the existing 369/YM/Hopf donor weld.
+- Reused the existing proper-time/redshift bridge.
+- Declared the KK total metric surface.
+- Preserved the distinction between existing classical donor results and
+  the new same-object attachment.
+- Added no new Hopf codec, duplicate reflection formalism, or unrelated
+  gauge field.
+
+### P1 — same-object record — closed
+
+Implemented `Atom369HopfObject` with fields for the medium, projection,
+Hopf fibre, total metric, 369 carrier, phase connection, and clock
+readout.
+
+### P2 — constitutive weld surface — closed
+
+Implemented `Atom369HopfConstitutiveWeld`, attaching:
+
+- the existing 369/Hopf donor package;
+- the existing clock/redshift package;
+- proper-time affine transport;
+- the zero-external-field limit;
+- the zero-uncompensated-residue policy;
+- the total metric and phase-law labels.
+
+### P3 — phase/proper-time target — recorded
+
+The exact target (Deltaphi=omega_0Delta	au) is now a field of the
+same-object weld. It is not promoted as proved until the action variation
+and phase-rate lemma below are discharged.
+
+### P4 — Lorentz/369 carrier target — recorded
+
+The carrier is explicitly parameterised by proper time rather than an
+external coordinate time. The remaining representation lemma must show
+that the 27-state transport is locally Lorentz covariant or is obtained
+as a proper-time spectral sector of the continuous fibre action.
+
+### P5 — KK/Hopf geometry attachment — structurally closed
+
+The total-space metric form is attached to the same object. The existing
+KK and Hopf results are not redefined. The remaining work is the
+same-action variation identifying the induced base metric response and
+the internal connection response.
+
+### P6 — antigravity / engineered-gravity attachment — recorded
+
+The weld is compatible with the existing antigravity work only through a
+same-object source and receiver:
+
+[
+\text{filament deformation}
+\to
+\widetilde G
+\to
+(g,A,\Gamma)
+\to
+\text{material receiver proper time}
+\to
+\text{measured acceleration / tide / clock output}.
+]
+
+The existing warp, moving-brane, KK, scalar, and material-receiver
+owners remain the downstream physical routes. No horizon gain,
+repulsive acceleration, or clock anomaly is imported into this module.
+
+## 5. Exact remaining lemmas
+
+### L1 — Fibre metric pullback
+
+Construct the actual fibre action (S_{m fibre}[psi,widetilde G])
+and prove that its worldline restriction depends on the induced metric
+through
+
+[
+d	au^2=-c^{-2}g_{mu
+u}dx^mu dx^
+u.
+]
+
+Required outputs:
+
+- explicit field content and bundle domain;
+- reparameterisation invariance;
+- positive/controlled fibre modulus (Phi);
+- no hidden background clock or preferred coordinate time.
+
+### L2 — Null total-space phase-rate lemma
+
+If the internal excitation is null in the total metric,
+
+[
+\widetilde G_{AB}dX^AdX^B=0,
+]
+
+derive, rather than assume,
+
+[
+Phi^2(dphi)^2=c^2d	au^2
+quadLongrightarrowquad
+dphi/d	au=c/Phi.
+]
+
+Then identify (omega_0=c/Phi) with the allowed 369 standing-mode
+frequency.
+
+### L3 — Universal residue lemma
+
+For
+
+[
+dphi=d	heta+kappa A_mu dx^mu+Gamma_mu dx^mu,
+]
+
+prove either:
+
+1. the connection contribution is a cyclewise topological constant
+   independent of (u^mu), curvature, and species; or
+2. it is absorbed into the same total-space metric and leaves no
+   uncompensated worldline-dependent phase residue.
+
+The output must be an exact equality, not merely a statement that the
+residue is small.
+
+### L4 — 369 proper-time covariance lemma
+
+Construct the 27-state transport operator (U_{369}(	au)) and prove:
+
+[
+U_{369}(	au+s)=U_{369}(	au)U_{369}(s)
+]
+
+in the selected fibre sector, with no coordinate-time dependence.
+Then prove the local Lorentz action preserves the admissible carrier
+subspace, or explicitly derive the 27-state sector as a covariant
+spectral subspace of the continuous fibre operator.
+
+### L5 — Same-action metric response lemma
+
+Vary the same action with respect to (widetilde G) and show that:
+
+- the internal phase equation;
+- the base metric response;
+- the Hopf connection equation;
+- the 369 carrier equation
+
+are components of one Euler–Lagrange system.
+
+This is the decisive replacement for importing Hopf holonomy, Lorentz
+transport, and gravitational curvature as separate layers.
+
+### L6 — KK reduction and normalisation lemma
+
+Reduce the same action to the four-dimensional base and identify the
+resulting (g_{mu
+u}), (A_mu), and fibre modulus (Phi). Prove the
+normalisation and sign conventions against the existing KK owners.
+Do not identify the original SU(2) YM connection with the KK U(1)
+connection without this map.
+
+### L7 — Antigravity same-object observable lemma
+
+For each existing antigravity route, attach the same
+(mathsf{Atom}_{369	ext{-Hopf}}) source and material receiver and
+derive the observable:
+
+- proper-time rate;
+- neutral acceleration;
+- tidal tensor;
+- energy/work;
+- boundary reaction.
+
+A modified coordinate lapse or optical path alone does not discharge
+this lemma.
+
+### L8 — Cross-species universality lemma
+
+For two admissible carrier species (a,b), prove
+
+[
+\frac{\Delta\phi_a}{\omega_{0,a}}
+ =
+\frac{\Delta\phi_b}{\omega_{0,b}}
+ =
+\Delta\tau
+]
+
+in the zero-external-field limit. Species-dependent EM, spin, material,
+or environmental terms must be separately represented as removable
+calibration channels, not silently folded into the universal phase.
+
+### L9 — Empirical clock receipt
+
+Only after L1–L8, attach a calibrated clock-comparison receipt. The
+current proper-time bridge remains symbolic and fail-closed pending the
+required SI and apparatus payloads.
+
+## 6. Explicit non-claims
+
+This cut does not yet claim:
+
+- that the Standard Model atom has been replaced;
+- that the 369 carrier is already a Lorentz representation;
+- that the KK/Hopf object is a complete Einstein–YM solution;
+- that every atomic species has already been shown universal;
+- that antigravity or propulsion follows;
+- that the empirical redshift gate is paid.
+
+It does establish the correct constructive target: these are now lemmas
+about one declared physical object rather than disconnected caveats
+between unrelated layers.
+
+## 7. Verification state
+
+The Agda module is source-level bridge code with exact constructor and
+label equalities. No Agda kernel run is claimed in this environment.
+The physical continuum lemmas L1–L9 remain explicitly tracked rather
+than being promoted by the structural record.
+
+Commit: `Add Atom369-Hopf same-object constitutive weld surface`.
