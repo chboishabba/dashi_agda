@@ -1862,3 +1862,19 @@ Added:
 - `Docs/experimental/Atom369HopfFRCSweepInputs20261227.json` for the ordinary-MHD/null and candidate phase-channel sweep.
 
 All newly added Python surfaces passed syntax parsing. Agda surfaces are fail-closed contracts and require the repository's Agda check lane for kernel confirmation. No empirical authority or physical promotion token was fabricated.
+
+
+## 39. Yang-Mills B2/L5 transfer
+
+The first Yang–Mills transfer cut is now implemented in:
+
+- `DASHI/Physics/YangMills/BalabanSourceFirstShellAndMixedLogBoundsExact.agda`;
+- `scripts/check_ym_shell_mixed_log_bounds.py`.
+
+The module records the exact finite (d=4) shell majorant
+(
+8 C_{loc}(1+4q+q^2)/(1-q)^4
+)
+for (q=e^{-m_0}), the elementary mixed-log inequalities, and the source-first carrier identity. The Python checker validates the finite rational partial sum, shell closed form, subadditivity of (log(1+u+v)), and (log(1+x)le x).
+
+The physical pointwise Wilson localization, physical shell-charge payment, CMP116 source identification, KP convergence, OS reflection positivity, continuum scaling and Clay promotion remain separate conditional gates. This is a reusable finite bound, not a mass-gap proof.
