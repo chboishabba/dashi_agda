@@ -1,0 +1,12 @@
+{
+  "thresholds": {
+    "clock_fractional_noise": null,
+    "acceleration_noise_m_s2": null,
+    "momentum_flux_uncertainty_kg_m_s": null
+  },
+  "configurations": [
+    {"platform": "trapped-ion-qutrit", "parameters": {}},
+    {"platform": "superconducting-ring", "parameters": {}},
+    {"platform": "helical-rf-plasma-cavity", "parameters": {}}
+  ]
+}
