@@ -1563,3 +1563,224 @@ The highest-alpha reactor route is now:
    reproduction close.
 
 Until step 6, the framework can organize uncertainty but cannot remove it.
+
+
+## 33. Master cross-domain deliverables
+
+This section consolidates the remaining work identified across the collider,
+fusion, NV, exotic-propulsion, string/E6, and outreach lanes. Existing
+repository owners are reused; no duplicate theorem or source attribution is
+created.
+
+### Phase H — Higgs kinetic/Hessian identification
+
+Deliverables:
+
+1. CarrierHiggsCubeRootAndGramExact.agda
+   - derive the three-axis volume law only if the carrier action actually
+     supplies the product-volume identification;
+   - prove the D^(1/3) exponent rather than selecting it numerically;
+   - derive the canonical kinetic map from G2 to physical scalar variables;
+   - derive kappa_V, kappa_f, kappa_lambda and signal-strength predictions
+     from the same normalized action.
+
+2. JointColliderHiggsLikelihoodExact.agda
+   - weld the Higgs mass, CMS Drell-Yan, fiducial Higgs, STXS, width and
+     flavour blocks;
+   - require raw-source hashes, authority tokens, frozen parameters and an
+     untouched holdout;
+   - keep Delta-dof = 0 only when the carrier parameter tuple is derived
+     before holdout evaluation.
+
+3. joint_collider_higgs_likelihood.py
+   - verify SHA-256 hashes for raw HEPData/PDG payloads;
+   - validate binning and positive-definite covariance;
+   - profile only declared experimental nuisance parameters;
+   - emit a signed non-promoting receipt until authority and holdout gates
+     are paid.
+
+Status: scaffold required. The numerical 125.063901 GeV value remains a
+diagnostic until these derivations are inhabited.
+
+### Phase N — NV-diamond qutrit benchmark
+
+Deliverables:
+
+1. Add an nv_diamond_qutrit_ensemble benchmark entry with:
+   - omega_NV = 2*pi*2.87 GHz;
+   - Phi_NV = c/omega_NV;
+   - double-quantum Ramsey/gradiometer noise inputs;
+   - temperature, linewidth, contrast, coherence and sensor geometry.
+
+2. Add an r^-3 SNR audit:
+   - magnetic dipole field scaling;
+   - source moment and receiver noise;
+   - range-dependent SNR;
+   - explicit rejection of unsupported 100 m heartbeat claims;
+   - sub-metre 1–50 cm gradiometry regime.
+
+3. Reuse Atom369HopfDualSpeciesDifferentialExact.agda for common-mode
+   rejection, while keeping NV spin physics and medical/biological claims
+   source-qualified.
+
+Status: benchmark and audit only; no remote biological or R_phase signal
+is promoted.
+
+### Phase X — exotic propulsion and antigravity falsification
+
+Deliverables:
+
+1. Clock-shift-per-Newton witness:
+   - bind acceleration, effective mass and clock phase in the same object;
+   - define the predicted co-located fractional clock shift;
+   - require a clock/NV channel whenever a metric or inertial anomaly is
+     claimed.
+
+2. Metric-inversion/warp exclusion:
+   - preserve the total-space null budget;
+   - prove that internal phase-budget rotation does not invert the exterior
+     metric signature;
+   - require stress-energy conservation, quantum-energy-inequality status,
+     causal and tidal checks before any warp interpretation.
+
+3. Scenario configurations:
+   - Ning Li superconducting ring;
+   - Amy Eskridge helical RF/plasma filament;
+   - Brown/Winterhaven shielded vacuum resonator.
+
+Each scenario must carry ordinary EM, thermal, vibration, ionic-wind,
+support, radiation-pressure and field-momentum channels. Historical
+sources remain attribution context, not validation.
+
+### Phase F — FRC plasma/MHD closure
+
+The repository already has MHD, Navier–Stokes, FRC, confinement and
+Greenwald owners. The next adapter must reuse them rather than rebuild
+fluid equations.
+
+Deliverables:
+
+1. Atom369HopfFRCMHDClosureExact.agda:
+   - two-fluid phase-current action;
+   - electron/ion momentum equations;
+   - ordinary J x B and pressure terms;
+   - candidate phase-curl term;
+   - coherence order parameter C_lock;
+   - exact R_phase -> 0 ordinary-MHD limit;
+   - total energy and momentum exchange.
+
+2. atom369_hopf_frc_sweep.py:
+   - density, temperature, current, field, pressure and collisionality;
+   - drive frequency and lock bandwidth;
+   - confinement-time and stability inputs;
+   - burn and product-distribution inputs;
+   - nozzle, wall, coil and net-electric accounting;
+   - Hopf-on/off and helicity-reversal comparisons.
+
+3. FRC phase gates:
+   - same-shot formation and burn calibration;
+   - transport/stability spectrum;
+   - thermal decoherence suppression;
+   - field/plasma/boundary momentum telemetry;
+   - native-model recovery when R_phase = 0.
+
+Status: the existing FRC and MHD owners supply the native lane. Atom369
+currently supplies only a candidate coupling interface; it does not change
+Lawson scaling or certify confinement.
+
+### Phase S — string, E6 and worldline-spinor bridges
+
+The repository already contains string/E6 and spinor content. The
+deliverables are therefore adapter-level:
+
+1. C3^3 -> SU(3)^3 -> E6 27-plet correspondence:
+   - identify the exact finite carrier representation;
+   - preserve the distinction between C3^3, SU(3)^3 and the E6 27;
+   - provide intertwiners and normalization;
+   - do not infer Standard Model particle assignments without the existing
+     orbifold/Yukawa owners.
+
+2. N=1 worldline-spinor extension:
+   - add the Grassmann/spinor partner to the existing fibre action;
+   - derive the Dirac-type worldline constraint;
+   - preserve the bosonic proper-time law;
+   - keep SUSY partner phenomenology separate and unpromoted.
+
+Status: reuse-first; exact representation and physical spectrum remain gates.
+
+### Phase C — Casimir and positive-energy stability
+
+Deliverables:
+
+1. Negative-phase/CPT branch:
+   - prove q -> -q reverses internal phase orientation;
+   - retain positive inertial/gravitational mass;
+   - rule out negative-mass runaway within the declared branch.
+
+2. Casimir mode-bound:
+   - compute local cavity stress at d approximately Phi_Cs and Phi_NV;
+   - distinguish negative local renormalized energy from usable bulk energy;
+   - attach quantum-energy inequalities and boundary work;
+   - close total stress-energy conservation.
+
+Status: a local Casimir calculation is not a propulsion or gravity source.
+No macroscopic effect is promoted.
+
+### Phase O — open verification and lab outreach
+
+Deliverables:
+
+- versioned PR #1602 release manifest;
+- theorem/source ownership map;
+- SHA-256 input and output manifest;
+- raw-telemetry schema;
+- pre-registration protocol;
+- dual-species clock and torsion/NV brief;
+- Brisbane/UQ outreach packet;
+- independent-reproduction and signed-receipt instructions.
+
+The outreach packet must describe these as proposed tests, not established
+effects, and must preserve all existing source attribution.
+
+## 34. Master dependency order
+
+The max-cut order is:
+
+1. pay the Higgs kinetic/Hessian derivation;
+2. freeze the carrier coupling vector;
+3. build the joint collider likelihood and authority schema;
+4. add the NV benchmark and r^-3 audit;
+5. derive the FRC two-fluid/MHD closure using existing MHD owners;
+6. run ordinary-limit and energy/momentum regressions;
+7. add propulsion falsification scenarios;
+8. attach Casimir, E6 and worldline-spinor adapters;
+9. package outreach and signed empirical receipts.
+
+No downstream numerical fit may be promoted while an upstream coupling map
+is still selected from the observed data.
+
+## 35. Master status boundary
+
+Closed or reused:
+
+- Atom369 same-object action surface;
+- SI and clock calibration interfaces;
+- finite 369/QutritWeyl and existing spectral owners;
+- CMS/Drell-Yan correspondence;
+- MHD/Navier–Stokes and fusion reactor native owners;
+- string/E6 and spinor repository content;
+- telemetry and signed-promotion schemas;
+- attribution and fail-closed governance.
+
+Still requiring exact or external inhabitation:
+
+- Higgs G2-to-pole and coupling derivation;
+- raw HEPData joint likelihood;
+- NV instrument parameters and SNR receipt;
+- FRC phase coupling, transport and stability solution;
+- Casimir cavity stress and quantum-inequality bounds;
+- exact E6/worldline-spinor physical intertwiners;
+- apparatus telemetry and independent reproduction.
+
+The master deliverable is therefore a complete dependency roadmap, not a
+claim that all downstream physical predictions have already been proved.
