@@ -329,3 +329,81 @@ The physical continuum lemmas L1–L9 remain explicitly tracked rather
 than being promoted by the structural record.
 
 Commit: `Add Atom369-Hopf same-object constitutive weld surface`.
+
+
+## 8. Phase 1-4 implementation update
+
+The first four implementation phases are now represented by the new
+owner:
+
+\`DASHI/Physics/Closure/Atom369HopfPhases1To4Exact.agda\`
+
+### Phase 1 — fibre-bearing kinematics — closed at bridge level
+
+Implemented \`FibreKinematicsPhase\`:
+
+- coherent medium projection \`pi : E -> M\`;
+- Hopf fibre coordinate \`theta\`;
+- total metric \`Gtilde\`;
+- induced proper-time label;
+- reparameterisation-invariant action target.
+
+The phase record uses the exact parent
+\`Atom369HopfObject\`; it does not create a second medium or a second
+clock.
+
+### Phase 2 — 369 standing-mode carrier — closed at carrier-interface level
+
+Implemented \`StandingModePhase\`:
+
+- 3 primary axes;
+- 27 = 3^3 configuration modes;
+- phase-locked standing-mode condition;
+- fibre modulus \`Phi\`;
+- mode-frequency target \`omega0 = c / Phi\`.
+
+The discrete carrier is recorded as an internal spectral sector of the
+same Hopf filament, not as an externally imposed lattice.
+
+### Phase 3 — Hopf/Lorentz transport — closed at transport-interface level
+
+Implemented \`HopfLorentzTransportPhase\`:
+
+- unified phase one-form
+  \`dphi = dtheta + kappa A_mu dx^mu + Gamma_mu dx^mu\`;
+- \`U369(tau)\) transport operator;
+- proper-time affine parameter;
+- local boost action on the same filament-bearing carrier;
+- Hopf holonomy as internal filament phase transport.
+
+Coordinate-time evolution is excluded from the canonical phase record.
+
+### Phase 4 — same-action constitutive target — closed as an explicit target
+
+Implemented \`ConstitutivePhase\`:
+
+- fibre action surface \`S_fibre[psi,Gtilde]\`;
+- total-space null condition;
+- phase-rate target \`dphi/dtau = omega0\`;
+- integrated law \`Delta phi = omega0 * Delta tau\`;
+- external-field limit;
+- same-action requirement.
+
+The parent weld now contains all four phase records, and exact equality
+witnesses prove that every phase uses the same
+\`Atom369HopfObject\`.
+
+### Boundary after Phase 4
+
+Phases 1–4 are closed as typed implementation surfaces. The next
+continuum proof is not a new conceptual phase; it is the discharge of
+the action-level obligations already named in L1–L4:
+
+1. vary \`S_fibre\` and derive the phase equation;
+2. derive the total-space null phase rate;
+3. derive the 369 mode frequency from the fibre spectrum;
+4. prove the Hopf/Lorentz transport representation;
+5. show that no connection residue survives outside the universal
+   proper-time factor.
+
+No physical or empirical promotion is made by the interface closure.
