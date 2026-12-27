@@ -727,3 +727,143 @@ The remaining deeper gates are now narrower:
   Lorentz transport;
 - attach an external calibrated receipt.
 
+
+
+## 12. Coupled variation, Lorentz, and receiver discharge
+
+Implemented:
+
+\`DASHI/Physics/Closure/Atom369HopfCoupledVariationExact.agda\`
+
+### Base-worldline variation
+
+With
+
+\[
+B_\mu=\kappa A_\mu+\Gamma_\mu^{\rm phase},
+\qquad
+F^{\rm tot}_{\mu\nu}
+=\partial_\mu B_\nu-\partial_\nu B_\mu,
+\]
+
+the action gives
+
+\[
+p_\theta=\Phi^2e^{-1}q,
+\]
+
+\[
+P_\mu=e^{-1}g_{\mu\nu}\dot x^\nu+p_\theta B_\mu,
+\]
+
+and
+
+\[
+\frac{D}{d\lambda}
+\left(e^{-1}\dot x_\mu\right)
+=
+p_\theta F^{\rm tot}_{\mu\nu}\dot x^\nu
++
+\frac12e^{-1}q^2\partial_\mu(\Phi^2).
+\]
+
+In proper-time gauge, on the positive branch,
+
+\[
+a_\mu
+=
+c\Phi\,F^{\rm tot}_{\mu\nu}u^\nu
++
+c^2\partial_\mu\log\Phi.
+\]
+
+Thus the modulus-gradient term is the explicit scalar fifth-force
+residue. The universal lane requires \(\partial_\mu\Phi=0\).
+
+### Corrected mass/frequency lock
+
+The action gives
+
+\[
+e=\frac{c\Phi}{p_\theta},
+\qquad
+m_{\rm eff}=e^{-1}
+=\frac{p_\theta}{c\Phi}
+=\frac{p_\theta\omega_0}{c^2},
+\]
+
+so
+
+\[
+m_{\rm eff}c^2=p_\theta\omega_0,
+\qquad
+\frac{p_\theta}{m_{\rm eff}}
+=c\Phi=\frac{c^2}{\omega_0}.
+\]
+
+The commonly written \(p_\theta\Phi/c\) expression is not compatible
+with \(\omega_0=c/\Phi\) and is not used.
+
+The mass lock is attached to the existing QutritWeyl certificate and
+the existing dimensionless SI clock law.
+
+### Lorentz residue witness
+
+The action contains only the contractions
+
+\[
+g_{\mu\nu}\dot x^\mu\dot x^\nu,
+\qquad
+B_\mu\dot x^\mu.
+\]
+
+Under a local frame transformation,
+
+\[
+\dot x^a\mapsto\Lambda^a{}_b\dot x^b,
+\qquad
+B_a\mapsto(\Lambda^{-1})^b{}_aB_b,
+\]
+
+so
+
+\[
+B_a\dot x^a
+\mapsto
+(\Lambda^{-1})^b{}_aB_b\Lambda^a{}_c\dot x^c
+=
+B_c\dot x^c.
+\]
+
+The zero-residue witness is therefore recorded subject to the explicit
+condition that \(B_\mu\) contains no fixed non-transforming background
+vector.
+
+### Branches and Phase 7 force surface
+
+The module records:
+
+- positive and negative internal phase branches;
+- simultaneous reversal of \(p_\theta\) and \(m_{\rm eff}\);
+- attractive metric coupling on the negative branch;
+- gauge/Hopf force balance;
+- scalar modulus-gradient bound;
+- adiabatic 369 gap condition;
+- EM versus phase-curl force split;
+- power and impulse surfaces.
+
+The force contract is
+
+\[
+\Gamma^\mu_{\alpha\beta}u^\alpha u^\beta
+=
+\frac{p_\theta}{m_{\rm eff}}
+F_{\rm tot}^{\mu}{}_{\nu}u^\nu
++
+c^2\nabla^\mu\log\Phi.
+\]
+
+The ideal universal lane sets the final term to zero. Metric
+antigravity is not promoted; gauge/Hopf compensation remains an allowed
+non-gravitational force channel.
+
