@@ -179,6 +179,26 @@ depthSumBelowGeometricPartial kernel shellSum rho bound (suc count) =
     (bound count)
 
 
+
+depthSumBelowUniformBound :
+  ∀ {Scalar : Set}
+    (kernel : Backend.OrderedSemiringKernel Scalar)
+    (shellSum : Nat → Scalar) (rho : Scalar)
+    (bound : Backend.FiniteGeometricUniformBound kernel rho) →
+    (∀ depth →
+      Backend.LessEqual kernel
+        (shellSum depth)
+        (Backend.power kernel rho depth)) →
+    ∀ count →
+    Backend.LessEqual kernel
+      (depthSum kernel shellSum count)
+      (Backend.uniformBound bound)
+depthSumBelowUniformBound kernel shellSum rho bound shellBound count =
+  Backend.transitive kernel
+    (depthSumBelowGeometricPartial kernel shellSum rho shellBound count)
+    (Backend.allFinitePartialSumsBounded bound count)
+
+
 ------------------------------------------------------------------------
 -- Finite geometric transport.
 ------------------------------------------------------------------------
