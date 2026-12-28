@@ -124,6 +124,18 @@ record ContourToChargeDominationSource
 
 open ContourToChargeDominationSource public
 
+shellChargeNonnegative :
+  ∀ {Matrix Complex : Set} {N : Nat}
+    {theory : SUN.CertifiedSUNMatrixTheory N Matrix Complex}
+    {Contour Block : Set}
+    (bridge :
+      ContourToChargeDominationSource theory Contour Block) →
+    ∀ cutoff → 0ℚ ≤ shellChargeAtCutoff bridge cutoff
+shellChargeNonnegative bridge cutoff =
+  chargeNonnegative
+    (literalSource bridge)
+    (blockForCutoff bridge cutoff)
+
 deriveChargeSumBelowPhysicalRootedShell :
   ∀ {Matrix Complex : Set} {N : Nat}
     {theory : SUN.CertifiedSUNMatrixTheory N Matrix Complex}
@@ -163,6 +175,24 @@ record LargeFieldErrorCalibration
       largeFieldError cutoff ≤ (+ 1 / 400)
 
 open LargeFieldErrorCalibration public
+
+canonicalLargeFieldErrorCalibration :
+  ∀ {Matrix Complex : Set} {N : Nat}
+    {theory : SUN.CertifiedSUNMatrixTheory N Matrix Complex}
+    {Contour Block : Set}
+    (bridge :
+      ContourToChargeDominationSource theory Contour Block) →
+    LargeFieldErrorCalibration theory Contour Block bridge
+canonicalLargeFieldErrorCalibration bridge =
+  record
+  { largeFieldError = shellChargeAtCutoff bridge
+  ; largeFieldErrorNonnegative =
+      shellChargeNonnegative bridge
+  ; largeFieldErrorBelowCharge =
+      λ cutoff → ℚP.≤-refl
+  ; sourceIdentity =
+      λ cutoff → shellChargeBelowPhysicalRootedShell bridge cutoff
+  }
 
 record OriginalSmallLargePhysicalSource
     {Matrix Complex : Set} {N : Nat}
