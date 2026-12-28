@@ -23,7 +23,6 @@ open import DASHI.Physics.YangMills.CompactLieProofLevel using
 import DASHI.Physics.YangMills.SUNMatrixCarrier as SUN
 import DASHI.Physics.YangMills.YMClaySU3CenterSectorSplitExact as Centre
 import DASHI.Physics.YangMills.BalabanSu3GaussianCompletionExact as Gaussian
-import DASHI.Physics.YangMills.YMClaySU3FiniteCoefficientAuditExact as FiniteAudit
 
 GellMannCoordinate : Set
 GellMannCoordinate = Fin 8 → ℝ
@@ -214,19 +213,3 @@ gellMann54AdjointBoundLevel = conditional
 
 
 
-------------------------------------------------------------------------
--- Reused finite SU(3) / 369 coefficient audit.
-------------------------------------------------------------------------
-
-gellMannFiniteOrbitLevel : ProofLevel
-gellMannFiniteOrbitLevel = FiniteAudit.gellMannSupportOrbitsLevel
-
-gellMannFiniteCoefficientAccountingLevel : ProofLevel
-gellMannFiniteCoefficientAccountingLevel =
-  FiniteAudit.gellMannCoefficientSquareAccountingLevel
-
-gellMannFinitePermutationLevel : ProofLevel
-gellMannFinitePermutationLevel = FiniteAudit.gellMannPermutationWitnessLevel
-
-gellMannFinite136MultiplicityLevel : ProofLevel
-gellMannFinite136MultiplicityLevel = FiniteAudit.blockModeMultiplicityLevel
