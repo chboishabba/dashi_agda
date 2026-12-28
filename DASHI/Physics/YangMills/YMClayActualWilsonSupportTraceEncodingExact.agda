@@ -13,15 +13,14 @@ module DASHI.Physics.YangMills.YMClayActualWilsonSupportTraceEncodingExact where
 open import Agda.Builtin.Bool using (Bool; true)
 open import Agda.Builtin.Equality using (_≡_)
 open import Agda.Builtin.List using (List)
-open import Agda.Builtin.Nat using (Nat)
+open import Agda.Builtin.Nat using (Nat; _+_; _*_)
 open import Data.List.Base using (length)
+open import Data.Nat.Base using (_≤_)
 open import Data.List.Membership.Propositional using (_∈_)
 open import Relation.Binary.PropositionalEquality using (trans)
 
-open import DASHI.Physics.YangMills.BalabanPeriodicTorus4Carrier
-  using (SignedAxis4)
 open import DASHI.Physics.YangMills.BalabanRootedPolymerWordEntropyExact
-  using (PhysicalPolymerTraceEncoding)
+  using (SignedAxis4; PhysicalPolymerTraceEncoding)
 
 record VisitWitness (Polymer Plaquette : Set)
     (dataSupport : Polymer → List Plaquette)
@@ -79,35 +78,33 @@ open ActualWilsonSupportTraceEncoding public
 
 supportTraceEncoding :
   ∀ {Polymer Plaquette}
-  (data : ActualWilsonSupportTraceEncoding Polymer Plaquette) →
+  (encoding : ActualWilsonSupportTraceEncoding Polymer Plaquette) →
   PhysicalPolymerTraceEncoding Polymer
-supportTraceEncoding data = record
-  { polymerSize = supportSize data
-  ; canonicalTraceWord = traceWord data
+supportTraceEncoding encoding = record
+  { polymerSize = traceDepth encoding
+  ; canonicalTraceWord = traceWord encoding
   ; canonicalTraceLength = λ polymer →
-      trans
-        (traceDepthIsLength data polymer)
-        (depthIsTwiceTreeEdges data polymer)
-  ; traceEncodingInjective = traceInjective data
+      traceDepthIsLength encoding polymer
+  ; traceEncodingInjective = traceInjective encoding
   }
 
 supportCoverage :
   ∀ {Polymer Plaquette}
-  (data : ActualWilsonSupportTraceEncoding Polymer Plaquette)
+  (encoding : ActualWilsonSupportTraceEncoding Polymer Plaquette)
   polymer plaquette →
-  plaquette ∈ support data polymer →
+  plaquette ∈ support encoding polymer →
   VisitWitness Polymer Plaquette
-    (support data)
-    (visitedPlaquette data)
+    (support encoding)
+    (visitedPlaquette encoding)
     polymer
     plaquette
 supportCoverage = everySupportPlaquetteVisited
 
 supportTraceDepthBound :
   ∀ {Polymer Plaquette}
-  (data : ActualWilsonSupportTraceEncoding Polymer Plaquette)
+  (encoding : ActualWilsonSupportTraceEncoding Polymer Plaquette)
   polymer →
-  traceDepth data polymer ≤ supportSize data polymer * 2
+  traceDepth encoding polymer ≤ supportSize encoding polymer * 2
 supportTraceDepthBound = depthBound
 
 actualWilsonSupportTraceEncodingLevel : Bool

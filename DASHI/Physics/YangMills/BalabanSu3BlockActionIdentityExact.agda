@@ -1,5 +1,3 @@
-{-# OPTIONS --safe #-}
-
 module DASHI.Physics.YangMills.BalabanSu3BlockActionIdentityExact where
 
 ------------------------------------------------------------------------
@@ -14,7 +12,7 @@ module DASHI.Physics.YangMills.BalabanSu3BlockActionIdentityExact where
 -- The records are source-facing contracts; no global Gribov claim is made.
 ------------------------------------------------------------------------
 
-open import Agda.Builtin.Bool using (Bool; true)
+open import Agda.Builtin.Bool using (Bool; true; false)
 open import Agda.Builtin.Equality using (_≡_)
 open import Agda.Builtin.Nat using (Nat)
 open import Relation.Nullary using (¬_)
@@ -33,7 +31,7 @@ record LocalExponentialFPChart (Link Vector : Set) : Set₁ where
 
     chartInside :
       ∀ vector → chartDomain vector →
-      chartRadiusPositive
+      0ℝ <ℝ chartRadius
 
     chartInverseLaw :
       ∀ vector →
