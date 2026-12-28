@@ -25,7 +25,8 @@ open import DASHI.Physics.YangMills.BalabanStepVFiniteGeometricBackendExact
   using (OrderedSemiringKernel; FiniteGeometricUniformBound;
          geometricPartialSum; power)
 open import DASHI.Physics.YangMills.YMClayPhase2BOriginalWilsonActivityToTraceObstructionExact
-  using (natScaleℝ; realPower)
+  using (natScaleℝ; realPower; realOrderedSemiringKernel;
+         realPowerMatchesKernel)
 import DASHI.Physics.YangMills.YMClayActualWilsonSupportTraceEncodingExact as ActualWilsonSupport
 import DASHI.Physics.YangMills.BalabanSu3BlockActionIdentityExact as LocalBlockAction
 import DASHI.Physics.YangMills.YMClayOriginalWilsonLiteralSupportProducerExact as LiteralWilsonProducer
@@ -225,14 +226,7 @@ weakCouplingThresholdAtFourteen laws e arith =
 
 record LiteralRealGeometricCertificate : Set₁ where
   field
-    kernel : OrderedSemiringKernel ℝ
     rho : ℝ
-    kernelRhoNonnegative :
-      OrderedSemiringKernel.LessEqual kernel
-        (OrderedSemiringKernel.zero kernel) rho
-    kernelRhoBelowOne :
-      OrderedSemiringKernel.StrictlyLess kernel rho
-        (OrderedSemiringKernel.one kernel)
     rhoNonnegative : 0ℝ ≤ℝ rho
     rhoBelowHalf :
       rho ≤ℝ 1ℝ /ℝ (1ℝ +ℝ 1ℝ)
@@ -242,23 +236,14 @@ record LiteralRealGeometricCertificate : Set₁ where
     telescoping :
       ∀ n →
       (1ℝ -ℝ rho) *ℝ
-        geometricPartialSum kernel rho n
+        geometricPartialSum realOrderedSemiringKernel rho n
       ≡
-      1ℝ -ℝ power kernel rho n
-
-    powerMatchesReal :
-      ∀ n →
-      power kernel rho n ≡ realPower rho n
+      1ℝ -ℝ power realOrderedSemiringKernel rho n
 
     partialSumNonnegative :
       ∀ n →
-      0ℝ ≤ℝ geometricPartialSum kernel rho n
+      0ℝ ≤ℝ geometricPartialSum realOrderedSemiringKernel rho n
 
-    kernelPartialSumsBounded :
-      ∀ n →
-      OrderedSemiringKernel.LessEqual kernel
-        (geometricPartialSum kernel rho n)
-        (1ℝ +ℝ 1ℝ)
 
 open LiteralRealGeometricCertificate public
 
@@ -279,12 +264,12 @@ halfTimesPartialSumBoundFromTelescoping :
   (certificate : LiteralRealGeometricCertificate) →
   ∀ n →
   (1ℝ /ℝ (1ℝ +ℝ 1ℝ)) *ℝ
-    geometricPartialSum (certificate .kernel) (certificate .rho) n
+    geometricPartialSum realOrderedSemiringKernel (certificate .rho) n
   ≤ℝ
   1ℝ
 halfTimesPartialSumBoundFromTelescoping laws certificate n =
   let
-    partial = geometricPartialSum (certificate .kernel) (certificate .rho) n
+    partial = geometricPartialSum realOrderedSemiringKernel (certificate .rho) n
     half = 1ℝ /ℝ (1ℝ +ℝ 1ℝ)
     oneMinus = 1ℝ -ℝ certificate .rho
 
@@ -308,7 +293,7 @@ halfTimesPartialSumBoundFromTelescoping laws certificate n =
           (certificate .telescoping n)
           (cong
             (λ q → 1ℝ -ℝ q)
-            (certificate .powerMatchesReal n)))
+            (realPowerMatchesKernel (certificate .rho) n)))
         scaledBound
   in
   ≤ℝ-trans
@@ -329,16 +314,17 @@ literalFiniteGeometricUniformBound :
   (laws : StandardRealReciprocalLaws) →
   (certificate : LiteralRealGeometricCertificate) →
   FiniteGeometricUniformBound
-    (certificate .kernel)
+    realOrderedSemiringKernel
     (certificate .rho)
 literalFiniteGeometricUniformBound laws certificate =
   record
-  { ratioNonnegative = certificate .kernelRhoNonnegative
+  { ratioNonnegative = certificate .rhoNonnegative
   ; ratioBelowOne =
-      certificate .kernelRhoBelowOne
+      certificate .rhoBelowOne
   ; uniformBound = 1ℝ +ℝ 1ℝ
-  ; allFinitePartialSumsBounded =
-      certificate .kernelPartialSumsBounded
+  ; allFinitePartialSumsBounded = λ n →
+      standardRealGeometricHalfScaleCancel laws
+        (halfTimesPartialSumBoundFromTelescoping laws certificate n)
   }
 
 pureMathSupportLevel : Bool

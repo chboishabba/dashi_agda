@@ -11,16 +11,15 @@ module DASHI.Physics.YangMills.YMClayActualWilsonSupportTraceEncodingExact where
 ------------------------------------------------------------------------
 
 open import Agda.Builtin.Bool using (Bool; true)
-open import Agda.Builtin.Equality using (_≡_)
+open import Agda.Builtin.Equality using (_≡_; refl)
 open import Agda.Builtin.List using (List)
 open import Agda.Builtin.Nat using (Nat; _+_; _*_)
 open import Data.List.Base using (length)
 open import Data.Nat.Base using (_≤_)
 open import Data.List.Membership.Propositional using (_∈_)
-open import Relation.Binary.PropositionalEquality using (trans)
 
 open import DASHI.Physics.YangMills.BalabanRootedPolymerWordEntropyExact
-  using (SignedAxis4; PhysicalPolymerTraceEncoding)
+  using (SignedAxis4)
 
 record VisitWitness (Polymer Plaquette : Set)
     (dataSupport : Polymer → List Plaquette)
@@ -76,15 +75,41 @@ record ActualWilsonSupportTraceEncoding
 
 open ActualWilsonSupportTraceEncoding public
 
+-- The physical support size and the DFS trace depth are distinct quantities:
+-- the latter is bounded by twice the former, but is not definitionally equal
+-- to it.  Keep both in the source-native receipt instead of coercing one into
+-- the other through a generic polymer-size field.
+record LiteralWilsonTraceEncoding
+    {Polymer Plaquette : Set}
+    (encoding : ActualWilsonSupportTraceEncoding Polymer Plaquette) : Set₁ where
+  field
+    supportSize : Polymer → Nat
+    supportSizeIsSource :
+      ∀ polymer → supportSize polymer ≡
+        ActualWilsonSupportTraceEncoding.supportSize encoding polymer
+    canonicalTraceWord : Polymer → List SignedAxis4
+    canonicalTraceWordIsSource :
+      ∀ polymer → canonicalTraceWord polymer ≡ traceWord encoding polymer
+    canonicalTraceLength : ∀ polymer →
+      length (canonicalTraceWord polymer) ≡ traceDepth encoding polymer
+    traceDepthBound : ∀ polymer →
+      traceDepth encoding polymer ≤ supportSize polymer * 2
+    traceEncodingInjective : ∀ {left right} →
+      canonicalTraceWord left ≡ canonicalTraceWord right →
+      left ≡ right
+
 supportTraceEncoding :
   ∀ {Polymer Plaquette}
   (encoding : ActualWilsonSupportTraceEncoding Polymer Plaquette) →
-  PhysicalPolymerTraceEncoding Polymer
+  LiteralWilsonTraceEncoding encoding
 supportTraceEncoding encoding = record
-  { polymerSize = traceDepth encoding
+  { supportSize = ActualWilsonSupportTraceEncoding.supportSize encoding
+  ; supportSizeIsSource = λ _ → refl
   ; canonicalTraceWord = traceWord encoding
-  ; canonicalTraceLength = λ polymer →
-      traceDepthIsLength encoding polymer
+  ; canonicalTraceWordIsSource = λ _ → refl
+  ; canonicalTraceLength = traceDepthIsLength encoding
+  ; traceDepthBound = λ polymer →
+      depthBound encoding polymer
   ; traceEncodingInjective = traceInjective encoding
   }
 
