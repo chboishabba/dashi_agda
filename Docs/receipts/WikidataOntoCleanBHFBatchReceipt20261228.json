@@ -1,0 +1,20 @@
+{
+  "afterCoreConstitutionEdges": 2,
+  "beforeP279Edges": 9,
+  "collisionItems": 2,
+  "editsPermitted": false,
+  "inputRows": 17,
+  "inputSha256": "1b4cf8506aae18f7327d4b4de42a53f3451dd157afadc893a729e2afd0e18e07",
+  "lookupRoots": {
+    "Q105889895": "roleFrame",
+    "Q12910132": "roleFrame",
+    "Q1530022": "agencyHistory",
+    "Q2514663": "roleFrame",
+    "Q41176": "constitution",
+    "Q43229": "agencyHistory",
+    "Q811979": "constitution"
+  },
+  "proposalOnly": true,
+  "residualEdges": 7,
+  "reviewRows": 9
+}
