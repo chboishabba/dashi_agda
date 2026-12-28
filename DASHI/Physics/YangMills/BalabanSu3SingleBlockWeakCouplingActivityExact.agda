@@ -93,9 +93,7 @@ record SingleBlockWeakCouplingReceipt
       natScaleℝ 8 1ℝ *ℝ (1ℝ /ℝ natScaleℝ 16000 1ℝ)
       ≤ℝ oneStepRho
 
-    activityBelowRho :
-      ∀ polymer →
-      activity activityData polymer ≤ℝ oneStepRho
+
 
 open SingleBlockWeakCouplingReceipt public
 
@@ -107,7 +105,17 @@ singleBlockActivityBound :
   ≤ℝ
   oneStepRho receipt
 singleBlockActivityBound receipt polymer =
-  activityBelowRho receipt polymer
+  ≤ℝ-trans
+    (gaussianPeierlsEstimate
+      (activityData receipt)
+      polymer)
+    (subst
+      (λ q →
+        natScaleℝ 8 1ℝ *ℝ
+          (1ℝ /ℝ natScaleℝ 16000 1ℝ)
+        ≤ℝ q)
+      (oneStepRhoDefinition receipt)
+      (eightOver16000BelowRho receipt))
 
 singleBlockActivityProofLevel : ProofLevel
 singleBlockActivityProofLevel = conditional
