@@ -321,6 +321,88 @@ classifyAnnotatedPair src dst =
           (nodeDependence src)
           (nodeDependence dst))))
 
+------------------------------------------------------------------------
+-- Classifier soundness at each semantic forbidden cell.
+--
+-- The tag classifier is intentionally total and computational.  These
+-- lemmas weld each forbidden matrix cell back to the corresponding modal
+-- contradiction; the equality argument prevents a future matrix refactor
+-- from silently severing that connection.
+------------------------------------------------------------------------
+
+rigidityForbiddenCellSound :
+  {M : ModalModel} →
+  {src dst : Predicate M} →
+  Rigid src →
+  AntiRigid dst →
+  Inhabited src →
+  Subsumes src dst →
+  rigidityMatrix plusR tildeR ≡ computedForbidden →
+  ⊥
+rigidityForbiddenCellSound rigid anti inhabited edge _ =
+  rigidCannotBeSubsumedByAntiRigid rigid anti inhabited edge
+
+identityForbiddenCellSound :
+  {M : ModalModel} →
+  {src dst : Predicate M} →
+  CarriesIdentity src →
+  DoesNotCarryIdentity dst →
+  Subsumes src dst →
+  identityMatrix plusI minusI ≡ computedForbidden →
+  ⊥
+identityForbiddenCellSound carries nonCarries edge _ =
+  identityCarrierCannotBeSubsumedByNonCarrier carries nonCarries edge
+
+identityAntiForbiddenCellSound :
+  {M : ModalModel} →
+  {src dst : Predicate M} →
+  CarriesIdentity src →
+  DoesNotCarryIdentity dst →
+  Subsumes src dst →
+  identityMatrix plusI antiI ≡ computedForbidden →
+  ⊥
+identityAntiForbiddenCellSound carries nonCarries edge _ =
+  identityCarrierCannotBeSubsumedByNonCarrier carries nonCarries edge
+
+unityForbiddenCellSound :
+  {M : ModalModel} →
+  {src dst : Predicate M} →
+  Unified src →
+  AntiUnified dst →
+  Subsumes src dst →
+  unityMatrix plusU tildeU ≡ computedForbidden →
+  ⊥
+unityForbiddenCellSound unified anti edge _ =
+  unityCannotBeSubsumedByAntiUnity unified anti edge
+
+dependenceForbiddenCellSound :
+  {M : ModalModel} →
+  {src dst : Predicate M} →
+  Independent src →
+  Dependent dst →
+  Subsumes src dst →
+  dependenceMatrix minusD plusD ≡ computedForbidden →
+  ⊥
+dependenceForbiddenCellSound independent dependent edge _ =
+  nonDependentCannotBeSubsumedByDependent independent dependent edge
+
+record ForbiddenClassifierCell {M : ModalModel}
+    (src dst : Predicate M) : Set where
+  constructor forbidden-classifier-cell
+  field
+    classifierEvidence :
+      ComputedBackboneStatus ≡ computedForbidden
+    semanticContradiction : Subsumes src dst → ⊥
+
+forbiddenClassifierCellSound :
+  {M : ModalModel} →
+  {src dst : Predicate M} →
+  ForbiddenClassifierCell src dst →
+  Subsumes src dst →
+  ⊥
+forbiddenClassifierCellSound cell edge =
+  ForbiddenClassifierCell.semanticContradiction cell edge
+
 computedClassifierUsesNodeAnnotations :
   {M : ModalModel} →
   (src dst : SemanticallyAnnotatedNode M) →
