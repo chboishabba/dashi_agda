@@ -171,6 +171,67 @@ e1D1D2N1PhysicalPaymentLevel : ProofLevel
 e1D1D2N1PhysicalPaymentLevel = conditional
 
 ------------------------------------------------------------------------
+------------------------------------------------------------------------
+-- Gate-specific source-native owners.
+--
+-- These records use the actual OS clustering and local noncollapse
+-- carriers. Their source-identification fields remain explicit because
+-- finite Wilson nonemptiness is not a continuum payment.
+------------------------------------------------------------------------
+
+record D1OriginalWilsonUniformGate
+    {Observable Point Bound : Set}
+    (clustering : OS.UniformClusteringData Observable Point Bound) : Set₁ where
+  field
+    originalWilsonSourceIdentification : Set
+    fullSmallPlusLargeEstimate : Set
+    cutoffUniformity : Set
+    volumeUniformity : Set
+    positivePhysicalRate : Set
+
+record D2SameHFullSectorGate
+    {Observable Point Bound Hamiltonian : Set}
+    (clustering : OS.UniformClusteringData Observable Point Bound)
+    (authority :
+      OS.ClusteringToGapAuthority
+        Observable Point Bound Hamiltonian clustering) : Set₁ where
+  field
+    sameE1OSHamiltonian : Set
+    denseGaugeInvariantNonvacuumCore : Set
+    allNonvacuumSpectralDetection : Set
+    fullLowEnergyExclusion : Set
+    physicalUnitsAndVacuumInterpretation : Set
+
+record N1SameE1InteractingGate
+    {Observable Vector NormSquared : Set}
+    (noncollapseData :
+      NC.LocalNoncollapseData Observable Vector NormSquared) : Set₁ where
+  field
+    originalRenormalizedObservable : Set
+    continuumMomentControl : Set
+    nonzeroInteractingCumulant : Set
+    sameE1OSAttachment : Set
+    localWitness :
+      NC.LocalNoncollapseWitness noncollapseData
+
+record E1D1D2N1PhysicalGateBundle
+    {Observable Point Scalar Bound Hamiltonian Vector NormSquared : Set}
+    (core : OS.PreGapContinuumSchwingerSystem Observable Point Scalar)
+    (os4 : OS.OS4Attachment core)
+    (noncollapseData :
+      NC.LocalNoncollapseData Observable Vector NormSquared)
+    (clustering : OS.UniformClusteringData Observable Point Bound)
+    (authority :
+      OS.ClusteringToGapAuthority
+        Observable Point Bound Hamiltonian clustering) : Set₁ where
+  field
+    e1CutoffVolumeConvergence : Set
+    e1SameSourceContinuumRealization : Set
+    d1Gate : D1OriginalWilsonUniformGate clustering
+    d2Gate : D2SameHFullSectorGate clustering authority
+    n1Gate : N1SameE1InteractingGate noncollapseData
+    sameE1OSCarrier : Set
+
 -- D1: the retained residual is attached to the same E1 source.
 ------------------------------------------------------------------------
 
