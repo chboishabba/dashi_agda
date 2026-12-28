@@ -113,7 +113,7 @@ gellMannCoefficientSquareNumeratorSum =
   sumCoefficientSquareNumerators gellMannNineSupportOrbits * 6
 
 gellMannCoefficientSquareNumeratorSumWitness :
-  gellMannCoefficientSquareNumeratorSum ≡ 120
+  gellMannCoefficientSquareNumeratorSum ≡ 96
 gellMannCoefficientSquareNumeratorSumWitness = refl
 
 -- The 54-entry table and the nine-orbit presentation have the same finite
