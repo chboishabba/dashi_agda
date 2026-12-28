@@ -232,6 +232,78 @@ record E1D1D2N1PhysicalGateBundle
     n1Gate : N1SameE1InteractingGate noncollapseData
     sameE1OSCarrier : Set
 
+------------------------------------------------------------------------
+-- Conditional physical consequences from the existing theorem-bearing
+-- carriers.  These are real projections/compilers, not new physical
+-- assumptions.
+------------------------------------------------------------------------
+
+assembledOS0 :
+    ∀ {Observable Point Scalar}
+      {core : OS.PreGapContinuumSchwingerSystem
+        Observable Point Scalar}
+      (os4 : OS.OS4Attachment core) →
+    OS.OS0Regularity
+      (sameE1ContinuumSystem os4)
+assembledOS0 os4 = OS.os0 (sameE1ContinuumSystem os4)
+
+assembledOS1 :
+    ∀ {Observable Point Scalar}
+      {core : OS.PreGapContinuumSchwingerSystem
+        Observable Point Scalar}
+      (os4 : OS.OS4Attachment core) →
+    OS.OS1EuclideanCovariance
+      (sameE1ContinuumSystem os4)
+assembledOS1 os4 = OS.os1 (sameE1ContinuumSystem os4)
+
+assembledOS2 :
+    ∀ {Observable Point Scalar}
+      {core : OS.PreGapContinuumSchwingerSystem
+        Observable Point Scalar}
+      (os4 : OS.OS4Attachment core) →
+    OS.OS2ReflectionPositivity
+      (sameE1ContinuumSystem os4)
+assembledOS2 os4 = OS.os2 (sameE1ContinuumSystem os4)
+
+assembledOS3 :
+    ∀ {Observable Point Scalar}
+      {core : OS.PreGapContinuumSchwingerSystem
+        Observable Point Scalar}
+      (os4 : OS.OS4Attachment core) →
+    OS.OS3PermutationSymmetry
+      (sameE1ContinuumSystem os4)
+assembledOS3 os4 = OS.os3 (sameE1ContinuumSystem os4)
+
+assembledOS4 :
+    ∀ {Observable Point Scalar}
+      {core : OS.PreGapContinuumSchwingerSystem
+        Observable Point Scalar}
+      (os4 : OS.OS4Attachment core) →
+    OS.OS4Clustering
+      (sameE1ContinuumSystem os4)
+assembledOS4 os4 = OS.os4 (sameE1ContinuumSystem os4)
+
+assembledOS5 :
+    ∀ {Observable Point Scalar}
+      {core : OS.PreGapContinuumSchwingerSystem
+        Observable Point Scalar}
+      (os4 : OS.OS4Attachment core) →
+    OS.OS5GrowthControl
+      (sameE1ContinuumSystem os4)
+assembledOS5 os4 = OS.os5 (sameE1ContinuumSystem os4)
+
+n1SameE1WitnessExcludesZero :
+    ∀ {Observable Vector NormSquared : Set}
+      {noncollapseData :
+        NC.LocalNoncollapseData Observable Vector NormSquared}
+      (witness :
+        NC.LocalNoncollapseWitness noncollapseData) →
+    NC.reconstruct noncollapseData (NC.observable witness)
+      ≡ NC.zeroVector noncollapseData →
+    NC.Empty
+n1SameE1WitnessExcludesZero witness zero =
+  NC.localPositiveOSNormForcesNonzeroVector witness zero
+
 -- D1: the retained residual is attached to the same E1 source.
 ------------------------------------------------------------------------
 
