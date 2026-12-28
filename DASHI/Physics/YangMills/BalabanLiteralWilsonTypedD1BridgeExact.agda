@@ -48,11 +48,6 @@ record LiteralWilsonContourSource
     incidentWeightSum :
       Block → ℚ
 
-    incidentWeightSumDefinition :
-      ∀ block →
-      incidentWeightSum block ≡
-      Closure.indicatorGood true *ℚ incidentWeightSum block
-
     contourNonnegative :
       ∀ contour → 0ℚ ≤ contourWeight contour
 
