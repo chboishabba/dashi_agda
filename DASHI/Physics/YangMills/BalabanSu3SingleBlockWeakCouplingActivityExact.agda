@@ -29,6 +29,8 @@ open import DASHI.Physics.YangMills.YMClayPureMathExponentialGeometricExact
   (StandardRealReciprocalLaws; BernoulliRealExponential
   ; FourteenArithmeticCertificate
   ; weakCouplingThresholdAtFourteen)
+open import DASHI.Physics.YangMills.YMClayPhase2BOriginalWilsonActivityToTraceObstructionExact
+  using (natScaleℝ)
 
 record LocalSU3BlockInputs : Set₁ where
   field
@@ -65,7 +67,7 @@ record SingleBlockActivityData
       ∀ polymer →
       activity polymer
       ≤ℝ
-      8ℝ *ℝ (1ℝ /ℝ 16000ℝ)
+      natScaleℝ 8 1ℝ *ℝ (1ℝ /ℝ natScaleℝ 16000 1ℝ)
 
 open SingleBlockActivityData public
 
@@ -87,6 +89,9 @@ record SingleBlockWeakCouplingReceipt
     oneStepRho : ℝ
     oneStepRhoDefinition : oneStepRho ≡ 1ℝ /ℝ 2000ℝ
     oneStepRhoPositive : 0ℝ <ℝ oneStepRho
+    eightOver16000BelowRho :
+      natScaleℝ 8 1ℝ *ℝ (1ℝ /ℝ natScaleℝ 16000 1ℝ)
+      ≤ℝ oneStepRho
 
     activityBelowRho :
       ∀ polymer →
