@@ -1,5 +1,3 @@
-{-# OPTIONS --safe #-}
-
 module DASHI.Physics.YangMills.BalabanSu3SingleBlockWeakCouplingActivityExact where
 
 ------------------------------------------------------------------------
@@ -14,12 +12,15 @@ module DASHI.Physics.YangMills.BalabanSu3SingleBlockWeakCouplingActivityExact wh
 --
 -- It proves the one-step bound and does not claim all-scale RG, OS, or
 -- continuum spectral transfer.
+--
+-- This surface intentionally inherits the trust boundary of
+-- `RealAnalysisAxioms`; it is a conditional receipt, not a `--safe` theorem.
 ------------------------------------------------------------------------
 
 open import Agda.Builtin.Bool using (Bool; false; true)
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import DASHI.Foundations.RealAnalysisAxioms using
-  ( ℝ; 0ℝ; 1ℝ; _*ℝ_; _≤ℝ_; _<ℝ_
+  ( ℝ; 0ℝ; 1ℝ; -ℝ_; _*ℝ_; _/ℝ_; _≤ℝ_; _<ℝ_
   ; ≤ℝ-trans; zeroLtOne; strictToNonnegative
   )
 open import DASHI.Physics.YangMills.CompactLieProofLevel using
@@ -56,7 +57,7 @@ record SingleBlockActivityData
   field
     activity : Polymer → ℝ
     beta epsilon : ℝ
-    betaEpsilon : beta *ℝ epsilon
+    betaEpsilon : ℝ
     betaEpsilonIsProduct : betaEpsilon ≡ beta *ℝ epsilon
 
     activityNonnegative : ∀ polymer → 0ℝ ≤ℝ activity polymer
@@ -81,13 +82,13 @@ record SingleBlockWeakCouplingReceipt
     arithmetic : FourteenArithmeticCertificate
 
     couplingThreshold :
-      weakCouplingThresholdAtFourteen
-        exponentialLaws exponential arithmetic
-        ≤ℝ
-        1ℝ /ℝ 16000ℝ
+      exponential .BernoulliRealExponential.exp
+        (-ℝ (natScaleℝ 14 1ℝ))
+      ≤ℝ
+      1ℝ /ℝ natScaleℝ 16000 1ℝ
 
     oneStepRho : ℝ
-    oneStepRhoDefinition : oneStepRho ≡ 1ℝ /ℝ 2000ℝ
+    oneStepRhoDefinition : oneStepRho ≡ 1ℝ /ℝ natScaleℝ 2000 1ℝ
     oneStepRhoPositive : 0ℝ <ℝ oneStepRho
     eightOver16000BelowRho :
       natScaleℝ 8 1ℝ *ℝ (1ℝ /ℝ natScaleℝ 16000 1ℝ)
@@ -109,13 +110,7 @@ singleBlockActivityBound receipt polymer =
     (gaussianPeierlsEstimate
       (activityData receipt)
       polymer)
-    (subst
-      (λ q →
-        natScaleℝ 8 1ℝ *ℝ
-          (1ℝ /ℝ natScaleℝ 16000 1ℝ)
-        ≤ℝ q)
-      (oneStepRhoDefinition receipt)
-      (eightOver16000BelowRho receipt))
+    (eightOver16000BelowRho receipt)
 
 singleBlockActivityProofLevel : ProofLevel
 singleBlockActivityProofLevel = conditional
