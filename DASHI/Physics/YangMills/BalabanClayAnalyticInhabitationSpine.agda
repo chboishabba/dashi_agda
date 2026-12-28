@@ -470,3 +470,29 @@ centerSectorWilsonKPBoundLevel =
   YMClaySU3CenterSectorSplitExact.centerSectorWilsonKPBoundLevel
 
 import DASHI.Physics.YangMills.YMClaySU3GellMann136BindingExact
+import DASHI.Physics.YangMills.BalabanSu3SingleBlockPhase2AClosureExact as Phase2A
+
+
+------------------------------------------------------------------------
+-- Unified Phase 2A composition owner.
+------------------------------------------------------------------------
+
+singleBlockPhase2ACompositionLevel : ProofLevel
+singleBlockPhase2ACompositionLevel =
+  Phase2A.finitePhase2ACompositionLevel
+
+singleBlockPhase2AFiniteCentreLevel : ProofLevel
+singleBlockPhase2AFiniteCentreLevel =
+  Phase2A.finiteCentreSectorAlgebraLevel
+
+singleBlockPhase2AFiniteGellMannLevel : ProofLevel
+singleBlockPhase2AFiniteGellMannLevel =
+  Phase2A.finiteGellMannSupportLevel
+
+singleBlockPhase2AFinite136Level : ProofLevel
+singleBlockPhase2AFinite136Level =
+  Phase2A.finite136MultiplicityLevel
+
+singleBlockPhase2ALiteralGateLevel : ProofLevel
+singleBlockPhase2ALiteralGateLevel =
+  Phase2A.literalMatrixTheoryLevel
