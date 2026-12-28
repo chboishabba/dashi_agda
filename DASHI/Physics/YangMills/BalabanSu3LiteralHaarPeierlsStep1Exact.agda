@@ -114,7 +114,7 @@ record LiteralSU3NormalizedHaarTail
 open LiteralSU3NormalizedHaarTail public
 
 literalSU3HaarTailBoundaryStillOpen : Bool
-literalSU3HaarTailBoundaryStillOpen = false
+literalSU3HaarTailBoundaryStillOpen = true
 
 literalSU3PointwisePeierlsLevel : ProofLevel
 literalSU3PointwisePeierlsLevel = machineChecked
