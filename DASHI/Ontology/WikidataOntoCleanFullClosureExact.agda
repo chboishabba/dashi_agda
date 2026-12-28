@@ -41,6 +41,11 @@ import DASHI.Ontology.OntoCleanModalSemanticsExact as Modal
 -- P0. Complete OntoClean sign vocabulary
 ------------------------------------------------------------------------
 
+-- DASHI keeps a ternary carrier for the shared geometric vocabulary.
+-- On identity, 'anti' is a DASHI normalization only; standard OntoClean
+-- distinguishes carrying (+I/-I) from supplying (+O/-O), and does not use
+-- antiI as a source-owned Guarino/Welty spelling.
+
 data MetaSign : Set where
   positive : MetaSign
   negative : MetaSign
@@ -228,6 +233,12 @@ backboneStatusIsSelfEqual finding = refl
 
 ------------------------------------------------------------------------
 -- P2/P3 semantic matrix integration.
+--
+-- +O/-O is carried as an explicit annotation but is intentionally not an
+-- automatic forbidden-edge rule in this minimal closure: supplier
+-- compatibility is criterion-relative and needs a witnessed criterion
+-- transport, not a bare tag collision.  This prevents the classifier from
+-- claiming more than the modal model supplies.
 ------------------------------------------------------------------------
 
 modalRigidAntiRigidForbidden :
