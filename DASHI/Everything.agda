@@ -282,4 +282,7 @@ import DASHI.Physics.YangMills.BalabanSu3GaussianCompletionExact
 
 import DASHI.Physics.YangMills.YMClaySU3GellMann136BindingExact
 
+import DASHI.Physics.YangMills.BalabanSu3SingleBlockPhase2AClosureExact
+import DASHI.Physics.YangMills.YMClaySU3FiniteCoefficientAuditExact
+
 import DASHI.Physics.Climate.RiskEnvelopeFiniteHorizonExact
