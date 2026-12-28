@@ -79,9 +79,6 @@ record RiskEnvelopeTrace : Set₁ where
 
 open RiskEnvelopeTrace public
 
-riskEnvelopePreservationContract : Set
-riskEnvelopePreservationContract = Set
-
 riskEnvelopeControllerLevel : ProofLevel
 riskEnvelopeControllerLevel = machineChecked
 
