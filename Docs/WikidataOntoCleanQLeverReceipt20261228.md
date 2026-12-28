@@ -90,3 +90,20 @@ sha256sum /tmp/wikidata-ontoclean-qlever.csv
 The script contains the exact Query 4 text, endpoint, recorded query digest,
 recorded export digest, and expected 17-row count. It fails closed if the live
 result no longer matches the pinned receipt.
+
+
+## Batch pilot runner
+
+For a pinned CSV export, run:
+
+    python3 Tools/WikidataOntoCleanBHFBatch20261228.py \
+      export.csv \
+      --expected-sha256 1b4cf8506aae18f7327d4b4de42a53f3451dd157afadc893a729e2afd0e18e07 \
+      --expected-rows 17 \
+      --review-output review.csv \
+      --summary-output summary.json
+
+The summary reports the exact input row count, P279 edge count, retained
+constitution edges, residual edges, collision items, and review rows. Unknown
+QIDs are classified as unresolved and become human-review rows. The runner is
+proposal-only: editsPermitted is always false.
