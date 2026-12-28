@@ -310,6 +310,14 @@ private
   natScaleℝNonnegative (suc k) 0≤x =
     addNonnegative 0≤x (natScaleℝNonnegative k 0≤x)
 
+  natScaleℝMonotone :
+    ∀ (k : Nat) {left right : ℝ} →
+    left ≤ℝ right →
+    Phase2BObs.natScaleℝ k left ≤ℝ Phase2BObs.natScaleℝ k right
+  natScaleℝMonotone zero left≤right = ≤ℝ-refl
+  natScaleℝMonotone (suc k) left≤right =
+    +-mono-≤ left≤right (natScaleℝMonotone k left≤right)
+
   natScaleℝLeSuc :
     ∀ (k : Nat) {x : ℝ} →
     0ℝ ≤ℝ x →
@@ -896,6 +904,26 @@ module ConcreteSU3ConditionedWilsonActivity
       (concreteSU3LargeFieldConditionedTraceConfiguration
         0≤beta epsilon trace links 0≤eps allLarge)
 
+  -- DASHI extension: the literal activity bound supplies the exponential
+  -- factor, while this theorem closes only its numerical one-step transport.
+  -- The 1/16000 threshold and rho calibration remain explicit weak-coupling
+  -- premises; beta >= 0 alone cannot imply them (beta = 0 is a countercase).
+  concreteSU3OneStepRatioFromExplicitExponentBound :
+    ∀ (epsilon rho : ℝ) →
+    expRealDec decayExp (-ℝ (beta *ℝ epsilon))
+      ≤ℝ (1ℝ /ℝ Phase2BObs.natScaleℝ 16000 1ℝ) →
+    Phase2BObs.natScaleℝ Entropy.eight
+      (1ℝ /ℝ Phase2BObs.natScaleℝ 16000 1ℝ)
+      ≤ℝ rho →
+    Phase2BObs.natScaleℝ Entropy.eight
+      (expRealDec decayExp (-ℝ (beta *ℝ epsilon)))
+      ≤ℝ rho
+  concreteSU3OneStepRatioFromExplicitExponentBound epsilon rho
+      expBound rhoCalibration =
+    ≤ℝ-trans
+      (natScaleℝMonotone Entropy.eight expBound)
+      rhoCalibration
+
   ----------------------------------------------------------------------
   -- Same-object finite-shell input for the geometric KP backend.
   --
@@ -1012,25 +1040,38 @@ module ConcreteSU3ConditionedWilsonActivity
 
   ----------------------------------------------------------------------
   -- Explicit numerical residual for the rho step.
-  -- `oneStepRatio` is the requested 8*exp(-beta*epsilon) <= rho input;
-  -- `allDepthTransport` is derived below from that one-step inequality and
-  -- the literal 8^depth power identity.  The numerical one-step estimate
-  -- itself remains an explicit premise.
+  -- The exponential threshold and rho calibration are explicit premises;
+  -- the one-step ratio is derived below rather than stored as an arbitrary
+  -- field.  All-depth transport then follows from the literal 8^depth
+  -- power identity.
   ----------------------------------------------------------------------
 
   record ConcreteSU3ConditionedRhoTransport
       (epsilon rho : ℝ) : Set₁ where
     field
-      oneStepRatio :
+      expBound :
+        expRealDec decayExp (-ℝ (beta *ℝ epsilon))
+          ≤ℝ (1ℝ /ℝ Phase2BObs.natScaleℝ 16000 1ℝ)
+      rhoCalibration :
         Phase2BObs.natScaleℝ Entropy.eight
-          (expRealDec decayExp (-ℝ (beta *ℝ epsilon)))
-        ≤ℝ rho
+          (1ℝ /ℝ Phase2BObs.natScaleℝ 16000 1ℝ)
+          ≤ℝ rho
       rhoNonnegative : 0ℝ ≤ℝ rho
       -- The KP threshold is an explicit numerical premise, not a result of
       -- the finite shell transport.  It is written as 1/2000 on the same
       -- real carrier so downstream consumers cannot lose the threshold.
       rhoBelowTraceKPThreshold :
         rho ≤ℝ (1ℝ /ℝ Phase2BObs.natScaleℝ 2000 1ℝ)
+
+  concreteSU3ConditionedRhoTransportOneStepRatio :
+    ∀ (epsilon rho : ℝ) → ConcreteSU3ConditionedRhoTransport epsilon rho →
+    Phase2BObs.natScaleℝ Entropy.eight
+      (expRealDec decayExp (-ℝ (beta *ℝ epsilon)))
+      ≤ℝ rho
+  concreteSU3ConditionedRhoTransportOneStepRatio epsilon rho transport =
+    concreteSU3OneStepRatioFromExplicitExponentBound epsilon rho
+      (ConcreteSU3ConditionedRhoTransport.expBound transport)
+      (ConcreteSU3ConditionedRhoTransport.rhoCalibration transport)
 
   concreteSU3ConditionedAllDepthTransport :
     ∀ (epsilon rho : ℝ) → ConcreteSU3ConditionedRhoTransport epsilon rho →
@@ -1054,8 +1095,7 @@ module ConcreteSU3ConditionedWilsonActivity
         realPowerMonotoneℝ
           (natScaleℝNonnegative Entropy.eight
             (expNonnegativeDec decayExp (-ℝ (beta *ℝ epsilon))))
-          (ConcreteSU3ConditionedRhoTransport.oneStepRatio
-            {epsilon = epsilon} {rho = rho} transport)
+          (concreteSU3ConditionedRhoTransportOneStepRatio epsilon rho transport)
           depth
       kernelPower = Phase2BObs.realPowerMatchesKernel rho depth
       leftToPower = trans repeatedAsScale scaleAsPower
