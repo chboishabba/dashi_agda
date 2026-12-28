@@ -59,6 +59,7 @@ import DASHI.Physics.YangMills.BalabanThermodynamicContinuumOSAnalyticInhabitati
 import DASHI.Physics.YangMills.BalabanUniformPhysicalMassGapAnalyticInhabitation
 import DASHI.Physics.YangMills.BalabanUnconditionalSolutionCertificate
 import DASHI.Physics.YangMills.YMClayOriginalWilsonLiteralSupportProducerExact
+import DASHI.Physics.YangMills.BalabanSu3SingleBlockWeakCouplingActivityExact
 
 ------------------------------------------------------------------------
 -- One fail-closed status ledger for the complete mathematical cutset.
@@ -300,6 +301,23 @@ literalWilsonSupportCoverageLevel = conditional
 
 literalWilsonSupportDepthBoundLevel : ProofLevel
 literalWilsonSupportDepthBoundLevel = conditional
+
+singleBlockWeakCouplingActivityLevel : ProofLevel
+singleBlockWeakCouplingActivityLevel =
+  BalabanSu3SingleBlockWeakCouplingActivityExact.singleBlockActivityProofLevel
+
+singleBlockLocalChartLevel : ProofLevel
+singleBlockLocalChartLevel =
+  BalabanSu3SingleBlockWeakCouplingActivityExact.singleBlockUsesLocalChartLevel
+
+singleBlockGaussianCompletionLevel : ProofLevel
+singleBlockGaussianCompletionLevel =
+  BalabanSu3SingleBlockWeakCouplingActivityExact.singleBlockUsesGaussianCompletionLevel
+
+singleBlockPeierlsBranchLevel : ProofLevel
+singleBlockPeierlsBranchLevel =
+  BalabanSu3SingleBlockWeakCouplingActivityExact.singleBlockUsesPeierlsBranchLevel
+
 
 
 physicalKoteckyPreissGeometricSumLevel : ProofLevel
