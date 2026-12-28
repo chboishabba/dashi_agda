@@ -1,0 +1,72 @@
+# QLever Receipt for OntoClean P7
+
+Date: 2026-12-28
+
+## Source query
+
+Supplied short link:
+
+- https://w.wiki/3M9Tt
+- short-link `Last-Modified`: `2026-12-28T10:30:51Z`
+
+The short link resolves to the QLever role-smuggled-into-P279 query from the Gemini conversation:
+
+```sparql
+SELECT ?class ?classLabel ?useLabel (GROUP_CONCAT(DISTINCT ?parentLabel; separator=" | ") AS ?parents)
+WHERE {
+  ?class wdt:P366 ?use ;
+         wdt:P279 ?parent .
+  ?parent rdfs:label ?parentLabel .
+  FILTER(LANG(?parentLabel) = "en")
+  FILTER(
+    CONTAINS(LCASE(?parentLabel), "structure") ||
+    CONTAINS(LCASE(?parentLabel), "building") ||
+    CONTAINS(LCASE(?parentLabel), "site") ||
+    CONTAINS(LCASE(?parentLabel), "place")
+  )
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
+}
+GROUP BY ?class ?classLabel ?useLabel
+HAVING (COUNT(DISTINCT ?parent) > 1)
+LIMIT 100
+```
+
+## Reproducible export
+
+The committed P7 receipt uses the exact-triple query from the same Gemini/QLever set:
+
+```sparql
+SELECT ?item ?itemLabel ?prop ?propLabel ?val ?valLabel
+WHERE {
+  VALUES ?item { wd:Q1370598 wd:Q111286333 wd:Q24398318 }
+  VALUES ?prop { wdt:P279 wdt:P31 wdt:P361 wdt:P366 wdt:P1889 }
+  ?item ?prop ?val .
+  ?propObj wikibase:directClaim ?prop .
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
+}
+ORDER BY ?itemLabel ?propLabel ?valLabel
+```
+
+Receipt:
+
+| Field | Value |
+|---|---|
+| Endpoint | https://query-next.wikidata.org/sparql |
+| Format | CSV |
+| Retrieved | 2026-12-28T10:33:57Z |
+| Query SHA-256 | `1b3d4e9b33bc07f5871e471ad497b8096c61998e0f5c4900aa0bb6f44b92df39` |
+| Export SHA-256 | `1b4cf8506aae18f7327d4b4de42a53f3451dd157afadc893a729e2afd0e18e07` |
+| Rows | 17 |
+
+## Entity revision pins
+
+| Entity | Last revision | Modified |
+|---|---:|---|
+| Q1370598 | 2583083788 | 2026-12-15T15:58:58Z |
+| Q111286333 | 2586261897 | 2026-12-23T15:44:01Z |
+| Q24398318 | 2578519020 | 2026-12-06T09:16:19Z |
+
+The Agda representation is `QLeverReceipt` in
+`DASHI/Ontology/WikidataOntoCleanFullClosureExact.agda`.
+
+The short-link query and the export query are recorded separately: the former is the supplied discovery query, while the latter is the deterministic triple snapshot hashed into P7.
