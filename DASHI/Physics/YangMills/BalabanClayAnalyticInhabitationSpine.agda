@@ -58,6 +58,7 @@ import DASHI.Physics.YangMills.BalabanOneStepAllScaleAnalyticInhabitation
 import DASHI.Physics.YangMills.BalabanThermodynamicContinuumOSAnalyticInhabitation
 import DASHI.Physics.YangMills.BalabanUniformPhysicalMassGapAnalyticInhabitation
 import DASHI.Physics.YangMills.BalabanUnconditionalSolutionCertificate
+import DASHI.Physics.YangMills.YMClayOriginalWilsonLiteralSupportProducerExact
 
 ------------------------------------------------------------------------
 -- One fail-closed status ledger for the complete mathematical cutset.
@@ -290,6 +291,16 @@ finiteTraceKoteckyPreissBoundLevel = machineChecked
 
 physicalPolymerTraceEncodingLevel : ProofLevel
 physicalPolymerTraceEncodingLevel = conditional
+
+literalWilsonSupportProducerLevel : ProofLevel
+literalWilsonSupportProducerLevel = conditional
+
+literalWilsonSupportCoverageLevel : ProofLevel
+literalWilsonSupportCoverageLevel = conditional
+
+literalWilsonSupportDepthBoundLevel : ProofLevel
+literalWilsonSupportDepthBoundLevel = conditional
+
 
 physicalKoteckyPreissGeometricSumLevel : ProofLevel
 physicalKoteckyPreissGeometricSumLevel = conditional
