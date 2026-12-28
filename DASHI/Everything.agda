@@ -277,3 +277,5 @@ import DASHI.Unified.WealthTaxEvidenceNonPromotionTOEExact
 import DASHI.Statistics.ZipfFamilyEverything
 
 import DASHI.Physics.YangMills.YMClaySU3CenterSectorSplitExact
+
+import DASHI.Physics.YangMills.BalabanSu3GaussianCompletionExact
