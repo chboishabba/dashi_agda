@@ -213,7 +213,7 @@ The implementation now separates four different finish lines rather than conflat
 | Gate | Status | Deliverable |
 | --- | --- | --- |
 | Construction | closed | P0-P7 source modules and proof bundle |
-| Classifier bridge | in progress | forbidden matrix cells now have semantic soundness lemmas; full annotated-pair extraction remains |
+| Classifier bridge | in progress | forbidden matrix cells now have semantic soundness lemmas; total annotated-pair extraction remains |
 | Reproducibility | closed in source | exact query, pinned hashes, and retrieval script |
 | Kernel acceptance | outstanding | Agda `--safe` run with version and stdlib pin |
 | Wikidata validation | bounded pilot | human-vetted domain mapping; no global repair claim |
@@ -233,7 +233,7 @@ The implementation now separates four different finish lines rather than conflat
 
 ### Next phase: general B/H/F checker
 
-The bounded pilot is not yet a wiki-wide agent. The next reusable phase is:
+The typed read-only core now exists in `DASHI/Ontology/WikidataBHFSlotCheckerExact.agda` and is wired into `WikidataWorkingGroupEverything`. It provides the B/H/F slot table, orthogonal-collision classification, unresolved hold-for-review behavior, and proposal-only review rows. The remaining work is the acquisition adapter and receipt-level batch runner. The next reusable phase is:
 
 - **B — constitution:** intrinsic carrier or physical/material kind;
 - **H — agency/history:** provenance, authorship, institution, event, or causal history;
@@ -241,7 +241,7 @@ The bounded pilot is not yet a wiki-wide agent. The next reusable phase is:
 
 Deliverables:
 
-1. a deterministic QLever export for candidate multi-parent `P279) items;
+1. a deterministic QLever export for candidate multi-parent `P279` items;
 2. an explicit root/slot lookup table with an `unresolved` outcome;
 3. a checker that emits `(child,parent,slot,collision,reason)` rows;
 4. bounded repair proposals using the existing P6 operations;
@@ -249,3 +249,13 @@ Deliverables:
 6. Agda fixtures proving that the checker never promotes a proposal to ontology truth.
 
 The first domain remains the worship-structure cluster, with Finland/UMK/Eurovision as the second pilot only after the first receipt is reviewed. The checker must be read-only and proposal-producing; no Wikidata edits are part of this phase.
+
+
+### Exact B/H/F checker lemmas still outstanding
+
+- QLever CSV row decoding into the typed `RootId` carrier, with unknown QIDs mapping only to `unknownRoot`.
+- A batch fold preserving every input row and emitting one `ReviewRow` per parent collision candidate.
+- A counted before/after collision theorem for a pinned finite export.
+- A repair-proposal attribution weld to the existing `WikidataRepairReopeningExact` and
+  `WikidataConsumerResidualRefinementExact` surfaces.
+- Human review receipt for the first worship-structure batch.
