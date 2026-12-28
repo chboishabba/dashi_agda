@@ -17,6 +17,7 @@ module DASHI.Ontology.WikidataBHFSlotCheckerExact where
 open import Agda.Builtin.Bool using (Bool; false; true)
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import Agda.Builtin.List using (List; []; _∷_)
+open import Agda.Builtin.Nat using (Nat; zero; suc; _+_)
 open import Agda.Builtin.String using (String)
 
 data Slot : Set where
@@ -212,3 +213,62 @@ pinnedWorshipBatchSummary =
 pinnedWorshipBatchIsProposalOnly :
   BatchSummary.proposalOnly pinnedWorshipBatchSummary ≡ true
 pinnedWorshipBatchIsProposalOnly = refl
+
+
+record PinnedBHFReceipt : Set where
+  constructor pinned-bhf-receipt
+  field
+    exportSha256 : String
+    inputRows : Nat
+    beforeP279Edges : Nat
+    afterCoreConstitutionEdges : Nat
+    residualEdges : Nat
+    collisionItems : Nat
+    reviewRows : Nat
+    proposalOnlyReceipt : Bool
+    editsPermittedReceipt : Bool
+
+pinnedBHFReceipt : PinnedBHFReceipt
+pinnedBHFReceipt =
+  pinned-bhf-receipt
+    "1b4cf8506aae18f7327d4b4de42a53f3451dd157afadc893a729e2afd0e18e07"
+    17
+    9
+    2
+    7
+    2
+    9
+    true
+    false
+
+pinnedBHFReceiptHas17Rows :
+  PinnedBHFReceipt.inputRows pinnedBHFReceipt ≡ 17
+pinnedBHFReceiptHas17Rows = refl
+
+pinnedBHFReceiptHas9P279Edges :
+  PinnedBHFReceipt.beforeP279Edges pinnedBHFReceipt ≡ 9
+pinnedBHFReceiptHas9P279Edges = refl
+
+pinnedBHFReceiptHas2CoreEdges :
+  PinnedBHFReceipt.afterCoreConstitutionEdges pinnedBHFReceipt ≡ 2
+pinnedBHFReceiptHas2CoreEdges = refl
+
+pinnedBHFReceiptHas7ResidualEdges :
+  PinnedBHFReceipt.residualEdges pinnedBHFReceipt ≡ 7
+pinnedBHFReceiptHas7ResidualEdges = refl
+
+pinnedBHFReceiptHas2CollisionItems :
+  PinnedBHFReceipt.collisionItems pinnedBHFReceipt ≡ 2
+pinnedBHFReceiptHas2CollisionItems = refl
+
+pinnedBHFReceiptHas9ReviewRows :
+  PinnedBHFReceipt.reviewRows pinnedBHFReceipt ≡ 9
+pinnedBHFReceiptHas9ReviewRows = refl
+
+pinnedBHFReceiptIsProposalOnly :
+  PinnedBHFReceipt.proposalOnlyReceipt pinnedBHFReceipt ≡ true
+pinnedBHFReceiptIsProposalOnly = refl
+
+pinnedBHFReceiptDisallowsEdits :
+  PinnedBHFReceipt.editsPermittedReceipt pinnedBHFReceipt ≡ false
+pinnedBHFReceiptDisallowsEdits = refl
