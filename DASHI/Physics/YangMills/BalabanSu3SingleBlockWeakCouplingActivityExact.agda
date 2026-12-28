@@ -164,5 +164,9 @@ centerSectorLocalChartArchitectureLevel =
 centerSectorWilsonSumLevel : ProofLevel
 centerSectorWilsonSumLevel = CenterSector.centerSectorWilsonSumLevel
 
+centerSectorLiteralEmbeddingLevel : ProofLevel
+centerSectorLiteralEmbeddingLevel =
+  CenterSector.centerSectorLiteralEmbeddingLevel
+
 centerSectorWilsonKPBoundLevel : ProofLevel
 centerSectorWilsonKPBoundLevel = CenterSector.centerSectorWilsonKPBoundLevel
