@@ -21,7 +21,7 @@ open import Agda.Builtin.Equality using (_≡_; refl)
 open import Agda.Builtin.Nat using (Nat)
 
 open import DASHI.Foundations.RealAnalysisAxioms using
-  ( ℝ; 0ℝ; _*ℝ_; -ℝ_; _≤ℝ_
+  ( ℝ; 0ℝ; 1ℝ; _*ℝ_; -ℝ_; _≤ℝ_
   ; mulMonotoneNonnegative
   )
 open import DASHI.Physics.YangMills.CompactLieProofLevel using
@@ -65,16 +65,16 @@ literalSU3PointwisePeierlsBound :
   ∀ {Matrix Complex : Set} {N : Nat}
     {theory : SUN.CertifiedSUNMatrixTheory N Matrix Complex}
     {traceData : Trace.SUNMatrixRealTrace {Scalar = ℝ} theory}
-    {exponential : DecayingRealExponential}
+    (exponential : DecayingRealExponential)
     (witness : LiteralSU3PointwiseLargeFieldWitness
       theory traceData exponential) →
   Gibbs.nativeSUNWilsonGibbsDensity
       theory traceData
-      (Conditioned.positive witness) witness.beta witness.links
+      (Conditioned.positive exponential) witness.beta witness.links
   ≤ℝ
   expRealDec exponential
     (-ℝ (witness.beta *ℝ witness.epsilon))
-literalSU3PointwisePeierlsBound witness =
+literalSU3PointwisePeierlsBound exponential witness =
   expNegativeAntitone exponential
     (mulMonotoneNonnegative
       (betaNonnegative witness)
