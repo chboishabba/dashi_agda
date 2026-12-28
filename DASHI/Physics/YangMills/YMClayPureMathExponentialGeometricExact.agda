@@ -16,7 +16,8 @@ open import DASHI.Foundations.RealAnalysisAxioms using
   ; _≤ℝ_; _<ℝ_; zeroLtOne; strictToNonnegative
   ; ≤ℝ-refl; ≤ℝ-trans; subNonnegative; subLeftMono
   ; absOfNonnegative; absNeg; subEqAddNeg; negℝ-sub
-  ; divℝ-lt-one
+  ; divℝ-lt-one; divℝ-positive
+  ; positiveAddRight
   )
 open import DASHI.Physics.YangMills.BalabanStepVFiniteGeometricBackendExact
   using (OrderedSemiringKernel; FiniteGeometricUniformBound;
@@ -55,6 +56,12 @@ record StandardRealReciprocalLaws : Set₁ where
       ∀ {rho : ℝ} (n : Nat) →
       0ℝ ≤ℝ realPower rho n →
       1ℝ -ℝ realPower rho n ≤ℝ 1ℝ
+
+    powerNonnegative :
+      ∀ {a : ℝ} →
+      0ℝ ≤ℝ a →
+      (n : Nat) →
+      0ℝ ≤ℝ realPower a n
 
     powerMonotoneNonnegative :
       ∀ {a b : ℝ} →
@@ -229,7 +236,7 @@ halfTimesPartialSumBoundFromTelescoping laws certificate n =
   ≤ℝ-trans
     (laws .multiplyLeftMonotoneNonnegative
       (strictToNonnegative (divℝ-positive zeroLtOne zeroLtOne))
-      (laws .halfLeOneMinus certificate .rhoBelowHalf)
+      (laws .halfLeOneMinus (certificate .rhoBelowHalf))
       (certificate .partialSumNonnegative n))
     (≤ℝ-trans
       (subst
@@ -237,7 +244,7 @@ halfTimesPartialSumBoundFromTelescoping laws certificate n =
           q ≤ℝ 1ℝ)
         (certificate .telescoping n)
         (laws .oneMinusPowerLeOne n
-          (certificate .partialSumNonnegative n)))
+          (laws .powerNonnegative certificate .rhoNonnegative n)))
       (≤ℝ-refl))
 
 standardRealGeometricHalfScaleCancel :
