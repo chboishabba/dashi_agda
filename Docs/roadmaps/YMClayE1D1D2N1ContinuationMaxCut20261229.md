@@ -1,0 +1,37 @@
+# YM E1 / D1 / D2 / N1 continuation max-cut
+
+## Scope
+
+This cut stays on the original 4D SU(3) Yang–Mills source. It does not use a surrogate measure, an auxiliary Hamiltonian, or a selected finite-dimensional model as a continuum substitute.
+
+The new Agda owner is:
+
+`DASHI/Physics/YangMills/YMClayE1D1D2N1ContinuationExact.agda`
+
+It is wired into the analytic spine and `DASHI/Everything.agda`.
+
+## What is now composed
+
+| Gate | Structural result | Physical status |
+|---|---|---|
+| E1 | One changing-cutoff Wilson source parameterises the continuum carrier and all downstream routes | Conditional: cutoff/volume trajectory, same-source OS limit, and interacting identification remain required |
+| D1 | Existing retained-residual factorization and finite dyadic scale composition are attached to the E1 source | Conditional: full original Wilson small+large clustering with uniform physical (q<1) remains required |
+| D2 | Hamiltonian, scale, dense spectral detection, and spectral exclusion are typed as a route over the same E1 object | Conditional: same-(H) physical gap and full nonvacuum exclusion remain required |
+| N1 | Renormalized local gauge-invariant observable, noncollapse cumulant, and same-E1 nontriviality are typed together | Conditional: a genuine continuum noncollapse witness remains required |
+
+## Exact same-object rule
+
+The D1, D2, and N1 records are parameterised by the same `E1OriginalContinuumSystem`. Therefore the composition cannot silently change the continuum carrier between clustering, Hamiltonian, and nontriviality claims.
+
+The carrier equalities exposed by the module are definitional identity projections. They prove the weld shape, not the physical fields.
+
+## Remaining source-native lemmas
+
+1. E1.01: construct the literal changing-cutoff (a	o0, L	oinfty) trajectory.
+2. E1.02–E1.05: construct fixed-physical-support gauge-invariant cylinders, the uniform Cauchy limit, same-source OS axioms, and interacting identification.
+3. D1.03: prove the full original Wilson small+large physical clustering estimate with one cutoff/volume-uniform (q<1).
+4. D1.04: transport that estimate to the same E1 Schwinger limit.
+5. D2.01–D2.05: reconstruct one same-E1 (H_{OS}), prove a common physical mass scale, detect the full nonvacuum gauge-invariant core, exclude the full low-energy spectral interval, and interpret the gap in physical units.
+6. N1.01–N1.03: construct the renormalized gauge-invariant observable, prove a nonzero interacting cumulant/variance after renormalization, and place that witness in the same E1 OS theory.
+
+`clayYangMillsPromoted` remains `false`.
