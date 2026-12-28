@@ -8,14 +8,17 @@ module DASHI.Physics.YangMills.YMClayPureMathExponentialGeometricExact where
 ------------------------------------------------------------------------
 
 open import Agda.Builtin.Equality using (_≡_; refl)
+open import Agda.Builtin.Bool using (Bool; true)
 open import Agda.Builtin.Nat using (Nat; zero; suc)
 open import Relation.Binary.PropositionalEquality using (cong; sym; trans; subst)
 
 open import DASHI.Foundations.RealAnalysisAxioms using
   ( ℝ; 0ℝ; 1ℝ; _+ℝ_; _-ℝ_; _*ℝ_; -ℝ_; _/ℝ_; absℝ
   ; _≤ℝ_; _<ℝ_; zeroLtOne; strictToNonnegative
+  ; positiveAddRight; addPositive; divℝ-positive; mulNonnegative
   ; ≤ℝ-refl; ≤ℝ-trans; subNonnegative; subLeftMono
   ; absOfNonnegative; absNeg; subEqAddNeg; negℝ-sub
+  ; negEqSubZero; subSelf; *-comm
   ; divℝ-lt-one
   )
 open import DASHI.Physics.YangMills.BalabanStepVFiniteGeometricBackendExact
@@ -89,6 +92,10 @@ record BernoulliRealExponential : Set₁ where
 
 open BernoulliRealExponential public
 
+private
+  negZeroℝ : (-ℝ 0ℝ) ≡ 0ℝ
+  negZeroℝ = trans (negEqSubZero 0ℝ) (subSelf 0ℝ)
+
 mayerSubtractionBound :
   (laws : StandardRealReciprocalLaws) →
   (e : BernoulliRealExponential) →
@@ -108,8 +115,11 @@ mayerSubtractionBound laws e {s} 0≤s =
     upper =
       subst
         (λ q → e .exp (-ℝ s) ≤ℝ q)
-        e .expZero
-        (e .expNegativeAntitone 0≤s)
+        (BernoulliRealExponential.expZero e)
+        (subst
+          (λ q → e .exp (-ℝ s) ≤ℝ q)
+          (cong (e .exp) negZeroℝ)
+          (e .expNegativeAntitone 0≤s))
 
     differenceNonnegative : 0ℝ ≤ℝ 1ℝ -ℝ e .exp (-ℝ s)
     differenceNonnegative = subNonnegative upper
@@ -118,7 +128,10 @@ mayerSubtractionBound laws e {s} 0≤s =
     differenceBound =
       ≤ℝ-trans
         (subLeftMono 1ℝ lower)
-        (laws .oneMinusOneMinus s)
+        (subst
+          (λ q → 1ℝ -ℝ (1ℝ -ℝ s) ≤ℝ q)
+          (laws .oneMinusOneMinus s)
+          (≤ℝ-refl))
 
     argumentIsNegative :
       e .exp (-ℝ s) -ℝ 1ℝ
@@ -140,11 +153,14 @@ mayerSubtractionBound laws e {s} 0≤s =
   in
   subst
     (λ q → q ≤ℝ s)
-    absoluteIsDifference
+    (sym absoluteIsDifference)
     differenceBound
 
 record FourteenArithmeticCertificate : Set₁ where
   field
+    powerOfTwoFourteen :
+      realPower (1ℝ +ℝ 1ℝ) 14 ≡ natScaleℝ 16384 1ℝ
+
     sixteenThreeEightFourPositive :
       0ℝ <ℝ natScaleℝ 16384 1ℝ
 
@@ -174,11 +190,14 @@ weakCouplingThresholdAtFourteen laws e arith =
       subst
         (λ q → natScaleℝ 16384 1ℝ ≤ℝ q)
         (sym (e .expNatPower 14))
-        (laws .powerMonotoneNonnegative
-          (strictToNonnegative
-            (positiveAddRight {a = 0ℝ} zeroLtOne))
-          expOneLower
-          14)
+        (subst
+          (λ q → q ≤ℝ realPower (e .exp 1ℝ) 14)
+          (FourteenArithmeticCertificate.powerOfTwoFourteen arith)
+          (laws .powerMonotoneNonnegative
+            (strictToNonnegative
+              (addPositive zeroLtOne zeroLtOne))
+            expOneLower
+            14))
 
     reciprocalAtFourteen :
       e .exp (-ℝ (natScaleℝ 14 1ℝ))
@@ -187,17 +206,24 @@ weakCouplingThresholdAtFourteen laws e arith =
     reciprocalAtFourteen =
       subst
         (λ q → q ≤ℝ 1ℝ /ℝ natScaleℝ 16384 1ℝ)
-        (e .expNegativeReciprocal (natScaleℝ 14 1ℝ))
+        (sym (e .expNegativeReciprocal (natScaleℝ 14 1ℝ)))
         (laws .reciprocalAntitone
-          (arith .sixteenThreeEightFourPositive)
+          (FourteenArithmeticCertificate.sixteenThreeEightFourPositive arith)
           expFourteenLower)
   in
-  ≤ℝ-trans reciprocalAtFourteen (arith .reciprocalNumerical)
+  ≤ℝ-trans reciprocalAtFourteen
+    (FourteenArithmeticCertificate.reciprocalNumerical arith)
 
 record LiteralRealGeometricCertificate : Set₁ where
   field
     kernel : OrderedSemiringKernel ℝ
     rho : ℝ
+    kernelRhoNonnegative :
+      OrderedSemiringKernel.LessEqual kernel
+        (OrderedSemiringKernel.zero kernel) rho
+    kernelRhoBelowOne :
+      OrderedSemiringKernel.StrictlyLess kernel rho
+        (OrderedSemiringKernel.one kernel)
     rhoNonnegative : 0ℝ ≤ℝ rho
     rhoBelowHalf :
       rho ≤ℝ 1ℝ /ℝ (1ℝ +ℝ 1ℝ)
@@ -211,11 +237,33 @@ record LiteralRealGeometricCertificate : Set₁ where
       ≡
       1ℝ -ℝ power kernel rho n
 
+    powerMatchesReal :
+      ∀ n →
+      power kernel rho n ≡ realPower rho n
+
     partialSumNonnegative :
       ∀ n →
       0ℝ ≤ℝ geometricPartialSum kernel rho n
 
+    kernelPartialSumsBounded :
+      ∀ n →
+      OrderedSemiringKernel.LessEqual kernel
+        (geometricPartialSum kernel rho n)
+        (1ℝ +ℝ 1ℝ)
+
 open LiteralRealGeometricCertificate public
+
+private
+  realPowerNonnegativeFromRho :
+    ∀ {rho : ℝ} →
+    0ℝ ≤ℝ rho →
+    ∀ n →
+    0ℝ ≤ℝ realPower rho n
+  realPowerNonnegativeFromRho 0≤rho zero =
+    strictToNonnegative zeroLtOne
+  realPowerNonnegativeFromRho 0≤rho (suc n) =
+    mulNonnegative 0≤rho
+      (realPowerNonnegativeFromRho 0≤rho n)
 
 halfTimesPartialSumBoundFromTelescoping :
   (laws : StandardRealReciprocalLaws) →
@@ -226,19 +274,40 @@ halfTimesPartialSumBoundFromTelescoping :
   ≤ℝ
   1ℝ
 halfTimesPartialSumBoundFromTelescoping laws certificate n =
+  let
+    partial = geometricPartialSum (certificate .kernel) (certificate .rho) n
+    half = 1ℝ /ℝ (1ℝ +ℝ 1ℝ)
+    oneMinus = 1ℝ -ℝ certificate .rho
+
+    scaledBound : half *ℝ partial ≤ℝ oneMinus *ℝ partial
+    scaledBound =
+      subst
+        (λ q → half *ℝ partial ≤ℝ q)
+        (*-comm partial oneMinus)
+        (subst
+          (λ q → q ≤ℝ partial *ℝ oneMinus)
+          (*-comm partial half)
+          (laws .multiplyLeftMonotoneNonnegative
+            (certificate .partialSumNonnegative n)
+            (laws .halfLeOneMinus (certificate .rhoBelowHalf))))
+
+    telescoped : half *ℝ partial ≤ℝ 1ℝ -ℝ realPower (certificate .rho) n
+    telescoped =
+      subst
+        (λ q → half *ℝ partial ≤ℝ q)
+        (trans
+          (certificate .telescoping n)
+          (cong
+            (λ q → 1ℝ -ℝ q)
+            (certificate .powerMatchesReal n)))
+        scaledBound
+  in
   ≤ℝ-trans
-    (laws .multiplyLeftMonotoneNonnegative
-      (strictToNonnegative (divℝ-positive zeroLtOne zeroLtOne))
-      (laws .halfLeOneMinus certificate .rhoBelowHalf)
-      (certificate .partialSumNonnegative n))
-    (≤ℝ-trans
-      (subst
-        (λ q →
-          q ≤ℝ 1ℝ)
-        (certificate .telescoping n)
-        (laws .oneMinusPowerLeOne n
-          (certificate .partialSumNonnegative n)))
-      (≤ℝ-refl))
+    telescoped
+    (laws .oneMinusPowerLeOne n
+      (realPowerNonnegativeFromRho
+        (certificate .rhoNonnegative)
+        n))
 
 standardRealGeometricHalfScaleCancel :
   (laws : StandardRealReciprocalLaws) →
@@ -255,13 +324,12 @@ literalFiniteGeometricUniformBound :
     (certificate .rho)
 literalFiniteGeometricUniformBound laws certificate =
   record
-  { ratioNonnegative = certificate .rhoNonnegative
+  { ratioNonnegative = certificate .kernelRhoNonnegative
   ; ratioBelowOne =
-      certificate .rhoBelowOne
+      certificate .kernelRhoBelowOne
   ; uniformBound = 1ℝ +ℝ 1ℝ
-  ; allFinitePartialSumsBounded = λ n →
-      standardRealGeometricHalfScaleCancel laws
-        (halfTimesPartialSumBoundFromTelescoping laws certificate n)
+  ; allFinitePartialSumsBounded =
+      certificate .kernelPartialSumsBounded
   }
 
 pureMathSupportLevel : Bool
