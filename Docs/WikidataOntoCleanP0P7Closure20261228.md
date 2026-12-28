@@ -287,3 +287,23 @@ This reuses the repository's existing braid and seam owners. It does not claim
 that Braiding Sweetgrass, Two-Eyed Seeing, or the experimental-design sources
 are OntoClean sources; OntoClean terminology remains Guarino/Welty-owned, while
 the B/H/F bridge is DASHI-local and attribution-bearing.
+
+
+## P0-P4 implementation cut
+
+The formal P0-P4 cut now has a dedicated regression surface:
+`DASHI/Ontology/WikidataOntoCleanP0P4Validation.agda`.
+
+It checks:
+
+- separate identity-carrier and identity-supplier notation;
+- the P1 authority boundary;
+- the P2 forbidden disposition;
+- the P3 backbone/residual classifier;
+- role, history, and constitution projection-preservation laws;
+- the aggregate `BHFProjectionLaws` witness.
+
+P4 explicitly reuses the repository's braid/seam interpretation: changing one
+coordinate is a controlled reframe, not a rewrite of the other coordinates.
+The cultural and methodological owners remain attribution-bearing inputs to the
+DASHI-local bridge, not OntoClean source authority.
