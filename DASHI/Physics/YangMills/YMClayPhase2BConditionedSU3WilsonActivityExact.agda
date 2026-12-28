@@ -1128,6 +1128,54 @@ module ConcreteSU3ConditionedWilsonActivity
       (concreteSU3ConditionedAllDepthTransport epsilon rho transport)
       0≤beta 0≤epsilon depth
 
+
+  ----------------------------------------------------------------------
+  -- Concrete consumer: aggregate the literal conditioned SU(3) shell sums
+  -- over depth into the finite geometric backend. The only numerical input
+  -- remains `transport.oneStepRatio`; no Mayer subtraction or infinite limit
+  -- is introduced here.
+  ----------------------------------------------------------------------
+
+  concreteSU3ConditionedTraceDepthSumBelowGeometricPartial :
+    ∀ (epsilon : ℝ) (links : Links)
+      (shell : Nat → List (Phase2BSum.traceCarrier (suc n))) →
+    (shellLength : ∀ depth →
+      length (shell depth) ≡ Entropy.pow8 depth) →
+    (allLarge : ∀ depth {trace} → trace ∈ shell depth →
+      AllTraceBlocksLarge epsilon
+        (tracePolymerAsWilsonPolymer trace) links) →
+    (traceDepth : ∀ depth {trace} → trace ∈ shell depth →
+      TracePolymer.tracePolymerTraversalSize trace ≡ depth) →
+    (rho : ℝ) → ConcreteSU3ConditionedRhoTransport epsilon rho →
+    0ℝ ≤ℝ beta → 0ℝ ≤ℝ epsilon →
+    ∀ count →
+    Backend.LessEqual Phase2BObs.realOrderedSemiringKernel
+      (Phase2BSum.depthSum Phase2BObs.realOrderedSemiringKernel
+        (λ depth →
+          Phase2BSum.finiteSum
+            Phase2BObs.realOrderedSemiringKernel
+            (shell depth)
+            (λ trace → traceActivity trace links))
+        count)
+      (Backend.geometricPartialSum
+        Phase2BObs.realOrderedSemiringKernel rho count)
+  concreteSU3ConditionedTraceDepthSumBelowGeometricPartial epsilon links
+      shell shellLength allLarge traceDepth rho transport 0≤beta 0≤epsilon count =
+    Phase2BSum.depthSumBelowGeometricPartial
+      Phase2BObs.realOrderedSemiringKernel
+      (λ depth →
+        Phase2BSum.finiteSum
+          Phase2BObs.realOrderedSemiringKernel
+          (shell depth)
+          (λ trace → traceActivity trace links))
+      rho
+      (λ depth →
+        concreteSU3ConditionedTraceShellSumBelowExplicitRhoTransport
+          epsilon links shell shellLength allLarge traceDepth rho transport
+          0≤beta 0≤epsilon depth)
+      count
+
+
   -- At kappa = 0, every configuration on the concrete SU(3) unitary trace
   -- carrier is trivially conditioned when 0 <= beta, giving activity <= 1.
   concreteSU3ZeroKappaConditioned :
