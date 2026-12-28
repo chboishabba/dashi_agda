@@ -21,6 +21,7 @@ open import DASHI.Foundations.RealAnalysisAxioms using
   ( ℝ; 0ℝ; 1ℝ; _+ℝ_; _-ℝ_; _*ℝ_; _≤ℝ_; _<ℝ_ )
 open import DASHI.Physics.YangMills.CompactLieProofLevel using
   ( ProofLevel; machineChecked; conditional )
+import DASHI.Physics.YangMills.BalabanSu3SingleBlockPhase2AClosureExact as Phase2A
 
 record DyadicRGState : Set where
   constructor dyadic-rg-state
@@ -122,6 +123,9 @@ finiteScaleActivityBound = Set
 
 finiteScaleKPBound : Set₁
 finiteScaleKPBound = Set
+
+phase2ACompositionInputLevel : ProofLevel
+phase2ACompositionInputLevel = Phase2A.finitePhase2ACompositionLevel
 
 finiteDyadicRGInductionLevel : ProofLevel
 finiteDyadicRGInductionLevel = machineChecked
