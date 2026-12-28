@@ -28,6 +28,7 @@ open import DASHI.Physics.YangMills.YMClayPhase2BOriginalWilsonActivityToTraceOb
   using (natScaleℝ; realPower)
 import DASHI.Physics.YangMills.YMClayActualWilsonSupportTraceEncodingExact as ActualWilsonSupport
 import DASHI.Physics.YangMills.BalabanSu3BlockActionIdentityExact as LocalBlockAction
+import DASHI.Physics.YangMills.YMClayOriginalWilsonLiteralSupportProducerExact as LiteralWilsonProducer
 
 record StandardRealReciprocalLaws : Set₁ where
   field
