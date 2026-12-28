@@ -14,6 +14,7 @@ module DASHI.Physics.YangMills.YMClaySU3CenterSectorSplitExact where
 -- unless a same-object CentreEmbedding witness is supplied.
 ------------------------------------------------------------------------
 
+open import Agda.Builtin.Bool using (Bool; true)
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import Agda.Builtin.List using (List; []; _∷_)
 open import Agda.Builtin.Nat using (Nat)
@@ -82,13 +83,23 @@ centerSectorAssociative = C3.associative
 -- promoted to an SU(3) matrix or to a Wilson-line action.
 ------------------------------------------------------------------------
 
+record MatrixCarrier (Matrix : Set) : Set₁ where
+  field
+    one : Matrix
+    multiply : Matrix → Matrix → Matrix
+
+open MatrixCarrier public
+
 record CenterEmbedding (Matrix : Set) : Set₁ where
   field
+    carrier : MatrixCarrier Matrix
     embed : CenterSector → Matrix
-    identityImage : embed centerSectorIdentity ≡ embed centerSectorIdentity
+    identityImage :
+      embed centerSectorIdentity ≡ one carrier
     multiplyImage :
       ∀ x y →
-      embed (centerSectorMultiply x y) ≡ embed x
+      embed (centerSectorMultiply x y) ≡
+      multiply carrier (embed x) (embed y)
     centralityWitness : Set
 
 open CenterEmbedding public
