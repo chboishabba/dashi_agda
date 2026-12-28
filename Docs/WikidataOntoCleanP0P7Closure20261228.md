@@ -25,14 +25,14 @@ This change does not claim that the live Wikidata graph has been globally repair
 
 | Phase | Deliverable | Repository owner / closure surface | Status |
 |---|---|---|---|
-| P0 | Complete OntoClean notation: `+/-/~R`, `+/-/~I`, `+/-/~U`, `+/-/~D` | `WikidataOntoCleanFullClosureExact.agda` — `MetaSign`, `MetaAxis`, `OntoCleanTags` | Closed |
+| P0 | Complete OntoClean notation and modal carrier | `OntoCleanModalSemanticsExact.agda` plus `MetaSign` bridge | Closed as a minimal semantic carrier |
 | P1 | Typed annotation carrier with source, locator, frame, and review scope | `OntoCleanAnnotationEvidence`, `OntoCleanAnnotation`, explicit no-authority boundary | Closed |
-| P2 | Subsumption findings, admissible/forbidden/hold dispositions, pressure boundary | `SubsumptionFinding`, `disposition`, reuse of `TypePressurePromotionPermission` | Closed |
-| P3 | Backbone versus residual classification | `BackboneStatus`, with role hierarchy retained as residual projection | Closed |
+| P2 | Semantic subsumption matrix, including dependence | `OntoCleanModalSemanticsExact.agda`; semantic forbidden-edge lemmas and tag matrix | Closed for the declared model/transport axioms |
+| P3 | Computed backbone versus residual classification | `backboneStatusFromAnnotatedPair`, derived from annotated-node matrix | Closed for annotated node pairs |
 | P4 | Constitution / Agency-History / Role-Frame bridge and difference join | coordinate records, `ContentionState`, `DifferenceJoin` | Closed |
 | P5 | Query factorisation plus consumer-specific counterexample | `FactorsThrough` reuse; constitution query factors, role query fails on same surface | Closed |
 | P6 | Repair and governance bridge | repair finding to existing repair operations; proposal remains review-only | Closed |
-| P7 | Bounded Wikidata pilot | Q1370598 candidate fixture with P279/P366 evidence, bad-superclass proposal, and mandatory review | Closed |
+| P7 | Bounded Wikidata pilot and reproducibility receipt | Q1370598 fixture, exact QLever query/export hash, entity revision pins, bad-superclass proposal, mandatory review | Closed as a pinned finite pilot |
 
 ## Exact implementation mapping
 
@@ -180,6 +180,12 @@ The prior repository evidence and image-derived pipeline remain documented in:
 - `DASHI/Core/QueryFactorisationSufficiency.agda`
 - `DASHI/Ontology/WikidataConsumerResidualRefinementExact.agda`
 - `DASHI/Ontology/OntologyRepairEndToEndExact.agda`
+
+
+
+The modal closure is intentionally a minimal world-indexed model: semantic inheritance across a subsumption edge is carried by explicit `Subsumes` transport fields. This makes the dependence and identity constraints inspectable without pretending that Wikidata itself supplies those modal semantics.
+
+The exact QLever receipt is documented separately in `Docs/WikidataOntoCleanQLeverReceipt20261228.md` and is included in the Agda `P0P7ProofBundle`.
 
 ## Deliberate boundaries
 
