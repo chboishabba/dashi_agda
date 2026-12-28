@@ -471,6 +471,7 @@ centerSectorWilsonKPBoundLevel =
 
 import DASHI.Physics.YangMills.YMClaySU3GellMann136BindingExact
 import DASHI.Physics.YangMills.BalabanSu3SingleBlockPhase2AClosureExact as Phase2A
+import DASHI.Physics.YangMills.BalabanSu3MultiScaleRGInductionExact as Phase2B
 
 
 ------------------------------------------------------------------------
@@ -496,3 +497,24 @@ singleBlockPhase2AFinite136Level =
 singleBlockPhase2ALiteralGateLevel : ProofLevel
 singleBlockPhase2ALiteralGateLevel =
   Phase2A.literalMatrixTheoryLevel
+
+
+------------------------------------------------------------------------
+-- Unified Phase 2B finite scale induction owner.
+------------------------------------------------------------------------
+
+finiteDyadicRGInductionLevel : ProofLevel
+finiteDyadicRGInductionLevel =
+  Phase2B.finiteDyadicRGInductionLevel
+
+phase2BPhysicalBetaRemainderLevel : ProofLevel
+phase2BPhysicalBetaRemainderLevel =
+  Phase2B.physicalBetaRemainderLevel
+
+phase2BUniformActivityLevel : ProofLevel
+phase2BUniformActivityLevel =
+  Phase2B.allScaleUniformActivityLevel
+
+phase2BInfraredContinuationLevel : ProofLevel
+phase2BInfraredContinuationLevel =
+  Phase2B.infraredContinuationLevel
