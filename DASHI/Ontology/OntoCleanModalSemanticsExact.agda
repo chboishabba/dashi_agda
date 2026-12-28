@@ -192,11 +192,10 @@ record Subsumes {M : ModalModel}
   constructor subsumes
   field
     inclusion :
-      (w v : World M) →
+      (w : World M) →
       (e : Entity M) →
-      accessible M w v →
       inst M w e src →
-      inst M v e dst
+      inst M w e dst
     identityTransport :
       CarriesIdentity src →
       CarriesIdentity dst
@@ -226,15 +225,12 @@ rigidCannotBeSubsumedByAntiRigid rigid anti inhabited edge =
     w = proj₁ inhabited
     e = proj₁ (proj₂ inhabited)
     present = proj₂ (proj₂ inhabited)
-    witness = anti w e (edge.inclusion w w e
-      (accessibleIdentity w) present)
+    dstPresent = edge.inclusion w e present
+    witness = anti w e dstPresent
     v = proj₁ witness
     reach = proj₁ (proj₂ witness)
     absent = proj₂ (proj₂ witness)
-  in absent (edge.inclusion w v e reach (rigid w v e reach present))
-  where
-  accessibleIdentity : (w : World _) → accessible _ w w
-  accessibleIdentity w = {!!}
+  in absent (edge.inclusion v e (rigid w v e reach present))
 
 identityCarrierCannotBeSubsumedByNonCarrier :
   {M : ModalModel} →
