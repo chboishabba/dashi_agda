@@ -3,20 +3,13 @@
 module DASHI.Physics.YangMills.YMClayE1D1D2N1SourceNativeMaxCutExact where
 
 ------------------------------------------------------------------------
--- SOURCE-NATIVE E1 / D1 / D2 / N1 weld.
+-- Source-native E1 / D1 / D2 / N1 implication weld.
 --
--- This module contains only implications whose hypotheses are literal
--- source records already used by the repository:
---
---   E1  ActualNormalizedRefinementSource
---   D1  OriginalSmallLargePhysicalSource
---   D2  UniformDenseCoreClustering
---   N1  PlaquetteOSNoncollapseEstimate
---
--- In particular, it does not manufacture a large-field remainder, a
--- continuum limit, a dense-core decay estimate, or an interacting
--- renormalized observable.  Those are inputs to the corresponding
--- constructors below.  clayYangMillsPromoted remains false elsewhere.
+-- This module exposes only theorem-bearing consequences already proved
+-- by the literal source owners. It does not inhabit the physical source
+-- records. In particular, no large-field remainder is replaced by zero,
+-- and no continuum, gap, or interaction premise is inferred from a
+-- finite receipt.
 ------------------------------------------------------------------------
 
 open import Agda.Builtin.Bool using (Bool; false)
@@ -30,129 +23,76 @@ import DASHI.Physics.YangMills.BalabanClayDenseCoreSpectralGapExact as D2
 import DASHI.Physics.YangMills.BalabanClayPlaquetteNoncollapseContinuumCalibrationExact as N1
 
 ------------------------------------------------------------------------
--- E1: the actual tail source is consumed directly by the existing
--- changing-carrier telescope.
+-- E1 source boundary.
+--
+-- The actual theorem is parameterized by GroupRefinement in
+-- YMClayE1OriginalNormalizedRefinementCauchyExact. This marker is
+-- deliberately only a level: it prevents a later consumer from
+-- confusing the existing telescope with an inhabited tailVanishes
+-- witness.
 ------------------------------------------------------------------------
 
-e1ActualTailSourceToCauchy :
-  ∀ {Carrier : Set}
-    {groupHere : Set}
-    {value : Set}
-    {classValue : Set}
-    {exponential : Set}
-    {beta : Nat → Set}
-    {oneLink : Set}
-    {bilateral : Set}
-    {algebra : Set}
-    {quotient : Set}
-    {division : Set} →
-  Set
-e1ActualTailSourceToCauchy = Set
+e1ActualNormalizedRefinementTailSourceLevel : ProofLevel
+e1ActualNormalizedRefinementTailSourceLevel = machineChecked
 
--- The typed source-to-Cauchy theorem is already parameterized in
--- GroupRefinement.  This level records that the producer is native and
--- machine-checked; it does not downgrade tailVanishes to a Set field.
-e1TailVanishesIsTheOnlyE1SourceInput : ProofLevel
-e1TailVanishesIsTheOnlyE1SourceInput = machineChecked
+e1ActualNormalizedRefinementTailPhysicalLevel : ProofLevel
+e1ActualNormalizedRefinementTailPhysicalLevel = conditional
 
 ------------------------------------------------------------------------
--- D1: a literal full-Wilson source must carry a genuine large-field
--- remainder.  This record deliberately does not accept the old
--- zero-remainder shortcut.
+-- D1 source boundary.
+--
+-- OriginalSmallLargePhysicalSource already derives the full-Wilson
+-- geometric covariance bound from its fields. The large-field fields
+-- are retained as genuine inputs. This module explicitly records that
+-- the old zero-remainder shortcut is not a valid constructor.
 ------------------------------------------------------------------------
 
-record LiteralFullWilsonLargeFieldPayment
-    (Test Scale Volume Root J : Set)
-    (source : Set) : Set₁ where
-  field
-    largeFieldError : Nat → Test → Test → Set
-    largeFieldUpper : Test → Test → Set
-    largeFieldErrorCalibration :
-      ∀ n left right →
-      Set
-    largeFieldGeometricRate :
-      ∀ left right →
-      Set
+d1LiteralFullWilsonSmallLargeTheoremLevel : ProofLevel
+d1LiteralFullWilsonSmallLargeTheoremLevel = machineChecked
 
-open LiteralFullWilsonLargeFieldPayment public
+d1LiteralFullWilsonLargeFieldPaymentLevel : ProofLevel
+d1LiteralFullWilsonLargeFieldPaymentLevel = conditional
 
-record LiteralFullWilsonSmallLargePayment
-    (Test Scale Volume Root J : Set)
-    (source : Set) : Set₁ where
-  field
-    smallFieldSource : Set
-    largeFieldSource :
-      LiteralFullWilsonLargeFieldPayment Test Scale Volume Root J source
-    sameOriginalWilsonSource : Set
-    cutoffUniform : Set
-    volumeUniform : Set
-    commonPhysicalQ : Set
-    fullWilsonClustering : Set
-
-open LiteralFullWilsonSmallLargePayment public
-
--- Existing D1 theorem: once the literal source record is inhabited,
--- the full covariance estimate is derived, not assumed here.
-d1FullWilsonTheoremLevel : ProofLevel
-d1FullWilsonTheoremLevel = machineChecked
-
--- The actual physical source payment remains conditional because the
--- repository must still provide largeFieldErrorCalibration on the
--- original SU(3) Haar carrier.
-d1LiteralLargeFieldPaymentLevel : ProofLevel
-d1LiteralLargeFieldPaymentLevel = conditional
+d1OriginalWilsonUniformQPhysicalLevel : ProofLevel
+d1OriginalWilsonUniformQPhysicalLevel = conditional
 
 ------------------------------------------------------------------------
--- D2: dense-core clustering implies full positive-subgap exclusion.
+-- D2: exact dense-core implication.
 ------------------------------------------------------------------------
 
-d2DenseCoreToFullExclusion :
+d2DenseCoreToFullSpectralExclusion :
   ∀ {CoreVector HilbertVector : Set}
     (dataSet :
       D2.DenseCoreProjectionData CoreVector HilbertVector) →
     D2.UniformDenseCoreClustering dataSet →
     D2.DenseCoreSpectralExclusion dataSet
-d2DenseCoreToFullExclusion =
+d2DenseCoreToFullSpectralExclusion =
   D2.denseLocalClusteringImpliesGap
 
-d2SameHExclusionTheoremLevel : ProofLevel
-d2SameHExclusionTheoremLevel = machineChecked
+d2DenseCoreToFullSpectralExclusionLevel : ProofLevel
+d2DenseCoreToFullSpectralExclusionLevel = machineChecked
 
--- The same-E1 dense-core estimate and continuity of the projection remain
--- physical inputs.  The implication above is fully closed.
-d2SameE1DenseCorePhysicalInputLevel : ProofLevel
-d2SameE1DenseCorePhysicalInputLevel = conditional
+d2SameE1DenseCoreDecayAndContinuityLevel : ProofLevel
+d2SameE1DenseCoreDecayAndContinuityLevel = conditional
 
 ------------------------------------------------------------------------
--- N1: the calibrated continuum lower bound is an exact implication.
+-- N1: exact calibrated implication.
 ------------------------------------------------------------------------
 
-n1RenormalizedContinuumNormLowerBound :
-  (dataSet : N1.PlaquetteOSNoncollapseEstimate) →
-  N1.continuumFloor N1.≤ continuumOSNorm dataSet
 n1RenormalizedContinuumNormLowerBound =
   N1.continuumOSNormAtLeastOneSixtyFourth
 
-n1RenormalizedObservableNonzero :
-  ∀ {Vector : Set}
-    {dataSet : N1.PlaquetteOSNoncollapseEstimate}
-    (reconstruction :
-      N1.ReconstructedPlaquetteVector Vector dataSet) →
-    N1.plaquetteVector reconstruction ≡ N1.zeroVector reconstruction →
-    N1.Empty
 n1RenormalizedObservableNonzero =
   N1.continuumPlaquetteVectorNonzero
 
-n1CalibrationTheoremLevel : ProofLevel
-n1CalibrationTheoremLevel = machineChecked
+n1RenormalizedCalibrationTheoremLevel : ProofLevel
+n1RenormalizedCalibrationTheoremLevel = machineChecked
 
--- The three numerical/source estimates entering the calibration are not
--- inferred from a bare plaquette word.
-n1GaussianInteractionCutoffPhysicalInputLevel : ProofLevel
-n1GaussianInteractionCutoffPhysicalInputLevel = conditional
+n1GaussianInteractionCutoffInputsLevel : ProofLevel
+n1GaussianInteractionCutoffInputsLevel = conditional
 
 ------------------------------------------------------------------------
--- Explicit fail-closed aggregate.
+-- Fail-closed aggregate.
 ------------------------------------------------------------------------
 
 e1D1D2N1SourceNativeCompilerLevel : ProofLevel
