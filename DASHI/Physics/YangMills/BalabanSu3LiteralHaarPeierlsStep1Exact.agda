@@ -251,6 +251,9 @@ literalSU3CharacteristicSplitLevel = machineChecked
 literalSU3NormalizedHaarTailLevel : ProofLevel
 literalSU3NormalizedHaarTailLevel = machineChecked
 
+literalSU3VolumeUniformityLevel : ProofLevel
+literalSU3VolumeUniformityLevel = conditional
+
 literalSU3LocalFPChartLevel : ProofLevel
 literalSU3LocalFPChartLevel = conditional
 
