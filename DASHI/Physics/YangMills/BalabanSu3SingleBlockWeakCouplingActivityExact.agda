@@ -32,6 +32,7 @@ open import DASHI.Physics.YangMills.YMClayPureMathExponentialGeometricExact
   ; weakCouplingThresholdAtFourteen)
 open import DASHI.Physics.YangMills.YMClayPhase2BOriginalWilsonActivityToTraceObstructionExact
   using (natScaleℝ)
+import DASHI.Physics.YangMills.BalabanSu3LiteralHaarPeierlsStep1Exact as Step1
 
 record LocalSU3BlockInputs : Set₁ where
   field
@@ -132,3 +133,16 @@ continuumOSMoscoTransferLevel = conditional
 
 clayYangMillsPromoted : Bool
 clayYangMillsPromoted = false
+
+
+literalSU3PointwisePeierlsStep1Level : ProofLevel
+literalSU3PointwisePeierlsStep1Level =
+  Step1.literalSU3PointwisePeierlsLevel
+
+literalSU3CharacteristicSplitStep1Level : ProofLevel
+literalSU3CharacteristicSplitStep1Level =
+  Step1.literalSU3CharacteristicSplitLevel
+
+literalSU3NormalizedHaarTailStep1Level : ProofLevel
+literalSU3NormalizedHaarTailStep1Level =
+  Step1.literalSU3NormalizedHaarTailLevel
