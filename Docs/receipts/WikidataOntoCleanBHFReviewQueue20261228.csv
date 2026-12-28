@@ -1,0 +1,10 @@
+item,itemLabel,parent,parentLabel,slot,collision,action
+http://www.wikidata.org/entity/Q111286333,place of worship,Q105889895,religious site,roleFrame,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q111286333,place of worship,Q111286345,significant place,unresolved,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q1370598,structure of worship,Q811979,built structure,constitution,orthogonal,proposeSplitCollapsedEntity
+http://www.wikidata.org/entity/Q1370598,structure of worship,Q13226383,facility,unresolved,orthogonal,proposeSplitCollapsedEntity
+http://www.wikidata.org/entity/Q1370598,structure of worship,Q12910132,religious object,roleFrame,orthogonal,proposeSplitCollapsedEntity
+http://www.wikidata.org/entity/Q1370598,structure of worship,Q105889895,religious site,roleFrame,orthogonal,proposeSplitCollapsedEntity
+http://www.wikidata.org/entity/Q24398318,religious building,Q41176,building,constitution,orthogonal,proposeSplitCollapsedEntity
+http://www.wikidata.org/entity/Q24398318,religious building,Q12910132,religious object,roleFrame,orthogonal,proposeSplitCollapsedEntity
+http://www.wikidata.org/entity/Q24398318,religious building,Q1370598,structure of worship,unresolved,orthogonal,proposeSplitCollapsedEntity
