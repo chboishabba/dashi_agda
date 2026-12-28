@@ -14,6 +14,7 @@ module DASHI.Physics.YangMills.YMClaySU3CenterSectorSplitExact where
 -- unless a same-object CentreEmbedding witness is supplied.
 ------------------------------------------------------------------------
 
+open import Agda.Primitive using (Level; _⊔_; lsuc)
 open import Agda.Builtin.Bool using (Bool; true)
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import Agda.Builtin.List using (List; []; _∷_)
@@ -87,9 +88,9 @@ centerSectorAssociative = C3.associative
 ------------------------------------------------------------------------
 
 record LiteralSU3CenterWitness
-    {m c : Agda.Primitive.Level}
+    {m c : Level}
     {Matrix : Set m} {Complex : Set c}
-    (theory : SUN.CertifiedSUNMatrixTheory 3 Matrix Complex) : Set₁ where
+    (theory : SUN.CertifiedSUNMatrixTheory 3 Matrix Complex) : Set (lsuc (m ⊔ c)) where
   field
     centerElement :
       CenterSector → SUN.SUNMatrixElement theory
@@ -108,7 +109,7 @@ record LiteralSU3CenterWitness
 open LiteralSU3CenterWitness public
 
 literalSU3CenterWitnessIsSameObject :
-  ∀ {m c : Agda.Primitive.Level}
+  ∀ {m c : Level}
   {Matrix : Set m} {Complex : Set c}
   {theory : SUN.CertifiedSUNMatrixTheory 3 Matrix Complex}
   (witness : LiteralSU3CenterWitness theory) →
