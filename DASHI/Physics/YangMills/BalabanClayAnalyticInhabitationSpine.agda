@@ -468,3 +468,5 @@ centerSectorWilsonSumLevel =
 centerSectorWilsonKPBoundLevel : ProofLevel
 centerSectorWilsonKPBoundLevel =
   YMClaySU3CenterSectorSplitExact.centerSectorWilsonKPBoundLevel
+
+import DASHI.Physics.YangMills.YMClaySU3GellMann136BindingExact
