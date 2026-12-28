@@ -1,0 +1,33 @@
+name: Wikidata OntoClean P0-P7
+
+on:
+  push:
+    branches:
+      - agent/wikidata-ontoclean-p0-p7-closure-20261228
+  pull_request:
+    paths:
+      - 'DASHI/Ontology/OntoCleanModalSemanticsExact.agda'
+      - 'DASHI/Ontology/WikidataOntoClean*.agda'
+      - 'DASHI/Ontology/WikidataBHFSlotCheckerExact.agda'
+      - 'DASHI/Ontology/WikidataWorkingGroupEverything.agda'
+      - 'DASHI/Core/QueryFactorisationSufficiency.agda'
+      - 'DASHI/Cognition/PNF/WikidataRepairProposal.agda'
+      - 'DASHI/Ontology/WikidataRepairReopeningExact.agda'
+      - 'DASHI/Ontology/WikidataConsumerResidualRefinementExact.agda'
+      - '.github/workflows/wikidata-ontoclean-p0-p7.yml'
+
+jobs:
+  exact-head-agda:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: wenkokke/setup-agda@v2
+        with:
+          agda-version: '2.6.4.3'
+          agda-stdlib-version: '2.1'
+      - name: Check P0-P4 validation
+        run: agda --safe -i . -i DCHoTT-Agda -i vendor/bishop -i cubical -l standard-library DASHI/Ontology/WikidataOntoCleanP0P4Validation.agda
+      - name: Check P5-P7 validation
+        run: agda --safe -i . -i DCHoTT-Agda -i vendor/bishop -i cubical -l standard-library DASHI/Ontology/WikidataOntoCleanP5P7Validation.agda
+      - name: Check aggregate
+        run: agda --safe -i . -i DCHoTT-Agda -i vendor/bishop -i cubical -l standard-library DASHI/Ontology/WikidataWorkingGroupEverything.agda
