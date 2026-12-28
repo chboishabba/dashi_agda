@@ -497,7 +497,7 @@ sumDoubles (x ∷ xs)
 
 lengthConcatMapLocal :
   ∀ {A B : Set} (f : A → List B) (xs : List A) →
-  lengthLocal (concatMapLocal f xs) ≡ sumNat (map (λ x → length (f x)) xs)
+  lengthLocal (concatMapLocal f xs) ≡ sumNat (map (λ x → lengthLocal (f x)) xs)
 lengthConcatMapLocal f [] = refl
 lengthConcatMapLocal f (x ∷ xs)
   rewrite lengthAppendLocal (f x) (concatMapLocal f xs)
