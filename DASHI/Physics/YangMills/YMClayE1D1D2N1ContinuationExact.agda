@@ -51,6 +51,50 @@ record E1OriginalContinuumSystem : Set₁ where
 open E1OriginalContinuumSystem public
 
 ------------------------------------------------------------------------
+-- Reuse the actual changing-carrier E1 family.
+--
+-- This adapter consumes the existing family field
+-- originalWilsonConverges; it does not manufacture convergence.
+------------------------------------------------------------------------
+
+import DASHI.Physics.YangMills.YMClayE1VariableCutoffCylinderLimitExact as E1
+
+record E1SelectedConvergenceAdapter
+    {Configuration Measure Observable Scalar : Set}
+    (realization :
+      E1.CylinderRealization Configuration Observable Scalar)
+    (laws : E1.SelectedScalarConvergence Scalar)
+    (family :
+      E1.ActualVariableCutoffCylinderFamily
+        Configuration Measure Observable Scalar realization laws) : Set₁ where
+  field
+    selectedOriginalConvergence :
+      ∀ observable →
+      E1.Converges laws
+        (λ n → E1.finiteExpectation family n observable)
+        (E1.continuumExpectation family observable)
+
+open E1SelectedConvergenceAdapter public
+
+e1SelectedConvergenceFromOriginalFamily :
+    ∀ {Configuration Measure Observable Scalar : Set}
+      {realization :
+        E1.CylinderRealization Configuration Observable Scalar}
+      {laws : E1.SelectedScalarConvergence Scalar}
+      (family :
+        E1.ActualVariableCutoffCylinderFamily
+          Configuration Measure Observable Scalar realization laws) →
+    E1SelectedConvergenceAdapter realization laws family
+e1SelectedConvergenceFromOriginalFamily family =
+  record
+    { selectedOriginalConvergence =
+        E1.originalWilsonConverges family
+    }
+
+e1SelectedConvergenceCompilerLevel : ProofLevel
+e1SelectedConvergenceCompilerLevel = machineChecked
+
+------------------------------------------------------------------------
 -- D1: the retained residual is attached to the same E1 source.
 ------------------------------------------------------------------------
 
