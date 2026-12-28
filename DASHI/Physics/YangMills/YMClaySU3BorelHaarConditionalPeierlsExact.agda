@@ -1196,6 +1196,206 @@ module Phase2BBorelConditionalConsumer
       ; rhoBelowTraceKPThreshold = ≤ℝ-refl
       }
 
+  private
+    divCrossLeFromPositiveRatioLaws :
+      (rLaws : Borel.PositiveRatioLaws) →
+      ∀ {x y z : ℝ} →
+      0ℝ <ℝ y → 0ℝ <ℝ z →
+      (x *ℝ z) ≤ℝ y →
+      (x /ℝ y) ≤ℝ (1ℝ /ℝ z)
+    divCrossLeFromPositiveRatioLaws rLaws {x} {y} {z} yPos zPos xz≤y =
+      let
+        yzPos = Borel.mulPositive rLaws yPos zPos
+        zyPos = Borel.mulPositive rLaws zPos yPos
+        step1 : (x /ℝ y) ≡ ((z *ℝ x) /ℝ (z *ℝ y))
+        step1 = sym (Borel.divPositiveCancelLeft rLaws zPos)
+        zx≤y1 : (z *ℝ x) ≤ℝ (y *ℝ 1ℝ)
+        zx≤y1 = subst (_≤ℝ (y *ℝ 1ℝ)) (*-comm x z) (subst ((x *ℝ z) ≤ℝ_) (sym (mulOneʳ y)) xz≤y)
+        step2 : ((z *ℝ x) /ℝ (z *ℝ y)) ≤ℝ ((y *ℝ 1ℝ) /ℝ (z *ℝ y))
+        step2 = Borel.divMonoLeft rLaws zyPos zx≤y1
+        step3 : ((y *ℝ 1ℝ) /ℝ (z *ℝ y)) ≡ (1ℝ /ℝ z)
+        step3 =
+          trans
+            (cong ((y *ℝ 1ℝ) /ℝ_) (*-comm z y))
+            (Borel.divPositiveCancelLeft rLaws yPos)
+      in
+      subst (_≤ℝ (1ℝ /ℝ z)) (sym step1) (subst (((z *ℝ x) /ℝ (z *ℝ y)) ≤ℝ_) step3 step2)
+
+    expNatScaleIsPower :
+      ∀ (m : Nat) (x : ℝ) →
+      PureMath.exp e (Phase2BObs.natScaleℝ m x)
+      ≡ Phase2BObs.realPower (PureMath.exp e x) m
+    expNatScaleIsPower zero x = PureMath.expZero e
+    expNatScaleIsPower (suc m) x =
+      trans
+        (PureMath.expAdd e x (Phase2BObs.natScaleℝ m x))
+        (cong (PureMath.exp e x *ℝ_) (expNatScaleIsPower m x))
+
+    expNegAddInv : ∀ x → (PureMath.exp e (-ℝ x) *ℝ PureMath.exp e x) ≡ 1ℝ
+    expNegAddInv x =
+      trans (sym (PureMath.expAdd e (-ℝ x) x))
+        (trans (cong (PureMath.exp e) (trans (+-comm (-ℝ x) x) (addInvRightℝ x)))
+          (PureMath.expZero e))
+
+  record StrengthenedLogThresholdInputs
+      {laws : Borel.BorelHaarProductLaws}
+      {epsilon : ℝ}
+      {inside : List (Torus.PositiveBond (suc n))}
+      {U_ext : Weak.Links}
+      (d : Borel.BorelConditionalBlockPeierlsData laws n beta epsilon inside U_ext) : Set₁ where
+    field
+      cPow logBeta logFactor : ℝ
+      cPowNonneg : 0ℝ ≤ℝ cPow
+      betaNonneg : 0ℝ ≤ℝ beta
+      expLogBeta : PureMath.exp e logBeta ≡ beta
+      expLogFactorScale :
+        (PureMath.exp e logFactor *ℝ cPow) ≡ Phase2BObs.natScaleℝ 16000 1ℝ
+      ballMassPolyLower :
+        cPow ≤ℝ (Borel.ballMass d *ℝ Phase2BObs.realPower beta (Agda.Builtin.Nat._*_ 4 (length inside)))
+      strengthenedLogThreshold :
+        (Borel.ballActionBound d
+         +ℝ (Phase2BObs.natScaleℝ (Agda.Builtin.Nat._*_ 4 (length inside)) logBeta +ℝ logFactor))
+        ≤ℝ (beta *ℝ epsilon)
+
+  open StrengthenedLogThresholdInputs public
+
+  strengthenedThresholdFromLogBound :
+    ∀ {laws epsilon inside U_ext}
+      (rLaws : Borel.PositiveRatioLaws)
+      (d : Borel.BorelConditionalBlockPeierlsData laws n beta epsilon inside U_ext) →
+    0ℝ <ℝ Phase2BObs.natScaleℝ 16000 1ℝ →
+    StrengthenedLogThresholdInputs d →
+    StrengthenedBorelWeakCouplingThreshold d
+  strengthenedThresholdFromLogBound {inside = inside} rLaws d pos16000 inp =
+    record
+      { ratioBelowOneOver16000 =
+          divCrossLeFromPositiveRatioLaws rLaws ballWtPos pos16000 crossBound
+      }
+    where
+    k = length inside
+    S = Borel.ballActionBound d
+    L4k = Phase2BObs.natScaleℝ (Agda.Builtin.Nat._*_ 4 k) (logBeta inp)
+    LF = logFactor inp
+    rhs = S +ℝ (L4k +ℝ LF)
+
+    ballWt = Borel.ballMass d *ℝ PureMath.exp e (-ℝ S)
+    ballWtPos =
+      Borel.mulPositive rLaws (Borel.ballMassPositive d)
+        (PureMath.expPositive e (-ℝ S))
+
+    expBeta4k : PureMath.exp e L4k ≡ Phase2BObs.realPower beta (Agda.Builtin.Nat._*_ 4 k)
+    expBeta4k =
+      trans
+        (expNatScaleIsPower (Agda.Builtin.Nat._*_ 4 k) (logBeta inp))
+        (cong (λ b → Phase2BObs.realPower b (Agda.Builtin.Nat._*_ 4 k)) (expLogBeta inp))
+
+    expNegRhsSplit :
+      PureMath.exp e (-ℝ rhs)
+      ≡ PureMath.exp e (-ℝ S) *ℝ (PureMath.exp e (-ℝ L4k) *ℝ PureMath.exp e (-ℝ LF))
+    expNegRhsSplit =
+      trans
+        (cong (PureMath.exp e) (negℝ-add S (L4k +ℝ LF)))
+        (trans
+          (PureMath.expAdd e (-ℝ S) (-ℝ (L4k +ℝ LF)))
+          (cong (PureMath.exp e (-ℝ S) *ℝ_)
+            (trans
+              (cong (PureMath.exp e) (negℝ-add L4k LF))
+              (PureMath.expAdd e (-ℝ L4k) (-ℝ LF)))))
+
+    cancelFactor :
+      (PureMath.exp e (-ℝ LF) *ℝ (PureMath.exp e LF *ℝ cPow inp)) ≡ cPow inp
+    cancelFactor =
+      trans
+        (sym (*-assoc (PureMath.exp e (-ℝ LF)) (PureMath.exp e LF) (cPow inp)))
+        (trans
+          (cong (_*ℝ cPow inp) (expNegAddInv LF))
+          (mulOneˡ (cPow inp)))
+
+    cancelBeta4k :
+      (PureMath.exp e (-ℝ L4k) *ℝ (Borel.ballMass d *ℝ Phase2BObs.realPower beta (Agda.Builtin.Nat._*_ 4 k)))
+      ≡ Borel.ballMass d
+    cancelBeta4k =
+      trans
+        (cong (λ p → PureMath.exp e (-ℝ L4k) *ℝ (Borel.ballMass d *ℝ p)) (sym expBeta4k))
+        (trans
+          (cong (PureMath.exp e (-ℝ L4k) *ℝ_) (*-comm (Borel.ballMass d) (PureMath.exp e L4k)))
+          (trans
+            (sym (*-assoc (PureMath.exp e (-ℝ L4k)) (PureMath.exp e L4k) (Borel.ballMass d)))
+            (trans
+              (cong (_*ℝ Borel.ballMass d) (expNegAddInv L4k))
+              (mulOneˡ (Borel.ballMass d)))))
+
+    stepAntitone :
+      (PureMath.exp e (-ℝ (beta *ℝ _)) *ℝ Phase2BObs.natScaleℝ 16000 1ℝ)
+      ≤ℝ (PureMath.exp e (-ℝ rhs) *ℝ (PureMath.exp e LF *ℝ cPow inp))
+    stepAntitone =
+      subst
+        (λ s → (PureMath.exp e (-ℝ (beta *ℝ _)) *ℝ Phase2BObs.natScaleℝ 16000 1ℝ) ≤ℝ (PureMath.exp e (-ℝ rhs) *ℝ s))
+        (sym (expLogFactorScale inp))
+        (mulMonotoneNonnegative
+          (strictToNonnegative (PureMath.expPositive e (-ℝ (beta *ℝ _))))
+          (PureMath.expNegativeAntitone e (strengthenedLogThreshold inp))
+          (strictToNonnegative pos16000)
+          ≤ℝ-refl)
+
+    stepFactor :
+      (PureMath.exp e (-ℝ rhs) *ℝ (PureMath.exp e LF *ℝ cPow inp))
+      ≡ (PureMath.exp e (-ℝ S) *ℝ (PureMath.exp e (-ℝ L4k) *ℝ cPow inp))
+    stepFactor =
+      trans
+        (cong (_*ℝ (PureMath.exp e LF *ℝ cPow inp)) expNegRhsSplit)
+        (trans
+          (*-assoc (PureMath.exp e (-ℝ S)) (PureMath.exp e (-ℝ L4k) *ℝ PureMath.exp e (-ℝ LF)) (PureMath.exp e LF *ℝ cPow inp))
+          (cong (PureMath.exp e (-ℝ S) *ℝ_)
+            (trans
+              (*-assoc (PureMath.exp e (-ℝ L4k)) (PureMath.exp e (-ℝ LF)) (PureMath.exp e LF *ℝ cPow inp))
+              (cong (PureMath.exp e (-ℝ L4k) *ℝ_) cancelFactor))))
+
+    stepBall :
+      (PureMath.exp e (-ℝ S) *ℝ (PureMath.exp e (-ℝ L4k) *ℝ cPow inp))
+      ≤ℝ ballWt
+    stepBall =
+      subst
+        (λ rhsWt → (PureMath.exp e (-ℝ S) *ℝ (PureMath.exp e (-ℝ L4k) *ℝ cPow inp)) ≤ℝ rhsWt)
+        (*-comm (PureMath.exp e (-ℝ S)) (Borel.ballMass d))
+        (mulMonotoneNonnegative
+          (strictToNonnegative (PureMath.expPositive e (-ℝ S)))
+          ≤ℝ-refl
+          (mulNonnegative
+            (strictToNonnegative (PureMath.expPositive e (-ℝ L4k)))
+            (cPowNonneg inp))
+          (subst
+            (λ z → (PureMath.exp e (-ℝ L4k) *ℝ cPow inp) ≤ℝ z)
+            cancelBeta4k
+            (mulMonotoneNonnegative
+              (strictToNonnegative (PureMath.expPositive e (-ℝ L4k)))
+              ≤ℝ-refl
+              (cPowNonneg inp)
+              (ballMassPolyLower inp))))
+
+    crossBound :
+      (PureMath.exp e (-ℝ (beta *ℝ _)) *ℝ Phase2BObs.natScaleℝ 16000 1ℝ)
+      ≤ℝ ballWt
+    crossBound =
+      ≤ℝ-trans
+        (subst ((PureMath.exp e (-ℝ (beta *ℝ _)) *ℝ Phase2BObs.natScaleℝ 16000 1ℝ) ≤ℝ_)
+          stepFactor
+          stepAntitone)
+        stepBall
+
+  borelConditionalRhoTransportFromLogBound :
+    Phase2BObs.natScaleℝ Entropy.eight (1ℝ /ℝ Phase2BObs.natScaleℝ 16000 1ℝ)
+      ≤ℝ Weak.oneOver2000 →
+    ∀ {lawsBorel epsilon inside U_ext}
+      (rLaws : Borel.PositiveRatioLaws)
+      (d : Borel.BorelConditionalBlockPeierlsData lawsBorel n beta epsilon inside U_ext) →
+    0ℝ <ℝ Phase2BObs.natScaleℝ 16000 1ℝ →
+    StrengthenedLogThresholdInputs d →
+    Weak.ConcreteSU3ConditionedRhoTransport epsilon Weak.oneOver2000
+  borelConditionalRhoTransportFromLogBound eightLe2000 rLaws d pos16000 inp =
+    borelConditionalRhoTransport eightLe2000 rLaws d
+      (strengthenedThresholdFromLogBound rLaws d pos16000 inp)
+
 ------------------------------------------------------------------------
 -- 5. Exact Obstructions on the Literal SU(3) Carrier (Zero Postulates)
 ------------------------------------------------------------------------
@@ -1394,6 +1594,42 @@ frustratedZ3ExteriorActionGap =
   subst (_< FrustratedZ3ExteriorCounterexample.incidentZ3Deficit 0 id3)
     (ℚP.+-identityʳ ((+ 3) / 2))
     (ℚP.+-mono-≤-< (ℚP.≤-refl {(+ 3) / 2}) (ℚP.positive⁻¹ ((+ 6) / 1)))
+
+-- Small-field exterior contrast on the same L = 3 carrier:
+-- when every exterior link is flat `id3` (avoiding `frustratedExterior`),
+-- `id3` has strictly lower incident action (0) than `omega1` (9),
+-- reversing `frustratedZ3ExteriorActionGap`.
+module FlatZ3ExteriorContrast where
+  open FrustratedZ3ExteriorCounterexample 0
+
+  flatSingleBond : Z3Center → Bond.PeriodicBondField nPred Z3Center
+  flatSingleBond u b with LocalExt.bondEqBool {n = nPred} b b₀
+  ... | true = u
+  ... | false = id3
+
+  flatIncidentZ3Deficit : Z3Center → ℚ
+  flatIncidentZ3Deficit u =
+    Sums.sumRational (LocalExt.incidentCandidatePlaquettes b₀)
+      (λ p → z3PlaquetteDeficit
+        (Bond.plaquetteHolonomyFromBonds
+          (z3TrivialRealization nPred (flatSingleBond u)) p))
+
+flatZ3AtL3IncidentAtId :
+  FlatZ3ExteriorContrast.flatIncidentZ3Deficit id3 ≡ 0ℚ
+flatZ3AtL3IncidentAtId = refl
+
+flatZ3AtL3IncidentAtOmega1 :
+  FlatZ3ExteriorContrast.flatIncidentZ3Deficit omega1 ≡ (+ 9) / 1
+flatZ3AtL3IncidentAtOmega1 = refl
+
+flatZ3ExteriorActionGap :
+  FlatZ3ExteriorContrast.flatIncidentZ3Deficit id3
+  < FlatZ3ExteriorContrast.flatIncidentZ3Deficit omega1
+flatZ3ExteriorActionGap =
+  subst (_< FlatZ3ExteriorContrast.flatIncidentZ3Deficit omega1)
+    (sym flatZ3AtL3IncidentAtId)
+    (subst (0ℚ <_) (sym flatZ3AtL3IncidentAtOmega1)
+      (ℚP.positive⁻¹ ((+ 9) / 1)))
 
 -- Obstruction 2: `beta * epsilon = 14` is insufficient against a polynomial
 -- Haar-ball volume denominator `ballMass <= c / beta4` (for SU(3), `beta^4`)
