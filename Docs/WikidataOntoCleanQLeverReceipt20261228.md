@@ -70,3 +70,23 @@ The Agda representation is `QLeverReceipt` in
 `DASHI/Ontology/WikidataOntoCleanFullClosureExact.agda`.
 
 The short-link query and the export query are recorded separately: the former is the supplied discovery query, while the latter is the deterministic triple snapshot hashed into P7.
+
+
+## Reproduction script
+
+The repository now includes:
+
+`Tools/WikidataOntoCleanQLeverReceipt20261228.py`
+
+Run:
+
+```sh
+python3 Tools/WikidataOntoCleanQLeverReceipt20261228.py \
+  --output /tmp/wikidata-ontoclean-qlever.csv \
+  --require-recorded-hash
+sha256sum /tmp/wikidata-ontoclean-qlever.csv
+```
+
+The script contains the exact Query 4 text, endpoint, recorded query digest,
+recorded export digest, and expected 17-row count. It fails closed if the live
+result no longer matches the pinned receipt.
