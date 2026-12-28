@@ -182,8 +182,10 @@ weakCouplingThresholdAtFourteen laws e arith =
         (λ q → natScaleℝ 16384 1ℝ ≤ℝ q)
         (sym (e .expNatPower 14))
         (laws .powerMonotoneNonnegative
-          (strictToNonnegative
-            (positiveAddRight {a = 0ℝ} zeroLtOne))
+          (≤ℝ-trans
+            (strictToNonnegative zeroLtOne)
+            (strictToNonnegative
+              (positiveAddRight {a = 1ℝ} zeroLtOne)))
           expOneLower
           14)
 
