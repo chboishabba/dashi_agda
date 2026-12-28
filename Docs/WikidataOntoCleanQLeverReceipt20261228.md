@@ -116,3 +116,24 @@ same SPARQL query. The committed script was executed against the endpoint and
 returned the pinned export SHA and 17 rows; the query digest above is now the
 digest of the exact query string embedded in the script. The export digest is
 unchanged.
+
+
+## Executed batch receipt
+
+The committed batch runner was executed against the 17-row export whose SHA is
+`1b4cf8506aae18f7327d4b4de42a53f3451dd157afadc893a729e2afd0e18e07`.
+
+| Measure | Result |
+| --- | ---: |
+| Input rows | 17 |
+| P279 edges before projection | 9 |
+| Constitution edges retained by the explicit lookup | 2 |
+| Residual edges | 7 |
+| Collision items | 2 |
+| Review rows | 9 |
+| Wikidata edits permitted | false |
+
+The generated summary and proposal-only review queue are committed at
+`Docs/receipts/WikidataOntoCleanBHFBatchReceipt20261228.json` and
+`Docs/receipts/WikidataOntoCleanBHFReviewQueue20261228.csv`.
+These are finite pilot outputs, not global Wikidata claims.
