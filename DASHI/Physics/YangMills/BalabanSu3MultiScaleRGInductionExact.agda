@@ -111,13 +111,13 @@ allScalesRhoCeiling data n =
 -- The recurrence is exposed at every finite scale.  The separate
 -- delta-beta field is intentionally retained in DyadicRGScaleStep rather
 -- than erased by this harness.
-finiteScaleBetaRecurrence : Set
+finiteScaleBetaRecurrence : Set₁
 finiteScaleBetaRecurrence = Set
 
-finiteScaleActivityBound : Set
+finiteScaleActivityBound : Set₁
 finiteScaleActivityBound = Set
 
-finiteScaleKPBound : Set
+finiteScaleKPBound : Set₁
 finiteScaleKPBound = Set
 
 finiteDyadicRGInductionLevel : ProofLevel
