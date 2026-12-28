@@ -6,13 +6,14 @@ module DASHI.Ontology.WikidataOntoCleanP0P4Validation where
 ------------------------------------------------------------------------
 
 open import DASHI.Ontology.WikidataOntoCleanFullClosureExact
+import DASHI.Ontology.OntoCleanModalSemanticsExact as Modal
 
 p0IdentityNotationRegression :
-  carrier plusIPlusO ≡ carrier plusIPlusO
+  carrier plusIPlusO ≡ Modal.plusI
 p0IdentityNotationRegression = refl
 
 p0SupplierNotationRegression :
-  supplier plusIPlusO ≡ supplier plusIPlusO
+  supplier plusIPlusO ≡ Modal.plusO
 p0SupplierNotationRegression = refl
 
 p1AnnotationAuthorityRegression :
