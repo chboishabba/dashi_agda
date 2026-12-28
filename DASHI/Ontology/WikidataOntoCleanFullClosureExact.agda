@@ -376,7 +376,10 @@ roleProjectionFailure :
     roleQuery
     → ⊥
 roleProjectionFailure candidate =
-  roleAnswersDistinct (Factor.factorisation candidate rightState)
+  roleAnswersDistinct
+    (trans
+      (Factor.factorisation candidate rightState)
+      (sym (Factor.factorisation candidate leftState)))
   where
     roleAnswersDistinct :
       rightRoleAnswer ≡ leftRoleAnswer → ⊥
