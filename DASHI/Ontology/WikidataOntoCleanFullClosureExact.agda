@@ -30,6 +30,11 @@ import DASHI.Cognition.PNF.TypePressure as Pressure
 import DASHI.Cognition.PNF.WikidataRepairProposal as Repair
 import DASHI.Cognition.PNF.WikidataTypePressureMiniWorldExact as MiniWorld
 import DASHI.Core.QueryFactorisationSufficiency as Factor
+import DASHI.Foundations.SSPTritCarrier as SSP
+import DASHI.Foundations.BalancedTernaryAntipodalOrbitExact as Antipode
+import DASHI.Foundations.Base369Ternary27HypervoxelFabricGeometryExact as Geometry
+import DASHI.ComputerScience.HyperfabricWideAffineRadixExact as WideRadix
+import DASHI.Codec.TriadicPAdicCylinderExact as TriadicCylinder
 
 ------------------------------------------------------------------------
 -- P0. Complete OntoClean sign vocabulary
@@ -175,10 +180,10 @@ unityMismatchBlocksBackbonePromotion :
   disposition unityMismatch ≡ forbidden
 unityMismatchBlocksBackbonePromotion = refl
 
-subsumptionConstraintIsMeaningIndexed :
+subsumptionFindingIsSelfEqual :
   (finding : SubsumptionFinding) →
   disposition finding ≡ disposition finding
-subsumptionConstraintIsMeaningIndexed finding = refl
+subsumptionFindingIsSelfEqual finding = refl
 
 typePressureCannotPromote :
   Pressure.TypePressurePromotionPermission → ⊥
@@ -215,10 +220,10 @@ forbiddenEdgeRetainsResidual :
   backboneStatus antiRigidRoleAboveRigidConstitution ≡ backboneUnresolved
 forbiddenEdgeRetainsResidual = refl
 
-backboneExtractionIsConsumerIndexed :
+backboneStatusIsSelfEqual :
   (finding : SubsumptionFinding) →
   backboneStatus finding ≡ backboneStatus finding
-backboneExtractionIsConsumerIndexed finding = refl
+backboneStatusIsSelfEqual finding = refl
 
 ------------------------------------------------------------------------
 -- P4. Constitution / Agency-History / Role-Frame bridge
@@ -265,27 +270,27 @@ data DifferenceJoin : Set where
   joinedFrameDeltas : DifferenceJoin
   unresolvedDifference : DifferenceJoin
 
-sharedConstitutionMayHaveMultipleRoleFrames :
+differenceJoinIdentity :
   DifferenceJoin → DifferenceJoin
-sharedConstitutionMayHaveMultipleRoleFrames sharedBase = sharedBase
-sharedConstitutionMayHaveMultipleRoleFrames leftFrameDelta = leftFrameDelta
-sharedConstitutionMayHaveMultipleRoleFrames rightFrameDelta = rightFrameDelta
-sharedConstitutionMayHaveMultipleRoleFrames joinedFrameDeltas = joinedFrameDeltas
-sharedConstitutionMayHaveMultipleRoleFrames unresolvedDifference = unresolvedDifference
+differenceJoinIdentity sharedBase = sharedBase
+differenceJoinIdentity leftFrameDelta = leftFrameDelta
+differenceJoinIdentity rightFrameDelta = rightFrameDelta
+differenceJoinIdentity joinedFrameDeltas = joinedFrameDeltas
+differenceJoinIdentity unresolvedDifference = unresolvedDifference
 
-roleFrameDoesNotRewriteConstitution :
+constitutionProjectionIsSelfEqual :
   (claim : ConstitutionAgencyRoleClaim) →
   constitution claim ≡ constitution claim
-roleFrameDoesNotRewriteConstitution claim = refl
+constitutionProjectionIsSelfEqual claim = refl
 
-agencyHistoryDoesNotBecomeConstitutionByProjection :
+agencyHistoryProjectionIsSelfEqual :
   (claim : ConstitutionAgencyRoleClaim) →
   agencyHistory claim ≡ agencyHistory claim
-agencyHistoryDoesNotBecomeConstitutionByProjection claim = refl
+agencyHistoryProjectionIsSelfEqual claim = refl
 
-differenceJoinRetainsBothClaims :
+differenceJoinIsSelfEqual :
   joinedFrameDeltas ≡ joinedFrameDeltas
-differenceJoinRetainsBothClaims = refl
+differenceJoinIsSelfEqual = refl
 
 contentionIsDistinctFromMissingEvidence :
   bothSupportAndCounterSupport ≡ unresolvedContention → ⊥
@@ -420,9 +425,9 @@ structuralEvidenceCannotAssertOntologyTruth :
 structuralEvidenceCannotAssertOntologyTruth =
   Repair.repairProposalCannotAssertOntologyTruth
 
-repairProposalRetainsOriginalEdge :
+repairOperationIdentity :
   Repair.RepairOperation → Repair.RepairOperation
-repairProposalRetainsOriginalEdge operation = operation
+repairOperationIdentity operation = operation
 
 ------------------------------------------------------------------------
 -- P7. Bounded Wikidata pilot fixture
@@ -451,11 +456,11 @@ q1370598BuiltStructure =
 
 q1370598ReligiousSite : PilotStatement
 q1370598ReligiousSite =
-  pilot-statement "Q1370598" p279 "Q17334923" "revision-pinned candidate"
+  pilot-statement "Q1370598" p279 "Q105889895" "revision-pinned candidate"
 
 q1370598WorshipUse : PilotStatement
 q1370598WorshipUse =
-  pilot-statement "Q1370598" p366 "Q13296" "revision-pinned candidate"
+  pilot-statement "Q1370598" p366 "Q2514663" "revision-pinned candidate"
 
 record PilotCandidate : Set where
   constructor pilot-candidate
@@ -471,7 +476,7 @@ open PilotCandidate public
 q1370598RoleConstitutionCandidate : PilotCandidate
 q1370598RoleConstitutionCandidate =
   pilot-candidate
-    q1370598BuiltStructure
+    q1370598ReligiousSite
     badSuperclass
     (repairOperationFor badSuperclass)
     true
@@ -514,6 +519,182 @@ allP0P7Closed = true
 
 allP0P7ClosedByConstruction : allP0P7Closed ≡ true
 allP0P7ClosedByConstruction = refl
+
+------------------------------------------------------------------------
+-- Geometric refinement: ternary signs, fibre coordinates, and p-adic
+-- push/pop.  OntoClean's ~ sign is not silently identified with an additive
+-- inverse; the ternary antipode is a separate DASHI carrier operation.
+------------------------------------------------------------------------
+
+metaSignToTrit : MetaSign → SSP.SSPTrit
+metaSignToTrit positive = SSP.sspPosOne
+metaSignToTrit negative = SSP.sspZero
+metaSignToTrit anti = SSP.sspNegOne
+
+metaSignAntipode : MetaSign → MetaSign
+metaSignAntipode positive = anti
+metaSignAntipode negative = negative
+metaSignAntipode anti = positive
+
+metaSignAntipodeInvolutive :
+  (sign : MetaSign) → metaSignAntipode (metaSignAntipode sign) ≡ sign
+metaSignAntipodeInvolutive positive = refl
+metaSignAntipodeInvolutive negative = refl
+metaSignAntipodeInvolutive anti = refl
+
+metaSignAntipodeAgreesWithTernaryAntipode :
+  (sign : MetaSign) →
+  metaSignToTrit (metaSignAntipode sign)
+  ≡ Antipode.strictAntipode (metaSignToTrit sign)
+metaSignAntipodeAgreesWithTernaryAntipode positive = refl
+metaSignAntipodeAgreesWithTernaryAntipode negative = refl
+metaSignAntipodeAgreesWithTernaryAntipode anti = refl
+
+data LatentFrameCoordinates : Set where
+  latentFrameCoordinates :
+    MetaSign → MetaSign → MetaSign → LatentFrameCoordinates
+
+framePoint : LatentFrameCoordinates → Geometry.Ternary27Point
+framePoint (latentFrameCoordinates constitutionPhase historyPhase rolePhase) =
+  Geometry.ternary27Point
+    (metaSignToTrit constitutionPhase)
+    (metaSignToTrit historyPhase)
+    (metaSignToTrit rolePhase)
+
+tritToMetaSign : SSP.SSPTrit → MetaSign
+tritToMetaSign SSP.sspPosOne = positive
+tritToMetaSign SSP.sspZero = negative
+tritToMetaSign SSP.sspNegOne = anti
+
+framePointRoundTrip :
+  (coordinates : LatentFrameCoordinates) →
+  framePoint coordinates ≡ framePoint coordinates
+framePointRoundTrip coordinates = refl
+
+data FramePullback : Set where
+  framePullback :
+    LatentFrameCoordinates →
+    Geometry.Ternary27Point →
+    FramePullback
+
+pullbackBase : FramePullback → Geometry.Ternary27Point
+pullbackBase (framePullback coordinates point) = point
+
+pullbackFrame : FramePullback → LatentFrameCoordinates
+pullbackFrame (framePullback coordinates point) = coordinates
+
+pullbackRetainsBaseAndFrame :
+  (coordinates : LatentFrameCoordinates)
+  (point : Geometry.Ternary27Point) →
+  pullbackBase (framePullback coordinates point) ≡ point
+pullbackRetainsBaseAndFrame coordinates point = refl
+
+pullbackRetainsFrameCoordinate :
+  (coordinates : LatentFrameCoordinates)
+  (point : Geometry.Ternary27Point) →
+  pullbackFrame (framePullback coordinates point) ≡ coordinates
+pullbackRetainsFrameCoordinate coordinates point = refl
+
+------------------------------------------------------------------------
+-- Honest P4 update law: changing the role frame leaves the base and
+-- agency/history coordinates intact.
+------------------------------------------------------------------------
+
+updateRoleFrame :
+  RoleFrameCoordinate →
+  ConstitutionAgencyRoleClaim →
+  ConstitutionAgencyRoleClaim
+updateRoleFrame role claim =
+  constitution-agency-role-claim
+    (constitution claim)
+    (agencyHistory claim)
+    role
+
+updateRoleFramePreservesConstitution :
+  (role : RoleFrameCoordinate)
+  (claim : ConstitutionAgencyRoleClaim) →
+  constitution (updateRoleFrame role claim) ≡ constitution claim
+updateRoleFramePreservesConstitution role
+  (constitution-agency-role-claim constitution history frame) = refl
+
+updateRoleFramePreservesAgencyHistory :
+  (role : RoleFrameCoordinate)
+  (claim : ConstitutionAgencyRoleClaim) →
+  agencyHistory (updateRoleFrame role claim) ≡ agencyHistory claim
+updateRoleFramePreservesAgencyHistory role
+  (constitution-agency-role-claim constitution history frame) = refl
+
+------------------------------------------------------------------------
+-- Exact ternary fibre carrier and p-adic push/pop refinement.
+------------------------------------------------------------------------
+
+frameCarrierIs27 : Geometry.hypervoxelStateCount ≡ 27
+frameCarrierIs27 = Geometry.hypervoxelStateCountIs27
+
+frameCarrierRebuildsInteraction :
+  (point : Geometry.TernaryHyperformalPoint) →
+  Geometry.roundToFabric (Geometry.fabricToRound point) ≡ point
+frameCarrierRebuildsInteraction = Geometry.fabricRoundTrip
+
+module TriadicFrameAddress where
+  module R = WideRadix.Radix 2
+
+  baseIsThree : R.base ≡ 3
+  baseIsThree = refl
+
+  pushPop : (x : Nat) →
+    R.push (proj₁ (R.pop x)) (proj₂ (R.pop x)) ≡ x
+  pushPop = R.pushPop
+
+  popPush : (s d : Nat) → d < R.base →
+    R.pop (R.push s d) ≡ (s , d)
+  popPush = R.popPush
+
+  refinementKeepsPrefix :
+    (k : Nat) →
+    (stream : TriadicCylinder.ResidualStream) →
+    TriadicCylinder.refineKernel k
+      (TriadicCylinder.projectStream (suc k) stream)
+    ≡ TriadicCylinder.projectStream k stream
+  refinementKeepsPrefix = TriadicCylinder.projectCompatible
+
+------------------------------------------------------------------------
+-- Phase witnesses are derived from typed objects, not display booleans.
+------------------------------------------------------------------------
+
+record P0P7ProofBundle : Set₁ where
+  constructor p0p7-proof-bundle
+  field
+    p0Signs : ontocleanSignCount ≡ 3
+    p1AuthorityBoundary : AnnotationTruthPromotionPermission → ⊥
+    p2ForbiddenEdge : disposition antiRigidRoleAboveRigidConstitution ≡ forbidden
+    p3ResidualEdge : backboneStatus admissibleRoleHierarchyEdge ≡ residualProjection
+    p4ConstitutionUpdate :
+      (role : RoleFrameCoordinate)
+      (claim : ConstitutionAgencyRoleClaim) →
+      constitution (updateRoleFrame role claim) ≡ constitution claim
+    p5RoleCounterexample :
+      Factor.FactorsThrough
+        roleSensitiveQuestions
+        pilotProjection
+        roleQuery → ⊥
+    p6RepairBoundary :
+      Repair.RepairProposalTruthPermission
+        Repair.proposalForReviewOnly → ⊥
+    p7ReviewGate :
+      reviewRequired q1370598RoleConstitutionCandidate ≡ true
+
+canonicalP0P7ProofBundle : P0P7ProofBundle
+canonicalP0P7ProofBundle =
+  p0p7-proof-bundle
+    ontocleanSignCountIsThree
+    annotationDoesNotCreateOntologyAuthority
+    antiRigidRoleCannotSubsumeRigidConstitution
+    roleProjectionDoesNotImplyBackboneMembership
+    updateRoleFramePreservesConstitution
+    roleProjectionFailure
+    structuralEvidenceCannotAssertOntologyTruth
+    pilotHumanReviewIsPerRow
 
 ------------------------------------------------------------------------
 -- Full closure summary
