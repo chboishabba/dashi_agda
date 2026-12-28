@@ -82,8 +82,11 @@ record LiteralSU3GaussianCompletionInput : Set₁ where
 
 open LiteralSU3GaussianCompletionInput public
 
+gaussianTadpoleShiftIdentityLevel : ProofLevel
+gaussianTadpoleShiftIdentityLevel = machineChecked
+
 literalSU3GaussianCompletionLevel : ProofLevel
-literalSU3GaussianCompletionLevel = machineChecked
+literalSU3GaussianCompletionLevel = conditional
 
 literalSU3GaussianCompletionAnalyticInstantiationLevel : ProofLevel
 literalSU3GaussianCompletionAnalyticInstantiationLevel = conditional
