@@ -12,7 +12,9 @@ module DASHI.Physics.YangMills.BalabanSu3GaussianCompletionExact where
 ------------------------------------------------------------------------
 
 open import Agda.Primitive using (Level)
+open import Agda.Builtin.Bool using (Bool; false)
 open import Agda.Builtin.Equality using (_≡_)
+open import Relation.Binary.PropositionalEquality using (sym; trans)
 open import Agda.Builtin.Nat using (Nat)
 open import Data.Fin.Base using (Fin)
 open import DASHI.Foundations.RealAnalysisAxioms using (ℝ)
