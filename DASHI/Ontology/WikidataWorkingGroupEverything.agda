@@ -32,6 +32,7 @@ import DASHI.Ontology.WikidataCheckerResultAttributionExact
 import DASHI.Ontology.WikidataConsumerResidualRefinementExact
 import DASHI.Ontology.WikidataOntoCleanFullClosureExact
 import DASHI.Ontology.WikidataOntoCleanFullClosureValidation
+import DASHI.Ontology.WikidataOntoCleanP0P4Validation
 import DASHI.Ontology.WikidataBHFSlotCheckerExact
 
 -- Generic mathematical owners used by the outward ontology package.
