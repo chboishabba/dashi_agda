@@ -23,6 +23,7 @@ open import DASHI.Foundations.RealAnalysisAxioms using
 open import DASHI.Physics.YangMills.CompactLieProofLevel using
   ( ProofLevel; machineChecked; conditional )
 import DASHI.Core.FiniteC3OrbitStabilizerExact as C3
+import DASHI.Physics.YangMills.SUNMatrixCarrier as SUN
 
 ------------------------------------------------------------------------
 -- The discrete fibre is the actual three-element centre index carrier.
@@ -77,6 +78,43 @@ centerSectorAssociative :
   centerSectorMultiply (centerSectorMultiply x y) z
   ≡ centerSectorMultiply x (centerSectorMultiply y z)
 centerSectorAssociative = C3.associative
+
+------------------------------------------------------------------------
+-- Literal same-object centre witness.
+--
+-- This is parametrised by the repository's certified SU(3) matrix theory,
+-- so no scalar or surrogate matrix carrier can satisfy it accidentally.
+------------------------------------------------------------------------
+
+record LiteralSU3CenterWitness
+    {m c : Agda.Primitive.Level}
+    {Matrix : Set m} {Complex : Set c}
+    (theory : SUN.CertifiedSUNMatrixTheory 3 Matrix Complex) : Set₁ where
+  field
+    centerElement :
+      CenterSector → SUN.SUNMatrixElement theory
+    identityLaw :
+      centerElement centerSectorIdentity ≡ SUN.sunIdentity theory
+    multiplyLaw :
+      ∀ x y →
+      centerElement (centerSectorMultiply x y) ≡
+      SUN.sunMultiply theory
+        (centerElement x) (centerElement y)
+    commuteLaw :
+      ∀ z u →
+      SUN.sunMultiply theory (centerElement z) u ≡
+      SUN.sunMultiply theory u (centerElement z)
+
+open LiteralSU3CenterWitness public
+
+literalSU3CenterWitnessIsSameObject :
+  ∀ {m c : Agda.Primitive.Level}
+  {Matrix : Set m} {Complex : Set c}
+  {theory : SUN.CertifiedSUNMatrixTheory 3 Matrix Complex}
+  (witness : LiteralSU3CenterWitness theory) →
+  CenterSector → SUN.SUNMatrixElement theory
+literalSU3CenterWitnessIsSameObject witness =
+  centerElement witness
 
 ------------------------------------------------------------------------
 -- Same-object identification is explicit.  A C3 label is not silently
