@@ -1,0 +1,19 @@
+{
+  "editsPermitted": false,
+  "inputRows": 117,
+  "inputSha256": "7fa3208fabda608805811899974c93cfc90b1405b57eb4b96f870d409d033102",
+  "knownOrthogonalCollisionClasses": 7,
+  "lookupMode": "explicit parent-label lookup; unknown labels unresolved",
+  "outOfScopeClasses": 3,
+  "outOfScopeLabels": [
+    "classified advertising website",
+    "food price comparison website",
+    "purely functional data structure"
+  ],
+  "physicalCandidateClasses": 78,
+  "proposalOnly": true,
+  "reviewRows": 119,
+  "uniqueClassParentEdges": 174,
+  "uniqueClasses": 81,
+  "unresolvedClasses": 46
+}
