@@ -12,6 +12,7 @@ It is wired into the analytic spine and `DASHI/Everything.agda`.
 
 The owner now directly reuses `YMClayE1VariableCutoffCylinderLimitExact.ActualVariableCutoffCylinderFamily.originalWilsonConverges` through `E1SelectedConvergenceAdapter`; it does not introduce a new convergence oracle.
 The owner now also binds the existing `BalabanOSMassGapClosure` and `BalabanClayLocalNoncollapseExact` carriers. `sameE1PhysicalGapCompiler` is a real conditional compiler from D1 clustering plus the existing same-H authority to a mass-gap certificate; it does not inhabit the clustering or spectral premises.
+The owner now exposes the assembled OS0/OS1/OS2/OS3/OS4/OS5 projections and the N1 positive-norm-to-nonzero-vector compiler directly. These close only the logical consequences of supplied E1/N1 witnesses.
 
 ## What is now composed
 
