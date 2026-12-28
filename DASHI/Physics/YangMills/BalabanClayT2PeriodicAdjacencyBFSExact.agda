@@ -1,3 +1,5 @@
+{-# OPTIONS --safe #-}
+
 module DASHI.Physics.YangMills.BalabanClayT2PeriodicAdjacencyBFSExact where
 
 open import Agda.Builtin.Bool using (Bool; false; true)
@@ -6,8 +8,8 @@ open import Agda.Builtin.List using (List; []; _∷_)
 open import Agda.Builtin.Nat using (Nat; zero; suc; _+_; _*_)
 open import Agda.Builtin.Unit using (⊤; tt)
 open import Data.Nat.Properties using
-  (+-assoc; *-distribˡ-+; *-suc; *-zeroʳ)
-open import Relation.Binary.PropositionalEquality using (cong; sym; trans)
+  (+-assoc; *-comm; *-distribˡ-+; *-distribʳ-+; *-suc; *-zeroʳ)
+open import Relation.Binary.PropositionalEquality using (cong; cong₂; sym; trans)
 
 open import DASHI.Physics.YangMills.BalabanPeriodicTorus4Carrier
 open import DASHI.Physics.YangMills.BalabanRootedPolymerWordEntropyExact using
@@ -280,25 +282,21 @@ oppositeDir (pair axis true) = pair axis false
 -- These are the same finite coordinate inductions as the existing
 -- coordinate-closure owner, kept local here so the adjacency module remains
 -- self-contained and does not introduce an import cycle.
-lastCyclicLocal : ∀ {n} → CyclicIndex (suc n)
-lastCyclicLocal {zero} = zeroᵢ
-lastCyclicLocal {suc n} = sucᵢ lastCyclicLocal
+emptyEliminateLocal : ∀ {A : Set} → Empty → A
+emptyEliminateLocal ()
 
 successorLastIsZeroLocal : ∀ {n} →
-  cyclicSuccessor (lastCyclicLocal {n}) ≡ zeroᵢ
+  cyclicSuccessor (lastCyclic {n}) ≡ zeroᵢ
 successorLastIsZeroLocal {zero} = refl
 successorLastIsZeroLocal {suc n}
-  with cyclicIndexDecidableEquality (lastCyclicLocal {n}) (lastCyclicLocal {n})
+  with cyclicIndexDecidableEquality (lastCyclic {n}) (lastCyclic {n})
 ... | yes _ = refl
 ... | no notEqual = emptyEliminateLocal (notEqual refl)
 
 predecessorZeroIsLastLocal : ∀ {n} →
-  cyclicPredecessor {n} zeroᵢ ≡ lastCyclicLocal
+  cyclicPredecessor {n} zeroᵢ ≡ lastCyclic
 predecessorZeroIsLastLocal {zero} = refl
 predecessorZeroIsLastLocal {suc n} = refl
-
-emptyEliminateLocal : ∀ {A : Set} → Empty → A
-emptyEliminateLocal ()
 
 substLocal : ∀ {A : Set} {x y : A} (P : A → Set) →
   x ≡ y → P y → P x
@@ -313,7 +311,7 @@ mutual
   successorAfterPredecessorLocal {suc n} (sucᵢ zeroᵢ) = refl
   successorAfterPredecessorLocal {suc n} (sucᵢ (sucᵢ index))
     with cyclicIndexDecidableEquality
-      (cyclicPredecessor (sucᵢ index)) (lastCyclicLocal {n})
+      (cyclicPredecessor (sucᵢ index)) (lastCyclic {n})
   ... | yes predecessorIsLast =
     emptyEliminateLocal
       (sucNotZero
@@ -329,7 +327,7 @@ mutual
   predecessorAfterSuccessorLocal {zero} zeroᵢ = refl
   predecessorAfterSuccessorLocal {suc n} zeroᵢ = refl
   predecessorAfterSuccessorLocal {suc n} (sucᵢ index)
-    with cyclicIndexDecidableEquality index (lastCyclicLocal {n})
+    with cyclicIndexDecidableEquality index (lastCyclic {n})
   ... | yes indexIsLast = cong sucᵢ (sym indexIsLast)
   ... | no indexIsNotLast = finishLocal (cyclicSuccessor index) refl
     where
@@ -348,7 +346,7 @@ mutual
       cong sucᵢ
         (substLocal
           (λ value → cyclicPredecessor value ≡ index)
-          successorIsSuc
+          (sym successorIsSuc)
           (predecessorAfterSuccessorLocal index))
 
 blockExtensionalityLocal :
@@ -392,6 +390,7 @@ periodicStepInverse (pair (pair c0 c1) (pair c2 c3))
 
 mutual
   record PeriodicRoseChild (n : Nat) : Set where
+    inductive
     constructor roseChild
     field
       parentLabel : Periodic.PeriodicBlock n
@@ -402,9 +401,9 @@ mutual
 
   data PeriodicRoseTree (n : Nat) : Set where
     roseNode :
-      (here : Periodic.PeriodicBlock n) →
+      (root : Periodic.PeriodicBlock n) →
       (children : List (PeriodicRoseChild n)) →
-      AllAdjacent here children →
+      AllAdjacent root children →
       PeriodicRoseTree n
 
   data AllAdjacent {n : Nat}
@@ -418,7 +417,7 @@ mutual
       AllAdjacent parent (child ∷ children)
 
   rootLabel : ∀ {n} → PeriodicRoseTree n → Periodic.PeriodicBlock n
-  rootLabel (roseNode here _ _) = here
+  rootLabel (roseNode root _ _) = root
 
 treeAcyclic : ∀ {n} → PeriodicRoseTree n → Set
 treeAcyclic (roseNode _ _ _) = ⊤
@@ -430,13 +429,6 @@ sumNat : List Nat → Nat
 sumNat [] = zero
 sumNat (x ∷ xs) = x + sumNat xs
 
-roseChildTour : ∀ {n} → PeriodicRoseChild n → List SignedAxis4
-roseChildTour child =
-  PeriodicRoseChild.direction child ∷
-  (depthFirstTour (PeriodicRoseChild.subtree child)
-   ++ oppositeDir (PeriodicRoseChild.direction child) ∷ [])
-
-depthFirstTour : ∀ {n} → PeriodicRoseTree n → List SignedAxis4
 concatMapLocal : ∀ {A B : Set} → (A → List B) → List A → List B
 concatMapLocal f [] = []
 concatMapLocal f (x ∷ xs) = f x ++ concatMapLocal f xs
@@ -452,50 +444,67 @@ lengthAppendLocal [] ys = refl
 lengthAppendLocal (x ∷ xs) ys =
   cong suc (lengthAppendLocal xs ys)
 
-depthFirstTour (roseNode _ children _) = concatMapLocal roseChildTour children
+mutual
+  roseDepthFirstTour : ∀ {n} → PeriodicRoseTree n → List SignedAxis4
+  roseDepthFirstTour (roseNode _ [] _) = []
+  roseDepthFirstTour (roseNode _ (child ∷ children) _) =
+    roseChildTour child ++ roseChildrenTour children
 
-treeEdgeCount : ∀ {n} → PeriodicRoseTree n → Nat
-treeEdgeCount (roseNode _ children _) =
-  sumNat (map (λ child → suc (treeEdgeCount (PeriodicRoseChild.subtree child)))
-              children)
+  roseChildrenTour : ∀ {n} → List (PeriodicRoseChild n) → List SignedAxis4
+  roseChildrenTour [] = []
+  roseChildrenTour (child ∷ children) =
+    roseChildTour child ++ roseChildrenTour children
+
+  roseChildTour : ∀ {n} → PeriodicRoseChild n → List SignedAxis4
+  roseChildTour (roseChild _ direction subtree _) =
+    direction ∷
+      (roseDepthFirstTour subtree ++ oppositeDir direction ∷ [])
+
+mutual
+  treeEdgeCount : ∀ {n} → PeriodicRoseTree n → Nat
+  treeEdgeCount (roseNode _ [] _) = zero
+  treeEdgeCount (roseNode _ (child ∷ children) _) =
+    suc (treeEdgeCount (PeriodicRoseChild.subtree child))
+    + roseChildrenEdgeCount children
+
+  roseChildrenEdgeCount : ∀ {n} → List (PeriodicRoseChild n) → Nat
+  roseChildrenEdgeCount [] = zero
+  roseChildrenEdgeCount (child ∷ children) =
+    suc (treeEdgeCount (PeriodicRoseChild.subtree child))
+    + roseChildrenEdgeCount children
+
+sucAdd : ∀ n m → n + suc m ≡ suc (n + m)
+sucAdd zero m = refl
+sucAdd (suc n) m = cong suc (sucAdd n m)
 
 doubleSucc : ∀ n → suc n + suc n ≡ suc (suc (n + n))
-doubleSucc zero = refl
-doubleSucc (suc n) = cong suc (cong suc (doubleSucc n))
+doubleSucc n = cong suc (sucAdd n n)
+
+plusZero : ∀ n → n + zero ≡ n
+plusZero zero = refl
+plusZero (suc n) = cong suc (plusZero n)
 
 mulTwo : ∀ n → n * 2 ≡ n + n
-mulTwo n rewrite *-suc n 1 | *-suc n 0 | *-zeroʳ n = refl
+mulTwo n rewrite *-suc n 1 | *-suc n 0 | *-zeroʳ n | plusZero n = refl
+
+sucPlusOne : ∀ n → n + suc zero ≡ suc n
+sucPlusOne n rewrite sucAdd n zero | plusZero n = refl
 
 sucDoublePlusOne : ∀ n → suc (n * 2 + suc zero) ≡ suc n * 2
 sucDoublePlusOne n
-  rewrite mulTwo n | mulTwo (suc n) | doubleSucc n = refl
+  rewrite mulTwo n | mulTwo (suc n) | doubleSucc n | sucPlusOne (n + n) = refl
 
-lengthRoseChildTour :
-  ∀ {n} (child : PeriodicRoseChild n) →
-  lengthLocal (roseChildTour child) ≡ suc (treeEdgeCount (PeriodicRoseChild.subtree child)) * 2
-lengthRoseChildTour child
-  rewrite lengthAppendLocal
-    (depthFirstTour (PeriodicRoseChild.subtree child))
-    (oppositeDir (PeriodicRoseChild.direction child) ∷ [])
-  | depthFirstLengthTwiceEdges (PeriodicRoseChild.subtree child)
-  = sucDoublePlusOne (treeEdgeCount (PeriodicRoseChild.subtree child))
-
-sumChildTourLengths :
-  ∀ {n} (children : List (PeriodicRoseChild n)) →
-  sumNat (map (λ child → lengthLocal (roseChildTour child)) children)
-  ≡ sumNat
-      (map (λ child →
-        suc (treeEdgeCount (PeriodicRoseChild.subtree child)) * 2) children)
-sumChildTourLengths [] = refl
-sumChildTourLengths (child ∷ children)
-  rewrite lengthRoseChildTour child | sumChildTourLengths children = refl
+sumDoublesStep : (x y : Nat) → (x + y) * 2 ≡ x * 2 + y * 2
+sumDoublesStep x y = *-distribʳ-+ 2 x y
 
 sumDoubles :
   ∀ (xs : List Nat) →
   sumNat (map (λ x → x * 2) xs) ≡ sumNat xs * 2
 sumDoubles [] = refl
 sumDoubles (x ∷ xs)
-  rewrite sumDoubles xs | *-distribˡ-+ (sumNat xs) x 2 = refl
+  = trans
+      (cong (_+_ (x * 2)) (sumDoubles xs))
+      (sym (sumDoublesStep x (sumNat xs)))
 
 lengthConcatMapLocal :
   ∀ {A B : Set} (f : A → List B) (xs : List A) →
@@ -505,15 +514,51 @@ lengthConcatMapLocal f (x ∷ xs)
   rewrite lengthAppendLocal (f x) (concatMapLocal f xs)
         | lengthConcatMapLocal f xs = refl
 
-depthFirstLengthTwiceEdges :
-  ∀ {n} (tree : PeriodicRoseTree n) →
-  lengthLocal (depthFirstTour tree) ≡ treeEdgeCount tree * 2
-depthFirstLengthTwiceEdges (roseNode _ children _)
-  rewrite lengthConcatMapLocal roseChildTour children
-        | sumChildTourLengths children
-        | sumDoubles (map
-            (λ child → suc (treeEdgeCount (PeriodicRoseChild.subtree child)))
-            children) = refl
+mutual
+  depthFirstLengthTwiceEdges :
+    ∀ {n} (tree : PeriodicRoseTree n) →
+    lengthLocal (roseDepthFirstTour tree) ≡ treeEdgeCount tree * 2
+
+  lengthRoseChildTour :
+    ∀ {n} (child : PeriodicRoseChild n) →
+    lengthLocal (roseChildTour child) ≡
+      suc (treeEdgeCount (PeriodicRoseChild.subtree child)) * 2
+
+  roseChildrenLengthTwiceEdges :
+    ∀ {n} (children : List (PeriodicRoseChild n)) →
+    lengthLocal (roseChildrenTour children) ≡
+      roseChildrenEdgeCount children * 2
+
+  depthFirstLengthTwiceEdges (roseNode _ [] _) = refl
+  depthFirstLengthTwiceEdges (roseNode _ (child ∷ children) _)
+    = trans
+        (lengthAppendLocal (roseChildTour child) (roseChildrenTour children))
+        (trans
+          (cong₂ _+_
+            (lengthRoseChildTour child)
+            (roseChildrenLengthTwiceEdges children))
+          (sym (sumDoublesStep
+            (suc (treeEdgeCount (PeriodicRoseChild.subtree child)))
+            (roseChildrenEdgeCount children))))
+
+  lengthRoseChildTour child
+    rewrite lengthAppendLocal
+      (roseDepthFirstTour (PeriodicRoseChild.subtree child))
+      (oppositeDir (PeriodicRoseChild.direction child) ∷ [])
+    | depthFirstLengthTwiceEdges (PeriodicRoseChild.subtree child)
+    = sucDoublePlusOne (treeEdgeCount (PeriodicRoseChild.subtree child))
+
+  roseChildrenLengthTwiceEdges [] = refl
+  roseChildrenLengthTwiceEdges (child ∷ children)
+    = trans
+        (lengthAppendLocal (roseChildTour child) (roseChildrenTour children))
+        (trans
+          (cong₂ _+_
+            (lengthRoseChildTour child)
+            (roseChildrenLengthTwiceEdges children))
+          (sym (sumDoublesStep
+            (suc (treeEdgeCount (PeriodicRoseChild.subtree child)))
+            (roseChildrenEdgeCount children))))
 
 ------------------------------------------------------------------------
 -- Replay is the canonical vertex trace of the Euler tour.  Defining the
@@ -530,11 +575,11 @@ replayTour start (direction ∷ directions) =
 
 flattenTree : ∀ {n} → PeriodicRoseTree n →
   List (Periodic.PeriodicBlock n)
-flattenTree tree = replayTour (rootLabel tree) (depthFirstTour tree)
+flattenTree tree = replayTour (rootLabel tree) (roseDepthFirstTour tree)
 
 replayTourFlatten :
   ∀ {n} (tree : PeriodicRoseTree n) →
-  replayTour (rootLabel tree) (depthFirstTour tree) ≡ flattenTree tree
+  replayTour (rootLabel tree) (roseDepthFirstTour tree) ≡ flattenTree tree
 replayTourFlatten tree = refl
 
 periodicRoseTreeCarrierLevel : ProofLevel
