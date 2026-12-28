@@ -2,8 +2,8 @@ module DASHI.Physics.YangMills.BalabanClayT2PeriodicAdjacencyBFSExact where
 
 open import Agda.Builtin.Bool using (Bool; false; true)
 open import Agda.Builtin.Equality using (_≡_; refl)
-open import Agda.Builtin.List using (List; [])
-open import Agda.Builtin.Nat using (Nat; zero; suc; _+_; _*_; _∷_)
+open import Agda.Builtin.List using (List; []; _∷_)
+open import Agda.Builtin.Nat using (Nat; zero; suc; _+_; _*_)
 open import Agda.Builtin.Unit using (⊤; tt)
 open import Data.Nat.Properties using
   (+-assoc; *-distribˡ-+; *-suc; *-zeroʳ)
