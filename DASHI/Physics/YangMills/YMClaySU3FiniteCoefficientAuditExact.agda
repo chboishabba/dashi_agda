@@ -15,7 +15,7 @@ module DASHI.Physics.YangMills.YMClaySU3FiniteCoefficientAuditExact where
 
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import Agda.Builtin.Nat using (Nat; zero; suc)
-open import Data.List.Base using (List; []; _∷_)
+open import Data.List.Base using (List; []; _∷_; length)
 open import DASHI.Physics.YangMills.CompactLieProofLevel using
   ( ProofLevel; machineChecked; conditional )
 import DASHI.Physics.YangMills.YMClaySU3GellMann136BindingExact as GM
@@ -120,7 +120,7 @@ gellMannCoefficientSquareNumeratorSumWitness = refl
 -- support cardinality.  This is the exact finite bridge; coefficient signs
 -- and the literal scalar interpretation remain separate fields.
 gellMannSupportCardinalityBridge :
-  GM.length GM.gellMann54EntryTable
+  length GM.gellMann54EntryTable
   ≡ supportEntryCount
 gellMannSupportCardinalityBridge = refl
 
