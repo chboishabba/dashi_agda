@@ -105,6 +105,28 @@ record CenterEmbedding (Matrix : Set) : Set₁ where
 open CenterEmbedding public
 
 ------------------------------------------------------------------------
+-- The adjoint carrier is blind to the central fibre.  This is recorded
+-- abstractly here; identifying the supplied action with literal SU(3)
+-- remains a separate same-object obligation.
+------------------------------------------------------------------------
+
+record CenterAdjointAction (Fluctuation : Set) : Set₁ where
+  field
+    adjointAction : CenterSector → Fluctuation → Fluctuation
+    centerInvisible :
+      ∀ z x → adjointAction z x ≡ x
+
+open CenterAdjointAction public
+
+centerAdjointBlindness :
+  ∀ {Fluctuation : Set}
+  (action : CenterAdjointAction Fluctuation)
+  (z : CenterSector) (x : Fluctuation) →
+  adjointAction action z x ≡ x
+centerAdjointBlindness action z x =
+  centerInvisible action z x
+
+------------------------------------------------------------------------
 -- A sector-local chart carries a discrete centre label alongside the
 -- continuous fluctuation.  Its analytic validity is deliberately a
 -- predicate supplied by the literal SU(3) chart theorem.
