@@ -23,6 +23,7 @@ open import DASHI.Physics.YangMills.CompactLieProofLevel using
   ( ProofLevel; machineChecked; conditional )
 import DASHI.Core.FiniteC3OrbitStabilizerExact as C3
 import DASHI.Physics.YangMills.SUNMatrixCarrier as SUN
+import DASHI.Physics.YangMills.YMClaySU3BorelHaarConditionalPeierlsExact as LiteralBorel
 
 ------------------------------------------------------------------------
 -- The discrete fibre is the actual three-element centre index carrier.
@@ -77,6 +78,44 @@ centerSectorAssociative :
   centerSectorMultiply (centerSectorMultiply x y) z
   ≡ centerSectorMultiply x (centerSectorMultiply y z)
 centerSectorAssociative = C3.associative
+
+------------------------------------------------------------------------
+-- Reuse of the repository's existing literal Z3 obstruction carrier.
+------------------------------------------------------------------------
+
+centerSectorToExistingZ3 :
+  CenterSector → LiteralBorel.Z3Center
+centerSectorToExistingZ3 C3.c0 = LiteralBorel.id3
+centerSectorToExistingZ3 C3.c1 = LiteralBorel.omega1
+centerSectorToExistingZ3 C3.c2 = LiteralBorel.omega2
+
+centerSectorToExistingZ3Multiply :
+  ∀ x y →
+  centerSectorToExistingZ3 (centerSectorMultiply x y)
+  ≡ LiteralBorel.z3Mul
+      (centerSectorToExistingZ3 x)
+      (centerSectorToExistingZ3 y)
+centerSectorToExistingZ3Multiply C3.c0 C3.c0 = refl
+centerSectorToExistingZ3Multiply C3.c0 C3.c1 = refl
+centerSectorToExistingZ3Multiply C3.c0 C3.c2 = refl
+centerSectorToExistingZ3Multiply C3.c1 C3.c0 = refl
+centerSectorToExistingZ3Multiply C3.c1 C3.c1 = refl
+centerSectorToExistingZ3Multiply C3.c1 C3.c2 = refl
+centerSectorToExistingZ3Multiply C3.c2 C3.c0 = refl
+centerSectorToExistingZ3Multiply C3.c2 C3.c1 = refl
+centerSectorToExistingZ3Multiply C3.c2 C3.c2 = refl
+
+centerSectorToExistingZ3Inverse :
+  ∀ x →
+  centerSectorToExistingZ3 (centerSectorInverse x)
+  ≡ LiteralBorel.z3Inv (centerSectorToExistingZ3 x)
+centerSectorToExistingZ3Inverse C3.c0 = refl
+centerSectorToExistingZ3Inverse C3.c1 = refl
+centerSectorToExistingZ3Inverse C3.c2 = refl
+
+centerSectorExistingZ3ReuseLevel : ProofLevel
+centerSectorExistingZ3ReuseLevel = machineChecked
+
 
 ------------------------------------------------------------------------
 -- Literal same-object centre witness.
