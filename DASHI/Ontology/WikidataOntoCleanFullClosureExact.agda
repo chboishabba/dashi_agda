@@ -566,10 +566,27 @@ tritToMetaSign SSP.sspPosOne = positive
 tritToMetaSign SSP.sspZero = negative
 tritToMetaSign SSP.sspNegOne = anti
 
-framePointRoundTrip :
-  (coordinates : LatentFrameCoordinates) →
-  framePoint coordinates ≡ framePoint coordinates
-framePointRoundTrip coordinates = refl
+metaSignToTritRoundTrip :
+  (trit : SSP.SSPTrit) →
+  metaSignToTrit (tritToMetaSign trit) ≡ trit
+metaSignToTritRoundTrip SSP.sspNegOne = refl
+metaSignToTritRoundTrip SSP.sspZero = refl
+metaSignToTritRoundTrip SSP.sspPosOne = refl
+
+coordinatesFromPoint : Geometry.Ternary27Point → LatentFrameCoordinates
+coordinatesFromPoint (Geometry.ternary27Point constitutionPhase historyPhase rolePhase) =
+  latentFrameCoordinates
+    (tritToMetaSign constitutionPhase)
+    (tritToMetaSign historyPhase)
+    (tritToMetaSign rolePhase)
+
+framePointCoordinatesRoundTrip :
+  (point : Geometry.Ternary27Point) →
+  framePoint (coordinatesFromPoint point) ≡ point
+framePointCoordinatesRoundTrip (Geometry.ternary27Point constitutionPhase historyPhase rolePhase)
+  rewrite metaSignToTritRoundTrip constitutionPhase
+        | metaSignToTritRoundTrip historyPhase
+        | metaSignToTritRoundTrip rolePhase = refl
 
 data FramePullback : Set where
   framePullback :
