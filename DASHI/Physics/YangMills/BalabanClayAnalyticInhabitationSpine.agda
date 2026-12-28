@@ -60,6 +60,7 @@ import DASHI.Physics.YangMills.BalabanUniformPhysicalMassGapAnalyticInhabitation
 import DASHI.Physics.YangMills.BalabanUnconditionalSolutionCertificate
 import DASHI.Physics.YangMills.YMClayOriginalWilsonLiteralSupportProducerExact
 import DASHI.Physics.YangMills.BalabanSu3SingleBlockWeakCouplingActivityExact
+import DASHI.Physics.YangMills.YMClaySU3CenterSectorSplitExact as YMClaySU3CenterSectorSplitExact
 
 ------------------------------------------------------------------------
 -- One fail-closed status ledger for the complete mathematical cutset.
@@ -439,3 +440,31 @@ unconditionalSolutionInhabitationLevel = conjectural
 -- `UnconditionalYangMillsSolution` value has actually been constructed.
 clayYangMillsSubmissionPromoted : Bool
 clayYangMillsSubmissionPromoted = false
+
+------------------------------------------------------------------------
+-- SU(3) discrete centre fibre / sector-local Wilson boundary.
+------------------------------------------------------------------------
+
+centerSectorCarrierLevel : ProofLevel
+centerSectorCarrierLevel =
+  YMClaySU3CenterSectorSplitExact.centerSectorCarrierLevel
+
+centerSectorGroupLawLevel : ProofLevel
+centerSectorGroupLawLevel =
+  YMClaySU3CenterSectorSplitExact.centerSectorGroupLawLevel
+
+centerSectorLocalChartArchitectureLevel : ProofLevel
+centerSectorLocalChartArchitectureLevel =
+  YMClaySU3CenterSectorSplitExact.centerSectorLocalChartArchitectureLevel
+
+centerSectorLiteralEmbeddingLevel : ProofLevel
+centerSectorLiteralEmbeddingLevel =
+  YMClaySU3CenterSectorSplitExact.centerSectorLiteralEmbeddingLevel
+
+centerSectorWilsonSumLevel : ProofLevel
+centerSectorWilsonSumLevel =
+  YMClaySU3CenterSectorSplitExact.centerSectorWilsonSumLevel
+
+centerSectorWilsonKPBoundLevel : ProofLevel
+centerSectorWilsonKPBoundLevel =
+  YMClaySU3CenterSectorSplitExact.centerSectorWilsonKPBoundLevel
