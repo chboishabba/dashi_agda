@@ -30,35 +30,6 @@ record DyadicRGState : Set where
 
 open DyadicRGState public
 
-record DyadicRGScaleStep : Set₁ where
-  field
-    step : DyadicRGState → DyadicRGState
-    b0 : ℝ
-    deltaBeta : DyadicRGState → ℝ
-
-    betaRecurrence :
-      ∀ state →
-      beta (step state)
-      ≡
-      (beta state -ℝ b0) +ℝ deltaBeta state
-
-    invariant : DyadicRGState → Set
-    initialInvariant : Set
-    initialWitness : initialInvariant
-
-    stepPreserves :
-      ∀ state →
-      invariant state →
-      invariant (step state)
-
-    initialIsInvariant :
-      initialInvariant →
-      invariant (step (dyadic-rg-state
-        (beta state₀) (rho state₀)
-        (capacity state₀) (wave state₀) (residual state₀)))
-
-open DyadicRGScaleStep public
-
 -- The deliberately simpler step package used by the induction theorem.
 -- It avoids smuggling a state-specific successor into the initial witness.
 record DyadicRGInductionData : Set₁ where
