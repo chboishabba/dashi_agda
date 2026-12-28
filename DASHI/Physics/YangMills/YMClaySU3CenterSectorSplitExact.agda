@@ -148,21 +148,22 @@ sectorLocalityIsStructural chart p =
 -- numerical bound remains a physical source obligation.
 ------------------------------------------------------------------------
 
+threeSectorSum :
+  ∀ {Polymer : Set} →
+  (CenterSector → Polymer → ℝ) → Polymer → ℝ
+threeSectorSum activity p =
+  activity centerSector0 p
+  +ℝ activity centerSector1 p
+  +ℝ activity centerSector2 p
+
 record CenterSectorWilsonActivity (Polymer : Set) : Set₁ where
   field
     activity : CenterSector → Polymer → ℝ
-    sectorSum : Polymer → ℝ
-    sectorSumDefinition :
-      ∀ p →
-      sectorSum p ≡
-        activity centerSector0 p
-        +ℝ activity centerSector1 p
-        +ℝ activity centerSector2 p
     oneStepBound : ℝ
     perSectorBound :
       ∀ z p → activity z p ≤ℝ oneStepBound
     sectorSumBound :
-      ∀ p → sectorSum p ≤ℝ oneStepBound
+      ∀ p → threeSectorSum activity p ≤ℝ oneStepBound
     physicalBoundSource : Set
 
 open CenterSectorWilsonActivity public
@@ -171,12 +172,11 @@ centerSectorSumIsThreeTerm :
   ∀ {Polymer : Set}
   (family : CenterSectorWilsonActivity Polymer)
   (p : Polymer) →
-  sectorSum family p ≡
+  threeSectorSum (activity family) p ≡
     activity family centerSector0 p
     +ℝ activity family centerSector1 p
     +ℝ activity family centerSector2 p
-centerSectorSumIsThreeTerm family p =
-  sectorSumDefinition family p
+centerSectorSumIsThreeTerm family p = refl
 
 ------------------------------------------------------------------------
 -- The activity/KP boundary is explicit: the sector sum is required on the
