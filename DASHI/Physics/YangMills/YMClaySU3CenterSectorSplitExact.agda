@@ -1,5 +1,3 @@
-{-# OPTIONS --safe #-}
-
 module DASHI.Physics.YangMills.YMClaySU3CenterSectorSplitExact where
 
 ------------------------------------------------------------------------
