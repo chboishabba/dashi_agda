@@ -264,10 +264,10 @@ threeSectorSumBoundFromPerSector :
     (rho +ℝ rho) +ℝ rho
 threeSectorSumBoundFromPerSector activity rho perSector p =
   +-mono-≤
-    (perSector centerSector0 p)
     (+-mono-≤
-      (perSector centerSector1 p)
-      (perSector centerSector2 p))
+      (perSector centerSector0 p)
+      (perSector centerSector1 p))
+    (perSector centerSector2 p)
 
 record CenterSectorWilsonActivity (Polymer : Set) : Set₁ where
   field
