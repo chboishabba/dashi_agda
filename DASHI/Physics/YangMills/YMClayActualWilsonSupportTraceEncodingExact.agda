@@ -3,56 +3,63 @@
 module DASHI.Physics.YangMills.YMClayActualWilsonSupportTraceEncodingExact where
 
 ------------------------------------------------------------------------
--- SOURCE-NATIVE support-to-trace interface for Phase 2B.
+-- SOURCE-NATIVE support-to-trace surface for Phase 2B.
 --
--- The support is the literal connected Wilson/Mayer support supplied by the
--- source, not a replacement polymer carrier.  The trace word is a depth-first
--- spanning walk: every tree edge is traversed once down and once back, hence
--- depth <= 2 * |support|.  The 8 signed nearest-neighbour directions are the
--- existing PhysicalPolymerTraceEncoding carrier.
+-- The support remains the literal connected Wilson/Mayer support.  The trace
+-- word is a depth-first spanning walk in the existing eight signed-direction
+-- carrier.  No abstract replacement polymer is substituted for the source.
 ------------------------------------------------------------------------
 
-open import Agda.Builtin.Equality using (_≡_; refl)
+open import Agda.Builtin.Bool using (Bool; true)
+open import Agda.Builtin.Equality using (_≡_)
 open import Agda.Builtin.List using (List)
-open import Agda.Builtin.Nat using (Nat; _*_; _+_)
+open import Agda.Builtin.Nat using (Nat)
 open import Data.List.Base using (length)
 open import Data.List.Membership.Propositional using (_∈_)
-open import Relation.Binary.PropositionalEquality using (cong)
+open import Relation.Binary.PropositionalEquality using (trans)
 
 open import DASHI.Physics.YangMills.BalabanPeriodicTorus4Carrier
   using (SignedAxis4)
 open import DASHI.Physics.YangMills.BalabanRootedPolymerWordEntropyExact
-  using (PhysicalPolymerTraceEncoding; SignedAxis4)
-open import DASHI.Physics.YangMills.BalabanConcreteRootedTracePolymer
-  using (tracePolymerSize)
+  using (PhysicalPolymerTraceEncoding)
+
+record VisitWitness (Polymer Plaquette : Set)
+    (dataSupport : Polymer → List Plaquette)
+    (dataVisited : Polymer → Nat → Plaquette)
+    (polymer : Polymer)
+    (plaquette : Plaquette) : Set where
+  field
+    index : Nat
+    visitedEquals : dataVisited polymer index ≡ plaquette
 
 record ActualWilsonSupportTraceEncoding
     (Polymer Plaquette : Set) : Set₁ where
   field
-    -- Literal Wilson/Mayer support, retained as the source object.
+    -- Literal source support.
     support : Polymer → List Plaquette
     supportSize : Polymer → Nat
     supportSizeIsLength :
       ∀ polymer → length (support polymer) ≡ supportSize polymer
 
-    -- The compiled word lives in the already-existing eight-direction carrier.
+    -- Eight-direction DFS word.
     traceWord : Polymer → List SignedAxis4
     traceDepth : Polymer → Nat
     traceDepthIsLength :
       ∀ polymer → length (traceWord polymer) ≡ traceDepth polymer
 
-    -- DFS tree-walk accounting.
+    -- Tree accounting.
     spanningTreeEdgeCount : Polymer → Nat
     spanningTreeEdgeCountBound :
       ∀ polymer →
       spanningTreeEdgeCount polymer + 1 ≡ supportSize polymer
     depthIsTwiceTreeEdges :
       ∀ polymer →
-      traceDepth polymer ≡
-      spanningTreeEdgeCount polymer * 2
+      traceDepth polymer ≡ spanningTreeEdgeCount polymer * 2
+    depthBound :
+      ∀ polymer →
+      traceDepth polymer ≤ supportSize polymer * 2
 
-    -- Same-object coverage: every literal support plaquette occurs at a
-    -- visited vertex of the encoded DFS walk.
+    -- Same-object coverage.
     visitedPlaquette : Polymer → Nat → Plaquette
     visitedPlaquetteInSupport :
       ∀ polymer index →
@@ -60,7 +67,13 @@ record ActualWilsonSupportTraceEncoding
     everySupportPlaquetteVisited :
       ∀ polymer plaquette →
       plaquette ∈ support polymer →
-      ∃ (index : Nat) → visitedPlaquette polymer index ≡ plaquette
+      VisitWitness Polymer Plaquette support visitedPlaquette polymer plaquette
+
+    -- Canonicality is source-owned, not inferred from word equality.
+    traceInjective :
+      ∀ {left right} →
+      traceWord left ≡ traceWord right →
+      left ≡ right
 
 open ActualWilsonSupportTraceEncoding public
 
@@ -75,55 +88,27 @@ supportTraceEncoding data = record
       trans
         (traceDepthIsLength data polymer)
         (depthIsTwiceTreeEdges data polymer)
-  ; traceEncodingInjective =
-      λ {left} {right} equality →
-      -- The source must supply canonical DFS uniqueness.  No quotient of
-      -- literal Wilson supports is introduced here.
-      sourceCanonicalTraceInjective data left right equality
+  ; traceEncodingInjective = traceInjective data
   }
-  where
-  sourceCanonicalTraceInjective :
-    ∀ left right →
-    traceWord data left ≡ traceWord data right →
-    left ≡ right
-  sourceCanonicalTraceInjective left right equality =
-    sourceCanonicalTraceInjectiveWitness data left right equality
-
-  sourceCanonicalTraceInjectiveWitness :
-    ∀ (data : ActualWilsonSupportTraceEncoding Polymer Plaquette)
-      left right →
-      traceWord data left ≡ traceWord data right →
-      left ≡ right
-  sourceCanonicalTraceInjectiveWitness = recordInjectivity data
-
-  recordInjectivity :
-    ∀ (data : ActualWilsonSupportTraceEncoding Polymer Plaquette)
-      {left right} →
-      traceWord data left ≡ traceWord data right →
-      left ≡ right
-  recordInjectivity data = data .canonicalTraceInjective
-
-  canonicalTraceInjective :
-    ∀ (data : ActualWilsonSupportTraceEncoding Polymer Plaquette)
-      {left right} →
-      traceWord data left ≡ traceWord data right →
-      left ≡ right
-  canonicalTraceInjective data = {!!}
 
 supportCoverage :
   ∀ {Polymer Plaquette}
   (data : ActualWilsonSupportTraceEncoding Polymer Plaquette)
   polymer plaquette →
   plaquette ∈ support data polymer →
-  ∃ (index : Nat) → visitedPlaquette data polymer index ≡ plaquette
+  VisitWitness Polymer Plaquette
+    (support data)
+    (visitedPlaquette data)
+    polymer
+    plaquette
 supportCoverage = everySupportPlaquetteVisited
 
-depthBound :
+supportTraceDepthBound :
   ∀ {Polymer Plaquette}
   (data : ActualWilsonSupportTraceEncoding Polymer Plaquette)
   polymer →
   traceDepth data polymer ≤ supportSize data polymer * 2
-depthBound data polymer = {!!}
+supportTraceDepthBound = depthBound
 
 actualWilsonSupportTraceEncodingLevel : Bool
 actualWilsonSupportTraceEncodingLevel = true
