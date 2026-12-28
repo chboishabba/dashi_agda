@@ -508,6 +508,186 @@ data PilotPhase : Set where
 -- canonicalP0P7ProofBundle below rather than by hardcoded Bool flags.
 
 ------------------------------------------------------------------------
+-- Geometric refinement: ternary signs, fibre coordinates, and p-adic
+-- push/pop. OntoClean's ~ sign is not silently identified with an additive
+-- inverse; the ternary antipode is a separate DASHI carrier operation.
+------------------------------------------------------------------------
+
+metaSignToTrit : MetaSign → SSP.SSPTrit
+metaSignToTrit positive = SSP.sspPosOne
+metaSignToTrit negative = SSP.sspZero
+metaSignToTrit anti = SSP.sspNegOne
+
+metaSignAntipode : MetaSign → MetaSign
+metaSignAntipode positive = anti
+metaSignAntipode negative = negative
+metaSignAntipode anti = positive
+
+metaSignAntipodeInvolutive :
+  (sign : MetaSign) → metaSignAntipode (metaSignAntipode sign) ≡ sign
+metaSignAntipodeInvolutive positive = refl
+metaSignAntipodeInvolutive negative = refl
+metaSignAntipodeInvolutive anti = refl
+
+metaSignAntipodeAgreesWithTernaryAntipode :
+  (sign : MetaSign) →
+  metaSignToTrit (metaSignAntipode sign)
+  ≡ Antipode.strictAntipode (metaSignToTrit sign)
+metaSignAntipodeAgreesWithTernaryAntipode positive = refl
+metaSignAntipodeAgreesWithTernaryAntipode negative = refl
+metaSignAntipodeAgreesWithTernaryAntipode anti = refl
+
+data LatentFrameCoordinates : Set where
+  latentFrameCoordinates :
+    MetaSign → MetaSign → MetaSign → LatentFrameCoordinates
+
+framePoint : LatentFrameCoordinates → Geometry.Ternary27Point
+framePoint (latentFrameCoordinates constitutionPhase historyPhase rolePhase) =
+  Geometry.ternary27Point
+    (metaSignToTrit constitutionPhase)
+    (metaSignToTrit historyPhase)
+    (metaSignToTrit rolePhase)
+
+tritToMetaSign : SSP.SSPTrit → MetaSign
+tritToMetaSign SSP.sspPosOne = positive
+tritToMetaSign SSP.sspZero = negative
+tritToMetaSign SSP.sspNegOne = anti
+
+metaSignToTritRoundTrip :
+  (trit : SSP.SSPTrit) →
+  metaSignToTrit (tritToMetaSign trit) ≡ trit
+metaSignToTritRoundTrip SSP.sspNegOne = refl
+metaSignToTritRoundTrip SSP.sspZero = refl
+metaSignToTritRoundTrip SSP.sspPosOne = refl
+
+coordinatesFromPoint : Geometry.Ternary27Point → LatentFrameCoordinates
+coordinatesFromPoint (Geometry.ternary27Point constitutionPhase historyPhase rolePhase) =
+  latentFrameCoordinates
+    (tritToMetaSign constitutionPhase)
+    (tritToMetaSign historyPhase)
+    (tritToMetaSign rolePhase)
+
+framePointCoordinatesRoundTrip :
+  (point : Geometry.Ternary27Point) →
+  framePoint (coordinatesFromPoint point) ≡ point
+framePointCoordinatesRoundTrip (Geometry.ternary27Point constitutionPhase historyPhase rolePhase)
+  rewrite metaSignToTritRoundTrip constitutionPhase
+        | metaSignToTritRoundTrip historyPhase
+        | metaSignToTritRoundTrip rolePhase = refl
+
+data FramePullback : Set where
+  framePullback :
+    LatentFrameCoordinates →
+    Geometry.Ternary27Point →
+    FramePullback
+
+pullbackBase : FramePullback → Geometry.Ternary27Point
+pullbackBase (framePullback coordinates point) = point
+
+pullbackFrame : FramePullback → LatentFrameCoordinates
+pullbackFrame (framePullback coordinates point) = coordinates
+
+pullbackRetainsBaseAndFrame :
+  (coordinates : LatentFrameCoordinates)
+  (point : Geometry.Ternary27Point) →
+  pullbackBase (framePullback coordinates point) ≡ point
+pullbackRetainsBaseAndFrame coordinates point = refl
+
+pullbackRetainsFrameCoordinate :
+  (coordinates : LatentFrameCoordinates)
+  (point : Geometry.Ternary27Point) →
+  pullbackFrame (framePullback coordinates point) ≡ coordinates
+pullbackRetainsFrameCoordinate coordinates point = refl
+
+updateRoleFrame :
+  RoleFrameCoordinate →
+  ConstitutionAgencyRoleClaim →
+  ConstitutionAgencyRoleClaim
+updateRoleFrame role claim =
+  constitution-agency-role-claim
+    (constitution claim)
+    (agencyHistory claim)
+    role
+
+updateRoleFramePreservesConstitution :
+  (role : RoleFrameCoordinate)
+  (claim : ConstitutionAgencyRoleClaim) →
+  constitution (updateRoleFrame role claim) ≡ constitution claim
+updateRoleFramePreservesConstitution role
+  (constitution-agency-role-claim constitution history frame) = refl
+
+updateRoleFramePreservesAgencyHistory :
+  (role : RoleFrameCoordinate)
+  (claim : ConstitutionAgencyRoleClaim) →
+  agencyHistory (updateRoleFrame role claim) ≡ agencyHistory claim
+updateRoleFramePreservesAgencyHistory role
+  (constitution-agency-role-claim constitution history frame) = refl
+
+frameCarrierIs27 : Geometry.hypervoxelStateCount ≡ 27
+frameCarrierIs27 = Geometry.hypervoxelStateCountIs27
+
+frameCarrierRebuildsInteraction :
+  (point : Geometry.TernaryHyperformalPoint) →
+  Geometry.roundToFabric (Geometry.fabricToRound point) ≡ point
+frameCarrierRebuildsInteraction = Geometry.fabricRoundTrip
+
+module TriadicFrameAddress where
+  module R = WideRadix.Radix 2
+
+  baseIsThree : R.base ≡ 3
+  baseIsThree = refl
+
+  pushPop : (x : Nat) →
+    R.push (proj₁ (R.pop x)) (proj₂ (R.pop x)) ≡ x
+  pushPop = R.pushPop
+
+  popPush : (s d : Nat) → d < R.base →
+    R.pop (R.push s d) ≡ (s , d)
+  popPush = R.popPush
+
+  refinementKeepsPrefix :
+    (k : Nat) →
+    (stream : TriadicCylinder.ResidualStream) →
+    TriadicCylinder.refineKernel k
+      (TriadicCylinder.projectStream (suc k) stream)
+    ≡ TriadicCylinder.projectStream k stream
+  refinementKeepsPrefix = TriadicCylinder.projectCompatible
+
+record P0P7ProofBundle : Set₁ where
+  constructor p0p7-proof-bundle
+  field
+    p0Signs : ontocleanSignCount ≡ 3
+    p1AuthorityBoundary : AnnotationTruthPromotionPermission → ⊥
+    p2ForbiddenEdge : disposition antiRigidRoleAboveRigidConstitution ≡ forbidden
+    p3ResidualEdge : backboneStatus admissibleRoleHierarchyEdge ≡ residualProjection
+    p4ConstitutionUpdate :
+      (role : RoleFrameCoordinate)
+      (claim : ConstitutionAgencyRoleClaim) →
+      constitution (updateRoleFrame role claim) ≡ constitution claim
+    p5RoleCounterexample :
+      Factor.FactorsThrough
+        roleSensitiveQuestions
+        pilotProjection
+        roleQuery → ⊥
+    p6RepairBoundary :
+      Repair.RepairProposalTruthPermission
+        Repair.proposalForReviewOnly → ⊥
+    p7ReviewGate :
+      reviewRequired q1370598RoleConstitutionCandidate ≡ true
+
+canonicalP0P7ProofBundle : P0P7ProofBundle
+canonicalP0P7ProofBundle =
+  p0p7-proof-bundle
+    ontocleanSignCountIsThree
+    annotationDoesNotCreateOntologyAuthority
+    antiRigidRoleCannotSubsumeRigidConstitution
+    roleProjectionDoesNotImplyBackboneMembership
+    updateRoleFramePreservesConstitution
+    roleProjectionFailure
+    structuralEvidenceCannotAssertOntologyTruth
+    pilotHumanReviewIsPerRow
+
+------------------------------------------------------------------------
 -- Full closure summary
 ------------------------------------------------------------------------
 
