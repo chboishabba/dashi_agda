@@ -291,3 +291,4 @@ import DASHI.Physics.Climate.RiskEnvelopeFiniteHorizonExact
 
 -- YM E1/D1/D2/N1 same-object continuation owner.
 import DASHI.Physics.YangMills.YMClayE1D1D2N1ContinuationExact
+import DASHI.Physics.YangMills.YMClayE1D1D2N1SourceNativeMaxCutExact
