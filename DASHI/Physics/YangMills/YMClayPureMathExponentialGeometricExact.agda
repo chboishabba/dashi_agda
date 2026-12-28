@@ -40,6 +40,13 @@ record StandardRealReciprocalLaws : Set₁ where
       (1ℝ /ℝ (1ℝ +ℝ 1ℝ)) *ℝ x ≤ℝ 1ℝ →
       x ≤ℝ 1ℝ +ℝ 1ℝ
 
+    powerMonotoneNonnegative :
+      ∀ {a b : ℝ} →
+      0ℝ ≤ℝ a →
+      a ≤ℝ b →
+      (n : Nat) →
+      realPower a n ≤ℝ realPower b n
+
 open StandardRealReciprocalLaws public
 
 record BernoulliRealExponential : Set₁ where
@@ -57,6 +64,12 @@ record BernoulliRealExponential : Set₁ where
       ∀ x → 1ℝ +ℝ x ≤ℝ exp x
     expNegativeReciprocal :
       ∀ x → exp (-ℝ x) ≡ 1ℝ /ℝ exp x
+
+    expNatPower :
+      ∀ n →
+      exp (natScaleℝ n 1ℝ)
+      ≡
+      realPower (exp 1ℝ) n
 
 open BernoulliRealExponential public
 
@@ -139,19 +152,43 @@ record FourteenArithmeticCertificate (e : BernoulliRealExponential) : Set₁ whe
 weakCouplingThresholdAtFourteen :
   (laws : StandardRealReciprocalLaws) →
   (e : BernoulliRealExponential) →
-  (arith : FourteenArithmeticCertificate e) →
+  (arith : FourteenArithmeticCertificate) →
   e .exp (-ℝ (natScaleℝ 14 1ℝ))
   ≤ℝ
   1ℝ /ℝ natScaleℝ 16000 1ℝ
 weakCouplingThresholdAtFourteen laws e arith =
-  ≤ℝ-trans
-    (subst
-      (λ q → q ≤ℝ 1ℝ /ℝ natScaleℝ 16384 1ℝ)
-      (e .expNegativeReciprocal (natScaleℝ 14 1ℝ))
-      (laws .reciprocalAntitone
-        (e .expPositive (natScaleℝ 16384 1ℝ))
-        (arith .expFourteenLower)))
-    (arith .reciprocalNumerical)
+  let
+    expOneLower :
+      1ℝ +ℝ 1ℝ ≤ℝ e .exp 1ℝ
+    expOneLower = e .bernoulli 1ℝ
+
+    expFourteenLower :
+      natScaleℝ 16384 1ℝ
+      ≤ℝ
+      e .exp (natScaleℝ 14 1ℝ)
+    expFourteenLower =
+      subst
+        (λ q → natScaleℝ 16384 1ℝ ≤ℝ q)
+        (sym (e .expNatPower 14))
+        (laws .powerMonotoneNonnegative
+          (strictToNonnegative
+            (positiveAddRight {a = 0ℝ} zeroLtOne))
+          expOneLower
+          14)
+
+    reciprocalAtFourteen :
+      e .exp (-ℝ (natScaleℝ 14 1ℝ))
+      ≤ℝ
+      1ℝ /ℝ natScaleℝ 16384 1ℝ
+    reciprocalAtFourteen =
+      subst
+        (λ q → q ≤ℝ 1ℝ /ℝ natScaleℝ 16384 1ℝ)
+        (e .expNegativeReciprocal (natScaleℝ 14 1ℝ))
+        (laws .reciprocalAntitone
+          (arith .sixteenThreeEightFourPositive)
+          expFourteenLower)
+  in
+  ≤ℝ-trans reciprocalAtFourteen (arith .reciprocalNumerical)
 
 record LiteralRealGeometricCertificate : Set₁ where
   field
