@@ -1201,11 +1201,7 @@ module ConcreteSU3ConditionedWilsonActivity
             (shell depth)
             (λ trace → traceActivity trace links))
         count)
-      (Backend.uniformBound
-        {-
-          The bound is consumed structurally below; this comment prevents
-          accidental replacement by a raw numeric constant.
-        -})
+      (Backend.uniformBound geometricBound)
   concreteSU3ConditionedTraceDepthSumBelowFiniteGeometricUniformBound epsilon
       links shell shellLength allLarge traceDepth rho geometricBound transport
       0≤beta 0≤epsilon count =
