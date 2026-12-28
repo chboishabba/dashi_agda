@@ -26,6 +26,8 @@ open import DASHI.Physics.YangMills.BalabanStepVFiniteGeometricBackendExact
          geometricPartialSum; power)
 open import DASHI.Physics.YangMills.YMClayPhase2BOriginalWilsonActivityToTraceObstructionExact
   using (natScaleℝ; realPower)
+import DASHI.Physics.YangMills.YMClayActualWilsonSupportTraceEncodingExact as ActualWilsonSupport
+import DASHI.Physics.YangMills.BalabanSu3BlockActionIdentityExact as LocalBlockAction
 
 record StandardRealReciprocalLaws : Set₁ where
   field
@@ -58,6 +60,12 @@ record StandardRealReciprocalLaws : Set₁ where
       ∀ {rho : ℝ} (n : Nat) →
       0ℝ ≤ℝ realPower rho n →
       1ℝ -ℝ realPower rho n ≤ℝ 1ℝ
+
+    powerNonnegative :
+      ∀ {a : ℝ} →
+      0ℝ ≤ℝ a →
+      (n : Nat) →
+      0ℝ ≤ℝ realPower a n
 
     powerMonotoneNonnegative :
       ∀ {a b : ℝ} →
