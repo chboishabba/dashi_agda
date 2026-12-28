@@ -128,3 +128,87 @@ pilotReligiousSiteIsRoleFrame = refl
 pilotBuiltStructureIsConstitution :
   slotForRoot q811979 ≡ constitution
 pilotBuiltStructureIsConstitution = refl
+
+
+------------------------------------------------------------------------
+-- Batch fold and collision-count carrier.
+------------------------------------------------------------------------
+
+record BatchCandidate : Set where
+  constructor batch-candidate
+  field
+    observation : ParentObservation
+    comparisonParent : RootId
+
+batchReviewRows : List BatchCandidate → List ReviewRow
+batchReviewRows [] = []
+batchReviewRows (candidate ∷ candidates) =
+  reviewRow
+    (BatchCandidate.observation candidate)
+    (BatchCandidate.comparisonParent candidate)
+  ∷ batchReviewRows candidates
+
+batchLength : {A : Set} → List A → Nat
+batchLength [] = zero
+batchLength (_ ∷ xs) = suc (batchLength xs)
+
+batchReviewRowsPreserveInput :
+  (candidates : List BatchCandidate) →
+  batchLength (batchReviewRows candidates) ≡ batchLength candidates
+batchReviewRowsPreserveInput [] = refl
+batchReviewRowsPreserveInput (_ ∷ candidates) =
+  batchReviewRowsPreserveInput candidates
+
+orthogonalContribution : CollisionKind → Nat
+orthogonalContribution orthogonalCollision = suc zero
+orthogonalContribution _ = zero
+
+orthogonalRowCount : List ReviewRow → Nat
+orthogonalRowCount [] = zero
+orthogonalRowCount
+  (review-row child parent slot collision action ∷ rows) =
+  orthogonalContribution collision + orthogonalRowCount rows
+
+batchOrthogonalCount : List BatchCandidate → Nat
+batchOrthogonalCount candidates =
+  orthogonalRowCount (batchReviewRows candidates)
+
+pinnedWorshipBatch : List BatchCandidate
+pinnedWorshipBatch =
+  batch-candidate
+    (parent-observation "Q1370598" q811979)
+    q105889895
+  ∷ batch-candidate
+    (parent-observation "Q1370598" q105889895)
+    q811979
+  ∷ []
+
+pinnedWorshipBatchHasTwoRows :
+  batchLength pinnedWorshipBatch ≡ 2
+pinnedWorshipBatchHasTwoRows = refl
+
+pinnedWorshipBatchHasTwoOrthogonalCollisions :
+  batchOrthogonalCount pinnedWorshipBatch ≡ 2
+pinnedWorshipBatchHasTwoOrthogonalCollisions = refl
+
+record BatchSummary : Set where
+  constructor batch-summary
+  field
+    inputRows : Nat
+    outputRows : Nat
+    orthogonalCollisions : Nat
+    proposalOnly : Bool
+    reviewRequired : Bool
+
+pinnedWorshipBatchSummary : BatchSummary
+pinnedWorshipBatchSummary =
+  batch-summary
+    (batchLength pinnedWorshipBatch)
+    (batchLength (batchReviewRows pinnedWorshipBatch))
+    (batchOrthogonalCount pinnedWorshipBatch)
+    true
+    true
+
+pinnedWorshipBatchIsProposalOnly :
+  BatchSummary.proposalOnly pinnedWorshipBatchSummary ≡ true
+pinnedWorshipBatchIsProposalOnly = refl
