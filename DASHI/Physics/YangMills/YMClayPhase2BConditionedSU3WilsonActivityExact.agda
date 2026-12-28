@@ -1176,6 +1176,54 @@ module ConcreteSU3ConditionedWilsonActivity
       count
 
 
+
+  concreteSU3ConditionedTraceDepthSumBelowFiniteGeometricUniformBound :
+    ∀ (epsilon : ℝ) (links : Links)
+      (shell : Nat → List (Phase2BSum.traceCarrier (suc n))) →
+    (shellLength : ∀ depth →
+      length (shell depth) ≡ Entropy.pow8 depth) →
+    (allLarge : ∀ depth {trace} → trace ∈ shell depth →
+      AllTraceBlocksLarge epsilon
+        (tracePolymerAsWilsonPolymer trace) links) →
+    (traceDepth : ∀ depth {trace} → trace ∈ shell depth →
+      TracePolymer.tracePolymerTraversalSize trace ≡ depth) →
+    (rho : ℝ) →
+    Backend.FiniteGeometricUniformBound
+      Phase2BObs.realOrderedSemiringKernel rho →
+    ConcreteSU3ConditionedRhoTransport epsilon rho →
+    0ℝ ≤ℝ beta → 0ℝ ≤ℝ epsilon →
+    ∀ count →
+    Backend.LessEqual Phase2BObs.realOrderedSemiringKernel
+      (Phase2BSum.depthSum Phase2BObs.realOrderedSemiringKernel
+        (λ depth →
+          Phase2BSum.finiteSum
+            Phase2BObs.realOrderedSemiringKernel
+            (shell depth)
+            (λ trace → traceActivity trace links))
+        count)
+      (Backend.uniformBound
+        {-
+          The bound is consumed structurally below; this comment prevents
+          accidental replacement by a raw numeric constant.
+        -})
+  concreteSU3ConditionedTraceDepthSumBelowFiniteGeometricUniformBound epsilon
+      links shell shellLength allLarge traceDepth rho geometricBound transport
+      0≤beta 0≤epsilon count =
+    Phase2BSum.depthSumBelowUniformBound
+      Phase2BObs.realOrderedSemiringKernel
+      (λ depth →
+        Phase2BSum.finiteSum
+          Phase2BObs.realOrderedSemiringKernel
+          (shell depth)
+          (λ trace → traceActivity trace links))
+      rho geometricBound
+      (λ depth →
+        concreteSU3ConditionedTraceShellSumBelowExplicitRhoTransport
+          epsilon links shell shellLength allLarge traceDepth rho transport
+          0≤beta 0≤epsilon depth)
+      count
+
+
   -- At kappa = 0, every configuration on the concrete SU(3) unitary trace
   -- carrier is trivially conditioned when 0 <= beta, giving activity <= 1.
   concreteSU3ZeroKappaConditioned :
