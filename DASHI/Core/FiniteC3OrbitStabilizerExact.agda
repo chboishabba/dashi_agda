@@ -83,7 +83,7 @@ actIdentity = leftIdentity
 actComposition : ∀ g h x → act (g ∙ h) x ≡ act g (act h x)
 actComposition g h x = associative g h x
 
-length : ∀ {A} → List A → Nat
+length : ∀ {ℓ} {A : Set ℓ} → List A → Nat
 length [] = zero
 length (_ ∷ xs) = suc (length xs)
 
