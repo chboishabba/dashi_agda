@@ -23,7 +23,7 @@ open import Agda.Builtin.Equality using (_≡_; refl)
 open import Agda.Builtin.String using (String)
 open import Data.List.Base using (List; []; _∷_)
 open import DASHI.Foundations.RealAnalysisAxioms using
-  ( ℝ; 0ℝ; _*ℝ_; _≤ℝ_; _<ℝ_ )
+  ( ℝ; 0ℝ; 1ℝ; _+ℝ_; _*ℝ_; _≤ℝ_; _<ℝ_ )
 open import DASHI.Physics.YangMills.CompactLieProofLevel using
   ( ProofLevel; machineChecked; conditional )
 import DASHI.Physics.YangMills.SUNMatrixCarrier as SUN
