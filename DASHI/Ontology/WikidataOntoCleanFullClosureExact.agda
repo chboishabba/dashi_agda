@@ -163,9 +163,9 @@ disposition identityMismatch = forbidden
 disposition unityMismatch = forbidden
 disposition unresolvedSubsumption = hold
 
-antiRigidRoleCannotSubsumеRigidConstitution :
+antiRigidRoleCannotSubsumeRigidConstitution :
   disposition antiRigidRoleAboveRigidConstitution ≡ forbidden
-antiRigidRoleCannotSubsumеRigidConstitution = refl
+antiRigidRoleCannotSubsumeRigidConstitution = refl
 
 identityMismatchBlocksBackbonePromotion :
   disposition identityMismatch ≡ forbidden
@@ -376,25 +376,11 @@ roleProjectionFailure :
     roleQuery
     → ⊥
 roleProjectionFailure candidate =
-  let
-    answerFromSurface : PilotSurface → RoleSensitiveAnswer
-    answerFromSurface sameSurface = leftRoleAnswer
-
-    leftProof :
-      Factor.ask roleSensitiveQuestions roleQuery leftState
-      ≡ answerFromSurface (pilotProjection leftState)
-    leftProof = refl
-
-    rightProof :
-      Factor.ask roleSensitiveQuestions roleQuery rightState
-      ≡ answerFromSurface (pilotProjection rightState)
-    rightProof = Factor.factorisation candidate rightState
-  in
-  caseAbsurd rightProof
+  roleAnswersDistinct (Factor.factorisation candidate rightState)
   where
-    caseAbsurd :
-      RoleSensitiveAnswer ≡ RoleSensitiveAnswer → ⊥
-    caseAbsurd refl = ⊥-elim
+    roleAnswersDistinct :
+      rightRoleAnswer ≡ leftRoleAnswer → ⊥
+    roleAnswersDistinct ()
 
 ------------------------------------------------------------------------
 -- P6. Bounded repair and governance bridge
