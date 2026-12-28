@@ -1188,8 +1188,9 @@ module ConcreteSU3ConditionedWilsonActivity
     (traceDepth : ∀ depth {trace} → trace ∈ shell depth →
       TracePolymer.tracePolymerTraversalSize trace ≡ depth) →
     (rho : ℝ) →
-    Backend.FiniteGeometricUniformBound
-      Phase2BObs.realOrderedSemiringKernel rho →
+    (geometricBound :
+      Backend.FiniteGeometricUniformBound
+        Phase2BObs.realOrderedSemiringKernel rho) →
     ConcreteSU3ConditionedRhoTransport epsilon rho →
     0ℝ ≤ℝ beta → 0ℝ ≤ℝ epsilon →
     ∀ count →
