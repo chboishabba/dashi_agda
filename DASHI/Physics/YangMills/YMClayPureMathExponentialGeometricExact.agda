@@ -24,6 +24,8 @@ open import DASHI.Physics.YangMills.BalabanStepVFiniteGeometricBackendExact
          geometricPartialSum; power)
 open import DASHI.Physics.YangMills.YMClayPhase2BOriginalWilsonActivityToTraceObstructionExact
   using (natScaleℝ; realPower)
+import DASHI.Physics.YangMills.YMClayActualWilsonSupportTraceEncodingExact as ActualWilsonSupport
+import DASHI.Physics.YangMills.BalabanSu3BlockActionIdentityExact as LocalBlockAction
 
 record StandardRealReciprocalLaws : Set₁ where
   field
