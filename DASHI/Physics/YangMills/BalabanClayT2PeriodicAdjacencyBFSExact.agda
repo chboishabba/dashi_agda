@@ -407,18 +407,18 @@ mutual
       AllAdjacent here children →
       PeriodicRoseTree n
 
-data AllAdjacent {n : Nat}
-    (parent : Periodic.PeriodicBlock n) :
-    List (PeriodicRoseChild n) → Set where
-  allAdjacent[] : AllAdjacent parent []
-  allAdjacent∷ :
-    ∀ {child children} →
-    PeriodicRoseChild.parentLabel child ≡ parent →
-    AllAdjacent parent children →
-    AllAdjacent parent (child ∷ children)
+  data AllAdjacent {n : Nat}
+      (parent : Periodic.PeriodicBlock n) :
+      List (PeriodicRoseChild n) → Set where
+    allAdjacent[] : AllAdjacent parent []
+    allAdjacent∷ :
+      ∀ {child children} →
+      PeriodicRoseChild.parentLabel child ≡ parent →
+      AllAdjacent parent children →
+      AllAdjacent parent (child ∷ children)
 
-rootLabel : ∀ {n} → PeriodicRoseTree n → Periodic.PeriodicBlock n
-rootLabel (roseNode here _ _) = here
+  rootLabel : ∀ {n} → PeriodicRoseTree n → Periodic.PeriodicBlock n
+  rootLabel (roseNode here _ _) = here
 
 treeAcyclic : ∀ {n} → PeriodicRoseTree n → Set
 treeAcyclic (roseNode _ _ _) = ⊤
