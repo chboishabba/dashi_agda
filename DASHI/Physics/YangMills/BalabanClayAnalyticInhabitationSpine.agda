@@ -472,6 +472,7 @@ centerSectorWilsonKPBoundLevel =
 import DASHI.Physics.YangMills.YMClaySU3GellMann136BindingExact
 import DASHI.Physics.YangMills.BalabanSu3SingleBlockPhase2AClosureExact as Phase2A
 import DASHI.Physics.YangMills.BalabanSu3MultiScaleRGInductionExact as Phase2B
+import DASHI.Physics.YangMills.YMClayD1VolumeUniformPolymerFactorizationExact as D1
 
 
 ------------------------------------------------------------------------
@@ -518,3 +519,20 @@ phase2BUniformActivityLevel =
 phase2BInfraredContinuationLevel : ProofLevel
 phase2BInfraredContinuationLevel =
   Phase2B.infraredContinuationLevel
+
+
+------------------------------------------------------------------------
+-- D1 retained-residual factorization owner.
+------------------------------------------------------------------------
+
+d1FiniteFactorizationLevel : ProofLevel
+d1FiniteFactorizationLevel = D1.d1FiniteFactorizationLevel
+
+d1LiteralWilsonIndependenceLevel : ProofLevel
+d1LiteralWilsonIndependenceLevel = D1.d1LiteralWilsonIndependenceLevel
+
+d1VolumeUniformKPLevel : ProofLevel
+d1VolumeUniformKPLevel = D1.d1VolumeUniformKPLevel
+
+d1AllScaleCompositionLevel : ProofLevel
+d1AllScaleCompositionLevel = D1.d1AllScaleCompositionLevel
