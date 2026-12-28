@@ -338,3 +338,25 @@ The four acceptance gates are now separated accurately:
 No count from an uncommitted or unreviewed QLever export is promoted into the
 formal ontology. In particular, the batch runner computes before/after values
 from its input and fails closed on a pinned digest mismatch.
+
+
+## Final acceptance artifacts
+
+The branch now includes
+`.github/workflows/wikidata-ontoclean-p0-p7.yml`, which checks the P0-P4
+validation, P5-P7 validation, and aggregate under Agda 2.6.4.3 with
+standard-library 2.1 and `--safe`.
+
+The executed finite pilot receipt is:
+
+- 17 input rows;
+- 9 P279 edges before projection;
+- 2 retained constitution edges;
+- 7 residual edges;
+- 2 collision items;
+- 9 proposal-only review rows;
+- edits disabled.
+
+The numbers are committed in the receipt JSON and CSV review queue. The only
+remaining external acceptance action is the CI/kernel run itself and human
+review of that finite queue.
