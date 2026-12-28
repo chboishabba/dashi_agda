@@ -174,6 +174,33 @@ singleBlockWeightedHaarTailBound :
 singleBlockWeightedHaarTailBound tail g indicator k pointwise =
   weightedTailBound tail g indicator k pointwise
 
+
+makeLiteralSU3NormalizedHaarTail :
+  ∀ {Configuration : Set}
+    (productHaar : (Configuration → ℝ) → ℝ)
+    (normalized :
+      productHaar (λ _ → 1ℝ) ≡ 1ℝ)
+    (haarMonotone :
+      ∀ (g h : Configuration → ℝ) →
+      (∀ c → g c ≤ℝ h c) →
+      productHaar g ≤ℝ productHaar h)
+    (haarScaleRight :
+      ∀ (k : ℝ) → productHaar (λ _ → k) ≡ k)
+    (volumeUniform : Set) →
+    LiteralSU3NormalizedHaarTail Configuration
+makeLiteralSU3NormalizedHaarTail productHaar normalized monotone scale volumeUniform =
+  record
+  { productHaar = productHaar
+  ; normalized = normalized
+  ; haarMonotone = monotone
+  ; haarScaleRight = scale
+  ; weightedTailBound =
+      weightedTailBoundFromHaarLaws
+        productHaar monotone scale
+  ; volumeUniform = volumeUniform
+  }
+
+
 literalSU3HaarTailBoundaryStillOpen : Bool
 literalSU3HaarTailBoundaryStillOpen = true
 
