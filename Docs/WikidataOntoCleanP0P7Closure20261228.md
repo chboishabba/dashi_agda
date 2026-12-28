@@ -307,3 +307,34 @@ P4 explicitly reuses the repository's braid/seam interpretation: changing one
 coordinate is a controlled reframe, not a rewrite of the other coordinates.
 The cultural and methodological owners remain attribution-bearing inputs to the
 DASHI-local bridge, not OntoClean source authority.
+
+
+## P5-P7 and Peter acceptance implementation cut
+
+The remaining source-facing phases now have dedicated artifacts:
+
+- P5 regressions in `WikidataOntoCleanP5P7Validation.agda` prove
+  constitution factorisation and role-sensitive failure.
+- P6 governance in `WikidataOntoCleanGovernanceWeldExact.agda` carries
+  diagnostic origin, reopening surface, attribution strings, review-required
+  status, and an uninhabited truth-promotion permission.
+- P7 batch semantics in `WikidataBHFSlotCheckerExact.agda` preserve input-row
+  cardinality and compute orthogonal-collision counts.
+- P7 reproducibility in `Tools/WikidataOntoCleanBHFBatch20261228.py` folds
+  QLever CSV rows into B/H/F review rows and emits a pinned summary.
+- classifier soundness in `WikidataOntoCleanClassifierSoundnessExact.agda`
+  requires a semantic forbidden-axis witness before a computed forbidden
+  classification can contradict a subsumption edge.
+
+The four acceptance gates are now separated accurately:
+
+| Gate | Source artifact | State |
+| --- | --- | --- |
+| Formal closure | classifier soundness witness + P5-P7 validation | source-complete; kernel run pending |
+| Reproducible batch pilot | QLever receipt + BHF batch runner | source-complete; live batch execution pending |
+| Governance weld | governed review row + reopening/residual attribution | source-complete |
+| Kernel/human acceptance | Agda receipt + reviewed static handoff | pending external execution/review |
+
+No count from an uncommitted or unreviewed QLever export is promoted into the
+formal ontology. In particular, the batch runner computes before/after values
+from its input and fails closed on a pinned digest mismatch.
