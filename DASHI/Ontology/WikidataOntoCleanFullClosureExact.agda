@@ -197,6 +197,36 @@ miniWorldPressureUsesConservativeRepair :
 miniWorldPressureUsesConservativeRepair = refl
 
 ------------------------------------------------------------------------
+-- P3. Backbone extraction and residual structure
+------------------------------------------------------------------------
+
+data BackboneStatus : Set where
+  backboneMember : BackboneStatus
+  residualProjection : BackboneStatus
+  backboneUnresolved : BackboneStatus
+
+backboneStatus : SubsumptionFinding → BackboneStatus
+backboneStatus admissibleBackboneEdge = backboneMember
+backboneStatus admissibleRoleHierarchyEdge = residualProjection
+backboneStatus antiRigidRoleAboveRigidConstitution = backboneUnresolved
+backboneStatus identityMismatch = backboneUnresolved
+backboneStatus unityMismatch = backboneUnresolved
+backboneStatus unresolvedSubsumption = backboneUnresolved
+
+roleProjectionDoesNotImplyBackboneMembership :
+  backboneStatus admissibleRoleHierarchyEdge ≡ residualProjection
+roleProjectionDoesNotImplyBackboneMembership = refl
+
+forbiddenEdgeRetainsResidual :
+  backboneStatus antiRigidRoleAboveRigidConstitution ≡ backboneUnresolved
+forbiddenEdgeRetainsResidual = refl
+
+backboneStatusIsSelfEqual :
+  (finding : SubsumptionFinding) →
+  backboneStatus finding ≡ backboneStatus finding
+backboneStatusIsSelfEqual finding = refl
+
+------------------------------------------------------------------------
 -- P2/P3 semantic matrix integration.
 ------------------------------------------------------------------------
 
@@ -253,36 +283,6 @@ backboneStatusFromAnnotatedPair :
   BackboneStatus
 backboneStatusFromAnnotatedPair src dst =
   computedStatusToBackbone (Modal.classifyAnnotatedPair src dst)
-
-------------------------------------------------------------------------
--- P3. Backbone extraction and residual structure
-------------------------------------------------------------------------
-
-data BackboneStatus : Set where
-  backboneMember : BackboneStatus
-  residualProjection : BackboneStatus
-  backboneUnresolved : BackboneStatus
-
-backboneStatus : SubsumptionFinding → BackboneStatus
-backboneStatus admissibleBackboneEdge = backboneMember
-backboneStatus admissibleRoleHierarchyEdge = residualProjection
-backboneStatus antiRigidRoleAboveRigidConstitution = backboneUnresolved
-backboneStatus identityMismatch = backboneUnresolved
-backboneStatus unityMismatch = backboneUnresolved
-backboneStatus unresolvedSubsumption = backboneUnresolved
-
-roleProjectionDoesNotImplyBackboneMembership :
-  backboneStatus admissibleRoleHierarchyEdge ≡ residualProjection
-roleProjectionDoesNotImplyBackboneMembership = refl
-
-forbiddenEdgeRetainsResidual :
-  backboneStatus antiRigidRoleAboveRigidConstitution ≡ backboneUnresolved
-forbiddenEdgeRetainsResidual = refl
-
-backboneStatusIsSelfEqual :
-  (finding : SubsumptionFinding) →
-  backboneStatus finding ≡ backboneStatus finding
-backboneStatusIsSelfEqual finding = refl
 
 ------------------------------------------------------------------------
 -- P4. Constitution / Agency-History / Role-Frame bridge
