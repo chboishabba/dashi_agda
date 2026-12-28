@@ -591,3 +591,12 @@ clayYangMillsSubmissionPromotedAfterE1D1D2N1 = false
 e1SelectedConvergenceCompilerLevel : ProofLevel
 e1SelectedConvergenceCompilerLevel =
   E1D1D2N1.e1SelectedConvergenceCompilerLevel
+
+
+e1D1D2N1PhysicalCompilerLevel : ProofLevel
+e1D1D2N1PhysicalCompilerLevel =
+  E1D1D2N1.e1D1D2N1PhysicalCompilerLevel
+
+e1D1D2N1PhysicalPaymentLevel : ProofLevel
+e1D1D2N1PhysicalPaymentLevel =
+  E1D1D2N1.e1D1D2N1PhysicalPaymentLevel
