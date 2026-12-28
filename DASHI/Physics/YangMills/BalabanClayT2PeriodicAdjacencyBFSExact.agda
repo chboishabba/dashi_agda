@@ -4,8 +4,7 @@ open import Agda.Builtin.Bool using (Bool; false; true)
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import Agda.Builtin.List using (List; [])
 open import Agda.Builtin.Nat using (Nat; zero; suc; _+_; _*_; _∷_)
-open import Data.List.Base using (map; concatMap; _++_; length)
-open import Data.List.Properties using (length-++)
+open import Agda.Builtin.Unit using (⊤; tt)
 open import Data.Nat.Properties using
   (+-assoc; *-distribˡ-+; *-suc; *-zeroʳ)
 open import Relation.Binary.PropositionalEquality using (cong; sym; trans)
@@ -436,7 +435,22 @@ roseChildTour child =
    ++ oppositeDir (PeriodicRoseChild.direction child) ∷ [])
 
 depthFirstTour : ∀ {n} → PeriodicRoseTree n → List SignedAxis4
-depthFirstTour (roseNode _ children _) = concatMap roseChildTour children
+concatMapLocal : ∀ {A B : Set} → (A → List B) → List A → List B
+concatMapLocal f [] = []
+concatMapLocal f (x ∷ xs) = f x ++ concatMapLocal f xs
+
+lengthLocal : ∀ {A : Set} → List A → Nat
+lengthLocal [] = zero
+lengthLocal (_ ∷ xs) = suc (lengthLocal xs)
+
+lengthAppendLocal :
+  ∀ {A : Set} (xs ys : List A) →
+  lengthLocal (xs ++ ys) ≡ lengthLocal xs + lengthLocal ys
+lengthAppendLocal [] ys = refl
+lengthAppendLocal (x ∷ xs) ys =
+  cong suc (lengthAppendLocal xs ys)
+
+depthFirstTour (roseNode _ children _) = concatMapLocal roseChildTour children
 
 treeEdgeCount : ∀ {n} → PeriodicRoseTree n → Nat
 treeEdgeCount (roseNode _ children _) =
@@ -456,9 +470,9 @@ sucDoublePlusOne n
 
 lengthRoseChildTour :
   ∀ {n} (child : PeriodicRoseChild n) →
-  length (roseChildTour child) ≡ suc (treeEdgeCount (PeriodicRoseChild.subtree child)) * 2
+  lengthLocal (roseChildTour child) ≡ suc (treeEdgeCount (PeriodicRoseChild.subtree child)) * 2
 lengthRoseChildTour child
-  rewrite length-++
+  rewrite lengthAppendLocal
     (depthFirstTour (PeriodicRoseChild.subtree child))
     (oppositeDir (PeriodicRoseChild.direction child) ∷ [])
   | depthFirstLengthTwiceEdges (PeriodicRoseChild.subtree child)
@@ -466,7 +480,7 @@ lengthRoseChildTour child
 
 sumChildTourLengths :
   ∀ {n} (children : List (PeriodicRoseChild n)) →
-  sumNat (map (λ child → length (roseChildTour child)) children)
+  sumNat (map (λ child → lengthLocal (roseChildTour child)) children)
   ≡ sumNat
       (map (λ child →
         suc (treeEdgeCount (PeriodicRoseChild.subtree child)) * 2) children)
@@ -483,15 +497,15 @@ sumDoubles (x ∷ xs)
 
 lengthConcatMapLocal :
   ∀ {A B : Set} (f : A → List B) (xs : List A) →
-  length (concatMap f xs) ≡ sumNat (map (λ x → length (f x)) xs)
+  lengthLocal (concatMapLocal f xs) ≡ sumNat (map (λ x → length (f x)) xs)
 lengthConcatMapLocal f [] = refl
 lengthConcatMapLocal f (x ∷ xs)
-  rewrite length-++ (f x) (concatMap f xs)
+  rewrite lengthAppendLocal (f x) (concatMapLocal f xs)
         | lengthConcatMapLocal f xs = refl
 
 depthFirstLengthTwiceEdges :
   ∀ {n} (tree : PeriodicRoseTree n) →
-  length (depthFirstTour tree) ≡ treeEdgeCount tree * 2
+  lengthLocal (depthFirstTour tree) ≡ treeEdgeCount tree * 2
 depthFirstLengthTwiceEdges (roseNode _ children _)
   rewrite lengthConcatMapLocal roseChildTour children
         | sumChildTourLengths children
