@@ -297,6 +297,13 @@ predecessorZeroIsLastLocal : ∀ {n} →
 predecessorZeroIsLastLocal {zero} = refl
 predecessorZeroIsLastLocal {suc n} = refl
 
+emptyEliminateLocal : ∀ {A : Set} → Empty → A
+emptyEliminateLocal ()
+
+substLocal : ∀ {A : Set} {x y : A} (P : A → Set) →
+  x ≡ y → P y → P x
+substLocal P refl proof = proof
+
 mutual
   successorAfterPredecessorLocal : ∀ {n} (index : CyclicIndex (suc n)) →
     cyclicSuccessor (cyclicPredecessor index) ≡ index
@@ -343,13 +350,6 @@ mutual
           (λ value → cyclicPredecessor value ≡ index)
           successorIsSuc
           (predecessorAfterSuccessorLocal index))
-
-emptyEliminateLocal : ∀ {A : Set} → Empty → A
-emptyEliminateLocal ()
-
-substLocal : ∀ {A : Set} {x y : A} (P : A → Set) →
-  x ≡ y → P y → P x
-substLocal P refl proof = proof
 
 blockExtensionalityLocal :
   ∀ {n}
