@@ -10,6 +10,8 @@ The new Agda owner is:
 
 It is wired into the analytic spine and `DASHI/Everything.agda`.
 
+The owner now directly reuses `YMClayE1VariableCutoffCylinderLimitExact.ActualVariableCutoffCylinderFamily.originalWilsonConverges` through `E1SelectedConvergenceAdapter`; it does not introduce a new convergence oracle.
+
 ## What is now composed
 
 | Gate | Structural result | Physical status |
