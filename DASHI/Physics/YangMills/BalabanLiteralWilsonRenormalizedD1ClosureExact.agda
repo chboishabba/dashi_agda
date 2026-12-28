@@ -14,6 +14,7 @@ module DASHI.Physics.YangMills.BalabanLiteralWilsonRenormalizedD1ClosureExact wh
 
 open import Agda.Builtin.Bool using (Bool; true; false)
 open import Agda.Builtin.Equality using (_≡_; refl)
+open import Relation.Binary.PropositionalEquality using (subst; sym)
 open import Data.Rational.Base as ℚ using (ℚ; _≤_; _*_; _+_; _/_)
 import Data.Rational.Properties as ℚP
 import Data.Rational.Tactic.RingSolver as ℚRing
@@ -24,13 +25,11 @@ open import DASHI.Physics.YangMills.CompactLieProofLevel
 ------------------------------------------------------------------------
 
 indicatorGood : Bool → ℚ
-indicatorGood true = 1ℚ
-indicatorGood false = 0ℚ
-  where
-  1ℚ = + 1 / 1
+indicatorGood true = + 1 / 1
+indicatorGood false = + 0 / 1
 
 indicatorBad : Bool → ℚ
-indicatorBad true = 0ℚ
+indicatorBad true = + 0 / 1
 indicatorBad false = + 1 / 1
 
 indicatorGoodPlusBad : ∀ b → indicatorGood b + indicatorBad b ≡ + 1 / 1
