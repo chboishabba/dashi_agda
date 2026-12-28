@@ -33,6 +33,7 @@ open import DASHI.Physics.YangMills.YMClayPureMathExponentialGeometricExact
 open import DASHI.Physics.YangMills.YMClayPhase2BOriginalWilsonActivityToTraceObstructionExact
   using (natScaleℝ)
 import DASHI.Physics.YangMills.BalabanSu3LiteralHaarPeierlsStep1Exact as Step1
+import DASHI.Physics.YangMills.YMClaySU3CenterSectorSplitExact as CenterSector
 
 record LocalSU3BlockInputs : Set₁ where
   field
@@ -146,3 +147,22 @@ literalSU3CharacteristicSplitStep1Level =
 literalSU3NormalizedHaarTailStep1Level : ProofLevel
 literalSU3NormalizedHaarTailStep1Level =
   Step1.literalSU3NormalizedHaarTailLevel
+
+------------------------------------------------------------------------
+-- The one-step activity surface is now centre-sector aware.  The exact
+-- finite C3 split is paid; literal SU(3) identification and uniform KP
+-- remain separate physical inputs.
+------------------------------------------------------------------------
+
+centerSectorCarrierLevel : ProofLevel
+centerSectorCarrierLevel = CenterSector.centerSectorCarrierLevel
+
+centerSectorLocalChartArchitectureLevel : ProofLevel
+centerSectorLocalChartArchitectureLevel =
+  CenterSector.centerSectorLocalChartArchitectureLevel
+
+centerSectorWilsonSumLevel : ProofLevel
+centerSectorWilsonSumLevel = CenterSector.centerSectorWilsonSumLevel
+
+centerSectorWilsonKPBoundLevel : ProofLevel
+centerSectorWilsonKPBoundLevel = CenterSector.centerSectorWilsonKPBoundLevel
