@@ -45,7 +45,7 @@ The carrier has four axes and three signs per axis:
 - unity: positive, negative, anti;
 - dependence: positive, negative, anti.
 
-The signs are deliberately not collapsed. In particular, anti-rigidity is not the same constructor as non-rigidity, and anti-identity is not the same constructor as absence of an identity criterion. The fixture annotations are labelled as fixtures, not as universal assignments to English labels.
+The signs are deliberately not collapsed. In particular, anti-rigidity is not the same constructor as non-rigidity, and anti-identity is not the same constructor as absence of an identity criterion. The fixture annotations are labelled as fixtures, not as universal assignments to English labels. The anti constructor is a DASHI sign carrier; it is not silently asserted to be OntoClean's logical complement or an additive inverse.
 
 ### P1 — DASHI metaproperty carrier
 
@@ -125,11 +125,30 @@ The repair operation is a candidate, not an edit mandate. The governance boundar
 
 The pilot uses a revision-scoped Q1370598 fixture containing:
 
-- a P279 built-structure candidate;
-- a P279 religious-site candidate;
-- a P366 worship-use candidate.
+- a P279 built-structure candidate (Q811979);
+- a P279 religious-site candidate (Q105889895);
+- a P366 worship-use candidate (Q2514663).
 
-The candidate is intentionally emitted as a bad-superclass repair proposal with `candidateOnly = true` and `reviewRequired = true`. The fixture therefore exercises the image's domain-projector endpoint without pretending to resolve the whole Wikidata ontology.
+The candidate is intentionally emitted against the religious-site edge as a bad-superclass repair proposal with candidateOnly = true and reviewRequired = true. The built-structure edge remains the retained base candidate; the pilot does not mark it as the edge to remove. The fixture therefore exercises the image's domain-projector endpoint without pretending to resolve the whole Wikidata ontology.
+
+
+
+## Geometric and p-adic refinement
+
+The closure now reuses the repository's existing geometric owners rather than treating 3, 27, or 369 as labels:
+
+- MetaSign maps to the canonical SSPTrit carrier as positive -> +1, negative -> 0, anti -> -1;
+- the ternary antipode swaps the two poles and fixes zero;
+- Ternary27Point is the literal three-coordinate fibre carrier;
+- TernaryHyperformalPoint supplies the existing three-cube hyperfabric and exact round-trip;
+- Radix.pushPop and Radix.popPush provide the exact p-adic-style address refinement laws;
+- TriadicPAdicCylinder.projectCompatible supplies prefix-preserving refinement.
+
+The OntoClean meaning and the ternary action remain separate: the geometric antipode is a DASHI carrier operation, not a claim that OntoClean's ~ is ordinary negation. The neutral/mixed state is retained at zero rather than discarded.
+
+The former reflexive placeholders were renamed or replaced. P2/P3 now have honest reflexive names where the law is genuinely only identity, while P4 has actual role-update preservation laws and the proof bundle records the nontrivial P5 role-factorisation impossibility.
+
+P0P7ProofBundle replaces the previous display-only phase booleans. Its fields carry the notation, authority, forbidden-edge, residual, projection, factorisation, repair-governance, and pilot-review witnesses directly.
 
 ## Regression surface
 
