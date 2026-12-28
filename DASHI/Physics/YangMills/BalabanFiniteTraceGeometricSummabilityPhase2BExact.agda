@@ -144,6 +144,41 @@ conditionedTraceShellSumBelowRatioPower kernel shell term input rho
       kernel shell term input depth)
     (transport depth)
 
+
+------------------------------------------------------------------------
+-- Depth aggregation: conditioned shell bounds become the backend finite
+-- geometric partial sum. This is finite induction only; it does not take
+-- an infinite limit and does not supply the physical one-step estimate.
+------------------------------------------------------------------------
+
+depthSum :
+  ∀ {Scalar : Set} (kernel : Backend.OrderedSemiringKernel Scalar) →
+  (Nat → Scalar) → Nat → Scalar
+depthSum kernel shellSum zero = Backend.zero kernel
+depthSum kernel shellSum (suc count) =
+  Backend.add kernel
+    (depthSum kernel shellSum count)
+    (shellSum count)
+
+depthSumBelowGeometricPartial :
+  ∀ {Scalar : Set} (kernel : Backend.OrderedSemiringKernel Scalar)
+    (shellSum : Nat → Scalar) (rho : Scalar) →
+    (∀ depth →
+      Backend.LessEqual kernel
+        (shellSum depth)
+        (Backend.power kernel rho depth)) →
+    ∀ count →
+    Backend.LessEqual kernel
+      (depthSum kernel shellSum count)
+      (Backend.geometricPartialSum kernel rho count)
+depthSumBelowGeometricPartial kernel shellSum rho bound zero =
+  Backend.reflexive kernel (Backend.zero kernel)
+depthSumBelowGeometricPartial kernel shellSum rho bound (suc count) =
+  Backend.addMonotone kernel
+    (depthSumBelowGeometricPartial kernel shellSum rho bound count)
+    (bound count)
+
+
 ------------------------------------------------------------------------
 -- Finite geometric transport.
 ------------------------------------------------------------------------
