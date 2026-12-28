@@ -20,7 +20,7 @@ open import Agda.Builtin.Equality using (_≡_; refl)
 open import Agda.Builtin.List using (List; []; _∷_)
 open import Agda.Builtin.Nat using (Nat)
 open import DASHI.Foundations.RealAnalysisAxioms using
-  ( ℝ; _+ℝ_; _≤ℝ_ )
+  ( ℝ; _+ℝ_; _≤ℝ_; +-mono-≤ )
 open import DASHI.Physics.YangMills.CompactLieProofLevel using
   ( ProofLevel; machineChecked; conditional )
 import DASHI.Core.FiniteC3OrbitStabilizerExact as C3
@@ -216,6 +216,21 @@ threeSectorSum activity p =
   activity centerSector0 p
   +ℝ activity centerSector1 p
   +ℝ activity centerSector2 p
+
+threeSectorSumBoundFromPerSector :
+  ∀ {Polymer : Set}
+  (activity : CenterSector → Polymer → ℝ)
+  (rho : ℝ) →
+  (∀ z p → activity z p ≤ℝ rho) →
+  ∀ p →
+  threeSectorSum activity p ≤ℝ
+    (rho +ℝ rho) +ℝ rho
+threeSectorSumBoundFromPerSector activity rho perSector p =
+  +-mono-≤
+    (perSector centerSector0 p)
+    (+-mono-≤
+      (perSector centerSector1 p)
+      (perSector centerSector2 p))
 
 record CenterSectorWilsonActivity (Polymer : Set) : Set₁ where
   field
