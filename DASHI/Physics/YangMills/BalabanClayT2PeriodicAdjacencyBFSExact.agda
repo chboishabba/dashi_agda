@@ -277,30 +277,6 @@ oppositeDir : SignedAxis4 -> SignedAxis4
 oppositeDir (pair axis false) = pair axis true
 oppositeDir (pair axis true) = pair axis false
 
-periodicStepInverse :
-  ∀ {n} (block : Periodic.PeriodicBlock n) (direction : SignedAxis4) →
-  signedStep (signedStep block direction) (oppositeDir direction) ≡ block
-periodicStepInverse (pair (pair c0 c1) (pair c2 c3)) (pair zeroᵢ false) =
-  blockExtensionalityLocal (successorAfterPredecessorLocal c0) refl refl refl
-periodicStepInverse (pair (pair c0 c1) (pair c2 c3)) (pair (sucᵢ zeroᵢ) false) =
-  blockExtensionalityLocal refl (successorAfterPredecessorLocal c1) refl refl
-periodicStepInverse (pair (pair c0 c1) (pair c2 c3))
-  (pair (sucᵢ (sucᵢ zeroᵢ)) false) =
-  blockExtensionalityLocal refl refl (successorAfterPredecessorLocal c2) refl
-periodicStepInverse (pair (pair c0 c1) (pair c2 c3))
-  (pair (sucᵢ (sucᵢ (sucᵢ zeroᵢ))) false) =
-  blockExtensionalityLocal refl refl refl (successorAfterPredecessorLocal c3)
-periodicStepInverse (pair (pair c0 c1) (pair c2 c3)) (pair zeroᵢ true) =
-  blockExtensionalityLocal (predecessorAfterSuccessorLocal c0) refl refl refl
-periodicStepInverse (pair (pair c0 c1) (pair c2 c3)) (pair (sucᵢ zeroᵢ) true) =
-  blockExtensionalityLocal refl (predecessorAfterSuccessorLocal c1) refl refl
-periodicStepInverse (pair (pair c0 c1) (pair c2 c3))
-  (pair (sucᵢ (sucᵢ zeroᵢ)) true) =
-  blockExtensionalityLocal refl refl (predecessorAfterSuccessorLocal c2) refl
-periodicStepInverse (pair (pair c0 c1) (pair c2 c3))
-  (pair (sucᵢ (sucᵢ (sucᵢ zeroᵢ))) true) =
-  blockExtensionalityLocal refl refl refl (predecessorAfterSuccessorLocal c3)
-
 -- These are the same finite coordinate inductions as the existing
 -- coordinate-closure owner, kept local here so the adjacency module remains
 -- self-contained and does not introduce an import cycle.
@@ -381,6 +357,32 @@ blockExtensionalityLocal :
   a0 ≡ b0 → a1 ≡ b1 → a2 ≡ b2 → a3 ≡ b3 →
   pair (pair a0 a1) (pair a2 a3) ≡ pair (pair b0 b1) (pair b2 b3)
 blockExtensionalityLocal refl refl refl refl = refl
+
+periodicStepInverse :
+  ∀ {n} (block : Periodic.PeriodicBlock n) (direction : SignedAxis4) →
+  signedStep (signedStep block direction) (oppositeDir direction) ≡ block
+periodicStepInverse (pair (pair c0 c1) (pair c2 c3)) (pair zeroᵢ false) =
+  blockExtensionalityLocal (successorAfterPredecessorLocal c0) refl refl refl
+periodicStepInverse (pair (pair c0 c1) (pair c2 c3)) (pair (sucᵢ zeroᵢ) false) =
+  blockExtensionalityLocal refl (successorAfterPredecessorLocal c1) refl refl
+periodicStepInverse (pair (pair c0 c1) (pair c2 c3))
+  (pair (sucᵢ (sucᵢ zeroᵢ)) false) =
+  blockExtensionalityLocal refl refl (successorAfterPredecessorLocal c2) refl
+periodicStepInverse (pair (pair c0 c1) (pair c2 c3))
+  (pair (sucᵢ (sucᵢ (sucᵢ zeroᵢ))) false) =
+  blockExtensionalityLocal refl refl refl (successorAfterPredecessorLocal c3)
+periodicStepInverse (pair (pair c0 c1) (pair c2 c3)) (pair zeroᵢ true) =
+  blockExtensionalityLocal (predecessorAfterSuccessorLocal c0) refl refl refl
+periodicStepInverse (pair (pair c0 c1) (pair c2 c3)) (pair (sucᵢ zeroᵢ) true) =
+  blockExtensionalityLocal refl (predecessorAfterSuccessorLocal c1) refl refl
+periodicStepInverse (pair (pair c0 c1) (pair c2 c3))
+  (pair (sucᵢ (sucᵢ zeroᵢ)) true) =
+  blockExtensionalityLocal refl refl (predecessorAfterSuccessorLocal c2) refl
+periodicStepInverse (pair (pair c0 c1) (pair c2 c3))
+  (pair (sucᵢ (sucᵢ (sucᵢ zeroᵢ))) true) =
+  blockExtensionalityLocal refl refl refl (predecessorAfterSuccessorLocal c3)
+
+
 
 ------------------------------------------------------------------------
 -- Typed child witnesses.  Each child stores its signed edge and its
