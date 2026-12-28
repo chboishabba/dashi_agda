@@ -30,6 +30,8 @@ import DASHI.Ontology.WikidataDeliberationGovernanceExact
 import DASHI.Ontology.WikidataRepairReopeningExact
 import DASHI.Ontology.WikidataCheckerResultAttributionExact
 import DASHI.Ontology.WikidataConsumerResidualRefinementExact
+import DASHI.Ontology.WikidataOntoCleanFullClosureExact
+import DASHI.Ontology.WikidataOntoCleanFullClosureValidation
 
 -- Generic mathematical owners used by the outward ontology package.
 import DASHI.Algebra.ClaimIndexedEvidencePolarityExact
