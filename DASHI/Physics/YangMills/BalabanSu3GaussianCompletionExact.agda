@@ -1,5 +1,3 @@
-{-# OPTIONS --safe #-}
-
 module DASHI.Physics.YangMills.BalabanSu3GaussianCompletionExact where
 
 ------------------------------------------------------------------------
@@ -12,10 +10,12 @@ module DASHI.Physics.YangMills.BalabanSu3GaussianCompletionExact where
 ------------------------------------------------------------------------
 
 open import Agda.Primitive using (Level)
+open import Agda.Builtin.Bool using (Bool; false)
 open import Agda.Builtin.Equality using (_≡_)
 open import Agda.Builtin.Nat using (Nat)
 open import Data.Fin.Base using (Fin)
-open import DASHI.Foundations.RealAnalysisAxioms using (ℝ)
+open import Relation.Binary.PropositionalEquality using (trans; sym)
+open import DASHI.Foundations.RealAnalysisAxioms using (ℝ; _+ℝ_)
 open import DASHI.Physics.YangMills.CompactLieProofLevel using
   ( ProofLevel; machineChecked; conditional )
 
@@ -33,7 +33,7 @@ record GaussianCompletionModel (X : Set) : Set₁ where
     energyDecomposition :
       ∀ x →
       completedEnergy x ≡
-        quadraticEnergy x + tadpole x
+        quadraticEnergy x +ℝ tadpole x
 
     shiftDefinition :
       ∀ x →
@@ -50,8 +50,8 @@ gaussianTadpoleShiftIdentity :
   ∀ {X : Set}
   (model : GaussianCompletionModel X)
   (x : X) →
-  quadraticEnergy x + tadpole x
-  ≡ shiftedQuadraticEnergy x
+  quadraticEnergy model x +ℝ tadpole model x
+  ≡ shiftedQuadraticEnergy model x
 gaussianTadpoleShiftIdentity model x =
   trans
     (sym (energyDecomposition model x))
@@ -60,7 +60,7 @@ gaussianTadpoleShiftIdentity model x =
 gaussianTadpoleShiftIdentity136 :
   ∀ (model : GaussianCompletionModel BlockFluctuation136)
   (x : BlockFluctuation136) →
-  quadraticEnergy model x + tadpole model x
+  quadraticEnergy model x +ℝ tadpole model x
   ≡ shiftedQuadraticEnergy model x
 gaussianTadpoleShiftIdentity136 =
   gaussianTadpoleShiftIdentity
