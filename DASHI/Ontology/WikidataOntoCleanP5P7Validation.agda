@@ -72,3 +72,16 @@ p6GovernanceTruthBoundaryRegression :
     Repair.proposalForReviewOnly → ⊥
 p6GovernanceTruthBoundaryRegression =
   Governance.governanceWeldBlocksTruthPromotion
+
+
+p7PinnedReceiptRegression :
+  BHF.PinnedBHFReceipt.inputRows BHF.pinnedBHFReceipt ≡ 17
+p7PinnedReceiptRegression = BHF.pinnedBHFReceiptHas17Rows
+
+p7PinnedCollisionRegression :
+  BHF.PinnedBHFReceipt.collisionItems BHF.pinnedBHFReceipt ≡ 2
+p7PinnedCollisionRegression = BHF.pinnedBHFReceiptHas2CollisionItems
+
+p7PinnedProposalBoundaryRegression :
+  BHF.PinnedBHFReceipt.editsPermittedReceipt BHF.pinnedBHFReceipt ≡ false
+p7PinnedProposalBoundaryRegression = BHF.pinnedBHFReceiptDisallowsEdits
