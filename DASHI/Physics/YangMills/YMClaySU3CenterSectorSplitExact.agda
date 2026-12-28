@@ -220,11 +220,12 @@ threeSectorSum activity p =
 record CenterSectorWilsonActivity (Polymer : Set) : Set₁ where
   field
     activity : CenterSector → Polymer → ℝ
-    oneStepBound : ℝ
+    perSectorBoundValue : ℝ
     perSectorBound :
-      ∀ z p → activity z p ≤ℝ oneStepBound
+      ∀ z p → activity z p ≤ℝ perSectorBoundValue
+    sectorSumBoundValue : ℝ
     sectorSumBound :
-      ∀ p → threeSectorSum activity p ≤ℝ oneStepBound
+      ∀ p → threeSectorSum activity p ≤ℝ sectorSumBoundValue
     physicalBoundSource : Set
 
 open CenterSectorWilsonActivity public
