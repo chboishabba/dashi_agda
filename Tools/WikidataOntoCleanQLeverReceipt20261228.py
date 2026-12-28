@@ -28,7 +28,7 @@ WHERE {
 ORDER BY ?itemLabel ?propLabel ?valLabel"""
 
 RECORDED_QUERY_SHA256 = (
-    "1b3d4e9b33bc07f5871e471ad497b8096c61998e0f5c4900aa0bb6f44b92df39"
+    "ac0bf56a58942ed138835cf9e6a5c5cd6ae2abda4f91b21bedb9a48b94da0fbd"
 )
 RECORDED_EXPORT_SHA256 = (
     "1b4cf8506aae18f7327d4b4de42a53f3451dd157afadc893a729e2afd0e18e07"
