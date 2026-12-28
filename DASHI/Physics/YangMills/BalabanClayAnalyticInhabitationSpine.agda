@@ -586,3 +586,8 @@ n1PhysicalNoncollapseLevel =
 
 clayYangMillsSubmissionPromotedAfterE1D1D2N1 : Bool
 clayYangMillsSubmissionPromotedAfterE1D1D2N1 = false
+
+
+e1SelectedConvergenceCompilerLevel : ProofLevel
+e1SelectedConvergenceCompilerLevel =
+  E1D1D2N1.e1SelectedConvergenceCompilerLevel
