@@ -175,6 +175,44 @@ singleBlockWeightedHaarTailBound tail g indicator k pointwise =
   weightedTailBound tail g indicator k pointwise
 
 
+indicatorPointwiseFromPeierls :
+  ∀ {Configuration : Set}
+    (density : Configuration → ℝ)
+    (complement : Configuration → Bool)
+    (k : ℝ) →
+    0ℝ ≤ℝ k →
+    (∀ c → complement c ≡ true → density c ≤ℝ k) →
+    ∀ c →
+    density c *ℝ indicatorℝ (complement c) ≤ℝ k
+indicatorPointwiseFromPeierls density complement k 0≤k peierls c
+  with complement c
+... | false =
+  subst
+    (λ lhs → lhs ≤ℝ k)
+    (mulZeroʳ (density c))
+    0≤k
+... | true =
+  subst
+    (λ lhs → lhs ≤ℝ k)
+    (mulOneʳ (density c))
+    (peierls c refl)
+
+singleBlockWeightedHaarTailBoundFromPointwisePeierls :
+  ∀ {Configuration : Set}
+    (tail : LiteralSU3NormalizedHaarTail Configuration)
+    (density : Configuration → ℝ)
+    (complement : Configuration → Bool)
+    (k : ℝ) →
+    0ℝ ≤ℝ k →
+    (∀ c → complement c ≡ true → density c ≤ℝ k) →
+    productHaar tail (λ c →
+      density c *ℝ indicatorℝ (complement c)) ≤ℝ k
+singleBlockWeightedHaarTailBoundFromPointwisePeierls
+    tail density complement k 0≤k peierls =
+  singleBlockWeightedHaarTailBound tail density complement k
+    (indicatorPointwiseFromPeierls
+      density complement k 0≤k peierls)
+
 makeLiteralSU3NormalizedHaarTail :
   ∀ {Configuration : Set}
     (productHaar : (Configuration → ℝ) → ℝ)
