@@ -204,3 +204,48 @@ Those are governance and empirical obligations outside this finite proof-carryin
 ## Acceptance
 
 The implementation is accepted when the repository's Agda preflight/typecheck imports the aggregate and validates `WikidataOntoCleanFullClosureValidation`. The branch contains the complete P0-P7 source surface and regression imports; no global Wikidata mutation is part of this change.
+
+
+## Reviewer-proof closure follow-up
+
+The implementation now separates four different finish lines rather than conflating them:
+
+| Gate | Status | Deliverable |
+| --- | --- | --- |
+| Construction | closed | P0-P7 source modules and proof bundle |
+| Classifier bridge | in progress | forbidden matrix cells now have semantic soundness lemmas; full annotated-pair extraction remains |
+| Reproducibility | closed in source | exact query, pinned hashes, and retrieval script |
+| Kernel acceptance | outstanding | Agda `--safe` run with version and stdlib pin |
+| Wikidata validation | bounded pilot | human-vetted domain mapping; no global repair claim |
+
+### Immediate remaining lemmas
+
+1. **Full classifier extraction.** Prove that any annotated pair whose computed status is `computedForbidden` is reducible to one of the four semantic forbidden-cell witnesses. The existing cell lemmas are:
+   `rigidityForbiddenCellSound`, `identityForbiddenCellSound`,
+   `identityAntiForbiddenCellSound`, `unityForbiddenCellSound`, and
+   `dependenceForbiddenCellSound`.
+
+2. **Supplier-layer decision.** `+O/-O` is represented and preserved as an explicit annotation. It is not silently treated as a forbidden edge: a criterion-relative supplier rule requires a witnessed identity-criterion transport. If the pilot needs that rule, add the transport record and its contradiction lemma before adding an `O)-matrix cell.
+
+3. **Kernel gate.** Run the aggregate and validation modules under `--safe`, record the Agda version and standard-library revision, and commit the verbatim log.
+
+4. **Pilot review.** Human-vet the Q1370598 mapping and record the accepted/rejected interpretation independently of the formal fixture.
+
+### Next phase: general B/H/F checker
+
+The bounded pilot is not yet a wiki-wide agent. The next reusable phase is:
+
+- **B — constitution:** intrinsic carrier or physical/material kind;
+- **H — agency/history:** provenance, authorship, institution, event, or causal history;
+- **F — role/frame:** use, valuation, legal/cultural frame, or context-dependent projection.
+
+Deliverables:
+
+1. a deterministic QLever export for candidate multi-parent `P279) items;
+2. an explicit root/slot lookup table with an `unresolved` outcome;
+3. a checker that emits `(child,parent,slot,collision,reason)` rows;
+4. bounded repair proposals using the existing P6 operations;
+5. a before/after collision count and a human-review queue;
+6. Agda fixtures proving that the checker never promotes a proposal to ontology truth.
+
+The first domain remains the worship-structure cluster, with Finland/UMK/Eurovision as the second pilot only after the first receipt is reviewed. The checker must be read-only and proposal-producing; no Wikidata edits are part of this phase.
