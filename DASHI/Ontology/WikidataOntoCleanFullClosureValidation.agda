@@ -23,3 +23,12 @@ pAdicPushPopRegression = TriadicFrameAddress.baseIsThree
 p7ReviewGateRegression :
   reviewRequired q1370598RoleConstitutionCandidate ≡ true
 p7ReviewGateRegression = pilotHumanReviewIsPerRow
+
+qleverRowCountRegression :
+  exportedRowCount qleverReceipt ≡ 17
+qleverRowCountRegression = qleverReceiptHasExpectedRows
+
+qleverExportHashRegression :
+  exportedDataSha256 qleverReceipt
+  ≡ "1b4cf8506aae18f7327d4b4de42a53f3451dd157afadc893a729e2afd0e18e07"
+qleverExportHashRegression = refl
