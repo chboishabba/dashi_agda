@@ -40,6 +40,22 @@ record StandardRealReciprocalLaws : Set₁ where
       (1ℝ /ℝ (1ℝ +ℝ 1ℝ)) *ℝ x ≤ℝ 1ℝ →
       x ≤ℝ 1ℝ +ℝ 1ℝ
 
+    multiplyLeftMonotoneNonnegative :
+      ∀ {a b c : ℝ} →
+      0ℝ ≤ℝ a →
+      b ≤ℝ c →
+      a *ℝ b ≤ℝ a *ℝ c
+
+    halfLeOneMinus :
+      ∀ {rho : ℝ} →
+      rho ≤ℝ 1ℝ /ℝ (1ℝ +ℝ 1ℝ) →
+      1ℝ /ℝ (1ℝ +ℝ 1ℝ) ≤ℝ 1ℝ -ℝ rho
+
+    oneMinusPowerLeOne :
+      ∀ {rho : ℝ} (n : Nat) →
+      0ℝ ≤ℝ realPower rho n →
+      1ℝ -ℝ realPower rho n ≤ℝ 1ℝ
+
     powerMonotoneNonnegative :
       ∀ {a b : ℝ} →
       0ℝ ≤ℝ a →
@@ -207,14 +223,34 @@ record LiteralRealGeometricCertificate : Set₁ where
       ≡
       1ℝ -ℝ power kernel rho n
 
-    halfTimesPartialSumBound :
+    partialSumNonnegative :
       ∀ n →
-      (1ℝ /ℝ (1ℝ +ℝ 1ℝ)) *ℝ
-        geometricPartialSum kernel rho n
-      ≤ℝ
-      1ℝ
+      0ℝ ≤ℝ geometricPartialSum kernel rho n
 
 open LiteralRealGeometricCertificate public
+
+halfTimesPartialSumBoundFromTelescoping :
+  (laws : StandardRealReciprocalLaws) →
+  (certificate : LiteralRealGeometricCertificate) →
+  ∀ n →
+  (1ℝ /ℝ (1ℝ +ℝ 1ℝ)) *ℝ
+    geometricPartialSum (certificate .kernel) (certificate .rho) n
+  ≤ℝ
+  1ℝ
+halfTimesPartialSumBoundFromTelescoping laws certificate n =
+  ≤ℝ-trans
+    (laws .multiplyLeftMonotoneNonnegative
+      (strictToNonnegative (divℝ-positive zeroLtOne zeroLtOne))
+      (laws .halfLeOneMinus certificate .rhoBelowHalf)
+      (certificate .partialSumNonnegative n))
+    (≤ℝ-trans
+      (subst
+        (λ q →
+          q ≤ℝ 1ℝ)
+        (certificate .telescoping n)
+        (laws .oneMinusPowerLeOne n
+          (certificate .partialSumNonnegative n)))
+      (≤ℝ-refl))
 
 standardRealGeometricHalfScaleCancel :
   (laws : StandardRealReciprocalLaws) →
@@ -237,7 +273,7 @@ literalFiniteGeometricUniformBound laws certificate =
   ; uniformBound = 1ℝ +ℝ 1ℝ
   ; allFinitePartialSumsBounded = λ n →
       standardRealGeometricHalfScaleCancel laws
-        (certificate .halfTimesPartialSumBound n)
+        (halfTimesPartialSumBoundFromTelescoping laws certificate n)
   }
 
 pureMathSupportLevel : Bool
