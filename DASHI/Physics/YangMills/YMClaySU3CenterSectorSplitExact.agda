@@ -335,3 +335,46 @@ centerSectorWilsonKPBoundLevel = conditional
 
 clayYangMillsPromoted : Bool
 clayYangMillsPromoted = false
+
+------------------------------------------------------------------------
+-- Finite centre witness receipt.
+--
+-- The C3/Z3 centre algebra is fully concrete and machine checked here.
+-- It supplies omega^3 = 1, inverse, and centrality on the existing exact
+-- three-element centre carrier. The final lift to SUNMatrixElement remains
+-- separate because CertifiedSUNMatrixTheory 3 has not yet been instantiated
+-- on the concrete 3x3 ComplexPair matrix carrier.
+------------------------------------------------------------------------
+
+centerSectorCubeLaw :
+  ∀ z → centerSectorMultiply (centerSectorMultiply z z) z
+    ≡ centerSectorIdentity
+centerSectorCubeLaw C3.c0 = refl
+centerSectorCubeLaw C3.c1 = refl
+centerSectorCubeLaw C3.c2 = refl
+
+centerSectorInverseIsSquare :
+  ∀ z → centerSectorInverse z
+    ≡ centerSectorMultiply z z
+centerSectorInverseIsSquare C3.c0 = refl
+centerSectorInverseIsSquare C3.c1 = refl
+centerSectorInverseIsSquare C3.c2 = refl
+
+centerSectorCentralityIsFinite :
+  ∀ z u → centerSectorMultiply z u ≡ centerSectorMultiply u z
+centerSectorCentralityIsFinite C3.c0 u = refl
+centerSectorCentralityIsFinite C3.c1 C3.c0 = refl
+centerSectorCentralityIsFinite C3.c1 C3.c1 = refl
+centerSectorCentralityIsFinite C3.c1 C3.c2 = refl
+centerSectorCentralityIsFinite C3.c2 C3.c0 = refl
+centerSectorCentralityIsFinite C3.c2 C3.c1 = refl
+centerSectorCentralityIsFinite C3.c2 C3.c2 = refl
+
+centerSectorConcreteAlgebraLevel : ProofLevel
+centerSectorConcreteAlgebraLevel = machineChecked
+
+-- This remains conditional: it is the exact same-object matrix lift,
+-- not the already-paid finite C3 algebra.
+literalSU3CenterWitnessLevel : ProofLevel
+literalSU3CenterWitnessLevel = conditional
+
