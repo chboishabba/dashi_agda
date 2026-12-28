@@ -74,10 +74,11 @@ open import Relation.Nullary using (¬_)
 open import DASHI.Foundations.RealAnalysisAxioms using
   ( ℝ; 0ℝ; 1ℝ; _+ℝ_; _-ℝ_; _*ℝ_; -ℝ_; absℝ; _≤ℝ_; _<ℝ_
   ; _/ℝ_
-  ; zeroLtOne; strictToNonnegative; notLeOfLt
+  ; zeroLtOne; strictToNonnegative; positiveAddRight; addPositive; notLeOfLt
   ; ≤ℝ-refl; ≤ℝ-trans; +-mono-≤; mulMonotoneNonnegative
   ; addNonnegative; subNonnegative; mulNonnegative; leAbs
-  ; +-identityˡ; +-identityʳ; +-assoc; *-comm; *-distribˡ-+; mulOneʳ; mulZeroʳ
+  ; +-identityˡ; +-identityʳ; +-assoc; *-comm; *-distribˡ-+; mulOneʳ; mulZeroʳ; mulZeroˡ
+  ; divℝ-lt-one
   )
 open import DASHI.Geometry.Gauge.SUNPrimitives using
   (clayYangMillsPromoted; clayYangMillsPromotedIsFalse)
@@ -260,6 +261,59 @@ expNegativePowerNonneg decayExp x (suc k) =
   mulNonnegative
     (expNonnegativeDec decayExp (-ℝ x))
     (expNegativePowerNonneg decayExp x k)
+
+------------------------------------------------------------------------
+-- (1b) Concrete mathematical obstructions for the 1/16000 one-step
+--      threshold without a quantitative exponential & weak-coupling
+--      hypothesis.
+------------------------------------------------------------------------
+
+constantOneDecayingExponential : DecayingRealExponential
+constantOneDecayingExponential = record
+  { positive = Exp.constantOneExponential
+  ; expZero = refl
+  ; expAdd = λ _ _ → sym (mulOneʳ 1ℝ)
+  ; expNegativeAntitone = λ _ → ≤ℝ-refl
+  }
+
+private
+  natScaleOnePositive : ∀ k → 0ℝ <ℝ Phase2BObs.natScaleℝ (suc k) 1ℝ
+  natScaleOnePositive zero =
+    subst (0ℝ <ℝ_) (sym (+-identityʳ 1ℝ)) zeroLtOne
+  natScaleOnePositive (suc k) =
+    addPositive zeroLtOne (natScaleOnePositive k)
+
+oneOver16000LtOne :
+  (1ℝ /ℝ Phase2BObs.natScaleℝ 16000 1ℝ) <ℝ 1ℝ
+oneOver16000LtOne =
+  divℝ-lt-one
+    (positiveAddRight (natScaleOnePositive 15998))
+    (natScaleOnePositive 15999)
+
+constantOneRefutesOneStepThreshold :
+  ∀ (beta epsilon : ℝ) →
+  ¬ (expRealDec constantOneDecayingExponential (-ℝ (beta *ℝ epsilon))
+      ≤ℝ (1ℝ /ℝ Phase2BObs.natScaleℝ 16000 1ℝ))
+constantOneRefutesOneStepThreshold beta epsilon bound =
+  notLeOfLt oneOver16000LtOne bound
+
+zeroBetaRefutesOneStepThreshold :
+  (decayExp : DecayingRealExponential) →
+  ∀ (epsilon : ℝ) →
+  ¬ (expRealDec decayExp (-ℝ (0ℝ *ℝ epsilon))
+      ≤ℝ (1ℝ /ℝ Phase2BObs.natScaleℝ 16000 1ℝ))
+zeroBetaRefutesOneStepThreshold decayExp epsilon bound =
+  let
+    lhsEq : expRealDec decayExp (-ℝ (0ℝ *ℝ epsilon)) ≡ 1ℝ
+    lhsEq =
+      trans
+        (cong (expRealDec decayExp)
+          (trans
+            (cong (-ℝ_) (mulZeroˡ epsilon))
+            Phase2BObs.negZeroℝ))
+        (expZero decayExp)
+  in
+  notLeOfLt oneOver16000LtOne (subst (_≤ℝ (1ℝ /ℝ Phase2BObs.natScaleℝ 16000 1ℝ)) lhsEq bound)
 
 private
   natScaleZeroIsZero : ∀ k → Phase2BObs.natScaleℝ k 0ℝ ≡ 0ℝ
@@ -1281,6 +1335,39 @@ module ConcreteSU3ConditionedWilsonActivity
     ; mayerAndSmallFieldRGBoundary =
         mkMayerSmallFieldRGBoundary MayerSubtractionAndSmallFieldRG
     }
+
+------------------------------------------------------------------------
+-- Exact residual gap for deriving the 1/16000 one-step bound from the
+-- literal Wilson Gibbs measure (no postulates, no volume-growing bounds).
+--
+-- Obstructions established:
+--   1. `constantOneRefutesOneStepThreshold`: `DecayingRealExponential`
+--      alone does not force `< 1` decay for any `beta, epsilon`.
+--   2. `zeroBetaRefutesOneStepThreshold`: even for a genuine exponential,
+--      `beta = 0` refutes `exp(-beta * epsilon) <= 1/16000`.
+--   3. Lean `native_wilson_single_plaquette_large_field_explicit`
+--      (`NativeSU2WilsonPlaquetteTail.lean`) loses `exp(2*beta*|P_L|)`
+--      from `Z_L >= exp(-2*beta*|P_L|)`, which diverges with volume.
+--   4. Lean `oscillation_contraction_fails_at_large_beta`
+--      (`BorelHaarLocalConditionalContraction.lean`) shows bare
+--      oscillation contraction `2*tanh(m*beta) < 1` fails for large `beta`.
+------------------------------------------------------------------------
+
+record OneStepWeakCouplingAndPeierlsResidualGap
+    (decayExp : DecayingRealExponential)
+    (beta epsilon : ℝ) : Set₁ where
+  field
+    -- Quantitative exponential decay + weak-coupling lower bound on `beta * epsilon`
+    -- strong enough to discharge `exp(-beta * epsilon) <= 1/16000`.
+    quantitativeDecayAndWeakCoupling :
+      expRealDec decayExp (-ℝ (beta *ℝ epsilon))
+        ≤ℝ (1ℝ /ℝ Phase2BObs.natScaleℝ 16000 1ℝ)
+    -- Volume- and cutoff-uniform normalized Gibbs large-field event estimate
+    -- preserving complete exterior interactions (cancelling Z_ext without
+    -- incurring `exp(O(beta * |P_L|))` volume growth).
+    volumeUniformGibbsTailTarget : Set
+    volumeUniformGibbsTailEvidence :
+      Evidence volumeUniformGibbsTailTarget conjectural
 
 ------------------------------------------------------------------------
 -- Typed provenance, proof-level status, and Clay promotion boundary.
