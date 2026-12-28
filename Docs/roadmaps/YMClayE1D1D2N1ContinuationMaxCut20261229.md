@@ -39,3 +39,15 @@ The carrier equalities exposed by the module are definitional identity projectio
 6. N1.01–N1.03: construct the renormalized gauge-invariant observable, prove a nonzero interacting cumulant/variance after renormalization, and place that witness in the same E1 OS theory.
 
 `clayYangMillsPromoted` remains `false`.
+
+
+## Source-native next producers
+
+The exact source owners are now pinned:
+
+- **E1:** `YMClayE1OriginalNormalizedRefinementCauchyExact.GroupRefinement.ActualNormalizedRefinementSource`. The required inhabitant is an adjacent-increment majorant whose cutoff tails vanish uniformly in the starting cutoff. The existing telescope then constructs the selected real Cauchy law.
+- **D1:** `YMClayD1OriginalRealCMP116VariableCutoffExact.OriginalRealCMP116PhysicalSelection` plus the literal full-Wilson small/large bridge in `YMClayD1OriginalFullWilsonSmallLargeFieldExact.OriginalSmallLargePhysicalSource`. The missing payment is the same-source large-field remainder and one physical (q<1), uniform in cutoff and volume.
+- **D2:** `YMClayDirectSourceOSMassGapFrontierExact.directSourceOSBuildsPhysicalMassGap` is the terminal compiler. The missing input is a dense centered gauge-invariant core bound for every nonvacuum vector, with one common physical decay rate and no invisible low-energy sector of the same (H_{OS}).
+- **N1:** `BalabanClayPlaquetteNoncollapseContinuumCalibrationExact` supplies the finite calibration shape. The missing payment is a genuinely renormalized local observable whose OS norm/cumulant survives the same E1 limit and is demonstrably interacting.
+
+These owners are source-specific and same-object. No finite fixed-length bare plaquette result substitutes for the E1/N1 continuum payments.
