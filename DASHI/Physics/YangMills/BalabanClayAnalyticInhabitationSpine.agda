@@ -294,13 +294,13 @@ physicalPolymerTraceEncodingLevel : ProofLevel
 physicalPolymerTraceEncodingLevel = conditional
 
 literalWilsonSupportProducerLevel : ProofLevel
-literalWilsonSupportProducerLevel = conditional
+literalWilsonSupportProducerLevel = machineChecked
 
 literalWilsonSupportCoverageLevel : ProofLevel
-literalWilsonSupportCoverageLevel = conditional
+literalWilsonSupportCoverageLevel = machineChecked
 
 literalWilsonSupportDepthBoundLevel : ProofLevel
-literalWilsonSupportDepthBoundLevel = conditional
+literalWilsonSupportDepthBoundLevel = machineChecked
 
 singleBlockWeakCouplingActivityLevel : ProofLevel
 singleBlockWeakCouplingActivityLevel =
