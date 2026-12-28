@@ -8,6 +8,9 @@ module DASHI.Ontology.WikidataOntoCleanP5P7Validation where
 open import DASHI.Ontology.WikidataOntoCleanFullClosureExact
 import DASHI.Ontology.WikidataBHFSlotCheckerExact as BHF
 import DASHI.Ontology.WikidataOntoCleanGovernanceWeldExact as Governance
+import DASHI.Core.QueryFactorisationSufficiency as Factor
+import DASHI.Cognition.PNF.WikidataRepairProposal as Repair
+import DASHI.Ontology.WikidataConsumerResidualRefinementExact as Residual
 
 p5ConstitutionFactorisationRegression :
   Factor.FactorsThrough
@@ -58,7 +61,7 @@ p6GovernanceWeldRegression =
   Governance.governanceWeldIsProposalOnly
 
 p6GovernanceAttributionRegression :
-  Governance.Residual.exactOriginConsumer
+  Residual.exactOriginConsumer
     (Governance.origin Governance.canonicalGovernedWorshipRow)
   ≡ Governance.origin Governance.canonicalGovernedWorshipRow
 p6GovernanceAttributionRegression =
