@@ -15,10 +15,12 @@ module DASHI.Physics.YangMills.YMClayOriginalWilsonLiteralSupportProducerExact w
 ------------------------------------------------------------------------
 
 open import Agda.Builtin.Bool using (Bool; true)
-open import Agda.Builtin.Equality using (_≡_)
+open import Agda.Builtin.Equality using (_≡_; refl)
 open import Agda.Builtin.List using (List)
 open import Agda.Builtin.Nat using (Nat; _*_)
 open import Data.List.Base using (length)
+open import Data.Nat.Base using (_≤_)
+open import Relation.Binary.PropositionalEquality using (trans)
 
 open import DASHI.Physics.YangMills.BalabanRootedPolymerWordEntropyExact
   using (SignedAxis4)
