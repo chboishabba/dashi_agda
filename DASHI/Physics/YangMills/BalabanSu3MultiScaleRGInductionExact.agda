@@ -69,16 +69,19 @@ record DyadicRGPhysicalStepData : Set₁ where
       invariant induction state →
       betaFloor ≤ℝ beta state
 
+    b0 : ℝ
+    deltaBeta : DyadicRGState → ℝ
+    betaRecurrence :
+      ∀ state →
+      beta (stepState induction state)
+      ≡
+      (beta state -ℝ b0) +ℝ deltaBeta state
+
     rhoCeiling : ℝ
     rhoWeakCouplingCeiling :
       ∀ state →
       invariant induction state →
       rho state ≤ℝ rhoCeiling
-
-    recurrenceWitness :
-      ∀ state →
-      beta (stepState induction state)
-      ≡ beta state
 
     finiteKPShellReceipt :
       ∀ state →
