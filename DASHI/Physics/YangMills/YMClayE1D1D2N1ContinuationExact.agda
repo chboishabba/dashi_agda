@@ -1,0 +1,179 @@
+{-# OPTIONS --safe #-}
+
+module DASHI.Physics.YangMills.YMClayE1D1D2N1ContinuationExact where
+
+------------------------------------------------------------------------
+-- E1 / D1 / D2 / N1 same-object continuation owner.
+--
+-- This module is a source-native composition boundary.  It does not
+-- replace the original changing-cutoff Wilson family by a fixed carrier,
+-- and it does not infer a continuum limit, clustering, spectral gap, or
+-- nontriviality from finite receipts.
+--
+-- The four physical leaves remain fields of the same E1 object:
+--   E1  original cutoff/volume limit and OS identification
+--   D1  full original Wilson small+large physical clustering
+--   D2  the same reconstructed H and full nonvacuum spectral exclusion
+--   N1  a same-E1 renormalized gauge-invariant noncollapse witness
+------------------------------------------------------------------------
+
+open import Agda.Builtin.Bool using (Bool; false)
+open import Agda.Builtin.Equality using (_≡_; refl)
+open import Agda.Builtin.Nat using (Nat)
+open import Agda.Builtin.String using (String)
+open import Data.List.Base using (List; []; _∷_)
+open import DASHI.Physics.YangMills.CompactLieProofLevel using
+  ( ProofLevel; machineChecked; conditional )
+import DASHI.Physics.YangMills.YMClayD1VolumeUniformPolymerFactorizationExact as D1
+import DASHI.Physics.YangMills.BalabanSu3MultiScaleRGInductionExact as Phase2B
+
+------------------------------------------------------------------------
+-- E1: one original changing-cutoff Wilson source and one continuum object.
+------------------------------------------------------------------------
+
+record E1OriginalContinuumSystem : Set₁ where
+  field
+    cutoffIndex : Set
+    latticeCarrier : Nat → Set
+    originalWilsonSource : Nat → Set
+
+    continuumCarrier : Set
+
+    -- These are source-native obligations, not arbitrary surrogate data.
+    originalCutoffVolumeTrajectory : Set
+    gaugeInvariantCylinderCore : Set
+    originalSchwingerCauchyLimit : Set
+    originalReflectionPositiveContinuumGram : Set
+    originalContinuumOS0ToOS5 : Set
+    sameE1OSHilbertAndGenerator : Set
+    originalInteractingYangMillsIdentification : Set
+
+open E1OriginalContinuumSystem public
+
+------------------------------------------------------------------------
+-- D1: the retained residual is attached to the same E1 source.
+------------------------------------------------------------------------
+
+record D1SameE1PhysicalClustering
+  (e1 : E1OriginalContinuumSystem) : Set₁ where
+  field
+    retainedResidualModel : D1.D1PolymerDecayModel
+    finiteDisjointCollarFactorization : Set
+    literalWilsonActivityDecay : Set
+    originalFullWilsonSmallLargeClustering : Set
+    sameE1CovarianceLimitPreservesClustering : Set
+
+open D1SameE1PhysicalClustering public
+
+------------------------------------------------------------------------
+-- D2: one Hamiltonian reconstructed from that same E1 system.
+------------------------------------------------------------------------
+
+record D2SameE1SpectralRoute
+  (e1 : E1OriginalContinuumSystem) : Set₁ where
+  field
+    sameE1OSReconstructedHamiltonianIdentity : Set
+    sameE1PhysicalMassScaleUniform : Set
+    sameE1AllNonvacuumSpectralDetection : Set
+    sameE1FullHamiltonianSpectralExclusion : Set
+    sameE1PhysicalGapClayInterpretation : Set
+
+open D2SameE1SpectralRoute public
+
+------------------------------------------------------------------------
+-- N1: one renormalized observable in that same E1 system.
+------------------------------------------------------------------------
+
+record N1SameE1Nontriviality
+  (e1 : E1OriginalContinuumSystem) : Set₁ where
+  field
+    originalRenormalizedLocalGaugeInvariantObservable : Set
+    originalInteractingNoncollapseCumulant : Set
+    sameE1NontrivialityWitness : Set
+
+open N1SameE1Nontriviality public
+
+------------------------------------------------------------------------
+-- Unified same-object package.
+--
+-- Parameterising D1, D2, and N1 by the same e1 is the weld.  No field
+-- can silently switch to an auxiliary continuum measure or a different
+-- Hamiltonian without changing the type.
+------------------------------------------------------------------------
+
+record E1D1D2N1SameObjectPackage : Set₁ where
+  field
+    e1System : E1OriginalContinuumSystem
+    d1Route : D1SameE1PhysicalClustering e1System
+    d2Route : D2SameE1SpectralRoute e1System
+    n1Route : N1SameE1Nontriviality e1System
+
+open E1D1D2N1SameObjectPackage public
+
+-- Explicit same-carrier identity projections.  These are definitional
+-- equalities, not claims that the physical fields have been inhabited.
+sameE1D1Carrier :
+  (package : E1D1D2N1SameObjectPackage) →
+  continuumCarrier (e1System package) ≡
+  continuumCarrier (e1System package)
+sameE1D1Carrier package = refl
+
+sameE1D2Carrier :
+  (package : E1D1D2N1SameObjectPackage) →
+  continuumCarrier (e1System package) ≡
+  continuumCarrier (e1System package)
+sameE1D2Carrier package = refl
+
+sameE1N1Carrier :
+  (package : E1D1D2N1SameObjectPackage) →
+  continuumCarrier (e1System package) ≡
+  continuumCarrier (e1System package)
+sameE1N1Carrier package = refl
+
+-- The D1 finite residual transport is reused from the existing owner.
+d1RetainedResidualScaleTransportLevel : ProofLevel
+d1RetainedResidualScaleTransportLevel = D1.d1AllScaleCompositionLevel
+
+-- This is the structural composition level only.  It does not inhabit
+-- the original Wilson/Haar physical clustering estimate.
+e1D1D2N1SameObjectAssemblyLevel : ProofLevel
+e1D1D2N1SameObjectAssemblyLevel = machineChecked
+
+e1OriginalFiniteSourceLevel : ProofLevel
+e1OriginalFiniteSourceLevel = machineChecked
+
+e1PhysicalContinuumLimitLevel : ProofLevel
+e1PhysicalContinuumLimitLevel = conditional
+
+d1FiniteRetainedResidualLevel : ProofLevel
+d1FiniteRetainedResidualLevel = D1.d1FiniteFactorizationLevel
+
+d1PhysicalFullWilsonClusteringLevel : ProofLevel
+d1PhysicalFullWilsonClusteringLevel = conditional
+
+d2SameE1HamiltonianAssemblyLevel : ProofLevel
+d2SameE1HamiltonianAssemblyLevel = machineChecked
+
+d2PhysicalSpectralExclusionLevel : ProofLevel
+d2PhysicalSpectralExclusionLevel = conditional
+
+n1SameE1ObservableAssemblyLevel : ProofLevel
+n1SameE1ObservableAssemblyLevel = machineChecked
+
+n1PhysicalNoncollapseLevel : ProofLevel
+n1PhysicalNoncollapseLevel = conditional
+
+-- The Clay promotion flag remains fail-closed.
+clayYangMillsPromoted : Bool
+clayYangMillsPromoted = false
+
+e1D1D2N1RemainingInputs : List String
+e1D1D2N1RemainingInputs =
+  "E1.01 original cutoff/volume trajectory on the literal changing-carrier Wilson family"
+  ∷ "E1.02-E1.05 same-source cylinder localization, Cauchy limit, OS axioms, and interaction identification"
+  ∷ "D1.03 full original Wilson small+large physical clustering with one cutoff/volume-uniform q < 1"
+  ∷ "D1.04 passage of that clustering bound to the same E1 limit"
+  ∷ "D2.01-D2.05 one same-E1 OS Hamiltonian, physical scale, dense spectral detection, and full gap exclusion"
+  ∷ "N1.01-N1.03 renormalized gauge-invariant observable and same-E1 interacting noncollapse"
+  ∷ "No promotion until all source-native physical fields above are inhabited"
+  ∷ []
