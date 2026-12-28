@@ -128,10 +128,8 @@ record FourteenArithmeticCertificate (e : BernoulliRealExponential) : Set₁ whe
       ≤ℝ
       e .exp (natScaleℝ 14 1ℝ)
 
-    reciprocalExpFourteen :
-      e .exp (-ℝ (natScaleℝ 14 1ℝ))
-      ≤ℝ
-      1ℝ /ℝ natScaleℝ 16384 1ℝ
+    sixteenThousandPositive :
+      0ℝ <ℝ natScaleℝ 16000 1ℝ
 
     reciprocalNumerical :
       1ℝ /ℝ natScaleℝ 16384 1ℝ
@@ -139,14 +137,20 @@ record FourteenArithmeticCertificate (e : BernoulliRealExponential) : Set₁ whe
       1ℝ /ℝ natScaleℝ 16000 1ℝ
 
 weakCouplingThresholdAtFourteen :
+  (laws : StandardRealReciprocalLaws) →
   (e : BernoulliRealExponential) →
   (arith : FourteenArithmeticCertificate e) →
   e .exp (-ℝ (natScaleℝ 14 1ℝ))
   ≤ℝ
   1ℝ /ℝ natScaleℝ 16000 1ℝ
-weakCouplingThresholdAtFourteen arith =
+weakCouplingThresholdAtFourteen laws e arith =
   ≤ℝ-trans
-    (arith .reciprocalExpFourteen)
+    (subst
+      (λ q → q ≤ℝ 1ℝ /ℝ natScaleℝ 16384 1ℝ)
+      (e .expNegativeReciprocal (natScaleℝ 14 1ℝ))
+      (laws .reciprocalAntitone
+        (e .expPositive (natScaleℝ 16384 1ℝ))
+        (arith .expFourteenLower)))
     (arith .reciprocalNumerical)
 
 record LiteralRealGeometricCertificate : Set₁ where
