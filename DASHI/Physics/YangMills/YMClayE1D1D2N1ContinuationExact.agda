@@ -95,6 +95,82 @@ e1SelectedConvergenceCompilerLevel : ProofLevel
 e1SelectedConvergenceCompilerLevel = machineChecked
 
 ------------------------------------------------------------------------
+-- Concrete conditional payment package over the existing OS and
+-- noncollapse carriers.
+--
+-- Once the original E1 trajectory, D1 clustering, and N1 witness are
+-- supplied, the existing OS compiler produces the same-H mass-gap
+-- certificate.  This record does not supply those physical fields.
+------------------------------------------------------------------------
+
+import DASHI.Physics.YangMills.BalabanOSMassGapClosure as OS
+import DASHI.Physics.YangMills.BalabanClayLocalNoncollapseExact as NC
+
+record E1D1D2N1PhysicalPayment
+    {Observable Point Scalar Bound Hamiltonian Vector NormSquared : Set}
+    (core : OS.PreGapContinuumSchwingerSystem Observable Point Scalar)
+    (os4 : OS.OS4Attachment core)
+    (noncollapseData :
+      NC.LocalNoncollapseData Observable Vector NormSquared) : Set₁ where
+  field
+    originalCutoffVolumeTrajectory : Set
+    sameSourceE1Limit : Set
+
+    fullWilsonClustering :
+      OS.UniformClusteringData Observable Point Bound
+    d1SameSourceClusteringLimit : Set
+
+    d2SameE1HamiltonianIdentity : Set
+    d2Authority :
+      OS.ClusteringToGapAuthority
+        Observable Point Bound Hamiltonian fullWilsonClustering
+    d2SameHPhysicalInterpretation : Set
+
+    n1Witness :
+      NC.LocalNoncollapseWitness noncollapseData
+    n1SameE1Observable : Set
+    n1InteractingNoncollapse : Set
+
+open E1D1D2N1PhysicalPayment public
+
+sameE1ContinuumSystem :
+    ∀ {Observable Point Scalar}
+      {core : OS.PreGapContinuumSchwingerSystem
+        Observable Point Scalar}
+      (os4 : OS.OS4Attachment core) →
+    OS.ContinuumSchwingerSystem Observable Point Scalar
+sameE1ContinuumSystem {core = core} os4 =
+  OS.corePlusOS4 core os4
+
+sameE1PhysicalGapCompiler :
+    ∀ {Observable Point Scalar Bound Hamiltonian Vector NormSquared}
+      {core : OS.PreGapContinuumSchwingerSystem
+        Observable Point Scalar}
+      {os4 : OS.OS4Attachment core}
+      {noncollapseData :
+        NC.LocalNoncollapseData Observable Vector NormSquared}
+      (payment : E1D1D2N1PhysicalPayment
+        {Observable = Observable}
+        {Point = Point}
+        {Scalar = Scalar}
+        {Bound = Bound}
+        {Hamiltonian = Hamiltonian}
+        {Vector = Vector}
+        {NormSquared = NormSquared}
+        core os4 noncollapseData) →
+    OS.PhysicalMassGapCertificate Hamiltonian Bound
+sameE1PhysicalGapCompiler payment =
+  OS.clusteringToPhysicalMassGap
+    (fullWilsonClustering payment)
+    (d2Authority payment)
+
+e1D1D2N1PhysicalCompilerLevel : ProofLevel
+e1D1D2N1PhysicalCompilerLevel = machineChecked
+
+e1D1D2N1PhysicalPaymentLevel : ProofLevel
+e1D1D2N1PhysicalPaymentLevel = conditional
+
+------------------------------------------------------------------------
 -- D1: the retained residual is attached to the same E1 source.
 ------------------------------------------------------------------------
 
