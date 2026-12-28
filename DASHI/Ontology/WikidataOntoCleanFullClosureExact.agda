@@ -35,6 +35,7 @@ import DASHI.Foundations.BalancedTernaryAntipodalOrbitExact as Antipode
 import DASHI.Foundations.Base369Ternary27HypervoxelFabricGeometryExact as Geometry
 import DASHI.ComputerScience.HyperfabricWideAffineRadixExact as WideRadix
 import DASHI.Codec.TriadicPAdicCylinderExact as TriadicCylinder
+import DASHI.Ontology.OntoCleanModalSemanticsExact as Modal
 
 ------------------------------------------------------------------------
 -- P0. Complete OntoClean sign vocabulary
@@ -194,6 +195,64 @@ miniWorldPressureUsesConservativeRepair :
     MiniWorld.seriesDeclaredEditionObserved
     ≡ Repair.underspecifyType
 miniWorldPressureUsesConservativeRepair = refl
+
+------------------------------------------------------------------------
+-- P2/P3 semantic matrix integration.
+------------------------------------------------------------------------
+
+modalRigidAntiRigidForbidden :
+  {M : Modal.ModalModel} →
+  {src dst : Modal.Predicate M} →
+  Modal.Rigid src →
+  Modal.AntiRigid dst →
+  Modal.Inhabited src →
+  Modal.Subsumes src dst →
+  ⊥
+modalRigidAntiRigidForbidden = Modal.rigidCannotBeSubsumedByAntiRigid
+
+modalIdentityCarrierForbidden :
+  {M : Modal.ModalModel} →
+  {src dst : Modal.Predicate M} →
+  Modal.CarriesIdentity src →
+  Modal.DoesNotCarryIdentity dst →
+  Modal.Subsumes src dst →
+  ⊥
+modalIdentityCarrierForbidden =
+  Modal.identityCarrierCannotBeSubsumedByNonCarrier
+
+modalUnityForbidden :
+  {M : Modal.ModalModel} →
+  {src dst : Modal.Predicate M} →
+  Modal.Unified src →
+  Modal.AntiUnified dst →
+  Modal.Subsumes src dst →
+  ⊥
+modalUnityForbidden = Modal.unityCannotBeSubsumedByAntiUnity
+
+modalDependenceForbidden :
+  {M : Modal.ModalModel} →
+  {src dst : Modal.Predicate M} →
+  Modal.Independent src →
+  Modal.Dependent dst →
+  Modal.Subsumes src dst →
+  ⊥
+modalDependenceForbidden =
+  Modal.nonDependentCannotBeSubsumedByDependent
+
+computedStatusToBackbone :
+  Modal.ComputedBackboneStatus → BackboneStatus
+computedStatusToBackbone Modal.computedBackboneMember = backboneMember
+computedStatusToBackbone Modal.computedResidualProjection = residualProjection
+computedStatusToBackbone Modal.computedForbidden = backboneUnresolved
+computedStatusToBackbone Modal.computedUnresolved = backboneUnresolved
+
+backboneStatusFromAnnotatedPair :
+  {M : Modal.ModalModel} →
+  Modal.SemanticallyAnnotatedNode M →
+  Modal.SemanticallyAnnotatedNode M →
+  BackboneStatus
+backboneStatusFromAnnotatedPair src dst =
+  computedStatusToBackbone (Modal.classifyAnnotatedPair src dst)
 
 ------------------------------------------------------------------------
 -- P3. Backbone extraction and residual structure
