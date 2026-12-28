@@ -259,3 +259,31 @@ The first domain remains the worship-structure cluster, with Finland/UMK/Eurovis
 - A repair-proposal attribution weld to the existing `WikidataRepairReopeningExact` and
   `WikidataConsumerResidualRefinementExact` surfaces.
 - Human review receipt for the first worship-structure batch.
+
+## P4 crosswalk: braid, two-eyed seeing, and experimental design
+
+P4 is not a decorative analogy layer. It is the evidence-design bridge that keeps
+the three coordinates distinct while allowing them to be jointly interpreted.
+
+| Existing owner | P4 contribution | Ontology discipline |
+| --- | --- | --- |
+| SweetgrassCarrierSpine / Kimmerer attribution | braid/fabric and reciprocal obligation | attribution and relational context are retained; no cultural source is promoted as mathematical proof |
+| Two-Eyed Seeing owners | parallel situated perspectives | different knowledge frames may coexist without being collapsed into one superclass |
+| TypedHyperfabricPantsGluingBridgeExact and related 369 owners | seam compatibility and gluing | a shared boundary must carry its interface witness; adjacency is not identity |
+| experimental-design / proof-gap material | factor, control, observation, and missing-witness separation | a diagnostic result is not an ontology truth, and an absent witness is not a negative fact |
+| PNF and existing Wikidata repair owners | typed pressure, residual attribution, reopening, and proposal governance | the repair remains source-, consumer-, and frame-indexed |
+
+The formal P4 deliverable is therefore a ConstitutionAgencyRoleClaim plus an
+evidence seam:
+
+- **B** carries the intrinsic constitution/material kind;
+- **H** carries provenance, agency, history, and source custody;
+- **F** carries the role or frame under which a claim is being made;
+- the seam records which consumer may project away which coordinate;
+- unresolved or conflicting seams remain review items rather than being glued
+  into a new P279 superclass.
+
+This reuses the repository's existing braid and seam owners. It does not claim
+that Braiding Sweetgrass, Two-Eyed Seeing, or the experimental-design sources
+are OntoClean sources; OntoClean terminology remains Guarino/Welty-owned, while
+the B/H/F bridge is DASHI-local and attribution-bearing.
