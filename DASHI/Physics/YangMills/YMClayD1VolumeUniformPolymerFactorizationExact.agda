@@ -11,6 +11,7 @@ module DASHI.Physics.YangMills.YMClayD1VolumeUniformPolymerFactorizationExact wh
 ------------------------------------------------------------------------
 
 open import Agda.Builtin.Bool using (Bool; false)
+open import Agda.Builtin.Nat using (Nat)
 open import Agda.Builtin.Equality using (_≡_)
 open import Agda.Builtin.String using (String)
 open import Data.List.Base using (List; []; _∷_)
@@ -50,7 +51,7 @@ record D1PolymerDecayModel : Set₁ where
   field
     base : D1PolymerModel
     rho : ℝ
-    polymerSize : D1PolymerModel.Polymer base → ℕ
+    polymerSize : D1PolymerModel.Polymer base → Nat
     activityNonnegative :
       ∀ p → 0ℝ ≤ℝ activity base p
     activityDecay :
