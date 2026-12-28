@@ -774,6 +774,8 @@ record P0P7ProofBundle : Set₁ where
         Repair.proposalForReviewOnly → ⊥
     p7ReviewGate :
       reviewRequired q1370598RoleConstitutionCandidate ≡ true
+    p7QLeverReceipt :
+      exportedRowCount qleverReceipt ≡ 17
 
 canonicalP0P7ProofBundle : P0P7ProofBundle
 canonicalP0P7ProofBundle =
@@ -786,6 +788,7 @@ canonicalP0P7ProofBundle =
     roleProjectionFailure
     structuralEvidenceCannotAssertOntologyTruth
     pilotHumanReviewIsPerRow
+    qleverReceiptHasExpectedRows
 
 ------------------------------------------------------------------------
 -- Full closure summary
