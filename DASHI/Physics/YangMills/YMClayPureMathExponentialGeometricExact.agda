@@ -143,22 +143,10 @@ mayerSubtractionBound laws e {s} 0≤s =
     absoluteIsDifference
     differenceBound
 
-record FourteenArithmeticCertificate (e : BernoulliRealExponential) : Set₁ where
+record FourteenArithmeticCertificate : Set₁ where
   field
-    fourteen :
-      natScaleℝ 14 1ℝ ≡
-      1ℝ +ℝ 1ℝ +ℝ 1ℝ +ℝ 1ℝ +ℝ
-      (1ℝ +ℝ 1ℝ +ℝ 1ℝ +ℝ 1ℝ +ℝ
-       (1ℝ +ℝ 1ℝ +ℝ 1ℝ +ℝ 1ℝ +ℝ
-        (1ℝ +ℝ 1ℝ +ℝ 1ℝ +ℝ 1ℝ)))
-
-    expFourteenLower :
-      natScaleℝ 16384 1ℝ
-      ≤ℝ
-      e .exp (natScaleℝ 14 1ℝ)
-
-    sixteenThousandPositive :
-      0ℝ <ℝ natScaleℝ 16000 1ℝ
+    sixteenThreeEightFourPositive :
+      0ℝ <ℝ natScaleℝ 16384 1ℝ
 
     reciprocalNumerical :
       1ℝ /ℝ natScaleℝ 16384 1ℝ
