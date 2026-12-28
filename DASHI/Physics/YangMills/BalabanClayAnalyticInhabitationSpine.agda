@@ -536,3 +536,53 @@ d1VolumeUniformKPLevel = D1.d1VolumeUniformKPLevel
 
 d1AllScaleCompositionLevel : ProofLevel
 d1AllScaleCompositionLevel = D1.d1AllScaleCompositionLevel
+
+
+------------------------------------------------------------------------
+-- E1 / D1 / D2 / N1 same-object continuation owner.
+------------------------------------------------------------------------
+
+import DASHI.Physics.YangMills.YMClayE1D1D2N1ContinuationExact as E1D1D2N1
+
+e1D1D2N1SameObjectAssemblyLevel : ProofLevel
+e1D1D2N1SameObjectAssemblyLevel =
+  E1D1D2N1.e1D1D2N1SameObjectAssemblyLevel
+
+e1OriginalFiniteSourceLevel : ProofLevel
+e1OriginalFiniteSourceLevel =
+  E1D1D2N1.e1OriginalFiniteSourceLevel
+
+e1PhysicalContinuumLimitLevel : ProofLevel
+e1PhysicalContinuumLimitLevel =
+  E1D1D2N1.e1PhysicalContinuumLimitLevel
+
+d1FiniteRetainedResidualLevel : ProofLevel
+d1FiniteRetainedResidualLevel =
+  E1D1D2N1.d1FiniteRetainedResidualLevel
+
+d1PhysicalFullWilsonClusteringLevel : ProofLevel
+d1PhysicalFullWilsonClusteringLevel =
+  E1D1D2N1.d1PhysicalFullWilsonClusteringLevel
+
+d2SameE1HamiltonianAssemblyLevel : ProofLevel
+d2SameE1HamiltonianAssemblyLevel =
+  E1D1D2N1.d2SameE1HamiltonianAssemblyLevel
+
+d2PhysicalSpectralExclusionLevel : ProofLevel
+d2PhysicalSpectralExclusionLevel =
+  E1D1D2N1.d2PhysicalSpectralExclusionLevel
+
+n1SameE1ObservableAssemblyLevel : ProofLevel
+n1SameE1ObservableAssemblyLevel =
+  E1D1D2N1.n1SameE1ObservableAssemblyLevel
+
+n1PhysicalNoncollapseLevel : ProofLevel
+n1PhysicalNoncollapseLevel =
+  E1D1D2N1.n1PhysicalNoncollapseLevel
+
+------------------------------------------------------------------------
+-- The spine keeps the global promotion flag false.
+------------------------------------------------------------------------
+
+clayYangMillsSubmissionPromotedAfterE1D1D2N1 : Bool
+clayYangMillsSubmissionPromotedAfterE1D1D2N1 = false
