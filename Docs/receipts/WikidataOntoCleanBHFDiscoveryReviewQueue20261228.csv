@@ -1,0 +1,120 @@
+class,classLabel,parentLabel,slot,collision,action
+http://www.wikidata.org/entity/Q101687,altar,built structure,constitution,orthogonal,proposeSplitCollapsedEntity
+http://www.wikidata.org/entity/Q101687,altar,sacred place,roleFrame,orthogonal,proposeSplitCollapsedEntity
+http://www.wikidata.org/entity/Q1068422,Chausseehaus,building of public administration,unresolved,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q1068422,Chausseehaus,residential building,constitution,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q116173772,Q116173772,built structure,constitution,orthogonal,proposeSplitCollapsedEntity
+http://www.wikidata.org/entity/Q116173772,Q116173772,sacred place,roleFrame,orthogonal,proposeSplitCollapsedEntity
+http://www.wikidata.org/entity/Q1166574,drying house,agricultural structure,constitution,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q1166574,drying house,outbuilding,unresolved,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q1220959,building of public administration,administrative building,unresolved,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q1220959,building of public administration,public building,constitution,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q12323,dam,barrier structure,unresolved,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q12323,dam,built structure,constitution,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q12323,dam,hydraulic structure,constitution,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q12323,dam,infrastructure,unresolved,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q125265855,classified advertising website,online marketplace,outOfScope,outOfScope,holdForHumanReview
+http://www.wikidata.org/entity/Q125265855,classified advertising website,website,outOfScope,outOfScope,holdForHumanReview
+http://www.wikidata.org/entity/Q125908092,fictional fortification,fictional architectural structure,unresolved,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q125908092,fictional fortification,fictional military building,unresolved,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q1303167,barn,agricultural structure,constitution,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q1303167,barn,outbuilding,unresolved,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q1349300,root cellar,outbuilding,unresolved,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q1349300,root cellar,underground structure,unresolved,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q1370598,structure of worship,built structure,constitution,orthogonal,proposeSplitCollapsedEntity
+http://www.wikidata.org/entity/Q1370598,structure of worship,religious site,roleFrame,orthogonal,proposeSplitCollapsedEntity
+http://www.wikidata.org/entity/Q137380157,breasting dolphin,built structure,constitution,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q137380157,breasting dolphin,port infrastructure,unresolved,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q137380203,mooring dolphin,built structure,constitution,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q137380203,mooring dolphin,port infrastructure,unresolved,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q137380224,catwalk,built structure,constitution,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q137380224,catwalk,port infrastructure,unresolved,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q141118274,Dentapreg,dental composite,unresolved,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q141118274,Dentapreg,fiber-reinforced composite,unresolved,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q141119591,Fibrafill,dental composite,unresolved,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q141119591,Fibrafill,fiber-reinforced composite,unresolved,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q1442496,smokehouse,industrial building,unresolved,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q1442496,smokehouse,outbuilding,unresolved,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q153562,opera house,building,constitution,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q153562,opera house,performing arts building,constitution,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q153562,opera house,theatre building,unresolved,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q156849,sewer network,built structure,constitution,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q156849,sewer network,infrastructure,unresolved,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q16536994,launch center,building,constitution,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q16536994,launch center,transport infrastructure,unresolved,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q16831714,government building,administrative building,unresolved,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q16831714,government building,public building,constitution,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q181623,warehouse,commercial building,unresolved,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q181623,warehouse,storage building,unresolved,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q18562917,high-voltage power line,built structure,constitution,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q18562917,high-voltage power line,production structure,unresolved,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q18822087,quarantine facility,building complex,constitution,orthogonal,proposeSplitCollapsedEntity
+http://www.wikidata.org/entity/Q18822087,quarantine facility,place of quarantine,roleFrame,orthogonal,proposeSplitCollapsedEntity
+http://www.wikidata.org/entity/Q1933026,launch site,military infrastructure,unresolved,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q1933026,launch site,transport infrastructure,unresolved,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q19844914,university building,academic building,unresolved,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q19844914,university building,built structure,constitution,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q210077,baptistery,Christian religious building space,unresolved,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q210077,baptistery,built structure,constitution,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q2304397,residential tower,apartment building,unresolved,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q2304397,residential tower,residential building,constitution,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q24354,theatre building,cultural building,unresolved,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q24354,theatre building,performing arts building,constitution,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q24699794,museum building,building,constitution,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q24699794,museum building,exhibition building,unresolved,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q2496382,university church,church building,unresolved,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q2496382,university church,university building,unresolved,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q2663692,post office building,office building,unresolved,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q2663692,post office building,public building,constitution,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q274153,water tower,elevated structure,unresolved,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q274153,water tower,hydraulic structure,constitution,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q27895381,maritime infrastructure,infrastructure,unresolved,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q27895381,maritime infrastructure,transport structure,unresolved,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q27924245,purely functional data structure,data structure,outOfScope,outOfScope,holdForHumanReview
+http://www.wikidata.org/entity/Q27924245,purely functional data structure,persistent data structure,outOfScope,outOfScope,holdForHumanReview
+http://www.wikidata.org/entity/Q2990357,food price comparison website,comparison shopping website,outOfScope,outOfScope,holdForHumanReview
+http://www.wikidata.org/entity/Q2990357,food price comparison website,website,outOfScope,outOfScope,holdForHumanReview
+http://www.wikidata.org/entity/Q34442,road,linear infrastructure intrusion,unresolved,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q34442,road,road transport infrastructure,unresolved,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q361945,slipway,built structure,constitution,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q361945,slipway,launch site,unresolved,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q361945,slipway,port infrastructure,unresolved,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q3679502,piping,built structure,constitution,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q3679502,piping,linear construction site,unresolved,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q38720,windmill,built structure,constitution,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q38720,windmill,production structure,unresolved,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q39015397,signal box,rail infrastructure,unresolved,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q39015397,signal box,railway building,unresolved,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q40558,smithy,industrial building,unresolved,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q40558,smithy,workplace,constitution,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q41253,movie theater,civic structure or organization,agencyHistory,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q41253,movie theater,commercial building,unresolved,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q483453,fountain,built structure,constitution,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q483453,fountain,garden structure,unresolved,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q57821,fortification,built structure,constitution,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q57821,fortification,military infrastructure,unresolved,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q601510,noise barrier,built structure,constitution,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q601510,noise barrier,noise control structure,unresolved,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q6023295,funerary structure,built structure,constitution,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q6023295,funerary structure,funerary site,unresolved,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q60986091,building protected by city plan,local heritage site,unresolved,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q60986091,building protected by city plan,registered built heritage site in Finland,unresolved,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q63099748,hotel building,building,constitution,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q63099748,hotel building,commercial building,unresolved,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q635719,archive building,building,constitution,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q635719,archive building,storage building,unresolved,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q66498943,pedestrian infrastructure,infrastructure,unresolved,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q66498943,pedestrian infrastructure,transport infrastructure,unresolved,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q687191,scaffold,built structure,constitution,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q687191,scaffold,execution site,unresolved,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q7138926,parliament building,civic building,constitution,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q7138926,parliament building,government building,constitution,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q7138926,parliament building,legislative building,unresolved,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q7138926,parliament building,public building,constitution,unresolved,holdForHumanReview
+http://www.wikidata.org/entity/Q833913,Sufi lodge,religious building,constitution,orthogonal,proposeSplitCollapsedEntity
+http://www.wikidata.org/entity/Q833913,Sufi lodge,structure of worship,roleFrame,orthogonal,proposeSplitCollapsedEntity
+http://www.wikidata.org/entity/Q935773,cromlech,built structure,constitution,orthogonal,proposeSplitCollapsedEntity
+http://www.wikidata.org/entity/Q935773,cromlech,historic site,roleFrame,orthogonal,proposeSplitCollapsedEntity
+http://www.wikidata.org/entity/Q935773,cromlech,megalithic site,roleFrame,orthogonal,proposeSplitCollapsedEntity
+http://www.wikidata.org/entity/Q98536128,managed isolation facility,building complex,constitution,orthogonal,proposeSplitCollapsedEntity
+http://www.wikidata.org/entity/Q98536128,managed isolation facility,place of quarantine,roleFrame,orthogonal,proposeSplitCollapsedEntity
