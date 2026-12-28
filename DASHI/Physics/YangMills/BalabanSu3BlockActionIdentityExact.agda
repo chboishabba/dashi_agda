@@ -17,6 +17,7 @@ module DASHI.Physics.YangMills.BalabanSu3BlockActionIdentityExact where
 open import Agda.Builtin.Bool using (Bool; true)
 open import Agda.Builtin.Equality using (_≡_)
 open import Agda.Builtin.Nat using (Nat)
+open import Relation.Nullary using (¬_)
 open import DASHI.Foundations.RealAnalysisAxioms using (ℝ; 0ℝ; _≤ℝ_; _<ℝ_)
 open import DASHI.Physics.YangMills.CompactLieProofLevel using
   (ProofLevel; conditional)
@@ -55,13 +56,13 @@ record TreeBackgroundTadpoleShift (Vector : Set) : Set₁ where
   field
     background : Vector
     fluctuation : Vector → Vector
-    hessian : Vector → Vector → ℝ
+    hessian : Vector → ℝ
     tadpole : Vector → ℝ
     shift : Vector → Vector
 
     coercive :
       ∀ vector →
-      0ℝ <ℝ hessian background vector
+      0ℝ <ℝ hessian vector
 
     shiftedInsideChart :
       ∀ vector →
@@ -69,7 +70,7 @@ record TreeBackgroundTadpoleShift (Vector : Set) : Set₁ where
 
     completedSquare :
       ∀ vector →
-      tadpole vector ≡ hessian background (shift vector) 0ℝ
+      tadpole vector ≡ hessian (shift vector)
 
 open TreeBackgroundTadpoleShift public
 
