@@ -54,7 +54,7 @@ Receipt:
 | Endpoint | https://query-next.wikidata.org/sparql |
 | Format | CSV |
 | Retrieved | 2026-12-28T10:33:57Z |
-| Query SHA-256 | `1b3d4e9b33bc07f5871e471ad497b8096c61998e0f5c4900aa0bb6f44b92df39` |
+| Query SHA-256 | `ac0bf56a58942ed138835cf9e6a5c5cd6ae2abda4f91b21bedb9a48b94da0fbd` |
 | Export SHA-256 | `1b4cf8506aae18f7327d4b4de42a53f3451dd157afadc893a729e2afd0e18e07` |
 | Rows | 17 |
 
@@ -107,3 +107,12 @@ The summary reports the exact input row count, P279 edge count, retained
 constitution edges, residual edges, collision items, and review rows. Unknown
 QIDs are classified as unresolved and become human-review rows. The runner is
 proposal-only: editsPermitted is always false.
+
+
+### Receipt correction
+
+The first draft recorded a digest for a different whitespace serialization of the
+same SPARQL query. The committed script was executed against the endpoint and
+returned the pinned export SHA and 17 rows; the query digest above is now the
+digest of the exact query string embedded in the script. The export digest is
+unchanged.
