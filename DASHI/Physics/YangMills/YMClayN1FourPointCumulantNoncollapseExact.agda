@@ -13,6 +13,8 @@ module DASHI.Physics.YangMills.YMClayN1FourPointCumulantNoncollapseExact where
 
 open import Agda.Builtin.Bool using (Bool; false)
 open import Agda.Builtin.Equality using (_≡_; refl)
+open import Agda.Builtin.Nat using (Nat)
+open import Relation.Binary.PropositionalEquality using (sym; trans)
 open import Data.Empty using (⊥)
 open import Data.Rational.Base as ℚ using (ℚ; 0ℚ; _+_; _-_; _*_; _≤_; _<_)
 open import DASHI.Physics.YangMills.CompactLieProofLevel using
@@ -117,8 +119,6 @@ record UniformRenormalizedFourPointBoundary
       ≡
       NonGaussianFourPointWitness.kappa
         (witnessAtCutoff cutoff)
-
-    sameE1LimitIdentification : Set
 
 open UniformRenormalizedFourPointBoundary public
 
