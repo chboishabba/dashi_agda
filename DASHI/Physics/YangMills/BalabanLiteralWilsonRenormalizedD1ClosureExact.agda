@@ -68,10 +68,6 @@ fourHundredTimesOneOverSixteenThousand :
   (+ 400) * (+ 1 / 16000) ≡ (+ 1 / 40)
 fourHundredTimesOneOverSixteenThousand = ℚRing.solve []
 
-oneFortiethBelowOne :
-  (+ 1 / 40) < (+ 1 / 1)
-oneFortiethBelowOne = ℚP.positive⁻¹ (+ 1 / 40)
-
 renormalizedContourEntropyMargin :
   ∀ {Contour : Set}
     (decay : LiteralContourPeierlsDecayAt14 Contour) →
@@ -84,18 +80,10 @@ renormalizedContourEntropyMargin decay contour =
       ≤ upper)
     (sym fourHundredTimesOneOverSixteenThousand)
     (ℚP.*-mono-≤
-      (ℚP.≤-refl)
+      (ℚP.nonNegative⁻¹ (+ 400))
+      (LiteralContourPeierlsDecayAt14.nonnegative decay contour)
+      ℚP.≤-refl
       (LiteralContourPeierlsDecayAt14.absoluteDecayAt14 decay contour))
-
-renormalizedContourKPStrictMargin :
-  ∀ {Contour : Set}
-    (decay : LiteralContourPeierlsDecayAt14 Contour) →
-    ∀ contour →
-    (+ 400) * LiteralContourPeierlsDecayAt14.contourWeight decay contour < (+ 1 / 1)
-renormalizedContourKPStrictMargin decay contour =
-  ℚP.<-≤-trans
-    oneFortiethBelowOne
-    (renormalizedContourEntropyMargin decay contour)
 
 ------------------------------------------------------------------------
 -- Full-chain interface. Existing source owners supply the literal
