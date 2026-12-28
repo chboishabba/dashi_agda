@@ -68,18 +68,17 @@ literalWilsonSupportProducer :
     (bfs : Graph.CertifiedPeriodicBreadthFirstData n polymer)
     (decoder : Graph.CertifiedPeriodicTreeDecoder n polymer bfs)
     (treeEdgeCount : Nat)
-    (depth : Nat)
-    → depth ≤ treeEdgeCount * 2
+    → length (Graph.traversalWord decoder) ≤ treeEdgeCount * 2
     → treeEdgeCount ≤ length (Graph.blocks polymer)
     → LiteralWilsonSupportTraceProducer polymer bfs decoder
-literalWilsonSupportProducer polymer bfs decoder treeEdgeCount depth
+literalWilsonSupportProducer polymer bfs decoder treeEdgeCount
   depthBound treeBound = record
   { literalSupport = Graph.blocks polymer
   ; literalSupportIsSource = refl
   ; dfsWord = Graph.traversalWord decoder
   ; dfsWordIsSource = refl
   ; treeEdgeCount = treeEdgeCount
-  ; dfsDepth = depth
+  ; dfsDepth = length (Graph.traversalWord decoder)
   ; dfsDepthIsWordLength = refl
   ; dfsDepthBound = depthBound
   ; treeEdgeCountBound = treeBound
