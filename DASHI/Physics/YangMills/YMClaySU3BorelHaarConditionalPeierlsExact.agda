@@ -117,6 +117,7 @@ import DASHI.Physics.YangMills.YMClayPhase2BOriginalWilsonActivityToTraceObstruc
 import DASHI.Physics.YangMills.YMClayPhase2BConditionedSU3WilsonActivityExact as Conditioned
 import DASHI.Physics.YangMills.YMClaySU3LocalIncidentExteriorDecompositionExact as LocalExt
 import DASHI.Physics.YangMills.YMClayPureMathExponentialGeometricExact as PureMath
+import DASHI.Physics.YangMills.YMClaySU3ProductHaarBallIterationExact as BallIter
 
 ------------------------------------------------------------------------
 -- 1. Elementary ordered-ring helpers on RealAnalysisAxioms.ℝ
@@ -1395,6 +1396,224 @@ module Phase2BBorelConditionalConsumer
   borelConditionalRhoTransportFromLogBound eightLe2000 rLaws d pos16000 inp =
     borelConditionalRhoTransport eightLe2000 rLaws d
       (strengthenedThresholdFromLogBound rLaws d pos16000 inp)
+
+  ----------------------------------------------------------------------
+  -- One-link SU(3) chart-ball lower bound -> k-link ballMassPolyLower
+  -- via `YMClaySU3ProductHaarBallIterationExact.productChartBallLowerBound`.
+  --
+  -- Consumes a one-link Haar ball bound `c0 * r^8 <= ∫ oneLinkIndicator`
+  -- together with product factorization and the weak-coupling radius
+  -- calibration `1 <= r^2 * beta` to discharge `ballMassPolyLower` in
+  -- `StrengthenedLogThresholdInputs` without assuming `beta^(4k)` directly.
+  ----------------------------------------------------------------------
+
+  private
+    module BallH = BallIter.Iteration haar
+
+    regroupMul4ℝ : ∀ a b c d →
+      ((a *ℝ b) *ℝ (c *ℝ d)) ≡ ((a *ℝ c) *ℝ (b *ℝ d))
+    regroupMul4ℝ a b c d =
+      trans (*-assoc a b (c *ℝ d))
+        (trans
+          (cong (a *ℝ_)
+            (trans (sym (*-assoc b c d))
+              (trans (cong (_*ℝ d) (*-comm b c))
+                (*-assoc c b d))))
+          (sym (*-assoc a c (b *ℝ d))))
+
+    realPowerOne : ∀ k → Phase2BObs.realPower 1ℝ k ≡ 1ℝ
+    realPowerOne zero = refl
+    realPowerOne (suc k) = trans (mulOneˡ (Phase2BObs.realPower 1ℝ k)) (realPowerOne k)
+
+    realPowEqRealPower : ∀ x k → BallIter.realPow x k ≡ Phase2BObs.realPower x k
+    realPowEqRealPower x zero = refl
+    realPowEqRealPower x (suc k) = cong (x *ℝ_) (realPowEqRealPower x k)
+
+    realPowerMul : ∀ a b k →
+      Phase2BObs.realPower (a *ℝ b) k
+      ≡ Phase2BObs.realPower a k *ℝ Phase2BObs.realPower b k
+    realPowerMul a b zero = sym (mulOneʳ 1ℝ)
+    realPowerMul a b (suc k) =
+      trans
+        (cong ((a *ℝ b) *ℝ_) (realPowerMul a b k))
+        (regroupMul4ℝ a b (Phase2BObs.realPower a k) (Phase2BObs.realPower b k))
+
+    realPowerAdd : ∀ x m k →
+      Phase2BObs.realPower x (Agda.Builtin.Nat._+_ m k)
+      ≡ Phase2BObs.realPower x m *ℝ Phase2BObs.realPower x k
+    realPowerAdd x zero k = sym (mulOneˡ (Phase2BObs.realPower x k))
+    realPowerAdd x (suc m) k =
+      trans
+        (cong (x *ℝ_) (realPowerAdd x m k))
+        (sym (*-assoc x (Phase2BObs.realPower x m) (Phase2BObs.realPower x k)))
+
+    realPowerMulNat : ∀ x m k →
+      Phase2BObs.realPower x (Agda.Builtin.Nat._*_ m k)
+      ≡ Phase2BObs.realPower (Phase2BObs.realPower x m) k
+    realPowerMulNat x zero k = sym (realPowerOne k)
+    realPowerMulNat x (suc m) k =
+      trans
+        (realPowerAdd x k (Agda.Builtin.Nat._*_ m k))
+        (trans
+          (cong (Phase2BObs.realPower x k *ℝ_) (realPowerMulNat x m k))
+          (sym (realPowerMul x (Phase2BObs.realPower x m) k)))
+
+  productBallMassLowerFromOneLink :
+    ∀ {inside : List (Torus.PositiveBond (suc n))}
+      (ballInd : Vec Borel.Link (length inside) → ℝ)
+      (admittedBall : Borel.H.ProductAdmitted (length inside) ballInd)
+      (oneLinkIndicator : Borel.Link → ℝ)
+      (oneLinkEvidence : Analytic.Integrable haar oneLinkIndicator)
+      (c0 r : ℝ) →
+    0ℝ ≤ℝ c0 →
+    0ℝ ≤ℝ r →
+    Borel.H.admittedIntegral (length inside) ballInd admittedBall
+    ≡ BallIter.realPow (Analytic.integral haar oneLinkIndicator oneLinkEvidence) (length inside) →
+    0ℝ ≤ℝ Analytic.integral haar oneLinkIndicator oneLinkEvidence →
+    (c0 *ℝ BallIter.realPow r 8) ≤ℝ Analytic.integral haar oneLinkIndicator oneLinkEvidence →
+    BallH.lowerPower c0 r (length inside)
+    ≤ℝ Borel.H.admittedIntegral (length inside) ballInd admittedBall
+  productBallMassLowerFromOneLink
+      ballInd admittedBall oneLinkIndicator oneLinkEvidence c0 r
+      0≤c0 0≤r factorization oneMassNonneg oneLower =
+    BallH.productChartBallLowerBound
+      ballInd admittedBall oneLinkIndicator oneLinkEvidence c0 r
+      factorization oneMassNonneg oneLower
+      (mulNonnegative 0≤c0 (BallIter.realPowNonnegative 0≤r 8))
+
+  record OneLinkChartBallThresholdInputs
+      {laws : Borel.BorelHaarProductLaws}
+      {epsilon : ℝ}
+      {inside : List (Torus.PositiveBond (suc n))}
+      {U_ext : Weak.Links}
+      (d : Borel.BorelConditionalBlockPeierlsData laws n beta epsilon inside U_ext) : Set₁ where
+    field
+      oneLinkIndicator : Borel.Link → ℝ
+      oneLinkEvidence : Analytic.Integrable haar oneLinkIndicator
+      c0 r logBeta logFactor : ℝ
+      c0Nonneg : 0ℝ ≤ℝ c0
+      rNonneg : 0ℝ ≤ℝ r
+      betaNonneg : 0ℝ ≤ℝ beta
+      radiusScaleCalibrated : 1ℝ ≤ℝ (r *ℝ r) *ℝ beta
+      oneLinkLower :
+        (c0 *ℝ BallIter.realPow r 8)
+        ≤ℝ Analytic.integral haar oneLinkIndicator oneLinkEvidence
+      productFactorization :
+        Borel.H.admittedIntegral (length inside) (Borel.ballInd d) (Borel.admittedBall d)
+        ≡ BallIter.realPow (Analytic.integral haar oneLinkIndicator oneLinkEvidence) (length inside)
+      ballMassFromProduct :
+        BallH.lowerPower c0 r (length inside) ≤ℝ Borel.ballMass d
+      expLogBeta : PureMath.exp e logBeta ≡ beta
+      expLogFactorScale :
+        (PureMath.exp e logFactor *ℝ BallIter.realPow c0 (length inside))
+        ≡ Phase2BObs.natScaleℝ 16000 1ℝ
+      strengthenedLogThreshold :
+        (Borel.ballActionBound d
+         +ℝ (Phase2BObs.natScaleℝ (Agda.Builtin.Nat._*_ 4 (length inside)) logBeta +ℝ logFactor))
+        ≤ℝ (beta *ℝ epsilon)
+
+  open OneLinkChartBallThresholdInputs public
+
+  strengthenedThresholdFromOneLinkBall :
+    ∀ {laws epsilon inside U_ext}
+      (d : Borel.BorelConditionalBlockPeierlsData laws n beta epsilon inside U_ext) →
+    OneLinkChartBallThresholdInputs d →
+    StrengthenedLogThresholdInputs d
+  strengthenedThresholdFromOneLinkBall {inside = inside} d inp =
+    record
+      { cPow = BallIter.realPow (c0 inp) k
+      ; logBeta = logBeta inp
+      ; logFactor = logFactor inp
+      ; cPowNonneg = BallIter.realPowNonnegative (c0Nonneg inp) k
+      ; betaNonneg = betaNonneg inp
+      ; expLogBeta = expLogBeta inp
+      ; expLogFactorScale = expLogFactorScale inp
+      ; ballMassPolyLower = polyLower
+      ; strengthenedLogThreshold = strengthenedLogThreshold inp
+      }
+    where
+    k = length inside
+    c = c0 inp
+    rad = r inp
+    r2b = (rad *ℝ rad) *ℝ beta
+    r8Nonneg = BallIter.realPowNonnegative (rNonneg inp) 8
+    c0r8Nonneg = mulNonnegative (c0Nonneg inp) r8Nonneg
+    beta4Nonneg = BallIter.realPowNonnegative (betaNonneg inp) 4
+    r2bNonneg = mulNonnegative (mulNonnegative (rNonneg inp) (rNonneg inp)) (betaNonneg inp)
+
+    oneLeR2B4 : 1ℝ ≤ℝ BallIter.realPow r2b 4
+    oneLeR2B4 =
+      subst (_≤ℝ BallIter.realPow r2b 4) (realPowerOne 4)
+        (BallIter.realPowMonotone (strictToNonnegative zeroLtOne) (radiusScaleCalibrated inp) r2bNonneg 4)
+
+    r8Beta4Eq :
+      (BallIter.realPow rad 8 *ℝ BallIter.realPow beta 4)
+      ≡ BallIter.realPow r2b 4
+    r8Beta4Eq =
+      trans
+        (cong₂ _*ℝ_ (realPowEqRealPower rad 8) (realPowEqRealPower beta 4))
+        (trans
+          (cong (_*ℝ Phase2BObs.realPower beta 4)
+            (trans (realPowerMulNat rad 2 4)
+              (cong (λ x → Phase2BObs.realPower x 4) (cong (rad *ℝ_) (mulOneʳ rad)))))
+          (trans
+            (sym (realPowerMul (rad *ℝ rad) beta 4))
+            (sym (realPowEqRealPower r2b 4))))
+
+    c0LeScaled :
+      c ≤ℝ ((c *ℝ BallIter.realPow rad 8) *ℝ BallIter.realPow beta 4)
+    c0LeScaled =
+      subst (_≤ℝ ((c *ℝ BallIter.realPow rad 8) *ℝ BallIter.realPow beta 4))
+        (mulOneʳ c)
+        (subst (c *ℝ 1ℝ ≤ℝ_)
+          (trans (cong (c *ℝ_) (sym r8Beta4Eq)) (sym (*-assoc c (BallIter.realPow rad 8) (BallIter.realPow beta 4))))
+          (mulMonotoneNonnegative (c0Nonneg inp) ≤ℝ-refl (strictToNonnegative zeroLtOne) oneLeR2B4))
+
+    c0kLeLower :
+      BallIter.realPow c k
+      ≤ℝ (BallH.lowerPower c rad k *ℝ Phase2BObs.realPower beta (Agda.Builtin.Nat._*_ 4 k))
+    c0kLeLower =
+      subst (BallIter.realPow c k ≤ℝ_)
+        (trans
+          (realPowEqRealPower ((c *ℝ BallIter.realPow rad 8) *ℝ BallIter.realPow beta 4) k)
+          (trans
+            (realPowerMul (c *ℝ BallIter.realPow rad 8) (BallIter.realPow beta 4) k)
+            (cong₂ _*ℝ_
+              (sym (realPowEqRealPower (c *ℝ BallIter.realPow rad 8) k))
+              (trans
+                (cong (λ b4 → Phase2BObs.realPower b4 k) (realPowEqRealPower beta 4))
+                (sym (realPowerMulNat beta 4 k))))))
+        (BallIter.realPowMonotone (c0Nonneg inp) c0LeScaled (mulNonnegative c0r8Nonneg beta4Nonneg) k)
+
+    beta4kNonneg : 0ℝ ≤ℝ Phase2BObs.realPower beta (Agda.Builtin.Nat._*_ 4 k)
+    beta4kNonneg =
+      subst (0ℝ ≤ℝ_)
+        (realPowEqRealPower beta (Agda.Builtin.Nat._*_ 4 k))
+        (BallIter.realPowNonnegative (betaNonneg inp) (Agda.Builtin.Nat._*_ 4 k))
+
+    polyLower :
+      BallIter.realPow c k
+      ≤ℝ (Borel.ballMass d *ℝ Phase2BObs.realPower beta (Agda.Builtin.Nat._*_ 4 k))
+    polyLower =
+      ≤ℝ-trans c0kLeLower
+        (mulMonotoneNonnegative
+          (BallIter.realPowNonnegative c0r8Nonneg k)
+          (ballMassFromProduct inp)
+          beta4kNonneg
+          ≤ℝ-refl)
+
+  borelConditionalRhoTransportFromOneLinkBall :
+    Phase2BObs.natScaleℝ Entropy.eight (1ℝ /ℝ Phase2BObs.natScaleℝ 16000 1ℝ)
+      ≤ℝ Weak.oneOver2000 →
+    ∀ {lawsBorel epsilon inside U_ext}
+      (rLaws : Borel.PositiveRatioLaws)
+      (d : Borel.BorelConditionalBlockPeierlsData lawsBorel n beta epsilon inside U_ext) →
+    0ℝ <ℝ Phase2BObs.natScaleℝ 16000 1ℝ →
+    OneLinkChartBallThresholdInputs d →
+    Weak.ConcreteSU3ConditionedRhoTransport epsilon Weak.oneOver2000
+  borelConditionalRhoTransportFromOneLinkBall eightLe2000 rLaws d pos16000 inp =
+    borelConditionalRhoTransportFromLogBound eightLe2000 rLaws d pos16000
+      (strengthenedThresholdFromOneLinkBall d inp)
 
 ------------------------------------------------------------------------
 -- 5. Exact Obstructions on the Literal SU(3) Carrier (Zero Postulates)
