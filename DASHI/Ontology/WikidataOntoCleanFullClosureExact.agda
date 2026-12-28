@@ -521,6 +521,47 @@ q1370598WorshipUse : PilotStatement
 q1370598WorshipUse =
   pilot-statement "Q1370598" p366 "Q2514663" "revision-pinned candidate"
 
+record QLeverReceipt : Set where
+  constructor qlever-receipt
+  field
+    sourceShortLink : String
+    sourceShortLinkLastModified : String
+    exportEndpoint : String
+    exportFormat : String
+    exportRetrievedAt : String
+    exportedQuerySha256 : String
+    exportedDataSha256 : String
+    exportedRowCount : Nat
+    q1370598LastRevision : String
+    q1370598ModifiedAt : String
+    q111286333LastRevision : String
+    q111286333ModifiedAt : String
+    q24398318LastRevision : String
+    q24398318ModifiedAt : String
+
+open QLeverReceipt public
+
+qleverReceipt : QLeverReceipt
+qleverReceipt =
+  qlever-receipt
+    "https://w.wiki/3M9Tt"
+    "2026-12-28T10:30:51Z"
+    "https://query-next.wikidata.org/sparql"
+    "text/csv"
+    "2026-12-28T10:33:57Z"
+    "1b3d4e9b33bc07f5871e471ad497b8096c61998e0f5c4900aa0bb6f44b92df39"
+    "1b4cf8506aae18f7327d4b4de42a53f3451dd157afadc893a729e2afd0e18e07"
+    17
+    "2583083788"
+    "2026-12-15T15:58:58Z"
+    "2586261897"
+    "2026-12-23T15:44:01Z"
+    "2578519020"
+    "2026-12-06T09:16:19Z"
+
+qleverReceiptHasExpectedRows : exportedRowCount qleverReceipt ≡ 17
+qleverReceiptHasExpectedRows = refl
+
 record PilotCandidate : Set where
   constructor pilot-candidate
   field
