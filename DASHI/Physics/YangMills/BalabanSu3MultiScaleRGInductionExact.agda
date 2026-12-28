@@ -95,7 +95,7 @@ allScalesBetaFloor :
 allScalesBetaFloor data n =
   betaWeakCouplingFloor data
     (iterateScale (induction data) n)
-    (iterateScaleInvariant (induction data n))
+    (iterateScaleInvariant (induction data) n)
 
 allScalesRhoCeiling :
   (data : DyadicRGPhysicalStepData) →
