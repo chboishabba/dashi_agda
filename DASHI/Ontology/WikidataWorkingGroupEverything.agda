@@ -33,6 +33,7 @@ import DASHI.Ontology.WikidataConsumerResidualRefinementExact
 import DASHI.Ontology.WikidataOntoCleanFullClosureExact
 import DASHI.Ontology.WikidataOntoCleanFullClosureValidation
 import DASHI.Ontology.WikidataOntoCleanP0P4Validation
+import DASHI.Ontology.WikidataOntoCleanClassifierSoundnessExact
 import DASHI.Ontology.WikidataOntoCleanGovernanceWeldExact
 import DASHI.Ontology.WikidataOntoCleanP5P7Validation
 import DASHI.Ontology.WikidataBHFSlotCheckerExact
