@@ -118,13 +118,13 @@ singleBlockActivityProofLevel : ProofLevel
 singleBlockActivityProofLevel = conditional
 
 singleBlockUsesLocalChartLevel : ProofLevel
-singleBlockUsesLocalChartLevel = machineChecked
+singleBlockUsesLocalChartLevel = conditional
 
 singleBlockUsesGaussianCompletionLevel : ProofLevel
 singleBlockUsesGaussianCompletionLevel = conditional
 
 singleBlockUsesPeierlsBranchLevel : ProofLevel
-singleBlockUsesPeierlsBranchLevel = machineChecked
+singleBlockUsesPeierlsBranchLevel = conditional
 
 allScaleInfraredContinuationLevel : ProofLevel
 allScaleInfraredContinuationLevel = conditional
