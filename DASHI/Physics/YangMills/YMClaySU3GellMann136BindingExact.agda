@@ -1,5 +1,3 @@
-{-# OPTIONS --safe #-}
-
 module DASHI.Physics.YangMills.YMClaySU3GellMann136BindingExact where
 
 ------------------------------------------------------------------------
@@ -13,10 +11,10 @@ module DASHI.Physics.YangMills.YMClaySU3GellMann136BindingExact where
 
 open import Agda.Primitive using (Level; _⊔_; lsuc)
 open import Agda.Builtin.Bool using (Bool; false)
-open import Agda.Builtin.Equality using (_≡_)
-open import Agda.Builtin.Nat using (Nat)
+open import Agda.Builtin.Equality using (_≡_; refl)
+open import Agda.Builtin.Nat using (Nat; _*_)
 open import Data.Fin.Base using (Fin)
-open import DASHI.Foundations.RealAnalysisAxioms using (ℝ)
+open import DASHI.Foundations.RealAnalysisAxioms using (ℝ; _+ℝ_)
 open import DASHI.Physics.YangMills.CompactLieProofLevel using
   ( ProofLevel; machineChecked; conditional )
 import DASHI.Physics.YangMills.SUNMatrixCarrier as SUN
@@ -77,7 +75,7 @@ record SU3Block136Binding : Set₁ where
     gaussianShiftIdentity :
       ∀ x →
       Gaussian.quadraticEnergy gaussianModel x
-      + Gaussian.tadpole gaussianModel x
+      +ℝ Gaussian.tadpole gaussianModel x
       ≡ Gaussian.shiftedQuadraticEnergy gaussianModel x
 
 open SU3Block136Binding public
@@ -86,7 +84,7 @@ su3Block136GaussianIdentity :
   (binding : SU3Block136Binding) →
   ∀ x →
   Gaussian.quadraticEnergy (gaussianModel binding) x
-  + Gaussian.tadpole (gaussianModel binding) x
+  +ℝ Gaussian.tadpole (gaussianModel binding) x
   ≡ Gaussian.shiftedQuadraticEnergy (gaussianModel binding) x
 su3Block136GaussianIdentity binding =
   gaussianShiftIdentity binding
