@@ -9,7 +9,7 @@ module DASHI.Physics.YangMills.YMClayPureMathExponentialGeometricExact where
 
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import Agda.Builtin.Nat using (Nat; zero; suc)
-open import Relation.Binary.PropositionalEquality using (cong; sym; trans)
+open import Relation.Binary.PropositionalEquality using (cong; sym; trans; subst)
 
 open import DASHI.Foundations.RealAnalysisAxioms using
   ( ℝ; 0ℝ; 1ℝ; _+ℝ_; _-ℝ_; _*ℝ_; -ℝ_; _/ℝ_; absℝ
@@ -139,6 +139,7 @@ record FourteenArithmeticCertificate (e : BernoulliRealExponential) : Set₁ whe
       1ℝ /ℝ natScaleℝ 16000 1ℝ
 
 weakCouplingThresholdAtFourteen :
+  (e : BernoulliRealExponential) →
   (arith : FourteenArithmeticCertificate e) →
   e .exp (-ℝ (natScaleℝ 14 1ℝ))
   ≤ℝ
@@ -155,6 +156,8 @@ record LiteralRealGeometricCertificate : Set₁ where
     rhoNonnegative : 0ℝ ≤ℝ rho
     rhoBelowHalf :
       rho ≤ℝ 1ℝ /ℝ (1ℝ +ℝ 1ℝ)
+    rhoBelowOne :
+      rho <ℝ 1ℝ
 
     telescoping :
       ∀ n →
@@ -173,10 +176,11 @@ record LiteralRealGeometricCertificate : Set₁ where
 open LiteralRealGeometricCertificate public
 
 standardRealGeometricHalfScaleCancel :
+  (laws : StandardRealReciprocalLaws) →
   ∀ {x : ℝ} →
   (1ℝ /ℝ (1ℝ +ℝ 1ℝ)) *ℝ x ≤ℝ 1ℝ →
   x ≤ℝ 1ℝ +ℝ 1ℝ
-standardRealGeometricHalfScaleCancel = StandardRealReciprocalLaws.halfScaleCancel
+standardRealGeometricHalfScaleCancel laws = StandardRealReciprocalLaws.halfScaleCancel laws
 
 literalFiniteGeometricUniformBound :
   (laws : StandardRealReciprocalLaws) →
@@ -188,12 +192,7 @@ literalFiniteGeometricUniformBound laws certificate =
   record
   { ratioNonnegative = certificate .rhoNonnegative
   ; ratioBelowOne =
-      divℝ-lt-one
-        (subst
-          (λ q → certificate .rho <ℝ q)
-          (sym (certificate .rhoBelowHalf))
-          (certificate .rhoBelowHalf))
-        zeroLtOne
+      certificate .rhoBelowOne
   ; uniformBound = 1ℝ +ℝ 1ℝ
   ; allFinitePartialSumsBounded = λ n →
       standardRealGeometricHalfScaleCancel laws
