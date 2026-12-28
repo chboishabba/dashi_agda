@@ -67,6 +67,32 @@ record OntoCleanTags : Set where
 
 open OntoCleanTags public
 
+------------------------------------------------------------------------
+-- P0 identity notation keeps carrying and supplying separate.
+------------------------------------------------------------------------
+
+record IdentityCriterionNotation : Set where
+  constructor identity-criterion-notation
+  field
+    carrier : Modal.IdentityCarrierSign
+    supplier : Modal.IdentitySupplierSign
+
+open IdentityCriterionNotation public
+
+plusIPlusO : IdentityCriterionNotation
+plusIPlusO = identity-criterion-notation Modal.plusI Modal.plusO
+
+minusIMinusO : IdentityCriterionNotation
+minusIMinusO = identity-criterion-notation Modal.minusI Modal.minusO
+
+identityCarrierAndSupplierAreDifferentFields :
+  carrier plusIPlusO ≡ Modal.plusI
+identityCarrierAndSupplierAreDifferentFields = refl
+
+identitySupplierIsNotCarrierByConstruction :
+  supplier plusIPlusO ≡ Modal.plusO
+identitySupplierIsNotCarrierByConstruction = refl
+
 ontocleanSignCount : Nat
 ontocleanSignCount = 3
 
@@ -734,6 +760,94 @@ updateRoleFramePreservesAgencyHistory :
 updateRoleFramePreservesAgencyHistory role
   (constitution-agency-role-claim constitution history frame) = refl
 
+updateAgencyHistory :
+  AgencyHistoryCoordinate →
+  ConstitutionAgencyRoleClaim →
+  ConstitutionAgencyRoleClaim
+updateAgencyHistory history claim =
+  constitution-agency-role-claim
+    (constitution claim)
+    history
+    (roleFrame claim)
+
+updateAgencyHistoryPreservesConstitution :
+  (history : AgencyHistoryCoordinate)
+  (claim : ConstitutionAgencyRoleClaim) →
+  constitution (updateAgencyHistory history claim) ≡ constitution claim
+updateAgencyHistoryPreservesConstitution history
+  (constitution-agency-role-claim constitution oldHistory frame) = refl
+
+updateAgencyHistoryPreservesRoleFrame :
+  (history : AgencyHistoryCoordinate)
+  (claim : ConstitutionAgencyRoleClaim) →
+  roleFrame (updateAgencyHistory history claim) ≡ roleFrame claim
+updateAgencyHistoryPreservesRoleFrame history
+  (constitution-agency-role-claim constitution oldHistory frame) = refl
+
+updateConstitution :
+  ConstitutionCoordinate →
+  ConstitutionAgencyRoleClaim →
+  ConstitutionAgencyRoleClaim
+updateConstitution constitution claim =
+  constitution-agency-role-claim
+    constitution
+    (agencyHistory claim)
+    (roleFrame claim)
+
+updateConstitutionPreservesAgencyHistory :
+  (constitution : ConstitutionCoordinate)
+  (claim : ConstitutionAgencyRoleClaim) →
+  agencyHistory (updateConstitution constitution claim)
+  ≡ agencyHistory claim
+updateConstitutionPreservesAgencyHistory constitution
+  (constitution-agency-role-claim oldConstitution history frame) = refl
+
+updateConstitutionPreservesRoleFrame :
+  (constitution : ConstitutionCoordinate)
+  (claim : ConstitutionAgencyRoleClaim) →
+  roleFrame (updateConstitution constitution claim) ≡ roleFrame claim
+updateConstitutionPreservesRoleFrame constitution
+  (constitution-agency-role-claim oldConstitution history frame) = refl
+
+record BHFProjectionLaws : Set₁ where
+  constructor bhf-projection-laws
+  field
+    rolePreservesConstitution :
+      (role : RoleFrameCoordinate)
+      (claim : ConstitutionAgencyRoleClaim) →
+      constitution (updateRoleFrame role claim) ≡ constitution claim
+    rolePreservesAgencyHistory :
+      (role : RoleFrameCoordinate)
+      (claim : ConstitutionAgencyRoleClaim) →
+      agencyHistory (updateRoleFrame role claim) ≡ agencyHistory claim
+    historyPreservesConstitution :
+      (history : AgencyHistoryCoordinate)
+      (claim : ConstitutionAgencyRoleClaim) →
+      constitution (updateAgencyHistory history claim) ≡ constitution claim
+    historyPreservesRoleFrame :
+      (history : AgencyHistoryCoordinate)
+      (claim : ConstitutionAgencyRoleClaim) →
+      roleFrame (updateAgencyHistory history claim) ≡ roleFrame claim
+    constitutionPreservesAgencyHistory :
+      (constitution : ConstitutionCoordinate)
+      (claim : ConstitutionAgencyRoleClaim) →
+      agencyHistory (updateConstitution constitution claim)
+      ≡ agencyHistory claim
+    constitutionPreservesRoleFrame :
+      (constitution : ConstitutionCoordinate)
+      (claim : ConstitutionAgencyRoleClaim) →
+      roleFrame (updateConstitution constitution claim) ≡ roleFrame claim
+
+canonicalBHFProjectionLaws : BHFProjectionLaws
+canonicalBHFProjectionLaws =
+  bhf-projection-laws
+    updateRoleFramePreservesConstitution
+    updateRoleFramePreservesAgencyHistory
+    updateAgencyHistoryPreservesConstitution
+    updateAgencyHistoryPreservesRoleFrame
+    updateConstitutionPreservesAgencyHistory
+    updateConstitutionPreservesRoleFrame
+
 frameCarrierIs27 : Geometry.hypervoxelStateCount ≡ 27
 frameCarrierIs27 = Geometry.hypervoxelStateCountIs27
 
@@ -775,6 +889,7 @@ record P0P7ProofBundle : Set₁ where
       (role : RoleFrameCoordinate)
       (claim : ConstitutionAgencyRoleClaim) →
       constitution (updateRoleFrame role claim) ≡ constitution claim
+    p4ProjectionLaws : BHFProjectionLaws
     p5RoleCounterexample :
       Factor.FactorsThrough
         roleSensitiveQuestions
@@ -796,6 +911,7 @@ canonicalP0P7ProofBundle =
     antiRigidRoleCannotSubsumeRigidConstitution
     roleProjectionDoesNotImplyBackboneMembership
     updateRoleFramePreservesConstitution
+    canonicalBHFProjectionLaws
     roleProjectionFailure
     structuralEvidenceCannotAssertOntologyTruth
     pilotHumanReviewIsPerRow
