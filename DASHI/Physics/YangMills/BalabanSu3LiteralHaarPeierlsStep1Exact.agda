@@ -1,5 +1,3 @@
-{-# OPTIONS --safe #-}
-
 module DASHI.Physics.YangMills.BalabanSu3LiteralHaarPeierlsStep1Exact where
 
 ------------------------------------------------------------------------

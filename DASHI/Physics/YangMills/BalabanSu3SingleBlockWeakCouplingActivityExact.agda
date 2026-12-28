@@ -34,7 +34,6 @@ open import DASHI.Physics.YangMills.YMClayPhase2BOriginalWilsonActivityToTraceOb
   using (natScaleℝ)
 import DASHI.Physics.YangMills.BalabanSu3LiteralHaarPeierlsStep1Exact as Step1
 import DASHI.Physics.YangMills.YMClaySU3CenterSectorSplitExact as CenterSector
-import DASHI.Physics.YangMills.BalabanSu3GaussianCompletionExact as GaussianCompletion
 
 record LocalSU3BlockInputs : Set₁ where
   field
@@ -122,7 +121,7 @@ singleBlockUsesLocalChartLevel : ProofLevel
 singleBlockUsesLocalChartLevel = machineChecked
 
 singleBlockUsesGaussianCompletionLevel : ProofLevel
-singleBlockUsesGaussianCompletionLevel = machineChecked
+singleBlockUsesGaussianCompletionLevel = conditional
 
 singleBlockUsesPeierlsBranchLevel : ProofLevel
 singleBlockUsesPeierlsBranchLevel = machineChecked

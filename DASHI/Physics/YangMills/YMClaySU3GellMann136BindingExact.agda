@@ -14,7 +14,7 @@ open import Agda.Builtin.Bool using (Bool; false)
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import Agda.Builtin.Nat using (Nat; _*_)
 open import Data.Fin.Base using (Fin)
-open import DASHI.Foundations.RealAnalysisAxioms using (ℝ; _+ℝ_)
+open import DASHI.Foundations.RealAnalysisAxioms using (ℝ)
 open import DASHI.Physics.YangMills.CompactLieProofLevel using
   ( ProofLevel; machineChecked; conditional )
 import DASHI.Physics.YangMills.SUNMatrixCarrier as SUN
@@ -70,24 +70,9 @@ record SU3Block136Binding : Set₁ where
     tangent : SU3GellMannBracket
     blockFluctuation : Set
     blockFluctuationIs136 : blockFluctuation ≡ Gaussian.BlockFluctuation136
-    gaussianModel :
-      Gaussian.GaussianCompletionModel Gaussian.BlockFluctuation136
-    gaussianShiftIdentity :
-      ∀ x →
-      Gaussian.quadraticEnergy gaussianModel x
-      +ℝ Gaussian.tadpole gaussianModel x
-      ≡ Gaussian.shiftedQuadraticEnergy gaussianModel x
+    gaussianInput : Gaussian.LiteralSU3GaussianCompletionInput
 
 open SU3Block136Binding public
-
-su3Block136GaussianIdentity :
-  (binding : SU3Block136Binding) →
-  ∀ x →
-  Gaussian.quadraticEnergy (gaussianModel binding) x
-  +ℝ Gaussian.tadpole (gaussianModel binding) x
-  ≡ Gaussian.shiftedQuadraticEnergy (gaussianModel binding) x
-su3Block136GaussianIdentity binding =
-  gaussianShiftIdentity binding
 
 gellMannCoordinateLevel : ProofLevel
 gellMannCoordinateLevel = machineChecked

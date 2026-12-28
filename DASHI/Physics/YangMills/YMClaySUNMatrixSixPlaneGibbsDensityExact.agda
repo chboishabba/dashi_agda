@@ -115,12 +115,12 @@ nativeSUNFiniteGibbsMeasure :
   Physical.PhysicalFiniteYMMeasure (Native.SUNSideFourLinks N theory) ℝ
 nativeSUNFiniteGibbsMeasure theory traceData exponential beta productHaar divide =
   record
-    { Physical.density =
+    { density =
         nativeSUNWilsonGibbsDensity theory traceData exponential beta
-    ; Physical.haarIntegral = productHaar
-    ; Physical.multiply = _*ℝ_
-    ; Physical.divide = divide
-    ; Physical.partitionFunction =
+    ; haarIntegral = productHaar
+    ; multiply = _*ℝ_
+    ; divide = divide
+    ; partitionFunction =
         productHaar
           (nativeSUNWilsonGibbsDensity theory traceData exponential beta)
     }
