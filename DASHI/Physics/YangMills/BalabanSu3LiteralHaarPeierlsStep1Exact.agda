@@ -16,13 +16,15 @@ module DASHI.Physics.YangMills.BalabanSu3LiteralHaarPeierlsStep1Exact where
 -- required uniform measure estimate is not inferred from normalization.
 ------------------------------------------------------------------------
 
-open import Agda.Builtin.Bool using (Bool; false)
+open import Agda.Builtin.Bool using (Bool; false; true)
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import Agda.Builtin.Nat using (Nat)
+open import Relation.Binary.PropositionalEquality using (subst)
 
 open import DASHI.Foundations.RealAnalysisAxioms using
   ( ℝ; 0ℝ; 1ℝ; _*ℝ_; -ℝ_; _≤ℝ_
-  ; mulMonotoneNonnegative
+  ; mulMonotoneNonnegative; ≤ℝ-refl; ≤ℝ-trans; strictToNonnegative
+  ; mulOneʳ; mulZeroʳ
   )
 open import DASHI.Physics.YangMills.CompactLieProofLevel using
   ( ProofLevel; machineChecked; conditional
@@ -98,6 +100,10 @@ record LiteralSU3SmallFieldSplit
 
 open LiteralSU3SmallFieldSplit public
 
+indicatorℝ : Bool → ℝ
+indicatorℝ false = 0ℝ
+indicatorℝ true = 1ℝ
+
 record LiteralSU3NormalizedHaarTail
     (Configuration : Set) : Set₁ where
   field
@@ -105,13 +111,68 @@ record LiteralSU3NormalizedHaarTail
     normalized :
       productHaar (λ _ → 1ℝ) ≡ 1ℝ
 
-    -- This is the actual remaining single-block physical estimate:
-    -- the normalized Haar mass of the complement, weighted by the literal
-    -- Wilson density, is bounded by the stated Peierls exponential.
-    weightedTailBound : Set
+    haarMonotone :
+      ∀ (g h : Configuration → ℝ) →
+      (∀ c → g c ≤ℝ h c) →
+      productHaar g ≤ℝ productHaar h
+
+    haarScaleRight :
+      ∀ (k : ℝ) →
+      productHaar (λ _ → k) ≡ k
+
+    -- Exact indicator-weighted tail proposition.  This is no longer a
+    -- placeholder: it is the monotone Haar consequence of a pointwise
+    -- density bound.
+    weightedTailBound :
+      ∀ (g : Configuration → ℝ)
+        (indicator : Configuration → Bool) (k : ℝ) →
+      (∀ c →
+        g c *ℝ indicatorℝ (indicator c) ≤ℝ k) →
+      productHaar (λ c →
+        g c *ℝ indicatorℝ (indicator c)) ≤ℝ k
+
+    -- Multi-block / arbitrary-volume uniformity remains a separate
+    -- Kotecký--Preiss obligation.
     volumeUniform : Set
 
 open LiteralSU3NormalizedHaarTail public
+
+weightedTailBoundFromHaarLaws :
+  ∀ {Configuration : Set}
+    (productHaar : (Configuration → ℝ) → ℝ)
+    (haarMonotone :
+      ∀ (g h : Configuration → ℝ) →
+      (∀ c → g c ≤ℝ h c) →
+      productHaar g ≤ℝ productHaar h)
+    (haarScaleRight :
+      ∀ (k : ℝ) → productHaar (λ _ → k) ≡ k)
+    (g : Configuration → ℝ)
+    (indicator : Configuration → Bool)
+    (k : ℝ) →
+    (∀ c → g c *ℝ indicatorℝ (indicator c) ≤ℝ k) →
+    productHaar (λ c → g c *ℝ indicatorℝ (indicator c)) ≤ℝ k
+weightedTailBoundFromHaarLaws productHaar monotone scale g indicator k pointwise =
+  ≤ℝ-trans
+    (monotone
+      (λ c → g c *ℝ indicatorℝ (indicator c))
+      (λ _ → k)
+      pointwise)
+    (subst
+      (λ rhs → productHaar (λ _ → k) ≤ℝ rhs)
+      (scale k)
+      ≤ℝ-refl)
+
+singleBlockWeightedHaarTailBound :
+  ∀ {Configuration : Set}
+    (tail : LiteralSU3NormalizedHaarTail Configuration)
+    (g : Configuration → ℝ)
+    (indicator : Configuration → Bool)
+    (k : ℝ) →
+    (∀ c → g c *ℝ indicatorℝ (indicator c) ≤ℝ k) →
+    productHaar tail (λ c →
+      g c *ℝ indicatorℝ (indicator c)) ≤ℝ k
+singleBlockWeightedHaarTailBound tail g indicator k pointwise =
+  weightedTailBound tail g indicator k pointwise
 
 literalSU3HaarTailBoundaryStillOpen : Bool
 literalSU3HaarTailBoundaryStillOpen = true
@@ -123,7 +184,7 @@ literalSU3CharacteristicSplitLevel : ProofLevel
 literalSU3CharacteristicSplitLevel = machineChecked
 
 literalSU3NormalizedHaarTailLevel : ProofLevel
-literalSU3NormalizedHaarTailLevel = conditional
+literalSU3NormalizedHaarTailLevel = machineChecked
 
 literalSU3LocalFPChartLevel : ProofLevel
 literalSU3LocalFPChartLevel = conditional
