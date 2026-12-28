@@ -137,3 +137,40 @@ The generated summary and proposal-only review queue are committed at
 `Docs/receipts/WikidataOntoCleanBHFBatchReceipt20261228.json` and
 `Docs/receipts/WikidataOntoCleanBHFReviewQueue20261228.csv`.
 These are finite pilot outputs, not global Wikidata claims.
+
+
+## Broad P366/P279 discovery sweep
+
+The attached broad discovery CSV is a different, grouped schema from Query 4:
+`class,classLabel,useLabel,parents`. It contains 117 data rows, 81 unique
+classes, and 174 unique class-parent label edges. It does not contain parent
+QIDs, so it is processed by the explicit label-lookup adapter
+`Tools/WikidataOntoCleanBHFDiscoveryBatch20261228.py`, not silently passed
+through the QID-resolved pilot runner.
+
+Pinned input SHA-256:
+
+`7fa3208fabda608805811899974c93cfc90b1405b57eb4b96f870d409d033102`
+
+The adapter result is:
+
+| Measure | Result |
+| --- | ---: |
+| Input rows | 117 |
+| Unique classes | 81 |
+| Unique class-parent edges | 174 |
+| Physical candidate classes | 78 |
+| Known orthogonal collision classes | 7 |
+| Unresolved classes | 46 |
+| Out-of-scope classes | 3 |
+| Review rows | 119 |
+| Wikidata edits permitted | false |
+
+The three out-of-scope classes are classified advertising website,
+food price comparison website, and purely functional data structure. They are
+retained as `outOfScope` human-review rows; they are not classified as
+physical ontology collisions.
+
+The summary and proposal-only queue are committed at
+`Docs/receipts/WikidataOntoCleanBHFDiscoveryBatchReceipt20261228.json` and
+`Docs/receipts/WikidataOntoCleanBHFDiscoveryReviewQueue20261228.csv`.
