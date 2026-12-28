@@ -287,3 +287,7 @@ import DASHI.Physics.YangMills.YMClayD1VolumeUniformPolymerFactorizationExact
 import DASHI.Physics.YangMills.YMClaySU3FiniteCoefficientAuditExact
 
 import DASHI.Physics.Climate.RiskEnvelopeFiniteHorizonExact
+
+
+-- YM E1/D1/D2/N1 same-object continuation owner.
+import DASHI.Physics.YangMills.YMClayE1D1D2N1ContinuationExact
