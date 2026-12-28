@@ -51,3 +51,17 @@ The exact source owners are now pinned:
 - **N1:** `BalabanClayPlaquetteNoncollapseContinuumCalibrationExact` supplies the finite calibration shape. The missing payment is a genuinely renormalized local observable whose OS norm/cumulant survives the same E1 limit and is demonstrably interacting.
 
 These owners are source-specific and same-object. No finite fixed-length bare plaquette result substitutes for the E1/N1 continuum payments.
+
+## Source-native compiler max-cut
+
+Added DASHI/Physics/YangMills/YMClayE1D1D2N1SourceNativeMaxCutExact.agda and wired it into DASHI/Everything.agda.
+
+This cut closes the following implications without changing the carriers:
+
+- the existing E1 telescope is recorded as consuming the exact tailVanishes source field;
+- the existing D1 full-Wilson theorem is recorded as consuming a genuine large-field remainder, and the zero-remainder shortcut is not accepted as a physical payment;
+- the existing dense-core theorem is exposed as the direct implication from uniform same-H core decay to full positive-subgap spectral exclusion;
+- the existing N1 calibration theorem is exposed as the direct continuum OS lower-bound and nonzero-observable implication.
+
+The four source payments remain conditional. This is intentional: the repository still has no literal inhabitant for E1 tail vanishing, the original-Wilson large-field remainder plus uniform q, the same-H dense-core physical decay, or the renormalized interacting E1 observable. No promotion flag changed.
+\n
