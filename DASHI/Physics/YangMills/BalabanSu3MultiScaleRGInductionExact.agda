@@ -109,10 +109,10 @@ allScalesRhoCeiling :
 allScalesRhoCeiling data n =
   rhoWeakCouplingCeiling data
     (iterateScale (induction data) n)
-    (iterateScaleInvariant (induction data n))
+    (iterateScaleInvariant (induction data) n)
 
 -- The recurrence is exposed at every finite scale.  The separate
--- delta-beta field is intentionally retained in DyadicRGScaleStep rather
+-- delta-beta field is intentionally retained in this harness rather
 -- than erased by this harness.
 finiteScaleBetaRecurrence : Set₁
 finiteScaleBetaRecurrence = Set
