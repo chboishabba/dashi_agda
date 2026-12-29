@@ -26,467 +26,467 @@ statisticalStateReceipts =
   statistical-state-receipt
     "oef-online-engagement-framework-2018"
     notApplicableOrNotReported
-    "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
+    "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "oef-conceptual-framework-2022"
     knownReceipt
-    "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
+    "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "nudge-protocol-2023"
     sourceExtractionPending
-    "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
+    "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "nudge-effectiveness-2024"
     knownReceipt
-    "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
+    "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "student-perceptions-online-engagement-2023"
     knownReceipt
-    "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
+    "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "online-engagement-fatigue-2023"
     knownReceipt
-    "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
+    "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "online-strategies-instructors-2026"
     knownReceipt
-    "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
+    "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "ajet-oef-ai-feedback-2024"
     knownReceipt
-    "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
+    "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "student-voice-epistemic-expansion-2026"
     notApplicableOrNotReported
-    "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
+    "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "ecology-of-data-custodianship-2025"
     notApplicableOrNotReported
-    "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
+    "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "humour-online-engagement-2026"
     notApplicableOrNotReported
-    "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
+    "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "teacher-education-online-strategies-2026"
     knownReceipt
-    "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
+    "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "oef-redesign-design-experiment-2025"
     knownReceipt
-    "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
+    "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "successful-knowledge-transfer-ecec-2025"
     knownReceipt
-    "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
+    "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "ecec-collaborative-partnerships-2025"
     knownReceipt
-    "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
+    "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "satisfaction-enrolment-location-2024"
     knownReceipt
-    "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
+    "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "parental-allyship-dyslexia-conceptual-2024"
     notApplicableOrNotReported
-    "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
+    "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "advocacy-allyship-dyslexia-2024"
     knownReceipt
-    "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
+    "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "rapport-sensitive-interviews-2024"
     knownReceipt
-    "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
+    "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "healthy-kids-capacity-building-2023"
     knownReceipt
-    "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
+    "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "pivoting-online-engagement-2023"
     sourceExtractionPending
-    "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
+    "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "lms-video-log-engagement-2022"
     knownReceipt
-    "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
+    "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "empirical-nudge-intervention-2023"
     knownReceipt
-    "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
+    "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "course-specific-nudging-2021"
     knownReceipt
-    "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
+    "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "critical-reflection-online-engagement-2021"
     sourceExtractionPending
-    "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
+    "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "successful-knowledge-transfer-ecec-2020"
     notApplicableOrNotReported
-    "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
+    "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "disengaged-learning-analytics-nudging-2019"
     knownReceipt
-    "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
+    "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "che-principles-dialogical-interviews-2017"
     sourceExtractionPending
-    "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
+    "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "critical-narrative-border-crossing-2016"
     notApplicableOrNotReported
-    "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
+    "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "parents-screen-time-interpretations-2016"
     sourceExtractionPending
-    "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
+    "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "fear-independent-physical-activity-2013"
-    sourceExtractionPending
-    "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
+    knownReceipt
+    "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "professional-development-realisation-2013"
-    sourceExtractionPending
-    "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
+    knownReceipt
+    "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "international-teachers-crossing-over-2010"
     sourceExtractionPending
-    "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
+    "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "people-pedagogy-connection-2010"
-    sourceExtractionPending
-    "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
+    knownReceipt
+    "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "student-perspectives-scholarship-2009"
-    sourceExtractionPending
-    "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
+    knownReceipt
+    "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "transnational-pedagogy-policy-practice-2008"
-    sourceExtractionPending
-    "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
+    knownReceipt
+    "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "collaborative-professional-learning-practicum-2008"
-    sourceExtractionPending
-    "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
+    knownReceipt
+    "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "pre-service-child-protection-understandings-2008"
-    sourceExtractionPending
-    "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
+    knownReceipt
+    "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "sociocultural-engagement-chapter-2025"
     sourceExtractionPending
-    "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
+    "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "online-student-engagement-handbook-chapter-2024"
     sourceExtractionPending
-    "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
+    "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "institutional-pedagogy-journey-2013"
-    sourceExtractionPending
-    "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
+    knownReceipt
+    "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "five-principles-pedagogy-review-2013"
-    sourceExtractionPending
-    "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
+    knownReceipt
+    "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "principles-to-practice-learning-2013"
-    sourceExtractionPending
-    "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
+    knownReceipt
+    "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "student-learning-experiences-five-principles-2013"
-    sourceExtractionPending
-    "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
+    knownReceipt
+    "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "student-context-pedagogy-2013"
-    sourceExtractionPending
-    "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
+    knownReceipt
+    "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "staff-perspectives-five-principles-2013"
-    sourceExtractionPending
-    "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
+    knownReceipt
+    "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "salt-fellowship-learning-2013"
-    sourceExtractionPending
-    "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
+    knownReceipt
+    "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "sustainability-flexibility-pedagogy-2013"
-    sourceExtractionPending
-    "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
+    knownReceipt
+    "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "responsive-agile-institutional-pedagogy-2013"
-    sourceExtractionPending
-    "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
+    knownReceipt
+    "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "paediatric-inactivity-context-2008"
     sourceExtractionPending
-    "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
+    "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "cognitive-social-teacher-presence-2007"
     sourceExtractionPending
-    "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
+    "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "herdsa-guide-online-engagement-2023"
     sourceExtractionPending
-    "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
+    "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "respectful-research-young-families-2019"
     sourceExtractionPending
-    "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
+    "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "producing-pedagogy-2013"
     sourceExtractionPending
-    "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
+    "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "kids-more-zip-2010"
     sourceExtractionPending
-    "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
+    "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "kids-more-zip-2008"
     sourceExtractionPending
-    "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
+    "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "ekindy-capacity-report-2023"
     sourceExtractionPending
-    "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
+    "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "conversation-online-lectures-2025"
     sourceExtractionPending
-    "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
+    "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "underrepresented-students-online-engagement-2025"
     sourceExtractionPending
-    "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
+    "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "learning-analytics-interventionalist-2024"
     sourceExtractionPending
-    "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
+    "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "nudge-or-badge-2024"
     sourceExtractionPending
-    "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
+    "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "nudge-nag-conundrum-2023"
     sourceExtractionPending
-    "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
+    "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "five-conditions-online-engagement-2023"
     sourceExtractionPending
-    "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
+    "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "nudging-timely-recordings-2019"
     sourceExtractionPending
-    "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
+    "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "critical-times-nudge-2018"
     sourceExtractionPending
-    "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
+    "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "cyfa-state-of-children-2014"
     sourceExtractionPending
-    "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
+    "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "(re)visioning-ecec-pedagogy-2012"
     sourceExtractionPending
-    "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
+    "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "winning-formula-2010-2006"
     sourceExtractionPending
-    "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
+    "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "international-salt-tool-2010"
     sourceExtractionPending
-    "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
+    "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "south-burnett-early-movement-2009"
     sourceExtractionPending
-    "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
+    "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "phd-new-frontier-2012"
     sourceExtractionPending
-    "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
+    "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "transition-retention-undergraduate-report-2006"
     notApplicableOrNotReported
-    "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
+    "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "connecting-with-kids-cards-2009"
     notApplicableOrNotReported
-    "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
+    "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "infant-massage-nappy-aerobics-2007"
     sourceExtractionPending
-    "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
+    "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "quality-care-early-childhood-dvd-2006"
     notApplicableOrNotReported
-    "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
+    "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "peer-engaged-learning-2026"
     notApplicableOrNotReported
-    "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
+    "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "sotl-place-legacy-2025"
     notApplicableOrNotReported
-    "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
+    "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "five-cs-research-2025"
     notApplicableOrNotReported
-    "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
+    "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "trauma-toxic-stress-2023"
     notApplicableOrNotReported
-    "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
+    "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "trauma-brain-2021"
     knownReceipt
-    "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
+    "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "connecting-kids-townsville-2018"
     notApplicableOrNotReported
-    "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
+    "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "connecting-kids-first5-forever-2018"
     notApplicableOrNotReported
-    "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
+    "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "power-lunches-2014"
     notApplicableOrNotReported
-    "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
+    "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "gladwrapped-tafe-2013"
     notApplicableOrNotReported
-    "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
+    "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "gladwrapped-invitation-to-play-2012"
     notApplicableOrNotReported
-    "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
+    "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "power-lunches-mcsa-2011"
     notApplicableOrNotReported
-    "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
+    "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "floating-clouds-2009"
     notApplicableOrNotReported
-    "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
+    "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "under-review-widening-doors-he"
     reviewStageUnresolved
-    "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
+    "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "under-review-five-cs-formula"
     reviewStageUnresolved
-    "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
+    "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "under-review-online-engagement-framework"
     reviewStageUnresolved
-    "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
+    "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "under-review-online-strategies-instructors"
     reviewStageUnresolved
-    "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
+    "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "under-review-humour-online-engagement"
     reviewStageUnresolved
-    "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
+    "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "under-review-elearning-model-early-childhood"
     reviewStageUnresolved
-    "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
+    "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷ []
 
 statisticalStateReceiptCount : Nat
@@ -512,4 +512,4 @@ statisticalValuesFullyIngestedIsFalse = refl
 
 statisticalCompletionBoundary : String
 statisticalCompletionBoundary =
-  "Every identified source has an explicit statistical state; the second and third 20-source tranches now have source-specific known, non-applicable, or extraction-pending assignments. Full numerical ingestion is not claimed where primary results are absent from the repository."
+  "Every identified source has an explicit statistical state; the fourth and fifth 20-source tranches now have source-specific known, structural, or extraction-pending assignments. Richer counts are recorded where source evidence is available, while unresolved reference/effect/sample extraction remains explicit."
