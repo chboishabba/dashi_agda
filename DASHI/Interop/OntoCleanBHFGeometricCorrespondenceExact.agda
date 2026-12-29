@@ -534,7 +534,10 @@ review6Typed : TypedReviewArtifact
 review6Typed = typed-review-artifact
   "wikidata-bhf-review-6.json"
   "43286c6f580b40be7b1527ae2620764d9b98577d"
-  100 true refl true refl
+  100 true refl false refl true refl
 
+-- The coordinate transport is present, but semantic geometric closure is
+-- not claimed until the B/H/F map is tied to modal Subsumes and its
+-- metaproperty proofs.
 geometricCorrespondenceClosed : Bool
-geometricCorrespondenceClosed = true
+geometricCorrespondenceClosed = false
