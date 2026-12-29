@@ -1,49 +1,39 @@
 module DASHI.WorldModel.ResidentLoopTransitionExact where
 
 open import Agda.Builtin.Bool using (Bool; false; true)
-open import Agda.Builtin.Equality using (_≡_; refl; sym; trans)
-open import Agda.Builtin.List using (List; []; _∷_)
-open import Agda.Builtin.Maybe using (Maybe; nothing; just)
+open import Agda.Builtin.Equality using (_≡_; refl; trans)
+open import Agda.Builtin.Maybe using (Maybe; nothing)
 open import Agda.Builtin.Nat using (Nat; zero; suc)
-open import Data.Product using (_×_; _,_; proj₁; proj₂)
 open import Data.Empty using (⊥)
+open import Data.Product using (_×_; _,_; proj₁; proj₂)
 
 import DASHI.WorldModel.ActionConditionedWorldModelCore as ActionWorld
 import DASHI.WorldModel.PredicateNormalWorldModelCore as PredicateWorld
 import DASHI.Interop.SLRWorldModelSuiteConvergenceRoadmapExact as SLRWorld
 
 ------------------------------------------------------------------------
--- Resident loop transition
---
--- This is the typed bridge for an authored local transition law executed
--- repeatedly.  The stored scratch field is display/receipt state only:
--- every tick obtains a fresh observation from persistentState, cleans it,
--- and passes only that cleaned observation to stepInvariant.
---
--- OntoClean modal worlds, DASHI world-model trajectories, SLR CandidateWorld
--- provenance, and the GWB tranche remain distinct imported types.  No
--- conversion between them is implicit here.
+-- Authored local transition + retained residual + cleaned observation.
 ------------------------------------------------------------------------
 
 record ResidentLoopTransition (S O R : Set) : Set₁ where
   constructor resident-loop-transition
   field
-    persistentState    : S
+    persistentState : S
     scratchObservation : O
-    residualState      : R
+    residualState : R
     observationFromState : S → O
-    stepInvariant      : S → O → R → (S × R)
-    cleanupInvariant   : O → O
-    promotionGate      : S → R → Bool
-    promote            : S → R → Maybe S
+    stepInvariant : S → O → R → (S × R)
+    cleanupInvariant : O → O
+    promotionGate : S → R → Bool
+    promote : S → R → Maybe S
 
     cleanup-idempotent-law :
       (o : O) →
       cleanupInvariant (cleanupInvariant o) ≡ cleanupInvariant o
 
-    -- The next persistent state is a function only of the freshly
-    -- observed-and-cleaned observation and the carried residual.  The
-    -- previous stored/display scratch field is not an input.
+    -- The previous stored/display scratch is not an input to the next
+    -- persistent state.  Fresh observation and residual are the only
+    -- inputs made available to the authored step.
     cleanup-non-retention-law :
       (s : S) (o : O) (r : R) →
       proj₁ (stepInvariant s (cleanupInvariant (observationFromState s)) r)
@@ -54,9 +44,6 @@ record ResidentLoopTransition (S O R : Set) : Set₁ where
       promotionGate s r ≡ false →
       promote s r ≡ nothing
 
-    -- The concrete transition may update its residual, but it must do so
-    -- through the declared step.  This law is the exact retained-residual
-    -- interface used by the generic rollout theorem below.
     residual-step-law :
       (s : S) (o : O) (r : R) →
       proj₂ (stepInvariant s o r) ≡ r
@@ -72,33 +59,63 @@ record ResidentLoopFrame (S O R : Set) : Set where
 
 open ResidentLoopFrame public
 
-cleanObservation :
-  {S O R : Set} →
-  ResidentLoopTransition S O R →
-  O
-cleanObservation t =
-  cleanupInvariant t (observationFromState t (persistentState t))
-
-stepOutput :
-  {S O R : Set} →
-  (t : ResidentLoopTransition S O R) →
-  S × R
-stepOutput t =
-  stepInvariant t
-    (persistentState t)
-    (cleanObservation t)
-    (residualState t)
-
-tick :
+initialFrame :
   {S O R : Set} →
   ResidentLoopTransition S O R →
   ResidentLoopFrame S O R
-tick t with stepOutput t
+initialFrame t =
+  resident-loop-frame
+    (persistentState t)
+    (scratchObservation t)
+    (residualState t)
+
+cleanObservation :
+  {S O R : Set} →
+  ResidentLoopTransition S O R →
+  S →
+  O
+cleanObservation t s =
+  cleanupInvariant t (observationFromState t s)
+
+frameStep :
+  {S O R : Set} →
+  (t : ResidentLoopTransition S O R) →
+  ResidentLoopFrame S O R →
+  ResidentLoopFrame S O R
+frameStep t f with
+  stepInvariant t
+    (frameState f)
+    (cleanObservation t (frameState f))
+    (frameResidual f)
 ... | s , r =
   resident-loop-frame
     s
     (cleanupInvariant t (observationFromState t s))
     r
+
+tick :
+  {S O R : Set} →
+  ResidentLoopTransition S O R →
+  ResidentLoopFrame S O R
+tick t = frameStep t (initialFrame t)
+
+rolloutFrame :
+  {S O R : Set} →
+  (t : ResidentLoopTransition S O R) →
+  Nat →
+  ResidentLoopFrame S O R →
+  ResidentLoopFrame S O R
+rolloutFrame t zero f = f
+rolloutFrame t (suc n) f =
+  rolloutFrame t n (frameStep t f)
+
+rollout :
+  {S O R : Set} →
+  Nat →
+  ResidentLoopTransition S O R →
+  ResidentLoopFrame S O R
+rollout zero t = initialFrame t
+rollout (suc n) t = rolloutFrame t n (tick t)
 
 tickPersistent :
   {S O R : Set} →
@@ -117,31 +134,6 @@ tickScratch :
   ResidentLoopTransition S O R →
   O
 tickScratch t = frameScratch (tick t)
-
-rollout :
-  {S O R : Set} →
-  Nat →
-  ResidentLoopTransition S O R →
-  ResidentLoopFrame S O R
-rollout zero t =
-  resident-loop-frame
-    (persistentState t)
-    (scratchObservation t)
-    (residualState t)
-rollout (suc n) t =
-  rolloutFrame n (tick t)
-  where
-  rolloutFrame :
-    Nat →
-    ResidentLoopFrame S O R →
-    ResidentLoopFrame S O R
-  rolloutFrame zero f = f
-  rolloutFrame (suc k) f =
-    rolloutFrame k
-      (resident-loop-frame
-        (frameState f)
-        (cleanupInvariant t (observationFromState t (frameState f)))
-        (frameResidual f))
 
 rolloutPersistent :
   {S O R : Set} →
@@ -184,15 +176,28 @@ no-silent-promotion :
   promote t s r ≡ nothing
 no-silent-promotion t = no-silent-promotion-law t
 
-residual-after-tick :
+frameStep-residual :
   {S O R : Set} →
   (t : ResidentLoopTransition S O R) →
-  tickResidual t ≡ residualState t
-residual-after-tick t =
+  (f : ResidentLoopFrame S O R) →
+  frameResidual (frameStep t f) ≡ frameResidual f
+frameStep-residual t f =
   residual-step-law t
-    (persistentState t)
-    (cleanObservation t)
-    (residualState t)
+    (frameState f)
+    (cleanObservation t (frameState f))
+    (frameResidual f)
+
+rolloutFrame-preserves-residual :
+  {S O R : Set} →
+  (t : ResidentLoopTransition S O R) →
+  (n : Nat) →
+  (f : ResidentLoopFrame S O R) →
+  frameResidual (rolloutFrame t n f) ≡ frameResidual f
+rolloutFrame-preserves-residual t zero f = refl
+rolloutFrame-preserves-residual t (suc n) f =
+  trans
+    (rolloutFrame-preserves-residual t n (frameStep t f))
+    (frameStep-residual t f)
 
 rollout-preserves-invariant :
   {S O R : Set} →
@@ -202,32 +207,11 @@ rollout-preserves-invariant :
 rollout-preserves-invariant zero t = refl
 rollout-preserves-invariant (suc n) t =
   trans
-    (rollout-preserves-invariant n (tickAsTransition t))
-    (residual-after-tick t)
-  where
-  -- The next frame is represented by a transition with the same authored
-  -- law and the updated persistent/residual state.  Its stored scratch is
-  -- already cleaned, so no previous neighbour copy can re-enter the state.
-  tickAsTransition :
-    ResidentLoopTransition S O R →
-    ResidentLoopTransition S O R
-  tickAsTransition x =
-    resident-loop-transition
-      (tickPersistent x)
-      (tickScratch x)
-      (tickResidual x)
-      (observationFromState x)
-      (stepInvariant x)
-      (cleanupInvariant x)
-      (promotionGate x)
-      (promote x)
-      (cleanup-idempotent-law x)
-      (cleanup-non-retention-law x)
-      (no-silent-promotion-law x)
-      (residual-step-law x)
+    (rolloutFrame-preserves-residual t n (tick t))
+    (frameStep-residual t (initialFrame t))
 
 ------------------------------------------------------------------------
--- Explicit integration surface for existing world-model owners.
+-- Existing DASHI owners remain explicit and uncoerced.
 ------------------------------------------------------------------------
 
 record ResidentWorldModelWeld : Set₁ where
