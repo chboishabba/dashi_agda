@@ -35,7 +35,7 @@ data LensStatus : Set where
   sourceNative : LensStatus
   methodologicalBridge : LensStatus
   externalUnattached : LensStatus
-  statsNotIngested : LensStatus
+  lensStatsNotIngested : LensStatus
 
 record DomainLens : Set where
   constructor domain-lens
@@ -126,7 +126,7 @@ data AttributionRole : Set where
   repositoryFormalisation : AttributionRole
 
 data StatisticalStatus : Set where
-  statsNotIngested : StatisticalStatus
+  sourceStatsNotIngested : StatisticalStatus
   statsRequiresPrimaryExtraction : StatisticalStatus
   attendanceOnly : StatisticalStatus
   qualitativeOrConceptual : StatisticalStatus
@@ -906,12 +906,12 @@ identifiedOutputCount = Loom.identifiedOutputCount Loom.canonicalAliceBrownCorpu
 identifiedOutputCountIs87 : identifiedOutputCount ≡ 87
 identifiedOutputCountIs87 = refl
 
-statisticsWereNotIngested : Bool
-statisticsWereNotIngested = false
+statisticsWereIngested : Bool
+statisticsWereIngested = false
 
-statisticsWereNotIngestedIsFalse :
-  statisticsWereNotIngested ≡ false
-statisticsWereNotIngestedIsFalse = refl
+statisticsWereIngestedIsFalse :
+  statisticsWereIngested ≡ false
+statisticsWereIngestedIsFalse = refl
 
 statsBoundary : String
 statsBoundary =
