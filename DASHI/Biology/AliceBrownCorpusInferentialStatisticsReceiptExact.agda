@@ -261,6 +261,39 @@ disengagedAnalyticsPrimaryReceipt =
     "Lawrence et al. 2019, Student Success 10(2), pp.51-55, Research rationale/methodology and Figures 1-3."
     "The study is a staged mixed-method case across three courses; access, perceived helpfulness and support ratings are not a randomized causal learning effect."
 
+healthyKidsPrimaryReceipt : PrimaryInferentialReceipt
+healthyKidsPrimaryReceipt =
+  primary-inferential-receipt
+    "healthy-kids-capacity-building-2023"
+    "16 advisory-group members; 201 educator surveys returned; 10 target communities; attendance totals are reported by session and year."
+    "The primary PDF reports 201 educator surveys, 10 target communities and session attendance totals in Table 2, including 2017 total 1088, 2018 total 1170, 2019 total 782, 2020 total 538 and 2021 total 971."
+    "Attendance totals and the survey return count are descriptive process/reach values; no inferential estimator is derived."
+    "p, CI, SE, theta/effect size, df and T are not reported."
+    "Brown et al. 2023, Health Promotion Journal of Australia, Methods pp.2-4; Table 2 p.5; Results section."
+    "This is a quality-improvement/capacity-building model description; reach and feedback are not evidence of changed child outcomes or causal effectiveness."
+
+onlineEngagementFatiguePrimaryReceipt : PrimaryInferentialReceipt
+onlineEngagementFatiguePrimaryReceipt =
+  primary-inferential-receipt
+    "online-engagement-fatigue-2023"
+    "18 student interview participants and 10 educator interview participants; 28 interview transcripts."
+    "The primary PDF reports 17 of 18 students describing online engagement fatigue as experienced, 12 students noticing it among peers, and qualitative subgroup counts including 10 students describing feeling overwhelmed."
+    "The percentages 17/18 and subgroup counts are direct descriptive counts; no inferential statistic is derived."
+    "p, CI, SE, theta/effect size, df and T are not reported; the study is exploratory qualitative analysis."
+    "Maloney et al. 2023, Computers and Education Open 4, article 100139, Abstract; Methodology section 4; Findings section 5 and pp.4-5."
+    "The paper explicitly limits causal and generalisation claims; interview perceptions do not establish prevalence or a population effect."
+
+teacherEducationStrategiesPrimaryReceipt : PrimaryInferentialReceipt
+teacherEducationStrategiesPrimaryReceipt =
+  primary-inferential-receipt
+    "teacher-education-online-strategies-2026"
+    "885 invitations across 12 course offerings; 584 pre-service-teacher responses; response rate 65.98 percent."
+    "The primary article reports six analytic themes, 45 responses coded twice, an outlier group N=15 (2 percent), and a contrasting challenge group N=26 (4 percent)."
+    "The response rate and theme percentages are source-derived/descriptive; no inferential estimator is derived."
+    "p, CI, SE, theta/effect size, df and T are not reported; thematic analysis is used."
+    "Getenet et al. 2026, Distance Education, pp.436-457, Participants/Data Collection/Data Analysis and Results sections; DOI 10.1080/01587919.2026.2669288."
+    "Student-identified helpful strategies are not an intervention effect or a general causal claim about online learning."
+
 studentSatisfactionPrimaryReceipt : PrimaryInferentialReceipt
 studentSatisfactionPrimaryReceipt =
   primary-inferential-receipt
@@ -423,10 +456,10 @@ primaryInferentialReceipts =
   ∷ []
 
 primaryInferentialReceiptCount : Nat
-primaryInferentialReceiptCount = 8
+primaryInferentialReceiptCount = 11
 
-primaryInferentialReceiptCountIsEight : primaryInferentialReceiptCount ≡ 8
-primaryInferentialReceiptCountIsEight = refl
+primaryInferentialReceiptCountIsEleven : primaryInferentialReceiptCount ≡ 11
+primaryInferentialReceiptCountIsEleven = refl
 
 sourceSpecificInferentialOverrideCount : Nat
 sourceSpecificInferentialOverrideCount = 9
@@ -563,7 +596,7 @@ sourceLocalCoordinatesAvailableCountIsSix = refl
 
 primaryIngestionCoverageBoundary : String
 primaryIngestionCoverageBoundary =
-  "All 93 ledger rows now have an explicit primary-ingestion state. Eight named primary receipts contain exact source-located inferential/descriptive coordinates; other source-local rows retain their existing descriptive or structural values. The remaining rows are explicitly classified as source-reviewed non-inferential, abstract-only, or review-stage unresolved; these states are not evidence that a missing primary value is zero or absent."
+  "All 93 ledger rows now have an explicit primary-ingestion state. Eleven named primary receipts contain exact source-located inferential/descriptive coordinates; other source-local rows retain their existing descriptive or structural values. The remaining rows are explicitly classified as source-reviewed non-inferential, abstract-only, or review-stage unresolved; these states are not evidence that a missing primary value is zero or absent."
 
 ------------------------------------------------------------------------
 -- Prior-art welds and firewalls.
