@@ -96,9 +96,9 @@ knownRepositoryStatistics = Known.knownStatistics
 knownRepositoryStatisticCount : Nat
 knownRepositoryStatisticCount = Known.knownStatisticCount
 
-knownRepositoryStatisticCountIsFour :
-  knownRepositoryStatisticCount ≡ 4
-knownRepositoryStatisticCountIsFour = refl
+knownRepositoryStatisticCountIsSeven :
+  knownRepositoryStatisticCount ≡ 7
+knownRepositoryStatisticCountIsSeven = refl
 
 all93RecordsHaveClaimCeilingState : Bool
 all93RecordsHaveClaimCeilingState = true
@@ -116,4 +116,4 @@ allNumericalClaimsFullyExtractedIsFalse = refl
 
 claimCeilingBoundary : String
 claimCeilingBoundary =
-  "Four is the count of explicit repository numerical/reach receipts, not the count of papers that may contain statistical claims. Every source has an audit state; pending source extraction remains pending, qualitative and conceptual sources are not forced into statistical claims, and no absent statistic is invented."
+  "Seven is the current count of explicit repository numerical/model/reach receipts, not the count of papers that may contain statistical claims. Every source has an audit state; pending source extraction remains pending, qualitative and conceptual sources are not forced into statistical claims, and no absent statistic is invented."
