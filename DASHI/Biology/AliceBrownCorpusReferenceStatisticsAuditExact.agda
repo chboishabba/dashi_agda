@@ -18,6 +18,7 @@ data ClaimUseClass : Set where
   conceptualMechanismUse : ClaimUseClass
   descriptiveQuantitativeUse : ClaimUseClass
   inferentialQuantitativeUse : ClaimUseClass
+  sourceExtractionPendingUse : ClaimUseClass
   causalUse : ClaimUseClass
   reachOnlyUse : ClaimUseClass
   reviewStageUse : ClaimUseClass
@@ -36,7 +37,7 @@ supportFor Ledger.reviewStageUnresolved = unresolvedReviewSupport
 
 claimClassFor : Ledger.StatisticalState → ClaimUseClass
 claimClassFor Ledger.knownReceipt = descriptiveQuantitativeUse
-claimClassFor Ledger.sourceExtractionPending = inferentialQuantitativeUse
+claimClassFor Ledger.sourceExtractionPending = sourceExtractionPendingUse
 claimClassFor Ledger.notApplicableOrNotReported = conceptualMechanismUse
 claimClassFor Ledger.reviewStageUnresolved = reviewStageUse
 
