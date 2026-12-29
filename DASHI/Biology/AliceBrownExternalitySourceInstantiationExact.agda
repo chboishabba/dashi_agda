@@ -971,7 +971,7 @@ externalityInstantiationIsPromotionFree = true
 
 externalityInstantiationIsPromotionFreeIsTrue :
   externalityInstantiationIsPromotionFree ≡ true
-externalityInstantiationIsPromotionFreeIsFalse = refl
+externalityInstantiationIsPromotionFreeIsTrue = refl
 
 externalityBoundary : String
 externalityBoundary =
