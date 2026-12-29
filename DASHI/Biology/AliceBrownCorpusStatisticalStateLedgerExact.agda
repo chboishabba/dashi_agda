@@ -30,7 +30,7 @@ statisticalStateReceipts =
   ∷
   statistical-state-receipt
     "oef-conceptual-framework-2022"
-    sourceExtractionPending
+    knownReceipt
     "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
   ∷
   statistical-state-receipt
@@ -55,7 +55,7 @@ statisticalStateReceipts =
   ∷
   statistical-state-receipt
     "online-strategies-instructors-2026"
-    sourceExtractionPending
+    knownReceipt
     "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
   ∷
   statistical-state-receipt
