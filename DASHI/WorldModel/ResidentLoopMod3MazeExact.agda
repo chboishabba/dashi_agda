@@ -145,7 +145,7 @@ mazeTransition =
     gateMaze
     promoteMaze
     cleanupMazeScratch-idempotent
-    (\s o r → refl)
+    (\s old₁ old₂ r → refl)
     mazeNoSilentPromotion
     mazeResidualStep
 
