@@ -99,3 +99,34 @@ Accordingly, the honest cross-domain status is:
 `OntoClean ↔ GWB same-object weld` → open.
 
 A future weld must preserve the GWB firewalls: a Wikidata/QLever receipt may attach provenance to a candidate claim, but it cannot thereby create a canonical claim, source authority, historical truth, or OntoClean metaprofile. The required bridge is therefore a provenance-preserving, consumer-indexed transport—not an identification of the two world types.
+
+
+## Existing DASHI world-model layer
+
+The repository also has a general world-model formalism, distinct from both carriers above:
+
+- `DASHI/WorldModel/ActionConditionedWorldModelCore.agda` models state, candidate action sequences, rollouts, task energy, guard energy, dependency status, and authority/bridge gates. It deliberately does not treat a world model as `State → Future`.
+- `DASHI/WorldModel/PredicateNormalWorldModelCore.agda` models observation → carrier → PNF → `Phi/Psi` → candidate actions → trajectory, with explicit proposal-only and no-truth-promotion boundaries.
+- `DASHI/WorldModel/WorldModelFormalismBundle.agda` is the aggregate owner rather than a parallel model.
+- `DASHI/Interop/SLRWorldModelSuiteConvergenceRoadmapExact.agda` assigns ownership across SensibLaw, ITIR-suite, TiRCorder, StatiBaker, DASHI, and SLR, and treats world constraints as an intersection fibre rather than a scalar score.
+
+The correct four-layer picture is therefore:
+
+`OntoClean modal semantics`
+→ evaluates metaproperties of predicates across modal worlds;
+
+`DASHI action-conditioned world model`
+→ transports observations, normalized predicates, candidate actions, trajectories, dependencies, and promotion gates;
+
+`SLR/SensibLaw CandidateWorldModel`
+→ stores source-indexed candidate claims, relations, provenance, residuals, and review state;
+
+`GWB tranche`
+→ one source/document-world instance of that candidate-world machinery.
+
+The missing Wikidata correspondence is consequently not one generic “world weld”. It needs two typed steps:
+
+1. Wikidata receipt/profile evidence → a source-indexed candidate-world claim with provenance and residual state;
+2. candidate claim → an OntoClean evaluation context, with explicit modal-world assumptions and no promotion from candidate status.
+
+The existing world-model gates are useful here: QLever observation can produce a candidate claim and a proposed B/H/F coordinate, but neither the PNF/world-model proposal gate nor the GWB candidate-world receipt can create an OntoClean profile or semantic truth automatically.
