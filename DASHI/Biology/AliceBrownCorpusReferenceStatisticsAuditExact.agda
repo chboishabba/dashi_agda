@@ -96,9 +96,9 @@ knownRepositoryStatistics = Known.knownStatistics
 knownRepositoryStatisticCount : Nat
 knownRepositoryStatisticCount = Known.knownStatisticCount
 
-knownRepositoryStatisticCountIsTwenty :
+knownRepositoryStatisticCountIsFiftyEight :
   knownRepositoryStatisticCount ≡ 58
-knownRepositoryStatisticCountIsTwenty = refl
+knownRepositoryStatisticCountIsFiftyEight = refl
 
 all93RecordsHaveClaimCeilingState : Bool
 all93RecordsHaveClaimCeilingState = true
