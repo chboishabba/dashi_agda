@@ -94,7 +94,8 @@ record OntoCleanNode : Set where
 
 data ForbiddenReason : Set where
   noForbiddenReason rigidityViolation identityViolation unityViolation
-  dependenceViolation : ForbiddenReason
+  unityNonUnityViolation antiUnityViolation dependenceViolation
+  supplierIdentityViolation : ForbiddenReason
 
 data BackboneStatus : Set where
   backbone residual forbidden unresolvedStatus : BackboneStatus
@@ -105,14 +106,17 @@ rigidityReason _ _ = noForbiddenReason
 
 identityReason : IdentityMode → IdentityMode → ForbiddenReason
 identityReason carryingIdentity noCarryingIdentity = identityViolation
+identityReason supplyingIdentity noSupplyingIdentity = supplierIdentityViolation
 identityReason _ _ = noForbiddenReason
 
 unityReason : UnityMode → UnityMode → ForbiddenReason
 unityReason positiveUnity antiUnity = unityViolation
+unityReason positiveUnity negativeUnity = unityNonUnityViolation
+unityReason antiUnity positiveUnity = antiUnityViolation
 unityReason _ _ = noForbiddenReason
 
 dependenceReason : DependenceMode → DependenceMode → ForbiddenReason
-dependenceReason negativeDependence positiveDependence = dependenceViolation
+dependenceReason positiveDependence negativeDependence = dependenceViolation
 dependenceReason _ _ = noForbiddenReason
 
 firstReason : ForbiddenReason → ForbiddenReason → ForbiddenReason
@@ -174,6 +178,45 @@ noReasonEqualsUnity ()
 
 noReasonEqualsDependence : noForbiddenReason ≡ dependenceViolation → Void
 noReasonEqualsDependence ()
+
+noReasonEqualsUnityNonUnity : noForbiddenReason ≡ unityNonUnityViolation → Void
+noReasonEqualsUnityNonUnity ()
+
+noReasonEqualsAntiUnity : noForbiddenReason ≡ antiUnityViolation → Void
+noReasonEqualsAntiUnity ()
+
+noReasonEqualsSupplier : noForbiddenReason ≡ supplierIdentityViolation → Void
+noReasonEqualsSupplier ()
+
+forbiddenUnityNonUnitySound :
+  {src dst : OntoCleanNode} →
+  computedReason src dst ≡ unityNonUnityViolation →
+  AdmissibleSubsumption src dst → Void
+forbiddenUnityNonUnitySound reason edge =
+  noReasonEqualsUnityNonUnity
+    (trans
+      (sym (AdmissibleSubsumption.semanticAdmissibility edge))
+      reason)
+
+forbiddenAntiUnitySound :
+  {src dst : OntoCleanNode} →
+  computedReason src dst ≡ antiUnityViolation →
+  AdmissibleSubsumption src dst → Void
+forbiddenAntiUnitySound reason edge =
+  noReasonEqualsAntiUnity
+    (trans
+      (sym (AdmissibleSubsumption.semanticAdmissibility edge))
+      reason)
+
+forbiddenSupplierSound :
+  {src dst : OntoCleanNode} →
+  computedReason src dst ≡ supplierIdentityViolation →
+  AdmissibleSubsumption src dst → Void
+forbiddenSupplierSound reason edge =
+  noReasonEqualsSupplier
+    (trans
+      (sym (AdmissibleSubsumption.semanticAdmissibility edge))
+      reason)
 
 forbiddenRigiditySound :
   {src dst : OntoCleanNode} →
