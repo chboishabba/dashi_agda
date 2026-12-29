@@ -967,10 +967,10 @@ canonicalCorpus : Loom.AliceBrownCorpusLoom
 canonicalCorpus = Loom.canonicalAliceBrownCorpusLoom
 
 externalityInstantiationIsPromotionFree : Bool
-externalityInstantiationIsPromotionFree = false
+externalityInstantiationIsPromotionFree = true
 
-externalityInstantiationIsPromotionFreeIsFalse :
-  externalityInstantiationIsPromotionFree ≡ false
+externalityInstantiationIsPromotionFreeIsTrue :
+  externalityInstantiationIsPromotionFree ≡ true
 externalityInstantiationIsPromotionFreeIsFalse = refl
 
 externalityBoundary : String
