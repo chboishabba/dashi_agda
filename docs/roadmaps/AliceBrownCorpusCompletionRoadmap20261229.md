@@ -8,11 +8,13 @@ cannot be completed from the current CV alone.
 
 ## 1. Under-review/forthcoming papers
 
-The CV summary reports eight papers under review, but does not identify them individually. The repository
+The CV summary reports eight papers under review. The detailed CV identifies six by title and leaves two unresolved. The repository
 therefore records only:
 
 [
 N_{mathrm{underReview}}=8,qquad
+N_{mathrm{identified}}=6,qquad
+N_{mathrm{unresolved}}=2,qquad
 operatorname{TitlesAvailable}=mathrm{false}.
 ]
 
