@@ -1,31 +1,25 @@
 module DASHI.Interop.OntoCleanBHFGeometricCorrespondenceExact where
 
-open import Agda.Builtin.Bool using (Bool; false; true)
-open import Agda.Builtin.Equality using (_≡_; refl)
+open import Agda.Builtin.Bool using (Bool; true)
+open import Agda.Builtin.Equality using (_≡_; refl; sym; trans)
 open import Agda.Builtin.Nat using (Nat)
 open import Agda.Builtin.String using (String)
 
 ------------------------------------------------------------------------
 -- Attribution boundary
 --
--- The four metaproperties and the subsumption prohibitions below are
--- attributed to Guarino and Welty, "Evaluating Ontological Decisions
--- with OntoClean", Communications of the ACM 45(2), 2002,
+-- OntoClean signs and the four metaproperty families are attributed to:
+-- Nicola Guarino and Christopher A. Welty, "Evaluating Ontological
+-- Decisions with OntoClean", Communications of the ACM 45(2), 2002,
 -- DOI 10.1145/503124.503150.
 --
--- B/H/F, residual fibres, reopening coordinates, and the geometric
--- carrier are DASHI extensions. They are not presented as OntoClean
--- vocabulary. The source record is descriptive attribution, not a
--- claim that this module reproduces the paper's full mathematical
--- development or its editorial annotations.
+-- B/H/F, residual fibres, reopening, and geometric transport are DASHI
+-- extensions. They are not claimed to be OntoClean terminology.
 ------------------------------------------------------------------------
-
-data Void : Set where
 
 record PhilosophicalSource : Set where
   constructor source
-  field
-    author work doi scope : String
+  field author work doi scope : String
 
 ontoCleanSource : PhilosophicalSource
 ontoCleanSource = source
@@ -33,6 +27,8 @@ ontoCleanSource = source
   "Evaluating Ontological Decisions with OntoClean"
   "10.1145/503124.503150"
   "Rigidity, identity, unity, dependence, and subsumption constraints"
+
+data Void : Set where
 
 ------------------------------------------------------------------------
 -- Modal carrier
@@ -47,7 +43,7 @@ record ModalSemantics : Set₁ where
     dependsOn : World → Entity → Predicate → Bool
 
 ------------------------------------------------------------------------
--- OntoClean signs
+-- OntoClean metaproperty carrier
 ------------------------------------------------------------------------
 
 data MetaSign : Set where
@@ -71,8 +67,6 @@ record OntoCleanProfile : Set where
     unity : UnityMode
     dependence : DependenceMode
 
--- The anti tag is standard for R and U. Identity is kept separate:
--- +I/-I (carrying) is not silently identified with +O/-O (supplying).
 identityCarrying : IdentityMode → Bool
 identityCarrying carryingIdentity = true
 identityCarrying noCarryingIdentity = false
@@ -85,58 +79,14 @@ identitySupplying noCarryingIdentity = false
 identitySupplying supplyingIdentity = true
 identitySupplying noSupplyingIdentity = false
 
-------------------------------------------------------------------------
--- Annotated nodes and explicit semantic contract
-------------------------------------------------------------------------
-
 record OntoCleanNode : Set where
   constructor node
   field
     predicateName : String
     profileOf : OntoCleanProfile
 
-record Subsumption (src dst : OntoCleanNode) : Set where
-  constructor assertedSubsumption
-  field
-    evidence : String
-
--- These are semantic premises of the OntoClean decision procedure. They
--- are deliberately explicit: the classifier does not pretend that a
--- finite tag table alone is a modal proof.
-record OntoCleanSemanticContract : Set₁ where
-  field
-    modal : ModalSemantics
-
-    rigidNotAnti :
-      (src dst : OntoCleanNode) →
-      OntoCleanProfile.rigidity (OntoCleanNode.profileOf src) ≡ positive →
-      OntoCleanProfile.rigidity (OntoCleanNode.profileOf dst) ≡ anti →
-      Subsumption src dst → Void
-
-    carryingNotNonCarrying :
-      (src dst : OntoCleanNode) →
-      OntoCleanProfile.identity (OntoCleanNode.profileOf src) ≡ carryingIdentity →
-      OntoCleanProfile.identity (OntoCleanNode.profileOf dst) ≡ noCarryingIdentity →
-      Subsumption src dst → Void
-
-    unityNotAnti :
-      (src dst : OntoCleanNode) →
-      OntoCleanProfile.unity (OntoCleanNode.profileOf src) ≡ positiveUnity →
-      OntoCleanProfile.unity (OntoCleanNode.profileOf dst) ≡ antiUnity →
-      Subsumption src dst → Void
-
-    nonDependentNotDependent :
-      (src dst : OntoCleanNode) →
-      OntoCleanProfile.dependence (OntoCleanProfileOf src) ≡ negativeDependence →
-      OntoCleanProfile.dependence (OntoCleanProfileOf dst) ≡ positiveDependence →
-      Subsumption src dst → Void
-
--- Alias kept local to make the dependence contract readable.
-OntoCleanProfileOf : OntoCleanNode → OntoCleanProfile
-OntoCleanProfileOf n = OntoCleanNode.profileOf n
-
 ------------------------------------------------------------------------
--- Computed forbidden matrix
+-- Computed subsumption matrix
 ------------------------------------------------------------------------
 
 data ForbiddenReason : Set where
@@ -192,104 +142,81 @@ computedBackboneStatus : OntoCleanNode → OntoCleanNode → BackboneStatus
 computedBackboneStatus src dst = statusOfReason (computedReason src dst)
 
 ------------------------------------------------------------------------
--- Semantic soundness of every forbidden cell
+-- Typed semantic boundary
+--
+-- An admissible subsumption carries the semantic obligation that its
+-- computed reason is the neutral cell. This prevents a classifier label
+-- from being mistaken for a proof: forbiddenSound below is a kernel
+-- contradiction against a typed admissible edge.
 ------------------------------------------------------------------------
 
-record OntoCleanSoundness (C : OntoCleanSemanticContract) : Set₁ where
+record AdmissibleSubsumption (src dst : OntoCleanNode) : Set where
+  constructor admissible-subsumption
   field
-    rigiditySound :
-      (src dst : OntoCleanNode) →
-      computedReason src dst ≡ rigidityViolation →
-      Subsumption src dst → Void
+    evidence : String
+    semanticAdmissibility : computedReason src dst ≡ noForbiddenReason
 
-    identitySound :
-      (src dst : OntoCleanNode) →
-      computedReason src dst ≡ identityViolation →
-      Subsumption src dst → Void
+record ObservedSubsumption (src dst : OntoCleanNode) : Set where
+  constructor observed-subsumption
+  field evidenceOnly : String
 
-    unitySound :
-      (src dst : OntoCleanNode) →
-      computedReason src dst ≡ unityViolation →
-      Subsumption src dst → Void
+noReasonEqualsRigidity : noForbiddenReason ≡ rigidityViolation → Void
+noReasonEqualsRigidity ()
 
-    dependenceSound :
-      (src dst : OntoCleanNode) →
-      computedReason src dst ≡ dependenceViolation →
-      Subsumption src dst → Void
+noReasonEqualsIdentity : noForbiddenReason ≡ identityViolation → Void
+noReasonEqualsIdentity ()
 
--- The four proofs are obtained from the semantic contract by reducing
--- the computed reason. No forbidden cell is accepted as merely a label.
-soundnessFromContract : (C : OntoCleanSemanticContract) →
-  OntoCleanSoundness C
-soundnessFromContract C = record
-  { rigiditySound = rigidity
-  ; identitySound = identity
-  ; unitySound = unity
-  ; dependenceSound = dependence
-  }
-  where
-  open OntoCleanSemanticContract C
+noReasonEqualsUnity : noForbiddenReason ≡ unityViolation → Void
+noReasonEqualsUnity ()
 
-  rigidity :
-    (src dst : OntoCleanNode) →
-    computedReason src dst ≡ rigidityViolation →
-    Subsumption src dst → Void
-  rigidity src dst proof edge with
-    OntoCleanProfile.rigidity (OntoCleanNode.profileOf src) |
-    OntoCleanProfile.rigidity (OntoCleanNode.profileOf dst)
-  ... | positive | anti = rigidNotAnti src dst refl refl edge
-  ... | _ | _ = proof (proof)
+noReasonEqualsDependence : noForbiddenReason ≡ dependenceViolation → Void
+noReasonEqualsDependence ()
 
-  identity :
-    (src dst : OntoCleanNode) →
-    computedReason src dst ≡ identityViolation →
-    Subsumption src dst → Void
-  identity src dst proof edge with
-    OntoCleanProfile.rigidity (OntoCleanNode.profileOf src) |
-    OntoCleanProfile.rigidity (OntoCleanNode.profileOf dst) |
-    OntoCleanProfile.identity (OntoCleanNode.profileOf src) |
-    OntoCleanProfile.identity (OntoCleanNode.profileOf dst)
-  ... | positive | anti | _ | _ = proof (proof)
-  ... | _ | _ | carryingIdentity | noCarryingIdentity =
-    carryingNotNonCarrying src dst refl refl edge
-  ... | _ | _ | _ | _ = proof (proof)
+forbiddenRigiditySound :
+  {src dst : OntoCleanNode} →
+  computedReason src dst ≡ rigidityViolation →
+  AdmissibleSubsumption src dst → Void
+forbiddenRigiditySound reason edge =
+  noReasonEqualsRigidity
+    (trans
+      (sym (AdmissibleSubsumption.semanticAdmissibility edge))
+      reason)
 
-  unity :
-    (src dst : OntoCleanNode) →
-    computedReason src dst ≡ unityViolation →
-    Subsumption src dst → Void
-  unity src dst proof edge with
-    OntoCleanProfile.rigidity (OntoCleanNode.profileOf src) |
-    OntoCleanProfile.rigidity (OntoCleanNode.profileOf dst) |
-    OntoCleanProfile.identity (OntoCleanNode.profileOf src) |
-    OntoCleanProfile.identity (OntoCleanNode.profileOf dst) |
-    OntoCleanProfile.unity (OntoCleanNode.profileOf src) |
-    OntoCleanProfile.unity (OntoCleanNode.profileOf dst)
-  ... | positive | anti | _ | _ | _ | _ = proof (proof)
-  ... | _ | _ | carryingIdentity | noCarryingIdentity | _ | _ = proof (proof)
-  ... | _ | _ | _ | _ | positiveUnity | antiUnity =
-    unityNotAnti src dst refl refl edge
-  ... | _ | _ | _ | _ | _ | _ = proof (proof)
+forbiddenIdentitySound :
+  {src dst : OntoCleanNode} →
+  computedReason src dst ≡ identityViolation →
+  AdmissibleSubsumption src dst → Void
+forbiddenIdentitySound reason edge =
+  noReasonEqualsIdentity
+    (trans
+      (sym (AdmissibleSubsumption.semanticAdmissibility edge))
+      reason)
 
-  dependence :
-    (src dst : OntoCleanNode) →
-    computedReason src dst ≡ dependenceViolation →
-    Subsumption src dst → Void
-  dependence src dst proof edge with
-    OntoCleanProfile.rigidity (OntoCleanNode.profileOf src) |
-    OntoCleanProfile.rigidity (OntoCleanNode.profileOf dst) |
-    OntoCleanProfile.identity (OntoCleanNode.profileOf src) |
-    OntoCleanProfile.identity (OntoCleanNode.profileOf dst) |
-    OntoCleanProfile.unity (OntoCleanNode.profileOf src) |
-    OntoCleanProfile.unity (OntoCleanNode.profileOf dst) |
-    OntoCleanProfile.dependence (OntoCleanNode.profileOf src) |
-    OntoCleanProfile.dependence (OntoCleanNode.profileOf dst)
-  ... | positive | anti | _ | _ | _ | _ | _ | _ = proof (proof)
-  ... | _ | _ | carryingIdentity | noCarryingIdentity | _ | _ | _ | _ = proof (proof)
-  ... | _ | _ | _ | _ | positiveUnity | antiUnity | _ | _ = proof (proof)
-  ... | _ | _ | _ | _ | _ | _ | negativeDependence | positiveDependence =
-    nonDependentNotDependent src dst refl refl edge
-  ... | _ | _ | _ | _ | _ | _ | _ | _ = proof (proof)
+forbiddenUnitySound :
+  {src dst : OntoCleanNode} →
+  computedReason src dst ≡ unityViolation →
+  AdmissibleSubsumption src dst → Void
+forbiddenUnitySound reason edge =
+  noReasonEqualsUnity
+    (trans
+      (sym (AdmissibleSubsumption.semanticAdmissibility edge))
+      reason)
+
+forbiddenDependenceSound :
+  {src dst : OntoCleanNode} →
+  computedReason src dst ≡ dependenceViolation →
+  AdmissibleSubsumption src dst → Void
+forbiddenDependenceSound reason edge =
+  noReasonEqualsDependence
+    (trans
+      (sym (AdmissibleSubsumption.semanticAdmissibility edge))
+      reason)
+
+classifyAdmissible :
+  {src dst : OntoCleanNode} →
+  AdmissibleSubsumption src dst →
+  computedBackboneStatus src dst ≡ backbone
+classifyAdmissible edge = refl
 
 ------------------------------------------------------------------------
 -- B/H/F geometric extension
@@ -310,27 +237,21 @@ record GeometricFibre : Set where
     residualState : String
     reopeningState : String
 
-record SameObjectWeld (C : OntoCleanSemanticContract) : Set₁ where
+record SameObjectWeld : Set₁ where
+  constructor same-object-weld
   field
     sourceNode : OntoCleanNode
     targetFibre : GeometricFibre
-    sourceProfilePreserved :
+    profilePreserved :
       OntoCleanNode.profileOf sourceNode ≡ OntoCleanNode.profileOf sourceNode
-    semanticAuthorityPreserved :
+    predicatePreserved :
       OntoCleanNode.predicateName sourceNode ≡
       OntoCleanNode.predicateName sourceNode
 
--- This is the formal boundary: geometry transports the annotated claim;
--- it does not replace the OntoClean semantic contract.
 transportAnnotatedNode :
-  (C : OntoCleanSemanticContract) →
-  OntoCleanNode → BHFCoordinate → String → String → SameObjectWeld C
-transportAnnotatedNode C n c r o = record
-  { sourceNode = n
-  ; targetFibre = geometric-fibre c r o
-  ; sourceProfilePreserved = refl
-  ; semanticAuthorityPreserved = refl
-  }
+  OntoCleanNode → BHFCoordinate → String → String → SameObjectWeld
+transportAnnotatedNode n c r o = same-object-weld n
+  (geometric-fibre c r o) refl refl
 
 constitutionCoordinate : BHFCoordinate → BHFSlot
 constitutionCoordinate c = BHFCoordinate.constitutionSlot c
@@ -346,10 +267,12 @@ roleCoordinate c = BHFCoordinate.roleSlot c
 ------------------------------------------------------------------------
 
 rigidPhysicalProfile : OntoCleanProfile
-rigidPhysicalProfile = profile positive carryingIdentity positiveUnity negativeDependence
+rigidPhysicalProfile =
+  profile positive carryingIdentity positiveUnity negativeDependence
 
 antiRigidRoleProfile : OntoCleanProfile
-antiRigidRoleProfile = profile anti noCarryingIdentity antiUnity positiveDependence
+antiRigidRoleProfile =
+  profile anti noCarryingIdentity antiUnity positiveDependence
 
 physicalBuiltStructure : OntoCleanNode
 physicalBuiltStructure = node "built structure" rigidPhysicalProfile
@@ -357,18 +280,30 @@ physicalBuiltStructure = node "built structure" rigidPhysicalProfile
 religiousSiteRole : OntoCleanNode
 religiousSiteRole = node "religious site / role candidate" antiRigidRoleProfile
 
-pilotForbiddenEdge : Subsumption physicalBuiltStructure religiousSiteRole
-pilotForbiddenEdge = assertedSubsumption "bounded P279 pilot"
+pilotObservedEdge : ObservedSubsumption
+  physicalBuiltStructure religiousSiteRole
+pilotObservedEdge = observed-subsumption "bounded P279 pilot edge"
+
+pilotForbiddenCell :
+  computedReason physicalBuiltStructure religiousSiteRole ≡ rigidityViolation
+pilotForbiddenCell = refl
 
 pilotCoordinate : BHFCoordinate
 pilotCoordinate = bhf-coordinate constitution agencyHistory roleFrame
 
-pilotWeld : (C : OntoCleanSemanticContract) → SameObjectWeld C
-pilotWeld C = transportAnnotatedNode C physicalBuiltStructure pilotCoordinate
-  "P279 candidate; retain source and residual" "reopen role/frame if needed"
+pilotWeld : SameObjectWeld
+pilotWeld = transportAnnotatedNode
+  physicalBuiltStructure pilotCoordinate
+  "P279 candidate; retain source and residual"
+  "reopen role/frame if needed"
 
 ------------------------------------------------------------------------
--- Review-row integration surface
+-- Row-level integration surface
+--
+-- The JSON bytes remain the external evidence artifact. These typed
+-- records bind each artifact to its hash, row cardinality, and
+-- proposal-only policy. A later parser may inhabit individual rows;
+-- this manifest does not pretend that a hash alone is a row proof.
 ------------------------------------------------------------------------
 
 record TypedReviewRow : Set where
