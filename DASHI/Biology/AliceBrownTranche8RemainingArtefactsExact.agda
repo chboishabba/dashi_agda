@@ -95,8 +95,8 @@ infantMassageNappyAerobics2007 = tranche8-source
   Development.sourcePaperClaim
   true refl
 
-quality-care-early-childhood-2006 : Tranche8Source
-quality-care-early-childhood-2006 = tranche8-source
+qualityCareEarlyChildhood2006 : Tranche8Source
+qualityCareEarlyChildhood2006 = tranche8-source
   "quality-care-early-childhood-dvd-2006"
   "Perspectives on quality care and early childhood"
   ("Alice Brown" ∷ [])
@@ -116,7 +116,7 @@ tranche8Sources =
   ∷ transitionRetentionReport2006
   ∷ connectingWithKidsCards2009
   ∷ infantMassageNappyAerobics2007
-  ∷ quality-care-early-childhood-2006
+  ∷ qualityCareEarlyChildhood2006
   ∷ []
 
 tranche8SourceCount : Nat
