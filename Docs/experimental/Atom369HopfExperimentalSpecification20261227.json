@@ -1,0 +1,32 @@
+{
+  "schema": "Atom369HopfExperimentalSpecification",
+  "version": "2026-12-27",
+  "status": "preregistration-schema-only",
+  "objective": "Differential locked/control phase and impulse test under Maxwell-null conditions",
+  "platforms": ["trapped-ion-qutrit", "superconducting-ring", "helical-rf-plasma-cavity"],
+  "parameters": [
+    "kappa", "Phi_m", "omega0_hz", "rphase_rate_hz",
+    "rphase_accel_m_s2", "interrogation_time_s", "drive_frequency_hz",
+    "spectral_gap_hz", "drive_matrix_element", "carrier_mass_kg",
+    "geometry_gain", "temperature_K", "decoherence_rate_hz",
+    "lock_bandwidth_hz"
+  ],
+  "thresholds": {
+    "clock_fractional_noise": "UNSUPPLIED",
+    "acceleration_noise_m_s2": "UNSUPPLIED",
+    "momentum_flux_uncertainty_kg_m_s": "UNSUPPLIED"
+  },
+  "controls": ["maxwell-null", "hopf-on", "hopf-off", "symmetry-reversed", "ordinary-field-positive-control", "sham"],
+  "telemetry": [
+    "receiverMomentumChange", "connectionMomentumFlux",
+    "modulusMomentumFlux", "metricBoundaryFlux", "environmentalMomentumFlux",
+    "clockPhaseTrace", "nullControlTrace", "hopfOnTrace", "hopfOffTrace",
+    "uncertaintyBudget", "rawDataDigest"
+  ],
+  "promotion": {
+    "requiresSignedHashes": true,
+    "requiresIndependentReproduction": true,
+    "promotesKappa": false,
+    "promotesRphase": false
+  }
+}
