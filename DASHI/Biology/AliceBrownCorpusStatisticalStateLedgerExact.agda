@@ -40,17 +40,17 @@ statisticalStateReceipts =
   ∷
   statistical-state-receipt
     "nudge-effectiveness-2024"
-    sourceExtractionPending
+    knownReceipt
     "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
   ∷
   statistical-state-receipt
     "student-perceptions-online-engagement-2023"
-    sourceExtractionPending
+    knownReceipt
     "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
   ∷
   statistical-state-receipt
     "online-engagement-fatigue-2023"
-    sourceExtractionPending
+    knownReceipt
     "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
   ∷
   statistical-state-receipt
