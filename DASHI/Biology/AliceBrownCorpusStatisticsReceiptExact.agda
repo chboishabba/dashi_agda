@@ -16,6 +16,13 @@ data StatisticKind : Set where
   modelPerformanceMetric : StatisticKind
   percentageMetric : StatisticKind
   contextualCount : StatisticKind
+  referenceCount : StatisticKind
+  reviewedStudyCount : StatisticKind
+  outcomeCount : StatisticKind
+  instrumentItemCount : StatisticKind
+  analyticCategoryCount : StatisticKind
+  effectCount : StatisticKind
+  studyPhaseCount : StatisticKind
 
 record KnownStatistic : Set₁ where
   constructor known-statistic
@@ -551,6 +558,494 @@ disengagedURP12 = known-statistic
   "Lawrence et al. 2019, project survey data; ERIC EJ1463937"
   "Course-specific voluntary survey count; not the full project denominator."
 
+
+additionalKnownStatistics : List KnownStatistic
+additionalKnownStatistics =
+  known-statistic
+    "fear-independent-physical-activity-2013"
+    referenceCount
+    30
+    "listed references"
+    "O'Connor & Brown 2013, reference list"
+    "Reference denominator for the paper's cited literature; not a participant or effect denominator."
+  ∷
+  known-statistic
+    "fear-independent-physical-activity-2013"
+    participantSample
+    182
+    "primary-school student survey responses"
+    "O'Connor & Brown 2013, introductory survey"
+    "Initial student survey denominator; distinct from the 24 parent qualitative interviews."
+  ∷
+  known-statistic
+    "fear-independent-physical-activity-2013"
+    percentageMetric
+    48
+    "percent student survey response rate"
+    "O'Connor & Brown 2013, introductory survey"
+    "Reported response rate; not prevalence of fear or independent activity."
+  ∷
+  known-statistic
+    "fear-independent-physical-activity-2013"
+    analyticCategoryCount
+    5
+    "practice/research learnings"
+    "O'Connor & Brown 2013, conclusion"
+    "Five source-reported learnings; analytic synthesis, not five measured effects."
+  ∷
+  known-statistic
+    "professional-development-realisation-2013"
+    participantSample
+    4
+    "early-childhood teachers in the case study"
+    "Inglis & Brown 2013, case-study method"
+    "Situated case-study participant count; not a sector-wide transfer estimate."
+  ∷
+  known-statistic
+    "professional-development-realisation-2013"
+    studyPhaseCount
+    3
+    "capacity-building phases"
+    "Inglis & Brown 2013, professional-development pathway"
+    "Three source-described phases; phases are process structure, not three effects."
+  ∷
+  known-statistic
+    "people-pedagogy-connection-2010"
+    referenceCount
+    39
+    "listed references"
+    "Brown & Reushle 2010, reference list"
+    "Reference denominator for the paper; not a participant or learning-effect denominator."
+  ∷
+  known-statistic
+    "people-pedagogy-connection-2010"
+    analyticCategoryCount
+    6
+    "shared learning/teaching principles"
+    "Brown & Reushle 2010, findings"
+    "Six source-identified principles/codes; not a scalar connection score."
+  ∷
+  known-statistic
+    "student-perspectives-scholarship-2009"
+    referenceCount
+    26
+    "listed references"
+    "Dashwood et al. 2009, reference list"
+    "Reference denominator for the paper; not the survey sample."
+  ∷
+  known-statistic
+    "student-perspectives-scholarship-2009"
+    modelRecordCount
+    91
+    "qualitative data sets"
+    "Dashwood et al. 2009, methodology"
+    "Qualitative analytic-unit count; not necessarily 91 unique participants."
+  ∷
+  known-statistic
+    "student-perspectives-scholarship-2009"
+    percentageMetric
+    81
+    "percent reliability index"
+    "Dashwood et al. 2009, methodology"
+    "Reported reliability index; not agreement with a universal theory."
+  ∷
+  known-statistic
+    "student-perspectives-scholarship-2009"
+    instrumentItemCount
+    44
+    "survey questions"
+    "Dashwood et al. 2009, survey instrument"
+    "Question count across the source instrument; not 44 independent outcomes."
+  ∷
+  known-statistic
+    "student-perspectives-scholarship-2009"
+    contextualCount
+    9
+    "survey background variables"
+    "Dashwood et al. 2009, survey instrument"
+    "Instrument structure; not nine participant groups."
+  ∷
+  known-statistic
+    "student-perspectives-scholarship-2009"
+    analyticCategoryCount
+    5
+    "pedagogical principles"
+    "Dashwood et al. 2009, survey design"
+    "Five principles organising the analysis; not five causal predictors."
+  ∷
+  known-statistic
+    "transnational-pedagogy-policy-practice-2008"
+    contextualCount
+    2
+    "online survey versions"
+    "Dashwood et al. 2008, research design"
+    "Student and academic-staff survey versions; not two samples or effects."
+  ∷
+  known-statistic
+    "transnational-pedagogy-policy-practice-2008"
+    studyPhaseCount
+    6
+    "project stages"
+    "Dashwood et al. 2008, project process"
+    "Six source-described stages; process structure, not six evaluated interventions."
+  ∷
+  known-statistic
+    "transnational-pedagogy-policy-practice-2008"
+    analyticCategoryCount
+    5
+    "pedagogical principles"
+    "Dashwood et al. 2008, framework"
+    "Five principles; organising categories, not measured outcomes."
+  ∷
+  known-statistic
+    "transnational-pedagogy-policy-practice-2008"
+    contextualCount
+    7
+    "strategies after consolidation"
+    "Dashwood et al. 2008, strategy synthesis"
+    "Seven consolidated strategies; not seven effect sizes."
+  ∷
+  known-statistic
+    "collaborative-professional-learning-practicum-2008"
+    referenceCount
+    18
+    "listed references"
+    "Brown & Danaher 2008, reference list"
+    "Reference denominator for the paper; not a participant or effect denominator."
+  ∷
+  known-statistic
+    "collaborative-professional-learning-practicum-2008"
+    participantSample
+    100
+    "pre-service students in the 2005 feedback cycle"
+    "Brown & Danaher 2008, practicum feedback"
+    "Feedback-cycle denominator; not a randomized intervention sample."
+  ∷
+  known-statistic
+    "collaborative-professional-learning-practicum-2008"
+    interviewSample
+    55
+    "pre-service teacher interviews"
+    "Brown & Danaher 2008, formal project"
+    "Interview count; not interchangeable with the 100-student feedback cycle."
+  ∷
+  known-statistic
+    "collaborative-professional-learning-practicum-2008"
+    interviewSample
+    9
+    "centre director/staff interviews"
+    "Brown & Danaher 2008, formal project"
+    "Stakeholder interview count; not a population estimate."
+  ∷
+  known-statistic
+    "collaborative-professional-learning-practicum-2008"
+    contextualCount
+    15
+    "days professional experience for first-year students"
+    "Brown & Danaher 2008, practicum design"
+    "Placement duration; not a participant or exposure-effect estimate."
+  ∷
+  known-statistic
+    "collaborative-professional-learning-practicum-2008"
+    analyticCategoryCount
+    4
+    "main analytic issues"
+    "Brown & Danaher 2008, findings"
+    "Four selected analytic issues; not four independent outcomes."
+  ∷
+  known-statistic
+    "collaborative-professional-learning-practicum-2008"
+    analyticCategoryCount
+    5
+    "strategies emerging from findings"
+    "Brown & Danaher 2008, findings"
+    "Five practice strategies; not five tested effects."
+  ∷
+  known-statistic
+    "collaborative-professional-learning-practicum-2008"
+    percentageMetric
+    25
+    "percent requiring serious debriefing in 2005"
+    "Brown & Danaher 2008, course comparison"
+    "Source-reported descriptive course percentage; not a causal effect."
+  ∷
+  known-statistic
+    "collaborative-professional-learning-practicum-2008"
+    percentageMetric
+    6
+    "percent at risk or failed in 2005"
+    "Brown & Danaher 2008, course comparison"
+    "Source-reported descriptive course percentage; denominator and category are source-specific."
+  ∷
+  known-statistic
+    "collaborative-professional-learning-practicum-2008"
+    percentageMetric
+    10
+    "percent requiring debriefing after revision"
+    "Brown & Danaher 2008, revised course comparison"
+    "Source-reported descriptive course percentage; not a transportable implementation effect."
+  ∷
+  known-statistic
+    "collaborative-professional-learning-practicum-2008"
+    percentageMetric
+    1
+    "percent failed after revision"
+    "Brown & Danaher 2008, revised course comparison"
+    "Source-reported descriptive course percentage; not evidence of causation."
+  ∷
+  known-statistic
+    "collaborative-professional-learning-practicum-2008"
+    percentageMetric
+    3
+    "percent at risk after revision"
+    "Brown & Danaher 2008, revised course comparison"
+    "Source-reported descriptive course percentage; not a universal risk estimate."
+  ∷
+  known-statistic
+    "pre-service-child-protection-understandings-2008"
+    participantSample
+    84
+    "final-year pre-service teachers"
+    "Brown 2008, method"
+    "Overall questionnaire sample; source-specific and not a measure of child-protection outcomes."
+  ∷
+  known-statistic
+    "pre-service-child-protection-understandings-2008"
+    percentageMetric
+    76
+    "percent Bachelor of Education participants"
+    "Brown 2008, participant profile"
+    "Composition percentage; not an outcome."
+  ∷
+  known-statistic
+    "pre-service-child-protection-understandings-2008"
+    percentageMetric
+    24
+    "percent Early Childhood participants"
+    "Brown 2008, participant profile"
+    "Composition percentage; not an outcome."
+  ∷
+  known-statistic
+    "pre-service-child-protection-understandings-2008"
+    percentageMetric
+    85
+    "percent female participants"
+    "Brown 2008, participant profile"
+    "Composition percentage; not an outcome or gender generalisation."
+  ∷
+  known-statistic
+    "pre-service-child-protection-understandings-2008"
+    instrumentItemCount
+    5
+    "forced-choice reporting-responsibility questions"
+    "Brown 2008, questionnaire"
+    "Instrument item count; not five independent effects."
+  ∷
+  known-statistic
+    "pre-service-child-protection-understandings-2008"
+    instrumentItemCount
+    3
+    "questionnaire sections"
+    "Brown 2008, questionnaire"
+    "Three sections: knowledge, perceived responsibility and reporting responsibility."
+  ∷
+  known-statistic
+    "pre-service-child-protection-understandings-2008"
+    analyticCategoryCount
+    4
+    "abuse types represented"
+    "Brown 2008, questionnaire"
+    "Physical, emotional, sexual and neglect categories; not prevalence estimates."
+  ∷
+  known-statistic
+    "pre-service-child-protection-understandings-2008"
+    contextualCount
+    5
+    "Likert response points"
+    "Brown 2008, questionnaire"
+    "Scale structure; not five levels of protection competence."
+  ∷
+  known-statistic
+    "pre-service-child-protection-understandings-2008"
+    percentageMetric
+    87
+    "percent defining abuse as behaviour"
+    "Brown 2008, results"
+    "Reported response percentage; rounded source value, not a population estimate."
+  ∷
+  known-statistic
+    "pre-service-child-protection-understandings-2008"
+    percentageMetric
+    29
+    "percent identifying all four abuse types"
+    "Brown 2008, results"
+    "Reported response percentage; not demonstrated professional competence."
+  ∷
+  known-statistic
+    "pre-service-child-protection-understandings-2008"
+    percentageMetric
+    67
+    "percent knowing reporting obligations"
+    "Brown 2008, results"
+    "Reported response percentage; knowledge is not enacted protection performance."
+  ∷
+  known-statistic
+    "pre-service-child-protection-understandings-2008"
+    percentageMetric
+    96
+    "percent willing to involve others"
+    "Brown 2008, results"
+    "Reported response percentage; willingness is not observed action."
+  ∷
+  known-statistic
+    "pre-service-child-protection-understandings-2008"
+    percentageMetric
+    88
+    "percent identifying barriers"
+    "Brown 2008, results"
+    "Reported response percentage; source-specific perception measure."
+  ∷
+  known-statistic
+    "pre-service-child-protection-understandings-2008"
+    percentageMetric
+    58
+    "percent unsure or needing verification"
+    "Brown 2008, results"
+    "Reported response percentage; not an institutional competence estimate."
+  ∷
+  known-statistic
+    "pre-service-child-protection-understandings-2008"
+    percentageMetric
+    40
+    "percent moderately confident"
+    "Brown 2008, results"
+    "Reported confidence percentage; confidence is not demonstrated knowledge."
+  ∷
+  known-statistic
+    "pre-service-child-protection-understandings-2008"
+    percentageMetric
+    15
+    "percent saying degree prepared them"
+    "Brown 2008, results"
+    "Reported preparation perception; not evidence of actual preparedness."
+  ∷
+  known-statistic
+    "institutional-pedagogy-journey-2013"
+    contextualCount
+    7
+    "years covered by the institutional journey"
+    "Producing Pedagogy 2013, chapter framing"
+    "Longitudinal scope; not seven participants or seven effects."
+  ∷
+  known-statistic
+    "institutional-pedagogy-journey-2013"
+    reviewedStudyCount
+    3
+    "research projects contributing to the journey"
+    "Producing Pedagogy 2013, chapter framing"
+    "Book-level project count explicitly used to structure the journey; not three independent causal tests."
+  ∷
+  known-statistic
+    "institutional-pedagogy-journey-2013"
+    analyticCategoryCount
+    5
+    "pedagogical principles"
+    "Producing Pedagogy 2013, framework"
+    "Five principles organising the institutional pedagogy."
+  ∷
+  known-statistic
+    "five-principles-pedagogy-review-2013"
+    analyticCategoryCount
+    5
+    "pedagogical principles reviewed"
+    "Producing Pedagogy 2013, chapter framing"
+    "Five reviewed principles; not five measured outcomes."
+  ∷
+  known-statistic
+    "principles-to-practice-learning-2013"
+    analyticCategoryCount
+    5
+    "pedagogical principles examined"
+    "Producing Pedagogy 2013, chapter framing"
+    "Five principles used as the source's analytic frame; not five causal predictors."
+  ∷
+  known-statistic
+    "student-learning-experiences-five-principles-2013"
+    analyticCategoryCount
+    5
+    "pedagogical principles examined"
+    "Producing Pedagogy 2013, chapter framing"
+    "Five principles used to organise student-experience analysis; not five effects."
+  ∷
+  known-statistic
+    "student-context-pedagogy-2013"
+    analyticCategoryCount
+    5
+    "pedagogical principles in the student-context analysis"
+    "Producing Pedagogy 2013, chapter framing"
+    "Five principles provide the source frame; context remains non-reducible to the categories."
+  ∷
+  known-statistic
+    "staff-perspectives-five-principles-2013"
+    analyticCategoryCount
+    5
+    "pedagogical principles rated"
+    "Producing Pedagogy 2013, chapter framing"
+    "Five principles in the staff perspective instrument; not five causal effects."
+  ∷
+  known-statistic
+    "staff-perspectives-five-principles-2013"
+    contextualCount
+    3
+    "staff rating dimensions"
+    "Producing Pedagogy 2013, staff survey description"
+    "Importance, frequency of use and perceived value are analytic dimensions, not outcomes."
+  ∷
+  known-statistic
+    "salt-fellowship-learning-2013"
+    studyPhaseCount
+    1
+    "SALT fellowship phase"
+    "Producing Pedagogy 2013, chapter framing"
+    "One fellowship phase; developmental learning is not a measured institutional effect."
+  ∷
+  known-statistic
+    "sustainability-flexibility-pedagogy-2013"
+    analyticCategoryCount
+    2
+    "pedagogical principles interpreted"
+    "Producing Pedagogy 2013, chapter framing"
+    "Sustainability and flexibility are two distinct principles, not interchangeable labels."
+  ∷
+  known-statistic
+    "sustainability-flexibility-pedagogy-2013"
+    contextualCount
+    2
+    "data channels used"
+    "Producing Pedagogy 2013, chapter framing"
+    "Staff survey and international-academic focus-group data channels; not two participant samples."
+  ∷
+  known-statistic
+    "responsive-agile-institutional-pedagogy-2013"
+    analyticCategoryCount
+    5
+    "pedagogical principles revisited"
+    "Producing Pedagogy 2013, chapter framing"
+    "Five principles are revisited theoretically; anticipation is not realised-effect evidence."
+  ∷
+  known-statistic
+    "responsive-agile-institutional-pedagogy-2013"
+    contextualCount
+    2
+    "survey cohorts considered"
+    "Producing Pedagogy 2013, chapter framing"
+    "Student and staff survey cohorts; participant denominators remain source-extraction pending."
+  ∷ []
+
+_++_ : List KnownStatistic → List KnownStatistic → List KnownStatistic
+[] ++ ys = ys
+(x ∷ xs) ++ ys = x ∷ (xs ++ ys)
+
 knownStatistics : List KnownStatistic
 knownStatistics =
   onlineRedesignCourseOfferings24 ∷
@@ -601,13 +1096,13 @@ knownStatistics =
   ∷ conceptualFrameworkSurveyEDE18 ∷ conceptualFrameworkSurveyNUR129 ∷ conceptualFrameworkSurveyURP12
   ∷ nudgeProtocolCourses19 ∷ nudgeProtocolDisciplines6
   ∷ onlineStrategiesInstructors115
-  ∷ []
+  ++ additionalKnownStatistics
 
 knownStatisticCount : Nat
-knownStatisticCount = 58
+knownStatisticCount = 118
 
-knownStatisticCountIsFiftyEight : knownStatisticCount ≡ 58
-knownStatisticCountIsFiftyEight = refl
+knownStatisticCountIsOneHundredEighteen : knownStatisticCount ≡ 118
+knownStatisticCountIsOneHundredEighteen = refl
 
 sourceStatisticsFullyIngested : Bool
 sourceStatisticsFullyIngested = false
@@ -624,4 +1119,4 @@ aliceCorpusSourceCountIs87 = refl
 
 statisticsBoundary : String
 statisticsBoundary =
-  "Fifty-eight explicit numerical/model/reach/context receipts are now present in the repository after checking four additional empirical papers. These receipts span the second and third 20-source tranches. They include course/site scope, qualitative interviews, survey responses, LMS analytic panels, and source-reported descriptive percentages. Conceptual and methodological sources remain non-statistical or extraction-pending where their own primary sample is not established. This is not a count of papers with statistics; no missing values, effects, intervals, p-values, denominators or model parameters are inferred for the remaining corpus."
+  "One hundred and eighteen explicit numerical/model/reach/context/reference/structure receipts are now present in the repository after checking four additional empirical papers. These receipts span the earlier tranches plus the fourth and fifth 20-source tranches. They include course/site scope, qualitative interviews, survey responses, LMS analytic panels, and source-reported descriptive percentages. Conceptual, methodological and synthesis sources are represented by verified structural counts where available and by explicit extraction-pending surfaces otherwise. This is not a paper count, and no missing values, effects, intervals, p-values, denominators or model parameters are inferred."
