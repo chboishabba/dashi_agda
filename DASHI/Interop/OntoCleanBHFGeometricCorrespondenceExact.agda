@@ -356,6 +356,21 @@ data ScopeStatus : Set where
 data EvidenceBasis : Set where
   annotationRequired labelHeuristic sourceEvidence : EvidenceBasis
 
+------------------------------------------------------------------------
+-- Evidence is split deliberately:
+--   claimEvidenceBasis: the pinned QLever receipt supports the returned
+--     Wikidata statement;
+--   profileEvidenceBasis: the OntoClean metaprofile (+R/+I/+U/+D etc.);
+--   slotEvidenceBasis: the DASHI B/H/F coordinate.
+-- A graph edge is not itself evidence for an OntoClean sign.
+------------------------------------------------------------------------
+
+record RowEvidence : Set where
+  constructor row-evidence
+  field
+    claimEvidenceBasis profileEvidenceBasis slotEvidenceBasis : EvidenceBasis
+    receiptReference evidenceStatement : String
+
 data EntityKind : Set where
   qItem lexemeForm propertyEntity mediainfoEntity otherEntity : EntityKind
 
@@ -385,7 +400,10 @@ record OntoCleanJSONRow : Set where
     rowScope : ScopeStatus
     scopeReason : String
     sourceProfileJSON targetProfileJSON : JSONProfile
+    -- Retained for compatibility: this is the OntoClean profile basis.
     evidenceBasis : EvidenceBasis
+    claimEvidenceBasisJSON profileEvidenceBasisJSON slotEvidenceBasisJSON : EvidenceBasis
+    receiptReferenceJSON evidenceStatementJSON : String
     forbiddenReasonJSON : Maybe ForbiddenReason
     backboneStatusJSON : BackboneStatus
     projectionPreservedJSON : Maybe Bool
@@ -398,13 +416,17 @@ proposalOnlyAuthority = "proposalOnly"
 unresolvedJSONRow : String → String → String → OntoCleanJSONRow
 unresolvedJSONRow item value property = ontoclean-json-row
   item value property inScope "annotationRequired"
-  emptyJSONProfile emptyJSONProfile annotationRequired nothing backbone
+  emptyJSONProfile emptyJSONProfile annotationRequired
+  sourceEvidence annotationRequired annotationRequired
+  "unbound-QLever-receipt" "statement requires profile annotation"
   nothing unresolvedStatus proposalOnlyAuthority
 
 nonQJSONRow : String → String → String → OntoCleanJSONRow
 nonQJSONRow item value property = ontoclean-json-row
   item value property outOfScope "nonQEntity"
-  emptyJSONProfile emptyJSONProfile annotationRequired nothing backbone
+  emptyJSONProfile emptyJSONProfile annotationRequired
+  sourceEvidence annotationRequired annotationRequired
+  "unbound-QLever-receipt" "non-Q entity excluded from physical pilot"
   nothing unresolvedStatus proposalOnlyAuthority
 
 
