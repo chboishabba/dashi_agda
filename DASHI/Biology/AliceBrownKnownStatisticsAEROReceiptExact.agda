@@ -12,7 +12,7 @@ import DASHI.Reasoning.EvidenceDesignAdmissibilityExact as Design
 import DASHI.Reasoning.PredicateNormalFormEvidenceAuditExact as PNF
 
 ------------------------------------------------------------------------
--- The fifty-six values are source-specific AERO receipts, not a
+-- The fifty-eight values are source-specific AERO receipts, not a
 -- fifty-six-paper universe.  The receipt class records what each number can support.
 ------------------------------------------------------------------------
 
@@ -727,9 +727,9 @@ knownAEROReceipts =
   ∷ []
 
 knownAEROReceiptCount : Nat
-knownAEROReceiptCount = 56
+knownAEROReceiptCount = 58
 
-knownAEROReceiptCountIsTwenty : knownAEROReceiptCount ≡ 56
+knownAEROReceiptCountIsTwenty : knownAEROReceiptCount ≡ 58
 knownAEROReceiptCountIsTwenty = refl
 
 sevenIsNotPaperUniverse : Bool
@@ -747,4 +747,4 @@ underlyingPaperStatisticsFullyCheckedIsFalse = refl
 
 knownStatisticsBoundary : String
 knownStatisticsBoundary =
-  "These fifty-six are the explicit repository numerical/model/reach/context receipts after checking the AJET AI paper and the second and third 20-source tranches and scanning the Alice source-local tranche modules. The scan does not establish that no other source paper contains statistics; primary full-text extraction remains required for pending records."
+  "These fifty-eight are the explicit repository numerical/model/reach/context receipts after checking the AJET AI paper and the second and third 20-source tranches and scanning the Alice source-local tranche modules. The scan does not establish that no other source paper contains statistics; primary full-text extraction remains required for pending records."
