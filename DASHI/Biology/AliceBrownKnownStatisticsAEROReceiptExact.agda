@@ -110,6 +110,72 @@ aiFeedbackAccuracy76AERO =
     "Reported overall classification accuracy."
     "Not accuracy of student-meaning interpretation, pedagogical effectiveness, or universal AI performance."
 
+nudgeEffectivenessNoNudge109AERO : KnownAEROReceipt
+nudgeEffectivenessNoNudge109AERO =
+  known-aero-receipt
+    Known.nudgeEffectivenessNoNudge109
+    descriptiveResponseReceipt
+    Ceiling.canonicalStudyClaimCeilingBoundary
+    Design.canonicalEvidenceDesignBoundary
+    PNF.canonicalPredicateNormalFormBoundary
+    "Reported non-nudged course-iteration comparison count."
+    "Not a randomized control-group estimate or universal nudge effect."
+
+nudgeEffectivenessNudged116AERO : KnownAEROReceipt
+nudgeEffectivenessNudged116AERO =
+  known-aero-receipt
+    Known.nudgeEffectivenessNudged116
+    descriptiveResponseReceipt
+    Ceiling.canonicalStudyClaimCeilingBoundary
+    Design.canonicalEvidenceDesignBoundary
+    PNF.canonicalPredicateNormalFormBoundary
+    "Reported nudged course-iteration comparison count."
+    "Not a randomized control-group estimate or universal nudge effect."
+
+studentPerceptionsSurvey611AERO : KnownAEROReceipt
+studentPerceptionsSurvey611AERO =
+  known-aero-receipt
+    Known.studentPerceptionsSurvey611
+    descriptiveResponseReceipt
+    Ceiling.canonicalStudyClaimCeilingBoundary
+    Design.canonicalEvidenceDesignBoundary
+    PNF.canonicalPredicateNormalFormBoundary
+    "Mixed-methods survey participant count across the reported courses and semesters."
+    "Not a representative population estimate or proof that reported preferences cause engagement."
+
+studentPerceptionsInterviews17AERO : KnownAEROReceipt
+studentPerceptionsInterviews17AERO =
+  known-aero-receipt
+    Known.studentPerceptionsInterviews17
+    qualitativeSampleReceipt
+    Ceiling.canonicalStudyClaimCeilingBoundary
+    Design.canonicalEvidenceDesignBoundary
+    PNF.canonicalPredicateNormalFormBoundary
+    "Situated student-interview sample."
+    "Not interchangeable with the survey count or a population prevalence estimate."
+
+engagementFatigueStudents18AERO : KnownAEROReceipt
+engagementFatigueStudents18AERO =
+  known-aero-receipt
+    Known.engagementFatigueStudents18
+    qualitativeSampleReceipt
+    Ceiling.canonicalStudyClaimCeilingBoundary
+    Design.canonicalEvidenceDesignBoundary
+    PNF.canonicalPredicateNormalFormBoundary
+    "Situated student-interview sample for concept development."
+    "Not prevalence or a general causal fatigue estimate."
+
+engagementFatigueEducators10AERO : KnownAEROReceipt
+engagementFatigueEducators10AERO =
+  known-aero-receipt
+    Known.engagementFatigueEducators10
+    qualitativeSampleReceipt
+    Ceiling.canonicalStudyClaimCeilingBoundary
+    Design.canonicalEvidenceDesignBoundary
+    PNF.canonicalPredicateNormalFormBoundary
+    "Situated educator-interview sample for concept development."
+    "Not representative of educators or evidence of causal fatigue effects."
+
 knownAEROReceipts : List KnownAEROReceipt
 knownAEROReceipts =
   onlineSupport584AERO
@@ -117,13 +183,16 @@ knownAEROReceipts =
   ∷ advocacyAllyship10AERO
   ∷ healthyKidsAttendance538AERO
   ∷ aiFeedbackTraining383AERO ∷ aiFeedbackEvaluation311AERO ∷ aiFeedbackAccuracy76AERO
+  ∷ nudgeEffectivenessNoNudge109AERO ∷ nudgeEffectivenessNudged116AERO
+  ∷ studentPerceptionsSurvey611AERO ∷ studentPerceptionsInterviews17AERO
+  ∷ engagementFatigueStudents18AERO ∷ engagementFatigueEducators10AERO
   ∷ []
 
 knownAEROReceiptCount : Nat
-knownAEROReceiptCount = 7
+knownAEROReceiptCount = 13
 
-knownAEROReceiptCountIsSeven : knownAEROReceiptCount ≡ 7
-knownAEROReceiptCountIsSeven = refl
+knownAEROReceiptCountIsThirteen : knownAEROReceiptCount ≡ 13
+knownAEROReceiptCountIsThirteen = refl
 
 sevenIsNotPaperUniverse : Bool
 sevenIsNotPaperUniverse = true
@@ -140,4 +209,4 @@ underlyingPaperStatisticsFullyCheckedIsFalse = refl
 
 knownStatisticsBoundary : String
 knownStatisticsBoundary =
-  "These seven are the explicit repository numerical/model/reach receipts after checking the AJET AI paper and scanning the Alice source-local tranche modules. The scan does not establish that no other source paper contains statistics; primary full-text extraction remains required for pending records."
+  "These thirteen are the explicit repository numerical/model/reach receipts after checking the AJET AI paper and scanning the Alice source-local tranche modules. The scan does not establish that no other source paper contains statistics; primary full-text extraction remains required for pending records."
