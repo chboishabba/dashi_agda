@@ -32,12 +32,14 @@ data StatisticalSupport : Set where
 supportFor : Ledger.StatisticalState → StatisticalSupport
 supportFor Ledger.knownReceipt = reportedRepositoryReceipt
 supportFor Ledger.sourceExtractionPending = primarySourceExtractionRequired
+supportFor Ledger.referenceAndEffectExtractionPending = primarySourceExtractionRequired
 supportFor Ledger.notApplicableOrNotReported = notApplicableOrNotReportedSupport
 supportFor Ledger.reviewStageUnresolved = unresolvedReviewSupport
 
 claimClassFor : Ledger.StatisticalState → ClaimUseClass
 claimClassFor Ledger.knownReceipt = descriptiveQuantitativeUse
 claimClassFor Ledger.sourceExtractionPending = sourceExtractionPendingUse
+claimClassFor Ledger.referenceAndEffectExtractionPending = sourceExtractionPendingUse
 claimClassFor Ledger.notApplicableOrNotReported = conceptualMechanismUse
 claimClassFor Ledger.reviewStageUnresolved = reviewStageUse
 
