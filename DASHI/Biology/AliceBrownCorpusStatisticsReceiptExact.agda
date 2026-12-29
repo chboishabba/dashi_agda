@@ -12,6 +12,8 @@ data StatisticKind : Set where
   participantSample : StatisticKind
   interviewSample : StatisticKind
   presentationAttendance : StatisticKind
+  modelRecordCount : StatisticKind
+  modelPerformanceMetric : StatisticKind
 
 record KnownStatistic : Set₁ where
   constructor known-statistic
@@ -61,16 +63,45 @@ healthyKidsAttendance538 = known-statistic
   "AliceBrownTranche9PresentationsExact.traumaBrain2021"
   "Attendance is reach; it is not a participant research sample or evidence of changed practice."
 
+aiFeedbackTraining383 : KnownStatistic
+aiFeedbackTraining383 = known-statistic
+  "ajet-oef-ai-feedback-2024"
+  modelRecordCount
+  383
+  "manually labelled student-feedback records used for model training"
+  "Dann et al. 2024, Methods/Discussion; AJET 40(3), pp. 6, 14"
+  "Model-training records; not a participant enrolment count or educational outcome."
+
+aiFeedbackEvaluation311 : KnownStatistic
+aiFeedbackEvaluation311 = known-statistic
+  "ajet-oef-ai-feedback-2024"
+  modelRecordCount
+  311
+  "unlabelled student-feedback records used for model evaluation"
+  "Dann et al. 2024, Results; AJET 40(3), p. 7"
+  "Model-evaluation records; not an independent participant sample or causal comparison."
+
+aiFeedbackAccuracy76 : KnownStatistic
+aiFeedbackAccuracy76 = known-statistic
+  "ajet-oef-ai-feedback-2024"
+  modelPerformanceMetric
+  76
+  "percent overall classification accuracy"
+  "Dann et al. 2024, Results; AJET 40(3), p. 7"
+  "Classification performance in the reported evaluation; not student-learning effectiveness, validity of student meaning, or population transport."
+
 knownStatistics : List KnownStatistic
 knownStatistics =
   onlineSupport584 ∷ parentalFear24 ∷ advocacyAllyship10
-  ∷ healthyKidsAttendance538 ∷ []
+  ∷ healthyKidsAttendance538
+  ∷ aiFeedbackTraining383 ∷ aiFeedbackEvaluation311 ∷ aiFeedbackAccuracy76
+  ∷ []
 
 knownStatisticCount : Nat
-knownStatisticCount = 4
+knownStatisticCount = 7
 
-knownStatisticCountIsFour : knownStatisticCount ≡ 4
-knownStatisticCountIsFour = refl
+knownStatisticCountIsSeven : knownStatisticCount ≡ 7
+knownStatisticCountIsSeven = refl
 
 sourceStatisticsFullyIngested : Bool
 sourceStatisticsFullyIngested = false
@@ -87,4 +118,4 @@ aliceCorpusSourceCountIs87 = refl
 
 statisticsBoundary : String
 statisticsBoundary =
-  "Four quantitative or reach receipts are explicitly present in the repository. No missing values, effects, intervals, p-values, denominators or model parameters are inferred for the remaining corpus."
+  "Seven explicit numerical/model/reach receipts are now present in the repository after checking the AJET AI paper. This is not a count of papers with statistics; no missing values, effects, intervals, p-values, denominators or model parameters are inferred for the remaining corpus."
