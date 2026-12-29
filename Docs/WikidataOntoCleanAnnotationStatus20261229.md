@@ -65,3 +65,37 @@ The next useful cut is small and manual:
 4. attach the resulting proof witness to the same JSON row.
 
 Only then should the unresolved count move into admissible or forbidden. Scaling the receipt before paying that profile-evidence obligation would increase coverage, not semantic certainty.
+
+
+## Repository-local “world / GWB” correction
+
+In this repository, **GWB means the George W. Bush SLR/SensibLaw tranche**, not Guarino–Welty.
+
+The relevant prior art is:
+
+- `DASHI/Interop/SLRGWBCandidateWorldProjectionExact.agda`;
+- `DASHI/Interop/SLRGWBSourceRoleAttachmentExact.agda`;
+- `DASHI/Interop/SLRGWBAmbiguityDirected100HopExact.agda`;
+- `DASHI/Interop/SLRGWBExecutionRoadmapExact.agda`;
+- `DASHI/Interop/GWBPetroleumIranContraAttributionBoundaryExact.agda`.
+
+That GWB “world” is a **source-indexed candidate world** built from certified projection receipts: document/sentence candidates, sentence adjacency, source-family coordinates, provenance hashes, and retained residuals. Its existing firewalls explicitly prevent:
+
+- certified sentences becoming canonical claims;
+- adjacency becoming discourse or causal relation;
+- source hashes becoming authority;
+- Wikimedia or parser compatibility becoming semantic truth;
+- candidate-world parity becoming historical truth;
+- source-role attachment becoming identity or claim truth.
+
+The `World` in `OntoCleanModalSemanticsFullClosureExact.agda` is instead a generic modal index for instantiation, identity, unity, and dependence predicates. It is **not yet the same object** as `GWBCandidateWorldBoundary`, and no same-object transport theorem currently connects them.
+
+Accordingly, the honest cross-domain status is:
+
+`OntoClean modal world` → semantic metaproperty evaluation: implemented as a separate carrier.
+
+`GWB candidate world` → source/provenance/residual world construction: existing repo prior art, candidate-only.
+
+`OntoClean ↔ GWB same-object weld` → open.
+
+A future weld must preserve the GWB firewalls: a Wikidata/QLever receipt may attach provenance to a candidate claim, but it cannot thereby create a canonical claim, source authority, historical truth, or OntoClean metaprofile. The required bridge is therefore a provenance-preserving, consumer-indexed transport—not an identification of the two world types.
