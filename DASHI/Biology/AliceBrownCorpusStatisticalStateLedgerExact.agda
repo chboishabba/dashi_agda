@@ -60,7 +60,7 @@ statisticalStateReceipts =
   ∷
   statistical-state-receipt
     "ajet-oef-ai-feedback-2024"
-    sourceExtractionPending
+    knownReceipt
     "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
   ∷
   statistical-state-receipt
