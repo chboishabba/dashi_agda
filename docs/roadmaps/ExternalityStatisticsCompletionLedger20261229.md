@@ -75,3 +75,23 @@ Calling unavailable source statistics “complete” would itself create an epis
 ## Current boundary
 
 The externality layer is structurally instantiated. The statistical layer is exhaustively status-labelled but requires primary-source extraction for the pending records. Promotion remains outside this tranche.
+
+
+## Primary-paper inferential extraction — current tranche
+
+The inferential surface now contains six primary-source extraction receipts, in addition to the earlier three source-specific procedural/model overrides:
+
+- empirical nudge (2023): exact independent-samples t, df, p, and comparison n values, located at Results and Discussion section 4.1;
+- satisfaction/enrolment/location (2024): Poisson beta coefficients, T, Wald chi-square, source star-coded p-bounds, N=165, and source-derived expected-enrolment transformations, located at pp.805-810, Tables 2, 4, 5 and 6;
+- nudge effectiveness (2024): course/iteration denominators and descriptive access contrasts, located at p.86, Table 1 p.87, Tables 2-3 pp.90-91 and Figures 3, 5 and 8;
+- online strategies instructors (2026): 172 total responses, 57 complete analytic responses and 115 partial responses, located at Abstract p.377 and Participants/Data Analysis pp.384-385;
+- OEF redesign (2025): 24 offerings and reported pre/post descriptive outcomes, located at Methods pp.271-277 and Findings/Conclusion pp.282-293;
+- student perceptions (2023): 611 survey participants, 17 interviews, question-specific denominators and descriptive category counts, located at pp.388-390 and 393-394.
+
+Each receipt separates reportedValues from derivedValues and lists unreported coordinates. No absent CI, SE, exact p, df, standardized effect size or test statistic has been reconstructed.
+
+The two unidentified CV-only under-review rows remain unresolved: the supplied CV confirms the aggregate count of eight and names six entries, but gives no title, author list, venue or DOI for the other two. This is now explicit in AliceBrownBibliographicReconciliationExact.agda.
+
+## Remaining primary-source work
+
+The 93-row state ledger is complete, but full numerical ingestion is not. The remaining task is to inspect the other source-specific primary papers and record, where present, the same coordinates and locators. Conceptual, framework, presentation, resource and qualitative sources will receive explicit non-applicable or descriptive receipts rather than fabricated inferential values. Promotion relations remain deferred.
