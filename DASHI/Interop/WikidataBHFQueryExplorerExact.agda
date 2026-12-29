@@ -5,6 +5,8 @@ open import Agda.Builtin.Equality using (_≡_; refl)
 open import Agda.Builtin.Nat using (Nat)
 open import Agda.Builtin.String using (String)
 
+import DASHI.Interop.OntoCleanBHFGeometricCorrespondenceExact
+
 data BHFSlot : Set where
   constitution agencyHistory roleFrame unresolved outOfScope : BHFSlot
 
