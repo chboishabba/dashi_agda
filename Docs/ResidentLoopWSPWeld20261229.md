@@ -58,6 +58,7 @@ The bounded fixture does not claim an unbounded maze theorem. The general-radius
 - visible `residualBias / retain` synthesis policy;
 - candidate elimination;
 - explicit promotion checkbox;
+- separate candidate and resident-rule displays;
 - resident rule mutation only when the gate is enabled and residual disagreement is empty;
 - deterministic `dashi.resident-loop-replay.v1` JSON export.
 
@@ -71,6 +72,7 @@ The exported receipt records:
   "finalResidualState": "...",
   "eliminatedCandidates": "...",
   "promotedRuleId": "string or null",
+  "residentRuleId": "current resident rule",
   "authority": "proposalOnly or promotedByGate"
 }
 ```
