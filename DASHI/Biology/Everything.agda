@@ -290,3 +290,5 @@ import DASHI.Biology.KSW668EmpiricalIsotopeMagnetoreceptionSourceExact
 
 -- Published individual original human AMS isotope measurements (2013).
 import DASHI.Biology.KSW668HumanCarbon14ObservedExact
+-- Alice corpus reference/statistics audit using AERO claim ceilings.
+import DASHI.Biology.AliceBrownCorpusReferenceStatisticsAuditExact
