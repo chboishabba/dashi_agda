@@ -98,10 +98,6 @@ NonCarriesIC : (M : FullModalModel) →
   FullModalModel.Predicate M → Set
 NonCarriesIC M p = ¬ CarriesIC M p
 
-NonSuppliesIC : (M : FullModalModel) →
-  FullModalModel.Predicate M → Set
-NonSuppliesIC M p = ¬ SuppliesIC M p
-
 InheritedIC : (M : FullModalModel) →
   FullModalModel.Predicate M → FullModalModel.Predicate M → Set
 InheritedIC M p q =
@@ -117,6 +113,9 @@ SuppliesIC M p =
    StrictSubsumes M p q →
    ¬ InheritedIC M p q)
 
+NonSuppliesIC : (M : FullModalModel) →
+  FullModalModel.Predicate M → Set
+NonSuppliesIC M p = ¬ SuppliesIC M p
 Whole : (M : FullModalModel) →
   FullModalModel.Predicate M → FullModalModel.Entity M → Set
 Whole M p x =
