@@ -143,9 +143,9 @@ All receipts remain source-local and are not pooled across papers or converted i
 
 The corpus now has a typed inferential surface for each of the 93 ledger records:
 
-\\[
-\\mathsf{InferentialSurface}(s)=(n_{\\mathrm{analysis}},T,df,p,\\alpha,SE,\\hat{\\theta},CI,m_{\\mathrm{reported}}).
-\\]
+\[
+\mathsf{InferentialSurface}(s)=(n_{\mathrm{analysis}},T,df,p,\alpha,SE,\hat{\theta},CI,m_{\mathrm{reported}}).
+\]
 
 Each coordinate is explicitly reported, not reported, not applicable, abstract-only, or review-pending. The repository reuses the existing statistical owners CausalEstimandStatisticalRealisationExact, CausalEstimatorGuaranteesExact, DigitalESDStudyClaimCeilingExact and DigitalESDStudyResultPNFProofSearchExact; it does not manufacture a CI from a p-value, effect, percentage, or degrees of freedom.
 
@@ -155,8 +155,8 @@ Three source-specific inferential overrides are attached: the child-protection p
 
 Bibliographic reconciliation now covers all eight under-review CV entries: six named identities, two unidentified entries, and two possible version-overlap families. No DOI, sample, effect, confidence interval or promotion relation is invented for unresolved entries.
 
-\\[
-\\mathsf{AbstractAuditComplete}=1,
-\\qquad
-\\mathsf{PrimaryFullTextInferentialIngestion}=0.
-\\]
+\[
+\mathsf{AbstractAuditComplete}=1,
+\qquad
+\mathsf{PrimaryFullTextInferentialIngestion}=0.
+\]
