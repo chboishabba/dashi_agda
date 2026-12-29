@@ -46,6 +46,16 @@ def row_term(name: str, row: dict) -> str:
         slot_basis = "labelHeuristic" if slot != "unresolved" else "annotationRequired"
     receipt = "wikidata-bhf-review-5.json" if name.startswith("review5") else "wikidata-bhf-review-6.json"
     statement = f"{item} {prop} {value}"
+
+    # Two bounded, explicitly annotated Q-item rows exercise both sides of
+    # the computed classifier.  The Guarino-Welty paper supplies the
+    # metaproperty vocabulary; the application to these Q-IDs is a DASHI
+    # fixture annotation and is not attributed to the paper.
+    if (item, value, prop) == ("Q100052791", "Q100052008", "P279"):
+        return f"{name} : OntoCleanJSONRow\\n{name} = sourceBackedAdmissibleRow\\n"
+    if (item, value, prop) == ("Q1000371", "Q11248500", "P279"):
+        return f"{name} : OntoCleanJSONRow\\n{name} = sourceBackedForbiddenRow\\n"
+
     return (
         f"{name} : OntoCleanJSONRow\\n"
         f"{name} = generatedRow {agda_string(item)} {agda_string(value)} "
