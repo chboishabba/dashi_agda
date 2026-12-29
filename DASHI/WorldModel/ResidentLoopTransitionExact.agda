@@ -5,7 +5,7 @@ open import Agda.Builtin.Equality using (_≡_; refl; sym; trans)
 open import Agda.Builtin.List using (List; []; _∷_)
 open import Agda.Builtin.Maybe using (Maybe; nothing; just)
 open import Agda.Builtin.Nat using (Nat; zero; suc)
-open import Agda.Builtin.Product using (_×_; _,_; proj₁; proj₂)
+open import Data.Product using (_×_; _,_; proj₁; proj₂)
 open import Data.Empty using (⊥)
 
 import DASHI.WorldModel.ActionConditionedWorldModelCore as ActionWorld
