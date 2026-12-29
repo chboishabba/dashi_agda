@@ -22,7 +22,9 @@ The tranche modules remain as source registries and audit receipts. They are not
 [
 N_{mathrm{identified}}=87,qquad
 N_{mathrm{underReview}}=8,qquad
-N_{mathrm{presentations}}=12.
+N_{mathrm{namedUnderReview}}=6,qquad
+N_{mathrm{unresolvedUnderReview}}=2,qquad
+N_{\mathrm{presentations}}=12.
 ]
 
 The repeated 2018 presentation entry is represented once. The CV’s “key recent highlights” wording means that the twelve records should not yet be described as the complete lifetime presentation inventory. Two named under-review entries are possible versions of already-listed outputs and remain version-gated.
