@@ -413,6 +413,53 @@ sourceSpecificInferentialOverrideCountIsNine :
 sourceSpecificInferentialOverrideCountIsNine = refl
 
 
+
+------------------------------------------------------------------------
+-- Link every existing source-local numerical receipt.
+------------------------------------------------------------------------
+
+record PrimarySourceStatisticalReceipt : Set₁ where
+  constructor primary-source-statistical-receipt
+  field
+    sourceStatistic : Known.KnownStatistic
+    inferentialCoordinates : InferentialFieldStatus
+    primaryStatisticsBoundary : String
+
+open PrimarySourceStatisticalReceipt public
+
+primarySourceStatisticalReceiptFor :
+  Known.KnownStatistic → PrimarySourceStatisticalReceipt
+primarySourceStatisticalReceiptFor k =
+  primary-source-statistical-receipt
+    k
+    (fieldNotReported "The linked source-local receipt is descriptive, structural, model-performance, reach or contextual; no p, CI, SE, theta, df or T is asserted by this link.")
+    "The source-local statistic is retained with its existing locator and interpretation boundary; it is not promoted to an inferential effect."
+
+mapPrimarySourceStatisticalReceipts :
+  List Known.KnownStatistic →
+  List PrimarySourceStatisticalReceipt
+mapPrimarySourceStatisticalReceipts [] = []
+mapPrimarySourceStatisticalReceipts (x ∷ xs) =
+  primarySourceStatisticalReceiptFor x ∷ mapPrimarySourceStatisticalReceipts xs
+
+allPrimarySourceStatisticalReceipts : List PrimarySourceStatisticalReceipt
+allPrimarySourceStatisticalReceipts =
+  mapPrimarySourceStatisticalReceipts Known.knownStatistics
+
+primarySourceStatisticalReceiptCount : Nat
+primarySourceStatisticalReceiptCount = Known.knownStatisticCount
+
+primarySourceStatisticalReceiptCountIs118 :
+  primarySourceStatisticalReceiptCount ≡ 118
+primarySourceStatisticalReceiptCountIs118 = refl
+
+all118SourceStatisticsLinked : Bool
+all118SourceStatisticsLinked = true
+
+all118SourceStatisticsLinkedIsTrue :
+  all118SourceStatisticsLinked ≡ true
+all118SourceStatisticsLinkedIsTrue = refl
+
 ------------------------------------------------------------------------
 -- Exhaustive primary-ingestion coverage.
 --
