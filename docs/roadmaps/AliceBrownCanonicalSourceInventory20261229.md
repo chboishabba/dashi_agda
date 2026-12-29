@@ -170,59 +170,6 @@ These records must not enter the Alice education corpus without explicit identit
 
 Exclusion does not erase the record; it records why it is outside the declared corpus.
 
-## 6. CV reconciliation: additional source and output records
-
-The supplied CV adds the following items that were missing from, or not explicit enough in, the profile-derived inventory. They are now part of the intake list, with source type preserved.
-
-### Under-review scholarly source candidates
-
-- Brown, Sinnaya, Parange, Cohen, Martin, Fisher, Lawrence, Kimber and collaborators, *Widening the doors in HE: Implications to online student engagement and teaching* — under review, Higher Education.
-- Brown & Kozar, *The 5C’s Formula for Enabling and Explicating Scholarship Research in Higher Education* — under review, Higher Education Research and Development.
-- Brown, Kimber, Lawrence, Redmond, Cohen & Collis, *An online engagement framework for higher education: Putting theory into practice* — under review, Technology, Pedagogy and Education.
-- Brown, Turner, Green & Christopher, *An eLearning model for early childhood in years prior to school* — under review, European Journal of Education.
-
-These remain prospective source records. “Under review” is not treated as publication or evidence admission.
-
-### Reports, tools and research-development outputs
-
-- Galligan, Redmond, Maloney, Turner, Brown, Basson & Lawrence, *Using nudging and timely recordings of real-world application to enhance students’ online engagement* — Learning and Teaching Commissioned Project Final Report (2019).
-- Brown, Redmond, Basson & Lawrence, *Addressing low levels of online learner engagement by implementing nudge interventions at critical times* — USQ Learning and Teaching Staff Scholarship Final Report (2018).
-- Green, Geoghegan, Turner, Noble, Brown and collaborators, *(Re)Visioning teacher education pedagogy, context and assessment* — USQ meta-analysis/report (2012).
-- Taylor, Lawrence, Plank, Dowling, McIlveen, Baass, Brown and collaborators, *Investigating transition to and retention in undergraduate studies at the University of Southern Queensland* — institutional research report (2006).
-- Brown, Dashwood, Lawrence & Burton, *The Winning Formula* — USQ learning and engagement tool, with 2006/2010 manifestations.
-- Brown, Dashwood, Lawrence & Burton, *International SALT project: Supporting International Teachers’ Learning and Teaching Awareness tool* — USQ project/tool output (2010).
-- Brown, *Connecting with Kids Cards* — resource supporting active play and bonding opportunities (2009).
-- Brown, *Infant Massage and Nappy Aerobics* — USQ DVD/resource (2007).
-- Brown, *Perspectives on quality care and early childhood* — DVD/resource (2006).
-
-These are not journal articles, but they are source-bearing artefacts relevant to the research-and-practice trajectory and must not be lost from the provenance inventory.
-
-### Public and professional research outputs
-
-- Brown & Parange, *Supporting underrepresented students in higher education? What are the implications for online teaching and engagement?* — public professional article (2025).
-- Cohen & Brown, *Harnessing the potential of learning analytics: Teachers as interventionalists of online student engagement in higher education* — public professional article (2024).
-- Brown & Fanshawe, *To Nudge or To Badge: Exploring two innovative approaches for addressing student engagement in higher education* — public professional article (2024).
-
-These are retained as public/professional outputs, not silently promoted to peer-reviewed evidence.
-
-### CV-based corrections and lineage checks
-
-The CV also supplies stronger metadata for several already-listed works:
-
-- CHE principles: CV records the 2017 publication/online date; the profile export displays a later issue context.
-- Critical narrative: CV records 2016 online publication and the later 2017 issue.
-- Screen-time paper: CV records 2016 online publication and the later 2018 issue.
-- Successful knowledge transfer: CV records 2020 online publication and later issue/manifestation dates.
-- Collaborative partnerships through metaphor: CV records 2023 online publication and the later 2025 issue.
-- Parental allyship: CV records 2024 online publication and the later 2025 issue.
-- The online-engagement conceptual framework: CV records 2020 online publication and the later 2022 issue.
-
-These are version-lineage corrections, not additional independent papers.
-
-### Outputs deliberately kept outside the paper count
-
-The CV also lists keynotes, webinars, conference presentations and professional-development sessions on peer-engaged learning, SoTL, trauma, brain development, protective behaviours, active play and online engagement. They should be preserved in a separate impact/practice-output register, but they do not increase the peer-reviewed source-family count unless an underlying paper, report or artefact is identified.
-
 ## 6. Formalisation tranches
 
 ### Tranche 0 — identity and count
