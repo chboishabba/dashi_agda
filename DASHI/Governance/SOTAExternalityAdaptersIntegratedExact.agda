@@ -82,6 +82,7 @@ record ExternalityAdapterBinding : Set₁ where
   constructor externality-adapter-binding
   field
     receipt : Alice.SourceExternalityReceipt
+    ownerSet : IntegratedSOTAOwnerSet
     primaryRoute : AdapterRoute
     attributionPreserved : Bool
     attributionPreservedIsTrue : attributionPreserved ≡ true
@@ -90,6 +91,7 @@ bindSource : Alice.SourceExternalityReceipt → ExternalityAdapterBinding
 bindSource r =
   externality-adapter-binding
     r
+    canonicalIntegratedSOTAOwnerSet
     (routeForMechanism (Alice.mechanism r))
     true
     refl
