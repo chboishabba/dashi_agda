@@ -192,11 +192,13 @@ canonicalIC _ _ _ = Empty
 canonicalUnity :
   CanonicalWorld → CanonicalPredicate → CanonicalEntity → Set
 canonicalUnity _ wholePredicate wholeEntity = One
+canonicalUnity _ kindPredicate kindEntity = One
 canonicalUnity _ _ _ = Empty
 
 canonicalDepends :
   CanonicalWorld → CanonicalEntity → CanonicalEntity → Set
 canonicalDepends _ dependentEntity externalEntity = One
+canonicalDepends _ roleEntity externalEntity = One
 canonicalDepends _ _ _ = Empty
 
 canonicalPart :
@@ -500,3 +502,92 @@ positiveDependenceNonDependentSubsumptionContradiction
   nonDependent
     (ModalSubsumptionEvidence.externallyDependentInheritance
       evidence dependent)
+
+
+------------------------------------------------------------------------
+-- Canonical semantic profile witnesses used by the bounded Wikidata weld
+------------------------------------------------------------------------
+
+canonicalKindCarriesIC : CarriesIC CanonicalModel kindPredicate
+canonicalKindCarriesIC kindEntity (_ , one) = one
+canonicalKindCarriesIC roleEntity (_ , ())
+canonicalKindCarriesIC supplierEntity (_ , ())
+canonicalKindCarriesIC wholeEntity (_ , ())
+canonicalKindCarriesIC dependentEntity (_ , ())
+canonicalKindCarriesIC externalEntity (_ , ())
+
+canonicalKindSuppliesIC : SuppliesIC CanonicalModel kindPredicate
+canonicalKindSuppliesIC = canonicalKindCarriesIC , noStrict
+  where
+  noStrict :
+    (q : CanonicalPredicate) →
+    StrictSubsumes CanonicalModel kindPredicate q →
+    ¬ InheritedIC CanonicalModel kindPredicate q
+  noStrict kindPredicate (_ , reverse) =
+    reverse (subsumesRefl CanonicalModel kindPredicate)
+  noStrict rolePredicate (sub , _) =
+    λ inherited → sub world₀ kindEntity one
+  noStrict supplierPredicate (sub , _) =
+    λ inherited → sub world₀ kindEntity one
+  noStrict wholePredicate (sub , _) =
+    λ inherited → sub world₀ kindEntity one
+  noStrict dependentPredicate (sub , _) =
+    λ inherited → sub world₀ kindEntity one
+
+canonicalRoleNonCarriesIC : NonCarriesIC CanonicalModel rolePredicate
+canonicalRoleNonCarriesIC carries =
+  let witness = carries roleEntity (world₀ , one)
+  in witness
+
+canonicalRoleAntiUnity : AntiUnity CanonicalModel rolePredicate
+canonicalRoleAntiUnity roleEntity world₀ one = λ ()
+canonicalRoleAntiUnity roleEntity world₁ ()
+canonicalRoleAntiUnity kindEntity _ ()
+canonicalRoleAntiUnity supplierEntity _ ()
+canonicalRoleAntiUnity wholeEntity _ ()
+canonicalRoleAntiUnity dependentEntity _ ()
+canonicalRoleAntiUnity externalEntity _ ()
+
+canonicalRoleDependent : ExternallyDependent CanonicalModel rolePredicate
+canonicalRoleDependent world₀ roleEntity one =
+  externalEntity , (one , λ ())
+canonicalRoleDependent world₁ roleEntity ()
+canonicalRoleDependent kindEntity _ ()
+canonicalRoleDependent supplierEntity _ ()
+canonicalRoleDependent wholeEntity _ ()
+canonicalRoleDependent dependentEntity _ ()
+canonicalRoleDependent externalEntity _ ()
+
+canonicalKindNonDependent : NonDependent CanonicalModel kindPredicate
+canonicalKindNonDependent dependent with dependent world₀ kindEntity one
+... | y , (() , notPart)
+
+canonicalKindUnity : CarriesUnity CanonicalModel kindPredicate
+canonicalKindUnity kindEntity (_ , one) _ = one
+canonicalKindUnity roleEntity (_ , ())
+canonicalKindUnity supplierEntity (_ , ())
+canonicalKindUnity wholeEntity (_ , ())
+canonicalKindUnity dependentEntity (_ , ())
+canonicalKindUnity externalEntity (_ , ())
+
+canonicalKindProfileEvidence : ModalProfileEvidence
+canonicalKindProfileEvidence =
+  modal-profile-evidence
+    CanonicalModel
+    kindPredicate
+    (rigidEvidence canonicalKindRigid)
+    (carryingIdentityEvidence canonicalKindCarriesIC)
+    (positiveUnityEvidence canonicalKindUnity)
+    (negativeDependenceEvidence canonicalKindNonDependent)
+    one
+
+canonicalRoleProfileEvidence : ModalProfileEvidence
+canonicalRoleProfileEvidence =
+  modal-profile-evidence
+    CanonicalModel
+    rolePredicate
+    (antiRigidEvidence canonicalRoleAntiRigid)
+    (nonCarryingIdentityEvidence canonicalRoleNonCarriesIC)
+    (antiUnityEvidence canonicalRoleAntiUnity)
+    (positiveDependenceEvidence canonicalRoleDependent)
+    one
