@@ -5,6 +5,7 @@ open import Agda.Builtin.Equality using (_≡_; refl)
 open import Agda.Builtin.String using (String)
 
 import DASHI.Biology.AliceBrownTranche1TenSourcesExact as T
+import DASHI.Biology.CrossPaperDialecticalDevelopment as Development
 
 ------------------------------------------------------------------------
 -- Source-local formalisation: OEFConceptual2022
@@ -18,7 +19,7 @@ sourceFormalisation : T.TrancheSource
 sourceFormalisation = T.onlineEngagementConceptualFramework2022
 
 sourceFormalisationIsSourceClaim :
-  T.claimRegister sourceFormalisation ≡ T.Development.sourcePaperClaim
+  T.claimRegister sourceFormalisation ≡ Development.sourcePaperClaim
 sourceFormalisationIsSourceClaim = refl
 
 sourceFormalisationPriorArt : T.PriorArtAnchor
