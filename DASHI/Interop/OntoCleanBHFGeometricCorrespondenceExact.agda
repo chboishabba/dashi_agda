@@ -561,7 +561,8 @@ claimReasonAgreement c =
             (OntoCleanNode.predicateName
               (displayedNodeOf (AnnotatedClaim.claimSource c)))
             (modalProfileFromEvidence
-              (ModalProfileEvidence.semanticEvidence?)))
+              (ModalAnnotatedNode.semanticEvidence
+                (AnnotatedClaim.claimSource c))))
           (node
             (OntoCleanNode.predicateName
               (displayedNodeOf (AnnotatedClaim.claimTarget c)))
