@@ -305,3 +305,6 @@ import DASHI.Governance.AICaptureEpsteinTechEvidenceBridge20261101Exact
 import DASHI.Governance.AIOffBalanceCapitalRecovery20261101Exact
 import DASHI.Governance.AIContinuingCapitalFundingMaxCut20261102Exact
 import DASHI.Governance.AIDDTL3WaterfallAndSameObjectCut20261102Exact
+-- Typed source-owner and externality integration for the Alice corpus.
+import DASHI.Governance.SOTAExternalityAdaptersIntegratedExact
+import DASHI.Governance.SOTAExternalityAdaptersExact
