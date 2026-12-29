@@ -4,6 +4,7 @@ open import Agda.Builtin.List using (List)
 open import Agda.Builtin.Bool using (Bool; true)
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import Agda.Builtin.String using (String)
+open import Agda.Builtin.Nat using (Nat)
 
 import DASHI.Biology.EducationCorpusSourceRegistry as Sources
 import DASHI.Biology.OEFAIFeedbackFormalisationFull as AI
@@ -21,6 +22,18 @@ import DASHI.Biology.ParentalFearDynamicQuotientBridgeExact as FearDynamics
 import DASHI.Biology.ParentalFearIntegratedFormalismExact as FearIntegrated
 import DASHI.Biology.InterpretiveCodingSystem as Coding
 import DASHI.Biology.CrossPaperDialecticalDevelopment as Development
+import DASHI.Biology.AliceBrownTranche123AuditExact as TrancheAudit
+import DASHI.Biology.AliceBrownTranche1TenSourcesExact as Tranche1
+import DASHI.Biology.AliceBrownTranche2TenSourcesExact as Tranche2
+import DASHI.Biology.AliceBrownTranche3TenSourcesExact as Tranche3
+import DASHI.Biology.AliceBrownTranche4TenSourcesExact as Tranche4
+import DASHI.Biology.AliceBrownTranche5TenSourcesExact as Tranche5
+import DASHI.Biology.AliceBrownTranche6TenSourcesExact as Tranche6
+import DASHI.Biology.AliceBrownTranche7TenSourcesExact as Tranche7
+import DASHI.Biology.AliceBrownTranche8RemainingArtefactsExact as Tranche8
+import DASHI.Biology.AliceBrownTranche9PresentationsExact as Tranche9
+import DASHI.Biology.AliceBrownUnderReviewInventoryGapExact as UnderReview
+import DASHI.Biology.AliceBrownUnderReviewIdentifiedExact as UnderReviewNamed
 
 ------------------------------------------------------------------------
 -- Corpus-level loom.
@@ -110,6 +123,17 @@ record AliceBrownCorpusLoom : Set₁ where
       dialecticalDevelopment ≡
       Development.canonicalCrossPaperDialecticalDevelopment
 
+    tranche1Sources : List Tranche1.TrancheSource
+    tranche2Sources : List Tranche1.TrancheSource
+    tranche3Sources : List Tranche1.TrancheSource
+    tranche4Sources : List Tranche1.TrancheSource
+    tranche5Sources : List Tranche1.TrancheSource
+    tranche6Sources : List Tranche6.Tranche6Source
+    tranche7Sources : List Tranche7.Tranche7Source
+    tranche8Sources : List Tranche8.Tranche8Source
+    presentationSources : List Tranche9.PresentationSource
+    underReviewSources : List UnderReviewNamed.UnderReviewSource
+
     paperFibresNotFlattened : Bool
     paperFibresNotFlattenedIsTrue : paperFibresNotFlattened ≡ true
 
@@ -148,6 +172,17 @@ record AliceBrownCorpusLoom : Set₁ where
     corpusLoomCandidateOnly : Bool
     corpusLoomCandidateOnlyIsTrue : corpusLoomCandidateOnly ≡ true
 
+    identifiedOutputCount : Nat
+    identifiedOutputCountIs87 : identifiedOutputCount ≡ 87
+    underReviewInventoryCount : Nat
+    underReviewInventoryCountIsEight : underReviewInventoryCount ≡ 8
+    presentationRecordCount : Nat
+    presentationRecordCountIsTwelve : presentationRecordCount ≡ 12
+    identifiedUnderReviewCount : Nat
+    identifiedUnderReviewCountIsSix : identifiedUnderReviewCount ≡ 6
+    unidentifiedUnderReviewCount : Nat
+    unidentifiedUnderReviewCountIsTwo : unidentifiedUnderReviewCount ≡ 2
+
     reading : String
 
 open AliceBrownCorpusLoom public
@@ -171,6 +206,16 @@ canonicalAliceBrownCorpusLoom =
     FearIntegrated.canonicalParentalFearIntegratedFormalism refl
     Coding.canonicalInterpretiveCodingSystem refl
     Development.canonicalCrossPaperDialecticalDevelopment refl
+    Tranche1.tranche1TenSources
+    Tranche2.tranche2TenSources
+    Tranche3.tranche3TenSources
+    Tranche4.tranche4TenSources
+    Tranche5.tranche5TenSources
+    Tranche6.tranche6TenSources
+    Tranche7.tranche7TenSources
+    Tranche8.tranche8Sources
+    Tranche9.tranche9Presentations
+    UnderReviewNamed.underReviewSources
     true refl
     true refl
     true refl
@@ -181,6 +226,11 @@ canonicalAliceBrownCorpusLoom =
     true refl
     true refl
     true refl
+    87 refl
+    8 refl
+    12 refl
+    6 refl
+    2 refl
     "Corpus-level candidate loom: the OEF/AI paper supplies scalable proxy classification; the source-bound humour paper supplies a seven-consideration teacher-side pedagogical framework; the humour/agency hyperfabric bridge exposes constitutive governance without rewriting the source; voice/agency supplies epistemic-participation gates; online-support research supplies student-identified support families; ecology-of-data supplies person-place custodianship; dyslexia allyship research supplies plural observer and proximity fibres; the parental fear/IAST study supplies a situated reciprocal negotiation model whose O'Connor/Brown 2013 Health & Place attribution and DOI remain first-class. Its observer bridge constructs a coarse-fear collision, the generic consumer-descent owner proves fear-only insufficiency and factorization failure for intervention need, the generic dynamic-quotient owner gives a distinct synthetic terminalisation defect, and ParentalFearIntegratedFormalismExact packages source, provenance, ecology, static observer mathematics, consumer sufficiency and dynamic safety into one canonical object. Source claims, cross-paper inferences, static DASHI theorems, dynamic DASHI countermodels and future empirical tests remain distinct."
 
 canonicalCorpusLoomSourceCountReading : String
