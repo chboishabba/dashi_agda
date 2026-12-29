@@ -34,12 +34,12 @@ Its `F` coordinate remains a proposal based on the returned label/property patte
 - in-scope Q-item rows: 96;
 - out-of-scope rows: 104;
 - claim rows with source receipts: 200;
-- forbidden: 0;
-- admissible/backbone: 0;
+- forbidden: 1;
+- admissible/backbone: 1;
 - residual: 0;
-- unresolved: 200.
+- unresolved: 198.
 
-The final three counts are intentional. A QLever edge receipt is evidence that a statement exists; it is not evidence that the source or target has a particular OntoClean metaprofile.
+The two non-unresolved rows are explicit bounded profile applications: `Q100052791 → Q100052008` is an admissible kind-to-kind fixture, and `Q1000371 → Q11248500` is a forbidden role-to-kind fixture under the attached unity profile. The Guarino–Welty paper supplies the metaproperty definitions; it does not assert facts about these Q-IDs. The remaining 198 QLever rows stay unresolved because a statement receipt alone is not an OntoClean profile.
 
 ## Guarino–Welty boundary
 
@@ -55,16 +55,17 @@ The world-facing wedge is no longer a paper-only proposal:
 
 This is a reproducible, read-only ontology-audit pipeline. It can now accept source-backed metaprofiles without changing its schema or governance boundary.
 
-## What remains for semantic closure
+## Semantic weld status
 
-The next useful cut is small and manual:
+The bounded semantic cut is now present:
 
-1. choose a handful of Q-item pairs whose kind/role distinction is independently documented;
-2. attach named source records for their OntoClean profiles;
-3. instantiate the existing modal definitions and compute the matrix verdict;
-4. attach the resulting proof witness to the same JSON row.
+1. modal profile constructors carry world-indexed witnesses;
+2. the forbidden matrix has modal contradiction lemmas for rigidity, identity carrying/supplying, unity, anti-unity, and dependence;
+3. the B/H/F weld consumes `ModalAnnotatedNode` rather than an identity-only node;
+4. projection verdicts are computed from modal evidence and proved equal to the displayed-row verdict;
+5. two batch rows exercise admissible and forbidden outcomes.
 
-Only then should the unresolved count move into admissible or forbidden. Scaling the receipt before paying that profile-evidence obligation would increase coverage, not semantic certainty.
+The application annotations remain explicitly bounded: the DOI is source authority for the OntoClean vocabulary, not a claim that Guarino and Welty classified these Wikidata Q-IDs. Full closure still requires the deferred `agda --safe` run and additional independently documented item profiles.
 
 
 ## Repository-local “world / GWB” correction
