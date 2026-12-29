@@ -40,3 +40,20 @@ This result means only that the current repository formalisation has four explic
 - Nudge effectiveness: 109 students in a non-nudged course iteration and 116 in a nudged iteration; these remain course-iteration comparison counts, not a randomized participant-level effect estimate.
 - Student perceptions: 611 survey participants and 17 semi-structured interview participants; these are separate mixed-methods evidence surfaces.
 - Online-engagement fatigue: 18 students and 10 educators interviewed; these are convenience qualitative samples for concept development.
+
+## Tranche 1 completion matrix
+
+| Source | Statistical surface | Formal state |
+|---|---|---|
+| OEF 2018 | Literature-derived conceptual framework; no participant sample in the paper | Not applicable/not reported |
+| CLA/nudge framework 2022 | Project denominator (n=892); survey counts (18,129,12) | Receipt recorded |
+| Nudge protocol 2023 | 19 courses; six disciplines; participant denominator still requires full-text/results extraction | Context receipts recorded; extraction pending |
+| Nudge effectiveness 2024 | (n=109) non-nudged and (n=116) nudged course iterations | Receipt recorded |
+| Student perceptions 2023 | 611 survey participants; 17 interviews | Receipt recorded |
+| Online-engagement fatigue 2023 | 18 students; 10 educators interviewed | Receipt recorded |
+| Instructor strategies 2026 | (N=115) international instructors/learning designers | Receipt recorded |
+| AJET AI feedback 2024 | 383 training records; 311 evaluation records; 76% overall accuracy | Model receipts recorded |
+| Student voice 2026 | Argument/framework paper using exemplars; no own participant dataset established | Not applicable/not reported |
+| Ecology of data 2025 | Methodological article drawing on an earlier Studio project; underlying-study (n) not transferred | Not applicable/not reported |
+
+The tranche now contains 20 explicit numerical/model/context receipts. This is a receipt count, not a paper count and not a pooled sample size. The nudge protocol remains the only tranche item with a known structural scope but an unresolved participant denominator.
