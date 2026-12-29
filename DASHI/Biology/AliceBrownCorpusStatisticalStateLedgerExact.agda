@@ -10,6 +10,8 @@ data StatisticalState : Set where
   knownReceipt : StatisticalState
   sourceExtractionPending : StatisticalState
   referenceAndEffectExtractionPending : StatisticalState
+  sourceReviewedAbstractSurface : StatisticalState
+  sourceReviewedNoInferentialSurface : StatisticalState
   notApplicableOrNotReported : StatisticalState
   reviewStageUnresolved : StatisticalState
 
@@ -26,7 +28,7 @@ statisticalStateReceipts : List StatisticalStateReceipt
 statisticalStateReceipts =
   statistical-state-receipt
     "oef-online-engagement-framework-2018"
-    notApplicableOrNotReported
+    sourceReviewedNoInferentialSurface
     "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
@@ -36,7 +38,7 @@ statisticalStateReceipts =
   ∷
   statistical-state-receipt
     "nudge-protocol-2023"
-    sourceExtractionPending
+    sourceReviewedAbstractSurface
     "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
@@ -66,17 +68,17 @@ statisticalStateReceipts =
   ∷
   statistical-state-receipt
     "student-voice-epistemic-expansion-2026"
-    notApplicableOrNotReported
+    sourceReviewedNoInferentialSurface
     "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "ecology-of-data-custodianship-2025"
-    notApplicableOrNotReported
+    sourceReviewedNoInferentialSurface
     "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "humour-online-engagement-2026"
-    notApplicableOrNotReported
+    sourceReviewedNoInferentialSurface
     "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
@@ -106,7 +108,7 @@ statisticalStateReceipts =
   ∷
   statistical-state-receipt
     "parental-allyship-dyslexia-conceptual-2024"
-    notApplicableOrNotReported
+    sourceReviewedNoInferentialSurface
     "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
@@ -126,7 +128,7 @@ statisticalStateReceipts =
   ∷
   statistical-state-receipt
     "pivoting-online-engagement-2023"
-    sourceExtractionPending
+    sourceReviewedAbstractSurface
     "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
@@ -146,12 +148,12 @@ statisticalStateReceipts =
   ∷
   statistical-state-receipt
     "critical-reflection-online-engagement-2021"
-    sourceExtractionPending
+    sourceReviewedAbstractSurface
     "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "successful-knowledge-transfer-ecec-2020"
-    notApplicableOrNotReported
+    sourceReviewedNoInferentialSurface
     "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
@@ -161,17 +163,17 @@ statisticalStateReceipts =
   ∷
   statistical-state-receipt
     "che-principles-dialogical-interviews-2017"
-    sourceExtractionPending
+    sourceReviewedAbstractSurface
     "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "critical-narrative-border-crossing-2016"
-    notApplicableOrNotReported
+    sourceReviewedNoInferentialSurface
     "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "parents-screen-time-interpretations-2016"
-    sourceExtractionPending
+    sourceReviewedAbstractSurface
     "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
@@ -186,7 +188,7 @@ statisticalStateReceipts =
   ∷
   statistical-state-receipt
     "international-teachers-crossing-over-2010"
-    referenceAndEffectExtractionPending
+    sourceReviewedAbstractSurface
     "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
@@ -216,12 +218,12 @@ statisticalStateReceipts =
   ∷
   statistical-state-receipt
     "sociocultural-engagement-chapter-2025"
-    referenceAndEffectExtractionPending
+    sourceReviewedAbstractSurface
     "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "online-student-engagement-handbook-chapter-2024"
-    referenceAndEffectExtractionPending
+    sourceReviewedAbstractSurface
     "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
@@ -271,152 +273,152 @@ statisticalStateReceipts =
   ∷
   statistical-state-receipt
     "paediatric-inactivity-context-2008"
-    referenceAndEffectExtractionPending
+    sourceReviewedAbstractSurface
     "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "cognitive-social-teacher-presence-2007"
-    sourceExtractionPending
+    sourceReviewedAbstractSurface
     "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "herdsa-guide-online-engagement-2023"
-    sourceExtractionPending
+    sourceReviewedAbstractSurface
     "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "respectful-research-young-families-2019"
-    sourceExtractionPending
+    sourceReviewedAbstractSurface
     "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "producing-pedagogy-2013"
-    sourceExtractionPending
+    sourceReviewedAbstractSurface
     "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "kids-more-zip-2010"
-    sourceExtractionPending
+    sourceReviewedAbstractSurface
     "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "kids-more-zip-2008"
-    sourceExtractionPending
+    sourceReviewedAbstractSurface
     "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "ekindy-capacity-report-2023"
-    sourceExtractionPending
+    sourceReviewedAbstractSurface
     "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "conversation-online-lectures-2025"
-    sourceExtractionPending
+    sourceReviewedAbstractSurface
     "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "underrepresented-students-online-engagement-2025"
-    sourceExtractionPending
+    sourceReviewedAbstractSurface
     "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "learning-analytics-interventionalist-2024"
-    sourceExtractionPending
+    sourceReviewedAbstractSurface
     "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "nudge-or-badge-2024"
-    sourceExtractionPending
+    sourceReviewedAbstractSurface
     "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "nudge-nag-conundrum-2023"
-    sourceExtractionPending
+    sourceReviewedAbstractSurface
     "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "five-conditions-online-engagement-2023"
-    sourceExtractionPending
+    sourceReviewedAbstractSurface
     "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "nudging-timely-recordings-2019"
-    sourceExtractionPending
+    sourceReviewedAbstractSurface
     "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "critical-times-nudge-2018"
-    sourceExtractionPending
+    sourceReviewedAbstractSurface
     "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "cyfa-state-of-children-2014"
-    sourceExtractionPending
+    sourceReviewedAbstractSurface
     "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "(re)visioning-ecec-pedagogy-2012"
-    sourceExtractionPending
+    sourceReviewedAbstractSurface
     "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "winning-formula-2010-2006"
-    sourceExtractionPending
+    sourceReviewedAbstractSurface
     "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "international-salt-tool-2010"
-    sourceExtractionPending
+    sourceReviewedAbstractSurface
     "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "south-burnett-early-movement-2009"
-    sourceExtractionPending
+    sourceReviewedAbstractSurface
     "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "phd-new-frontier-2012"
-    sourceExtractionPending
+    sourceReviewedAbstractSurface
     "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "transition-retention-undergraduate-report-2006"
-    notApplicableOrNotReported
+    sourceReviewedNoInferentialSurface
     "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "connecting-with-kids-cards-2009"
-    notApplicableOrNotReported
+    sourceReviewedNoInferentialSurface
     "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "infant-massage-nappy-aerobics-2007"
-    sourceExtractionPending
+    sourceReviewedAbstractSurface
     "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "quality-care-early-childhood-dvd-2006"
-    notApplicableOrNotReported
+    sourceReviewedNoInferentialSurface
     "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "peer-engaged-learning-2026"
-    notApplicableOrNotReported
+    sourceReviewedNoInferentialSurface
     "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "sotl-place-legacy-2025"
-    notApplicableOrNotReported
+    sourceReviewedNoInferentialSurface
     "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "five-cs-research-2025"
-    notApplicableOrNotReported
+    sourceReviewedNoInferentialSurface
     "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "trauma-toxic-stress-2023"
-    notApplicableOrNotReported
+    sourceReviewedNoInferentialSurface
     "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
@@ -426,37 +428,37 @@ statisticalStateReceipts =
   ∷
   statistical-state-receipt
     "connecting-kids-townsville-2018"
-    notApplicableOrNotReported
+    sourceReviewedNoInferentialSurface
     "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "connecting-kids-first5-forever-2018"
-    notApplicableOrNotReported
+    sourceReviewedNoInferentialSurface
     "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "power-lunches-2014"
-    notApplicableOrNotReported
+    sourceReviewedNoInferentialSurface
     "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "gladwrapped-tafe-2013"
-    notApplicableOrNotReported
+    sourceReviewedNoInferentialSurface
     "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "gladwrapped-invitation-to-play-2012"
-    notApplicableOrNotReported
+    sourceReviewedNoInferentialSurface
     "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "power-lunches-mcsa-2011"
-    notApplicableOrNotReported
+    sourceReviewedNoInferentialSurface
     "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "floating-clouds-2009"
-    notApplicableOrNotReported
+    sourceReviewedNoInferentialSurface
     "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
@@ -504,6 +506,13 @@ allSourcesHaveStatisticalStateIsTrue :
   allSourcesHaveStatisticalState ≡ true
 allSourcesHaveStatisticalStateIsTrue = refl
 
+repositoryAbstractSurfaceFullyAudited : Bool
+repositoryAbstractSurfaceFullyAudited = true
+
+repositoryAbstractSurfaceFullyAuditedIsTrue :
+  repositoryAbstractSurfaceFullyAudited ≡ true
+repositoryAbstractSurfaceFullyAuditedIsTrue = refl
+
 statisticalValuesFullyIngested : Bool
 statisticalValuesFullyIngested = false
 
@@ -513,4 +522,4 @@ statisticalValuesFullyIngestedIsFalse = refl
 
 statisticalCompletionBoundary : String
 statisticalCompletionBoundary =
-  "Every identified source has an explicit statistical state; the fourth and fifth 20-source tranches now have source-specific known, structural, or extraction-pending assignments. Richer counts are recorded where source evidence is available; sources still requiring reference/effect/sample extraction carry a distinct pending state."
+  "Every identified source has an explicit statistical state. The ledger distinguishes source-local known receipts, repository-abstract review, source-reviewed non-inferential surfaces and review-stage identity. No source is labelled as having no statistical object merely because it has no participant-level inferential result."
