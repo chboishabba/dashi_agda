@@ -154,7 +154,7 @@ async function initGPU(){
 "struct Scratch { phase:u32, known:u32, pointer:u32, path:u32, };\\n"+
 "@group(0) @binding(0) var<storage,read> current:array<Cell>;\\n"+
 "@group(0) @binding(1) var<storage,read_write> scratch:array<Scratch>;\\n"+
-"@compute @workgroup_size(64) fn main(@builtin(global_invocation_id) id:vec3<u32>){let i=id.x;if(i>=arrayLength(&current)){return;}let e=select(Cell(0u,0u,0u,0u),current[i+1u],i+1u<arrayLength(&current));scratch[i]=Scratch(e.phase,e.known,e.pointer,e.path);}"
+"@compute @workgroup_size(64) fn main(@builtin(global_invocation_id) id:vec3<u32>){let i=id.x;if(i>=arrayLength(&current)){return;}var e=Cell(0u,0u,0u,0u);if(i+1u<arrayLength(&current)){e=current[i+1u];}scratch[i]=Scratch(e.phase,e.known,e.pointer,e.path);}"
   });
   const shaderUpdate=device.createShaderModule({code:
 "struct Cell { phase:u32, known:u32, pointer:u32, path:u32, };\\n"+
