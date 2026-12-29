@@ -579,7 +579,7 @@ canonicalKindProfileEvidence =
     (carryingIdentityEvidence canonicalKindCarriesIC)
     (positiveUnityEvidence canonicalKindUnity)
     (negativeDependenceEvidence canonicalKindNonDependent)
-    one
+    "10.1145/503124.503150"
 
 canonicalRoleProfileEvidence : ModalProfileEvidence
 canonicalRoleProfileEvidence =
