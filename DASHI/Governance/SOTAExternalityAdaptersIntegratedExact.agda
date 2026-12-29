@@ -67,6 +67,16 @@ routeForMechanism Core.classification = neutralCoreRoute
 routeForMechanism Core.formalisation = feministEpistemologyRoute
 routeForMechanism Core.extraction = indigenousCountryRoute
 routeForMechanism Core.standardisation = institutionalPowerRoute
+routeForMechanism Core.automation = neutralCoreRoute
+routeForMechanism Core.surveillance = institutionalPowerRoute
+routeForMechanism Core.financing = marxianPoliticalEconomyRoute
+routeForMechanism Core.infrastructure = marxianPoliticalEconomyRoute
+routeForMechanism Core.labourSubstitution = marxianPoliticalEconomyRoute
+routeForMechanism Core.regulatoryCapture = institutionalPowerRoute
+routeForMechanism Core.narrativeInfluence = feministEpistemologyRoute
+routeForMechanism Core.cognitiveWarfare = institutionalPowerRoute
+routeForMechanism Core.materialAllocation = indigenousCountryRoute
+routeForMechanism Core.institutionalisation = institutionalPowerRoute
 
 record ExternalityAdapterBinding : Set₁ where
   constructor externality-adapter-binding
