@@ -917,12 +917,12 @@ canonicalCorpus = Loom.canonicalAliceBrownCorpusLoom
 ontologyCrosswalk : List Ontology.DomainLens
 ontologyCrosswalk = Ontology.domainLenses
 
-promotionDimensionsAbsent : Bool
-promotionDimensionsAbsent = false
+promotionDimensionsPresent : Bool
+promotionDimensionsPresent = false
 
-promotionDimensionsAbsentIsFalse :
-  promotionDimensionsAbsent ≡ false
-promotionDimensionsAbsentIsFalse = refl
+promotionDimensionsPresentIsFalse :
+  promotionDimensionsPresent ≡ false
+promotionDimensionsPresentIsFalse = refl
 
 structuralCrosswalkBoundary : String
 structuralCrosswalkBoundary =
