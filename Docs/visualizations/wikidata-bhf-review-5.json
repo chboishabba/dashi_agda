@@ -1,0 +1,1007 @@
+{
+  "endpoint": "https://query-next.wikidata.org/sparql",
+  "query": "SELECT ?class ?classLabel ?parent ?parentLabel WHERE {\n  ?class wdt:P279 ?parent .\n  {\n    SELECT ?class WHERE {\n      ?class wdt:P279 ?candidateParent .\n    }\n    GROUP BY ?class\n    HAVING (COUNT(DISTINCT ?candidateParent) > 1)\n  }\n  SERVICE wikibase:label {\n    bd:serviceParam wikibase:language \"en\".\n  }\n}\nLIMIT 100",
+  "policy": "residual",
+  "rows": [
+    {
+      "item": "http://www.wikidata.org/entity/Q100052791",
+      "itemLabel": "anthropomorphic jaguar",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q100052008",
+      "valueLabel": "anthropomorphic Pantherinae",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q100052562",
+      "itemLabel": "anthropomorphic panther",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q100052008",
+      "valueLabel": "anthropomorphic Pantherinae",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q100052791",
+      "itemLabel": "anthropomorphic jaguar",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q100052938",
+      "valueLabel": "fictional jaguar",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q100004761",
+      "itemLabel": "shelf label",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q100095237",
+      "valueLabel": "shop shelf",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q1001103",
+      "itemLabel": "buddy diving",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q1001086",
+      "valueLabel": "buddy system",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q100052008",
+      "itemLabel": "anthropomorphic Pantherinae",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q100116222",
+      "valueLabel": "anthropomorphic felid",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q1000492",
+      "itemLabel": "adventure",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q1090839",
+      "valueLabel": "scenario",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q1001051",
+      "itemLabel": "Buddhist text",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q109361415",
+      "valueLabel": "Buddhist literature",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q1000371",
+      "itemLabel": "personalization",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q11248500",
+      "valueLabel": "user experience design",
+      "slot": "F",
+      "action": "candidate P366 projection",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q1001045",
+      "itemLabel": "nobiles",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q113494566",
+      "valueLabel": "ancient Roman nobility",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q100000058",
+      "itemLabel": "tsunami stone",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q11567059",
+      "valueLabel": "natural disaster monument",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q1001125",
+      "itemLabel": "juvenile delinquency",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q1184270",
+      "valueLabel": "delinquency",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q100026",
+      "itemLabel": "General Dynamics F-16 Fighting Falcon",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q1188543",
+      "valueLabel": "fourth-generation fighter",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q1000120",
+      "itemLabel": "maximal torus",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q12510",
+      "valueLabel": "torus",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q1000176",
+      "itemLabel": "chaource cheese",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q1256296",
+      "valueLabel": "white mold-rind cheese",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q1000660",
+      "itemLabel": "algebra over a field",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q125977",
+      "valueLabel": "vector space",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q1000891",
+      "itemLabel": "Buddhism in Central Asia",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q12601035",
+      "valueLabel": "religion in Central Asia",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q100004761",
+      "itemLabel": "shelf label",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q126793",
+      "valueLabel": "retail",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q1001125",
+      "itemLabel": "juvenile delinquency",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q12754227",
+      "valueLabel": "criminality",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q100026",
+      "itemLabel": "General Dynamics F-16 Fighting Falcon",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q1309410",
+      "valueLabel": "single-jet aircraft",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q100023",
+      "itemLabel": "metasyntactic variable",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q1318274",
+      "valueLabel": "placeholder name",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q1001045",
+      "itemLabel": "nobiles",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q1392538",
+      "valueLabel": "social class in ancient Rome",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q1000777",
+      "itemLabel": "fatsuit",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q1410477",
+      "valueLabel": "costume",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q1001106",
+      "itemLabel": "PUVA therapy",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q1428072",
+      "valueLabel": "photochemotherapy",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q1000855",
+      "itemLabel": "Buddhism in Estonia",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q14371213",
+      "valueLabel": "religion in Estonia",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q1000759",
+      "itemLabel": "Buddenbrook syndrome",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q143925",
+      "valueLabel": "toothache",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q100000058",
+      "itemLabel": "tsunami stone",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q1622444",
+      "valueLabel": "high water mark",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q100047",
+      "itemLabel": "Q100047",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q16338",
+      "valueLabel": "personal computer",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q1001103",
+      "itemLabel": "buddy diving",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q17165872",
+      "valueLabel": "scuba skills",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q1000122",
+      "itemLabel": "mean line",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q17334923",
+      "valueLabel": "physical location",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q100023",
+      "itemLabel": "metasyntactic variable",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q1773882",
+      "valueLabel": "identifier",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q100000058",
+      "itemLabel": "tsunami stone",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q178743",
+      "valueLabel": "stele",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q1001051",
+      "itemLabel": "Buddhist text",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q179461",
+      "valueLabel": "religious text",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q1000120",
+      "itemLabel": "maximal torus",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q181296",
+      "valueLabel": "abelian group",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q1001103",
+      "itemLabel": "buddy diving",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q189447",
+      "valueLabel": "risk management",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q1000870",
+      "itemLabel": "Buddhism in Croatia",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q19809676",
+      "valueLabel": "Buddhism on the Earth",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q1000861",
+      "itemLabel": "Buddhism in Ireland",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q19809676",
+      "valueLabel": "Buddhism on the Earth",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q1000859",
+      "itemLabel": "Buddhism in Iceland",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q19809676",
+      "valueLabel": "Buddhism on the Earth",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q1000855",
+      "itemLabel": "Buddhism in Estonia",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q19809676",
+      "valueLabel": "Buddhism on the Earth",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q1000876",
+      "itemLabel": "Buddhism in Norway",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q19809676",
+      "valueLabel": "Buddhism on the Earth",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q1000850",
+      "itemLabel": "Buddhism in Germany",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q19809676",
+      "valueLabel": "Buddhism on the Earth",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q1000886",
+      "itemLabel": "Buddhism in Bhutan",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q19809676",
+      "valueLabel": "Buddhism on the Earth",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q1000898",
+      "itemLabel": "Buddhism in Austria",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q19809676",
+      "valueLabel": "Buddhism on the Earth",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q1000869",
+      "itemLabel": "Buddhism in Bangladesh",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q19809676",
+      "valueLabel": "Buddhism on the Earth",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q1000928",
+      "itemLabel": "Buddhism in Mongolia",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q19809676",
+      "valueLabel": "Buddhism on the Earth",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q1000970",
+      "itemLabel": "Buddhism in Sri Lanka",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q19809676",
+      "valueLabel": "Buddhism on the Earth",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q1000660",
+      "itemLabel": "algebra over a field",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q2030545",
+      "valueLabel": "algebra over a ring",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q1000861",
+      "itemLabel": "Buddhism in Ireland",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q2035475",
+      "valueLabel": "religion in the Republic of Ireland",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q1000870",
+      "itemLabel": "Buddhism in Croatia",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q2035486",
+      "valueLabel": "religion in Croatia",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q1001079",
+      "itemLabel": "buddhist philosophy",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q2054106",
+      "valueLabel": "religious philosophy",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q1000371",
+      "itemLabel": "personalization",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q207434",
+      "valueLabel": "human–computer interaction",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q10000187",
+      "itemLabel": "SPOT-55",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q208281",
+      "valueLabel": "fire engine",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q1000876",
+      "itemLabel": "Buddhism in Norway",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q2093753",
+      "valueLabel": "religion in Norway",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q100052562",
+      "itemLabel": "anthropomorphic panther",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q21009855",
+      "valueLabel": "fictional panther",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q1000735",
+      "itemLabel": "Budd RB-1 Conestoga",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q21027021",
+      "valueLabel": "airlifter with 2 engines",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q1001059",
+      "itemLabel": "writ",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q216200",
+      "valueLabel": "legal norm",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q1000371",
+      "itemLabel": "personalization",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q2164232",
+      "valueLabel": "customizing",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q1001059",
+      "itemLabel": "writ",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q234460",
+      "valueLabel": "text",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q1000859",
+      "itemLabel": "Buddhism in Iceland",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q2502316",
+      "valueLabel": "religion in Iceland",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L1370170-S1",
+      "itemLabel": "L1370170-S1",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q25522",
+      "valueLabel": "Annelida",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L1748793",
+      "itemLabel": "L1748793",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q2633862",
+      "valueLabel": "locomotion",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q1000759",
+      "itemLabel": "Buddenbrook syndrome",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q266018",
+      "valueLabel": "acute coronary syndrome",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q100052008",
+      "itemLabel": "anthropomorphic Pantherinae",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q27304565",
+      "valueLabel": "fictional Pantherinae",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q10000558",
+      "itemLabel": "ambassador of the Czech Republic to North Korea",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q28038718",
+      "valueLabel": "ambassador to North Korea",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q1000891",
+      "itemLabel": "Buddhism in Central Asia",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q28051303",
+      "valueLabel": "Buddhism in Asia",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L1748793",
+      "itemLabel": "L1748793",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q29374366",
+      "valueLabel": "active motion",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q10000573",
+      "itemLabel": "ambassador of the Czech Republic to Luxembourg",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q29973520",
+      "valueLabel": "ambassador to Luxembourg",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q10000556",
+      "itemLabel": "Ambassador of the Czech Republic to Romania",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q30056294",
+      "valueLabel": "ambassador to Romania",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q10000566",
+      "itemLabel": "ambassador of the Czech Republic to Malaysia",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q30057152",
+      "valueLabel": "ambassador to Malaysia",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q10000567",
+      "itemLabel": "Ambassador of the Czech Republic to Philippines",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q30057182",
+      "valueLabel": "ambassador to the Philippines",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q10000562",
+      "itemLabel": "ambassador of the Czech Republic to Moldova",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q30159284",
+      "valueLabel": "ambassador to Moldova",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q1001079",
+      "itemLabel": "buddhist philosophy",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q307043",
+      "valueLabel": "Eastern philosophy",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q1000176",
+      "itemLabel": "chaource cheese",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q3088318",
+      "valueLabel": "farmstead cheese",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q1000176",
+      "itemLabel": "chaource cheese",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q3088323",
+      "valueLabel": "industrial cheese",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q100026",
+      "itemLabel": "General Dynamics F-16 Fighting Falcon",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q320018",
+      "valueLabel": "interceptor",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q10000187",
+      "itemLabel": "SPOT-55",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q328272",
+      "valueLabel": "T-54/55",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q1000869",
+      "itemLabel": "Buddhism in Bangladesh",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q3349873",
+      "valueLabel": "religion in Bangladesh",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q1000928",
+      "itemLabel": "Buddhism in Mongolia",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q3407423",
+      "valueLabel": "religion in Mongolia",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q1000492",
+      "itemLabel": "adventure",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q3691017",
+      "valueLabel": "script",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L1370170-S1",
+      "itemLabel": "L1370170-S1",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q43012",
+      "valueLabel": "leech",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q1000886",
+      "itemLabel": "Buddhism in Bhutan",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q4393008",
+      "valueLabel": "religion in Bhutan",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q100004761",
+      "itemLabel": "shelf label",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q4544523",
+      "valueLabel": "price signal",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q100047",
+      "itemLabel": "Q100047",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q473708",
+      "valueLabel": "home computer",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q1000371",
+      "itemLabel": "personalization",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q5674297",
+      "valueLabel": "adaptability",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q1000970",
+      "itemLabel": "Buddhism in Sri Lanka",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q576129",
+      "valueLabel": "religion in Sri Lanka",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q10000566",
+      "itemLabel": "ambassador of the Czech Republic to Malaysia",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q60038322",
+      "valueLabel": "ambassador of the Czech Republic",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q10000567",
+      "itemLabel": "Ambassador of the Czech Republic to Philippines",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q60038322",
+      "valueLabel": "ambassador of the Czech Republic",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q10000562",
+      "itemLabel": "ambassador of the Czech Republic to Moldova",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q60038322",
+      "valueLabel": "ambassador of the Czech Republic",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q10000573",
+      "itemLabel": "ambassador of the Czech Republic to Luxembourg",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q60038322",
+      "valueLabel": "ambassador of the Czech Republic",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q10000558",
+      "itemLabel": "ambassador of the Czech Republic to North Korea",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q60038322",
+      "valueLabel": "ambassador of the Czech Republic",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q10000556",
+      "itemLabel": "Ambassador of the Czech Republic to Romania",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q60038322",
+      "valueLabel": "ambassador of the Czech Republic",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q1000777",
+      "itemLabel": "fatsuit",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q614806",
+      "valueLabel": "suit",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q1000735",
+      "itemLabel": "Budd RB-1 Conestoga",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q63974036",
+      "valueLabel": "aircraft with piston-propeller engines",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q1000120",
+      "itemLabel": "maximal torus",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q6543832",
+      "valueLabel": "Lie subgroup",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q1000122",
+      "itemLabel": "mean line",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q66018460",
+      "valueLabel": "font line",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q100026",
+      "itemLabel": "General Dynamics F-16 Fighting Falcon",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q69129709",
+      "valueLabel": "land-based fighter monoplane",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q1000898",
+      "itemLabel": "Buddhism in Austria",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q699392",
+      "valueLabel": "religion in Austria",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q1000850",
+      "itemLabel": "Buddhism in Germany",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q701487",
+      "valueLabel": "religion in Germany",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q1000492",
+      "itemLabel": "adventure",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q71631512",
+      "valueLabel": "tabletop role-playing game supplement",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q1001106",
+      "itemLabel": "PUVA therapy",
+      "prop": "P279",
+      "value": "http://www.wikidata.org/entity/Q7880715",
+      "valueLabel": "ultraviolet light therapy",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    }
+  ]
+}

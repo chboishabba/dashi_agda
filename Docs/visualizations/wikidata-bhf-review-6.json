@@ -1,0 +1,1007 @@
+{
+  "endpoint": "https://query-next.wikidata.org/sparql",
+  "query": "SELECT ?class ?classLabel ?use ?useLabel WHERE {\n  ?class wdt:P366 ?use .\n  FILTER NOT EXISTS { ?class wdt:P279 ?parent . }\n  SERVICE wikibase:label {\n    bd:serviceParam wikibase:language \"en\".\n  }\n}\nLIMIT 100\n",
+  "policy": "residual",
+  "rows": [
+    {
+      "item": "http://www.wikidata.org/entity/L1562117-F2",
+      "itemLabel": "L1562117-F2",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q103808",
+      "valueLabel": "loanword",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L1562115-S1",
+      "itemLabel": "L1562115-S1",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q103808",
+      "valueLabel": "loanword",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L1529307-F1",
+      "itemLabel": "L1529307-F1",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q10673859",
+      "valueLabel": "sweeping",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L1369777-S1",
+      "itemLabel": "L1369777-S1",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q1073121",
+      "valueLabel": "heart rate",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L1136695",
+      "itemLabel": "L1136695",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q1084",
+      "valueLabel": "noun",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L1375688-S1",
+      "itemLabel": "L1375688-S1",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q11451",
+      "valueLabel": "agriculture",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L1370163-S1",
+      "itemLabel": "L1370163-S1",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q11460",
+      "valueLabel": "clothing",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L1132868",
+      "itemLabel": "L1132868",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q1148747",
+      "valueLabel": "payment",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L1160034",
+      "itemLabel": "L1160034",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q122827068",
+      "valueLabel": "Q122827068",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L616984",
+      "itemLabel": "L616984",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q124794",
+      "valueLabel": "taste",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L1370108-S1",
+      "itemLabel": "L1370108-S1",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q12684",
+      "valueLabel": "fashion",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L1369413-S1",
+      "itemLabel": "L1369413-S1",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q12773274",
+      "valueLabel": "cleaning",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L1369812-S1",
+      "itemLabel": "L1369812-S1",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q12953686",
+      "valueLabel": "Mahali",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L1365080-S1",
+      "itemLabel": "L1365080-S1",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q12953686",
+      "valueLabel": "Mahali",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L1819932",
+      "itemLabel": "L1819932",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q13134146",
+      "valueLabel": "storage room",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L1369177-S1",
+      "itemLabel": "L1369177-S1",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q132241",
+      "valueLabel": "festival",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L725314",
+      "itemLabel": "L725314",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q13378080",
+      "valueLabel": "nurse education",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L1369549-S1",
+      "itemLabel": "L1369549-S1",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q1367353",
+      "valueLabel": "comfort",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L1375312-S1",
+      "itemLabel": "L1375312-S1",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q1402889",
+      "valueLabel": "agriculture",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L2110",
+      "itemLabel": "L2110",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q1478451",
+      "valueLabel": "negation",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L1365295-S1",
+      "itemLabel": "L1365295-S1",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q14820887",
+      "valueLabel": "eating behavior",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L1375688-S1",
+      "itemLabel": "L1375688-S1",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q1651044",
+      "valueLabel": "shaping process",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L1370096-S1",
+      "itemLabel": "L1370096-S1",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q1778821",
+      "valueLabel": "cuisine",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L1369865-S1",
+      "itemLabel": "L1369865-S1",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q182940",
+      "valueLabel": "dessert",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L1370361-S1",
+      "itemLabel": "L1370361-S1",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q196751",
+      "valueLabel": "cutting",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L1375653-S1",
+      "itemLabel": "L1375653-S1",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q196751",
+      "valueLabel": "cutting",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L732806",
+      "itemLabel": "L732806",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q20001315",
+      "valueLabel": "Art and Craft",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L725098",
+      "itemLabel": "L725098",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q200538",
+      "valueLabel": "party",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L1582247-S1",
+      "itemLabel": "L1582247-S1",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q210272",
+      "valueLabel": "cultural heritage",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L1370434-S1",
+      "itemLabel": "L1370434-S1",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q213449",
+      "valueLabel": "eating",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L1375682-S1",
+      "itemLabel": "L1375682-S1",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q213449",
+      "valueLabel": "eating",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L1375770-S1",
+      "itemLabel": "L1375770-S1",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q213449",
+      "valueLabel": "eating",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L1375189-S1",
+      "itemLabel": "L1375189-S1",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q213449",
+      "valueLabel": "eating",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L1375180-S1",
+      "itemLabel": "L1375180-S1",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q213449",
+      "valueLabel": "eating",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L1371065-S1",
+      "itemLabel": "L1371065-S1",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q213449",
+      "valueLabel": "eating",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L1821400",
+      "itemLabel": "L1821400",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q213449",
+      "valueLabel": "eating",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L1371040-S1",
+      "itemLabel": "L1371040-S1",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q213449",
+      "valueLabel": "eating",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L1369457-S1",
+      "itemLabel": "L1369457-S1",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q2138622",
+      "valueLabel": "nutrition",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L1369452-S1",
+      "itemLabel": "L1369452-S1",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q2138622",
+      "valueLabel": "nutrition",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L1524591-S1",
+      "itemLabel": "L1524591-S1",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q231043",
+      "valueLabel": "consent",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L732806",
+      "itemLabel": "L732806",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q2366864",
+      "valueLabel": "cooking pot",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L1365293-S1",
+      "itemLabel": "L1365293-S1",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q2736",
+      "valueLabel": "association football",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L1524591-S1",
+      "itemLabel": "L1524591-S1",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q2824657",
+      "valueLabel": "admiration",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L1365080-S1",
+      "itemLabel": "L1365080-S1",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q315",
+      "valueLabel": "language",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L1371037-S1",
+      "itemLabel": "L1371037-S1",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q32489",
+      "valueLabel": "knife",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L1130800-S1",
+      "itemLabel": "L1130800-S1",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q3305941",
+      "valueLabel": "save",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L651835",
+      "itemLabel": "L651835",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q37129240",
+      "valueLabel": "Cutting",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L1370314-S1",
+      "itemLabel": "L1370314-S1",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q381155",
+      "valueLabel": "sieve",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L1369578-S1",
+      "itemLabel": "L1369578-S1",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q385378",
+      "valueLabel": "construction",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L1413058-S1",
+      "itemLabel": "L1413058-S1",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q38695",
+      "valueLabel": "cooking",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L1370927-S1",
+      "itemLabel": "L1370927-S1",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q38695",
+      "valueLabel": "cooking",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L1370379-S1",
+      "itemLabel": "L1370379-S1",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q38695",
+      "valueLabel": "cooking",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L1370323-S1",
+      "itemLabel": "L1370323-S1",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q38695",
+      "valueLabel": "cooking",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L1371065-S1",
+      "itemLabel": "L1371065-S1",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q38695",
+      "valueLabel": "cooking",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L1369614-S1",
+      "itemLabel": "L1369614-S1",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q38695",
+      "valueLabel": "cooking",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L1371608-S1",
+      "itemLabel": "L1371608-S1",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q38695",
+      "valueLabel": "cooking",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L1370330-S1",
+      "itemLabel": "L1370330-S1",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q38695",
+      "valueLabel": "cooking",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L1375558-S1",
+      "itemLabel": "L1375558-S1",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q38695",
+      "valueLabel": "cooking",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L1375153-S1",
+      "itemLabel": "L1375153-S1",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q38695",
+      "valueLabel": "cooking",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L1370196-S1",
+      "itemLabel": "L1370196-S1",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q38695",
+      "valueLabel": "cooking",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L46276-S1",
+      "itemLabel": "L46276-S1",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q4",
+      "valueLabel": "death",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L1129313-S4",
+      "itemLabel": "L1129313-S4",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q4080918",
+      "valueLabel": "impersonal sentence",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L1370096-S1",
+      "itemLabel": "L1370096-S1",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q4173974",
+      "valueLabel": "flavoring",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L1369373-S1",
+      "itemLabel": "L1369373-S1",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q420",
+      "valueLabel": "biology",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L35183-S1",
+      "itemLabel": "L35183-S1",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q43747",
+      "valueLabel": "Internet slang",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L47046-S3",
+      "itemLabel": "L47046-S3",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q43747",
+      "valueLabel": "Internet slang",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L1370108-S1",
+      "itemLabel": "L1370108-S1",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q44539",
+      "valueLabel": "temple",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L1375110-S1",
+      "itemLabel": "L1375110-S1",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q47273",
+      "valueLabel": "central nervous system",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L1422132-S1",
+      "itemLabel": "L1422132-S1",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q473746",
+      "valueLabel": "subjunctive",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L1422132-S2",
+      "itemLabel": "L1422132-S2",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q4810386",
+      "valueLabel": "assumptive",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L1370108-S1",
+      "itemLabel": "L1370108-S1",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q49836",
+      "valueLabel": "wedding",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L6310",
+      "itemLabel": "L6310",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q52431970",
+      "valueLabel": "third-person feminine singular",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L1132881",
+      "itemLabel": "L1132881",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q55237120",
+      "valueLabel": "Q55237120",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L124595-S1",
+      "itemLabel": "L124595-S1",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q56312399",
+      "valueLabel": "vocative expression",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L19340-F1",
+      "itemLabel": "L19340-F1",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q56598130",
+      "valueLabel": "general-purpose",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L19340-F2",
+      "itemLabel": "L19340-F2",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q56598132",
+      "valueLabel": "limited use",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L1375595-S1",
+      "itemLabel": "L1375595-S1",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q64617960",
+      "valueLabel": "knotting",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L1795005",
+      "itemLabel": "L1795005",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q6537379",
+      "valueLabel": "walking",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L1371380-S1",
+      "itemLabel": "L1371380-S1",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q666242",
+      "valueLabel": "flatbread",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L1371050-S1",
+      "itemLabel": "L1371050-S1",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q67580447",
+      "valueLabel": "olfactory perception",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L1371380-S1",
+      "itemLabel": "L1371380-S1",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q752006",
+      "valueLabel": "chapati",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L1422132-S3",
+      "itemLabel": "L1422132-S3",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q775842",
+      "valueLabel": "desire",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L1365080-S1",
+      "itemLabel": "L1365080-S1",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q8091",
+      "valueLabel": "grammar",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L725314",
+      "itemLabel": "L725314",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q813966",
+      "valueLabel": "public toilet",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L1310744-S1",
+      "itemLabel": "L1310744-S1",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q8242",
+      "valueLabel": "literature",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L1369777-S1",
+      "itemLabel": "L1369777-S1",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q82642",
+      "valueLabel": "blood pressure",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L1369561-S1",
+      "itemLabel": "L1369561-S1",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q827742",
+      "valueLabel": "mastication",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L1369441-S1",
+      "itemLabel": "L1369441-S1",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q827742",
+      "valueLabel": "mastication",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L1369560-S1",
+      "itemLabel": "L1369560-S1",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q827742",
+      "valueLabel": "mastication",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L1370183-S1",
+      "itemLabel": "L1370183-S1",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q827742",
+      "valueLabel": "mastication",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L1369122-S1",
+      "itemLabel": "L1369122-S1",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q876776",
+      "valueLabel": "drinking",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L1369804-S1",
+      "itemLabel": "L1369804-S1",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q876776",
+      "valueLabel": "drinking",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L1365290-S1",
+      "itemLabel": "L1365290-S1",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q9158768",
+      "valueLabel": "storage",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L1412982-S1",
+      "itemLabel": "L1412982-S1",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q9158768",
+      "valueLabel": "storage",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L1375558-S1",
+      "itemLabel": "L1375558-S1",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q9158768",
+      "valueLabel": "storage",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L1371608-S1",
+      "itemLabel": "L1371608-S1",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q9158768",
+      "valueLabel": "storage",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L1370175-S1",
+      "itemLabel": "L1370175-S1",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q9158768",
+      "valueLabel": "storage",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L1369450-S1",
+      "itemLabel": "L1369450-S1",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q945237",
+      "valueLabel": "Hindu wedding",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L1371050-S1",
+      "itemLabel": "L1371050-S1",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q9530",
+      "valueLabel": "breathing",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    },
+    {
+      "item": "http://www.wikidata.org/entity/L1370312-S1",
+      "itemLabel": "L1370312-S1",
+      "prop": "P366",
+      "value": "http://www.wikidata.org/entity/Q961751",
+      "valueLabel": "winnowing",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly"
+    }
+  ]
+}
