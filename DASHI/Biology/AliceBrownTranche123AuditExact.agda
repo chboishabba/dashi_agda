@@ -4,6 +4,7 @@ open import Agda.Builtin.Bool using (Bool; true)
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import Agda.Builtin.List using (List; []; _∷_)
 open import Agda.Builtin.Nat using (Nat; _+_)
+open import Agda.Primitive using (Level)
 open import Agda.Builtin.String using (String)
 
 import DASHI.Biology.EducationCorpusSourceRegistry as Sources
@@ -20,11 +21,11 @@ import DASHI.Biology.AliceBrownTranche3TenSourcesExact as T3
 -- admission, manifestation lineage and Digital-ESD evidence admission.
 ------------------------------------------------------------------------
 
-length : {a : Set} -> List a -> Nat
+length : {ℓ : Level} {a : Set ℓ} -> List a -> Nat
 length [] = 0
 length (_ ∷ xs) = 1 + length xs
 
-append : {a : Set} -> List a -> List a -> List a
+append : {ℓ : Level} {a : Set ℓ} -> List a -> List a -> List a
 append [] ys = ys
 append (x ∷ xs) ys = x ∷ append xs ys
 
@@ -85,7 +86,4 @@ digitalESDEffectNotAssertedIsTrue = refl
 
 auditReading : String
 auditReading =
-  "The branch formalises 30 source-local rows in three ten-row tranches. The
-   existing canonical Alice loom remains nine source-bound fibres. These rows
-   are not admitted to that loom merely by being represented, and they do not
-   constitute reviewed Digital-ESD evidence or an ESD effect."
+  "The branch formalises 30 source-local rows in three ten-row tranches; the canonical Alice loom remains nine source-bound fibres; representation is not admission and no reviewed Digital-ESD effect is asserted."
