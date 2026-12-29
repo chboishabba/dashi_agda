@@ -6,8 +6,8 @@ open import Agda.Builtin.Nat using (Nat)
 open import Agda.Builtin.String using (String)
 
 ------------------------------------------------------------------------
--- The CV reports eight papers under review but does not identify them.
--- This is a metadata gap, not eight invented source records.
+-- The CV summary reports eight papers under review. Six are named in the
+-- CV and formalised separately; two remain unidentified.
 ------------------------------------------------------------------------
 
 underReviewCount : Nat
@@ -16,13 +16,25 @@ underReviewCount = 8
 underReviewCountIsEight : underReviewCount ≡ 8
 underReviewCountIsEight = refl
 
-underReviewTitlesAvailable : Bool
-underReviewTitlesAvailable = false
+identifiedUnderReviewCount : Nat
+identifiedUnderReviewCount = 6
+
+identifiedUnderReviewCountIsSix : identifiedUnderReviewCount ≡ 6
+identifiedUnderReviewCountIsSix = refl
+
+unidentifiedUnderReviewCount : Nat
+unidentifiedUnderReviewCount = 2
+
+unidentifiedUnderReviewCountIsTwo : unidentifiedUnderReviewCount ≡ 2
+unidentifiedUnderReviewCountIsTwo = refl
+
+underReviewTitlesPartiallyAvailable : Bool
+underReviewTitlesPartiallyAvailable = true
 
 underReviewMetadataBoundary : String
 underReviewMetadataBoundary =
-  "No title, author list, venue, year, DOI or claim is inferred until the eight records are supplied."
+  "Six under-review entries are named and two remain unidentified; no metadata is invented for the two unresolved entries."
 
 underReviewFormalisationStatus : String
 underReviewFormalisationStatus =
-  "Inventory gap recorded for later completion; no bibliographic or promotion claim is generated from the count alone."
+  "The six named entries are source-local records. Possible version overlap is retained as a boundary and not counted as duplicate publication evidence."
