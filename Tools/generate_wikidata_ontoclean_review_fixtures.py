@@ -156,13 +156,13 @@ def generate(paths: list[Path]) -> str:
         "residualCountTheorem = refl",
         "",
         "review5RowsIndividuallyTyped : Bool",
-        "review5RowsIndividuallyTyped = true",
+        "review5RowsIndividuallyTyped = false",
         "",
         "review6RowsIndividuallyTyped : Bool",
-        "review6RowsIndividuallyTyped = true",
+        "review6RowsIndividuallyTyped = false",
     ]
     # Bool import is deliberately kept local to generated output.
-    blocks[1:1] = ["open import Agda.Builtin.Bool using (Bool; true)"]
+    blocks[1:1] = ["open import Agda.Builtin.Bool using (Bool; false; true)"]
     return "\n".join(blocks) + "\n"
 
 if __name__ == "__main__":
