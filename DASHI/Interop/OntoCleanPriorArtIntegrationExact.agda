@@ -89,6 +89,20 @@ wikidataProposalBoundary = Repair.canonicalWikidataRepairBoundary
 repairLifecycleBoundary : OntologyReopen.RepairReopeningBoundary
 repairLifecycleBoundary = OntologyReopen.canonicalRepairReopeningBoundary
 
+------------------------------------------------------------------------
+-- Existing evidence-sensitive repair routing owner
+--
+-- A modal OntoClean finding is still only a finding.  The existing
+-- completion router decides whether its evidence permits a destructive
+-- candidate.  In particular, structural-only evidence remains held rather
+-- than silently becoming an edit.
+------------------------------------------------------------------------
+
+ontocleanRepairRoute :
+  Completion.EvidenceClass → Repair.RepairOperation
+ontocleanRepairRoute evidence =
+  Completion.routedOperation Completion.badSuperclassFinding evidence
+
 repairPipelineReopensExactly :
   (state : Minimal.FineBitState) →
   Reopenable.reopen
@@ -146,6 +160,7 @@ record OntoCleanPriorArtWeld : Set₁ where
         Onto.WikidataReviewRow
     repairBoundary : Repair.WikidataRepairBoundary
     lifecycleBoundary : OntologyReopen.RepairReopeningBoundary
+    repairRoute : Completion.EvidenceClass → Repair.RepairOperation
     candidateWorld : SLR.WorldConstrainedDiscourseCandidate
     truthPromotionBlocked :
       Repair.RepairProposalTruthPermission
@@ -161,6 +176,7 @@ priorArtWeld =
     reviewRowExactReopening
     wikidataProposalBoundary
     repairLifecycleBoundary
+    ontocleanRepairRoute
     candidateWorldFixture
     (Repair.proposalCannotPromoteOntologyTruth
       wikidataProposalBoundary)
