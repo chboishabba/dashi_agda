@@ -12,8 +12,8 @@ import DASHI.Reasoning.EvidenceDesignAdmissibilityExact as Design
 import DASHI.Reasoning.PredicateNormalFormEvidenceAuditExact as PNF
 
 ------------------------------------------------------------------------
--- The seven values are source-specific AERO receipts, not a seven-paper
--- universe.  The receipt class records what each number can support.
+-- The fifty-six values are source-specific AERO receipts, not a
+-- fifty-six-paper universe.  The receipt class records what each number can support.
 ------------------------------------------------------------------------
 
 data AEROReceiptClass : Set where
