@@ -1,7 +1,7 @@
 module DASHI.Interop.OntoCleanBHFGeometricCorrespondenceExact where
 
 open import Agda.Builtin.Bool using (Bool; true)
-open import Agda.Builtin.Equality using (_≡_; refl; sym; trans)
+open import Agda.Builtin.Equality using (_≡_; refl; sym; trans; cong)
 open import Agda.Builtin.Nat using (Nat)
 open import Agda.Builtin.String using (String)
 
@@ -216,7 +216,10 @@ classifyAdmissible :
   {src dst : OntoCleanNode} →
   AdmissibleSubsumption src dst →
   computedBackboneStatus src dst ≡ backbone
-classifyAdmissible edge = refl
+classifyAdmissible edge =
+  trans
+    (cong statusOfReason (AdmissibleSubsumption.semanticAdmissibility edge))
+    refl
 
 ------------------------------------------------------------------------
 -- B/H/F geometric extension
