@@ -21,6 +21,7 @@ data AEROReceiptClass : Set where
   descriptiveResponseReceipt : AEROReceiptClass
   professionalReachReceipt : AEROReceiptClass
   modelPerformanceReceipt : AEROReceiptClass
+  contextualStructureReceipt : AEROReceiptClass
 
 record KnownAEROReceipt : Set₁ where
   constructor known-aero-receipt
@@ -176,6 +177,83 @@ engagementFatigueEducators10AERO =
     "Situated educator-interview sample for concept development."
     "Not representative of educators or evidence of causal fatigue effects."
 
+conceptualFrameworkParticipants892AERO : KnownAEROReceipt
+conceptualFrameworkParticipants892AERO =
+  known-aero-receipt
+    Known.conceptualFrameworkParticipants892
+    descriptiveResponseReceipt
+    Ceiling.canonicalStudyClaimCeilingBoundary
+    Design.canonicalEvidenceDesignBoundary
+    PNF.canonicalPredicateNormalFormBoundary
+    "Reported project participant denominator across three courses."
+    "Not a standalone causal effect estimate for the conceptual framework."
+
+conceptualFrameworkSurveyEDE18AERO : KnownAEROReceipt
+conceptualFrameworkSurveyEDE18AERO =
+  known-aero-receipt
+    Known.conceptualFrameworkSurveyEDE18
+    descriptiveResponseReceipt
+    Ceiling.canonicalStudyClaimCeilingBoundary
+    Design.canonicalEvidenceDesignBoundary
+    PNF.canonicalPredicateNormalFormBoundary
+    "Course-specific voluntary survey-response count."
+    "Not the full project denominator or a representative population estimate."
+
+conceptualFrameworkSurveyNUR129AERO : KnownAEROReceipt
+conceptualFrameworkSurveyNUR129AERO =
+  known-aero-receipt
+    Known.conceptualFrameworkSurveyNUR129
+    descriptiveResponseReceipt
+    Ceiling.canonicalStudyClaimCeilingBoundary
+    Design.canonicalEvidenceDesignBoundary
+    PNF.canonicalPredicateNormalFormBoundary
+    "Course-specific voluntary survey-response count."
+    "Not the full project denominator or a representative population estimate."
+
+conceptualFrameworkSurveyURP12AERO : KnownAEROReceipt
+conceptualFrameworkSurveyURP12AERO =
+  known-aero-receipt
+    Known.conceptualFrameworkSurveyURP12
+    descriptiveResponseReceipt
+    Ceiling.canonicalStudyClaimCeilingBoundary
+    Design.canonicalEvidenceDesignBoundary
+    PNF.canonicalPredicateNormalFormBoundary
+    "Course-specific voluntary survey-response count."
+    "Not the full project denominator or a representative population estimate."
+
+nudgeProtocolCourses19AERO : KnownAEROReceipt
+nudgeProtocolCourses19AERO =
+  known-aero-receipt
+    Known.nudgeProtocolCourses19
+    contextualStructureReceipt
+    Ceiling.canonicalStudyClaimCeilingBoundary
+    Design.canonicalEvidenceDesignBoundary
+    PNF.canonicalPredicateNormalFormBoundary
+    "Course-count context for the staged nudge protocol."
+    "Not a participant n or an intervention-effect estimate."
+
+nudgeProtocolDisciplines6AERO : KnownAEROReceipt
+nudgeProtocolDisciplines6AERO =
+  known-aero-receipt
+    Known.nudgeProtocolDisciplines6
+    contextualStructureReceipt
+    Ceiling.canonicalStudyClaimCeilingBoundary
+    Design.canonicalEvidenceDesignBoundary
+    PNF.canonicalPredicateNormalFormBoundary
+    "Discipline-count context for the staged nudge protocol."
+    "Not a participant n or an intervention-effect estimate."
+
+onlineStrategiesInstructors115AERO : KnownAEROReceipt
+onlineStrategiesInstructors115AERO =
+  known-aero-receipt
+    Known.onlineStrategiesInstructors115
+    descriptiveResponseReceipt
+    Ceiling.canonicalStudyClaimCeilingBoundary
+    Design.canonicalEvidenceDesignBoundary
+    PNF.canonicalPredicateNormalFormBoundary
+    "International survey sample for mapping instructor strategy use."
+    "Not an evaluation sample proving causal effectiveness of individual strategies."
+
 knownAEROReceipts : List KnownAEROReceipt
 knownAEROReceipts =
   onlineSupport584AERO
@@ -186,13 +264,17 @@ knownAEROReceipts =
   ∷ nudgeEffectivenessNoNudge109AERO ∷ nudgeEffectivenessNudged116AERO
   ∷ studentPerceptionsSurvey611AERO ∷ studentPerceptionsInterviews17AERO
   ∷ engagementFatigueStudents18AERO ∷ engagementFatigueEducators10AERO
+  ∷ conceptualFrameworkParticipants892AERO
+  ∷ conceptualFrameworkSurveyEDE18AERO ∷ conceptualFrameworkSurveyNUR129AERO ∷ conceptualFrameworkSurveyURP12AERO
+  ∷ nudgeProtocolCourses19AERO ∷ nudgeProtocolDisciplines6AERO
+  ∷ onlineStrategiesInstructors115AERO
   ∷ []
 
 knownAEROReceiptCount : Nat
-knownAEROReceiptCount = 13
+knownAEROReceiptCount = 20
 
-knownAEROReceiptCountIsThirteen : knownAEROReceiptCount ≡ 13
-knownAEROReceiptCountIsThirteen = refl
+knownAEROReceiptCountIsTwenty : knownAEROReceiptCount ≡ 20
+knownAEROReceiptCountIsTwenty = refl
 
 sevenIsNotPaperUniverse : Bool
 sevenIsNotPaperUniverse = true
@@ -209,4 +291,4 @@ underlyingPaperStatisticsFullyCheckedIsFalse = refl
 
 knownStatisticsBoundary : String
 knownStatisticsBoundary =
-  "These thirteen are the explicit repository numerical/model/reach receipts after checking the AJET AI paper and scanning the Alice source-local tranche modules. The scan does not establish that no other source paper contains statistics; primary full-text extraction remains required for pending records."
+  "These twenty are the explicit repository numerical/model/reach/context receipts after checking the AJET AI paper and scanning the Alice source-local tranche modules. The scan does not establish that no other source paper contains statistics; primary full-text extraction remains required for pending records."
