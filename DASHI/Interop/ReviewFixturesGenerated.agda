@@ -1,6 +1,6 @@
 module DASHI.Interop.ReviewFixturesGenerated where
 
-open import Agda.Builtin.Bool using (Bool; true)
+open import Agda.Builtin.Bool using (Bool; false; true)
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import Agda.Builtin.Nat using (Nat; zero; suc)
 open import Agda.Builtin.String using (String)
@@ -693,8 +693,8 @@ residualCountTheorem : statusCount residual allReviewRows ≡ 0
 residualCountTheorem = refl
 
 review5RowsIndividuallyTyped : Bool
-review5RowsIndividuallyTyped = true
+review5RowsIndividuallyTyped = false
 
 review6RowsIndividuallyTyped : Bool
-review6RowsIndividuallyTyped = true
+review6RowsIndividuallyTyped = false
 
