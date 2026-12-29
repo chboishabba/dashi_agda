@@ -504,12 +504,24 @@ nonQJSONRow item value property = ontoclean-json-row
   "unbound-QLever-receipt" "non-Q entity excluded from physical pilot"
   nothing unresolvedStatus proposalOnlyAuthority
 
+carryingIdentityJSON : IdentityMode → Maybe IdentityMode
+carryingIdentityJSON carryingIdentity = just carryingIdentity
+carryingIdentityJSON noCarryingIdentity = just noCarryingIdentity
+carryingIdentityJSON supplyingIdentity = nothing
+carryingIdentityJSON noSupplyingIdentity = nothing
+
+supplyingIdentityJSON : IdentityMode → Maybe IdentityMode
+supplyingIdentityJSON carryingIdentity = nothing
+supplyingIdentityJSON noCarryingIdentity = nothing
+supplyingIdentityJSON supplyingIdentity = just supplyingIdentity
+supplyingIdentityJSON noSupplyingIdentity = just noSupplyingIdentity
+
 jsonProfileOf : OntoCleanProfile → JSONProfile
 jsonProfileOf p =
   json-profile
     (just (OntoCleanProfile.rigidity p))
-    (just (OntoCleanProfile.identity p))
-    (just (OntoCleanProfile.identity p))
+    (carryingIdentityJSON (OntoCleanProfile.identity p))
+    (supplyingIdentityJSON (OntoCleanProfile.identity p))
     (just (OntoCleanProfile.unity p))
     (just (OntoCleanProfile.dependence p))
 
