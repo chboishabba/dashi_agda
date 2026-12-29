@@ -1,0 +1,30 @@
+@startuml
+title PNP §112 — exact instance-level palette acquisition
+skinparam monochrome true
+start
+:Validate invariant factor inventory;
+:Separate incidence components;
+if (All factors admit a constant?) then (yes)
+  :Assign constant and verify;
+else (no)
+  :Fix one root colour per component by palette symmetry;
+  :Propagate exact local domain support;
+  if (Local contradiction?) then (yes)
+    :Return EMPTY;
+    stop
+  endif
+  if (Every domain has at most two colours and all factors are bijunctive?) then (yes)
+    :Compile exact Boolean ports;
+    :Run existing paid implication graph receiver;
+  else (no)
+    :Return UNKNOWN to portfolio;
+    :Try exact orbit elimination with remaining budget;
+    if (Still UNKNOWN?) then (yes)
+      :Compile one-hot original CNF;
+      :Existing frontier LRUP acquisition and independent proof replay;
+    endif
+  endif
+endif
+:Reopen and verify original factors;
+stop
+@enduml

@@ -1,0 +1,119 @@
+{
+  "productive": {
+    "cases": 448,
+    "inhabited": 251,
+    "witnesses": 251,
+    "comparisons": 16256,
+    "moves": 346,
+    "empties": 197,
+    "oldMisses": 1,
+    "lifted": 280
+  },
+  "nested": {
+    "checks": 2184,
+    "innerChecks": 564,
+    "words": 564,
+    "tableaux": 3,
+    "templates": [
+      {
+        "n": 1,
+        "bits": 18,
+        "vars": 2,
+        "clauses": 4
+      },
+      {
+        "n": 2,
+        "bits": 1140,
+        "vars": 3,
+        "clauses": 4
+      }
+    ]
+  },
+  "outer": {
+    "checks": 24,
+    "queries": 80,
+    "low": 17,
+    "high": 7,
+    "rows": [
+      {
+        "n": 1,
+        "k": 0,
+        "b": 0,
+        "T": 1,
+        "status": "WITNESS",
+        "reason": null
+      },
+      {
+        "n": 1,
+        "k": 0,
+        "b": 0,
+        "T": 1,
+        "status": "TABLEAU_EMPTY",
+        "reason": null
+      },
+      {
+        "n": 1,
+        "k": 0,
+        "b": 0,
+        "T": 0,
+        "status": "TABLEAU_EMPTY",
+        "reason": null
+      },
+      {
+        "n": 2,
+        "k": 2,
+        "b": 1,
+        "T": 1,
+        "status": "UNKNOWN",
+        "reason": "inner machine false rejection"
+      }
+    ]
+  },
+  "streamClock": {
+    "checks": 32,
+    "counts": {
+      "reject": 4,
+      "accept": 4,
+      "timeout": 24
+    }
+  },
+  "standardClock": {
+    "checks": 1728,
+    "counts": {
+      "accept": 236,
+      "nonaccept": 950,
+      "incomplete": 542
+    }
+  },
+  "standardOuter": [
+    {
+      "n": 1,
+      "k": 0,
+      "b": 0,
+      "status": "WITNESS",
+      "reason": null
+    },
+    {
+      "n": 1,
+      "k": 0,
+      "b": 0,
+      "status": "TABLEAU_EMPTY",
+      "reason": null
+    },
+    {
+      "n": 1,
+      "k": 0,
+      "b": 0,
+      "status": "TABLEAU_EMPTY",
+      "reason": null
+    },
+    {
+      "n": 2,
+      "k": 2,
+      "b": 1,
+      "status": "UNKNOWN",
+      "reason": "inner machine false rejection"
+    }
+  ],
+  "scope": "Fetched JavaScript V8 finite reference; not physical local program or native theorem acceptance. Standard-clock nonacceptance requires exact run; tableau empty is not merge impossibility without total correct decider premise."
+}

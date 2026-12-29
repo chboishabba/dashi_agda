@@ -1,0 +1,152 @@
+{
+  "scope": "QUADRATIC_DENSITY_ENERGY_NOT_PHYSICAL_EOS",
+  "initial_head": "cc4e56d83df60e3568e143eaf1c179dd0b39eba1",
+  "solver": {
+    "commit": "6a851fb0415f8b6c84baefde499e3badded42abf",
+    "blob": "446e31ac5950b0788b03404b3a96cf445d41d932"
+  },
+  "test": {
+    "commit": "4f181aa992e02d04a2e2ef74652ca0083727c578",
+    "blob": "56c75019f0e7c7a259ef3caf71b196dd890ffaef"
+  },
+  "formal": {
+    "commit": "f5f459e2d26b6280e44b5914c9f106ab242807a9",
+    "kernel_executed": false
+  },
+  "inputs": {
+    "mapping_sha256": "9e3ca77b5754618a66080e28b5ddfb949e8a97ea04b22208b93a0b93c701ea68",
+    "profile_blob": "2c2a78dd99f18eec06f6d72725b488615eb585d9",
+    "donors": "P0.42 local reconstructed donor bodies retained; no full exact original module replay."
+  },
+  "checks": 585,
+  "steps": 80,
+  "legacy": {
+    "checks": 548,
+    "steps": 64
+  },
+  "rows": [
+    {
+      "lmax": 1,
+      "field_states": 69,
+      "weak_modes": 6,
+      "pressure_on": {
+        "steps": 8,
+        "checks": 58,
+        "history_relative_error": 2.5025250922828264e-16,
+        "thermo_work": 4.657088604366421e-17,
+        "inventory_change": 9.642711512968063e-9,
+        "energy_error": 8.440135057371557e-24,
+        "gauss_error": 1.476120270573529e-19,
+        "density_error": 7.85813750426051e-23,
+        "relative_energy": 0.000005233956037587353,
+        "thermo_balance": 7.523774800218882e-24
+      },
+      "pressure_off": {
+        "steps": 8,
+        "checks": 58,
+        "all_reported_changes_zero": true
+      },
+      "negative_stiffness_rejected": true
+    },
+    {
+      "lmax": 2,
+      "field_states": 184,
+      "weak_modes": 16,
+      "pressure_on": {
+        "steps": 8,
+        "checks": 58,
+        "history_relative_error": 2.5025250922828264e-16,
+        "thermo_work": 4.646590445259e-17,
+        "inventory_change": 9.619227533062091e-9,
+        "energy_error": 6.031978295793721e-24,
+        "gauss_error": 2.1725287353881586e-19,
+        "density_error": 7.820930412752057e-23,
+        "relative_energy": 0.000007880755810373806,
+        "thermo_balance": 4.934628370753455e-24
+      },
+      "pressure_off": {
+        "steps": 8,
+        "checks": 58,
+        "all_reported_changes_zero": true
+      },
+      "negative_stiffness_rejected": true
+    },
+    {
+      "lmax": 3,
+      "field_states": 345,
+      "weak_modes": 30,
+      "pressure_on": {
+        "steps": 8,
+        "checks": 58,
+        "history_relative_error": 1.2512625461414132e-16,
+        "thermo_work": 4.62405287803447e-17,
+        "inventory_change": 9.5729228185418e-9,
+        "energy_error": 9.830491773231041e-24,
+        "gauss_error": 2.6247800154844253e-19,
+        "density_error": 9.028701502615913e-23,
+        "relative_energy": 0.000006417782228753775,
+        "thermo_balance": 5.354845218122943e-24
+      },
+      "pressure_off": {
+        "steps": 8,
+        "checks": 58,
+        "all_reported_changes_zero": true
+      },
+      "negative_stiffness_rejected": true
+    },
+    {
+      "lmax": 5,
+      "field_states": 805,
+      "weak_modes": 70,
+      "pressure_on": {
+        "steps": 8,
+        "checks": 58,
+        "history_relative_error": 1.2512625461414132e-16,
+        "thermo_work": 4.589681851864046e-17,
+        "inventory_change": 9.506258449360599e-9,
+        "energy_error": 5.992696579521136e-24,
+        "gauss_error": 2.961243115601715e-19,
+        "density_error": 7.718666133886507e-23,
+        "relative_energy": 0.0000016494404349609351,
+        "thermo_balance": 4.814364488214927e-24
+      },
+      "pressure_off": {
+        "steps": 8,
+        "checks": 58,
+        "all_reported_changes_zero": true
+      },
+      "negative_stiffness_rejected": true
+    },
+    {
+      "lmax": 3,
+      "field_states": 19792,
+      "weak_modes": 15,
+      "pressure_on": {
+        "steps": 8,
+        "checks": 58,
+        "history_relative_error": 2.3541550595561654e-16,
+        "thermo_work": 4.677521246596914e-17,
+        "inventory_change": 9.688728524541517e-9,
+        "energy_error": 9.731629480976655e-24,
+        "gauss_error": 1.610510025224682e-19,
+        "density_error": 7.400171688918185e-23,
+        "relative_energy": 0.000012715322062368386,
+        "thermo_balance": 8.010476110612198e-24
+      },
+      "pressure_off": {
+        "steps": 8,
+        "checks": 58,
+        "all_reported_changes_zero": true
+      },
+      "negative_stiffness_rejected": true
+    }
+  ],
+  "limits": [
+    "Manufactured quadratic density potential and fixed positive stiffness; separate from advected thermal pool, no physical EOS, entropy transport, pressure tensor, reaction law or calibrated material.",
+    "Source-free initially stationary matched inventory/thermal controls; enabling potential changes total initial stored energy, so not matched complete energy state or evidence of enhanced receiving.",
+    "All 5 pressure-off controls remain stationary; 5 negative stiffness controls rejected. Small inventory transfers relative to stored counts, raw relative energy up to 1.272e-5; mixed tolerances diagnostic, not rigorous interval bounds.",
+    "43 cached P0.28 paths, 19792 field + 189 velocities + 63 auxiliary chemical-potential coordinates when enabled, not fresh quadrature or full charge complex.",
+    "Exact new solver/test blobs; reconstructed earlier donor functions. No CI/full checkout/Agda kernel, no physical actuation, source, useful load or restored net."
+  ],
+  "physical_admission": false
+}

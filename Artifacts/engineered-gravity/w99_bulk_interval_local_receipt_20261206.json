@@ -1,0 +1,7 @@
+{
+  "controls": 6,
+  "actual": null,
+  "scope": "point enclosure of exact finite spline representation and fixed rounded pair constants; no native roundoff, quadrature, integration or continuum enclosure",
+  "source_admission": false,
+  "physical_admission": false
+}

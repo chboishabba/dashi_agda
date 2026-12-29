@@ -188,3 +188,17 @@ round302TransferCoordinateCompilerLevel = machineChecked
 -- coordinate system on the SAME Hamiltonian.
 round302PhysicalTransferEnergyDecayCoordinateLevel : ProofLevel
 round302PhysicalTransferEnergyDecayCoordinateLevel = conditional
+
+
+-- TERMINAL P0 physical-scope audit (2026-12-04):
+-- The historical exact rational coordinate above cannot represent all
+-- real finite energies via exp(-tau E): the real exponential is strictly
+-- positive at finite E and its range is not rational, while the above
+-- right inverse includes ratio zero (and all other rationals).
+-- Keep this for its restricted algebraic comparison scope; do not
+-- instantiate it as an exact full real Hamiltonian spectrum. A rational
+-- upper envelope q in (0,1) is valid without a rational spectral ratio.
+-- The existing selected E1 Gram defect closure and real same-H
+-- spectral projection theorem use that envelope directly, including
+-- continuous spectrum and zero-energy vacuum-orthogonal exclusion.
+-- See Docs/physics/YMClayTerminalSlabSameHCurvature20261204.md.

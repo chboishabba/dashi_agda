@@ -20,7 +20,6 @@ import DASHI.Physics.YangMills.BalabanNormalizedCylinderExpectationLimitExact as
 import DASHI.Physics.YangMills.BalabanLiteralWilsonMarkedLocalizationSourceExact as Marked
 import DASHI.Physics.YangMills.BalabanWilsonMarkedClusterDifferentiationExact as Diff
 import DASHI.Physics.YangMills.BalabanClayT5PhysicalMeasureGramContinuityExact as Gram
-import DASHI.Physics.YangMills.YangMillsRationalAbsoluteCovarianceExtensionRound575Exact as R575
 
 ------------------------------------------------------------------------
 -- YM PROJECTIVE MEREOLOGY BRIDGE

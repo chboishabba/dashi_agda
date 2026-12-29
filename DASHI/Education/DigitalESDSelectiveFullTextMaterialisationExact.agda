@@ -7,6 +7,9 @@ open import Agda.Builtin.Nat using (Nat)
 open import Agda.Builtin.String using (String)
 open import Data.Empty using (⊥)
 
+import Agda.Builtin.List as L
+import Agda.Builtin.Nat as N
+
 import DASHI.Education.DigitalESDTitleAbstractScreeningExact as Screen
 import DASHI.Education.DigitalESDAdaptiveScreeningProgrammeExact as Adaptive
 
@@ -271,3 +274,58 @@ canonicalSparseMaterialisationBoundary =
 sparseMaterialisationReading : String
 sparseMaterialisationReading =
   "Digital-ESD retains the full bibliographic/screening denominator while materialising only a bounded sparse full-text working set. The default state for the corpus is metadata-only. Only authoritative include/probable screening receipts may enter a fetch batch. Each batch must respect item and byte caps plus a storage reserve. Cache registration, parsing and eviction create neither source truth nor SourceAuditAdmission. A working copy is evictable only after a downstream parse/interop receipt exists and exact revision identity remains retained elsewhere."
+
+------------------------------------------------------------------------
+-- Native World ingress: partition the retained missing-full-text demands.
+-- Repository-native refinement of the sparse materialisation owner above.
+-- SLR commit 29826c44d919e2c2e69e30ff9df08f9b27488548 retains the exact
+-- replay-quotiented rows; the route-ready predicate denotes supplied
+-- resolution, not permission, source truth or evidential payment.
+------------------------------------------------------------------------
+
+record NativeIngressSplit (A : Set) : Set where
+  constructor native-ingress-split
+  field
+    readyRows : L.List A
+    pendingRows : L.List A
+
+open NativeIngressSplit public
+
+nativeIngressPartition : {A : Set} →
+  (A → Bool) → L.List A → NativeIngressSplit A
+nativeIngressPartition decide L.[] = native-ingress-split L.[] L.[]
+nativeIngressPartition decide (x L.∷ xs)
+  with decide x | nativeIngressPartition decide xs
+... | true  | native-ingress-split rs ps =
+  native-ingress-split (x L.∷ rs) ps
+... | false | native-ingress-split rs ps =
+  native-ingress-split rs (x L.∷ ps)
+
+nativeIngressLength : {A : Set} → L.List A → Nat
+nativeIngressLength L.[] = N.zero
+nativeIngressLength (_ L.∷ xs) = N.suc (nativeIngressLength xs)
+
+nativeIngressAddSuc : (m n : Nat) →
+  N._+_ m (N.suc n) ≡ N.suc (N._+_ m n)
+nativeIngressAddSuc N.zero n = refl
+nativeIngressAddSuc (N.suc m) n rewrite nativeIngressAddSuc m n = refl
+
+nativeIngressConservation : {A : Set} →
+  (decide : A → Bool) → (xs : L.List A) →
+  N._+_ (nativeIngressLength (readyRows (nativeIngressPartition decide xs)))
+         (nativeIngressLength (pendingRows (nativeIngressPartition decide xs)))
+  ≡ nativeIngressLength xs
+nativeIngressConservation decide L.[] = refl
+nativeIngressConservation decide (x L.∷ xs)
+  with decide x | nativeIngressPartition decide xs
+     | nativeIngressConservation decide xs
+... | true | native-ingress-split rs ps | eq rewrite eq = refl
+... | false | native-ingress-split rs ps | eq
+  rewrite nativeIngressAddSuc (nativeIngressLength rs) (nativeIngressLength ps)
+        | eq = refl
+
+nativeFullTextIngress :
+  (FullTextRetrievalResidualReceipt → Bool) →
+  L.List FullTextRetrievalResidualReceipt →
+  NativeIngressSplit FullTextRetrievalResidualReceipt
+nativeFullTextIngress = nativeIngressPartition

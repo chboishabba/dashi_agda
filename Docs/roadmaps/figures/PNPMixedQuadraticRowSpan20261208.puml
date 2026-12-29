@@ -1,0 +1,37 @@
+@startuml
+title PNP — exact collective affine and mixed signed acquisition
+skinparam monochrome true
+start
+:Normalize original balanced F3 rows;
+repeat
+  :Eliminate quadratic coefficient columns;
+  if (Nonzero constant consequence?) then (yes)
+    :Emit and independently replay source row combination;
+    stop
+  endif
+  :Extract affine pivot equations and their source combinations;
+  :Substitute exact affine section into original rows;
+repeat while (Positive affine rank?) is (yes)
+:Retain square-aligned rows as exact signed demands;
+:Find and verify common isotropic space of other rows;
+if (Coarse chart admitted?) then (yes)
+  repeat
+    :Solve general rows on the chosen coarse fibre;
+    :Pull signed demands back to its actual free coordinates;
+    :Intersect unary masks and delegate coupled signed demands;
+    if (Witness?) then (yes)
+      :Reverse all fibre and affine sections;
+      :Replay original polynomial source;
+      stop
+    endif
+  repeat while (More admitted coarse tuples?) is (yes)
+  if (Any unresolved fibre?) then (yes)
+    :UNKNOWN;
+  else (no)
+    :EMPTY;
+  endif
+else (no)
+  :UNKNOWN;
+endif
+stop
+@enduml

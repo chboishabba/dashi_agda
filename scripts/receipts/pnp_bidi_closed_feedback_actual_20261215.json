@@ -1,0 +1,163 @@
+{
+  "seed": 370,
+  "fingerprint": 2953556593,
+  "scope": "Fixed prior verified inventory, 16 maximum endpoint feedback calls; node caps not equal machine work; no generator labels.",
+  "prior": {
+    "status": "UNKNOWN",
+    "T": {
+      "nodes": 6000,
+      "choices": 1212209,
+      "proofEdges": 39480,
+      "guards": 5546,
+      "exactHits": 0,
+      "guardHits": 0,
+      "guardChecks": 0,
+      "guardWords": 271280,
+      "maxDepth": 49,
+      "cap": 6000,
+      "depth": 64,
+      "imported": 0,
+      "importEdges": 0,
+      "eligibleImported": 0,
+      "importHits": 0,
+      "backjumps": 418,
+      "meetCalls": 669,
+      "meetNodes": 18000,
+      "meetScans": 12077451,
+      "meetEdges": 141003,
+      "meetRefusals": 611,
+      "meetWitnesses": 0,
+      "hitDP": 643408,
+      "hitRowsSaved": 1437,
+      "meetHitDP": 3472594,
+      "meetHitRowsSaved": 7075,
+      "weldCalls": 0,
+      "weldNodes": 0,
+      "weldRefusals": 0,
+      "weldWitnesses": 0,
+      "weldCuts": 0,
+      "weldChecks": 0,
+      "weldScans": 0
+    },
+    "replay": {
+      "guards": 5546,
+      "edges": 140883
+    }
+  },
+  "feedback": {
+    "status": "UNKNOWN",
+    "T": {
+      "nodes": 2000,
+      "choices": 421937,
+      "proofEdges": 14304,
+      "guards": 1804,
+      "exactHits": 6,
+      "guardHits": 0,
+      "guardChecks": 0,
+      "guardWords": 75081,
+      "maxDepth": 48,
+      "cap": 2000,
+      "depth": 64,
+      "imported": 5546,
+      "importEdges": 140883,
+      "eligibleImported": 5546,
+      "importHits": 6,
+      "backjumps": 160,
+      "meetCalls": 0,
+      "meetNodes": 0,
+      "meetScans": 0,
+      "meetEdges": 0,
+      "meetRefusals": 0,
+      "meetWitnesses": 0,
+      "hitDP": 283648,
+      "hitRowsSaved": 554,
+      "meetHitDP": 0,
+      "meetHitRowsSaved": 0,
+      "weldCalls": 16,
+      "weldNodes": 168,
+      "weldRefusals": 16,
+      "weldWitnesses": 0,
+      "weldCuts": 179,
+      "weldChecks": 168,
+      "weldScans": 132899
+    },
+    "replay": {
+      "guards": 7350,
+      "edges": 155534
+    }
+  },
+  "endpoint": {
+    "status": "UNKNOWN",
+    "T": {
+      "nodes": 12000,
+      "rowScans": 888177,
+      "guardChecks": 0,
+      "supportChecks": 0,
+      "guardDeleted": 0,
+      "guardRefusals": 0,
+      "empty": 1364,
+      "branches": 10196,
+      "maxDepth": 54,
+      "unit": 9059,
+      "escapeScans": 1748644,
+      "escapeSupportChecks": 5469881,
+      "escapeRowChecks": 13414353,
+      "escapeDeleted": 4490,
+      "escapeRefusals": 88,
+      "escapePasses": 13709,
+      "escapeSplits": 352,
+      "escapeSplitBranches": 698
+    },
+    "compiled": {
+      "imported": 7350,
+      "fullDepth": 7350,
+      "impossible": 0,
+      "duplicates": 1232,
+      "subsumedSupports": 15648,
+      "supports": 233166,
+      "incidences": 1078144
+    },
+    "replay": {
+      "checks": 12001,
+      "cuts": 4490
+    }
+  },
+  "strict": {
+    "n": 9,
+    "columns": 52,
+    "guard": {
+      "pos": "6",
+      "neg": "1"
+    },
+    "domains": [
+      15,
+      15
+    ],
+    "status": "WITNESS",
+    "T": {
+      "nodes": 5,
+      "rowScans": 27,
+      "guardChecks": 0,
+      "supportChecks": 0,
+      "guardDeleted": 0,
+      "guardRefusals": 0,
+      "empty": 0,
+      "branches": 3,
+      "maxDepth": 3,
+      "unit": 2,
+      "escapeScans": 4,
+      "escapeSupportChecks": 5,
+      "escapeRowChecks": 14,
+      "escapeDeleted": 0,
+      "escapeRefusals": 0,
+      "escapePasses": 4,
+      "escapeSplits": 1,
+      "escapeSplitBranches": 1
+    },
+    "replay": {
+      "checks": 5,
+      "cuts": 0
+    },
+    "tamperRejected": true
+  }
+}

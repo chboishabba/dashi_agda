@@ -1,0 +1,299 @@
+{
+  "ref": "34fab0ceb19f8b54810c5575670048c225342180",
+  "scope": "optional extra mandatory-owner filter, same separate 2M logical caps; compare original release receipt; no default",
+  "stats": {
+    "tests": 300,
+    "caps": 300,
+    "positive": 56
+  },
+  "results": [
+    {
+      "seed": 369,
+      "runs": [
+        {
+          "L": 6,
+          "work": 201082,
+          "complete": 5,
+          "unknown": 0,
+          "witness": null,
+          "records": [
+            {
+              "i": 0,
+              "status": "SCOPED_REFUSED",
+              "chosen": null,
+              "work": 38530,
+              "nodes": 539,
+              "checks": 9753,
+              "pruned": 461
+            },
+            {
+              "i": 1,
+              "status": "SCOPED_REFUSED",
+              "chosen": null,
+              "work": 42476,
+              "nodes": 614,
+              "checks": 10802,
+              "pruned": 525
+            },
+            {
+              "i": 2,
+              "status": "SCOPED_REFUSED",
+              "chosen": null,
+              "work": 42253,
+              "nodes": 581,
+              "checks": 10882,
+              "pruned": 494
+            },
+            {
+              "i": 3,
+              "status": "SCOPED_REFUSED",
+              "chosen": null,
+              "work": 38666,
+              "nodes": 539,
+              "checks": 9786,
+              "pruned": 457
+            },
+            {
+              "i": 4,
+              "status": "SCOPED_REFUSED",
+              "chosen": null,
+              "work": 39157,
+              "nodes": 547,
+              "checks": 9934,
+              "pruned": 466
+            }
+          ]
+        },
+        {
+          "L": 8,
+          "work": 1683621,
+          "complete": 5,
+          "unknown": 0,
+          "witness": null,
+          "records": [
+            {
+              "i": 0,
+              "status": "SCOPED_REFUSED",
+              "chosen": null,
+              "work": 328344,
+              "nodes": 3960,
+              "checks": 90248,
+              "pruned": 3338
+            },
+            {
+              "i": 1,
+              "status": "SCOPED_REFUSED",
+              "chosen": null,
+              "work": 363363,
+              "nodes": 4492,
+              "checks": 99835,
+              "pruned": 3786
+            },
+            {
+              "i": 2,
+              "status": "SCOPED_REFUSED",
+              "chosen": null,
+              "work": 340474,
+              "nodes": 4022,
+              "checks": 94194,
+              "pruned": 3384
+            },
+            {
+              "i": 3,
+              "status": "SCOPED_REFUSED",
+              "chosen": null,
+              "work": 328801,
+              "nodes": 3959,
+              "checks": 90367,
+              "pruned": 3330
+            },
+            {
+              "i": 4,
+              "status": "SCOPED_REFUSED",
+              "chosen": null,
+              "work": 322639,
+              "nodes": 3862,
+              "checks": 89028,
+              "pruned": 3252
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 370,
+      "runs": [
+        {
+          "L": 6,
+          "work": 448676,
+          "complete": 11,
+          "unknown": 0,
+          "witness": null,
+          "records": [
+            {
+              "i": 0,
+              "status": "SCOPED_REFUSED",
+              "chosen": null,
+              "work": 43216,
+              "nodes": 618,
+              "checks": 11047,
+              "pruned": 527
+            },
+            {
+              "i": 1,
+              "status": "SCOPED_REFUSED",
+              "chosen": null,
+              "work": 40418,
+              "nodes": 557,
+              "checks": 10374,
+              "pruned": 476
+            },
+            {
+              "i": 2,
+              "status": "SCOPED_REFUSED",
+              "chosen": null,
+              "work": 37799,
+              "nodes": 518,
+              "checks": 9519,
+              "pruned": 440
+            },
+            {
+              "i": 3,
+              "status": "SCOPED_REFUSED",
+              "chosen": null,
+              "work": 46570,
+              "nodes": 691,
+              "checks": 12001,
+              "pruned": 588
+            },
+            {
+              "i": 4,
+              "status": "SCOPED_REFUSED",
+              "chosen": null,
+              "work": 37872,
+              "nodes": 528,
+              "checks": 9581,
+              "pruned": 451
+            },
+            {
+              "i": 5,
+              "status": "SCOPED_REFUSED",
+              "chosen": null,
+              "work": 38955,
+              "nodes": 535,
+              "checks": 9885,
+              "pruned": 456
+            },
+            {
+              "i": 6,
+              "status": "SCOPED_REFUSED",
+              "chosen": null,
+              "work": 37428,
+              "nodes": 522,
+              "checks": 9351,
+              "pruned": 446
+            },
+            {
+              "i": 7,
+              "status": "SCOPED_REFUSED",
+              "chosen": null,
+              "work": 46625,
+              "nodes": 708,
+              "checks": 11961,
+              "pruned": 606
+            },
+            {
+              "i": 8,
+              "status": "SCOPED_REFUSED",
+              "chosen": null,
+              "work": 40999,
+              "nodes": 577,
+              "checks": 10458,
+              "pruned": 492
+            },
+            {
+              "i": 9,
+              "status": "SCOPED_REFUSED",
+              "chosen": null,
+              "work": 39802,
+              "nodes": 573,
+              "checks": 9972,
+              "pruned": 489
+            },
+            {
+              "i": 10,
+              "status": "SCOPED_REFUSED",
+              "chosen": null,
+              "work": 38992,
+              "nodes": 541,
+              "checks": 9785,
+              "pruned": 461
+            }
+          ]
+        },
+        {
+          "L": 8,
+          "work": 2000000,
+          "complete": 5,
+          "unknown": 1,
+          "witness": null,
+          "records": [
+            {
+              "i": 0,
+              "status": "SCOPED_REFUSED",
+              "chosen": null,
+              "work": 371394,
+              "nodes": 4528,
+              "checks": 102537,
+              "pruned": 3809
+            },
+            {
+              "i": 1,
+              "status": "SCOPED_REFUSED",
+              "chosen": null,
+              "work": 351113,
+              "nodes": 4232,
+              "checks": 97604,
+              "pruned": 3565
+            },
+            {
+              "i": 2,
+              "status": "SCOPED_REFUSED",
+              "chosen": null,
+              "work": 325384,
+              "nodes": 3957,
+              "checks": 89385,
+              "pruned": 3328
+            },
+            {
+              "i": 3,
+              "status": "SCOPED_REFUSED",
+              "chosen": null,
+              "work": 389734,
+              "nodes": 4897,
+              "checks": 107687,
+              "pruned": 4118
+            },
+            {
+              "i": 4,
+              "status": "SCOPED_REFUSED",
+              "chosen": null,
+              "work": 322455,
+              "nodes": 3887,
+              "checks": 88942,
+              "pruned": 3281
+            },
+            {
+              "i": 5,
+              "status": "UNKNOWN",
+              "work": 239920,
+              "nodes": 2911,
+              "checks": 65645,
+              "pruned": 2449
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

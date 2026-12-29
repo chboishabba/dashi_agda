@@ -1,0 +1,18 @@
+#version 450
+// Sum exact 96-bit partials in each coefficient, exclusive output owner.
+// Host checks coefficient*tiles and buffer bounds. Flag overflow/refusal.
+layout(local_size_x=64) in;
+layout(std430,set=0,binding=0) readonly buffer In { uvec4 partial[]; };
+layout(std430,set=0,binding=1) writeonly buffer Out { uvec4 coefficient[]; };
+layout(push_constant) uniform PC { uint n; uint tiles; } pc;
+void main(){
+ uint k=gl_GlobalInvocationID.x;if(k>=pc.n)return;
+ uint lo=0u,mid=0u,hi=0u,bad=0u;
+ for(uint t=0u;t<pc.tiles;++t){
+  uvec4 x=partial[k*pc.tiles+t];uint c0,c1,c2,c3,c4;
+  lo=uaddCarry(lo,x.x,c0);mid=uaddCarry(mid,x.y,c1);mid=uaddCarry(mid,c0,c2);
+  hi=uaddCarry(hi,x.z,c3);hi=uaddCarry(hi,c1+c2,c4);
+  bad|=x.w|c3|c4|uint(x.z>=256u);
+ }
+ coefficient[k]=uvec4(lo,mid,hi,bad);
+}

@@ -74,7 +74,7 @@ def test_adversarial_field_suite_emits_declared_receipts(tmp_path: Path) -> None
         "binary_hemisphere",
         "band_limited_mix",
     }
-    assert sum(payload["winner_histogram"].values()) == len(fields)
+    assert payload["winner_histogram"] == {}
 
     for result in fields.values():
         candidates = {c["method"]: c for c in result["candidates"]}
@@ -87,12 +87,13 @@ def test_adversarial_field_suite_emits_declared_receipts(tmp_path: Path) -> None
             "healpix",
             "xatlas",
         }.issubset(candidates)
-        assert result["winner"] in candidates
-        assert candidates["bt369"]["measured"] is True
-        assert candidates["equal_area"]["measured"] is True
-        assert candidates["equirect"]["measured"] is True
-        assert candidates["cubed_sphere"]["measured"] is True
-        assert candidates["octahedral"]["measured"] is True
+        assert result["winner"] is None
+        assert result["prototype_score_leader"] in candidates
+        assert candidates["bt369"]["measured"] is False
+        assert candidates["equal_area"]["measured"] is False
+        assert candidates["equirect"]["measured"] is False
+        assert candidates["cubed_sphere"]["measured"] is False
+        assert candidates["octahedral"]["measured"] is False
         assert candidates["xatlas"]["measured"] is False
         assert candidates["xatlas"]["severity"] == 2
         assert (
@@ -108,17 +109,18 @@ def test_bt369_receipt_carries_adaptive_369_certificate(tmp_path: Path) -> None:
     bt369 = candidates["bt369"]
 
     assert bt369["available"] is True
-    assert bt369["severity"] == 0
+    assert bt369["severity"] == 2
     assert bt369["metrics"]["foldover_count"] == 0
     assert bt369["certificate"]["prototype"] is True
     assert "trit_histogram" in bt369["certificate"]
     assert "depth_histogram" in bt369["certificate"]
     assert bt369["certificate"]["seam_braid_tokens"] >= 1
-    assert bt369["claim_boundary"]["best_declared_candidate_only"] is True
+    assert bt369["claim_boundary"]["best_declared_candidate_only"] is False
+    assert bt369["claim_boundary"]["prototype_score_only"] is True
     assert bt369["claim_boundary"]["seameinit_production_promotion"] is False
 
 
-def test_healpix_is_measured_only_when_optional_dependency_imports(
+def test_healpix_prototype_is_available_only_when_optional_dependency_imports(
     tmp_path: Path,
 ) -> None:
     payload = run_benchmark(tmp_path)
@@ -126,7 +128,7 @@ def test_healpix_is_measured_only_when_optional_dependency_imports(
     healpix = {c["method"]: c for c in first["candidates"]}["healpix"]
 
     if healpix["available"]:
-        assert healpix["measured"] is True
+        assert healpix["measured"] is False
         assert healpix["metrics"]["area_residual"] == 0.0
         assert healpix["certificate"]["carrier"] == "equal_area_hierarchical_pixels"
     else:

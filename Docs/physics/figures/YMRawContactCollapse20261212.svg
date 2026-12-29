@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="630" viewBox="0 0 1000 630" role="img" aria-labelledby="title desc">
+<title id="title">Why a global raw replica exchange loses physical information</title>
+<desc id="desc">A gauge rotation at a corner cancels from an original plaquette, but remains in a plaquette with horizontal links taken from a different replica. Many disjoint mixed plaquettes make the boundary overlap exponentially small.</desc>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="#12766d"/></marker><marker id="b" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="#b45309"/></marker></defs>
+<rect width="1000" height="630" rx="12" fill="#fff"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#152b36">
+<text x="32" y="40" font-size="24" font-weight="700">Raw replica exchange: a gauge-alignment obstruction</text>
+<text x="32" y="68" font-size="14">Actual Wilson boundary, two independent replicas, one orientation exchanged</text>
+<rect x="32" y="90" width="448" height="242" rx="10" fill="#f3f7f8" stroke="#c6d4da"/><rect x="500" y="90" width="468" height="242" rx="10" fill="#f3f7f8" stroke="#c6d4da"/>
+<text x="50" y="118" font-size="17" font-weight="700">1. Original gauge-invariant loop</text>
+<text x="518" y="118" font-size="17" font-weight="700">2. Mixed replica loop</text>
+<g stroke="#12766d" stroke-width="5" fill="none" marker-end="url(#a)"><path d="M94 260H221"/><path d="M233 260V155"/><path d="M233 145H106"/><path d="M94 145V248"/></g>
+<g stroke="#12766d" stroke-width="5" fill="none" marker-end="url(#a)"><path d="M562 145V248"/><path d="M701 260V155"/></g>
+<g stroke="#b45309" stroke-width="5" fill="none" marker-end="url(#b)"><path d="M562 260H689"/><path d="M701 145H574"/></g>
+<g fill="#152b36"><circle cx="94" cy="260" r="8"/><circle cx="233" cy="260" r="5"/><circle cx="233" cy="145" r="5"/><circle cx="94" cy="145" r="5"/><circle cx="562" cy="260" r="8"/><circle cx="701" cy="260" r="5"/><circle cx="701" cy="145" r="5"/><circle cx="562" cy="145" r="5"/></g>
+<text x="50" y="282" font-size="15" font-weight="700">h</text><text x="518" y="282" font-size="15" font-weight="700">h</text>
+<text x="110" y="282" font-size="12" fill="#12766d">h U</text><text x="50" y="206" font-size="12" fill="#12766d">U⁻¹ h⁻¹</text><text x="578" y="282" font-size="12" fill="#b45309">V (no h)</text><text x="518" y="206" font-size="12" fill="#12766d">U⁻¹ h⁻¹</text>
+<text x="259" y="165" font-size="15" font-weight="700">h P h⁻¹</text><text x="259" y="191" font-size="13">Trace unchanged.</text><text x="259" y="214" font-size="13">Low action remains</text><text x="259" y="234" font-size="13">low action.</text>
+<text x="727" y="165" font-size="15" font-weight="700">A h⁻¹ B</text><text x="727" y="191" font-size="13">One unmatched rotation.</text><text x="727" y="214" font-size="13">Haar h makes the</text><text x="727" y="234" font-size="13">mixed holonomy Haar.</text>
+<path d="M52 308H76" stroke="#12766d" stroke-width="4"/><text x="84" y="312" font-size="12">Replica U</text><path d="M174 308H198" stroke="#b45309" stroke-width="4"/><text x="206" y="312" font-size="12">Replica V</text>
+<text x="520" y="312" font-size="12">Disjoint corners give independent mixed holonomies.</text>
+<text x="32" y="370" font-size="18" font-weight="700">3. The complete raw overlap collapses with boundary size</text>
+<text x="32" y="395" font-size="13">For SU(2), μ = 1. At sufficiently strong spatial coupling, affinity ≤ e^(−n/32) + e^(−n/2).</text>
+<g stroke="#b5c4cb" stroke-width="1"><path d="M100 419H620M100 459H620M100 499H620M100 539H620M100 579H620"/></g>
+<path d="M100 419V579H620" fill="none" stroke="#152b36" stroke-width="1.5"/>
+<g font-size="12" text-anchor="end"><text x="90" y="423">1</text><text x="90" y="463">10⁻²</text><text x="90" y="503">10⁻⁴</text><text x="90" y="543">10⁻⁶</text><text x="90" y="583">10⁻⁸</text></g>
+<g font-size="12" text-anchor="middle"><text x="100" y="598">0</text><text x="230" y="598">128</text><text x="360" y="598">256</text><text x="490" y="598">384</text><text x="620" y="598">512</text></g>
+<polyline points="100.00,419.00 108.13,420.97 116.25,423.34 124.38,425.51 132.50,427.69 140.63,429.86 148.75,432.03 156.88,434.20 165.00,436.37 173.13,438.54 181.25,440.71 189.38,442.89 197.50,445.06 205.63,447.23 213.75,449.40 221.88,451.57 230.00,453.74 238.13,455.92 246.25,458.09 254.38,460.26 262.50,462.43 270.63,464.60 278.75,466.77 286.88,468.94 295.00,471.12 303.13,473.29 311.25,475.46 319.38,477.63 327.50,479.80 335.63,481.97 343.75,484.14 351.88,486.32 360.00,488.49 368.13,490.66 376.25,492.83 384.38,495.00 392.50,497.17 400.63,499.34 408.75,501.52 416.88,503.69 425.00,505.86 433.13,508.03 441.25,510.20 449.38,512.37 457.50,514.54 465.63,516.72 473.75,518.89 481.88,521.06 490.00,523.23 498.13,525.40 506.25,527.57 514.38,529.75 522.50,531.92 530.63,534.09 538.75,536.26 546.88,538.43 555.00,540.60 563.13,542.77 571.25,544.95 579.38,547.12 587.50,549.29 595.63,551.46 603.75,553.63 611.88,555.80 620.00,557.97" fill="none" stroke="#12766d" stroke-width="3"/>
+<text x="360" y="618" font-size="13" text-anchor="middle">n = vertex-disjoint boundary plaquettes (bound capped at 1)</text>
+<rect x="655" y="418" width="313" height="165" rx="10" fill="#f3f7f8" stroke="#c6d4da"/>
+<text x="673" y="444" font-size="15" font-weight="700">Physical consequence</text><text x="673" y="469" font-size="13">The weighted three-way contact</text><text x="673" y="490" font-size="13">vanishes in the mesh-first limit.</text><text x="673" y="521" font-size="13">This is a defect of the raw chart,</text><text x="673" y="542" font-size="13">not disappearance of the physical</text><text x="673" y="563" font-size="13">neutral interaction or a mass gap.</text>
+</g></svg>

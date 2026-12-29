@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="740" viewBox="0 0 1000 740" role="img" aria-labelledby="title desc">
+<title id="title">Overlapping Wilson column sweeps preserve separated correlations</title><desc id="desc">Repeated conditional averages on the same original measure expand a time window logarithmically per step. A positive physical mass and slow auxiliary Gibbs updates can coexist.</desc>
+<rect width="1000" height="740" fill="#f8fafc"/><g font-family="DejaVu Sans, sans-serif" fill="#172b3a">
+<text x="45" y="48" font-size="27" font-weight="bold">Original-law sweeps: two different clocks</text>
+<text x="45" y="78" font-size="15">TG161 • The original physical transfer is never replaced by the Gibbs update operator.</text>
+<rect x="40" y="104" width="920" height="260" rx="12" fill="white" stroke="#cbd5e1"/>
+<text x="65" y="140" font-size="19" font-weight="bold">1. Reopen overlapping column families on the same history</text>
+<g stroke="#d1dbe3" stroke-width="2"><path d="M90 180H915 M90 215H915 M90 250H915"/></g>
+<rect x="130" y="166" width="80" height="100" rx="6" fill="#c7e6e2" stroke="#187f78"/><rect x="115" y="159" width="215" height="114" rx="8" fill="none" stroke="#187f78" stroke-width="2" stroke-dasharray="8 5"/><rect x="95" y="152" width="355" height="128" rx="8" fill="none" stroke="#187f78" stroke-width="2"/>
+<rect x="790" y="166" width="100" height="100" rx="6" fill="#dce3fa" stroke="#5165a1"/>
+<text x="170" y="222" text-anchor="middle" font-size="24" font-weight="bold">F</text><text x="840" y="222" text-anchor="middle" font-size="24" font-weight="bold">G</text>
+<path d="M455 293H785" stroke="#a35b24" stroke-width="2"/><path d="M455 286V300 M785 286V300" stroke="#a35b24" stroke-width="2"/>
+<text x="620" y="319" text-anchor="middle" font-size="15" fill="#8a4a1b">Remaining physical blank arc</text>
+<text x="65" y="345" font-size="14">Each step expands the mark window by r lattice steps; keep both periodic blank arcs positive.</text>
+<rect x="40" y="385" width="920" height="315" rx="12" fill="white" stroke="#cbd5e1"/>
+<text x="65" y="420" font-size="19" font-weight="bold">2. A physical gap is not a Gibbs sweep gap</text>
+<text x="65" y="449" font-size="15">Exact massive Gaussian comparator: three spatial dimensions, physical mass m = 1.5.</text>
+<text x="68" y="485" font-size="14" fill="#187f78" font-weight="bold">Physical energy E(a) = 2 asinh(am/2)/a</text>
+<text x="68" y="510" font-size="14" fill="#a35b24" font-weight="bold">Auxiliary uniform-mode loss = a²m² / (2(6 + a²m²))</text>
+<g stroke="#d1dbe3" stroke-width="1"><path d="M350 650H915 M350 600H915 M350 550H915"/><path d="M350 535V650"/></g>
+<g font-size="12" fill="#526579"><text x="340" y="654" text-anchor="end">0</text><text x="340" y="604" text-anchor="end">0.75</text><text x="340" y="554" text-anchor="end">1.5</text><text x="350" y="670" text-anchor="middle">a → 0</text><text x="915" y="670" text-anchor="middle">a = 1</text></g>
+<path d="M350 550 L406 550.1 L463 550.4 L519 550.8 L576 551.4 L632 552.2 L689 553.1 L745 554.3 L802 555.5 L858 557 L915 558.4" stroke="#187f78" stroke-width="3" fill="none"/>
+<path d="M350 650 L406 649.9 L463 649.5 L519 648.9 L576 648.1 L632 647.1 L689 646 L745 644.8 L802 643.5 L858 642.2 L915 640.9" stroke="#a35b24" stroke-width="3" fill="none"/>
+<text x="65" y="560" font-size="14">Physical energy</text><text x="65" y="583" font-size="14" fill="#187f78" font-weight="bold">approaches 1.5</text><text x="65" y="621" font-size="14">Sweep loss</text><text x="65" y="644" font-size="14" fill="#a35b24" font-weight="bold">approaches zero</text>
+<text x="45" y="724" font-size="13" fill="#526579">The second panel is an analytical comparator, not measured Wilson spectra.</text>
+</g></svg>

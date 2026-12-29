@@ -1,0 +1,13 @@
+{
+  "sources": 300,
+  "subsets": 9015296,
+  "queries": 600,
+  "external": 3543,
+  "units": 74,
+  "conflicts": 17,
+  "leafProofs": 106,
+  "globalChecks": 261,
+  "cubes": 36,
+  "dependencyCertificates": 44,
+  "tamper": 1
+}

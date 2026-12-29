@@ -1,0 +1,183 @@
+{
+  "status": "PARTIAL_LOCAL_EXECUTION_FOLLOWUP",
+  "tested_head": "cbe9a1db17eb426a957bceebb3f33943318a904a",
+  "prior_receipt_head": "4e440d32801fb9ebfa01b04ca20cbd273717be38",
+  "head_difference": "One intervening commit modified only evidence JSON and roadmap; no executable source changes.",
+  "runtime": {
+    "python": "3.13.5",
+    "numpy": "2.3.5",
+    "sympy": "1.14.0",
+    "scipy": "1.17.0",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "timeout_seconds_per_invocation": 90
+  },
+  "method": "Actual local subprocess execution in isolated CPU container; no CI or user workstation. Connector source text transferred. Exact files checked with git hash-object; extracted executable bodies matched connector-derived character lengths and unsigned rolling32 checksum h=31*h+codepoint mod 2^32. SHA256 records actual local bytes. Extraction removes comments/docstrings/blank lines and omits unrelated imports/functions; not full import-tree or cryptographic identity verification for extracts. This run is separately recorded; do not add its fixture counts to prior receipt.",
+  "exact": [
+    {
+      "path": "scripts/solar_earth_mhd_boundary_work.py",
+      "blob": "a94cdc4615b7e2c14d2257ae4766bd7bd62eabf9",
+      "local_sha256": "77fe3e365e464ca2590a74f81244f560344f42493ce80d43b575d013310807e8",
+      "args": [],
+      "exit": 0,
+      "groups": 1,
+      "stdout": "PASS signed total MHD face work, disjoint matter and EM terms"
+    },
+    {
+      "path": "scripts/solar_earth_frozen_receiver_accuracy.py",
+      "blob": "3266f6ce1d2a8568d580c5a5d0a76b41e376a95b",
+      "local_sha256": "13a513c155f95735b36815c31b4aa6c1a881c178197946cb9f380c8e6d5a7fdf",
+      "args": [],
+      "exit": 0,
+      "groups": 1,
+      "stdout": "",
+      "scope": "fixture() with no --work; historical two-case replay not executed"
+    },
+    {
+      "path": "scripts/solar_earth_event_observation_join.py",
+      "blob": "8bdf50288d96d00bf35616b2eacf6cbaee8055d9",
+      "local_sha256": "2f36f3a7f120a53bfcbcd3e32ec57266297bec51904b51496f3a4a924450a4ac",
+      "args": [
+        "--fixture"
+      ],
+      "exit": 0,
+      "groups": 1,
+      "stdout": "PASS archive format, signed fill, event support and overlap controls"
+    }
+  ],
+  "extracted": [
+    {
+      "path": "scripts/solar_earth_observation_certificate.py",
+      "blob": "2711cc30c56a950872300ee41bf15706a50f967b",
+      "length": 13674,
+      "rolling32": "f9b8b2c4",
+      "local_sha256": "d2c9b69ee2d1175ffcd30e3d8f3a98d6fd80f0d78444eea4dd9a9b49f7273518",
+      "exit": 0,
+      "groups": 5,
+      "stdout": [
+        "PASS signed partial covariance certificate, trace and hidden residual controls",
+        "PASS signed flux objective, missing phase, scale residual and direct observation controls",
+        "PASS signed wind exchange, mixed-scale cancellation and missing-moment controls",
+        "PASS signed terminal moments, missing cross moment and current-only dissipation controls",
+        "PASS signed source effort partition, identical terminal observation and unpaid attribution controls"
+      ]
+    },
+    {
+      "path": "scripts/solar_earth_source_history_budget.py",
+      "blob": "2a94d3bd35339964602f291b618b8c0f722549d6",
+      "length": 8820,
+      "rolling32": "81da456f",
+      "local_sha256": "9b0285f557cb649d1c36bf33886918693c155bc6644a7e5836e4224772fb0dbb",
+      "exit": 0,
+      "groups": 2,
+      "stdout": [
+        "PASS exact covariance and net history arithmetic controls",
+        "PASS indexed source/material work, paired covariance and missing-clock controls"
+      ]
+    },
+    {
+      "path": "scripts/solar_earth_joint_feasibility_gate.py",
+      "blob": "1423a191a6feefc245993a933384c04f3e1c9dbd",
+      "extracts": [
+        {
+          "length": 21561,
+          "rolling32": "cfab1a3a",
+          "local_sha256": "d5038a6f0da22f656c67a25ff7afd886fba89ac5c04791c9dfdcaac0da6734b9",
+          "scope": "q through boundary_outer, UNCERTAINTY_AXES through joint_uncertainty_fixture, indexed source-history imports through correlated_gate_fixture; external imports and legacy dc fixture omitted"
+        },
+        {
+          "length": 10854,
+          "rolling32": "be9201d1",
+          "local_sha256": "cd0b1273729c5d848ddba596041827666c241fe29fe9502a59cdf52f0f27d370",
+          "scope": "reported_section_partition through partition_fixture, observed_load_work through EOF"
+        }
+      ],
+      "combined_local_sha256": "cbc8c347a19dc079256b5b9b1131a377250d4ad74d116766d61465fac4b50d13",
+      "exit": 0,
+      "groups": 6,
+      "stdout": [
+        "PASS joint correlated world, fixed policy, coverage, passive endpoint and target controls",
+        "PASS correlated history gate, paired cancellation, class funding and return controls",
+        "PASS reported signed partition and missing-boundary controls",
+        "PASS direct observed work, storage debit and incomplete clock controls",
+        "PASS natural contrast, missing confounder and reversed association controls",
+        "PASS direct signed terminal history, missing bin and actual clock controls"
+      ]
+    },
+    {
+      "path": "scripts/solar_earth_joint_receiver_fibre.py",
+      "blob": "46aa25c6723a03a448f68ae37259f42b8c41e228",
+      "length": 5935,
+      "rolling32": "e1304b00",
+      "local_sha256": "313e91f6b41211283175534757afd3c2c0b9bb859e9af2e3d2f32d7b7bcd5714",
+      "exit": 0,
+      "groups": 1,
+      "scope": "effective_source, outer_target, passive_action_certificate through joint_target_fixture, required imports only. Original material_target and passive_history_candidate fixtures not executed.",
+      "stdout": "PASS joint action, trace-negative control and exact outer-certificate fixtures"
+    }
+  ],
+  "dependency_extracts": [
+    {
+      "path": "scripts/solar_earth_common_source_comparison.py",
+      "blob": "88e1b9866454cd0e58453a49455ac691302d8c1f",
+      "functions": [
+        "clean",
+        "psd",
+        "covariance_work"
+      ],
+      "length": 328,
+      "rolling32": "f7a7e093",
+      "local_sha256": "e48d3d93b06b270666a0061a0c65fdc2fc2235b46414b30ede30ec50aad26189"
+    },
+    {
+      "path": "scripts/solar_earth_upstream_receiver_weld.py",
+      "blob": "c5c10b7c15df8c012d5d0d14b07e37dc201b45f9",
+      "functions": [
+        "zero"
+      ],
+      "length": 122,
+      "rolling32": "5960405",
+      "local_sha256": "8260a09007e6e36740fe30d008e4432997ade5558ab245ccb1495682c262913d"
+    },
+    {
+      "path": "scripts/solar_earth_upstream_receiver_weld.py",
+      "blob": "c5c10b7c15df8c012d5d0d14b07e37dc201b45f9",
+      "functions": [
+        "h",
+        "zero",
+        "passive",
+        "split",
+        "target_sheet_fibre"
+      ],
+      "length": 1140,
+      "rolling32": "e326fb73",
+      "local_sha256": "2f007002bdd427d46e3264ab829dd87264fb13208462153dab7f91d8eb21a540"
+    },
+    {
+      "path": "scripts/solar_earth_atmospheric_state_fibre.py",
+      "blob": "997e3deee1b767b5cf4ec4601b777ba510333815",
+      "functions": [
+        "q"
+      ],
+      "length": 121,
+      "rolling32": "7844284b",
+      "local_sha256": "ab2790e21b193a7058ac14da51e737478010caee4781818da363b6ff814dcc75"
+    }
+  ],
+  "summary": {
+    "exact_file_owners_passed": 3,
+    "extracted_owners_exercised": 4,
+    "owners_exercised": 7,
+    "total_p0_runner_owners": 8,
+    "passing_fixture_groups": 17,
+    "failures_in_executed_verified_fixtures": 0,
+    "full_runner_executed": false
+  },
+  "blockers": {
+    "repository_transfer": "raw.githubusercontent.com DNS resolution failed; no full checkout mounted. GitHub connector read succeeded.",
+    "raw_archive": "Executed acquisition invocations, both OMNI hosts and IMAGE failed temporary name resolution; no bytes or event join. Acquisition attempted prior to final whitespace correction of copied file; executable code matched and final exact file fixture passed.",
+    "remaining": "Full dependency import/legacy gate fixture, joint material_target and passive_history_candidate, planetary_history_bounds, frozen historical --work replay, raw event data and Agda kernel (agda unavailable). No physical admission."
+  },
+  "physical_admission": false,
+  "sustained_power_bounds": null,
+  "ci": false
+}

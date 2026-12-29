@@ -1,0 +1,63 @@
+{
+  "sourceHead": "3e5ae7e51ea1e9f509594683b93d16fcaa3e1df5",
+  "implementation": "13de9e47762792599c6ea1bb22a7834154c94cde",
+  "scope": "Code-mode JS executed function bodies; prior original generator shuffle reproduced from inspected source, no planted labels; fixed prior query replay, not adaptive acquisition; logical metering only; no Node checkout or kernel run.",
+  "tests": {
+    "sources": 500,
+    "assignments": 971988,
+    "queries": 2000,
+    "affine": 829,
+    "boolean": 170,
+    "witness": 700,
+    "open": 301,
+    "openUnsat": 211,
+    "globalChecks": 1621,
+    "caps": 2000
+  },
+  "results": [
+    {
+      "seed": 369,
+      "queries": 248,
+      "oldCore": 212,
+      "oldUnknown": 36,
+      "affine": 95,
+      "boolean": 8,
+      "witness": 0,
+      "open": 145,
+      "capped": 0,
+      "oldCoreDirect": 103,
+      "oldUnknownDirect": 0,
+      "oldUnknownWitness": 0,
+      "oldCoreWidth": 3269,
+      "directWidth": 15943,
+      "work": 65301398,
+      "matchedBranchWork": 198572,
+      "matchedDualWork": 8426670,
+      "smaller": 6,
+      "equal": 2,
+      "larger": 95
+    },
+    {
+      "seed": 370,
+      "queries": 230,
+      "oldCore": 191,
+      "oldUnknown": 39,
+      "affine": 76,
+      "boolean": 9,
+      "witness": 0,
+      "open": 145,
+      "capped": 0,
+      "oldCoreDirect": 85,
+      "oldUnknownDirect": 0,
+      "oldUnknownWitness": 0,
+      "oldCoreWidth": 2780,
+      "directWidth": 15400,
+      "work": 81911481,
+      "matchedBranchWork": 131955,
+      "matchedDualWork": 8381038,
+      "smaller": 0,
+      "equal": 0,
+      "larger": 85
+    }
+  ]
+}

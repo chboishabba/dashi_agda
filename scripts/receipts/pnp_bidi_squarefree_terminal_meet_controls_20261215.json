@@ -1,0 +1,28 @@
+{
+  "z": {
+    "sources": 160,
+    "subsets": 492832,
+    "queries": 1440,
+    "positive": 582,
+    "negative": 858,
+    "meetProofs": 262,
+    "states": 2155,
+    "checks": 1521,
+    "tamper": 1,
+    "caps": 160
+  },
+  "regression": {
+    "sources": 180,
+    "queries": 1080,
+    "positive": 414,
+    "negative": 666,
+    "subsets": 460096,
+    "proofs": 460,
+    "cuts": 346,
+    "filterCalls": 15707,
+    "acquired": 110,
+    "refused": 70,
+    "tamper": 1,
+    "caps": 180
+  }
+}

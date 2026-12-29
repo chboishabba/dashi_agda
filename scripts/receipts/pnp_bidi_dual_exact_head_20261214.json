@@ -1,0 +1,49 @@
+{
+  "sourceCommit": "2ffbbbf51f6506772eefddc73ef07eda2b164d08",
+  "certificateReceipt": "pnp_bidi_exterior_dual_20261214.json",
+  "results": [
+    {
+      "seed": 369,
+      "K": 6,
+      "minimumExterior": 7,
+      "work": 532344,
+      "nodes": 880,
+      "bank": 418,
+      "cap": "UNKNOWN"
+    },
+    {
+      "seed": 370,
+      "K": 4,
+      "minimumExterior": 5,
+      "work": 35119,
+      "nodes": 47,
+      "bank": 301,
+      "cap": "UNKNOWN"
+    }
+  ],
+  "stats": {
+    "sources": 500,
+    "subsets": 324038,
+    "queries": 500,
+    "positive": 245,
+    "caps": 500,
+    "pruned": 346,
+    "rejected": 0,
+    "residualPasses": 221,
+    "residualRaised": 219,
+    "residualPruned": 2,
+    "residualRefused": 0
+  },
+  "legacy": {
+    "sources": 600,
+    "subsets": 781902,
+    "cores": 402,
+    "empty": 176,
+    "witnesses": 198,
+    "phaseBranches": 17,
+    "caps": 600,
+    "coreRows": 473
+  },
+  "invalidCertificateRejected": true,
+  "scope": "Exact-head V8 original replay of bounded exclusions, not global unsatisfiability or all-in native bit clock"
+}

@@ -1,0 +1,21 @@
+digraph Syntomic {
+  graph [rankdir=TB, bgcolor="#ffffff", pad="0.25", nodesep="0.25", ranksep="0.4", labelloc=t, label="The primitive syntomic calculation: retain the original arithmetic path", fontname="DejaVu Sans", fontsize=18];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11, margin="0.19,0.12", color="#526579", fillcolor="#f1f5f9", fontcolor="#1f2937"];
+  edge [fontname="DejaVu Sans", fontsize=10, color="#526579", fontcolor="#334155", arrowsize=.7];
+  original [label="1. Original monic overlap\nT^g = 1, X^g = Z^g\nKeep both root maps X → Z and X → ZT", fillcolor="#e0f2fe"];
+  bar [label="2. Actual simplicial bar resolution\nB0: T     B1: T,X1     B2: T,X1,X2\nThree levels suffice for H¹ at weight two"];
+  fm [label="3. Divided-power de Rham + Frobenius\nKeep the filtration AND φ/25 − can\nHigh filtration tail is an invertible −identity fibre"];
+  source [label="Source at coefficient h\nOriginal cycles x", fillcolor="#e0f2fe"];
+  req [label="4. Shared requirement (one source witness)\nd_G x = 0 mod h\nc ρ x + d_h u = c Q_h mod M", fillcolor="#f0fdf4", color="#37825a"];
+  target [label="Backward demand at coefficient M\nOriginal primitive Q_h", fillcolor="#e0f2fe"];
+  witness [label="Compatible cochains found\nReopen exact residual; not a proof of vanishing", fillcolor="#fef3c7"];
+  separator [label="Separating row found\nSufficient absolute nonvanishing proof", fillcolor="#dcfce7", color="#37825a"];
+  hodge [label="Hodge-only shortcut fails\nRelative weight-2 Hodge quotient\nafter ordinary truncation is killed by 25", fillcolor="#fee2e2", color="#a44d4d"];
+  original -> bar -> fm;
+  original -> hodge [style=dashed, label="omit Frobenius", color="#a44d4d"];
+  {rank=same;source;req;target;}
+  fm -> req [label="construct exact finite matrices"];
+  source -> req [dir=both,weight=20]; req -> target [dir=both,weight=20];
+  req -> witness [label="member"]; req -> separator [label="nonmember"];
+  hodge -> req [style=dashed, arrowhead=tee, label="cannot replace", color="#a44d4d"];
+}

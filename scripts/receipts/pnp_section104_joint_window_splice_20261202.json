@@ -1,0 +1,100 @@
+{
+  "tables": 34,
+  "anchors": 3268,
+  "rectangles": 9859,
+  "hybrids": 264792,
+  "joint": 1024,
+  "nontrivial": 1404,
+  "plantCases": 48,
+  "plantBounds": 48,
+  "rows": [
+    {
+      "N": 6,
+      "dt": 2,
+      "dx": 1,
+      "accepted": 32,
+      "plants": 8,
+      "jointHybrids": 8,
+      "maxProduct": 1,
+      "aggregateAll": 32,
+      "maxAll": 1
+    },
+    {
+      "N": 6,
+      "dt": 2,
+      "dx": 3,
+      "accepted": 32,
+      "plants": 8,
+      "jointHybrids": 8,
+      "maxProduct": 1,
+      "aggregateAll": 32,
+      "maxAll": 1
+    },
+    {
+      "N": 6,
+      "dt": 4,
+      "dx": 1,
+      "accepted": 32,
+      "plants": 8,
+      "jointHybrids": 8,
+      "maxProduct": 1,
+      "aggregateAll": 32,
+      "maxAll": 1
+    },
+    {
+      "N": 6,
+      "dt": 4,
+      "dx": 3,
+      "accepted": 32,
+      "plants": 8,
+      "jointHybrids": 8,
+      "maxProduct": 1,
+      "aggregateAll": 80,
+      "maxAll": 3
+    },
+    {
+      "N": 8,
+      "dt": 2,
+      "dx": 1,
+      "accepted": 256,
+      "plants": 4,
+      "jointHybrids": 256,
+      "maxProduct": 64,
+      "aggregateAll": 65536,
+      "maxAll": 256
+    },
+    {
+      "N": 8,
+      "dt": 2,
+      "dx": 3,
+      "accepted": 256,
+      "plants": 4,
+      "jointHybrids": 256,
+      "maxProduct": 64,
+      "aggregateAll": 65536,
+      "maxAll": 256
+    },
+    {
+      "N": 8,
+      "dt": 4,
+      "dx": 1,
+      "accepted": 256,
+      "plants": 4,
+      "jointHybrids": 256,
+      "maxProduct": 64,
+      "aggregateAll": 65536,
+      "maxAll": 256
+    },
+    {
+      "N": 8,
+      "dt": 4,
+      "dx": 3,
+      "accepted": 256,
+      "plants": 4,
+      "jointHybrids": 128,
+      "maxProduct": 32,
+      "aggregateAll": 65536,
+      "maxAll": 256
+    }
+  ]
+}

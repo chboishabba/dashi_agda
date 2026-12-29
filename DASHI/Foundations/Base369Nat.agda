@@ -1,3 +1,4 @@
+{-# OPTIONS --safe #-}
 module DASHI.Foundations.Base369Nat where
 
 open import Agda.Builtin.Bool using (Bool; false; true)

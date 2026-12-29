@@ -1,0 +1,103 @@
+{
+  "small": [
+    {
+      "k": 2,
+      "rows": 6,
+      "columns": 3,
+      "subsets": 8,
+      "exact": 1,
+      "release": 1
+    },
+    {
+      "k": 3,
+      "rows": 9,
+      "columns": 5,
+      "subsets": 32,
+      "exact": 1,
+      "release": 2
+    },
+    {
+      "k": 4,
+      "rows": 12,
+      "columns": 7,
+      "subsets": 128,
+      "exact": 1,
+      "release": 3
+    },
+    {
+      "k": 5,
+      "rows": 15,
+      "columns": 9,
+      "subsets": 512,
+      "exact": 1,
+      "release": 4
+    },
+    {
+      "k": 6,
+      "rows": 18,
+      "columns": 11,
+      "subsets": 2048,
+      "exact": 1,
+      "release": 5
+    },
+    {
+      "k": 7,
+      "rows": 21,
+      "columns": 13,
+      "subsets": 8192,
+      "exact": 1,
+      "release": 6
+    },
+    {
+      "k": 8,
+      "rows": 24,
+      "columns": 15,
+      "subsets": 32768,
+      "exact": 1,
+      "release": 7
+    }
+  ],
+  "large": [
+    {
+      "k": 16,
+      "rows": 48,
+      "columns": 31,
+      "defect": 2,
+      "forcedRows": 16,
+      "release": 15
+    },
+    {
+      "k": 32,
+      "rows": 96,
+      "columns": 63,
+      "defect": 2,
+      "forcedRows": 32,
+      "release": 31
+    },
+    {
+      "k": 64,
+      "rows": 192,
+      "columns": 127,
+      "defect": 2,
+      "forcedRows": 64,
+      "release": 63
+    },
+    {
+      "k": 128,
+      "rows": 384,
+      "columns": 255,
+      "defect": 2,
+      "forcedRows": 128,
+      "release": 127
+    },
+    {
+      "k": 256,
+      "rows": 768,
+      "columns": 511,
+      "defect": 2,
+      "forcedRows": 256,
+      "release": 255
+    }
+  ],
+  "scope": "Distinct original triples, connected one-deficit source, unique full cover and constant two-row defect. Linear required release radius is not an algorithmic lower bound."
+}

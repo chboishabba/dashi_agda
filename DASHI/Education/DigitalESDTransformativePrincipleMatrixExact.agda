@@ -9,6 +9,7 @@ open import Agda.Builtin.String using (String)
 open import Data.Empty using (⊥)
 
 import DASHI.Core.AttributedSourceCore as Attr
+import DASHI.Biology.EducationCorpusSourceRegistry as Alice
 import DASHI.Education.DigitalInnovationESDTransformationExact as Transformation
 import DASHI.Education.DigitalESDTransferablePedagogicalPrinciplesExact as Principles
 import DASHI.Education.DigitalESDExternalityIncidenceAuditExact as Incidence
@@ -316,3 +317,28 @@ canonicalTransformativePrincipleMatrixBoundary =
 transformativePrincipleMatrixReading : String
 transformativePrincipleMatrixReading =
   "The manuscript's generative centre is represented as seven source-attributed digital-education principles cross-pollinated with canonical scaling conditions and independent sustainability constraints. The A-side preserves the Alice Brown / colleague education corpus; the enactment layer retains scalable pedagogy, institutional practice, professional development and policy; the B-side preserves ESD, lifecycle, governance, TCO, interoperability, equity and longitudinal sources. The externality-incidence audit separately retains contribution, benefit, burden, voice, control/mediation, exit, lifecycle stage, temporal displacement and material position. Their pairing produces candidate digital-ESD design propositions, not empirical effects. This allows the paper to ask not only whether a proposed transformation works but who contributes, who benefits, who bears burdens, who controls or mediates the system, who has voice, who can exit, where in the lifecycle impacts arise, and whether future learner/institutional options remain open."
+
+
+-- Resolve A-side support versions from the actual principle rows. The
+-- B-side sustainability source/constraint coordinates remain untouched.
+principleSupportRow : Principles.TransferablePedagogicalPrinciple →
+  Principles.TransferablePrincipleRow
+principleSupportRow Principles.situatedRelationalEngagement =
+  Principles.situatedRelationalEngagementRow
+principleSupportRow Principles.feedbackAsRevisableSignal =
+  Principles.feedbackAsRevisableSignalRow
+principleSupportRow Principles.constitutiveLearnerAgency =
+  Principles.constitutiveLearnerAgencyRow
+principleSupportRow Principles.adaptiveSupportWithLocalChoice =
+  Principles.adaptiveSupportWithLocalChoiceRow
+principleSupportRow Principles.pluralSituatedObservers =
+  Principles.pluralSituatedObserversRow
+principleSupportRow Principles.contextualCustodianship =
+  Principles.contextualCustodianshipRow
+principleSupportRow Principles.iterativeEvidenceReturnAndRecharting =
+  Principles.iterativeEvidenceReturnAndRechartingRow
+
+matrixRowPedagogicalPublicationIndex : PrincipleConstraintRow →
+  List Alice.PaperReference
+matrixRowPedagogicalPublicationIndex r =
+  Principles.principlePublicationIndex (principleSupportRow (pedagogicalPrinciple r))

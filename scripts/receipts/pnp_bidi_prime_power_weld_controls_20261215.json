@@ -1,0 +1,10 @@
+{
+  "sources": 250,
+  "subsets": 773076,
+  "queries": 1000,
+  "modularRefusals": 372,
+  "modularWitnesses": 104,
+  "crossings": 464,
+  "restores": 250,
+  "tamper": 1
+}

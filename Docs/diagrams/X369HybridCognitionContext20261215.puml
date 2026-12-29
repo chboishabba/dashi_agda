@@ -1,0 +1,35 @@
+@startuml
+title X369 hybrid embodied predictive cognition — logical containers
+skinparam componentStyle rectangle
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+actor "Operator / independent evaluator" as Eval
+rectangle "Existing source interfaces" {
+  component "LeechGPT\nLanguage and symbolic tasks" as LM
+  component "E8CNS / FlyGym\nSense, act, observe consequences" as Body
+  component "SLR / PNF\nOriginal evidence and incidence" as SLR
+}
+rectangle "DASHI learning contract" {
+  component "Consumer-indexed predictive geometry\nFuture equivalence, spectral proposals,\nrequired residuals and signed transport" as Geo
+  component "Native LILA / CORE\nActual F/T/router/history, persistent credit" as Core
+  database "Original coefficient fibres\nComplete compatible-member costs" as Orig
+  database "Compact future checkpoint\n423 classes per digit + histogram" as Compact
+}
+LM --> Geo : causal language observations
+Body --> Geo : causal sensors / outcomes
+SLR --> Geo : source-bound requirements
+Geo <--> Core : forward square / backward pullback
+Core --> LM : generated language
+Core --> Body : proposed action (admitted port)
+Core --> SLR : reasoning / inquiry (verified separately)
+Core --> Compact : verified range / publication
+Orig --> Compact : joint observer projection
+Compact --> Orig : complete loss pullback
+Eval --> Core : independent replay and controls
+note bottom of Compact
+  Source-implemented reset-two lexical scope.
+  Full device-owned cross-submission state,
+  learned targets, multimodal closure and
+  native/physical acceptance remain open.
+end note
+@enduml

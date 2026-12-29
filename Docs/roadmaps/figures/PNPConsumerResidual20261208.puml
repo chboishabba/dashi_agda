@@ -1,0 +1,24 @@
+@startuml
+title Exact consumer-relative continuation
+skinparam monochrome true
+skinparam shadowing false
+rectangle "Original field coordinates\n0, +1, -1" as F
+rectangle "Support mask + retained sign\noriginal lossless codec" as M
+rectangle "Selected tagged phase labels\nzero, zeta, zeta squared" as Z
+rectangle "Binary support" as B
+F --> M
+F --> Z
+M --> B
+Z --> B
+rectangle "Systematic code chart\nactive binary signs" as C
+rectangle "Fixed chronological cut" as T
+rectangle "Independent crossing rows\nlossless residual key" as R
+rectangle "Normalize future forms\nunion forbidden values" as Q
+rectangle "Exact suffix reuse\noriginal witness reopened" as W
+M --> C
+C --> T
+T --> R
+T --> Q
+R --> W
+Q --> W
+@enduml

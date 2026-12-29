@@ -1,0 +1,341 @@
+{
+  "sourceHead": "74e76ccca71af4f1bd52fa090a0f8e194569093a",
+  "sourceFingerprint": 2953556593,
+  "seed": 370,
+  "scope": "Container-local Python explicit GF2 row projection and original branch search. No CI, native workstation, kernel, full witness, uniform polynomial search or binary clock. Initial development arms lack full branch traces; final six arms independently verified end-to-end recorded traces. Old positive demands reused conditional on previously verified provenance, not replayed from historical DAG in this turn.",
+  "blobs": {
+    "producer": "1a14c04fea61ef6c41d6e82fddbe1d33add36f9b",
+    "trace": "a4e128d5d4cce674b0772c8654a56d9e356c2862"
+  },
+  "priorInventory": {
+    "clauses": 82,
+    "inputSha256": "cab05bd8347352ba561863268a2fb45cd8ca141933dbe9c87ee96c319d4820d5"
+  },
+  "development": [
+    {
+      "mode": "base",
+      "status": "UNKNOWN",
+      "nodes": 3000,
+      "rounds": 3000,
+      "affineDeleted": 0,
+      "affineRefusals": 0,
+      "demandDeleted": 0,
+      "seconds": 0.11687
+    },
+    {
+      "mode": "affine",
+      "status": "UNKNOWN",
+      "nodes": 3000,
+      "rounds": 24650,
+      "affineDeleted": 44070,
+      "affineRefusals": 527,
+      "demandDeleted": 0,
+      "seconds": 10.325849
+    },
+    {
+      "mode": "fabric",
+      "status": "UNKNOWN",
+      "nodes": 3000,
+      "rounds": 13425,
+      "affineDeleted": 12258,
+      "affineRefusals": 292,
+      "demandDeleted": 27328,
+      "seconds": 5.177653
+    },
+    {
+      "mode": "batch",
+      "status": "UNKNOWN",
+      "nodes": 3000,
+      "rounds": 6375,
+      "affineDeleted": 42203,
+      "affineRefusals": 243,
+      "demandDeleted": 0,
+      "seconds": 4.779227
+    },
+    {
+      "mode": "batch-fabric",
+      "status": "UNKNOWN",
+      "nodes": 3000,
+      "rounds": 8515,
+      "affineDeleted": 23138,
+      "affineRefusals": 163,
+      "demandDeleted": 18200,
+      "seconds": 4.09251
+    }
+  ],
+  "finalRuns": [
+    {
+      "source": "full",
+      "mode": "unit",
+      "status": "UNKNOWN",
+      "nodes": 10000,
+      "rounds": 39526,
+      "forced": 29526,
+      "affineDeleted": 0,
+      "affineRefusals": 0,
+      "globalXors": 0,
+      "readbackXors": 0,
+      "localXors": 0,
+      "refused": 9968,
+      "open": 32,
+      "events": 29526,
+      "normalChecks": 0,
+      "seconds": 2.016238615,
+      "bytes": 20241659,
+      "demandDeleted": 0,
+      "demandRefusals": 0
+    },
+    {
+      "source": "full",
+      "mode": "unit-batch",
+      "status": "UNKNOWN",
+      "nodes": 10000,
+      "rounds": 45050,
+      "forced": 33038,
+      "affineDeleted": 12333,
+      "affineRefusals": 25,
+      "globalXors": 2529989,
+      "readbackXors": 5317277,
+      "localXors": 1949140,
+      "refused": 9971,
+      "open": 29,
+      "events": 38199,
+      "normalChecks": 329390,
+      "seconds": 8.121766179,
+      "bytes": 27145385,
+      "demandDeleted": 0,
+      "demandRefusals": 0
+    },
+    {
+      "source": "full",
+      "mode": "unit-batch-fabric",
+      "status": "UNKNOWN",
+      "nodes": 10000,
+      "rounds": 45050,
+      "forced": 33038,
+      "affineDeleted": 12333,
+      "affineRefusals": 25,
+      "globalXors": 2529989,
+      "readbackXors": 5317277,
+      "localXors": 1949140,
+      "refused": 9971,
+      "open": 29,
+      "events": 38199,
+      "normalChecks": 329390,
+      "seconds": 8.330630166,
+      "bytes": 27145397,
+      "demandDeleted": 0,
+      "demandRefusals": 0
+    },
+    {
+      "source": "conditioned",
+      "mode": "unit",
+      "status": "UNKNOWN",
+      "nodes": 30000,
+      "rounds": 134411,
+      "forced": 104411,
+      "affineDeleted": 0,
+      "affineRefusals": 0,
+      "globalXors": 0,
+      "readbackXors": 0,
+      "localXors": 0,
+      "refused": 29981,
+      "open": 19,
+      "events": 104411,
+      "normalChecks": 0,
+      "seconds": 7.675808508,
+      "bytes": 77479506,
+      "demandDeleted": 0,
+      "demandRefusals": 0
+    },
+    {
+      "source": "conditioned",
+      "mode": "unit-batch",
+      "status": "UNKNOWN",
+      "nodes": 23069,
+      "rounds": 115485,
+      "forced": 88521,
+      "affineDeleted": 20214,
+      "affineRefusals": 59,
+      "globalXors": 7148618,
+      "readbackXors": 15807179,
+      "localXors": 5050685,
+      "refused": 23052,
+      "open": 17,
+      "events": 97384,
+      "normalChecks": 571182,
+      "seconds": 25.000806675,
+      "bytes": 73952482,
+      "demandDeleted": 0,
+      "demandRefusals": 0
+    },
+    {
+      "source": "conditioned",
+      "mode": "unit-batch-fabric",
+      "status": "UNKNOWN",
+      "nodes": 24160,
+      "rounds": 121080,
+      "forced": 92801,
+      "affineDeleted": 21501,
+      "affineRefusals": 62,
+      "globalXors": 7486291,
+      "readbackXors": 16473062,
+      "localXors": 5280412,
+      "refused": 24143,
+      "open": 17,
+      "events": 102292,
+      "normalChecks": 625752,
+      "seconds": 25.000407741,
+      "bytes": 77571242,
+      "demandDeleted": 0,
+      "demandRefusals": 0
+    }
+  ],
+  "finalCaps": {
+    "full": {
+      "nodes": 10000,
+      "seconds": 30
+    },
+    "conditioned": {
+      "nodes": 30000,
+      "seconds": 25,
+      "bank": 316,
+      "pins": [
+        150,
+        165,
+        364,
+        397,
+        415,
+        531,
+        544,
+        546,
+        568
+      ],
+      "priorReceipt": "q175 previously independently refused, not a new unrestricted refusal"
+    }
+  },
+  "finalDemandChecks": {
+    "full": 576870,
+    "conditioned": 1333566
+  },
+  "independentTrace": {
+    "nodes": 107229,
+    "events": 410011,
+    "branches": 107223,
+    "refused": 107086,
+    "open": 143,
+    "units": 381335,
+    "removed": 66381,
+    "normalChecks": 1855714
+  },
+  "controls": {
+    "sources": 250,
+    "subsets": 68685,
+    "comparisons": 2000,
+    "zeroCaps": 2000,
+    "events": 973,
+    "removedRaw": 1605,
+    "parity": 55
+  },
+  "negative": {
+    "n": 12,
+    "C": [
+      [
+        5,
+        4,
+        1
+      ],
+      [
+        4,
+        10,
+        5
+      ],
+      [
+        2,
+        4,
+        8
+      ],
+      [
+        0,
+        3,
+        1
+      ],
+      [
+        8,
+        7,
+        10
+      ],
+      [
+        2,
+        8,
+        11
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        11,
+        0,
+        6
+      ],
+      [
+        9,
+        6,
+        0
+      ],
+      [
+        3,
+        5,
+        9
+      ],
+      [
+        7,
+        1,
+        2
+      ],
+      [
+        6,
+        8,
+        11
+      ],
+      [
+        2,
+        9,
+        10
+      ],
+      [
+        1,
+        11,
+        3
+      ],
+      [
+        9,
+        0,
+        10
+      ],
+      [
+        6,
+        4,
+        7
+      ]
+    ],
+    "enumerated": 65536,
+    "parityPoints": 16,
+    "exactCovers": 0,
+    "allOneHotSupport": true,
+    "replay": {
+      "nodes": 5,
+      "events": 7,
+      "branches": 4,
+      "refused": 5,
+      "open": 0,
+      "units": 1,
+      "removed": 5,
+      "normalChecks": 84
+    }
+  },
+  "C1": "OPEN",
+  "C2": "PARTIAL"
+}

@@ -1,0 +1,26 @@
+{
+  "premises": {
+    "sources": 300,
+    "subsets": 9015296,
+    "queries": 600,
+    "external": 3543,
+    "units": 74,
+    "conflicts": 17,
+    "leafProofs": 106,
+    "globalChecks": 261,
+    "cubes": 36,
+    "dependencyCertificates": 44,
+    "tamper": 1
+  },
+  "cubes": {
+    "sources": 450,
+    "subsets": 24466432,
+    "complete": 450,
+    "capped": 115,
+    "cubes": 114,
+    "globalChecks": 359,
+    "proofNodes": 1258,
+    "strict": 105,
+    "tamper": 1
+  }
+}

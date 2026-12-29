@@ -1,0 +1,21 @@
+@startuml
+title TG172 • One period, two projections
+component "Wilson transfer K\nSame box, law and period" as K
+component "Two arcs at fixed pins\nSum all signed insertions" as Arcs
+component "Physical contrast X\nAcceleration Y" as Direct
+component "Centred insertion J" as J
+component "Swap score Z₀\nEqual energies only" as Swap
+component "Matched Gram\nD = ⟨J,Y⟩, covariance = ⟨J,Z₀⟩" as Gram
+K --> Arcs
+Arcs --> Direct : triangular weights
+Arcs --> J : midpoint
+K --> Swap : normalised thermal power
+Direct --> Gram
+J --> Gram
+Swap --> Gram
+note bottom of Gram
+  Y is orthogonal to Z₀.
+  The Gram bounds both responses.
+  Uniform physical coercivity remains open.
+end note
+@enduml

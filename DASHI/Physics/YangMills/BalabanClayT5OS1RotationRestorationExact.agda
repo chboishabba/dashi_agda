@@ -36,17 +36,22 @@ import DASHI.Physics.YangMills.BalabanClayT5LimitAndNontrivialityExact as Limit
 -- argument remain visible below.
 ------------------------------------------------------------------------
 
+-- Fixed hypercubic rotations form a finite closed group, not a dense
+-- subgroup of SO(4). SelectedSymmetryRotation must consist of ACTUAL
+-- continuum symmetries; rational/Cayley rotations being dense does not
+-- establish their covariance. Pay their same-family cutoff defect via
+-- BalabanCylinderLimitActionInvariantExact, then use continuity here.
 record DenseRotationRestoration
     (Rotation Observable Scalar : Set) : Set₁ where
   field
     rotate : Rotation → Observable → Observable
     correlator : Observable → Scalar
 
-    HypercubicRotation FullRotation : Rotation → Set
+    SelectedSymmetryRotation FullRotation : Rotation → Set
     approximate : Rotation → Nat → Rotation
 
-    approximantsAreHypercubic : ∀ rotation depth →
-      FullRotation rotation → HypercubicRotation (approximate rotation depth)
+    approximantsAreSelectedSymmetries : ∀ rotation depth →
+      FullRotation rotation → SelectedSymmetryRotation (approximate rotation depth)
 
     Converges : (Nat → Scalar) → Scalar → Set
     convergenceCongruent : ∀ first second target →
@@ -56,8 +61,8 @@ record DenseRotationRestoration
     limitUnique : ∀ sequence first second →
       Converges sequence first → Converges sequence second → first ≡ second
 
-    hypercubicCovariance : ∀ rotation observable →
-      HypercubicRotation rotation →
+    selectedSymmetryCovariance : ∀ rotation observable →
+      SelectedSymmetryRotation rotation →
       correlator (rotate rotation observable) ≡ correlator observable
 
     rotationApproximationContinuity : ∀ rotation observable →
@@ -87,9 +92,9 @@ fullRotationCovariance dataSet rotation observable full =
       (λ depth → correlator dataSet
         (rotate dataSet (approximate dataSet rotation depth) observable))
       (correlator dataSet observable)
-      (λ depth → sym (hypercubicCovariance dataSet
+      (λ depth → sym (selectedSymmetryCovariance dataSet
         (approximate dataSet rotation depth) observable
-        (approximantsAreHypercubic dataSet rotation depth full)))
+        (approximantsAreSelectedSymmetries dataSet rotation depth full)))
       (constantConverges dataSet (correlator dataSet observable)))
 
 record EuclideanCovarianceAssembly

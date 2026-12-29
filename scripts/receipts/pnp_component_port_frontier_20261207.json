@@ -1,0 +1,75 @@
+{
+  "cases": 320,
+  "points": 20400,
+  "positive": 73,
+  "negative": 247,
+  "refusals": 0,
+  "capRefusals": 320,
+  "rows": [
+    {
+      "k": 4,
+      "n": 24,
+      "work": 16437,
+      "oldWork": 6215,
+      "lifted": 33598,
+      "localCases": 48,
+      "nonbinary": 4,
+      "pivots": 4,
+      "maxScope": 0,
+      "negativeWork": 13990,
+      "reversePivots": 4
+    },
+    {
+      "k": 8,
+      "n": 48,
+      "work": 59010,
+      "oldWork": 20393,
+      "lifted": 125191,
+      "localCases": 96,
+      "nonbinary": 8,
+      "pivots": 8,
+      "maxScope": 0,
+      "negativeWork": 48546,
+      "reversePivots": 8
+    },
+    {
+      "k": 16,
+      "n": 96,
+      "work": 222635,
+      "oldWork": 73565,
+      "lifted": 482472,
+      "localCases": 192,
+      "nonbinary": 16,
+      "pivots": 16,
+      "maxScope": 0,
+      "negativeWork": 179788,
+      "reversePivots": 16
+    },
+    {
+      "k": 32,
+      "n": 192,
+      "work": 863804,
+      "oldWork": 279173,
+      "lifted": 1893417,
+      "localCases": 384,
+      "nonbinary": 32,
+      "pivots": 32,
+      "maxScope": 0,
+      "negativeWork": 690910,
+      "reversePivots": 32
+    },
+    {
+      "k": 64,
+      "n": 384,
+      "work": 3401821,
+      "oldWork": 1087445,
+      "lifted": 7500842,
+      "localCases": 768,
+      "nonbinary": 64,
+      "pivots": 64,
+      "maxScope": 0,
+      "negativeWork": 2707712,
+      "reversePivots": 64
+    }
+  ]
+}

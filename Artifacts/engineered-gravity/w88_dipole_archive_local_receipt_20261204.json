@@ -1,0 +1,76 @@
+{
+  "identities": 10,
+  "dipole": {
+    "matrix": [
+      [
+        "81009291/125000000",
+        "-87511997/125000000"
+      ],
+      [
+        "-87511997/125000000",
+        "30953981/31250000"
+      ]
+    ],
+    "shifted_minors": [
+      "74759291/125000000",
+      "361854561623/5000000000000"
+    ],
+    "gradient_floor": "1/20",
+    "massive_norm_floor": "49/1000",
+    "potential_operator_cap": "41/100"
+  },
+  "archive": {
+    "archive_sha256": "10230abd5e14a03fd5c7692f0329ea598ebf2f6a120978098af32096f0bdcf9e",
+    "archive_git_blob": "bab98a2827d53b3faee373a2941f21426b5b8e1f",
+    "members": 31,
+    "manifest_hashes_verified": 29,
+    "modes": [
+      {
+        "mode": 3,
+        "cells": 2400,
+        "tube_sha256": "7d7133addd9d98a199172db81d60486cb2abbc266f1bf50e51bdef50707c9dc5",
+        "translation_flux_upper": [
+          "-11786719106417247179932548123/1000000000000000000000000000000",
+          "-2353875267046839145721143049/200000000000000000000000000000"
+        ],
+        "split_radius": "3/8",
+        "bounds": [
+          {
+            "side": "inner",
+            "hs_squared_flat_upper": "143328374910150679360209/1000000000000000000000000",
+            "hs_physical_upper_display": 0.3789663074986043
+          },
+          {
+            "side": "outer",
+            "hs_squared_flat_upper": "37897869636333876307751/250000000000000000000000",
+            "hs_physical_upper_display": 0.3897372408225657
+          }
+        ]
+      },
+      {
+        "mode": 4,
+        "cells": 2400,
+        "tube_sha256": "e84bf6a7fe5231e9dda33863eb8696e53e7142420e20e59963395c2eefd0cb44",
+        "translation_flux_upper": [
+          "-11786892226168227960705552079/1000000000000000000000000000000",
+          "-11769548853111184323207349341/1000000000000000000000000000000"
+        ],
+        "split_radius": "3/8",
+        "bounds": [
+          {
+            "side": "inner",
+            "hs_squared_flat_upper": "35841971401469431102997/250000000000000000000000",
+            "hs_physical_upper_display": 0.3790185378776816
+          },
+          {
+            "side": "outer",
+            "hs_squared_flat_upper": "151607283621276623736127/1000000000000000000000000",
+            "hs_physical_upper_display": 0.3897575574861354
+          }
+        ]
+      }
+    ]
+  },
+  "physical_admission": false,
+  "full_evolution": false
+}

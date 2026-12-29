@@ -1,0 +1,121 @@
+{
+  "date": "2026-11-29",
+  "cut": "W4 whole-programme reverse frontier and corrected TOV radial construction",
+  "scope": "Five literal local checker executions, Git blob byte matches verified against committed source, timeout <=90 seconds each. Full checkout, full aggregate, native F8 and Agda/Lean kernel not run.",
+  "reference_head": "c53a2b1db987f51c0456952e71e4c25f6dd686a2",
+  "checks": [
+    {
+      "path": "scripts/check_tov_repaired_radial_action_weld.py",
+      "blob": "deca1a8749a20d78dbbead73477320c4c36f31fe",
+      "exit_code": 0,
+      "result": "Exact causal strain repair radial source reduction; bare/repaired first pressure jet difference; radius-dependent wall trace."
+    },
+    {
+      "path": "scripts/check_tov_material_coordinate_evolution.py",
+      "blob": "63a8d4b7ae81e45eed02bd180fcc51e5e5b31eb4",
+      "exit_code": 0,
+      "result": "Exact radial Euler and Einstein fixed-label reduction, first wall derivative inverse."
+    },
+    {
+      "path": "scripts/check_tov_repaired_static_graph_domain.py",
+      "blob": "a97a6bada5c4ac656dc9165f6fa1935b1c554ee2",
+      "exit_code": 0,
+      "result": "256 exact rational interval enclosures and selected static reduced Friedrichs graph trace constants.",
+      "G_over_r_squared": {
+        "lower": 1.6893291252291331,
+        "upper": 14.7350314774232
+      }
+    },
+    {
+      "path": "scripts/check_tov_repaired_compatible_initial_data.py",
+      "blob": "58400eb66a9620b3f9806688a1901d895fe40c57",
+      "exit_code": 0,
+      "result": "Three mesh sizes and reversed speed for both actions; three coupled wall conditions, numerical initial data only.",
+      "lambda": 0.1,
+      "speed": 0.02,
+      "grids": [
+        120,
+        240,
+        480
+      ],
+      "rows": [
+        {
+          "variant": "bare",
+          "n": 120,
+          "k": 0.00021194251441275717,
+          "h": -0.07764972745898119,
+          "mass": 0.014000268410650378,
+          "mass_error": 6.822314241317073e-11,
+          "wall_residual": 6.661338147750939e-16
+        },
+        {
+          "variant": "bare",
+          "n": 240,
+          "k": 0.00021194251441278815,
+          "h": -0.07764972745898119,
+          "mass": 0.01400026841065035,
+          "mass_error": 4.263967651185752e-12,
+          "wall_residual": 6.938893903907228e-16
+        },
+        {
+          "variant": "bare",
+          "n": 480,
+          "k": 0.00021194251441272448,
+          "h": -0.07764972745898117,
+          "mass": 0.014000268410650343,
+          "mass_error": 2.664882203795571e-13,
+          "wall_residual": 6.661338147750939e-16
+        },
+        {
+          "variant": "repaired",
+          "n": 120,
+          "k": 0.0002124215050764687,
+          "h": -0.039602938126046136,
+          "mass": 0.014000733693422,
+          "mass_error": 6.800997612299575e-11,
+          "wall_residual": 2.220446049250313e-16
+        },
+        {
+          "variant": "repaired",
+          "n": 240,
+          "k": 0.00021242150507648315,
+          "h": -0.03960293812604614,
+          "mass": 0.014000733693421986,
+          "mass_error": 4.250639770719822e-12,
+          "wall_residual": 2.220446049250313e-16
+        },
+        {
+          "variant": "repaired",
+          "n": 480,
+          "k": 0.00021242150507639801,
+          "h": -0.039602938126046115,
+          "mass": 0.014000733693421972,
+          "mass_error": 2.656590225580402e-13,
+          "wall_residual": 2.220446049250313e-16
+        }
+      ],
+      "reverse_speed": "PASS h odd, enclosed mass even for both variants at n=480"
+    },
+    {
+      "path": "scripts/check_tov_repaired_noether_receiver_closure.py",
+      "blob": "ed02ad454a29d83510686dca2332f44c19ffa7cf",
+      "exit_code": 0,
+      "result": "Correct angular stress, full radial/time Noether and mass/lapse; fixed-mass spherical exterior no-go conditional."
+    }
+  ],
+  "repair_note": "Initial version of final Noether checker used ineffective SymPy substitution in a negative control; replaced with direct removal of explicit angular term. Final literal committed source passed.",
+  "proof_written": "Reduced static repaired radial Friedrichs graph trace and abstract spectral wave proof in controlling roadmap, not formal kernel checked.",
+  "whole_programme_ledger": "Artifacts/engineered-gravity/whole_programme_reverse_frontier_20261129.json",
+  "physical_obligations_open": 36,
+  "negative_controls_declared": 52,
+  "limits": {
+    "exhaustive_master_and_PR_audit": false,
+    "full_literal_aggregate": false,
+    "nonlinear_time_continuation": false,
+    "all_parity_boundary_energy": false,
+    "full_GHY_corner": false,
+    "physical_receiver": false,
+    "native_f8": false,
+    "CI": false
+  }
+}

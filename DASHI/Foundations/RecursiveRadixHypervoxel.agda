@@ -1,3 +1,4 @@
+{-# OPTIONS --safe #-}
 module DASHI.Foundations.RecursiveRadixHypervoxel where
 
 open import DASHI.Core.Prelude

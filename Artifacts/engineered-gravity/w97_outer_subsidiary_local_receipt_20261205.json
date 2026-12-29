@@ -1,0 +1,18 @@
+{
+  "normal_derivative_determinant": "3",
+  "normalized_principal_determinant": "1",
+  "old_outgoing_constraint": [
+    "-1/2",
+    "0",
+    "0",
+    "0",
+    "-1/2"
+  ],
+  "trace_length": "1/8",
+  "robin_norm_bound": "2",
+  "mass_shift": "64",
+  "exact_controls": 5,
+  "owner_replay": false,
+  "coupled_evolution": false,
+  "physical_admission": false
+}

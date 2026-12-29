@@ -1,0 +1,51 @@
+{
+  "date": "2026-11-29",
+  "cut": "W3.6 original material moving principal energy, strengthened graph trace and transported wall weight",
+  "scope": "All three checker source files executed locally under timeout90 with OPENBLAS_NUM_THREADS=1; exact local Git blob SHA1 confirmed equal to committed GitHub blobs. Full aggregate suite and native Einstein/Agda not executed.",
+  "checks": [
+    {
+      "path": "scripts/check_tov_material_moving_energy_weld.py",
+      "status": "PASS",
+      "exit_code": 0,
+      "git_blob_sha1": "7c21ca4579a2c3c0a70d9ac9882a5d4977bf1972",
+      "source_sha256": "f6ec6425bb3f8770d758fee767f69bea19835cc9ec94554f8ba06f9b23f8e211",
+      "scope": "original repaired TOV positive 0<lambda<=1/4 metric, exact scalar wave principal speed, linear wall degeneracy, signed moving characteristics; no incoming physical BC"
+    },
+    {
+      "path": "scripts/check_tov_weighted_graph_trace_weld.py",
+      "status": "PASS",
+      "exit_code": 0,
+      "git_blob_sha1": "5cdff59855f3b645183e832359ea757cb18a07bb",
+      "source_sha256": "e76b7dd63c5262cdfb8f90075da47208cda9392c51040de8324032763e9fc623",
+      "scope": "conditional strengthened trace estimate requiring extra UNWEIGHTED L2 control, bounded V, weighted L2(w) of graph remainder, absolute continuous J, original linearly degenerate coefficients, log form-domain no-trace negative control"
+    },
+    {
+      "path": "scripts/check_tov_moving_weight_transport.py",
+      "status": "PASS",
+      "exit_code": 0,
+      "git_blob_sha1": "e2d31771c606ec581dda062cedf80c28478ba7a4",
+      "source_sha256": "cfde5a3c00d1c0c10888ea8165d213451634918560aa6e77e53210125d12e0c7",
+      "scope": "variable coefficient energy identity and conditional bounded moving material log-weight derivative g_t/g; untransported surface perturbation singularity negative control"
+    }
+  ],
+  "source_owners": [
+    "scripts/check_engineered_gravity_tov_material.py",
+    "scripts/check_tov_graph_trace.py",
+    "scripts/check_tov_causal_tube_and_junction.py",
+    "scripts/check_tov_global_york_axial_shear.py",
+    "scripts/check_tov_einstein_harmonic_jets.py",
+    "scripts/check_tov_harmonic_gauge_boundary.py"
+  ],
+  "safety_nonpromotion": {
+    "physical_paid": false,
+    "full_coupled_Einstein_matter_symmetrizer": false,
+    "physical_incoming_wall_BC": false,
+    "natural_weighted_graph_trace": false,
+    "full_non_linear_IBVP": false,
+    "GHY_corners": false,
+    "original_F8_native": false,
+    "CI": false
+  },
+  "declared_negative_controls": 38,
+  "physical_primary_obligations_open": 36
+}

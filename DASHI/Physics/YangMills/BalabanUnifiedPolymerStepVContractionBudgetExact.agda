@@ -22,7 +22,11 @@ module DASHI.Physics.YangMills.BalabanUnifiedPolymerStepVContractionBudgetExact 
 --
 -- Existing Step V gives a rooted KP budget <=1/2 once the physical shell bound
 -- is supplied.  Round66 assigns the large-polymer rescaling branch the explicit
--- dyadic d=4 target 1/32.  If the two costs add in ONE corrected norm,
+-- dyadic d=4 target 1/32.  This is an allocation, not a consequence of
+-- dyadic reblocking: BDH uses 2^d=16 small sets and sufficiently large L
+-- in a different regulator.  Use BalabanTopDownStrictContractionBudgetExact
+-- if the actual source only supplies a general strict total < 1.
+-- If the two costs add in ONE corrected norm,
 --
 --     1/2 + 1/32 = 17/32,
 --

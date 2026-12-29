@@ -1,0 +1,98 @@
+{
+  "schema": "paper9-native-replay-integration-v1",
+  "status": "executed_native_verifier_only",
+  "date": "2026-12-02",
+  "base": "90c008975396254b18a43b1be1c23bf4636b1b04",
+  "source_blobs": {
+    "scripts/paper9_native_replay.cpp": "c3c1112a8cf95dc6e8283ecb8da404abb85da039",
+    "scripts/paper9_native_replay_cache.hpp": "46dc50737ec216ddbbcfba19a9eb3d314f382918",
+    "scripts/paper9_native_replay_cut.hpp": "9b185f7f7334f69dbcb8a180e04cfce0390e47a7",
+    "scripts/paper9_native_replay_residual.hpp": "c262fee397f0f2f594175ad58e2fcabc70381a8a",
+    "scripts/check_paper9_native_replay.py": "017ee7035f1c7e75b4e139301dc3817b7a7c671f",
+    "scripts/check_paper9_native_replay_cut.py": "861d292f3a9dd8d0efc79c3dbb8411d7f4225961",
+    "scripts/check_paper9_factorized_receipt.py": "b539155aa379ca61936c11c9497d3d01faafec88",
+    "scripts/check_paper9_native_replay_session.py": "6dc50f55ac0b2b1c2f825d8cf30cb10ba4b16f6a"
+  },
+  "compiler_flags": "g++ -O3 -std=c++17 -Wall -Wextra -Werror -lgmpxx -lgmp -lcrypto",
+  "tests": {
+    "literal": {
+      "digits": [
+        0,
+        1,
+        16,
+        32,
+        128,
+        512,
+        1024,
+        3000,
+        10000,
+        50000,
+        100000
+      ],
+      "accepted": 11,
+      "refused": 30
+    },
+    "cuts": {
+      "matched_pairs": 10,
+      "refused": 27,
+      "warm_sessions": 2
+    },
+    "factorized": {
+      "accepted": 96,
+      "refused": 66,
+      "reps": 3
+    },
+    "session": {
+      "requests_per_arm": 8,
+      "arms": [
+        "cold",
+        "16MiB",
+        "128KiB"
+      ],
+      "warm_computed": 15182,
+      "warm_reused": 24107,
+      "peak_payload": 1199260,
+      "warm_refusals": 4,
+      "cold_seconds": 0.344910453,
+      "warm_seconds": 0.298234776
+    }
+  },
+  "factorized_measurements": [
+    {
+      "digits": 10000,
+      "expanded_bytes": 174572,
+      "factorized_bytes": 20228,
+      "trace_bytes": 5382,
+      "expanded_shared_seconds": 0.007888246,
+      "factorized_shared_seconds": 0.005441749,
+      "factorized_direct_seconds": 0.005890594,
+      "factorized_audit_seconds": 0.006771487
+    },
+    {
+      "digits": 50000,
+      "expanded_bytes": 871164,
+      "factorized_bytes": 100230,
+      "trace_bytes": 29925,
+      "expanded_shared_seconds": 0.029413068,
+      "factorized_shared_seconds": 0.015237672,
+      "factorized_direct_seconds": 0.019317764,
+      "factorized_audit_seconds": 0.030596536
+    },
+    {
+      "digits": 100000,
+      "expanded_bytes": 1741894,
+      "factorized_bytes": 200231,
+      "trace_bytes": 62461,
+      "expanded_shared_seconds": 0.058019126,
+      "factorized_shared_seconds": 0.027479236,
+      "factorized_direct_seconds": 0.043281289,
+      "factorized_audit_seconds": 0.071292435
+    }
+  ],
+  "limitations": [
+    "Independent literal Python test fixture; no --reference or producer fixture directory supplied.",
+    "Actual full replay translation unit, not full producer or bundle integration.",
+    "Timings include process startup, three repetitions per mode, one local CPU environment; no GPU or certified end-to-end throughput claim.",
+    "No Agda/Lean kernel or Vulkan/SPIR-V tooling; no CI."
+  ]
+}

@@ -1,0 +1,1105 @@
+{
+  "schema": "gravity-coarse-source-fibres-v1",
+  "reference_head": "224bab185252c333221e60deb04f8cd472b99d88",
+  "authority": "typed coarse family and separate effective model; no original-source or physical promotion",
+  "carrier": {
+    "source_identity": [
+      "action",
+      "material",
+      "dimension",
+      "variant",
+      "support_law"
+    ],
+    "indices": [
+      "chart_k",
+      "physical_time_t",
+      "event",
+      "frame"
+    ],
+    "retain": [
+      "signed_orientation",
+      "zero",
+      "continuous_payload",
+      "initial_data",
+      "gauge",
+      "boundary",
+      "ordered_history",
+      "source_residual",
+      "constraint_residual",
+      "interface_residual",
+      "receiver_residual",
+      "work_ledger",
+      "authority"
+    ],
+    "glue_requires": [
+      "same_action_or_variational_pullback_witness",
+      "transverse_equations",
+      "same_metric_event_frame",
+      "constraint_and_boundary_flux",
+      "no_double_counting"
+    ],
+    "native_hyperfabric_attachment": "contract only; existing native carrier unchanged"
+  },
+  "effective_inhabitant": {
+    "checker": "scripts/check_engineered_gravity_coarse_action.py",
+    "blob": "ae067612aef16871a2aebf4c5986e298f3bfed67",
+    "scope": "new homogeneous LRS Bianchi I Einstein Maxwell seven scalar model, normalized parameters",
+    "status": "LOCAL_ALGEBRA_AND_NUMERICAL_ODE_PASS",
+    "original_source_identity": false,
+    "forward": [
+      "positive action",
+      "constraint solved algebraically",
+      "homogeneous no interface",
+      "coupled ODE",
+      "same-event curvature"
+    ],
+    "reverse": [
+      "stress channel inverse",
+      "signed flux fibre",
+      "retained-state reverse time flow"
+    ],
+    "physical_paid": false
+  },
+  "lanes": [
+    {
+      "lane": "A_shielding",
+      "branch": "apparatus_same_action",
+      "existing": "reciprocal shell + compliant support + multiport; W15 original OCT model consumer and strain identifiability obstruction; W25 conditional Earth available scalar frontier, massless shell inverse/kinetic margin and signed dipole, original Casimir parameter thresholds, distinct model scopes; W26–28 actual conditional massive reciprocal l=1 transmission and Earth incident reverse roots, passive dynamic work frontier; support and microscopic ports unpaid; W29 finite chameleon background and analytic depression/tangent bound, supported mass-port Hessian, sampled contrast reverse; physical material port unpaid; W30–31 conditional microscopic thermal direct vertex vs susceptibility, relaxed source storage and Earth normalized orbital comparison; no calibrated physical port",
+      "missing_coarse_weld": "Actual microscopic deformation/metric vertices and same supported apparatus action, physical boundary and neutral calibrated receiver; execute OCT fixture separately.",
+      "receiver": "neutral clock/tide inverse",
+      "terminal_unpaid": [
+        "physical material susceptibility and conserved stress",
+        "Earth source scalar/tensor junction",
+        "neutral clock/tide versus support and EM pickup"
+      ],
+      "physical_paid": false,
+      "coarse_status": "CONDITIONAL_JOINT_WARD",
+      "w32_geometry_first_next": "Reverse uniform cavity acceleration/clock and exterior multipoles; compare actual scalar material source with ordinary two-layer baseline."
+    },
+    {
+      "lane": "B_bulk",
+      "branch": "G3_vacuum",
+      "existing": "global Hopf seed + invariant Routh; W13.1 original history/observer adapter written",
+      "missing_coarse_weld": "Original G3 execution; compatible physical incoming subsidiary boundary, distinct-metric causal comparison.",
+      "receiver": "same-event null and backreaction",
+      "terminal_unpaid": [
+        "original full spacetime same-event null path",
+        "constraint-compatible physical causal boundary",
+        "converged receiver with source backreaction"
+      ],
+      "physical_paid": false,
+      "coarse_status": "GENERAL_CAUSAL_FIBRE_INVERSE",
+      "w32_geometry_first_next": "Same-endpoint causal target: compare positive fibre projection with genuine nonisometric physical reference geometry.",
+      "w35": "Conditional common-conformal n-torus EH initial tidal normalization, energy ratio bounded by 13/15 at leading order; nonisometric and source admission unpaid",
+      "w37": "Static compact asymmetric warp NEC and quantitative negative-null requirement; original moving AdS brane horizon reverse and canonical background scalar; finite localized source/receiver/stability unpaid"
+    },
+    {
+      "lane": "C_radion",
+      "branch": "KK_physical_alternative",
+      "existing": "Casimir + same metric + winding; W25 conditional Earth available scalar frontier, massless shell inverse/kinetic margin and signed dipole, original Casimir parameter thresholds, distinct model scopes; W26–28 actual conditional massive reciprocal l=1 transmission and Earth incident reverse roots, passive dynamic work frontier; support and microscopic ports unpaid; W29 finite chameleon background and analytic depression/tangent bound, supported mass-port Hessian, sampled contrast reverse; physical material port unpaid; W30–31 conditional microscopic thermal direct vertex vs susceptibility, relaxed source storage and Earth normalized orbital comparison; no calibrated physical port",
+      "missing_coarse_weld": "Actual nonisometric action, spectrum/vertical PDE, Earth match and fifth-force budget.",
+      "receiver": "matched Earth and fifth force",
+      "terminal_unpaid": [
+        "physical complete KK action and stabilized source",
+        "curved matched Earth/material configuration",
+        "fifth-force and clock/tide physical budgets"
+      ],
+      "physical_paid": false,
+      "coarse_status": "NON_KILLING_INVERSE_VERTICAL_STRESS_CONSTRAINT",
+      "w32_geometry_first_next": "Normalize physical Jordan/Einstein action and KK energy; source match and tests; nonminimal coupling/gradient bounds.",
+      "w35": "Conditional common-conformal n-torus EH initial tidal normalization, energy ratio bounded by 13/15 at leading order; nonisometric and source admission unpaid",
+      "w37": "Static compact asymmetric warp NEC and quantitative negative-null requirement; original moving AdS brane horizon reverse and canonical background scalar; finite localized source/receiver/stability unpaid"
+    },
+    {
+      "lane": "D_active_stress_TOV",
+      "branch": "TOV_bare_or_repaired_distinct",
+      "existing": "nonlinear constraints + ADM + moving trace; W13.2 executed original bare/repaired radial short finite path and moving exterior comparator; W15 independent original material mass flux evolution source written; W16 exact forced constraints and independent mass/receiver replay; W17 conditional whole-state low weighted difference proof; W18 prepared compatible initial-data density with mass-anchor repair; W19 first-graph Lp/Holder slope bootstrap proof candidate; W10.5/10.7 actual existing scaled common graph, linear generator, Picard and anchored on-shell recovery reaudited W20; W25 independent canonical gradient and local positive-Lambda interior scale thresholds; W29 conditional weak-drive DC quotient and complete periodic stress virial guard, not actual source/receiver admission",
+      "missing_coarse_weld": "Independent analytic review/formalization and actual compatible iteration acceptance of existing W10.7 candidate; all-parity interior and physical receiver.",
+      "receiver": "exterior mass/tide/clock",
+      "terminal_unpaid": [
+        "second-order bulk Einstein Cauchy source and solution",
+        "GHY/corner and moving graph-domain Hessian",
+        "full free-metric nonlinear branch and physical receiver"
+      ],
+      "physical_paid": false,
+      "coarse_status": "EXACT_FORCED_CONSTRAINTS_AND_FINITE_ORIGINAL_REPLAY",
+      "w32_geometry_first_next": "Invert static exterior and interior geometry, impose DEC, wall traction, actual material and stability.",
+      "w33": "AF de Sitter/Schwarzschild standard shell DEC obstruction and 26 local radial stable samples; actual supported exterior unpaid",
+      "w34": "Compact conserved fixed-energy mean exterior quadrupole, exact ideal-MHD kinematics and explicit DEC support complement; physical constitutive/pump action and nonlinear metric unpaid",
+      "w35": "Restricted radial stress-function optimum and exact leading frozen-flux elastic free-boundary traction equilibrium; rest transport included, actual periodic pumping unpaid",
+      "w36": "Mixed flux elastic leading exterior rest mass null, six-mode signed primal/dual moment frontier and reduced lossless simple-pair LC; physical full controller, nonlinear mass cancellation, actual source/receiver unpaid"
+    },
+    {
+      "lane": "E_coherent_OCT369",
+      "branch": "apparatus_same_action",
+      "existing": "OCT effective Ward + support; W15 original OCT model consumer and strain identifiability obstruction; W29 conditional weak-drive DC quotient and complete periodic stress virial guard, not actual source/receiver admission; W30–31 conditional microscopic thermal direct vertex vs susceptibility, relaxed source storage and Earth normalized orbital comparison; no calibrated physical port",
+      "missing_coarse_weld": "Actual microscopic deformation/metric vertices and same supported apparatus action, physical boundary and neutral calibrated receiver; execute OCT fixture separately.",
+      "receiver": "independent neutral discriminator",
+      "terminal_unpaid": [
+        "same-state microscopic Hamiltonian/current/stress",
+        "Maxwell-metric-controller joint evolution",
+        "calibrated independent gravity discriminator"
+      ],
+      "physical_paid": false,
+      "coarse_status": "EXISTING_DYNAMIC_CONTROLLER_JOINT_WARD",
+      "w32_geometry_first_next": "Actual microscopic scalar and metric vertices and full support; independent neutral receiver.",
+      "w36": "Mixed flux elastic leading exterior rest mass null, six-mode signed primal/dual moment frontier and reduced lossless simple-pair LC; physical full controller, nonlinear mass cancellation, actual source/receiver unpaid"
+    },
+    {
+      "lane": "F_EM_GW",
+      "branch": "original_em_source_to_F8_conditional",
+      "existing": "Maxwell work + ordered Ricci; W13.2 original all-sector short-slab bulk packet samples; W13.4 common-clock all-sector reduced retarded comparison source written; W15 original G4 Maxwell/fluid exchange history consumer source written; W16 forced Codazzi Robin and conditional homogeneous finite-collar subsidiary uniqueness; W17 original ordered quadratic harmonic covector/gradient, reduced source and normal wall correction source written; W18 full quadratic wall curvature, perturbed tetrad, Israel and independent Ward/Codazzi history consumer; W19 material label-flow and clock-normal curvature consumer; W20 fixed-mode short-collar characteristic IVP proof candidate and source-written original characteristic response; W21 literal stale-pin repair, complete finite directional plan and common-frame quadrature consumer; W22 lossless original shared radial/controller history and common-clock mode plan; actual dense capture replay scoped to extracted original controller; W23 direct mixed wall coefficient, actual retained-history wall source parity, normal-prefix checkpoint written; nonzero independent initial jet defect retained; W29 conditional weak-drive DC quotient and complete periodic stress virial guard, not actual source/receiver admission; W30–31 separate plane-wave tidal flux comparator, not DC or actual emitter",
+      "missing_coarse_weld": "Execute actual source and directional/centered/characteristic response, matched refinement and tail, full constraint/long-clock physical exterior, actual native 96 identities at t=12; independent physical emitter.",
+      "receiver": "same-clock curvature",
+      "terminal_unpaid": [
+        "original Maxwell/material source work and support",
+        "fully retarded sourced Einstein metric",
+        "static vs radiative neutral receiver"
+      ],
+      "physical_paid": false,
+      "coarse_status": "RETARDED_SOURCE_WRITTEN_MAXWELL_ACTION_DONOR",
+      "w32_geometry_first_next": "Reverse DC vs radiative tidal target from actual EM/RMHD source and pump/work ledger.",
+      "w34": "Compact conserved fixed-energy mean exterior quadrupole, exact ideal-MHD kinematics and explicit DEC support complement; physical constitutive/pump action and nonlinear metric unpaid",
+      "w35": "Restricted radial stress-function optimum and exact leading frozen-flux elastic free-boundary traction equilibrium; rest transport included, actual periodic pumping unpaid",
+      "w36": "Mixed flux elastic leading exterior rest mass null, six-mode signed primal/dual moment frontier and reduced lossless simple-pair LC; physical full controller, nonlinear mass cancellation, actual source/receiver unpaid"
+    },
+    {
+      "lane": "G_warp_junction",
+      "branch": "declared_moving_worldtube",
+      "existing": "Israel + harmonic two-face; W13.2 TOV moving two-face trace comparator donor; W13.3 full spherical moving extrinsic trace donor source written, replay required; W25 independent canonical gradient and local positive-Lambda interior scale thresholds",
+      "missing_coarse_weld": "Actual source-native material/finite thickness, stability adverse; general moving source/exterior and physical viability.",
+      "receiver": "exterior causal observer",
+      "terminal_unpaid": [
+        "same-object physical moving source/geometry",
+        "uniform curved differentiated boundary/glancing estimate",
+        "global exterior observer and energy conditions"
+      ],
+      "physical_paid": false,
+      "coarse_status": "DISTINCT_FIXED_ACTION_NAMBU_LOCAL_ANALYTIC_MOVING_BRANCH",
+      "w32_geometry_first_next": "Kottler inverse plus complete localized finite-thickness moving source, exterior and stability.",
+      "w33": "AF de Sitter/Schwarzschild standard shell DEC obstruction and 26 local radial stable samples; actual supported exterior unpaid",
+      "w34": "Compact conserved fixed-energy mean exterior quadrupole, exact ideal-MHD kinematics and explicit DEC support complement; physical constitutive/pump action and nonlinear metric unpaid",
+      "w35": "Restricted radial stress-function optimum and exact leading frozen-flux elastic free-boundary traction equilibrium; rest transport included, actual periodic pumping unpaid",
+      "w36": "Mixed flux elastic leading exterior rest mass null, six-mode signed primal/dual moment frontier and reduced lossless simple-pair LC; physical full controller, nonlinear mass cancellation, actual source/receiver unpaid",
+      "w37": "Static compact asymmetric warp NEC and quantitative negative-null requirement; original moving AdS brane horizon reverse and canonical background scalar; finite localized source/receiver/stability unpaid"
+    },
+    {
+      "lane": "H_lift",
+      "branch": "apparatus_same_action",
+      "existing": "signed inverse + multiport; W15 original OCT model consumer and strain identifiability obstruction; W30–31 conditional microscopic thermal direct vertex vs susceptibility, relaxed source storage and Earth normalized orbital comparison; no calibrated physical port",
+      "missing_coarse_weld": "Actual microscopic deformation/metric vertices and same supported apparatus action, physical boundary and neutral calibrated receiver; execute OCT fixture separately.",
+      "receiver": "independent neutral free fall",
+      "terminal_unpaid": [
+        "actual apparatus EM work/reaction",
+        "independent neutral free-fall/clock/tide",
+        "measured source/calibration uncertainty"
+      ],
+      "physical_paid": false,
+      "coarse_status": "CONDITIONAL_FOUR_CHANNEL_WARD",
+      "w32_geometry_first_next": "Compare support with neutral free-fall and clock, cavity source cost and independent EM controls.",
+      "w36": "Mixed flux elastic leading exterior rest mass null, six-mode signed primal/dual moment frontier and reduced lossless simple-pair LC; physical full controller, nonlinear mass cancellation, actual source/receiver unpaid"
+    },
+    {
+      "lane": "I_hybrid",
+      "branch": "apparatus_same_action",
+      "existing": "reciprocal Hessian + support Ward; W15 original OCT model consumer and strain identifiability obstruction; W25 conditional Earth available scalar frontier, massless shell inverse/kinetic margin and signed dipole, original Casimir parameter thresholds, distinct model scopes; W26–28 actual conditional massive reciprocal l=1 transmission and Earth incident reverse roots, passive dynamic work frontier; support and microscopic ports unpaid; W29 finite chameleon background and analytic depression/tangent bound, supported mass-port Hessian, sampled contrast reverse; physical material port unpaid; W30–31 conditional microscopic thermal direct vertex vs susceptibility, relaxed source storage and Earth normalized orbital comparison; no calibrated physical port",
+      "missing_coarse_weld": "Actual microscopic deformation/metric vertices and same supported apparatus action, physical boundary and neutral calibrated receiver; execute OCT fixture separately.",
+      "receiver": "work ledger and neutral curvature",
+      "terminal_unpaid": [
+        "physical same-source orientation/support",
+        "a posteriori continuum branch bound",
+        "Einstein observer and total work ledger"
+      ],
+      "physical_paid": false,
+      "coarse_status": "JOINT_WARD_RECIPROCAL_SCHUR_DONORS",
+      "w32_geometry_first_next": "Same-action static/dynamic mean-metric Pareto frontier with complete support and geometry cost.",
+      "w34": "Compact conserved fixed-energy mean exterior quadrupole, exact ideal-MHD kinematics and explicit DEC support complement; physical constitutive/pump action and nonlinear metric unpaid",
+      "w35": "Restricted radial stress-function optimum and exact leading frozen-flux elastic free-boundary traction equilibrium; rest transport included, actual periodic pumping unpaid",
+      "w36": "Mixed flux elastic leading exterior rest mass null, six-mode signed primal/dual moment frontier and reduced lossless simple-pair LC; physical full controller, nonlinear mass cancellation, actual source/receiver unpaid"
+    },
+    {
+      "lane": "J_F8",
+      "branch": "original_F8_effective",
+      "existing": "ordered quadratic source + original receiver; W13.2 executed original all-sector short-slab bulk packet samples; W13.4 common-clock all-sector reduced retarded comparison source written; W16 forced Codazzi Robin and conditional homogeneous finite-collar subsidiary uniqueness; W17 original ordered quadratic harmonic covector/gradient, reduced source and normal wall correction source written; W18 full quadratic wall curvature, perturbed tetrad, Israel and independent Ward/Codazzi history consumer; W19 material label-flow and clock-normal curvature consumer; W20 fixed-mode short-collar characteristic IVP proof candidate and source-written original characteristic response; W21 literal stale-pin repair, complete finite directional plan and common-frame quadrature consumer; W22 lossless original shared radial/controller history and common-clock mode plan; actual dense capture replay scoped to extracted original controller; W23 direct mixed wall coefficient, actual retained-history wall source parity, normal-prefix checkpoint written; nonzero independent initial jet defect retained; W30–31 separate plane-wave tidal flux comparator, not DC or actual emitter",
+      "missing_coarse_weld": "Execute actual source and directional/centered/characteristic response, matched refinement and tail, full constraint/long-clock physical exterior, actual native 96 identities at t=12; independent physical emitter.",
+      "receiver": "96 signed original readouts and causal null",
+      "terminal_unpaid": [
+        "original source-hash-pinned native same-time capture",
+        "full scalar/vector/TT Israel constrained response",
+        "96 signed receiver and causal-null continuum"
+      ],
+      "physical_paid": false,
+      "coarse_status": "ALL_SECTOR_SOURCE_WRITTEN_SUBSIDIARY_IDENTITY",
+      "w32_geometry_first_next": "Coarse brane/bulk receiver and physical Israel source; fine acceptance only for specific feasibility decision.",
+      "w37": "Static compact asymmetric warp NEC and quantitative negative-null requirement; original moving AdS brane horizon reverse and canonical background scalar; finite localized source/receiver/stability unpaid"
+    },
+    {
+      "lane": "G3_vacuum",
+      "branch": "G3_vacuum",
+      "existing": "global vacuum seed + harmonic + Routh; W13.1 original history/observer adapter written",
+      "missing_coarse_weld": "Execute path; compatible physical incoming boundary, constraints and convergence.",
+      "receiver": "same-event curvature and continuum",
+      "terminal_unpaid": [
+        "physical subsidiary constraints and boundary",
+        "same-event invariant matched observer",
+        "PDE continuation/convergence"
+      ],
+      "physical_paid": false,
+      "coarse_status": "ORIGINAL_HISTORY_WRITTEN_SUBSIDIARY_IDENTITY",
+      "w32_geometry_first_next": "Original initial-tide inverse; normalize physical 5D energy, causal and finite-time receiver.",
+      "w33": "Conditional original KK ADM normalization established; physical creation, finite duration, action/stabilization and calibration unpaid",
+      "w34": "Independent leading KK gauge energy integral matches W33 ADM, central energy density quantified; physical creation and alternative action unpaid",
+      "w35": "Conditional common-conformal n-torus EH initial tidal normalization, energy ratio bounded by 13/15 at leading order; nonisometric and source admission unpaid",
+      "w37": "Static compact asymmetric warp NEC and quantitative negative-null requirement; original moving AdS brane horizon reverse and canonical background scalar; finite localized source/receiver/stability unpaid"
+    },
+    {
+      "lane": "G4_Einstein_RMHD",
+      "branch": "BR280_BR283_original",
+      "existing": "global York + stiff RMHD + adapter; W13.1 original history/observer adapter written; W15 original G4 Maxwell/fluid exchange history consumer source written; W16 checked exchange donor signature, no original G4 execution; W29 conditional weak-drive DC quotient and complete periodic stress virial guard, not actual source/receiver admission",
+      "missing_coarse_weld": "Execute path; full RMHD symmetrizer/entropy, physical boundary, subsidiary and receiver convergence.",
+      "receiver": "matched source/receiver and convergence",
+      "terminal_unpaid": [
+        "York physical matter initial data",
+        "nonlinear coupled Einstein-RMHD energy/entropy",
+        "matched source-receiver convergence"
+      ],
+      "physical_paid": false,
+      "coarse_status": "ORIGINAL_HISTORY_WRITTEN_MAXWELL_ACTION_DONOR",
+      "w32_geometry_first_next": "Actual constrained RMHD source and dynamic mean-metric, boundary, work and receiver.",
+      "w33": "Actual initial positive active increment and physical CMC scale, ensemble-sensitive mean source; actual pumped metric unpaid",
+      "w34": "Compact conserved fixed-energy mean exterior quadrupole, exact ideal-MHD kinematics and explicit DEC support complement; physical constitutive/pump action and nonlinear metric unpaid",
+      "w35": "Restricted radial stress-function optimum and exact leading frozen-flux elastic free-boundary traction equilibrium; rest transport included, actual periodic pumping unpaid",
+      "w36": "Mixed flux elastic leading exterior rest mass null, six-mode signed primal/dual moment frontier and reduced lossless simple-pair LC; physical full controller, nonlinear mass cancellation, actual source/receiver unpaid"
+    }
+  ],
+  "priority": "P0 geometry-first cross-family reverse and physical energy/source compatibility; fine F8 P1 unless coarse decision requires",
+  "physical_paid": false,
+  "original_history_receiver": {
+    "checker": "scripts/check_engineered_gravity_original_history_receiver.py",
+    "blob": "0ddcf0ba76ab9d4c6c58a1e5ab8c83011400004e",
+    "owners": [
+      {
+        "path": "scripts/check_engineered_gravity_g3_harmonic.py",
+        "blob": "bf65d5c68b27dce4f132f396dc86fc3122f7f489"
+      },
+      {
+        "path": "scripts/check_hopf369_br283_284_g4_coupled.py",
+        "blob": "85199c26d74a2a6b280ff72c4b56de7eacf4149f"
+      }
+    ],
+    "scope": "Original numerical source-to-receiver entry points, standalone receiver fixtures locally tested; no actual original integration execution",
+    "physical_paid": false
+  },
+  "original_radial_and_all_sector": {
+    "checkers": [
+      {
+        "path": "scripts/check_tov_original_radial_history.py",
+        "blob": "3ce93aa4a12b17d7f3edf15f3f8c3316f7659a9b"
+      },
+      {
+        "path": "scripts/check_f8_original_all_sector_packet.py",
+        "blob": "8968f911e060f6ba5551bb82f7d253be38e670c9"
+      }
+    ],
+    "status": "LOCAL_ORIGINAL_SHORT_COMPARATORS_PASS",
+    "scope": "radial finite source-to-exterior comparator; F8 bulk source samples only",
+    "physical_paid": false
+  },
+  "original_full_moving_trace": {
+    "checker": "scripts/check_tov_original_full_moving_trace.py",
+    "blob": "4d404e0879cbc14018ecb68915919c635c592cf2",
+    "status": "LOCAL_ORIGINAL_FINITE_REPLAY_PASS",
+    "scope": "Original W13.2 radial stage to both moving extrinsic eigenvalues and signed time-jet residual; not physical shell or exact matching",
+    "physical_paid": false,
+    "receipt": "Artifacts/engineered-gravity/w13_3_original_full_moving_trace_local_receipt_20261202.json",
+    "receipt_verification": "W16 verified both source-pinned replay outputs byte-identical to W13.3 receipt"
+  },
+  "original_retarded_all_sector": {
+    "checker": "scripts/check_f8_original_retarded_all_sector.py",
+    "blob": "02de72db39ea27abb598d0f586399f9d1ce3e839",
+    "status": "DIRECT_MIXED_WALL_AND_NORMAL_PREFIX_CHECKPOINT_SOURCE_WRITTEN_NOT_EXECUTED",
+    "scope": "Original common-clock bulk/wall/control histories and finite 15-component reduced retarded collar, independent residual and partial tidal readout; full IBVP and physical receiver unpaid",
+    "physical_paid": false
+  },
+  "original_coarse_campaign": {
+    "runner": "scripts/run_engineered_gravity_original_coarse_campaign.py",
+    "blob": "4b80476948d49ec4aa8c5faabf24d030494d30d7",
+    "status": "SOURCE_WRITTEN_NOT_EXECUTED",
+    "scope": "90s local bounded per-job campaign; source/receipt fingerprints; no physical acceptance"
+  },
+  "w14": {
+    "proof": "Docs/proofs/EngineeredGravityOriginalGeometryClosure20261202.md",
+    "script": "scripts/check_engineered_gravity_original_geometry_closure.py",
+    "script_blob": "986f12bd2243af2bd2ba0f5f3aafd87af7cc68d7",
+    "formal": "DASHI/Physics/Foundations/GRQFTNambuGotoMovingKottlerExact.agda",
+    "formal_blob": "9f3748217ed55791acb60b8573880740c1722d9b",
+    "receipt": "Artifacts/engineered-gravity/w14_original_geometry_exact_local_receipt_20261202.json",
+    "reference_master": "d272802ce9a4f991e4ecf0d54501bb13981c091e",
+    "scope": "Local fixed-action moving Nambu thin-shell theorem; conditional TOV moving trace, nonisometric KK inverse, joint Ward and subsidiary proof; no physical acceptance",
+    "physical_paid": false
+  },
+  "w15": {
+    "proof": "Docs/proofs/EngineeredGravitySourceFluxCompatibility20261202.md",
+    "exact": {
+      "path": "scripts/check_engineered_gravity_w15_exact.py",
+      "blob": "d2da2e9db1be178a02fb951b18c249b0005cf522",
+      "status": "LOCAL_EXACT_COMMITTED_BYTES_PASS",
+      "local_git_blob": "d2da2e9db1be178a02fb951b18c249b0005cf522",
+      "local_sha256": "67a87e2fb49d3dd35ed151c57bb961122dbfb90c1a0cb722e6e62e1730de301c",
+      "exit_code": 0,
+      "scope": "exact material mass identity and finite reference-strain ambiguity only"
+    },
+    "mass": {
+      "path": "scripts/check_tov_original_mass_flux_evolution.py",
+      "blob": "c11c2d8309fc83c6d22c816b321c62c212955508",
+      "status": "LOCAL_ORIGINAL_FINITE_COMPARISON_COMPLETE",
+      "receipt": "Artifacts/engineered-gravity/w16_original_constraint_local_receipt_20261202.json"
+    },
+    "exchange": {
+      "path": "scripts/check_engineered_gravity_g4_history_exchange.py",
+      "blob": "f1b46c290718d506c1ff62c9e5a7056b8ef011f0",
+      "status": "SOURCE_WRITTEN_NOT_EXECUTED",
+      "donor": "8e12bda0c3ca0b182d006684b96badcda293652f"
+    },
+    "oct": {
+      "path": "scripts/check_engineered_gravity_oct_original_source.py",
+      "blob": "4d5de4481e293cb0d1aa8c290998f3a277fd48a8",
+      "status": "SOURCE_WRITTEN_NOT_EXECUTED"
+    },
+    "physical_paid": false
+  },
+  "w16": {
+    "proof": "Docs/proofs/EngineeredGravityForcedConstraintPropagation20261202.md",
+    "script": "scripts/check_engineered_gravity_w16_constraint_propagation.py",
+    "blob": "9b259c75365bb31ad3be28c66de775bc5eabd220",
+    "receipt": "Artifacts/engineered-gravity/w16_original_constraint_local_receipt_20261202.json",
+    "status": "EXACT_LOCAL_AND_ORIGINAL_FINITE_REPLAY",
+    "scope": "Forced radial constraint propagation plus conditional F8 finite-collar subsidiary uniqueness; independent original mass evolution executed; no whole-state continuum or physical acceptance",
+    "physical_paid": false
+  },
+  "w17": {
+    "proof": "Docs/proofs/EngineeredGravityQuadraticGaugeAndWholeStateDifference20261202.md",
+    "kernel": {
+      "path": "scripts/check_f8_quadratic_relative_harmonic.py",
+      "blob": "0b9717f24631600f0b30f857ac80eb2268b68990",
+      "local_git_blob": "0b9717f24631600f0b30f857ac80eb2268b68990",
+      "local_sha256": "c54b6c44b298d7ba6e26656e60e92ca107ce43a910947a92fcc97a677a96c6f8",
+      "exit_code": 0,
+      "byte_identity_verified": true,
+      "scope": "Local independent connection cross-coefficient, finite-difference gradient and nonzero gauge control, not source execution"
+    },
+    "solver": {
+      "path": "scripts/check_f8_original_retarded_all_sector.py",
+      "blob": "2ba0a61725993cac8817ef8c51cd3e8d7e1b558d",
+      "status": "SOURCE_WRITTEN_NOT_EXECUTED"
+    },
+    "campaign": {
+      "path": "scripts/run_engineered_gravity_original_coarse_campaign.py",
+      "blob": "3b966b7a2d5be6b6590596c9d2a2f678c48ba354",
+      "status": "SOURCE_WRITTEN_NOT_EXECUTED"
+    },
+    "physical_paid": false
+  },
+  "w18": {
+    "proof": "Docs/proofs/EngineeredGravityWallGeometryAndPreparedDensity20261202.md",
+    "kernel": {
+      "path": "scripts/check_f8_quadratic_wall_geometry.py",
+      "blob": "0bf37eed33b20aa6fd5f95cd1a04f30a4ce0e1c5",
+      "local_sha256": "220e3bfb827c8df4d57582b744ff08e861731422af745d785b1c2d897bc6f665",
+      "exit_code": 0,
+      "status": "LOCAL_BYTE_IDENTICAL_COEFFICIENT_REGRESSION"
+    },
+    "consumer": {
+      "path": "scripts/check_f8_original_wall_geometry_history.py",
+      "blob": "cb527094e706e97a41ec9177897b33684e90df50",
+      "local_sha256": "1c1540ac9137a64f691f65ef6e7a7b05e76def5819adfc29c2617a4da66590de",
+      "exit_code": 0,
+      "status": "LOCAL_BYTE_IDENTICAL_SYNTHETIC_ZERO_CONTROL"
+    },
+    "solver": {
+      "path": "scripts/check_f8_original_retarded_all_sector.py",
+      "blob": "9cdb864bb51e16bdfae1692fcc0b03b1c1c79b11",
+      "status": "SOURCE_WRITTEN_NOT_EXECUTED"
+    },
+    "campaign": {
+      "path": "scripts/run_engineered_gravity_original_coarse_campaign.py",
+      "blob": "ae902b0a00e61ef4f272d292e632c2a897463b8a",
+      "status": "SOURCE_WRITTEN_NOT_EXECUTED"
+    },
+    "density": "WRITTEN_CONDITIONAL_PREPARED_INITIAL_DATA_DENSITY_NOT_UNIFORM_LIFESPAN",
+    "physical_paid": false
+  },
+  "w19": {
+    "proof": "Docs/proofs/EngineeredGravityEndpointBootstrapAndMaterialReceiver20261202.md",
+    "kernel": {
+      "path": "scripts/check_engineered_gravity_endpoint_receiver_w19.py",
+      "blob": "a9b18d9d59cf0166a22083c7165f84f3f2a5d50a",
+      "local_sha256": "dc5c0314f7b333a65f730fe02ceb31dedfd1e81a2c73ed38b331bfbe80a9200f",
+      "exit_code": 0,
+      "status": "LOCAL_BYTE_IDENTICAL_ALGEBRA_AND_FINITE_FRAME_REGRESSION"
+    },
+    "consumer": {
+      "path": "scripts/check_f8_original_wall_geometry_history.py",
+      "blob": "5f90d65d4207e2f324eeb0ce6576ec8aaed3a69b",
+      "status": "SOURCE_WRITTEN_NOT_EXECUTED"
+    },
+    "campaign": {
+      "path": "scripts/run_engineered_gravity_original_coarse_campaign.py",
+      "blob": "3f7c018a1d5f62400022b77a9cd3e3a61efb9d19",
+      "status": "SOURCE_WRITTEN_NOT_EXECUTED"
+    },
+    "density": "AUXILIARY_CONDITIONAL_LOW_SLOPE_BOOTSTRAP_W10_7_EXISTENCE_CANDIDATE_ALREADY_WRITTEN",
+    "physical_paid": false
+  },
+  "w20": {
+    "proof": "Docs/proofs/EngineeredGravityCommonDomainReauditAndCausalCharacteristic20261202.md",
+    "radial": {
+      "owner": "W10.7a-d in Docs/roadmaps/EngineeredGravityWholeProgrammeGeometryClosure20261129.md",
+      "checker": "scripts/check_tov_common_domain_picard.py",
+      "blob": "d121fca87cbc84975460b66675cbdaa6821dd632",
+      "status": "EXISTING_WRITTEN_CANDIDATE_REAUDITED_ANALYTIC_REVIEW_AND_ACTUAL_ITERATION_OPEN"
+    },
+    "characteristic": {
+      "path": "scripts/check_f8_original_characteristic_response.py",
+      "blob": "180ee26e210e05097a03c2953b5a8334393a5712",
+      "local_sha256": "6fcd3290fafc896c31ccbb1b0ca0c41d5996e8b57406114745e66044513c8928",
+      "exit_code": 0,
+      "standalone_status": "LOCAL_BYTE_IDENTICAL_MANUFACTURED_WAVE_CONTROL",
+      "original_status": "SOURCE_WRITTEN_NOT_EXECUTED",
+      "errors": [
+        0.00006558981589485099,
+        0.000034149375405627836,
+        0.000017420273463541558
+      ]
+    },
+    "campaign": {
+      "path": "scripts/run_engineered_gravity_original_coarse_campaign.py",
+      "blob": "4b80476948d49ec4aa8c5faabf24d030494d30d7",
+      "jobs": 37,
+      "status": "SOURCE_WRITTEN_NOT_EXECUTED"
+    },
+    "physical_paid": false
+  },
+  "w21": {
+    "proof": "Docs/proofs/EngineeredGravityDirectionalModeSupport20261202.md",
+    "producer": {
+      "path": "scripts/check_f8_original_retarded_all_sector.py",
+      "blob": "079cc3ef8b7d2f1d7f1d095ef8321bf7e5957d60",
+      "status": "STALE_PIN_REPAIRED_AND_DIRECTIONAL_INPUT_SOURCE_WRITTEN_NOT_EXECUTED"
+    },
+    "kernel": {
+      "path": "scripts/check_f8_directional_mode_campaign.py",
+      "blob": "74611997a7391b9c19e6b3ffaac7fd4f17bdfa65",
+      "local_sha256": "431f30d392df732c96ec04c4f6e9337bf452b7bf60ef67dd26ebefb3e276d207",
+      "exit_code": 0,
+      "packets": 192,
+      "status": "LOCAL_BYTE_IDENTICAL_MANUFACTURED_INTEGRATION_REGRESSION"
+    },
+    "w20_replay": {
+      "blob": "180ee26e210e05097a03c2953b5a8334393a5712",
+      "exit_code": 0,
+      "errors": [
+        0.00006558981589485099,
+        0.000034149375405627836,
+        0.000017420273463541558
+      ]
+    },
+    "directional": {
+      "default_packets": 24,
+      "status": "SOURCE_WRITTEN_NOT_EXECUTED",
+      "native96": false
+    },
+    "physical_paid": false
+  },
+  "w22": {
+    "proof": "Docs/proofs/EngineeredGravitySharedOriginalHistory20261202.md",
+    "helper": {
+      "path": "scripts/check_f8_shared_history.py",
+      "blob": "e7ab0564117729dce1d639c907e227e927c06167",
+      "sha256": "0f15c0c66445fe6ccd1a8c13b871fb06712fa8910c9cd78e91be6b71314c8b67",
+      "exit_code": 0,
+      "status": "LOCAL_BYTE_IDENTICAL_DENSE_ROUNDTRIP"
+    },
+    "capture_replay": {
+      "characteristic_blob": "f559bc7906e3e70156f45aec4dd7e15c9cdd3595",
+      "scope": "EXACT_CHARACTERISTIC_AND_EXTRACTED_ORIGINAL_CONTROLLER_CONSTRUCTOR",
+      "exit_code": 0,
+      "clocks": 44,
+      "shape": [
+        44,
+        3,
+        6,
+        129
+      ],
+      "payload_digest": "09b3746468afd5bbecd1b11974c44b1952057da962ab78adc5ea7de479c04857",
+      "cold_seconds": 0.465306427999991,
+      "warm_seconds": 0.006458432000016501,
+      "controller_max": 5.749703005444418e-8
+    },
+    "radial_replay": {
+      "blob": "d121fca87cbc84975460b66675cbdaa6821dd632",
+      "sha256": "bd5564f7f23b5de1d40b7c535266ec234d21e7ae613a5e882b108b04e18af7b6",
+      "exit_code": 0,
+      "status": "LOCAL_BYTE_IDENTICAL_ALGEBRA_ONLY"
+    },
+    "producer": {
+      "path": "scripts/check_f8_original_retarded_all_sector.py",
+      "blob": "3edd23a8aa133edccf246c1bc0b392e82f7ecfdc"
+    },
+    "direction": {
+      "path": "scripts/check_f8_directional_mode_campaign.py",
+      "blob": "73573f56b38504d30ec1f9231021351b62eaa4dc",
+      "status": "SHARED_HISTORY_AND_COMMON_CLOCK_SOURCE_WRITTEN_NOT_EXECUTED"
+    },
+    "native96": false,
+    "physical_paid": false
+  },
+  "w23": {
+    "proof": "Docs/proofs/EngineeredGravityDirectMixedWallGeometry20261202.md",
+    "helper": {
+      "path": "scripts/check_f8_wall_cross_coefficient.py",
+      "blob": "e72f27fc4f80902d554c269bd52ad6afaeac6ff7",
+      "sha256": "b7bc3f2263012c8d92536384df6412e77bcb5d116baafbb7e7fa39b43617be22",
+      "exit_code": 0,
+      "pairs": 24,
+      "coefficients": 92976,
+      "max_abs_defect": 5.0242958677880804e-14,
+      "old_seconds": 0.4863747549999289,
+      "new_seconds": 0.192367685000022
+    },
+    "original_retained_history": {
+      "scope": "W22_ACTUAL_HISTORY_WITH_SOURCE_EQUIVALENT_EXCERPTS_AND_LITERAL_WALL_KERNEL",
+      "wall_blob": "0bf37eed33b20aa6fd5f95cd1a04f30a4ce0e1c5",
+      "payload_digest": "09b3746468afd5bbecd1b11974c44b1952057da962ab78adc5ea7de479c04857",
+      "clocks": [
+        1,
+        1.025,
+        1.05
+      ],
+      "modes": [
+        0,
+        30,
+        100
+      ],
+      "pairs": 768,
+      "coefficients": 34866,
+      "max_abs_defect": 4.0657581468206416e-20,
+      "old_seconds": 15.81477240400011,
+      "new_seconds": 6.430678740000076,
+      "jet_defects": [
+        0.0443939975299942,
+        0.1528070838948068,
+        0.5986943355049497
+      ],
+      "completed": true
+    },
+    "producer": {
+      "path": "scripts/check_f8_original_retarded_all_sector.py",
+      "blob": "02de72db39ea27abb598d0f586399f9d1ce3e839",
+      "status": "SOURCE_WRITTEN_NOT_EXECUTED",
+      "normal_slice_resume": true
+    },
+    "physical_paid": false
+  },
+  "w24": {
+    "proof": "Docs/proofs/EngineeredGravityJointFeasibilityFrontier20261202.md",
+    "kernel": {
+      "path": "scripts/check_engineered_gravity_joint_frontier.py",
+      "blob": "bd2cc9d4f88527327db8a917baf2baef0e3bd340",
+      "sha256": "89a3bac72bc32eac2d12e2e7b99f6a542b8059ee3ed892b95ce2b37fd41d19e7",
+      "exit_code": 0,
+      "status": "LOCAL_BYTE_IDENTICAL_EXACT_FINITE_FRONTIER_AND_SI_ARITHMETIC"
+    },
+    "frontier_scope": "CONDITIONAL_POSITIVE_REDUCED_STATIC_LINEAR_FAMILY_NOT_GLOBAL_NONLINEAR_OR_PHYSICAL",
+    "ordinary_gr": {
+      "scope": "STATIONARY_ISOLATED_COMPLETE_COMPACT_DEC_SOURCE_LINEARIZED_GR",
+      "one_g_distance_m": 1,
+      "energy_lower_J": 3.301386465082261e+27,
+      "equivalent_mass_lower_kg": 36732878354.28435,
+      "point_monopole_mass_kg": 146931513417.1374
+    },
+    "priority": [
+      "P0.1 same-action physical source maps",
+      "P0.2 joint forward/reverse source-image frontier",
+      "P0.3 admissible mechanism gluing and stability",
+      "P0.4 SI scale and work/backreaction budget",
+      "P0.5 feasible witness or scoped obstruction",
+      "P1 numerical/native validation"
+    ],
+    "physical_paid": false
+  },
+  "w25": {
+    "proof": "Docs/proofs/EngineeredGravitySourceOwnedPhysicalFrontiers20261202.md",
+    "kernel": {
+      "path": "scripts/check_engineered_gravity_source_frontiers.py",
+      "blob": "996490dcdc9f29811ad34144dcb3a1d0822be21d",
+      "sha256": "ee8810e8767b7877412fe26b5f7ecfe7c1d7feeaf0b37df70d5e17eea359c899",
+      "exit_code": 0,
+      "status": "LOCAL_BYTE_IDENTICAL_EXACT_CONDITIONAL_AND_NUMERIC_THRESHOLDS"
+    },
+    "earth": {
+      "scope": "UNIFORM_SPHERE_CANONICAL_SCALAR_UNCHANGED_TENSOR_IDEAL_REMOVAL",
+      "targets": [
+        0.01,
+        0.1,
+        0.2,
+        0.24
+      ],
+      "minimum_range_m": [
+        128759.66326409894,
+        1498158.53848457,
+        5077169.478251987,
+        14787031.581475867
+      ],
+      "passive_limit": 0.25
+    },
+    "shell": {
+      "scope": "MASSLESS_CONSTANT_ORDER_NORMALIZED_KINETIC_BLOCK",
+      "f": 0.125,
+      "tau": [
+        0.96,
+        0.6,
+        0.2,
+        0.04
+      ],
+      "coupling": [
+        0.46291004988627615,
+        1.851640199545103,
+        4.535573676110728,
+        11.109841197270596
+      ],
+      "kinetic_margin": [
+        0.6319951894410686,
+        0.19092546676347233,
+        0.0443911011965703,
+        0.007973171982118703
+      ],
+      "dipole": [
+        0.12961481396815724,
+        0.32403703492039304,
+        0.264575131106459,
+        0.12961481396815744
+      ]
+    },
+    "casimir": {
+      "scope": "THREE_ORIGINAL_CONDITIONAL_FINITE_SUM_SPECTRA_SOURCE_EQUIVALENT",
+      "primary_10_percent_radius_m": 1.850822236296247e-15,
+      "primary_20_percent_radius_m": 3.4071923501709367e-15,
+      "primary_short_range_fraction": 3.4323435905721915e-20
+    },
+    "scale": {
+      "scalar_gradient_J_m3": 171995475496.20593,
+      "vacuum_interior_J": 6.60277293016452e+27,
+      "scalar_point_trace_mass_kg": 440794540251.4122
+    },
+    "physical_paid": false
+  },
+  "w26_28": {
+    "proof": "Docs/proofs/EngineeredGravityCombinedSourceReverse20261202.md",
+    "scope": "PARTIAL_JOINT_CONDITIONAL_FIELD_AND_DYNAMIC_FRONTIER",
+    "kernel": {
+      "path": "scripts/check_engineered_gravity_combined_frontier.py",
+      "blob": "d83ae11b3db849e3036b1d815f5910f12a21d8a8",
+      "sha256": "3104d0b1420e1ddf8d5ab5d970395631216f7a5e850f70555a10065178a33d55",
+      "exit_code": 0
+    },
+    "earth": {
+      "path": "scripts/check_engineered_gravity_earth_shell_reverse.py",
+      "blob": "daecbdd4d494e9eba47d5072206a82e423df67bb",
+      "sha256": "d3e20cbbfdc8bc1558bd9618b6cf6d68969e6370514f3bdfd95b772358a17bd2",
+      "exit_code": 0,
+      "target": 0.1,
+      "b_m": 1,
+      "range_m": [
+        1000000,
+        1500000,
+        10000000,
+        100000000
+      ],
+      "coupling": [
+        null,
+        72.4544278079928,
+        1.98104626054707,
+        1.853425834268549
+      ],
+      "margin": [
+        null,
+        0.000190416565842273,
+        0.17389335788701663,
+        0.19067551699065718
+      ],
+      "absolute_shell_energy_J": [
+        null,
+        5454626.486786219,
+        28287218047.66605,
+        37074676987.08607
+      ]
+    },
+    "physical_paid": false
+  },
+  "w29": {
+    "proof": "Docs/proofs/EngineeredGravityFiniteMaterialAndRectifiedFrontier20261202.md",
+    "scope": "CONDITIONAL_FINITE_MATERIAL_AND_SAMPLED_HYBRID_DC_FRONTIER",
+    "checks": [
+      {
+        "path": "scripts/check_engineered_gravity_screened_material_frontier.py",
+        "blob": "49977759e65f4648176d0124cc3739e5165ff603",
+        "sha256": "56a3226d76c0d8b3417d68de87e086d18ecbf6b034193ad2ffaca39c21fde520",
+        "exit_code": 0
+      },
+      {
+        "path": "scripts/check_engineered_gravity_mass_contrast_tradeoff.py",
+        "blob": "9095f40ec92c3864109687ef6544a8f571fcaf9e",
+        "sha256": "4532a5945917a1408cf1937e999a753f94056c9c47fb169431fe01384561af47",
+        "exit_code": 0
+      },
+      {
+        "path": "scripts/check_engineered_gravity_rectified_frontier.py",
+        "blob": "54bc607fdecb35b5c4e8c33bd10162fa22e9b5b2",
+        "sha256": "8d9b6d1eb90e27eef629693faa7329c812b594fe932bb6061ddcd55a084173d8",
+        "exit_code": 0
+      }
+    ],
+    "finite_chameleon": {
+      "mu": 1e-7,
+      "eta": 10000000000,
+      "outer": 5,
+      "min_phi": 0.9999841666668332,
+      "bulk_equilibrium_inverse_length": 3.162277660168379,
+      "actual_max_inverse_length": 1.0000237504698109e-7,
+      "analytic_local_tangent_loss_cap": 1.4063027358823596e-18
+    },
+    "hybrid": {
+      "target_scalar_transmission": 0.2,
+      "kinetic_margin": 0.1,
+      "sample_count": 7,
+      "baseline_inverse_length": 4.426143299719655,
+      "sampled_X": 2.8460498941515415,
+      "sampled_inverse_length": 1.299843977920828,
+      "baseline_normalized_field_energy": 0.5098520007834173,
+      "sampled_normalized_field_energy": 0.2785026197151698,
+      "conditional_total_attenuation": 0.1848347378312281,
+      "physical_mass_port_admitted": false
+    },
+    "dc": {
+      "scope": "WEAK_DRIVE_CONSTANT_M_D_POTENTIAL_AND_POSITION_RECEIVER",
+      "mean_state_correction": true,
+      "quartic_resonance_active_sign": "POSITIVE_LOCAL_INCREMENT",
+      "complete_cycle_virial": "ANALYTIC_CONDITIONAL"
+    },
+    "physical_paid": false
+  },
+  "w30_31": {
+    "proof": "Docs/proofs/EngineeredGravityPhysicalPortAndWholeSystemBudget20261202.md",
+    "scope": "PARTIAL_PHYSICAL_REVERSE_PORT_AND_BUDGET_NO_ADMITTED_DEVICE",
+    "kernel": {
+      "path": "scripts/check_engineered_gravity_physical_port_budget.py",
+      "blob": "af5eabfc46945120cf1d20e6bbbfde707705ffa0",
+      "sha256": "d7e41906919cb706a94ced338d07cc8eefc9813be5ba6f337e0c6836eabec808",
+      "exit_code": 0,
+      "thermal_fixtures": 13,
+      "hessian_comparisons": 39
+    },
+    "oct": {
+      "owner_blob": "f87d3177861f4c61f924d5ed6d137870a13abb4a",
+      "scope": "LOCAL_SOURCE_EQUIVALENT_HSINGLE_EXCERPT_ONLY",
+      "rows": 4,
+      "exit_code": 0,
+      "physical_vertex_admitted": false
+    },
+    "hybrid": {
+      "target": 0.1848347378312281,
+      "curvature_J_m3_per_q2": 8.136163761251242e+42,
+      "perturbation_field_energy_massless_comparator_J": 5203304047.091703,
+      "material_storage_lower_J_over_smax": 1.49102988421044e+43,
+      "physical_paid": false
+    },
+    "earth": {
+      "altitude_m": [
+        1000,
+        400000,
+        2000000
+      ],
+      "normalized_r2g_residual": [
+        -0.000008991628862031753,
+        -0.0036355053806073068,
+        -0.018771623010393368
+      ],
+      "empirical_comparison": false
+    },
+    "wave": {
+      "scope": "WEAK_PLANE_TIDAL_NOT_DC",
+      "freq_Hz": [
+        100,
+        1000000
+      ],
+      "flux_W_m2": [
+        3.9128945119587367e+30,
+        3.912894511958737e+22
+      ]
+    },
+    "physical_paid": false
+  },
+  "w32": {
+    "proof": "Docs/proofs/EngineeredGravityGeometryFirstReverse20261202.md",
+    "formal": {
+      "path": "DASHI/Physics/Gravity/EngineeredGravityGeometryFirstReverseExact.agda",
+      "status": "WRITTEN_NOT_KERNEL_CHECKED"
+    },
+    "kernel": {
+      "path": "scripts/check_engineered_gravity_geometry_first.py",
+      "blob": "b42405c440be867876545fc26b57310bcbb6364b",
+      "sha256": "d290ab98c9a2545dbeabb6f96b7a409c739c1898351ec819bb888e05be9c6dea",
+      "exit_code": 0
+    },
+    "scope": "GEOMETRY_FIRST_CONDITIONAL_REVERSE_NO_PHYSICAL_ADMISSION",
+    "cavity": {
+      "inner_m": 1,
+      "outer_m": 2,
+      "target_g": 0.1,
+      "single_mass_kg": 44079454025.14121,
+      "dual_mass_kg": 75564778328.8135,
+      "dual_rest_J": 6.791423585312079e+27
+    },
+    "nonminimal": {
+      "scope": "POSITIVE_JORDAN_KINETIC_UNIVERSAL_CONFORMAL",
+      "tensor_coefficient_reduction": 0.1,
+      "width_m": 1,
+      "gradient_J_m2": 4.0091681057600865e+40
+    },
+    "G3": {
+      "scope": "INITIAL_TIDAL_ONLY",
+      "length_m": [
+        1,
+        10,
+        100
+      ],
+      "epsilon": [
+        2.172847376956619e-9,
+        2.17284737695663e-8,
+        2.1728473769567316e-7
+      ],
+      "transverse_s_2": 9.80665,
+      "axial_s_2": -3.77178846153846,
+      "physical_energy_known": false
+    },
+    "physical_paid": false
+  },
+  "w33": {
+    "proof": "Docs/proofs/EngineeredGravityCrossFamilyEnergyNormalization20261202.md",
+    "kernel": {
+      "path": "scripts/check_engineered_gravity_cross_family_energy.py",
+      "blob": "73813474dbed7966534ef506ed7c2b10a4d41471",
+      "sha256": "6b5b7f8b05716c89850ee2137a4ce20e8f06065055bede3817945442f8c24ab3",
+      "exit_code": 0
+    },
+    "G3": {
+      "scope": "CIRCLE_INVARIANT_EH_INITIAL_ADM_NOT_WORK_OR_DURATION",
+      "target_transverse_s_2": 9.80665,
+      "length_m": [
+        1,
+        10,
+        100
+      ],
+      "ADM_J_leading": [
+        4.487716499436003e+26,
+        4.487716499436003e+29,
+        4.487716499436003e+32
+      ]
+    },
+    "junction": {
+      "scope": "AF_STANDARD_ORIENTATION_DE_SITTER_INTERIOR_DEC_RADIAL",
+      "stable_grid_rows": 26,
+      "example": {
+        "m": 0.3,
+        "k": 0.2,
+        "eta": 1,
+        "Vpp": 8.01040764008566
+      },
+      "negative_exterior_mass_requires_negative_sigma": true
+    },
+    "G4": {
+      "scope": "ORIGINAL_INITIAL_SOURCE_AND_CONDITIONAL_LOCAL_MEAN_NOT_PUMPED_METRIC",
+      "central_scale_m": [
+        270770.1129768808,
+        270778.7776551561
+      ],
+      "background_Rnn_s_2": [
+        919334.2124166981,
+        919393.050983058
+      ],
+      "pumped_mean_metric_executed": false
+    },
+    "physical_paid": false
+  },
+  "w34": {
+    "proof": "Docs/proofs/EngineeredGravitySupportedMeanMetric20261202.md",
+    "scope": "CONSERVED_PRESCRIBED_STRESS_LINEAR_MEAN_METRIC_AND_SUPPORTED_IDEAL_MHD_KINEMATICS_NOT_PUMP_ACTION",
+    "checks": [
+      {
+        "path": "scripts/check_engineered_gravity_supported_mean.py",
+        "blob": "dacbdc87744f20e323c5bba6bde71c2fd836fe46",
+        "sha256": "8b98cba62cac37a547cd52fa7701d024c93749d7ad425039338415e5f6defce1",
+        "exit_code": 0
+      },
+      {
+        "path": "scripts/check_engineered_gravity_supported_rmhd.py",
+        "blob": "f07df9451db0b6298f6dc718f086936650ecb39b",
+        "sha256": "398019be7c980b3db656d0eac7cf38c454e7f1394b5cba747b30097b7c8703aa",
+        "exit_code": 0
+      }
+    ],
+    "quadrupole": {
+      "scope": "FIXED_DENSITY_COMPACT_CONSERVED_COMPLETE_LINEARIZED_SOURCE",
+      "R_m": 1,
+      "receiver_r_m": 2,
+      "mean_correction_g": 1,
+      "constructed_mass_kg": 75424843554130.52,
+      "constructed_energy_J": 6.778846874968908e+30,
+      "ratio_to_own_monopole": 0.007792207792207794,
+      "pump_work_known": false
+    },
+    "rmhd": {
+      "scope": "PRESCRIBED_PERIODIC_IDEAL_INDUCTION_PLUS_EXPLICIT_SUPPORT_COMPLEMENT",
+      "analytic_support_DEC_margin": 1.2984,
+      "sampled_support_DEC_margin": 2.5636566290905276,
+      "samples": 128,
+      "physical_controller_action": false,
+      "pumped_nonlinear_metric": false
+    },
+    "G3": {
+      "scope": "LEADING_CIRCLE_EH_GEOMETRIC_GAUGE_ENERGY",
+      "central_J_m3": 3.6376059805928363e+26,
+      "equal_energy_Maxwell_T": 30236238167.478188,
+      "physical_EM_identification": false
+    },
+    "physical_paid": false
+  },
+  "w35": {
+    "proof": "Docs/proofs/EngineeredGravityOptimizedStressAndFluxElasticity20261202.md",
+    "scope": "RESTRICTED_PROFILE_OPTIMUM_STATIC_FLUX_ELASTIC_AND_CONDITIONAL_TORUS_INITIAL_TIDE",
+    "kernel": {
+      "path": "scripts/check_engineered_gravity_optimized_stress.py",
+      "blob": "cc0e28ee38bf11c13e21a3163a587917722f1346",
+      "sha256": "b8ccbda3b226a6c6c54f3e4c94e1c1c3cb8826f4de54f974536683d629458857",
+      "exit_code": 0
+    },
+    "profile": {
+      "gain": 3.3837890625,
+      "relative_monopole": 0.0263671875,
+      "energy_J": 2.003330216441028e+30,
+      "physical_admitted": false
+    },
+    "elastic": {
+      "coefficients": 20,
+      "stress_mono": 0,
+      "stress_quad": "1024pi/343035",
+      "field_energy_quad": "-32pi/10395",
+      "rest_transport_quad": "736pi/68607",
+      "pump_action_executed": false
+    },
+    "torus": {
+      "scope": "COMMON_CONFORMAL_TORUS_EH_INITIAL_SMALL_AMPLITUDE",
+      "limit_energy_ratio": 0.8666666666666667,
+      "physical_admitted": false
+    },
+    "physical_paid": false
+  },
+  "w36": {
+    "proof": "Docs/proofs/EngineeredGravityMixedFluxMassNullFrontier20261202.md",
+    "scope": "LEADING_STATIC_MIXED_FLUX_MASS_NULL_AND_FINITE_SIX_MODE_OPTIMUM_REDUCED_LC",
+    "checks": [
+      {
+        "path": "scripts/check_engineered_gravity_mixed_flux.py",
+        "blob": "4414bb5bbe439c804c95c68f4a701321db5286a5",
+        "sha256": "7aaf4ac061c5cb8a73ff5c1dc7a2a67bfc407cc7254404714964358dc4ed161b",
+        "exit_code": 0
+      },
+      {
+        "path": "scripts/check_engineered_gravity_mixed_flux_optimum.py",
+        "blob": "8ac5e03a2de1f22a038aab3dcca46d563c40f9f7",
+        "sha256": "5124e401bd3259ec1fd7d29cc18f64fad92be8a64d98d2f6f122685384f00c55",
+        "exit_code": 0
+      }
+    ],
+    "mixed": {
+      "ratio_squared": "1495/16208",
+      "leading_rest_quad": 0,
+      "quad_per_magnetic_energy_R2": "64/3103",
+      "full_elastic_coefficients": 40
+    },
+    "optimum": {
+      "scope": "BINARY64_SIX_MODE_PRIMAL_DUAL",
+      "positive": 0.12089476405932738,
+      "negative": -0.19861708893157987,
+      "abs_gain": 9.629825421167073,
+      "magnetic_energy_reverse_J_1g_R1_r2": 3.5459978947741304e+29
+    },
+    "reduced_LC": {
+      "scope": "SIMPLE_PAIR_QUASISTATIC_LOSSLESS_REDUCED_MODEL_NOT_FULL_SOURCE",
+      "period": 6.2832078592775975,
+      "energy_drift": 6.592301574417925e-15,
+      "actual_physical_controller": false
+    },
+    "approximation_guard": {
+      "scope": "ILLUSTRATIVE_DECLARED_SMALL_STRAIN_AND_SELF_GRAVITY_GUARDS",
+      "shear_speed_m_s": 3000,
+      "eta": 0.01,
+      "delta": 0.01,
+      "max_B_energy_J": 60680520803679790000,
+      "max_quad_g": 1.711239617291001e-10
+    },
+    "physical_paid": false
+  },
+  "w37": {
+    "proof": "Docs/proofs/EngineeredGravityWarpAndMovingBraneReverse20261202.md",
+    "scope": "STATIC_COMPACT_WARP_NEC_REVERSE_AND_ORIGINAL_MOVING_ADS_BRANE_HORIZON_BOUND",
+    "kernel": {
+      "path": "scripts/check_engineered_gravity_warp_reverse.py",
+      "blob": "be4856f528771ce57fadb5b254bfb577d3034f28",
+      "sha256": "4baf51fe737595f87f9e5ba7e1e9fbdd6cf4f8ac16d39d502f9316f1208e866d",
+      "exit_code": 0
+    },
+    "static_warp": {
+      "scope": "SMOOTH_PERIODIC_STANDARD_EH_FLAT_HORIZONTAL_SLICES",
+      "NEC_forces_constant_U": true,
+      "weighted_negative_null_budget": "4 DeltaU / integral dy/W",
+      "optical_threshold_D_over_ell": [
+        314.1618833321317,
+        31.442085769001213,
+        6.411555639654369
+      ]
+    },
+    "moving_brane": {
+      "scope": "ORIGINAL_TUNED_ADS_FRW_EXPANDING_BRANCH",
+      "original_interval": [
+        1,
+        2
+      ],
+      "same_receiver_delay_dimensionless": 0.009322862731127923,
+      "delay_at_ell_1m_s": 3.1097722715652585e-11,
+      "rho_at_t1_ell_1m_J_m3": 1.196775785317597e+43,
+      "targets": [
+        0.001,
+        0.01,
+        0.1,
+        1
+      ],
+      "min_rapidity_excursion": [
+        0.08943526721661368,
+        0.2826075389712973,
+        0.8871365087702308,
+        2.633915793849633
+      ],
+      "min_peak_rho_over_tension": [
+        0.004002,
+        0.0402,
+        0.42,
+        6
+      ],
+      "canonical_background_scalar": true,
+      "finite_device": false
+    },
+    "physical_paid": false
+  }
+}

@@ -1,0 +1,296 @@
+{
+  "seed": 370,
+  "fingerprint": 2953556593,
+  "regression": {
+    "T": {
+      "sources": 120,
+      "queries": 360,
+      "subsets": 59624,
+      "positive": 194,
+      "zero": 166,
+      "wave": 199,
+      "affine": 161,
+      "modes": 20396,
+      "paired": 20197,
+      "replay": 360,
+      "acquired": 91,
+      "refused": 29,
+      "caps": 120
+    },
+    "alias": {
+      "modularAssignments": 5,
+      "exactCovers": "4"
+    }
+  },
+  "results": [
+    {
+      "tag": "root",
+      "pins": 0,
+      "status": "UNKNOWN",
+      "T": {
+        "work": 838571,
+        "rank": 191,
+        "modes": 0,
+        "paired": 0,
+        "coeffUpdates": 0,
+        "groups": 0
+      },
+      "reason": "rank cap",
+      "replay": null,
+      "acquire": null
+    },
+    {
+      "tag": "L32",
+      "pins": 32,
+      "status": "UNKNOWN",
+      "T": {
+        "work": 46032,
+        "rank": 95,
+        "modes": 0,
+        "paired": 0,
+        "coeffUpdates": 0,
+        "groups": 0
+      },
+      "reason": "rank cap",
+      "replay": null,
+      "acquire": null
+    },
+    {
+      "tag": "R32",
+      "pins": 32,
+      "status": "UNKNOWN",
+      "T": {
+        "work": 47602,
+        "rank": 92,
+        "modes": 0,
+        "paired": 0,
+        "coeffUpdates": 0,
+        "groups": 0
+      },
+      "reason": "rank cap",
+      "replay": null,
+      "acquire": null
+    },
+    {
+      "tag": "known40",
+      "pins": 40,
+      "status": "UNKNOWN",
+      "T": {
+        "work": 25914,
+        "rank": 71,
+        "modes": 0,
+        "paired": 0,
+        "coeffUpdates": 0,
+        "groups": 0
+      },
+      "reason": "rank cap",
+      "replay": null,
+      "acquire": null
+    },
+    {
+      "tag": "known48",
+      "pins": 48,
+      "status": "UNKNOWN",
+      "T": {
+        "work": 8024,
+        "rank": 39,
+        "modes": 0,
+        "paired": 0,
+        "coeffUpdates": 0,
+        "groups": 0
+      },
+      "reason": "rank cap",
+      "replay": null,
+      "acquire": null
+    },
+    {
+      "tag": "known56",
+      "pins": 56,
+      "status": "UNKNOWN",
+      "T": {
+        "work": 1908,
+        "rank": 11,
+        "modes": 0,
+        "paired": 0,
+        "coeffUpdates": 0,
+        "groups": 0
+      },
+      "reason": "rank cap",
+      "replay": null,
+      "acquire": null
+    },
+    {
+      "tag": "known60",
+      "pins": 60,
+      "status": "COUNT",
+      "T": {
+        "work": 7318,
+        "rank": 5,
+        "modes": 122,
+        "paired": 121,
+        "coeffUpdates": 2123,
+        "groups": 317
+      },
+      "count": "1",
+      "kind": "wave",
+      "numerator": "243",
+      "denominator": "243",
+      "replay": {
+        "status": "VERIFIED",
+        "work": 31
+      },
+      "acquire": {
+        "status": "WITNESS",
+        "work": 14639,
+        "queries": 6
+      }
+    },
+    {
+      "tag": "known62",
+      "pins": 62,
+      "status": "COUNT",
+      "T": {
+        "work": 1770,
+        "rank": 3,
+        "modes": 14,
+        "paired": 13,
+        "coeffUpdates": 107,
+        "groups": 29
+      },
+      "count": "1",
+      "kind": "wave",
+      "numerator": "27",
+      "denominator": "27",
+      "replay": {
+        "status": "VERIFIED",
+        "work": 7
+      },
+      "acquire": {
+        "status": "WITNESS",
+        "work": 5832,
+        "queries": 4
+      }
+    }
+  ],
+  "packets": [],
+  "phase": [
+    {
+      "tag": "L32",
+      "status": "REFUSED",
+      "T": {
+        "work": 3344,
+        "phaseCount": 104,
+        "pairRows": 25,
+        "phaseColumns": 129,
+        "rows": 192,
+        "projections": 0,
+        "arcs": 0,
+        "checks": 0,
+        "unsupported": 0,
+        "exactNodes": 1,
+        "exactUnits": 63,
+        "exactBranches": 0,
+        "exactLearned": 1,
+        "exactReuse": 0,
+        "exactResolutions": 3,
+        "exactProofNodes": 67,
+        "exactMaxDepth": 0,
+        "normalUnits": 5,
+        "normalRows": 166,
+        "maxWidth": 7,
+        "partialCandidates": 0,
+        "partialExported": 0,
+        "partialProofNodes": 0,
+        "partialDemandWidth": 0,
+        "externalDemands": 0,
+        "externalTautologies": 0,
+        "externalUnits": 0,
+        "externalConflicts": 0,
+        "externalProofs": 0,
+        "partialDependentCandidates": 0,
+        "partialDependentExported": 0,
+        "partialExportCap": 0
+      },
+      "dependencies": 0
+    },
+    {
+      "tag": "R32",
+      "status": "REFUSED",
+      "T": {
+        "work": 3621,
+        "phaseCount": 112,
+        "pairRows": 20,
+        "phaseColumns": 132,
+        "rows": 192,
+        "projections": 0,
+        "arcs": 0,
+        "checks": 0,
+        "unsupported": 0,
+        "exactNodes": 1,
+        "exactUnits": 71,
+        "exactBranches": 0,
+        "exactLearned": 1,
+        "exactReuse": 0,
+        "exactResolutions": 4,
+        "exactProofNodes": 76,
+        "exactMaxDepth": 0,
+        "normalUnits": 3,
+        "normalRows": 171,
+        "maxWidth": 6,
+        "partialCandidates": 0,
+        "partialExported": 0,
+        "partialProofNodes": 0,
+        "partialDemandWidth": 0,
+        "externalDemands": 0,
+        "externalTautologies": 0,
+        "externalUnits": 0,
+        "externalConflicts": 0,
+        "externalProofs": 0,
+        "partialDependentCandidates": 0,
+        "partialDependentExported": 0,
+        "partialExportCap": 0
+      },
+      "dependencies": 0
+    },
+    {
+      "tag": "root",
+      "status": "UNKNOWN",
+      "T": {
+        "work": 999994,
+        "phaseCount": 576,
+        "pairRows": 0,
+        "phaseColumns": 576,
+        "rows": 192,
+        "projections": 0,
+        "arcs": 0,
+        "checks": 0,
+        "unsupported": 0,
+        "exactNodes": 181,
+        "exactUnits": 5174,
+        "exactBranches": 103,
+        "exactLearned": 150,
+        "exactReuse": 5,
+        "exactResolutions": 6799,
+        "exactProofNodes": 8215,
+        "exactMaxDepth": 34,
+        "normalUnits": 0,
+        "normalRows": 192,
+        "maxWidth": 9,
+        "partialCandidates": 64,
+        "partialExported": 4,
+        "partialProofNodes": 340,
+        "partialDemandWidth": 512,
+        "externalDemands": 0,
+        "externalTautologies": 0,
+        "externalUnits": 0,
+        "externalConflicts": 0,
+        "externalProofs": 0,
+        "partialDependentCandidates": 0,
+        "partialDependentExported": 0,
+        "partialExportCap": 0,
+        "partialExportWork": 323745
+      },
+      "dependencies": 0
+    }
+  ]
+}

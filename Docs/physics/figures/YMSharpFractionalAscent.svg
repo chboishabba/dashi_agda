@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" role="img" aria-labelledby="title desc">
+<title id="title">TG171 — sharp basin of the existing fractional-volume ascent</title>
+<desc id="desc">The derivative of the logarithmic comparison map changes sign at excited thermal weight 0.002460537. Below this value, a sufficiently small spatial and temporal enlargement contracts the comparison. Above it, no enlargement is proved contractive by this comparison. The original Wilson endpoint is still unpaid.</desc>
+<rect width="960" height="600" fill="#f8fafc"/>
+<g font-family="DejaVu Sans,sans-serif" fill="#203949">
+<text x="32" y="39" font-size="25" font-weight="bold">TG171 — finish the scalar continuation, not the Wilson theorem</text>
+<text x="32" y="65" font-size="14">At fixed bare coupling, enlarge the same matched spatial and temporal datum.</text>
+<rect x="32" y="85" width="896" height="222" rx="10" fill="white" stroke="#cbd5e1"/>
+<text x="50" y="114" font-size="18" font-weight="bold">1. Find the exact boundary of the existing comparison</text>
+<text x="50" y="139" font-size="14">D = total excited thermal weight divided by vacuum weight.</text>
+<rect x="75" y="168" width="558" height="32" rx="4" fill="#deefea"/>
+<rect x="633" y="168" width="250" height="32" rx="4" fill="#f8e8d6"/>
+<path d="M75 204 H883 M75 200 V209 M300 200 V209 M527 200 V209 M633 160 V213 M883 200 V209" stroke="#60788a" stroke-width="1.4" fill="none"/>
+<g font-size="12" text-anchor="middle"><text x="75" y="225">0</text><text x="300" y="225">0.001</text><text x="527" y="225">0.002</text><text x="633" y="242" font-weight="bold">D* ≈ 0.00246054</text><text x="883" y="225">0.00356</text></g>
+<text x="350" y="188" font-size="13" text-anchor="middle" fill="#145e56">A sufficiently small enlargement contracts</text>
+<text x="757" y="188" font-size="12" text-anchor="middle" fill="#8a511a">No contractive comparison step</text>
+<text x="50" y="270" font-size="14">The derivative at enlargement factor 1 is strictly increasing in D.</text>
+<text x="50" y="290" font-size="14">Convexity in the enlargement factor proves that the boundary is sharp for this inequality.</text>
+<rect x="32" y="323" width="896" height="126" rx="10" fill="white" stroke="#cbd5e1"/>
+<text x="50" y="352" font-size="18" font-weight="bold">2. Consume the existing sufficient purity criterion</text>
+<g text-anchor="middle" font-size="14"><rect x="52" y="367" width="245" height="59" rx="6" fill="#e3edf4" stroke="#63849b"/><text x="174" y="391" font-weight="bold">Initial defect ≤ 1/207</text><text x="174" y="412">D ≤ 1/410</text><path d="M299 397 H333" stroke="#60788a" stroke-width="2"/><path d="M333 392 L343 397 L333 402Z" fill="#60788a"/><rect x="344" y="367" width="255" height="59" rx="6" fill="#deefea" stroke="#147d75"/><text x="471" y="391" font-weight="bold">252 certified steps</text><text x="471" y="412">scale increase less than 645</text><path d="M601 397 H635" stroke="#60788a" stroke-width="2"/><path d="M635 392 L645 397 L635 402Z" fill="#60788a"/><rect x="646" y="367" width="262" height="59" rx="6" fill="#deefea" stroke="#147d75"/><text x="777" y="391" font-weight="bold">D &lt; 1/8192</text><text x="777" y="412">existing final threshold applies</text></g>
+<rect x="32" y="465" width="896" height="103" rx="10" fill="white" stroke="#cbd5e1"/>
+<text x="50" y="495" font-size="18" font-weight="bold">3. Backward payment on the actual Wilson source</text>
+<text x="50" y="521" font-size="14">The original signed nonlinear correction must still bring the initial defect below the certified basin.</text>
+<text x="50" y="544" font-size="14" font-weight="bold" fill="#99541d">No proof of this physical endpoint bound. Both Clay flags remain false.</text>
+<text x="32" y="588" font-size="12" fill="#526579">Scalar comparison proof; not a simulated Wilson spectrum. The larger datum trades threshold for scale.</text>
+</g></svg>

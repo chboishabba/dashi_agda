@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 650" width="960" height="650" role="img" aria-labelledby="title desc">
+<title id="title">TG167 — collective magnetic increment on the original electric row</title>
+<desc id="desc">The same periodic Wilson row gives a positive increment Gram and a square of skew electric transport. The sum equals a sparse local commutator Gram. Bounds improve the collective volume dependence but leave the calibrated physical margin open.</desc>
+<rect width="960" height="650" fill="#f8fafc"/>
+<g font-family="DejaVu Sans,sans-serif" fill="#193344">
+<text x="34" y="40" font-size="25" font-weight="bold">TG167 — keep the collective square before bounding</text>
+<text x="34" y="67" font-size="15">One original Wilson row, with the same closing history and partition function.</text>
+<rect x="34" y="89" width="892" height="130" rx="10" fill="white" stroke="#cbd5e1"/>
+<text x="54" y="119" font-size="18" font-weight="bold">1. Split the actual electric row at its midpoint</text>
+<g fill="#e4eef5" stroke="#60829c"><rect x="68" y="141" width="135" height="43" rx="6"/><rect x="245" y="141" width="165" height="43" rx="6"/><rect x="550" y="141" width="165" height="43" rx="6"/><rect x="757" y="141" width="135" height="43" rx="6"/></g>
+<g font-size="15" text-anchor="middle"><text x="135" y="167">Magnetic M</text><text x="327" y="167">Electric C½</text><text x="632" y="167">Electric C½</text><text x="824" y="167">Magnetic M</text></g>
+<path d="M203 162 H245 M410 162 H550 M715 162 H757" stroke="#60788a" stroke-width="2"/><circle cx="480" cy="162" r="15" fill="#147d75"/><text x="480" y="166" text-anchor="middle" fill="white" font-size="12">ρ</text>
+<text x="480" y="204" text-anchor="middle" font-size="13">The midpoint state retains all interactions through the original closing arc.</text>
+<rect x="34" y="235" width="892" height="192" rx="10" fill="white" stroke="#cbd5e1"/>
+<text x="54" y="265" font-size="18" font-weight="bold">2. Exact Gram identity: no independence assumption</text>
+<g font-size="15" text-anchor="middle"><rect x="58" y="287" width="230" height="70" rx="7" fill="#e2f1ee" stroke="#147d75"/><text x="173" y="313" font-weight="bold">Physical increment</text><text x="173" y="338">Δ ≥ 0</text><text x="309" y="327" font-size="23">+</text><rect x="330" y="287" width="270" height="70" rx="7" fill="#e4eef5" stroke="#60829c"/><text x="465" y="313" font-weight="bold">Skew transport square</text><text x="465" y="338">½ G ≥ 0</text><text x="623" y="327" font-size="23">=</text><rect x="646" y="287" width="254" height="70" rx="7" fill="#fdf0de" stroke="#b57d38"/><text x="773" y="313" font-weight="bold">Local commutator</text><text x="773" y="338">J: overlapping faces only</text></g>
+<text x="54" y="386" font-size="14">Disjoint plaquettes have zero commutator: their increment covariance is exactly</text>
+<text x="54" y="407" font-size="14">the negative skew-transport Gram entry. The full signed square is retained.</text>
+<rect x="34" y="443" width="892" height="172" rx="10" fill="white" stroke="#cbd5e1"/>
+<text x="54" y="473" font-size="18" font-weight="bold">3. Consequence for m spatial plaquettes</text>
+<g font-size="14"><text x="60" y="505">Earlier separate-moment bound</text><text x="420" y="505" font-size="19" fill="#99611e">O(m²/β²)</text><text x="60" y="534">New bounded-incidence bound at isotropy</text><text x="420" y="534" font-size="19" fill="#147d75">O(m/β)</text><text x="60" y="563">Known original Ward lower bound</text><text x="420" y="563" font-size="19">Ω(m/β²)</text></g>
+<text x="54" y="596" font-size="14" font-weight="bold" fill="#9a5028">Still needed: the signed bulk/contact response relative to calibrated D.</text>
+<text x="34" y="638" font-size="12" fill="#526579">Analytical diagram, not a simulation or a claim of physical mass-gap closure.</text>
+</g></svg>

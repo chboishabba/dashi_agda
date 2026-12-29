@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="660" viewBox="0 0 1000 660" role="img" aria-labelledby="title desc">
+<title id="title">TG165: transport the original coupling correction to mark contacts</title><desc id="desc">The two original transfer arcs retain their common partition. A commutator correction cancels at intermediate cuts and reappears at the marked insertions. The remaining signed bulk term is not shown to have a positive physical margin.</desc>
+<rect width="1000" height="660" fill="#f8fafc"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#172b3a">
+<text x="40" y="45" font-size="27" font-weight="bold">TG165 — original coupling response</text>
+<text x="40" y="72" font-size="15">One transfer, one periodic trace, one signed physical ratio.</text>
+<rect x="40" y="95" width="920" height="235" rx="12" fill="white" stroke="#cbd5e1"/>
+<text x="65" y="128" font-size="19" font-weight="bold">1. Two arcs of the original marked history</text>
+<path d="M200 185 H800 Q865 185 865 220 Q865 255 800 255 H200 Q135 255 135 220 Q135 185 200 185" stroke="#64748b" stroke-width="2" fill="none"/>
+<rect x="115" y="202" width="40" height="37" rx="4" fill="#d9e9fa" stroke="#4969a0"/><rect x="845" y="202" width="40" height="37" rx="4" fill="#d9e9fa" stroke="#4969a0"/>
+<text x="135" y="226" font-size="18" text-anchor="middle">H</text><text x="865" y="226" font-size="18" text-anchor="middle">H*</text>
+<g font-size="13" fill="#187f78"><text x="355" y="178" text-anchor="middle">signed bulk insertion S</text><text x="645" y="248" text-anchor="middle">signed bulk insertion S</text></g>
+<circle cx="355" cy="185" r="5" fill="#187f78"/><circle cx="645" cy="255" r="5" fill="#187f78"/>
+<g stroke="#b66b29" stroke-width="2" fill="none"><path d="M475 168V202 M525 168V202 M475 238V272 M525 238V272"/><path d="M475 154H525 M475 286H525"/></g>
+<g font-size="13" fill="#99541d"><text x="500" y="149" text-anchor="middle">+Q  −Q</text><text x="500" y="302" text-anchor="middle">−Q  +Q</text><text x="65" y="320">Internal corrections cancel; the remaining correction acts at H and H*.</text></g>
+<rect x="40" y="350" width="920" height="258" rx="12" fill="white" stroke="#cbd5e1"/>
+<text x="65" y="383" font-size="19" font-weight="bold">2. Keep the actual physical ratio E / D</text>
+<rect x="65" y="407" width="260" height="109" rx="8" fill="#e2f2ee" stroke="#187f78"/>
+<text x="81" y="435" font-size="15" font-weight="bold">Original logarithmic tangent</text><text x="81" y="463" font-size="18">S + [L, Q]</text><text x="81" y="492" font-size="13">No relative-energy inverse</text>
+<path d="M337 462 H369" stroke="#64748b" stroke-width="2"/><path d="M369 462l-8 -5v10z" fill="#64748b"/>
+<rect x="380" y="407" width="260" height="109" rx="8" fill="#eef2ff" stroke="#5967a5"/>
+<text x="395" y="435" font-size="15" font-weight="bold">Complete mark contacts</text><text x="395" y="463" font-size="18">[Q, H] and [Q, H*]</text><text x="395" y="492" font-size="13">Common partition retained</text>
+<path d="M652 462 H684" stroke="#64748b" stroke-width="2"/><path d="M684 462l-8 -5v10z" fill="#64748b"/>
+<rect x="695" y="407" width="240" height="109" rx="8" fill="#fff4e5" stroke="#b66b29"/>
+<text x="710" y="435" font-size="15" font-weight="bold">Physical crossing</text><text x="710" y="463" font-size="18">E ≥ δ D</text><text x="710" y="492" font-size="13">Still open</text>
+<text x="65" y="551" font-size="15">Contact sensitivity is weighted by the variance of the original relative-energy contrast.</text>
+<text x="65" y="579" font-size="15" fill="#99541d" font-weight="bold">A positive physical lower margin is not a consequence of this identity alone.</text>
+<text x="40" y="638" font-size="13" fill="#526579">Analytical schematic, not a numerical simulation of four-dimensional Yang–Mills.</text>
+</g></svg>

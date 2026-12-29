@@ -1,0 +1,143 @@
+{
+  "entry": "bb0a05205bb6fe5019d697b01dbc9997b8f4f040",
+  "scope": "Local Python scoped original online trace excerpt; exact small semantic standard-circuit inventory. New combined committed script not rerun as a complete repo module.",
+  "family_columns": [
+    "n",
+    "k",
+    "s",
+    "low_tables",
+    "low_repeated_patterns",
+    "bad_undirected_edges",
+    "independent_patterns"
+  ],
+  "families": [
+    [
+      2,
+      1,
+      1,
+      6,
+      2,
+      0,
+      [
+        1,
+        2
+      ]
+    ],
+    [
+      3,
+      2,
+      1,
+      12,
+      6,
+      0,
+      [
+        3,
+        5,
+        8,
+        10,
+        12,
+        14
+      ]
+    ],
+    [
+      3,
+      2,
+      2,
+      40,
+      14,
+      17,
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        11,
+        13,
+        14
+      ]
+    ],
+    [
+      3,
+      2,
+      3,
+      84,
+      14,
+      41,
+      [
+        1,
+        2,
+        4,
+        7,
+        8,
+        11,
+        13,
+        14
+      ]
+    ],
+    [
+      4,
+      2,
+      3,
+      318,
+      14,
+      41,
+      [
+        1,
+        2,
+        4,
+        7,
+        8,
+        11,
+        13,
+        14
+      ]
+    ]
+  ],
+  "early_splices": 12073,
+  "midpoint_splices": 53,
+  "unequal_arrival": {
+    "patterns": [
+      8,
+      3
+    ],
+    "times": [
+      4,
+      5
+    ],
+    "high_table": 56,
+    "T": 10
+  },
+  "normal_preflight_local": {
+    "reservation": 200000,
+    "rows": [
+      [
+        2,
+        1,
+        545,
+        7952
+      ],
+      [
+        3,
+        1,
+        35009,
+        95392
+      ],
+      [
+        2,
+        2,
+        437921,
+        161289
+      ]
+    ],
+    "columns": [
+      "inputs",
+      "gates",
+      "witness",
+      "charged_work_with_original_verifier"
+    ],
+    "scope": "Local reconstructed source-normal solver and new preflight success arm with original verifier charge; not full repository portfolio."
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "entry": "6c1b674d19ec9f1641a2d495d06da5d912569538",
+  "donor": "cc1d02223a045e2caa8422dd0ccfcf2517991bb8",
+  "seed": 370,
+  "fingerprint": 2953556593,
+  "scope": "Original full-source regional witnesses from three prior paired cuts24/40/64, with 63-column incumbent. Restricted banks only. No original full witness, no global refusal, no all-in fixed-machine clock.",
+  "restricted": {
+    "actualPairs": 215,
+    "actualExact": 215,
+    "recombined": 3748,
+    "firstExact": 3742,
+    "firstUnknown": 6,
+    "retriesExact": 6,
+    "finalExact": 3748,
+    "maxPacking": 63,
+    "rootMixedMax": 30,
+    "rootUpperAbove63": 1470,
+    "finalProofNodes": 19876,
+    "finalMatchingChecks": 735119,
+    "scope": "Final retained traces replace capped first attempts for six banks; historical repeated and failed work is not included in these final counts."
+  },
+  "pool": {
+    "columns": [
+      370,
+      372,
+      354,
+      517
+    ],
+    "tags": [
+      "24",
+      "40",
+      "64",
+      "all"
+    ],
+    "status": "UNKNOWN all",
+    "nominalRlimit": 10000000,
+    "secondsGuard": 8
+  },
+  "singleton": {
+    "banks": 3748,
+    "admissions": 1761628,
+    "surviving": 174772,
+    "leafBlocks": 716562,
+    "leaves": 11374,
+    "scalarBanks": 30,
+    "scalarChecks": 38175,
+    "tested": 2000,
+    "exact": 2000,
+    "best": 63,
+    "searchNodes": 4260,
+    "matchingChecks": 114961,
+    "closedBanks": 171
+  },
+  "pair": {
+    "banks": 171,
+    "disjointCandidates": 19097742,
+    "surviving": 173171,
+    "leaves": 202,
+    "blockChecks": 6073691,
+    "thresholdUpdates": 1516848,
+    "scalarPairs": 4776,
+    "scalarChecks": 4776,
+    "tests": 1000,
+    "exact": 1000,
+    "searchNodes": 1404,
+    "matchingChecks": 27329,
+    "best": 63,
+    "closedBanks": 6,
+    "closedIndices": [
+      1097,
+      1098,
+      2067,
+      2422,
+      2465,
+      2468
+    ],
+    "independentFullPairMatrix": {
+      "disjointPairs": 690146,
+      "leafMatrices": 6,
+      "exactPairReplays": 971
+    },
+    "status": "Only six banks closed to <=2 exterior admissions; remaining pair candidates not all solved. No full source refusal."
+  },
+  "controls": {
+    "gain": {
+      "sources": 300,
+      "subsets": 7720,
+      "comparisons": 300,
+      "linked": 642,
+      "matchingChecks": 742,
+      "positive": 169,
+      "zeroCaps": 300
+    },
+    "singleton": {
+      "sources": 300,
+      "subsets": 40914,
+      "queries": 1338,
+      "productive": 194,
+      "scalarChecks": 1982
+    },
+    "pair": {
+      "sources": 180,
+      "subsets": 831,
+      "queries": 590,
+      "productive": 283,
+      "scalarChecks": 674,
+      "strictOriginalControls": 2,
+      "chargeIdentities": 16
+    }
+  },
+  "blobs": {
+    "gain": "8c6a8076f7674b19c65655cf09e5f557f649ceab",
+    "pool": "c2614ab0f2fe88878b4590a2cd81c268a0e4d7e7",
+    "singleton": "e989700f68ec139e5623fecdbe73b18bbcf93413",
+    "pair": "e9009d24e209d39488d850ecd33cad77723ac394",
+    "closedReplay": "09e13a57543d89eca262837e1bff99c4e33bbc01",
+    "visual": "d92cb964141762ce5b2dd1400ef65dccb09a2779",
+    "agda": "2e3e5d1c0c2e769bce0e1db6f300046cbc40f420"
+  },
+  "C1": "OPEN",
+  "C2": "PARTIAL",
+  "formal": "sourceWritten; no kernel"
+}

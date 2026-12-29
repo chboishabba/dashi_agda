@@ -1,0 +1,37 @@
+{
+  "status": "FROZEN_RECEIVER_ACCURACY_REPLAY_SOURCE_WRITTEN",
+  "source_head": "952ecaf0d5ba1540be1fcf4a0929d8b14948bab0",
+  "owner": "scripts/solar_earth_frozen_receiver_accuracy.py",
+  "prior_executed_donors": {
+    "finite_aperture": "06d683bd2dfd24d4ad9de0620ef3718001fdbe36",
+    "metric": "1f3ee2625ede999147386b8f94e9078d29c94e65"
+  },
+  "replay": {
+    "cases": 2,
+    "scope": "historical fixed normalized cases only, 27 complex unknowns, exact binary ingress, exact inverse residual and output interval",
+    "status": "NOT_EXECUTED",
+    "radial_and_trace_error_enclosed": false,
+    "physical_admission": false
+  },
+  "other_high_alpha": {
+    "physical_access": "unchanged, no raw retrieval or terminal meter",
+    "impedance": "frozen model impedance only; physical impedance unidentified",
+    "persistence": {
+      "receipt": "44d7508f74010144217aa82077d1cf5df48b7e88",
+      "assumed_persistence": 0.9,
+      "scope": "synthetic assumption, not historical availability"
+    },
+    "coherence": {
+      "receipt": "fe8ae6aa243ce1f27a9d131e44960be70553f9ae",
+      "conditional_sign_controls": 64,
+      "scope": "prior synthetic covariance only, not measured spatial coherence"
+    },
+    "cost": {
+      "receipt": "31a1b4fcc3fd80a40ba9c8be168763896395ca66",
+      "scope": "prior synthetic same-mean thermal comparison only, no new physical cost or benefit"
+    }
+  },
+  "execution": "new algebraic replay and fixture source-written only; no solver/CI/kernel; 38 families unchanged",
+  "physical_useful_upper": null,
+  "physical_admission": false
+}

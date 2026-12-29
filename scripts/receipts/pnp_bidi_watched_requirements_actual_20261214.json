@@ -1,0 +1,100 @@
+{
+  "sourceHead": "5cd6b20e8adbb29b777c93b4db7f691421ed5329",
+  "scope": "Actual original final three conditioned queries; remote q172 proof checked; watched demand search cap 10M, setup scans charged but sort/popcount/export/verification and predecessor acquisition separately accounted or unpaid.",
+  "remote172": {
+    "incidenceChecks": 3713064,
+    "references": 103439
+  },
+  "results": [
+    {
+      "index": 175,
+      "status": "UNKNOWN",
+      "T": {
+        "work": 10000000,
+        "nodes": 52373,
+        "rowScans": 2610638,
+        "watchVisits": 6496251,
+        "watchMoves": 6489327,
+        "watchHits": 6924,
+        "watchLearned": 5000,
+        "watchDropped": 33734,
+        "setupChecks": 299761,
+        "setupWidthChecks": 2589227,
+        "setupSortComparisons": 20185,
+        "rootWatches": 1024,
+        "branches": 52372,
+        "proofNodes": 36807,
+        "pivots": 43690,
+        "backjumps": 6699,
+        "collectiveScans": 345677,
+        "collectivePivots": 242,
+        "maxDepth": 44,
+        "generatedProofBytes": 2896419,
+        "retainedProofBytes": 2,
+        "watchSlots": 6024
+      },
+      "check": true,
+      "proofNodes": 0
+    },
+    {
+      "index": 174,
+      "status": "UNKNOWN",
+      "T": {
+        "work": 10000000,
+        "nodes": 51523,
+        "rowScans": 2583818,
+        "watchVisits": 6528484,
+        "watchMoves": 6521641,
+        "watchHits": 6843,
+        "watchLearned": 5000,
+        "watchDropped": 33116,
+        "setupChecks": 299761,
+        "setupWidthChecks": 2497167,
+        "setupSortComparisons": 20479,
+        "rootWatches": 1024,
+        "branches": 51522,
+        "proofNodes": 36268,
+        "pivots": 43078,
+        "backjumps": 6546,
+        "collectiveScans": 344125,
+        "collectivePivots": 329,
+        "maxDepth": 43,
+        "generatedProofBytes": 2858781,
+        "retainedProofBytes": 2,
+        "watchSlots": 6024
+      },
+      "check": true,
+      "proofNodes": 0
+    },
+    {
+      "index": 173,
+      "status": "UNKNOWN",
+      "T": {
+        "work": 10000000,
+        "nodes": 52067,
+        "rowScans": 2687500,
+        "watchVisits": 6399237,
+        "watchMoves": 6392157,
+        "watchHits": 7080,
+        "watchLearned": 5000,
+        "watchDropped": 33361,
+        "setupChecks": 299761,
+        "setupWidthChecks": 2486628,
+        "setupSortComparisons": 22372,
+        "rootWatches": 1024,
+        "branches": 52066,
+        "proofNodes": 36775,
+        "pivots": 43824,
+        "backjumps": 6608,
+        "collectiveScans": 367347,
+        "collectivePivots": 1051,
+        "maxDepth": 39,
+        "generatedProofBytes": 2913134,
+        "retainedProofBytes": 2,
+        "watchSlots": 6024
+      },
+      "check": true,
+      "proofNodes": 0
+    }
+  ]
+}

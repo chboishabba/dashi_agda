@@ -1,0 +1,96 @@
+{
+  "scope": "EXECUTED_EXTRACTED_DONOR_ADAPTIVE_REFERENCE_NOT_PHYSICAL",
+  "frequencies_Hz": [
+    0.1,
+    1,
+    7.83,
+    14.3,
+    26,
+    32
+  ],
+  "profile": "median",
+  "lmax": 3,
+  "segments": 96,
+  "radial_step_m": 125,
+  "comparison": "prior 2304-path reference (not continuum)",
+  "columns": [
+    "f_Hz",
+    "initial_receiver_relative",
+    "intermediate_receiver_relative",
+    "final_receiver_relative",
+    "final_receiver_absolute_operator",
+    "final_local_discrepancy_sum"
+  ],
+  "rows": [
+    [
+      0.1,
+      0.0008374838690972466,
+      0.0007284822245891287,
+      0.0006836862308209083,
+      0.00019815873708591635,
+      2.4558117078819737
+    ],
+    [
+      1,
+      0.0019692431993517468,
+      0.0016947904056890787,
+      0.0015926310711669384,
+      0.0005717939455079151,
+      1.6477483086230504
+    ],
+    [
+      7.83,
+      0.03834901495981524,
+      0.03518246905275163,
+      0.022521662244595023,
+      0.003331614186607038,
+      5.6096350738587475
+    ],
+    [
+      14.3,
+      0.11256175662148572,
+      0.08101899972783846,
+      0.04970530478054695,
+      0.0024966253708473118,
+      12.360043265932683
+    ],
+    [
+      26,
+      0.2390075114862688,
+      0.17235595766888684,
+      0.12517007996168733,
+      0.0244012400208964,
+      17.2541609856761
+    ],
+    [
+      32,
+      0.20224931747815736,
+      0.18556830842344604,
+      0.14471808257649466,
+      0.002697179119835839,
+      19.714987194731087
+    ]
+  ],
+  "stages": [
+    {
+      "paths": 320,
+      "panels": 64,
+      "elapsed_s_before_stats": 13.039434409000023
+    },
+    {
+      "paths": 576,
+      "panels": 112,
+      "elapsed_s_before_stats": 15.947659399999793
+    },
+    {
+      "paths": 832,
+      "panels": 160,
+      "elapsed_s_before_stats": 19.355480445000012
+    }
+  ],
+  "max_ledger": 4.250713594764284e-15,
+  "execution": "local extracted donors and cached uniform comparison; 90s timeout, one BLAS thread; native committed wrapper uses initial atlas normalization instead of comparison-reference normalization, not yet run",
+  "physical_admission": false,
+  "continuum_convergence": false,
+  "ci": false
+}

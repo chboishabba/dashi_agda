@@ -1,0 +1,52 @@
+{
+  "date": "2026-11-29",
+  "cut": "W3.8 original material moving levelset characteristic, partial gravity-scalar rank, and conditional mass/Israel propagation",
+  "scope": "Three exact literal local executed source files Git SHA-1 byte-identical to GitHub committed blobs. Local Python/SymPy, 45s per checker. No full checkout/aggregate/native continuum execution.",
+  "results": [
+    {
+      "checker": "scripts/check_tov_material_levelset_characteristic_abi.py",
+      "exit_code": 0,
+      "git_blob_sha1": "ee1886de250dd76352ca55a71f3849429788054d",
+      "source_sha256": "57008bf2fa4062b23583d9b104d84f2912e8424782c8b9e47e7e5ccf06f98c74",
+      "stdout_sha256": "82a3a5350fa025ea98ec3d5cc4da5e697dad4203b70a72e52a75aa7bf5ede63f",
+      "proved": "original transported Y=1 scalar weighted incoming/outgoing relation, normal conormal, signed moving characteristic energy flux and O(sqrt(A)) bounded wall velocity/metric-speed forcing; full gravitational incoming mode open"
+    },
+    {
+      "checker": "scripts/check_tov_source_boundary_rank_weld.py",
+      "exit_code": 0,
+      "git_blob_sha1": "8fa5cab06ae1417830744eb370ddcb02759ee20c",
+      "source_sha256": "c7e3e3d82635dc4549cdaaf02e0d1dc56ec7c8c10af40b397a3af2d406d16941",
+      "stdout_sha256": "b4f3c63dd22d393fa40f97c5fb3643245bc2cf12cc4dacb2a27667e2edd8e084",
+      "proved": "original a,d,V vacuum stress at Y=1 for regular derivatives, independent Israel mass mismatch and rank-three minimal 3x5 partial canonical plus scalar characteristic boundary map"
+    },
+    {
+      "checker": "scripts/check_tov_original_moving_israel_propagation.py",
+      "exit_code": 0,
+      "git_blob_sha1": "044a6684790159af276fd45d41160626e59f9439",
+      "source_sha256": "8d52caabdffcfefffb22ee0195081b17983ce9d14e9222850147d5f6117ba436",
+      "stdout_sha256": "dabafc3bafc974ed0aae1067bef124232aaa57dc32e62c285aa4dcc89d7745e5",
+      "proved": "conditional original vacuum-source wall mass constancy and exact moving temporal/angular Israel match given initial enclosed mass and common proper wall clock/embedding"
+    }
+  ],
+  "acceptance_maintenance": {
+    "runner_duplicate_checkers_removed": [
+      "check_tov_mass_flux_surface_closure.py",
+      "check_tov_wall_frame_stress_inverse.py"
+    ],
+    "runner_uniqueness_guard": true,
+    "negative_control_cases_declared": 44,
+    "full_regression_run": false
+  },
+  "environment_note": "First batch replay mistakenly replaced the subprocess environment with a minimal dictionary, hiding SymPy and causing import failures. Corrected inherited environment, then all three literal-source checks exited 0.",
+  "nonpromotion": {
+    "full_harmonic_york_characteristic_matrix": false,
+    "physical_scalar_graph_trace": false,
+    "uniform_Einstein_material_symmetrizer": false,
+    "finite_time_IBVP": false,
+    "actual_GHY_corner_action": false,
+    "native_F8": false,
+    "physical_receiver": false,
+    "CI": false
+  },
+  "physical_primary_obligations_open": 36
+}

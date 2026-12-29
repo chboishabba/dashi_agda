@@ -1,0 +1,193 @@
+{
+  "entry": "174469e5e179a1b4f832f472d88df78e3e274fc2",
+  "source": 370,
+  "inventory": 2191,
+  "extraMeetInventoryIncluded": false,
+  "scope": "Local Python, original archived source and independently replayed star-transport trace. Four root arms each source, 200 node cap/8s per call; frontier 1 node per inherited scope/18s aggregate per arm. No equality of machine cost, no new full cover.",
+  "controls": {
+    "sources": 250,
+    "subsets": 188758,
+    "comparisons": 1250,
+    "zeroCaps": 1250,
+    "learned": 108,
+    "globalImplications": 245,
+    "paths": 349,
+    "collectiveMeets": 44,
+    "absorbed": 2,
+    "directBinaryTerminals": 14,
+    "mutationsRejected": [
+      "removed-edge",
+      "changed-reason",
+      "removed-escape",
+      "missing-reduction",
+      "open-as-refused"
+    ]
+  },
+  "roots": [
+    {
+      "scope": "full",
+      "mode": "unit",
+      "nodes": 200,
+      "depth": 52,
+      "seconds": 1.029792834,
+      "status": "UNKNOWN"
+    },
+    {
+      "scope": "full",
+      "mode": "binary",
+      "nodes": 200,
+      "depth": 49,
+      "paths": 1817,
+      "cycles": 11,
+      "seconds": 2.597530758,
+      "status": "UNKNOWN"
+    },
+    {
+      "scope": "full",
+      "mode": "meet",
+      "nodes": 200,
+      "depth": 48,
+      "paths": 2400,
+      "meets": 310,
+      "cycles": 12,
+      "seconds": 5.13797897,
+      "status": "UNKNOWN"
+    },
+    {
+      "scope": "full",
+      "mode": "collapse",
+      "nodes": 139,
+      "depth": 51,
+      "paths": 1811,
+      "meets": 155,
+      "cycles": 11,
+      "absorbed": 476,
+      "reuses": 49,
+      "seconds": 8.209055562,
+      "status": "UNKNOWN"
+    },
+    {
+      "scope": "conditioned",
+      "mode": "unit",
+      "nodes": 200,
+      "depth": 44,
+      "seconds": 0.705228437,
+      "status": "UNKNOWN"
+    },
+    {
+      "scope": "conditioned",
+      "mode": "binary",
+      "nodes": 200,
+      "depth": 50,
+      "paths": 2161,
+      "cycles": 8,
+      "seconds": 2.33678898,
+      "status": "UNKNOWN"
+    },
+    {
+      "scope": "conditioned",
+      "mode": "meet",
+      "nodes": 200,
+      "depth": 46,
+      "paths": 3244,
+      "meets": 452,
+      "cycles": 7,
+      "seconds": 6.254632039,
+      "status": "UNKNOWN"
+    },
+    {
+      "scope": "conditioned",
+      "mode": "collapse",
+      "nodes": 141,
+      "depth": 46,
+      "paths": 2312,
+      "meets": 302,
+      "cycles": 10,
+      "absorbed": 401,
+      "reuses": 38,
+      "seconds": 8.240491982,
+      "status": "UNKNOWN"
+    }
+  ],
+  "frontier": {
+    "full": {
+      "scopes": 82,
+      "visitedPerArm": 82,
+      "refusedPerArm": 0,
+      "collapseAbsorptions": 6
+    },
+    "conditioned": {
+      "scopes": 9,
+      "visitedPerArm": 9,
+      "refusedPerArm": 3,
+      "collapseAbsorptions": 10
+    }
+  },
+  "replay": {
+    "nodes": 1844,
+    "events": 10490,
+    "pathEdges": 133496,
+    "learned": 893,
+    "open": 517,
+    "scope": "All final eight root and eight frontier arms, counts across repeated policies; not unique."
+  },
+  "sat": [
+    {
+      "mode": "direct",
+      "rlimit": 5704566,
+      "assertions": 7024,
+      "literals": 15392,
+      "seconds": 12.026671607,
+      "status": "UNKNOWN",
+      "reason": "timeout"
+    },
+    {
+      "mode": "inventory",
+      "rlimit": 6295055,
+      "assertions": 9023,
+      "literals": 222826,
+      "seconds": 12.077249496,
+      "status": "UNKNOWN",
+      "reason": "timeout"
+    },
+    {
+      "mode": "learned",
+      "rlimit": 6240610,
+      "assertions": 9900,
+      "literals": 257138,
+      "seconds": 12.089477257,
+      "status": "UNKNOWN",
+      "reason": "timeout"
+    }
+  ],
+  "newDistinct": 877,
+  "visual": {
+    "event": 2,
+    "clause": 1373,
+    "keep": [
+      292,
+      769
+    ],
+    "path": [
+      [
+        149,
+        74,
+        -1
+      ],
+      [
+        74,
+        769,
+        115
+      ]
+    ],
+    "escapeLiterals": 18
+  },
+  "blobs": {
+    "receiver": "6240d7b99096350b29abc0ee6d589831e6f81531",
+    "campaign": "5d0026936d216965cb3128cea1e38f20c3a56a2e",
+    "satWeld": "732d268f6d9bc234e7f9636ee4c246cda73de416"
+  },
+  "C1": "OPEN",
+  "C2": "PARTIAL",
+  "formal": "sourceWritten; no Agda kernel"
+}

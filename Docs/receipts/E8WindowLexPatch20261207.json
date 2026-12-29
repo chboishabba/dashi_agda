@@ -1,0 +1,72 @@
+{
+  "donor": "c3eb9e08e3749172b32dedfed64a08e66a3108ee",
+  "prior": {
+    "origin": {
+      "nodes": 928,
+      "lattice": 241,
+      "physical": 1,
+      "interior": 1,
+      "boundary": 0,
+      "outside": 0
+    },
+    "shell": {
+      "nodes": 2578,
+      "lattice": 241,
+      "physical": 241,
+      "interior": 121,
+      "boundary": 0,
+      "outside": 120
+    },
+    "acceptedShell": 121,
+    "shifted": {
+      "nodes": 476,
+      "lattice": 80,
+      "physical": 1,
+      "interior": 1,
+      "boundary": 0,
+      "outside": 0
+    },
+    "limitControl": true,
+    "scope": "exact field bounded enumeration; no kernel acceptance"
+  },
+  "result": {
+    "patches": [
+      {
+        "stats": {
+          "nodes": 7610,
+          "lattice": 2401,
+          "physical": 121,
+          "interior": 0,
+          "boundary": 0,
+          "outside": 0
+        },
+        "epsilon": [
+          "7",
+          "-3",
+          "4"
+        ],
+        "decisions": 121,
+        "admissions": 1
+      },
+      {
+        "stats": {
+          "nodes": 4642,
+          "lattice": 1118,
+          "physical": 1,
+          "interior": 0,
+          "boundary": 0,
+          "outside": 0
+        },
+        "epsilon": [
+          "5",
+          "-2",
+          "5"
+        ],
+        "decisions": 1,
+        "admissions": 1
+      }
+    ],
+    "scalarChecks": 244,
+    "limitControl": true
+  }
+}

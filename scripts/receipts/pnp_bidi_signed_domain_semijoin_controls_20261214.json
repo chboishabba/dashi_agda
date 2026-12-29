@@ -1,0 +1,19 @@
+{
+  "sourceHead": "4cff2b067253c945d4cc5cbdbb378fc546ae1d47",
+  "implementation": "609e2420250720300e48974cedda80c4856b1d70",
+  "scope": "Code-mode JS; exhaustive original witnesses and independent named conditional domain proof replay; bounded compression, no total C1.",
+  "tests": {
+    "sources": 300,
+    "subsets": 1162880,
+    "seeds": 3117,
+    "outputs": 946,
+    "globalChecks": 4979,
+    "semijoins": 754,
+    "blocked": 0,
+    "subsumed": 1773,
+    "removed": 816,
+    "strict": 642,
+    "proofs": 6179,
+    "cap": 300
+  }
+}

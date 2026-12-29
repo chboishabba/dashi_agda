@@ -1,0 +1,72 @@
+{
+  "scope": "LOCAL_SOURCE_EQUIVALENT_RECONSTRUCTED_RADIAL_SUBCOMPLEX_NOT_NATIVE_CHECKOUT",
+  "source_head": "ff0ab34b85d2e225c720d7236995e02833647369",
+  "source_blobs": {
+    "path_inertial": "c049cf3486e0b2337fbeebd37b497051b7c3884f",
+    "entropy": "40bfeb36710b799062053f140d4ddda3e8d8c981",
+    "conservative_transport": "b849419ff5ef811b2de0a2e6d6c5ccf5ad542312",
+    "multifluid": "8c0ced4e08df4830628429008f358ab54fd14034",
+    "same_state": "1825fca773dc0b8384a8b1dd3cd9d23a0e48321f"
+  },
+  "execution": {
+    "local": "Python SciPy 1.17.0 reconstructed same fixture and no-reaction stable-mix branch; no native checkout",
+    "steps": 80,
+    "arms_per_orientation": 5,
+    "orientations": 2,
+    "steps_per_arm": 8,
+    "dt_s": 0.00001,
+    "field_coordinates": 69,
+    "material_velocity_coordinates": 189,
+    "vertices": 21,
+    "edges": 35,
+    "commutation_relative": 8.974817295599402e-17,
+    "null_exact": true,
+    "pump_off_prefix_equal": true,
+    "max_entropy_iterations": 3,
+    "initial_failure": {
+      "description": "original pressure transpose cancellation on uniform null",
+      "error": 9.956138078731343e-25,
+      "increment_size": 7.718485280756647e-25
+    },
+    "corrected": "oriented potential differences before W transpose, and signed factored natural work"
+  },
+  "baseline": {
+    "natural_J": 4.118747321675968e-15,
+    "useful_J": 1.3229641284270262e-22,
+    "whole_energy_error_J": -2.0164363701952178e-21
+  },
+  "orientations": [
+    {
+      "sign": 1,
+      "natural_increment_J": -5.952096687407135e-21,
+      "useful_increment_J": -4.1085660843319125e-28,
+      "material_signed_J": 1.1765514806495195e-21,
+      "charged_positive_J": 1.1765514806495195e-21,
+      "net_increment_diagnostic_J": -1.176551891506128e-21,
+      "max_whole_energy_error_J": 4.017155254553536e-21,
+      "max_gauss_error": 2.2653581306868513e-19,
+      "field_restoration_norm": 0.000886322070720659,
+      "inventory_restoration_norm": 2.3970602586124296e-8,
+      "max_interaction_field_norm": 2.9692067468128014e-18
+    },
+    {
+      "sign": -1,
+      "natural_increment_J": 5.9520966864319246e-21,
+      "useful_increment_J": 4.10857263106497e-28,
+      "material_signed_J": -1.0357529018923944e-21,
+      "charged_positive_J": 0,
+      "net_increment_diagnostic_J": 4.1085726316369195e-28,
+      "max_whole_energy_error_J": 5.592786552821913e-21,
+      "max_gauss_error": 2.1965195205540265e-19,
+      "field_restoration_norm": 0.0008863249552054277,
+      "inventory_restoration_norm": 2.397026394201547e-8,
+      "max_interaction_field_norm": 3.71392835118104e-18
+    }
+  ],
+  "limits": "No physical RF modulation, no source calibration, no restored trajectory; nearly odd response compatible with first-order variation. Useful-work differences below whole ledger error; no interval or gain certificate. Full reconstructed script and histories delivered in chat, not committed as native output.",
+  "physical_admission": false,
+  "restoration_certified": false,
+  "best_passive_certified": false,
+  "ci": false,
+  "decision": "UNKNOWN"
+}

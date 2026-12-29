@@ -1,0 +1,13 @@
+local _0: t1 return mut
+local _1: t1 temp e2 value mut
+local _2: t1 temp e1 value mut
+local _3: t0 temp e0 value mut
+bb0:
+  goto bb1 @76..83
+bb1:
+  live _3 @81..83
+  _3 = tuple t0() @81..83
+  dead _3 @76..83
+  goto bb1 @76..83
+bb2:
+  return @70..85

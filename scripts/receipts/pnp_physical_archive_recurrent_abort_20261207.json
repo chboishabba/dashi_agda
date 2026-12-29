@@ -1,0 +1,100 @@
+{
+  "source": "33a716fd33fd99973ef7f45c46f9379b103fbf92",
+  "method": "local V8 exact source, distinct terminal outcomes, scratch retirement to retained boundary",
+  "empty": {
+    "q": "-2",
+    "h": 8,
+    "t": 1652303547,
+    "cursor": 2,
+    "extent": 67227,
+    "dispatch": 1502878,
+    "lookups": 5130470,
+    "skips": 1650800669,
+    "shifts": 0,
+    "work": {
+      "cellReads": 24233650,
+      "cellWrites": 717064,
+      "indexUpdates": 1434128,
+      "blockTests": 13300696,
+      "symbolTests": 30851023,
+      "cacheHits": 0,
+      "blockSkips": 12774021,
+      "skippedCells": 1630048857
+    },
+    "mode": "empty",
+    "reads": [
+      {
+        "h": 1,
+        "t": 57,
+        "cursor": 2,
+        "view": [
+          "D:W/H",
+          "D:W/0",
+          "D:W/e",
+          "D:W/e",
+          "D:W/old",
+          "D:W/c:o",
+          "D:W/c:e",
+          "D:W/end"
+        ]
+      }
+    ],
+    "fixture": {
+      "n": 1,
+      "s": 0,
+      "word": [
+        0,
+        1
+      ],
+      "synthetic": true
+    }
+  },
+  "unknown": {
+    "q": "-3",
+    "h": 8,
+    "t": 1652303542,
+    "cursor": 2,
+    "extent": 67227,
+    "dispatch": 1502874,
+    "lookups": 5130465,
+    "skips": 1650800668,
+    "shifts": 0,
+    "work": {
+      "cellReads": 24233641,
+      "cellWrites": 717064,
+      "indexUpdates": 1434128,
+      "blockTests": 13300695,
+      "symbolTests": 30851022,
+      "cacheHits": 0,
+      "blockSkips": 12774021,
+      "skippedCells": 1630048856
+    },
+    "mode": "unknown",
+    "reads": [
+      {
+        "h": 1,
+        "t": 57,
+        "cursor": 2,
+        "view": [
+          "D:W/H",
+          "D:W/0",
+          "D:W/e",
+          "D:W/e",
+          "D:W/old",
+          "D:W/c:o",
+          "D:W/c:e",
+          "D:W/end"
+        ]
+      }
+    ],
+    "fixture": {
+      "n": 1,
+      "s": 0,
+      "word": [
+        0,
+        1
+      ],
+      "synthetic": true
+    }
+  }
+}

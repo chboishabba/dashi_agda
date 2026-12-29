@@ -1,0 +1,73 @@
+{
+  "source": "571bc0dc93c828361a1f1ef85870ba1c7fbd8a67",
+  "cases": 480,
+  "merged": 7,
+  "steps": 14003885,
+  "core": 5540265,
+  "post": 5049278,
+  "pack": 3414342,
+  "tables": [
+    {
+      "d": 1,
+      "coreStates": 432,
+      "postStates": 67,
+      "packStates": 17,
+      "alphabet": 337,
+      "coreRows": 125712,
+      "postRows": 22445,
+      "packRows": 5729
+    },
+    {
+      "d": -1,
+      "coreStates": 448,
+      "postStates": 75,
+      "packStates": 17,
+      "alphabet": 337,
+      "coreRows": 130368,
+      "postRows": 25125,
+      "packRows": 5729
+    }
+  ],
+  "wide": [
+    {
+      "bits": 32,
+      "steps": 135544,
+      "core": 57022,
+      "post": 46331,
+      "pack": 32191,
+      "cells": 291,
+      "compactCells": 146,
+      "clockBits": 34
+    },
+    {
+      "bits": 64,
+      "steps": 464824,
+      "core": 194686,
+      "post": 157115,
+      "pack": 113023,
+      "cells": 547,
+      "compactCells": 274,
+      "clockBits": 66
+    },
+    {
+      "bits": 128,
+      "steps": 1713208,
+      "core": 715774,
+      "post": 575291,
+      "pack": 422143,
+      "cells": 1059,
+      "compactCells": 530,
+      "clockBits": 130
+    },
+    {
+      "bits": 256,
+      "steps": 6569272,
+      "core": 2740990,
+      "post": 2198075,
+      "pack": 1630207,
+      "cells": 2083,
+      "compactCells": 1042,
+      "clockBits": 258
+    }
+  ]
+}

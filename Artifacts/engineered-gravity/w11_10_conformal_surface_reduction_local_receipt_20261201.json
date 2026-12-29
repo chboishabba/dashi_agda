@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-01",
+  "reference_head": "533515cc6d60249167e689da7f358092b17b7e02",
+  "checks": [
+    {
+      "path": "scripts/check_tov_conformal_surface_reduction.py",
+      "git_blob_sha1": "2f854c726281a1021dfb561a3d16e13235a74c5d",
+      "sha256": "65d4231fd5a39a393ed0f8f5040f13965c354cb4fc4cbbe0ea38874366a1c260",
+      "stdout_sha256": "9f8ea74328e60d7228a5a0d3437d4c4c4f1b2687114dbc03b1c170e061ac2026",
+      "status": "PASS",
+      "exit_code": 0,
+      "local_replays": 2,
+      "timeout_seconds": 90
+    }
+  ],
+  "scope": "Two exact local algebra/finite variational groups, byte-identical stdout and literal git hash. Written analytic constraint and energy argument not independently verified; no coupled evolution, spectrum, formal kernel or physical acceptance.",
+  "physical_paid": false
+}

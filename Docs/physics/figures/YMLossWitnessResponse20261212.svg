@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="500" viewBox="0 0 1040 500" role="img" aria-labelledby="title desc">
+<title id="title">Two ways the complete spatial interaction changes the physical loss</title>
+<desc id="desc">For a normalized second-difference witness, relative spectral energy drift changes each loss value, while redistribution changes the transition weights. A narrow band makes redistribution weak for a bounded normalized tangent. This is an exact response decomposition, not a mass gap proof.</desc>
+<rect width="1040" height="500" fill="#f8fafc"/>
+<g font-family="DejaVu Sans,sans-serif" fill="#1e293b">
+<text x="28" y="34" font-size="23" font-weight="bold">The signed response of the physical loss ratio</text>
+<text x="28" y="61" font-size="14">R = fourth difference / second difference = average loss across the marked spectral transitions.</text>
+<rect x="28" y="82" width="482" height="330" rx="12" fill="white" stroke="#cbd5e1"/>
+<rect x="530" y="82" width="482" height="330" rx="12" fill="white" stroke="#cbd5e1"/>
+<text x="48" y="113" font-size="18" font-weight="bold">1 · Change the relative energy</text>
+<text x="48" y="138" font-size="14">The loss values move even at fixed transition weights.</text>
+<path d="M80 270 H455 M80 270 V175" stroke="#94a3b8" fill="none"/>
+<path d="M148 270 V218 M230 270 V190 M315 270 V230" stroke="#64748b" stroke-width="8"/>
+<path d="M178 270 V218 M260 270 V190 M345 270 V230" stroke="#0f766e" stroke-width="8"/>
+<path d="M149 205 H176 M231 177 H258 M316 217 H343" stroke="#0f766e" stroke-width="2"/>
+<path d="M176 205 l-6 -4 v8 z M258 177 l-6 -4 v8 z M343 217 l-6 -4 v8 z" fill="#0f766e"/>
+<text x="265" y="295" text-anchor="middle" font-size="13">Loss value increases →</text>
+<text x="48" y="330" font-size="15" font-weight="bold">Direct relative-energy drift: average of f′</text>
+<text x="48" y="354" font-size="14">Its sign must be evaluated on the original interaction.</text>
+<text x="48" y="379" font-size="13" fill="#475569">The drawing illustrates a favourable drift, not a theorem.</text>
+<text x="550" y="113" font-size="18" font-weight="bold">2 · Redistribute the marked weights</text>
+<text x="550" y="138" font-size="14">The same loss values receive different amplitudes.</text>
+<rect x="702" y="169" width="85" height="101" fill="#d9eeea"/>
+<path d="M582 270 H957 M582 270 V175" stroke="#94a3b8" fill="none"/>
+<path d="M716 270 V220 M744 270 V185 M772 270 V230" stroke="#64748b" stroke-width="8"/>
+<path d="M726 270 V240 M754 270 V218 M782 270 V177" stroke="#0f766e" stroke-width="8"/>
+<text x="744" y="295" text-anchor="middle" font-size="13">Narrow occupied loss band</text>
+<text x="550" y="330" font-size="15" font-weight="bold">Redistribution ≤ 2 × dispersion × tangent speed</text>
+<text x="550" y="354" font-size="14">Common amplitude changes cancel from R exactly.</text>
+<text x="550" y="379" font-size="13" fill="#475569">A small dispersion helps only if the relative speed is controlled.</text>
+<rect x="28" y="428" width="984" height="50" rx="8" fill="#e8eef4"/>
+<text x="46" y="449" font-size="15" font-weight="bold">Remaining physical payment: signed drift and redistribution on the actual calibrated witness.</text>
+<text x="46" y="469" font-size="13">No mass gap follows from pressure magnitude, the diagram, or the finite transfer identities alone.</text>
+</g></svg>

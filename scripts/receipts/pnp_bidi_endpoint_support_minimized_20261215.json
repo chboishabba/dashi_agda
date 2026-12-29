@@ -1,0 +1,77 @@
+{
+  "seed": 370,
+  "fingerprint": 2953556593,
+  "scope": "Support-minimized full-depth two-way weld, same node caps as previous comparison; no generator labels.",
+  "forward": {
+    "status": "UNKNOWN",
+    "T": {
+      "nodes": 6000,
+      "choices": 1212209,
+      "proofEdges": 39480,
+      "guards": 5546,
+      "exactHits": 0,
+      "guardHits": 0,
+      "guardChecks": 0,
+      "guardWords": 271280,
+      "maxDepth": 49,
+      "cap": 6000,
+      "depth": 64,
+      "imported": 0,
+      "importEdges": 0,
+      "eligibleImported": 0,
+      "importHits": 0,
+      "backjumps": 418,
+      "meetCalls": 669,
+      "meetNodes": 18000,
+      "meetScans": 12077451,
+      "meetEdges": 141003,
+      "meetRefusals": 611,
+      "meetWitnesses": 0,
+      "hitDP": 643408,
+      "hitRowsSaved": 1437,
+      "meetHitDP": 3472594,
+      "meetHitRowsSaved": 7075
+    },
+    "replay": {
+      "guards": 5546,
+      "edges": 140883
+    },
+    "result": {
+      "kind": "unknown"
+    }
+  },
+  "backward": {
+    "status": "UNKNOWN",
+    "T": {
+      "nodes": 12000,
+      "rowScans": 904618,
+      "guardChecks": 14379332,
+      "supportChecks": 22540440,
+      "guardDeleted": 8,
+      "guardRefusals": 0,
+      "empty": 1501,
+      "branches": 10499,
+      "maxDepth": 54,
+      "unit": 8980
+    },
+    "compiled": {
+      "imported": 5546,
+      "fullDepth": 5546,
+      "impossible": 0,
+      "duplicates": 857,
+      "subsumedSupports": 11234,
+      "supports": 184441,
+      "incidences": 827447
+    },
+    "replay": {
+      "checks": 12001,
+      "cuts": 8
+    }
+  },
+  "nativeCold": {
+    "status": "UNKNOWN",
+    "seconds": 12.00412220499993,
+    "reason": "timeout",
+    "solver": "libz3.so.4 SAT tactic, original exact-one row clauses; native container comparator, no guards"
+  }
+}

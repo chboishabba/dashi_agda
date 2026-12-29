@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 720" role="img" aria-labelledby="title desc">
+<title id="title">Paper 11: the remaining P versus NP proof cut</title>
+<desc id="desc">A verified partial packing can be enlarged by an exact original-source trade. Uniform affordable discovery is open; strict rank gives a finite bound. The constructive and separation endpoints are alternatives. Fixed-pair experiments are diagnostic, not required terminal proofs.</desc>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#334155"/></marker></defs>
+<rect width="1000" height="720" fill="#fff"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#142437">
+<text x="36" y="39" font-size="25" font-weight="bold">Paper 11 — the remaining proof cut</text>
+<text x="36" y="65" font-size="14" fill="#42556b">Original source semantics and resource costs must survive every step.</text>
+<rect x="36" y="88" width="928" height="213" rx="12" fill="#f3f6fa" stroke="#b6c4d1"/>
+<text x="53" y="113" font-size="16" font-weight="bold">1  Geometry: forward edge ↔ requirements ↔ backward edge</text>
+<rect x="54" y="133" width="230" height="112" rx="8" fill="#e6f4ef" stroke="#397b69"/>
+<text x="70" y="158" font-size="15" font-weight="bold">Verified packing X</text><text x="70" y="181" font-size="13">Disjoint original triples</text><text x="70" y="204" font-size="13">Rank = |X|; holes = n − 3|X|</text><text x="70" y="227" font-size="13">No fixed row order required</text>
+<rect x="328" y="133" width="344" height="112" rx="8" fill="#fff" stroke="#52718a"/>
+<text x="345" y="158" font-size="15" font-weight="bold">Exact signed requirements</text><text x="345" y="181" font-size="13">Integer cycles + Boolean path intervals</text><text x="345" y="204" font-size="13">Original disjointness + dual slack budget</text><text x="345" y="227" font-size="13">Known predecessor lift and replay</text>
+<rect x="716" y="133" width="230" height="112" rx="8" fill="#fff0e0" stroke="#a45f16"/>
+<text x="732" y="158" font-size="15" font-weight="bold">Target packing Y</text><text x="732" y="181" font-size="13">Full cover exists by promise</text><text x="732" y="204" font-size="13">Find |Y| &gt; |X| or full cover</text><text x="732" y="227" font-size="13">Uniform paid discovery OPEN</text>
+<g stroke="#334155" stroke-width="2" marker-end="url(#a)"><path d="M287 171 H322"/><path d="M325 208 H290"/><path d="M675 171 H710"/><path d="M713 208 H678"/></g>
+<text x="54" y="270" font-size="13">A successful exchange may lose old rows while paying more total rows. Net gain = 3 × added rank.</text>
+<text x="54" y="289" font-size="13" fill="#42556b">Fixed-pair bounds ≥7 and ≥5 exterior columns constrain these pairs only, not all algorithms.</text>
+<rect x="36" y="319" width="928" height="144" rx="12" fill="#f3f6fa" stroke="#b6c4d1"/>
+<text x="53" y="344" font-size="16" font-weight="bold">2  Composition: only the uniform discovery step is missing here</text>
+<rect x="58" y="367" width="248" height="65" rx="8" fill="#fff0e0" stroke="#a45f16"/><text x="74" y="391" font-size="15" font-weight="bold">C1: paid progress law</text><text x="74" y="413" font-size="13">One fixed polynomial B(N)</text>
+<rect x="376" y="367" width="248" height="65" rx="8" fill="#e6f4ef" stroke="#397b69"/><text x="392" y="391" font-size="15" font-weight="bold">Rank composition</text><text x="392" y="413" font-size="13">≤ n/3 gains; ≤ (n/3+1)B(N)</text>
+<rect x="694" y="367" width="248" height="65" rx="8" fill="#fff0e0" stroke="#a45f16"/><text x="710" y="391" font-size="15" font-weight="bold">C2: actual code</text><text x="710" y="413" font-size="13">Whole-run / bit-clock proof</text>
+<g stroke="#334155" stroke-width="2" marker-end="url(#a)"><path d="M310 399 H370"/><path d="M628 399 H688"/></g>
+<text x="54" y="451" font-size="13" fill="#42556b">The bound includes all failed probes, discovery, reconstruction and verification per step.</text>
+<rect x="36" y="480" width="928" height="185" rx="12" fill="#f3f6fa" stroke="#b6c4d1"/>
+<text x="53" y="506" font-size="16" font-weight="bold">3  Terminal alternatives — one sufficient exit, not three simultaneous tasks</text>
+<rect x="55" y="526" width="260" height="93" rx="8" fill="#fff0e0" stroke="#a45f16"/><text x="71" y="551" font-size="15" font-weight="bold">C: constructive</text><text x="71" y="573" font-size="13">C1 + C2 → P = NP</text><text x="71" y="597" font-size="13">Uniform acquisition OPEN</text>
+<rect x="370" y="526" width="260" height="93" rx="8" fill="#fff0e0" stroke="#a45f16"/><text x="386" y="551" font-size="15" font-weight="bold">S: unrestricted separation</text><text x="386" y="573" font-size="13">S1 → P ≠ NP</text><text x="386" y="597" font-size="13">Universal inhabited misses OPEN</text>
+<rect x="685" y="526" width="260" height="93" rx="8" fill="#fff0e0" stroke="#a45f16"/><text x="701" y="551" font-size="15" font-weight="bold">H: sufficient route to S</text><text x="701" y="573" font-size="13">H1 + calibrated H2 → S</text><text x="701" y="597" font-size="13">Actual machine hitting OPEN</text>
+<text x="54" y="648" font-size="13">Do not infer a universal lower bound from a fixed algorithm or a finite stalled source.</text>
+<rect x="39" y="682" width="15" height="15" fill="#e6f4ef" stroke="#397b69"/><text x="61" y="695" font-size="12">Derived component (native kernel unrun)</text><rect x="385" y="682" width="15" height="15" fill="#fff0e0" stroke="#a45f16"/><text x="407" y="695" font-size="12">Unpaid terminal requirement</text><text x="964" y="695" text-anchor="end" font-size="12" fill="#42556b">14 Dec 2026</text>
+</g></svg>

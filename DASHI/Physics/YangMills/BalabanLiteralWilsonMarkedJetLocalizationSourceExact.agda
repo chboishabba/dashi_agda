@@ -17,7 +17,8 @@ module DASHI.Physics.YangMills.BalabanLiteralWilsonMarkedJetLocalizationSourceEx
 -- been eliminated.
 ------------------------------------------------------------------------
 
-open import Agda.Builtin.Equality using (_≡_; cong)
+open import Agda.Builtin.Equality using (_≡_)
+open import Relation.Binary.PropositionalEquality using (cong)
 open import Agda.Builtin.Nat using (Nat)
 open import Data.Rational.Base as ℚ using (ℚ; ∣_∣; _≤_)
 import Data.Rational.Properties as ℚP
@@ -28,8 +29,8 @@ import DASHI.Physics.YangMills.NormalizedTwoSourceConnectedCumulantExact as Cumu
 import DASHI.Physics.YangMills.BalabanClayT2TraversalRootedShellExact as Shell
 import DASHI.Physics.YangMills.BalabanClayT5TwoMarkedConnectedClusterTailExact as TwoMark
 import DASHI.Physics.YangMills.YangMillsRationalAbsoluteCovarianceExtensionRound575Exact as R575
-import DASHI.Physics.YangMills.YangMillsSourceFirstWilsonMixedLogCovarianceRound573Exact as R573
-import DASHI.Physics.YangMills.YangMillsSourceFirstWilsonCovarianceRound556Exact as R556
+import DASHI.Physics.YangMills.YangMillsSourceFirstWilsonMixedLogCovarianceExact as R573
+import DASHI.Physics.YangMills.YangMillsSourceFirstWilsonCovarianceExact as R556
 import DASHI.Physics.YangMills.BalabanConnectedCovarianceExpectationLimitRound278Exact as R278
 import DASHI.Physics.YangMills.BalabanWilsonMarkedClusterJetExact as Jet
 import DASHI.Physics.YangMills.BalabanLiteralWilsonWEXTTheoremExact as WEXT
@@ -105,6 +106,7 @@ record WilsonJetDownstreamSemantics
     {Measure Observable : Set}
     (dataSet :
       Gram.PhysicalMeasureConvergenceData Measure Observable ℚ)
+    (selectedDistance : Observable → Observable → Nat)
     : Set₁ where
   field
     timeTranslate : Observable → Nat → Observable
@@ -124,9 +126,8 @@ record WilsonJetDownstreamSemantics
           left (timeTranslate right time))
 
     supportDistanceIsEuclideanTime :
-      (physicalDistance : Observable → Observable → Nat) →
       ∀ left right time →
-      physicalDistance left (timeTranslate right time) ≡ time
+      selectedDistance left (timeTranslate right time) ≡ time
 
     upperOrderClosed :
       ∀ sequence target upper →
@@ -147,7 +148,8 @@ literalWilsonMarkedJetsCompileToR556 :
         {Volume = Volume}
         {Root = Root}
         dataSet laws)
-    (semantics : WilsonJetDownstreamSemantics dataSet) →
+    (semantics :
+      WilsonJetDownstreamSemantics dataSet (physicalDistance source)) →
   R556.IndexedSourceFirstWilsonCovarianceData
     {Measure = Measure}
     {Observable = Observable}
@@ -173,7 +175,7 @@ literalWilsonMarkedJetsCompileToR556 source semantics =
     (leftBounded semantics)
     (translatedRightBounded semantics)
     (translatedProductBounded semantics)
-    (supportDistanceIsEuclideanTime semantics (physicalDistance source))
+    (supportDistanceIsEuclideanTime semantics)
     (upperOrderClosed semantics)
 
 
@@ -376,7 +378,8 @@ directLiteralWilsonMarkedJetsCompileToR556 :
         {Volume = Volume}
         {Root = Root}
         dataSet laws)
-    (semantics : WilsonJetDownstreamSemantics dataSet) →
+    (semantics :
+      WilsonJetDownstreamSemantics dataSet (physicalDistance source)) →
   R556.IndexedSourceFirstWilsonCovarianceData
     {Measure = Measure}
     {Observable = Observable}
@@ -409,7 +412,7 @@ directLiteralWilsonMarkedJetsCompileToR556 source semantics = record
   ; R556.IndexedSourceFirstWilsonCovarianceData.translatedProductBounded =
       translatedProductBounded semantics
   ; R556.IndexedSourceFirstWilsonCovarianceData.supportDistanceIsEuclideanTime =
-      supportDistanceIsEuclideanTime semantics (physicalDistance source)
+      supportDistanceIsEuclideanTime semantics
   ; R556.IndexedSourceFirstWilsonCovarianceData.upperOrderClosed =
       upperOrderClosed semantics
   }

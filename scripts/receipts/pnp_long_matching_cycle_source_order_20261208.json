@@ -1,0 +1,572 @@
+{
+  "source": "ffeaef39fb50ff4a4333f2bd41527d15e0b81611",
+  "rows": [
+    {
+      "k": 4,
+      "t": 0,
+      "n": 13,
+      "result": {
+        "status": "WITNESS",
+        "work": 2166,
+        "stats": {
+          "scopes": 8,
+          "edges": 12,
+          "cycles": 1,
+          "changed": 8,
+          "probes": 3,
+          "best": 0,
+          "deltaChecks": 1,
+          "visits": 29,
+          "restarts": 1
+        },
+        "witness": "3097"
+      }
+    },
+    {
+      "k": 4,
+      "t": 1,
+      "n": 13,
+      "result": {
+        "status": "WITNESS",
+        "work": 2163,
+        "stats": {
+          "scopes": 8,
+          "edges": 12,
+          "cycles": 1,
+          "changed": 8,
+          "probes": 3,
+          "best": 0,
+          "deltaChecks": 1,
+          "visits": 29,
+          "restarts": 1
+        },
+        "witness": "1937"
+      }
+    },
+    {
+      "k": 4,
+      "t": 2,
+      "n": 13,
+      "result": {
+        "status": "WITNESS",
+        "work": 2161,
+        "stats": {
+          "scopes": 8,
+          "edges": 12,
+          "cycles": 1,
+          "changed": 8,
+          "probes": 3,
+          "best": 0,
+          "deltaChecks": 1,
+          "visits": 28,
+          "restarts": 1
+        },
+        "witness": "6145"
+      }
+    },
+    {
+      "k": 8,
+      "t": 0,
+      "n": 25,
+      "result": {
+        "status": "WITNESS",
+        "work": 4508,
+        "stats": {
+          "scopes": 16,
+          "edges": 24,
+          "cycles": 1,
+          "changed": 16,
+          "probes": 3,
+          "best": 0,
+          "deltaChecks": 1,
+          "visits": 68,
+          "restarts": 1
+        },
+        "witness": "12810441"
+      }
+    },
+    {
+      "k": 8,
+      "t": 1,
+      "n": 25,
+      "result": {
+        "status": "WITNESS",
+        "work": 4503,
+        "stats": {
+          "scopes": 16,
+          "edges": 24,
+          "cycles": 1,
+          "changed": 16,
+          "probes": 3,
+          "best": 0,
+          "deltaChecks": 1,
+          "visits": 67,
+          "restarts": 1
+        },
+        "witness": "1909439"
+      }
+    },
+    {
+      "k": 8,
+      "t": 2,
+      "n": 25,
+      "result": {
+        "status": "WITNESS",
+        "work": 4505,
+        "stats": {
+          "scopes": 16,
+          "edges": 24,
+          "cycles": 1,
+          "changed": 16,
+          "probes": 3,
+          "best": 0,
+          "deltaChecks": 1,
+          "visits": 68,
+          "restarts": 1
+        },
+        "witness": "11021081"
+      }
+    },
+    {
+      "k": 16,
+      "t": 0,
+      "n": 49,
+      "result": {
+        "status": "WITNESS",
+        "work": 10058,
+        "stats": {
+          "scopes": 32,
+          "edges": 48,
+          "cycles": 1,
+          "changed": 32,
+          "probes": 3,
+          "best": 0,
+          "deltaChecks": 1,
+          "visits": 148,
+          "restarts": 1
+        },
+        "witness": "137651219830299"
+      }
+    },
+    {
+      "k": 16,
+      "t": 1,
+      "n": 49,
+      "result": {
+        "status": "WITNESS",
+        "work": 10053,
+        "stats": {
+          "scopes": 32,
+          "edges": 48,
+          "cycles": 1,
+          "changed": 32,
+          "probes": 3,
+          "best": 0,
+          "deltaChecks": 1,
+          "visits": 149,
+          "restarts": 1
+        },
+        "witness": "147202939647957"
+      }
+    },
+    {
+      "k": 16,
+      "t": 2,
+      "n": 49,
+      "result": {
+        "status": "WITNESS",
+        "work": 10052,
+        "stats": {
+          "scopes": 32,
+          "edges": 48,
+          "cycles": 1,
+          "changed": 32,
+          "probes": 3,
+          "best": 0,
+          "deltaChecks": 1,
+          "visits": 147,
+          "restarts": 1
+        },
+        "witness": "422829311983669"
+      }
+    },
+    {
+      "k": 32,
+      "t": 0,
+      "n": 97,
+      "result": {
+        "status": "WITNESS",
+        "work": 24599,
+        "stats": {
+          "scopes": 64,
+          "edges": 96,
+          "cycles": 1,
+          "changed": 64,
+          "probes": 3,
+          "best": 0,
+          "deltaChecks": 1,
+          "visits": 308,
+          "restarts": 1
+        },
+        "witness": "47604183152675281463086772865"
+      }
+    },
+    {
+      "k": 32,
+      "t": 1,
+      "n": 97,
+      "result": {
+        "status": "WITNESS",
+        "work": 24597,
+        "stats": {
+          "scopes": 64,
+          "edges": 96,
+          "cycles": 1,
+          "changed": 64,
+          "probes": 3,
+          "best": 0,
+          "deltaChecks": 1,
+          "visits": 307,
+          "restarts": 1
+        },
+        "witness": "89322294520782767795213896967"
+      }
+    },
+    {
+      "k": 32,
+      "t": 2,
+      "n": 97,
+      "result": {
+        "status": "WITNESS",
+        "work": 24607,
+        "stats": {
+          "scopes": 64,
+          "edges": 96,
+          "cycles": 1,
+          "changed": 64,
+          "probes": 3,
+          "best": 0,
+          "deltaChecks": 1,
+          "visits": 309,
+          "restarts": 1
+        },
+        "witness": "37501378112066312164272694969"
+      }
+    },
+    {
+      "k": 64,
+      "t": 0,
+      "n": 193,
+      "result": {
+        "status": "WITNESS",
+        "work": 67520,
+        "stats": {
+          "scopes": 128,
+          "edges": 192,
+          "cycles": 1,
+          "changed": 128,
+          "probes": 3,
+          "best": 0,
+          "deltaChecks": 1,
+          "visits": 629,
+          "restarts": 1
+        },
+        "witness": "9422160676039382772886850828309160457790743498754162681735"
+      }
+    },
+    {
+      "k": 64,
+      "t": 1,
+      "n": 193,
+      "result": {
+        "status": "WITNESS",
+        "work": 67528,
+        "stats": {
+          "scopes": 128,
+          "edges": 192,
+          "cycles": 1,
+          "changed": 128,
+          "probes": 3,
+          "best": 0,
+          "deltaChecks": 1,
+          "visits": 630,
+          "restarts": 1
+        },
+        "witness": "481014989010780893389597101292268868582027132775259782903"
+      }
+    },
+    {
+      "k": 64,
+      "t": 2,
+      "n": 193,
+      "result": {
+        "status": "WITNESS",
+        "work": 67537,
+        "stats": {
+          "scopes": 128,
+          "edges": 192,
+          "cycles": 1,
+          "changed": 128,
+          "probes": 3,
+          "best": 0,
+          "deltaChecks": 1,
+          "visits": 629,
+          "restarts": 1
+        },
+        "witness": "12135675246947827952732504513690047224596739299603242345263"
+      }
+    },
+    {
+      "k": 96,
+      "t": 0,
+      "n": 289,
+      "result": {
+        "status": "WITNESS",
+        "work": 128870,
+        "stats": {
+          "scopes": 192,
+          "edges": 288,
+          "cycles": 1,
+          "changed": 192,
+          "probes": 3,
+          "best": 0,
+          "deltaChecks": 1,
+          "visits": 946,
+          "restarts": 1
+        },
+        "witness": "647956409861501442532272392396871071533454187225748511807006094281182336229139273924685"
+      }
+    },
+    {
+      "k": 96,
+      "t": 1,
+      "n": 289,
+      "result": {
+        "status": "WITNESS",
+        "work": 128882,
+        "stats": {
+          "scopes": 192,
+          "edges": 288,
+          "cycles": 1,
+          "changed": 192,
+          "probes": 3,
+          "best": 0,
+          "deltaChecks": 1,
+          "visits": 949,
+          "restarts": 1
+        },
+        "witness": "134223786894494659999364209320200072765461433296880738406597499815298631498139972043439"
+      }
+    },
+    {
+      "k": 96,
+      "t": 2,
+      "n": 289,
+      "result": {
+        "status": "WITNESS",
+        "work": 128877,
+        "stats": {
+          "scopes": 192,
+          "edges": 288,
+          "cycles": 1,
+          "changed": 192,
+          "probes": 3,
+          "best": 0,
+          "deltaChecks": 1,
+          "visits": 949,
+          "restarts": 1
+        },
+        "witness": "543418530839072822547096696283599015232341567473890863366479088833469838670558516811467"
+      }
+    },
+    {
+      "k": 128,
+      "t": 0,
+      "n": 385,
+      "result": {
+        "status": "WITNESS",
+        "work": 208663,
+        "stats": {
+          "scopes": 256,
+          "edges": 384,
+          "cycles": 1,
+          "changed": 256,
+          "probes": 3,
+          "best": 0,
+          "deltaChecks": 1,
+          "visits": 1267,
+          "restarts": 1
+        },
+        "witness": "34130298042894423911333797466340696822872574443842238449430789773085575329155843540676526112175737945054956521142251"
+      }
+    },
+    {
+      "k": 128,
+      "t": 1,
+      "n": 385,
+      "result": {
+        "status": "WITNESS",
+        "work": 208662,
+        "stats": {
+          "scopes": 256,
+          "edges": 384,
+          "cycles": 1,
+          "changed": 256,
+          "probes": 3,
+          "best": 0,
+          "deltaChecks": 1,
+          "visits": 1268,
+          "restarts": 1
+        },
+        "witness": "72639737541953728438470097638650896260061209809038914064997189014511090349572489103201979650490298935039854756753925"
+      }
+    },
+    {
+      "k": 128,
+      "t": 2,
+      "n": 385,
+      "result": {
+        "status": "WITNESS",
+        "work": 208663,
+        "stats": {
+          "scopes": 256,
+          "edges": 384,
+          "cycles": 1,
+          "changed": 256,
+          "probes": 3,
+          "best": 0,
+          "deltaChecks": 1,
+          "visits": 1269,
+          "restarts": 1
+        },
+        "witness": "67323579899403727990868216849142369277075815301305172131679641292282063088684245837687740016928585569749436442414945"
+      }
+    },
+    {
+      "k": 192,
+      "t": 0,
+      "n": 577,
+      "result": {
+        "status": "WITNESS",
+        "work": 423544,
+        "stats": {
+          "scopes": 384,
+          "edges": 576,
+          "cycles": 1,
+          "changed": 384,
+          "probes": 3,
+          "best": 0,
+          "deltaChecks": 1,
+          "visits": 1907,
+          "restarts": 1
+        },
+        "witness": "428031041970459467682666877993099053352246420103298029383080275194627401521757968911161600095361556778124652143180614656190638500248027497725807172508940841795140326429987239"
+      }
+    },
+    {
+      "k": 192,
+      "t": 1,
+      "n": 577,
+      "result": {
+        "status": "WITNESS",
+        "work": 423532,
+        "stats": {
+          "scopes": 384,
+          "edges": 576,
+          "cycles": 1,
+          "changed": 384,
+          "probes": 3,
+          "best": 0,
+          "deltaChecks": 1,
+          "visits": 1905,
+          "restarts": 1
+        },
+        "witness": "243343208848898163320730713533347658239466561271447114410778998525150082209105913801104491094791278181860730903856271837994431277716797926511531183311405671726912227479253111"
+      }
+    },
+    {
+      "k": 192,
+      "t": 2,
+      "n": 577,
+      "result": {
+        "status": "WITNESS",
+        "work": 423533,
+        "stats": {
+          "scopes": 384,
+          "edges": 576,
+          "cycles": 1,
+          "changed": 384,
+          "probes": 3,
+          "best": 0,
+          "deltaChecks": 1,
+          "visits": 1909,
+          "restarts": 1
+        },
+        "witness": "218066510022397313757571575458747997841565758426831788070556486221381389290855199454071442461737193285471875170618708865389877662901190558113227366214594873303696121207220871"
+      }
+    },
+    {
+      "k": 256,
+      "t": 0,
+      "n": 769,
+      "result": {
+        "status": "WITNESS",
+        "work": 712139,
+        "stats": {
+          "scopes": 512,
+          "edges": 768,
+          "cycles": 1,
+          "changed": 512,
+          "probes": 3,
+          "best": 0,
+          "deltaChecks": 1,
+          "visits": 2549,
+          "restarts": 1
+        },
+        "witness": "1488708796565715077314298201409645536439781267230911432941063350408891738394994597285450680545363486987053390054100036467514944599821446981121857379936229722189604007549976727507955307170082476830816023383904511528818024888333404859"
+      }
+    },
+    {
+      "k": 256,
+      "t": 1,
+      "n": 769,
+      "result": {
+        "status": "WITNESS",
+        "work": 712137,
+        "stats": {
+          "scopes": 512,
+          "edges": 768,
+          "cycles": 1,
+          "changed": 512,
+          "probes": 3,
+          "best": 0,
+          "deltaChecks": 1,
+          "visits": 2547,
+          "restarts": 1
+        },
+        "witness": "2459407728421114372316350412073426584488563405125081365378887819550279405644394964184142795435555052359281661940982916965602485305912455289738852588358488009140534362816635206230642408045203472431296245040473023729928684369800215299"
+      }
+    },
+    {
+      "k": 256,
+      "t": 2,
+      "n": 769,
+      "result": {
+        "status": "WITNESS",
+        "work": 712125,
+        "stats": {
+          "scopes": 512,
+          "edges": 768,
+          "cycles": 1,
+          "changed": 512,
+          "probes": 3,
+          "best": 0,
+          "deltaChecks": 1,
+          "visits": 2545,
+          "restarts": 1
+        },
+        "witness": "461703094021092663322674793586842423331776084116789458209782855089442886924714418470694927305363912937465872875081707412888251672493794024806403652563802748000548939692993733067182290183522814281267475712320538434410069227644115023"
+      }
+    }
+  ]
+}

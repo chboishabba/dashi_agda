@@ -1,0 +1,22 @@
+@startuml
+title Original proper-colouring acquisition and exact reopening
+skinparam monochrome true
+skinparam shadowing false
+rectangle "Original finite graph\nproper palette inequality" as G
+rectangle "Spanning forest\nroot colours + tree differences" as T
+rectangle "Fundamental cycle chart\nC y = 0, y in {1,2}" as C
+rectangle "Existing collective-normal F3 fold\ncount and pin / reopen" as F
+rectangle "Centered balanced ternary dual rank\nexact integer character count" as D
+rectangle "Existing strict PC3 echelon\nlinear substitution and replay" as P
+rectangle "Original witness / negative count / proof\nseparate admission and costs" as R
+G --> T : forward differences
+T --> G : original witness readback
+T --> C : exact cycle constraints
+C --> F : binary edge bits
+C --> D : dual cycle coordinates
+T --> P : tree polynomial source
+P --> G : strict proof transport
+F --> R
+D --> R
+P --> R
+@enduml

@@ -1,6 +1,8 @@
 {-# OPTIONS --safe #-}
 module DASHI.Unified.BalabanRGTOERegression where
 
+open import Agda.Primitive using (Setω)
+
 ------------------------------------------------------------------------
 -- TOE NORMALIZATION FOR THE BALABAN YANG--MILLS LANE
 --
@@ -20,6 +22,7 @@ open import Agda.Builtin.Equality using (_≡_; refl)
 open import Agda.Builtin.List using (List)
 open import Agda.Builtin.Nat using (Nat)
 open import Agda.Builtin.String using (String)
+open import Data.Empty using (⊥)
 
 open import DASHI.Physics.YangMills.CompactLieProofLevel
 
@@ -33,6 +36,7 @@ import DASHI.Physics.YangMills.BalabanPublishedFlowToRegularEProjectionRound241E
 import DASHI.Physics.YangMills.BalabanCMP119RegularESection2PredicateRound246Exact as RegularEPredicate
 import DASHI.Physics.YangMills.BalabanCMP119RawActiveRegularEDecoderRound248Exact as RegularEDecoder
 import DASHI.Physics.YangMills.BalabanPublishedUVStabilityNonlinearRGCoreExact as PublishedRG
+import DASHI.Physics.YangMills.BalabanTopDownSummableRGIncrementExact as SummableRG
 import DASHI.Physics.Closure.YMBTToFourDimensionalContinuumRouteBoundary as ContinuumBoundary
 import DASHI.Physics.YangMills.BalabanCMP119Section2CompleteDensityDictionaryExact as DensityDictionary
 import DASHI.Physics.YangMills.BalabanDensityToLiteralFiniteMeasureRound124Exact as Measure
@@ -50,7 +54,10 @@ import DASHI.Physics.YangMills.BalabanStressShellEnergyToHilbertRound112Exact as
 import DASHI.Physics.YangMills.YMClayLevel2SameFamilyStressRecoveryExact as SameFamilyRecovery
 import DASHI.Physics.YangMills.YangMillsClayGoal1CSourceCutRound475Exact as Goal1C
 import DASHI.Physics.YangMills.YangMillsClayCPhysicalPackageMaxCutRound527Exact as CMaxCut
+import DASHI.Physics.YangMills.YangMillsClayCriticalPathRound555Exact as CriticalPath
 import DASHI.Physics.Closure.BalabanRGScaleTransferFrontierReceipt as RGFrontier
+import DASHI.Physics.Closure.YMBalabanContinuumLimitReceipt as ContinuumLimit
+import DASHI.Physics.Closure.YMDepthAsContinuumLimitReceipt as DepthContinuum
 import DASHI.Physics.Closure.BalabanRGMassGapReceiptSurface as MassGap
 import DASHI.Geometry.Gauge.SUNPrimitives as SUN
 import DASHI.Physics.YangMills.BalabanRGLane as LegacyRGLane
@@ -169,6 +176,21 @@ balabanPublishedNonlinearRGCoreLevel =
 balabanPublishedRGPhysicalSameObjectLevel : ProofLevel
 balabanPublishedRGPhysicalSameObjectLevel =
   PublishedRG.literalPhysicalStateToPublishedRGCarrierLevel
+
+-- The compiler from a source-shaped dyadic increment majorant to a Cauchy
+-- modulus is machine checked. The physical same-family majorant remains an
+-- explicit conditional source-instantiation obligation.
+balabanSummableRGIncrementCauchyCompilerLevel : ProofLevel
+balabanSummableRGIncrementCauchyCompilerLevel =
+  SummableRG.summableRGIncrementCauchyCompilerLevel
+
+balabanPhysicalSameFamilyNormalizedCharacteristicIncrementLevel : ProofLevel
+balabanPhysicalSameFamilyNormalizedCharacteristicIncrementLevel =
+  SummableRG.physicalSameFamilyNormalizedCharacteristicIncrementLevel
+
+balabanPhysicalSameFamilyNormalizedCharacteristicIncrementStillConditional :
+  balabanPhysicalSameFamilyNormalizedCharacteristicIncrementLevel ≡ conditional
+balabanPhysicalSameFamilyNormalizedCharacteristicIncrementStillConditional = refl
 
 balabanScaleDensityFiniteMeasureWeldLevel : ProofLevel
 balabanScaleDensityFiniteMeasureWeldLevel =
@@ -313,8 +335,14 @@ balabanGoal1CLiteralSourceInstantiationLevel =
   Goal1C.literalRound475CSourceInstantiationLevel
 
 ------------------------------------------------------------------------
+-- Current C physical max-cut.
+--
+-- Five physical source packages are the authoritative C research cut.
+-- Historical round numbers remain provenance only.
 -- Canonical five-package C max-cut.
 -- Historical round labels remain provenance only.
+-- The five physical packages are the authoritative C research cut.
+-- Round labels remain provenance only.
 ------------------------------------------------------------------------
 
 balabanCPhysicalPackageMaxCutCompilerLevel : ProofLevel
@@ -344,6 +372,35 @@ balabanC4DensityAnchoredStressLaneLevel =
 balabanCPhysicalPackageCount : Nat
 balabanCPhysicalPackageCount =
   CMaxCut.cPhysicalPackageCount
+
+
+------------------------------------------------------------------------
+-- Current shortest Yang--Mills critical path.
+--
+-- Reuse the existing critical-path owner.
+-- Full C remains required for conservative local-field existence.
+-- Full C is not required for the mass-gap compiler or minimal H6 reductio.
+------------------------------------------------------------------------
+
+balabanCriticalPathCompilerLevel : ProofLevel
+balabanCriticalPathCompilerLevel =
+  CriticalPath.round555CriticalPathCompilerLevel
+
+balabanCriticalFamilyCount : Nat
+balabanCriticalFamilyCount =
+  CriticalPath.criticalFamilyCount
+
+balabanFullCLayerRequiredForMassGapCompiler : Bool
+balabanFullCLayerRequiredForMassGapCompiler =
+  CriticalPath.fullCLayerRequiredForMassGapCompiler
+
+balabanFullCLayerRequiredForMinimalH6Contradiction : Bool
+balabanFullCLayerRequiredForMinimalH6Contradiction =
+  CriticalPath.fullCLayerRequiredForMinimalH6Contradiction
+
+balabanFullCLayerRetainedForConservativeClayLocalFieldExistence : Bool
+balabanFullCLayerRetainedForConservativeClayLocalFieldExistence =
+  CriticalPath.fullCLayerRetainedForConservativeClayLocalFieldExistence
 
 balabanLevel2ClayPromotionFlag : Bool
 balabanLevel2ClayPromotionFlag =
@@ -471,6 +528,81 @@ legacyBalabanLaneAlsoDeclaresNoClayPromotion =
   LegacyRGLane.noClayPromotion LegacyRGLane.canonicalBalabanRGLane
 
 ------------------------------------------------------------------------
+-- Direct typed scale-transfer non-promotion owner.
+--
+-- Keep this gate beside the normalized density, regular-E, Casimir, stress,
+-- and continuum owners. TOE consumers do not need a Pareto/Snowball detour.
+------------------------------------------------------------------------
+
+BalabanRGScaleTransferPromotion : Set
+BalabanRGScaleTransferPromotion =
+  RGFrontier.BalabanRGScaleTransferPromotion
+
+balabanRGScaleTransferPromotionImpossible :
+  BalabanRGScaleTransferPromotion → ⊥
+balabanRGScaleTransferPromotionImpossible =
+  RGFrontier.balabanRGScaleTransferPromotionImpossibleHere
+
+------------------------------------------------------------------------
+-- Reused typed continuum and RG-flow non-promotion owners.
+--
+-- The constructorless promotion types remain owned by their source receipts.
+------------------------------------------------------------------------
+
+BalabanContinuumLimitReceipt : Setω
+BalabanContinuumLimitReceipt =
+  ContinuumLimit.YMBalabanContinuumLimitReceipt
+
+BalabanContinuumLimitPromotion : Set
+BalabanContinuumLimitPromotion =
+  ContinuumLimit.YMBalabanContinuumLimitPromotion
+-- Reused typed continuum and RG-flow non-promotion owners.
+------------------------------------------------------------------------
+
+BalabanContinuumLimitReceipt : Setω
+BalabanContinuumLimitReceipt = ContinuumLimit.YMBalabanContinuumLimitReceipt
+
+BalabanContinuumLimitPromotion : Set
+BalabanContinuumLimitPromotion = ContinuumLimit.YMBalabanContinuumLimitPromotion
+
+balabanContinuumLimitPromotionImpossible :
+  BalabanContinuumLimitPromotion → ⊥
+balabanContinuumLimitPromotionImpossible =
+  ContinuumLimit.ymBalabanContinuumLimitPromotionImpossibleHere
+
+DepthContinuumLimitReceipt : Setω
+DepthContinuumLimitReceipt =
+  DepthContinuum.YMDepthAsContinuumLimitReceipt
+
+DepthContinuumLimitPromotion : Set
+DepthContinuumLimitPromotion =
+  DepthContinuum.YMDepthContinuumLimitPromotion
+DepthContinuumLimitReceipt = DepthContinuum.YMDepthAsContinuumLimitReceipt
+
+DepthContinuumLimitPromotion : Set
+DepthContinuumLimitPromotion = DepthContinuum.YMDepthContinuumLimitPromotion
+
+depthContinuumLimitPromotionImpossible :
+  DepthContinuumLimitPromotion → ⊥
+depthContinuumLimitPromotionImpossible =
+  DepthContinuum.ymDepthContinuumLimitPromotionImpossibleHere
+
+balabanContinuumLimitReceipt :
+  BalabanContinuumLimitReceipt
+balabanContinuumLimitReceipt =
+  ContinuumLimit.canonicalYMBalabanContinuumLimitReceipt
+
+depthContinuumLimitReceipt :
+  DepthContinuumLimitReceipt
+balabanContinuumLimitReceipt : ContinuumLimit.YMBalabanContinuumLimitReceipt
+balabanContinuumLimitReceipt =
+  ContinuumLimit.canonicalYMBalabanContinuumLimitReceipt
+
+depthContinuumLimitReceipt : DepthContinuum.YMDepthAsContinuumLimitReceipt
+depthContinuumLimitReceipt =
+  DepthContinuum.canonicalYMDepthAsContinuumLimitReceipt
+
+------------------------------------------------------------------------
 -- Normalize authority on the stricter frontier.
 ------------------------------------------------------------------------
 
@@ -547,14 +679,6 @@ record BalabanRGTOEReceipt : Set where
     publishedRGContinuumTransferProvedIsFalse :
       publishedRGContinuumTransferProved ≡ false
 
-    osWightmanContinuumConstructionProved : Bool
-    osWightmanContinuumConstructionProvedIsFalse :
-      osWightmanContinuumConstructionProved ≡ false
-
-    uniformKPAbsorptionProved : Bool
-    uniformKPAbsorptionProvedIsFalse :
-      uniformKPAbsorptionProved ≡ false
-
     blockSpinTransferProved : Bool
     blockSpinTransferProvedIsFalse :
       blockSpinTransferProved ≡ false
@@ -566,10 +690,6 @@ record BalabanRGTOEReceipt : Set where
     continuumMassGapProved : Bool
     continuumMassGapProvedIsFalse :
       continuumMassGapProved ≡ false
-
-    terminalPromotion : Bool
-    terminalPromotionIsFalse :
-      terminalPromotion ≡ false
 
     clayPromotion : Bool
     clayPromotionIsFalse :
@@ -674,14 +794,6 @@ canonicalBalabanRGTOEReceipt =
         balabanPublishedRGContinuumTransferOpenFlag
     ; publishedRGContinuumTransferProvedIsFalse =
         balabanPublishedRGContinuumTransferStillOpen
-    ; osWightmanContinuumConstructionProved =
-        balabanOSWightmanContinuumConstructionOpenFlag
-    ; osWightmanContinuumConstructionProvedIsFalse =
-        balabanOSWightmanContinuumConstructionStillOpen
-    ; uniformKPAbsorptionProved =
-        balabanRGUniformKPAbsorptionOpenFlag
-    ; uniformKPAbsorptionProvedIsFalse =
-        balabanRGUniformKPAbsorptionStillOpen
     ; blockSpinTransferProved =
         RGFrontier.balabanBlockSpinTransferProved
           RGFrontier.canonicalBalabanRGScaleTransferFrontierReceipt
@@ -698,10 +810,6 @@ canonicalBalabanRGTOEReceipt =
             RGFrontier.canonicalBalabanRGScaleTransferFrontierReceipt)
     ; continuumMassGapProvedIsFalse =
         balabanRGContinuumMassGapStillOpen
-    ; terminalPromotion =
-        balabanTerminalPromotionOpenFlag
-    ; terminalPromotionIsFalse =
-        balabanTerminalPromotionStillOpen
     ; clayPromotion =
         RGFrontier.clayYangMillsPromoted
           RGFrontier.canonicalBalabanRGScaleTransferFrontierReceipt

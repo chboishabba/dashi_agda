@@ -26,6 +26,10 @@ import DASHI.Physics.YangMills.YangMillsDirectSourceOSSameHGapExact as Direct
 import DASHI.Physics.YangMills.BalabanClayT5PhysicalMeasureGramContinuityExact as Gram
 import DASHI.Physics.YangMills.BalabanConnectedCovarianceExpectationLimitRound278Exact as R278
 import DASHI.Physics.YangMills.BalabanClayT5ThermodynamicUniformIntegrabilityExact as Thermo
+import DASHI.Physics.YangMills.BalabanContinuumCovarianceSpectrumConstructorRound281Exact as R281
+import DASHI.Physics.YangMills.YMClayR387PhysicalSpectrumExact as Spectrum
+import DASHI.Physics.YangMills.BalabanCMP116PublishedLiteralSelectedRound467Exact as R467
+import DASHI.Physics.YangMills.YMClayRouteSBidiSharedMiddleExact as Bidi
 
 record LiteralSelectedWilsonExpectationApplication
     {C : Top.LiteralYangMillsCarriers}
@@ -263,6 +267,77 @@ selectedWilsonExpectationLimits {direct = direct} application index = record
           (R278.right (Direct.tests direct) index))
         (selectedProductBounded application index)
   }
+
+------------------------------------------------------------------------
+-- DIRECT SAME-H BIDI WELD
+------------------------------------------------------------------------
+
+-- This is the existing direct-source/H2/H3 object compiled into the
+-- normalized BIDI middle.  It is intentionally parameterized by the actual
+-- source and Wilson presentation; it does not manufacture either one.
+--
+-- The P2 field is not a new tail assumption: `selectedWilsonExpectationLimits`
+-- is the R278 bounded-test compiler on the same `Direct.dataSet`.  The P1 and
+-- P3 fields are the literal CMP116 and physical-spectrum owners already
+-- carried by `direct`.  All three are attached to the single Wilson/H object
+-- `application` and the BIDI joins are subsequently `refl`.
+directSourceOSSelectedWilsonBidiWeld :
+  ∀ {C S}
+    {Y : Top.LiteralYangMillsConstruction C S}
+    {G : Top.CompactSimpleGroup C}
+    (direct : Direct.LiteralGroupDirectSourceSameHGap Y G) →
+    (application :
+      LiteralSelectedWilsonExpectationApplication
+        {C = C} {S = S} {Y = Y} {G = G} direct) →
+  Bidi.RouteSSameHPhysicalWeld
+    (LiteralSelectedWilsonExpectationApplication
+      {C = C} {S = S} {Y = Y} {G = G} direct)
+directSourceOSSelectedWilsonBidiWeld
+    {C = C} {Y = Y} {G = G} direct application = record
+  { Bidi.RouteSSameHPhysicalWeld.carrier = application
+  ; Bidi.RouteSSameHPhysicalWeld.sameCarrierExpectationTripleWeld =
+      Gram.PhysicalMeasureConvergenceData
+        (Direct.Measure direct) (Top.Observable C) ℚ
+  ; Bidi.RouteSSameHPhysicalWeld.sameCarrierExpectationTripleWeldWitness =
+      Direct.dataSet direct
+  ; Bidi.RouteSSameHPhysicalWeld.uniformCMP116WilsonLocalization =
+      R467.PublishedLiteralSelectedLocalization
+        (Direct.base direct) (Direct.tests direct)
+        (Direct.spectrumSource direct)
+  ; Bidi.RouteSSameHPhysicalWeld.uniformCMP116WilsonLocalizationWitness =
+      Direct.literalCMP116 direct
+  ; Bidi.RouteSSameHPhysicalWeld.sameFamilyTailConvergence =
+      ∀ index → LiteralSelectedWilsonExpectationLimits application index
+  ; Bidi.RouteSSameHPhysicalWeld.sameFamilyTailConvergenceWitness =
+      λ index → selectedWilsonExpectationLimits application index
+  ; Bidi.RouteSSameHPhysicalWeld.transferSpectrumIdentification =
+      Spectrum.PhysicalSpectrumInterpretation
+        {Hamiltonian = Top.Hamiltonian C}
+        (R281.asReconstructedClusteringSpectrum
+          (Direct.spectrumSource direct))
+  ; Bidi.RouteSSameHPhysicalWeld.transferSpectrumIdentificationWitness =
+      Direct.physicalSpectrum direct
+  }
+
+directSourceOSSelectedWilsonBidiMiddle :
+  ∀ {C S}
+    {Y : Top.LiteralYangMillsConstruction C S}
+    {G : Top.CompactSimpleGroup C}
+    (direct : Direct.LiteralGroupDirectSourceSameHGap Y G) →
+    (application :
+      LiteralSelectedWilsonExpectationApplication
+        {C = C} {S = S} {Y = Y} {G = G} direct) →
+  Bidi.RouteSBidiSharedMiddle
+    (Bidi.routeSSameHForward
+      (directSourceOSSelectedWilsonBidiWeld direct application))
+    (Bidi.routeSSameHBackward
+      (directSourceOSSelectedWilsonBidiWeld direct application))
+directSourceOSSelectedWilsonBidiMiddle direct application =
+  Bidi.routeSSameHSharedMiddle
+    (directSourceOSSelectedWilsonBidiWeld direct application)
+
+directSourceOSSelectedWilsonBidiCompilerLevel : ProofLevel
+directSourceOSSelectedWilsonBidiCompilerLevel = machineChecked
 
 directSelectedWilsonH2CompilerLevel : ProofLevel
 directSelectedWilsonH2CompilerLevel = machineChecked

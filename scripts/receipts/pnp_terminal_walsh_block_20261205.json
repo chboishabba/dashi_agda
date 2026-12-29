@@ -1,0 +1,421 @@
+{
+  "block": {
+    "cases": 384,
+    "points": 3283,
+    "improved": 161,
+    "strictBeyondSingles": 13,
+    "phase": [
+      {
+        "literal": 1,
+        "values": [
+          1,
+          0
+        ],
+        "walsh": [
+          1,
+          1
+        ]
+      },
+      {
+        "literal": -1,
+        "values": [
+          0,
+          1
+        ],
+        "walsh": [
+          1,
+          -1
+        ]
+      }
+    ],
+    "reverse": [
+      {
+        "n": 1,
+        "defectSupport": 2,
+        "indicatorSupport": 2
+      },
+      {
+        "n": 2,
+        "defectSupport": 3,
+        "indicatorSupport": 4
+      },
+      {
+        "n": 3,
+        "defectSupport": 4,
+        "indicatorSupport": 8
+      },
+      {
+        "n": 4,
+        "defectSupport": 5,
+        "indicatorSupport": 16
+      },
+      {
+        "n": 5,
+        "defectSupport": 6,
+        "indicatorSupport": 32
+      },
+      {
+        "n": 6,
+        "defectSupport": 7,
+        "indicatorSupport": 64
+      },
+      {
+        "n": 7,
+        "defectSupport": 8,
+        "indicatorSupport": 128
+      },
+      {
+        "n": 8,
+        "defectSupport": 9,
+        "indicatorSupport": 256
+      },
+      {
+        "n": 9,
+        "defectSupport": 10,
+        "indicatorSupport": 512
+      },
+      {
+        "n": 10,
+        "defectSupport": 11,
+        "indicatorSupport": 1024
+      },
+      {
+        "n": 11,
+        "defectSupport": 12,
+        "indicatorSupport": 2048
+      },
+      {
+        "n": 12,
+        "defectSupport": 13,
+        "indicatorSupport": 4096
+      }
+    ]
+  },
+  "matched": {
+    "totals": {
+      "demand-walk": {
+        "witness": 21,
+        "work": 8760245
+      },
+      "demand-walsh": {
+        "witness": 19,
+        "work": 11638745
+      }
+    },
+    "rows": [
+      {
+        "n": 16,
+        "t": 0,
+        "m": 68,
+        "demand-walk": {
+          "status": "WITNESS",
+          "work": 31735
+        },
+        "demand-walsh": {
+          "status": "WITNESS",
+          "work": 19076
+        }
+      },
+      {
+        "n": 16,
+        "t": 1,
+        "m": 68,
+        "demand-walk": {
+          "status": "WITNESS",
+          "work": 3206
+        },
+        "demand-walsh": {
+          "status": "WITNESS",
+          "work": 5306
+        }
+      },
+      {
+        "n": 16,
+        "t": 2,
+        "m": 68,
+        "demand-walk": {
+          "status": "WITNESS",
+          "work": 3196
+        },
+        "demand-walsh": {
+          "status": "WITNESS",
+          "work": 3196
+        }
+      },
+      {
+        "n": 16,
+        "t": 3,
+        "m": 68,
+        "demand-walk": {
+          "status": "WITNESS",
+          "work": 4053
+        },
+        "demand-walsh": {
+          "status": "WITNESS",
+          "work": 6097
+        }
+      },
+      {
+        "n": 24,
+        "t": 0,
+        "m": 102,
+        "demand-walk": {
+          "status": "WITNESS",
+          "work": 56002
+        },
+        "demand-walsh": {
+          "status": "WITNESS",
+          "work": 162713
+        }
+      },
+      {
+        "n": 24,
+        "t": 1,
+        "m": 102,
+        "demand-walk": {
+          "status": "WITNESS",
+          "work": 10105
+        },
+        "demand-walsh": {
+          "status": "WITNESS",
+          "work": 15456
+        }
+      },
+      {
+        "n": 24,
+        "t": 2,
+        "m": 102,
+        "demand-walk": {
+          "status": "WITNESS",
+          "work": 6069
+        },
+        "demand-walsh": {
+          "status": "WITNESS",
+          "work": 6069
+        }
+      },
+      {
+        "n": 24,
+        "t": 3,
+        "m": 102,
+        "demand-walk": {
+          "status": "WITNESS",
+          "work": 5543
+        },
+        "demand-walsh": {
+          "status": "WITNESS",
+          "work": 5543
+        }
+      },
+      {
+        "n": 32,
+        "t": 0,
+        "m": 136,
+        "demand-walk": {
+          "status": "WITNESS",
+          "work": 11201
+        },
+        "demand-walsh": {
+          "status": "WITNESS",
+          "work": 17126
+        }
+      },
+      {
+        "n": 32,
+        "t": 1,
+        "m": 136,
+        "demand-walk": {
+          "status": "WITNESS",
+          "work": 82162
+        },
+        "demand-walsh": {
+          "status": "WITNESS",
+          "work": 212296
+        }
+      },
+      {
+        "n": 32,
+        "t": 2,
+        "m": 136,
+        "demand-walk": {
+          "status": "WITNESS",
+          "work": 11513
+        },
+        "demand-walsh": {
+          "status": "WITNESS",
+          "work": 21324
+        }
+      },
+      {
+        "n": 32,
+        "t": 3,
+        "m": 136,
+        "demand-walk": {
+          "status": "WITNESS",
+          "work": 71625
+        },
+        "demand-walsh": {
+          "status": "UNKNOWN",
+          "work": 2000000
+        }
+      },
+      {
+        "n": 48,
+        "t": 0,
+        "m": 204,
+        "demand-walk": {
+          "status": "WITNESS",
+          "work": 16863
+        },
+        "demand-walsh": {
+          "status": "WITNESS",
+          "work": 52815
+        }
+      },
+      {
+        "n": 48,
+        "t": 1,
+        "m": 204,
+        "demand-walk": {
+          "status": "WITNESS",
+          "work": 20877
+        },
+        "demand-walsh": {
+          "status": "WITNESS",
+          "work": 32509
+        }
+      },
+      {
+        "n": 48,
+        "t": 2,
+        "m": 204,
+        "demand-walk": {
+          "status": "WITNESS",
+          "work": 144889
+        },
+        "demand-walsh": {
+          "status": "WITNESS",
+          "work": 215077
+        }
+      },
+      {
+        "n": 48,
+        "t": 3,
+        "m": 204,
+        "demand-walk": {
+          "status": "WITNESS",
+          "work": 1851072
+        },
+        "demand-walsh": {
+          "status": "UNKNOWN",
+          "work": 1999999
+        }
+      },
+      {
+        "n": 64,
+        "t": 0,
+        "m": 273,
+        "demand-walk": {
+          "status": "WITNESS",
+          "work": 41747
+        },
+        "demand-walsh": {
+          "status": "WITNESS",
+          "work": 42486
+        }
+      },
+      {
+        "n": 64,
+        "t": 1,
+        "m": 273,
+        "demand-walk": {
+          "status": "WITNESS",
+          "work": 33398
+        },
+        "demand-walsh": {
+          "status": "WITNESS",
+          "work": 51862
+        }
+      },
+      {
+        "n": 64,
+        "t": 2,
+        "m": 273,
+        "demand-walk": {
+          "status": "UNKNOWN",
+          "work": 2000000
+        },
+        "demand-walsh": {
+          "status": "UNKNOWN",
+          "work": 2000000
+        }
+      },
+      {
+        "n": 64,
+        "t": 3,
+        "m": 273,
+        "demand-walk": {
+          "status": "WITNESS",
+          "work": 32551
+        },
+        "demand-walsh": {
+          "status": "WITNESS",
+          "work": 53045
+        }
+      },
+      {
+        "n": 96,
+        "t": 0,
+        "m": 409,
+        "demand-walk": {
+          "status": "WITNESS",
+          "work": 53653
+        },
+        "demand-walsh": {
+          "status": "WITNESS",
+          "work": 80050
+        }
+      },
+      {
+        "n": 96,
+        "t": 1,
+        "m": 409,
+        "demand-walk": {
+          "status": "UNKNOWN",
+          "work": 2000000
+        },
+        "demand-walsh": {
+          "status": "UNKNOWN",
+          "work": 2000000
+        }
+      },
+      {
+        "n": 96,
+        "t": 2,
+        "m": 409,
+        "demand-walk": {
+          "status": "UNKNOWN",
+          "work": 2000000
+        },
+        "demand-walsh": {
+          "status": "UNKNOWN",
+          "work": 1999990
+        }
+      },
+      {
+        "n": 96,
+        "t": 3,
+        "m": 409,
+        "demand-walk": {
+          "status": "WITNESS",
+          "work": 268785
+        },
+        "demand-walsh": {
+          "status": "WITNESS",
+          "work": 636710
+        }
+      }
+    ]
+  },
+  "scope": "Fetched JavaScript executed in V8; logical charges, not physical wall time; no native kernel."
+}

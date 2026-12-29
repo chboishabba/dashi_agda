@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="430" viewBox="0 0 960 430" role="img" aria-labelledby="title desc">
+<title id="title">Vacuum-relative score and fixed-frame marked response</title><desc id="desc">Vacuum pressure penalizes low-frequency score changes while the intensity difference is measured in the inverse metric. The second panel removes eigenbasis denominators from the marked derivative. Neither proves a signed physical gap.</desc>
+<rect width="960" height="430" fill="#f8fafc"/>
+<g font-family="DejaVu Sans,sans-serif" fill="#1e293b">
+<text x="24" y="33" font-size="22" font-weight="bold">Two exact controls on the original transfer response</text>
+<rect x="24" y="56" width="450" height="310" rx="10" fill="white" stroke="#cbd5e1"/>
+<rect x="486" y="56" width="450" height="310" rx="10" fill="white" stroke="#cbd5e1"/>
+<text x="43" y="86" font-size="17" font-weight="bold">1. Relative vacuum energy drift</text>
+<text x="43" y="112" font-size="13">Pressure and intensity use reciprocal spectral weights.</text>
+<rect x="48" y="137" width="192" height="91" rx="6" fill="#e8f3f1"/>
+<text x="144" y="162" text-anchor="middle" font-size="13" font-weight="bold">Centered spatial score</text>
+<text x="144" y="187" text-anchor="middle" font-size="18">(1 + λ) / (1 − λ)</text>
+<text x="144" y="209" text-anchor="middle" font-size="12">Pressure curvature</text>
+<rect x="258" y="137" width="192" height="91" rx="6" fill="#e8eef4"/>
+<text x="354" y="162" text-anchor="middle" font-size="13" font-weight="bold">Excited-state intensity</text>
+<text x="354" y="187" text-anchor="middle" font-size="18">(1 − λ) / (1 + λ)</text>
+<text x="354" y="209" text-anchor="middle" font-size="12">Intensity difference energy</text>
+<path d="M144 233 V249 H249 M354 233 V249 H249 V262" stroke="#64748b" stroke-width="2" fill="none"/>
+<text x="249" y="286" text-anchor="middle" font-size="16" font-weight="bold">Bound the product, not either inverse alone</text>
+<text x="43" y="318" font-size="13">Fourth moment of the actual eigenfunction replaces</text>
+<text x="43" y="339" font-size="13">its pointwise maximum. The sign remains unpaid.</text>
+<text x="505" y="86" font-size="17" font-weight="bold">2. Complete marked loss response</text>
+<text x="505" y="112" font-size="13">Keep the original operator frame at every coupling.</text>
+<rect x="512" y="136" width="398" height="57" rx="6" fill="#e8f3f1"/>
+<text x="711" y="158" text-anchor="middle" font-size="14" font-weight="bold">Five actual half-cylinder amplitudes</text>
+<text x="711" y="179" text-anchor="middle" font-size="13">Two blank arcs + marked kernel + common partition</text>
+<path d="M711 193 V212" stroke="#64748b" stroke-width="2"/>
+<rect x="512" y="214" width="398" height="57" rx="6" fill="#e8eef4"/>
+<text x="711" y="237" text-anchor="middle" font-size="14" font-weight="bold">First and second amplitude differences</text>
+<text x="711" y="257" text-anchor="middle" font-size="13">D = squared norm of V; E = squared norm of U</text>
+<text x="505" y="305" font-size="13">Differentiate the powers directly: no eigenvalue-gap</text>
+<text x="505" y="326" font-size="13">denominators, including at degenerate eigenvalues.</text>
+<text x="505" y="347" font-size="13">Common amplitude drift cancels in E / D.</text>
+<text x="24" y="397" font-size="15" font-weight="bold">Remaining: favourable signed interaction and a mesh-uniform witness-relative bound.</text>
+<text x="24" y="418" font-size="12" fill="#475569">Analytical identities at finite cutoff; no numerical Yang–Mills spectrum or mass-gap claim.</text>
+</g></svg>

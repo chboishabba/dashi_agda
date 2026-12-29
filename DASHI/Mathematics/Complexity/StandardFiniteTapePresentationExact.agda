@@ -55,14 +55,14 @@ open FinitePresentedStandardTM public
 finitePresentedStandardToConcrete :
   FinitePresentedStandardTM → Local.ConcreteTapeMachine
 finitePresentedStandardToConcrete presentation = record
-  { Local.State = State presentation
-  ; Local.Symbol = Symbol presentation
-  ; Local.finiteState = finiteState presentation
-  ; Local.finiteSymbol = finiteSymbol presentation
-  ; Local.blank = blank presentation
-  ; Local.initialState = initialState presentation
-  ; Local.acceptingState = acceptingState presentation
-  ; Local.rules = rules presentation
+  { State = State presentation
+  ; Symbol = Symbol presentation
+  ; finiteState = finiteState presentation
+  ; finiteSymbol = finiteSymbol presentation
+  ; blank = blank presentation
+  ; initialState = initialState presentation
+  ; acceptingState = acceptingState presentation
+  ; rules = rules presentation
   }
 
 finitePresentedStandardMachine :
@@ -131,9 +131,9 @@ concreteRoundTrip :
   ≡ concrete
 concreteRoundTrip concrete deterministic = refl
 
-/-- The conventional machine obtained after the round trip is therefore
-exactly the repository's canonical standard control adapter for the original
-concrete machine. -/
+-- The conventional machine obtained after the round trip is therefore
+-- exactly the repository's canonical standard control adapter for the original
+-- concrete machine.
 concreteStandardMachineRoundTrip :
   (concrete : Local.ConcreteTapeMachine) →
   (deterministic : Determinism.RuleKeyDeterministic concrete) →

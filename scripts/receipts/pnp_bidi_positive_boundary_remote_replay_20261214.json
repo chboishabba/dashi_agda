@@ -1,0 +1,123 @@
+{
+  "sourceHead": "4fcc96f19e6f7dba0279dda5ccc72617d42cb6ba",
+  "scope": "Fetched committed compact root DAG files; independently replayed each original row and branch reference and signed transport against reconstructed original states. Distinct union of conditioned refusals, not one matched-cap portfolio and not unrestricted infeasibility.",
+  "results": [
+    {
+      "seed": 369,
+      "fingerprint": 1802515415,
+      "priorUnknown": 36,
+      "distinctResolved": 19,
+      "remaining": [
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        116,
+        119,
+        120,
+        121,
+        186,
+        245,
+        246,
+        247
+      ],
+      "resolved": [
+        117,
+        118,
+        122,
+        123,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243,
+        244
+      ],
+      "packs": [
+        {
+          "path": "scripts/receipts/pnp_bidi_positive_boundary_369_row_compact_20261214.json",
+          "blob": "ae7b15bebd700010d80a121425b67ec37458c7e5",
+          "nodes": 42419,
+          "roots": 16
+        },
+        {
+          "path": "scripts/receipts/pnp_bidi_positive_boundary_369_row_global_compact_20261214.json",
+          "blob": "116c029d08f51998a6e1761cf3974d1b2376d160",
+          "nodes": 27843,
+          "roots": 17
+        }
+      ]
+    },
+    {
+      "seed": 370,
+      "fingerprint": 2953556593,
+      "priorUnknown": 39,
+      "distinctResolved": 12,
+      "remaining": [
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        102,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        220,
+        227,
+        228,
+        229
+      ],
+      "resolved": [
+        48,
+        49,
+        50,
+        103,
+        104,
+        105,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226
+      ],
+      "packs": [
+        {
+          "path": "scripts/receipts/pnp_bidi_positive_boundary_370_row_global_compact_20261214.json",
+          "blob": "51922433b5108d243615c09b51a3b3f07fcfef73",
+          "nodes": 21037,
+          "roots": 12
+        }
+      ]
+    }
+  ]
+}

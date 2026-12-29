@@ -1,0 +1,14 @@
+#version 450
+// Inclusive prefix of earlier blocks composed on the RIGHT.
+layout(local_size_x=64) in;
+layout(std430,set=0,binding=0) readonly buffer Local { uvec4 localPrefix[]; };
+layout(std430,set=0,binding=1) readonly buffer Summary { uvec4 blockPrefix[]; };
+layout(std430,set=0,binding=2) writeonly buffer Out { uvec4 fullPrefix[]; };
+layout(push_constant) uniform PC { uint n; } pc;
+void main(){
+ uint i=gl_GlobalInvocationID.x;if(i>=pc.n)return;
+ uvec4 f=localPrefix[i];uint b=i/256u;
+ if(b==0u){fullPrefix[i]=f;return;}
+ uvec4 g=blockPrefix[b-1u];
+ fullPrefix[i]=uvec4(f.x,f[1u+g.y],f[1u+g.z],f[1u+g.w]);
+}

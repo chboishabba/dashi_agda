@@ -24,7 +24,7 @@ open import DASHI.Foundations.RealAnalysisAxioms using
    ≤ℝ-trans; +-mono-≤; absAddSubadditive; subAddCancelMiddle;
    *-distribˡ-+; *-comm; mulOneʳ)
 open import DASHI.Physics.YangMills.CompactLieProofLevel
-import DASHI.Physics.YangMills.BalabanFederbushRationalMatrixRealImageRound208Exact as Sums
+import DASHI.Physics.YangMills.BalabanCMP119Equation218FactorizedFunctionalDensityExact as Sums
 import DASHI.Physics.YangMills.BalabanCompactHaarFiniteQuadratureErrorExact as Error
 import DASHI.Physics.YangMills.BalabanCompactHaarMassExactTaggedPartitionExact as Tagged
 

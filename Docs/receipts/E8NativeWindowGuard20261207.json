@@ -1,0 +1,118 @@
+{
+  "donor": "b49ec38604d89a2ae8bf067cf412cc25fec2550f",
+  "points": 147,
+  "primal": 12,
+  "dual": 135,
+  "guards": 3015,
+  "maxLeading": 5,
+  "comparisons": 42714,
+  "exactZeros": 18725,
+  "positiveComparisons": 23989,
+  "uniquePositiveWitnesses": 707,
+  "maxDyadicPrecisionBits": 7,
+  "examples": [
+    {
+      "scalar": [
+        "4",
+        "0",
+        "1"
+      ],
+      "lower": [
+        "2",
+        "1"
+      ],
+      "upper": [
+        "3",
+        "1"
+      ],
+      "positiveNumerator": "4",
+      "denominator": "1"
+    },
+    {
+      "scalar": [
+        "10",
+        "-2",
+        "5"
+      ],
+      "lower": [
+        "2",
+        "1"
+      ],
+      "upper": [
+        "3",
+        "1"
+      ],
+      "positiveNumerator": "4",
+      "denominator": "5"
+    },
+    {
+      "scalar": [
+        "966661",
+        "-8",
+        "1933312"
+      ],
+      "lower": [
+        "2",
+        "1"
+      ],
+      "upper": [
+        "3",
+        "1"
+      ],
+      "positiveNumerator": "966637",
+      "denominator": "1933312"
+    },
+    {
+      "scalar": [
+        "-5",
+        "8",
+        "1933312"
+      ],
+      "lower": [
+        "2",
+        "1"
+      ],
+      "upper": [
+        "3",
+        "1"
+      ],
+      "positiveNumerator": "11",
+      "denominator": "1933312"
+    },
+    {
+      "scalar": [
+        "1933325",
+        "-9",
+        "966656"
+      ],
+      "lower": [
+        "2",
+        "1"
+      ],
+      "upper": [
+        "3",
+        "1"
+      ],
+      "positiveNumerator": "1933298",
+      "denominator": "966656"
+    },
+    {
+      "scalar": [
+        "10",
+        "-4",
+        "5"
+      ],
+      "lower": [
+        "8",
+        "4"
+      ],
+      "upper": [
+        "9",
+        "4"
+      ],
+      "positiveNumerator": "4",
+      "denominator": "20"
+    }
+  ],
+  "scope": "exact Q(sqrt5) guard and rational bracket replay; no Agda kernel or GPU"
+}

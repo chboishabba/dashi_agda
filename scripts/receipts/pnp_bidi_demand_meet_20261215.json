@@ -1,0 +1,308 @@
+{
+  "sourceHead": "e5b6c1cb5ac937a6ade29b3d1e648b6477a3f37c",
+  "sourceFingerprint": 2953556593,
+  "seed": 370,
+  "scope": "Local Python exact set/bitset propagation. Root final arms 3000 nodes/16s guard; all UNKNOWN. Frontier 200 nodes per scope/8s total guard per arm; independently verified complete refusals only. Donor capacity local reproduced project/dual/verify core, not full donor blob; integer certificates checked. Old 82 checkpoint clauses retain previous provenance; original six-million-record checkpoint not replayed.",
+  "inventory": 2191,
+  "rootRuns": [
+    {
+      "mode": "full-base",
+      "nodes": 3000,
+      "status": "UNKNOWN",
+      "forced": 8895,
+      "deleted": 0,
+      "guardDeleted": 0,
+      "meets": 0,
+      "pairChecks": 0,
+      "indexVisits": 0,
+      "bestDepth": 54,
+      "seconds": 0.4908,
+      "open": 31,
+      "demandBranches": 0
+    },
+    {
+      "mode": "full-unit",
+      "nodes": 3000,
+      "status": "UNKNOWN",
+      "forced": 10887,
+      "deleted": 0,
+      "guardDeleted": 1536,
+      "meets": 0,
+      "pairChecks": 0,
+      "indexVisits": 0,
+      "bestDepth": 54,
+      "seconds": 1.5173,
+      "open": 30,
+      "demandBranches": 0
+    },
+    {
+      "mode": "full-meet",
+      "nodes": 3000,
+      "status": "UNKNOWN",
+      "forced": 11438,
+      "deleted": 3689,
+      "guardDeleted": 369,
+      "meets": 34,
+      "pairChecks": 26409006,
+      "indexVisits": 0,
+      "bestDepth": 54,
+      "seconds": 8.8891,
+      "open": 24,
+      "demandBranches": 0
+    },
+    {
+      "mode": "full-indexed",
+      "nodes": 3000,
+      "status": "UNKNOWN",
+      "forced": 11438,
+      "deleted": 3689,
+      "guardDeleted": 369,
+      "meets": 34,
+      "pairChecks": 507233,
+      "indexVisits": 1558707,
+      "bestDepth": 54,
+      "seconds": 6.2344,
+      "open": 24,
+      "demandBranches": 0
+    },
+    {
+      "mode": "full-demand",
+      "nodes": 3000,
+      "status": "UNKNOWN",
+      "forced": 11438,
+      "deleted": 3689,
+      "guardDeleted": 369,
+      "meets": 34,
+      "pairChecks": 507233,
+      "indexVisits": 1558707,
+      "bestDepth": 54,
+      "seconds": 5.8784,
+      "open": 24,
+      "demandBranches": 0
+    },
+    {
+      "mode": "conditioned-base",
+      "nodes": 3000,
+      "status": "UNKNOWN",
+      "forced": 10729,
+      "deleted": 0,
+      "guardDeleted": 0,
+      "meets": 0,
+      "pairChecks": 0,
+      "indexVisits": 0,
+      "bestDepth": 54,
+      "seconds": 0.5089,
+      "open": 18,
+      "demandBranches": 0
+    },
+    {
+      "mode": "conditioned-unit",
+      "nodes": 3000,
+      "status": "UNKNOWN",
+      "forced": 12303,
+      "deleted": 0,
+      "guardDeleted": 1482,
+      "meets": 0,
+      "pairChecks": 0,
+      "indexVisits": 0,
+      "bestDepth": 51,
+      "seconds": 1.453,
+      "open": 12,
+      "demandBranches": 0
+    },
+    {
+      "mode": "conditioned-meet",
+      "nodes": 3000,
+      "status": "UNKNOWN",
+      "forced": 13025,
+      "deleted": 2897,
+      "guardDeleted": 378,
+      "meets": 37,
+      "pairChecks": 28044932,
+      "indexVisits": 0,
+      "bestDepth": 51,
+      "seconds": 9.4197,
+      "open": 18,
+      "demandBranches": 0
+    },
+    {
+      "mode": "conditioned-indexed",
+      "nodes": 3000,
+      "status": "UNKNOWN",
+      "forced": 13025,
+      "deleted": 2897,
+      "guardDeleted": 378,
+      "meets": 37,
+      "pairChecks": 455333,
+      "indexVisits": 1636051,
+      "bestDepth": 51,
+      "seconds": 6.4831,
+      "open": 18,
+      "demandBranches": 0
+    },
+    {
+      "mode": "conditioned-demand",
+      "nodes": 3000,
+      "status": "UNKNOWN",
+      "forced": 13025,
+      "deleted": 2897,
+      "guardDeleted": 378,
+      "meets": 37,
+      "pairChecks": 455333,
+      "indexVisits": 1636051,
+      "bestDepth": 51,
+      "seconds": 6.5689,
+      "open": 18,
+      "demandBranches": 0
+    }
+  ],
+  "rootReplay": {
+    "nodes": 30000,
+    "events": 133779,
+    "meets": 213,
+    "forces": 116203,
+    "deletions": 19758,
+    "guards": 5259,
+    "open": 217,
+    "scope": "Across ten arms, not unique deductions."
+  },
+  "transport": {
+    "indexedMeetOrigins": 71,
+    "newDistinct": 49,
+    "unconditional": 47,
+    "singleGuard": 2,
+    "positiveSizes": [
+      13,
+      20
+    ],
+    "full": {
+      "forcedFromNew": 31,
+      "refusedFromNew": 1,
+      "nodes": 3000,
+      "status": "UNKNOWN"
+    },
+    "conditioned": {
+      "forcedFromNew": 35,
+      "refusedFromNew": 0,
+      "nodes": 3000,
+      "status": "UNKNOWN"
+    }
+  },
+  "frontier": [
+    {
+      "source": "full",
+      "mode": "unit",
+      "scopes": 82,
+      "visited": 82,
+      "refused": 7,
+      "nodes": 15735,
+      "witnesses": 0
+    },
+    {
+      "source": "full",
+      "mode": "indexed",
+      "scopes": 82,
+      "visited": 26,
+      "refused": 7,
+      "nodes": 4203,
+      "witnesses": 0
+    },
+    {
+      "source": "full",
+      "mode": "demand",
+      "scopes": 82,
+      "visited": 25,
+      "refused": 7,
+      "nodes": 4080,
+      "witnesses": 0
+    },
+    {
+      "source": "conditioned",
+      "mode": "unit",
+      "scopes": 9,
+      "visited": 9,
+      "refused": 5,
+      "nodes": 893,
+      "witnesses": 0
+    },
+    {
+      "source": "conditioned",
+      "mode": "indexed",
+      "scopes": 9,
+      "visited": 9,
+      "refused": 5,
+      "nodes": 873,
+      "witnesses": 0
+    },
+    {
+      "source": "conditioned",
+      "mode": "demand",
+      "scopes": 9,
+      "visited": 9,
+      "refused": 5,
+      "nodes": 873,
+      "witnesses": 0
+    }
+  ],
+  "capacity": {
+    "full": {
+      "scopes": 82,
+      "baseCert": 2,
+      "meetCert": 2,
+      "meetCertUsesNew": 2
+    },
+    "conditioned": {
+      "scopes": 9,
+      "baseCert": 4,
+      "meetCert": 4,
+      "meetCertUsesNew": 4
+    },
+    "additionalRefusals": 0
+  },
+  "controls": {
+    "sources": 250,
+    "subsets": 155244,
+    "oracleComparisons": 1250,
+    "zeroCap": 1250,
+    "meetEvents": 138,
+    "deletions": 132,
+    "guardDeletions": 52,
+    "strictCovers": 5,
+    "strictDemandBranches": 1,
+    "restrictedChecks": 300,
+    "restrictedDemandBranches": 30,
+    "mutationsRejected": [
+      "altered meet domain",
+      "open-root promotion"
+    ]
+  },
+  "visual": {
+    "tag": "full-indexed",
+    "event": 210,
+    "rows": [
+      121,
+      41
+    ],
+    "left": [
+      148,
+      479
+    ],
+    "right": [
+      293,
+      479
+    ],
+    "conflictRow": 39,
+    "common": 479,
+    "scope": "Residual only; outside-payment clause retained."
+  },
+  "blobs": {
+    "meet": "5c5139d9ea3839932874d6be470bb894199fcb64",
+    "frontier": "bbf9e3a0194979e815df9733475867556bc22b27",
+    "weld": "70df7ce75e0780b66af96fb49af4fe221e4b9a92",
+    "agda": "7d0a5fa2a50bacaeec31d9e1828c91ad3e105551",
+    "strict": "6abb1de6f595674735953652f908ebc294c33b60",
+    "visual": "c99b7659aaa3f2930a8ac16c838b25557aacc8d0"
+  },
+  "C1": "OPEN",
+  "C2": "PARTIAL"
+}

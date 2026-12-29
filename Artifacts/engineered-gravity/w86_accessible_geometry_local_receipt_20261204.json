@@ -1,0 +1,11 @@
+{
+  "curvature_and_energy_jet_checks": 10,
+  "free_TT_constraint": {
+    "anisotropic_hessian_r2_upper": "4727/500000",
+    "conformal_gradient_relative_upper": "2505/497996"
+  },
+  "orbit_projected_anisotropy_factor": "-3/16",
+  "static_surface_checks": 7,
+  "physical_admission": false,
+  "coercivity_of_full_Hessian": false
+}

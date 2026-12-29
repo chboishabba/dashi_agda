@@ -1,0 +1,163 @@
+{
+  "sourceHead": "cd6d984153dbbd7c894b802fd19682045436cf6c",
+  "implementation": "ede3e50a47f04bb27b9fdc2def02570fc76e84dc",
+  "scope": "Code-mode JS; exhaustive uniform original witness oracle; explicit source with no pair of disjoint triples shows cardinality-enhanced affine + propagation is incomplete.",
+  "fixture": {
+    "n": 6,
+    "C": [
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        1,
+        3
+      ],
+      [
+        0,
+        1,
+        4
+      ],
+      [
+        0,
+        1,
+        5
+      ],
+      [
+        0,
+        2,
+        3
+      ],
+      [
+        0,
+        2,
+        4
+      ],
+      [
+        0,
+        2,
+        5
+      ],
+      [
+        0,
+        3,
+        4
+      ],
+      [
+        0,
+        3,
+        5
+      ],
+      [
+        0,
+        4,
+        5
+      ]
+    ],
+    "raw": {
+      "status": "OPEN",
+      "work": 458,
+      "forced": 0,
+      "scans": 6,
+      "dualWork": 300
+    },
+    "cardinality": {
+      "status": "CORE",
+      "work": 451,
+      "forced": 0,
+      "scans": 6,
+      "dualWork": 241,
+      "kind": "affine",
+      "plus": [],
+      "minus": [],
+      "lambda": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cardinality": true,
+      "affineForced": null,
+      "affineWidth": 0
+    }
+  },
+  "counter": {
+    "C": [
+      [
+        3,
+        4,
+        5
+      ],
+      [
+        0,
+        1,
+        3
+      ],
+      [
+        0,
+        1,
+        4
+      ],
+      [
+        0,
+        1,
+        5
+      ],
+      [
+        0,
+        2,
+        3
+      ],
+      [
+        0,
+        2,
+        4
+      ],
+      [
+        0,
+        2,
+        5
+      ],
+      [
+        0,
+        3,
+        4
+      ],
+      [
+        0,
+        3,
+        5
+      ],
+      [
+        0,
+        4,
+        5
+      ]
+    ],
+    "z": {
+      "status": "OPEN",
+      "work": 533,
+      "forced": 0,
+      "scans": 6,
+      "dualWork": 343
+    },
+    "mask": 1
+  },
+  "uniform": {
+    "sources": 300,
+    "queries": 900,
+    "subsets": 55008,
+    "cores": 812,
+    "witness": 87,
+    "open": 1,
+    "openUnsat": 1,
+    "newCores": 0,
+    "globalChecks": 294,
+    "caps": 900
+  }
+}

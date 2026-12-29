@@ -1,0 +1,34 @@
+{
+  "deletion_authorized": false,
+  "purpose": "Agda context probe receipt; batch evidence never authorizes deletion",
+  "receipt": {
+    "authorization": "batch-evidence-only",
+    "batch_key": "9f959aac8107b3956bac49d294e7360ec99d08c65cfb69739ca75765e2c10ee6",
+    "command": "DASHI_NO_TMUX=1 AGDA_JOBS=1 DASHI_AGDA_RSS_LIMIT_MB=49152 scripts/run_agda29_parallel_check.sh DASHI/Physics/YangMills/YangMillsClayPinnedCMP119RealBMinCutExact.agda",
+    "consumer": "DASHI.Physics.YangMills.YangMillsClayPinnedCMP119RealBMinCutExact",
+    "consumer_path": "DASHI/Physics/YangMills/YangMillsClayPinnedCMP119RealBMinCutExact.agda",
+    "failure_class": "unsafe-import-boundary",
+    "first_diagnostic": "/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/YangMillsClayPinnedCMP119RealBMinCutExact.agda:29.1-65: error: [CoInfectiveImport] Importing module DASHI.Foundations.RealAnalysisAxioms not using the",
+    "output_tail": "Logging Agda output to: /home/c/.gemini/antigravity/scratch/dashi-agda29-parallel-check-20261129-083905-DASHI__Physics__YangMills__YangMillsClayPinnedCMP119RealBMinCutExact.agda.log\nAgda RSS guard: 49152 MiB\nChecking: DASHI/Physics/YangMills/YangMillsClayPinnedCMP119RealBMinCutExact.agda\nChecking DASHI.Physics.YangMills.YangMillsClayPinnedCMP119RealBMinCutExact (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/YangMillsClayPinnedCMP119RealBMinCutExact.agda).\n/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/YangMillsClayPinnedCMP119RealBMinCutExact.agda:29.1-65: error: [CoInfectiveImport]\nImporting module DASHI.Foundations.RealAnalysisAxioms not using the\n--safe flag from a module which does.\nwhen scope checking the declaration\n  open import DASHI.Foundations.RealAnalysisAxioms using (\u211d; _\u2264\u211d_)\nAgda failed for: DASHI/Physics/YangMills/YangMillsClayPinnedCMP119RealBMinCutExact.agda\n",
+    "probe_kind": "import-removal-batch",
+    "removed_historical_modules": [
+      "DASHI.Physics.YangMills.BalabanConnectedCovarianceExpectationLimitRound278Exact",
+      "DASHI.Physics.YangMills.BalabanRationalBetaCertificateToRealSlopeRound102Exact"
+    ],
+    "removed_imports": [
+      {
+        "historical_module": "DASHI.Physics.YangMills.BalabanConnectedCovarianceExpectationLimitRound278Exact",
+        "line": 42
+      },
+      {
+        "historical_module": "DASHI.Physics.YangMills.BalabanRationalBetaCertificateToRealSlopeRound102Exact",
+        "line": 48
+      }
+    ],
+    "removed_line_count": 2,
+    "returncode": 42,
+    "source_sha256": "07e54da7922e01a134aecc283bf5a11eefcb798ad5c1d1529c02738784980c29",
+    "status": "probe-fail"
+  },
+  "schema_version": 2
+}

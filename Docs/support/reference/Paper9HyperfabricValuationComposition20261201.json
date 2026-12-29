@@ -1,0 +1,521 @@
+{
+  "schema": "paper9-hyperfabric-valuation-composition-v1",
+  "source_ref_initial": "e7894d8c209d8c23c1552b897777c8cb48115018",
+  "sources": {
+    "original_quotient_residual": "28f4657e5bdbfc27ebb7cc3690f6144590ba2d5e",
+    "original_predictive": "f3218e6003877aace21a98cf9f6b4e4128ccccac",
+    "power5_consumer_donor": "be8e746a5c73ed2ec212664b68e5eceacc4420e7",
+    "v1": "e873e69d0978d897b744748cc55c34fbea88b2bf",
+    "v2": "af4d571b34b3dcdf3718f51e09fb089fae97acec"
+  },
+  "compiler": "g++ 14.2.0",
+  "flags": "-O3 -std=c++17 -Wall -Wextra -pthread -lgmpxx -lgmp -lcrypto",
+  "gmp": "6.3.0",
+  "openssl": "3.5.7",
+  "cpu_quota_workers": 4,
+  "tuple_fields": [
+    "internal_end_to_end_ms",
+    "split_ms",
+    "process_VmHWM_KiB"
+  ],
+  "expected_hash": {
+    "100000": "79b862cc31ceb97bb3c39d05ae74664c99f0ff7670b3e08a4b21a31ef84d7711",
+    "1000000": "130203eb055a962b8441af76c22b75627ec18c672a485904e567f59251e8ee18",
+    "5000000": "09eb526274ac828a3a54614e72fac5baa8ab6b26b8484fe1b065f678b2c8dbad",
+    "10000000": "ae9c137083802006c204e6683c28c6727a862103d703b5e0d79a22ddaa201999"
+  },
+  "all_completed_hashes_match": true,
+  "all_completed_attempts": 1,
+  "coordinate_checks_per_version": 448,
+  "v1": {
+    "samples": {
+      "100000": {
+        "original-plain": [
+          [
+            41.4504,
+            13.2081,
+            6544
+          ],
+          [
+            72.3104,
+            14.1068,
+            6376
+          ],
+          [
+            42.5181,
+            14.2594,
+            6548
+          ]
+        ],
+        "original-cross": [
+          [
+            39.2242,
+            18.2739,
+            6092
+          ],
+          [
+            40.8909,
+            18.8499,
+            6088
+          ],
+          [
+            38.3287,
+            17.9651,
+            6088
+          ]
+        ],
+        "plain4": [
+          [
+            36.03,
+            8.7158,
+            6996
+          ],
+          [
+            36.5065,
+            8.7163,
+            7000
+          ],
+          [
+            40.7678,
+            14.8536,
+            7000
+          ]
+        ],
+        "cross4": [
+          [
+            32.7646,
+            11.4081,
+            6544
+          ],
+          [
+            32.9103,
+            11.5081,
+            6544
+          ],
+          [
+            34.2049,
+            10.8447,
+            6548
+          ]
+        ],
+        "valuation1": [
+          [
+            45.0557,
+            20.065,
+            6296
+          ],
+          [
+            43.0883,
+            20.9064,
+            6300
+          ],
+          [
+            40.1491,
+            19.5274,
+            6296
+          ]
+        ],
+        "valuation4": [
+          [
+            34.2966,
+            11.1286,
+            6704
+          ],
+          [
+            31.3433,
+            10.3629,
+            6700
+          ],
+          [
+            31.9851,
+            10.7502,
+            6704
+          ]
+        ]
+      },
+      "1000000": {
+        "original-plain": [
+          [
+            694.2527,
+            292.9666,
+            27924
+          ],
+          [
+            659.1941,
+            273.5793,
+            27924
+          ],
+          [
+            618.0632,
+            268.5182,
+            27924
+          ]
+        ],
+        "original-cross": [
+          [
+            787.5648,
+            448.1745,
+            22288
+          ],
+          [
+            746.4592,
+            447.5963,
+            22280
+          ],
+          [
+            754.9737,
+            437.3646,
+            22280
+          ]
+        ],
+        "plain4": [
+          [
+            523.8962,
+            159.2743,
+            29712
+          ],
+          [
+            498.1725,
+            146.741,
+            29712
+          ],
+          [
+            503.6526,
+            151.5116,
+            29712
+          ]
+        ],
+        "cross4": [
+          [
+            550.896,
+            254.9255,
+            22008
+          ],
+          [
+            536.7814,
+            239.8296,
+            22004
+          ],
+          [
+            534.7018,
+            239.5665,
+            22004
+          ]
+        ],
+        "valuation1": [
+          [
+            668.4991,
+            366.6496,
+            21976
+          ],
+          [
+            662.5709,
+            366.9515,
+            21972
+          ],
+          [
+            627.7022,
+            346.8849,
+            21976
+          ]
+        ],
+        "valuation4": [
+          [
+            464.5653,
+            178.4196,
+            23280
+          ],
+          [
+            469.4202,
+            179.0436,
+            23284
+          ],
+          [
+            483.7842,
+            182.4267,
+            23680
+          ]
+        ]
+      },
+      "5000000": {
+        "original-plain": [
+          [
+            4914.7172,
+            2249.9529,
+            129080
+          ],
+          [
+            4694.8213,
+            2132.5603,
+            129124
+          ],
+          [
+            4505.262,
+            2037.7922,
+            129124
+          ]
+        ],
+        "original-cross": [
+          [
+            5546.7581,
+            3506.9409,
+            90256
+          ],
+          [
+            5513.5079,
+            3594.4915,
+            90232
+          ]
+        ],
+        "plain4": [
+          [
+            3785.479,
+            1168.368,
+            132680
+          ],
+          [
+            3648.1895,
+            1156.147,
+            143444
+          ]
+        ],
+        "cross4": [
+          [
+            3946.5609,
+            1941.8539,
+            91936
+          ]
+        ],
+        "valuation4": [
+          [
+            3095.4268,
+            1183.7013,
+            98604
+          ],
+          [
+            3327.3996,
+            1261.8672,
+            92404
+          ],
+          [
+            3223.6091,
+            1255.9781,
+            97028
+          ]
+        ]
+      },
+      "10000000": {
+        "original-plain": [
+          [
+            10760.6075,
+            5104.3575,
+            254380
+          ]
+        ],
+        "valuation4": [
+          [
+            7003.6193,
+            2602.4843,
+            191296
+          ]
+        ]
+      }
+    },
+    "completed": 49,
+    "excluded_warmup_runs": 6,
+    "notes": "3 rotated reps at 100k/1M; 5M wider sweep interrupted by wall-clock budget after 7 completed samples, two later paired repeats plain vs valuation4 completed; 10M one pair. No claim of 3 reps for incomplete arms."
+  },
+  "v2": {
+    "samples": {
+      "100000": {
+        "plain-power5": [
+          [
+            28.532,
+            12.7839,
+            5420
+          ],
+          [
+            28.4121,
+            12.8663,
+            5412
+          ],
+          [
+            28.2573,
+            12.7132,
+            5420
+          ]
+        ],
+        "valuation4": [
+          [
+            31.0597,
+            9.6429,
+            6708
+          ],
+          [
+            31.387,
+            9.6053,
+            6708
+          ],
+          [
+            32.3561,
+            9.9699,
+            6696
+          ]
+        ],
+        "valuation4-power5": [
+          [
+            24.4346,
+            9.9003,
+            5908
+          ],
+          [
+            26.222,
+            10.0582,
+            5892
+          ],
+          [
+            23.9848,
+            9.8826,
+            5892
+          ]
+        ]
+      },
+      "1000000": {
+        "plain-power5": [
+          [
+            503.422,
+            272.5255,
+            18768
+          ],
+          [
+            500.6917,
+            271.8733,
+            18772
+          ],
+          [
+            508.3006,
+            280.2433,
+            18772
+          ]
+        ],
+        "valuation4": [
+          [
+            454.2087,
+            170.8821,
+            23288
+          ],
+          [
+            452.2724,
+            168.1647,
+            23292
+          ],
+          [
+            475.178,
+            192.02,
+            24552
+          ]
+        ],
+        "valuation4-power5": [
+          [
+            373.8126,
+            172.0036,
+            16280
+          ],
+          [
+            368.5516,
+            168.3072,
+            15960
+          ],
+          [
+            371.0853,
+            168.2286,
+            15960
+          ]
+        ]
+      },
+      "5000000": {
+        "plain-power5": [
+          [
+            3868.271,
+            2182.5268,
+            81892
+          ]
+        ],
+        "valuation4-power5": [
+          [
+            2428.2082,
+            1156.6195,
+            57296
+          ]
+        ]
+      },
+      "10000000": {
+        "plain-power5": [
+          [
+            8696.2464,
+            4995.6141,
+            165128
+          ]
+        ],
+        "valuation4-power5": [
+          [
+            6086.1738,
+            2908.828,
+            114464
+          ]
+        ]
+      }
+    },
+    "completed": 22,
+    "notes": "3 rotated reps 100k/1M; single paired observations at 5M/10M. Plain-power5 is matched uninstrumented reconstruction using the existing in-place and dyadic consumer plus parity orientation, not an exact execution of the original instrumented COMP5j binary."
+  },
+  "carrier_bits": {
+    "100000": [
+      1633834,
+      903197
+    ],
+    "1000000": [
+      18472995,
+      9034322
+    ],
+    "5000000": [
+      99827455,
+      45172982
+    ],
+    "10000000": [
+      206083400,
+      90346409
+    ]
+  },
+  "supplementary_original_predictive": {
+    "source_exact": true,
+    "samples": [
+      {
+        "digits": 100000,
+        "internal_ms": 66.9544,
+        "wall_s": 0.07,
+        "peak_rss_kib": 9240
+      },
+      {
+        "digits": 1000000,
+        "internal_ms": 916.299,
+        "wall_s": 0.99,
+        "peak_rss_kib": 29412
+      },
+      {
+        "digits": 5000000,
+        "internal_ms": 6742.19,
+        "wall_s": 7.29,
+        "peak_rss_kib": 122200
+      }
+    ],
+    "all_hashes_match": true,
+    "notes": "Different timer scope: original predictive excludes initial decimal power, includes explicit root and lower floor checks; /usr/bin/time is separate wall and RSS. Not matched speedup."
+  },
+  "kernel_checked": false,
+  "analytic_identity_external": true,
+  "trace_publication_tested": false,
+  "gpu_executed": false,
+  "external_sota_compared": false,
+  "full_414_run_candidate_campaign_completed": false
+}

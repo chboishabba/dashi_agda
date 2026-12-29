@@ -1,0 +1,23 @@
+@startuml
+title §137 — Publication-local obstruction lookup
+start
+:Original clean parent P, generation g;
+:Child selects v, current generation h;
+if (Token valid and journal covers g to h?) then (yes)
+  fork
+    :Check active posting of v;
+  fork again
+    :Check newly published active cores;
+    :Skip retired entries and duplicate tests;
+  end fork
+  :Merge by original pivot and insertion order;
+else (no)
+  :Run original complete lookup;
+endif
+if (Contained original core?) then (yes)
+  :Return exact hit and existing proof;
+else (no)
+  :Issue clean token at h;
+endif
+stop
+@enduml

@@ -153,6 +153,38 @@ cmp119ContinuumExpectationMeasureIsLiteralALimit :
   Limit.limitExpectation (A.family inputs group) observable
 cmp119ContinuumExpectationMeasureIsLiteralALimit inputs group observable = refl
 
+-- Direct P2 weld: a physical selected-tail witness identifies the canonical
+-- CMP119 continuum expectation with its witnessed target on the SAME family.
+-- This consumes the existing carrier; it does not create a second continuum
+-- measure or infer a tail estimate.
+cmp119ContinuumExpectationAgreesWithPhysicalTail :
+  ∀ {G X Configuration Position CurvaturePolynomial LocalOperator
+      OPECoefficient StressTensor HilbertSpace Hamiltonian VacuumState
+      sequenceLimit limitLaws quotient division S}
+    (inputs :
+      A.PinnedCMP119OSAxiomInputs
+        G X Configuration Position CurvaturePolynomial LocalOperator
+        OPECoefficient StressTensor HilbertSpace Hamiltonian VacuumState
+        {sequenceLimit = sequenceLimit}
+        limitLaws quotient division S)
+    (group : G)
+    (witness :
+      Limit.PhysicalSelectedTailWitness
+        (A.family inputs group))
+    observable →
+  Gram.expectation
+    (Gram.operations (cmp119PhysicalMeasureConvergenceData inputs group))
+    (Gram.continuumMeasure
+      (cmp119PhysicalMeasureConvergenceData inputs group))
+    observable
+  _≡_ Limit.PhysicalSelectedTailWitness.target witness observable
+cmp119ContinuumExpectationAgreesWithPhysicalTail
+    inputs group witness observable =
+  trans
+    (cmp119ContinuumExpectationMeasureIsLiteralALimit
+      inputs group observable)
+    (Limit.physicalSelectedTailConverges witness observable)
+
 preOSCMP119CovarianceCarrierCompilerLevel : ProofLevel
 preOSCMP119CovarianceCarrierCompilerLevel = machineChecked
 

@@ -1,0 +1,16 @@
+digraph G {
+ graph [rankdir=TB,bgcolor="white",pad=.22,nodesep=.28,ranksep=.4,labelloc=t,label="First-bottom arithmetic: exact repairs before marked acquisition",fontname="DejaVu Sans",fontsize=17];
+ node [shape=box,style="rounded,filled",fillcolor="#eff6ff",color="#64748b",fontcolor="#172033",fontname="DejaVu Sans",fontsize=11,margin=".18,.12"];
+ edge [fontname="DejaVu Sans",fontsize=10,color="#475569",arrowsize=.7];
+ torus [label="Canonical unit on the universal Laurent torus\nAdditivity forces a unit multiple of dlog(t)"];
+ common [label="Common graph chart: t = U\nLog(t/U) supplies the boundary"];
+ mark [label="Primitive agrees up to a 5-adic unit\nMembership is unchanged",fillcolor="#dcfce7",color="#2b8057"];
+ old [label="Phase relation f alone cannot lift\nthe fifth divided power after division by 5",fillcolor="#fef3c7",color="#a16207"];
+ new [label="Retain gamma_5(f) and its syzygy\ngamma_4(f)e_1 - 5e_5"];
+ lift [label="Local integral divided-Frobenius lift\nFull filtered periodic comparison still open",fillcolor="#fef3c7",color="#a16207"];
+ orig [label="Original Fontaine–Messing producer\nKeep the actual bar and precision maps"];
+ solve [label="Shared marked equations\nPersistent fibre acquisition + original replay"];
+ decision [label="Member / separating certificate / unresolved\nNever infer nonmembership from a timeout",fillcolor="#dcfce7",color="#2b8057"];
+ {rank=same;torus;old;}
+ torus -> common -> mark -> solve;old -> new -> lift; lift -> orig [style=dashed,label="do not replace yet"];orig -> solve;solve -> decision;
+}

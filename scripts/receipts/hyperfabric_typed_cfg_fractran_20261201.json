@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-01",
+  "scope": "native finite-address typed CFG to ordered sparse FRACTRAN and synthetic Blaze capture transport",
+  "native": {
+    "compiler": "GCC 14.2",
+    "flags": [
+      "-std=c++20 -O2 -Wall -Wextra -Werror",
+      "-std=c++20 -O1 -g -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer"
+    ],
+    "exit_codes": [
+      0,
+      0
+    ],
+    "counts": {
+      "seeds": 84,
+      "macros": 761,
+      "micros": 201790,
+      "halts": 35,
+      "live_prefixes": 49,
+      "wraps": 42,
+      "outputs": 91,
+      "literal": 178,
+      "tamper": 726,
+      "budget": 726,
+      "refused": 7
+    },
+    "blobs": {
+      "signed_fractran.hpp": "3fa7ed1be5a0e299a0f96b3ed9aa8b6a6deb4e19",
+      "typed_state.hpp": "cada116f49d3ae423ea7c80af6eef2de0ad2de61",
+      "graph_fractran.hpp": "fe870cde1607694784ce44d7b1d733612c2f454a",
+      "graph_fractran_literal.hpp": "ca72b0ce9876e22d83c7b5ed9dffa4beed66b540",
+      "typed_cfg_fractran.hpp": "7d2df8b8cb535ebb6dea6116448eb3ed02ba728f",
+      "check_typed_cfg_fractran.cpp": "c7bdc093f7c3fdfd209a0592807d27b340de1c1b"
+    }
+  },
+  "transport": {
+    "node": "22.16.0",
+    "positive": 22,
+    "negative": 19,
+    "synthetic_transport_only": true,
+    "blobs": {
+      "blaze_kept_capture.js": "71b4bf4e95990d3db313d5398d72c9054acf3326",
+      "check_blaze_kept_capture.js": "3dffafde4742e48dc68a2dcf1451a9afc4f1b9d6",
+      "frontend.js": "c76a1d3d7e0e9a4148977e13a73595f910c8e784"
+    }
+  },
+  "limits": [
+    "Literal integer oracle checks 178 selected microsteps; full/indexed sparse replay checks the larger campaign.",
+    "Bounded live prefixes are not divergence proofs.",
+    "No Blaze or Rust execution, no Agda kernel acceptance, no CI, no performance claim, no arbitrary calls/returns or external effects, no cyclic CFG durable checkpoint."
+  ]
+}

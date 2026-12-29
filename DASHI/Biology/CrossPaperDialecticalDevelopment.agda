@@ -226,3 +226,12 @@ canonicalCrossPaperDialecticalDevelopment =
     true refl
     true refl
     "The corpus is represented as a developmental braid: engagement vocabulary, scalable classification, a teacher-designed humour framework, ecological restoration, epistemic participation, student-identified support, multi-observer allyship, co-designed enactment and evidence-return recharting. The humour framework is sublated rather than erased: its seven practical considerations remain useful while later papers expose the governance, observer and contextual distinctions suppressed by a teacher-side projection. This ordering is a DASHI cross-paper synthesis and remains open to empirical testing."
+
+
+-- Resolve the actual historical endpoints to their versioned publications
+-- without rewriting the dated cross-paper relation or its claim register.
+relationSourcePublicationVersions : CrossPaperRelation → List Sources.PaperReference
+relationSourcePublicationVersions r = Sources.paperPublicationVersions (sourcePaper r)
+
+relationTargetPublicationVersions : CrossPaperRelation → List Sources.PaperReference
+relationTargetPublicationVersions r = Sources.paperPublicationVersions (targetPaper r)

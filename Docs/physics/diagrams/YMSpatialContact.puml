@@ -1,0 +1,23 @@
+@startuml
+title Stationary Wilson marks at a single cutoff
+skinparam monochrome true
+rectangle "Stationary Wilson cylinder" {
+  [Past row] as past
+  [Central slice] as x
+  [Future row] as future
+  [Signed spatial covariance] as c
+  [Ward loss on all orientations] as w
+}
+x --> past : conditional draw
+x --> future : independent draw
+x --> c : spatial Fourier transform
+past --> w : full score
+future --> w : full score
+rectangle "One time interval" {
+  [Relative loss away from coordinate planes] as loss
+  [Fixed physical momentum remains open] as low
+}
+c --> loss : bounded variation
+w --> loss : lower bound
+c --> low : bound deteriorates near zero
+@enduml

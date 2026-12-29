@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="570" viewBox="0 0 940 570" role="img" aria-labelledby="title desc">
+<title id="title">Combine the magnetic response and the electric current before bounding</title>
+<desc id="desc">Two marked supports enclose a blank arc of the original Wilson history. The electric subdivisions propagate two positive conditional amplitudes, while the magnetic factors shift their log ratio. The magnetic response becomes an endpoint term and an integral. Combining it with the electric score removes the common linear current and quadratic asymmetry of the vacuum potential, leaving the symmetric potential and exact generator mismatch. The conditional fluctuation losses telescope across the blank arc. No physical mass gap is inferred.</desc>
+<rect width="940" height="570" fill="#fff"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#243447">
+<text x="30" y="35" font-size="22" font-weight="bold">Combine the complete electric and magnetic response</text>
+<text x="30" y="59" font-size="13">The original periodic law and both marked supports remain unchanged.</text>
+<rect x="32" y="85" width="115" height="61" rx="7" fill="#e5edf5" stroke="#4b6e89"/>
+<rect x="793" y="85" width="115" height="61" rx="7" fill="#e5edf5" stroke="#4b6e89"/>
+<text x="89" y="109" font-size="14" text-anchor="middle" font-weight="bold">Left mark F</text>
+<text x="89" y="130" font-size="12" text-anchor="middle">original support</text>
+<text x="850" y="109" font-size="14" text-anchor="middle" font-weight="bold">Right mark G</text>
+<text x="850" y="130" font-size="12" text-anchor="middle">original support</text>
+<g fill="#e5efe9" stroke="#527d68"><rect x="164" y="94" width="174" height="43" rx="5"/><rect x="383" y="94" width="174" height="43" rx="5"/><rect x="602" y="94" width="174" height="43" rx="5"/></g>
+<g fill="#ede8df" stroke="#9b7846"><rect x="348" y="94" width="25" height="43" rx="3"/><rect x="567" y="94" width="25" height="43" rx="3"/></g>
+<g font-size="13" text-anchor="middle"><text x="251" y="120">Electric subdivision</text><text x="470" y="120">Electric subdivision</text><text x="689" y="120">Electric subdivision</text><text x="360" y="120">M²</text><text x="579" y="120">M²</text></g>
+<path d="M147 115H164 M338 115H348 M373 115H383 M557 115H567 M592 115H602 M776 115H793" stroke="#4b6e89" stroke-width="2"/>
+<path d="M165 158H775" stroke="#527d68" stroke-width="2"/>
+<text x="470" y="179" text-anchor="middle" font-size="13" font-weight="bold">The conditional intensity loss telescopes across the whole blank arc.</text>
+<text x="470" y="197" text-anchor="middle" font-size="12">No spatial link count or number of electric stages in this bilinear budget.</text>
+<line x1="32" x2="908" y1="216" y2="216" stroke="#cbd5df"/>
+<text x="32" y="242" font-size="16" font-weight="bold">1. Combine the magnetic log-amplitude jump with the electric score.</text>
+<text x="32" y="264" font-size="13">A, E: original electric log generator and coupling score. d: log-ratio difference across one jump.</text>
+<rect x="32" y="280" width="427" height="95" rx="7" fill="#edf3f7" stroke="#64829a"/>
+<text x="49" y="302" font-size="14" font-weight="bold">Asymmetric current</text>
+<text x="49" y="324" font-size="14">Common-generator factor: d − 2 tanh(d/2)</text>
+<text x="49" y="346" font-size="13">Its linear term cancels; residual starts at cubic order.</text>
+<text x="49" y="364" font-size="12">The actual A − E jump-measure mismatch stays.</text>
+<rect x="481" y="280" width="427" height="95" rx="7" fill="#edf3f7" stroke="#64829a"/>
+<text x="498" y="302" font-size="14" font-weight="bold">Vacuum potential</text>
+<text x="498" y="324" font-size="13">With x = d/2: x sinh(x) − 2(cosh(x) − 1)</text>
+<text x="498" y="346" font-size="13">The common quadratic asymmetry cancels.</text>
+<text x="498" y="364" font-size="12">The symmetric potential and A − E mismatch stay.</text>
+<text x="32" y="406" font-size="16" font-weight="bold">2. Quantify the original Wilson generator mismatch.</text>
+<text x="32" y="431" font-size="14">First auxiliary-time moment difference ≤ 5/β²; second moments ≤ 20/β³ and 20/(3β³).</text>
+<text x="32" y="451" font-size="12">These control smooth local tests; they do not imply a pointwise small ratio of jump measures.</text>
+<rect x="32" y="474" width="876" height="69" rx="7" fill="#fff5e4" stroke="#ac7b36"/>
+<text x="48" y="497" font-size="15" font-weight="bold">The physical bound is not yet established.</text>
+<text x="48" y="519" font-size="13">The endpoint and contact terms, symmetric potential and signed residual must still be evaluated on the retained law.</text>
+<text x="48" y="536" font-size="12">Finite five-placement SU(2) replay verifies the algebra, not the continuum sign or a gap.</text>
+</g></svg>

@@ -234,3 +234,58 @@ canonicalCoarseFineRelativeFibreBoundary =
   coarseFineRelativeFibreBoundary
     false refl true refl true refl true refl true refl
     false refl true refl true refl true refl false refl
+
+
+------------------------------------------------------------------------
+-- Exact dynamics on the COMPLETE native coarse/relative-fine observer.
+-- DASHI existing reopening and Reduction owners; user discussion 2026-12-04
+-- (Johl Brown): use native hyperfabric, not a second microscopic carrier.
+-- No source-level JMD implementation/theorem is imported or reassigned.
+-- This does NOT assert dynamics closes on the coarse coordinate alone.
+-- Arbitrary pairs may be inadmissible; the commutation theorem is on encodings.
+------------------------------------------------------------------------
+
+reopenCoarseFineObserver :
+  ∀ {FineState}
+    (geometry : CoarseFineReopening FineState) →
+  Coarse geometry × RelativeFine geometry → FineState
+reopenCoarseFineObserver geometry pair =
+  reopen geometry (proj₁ pair) (proj₂ pair)
+
+completeFibreDynamics :
+  ∀ {FineState Action Observation}
+    (geometry : CoarseFineReopening FineState)
+    (fineStep : Action → FineState → FineState)
+    (fineObserve : FineState → Observation) →
+  Reduction.ConsumerRelativeReduction FineState Action Observation
+completeFibreDynamics geometry fineStep fineObserve =
+  Reduction.consumerRelativeReduction
+    (Coarse geometry × RelativeFine geometry)
+    (coarseFineObserver geometry)
+    fineStep
+    (λ action pair →
+      coarseFineObserver geometry
+        (fineStep action (reopenCoarseFineObserver geometry pair)))
+    fineObserve
+    (λ pair → fineObserve (reopenCoarseFineObserver geometry pair))
+    (λ action state →
+      sym (cong
+        (λ x → coarseFineObserver geometry (fineStep action x))
+        (reopenExact geometry state)))
+    (λ state → sym (cong fineObserve (reopenExact geometry state)))
+
+completeFibreHistoryPreserved :
+  ∀ {FineState Action Observation}
+    (geometry : CoarseFineReopening FineState)
+    (fineStep : Action → FineState → FineState)
+    (fineObserve : FineState → Observation)
+    (actions : List Action)
+    (state : FineState) →
+  fineObserve (Reduction.run fineStep actions state)
+  ≡ Reduction.reducedObserve (completeFibreDynamics geometry fineStep fineObserve)
+      (Reduction.run
+        (Reduction.reducedStep (completeFibreDynamics geometry fineStep fineObserve))
+        actions (coarseFineObserver geometry state))
+completeFibreHistoryPreserved geometry fineStep fineObserve =
+  Reduction.consumerFuturePreserved
+    (completeFibreDynamics geometry fineStep fineObserve)

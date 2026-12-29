@@ -1,0 +1,37 @@
+# TG158 — joint phase population and thermal pinching of noncommuting relative actors
+
+14 December 2026. Johl Brown / DASHI, ChatGPT-assisted. Entry #1589 5ec397b0a841ab750f7bd68fa4a06a7b1c8932a4. Reuse [TG156](YMClayP408RelativePhaseOccupation20261214.md), [TG157](YMClayP408RelativeTwistLeakage20261214.md), original physical transfer and hyperfabric. User-supplied Pasted text.txt SHA256 6aeebb88d3eccf4ae9e8676f3af3b712a11995cc3285b0334993cee18ba3a840, sections 2, 4–5, 11: consumer-relative fibres, mass and character, joint phase population; reported donor #1597 fe252c0aaddb927270d91f7daaa84c6518290844 (PR head checked; donor kernel not independently replayed). These motivate joint phase conditioning, not a ternary quadratic identification of Wilson fields. Classical finite-group averaging/pinching, character orthogonality, Cauchy–Schwarz and Hellinger affinity; Wilson DOI 10.1103/PhysRevD.10.2445, Luescher DOI 10.1007/BF01614090. Follow Docs/SourceAttributionPolicy.md. New DASHI synthesis: exact comparison for noncommuting compensator, joint phase affinity and original thermal residual. No new compulsory criterion.
+
+## JP1. Original packet and positive comparison
+
+Use TG156's actual normal bounded multiplication H of nonzero spatial charge c, actual U^3=I commuting with K, and Z=Tr K^N. Let V^3=I be unitary commuting with U, not necessarily K, Q or H. In each original energy bin I_k(s), let R_k be the spectral projector including Q. Set S_k=R_k K^(N/2)/sqrt(Z). Then the sum of original geometric transition weights with both ends in this packet is G(S_k)=Tr(S_k H S_k H*). S_k is positive Hilbert–Schmidt. Define E_V(X)=(X+VXV*+V²X V*²)/3, A_k=E_V(S_k), B_k=S_k-A_k. A_k is positive and commutes with U,V; B_k is self-adjoint. A_k need not be supported in R_k: the original packet remains S_k and the comparison pays the entire difference. No new thermal normalization or spectral-cut positivity.
+
+Let m_k=||S_k H||_HS², m'_k=||A_k H||_HS², e_k=||B_k H||_HS². Normality gives the same norms for H*. Exact telescoping:
+ G(S_k)-G(A_k)=Tr(B_k H S_k H*)+Tr(A_k H B_k H*).
+Hence |G(S_k)-G(A_k)|<=sqrt(e_k)(sqrt(m_k)+sqrt(m'_k)). Summing k and averaging s costs at most sqrt(E)(sqrt(M)+sqrt(M')), where E, M, M' are the corresponding averaged sums (M=M_Q original). Triangle gives sqrt(M')<=sqrt(M)+sqrt(E). Do not assume M'=M.
+
+Exact signed expansion: G(S_k)=G(A_k)+G(B_k)+Tr B_k(H A_k H*+H* A_k H). If [V,H]=0 both mixed traces vanish by pinching orthogonality, so |G(S_k)-G(A_k)|<=e_k. This sharper estimate also holds for H of a definite V-charge, but TG157 leakage then need not vanish. Use only the stated zero-commutator case for spectator cancellation.
+
+## JP2. Joint population rather than separate characters
+
+Use simultaneous phase projections P_q of U and T_v of V, and masses m_(k,q,v)=Tr(P_q T_v A_k² HH*). These are nonnegative, sum to m'_k, and are complete original-mark capacities in the positive comparison. In a joint eigenbasis of A_k,U,V, original H still has q_i-q_j=c. Compatible v_i=v_j transitions have geometric sum bounded by
+ F_k=sum_(q,v) sqrt(m_(k,q,v) m_(k,q-c,v)).
+Let M_(k,v)=sum_q m_(k,q,v), z_(k,v)=sum_q zeta^q m_(k,q,v). TG156 deficit gives F_k<=m'_k-sum_v |z_(k,v)|²/(2 M_(k,v)), with zero convention. This uses joint populations and is at least as sharp as compatible-edge bounds using either marginal q or marginal q+v (Cauchy on aggregation). All nine masses can be recovered by finite Fourier inversion from traces Tr(U^r V^t A_k² HH*), r,t mod 3. One mass plus four complex coefficients and conjugates suffice. No assertion those traces are pointwise positive classical path kernels.
+
+Diagnostic: m_(q,v)=M delta_(q,v)/3 has uniform q and q+v marginals, both characters zero; each conditional v fibre has a single q, so F_k=0. This is not a physical example of vanishing full transition weight: the incompatible edges must be paid. With C=[V,H], their total in G(A_k) is at most L_k=sqrt(Tr(A_k² CC*) Tr(A_k² C*C))/3. Original charge and phase mismatch are exact; no independent phase mixing hypothesis. Can use exact cross-block weight if available.
+
+## JP3. Forward/backward receiver on original clock
+
+TG156 offset reopening of original near-static J, |E_i-E_j|<=nu<Delta, gives (1-nu/Delta) sum_J g_ij <= avg_s sum_k G(S_k). Thus
+ sum_J g_ij <= [avg_s sum_k (F_k+L_k)+sqrt(E)(sqrt(M)+sqrt(M'))]/(1-nu/Delta).
+If [V,H]=0, L_k=0 and replace thermal comparison error by E. Unbinned version uses Q alone and no reopening factor. Take min with TG156 and exact TG157, which can pay leakage outside the reopening factor. Here incompatible comparison edges cannot generally be assigned original energies, so the denominator applies to all terms. For slow E_BC5/D<=epsilon with high-high D share xi, the numerator must be >= (1-nu/Delta) [xi-epsilon/(4 sinh²(ba nu/2))]_+ D/A_nu, A_nu=4 sinh²(ba nu/2) exp(a nu|u-v|), using original padding labels u,v of TG156 (not compensator phase). This excludes a slow high-high share if the actual normalized joint/defect payment is smaller. Low-band signed interaction and common B2/L5 remain open.
+
+## JP4. Literal thermal overlap and marked kernel payment
+
+Unweighted HS pinching identity ||[V,S_k]||_HS²=3||B_k||_HS² follows by joint V-block decomposition. Also ||[V,S_k]||²=2(||S_k||²-Tr(S_k V S_k V*)). Thus e_k<=||H||²||[V,S_k]||²/3. If V commutes with H, exact weighted identity ||[V,S_k]H||²=3e_k (conjugation by V is unitary in the H-weighted seminorm). Without this guard Jensen still gives e_k<=sum_(j=1,2)|| (S_k-V^j S_k V*^j)H||²/3. No requirement of commutation with Q or original bins.
+
+For the UNCUT S=K^(N/2)/sqrt(Z), if V comes from a Haar-preserving configuration transformation T of order three inducing an actor on the physical space, then the conjugated original half-period kernel is S(T^-1 x,T^-1 y). On the gauge-projected original Haar carrier with positive uncut kernel, J(x,y)=S(x,y)^2 is the normalized same-period endpoint joint density, and Tr(S V S V*) is its Hellinger affinity with transformed J. The actual mark-weighted error is the integral of |h(y)|² times |S(x,y)-(S(x,y)+S(T^-1 x,T^-1 y)+S(T^-2 x,T^-2 y))/3|². This is a two-endpoint comparison of the original Wilson histories; no newly sampled or renormalized transfer. For a transformation not preserving the physical space this representation requires a separate gauge/actor admission. Cut S_k need not have nonnegative kernels; no Hellinger interpretation or uncut-to-cut comparison asserted. Need actual construction of V on the original physical carrier, calibrated joint occupation and thermal/mark defect control, particularly on spectral packets. A partial spatial rotation is not admitted merely by naming it.
+
+## Verification
+
+Local OPENBLAS_NUM_THREADS=1 timeout 90s python /mnt/data/check_ym_joint_phase_pinching.py: 3453 exact rational assertions PASS. Executed Git blob c82de9fc16cfb0e98548ac6fb1ac544cb8f43136. 100 charged normal nine-state matrix fixtures with two orthogonal rational spectral packet projectors; V fails to commute with packet operators; joint affinity, conditional deficit, bad-edge CS, comparison error, sharper invariant-mark case, aggregate error, marginal blindness. Rational square-root upper enclosures. Finite algebra only, no continuous Wilson integration, original physical calibration, Agda/Lean kernel replay, CI invocation, independent review or master mutation. Both Clay flags false.

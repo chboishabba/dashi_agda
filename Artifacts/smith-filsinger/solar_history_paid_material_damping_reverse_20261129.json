@@ -1,0 +1,27 @@
+{
+  "date": "2026-11-29",
+  "classification": "EXECUTED_CONDITIONAL_MODIFIED_MODEL_REVERSE_BUDGET",
+  "source_model": "original normalized 48-cell loaded Whitney/mediator two-band orbit",
+  "additional_material_law": "H z_dot = original forces - gamma H z + gamma H z_star(t), new compensated damping NOT original physics",
+  "gamma_examined": "1",
+  "harmonic_mean_Kwork": {
+    "omega1_approx": 59000.82256039561,
+    "omega2_approx": 45.432721231483875,
+    "total_approx": 59046.25528162709
+  },
+  "formal_identity": "for delta=z-zstar and K=H positive, delta.T (-K z+K zstar)=-delta.T K delta; compensator on orbit supplies +zstar.T K zstar; RMS orthogonality gives mean energy from the two original harmonic phasors",
+  "reverse_condition": "gamma <= independently_paid_extra_source_work / 59046.25528162709; if no additional source work admitted, positive gamma on the unchanged orbit is unavailable",
+  "exact_rational_reproducer": "scripts/check_solar_steelman_paid_material_reverse.py --metric <trusted local> --mediator <trusted local> --gamma 1 --extra-source-cap 0 --out <receipt>",
+  "inputs_sha256": {
+    "metric": "156ad9672a43d16da81bfdef2e6c4596042bd06d5614b48d519022aa4ef67c25",
+    "mediator": "9eedfc278d0e5578d08803af2ba0104211453d6e1baa22bbe412dae0ee948e74"
+  },
+  "local_runtime_seconds": 0.284,
+  "model_limitations": [
+    "The original model includes no asserted damping K=H: this is a distinct conditional candidate.",
+    "Power is normalized, not measured watts.",
+    "Mean compensator work is not automatically accessible natural or controller power.",
+    "No proof of strict retarded history contraction, physical material response, or original device source calibration."
+  ],
+  "status": "MATHEMATICAL_COST_WELD_ONLY"
+}

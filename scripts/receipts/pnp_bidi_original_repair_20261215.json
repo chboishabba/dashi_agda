@@ -1,0 +1,14 @@
+{
+  "seed": 370,
+  "fingerprint": 2953556593,
+  "scope": "Heuristic comparator; no negative certificate or complexity inference",
+  "status": "UNKNOWN",
+  "T": {
+    "moves": 2000000,
+    "flips": 1527465,
+    "weightUpdates": 4468913,
+    "restarts": 20,
+    "bestDefect": 2,
+    "cap": 2000000
+  }
+}

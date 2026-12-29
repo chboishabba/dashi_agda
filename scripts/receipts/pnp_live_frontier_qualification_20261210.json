@@ -1,0 +1,164 @@
+{
+  "receiver": "b824dad521fe03f9d3fc368918ad60b449b89d2e",
+  "rows": [
+    {
+      "n": 9,
+      "d": 2,
+      "status": "WITNESS",
+      "work": 1383595,
+      "live": {
+        "status": "WITNESS",
+        "work": 125268,
+        "peak": 24,
+        "states": 216,
+        "edges": 310,
+        "merges": 94,
+        "retired": 119,
+        "groups": 18,
+        "discovery": 49154,
+        "count": "1436",
+        "witness": "533571756457810081516228247136990747625176240277353888421078724023880010640134153"
+      },
+      "count": "1436"
+    },
+    {
+      "n": 9,
+      "d": 3,
+      "status": "WITNESS",
+      "work": 3898634,
+      "live": {
+        "status": "WITNESS",
+        "work": 588868,
+        "peak": 60,
+        "states": 729,
+        "edges": 927,
+        "merges": 198,
+        "retired": 204,
+        "groups": 27,
+        "discovery": 151279,
+        "count": "1115",
+        "witness": "195323638220028348043832032909011776354999549142002040747826821230074349555280516954781156498825593590246224508019131838083197646243278614437897"
+      },
+      "count": "1115"
+    },
+    {
+      "n": 12,
+      "d": 3,
+      "status": "UNKNOWN",
+      "work": 3999989
+    }
+  ],
+  "randomChecks": 100,
+  "firstChecks": 100,
+  "refusals": 52,
+  "orderRows": [
+    {
+      "n": 3,
+      "d": 2,
+      "mode": "natural",
+      "status": "WITNESS",
+      "work": 7063,
+      "peak": 38,
+      "discovery": 4330
+    },
+    {
+      "n": 3,
+      "d": 2,
+      "mode": "greedy",
+      "status": "WITNESS",
+      "work": 37478,
+      "peak": 21,
+      "discovery": 35289
+    },
+    {
+      "n": 6,
+      "d": 2,
+      "mode": "natural",
+      "status": "UNKNOWN",
+      "work": 450740,
+      "peak": 5355,
+      "discovery": 28010
+    },
+    {
+      "n": 6,
+      "d": 2,
+      "mode": "greedy",
+      "status": "WITNESS",
+      "work": 363286,
+      "peak": 81,
+      "discovery": 328166
+    },
+    {
+      "n": 9,
+      "d": 2,
+      "mode": "natural",
+      "status": "UNKNOWN",
+      "work": 479073,
+      "peak": 1323,
+      "discovery": 81585
+    },
+    {
+      "n": 9,
+      "d": 2,
+      "mode": "greedy",
+      "status": "WITNESS",
+      "work": 1234418,
+      "peak": 81,
+      "discovery": 1128519
+    },
+    {
+      "n": 3,
+      "d": 3,
+      "mode": "natural",
+      "status": "WITNESS",
+      "work": 138582,
+      "peak": 736,
+      "discovery": 14674
+    },
+    {
+      "n": 3,
+      "d": 3,
+      "mode": "greedy",
+      "status": "WITNESS",
+      "work": 186829,
+      "peak": 36,
+      "discovery": 172681
+    },
+    {
+      "n": 6,
+      "d": 3,
+      "mode": "natural",
+      "status": "UNKNOWN",
+      "work": 1311130,
+      "peak": 3483,
+      "discovery": 106330
+    },
+    {
+      "n": 6,
+      "d": 3,
+      "mode": "greedy",
+      "status": "WITNESS",
+      "work": 2012185,
+      "peak": 243,
+      "discovery": 1600179
+    },
+    {
+      "n": 9,
+      "d": 3,
+      "mode": "natural",
+      "status": "UNKNOWN",
+      "work": 768994,
+      "peak": 450,
+      "discovery": 302508
+    },
+    {
+      "n": 9,
+      "d": 3,
+      "mode": "greedy",
+      "status": "UNKNOWN",
+      "work": 2999987,
+      "peak": 1,
+      "discovery": 0
+    }
+  ]
+}

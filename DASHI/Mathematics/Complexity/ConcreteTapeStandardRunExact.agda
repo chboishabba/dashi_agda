@@ -93,6 +93,13 @@ projectWellFormedTapeRun
         deterministic (WF.afterExactlyOneHead step) rest
 
 /-- There is literally one standard step for each concrete run edge. -/
+standardRunLength :
+  ∀ {State Symbol machine steps start finish} →
+  StandardExactRun {State} {Symbol} machine steps start finish → Nat
+standardRunLength standardRunDone = zero
+standardRunLength (standardRunStep edge rest) =
+  suc (standardRunLength rest)
+
 projectWellFormedTapeRun_preservesLength :
   ∀ {machine start rows finish}
     (deterministic : Determinism.RuleKeyDeterministic machine)
@@ -102,13 +109,6 @@ projectWellFormedTapeRun_preservesLength :
       (standardRun
         (projectWellFormedTapeRun deterministic startUnique concreteRun))
     ≡ Run.runLength concreteRun
-  where
-    standardRunLength :
-      ∀ {State Symbol machine steps start finish} →
-      StandardExactRun {State} {Symbol} machine steps start finish → Nat
-    standardRunLength standardRunDone = zero
-    standardRunLength (standardRunStep edge rest) =
-      suc (standardRunLength rest)
 projectWellFormedTapeRun_preservesLength
     deterministic startUnique Run.runDone = refl
 projectWellFormedTapeRun_preservesLength

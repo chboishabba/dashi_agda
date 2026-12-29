@@ -1,0 +1,208 @@
+module DASHI.Cognition.Teleodynamics.Everything where
+
+import DASHI.Cognition.Teleodynamics.LilaOrthogonalAttentionExact
+import DASHI.Cognition.Teleodynamics.LilaGeometricRegularizerExact
+import DASHI.Cognition.Teleodynamics.LilaRegression
+import DASHI.Cognition.Teleodynamics.LilaE8QuantizerExact
+import DASHI.Cognition.Teleodynamics.LilaE8AttentionBiasExact
+import DASHI.Cognition.Teleodynamics.LilaE8Regression
+import DASHI.Cognition.Teleodynamics.MonsterLilaBoundaryExact
+import DASHI.Cognition.Teleodynamics.MonsterLilaRegression
+import DASHI.Cognition.Teleodynamics.MonsterLila3BNormalizerHandoffExact
+import DASHI.Cognition.Teleodynamics.MonsterLila3BNormalizerHandoffRegression
+import DASHI.Cognition.Teleodynamics.MonsterAlbertF4ActionDiscriminationHandoffExact
+import DASHI.Cognition.Teleodynamics.MonsterAlbertF4ActionDiscriminationRegression
+import DASHI.Cognition.Teleodynamics.ExceptionalNeuralSelectedTPSHandoffExact
+import DASHI.Cognition.Teleodynamics.TeleodynamicsIITPhiBoundaryExact
+import DASHI.Cognition.Teleodynamics.TeleodynamicsIITPhiBoundaryRegression
+import DASHI.Cognition.Teleodynamics.TeleodynamicLocalLawTopologyFactorisationExact
+import DASHI.Cognition.Teleodynamics.TeleodynamicLocalLawTopologyRegression
+import DASHI.Cognition.Teleodynamics.GeometricLearnerPriorExact
+import DASHI.Cognition.Teleodynamics.ExceptionalPriorFamilyExact
+import DASHI.Cognition.Teleodynamics.ExceptionalPriorRegression
+import DASHI.Cognition.Teleodynamics.AlbertPriorBridgeExact
+import DASHI.Cognition.Teleodynamics.AlbertPriorBridgeRegression
+import DASHI.Cognition.Teleodynamics.TeleodynamicCovarianceAdapterExact
+import DASHI.Cognition.Teleodynamics.TeleodynamicCovarianceRegression
+import DASHI.Cognition.Teleodynamics.LLMGeometricPriorBridgeExact
+import DASHI.Cognition.Teleodynamics.LLMGeometricPriorBridgeRegression
+import DASHI.Cognition.Teleodynamics.TeleodynamicAttentionAdapterExact
+import DASHI.Cognition.Teleodynamics.TeleodynamicArchitectureRelationExact
+import DASHI.Cognition.Teleodynamics.TeleodynamicInteractionDynamicsExact
+import DASHI.Cognition.Teleodynamics.TeleodynamicInteractionDynamicsRegression
+import DASHI.Cognition.Teleodynamics.TeleodynamicLearningTransferExact
+import DASHI.Cognition.Teleodynamics.TeleodynamicExperimentProtocolExact
+import DASHI.Cognition.Teleodynamics.TeleodynamicIntegrationRegression
+import DASHI.Cognition.Teleodynamics.TeleodynamicSemanticActionBridgeExact
+import DASHI.Cognition.Teleodynamics.TeleodynamicSemanticActionRegression
+import DASHI.Cognition.Teleodynamics.TeleodynamicGeometricCandidateBridgeExact
+import DASHI.Cognition.Teleodynamics.TeleodynamicGeometricCandidateRegression
+import DASHI.Cognition.Teleodynamics.TeleodynamicRealizationWeldExact
+import DASHI.Cognition.Teleodynamics.TeleodynamicRealizationWeldRegression
+import DASHI.Cognition.Teleodynamics.TeleodynamicConsensusConnectivityExact
+import DASHI.Cognition.Teleodynamics.TeleodynamicConsensusConnectivityRegression
+import DASHI.Cognition.Teleodynamics.T5E8CyclicActionBridgeExact
+import DASHI.Cognition.Teleodynamics.T5E8CyclicActionRegression
+import DASHI.Cognition.Teleodynamics.T5E8ProjectiveGeometryBoundaryExact
+import DASHI.Cognition.Teleodynamics.T5E8ProjectiveGeometryRegression
+import DASHI.Cognition.Teleodynamics.TetracodeE8ExplicitMapExact
+import DASHI.Cognition.Teleodynamics.TetracodeE8ExplicitMapRegression
+import DASHI.Cognition.Teleodynamics.E8ExceptionalBranchingBridgeExact
+import DASHI.Cognition.Teleodynamics.E8ExceptionalBranchingRegression
+import DASHI.Cognition.Teleodynamics.AlbertE6BranchingWeldExact
+import DASHI.Cognition.Teleodynamics.AlbertE6BranchingWeldRegression
+import DASHI.Cognition.Teleodynamics.AlbertE6WeightRoleCorrectionExact
+import DASHI.Cognition.Teleodynamics.AlbertE6WeightRoleRegression
+import DASHI.Cognition.Teleodynamics.E6Minuscule27WeightActionExact
+import DASHI.Cognition.Teleodynamics.E6Minuscule27WeightActionRegression
+import DASHI.Cognition.Teleodynamics.Ternary27AlbertDiagonalCodebookExact
+import DASHI.Cognition.Teleodynamics.Ternary27AlbertDiagonalCodebookRegression
+import DASHI.Mathematics.Algebra.RationalAlbertEverything
+import DASHI.Reasoning.LilaE6TitsExtensionExperimentHandoffExact
+import DASHI.Reasoning.LilaExceptionalWeylExperimentMaxCutExact
+import DASHI.Reasoning.LilaExceptionalWeylExperimentMaxCutRegression
+import DASHI.Reasoning.LilaExceptionalWeylRelationProtocolBridgeExact
+import DASHI.Cognition.Teleodynamics.ScopedVerifierArchitectureExact
+import DASHI.Cognition.Teleodynamics.VerifiedArtifactTransitionExact
+import DASHI.Cognition.Teleodynamics.ScopedVerifierConcreteInstancesExact
+import DASHI.Cognition.Teleodynamics.ArtifactFutureSufficiencyExact
+import DASHI.Cognition.Teleodynamics.ScopedVerifierEvaluationProtocolExact
+import DASHI.Cognition.Teleodynamics.ScopedVerifierConsumerSufficiencyExact
+import DASHI.Cognition.Teleodynamics.ScopedVerifierConsumerSufficiencyRegression
+import DASHI.Cognition.Teleodynamics.ScopedVerifierSameObjectEvaluationExact
+import DASHI.Cognition.Teleodynamics.ScopedVerifierSameObjectEvaluationRegression
+import DASHI.Cognition.Teleodynamics.ScopedVerifierArtifactEditEvaluationExact
+import DASHI.Cognition.Teleodynamics.ScopedVerifierArtifactEditEvaluationRegression
+import DASHI.Cognition.Teleodynamics.GAISArchitectureComparisonExact
+import DASHI.Cognition.Teleodynamics.ScopedVerifierArtifactRegression
+import DASHI.Cognition.Teleodynamics.T5E8JointPhaseActionExact
+import DASHI.Cognition.Teleodynamics.T5E8CartanAugmentationWeldExact
+
+import DASHI.Cognition.Teleodynamics.E8RamifiedWaveRefinementExact
+
+import DASHI.Cognition.Teleodynamics.E8RamifiedDepthAverageExact
+
+import DASHI.Cognition.Teleodynamics.E8MovingRamifiedObserverExact
+
+import DASHI.Cognition.Teleodynamics.E8RamifiedLocalCharacterMaskExact
+
+import DASHI.Cognition.Teleodynamics.E8PhaseMarkedFibreReopeningExact
+
+import DASHI.Cognition.Teleodynamics.E8AmbientSpectralReopeningExact
+
+import DASHI.Cognition.Teleodynamics.E8AmbientOriginalChartExact
+
+import DASHI.Cognition.Teleodynamics.E8CyclotomicWaveEvolutionExact
+
+import DASHI.Cognition.Teleodynamics.E8BishopSpectralPhaseExact
+
+import DASHI.Cognition.Teleodynamics.E8SignedReferenceQueryExact
+
+import DASHI.Cognition.Teleodynamics.E8ConductorCauchyModulusExact
+
+import DASHI.Cognition.Teleodynamics.E8BishopSelectedSpectralWeldExact
+
+import DASHI.Cognition.Teleodynamics.E8BishopConductorScalarCompletionExact
+
+import DASHI.Cognition.Teleodynamics.E8RamifiedFiniteRankExact
+
+import DASHI.Cognition.Teleodynamics.E8TransportedInnovationScoreExact
+
+import DASHI.Cognition.Teleodynamics.E8RamifiedOrdinarySumExact
+
+import DASHI.Cognition.Teleodynamics.E8AmbientPleccativeReadbackExact
+
+import DASHI.Cognition.Teleodynamics.E8HigherRootPleccativeBlocksExact
+
+import DASHI.Cognition.Teleodynamics.E8BishopHigherRootPhaseExact
+import DASHI.Cognition.Teleodynamics.E8BishopHigherRootBlockEvaluationExact
+import DASHI.Cognition.Teleodynamics.T5Antipodal5E8BracketTransportExact
+
+-- Selected T5+antipodal-five basis chart; no kernel or physical promotion.
+import DASHI.Cognition.Teleodynamics.T5Antipodal5E8IndexedBasisExact
+
+-- Concrete E8 lattice and original quotient arithmetic; source-written.
+import DASHI.Cognition.Teleodynamics.T5E8DirectionalLatticeExact
+import DASHI.Cognition.Teleodynamics.T5E8GoldenQuotientExact
+
+-- Actual selected free-module bracket; finite tensor/kernel acceptance separate.
+import DASHI.Cognition.Teleodynamics.T5Antipodal5E8FreeModuleExact
+
+import DASHI.Cognition.Teleodynamics.T5E8RamifiedHistoryExact
+
+-- Concrete sparse Lie-law proof bodies; kernel acceptance remains separate.
+import DASHI.Cognition.Teleodynamics.T5E8SparseJacobiCertificateExact
+
+import DASHI.Cognition.Teleodynamics.T5E8RamifiedCharacterExact
+import DASHI.Cognition.Teleodynamics.T5E8SignedRamifiedHistoryExact
+
+import DASHI.Cognition.Teleodynamics.T5E8OriginalFieldTraceExact
+import DASHI.Cognition.Teleodynamics.T5E8OriginalResidueExact
+import DASHI.Cognition.Teleodynamics.T5E8OriginalFieldRingExact
+
+-- Original Weyl/Tits lift on the native coefficient bracket; source acceptance separate.
+import DASHI.Cognition.Teleodynamics.T5E8OriginalWeylActionExact
+
+import DASHI.Cognition.Teleodynamics.T5E8ElserSloaneSourceChartExact
+import DASHI.Analysis.BishopMachinCayleyCoefficientReceiverExact
+
+-- Original normalizer history, joint Weyl observation, dual and scalar receivers.
+import DASHI.Cognition.Teleodynamics.T5E8NormalizerHistoryExact
+import DASHI.Cognition.Teleodynamics.T5E8WeylFutureObservationExact
+import DASHI.Cognition.Teleodynamics.T5E8WeylFutureTowerExact
+import DASHI.Cognition.Teleodynamics.T5E8NormalizerCharacterExact
+import DASHI.Cognition.Teleodynamics.T5E8NativeCyclotomicActionExact
+
+import DASHI.Cognition.Teleodynamics.T5E8RectangularPeriodExact
+import DASHI.Cognition.Teleodynamics.T5E8UnimodularDualExact
+import DASHI.Analysis.BishopMachinOriginalAtanFiniteStageLimitExact
+
+-- Original integral Coxeter chart, field residue and literal ES weld.
+import DASHI.Cognition.Teleodynamics.T5E8CoxeterCyclotomicChartExact
+import DASHI.Cognition.Teleodynamics.T5E8CoxeterTraceResidueExact
+import DASHI.Cognition.Teleodynamics.T5E8CoxeterOriginalResidueExact
+import DASHI.Cognition.Teleodynamics.T5E8CoxeterElserSloaneWeldExact
+
+-- Original native Machin Cayley terminal proof; kernel acceptance separate.
+import DASHI.Analysis.BishopMachinOriginalCayleyTerminalExact
+
+-- Original Bishop finite convolution / uniform outer-cutoff certificate.
+import DASHI.Analysis.BishopMachinFiniteHornerOuterLimitExact
+
+import DASHI.Analysis.BishopMachinSelectedCyclotomicExact
+
+-- Original normalized rectangular Fourier conductor and metric labels.
+import DASHI.Cognition.Teleodynamics.T5E8RectangularConductorExact
+
+-- Original Bishop cyclotomic eigenmodes; source acceptance separate.
+import DASHI.Cognition.Teleodynamics.T5E8NativeBishopCyclotomicModesExact
+import DASHI.Cognition.Teleodynamics.T5E8NativeBishopCoxeterReadExact
+
+-- Native original Bishop inverse, trace and golden projectors.
+import DASHI.Cognition.Teleodynamics.T5E8NativeBishopMetricDataExact
+import DASHI.Cognition.Teleodynamics.T5E8NativeBishopMatrixExact
+import DASHI.Cognition.Teleodynamics.T5E8NativeBishopReadbackExact
+import DASHI.Cognition.Teleodynamics.T5E8NativeBishopTraceExact
+import DASHI.Cognition.Teleodynamics.T5E8NativeBishopGoldenProjectionExact
+
+import DASHI.Cognition.Teleodynamics.T5E8NativeBishopHermitianExact
+
+-- Literal original source projector receiver; kernel acceptance separate.
+import DASHI.Cognition.Teleodynamics.T5E8NativeBishopSourceProjectorDataExact
+import DASHI.Cognition.Teleodynamics.T5E8NativeBishopSourceProjectionExact
+
+import DASHI.Cognition.Teleodynamics.T5E8NativeBishopQuadraticOrderExact
+
+import DASHI.Cognition.Teleodynamics.T5E8NativeBishopWeightPositiveExact
+
+import DASHI.Cognition.Teleodynamics.T5E8NativeBishopPolynomialGuardExact
+
+import DASHI.Cognition.Teleodynamics.T5E8NativeBishopQuadraticGuardReadExact
+
+import DASHI.Cognition.Teleodynamics.T5E8NativeBishopWindowCertificateExact
+
+import DASHI.Cognition.Teleodynamics.T5E8NativeBishopWindowCheckExact
+import DASHI.Cognition.Teleodynamics.ScopedVerifierArchitectureExact
+import DASHI.Cognition.Teleodynamics.VerifiedArtifactTransitionExact
+import DASHI.Cognition.Teleodynamics.GAISArchitectureComparisonExact
+import DASHI.Cognition.Teleodynamics.ScopedVerifierArtifactRegression

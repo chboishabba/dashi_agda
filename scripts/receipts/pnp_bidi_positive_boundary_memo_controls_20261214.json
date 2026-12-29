@@ -1,0 +1,18 @@
+{
+  "sourceHead": "9129fe8dd594f914884984e37fdaef633da4bcde",
+  "implementation": "7509a47a6fe1cdaf9cd5980ebf3f70c76616f146",
+  "scope": "Code-mode JS; independent positive boundary resolution replay, exhaustive original cover oracle and cutoff controls. No total C1.",
+  "tests": {
+    "sources": 300,
+    "queries": 1500,
+    "subsets": 1153728,
+    "witness": 268,
+    "core": 1232,
+    "proofs": 1376,
+    "globalChecks": 969,
+    "memoHits": 188,
+    "crossQueryHits": 186,
+    "components": 0,
+    "cap": 300
+  }
+}

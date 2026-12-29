@@ -1,0 +1,20 @@
+@startuml
+title Consumer-relative original marked acquisition
+skinparam monochrome true
+rectangle "Original marked odd row" as M
+rectangle "Reduce modulo h\nReuse exact parity pullback" as R
+rectangle "Original cutoff charge" as C
+rectangle "Aggregate original incidences" as I
+rectangle "Native sparse" as N
+rectangle "Moment + residual" as P
+rectangle "Persistent Howell fibre\nFreeze basis" as H
+rectangle "Original replay or unresolved frontier" as V
+M --> R
+R --> C
+C --> I
+I --> N
+I --> P
+N --> H
+P --> H
+H --> V
+@enduml

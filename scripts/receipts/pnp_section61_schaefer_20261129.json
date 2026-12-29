@@ -1,0 +1,76 @@
+{
+  "sourceCommit": "7fcca867327c8c6eef5b0dc766221b59c10a76b8",
+  "execution": "exact JS function in tool runtime",
+  "status": "PASS",
+  "stats": {
+    "relations": 278,
+    "relationChecks": 3960,
+    "closureCounts": {
+      "0": {
+        "zero": 1,
+        "one": 1,
+        "horn": 2,
+        "dual": 2,
+        "bijunctive": 2,
+        "affine": 2
+      },
+      "1": {
+        "zero": 2,
+        "one": 2,
+        "horn": 4,
+        "dual": 4,
+        "bijunctive": 4,
+        "affine": 4
+      },
+      "2": {
+        "zero": 8,
+        "one": 8,
+        "horn": 14,
+        "dual": 14,
+        "bijunctive": 16,
+        "affine": 12
+      },
+      "3": {
+        "zero": 128,
+        "one": 128,
+        "horn": 122,
+        "dual": 122,
+        "bijunctive": 166,
+        "affine": 52
+      }
+    },
+    "systems": 288,
+    "sat": 178,
+    "unsat": 110,
+    "points": 18488,
+    "tamper": 110,
+    "large": [
+      {
+        "kind": "horn",
+        "n": 256,
+        "constraints": 257,
+        "proofBytes": 940
+      },
+      {
+        "kind": "dual",
+        "n": 256,
+        "constraints": 257,
+        "proofBytes": 940
+      },
+      {
+        "kind": "bijunctive",
+        "n": 256,
+        "constraints": 257,
+        "proofBytes": 6751
+      },
+      {
+        "kind": "affine",
+        "n": 256,
+        "constraints": 257,
+        "proofBytes": 166
+      }
+    ],
+    "residual": 1
+  },
+  "scope": "fixed finite explicit Boolean relations; six tractable class reference algorithms, local truth-table compilation, source-relative witnesses/UNSAT receipts; non-Schaefer residual not a hardness proof"
+}

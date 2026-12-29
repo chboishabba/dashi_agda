@@ -1,5 +1,37 @@
 # Compactified Context
 
+## Submission-ready manuscript collection — 2026-12-16
+
+- A separate editorial collection now lives under
+  `Docs/papers/submission-ready/`; existing paper, proof, archive, and
+  changelog surfaces remain untouched.
+- Clean research bodies cover the substantive Paper 1/2b/3/8/9/10/11 lanes,
+  with Paper 2 split into finite antecedent and revived Einstein–Israel
+  lineages. Paper 0, Paper 2a, and Papers 4–7 are support-only; Paper 7 is an
+  internal composition/governance note, not a journal paper. RH, BSD, and Hodge
+  have explicit candidate dossiers; a bounded 369 Clay-variant companion and
+  crosswalk are included.
+- The collection also contains a Clay coverage matrix, manuscript inventory,
+  PR/contribution oversight register, and editorial roadmap.
+- The initial GitHub REST audit recovered 1,584 Agda PRs and 132 Lean PRs; the
+  register records the high-value Clay, 369, manuscript, and formal-methods
+  contributions rather than copying all PR titles into prose.
+- Clean-body acceptance checks currently show 23 Markdown files, no broken
+  relative links, and no portfolio-pass/worker-diary tokens in the manuscript
+  bodies. Source-specific theorem extraction and full machine-readable PR
+  inventory remain the next editorial cuts.
+
+## Semantic naming migration checkpoint — 2026-11-23
+
+- Lean Bishop/Machin mirror batch is now applied in sibling `dashi_lean4` with
+  language-aware module moves; combined registry count is 100 and stale count
+  is zero. No Lean build was run; `.dashi`/GWB artifacts remain untouched.
+- Wilson YM pilot committed as `edf74db0c3`.
+- Bishop/Machin non-YM Agda batch is applied locally with 87 explicit registry
+  entries and zero stale references under `scripts/semantic_round_rename.py`.
+- The next batch is the language-aware Lean mirror migration; preserve current
+  `.dashi`/GWB artifacts and unrelated worker dirt.
+
 ## Current Interaction-Closure Pivot
 
 - C2 Balaban RG lane is now mapped onto concrete owners:
@@ -7990,3 +8022,54 @@ Cleanup state:
 - All seven named flags remain false: YM Clay, NS Clay, gravity prediction,
   Schwarzschild weak-field match, Gate3 spectral gap, W4 calibration, and SSP
   3D embedding obligation.
+# NS bidi continuation checkpoint — 2026-09-10
+
+Fetched origin and checked out `agent/ns-bidi-r588-continuation` from the latest
+NS R580 branch at `6cd63dcd7` (R588 integration). The unrelated untracked
+`tools/slr-discourse-reconstruct/Cargo.lock` is preserved.
+R589 now supplies the literal outer R440 signed-cross three-class equality,
+holding the full amplitude fixed while partitioning forcing via R581.
+This is draft source reviewed without Agda, as explicitly requested.
+R589 now also constructs actual deep/shoulder masks and exact signed
+critical-cone recombination without payment assumptions. FL uses min/max input
+shells; HH conservatively uses the smaller high input shell. Next: prove
+cutoff-uniform physical payments on these precise masks, then instantiate the
+historical payment record. Agda remains prohibited and elaboration unverified.
+The conditional constructor `historicalWeldFromLiteralPayments589` and consumer
+`literalPaymentsBoundCommonCross589` now perform that record assembly from
+explicit inequalities on the literal masses. No same-object equality input is
+needed. No canonical physical payment witness has been constructed; R294 only
+constrains weight swap symmetry, not size or decay.
+Direct-row follow-up: R541 provides the concrete spectator reciprocal weight,
+but R545's row is weighted on only one side; R440 has two weighted aggregates.
+R590 now splits the literal R545 forcing half into deep outer FL and its
+complement without changing that weight placement. Next analytic work should
+target these literal terms, with spectator summation retained. The R589
+conditional R588 constructor alone is not a same-object proof for this row.
+R588 embeds a fully paid R284 record, so its missing witness must not be
+reported as just an unproved equality. Full NS/Clay objective remains active.
+- 2026-12-06 compiler integration checkpoint: master `4d4e2cc51b` now records
+  actual pinned Blaze branch/loop capture and replay through typed CFG and
+  native FRACTRAN, plus mutable-local/register-style memory acceptance at
+  `525de02bc8`. Control receipt is `blaze-control-integration-20261206`;
+  memory receipt is `blaze-memory-integration-20261206`. Fixed-address memory,
+  calls/returns, self-execution, self-hosting, and Agda kernel acceptance are
+  still open. Six captured bodies remain refused by the deliberately narrow
+  projection.
+- 2026-12-06 follow-up: actual Blaze `hf_memory_array` was retained as body
+  `0006`; a separate one-slot indexed-array raw-body adapter passed four native
+  CFG/FRACTRAN replays. This is not yet Rust exporter promotion: the original
+  projection remains refused until loans, bounds, and indexed-place provenance
+  are represented in the verified manifest path.
+- 2026-12-06 transport cut: capture records now accept a separately validated
+  `cfg` projection tag and preserve `cfg.json`; malformed CFGs refuse, while
+  legacy DAG graph/refusal records remain unchanged. No Rust hook emits this
+  tag yet.
+
+## YM Round migration reconciliation — 2026-11-28
+
+- Existing migration JSON is now joined by `scripts/round_migration_reconcile.py`.
+- All 1,059 current historical import edges enter the scripted probe queue;
+  six source bundles and six metadata/status actions remain separately tracked.
+- Probe application is source-hash checked, checkpointed, explicitly invoked,
+  and never authorizes historical-file deletion by itself.

@@ -1,0 +1,51 @@
+{
+  "status": "WHOLE_SYSTEM_RECONCILIATION_SOURCE_WRITTEN",
+  "source_head": "b3cd008a2f7615bc0e6e9459d3c1a4bf9b75ab20",
+  "physical_admission": false,
+  "prior_executed_receipts": {
+    "radar": {
+      "path": "Artifacts/smith-filsinger/solar_population_energy_radar_replay_receipt_20261126.json",
+      "blob": "7008e9ffde457f3148e351d12564ecec0fa7301c",
+      "selected_rows": 3087,
+      "records": 208
+    },
+    "retarded": {
+      "path": "Artifacts/smith-filsinger/solar_retarded_current_replay_20261126.json",
+      "blob": "a7c387e4526e6b6f38ca5ae14fe667a4489a3034",
+      "checks": 24696
+    }
+  },
+  "families": [
+    {
+      "id": "W0",
+      "result": "conditional closed gradient null; independent nonconservative source and actual return still needed"
+    },
+    {
+      "id": "W1",
+      "result": "controller-only conditional passive loss; actual independent mechanical/electromagnetic source unknown"
+    },
+    {
+      "id": "W2",
+      "result": "conditional normalized loaded sensitivity; same exterior physical source and material state not identified"
+    },
+    {
+      "id": "W3",
+      "result": "conditional material state/history only; physical paid response and restored comparator not identified"
+    },
+    {
+      "id": "W4",
+      "result": "prior sampled Floquet negative control, no universal exclusion; optional converter"
+    },
+    {
+      "id": "W5",
+      "result": "matched static attains all-schedule cap in original constant-voltage DC chart, with freely attainable resistance floor and unrestricted ideal static matching; no paid control improvement in that chart"
+    },
+    {
+      "id": "W6",
+      "result": "no independent physical source or loaded work identified"
+    }
+  ],
+  "physical_joint_advantage": null,
+  "execution": "prior receipts inspected; new gate and fixtures source-written only, no local/CI/kernel execution",
+  "scope": "no joint absolute power, no inferred physical excitation design, no aggregation of unlike source contracts"
+}

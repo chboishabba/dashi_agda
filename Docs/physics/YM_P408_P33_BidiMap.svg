@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" role="img" aria-labelledby="title desc">
+  <title id="title">Yang–Mills P.408 to P.33 same-witness BIDI map</title>
+  <desc id="desc">A forward physical Wilson transfer edge and a backward P.33 terminal Hessian edge meet at one same-witness middle. The remaining producer leaves are shown in red.</desc>
+  <style>
+    .bg { fill: #f7f8fb; }
+    .panel { fill: #ffffff; stroke: #24324a; stroke-width: 2; rx: 18; }
+    .forward { fill: #e4f0ff; stroke: #2563eb; stroke-width: 2; rx: 14; }
+    .middle { fill: #e9f8ef; stroke: #15803d; stroke-width: 3; rx: 16; }
+    .open { fill: #fff0f0; stroke: #b91c1c; stroke-width: 2; rx: 12; }
+    .label { font: 600 20px system-ui, sans-serif; fill: #172033; }
+    .small { font: 16px system-ui, sans-serif; fill: #28364f; }
+    .tiny { font: 14px system-ui, sans-serif; fill: #394862; }
+    .openText { font: 600 15px system-ui, sans-serif; fill: #991b1b; }
+    .arrow { stroke: #334155; stroke-width: 3; fill: none; marker-end: url(#arrow); }
+    .meet { stroke: #15803d; stroke-width: 4; fill: none; marker-end: url(#arrowGreen); }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L10,3 L0,6 z" fill="#334155"/></marker>
+    <marker id="arrowGreen" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L10,3 L0,6 z" fill="#15803d"/></marker>
+  </defs>
+  <rect class="bg" x="0" y="0" width="1200" height="650"/>
+  <text class="label" x="45" y="48">Global same-witness route: forward edge ↔ shared middle ↔ backward edge</text>
+  <text class="small" x="45" y="78">The middle is admissible only when both edges use the identical physical Wilson field, mark, normalization, and cutoff.</text>
+
+  <rect class="panel" x="35" y="110" width="340" height="370"/>
+  <text class="label" x="60" y="150">Forward physical edge</text>
+  <rect class="forward" x="60" y="180" width="290" height="92"/>
+  <text class="small" x="78" y="210">Original Wilson transfer</text>
+  <text class="small" x="78" y="236">physical P.33 Hessian floor</text>
+  <text class="tiny" x="78" y="258">p₃₃ · ‖field‖² ≤ physical Hessian</text>
+  <path class="arrow" d="M205 272 L205 318"/>
+  <rect class="forward" x="60" y="325" width="290" height="100"/>
+  <text class="small" x="78" y="355">P.408 feature Gram</text>
+  <text class="tiny" x="78" y="382">same-object transport</text>
+  <text class="tiny" x="78" y="405">p₃₃ · (M+ε) ≤ mᵀ C†m</text>
+  <text class="openText" x="60" y="458">producer still needed:</text>
+  <text class="tiny" x="60" y="477">cutoff-uniform norm/normalization</text>
+
+  <rect class="middle" x="430" y="155" width="340" height="295"/>
+  <text class="label" x="455" y="198">Same physical middle</text>
+  <text class="small" x="455" y="232">one witness at every cutoff</text>
+  <text class="tiny" x="455" y="264">h = centered Wilson transfer score</text>
+  <text class="tiny" x="455" y="288">m = C h,  C = feature Gram</text>
+  <text class="tiny" x="455" y="312">b = T h,  Tᵀ Hphys T = C</text>
+  <text class="tiny" x="455" y="336">D = M+ε ≤ ‖b‖²</text>
+  <text class="tiny" x="455" y="360">signed residual budget retained</text>
+  <text class="small" x="455" y="402">BIDI acceptance point</text>
+  <path class="meet" d="M375 290 L430 290"/>
+  <path class="meet" d="M770 290 L825 290"/>
+
+  <rect class="panel" x="825" y="110" width="340" height="370"/>
+  <text class="label" x="850" y="150">Backward terminal edge</text>
+  <rect class="forward" x="850" y="180" width="290" height="92"/>
+  <text class="small" x="868" y="210">Literal P.33 Hessian</text>
+  <text class="small" x="868" y="236">selected constrained tangent</text>
+  <text class="tiny" x="868" y="258">same field, not same norm only</text>
+  <path class="arrow" d="M995 272 L995 318"/>
+  <rect class="forward" x="850" y="325" width="290" height="100"/>
+  <text class="small" x="868" y="355">terminal consumer</text>
+  <text class="tiny" x="868" y="382">literal second variation</text>
+  <text class="tiny" x="868" y="405">P.33 floor retained</text>
+  <text class="openText" x="850" y="458">producer still needed:</text>
+  <text class="tiny" x="850" y="477">literal selected plaquette family</text>
+
+  <rect class="open" x="230" y="520" width="740" height="86"/>
+  <text class="openText" x="255" y="550">Global open weld, not a new adapter:</text>
+  <text class="tiny" x="255" y="578">construct one cutoff-uniform selected physical family that supplies both red leaves and preserves M+ε.</text>
+  <text class="tiny" x="255" y="598">Only then can the terminal consumer and Clay completion flag be promoted.</text>
+</svg>

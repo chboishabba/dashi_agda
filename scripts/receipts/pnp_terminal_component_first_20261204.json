@@ -1,0 +1,150 @@
+{
+  "entry": "d962acbaa091af220f301f553c64acea78f96e27",
+  "scope": "Locally executed scoped reconstructed actual normal solver and verifier. Old portfolio all three original acquisition prefixes replayed to exhaustion (or normal exit); downstream solver not invoked when prefix exhausted. New complete committed module regression not run.",
+  "cap": 300000,
+  "reservation": 200000,
+  "old_columns": [
+    "copies",
+    "variables",
+    "flats",
+    "status",
+    "attempted_logical_work_all_routes"
+  ],
+  "old": [
+    [
+      3,
+      30,
+      165,
+      "WITNESS",
+      61306
+    ],
+    [
+      4,
+      40,
+      220,
+      "WITNESS",
+      105934
+    ],
+    [
+      5,
+      50,
+      275,
+      "WITNESS",
+      164057
+    ],
+    [
+      6,
+      60,
+      330,
+      "BUDGET",
+      334841
+    ],
+    [
+      7,
+      70,
+      385,
+      "BUDGET",
+      418284
+    ],
+    [
+      8,
+      80,
+      440,
+      "BUDGET",
+      300506
+    ],
+    [
+      9,
+      90,
+      495,
+      "BUDGET",
+      300003
+    ]
+  ],
+  "new_columns": [
+    "copies",
+    "status",
+    "logical_work",
+    "verifier_work"
+  ],
+  "new": [
+    [
+      6,
+      "WITNESS",
+      47479,
+      16579
+    ],
+    [
+      7,
+      "WITNESS",
+      58105,
+      22247
+    ],
+    [
+      8,
+      "WITNESS",
+      69561,
+      28745
+    ],
+    [
+      9,
+      "WITNESS",
+      81847,
+      36073
+    ],
+    [
+      10,
+      "WITNESS",
+      94963,
+      44231
+    ],
+    [
+      11,
+      "WITNESS",
+      108909,
+      53219
+    ],
+    [
+      12,
+      "WITNESS",
+      123685,
+      63037
+    ]
+  ],
+  "oracle": {
+    "sources": 400,
+    "inhabited": 22,
+    "empty": 378,
+    "verifier_point_checks": 51000
+  },
+  "original_gate_columns": [
+    "input_bits",
+    "gate_cap",
+    "witness",
+    "logical_work",
+    "verifier_work"
+  ],
+  "original_gate": [
+    [
+      2,
+      1,
+      545,
+      6081,
+      689
+    ],
+    [
+      3,
+      1,
+      35009,
+      66625,
+      4251
+    ],
+    [
+      2,
+      2,
+      437921,
+      119017,
+      8783
+    ]
+  ]
+}

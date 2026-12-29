@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="820" viewBox="0 0 1400 820">
+<defs>
+  <marker id="arrow-blue" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#1769aa"/></marker>
+  <marker id="arrow-red" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#b23a48"/></marker>
+  <style>
+    .title { font: 700 20px sans-serif; fill: #17202a; }
+    .body { font: 16px sans-serif; fill: #243447; }
+    .edge { font: 600 15px sans-serif; fill: #243447; }
+    .caption { font: 17px sans-serif; fill: #243447; }
+    .small { font: 14px sans-serif; fill: #4b5d6b; }
+  </style>
+</defs>
+<rect width="1400" height="820" fill="#f7fafc"/>
+<text x="48" y="48" class="title">Route-S: one Wilson family must pass both consumers</text>
+<text x="48" y="78" class="caption">The middle is already wired. Three analytic gates must be inhabited on the same cutoff-indexed physical family.</text>
+
+<rect x="55" y="145" width="300" height="205" rx="14" fill="#e7f1fb" stroke="#243447" stroke-width="2"/>
+<text x="73" y="175" class="title">Forward edge</text>
+<text x="73" y="203" class="body">original Wilson family</text>
+<text x="73" y="225" class="body">uniform CMP116 localization</text>
+<text x="73" y="247" class="body">physical source response</text>
+<text x="73" y="269" class="body">same normalization and marks</text>
+<rect x="550" y="125" width="315" height="250" rx="14" fill="#fff4d6" stroke="#243447" stroke-width="2"/>
+<text x="568" y="155" class="title">Shared BIDI middle</text>
+<text x="568" y="183" class="body">one indexed cutoff family</text>
+<text x="568" y="205" class="body">same carrier and observables</text>
+<text x="568" y="227" class="body">same normalization and marks</text>
+<text x="568" y="249" class="body">carries both proof witnesses</text>
+<text x="568" y="271" class="body">projects to Route-S P0</text>
+<rect x="1045" y="145" width="300" height="205" rx="14" fill="#e7f1fb" stroke="#243447" stroke-width="2"/>
+<text x="1063" y="175" class="title">Backward edge</text>
+<text x="1063" y="203" class="body">same-family tails</text>
+<text x="1063" y="225" class="body">OS transfer semigroup</text>
+<text x="1063" y="247" class="body">Wilson matrix element</text>
+<text x="1063" y="269" class="body">overlap / spectrum identity</text>
+
+<path d="M355,245 L550,245" stroke="#b23a48" stroke-width="3" fill="none" marker-end="url(#arrow-red)"/>
+<text x="372" y="233" class="edge">physical producer</text>
+<path d="M865,245 L1045,245" stroke="#b23a48" stroke-width="3" fill="none" marker-end="url(#arrow-red)"/>
+<text x="875" y="233" class="edge">same-object receiver</text>
+
+<text x="55" y="450" class="title">What is already paid</text>
+<rect x="55" y="475" width="400" height="185" rx="14" fill="#e8f5e9" stroke="#243447" stroke-width="2"/>
+<text x="73" y="505" class="title">Paid middle facts</text>
+<text x="73" y="533" class="body">finite Wilson insertion algebra</text>
+<text x="73" y="555" class="body">same-carrier BIDI weld</text>
+<text x="73" y="577" class="body">tail-witness equality</text>
+<text x="73" y="599" class="body">P.33 / Gram compiler</text>
+<text x="73" y="621" class="body">OS/H3 terminal compiler</text>
+<text x="500" y="450" class="title">What is not paid by those receipts</text>
+<rect x="500" y="475" width="845" height="245" rx="14" fill="#fde8e8" stroke="#243447" stroke-width="2"/>
+<text x="518" y="505" class="title">One remaining source producer</text>
+<text x="518" y="533" class="body">1. CMP116/Wilson localization, uniform in cutoff</text>
+<text x="518" y="555" class="body">2. finite-volume → thermodynamic → continuum tails</text>
+<text x="518" y="577" class="body">3. same-OS transfer / matrix-element / spectrum identity</text>
+<text x="518" y="599" class="body">All three retain the same state, marks, normalization, and group family.</text>
+
+<text x="55" y="760" class="small">Source surface: YMClayRouteSBidiSharedMiddleExact.agda, the Route-S boundary, and the canonical roadmap. Red means the physical producer is still uninhabited.</text>
+</svg>

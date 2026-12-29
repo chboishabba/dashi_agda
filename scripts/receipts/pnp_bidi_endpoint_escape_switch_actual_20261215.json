@@ -1,0 +1,296 @@
+{
+  "seed": 370,
+  "fingerprint": 2953556593,
+  "scope": "Same original node caps; full guard inventory regenerated and verified; 128 active shortest guard families for escape closure; not matched work. Switch witnesses are constructed positive controls, not actual seed 370.",
+  "forward": {
+    "status": "UNKNOWN",
+    "T": {
+      "nodes": 6000,
+      "choices": 1212209,
+      "proofEdges": 39480,
+      "guards": 5546,
+      "exactHits": 0,
+      "guardHits": 0,
+      "guardChecks": 0,
+      "guardWords": 271280,
+      "maxDepth": 49,
+      "cap": 6000,
+      "depth": 64,
+      "imported": 0,
+      "importEdges": 0,
+      "eligibleImported": 0,
+      "importHits": 0,
+      "backjumps": 418,
+      "meetCalls": 669,
+      "meetNodes": 18000,
+      "meetScans": 12077451,
+      "meetEdges": 141003,
+      "meetRefusals": 611,
+      "meetWitnesses": 0,
+      "hitDP": 643408,
+      "hitRowsSaved": 1437,
+      "meetHitDP": 3472594,
+      "meetHitRowsSaved": 7075
+    },
+    "replay": {
+      "guards": 5546,
+      "edges": 140883
+    }
+  },
+  "actual": [
+    {
+      "tag": "cold",
+      "status": "UNKNOWN",
+      "T": {
+        "nodes": 12000,
+        "rowScans": 904621,
+        "guardChecks": 0,
+        "supportChecks": 0,
+        "guardDeleted": 0,
+        "guardRefusals": 0,
+        "empty": 1501,
+        "branches": 10499,
+        "maxDepth": 54,
+        "unit": 8980,
+        "escapeScans": 0,
+        "escapeSupportChecks": 0,
+        "escapeRowChecks": 0,
+        "escapeDeleted": 0,
+        "escapeRefusals": 0,
+        "escapePasses": 0
+      },
+      "compiled": {
+        "imported": 0,
+        "fullDepth": 0,
+        "impossible": 0,
+        "duplicates": 0,
+        "subsumedSupports": 0,
+        "supports": 0,
+        "incidences": 0
+      },
+      "replay": {
+        "checks": 12001,
+        "cuts": 0
+      }
+    },
+    {
+      "tag": "direct",
+      "status": "UNKNOWN",
+      "T": {
+        "nodes": 12000,
+        "rowScans": 906026,
+        "guardChecks": 15169084,
+        "supportChecks": 26376349,
+        "guardDeleted": 730,
+        "guardRefusals": 0,
+        "empty": 1519,
+        "branches": 10481,
+        "maxDepth": 53,
+        "unit": 8944,
+        "escapeScans": 0,
+        "escapeSupportChecks": 0,
+        "escapeRowChecks": 0,
+        "escapeDeleted": 0,
+        "escapeRefusals": 0,
+        "escapePasses": 0
+      },
+      "compiled": {
+        "imported": 5546,
+        "fullDepth": 5546,
+        "impossible": 0,
+        "duplicates": 852,
+        "subsumedSupports": 11216,
+        "supports": 184517,
+        "incidences": 842392
+      },
+      "replay": {
+        "checks": 12001,
+        "cuts": 730
+      }
+    },
+    {
+      "tag": "escape-only",
+      "status": "UNKNOWN",
+      "T": {
+        "nodes": 12000,
+        "rowScans": 911212,
+        "guardChecks": 0,
+        "supportChecks": 0,
+        "guardDeleted": 0,
+        "guardRefusals": 0,
+        "empty": 1485,
+        "branches": 10382,
+        "maxDepth": 52,
+        "unit": 8746,
+        "escapeScans": 1838371,
+        "escapeSupportChecks": 3761992,
+        "escapeRowChecks": 9530280,
+        "escapeDeleted": 7215,
+        "escapeRefusals": 133,
+        "escapePasses": 14460
+      },
+      "compiled": {
+        "imported": 5546,
+        "fullDepth": 5546,
+        "impossible": 0,
+        "duplicates": 852,
+        "subsumedSupports": 11216,
+        "supports": 184517,
+        "incidences": 842392
+      },
+      "replay": {
+        "checks": 12001,
+        "cuts": 7215
+      }
+    },
+    {
+      "tag": "hybrid",
+      "status": "UNKNOWN",
+      "T": {
+        "nodes": 12000,
+        "rowScans": 911448,
+        "guardChecks": 15417835,
+        "supportChecks": 26688300,
+        "guardDeleted": 181,
+        "guardRefusals": 0,
+        "empty": 1483,
+        "branches": 10381,
+        "maxDepth": 52,
+        "unit": 8742,
+        "escapeScans": 1836669,
+        "escapeSupportChecks": 3757874,
+        "escapeRowChecks": 9520687,
+        "escapeDeleted": 7154,
+        "escapeRefusals": 136,
+        "escapePasses": 14449
+      },
+      "compiled": {
+        "imported": 5546,
+        "fullDepth": 5546,
+        "impossible": 0,
+        "duplicates": 852,
+        "subsumedSupports": 11216,
+        "supports": 184517,
+        "incidences": 842392
+      },
+      "replay": {
+        "checks": 12001,
+        "cuts": 7335
+      }
+    }
+  ],
+  "switchControls": [
+    {
+      "n": 12,
+      "rows": 39,
+      "introduced": 13,
+      "sourceCover": 4,
+      "T": {
+        "nodes": 14,
+        "rowScans": 273,
+        "guardChecks": 0,
+        "supportChecks": 0,
+        "guardDeleted": 0,
+        "guardRefusals": 0,
+        "empty": 0,
+        "branches": 13,
+        "maxDepth": 13,
+        "unit": 13,
+        "escapeScans": 0,
+        "escapeSupportChecks": 0,
+        "escapeRowChecks": 0,
+        "escapeDeleted": 0,
+        "escapeRefusals": 0,
+        "escapePasses": 0
+      },
+      "replay": {
+        "checks": 14,
+        "cuts": 0
+      }
+    },
+    {
+      "n": 48,
+      "rows": 147,
+      "introduced": 49,
+      "sourceCover": 16,
+      "T": {
+        "nodes": 50,
+        "rowScans": 3675,
+        "guardChecks": 0,
+        "supportChecks": 0,
+        "guardDeleted": 0,
+        "guardRefusals": 0,
+        "empty": 0,
+        "branches": 49,
+        "maxDepth": 49,
+        "unit": 49,
+        "escapeScans": 0,
+        "escapeSupportChecks": 0,
+        "escapeRowChecks": 0,
+        "escapeDeleted": 0,
+        "escapeRefusals": 0,
+        "escapePasses": 0
+      },
+      "replay": {
+        "checks": 50,
+        "cuts": 0
+      }
+    },
+    {
+      "n": 192,
+      "rows": 579,
+      "introduced": 193,
+      "sourceCover": 64,
+      "T": {
+        "nodes": 194,
+        "rowScans": 56163,
+        "guardChecks": 0,
+        "supportChecks": 0,
+        "guardDeleted": 0,
+        "guardRefusals": 0,
+        "empty": 0,
+        "branches": 193,
+        "maxDepth": 193,
+        "unit": 193,
+        "escapeScans": 0,
+        "escapeSupportChecks": 0,
+        "escapeRowChecks": 0,
+        "escapeDeleted": 0,
+        "escapeRefusals": 0,
+        "escapePasses": 0
+      },
+      "replay": {
+        "checks": 194,
+        "cuts": 0
+      }
+    },
+    {
+      "n": 768,
+      "rows": 2307,
+      "introduced": 769,
+      "sourceCover": 256,
+      "T": {
+        "nodes": 770,
+        "rowScans": 888195,
+        "guardChecks": 0,
+        "supportChecks": 0,
+        "guardDeleted": 0,
+        "guardRefusals": 0,
+        "empty": 0,
+        "branches": 769,
+        "maxDepth": 769,
+        "unit": 769,
+        "escapeScans": 0,
+        "escapeSupportChecks": 0,
+        "escapeRowChecks": 0,
+        "escapeDeleted": 0,
+        "escapeRefusals": 0,
+        "escapePasses": 0
+      },
+      "replay": {
+        "checks": 770,
+        "cuts": 0
+      }
+    }
+  ]
+}

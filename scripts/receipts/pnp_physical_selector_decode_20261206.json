@@ -1,0 +1,13 @@
+{
+  "source_commit": "c537448c5a5e37e77d64281914a848e9d0ec310d",
+  "donor_ref": "f1c8e9e22d3a0a2d7f2cd5f77982a9ffdcdb3303",
+  "execution": "V8 fixed local transition table, actual donor decoder comparison",
+  "cases": 113,
+  "invalid": 23,
+  "maxSteps": 146139,
+  "maxExtent": 127,
+  "states": 4466,
+  "alphabet": 35,
+  "rules": 156310,
+  "program": 373
+}

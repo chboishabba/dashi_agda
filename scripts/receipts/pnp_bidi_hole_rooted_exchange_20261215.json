@@ -1,0 +1,83 @@
+{
+  "seed": 370,
+  "fingerprint": 2953556593,
+  "scope": "Incidence-only rooted exchange, depth-limited non-witness outcomes unverified",
+  "results": [
+    {
+      "status": "NO_TRADE_AT_DEPTH_UNVERIFIED",
+      "found": null,
+      "T": {
+        "nodes": 1365,
+        "choices": 20813,
+        "depthPrunes": 0,
+        "emptyPrunes": 915,
+        "maxDepth": 6,
+        "rootHoles": [
+          65,
+          92,
+          170
+        ],
+        "bestHoleCount": 3,
+        "cap": 40000,
+        "depth": 8
+      }
+    },
+    {
+      "status": "UNKNOWN",
+      "found": null,
+      "T": {
+        "nodes": 90000,
+        "choices": 2360213,
+        "depthPrunes": 0,
+        "emptyPrunes": 55234,
+        "maxDepth": 14,
+        "rootHoles": [
+          65,
+          92,
+          170
+        ],
+        "bestHoleCount": 3,
+        "cap": 90000,
+        "depth": 16
+      }
+    },
+    {
+      "status": "UNKNOWN",
+      "found": null,
+      "T": {
+        "nodes": 180000,
+        "choices": 6750996,
+        "depthPrunes": 0,
+        "emptyPrunes": 83926,
+        "maxDepth": 24,
+        "rootHoles": [
+          65,
+          92,
+          170
+        ],
+        "bestHoleCount": 3,
+        "cap": 180000,
+        "depth": 28
+      }
+    },
+    {
+      "status": "UNKNOWN",
+      "found": null,
+      "T": {
+        "nodes": 200000,
+        "choices": 8768181,
+        "depthPrunes": 0,
+        "emptyPrunes": 26479,
+        "maxDepth": 58,
+        "rootHoles": [
+          65,
+          92,
+          170
+        ],
+        "bestHoleCount": 3,
+        "cap": 200000,
+        "depth": 64
+      }
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "sourceCommit": "43c4231f1efd2b8999c570f334d425398cbc190e",
+  "sourceBlob": "e5b1c65cfe85d7220ffe1f6e6531b550e826ac46",
+  "execution": "exact JS function body in tool runtime",
+  "status": "PASS",
+  "stats": {
+    "tables": [
+      {
+        "n": 1,
+        "N": 2,
+        "levels": [
+          1,
+          1,
+          0
+        ],
+        "probes": 256,
+        "rawProbes": 37008,
+        "histogram": {
+          "0": 3,
+          "1": 1,
+          "2": 0,
+          ">=3": 0
+        },
+        "gaps": {
+          "YES": 4,
+          "GAP": 0,
+          "NO": 0
+        },
+        "greedyHist": {},
+        "minimumHist": {}
+      },
+      {
+        "n": 2,
+        "N": 4,
+        "levels": [
+          1,
+          12,
+          66
+        ],
+        "probes": 3040,
+        "rawProbes": 102656,
+        "histogram": {
+          "0": 4,
+          "1": 12,
+          "2": 0,
+          ">=3": 0
+        },
+        "gaps": {
+          "YES": 16,
+          "GAP": 0,
+          "NO": 0
+        },
+        "greedyHist": {},
+        "minimumHist": {}
+      },
+      {
+        "n": 3,
+        "N": 8,
+        "levels": [
+          1,
+          33,
+          828
+        ],
+        "probes": 11328,
+        "rawProbes": 230800,
+        "histogram": {
+          "0": 5,
+          "1": 33,
+          "2": 114,
+          ">=3": 104
+        },
+        "gaps": {
+          "YES": 38,
+          "GAP": 114,
+          "NO": 104
+        },
+        "greedyHist": {
+          "4": 152,
+          "5": 34,
+          "6": 26,
+          "7": 6
+        },
+        "minimumHist": {
+          "4": 218
+        }
+      }
+    ],
+    "witnesses": 172,
+    "antiChecks": 218,
+    "minimalChecks": 218,
+    "tamper": 218,
+    "greedySuboptimal": 66
+  },
+  "scope": "B2 fan-in-two DAG, free constants and inputs, explicit semantic state sets; exact bounded MCSP and finite anti-checker over distinct functions, not succinct circuit count nor asymptotic magnification"
+}

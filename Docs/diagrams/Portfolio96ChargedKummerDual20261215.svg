@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="368" viewBox="0 0 1000 368" role="img" aria-labelledby="t d">
+<title id="t">Portfolio 96 — where the original Kummer charge restores the dual</title>
+<desc id="d">Five-step source-preserving proof map: integral A2 standard root lattice, ramification modulo three produces a radical; sign-covariant determinant readback repairs it; original 369 cyclotomic socle is reflection odd; diagonal tensor has two reversing signs and a perfect invariant pairing. This is an auxiliary comparison, not an arithmetic cohomology identification.</desc>
+<rect width="1000" height="368" fill="#f8fafc"/>
+<text x="30" y="36" fill="#0f172a" font-family="sans-serif" font-size="22" font-weight="bold">Kummer × 369: the charged backward receiver</text>
+<text x="30" y="59" fill="#475569" font-family="sans-serif" font-size="14">Classical lattice duality applied to original DASHI carriers — one explicit obstruction and a conditional algebraic weld</text>
+<rect x="28" y="87" width="288" height="205" rx="12" fill="white" stroke="#94a3b8" stroke-width="1.4"/>
+<text x="47" y="112" fill="#0f172a" font-family="sans-serif" font-size="16" font-weight="bold">1 · Original Kummer A₂</text>
+<text x="47" y="139" fill="#334155" font-family="monospace" font-size="14">G = [ 2 −1 ; −1 2 ]</text>
+<text x="47" y="162" fill="#334155" font-family="monospace" font-size="14">det(G) = 3</text>
+<path d="M47 181 H295" stroke="#cbd5e1"/>
+<text x="47" y="205" fill="#a16207" font-family="sans-serif" font-size="14" font-weight="bold">Modulo 3: one hidden line</text>
+<text x="47" y="229" fill="#475569" font-family="monospace" font-size="14">G₃((q,h),(r,j)) = 2qr</text>
+<text x="47" y="250" fill="#475569" font-family="sans-serif" font-size="13">No scalar S₃-perfect pairing</text>
+<text x="47" y="271" fill="#64748b" font-family="sans-serif" font-size="12">Invariance leaves only 3 singular forms</text>
+<path d="M317 179 H345" stroke="#64748b" stroke-width="2"/><path d="M339 173 L345 179 L339 185" stroke="#64748b" stroke-width="2" fill="none"/>
+<rect x="350" y="87" width="295" height="205" rx="12" fill="white" stroke="#0d9488" stroke-width="2"/>
+<text x="369" y="112" fill="#0f172a" font-family="sans-serif" font-size="16" font-weight="bold">2 · Perfect signed repair</text>
+<text x="369" y="140" fill="#0f766e" font-family="monospace" font-size="14">ω(u,v) = h·r − q·j</text>
+<text x="369" y="165" fill="#334155" font-family="sans-serif" font-size="14">Two probes recover (q,h)</text>
+<text x="369" y="191" fill="#334155" font-family="monospace" font-size="13">rotation: ω ↦ ω</text>
+<text x="369" y="213" fill="#a16207" font-family="monospace" font-size="13">reflection: ω ↦ −ω</text>
+<path d="M369 231 H625" stroke="#cbd5e1"/>
+<text x="369" y="252" fill="#475569" font-family="sans-serif" font-size="12">Charge is the S₃ sign representation</text>
+<text x="369" y="274" fill="#64748b" font-family="sans-serif" font-size="12">Original C₃ carrier; no invented trits</text>
+<path d="M646 179 H675" stroke="#64748b" stroke-width="2"/><path d="M669 173 L675 179 L669 185" stroke="#64748b" stroke-width="2" fill="none"/>
+<rect x="682" y="87" width="290" height="205" rx="12" fill="white" stroke="#d97706" stroke-width="2"/>
+<text x="700" y="112" fill="#0f172a" font-family="sans-serif" font-size="16" font-weight="bold">3 · Original 369 socle</text>
+<text x="700" y="140" fill="#334155" font-family="monospace" font-size="14">e = 2 · 3ⁿ (even)</text>
+<text x="700" y="164" fill="#334155" font-family="monospace" font-size="13">s(a,b) = [wᵉ⁻¹](a·b)</text>
+<text x="700" y="191" fill="#a16207" font-family="monospace" font-size="13">w ↦ −w : s ↦ −s</text>
+<path d="M700 213 H955" stroke="#cbd5e1"/>
+<text x="700" y="239" fill="#0f766e" font-family="sans-serif" font-size="14" font-weight="bold">Together: (−1) · (−1) = +1</text>
+<text x="700" y="263" fill="#475569" font-family="sans-serif" font-size="12">Perfect diagonal tensor pairing</text>
+<rect x="28" y="310" width="944" height="43" rx="9" fill="#e2e8f0"/>
+<text x="44" y="327" fill="#0f172a" font-family="sans-serif" font-size="13" font-weight="bold">Boundary of the theorem</text>
+<text x="44" y="343" fill="#334155" font-family="sans-serif" font-size="12">The tensor is a constructed comparison representation — NOT an identified syntomic complex, absolute arithmetic base or physical Hilbert pairing.</text>
+</svg>

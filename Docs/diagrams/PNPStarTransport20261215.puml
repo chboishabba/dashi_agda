@@ -1,0 +1,22 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+actor "Original source" as source
+rectangle "Forward: disjoint prefix and live bank" as forward
+rectangle "Requirements: exact-one rows + original parity" as requirements
+rectangle "Backward: star / pair normal certificates" as backward
+database "Global signed escape clauses\n(original column IDs, append-only evidence)" as fabric
+rectangle "Independent set-incidence replay" as verifier
+source --> forward
+forward --> requirements : propose pivot candidates
+requirements --> backward : pin complete conflict neighbourhoods
+backward --> forward : remove scoped impossible choices
+backward --> verifier : normal + full partner domain
+verifier --> fabric : reconstruct global escape sets
+fabric --> forward : force / exclude / refuse when active
+note bottom of forward
+Only a verified full original cover closes the positive query.
+A capped or incomplete branch remains UNKNOWN.
+end note
+@enduml

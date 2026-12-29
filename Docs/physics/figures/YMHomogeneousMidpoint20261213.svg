@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="570" viewBox="0 0 1100 570">
+<rect width="1100" height="570" fill="#fff"/><g font-family="DejaVu Sans, sans-serif" fill="#172536">
+<text x="32" y="43" font-size="28" font-weight="bold">Transverse confinement is real — but its physical scale matters</text>
+<text x="32" y="75" font-size="16">Reduced homogeneous SU(2) model; not the full spatial Wilson theory.</text>
+<rect x="30" y="100" width="510" height="380" rx="10" fill="#f2f5f8"/><rect x="560" y="100" width="510" height="380" rx="10" fill="#f2f5f8"/>
+<text x="50" y="133" font-size="20" font-weight="bold">1. A classically flat valley</text><text x="580" y="133" font-size="20" font-weight="bold">2. Test it at the fixed physical clock</text>
+<path d="M90 242 Q215 270 500 290 M90 378 Q215 350 500 330" fill="none" stroke="#4b83aa" stroke-width="4"/>
+<path d="M90 310 L500 310" stroke="#718096" stroke-dasharray="6 6" stroke-width="2"/>
+<path d="M180 259 L180 361 M320 276 L320 344 M460 287 L460 333" stroke="#bd5928" stroke-width="3"/>
+<text x="55" y="174" font-size="15">Parallel colour vectors have zero magnetic cost.</text><text x="55" y="197" font-size="15">Moving away from the valley costs energy.</text>
+<text x="100" y="390" font-size="15">Quantum transverse motion costs ∝ |X|.</text><text x="55" y="437" font-size="15" font-weight="bold">The reduced Hamiltonian has discrete levels.</text>
+<path d="M630 365 V175 M630 365 H1025" stroke="#627385" stroke-width="2" fill="none"/>
+<path d="M640 185 C680 290 750 333 810 348 S950 359 1015 362" fill="none" stroke="#167b78" stroke-width="4"/>
+<text x="650" y="169" font-size="14">relative midpoint loss E/D</text><text x="849" y="390" font-size="14">physical box length L</text>
+<text x="745" y="220" font-size="15">E/D = 4 sinh²(τ Δ/2)</text><text x="715" y="260" font-size="15">Δ = g^(2/3) Δ₀ / L</text><text x="580" y="437" font-size="15" font-weight="bold">At fixed τ, the reduced loss shrinks as L grows.</text>
+<text x="32" y="520" font-size="17" font-weight="bold">Missing physical weld: a vacuum-relative, volume-uniform loss after integrating nonzero spatial modes.</text>
+<text x="32" y="546" font-size="14">Valley sketch and curve are schematic. The scaling and spectral quotient are exact in the reduced model.</text>
+</g></svg>

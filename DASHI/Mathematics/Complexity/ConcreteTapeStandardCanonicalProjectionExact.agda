@@ -16,6 +16,7 @@ module DASHI.Mathematics.Complexity.ConcreteTapeStandardCanonicalProjectionExact
 ------------------------------------------------------------------------
 
 open import Agda.Builtin.Equality using (_≡_; refl)
+open import Relation.Binary.PropositionalEquality using (cong)
 open import Agda.Builtin.List using (List; []; _∷_)
 
 import DASHI.Mathematics.Complexity.ConcreteTapeMachineLocalityExact as Local
@@ -92,14 +93,24 @@ canonicalProjection = canonicalProjectionCells
 
 projectPlainPrefix :
   ∀ {machine : Local.ConcreteTapeMachine}
-    {prefix rest}
+    {prefix rest : List
+      (Local.TapeCell (Local.State machine) (Local.Symbol machine))}
     (prefixPlain : WF.PlainCells prefix)
     (unique : WF.ExactlyOneHead rest) →
-  canonicalProjectionCells (WF.prependPlain prefixPlain unique)
-    ≡ foldPlainPrefixFarLeft prefixPlain (canonicalProjectionCells unique)
-projectPlainPrefix WF.plainNil unique = refl
-projectPlainPrefix (WF.plainCons prefixPlain) unique
-  rewrite projectPlainPrefix prefixPlain unique = refl
+  canonicalProjectionCells {machine = machine}
+      (WF.prependPlain prefixPlain unique)
+    ≡ foldPlainPrefixFarLeft
+        {std = Standard.standardControlOfConcrete machine}
+        prefixPlain
+        (canonicalProjectionCells {machine = machine} unique)
+projectPlainPrefix {machine = machine} WF.plainNil unique = refl
+projectPlainPrefix {machine = machine}
+    (WF.plainCons {symbol = symbol} prefixPlain) unique
+  = cong
+      (appendSymbolFarLeft
+        {machine = Standard.standardControlOfConcrete machine}
+        symbol)
+      (projectPlainPrefix {machine = machine} prefixPlain unique)
 
 ------------------------------------------------------------------------
 -- The observable projection is independent of the proof of ExactlyOneHead.
@@ -112,11 +123,24 @@ canonicalProjectionCells-unique :
     (left right : WF.ExactlyOneHead cells) →
   canonicalProjectionCells left ≡ canonicalProjectionCells right
 canonicalProjectionCells-unique
-    (WF.headHere leftPlain) (WF.headHere rightPlain)
-  rewrite plainCellsToSymbols-unique leftPlain rightPlain = refl
+    {machine = machine}
+    (WF.headHere {state = q} {symbol = a} leftPlain)
+    (WF.headHere rightPlain) =
+  cong
+    (λ symbols →
+      Standard.standard-configuration
+        {machine = Standard.standardControlOfConcrete machine}
+        [] q a symbols)
+    (plainCellsToSymbols-unique leftPlain rightPlain)
 canonicalProjectionCells-unique
-    (WF.plainBefore left) (WF.plainBefore right)
-  rewrite canonicalProjectionCells-unique left right = refl
+    {machine = machine}
+    (WF.plainBefore {symbol = symbol} left)
+    (WF.plainBefore right) =
+  cong
+    (appendSymbolFarLeft
+      {machine = Standard.standardControlOfConcrete machine}
+      symbol)
+    (canonicalProjectionCells-unique {machine = machine} left right)
 
 ------------------------------------------------------------------------
 -- A row equality transports canonical projection without changing the value.
@@ -128,9 +152,10 @@ canonicalProjection_transport :
     (eq : Local.cells left ≡ Local.cells right)
     (uniqueLeft : WF.ExactlyOneHead (Local.cells left))
     (uniqueRight : WF.ExactlyOneHead (Local.cells right)) →
-  canonicalProjection uniqueLeft ≡ canonicalProjection uniqueRight
-canonicalProjection_transport refl uniqueLeft uniqueRight =
-  canonicalProjectionCells-unique uniqueLeft uniqueRight
+  canonicalProjectionCells {machine = machine} uniqueLeft
+    ≡ canonicalProjectionCells {machine = machine} uniqueRight
+canonicalProjection_transport {machine = machine} refl uniqueLeft uniqueRight =
+  canonicalProjectionCells-unique {machine = machine} uniqueLeft uniqueRight
 
 ------------------------------------------------------------------------
 -- MAX-CUT STATUS

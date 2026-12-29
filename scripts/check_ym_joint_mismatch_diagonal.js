@@ -1,0 +1,2 @@
+"use strict";function campaign(){let n=0;for(let z=-3;z<=3;z++)for(let l=-3;l<=3;l++)for(let f=-2;f<=2;f++)for(let g=-2;g<=2;g++)for(let df=-2;df<=2;df++)for(let dg=-2;dg<=2;dg++){// formal second derivative multiplied by four; x0'= -l/2.
+ let q=g*df-f*dg;let a=z*l*l-2*q*l;let p=z*l*l+q*(-l)+q*(-l);if(a!==p)throw Error("signed diagonal gradient");n++;}return {exact:n};}if(typeof module!=="undefined")module.exports={campaign};if(typeof require!=="undefined"&&require.main===module)console.log(JSON.stringify(campaign()));

@@ -186,6 +186,9 @@ record OneLoopVacuumPolarizationData (Scale : Set) : Set₁ where
     transverseContribution : Scale → ℚ
     connectedCumulantCoefficient : Scale → ℚ
 
+    -- Legacy reflexive compatibility fields below do not establish the
+    -- literal gauge or ghost integrals. Use the actual background/vertex
+    -- and Brillouin source owners for those identifications.
     gaugeModeContributionExact : ∀ scale →
       gaugeModeContribution scale ≡ gaugeModeContribution scale
     ghostContributionExact : ∀ scale →
@@ -195,9 +198,15 @@ record OneLoopVacuumPolarizationData (Scale : Set) : Set₁ where
       gaugeModeContribution scale + ghostContribution scale
       ≡ transverseContribution scale
 
+    -- This reflexivity field is not a colour-contraction theorem.
     adjointColorTraceEqualsCasimir :
       casimirAdjoint ≡ casimirAdjoint
 
+    -- These two fields are the SAME normalization assumption, not two
+    -- independently derived analytic estimates. Here logBlocking must
+    -- encode the selected log(L)/pi² in this rational coefficient convention.
+    -- The actual finite remainder and finite-source identity are external
+    -- payments; use the existing literal vacuum-polarization/remainder owners.
     latticeMomentumSecondDerivativeExact : ∀ scale →
       connectedCumulantCoefficient scale
       ≡ Beta.pureYMInverseCouplingCoefficient casimirAdjoint

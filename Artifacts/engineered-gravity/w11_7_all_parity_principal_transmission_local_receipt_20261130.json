@@ -1,0 +1,20 @@
+{
+  "date": "2026-11-30",
+  "reference_head": "f139a963b9fc3ace8ca485643f700d4c2f882ee6",
+  "cut": "W11.7 original all-parity principal, wall residue and harmonic transmission",
+  "checks": [
+    {
+      "path": "scripts/check_tov_all_parity_principal_transmission.py",
+      "git_blob_sha1": "ac6125f9874d685518f3b75070e853affcb6b229",
+      "sha256": "8d9abd0487b7aa93c002020337c7d08d1c91878900bbc5aad7fd6a317e67fe55",
+      "stdout_sha256": "18d5e18be81803fa4f16690fc8ddb803f857baa2fbbf341b35d48d22f4551e9f",
+      "status": "PASS",
+      "exit_code": 0,
+      "local_replays": 2,
+      "timeout_seconds": 90
+    }
+  ],
+  "source_custody": "Literal local file executed twice using timeout 90; cmp stdout equality and git hash-object match uploaded Git blob.",
+  "scope": "Exact symbolic algebra and rational interval arithmetic only. Analytic Garding, wall normal chart, harmonic transmission/subsidiary proof not independently checked. No full aggregate, native evolution, formal kernel or physical acceptance.",
+  "physical_paid": false
+}

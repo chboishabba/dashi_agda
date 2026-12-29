@@ -1,0 +1,88 @@
+{
+  "status": "RECOVERED_MATCHED_MODEL_RESIDUAL_DECOMPOSITION",
+  "head_before": "d778942f9a4d3605814a0408b378feadab780197",
+  "pins": {
+    "solar_finite_aperture_receipt_20261125.json": "8359d496e77c79bf057126a4c5518809039b174b",
+    "solar_aperture_current_budget_receipt_20261125.json": "0e209aa0603f46bec1a627b9702af1a23b5b7672",
+    "solar_finite_return_refinement_receipt_20261125.json": "c6135d949d21911ca668d59f64f1df705b902cd8",
+    "solar_si_covariance_receipt_20261126.json": "44d7508f74010144217aa82077d1cf5df48b7e88",
+    "solar_si_material_receipt_20261126.json": "b862d14ea5c6a2ff9ee961f6e794900e9f3d4116",
+    "solar_earth_whole_system_steelmen_20261201.json": "a288de24283045ca6449581bc4acb7b7c0832a6e"
+  },
+  "selected_matched": {
+    "full": 0.29608062299586446,
+    "restricted": 0.009548774583627238,
+    "load": 5.623672357971019e-15,
+    "useful": 4.656342227112109e-16,
+    "subspace_gap": 0.2865318484122372,
+    "termination_gap": 0.009548774583621614,
+    "internal_nonuseful": 5.1580381352598074e-15,
+    "restricted_over_full": 0.0322505893395145,
+    "load_over_restricted": 5.889417860605509e-13,
+    "useful_over_load": 0.08279896001608607
+  },
+  "other_matched_rows": [
+    {
+      "full": 0.031228906348664324,
+      "restricted": 0.015108318858129934,
+      "load": 1.9303351104236937e-14,
+      "useful": 1.2543382873362634e-14,
+      "subspace_gap": 0.01612058749053439,
+      "termination_gap": 0.01510831885811063,
+      "internal_nonuseful": 6.759968230874303e-15,
+      "restricted_over_full": 0.48379276204708094,
+      "load_over_restricted": 1.2776637351580394e-12,
+      "useful_over_load": 0.6498033841704023
+    },
+    {
+      "full": 0.031228906348664324,
+      "restricted": 0.015108418594841437,
+      "load": 1.9303526899669242e-8,
+      "useful": 1.2543487462307433e-8,
+      "subspace_gap": 0.01612048775382289,
+      "termination_gap": 0.015108399291314537,
+      "internal_nonuseful": 6.760039437361809e-9,
+      "restricted_over_full": 0.48379595577760703,
+      "load_over_restricted": 0.0000012776669363834126,
+      "useful_over_load": 0.6498028845973406
+    },
+    {
+      "full": 0.031228906348664324,
+      "restricted": 0.015119150975259964,
+      "load": 0.00020098321949820743,
+      "useful": 0.00013085600994134858,
+      "subspace_gap": 0.01610975537340436,
+      "termination_gap": 0.014918167755761757,
+      "internal_nonuseful": 0.00007012720955685886,
+      "restricted_over_full": 0.484139623925915,
+      "load_over_restricted": 0.013293287422493753,
+      "useful_over_load": 0.6510792804894623
+    }
+  ],
+  "scope": "Original normalized six-mode conditional solver. Difference full-restricted is metric projection gap on numerical retained subspace; restricted-load is foregone opportunity relative to ideal unbounded current relaxation, not measured heat or attribution solely to current norm; load-useful is modeled internal loss. No new hardware or physical geometry selected.",
+  "current_budget_prior": {
+    "scope": "Separate prior normalized current-budget assay; no SI conversion; same fixture comparison limited to stated model",
+    "unclamped_l1": {
+      "ideal": 0.015108318854709016,
+      "useful": 1.2543382873362642e-14,
+      "ideal_current_reported": 1828123833257.8145
+    },
+    "unclamped_l1_l2": {
+      "ideal": 0.003017284196807823,
+      "useful": 1.1075845977155762e-14,
+      "ideal_current_reported": 139620720741.20645
+    },
+    "combined_feasible": 250,
+    "combined_cases": 576,
+    "combined_positive": 249
+  },
+  "other_lanes": {
+    "B": "Direct field response observed; signed local/area flux and terminal measurement remain unjoined; no numerical physical cap from normalized models",
+    "C": "Do not equate ideal port ceiling with actual circuit output, or instantaneous ideal matching with passive availability; evaluate independently observed terminal time series; null remains admissible",
+    "D": "Prior conditional W5 static attainment and W0/W1 exclusions remain scoped. W3/W4 not promoted; no cross-source summation. W6 independent physical funding absent."
+  },
+  "physical_useful_upper": null,
+  "physical_admission": false,
+  "execution": "Arithmetic on previously executed receipts and original source review; no new local numerical execution, raw data replay, CI or kernel; no new fixture family.",
+  "attribution": "Classical conjugate matching and quadratic projection prior art; existing DASHI source-access and native circuit owners reused; user source hypotheses separate; no JMD donor."
+}

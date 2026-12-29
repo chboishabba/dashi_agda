@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="640" viewBox="0 0 1100 640">
+<rect width="1100" height="640" fill="#f8fafc"/>
+<g font-family="DejaVu Sans,sans-serif" fill="#203348">
+<text x="42" y="45" font-size="29" font-weight="bold">Same endpoint, different histories</text>
+<text x="42" y="75" font-size="16">Two original coupled ternary channels. Residue 2 denotes −1; zero is an actual input.</text>
+<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#53677b"/></marker></defs>
+<rect x="40" y="103" width="1020" height="290" rx="12" fill="white" stroke="#cbd5e1"/>
+<text x="62" y="136" font-size="20" font-weight="bold">1. Follow the ordered path</text>
+<g fill="none" stroke="#53677b" stroke-width="2.5" marker-end="url(#arr)"><path d="M230 247L389 191"/><path d="M230 267L389 323"/><path d="M550 191L728 247"/><path d="M550 323L728 267"/><path d="M873 257H975"/></g>
+<g font-size="18" text-anchor="middle" font-weight="bold">
+<rect x="88" y="227" width="142" height="58" rx="9" fill="#e2e8f0"/><text x="159" y="262">(0, 0)</text>
+<rect x="390" y="162" width="160" height="58" rx="9" fill="#dcecf8" stroke="#28649a"/><text x="470" y="197">(0, 1)</text>
+<rect x="390" y="294" width="160" height="58" rx="9" fill="#f9e5d5" stroke="#a45424"/><text x="470" y="329">(1, 1)</text>
+<rect x="730" y="227" width="143" height="58" rx="9" fill="#dcece4" stroke="#26704e"/><text x="801" y="262">(0, 1)</text>
+</g>
+<g font-size="15" font-weight="bold"><text x="274" y="199" fill="#28649a">input 0</text><text x="606" y="201" fill="#28649a">input 0</text><text x="273" y="326" fill="#a45424">input +1</text><text x="607" y="325" fill="#a45424">input −1</text></g>
+<text x="64" y="376" font-size="15">Top: two zero inputs, even negative parity. Bottom: no zero inputs, odd negative parity.</text>
+<text x="924" y="240" font-size="12" text-anchor="middle">shared future</text>
+<rect x="40" y="410" width="1020" height="188" rx="12" fill="white" stroke="#cbd5e1"/>
+<text x="62" y="443" font-size="20" font-weight="bold">2. Share the continuation, retain the incoming paths</text>
+<text x="64" y="479" font-size="16">A terminal observer sees the same state. A history observer can reopen either incoming route.</text>
+<text x="64" y="510" font-size="16">The archive keeps original choice IDs, order, coverage residual and retired rows.</text>
+<text x="64" y="541" font-size="16">Zero and sign come from the typed source labels, not from an absent choice or a guessed sign.</text>
+<text x="64" y="574" font-size="15" font-weight="bold">One shared continuation computation ≠ one original history. The two paths are not identified.</text>
+<text x="42" y="623" font-size="13" fill="#53677b">§152 • Exact finite source illustration; not a universal machine-time lower bound.</text>
+</g></svg>

@@ -1,0 +1,53 @@
+{
+  "acquired_utc": "2026-11-26",
+  "sources": [
+    {
+      "local_file": "igrf13coeffs.txt",
+      "url": "https://www.ngdc.noaa.gov/IAGA/vmod/coeffs/igrf13coeffs.txt",
+      "sha256": "460b8d8beb9b4df84febe4f0b639f0dd54dccfe8ff0970616287b015fa721425",
+      "md5": "e2e6e323086bde2dd910bb87d2db8532"
+    },
+    {
+      "local_file": "igrf13.f",
+      "source_name": "igrf13.txt",
+      "url": "https://www.ngdc.noaa.gov/IAGA/vmod/igrf13.f",
+      "sha256": "3a3341b20c73e98ec7b8d473d325377e0562b8ed78da99f1bbf405acf1109de5"
+    },
+    {
+      "local_file": "Kp_ap_Ap_SN_F107_since_1932.txt",
+      "url": "https://kp.gfz.de/app/files/Kp_ap_Ap_SN_F107_since_1932.txt",
+      "sha256": "c45005b0a928bd9bf6d7715d8504135dd025721205734afc320f9825b50c6e31"
+    },
+    {
+      "local_file": "nrlmsise-00-cmake-master.zip",
+      "url": "https://github.com/tudat-team/nrlmsise-00-cmake/archive/refs/heads/master.zip",
+      "sha256": "660ea553cdde46e8dee05406059c5aad9791ea56bdaf0bef39c2227007e4efc5",
+      "contents": ["nrlmsise-00.c", "nrlmsise-00.h", "nrlmsise-00_data.c", "nrlmsise-00_test.c", "makefile"]
+    },
+    {
+      "local_file": "nrlmsise00-0.1.2.tar.gz",
+      "url": "https://pypi.org/project/nrlmsise00/0.1.2/",
+      "sha256": "db963744986f560e8270f83f9a627485c12e52b199fc4cf532e91984940114fb"
+    },
+    {
+      "local_file": "00_iri.tar",
+      "url": "https://irimodel.org/IRI-2016/00_iri.tar",
+      "sha256": "6bae7111314ae7e7820838b3e797d5c449988754f80345d508206bb10e94b70e"
+    },
+    {
+      "local_file": "00_ccir-ursi.tar",
+      "url": "https://irimodel.org/COMMON_FILES/00_ccir-ursi.tar",
+      "sha256": "b9eb15df7ca91c2cce9e5faebe4d4c4a8a70fe4ff0f42d20d776a7f9452ff8a1"
+    },
+    {
+      "local_file": "apf107.dat",
+      "url": "https://irimodel.org/indices/apf107.dat",
+      "sha256": "04b1eb88aed45a0729ca82391be81ddeef5c1084cdf03a020956de05a431f502"
+    },
+    {
+      "local_file": "ig_rz.dat",
+      "url": "https://irimodel.org/indices/ig_rz.dat",
+      "sha256": "0d296129b7f2b91e42f4bc82b9200dae0ce2324ebfd8fc4ee412d9a0ff390ca9"
+    }
+  ]
+}

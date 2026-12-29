@@ -1,0 +1,50 @@
+{
+  "sourceCommit": "22ef39c7eec638fbe1d75cc4cfafa4d6b53b0ac7",
+  "sourceBlob": "8226ff458f309d13c04b9c5f163ccb5769150030",
+  "execution": "exact JS function bodies in tool runtime",
+  "status": "PASS",
+  "stats": {
+    "php": [
+      {
+        "h": 2,
+        "n": 6,
+        "clauses": 9,
+        "lines": 21,
+        "work": 400
+      },
+      {
+        "h": 3,
+        "n": 12,
+        "clauses": 22,
+        "lines": 55,
+        "work": 1738
+      },
+      {
+        "h": 4,
+        "n": 20,
+        "clauses": 45,
+        "lines": 113,
+        "work": 5485
+      },
+      {
+        "h": 8,
+        "n": 72,
+        "clauses": 297,
+        "lines": 705,
+        "work": 112714
+      },
+      {
+        "h": 16,
+        "n": 272,
+        "clauses": 2193,
+        "lines": 4865,
+        "work": 2886270
+      }
+    ],
+    "cases": 15,
+    "negative": 8,
+    "fullBranch": 5,
+    "definitions": 3
+  },
+  "scope": "C56 explicit scoped line checker, restricted definitions, parity implication/resolution, CP, exact bridge, RUP using frozen M53; no new inference rule"
+}

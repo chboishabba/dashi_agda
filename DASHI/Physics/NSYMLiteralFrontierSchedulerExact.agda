@@ -7,7 +7,7 @@ open import Agda.Builtin.String using (String)
 
 import DASHI.Core.LiteralFrontierSchedulerExact as Literal
 import DASHI.Core.ProofSearchExperimentalParetoCrossPollinationExact as Cross
-import DASHI.Physics.Closure.NSTriadKNHighestAlphaFrontierRound285Exact as NS
+import DASHI.Physics.Closure.NSCriticalConeAristotleRouteHypergraph2026Exact as NS
 import DASHI.Physics.YangMills.BalabanPhysicalFrontierSearchHypergraphRound146Exact as YM146
 import DASHI.Physics.YangMills.BalabanFrontierRouteAdmissionRound147Exact as YM147
 

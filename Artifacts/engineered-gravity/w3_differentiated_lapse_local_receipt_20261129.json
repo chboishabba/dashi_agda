@@ -1,0 +1,61 @@
+{
+  "date": "2026-11-29",
+  "cut": "W3.3 original Euler + differentiated Einstein lapse",
+  "scope": "Local SymPy symbolic and source-equivalent NumPy/SciPy numerical execution; GitHub committed script replay in full checkout NOT executed",
+  "commands": [
+    "OPENBLAS_NUM_THREADS=1 timeout 90 python check_tov_differentiated_lapse_weld.py",
+    "OPENBLAS_NUM_THREADS=1 timeout 90 python check_tov_differentiated_lapse_profile.py"
+  ],
+  "checks": [
+    {
+      "name": "Euler pressure gauge cancellation and lapse constraint source",
+      "result": "PASS",
+      "details": [
+        "Ytt=Ytt0+Yt*(Nt/N)",
+        "partial_t pressure from original Euler independent of Nt/N",
+        "q_r from differentiated Einstein radial lapse constraint",
+        "vacuum boundary q_wall=0; nonvacuum negative control"
+      ],
+      "local_source_sha256": "de05fe3c3603e78243337d0ec983f9bafd9badb452a6c39368e1fe609aaaaae6"
+    },
+    {
+      "name": "nonlinear source-identical lapse profile",
+      "result": "PASS_SOURCE_EQUIVALENT",
+      "lambda": 0.1,
+      "speed": 0.02,
+      "grid": [
+        {
+          "n": 120,
+          "q_center": -0.00022804500937104112,
+          "q_mid": -0.0001842772444841381,
+          "max_derivative_residual": 3.3981240385479844e-7
+        },
+        {
+          "n": 240,
+          "q_center": -0.0002280628258619305,
+          "q_mid": -0.000184300164804428,
+          "max_derivative_residual": 8.751554511504949e-8
+        },
+        {
+          "n": 480,
+          "q_center": -0.00022806728005073223,
+          "q_mid": -0.00018430589488558236,
+          "max_derivative_residual": 2.2189753262521735e-8
+        }
+      ],
+      "source_pressure_gauge_difference": 2.710505431213761e-20,
+      "negative_speed_parity": "PASS n=240 at -0.02",
+      "local_source_sha256": "8d9122a7ee4848a6bf6faf65a185c93516dff086ea12d1a5bcf1018766b3ed69"
+    }
+  ],
+  "original_solver": "scripts/check_tov_nonlinear_einstein_euler_shooting.py updated with optional return_snapshot, source-equivalent local reconstruction; default execution unchanged",
+  "limits": {
+    "literal_committed_script_replay": false,
+    "full_proof_DAG_suite": false,
+    "full_native_F8": false,
+    "continuum_interval_evolution": false,
+    "physical_receiver": false,
+    "ci": false
+  },
+  "physical_obligations_open": 36
+}

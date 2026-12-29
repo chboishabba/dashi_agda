@@ -11,6 +11,11 @@ import DASHI.Physics.YangMills.YMClayLiteralWilsonP2ExpectationConvergenceExact 
 import DASHI.Physics.YangMills.YMClayLiteralWilsonP3SameOSCorrelationExact as P3
 import DASHI.Physics.YangMills.YMClayLiteralWilsonS2CanonicalProductPresentationExact as S2Product
 import DASHI.Physics.YangMills.YMClayLiteralWilsonS2SameAlgebraBoundExact as S2
+import DASHI.Physics.YangMills.YMClayRouteSBidiSharedMiddleExact as Bidi
+import DASHI.Physics.YangMills.YangMillsDirectSourceOSCompactSimpleH5Exact as H5
+import DASHI.Physics.YangMills.YangMillsClayLiteralTopDownConstructionExact as Top
+import DASHI.Physics.YangMills.YangMillsDirectSourceOSRationalContinuumH2Exact as H2Continuum
+import DASHI.Physics.YangMills.YangMillsDirectSourceOSSelectedWilsonH2Exact as H2
 
 ------------------------------------------------------------------------
 -- LITERAL WILSON ROUTE-S: EXACT THREE-PHYSICAL-INPUT BOUNDARY
@@ -38,19 +43,81 @@ import DASHI.Physics.YangMills.YMClayLiteralWilsonS2SameAlgebraBoundExact as S2
 -- the Lean theorem.  The three propositions remain explicit and fail-closed.
 ------------------------------------------------------------------------
 
-record LiteralWilsonRouteSPhysicalInputs : Set₁ where
+record LiteralWilsonRouteSPhysicalInputs : Set₃ where
   field
-    FiniteLiteralWilsonClustering : Set
+    FiniteLiteralWilsonClustering : Set₂
     finiteLiteralWilsonClustering : FiniteLiteralWilsonClustering
 
-    ThreeLiteralWilsonExpectationLimits : Set
+    ThreeLiteralWilsonExpectationLimits : Set₂
     threeLiteralWilsonExpectationLimits : ThreeLiteralWilsonExpectationLimits
 
-    SameOSCorrelationIsContinuumCovariance : Set
+    SameOSCorrelationIsContinuumCovariance : Set₂
     sameOSCorrelationIsContinuumCovariance :
       SameOSCorrelationIsContinuumCovariance
 
 open LiteralWilsonRouteSPhysicalInputs public
+
+------------------------------------------------------------------------
+-- Direct terminal consumer construction from the BIDI middle.
+------------------------------------------------------------------------
+
+-- The shared middle is the actual producer of the existing Route-S boundary:
+-- forward localization feeds P1, the shared tail feeds P2, and the backward
+-- transfer/spectrum witness feeds P3.  No proposition is retyped or weakened.
+routeSPhysicalInputsFromSharedMiddle :
+  ∀ {Carrier : Set₂}
+  (forward : Bidi.RouteSBidiForward Carrier) →
+  (backward : Bidi.RouteSBidiBackward Carrier) →
+  (middle : Bidi.RouteSBidiSharedMiddle forward backward) →
+  LiteralWilsonRouteSPhysicalInputs
+routeSPhysicalInputsFromSharedMiddle forward backward middle = record
+  { FiniteLiteralWilsonClustering =
+      Bidi.RouteSBidiSharedMiddle.uniformCMP116WilsonLocalization middle
+  ; finiteLiteralWilsonClustering =
+      Bidi.RouteSBidiSharedMiddle.uniformCMP116WilsonLocalizationWitness middle
+  ; ThreeLiteralWilsonExpectationLimits =
+      Bidi.RouteSBidiSharedMiddle.sameFamilyTail middle
+  ; threeLiteralWilsonExpectationLimits =
+      Bidi.RouteSBidiSharedMiddle.sameFamilyTailWitness middle
+  ; SameOSCorrelationIsContinuumCovariance =
+      Bidi.RouteSBidiSharedMiddle.transferSpectrumIdentification middle
+  ; sameOSCorrelationIsContinuumCovariance =
+      Bidi.RouteSBidiSharedMiddle.transferSpectrumIdentificationWitness middle
+  }
+
+routeSPhysicalInputsFromSharedMiddleCompilerLevel : ProofLevel
+routeSPhysicalInputsFromSharedMiddleCompilerLevel = machineChecked
+
+------------------------------------------------------------------------
+-- DIRECT H5 PACKAGE -> TERMINAL ROUTE-S CONSUMER
+------------------------------------------------------------------------
+
+-- This is the concrete terminal projection for the existing compact-simple
+-- H5 package.  The package already owns the H1/H2/H3 same-object fields; the
+-- BIDI middle above is therefore the only object passed to Route-S.  No
+-- physical proposition is weakened or re-selected here.
+routeSPhysicalInputsFromDirectSourcePackage :
+  ∀ {C S}
+    {Y : Top.LiteralYangMillsConstruction C S}
+    {continuum :
+      H2Continuum.RationalLiteralContinuumSameObjectBridge Y}
+    {G : Top.CompactSimpleGroup C} →
+  H5.LiteralGroupDirectSourcePackage Y continuum G →
+  LiteralWilsonRouteSPhysicalInputs
+routeSPhysicalInputsFromDirectSourcePackage package =
+  routeSPhysicalInputsFromSharedMiddle
+    (Bidi.routeSSameHForward
+      (H2.directSourceOSSelectedWilsonBidiWeld
+        (H5.h1h3 package)
+        (H5.h2SelectedWilson package)))
+    (Bidi.routeSSameHBackward
+      (H2.directSourceOSSelectedWilsonBidiWeld
+        (H5.h1h3 package)
+        (H5.h2SelectedWilson package)))
+    (H5.sameHPackageBidiMiddle package)
+
+routeSDirectSourcePackageCompilerLevel : ProofLevel
+routeSDirectSourcePackageCompilerLevel = machineChecked
 
 ------------------------------------------------------------------------
 -- Exact min-cut classification.

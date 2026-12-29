@@ -17,6 +17,8 @@ module DASHI.Mathematics.Complexity.ConcreteTapeStandardOneStepExact where
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import Agda.Builtin.List using (List; []; _∷_)
 open import Agda.Builtin.Maybe using (nothing; just)
+open import Data.Product using (proj₁; proj₂)
+open import Relation.Binary.PropositionalEquality using (cong; trans)
 
 import DASHI.Mathematics.Complexity.ConcreteTapeMachineLocalityExact as Local
 import DASHI.Mathematics.Complexity.ConcreteTapeWellFormedConfigurationExact as WF
@@ -38,8 +40,8 @@ plainSymbols WF.plainNil = []
 plainSymbols (WF.plainCons {symbol = symbol} rest) =
   symbol ∷ plainSymbols rest
 
-/-- Symbols lying strictly farther left than the immediate left neighbour,
-written nearest-head-first for the conventional split-tape model. -/
+-- Symbols lying strictly farther left than the immediate left neighbour,
+-- written nearest-head-first for the conventional split-tape model.
 farLeftSymbols :
   ∀ {State Symbol : Set}
     {cells : List (Local.TapeCell State Symbol)} →
@@ -126,8 +128,13 @@ standardApplyMatchedRuleExact interior matched
 ------------------------------------------------------------------------
 
 standardNext_of_fetch :
-  ∀ {machine row matched}
+  ∀ {machine row}
     (interior : Character.InteriorHeadConfiguration machine row) →
+  (matched : Interpreter.MatchedRule
+    machine
+    (Character.headState interior)
+    (Character.readSymbol interior)
+    (Local.rules machine)) →
   Interpreter.fetchConcreteRule
       machine
       (Character.headState interior)
@@ -137,9 +144,9 @@ standardNext_of_fetch :
       (Standard.standardControlOfConcrete machine)
       (standardBeforeOfInterior interior)
     ≡ just (standardAfterOfRule interior (Interpreter.rule matched))
-standardNext_of_fetch {machine} interior fetchEq
+standardNext_of_fetch {machine} interior matched fetchEq
     rewrite fetchEq =
-  congrJust (standardApplyMatchedRuleExact interior _)
+  congrJust (standardApplyMatchedRuleExact interior matched)
   where
     congrJust : ∀ {A : Set} {x y : A} → x ≡ y → just x ≡ just y
     congrJust refl = refl
@@ -177,11 +184,17 @@ wellFormedConcreteStepProjectsToStandardStep
     deterministic wellFormed
     with Agreement.firstMatchAgreesWithWellFormedStepRule
       deterministic wellFormed
-... | matched , fetchEq , ruleEq
-    rewrite ruleEq =
-  standardNext_of_fetch
-    (Character.wellFormedStepBeforeInterior wellFormed)
-    fetchEq
+... | agreement =
+  trans
+    (standardNext_of_fetch
+      (Character.wellFormedStepBeforeInterior wellFormed)
+      (proj₁ agreement)
+      (proj₁ (proj₂ agreement)))
+    (cong just
+      (cong
+        (standardAfterOfRule
+          (Character.wellFormedStepBeforeInterior wellFormed))
+        (proj₂ (proj₂ agreement))))
 
 ------------------------------------------------------------------------
 -- MAX-CUT STATUS

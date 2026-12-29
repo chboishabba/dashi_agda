@@ -1,0 +1,30 @@
+{
+  "sourceCommit": "01a13f4b179bc0ed251edeb85d4b6bad835b246d",
+  "scope": "Executed in local analysis container, SciPy 1.17.0 milp/HiGHS, OPENBLAS_NUM_THREADS=1, 15 second limit each, same generator fingerprints, no planted partition IDs. Committed code removes only temporary receipt file output. Wall-time incomparable to instrumented JS work. No proof of infeasibility from timeout.",
+  "results": [
+    {
+      "seed": 369,
+      "fingerprint": 1802515415,
+      "scipy": "1.17.0",
+      "time_limit": 15,
+      "elapsed_seconds": 15.048645461999996,
+      "solver_status": 1,
+      "message": "Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is None)",
+      "nodes": null,
+      "chosen": null,
+      "verified": false
+    },
+    {
+      "seed": 370,
+      "fingerprint": 2953556593,
+      "scipy": "1.17.0",
+      "time_limit": 15,
+      "elapsed_seconds": 15.008350788000001,
+      "solver_status": 1,
+      "message": "Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is None)",
+      "nodes": null,
+      "chosen": null,
+      "verified": false
+    }
+  ]
+}
