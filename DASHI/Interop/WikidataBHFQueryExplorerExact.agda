@@ -76,3 +76,46 @@ canonicalReceipt = wikidata-query-receipt
   "computed by browser export"
   true refl
 
+
+record ReviewArtifact : Set where
+  constructor review-artifact
+  field
+    artifactName : String
+    sourceBlobSha : String
+    rowCount : Nat
+    queryKind : String
+    policyName : String
+    everyRowProposalOnly : Bool
+    everyRowProposalOnlyIsTrue : everyRowProposalOnly ≡ true
+
+review5 : ReviewArtifact
+review5 = review-artifact
+  "wikidata-bhf-review-5.json"
+  "11e9c1f762e26edf10ea3e997c1281d48b2b8818"
+  100
+  "multi-parent P279 edge batch"
+  "residual bias"
+  true refl
+
+review6 : ReviewArtifact
+review6 = review-artifact
+  "wikidata-bhf-review-6.json"
+  "43286c6f580b40be7b1527ae2620764d9b98577d"
+  100
+  "P366 use edges without P279 parents"
+  "residual bias"
+  true refl
+
+record ReviewBatchManifest : Set where
+  constructor review-batch-manifest
+  field
+    firstBatch : ReviewArtifact
+    secondBatch : ReviewArtifact
+    browserReadsCommittedArtifacts : Bool
+    browserReadsCommittedArtifactsIsTrue : browserReadsCommittedArtifacts ≡ true
+    editsRemainDisabled : Bool
+    editsRemainDisabledIsFalse : editsRemainDisabled ≡ false
+
+canonicalReviewBatchManifest : ReviewBatchManifest
+canonicalReviewBatchManifest = review-batch-manifest
+  review5 review6 true refl false refl
