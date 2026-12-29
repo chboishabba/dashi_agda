@@ -79,7 +79,7 @@ The externality layer is structurally instantiated. The statistical layer is exh
 
 ## Primary-paper inferential extraction — current tranche
 
-The inferential surface now contains six primary-source extraction receipts, in addition to the earlier three source-specific procedural/model overrides:
+The inferential surface now contains seven primary-source extraction receipts, in addition to the earlier three source-specific procedural/model overrides:
 
 - empirical nudge (2023): exact independent-samples t, df, p, and comparison n values, located at Results and Discussion section 4.1;
 - satisfaction/enrolment/location (2024): Poisson beta coefficients, T, Wald chi-square, source star-coded p-bounds, N=165, and source-derived expected-enrolment transformations, located at pp.805-810, Tables 2, 4, 5 and 6;
@@ -101,7 +101,7 @@ The 93-row state ledger is complete, but full numerical ingestion is not. The re
 
 The inferential module now maps all 93 ledger rows to an explicit primary-ingestion state:
 
-- 6 rows have named source-located coordinate receipts;
+- 7 rows have named source-located coordinate receipts;
 - 35 rows are source-local numerical/statistical receipt rows, of which the six named receipts now carry exact primary-paper extraction;
 - 21 rows are reviewed as non-inferential at the current source surface;
 - 31 rows remain abstract-only;
