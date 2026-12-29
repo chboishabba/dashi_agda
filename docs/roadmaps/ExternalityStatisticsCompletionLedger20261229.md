@@ -95,3 +95,20 @@ The two unidentified CV-only under-review rows remain unresolved: the supplied C
 ## Remaining primary-source work
 
 The 93-row state ledger is complete, but full numerical ingestion is not. The remaining task is to inspect the other source-specific primary papers and record, where present, the same coordinates and locators. Conceptual, framework, presentation, resource and qualitative sources will receive explicit non-applicable or descriptive receipts rather than fabricated inferential values. Promotion relations remain deferred.
+
+
+## Exhaustive primary-ingestion coverage
+
+The inferential module now maps all 93 ledger rows to an explicit primary-ingestion state:
+
+- 6 rows have named source-located coordinate receipts;
+- 35 rows are source-local numerical/statistical receipt rows, of which the six named receipts now carry exact primary-paper extraction;
+- 21 rows are reviewed as non-inferential at the current source surface;
+- 31 rows remain abstract-only;
+- 6 rows remain review-stage unresolved.
+
+This is exhaustive coverage of the corpus object, not a claim that every primary full text was available. The primaryFullTextInferentialValuesFullyIngested flag therefore remains false. The formal distinction is:
+
+primary-ingestion-state coverage does not equal primary-full-text coordinate coverage.
+
+No unavailable value is converted into zero, not applicable, or a promotion claim.
