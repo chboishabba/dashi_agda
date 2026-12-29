@@ -14,6 +14,7 @@ data StatisticKind : Set where
   presentationAttendance : StatisticKind
   modelRecordCount : StatisticKind
   modelPerformanceMetric : StatisticKind
+  contextualCount : StatisticKind
 
 record KnownStatistic : Set₁ where
   constructor known-statistic
@@ -144,6 +145,69 @@ engagementFatigueEducators10 = known-statistic
   "Maloney et al. 2023, Abstract/Method, p. 3"
   "Situated educator sample; not representative of all educators or evidence of causal fatigue effects."
 
+conceptualFrameworkParticipants892 : KnownStatistic
+conceptualFrameworkParticipants892 = known-statistic
+  "oef-conceptual-framework-2022"
+  participantSample
+  892
+  "students across three intervention courses"
+  "Brown et al. 2022, research project methodology; conceptual-framework article"
+  "Project participant denominator reported in the source reconstruction; the framework itself is not an independently tested effect estimate."
+
+conceptualFrameworkSurveyEDE18 : KnownStatistic
+conceptualFrameworkSurveyEDE18 = known-statistic
+  "oef-conceptual-framework-2022"
+  participantSample
+  18
+  "EDE survey respondents"
+  "Brown et al. 2022, project survey data"
+  "Course-specific voluntary survey count; not the full project participant denominator."
+
+conceptualFrameworkSurveyNUR129 : KnownStatistic
+conceptualFrameworkSurveyNUR129 = known-statistic
+  "oef-conceptual-framework-2022"
+  participantSample
+  129
+  "NUR survey respondents"
+  "Brown et al. 2022, project survey data"
+  "Course-specific voluntary survey count; not the full project participant denominator."
+
+conceptualFrameworkSurveyURP12 : KnownStatistic
+conceptualFrameworkSurveyURP12 = known-statistic
+  "oef-conceptual-framework-2022"
+  participantSample
+  12
+  "URP survey respondents"
+  "Brown et al. 2022, project survey data"
+  "Course-specific voluntary survey count; not the full project participant denominator."
+
+nudgeProtocolCourses19 : KnownStatistic
+nudgeProtocolCourses19 = known-statistic
+  "nudge-protocol-2023"
+  contextualCount
+  19
+  "courses in the staged intervention protocol"
+  "Brown et al. 2023, protocol article; methodology summary"
+  "Course count, not participant n; the participant denominator remains pending full-text/results extraction."
+
+nudgeProtocolDisciplines6 : KnownStatistic
+nudgeProtocolDisciplines6 = known-statistic
+  "nudge-protocol-2023"
+  contextualCount
+  6
+  "disciplines represented in the staged intervention"
+  "Brown et al. 2023, protocol article; methodology summary"
+  "Discipline count, not participant n or an effectiveness estimate."
+
+onlineStrategiesInstructors115 : KnownStatistic
+onlineStrategiesInstructors115 = known-statistic
+  "online-strategies-instructors-2026"
+  participantSample
+  115
+  "international online instructors and learning designers"
+  "Brown et al. 2026, Abstract and Methods"
+  "Survey sample for mapping strategy use; the paper does not evaluate causal effectiveness of individual strategies."
+
 knownStatistics : List KnownStatistic
 knownStatistics =
   onlineSupport584 ∷ parentalFear24 ∷ advocacyAllyship10
@@ -152,13 +216,17 @@ knownStatistics =
   ∷ nudgeEffectivenessNoNudge109 ∷ nudgeEffectivenessNudged116
   ∷ studentPerceptionsSurvey611 ∷ studentPerceptionsInterviews17
   ∷ engagementFatigueStudents18 ∷ engagementFatigueEducators10
+  ∷ conceptualFrameworkParticipants892
+  ∷ conceptualFrameworkSurveyEDE18 ∷ conceptualFrameworkSurveyNUR129 ∷ conceptualFrameworkSurveyURP12
+  ∷ nudgeProtocolCourses19 ∷ nudgeProtocolDisciplines6
+  ∷ onlineStrategiesInstructors115
   ∷ []
 
 knownStatisticCount : Nat
-knownStatisticCount = 13
+knownStatisticCount = 20
 
-knownStatisticCountIsThirteen : knownStatisticCount ≡ 13
-knownStatisticCountIsThirteen = refl
+knownStatisticCountIsTwenty : knownStatisticCount ≡ 20
+knownStatisticCountIsTwenty = refl
 
 sourceStatisticsFullyIngested : Bool
 sourceStatisticsFullyIngested = false
@@ -175,4 +243,4 @@ aliceCorpusSourceCountIs87 = refl
 
 statisticsBoundary : String
 statisticsBoundary =
-  "Thirteen explicit numerical/model/reach receipts are now present in the repository after checking four additional empirical papers. This is not a count of papers with statistics; no missing values, effects, intervals, p-values, denominators or model parameters are inferred for the remaining corpus."
+  "Twenty explicit numerical/model/reach/context receipts are now present in the repository after checking four additional empirical papers. This is not a count of papers with statistics; no missing values, effects, intervals, p-values, denominators or model parameters are inferred for the remaining corpus."
