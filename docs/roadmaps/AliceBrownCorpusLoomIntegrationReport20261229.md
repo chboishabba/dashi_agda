@@ -25,7 +25,7 @@ N_{mathrm{underReview}}=8,qquad
 N_{mathrm{presentations}}=12.
 ]
 
-The repeated 2018 presentation entry is represented once. The CV’s “key recent highlights” wording means that the twelve records should not yet be described as the complete lifetime presentation inventory.
+The repeated 2018 presentation entry is represented once. The CV’s “key recent highlights” wording means that the twelve records should not yet be described as the complete lifetime presentation inventory. Two named under-review entries are possible versions of already-listed outputs and remain version-gated.
 
 ## Promotion crosswalk
 
