@@ -385,6 +385,25 @@ physicalBuiltStructure = node "built structure" rigidPhysicalProfile
 religiousSiteRole : OntoCleanNode
 religiousSiteRole = node "religious site / role candidate" antiRigidRoleProfile
 
+-- The source record attributes the metaproperty vocabulary to Guarino and
+-- Welty; the following two applications are bounded DASHI annotations of
+-- the pilot concepts, not claims that the paper mentions these Q-items.
+physicalBuiltStructureModal : ModalAnnotatedNode
+physicalBuiltStructureModal =
+  modal-annotated-node
+    physicalBuiltStructure
+    canonicalKindProfileEvidence
+    refl
+    "Guarino-Welty OntoClean vocabulary applied to the bounded built-structure fixture"
+
+religiousSiteRoleModal : ModalAnnotatedNode
+religiousSiteRoleModal =
+  modal-annotated-node
+    religiousSiteRole
+    canonicalRoleProfileEvidence
+    refl
+    "Guarino-Welty anti-rigid role vocabulary applied to the bounded role fixture"
+
 pilotObservedEdge : ObservedSubsumption
   physicalBuiltStructure religiousSiteRole
 pilotObservedEdge = observed-subsumption "bounded P279 pilot edge"
@@ -398,7 +417,7 @@ pilotCoordinate = bhf-coordinate constitution agencyHistory roleFrame
 
 pilotWeld : SameObjectWeld
 pilotWeld = transportAnnotatedNode
-  physicalBuiltStructure pilotCoordinate
+  physicalBuiltStructureModal pilotCoordinate
   "P279 candidate; retain source and residual"
   "reopen role/frame if needed"
 
