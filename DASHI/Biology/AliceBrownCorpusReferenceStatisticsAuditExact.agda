@@ -109,6 +109,21 @@ inferentialSurfaceOwner = Inferential.allInferentialSurfaces
 inferentialSurfaceOwnerCount : Nat
 inferentialSurfaceOwnerCount = Inferential.inferentialSurfaceCount
 
+
+primaryInferentialReceiptsOwner : List Inferential.PrimaryInferentialReceipt
+primaryInferentialReceiptsOwner = Inferential.primaryInferentialReceipts
+
+primaryInferentialReceiptOwnerCount : Nat
+primaryInferentialReceiptOwnerCount = Inferential.primaryInferentialReceiptCount
+
+primaryInferentialReceiptOwnerCountIsSix :
+  primaryInferentialReceiptOwnerCount ≡ 6
+primaryInferentialReceiptOwnerCountIsSix = refl
+
+primaryInferentialFullIngestionBoundary : Bool
+primaryInferentialFullIngestionBoundary =
+  Inferential.primaryFullTextInferentialValuesFullyIngested
+
 bibliographicReconciliationOwner : List Bibliography.ReconciliationReceipt
 bibliographicReconciliationOwner = Bibliography.underReviewReconciliations
 
