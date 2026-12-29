@@ -265,6 +265,8 @@ import DASHI.Core.OddGrassmannLaneCore
 import DASHI.Core.ParityLaneOperatorCore
 import DASHI.Core.ParityLaneEigenOperatorCore
 import DASHI.Core.Prelude
+import DASHI.Core.SynthesisAndWeldExact
+import DASHI.Interop.WikidataBHFQueryExplorerExact
 import DASHI.Visual.ColourPerceptionDASHI
 import DASHI.Visual.RepositoryEvolutionEverything
 import DASHI.Physics.Closure.BothwellYe2022MillimetreRedshiftReceipt
@@ -295,3 +297,9 @@ import DASHI.Physics.YangMills.YMClayE1D1D2N1SourceNativeMaxCutExact
 import DASHI.Physics.YangMills.BalabanLiteralWilsonRenormalizedD1ClosureExact
 import DASHI.Physics.YangMills.BalabanLiteralWilsonTypedD1BridgeExact
 import DASHI.Physics.YangMills.YMClayN1FourPointCumulantNoncollapseExact
+
+
+-- OntoClean modal semantics, geometric correspondence, and prior-art weld.
+import DASHI.Interop.OntoCleanModalSemanticsFullClosureExact
+import DASHI.Interop.OntoCleanBHFGeometricCorrespondenceExact
+import DASHI.Interop.OntoCleanPriorArtIntegrationExact

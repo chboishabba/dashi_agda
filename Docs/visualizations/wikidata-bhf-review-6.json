@@ -1,0 +1,5016 @@
+{
+  "endpoint": "https://query-next.wikidata.org/sparql",
+  "query": "SELECT ?class ?classLabel ?use ?useLabel WHERE {\n  ?class wdt:P366 ?use .\n  FILTER NOT EXISTS { ?class wdt:P279 ?parent . }\n  SERVICE wikibase:label {\n    bd:serviceParam wikibase:language \"en\".\n  }\n}\nLIMIT 100\n",
+  "policy": "residual",
+  "rows": [
+    {
+      "item": "L1562117-F2",
+      "itemLabel": "L1562117-F2",
+      "prop": "P366",
+      "value": "Q103808",
+      "valueLabel": "loanword",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L1562117-F2 P366 Q103808"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L1562115-S1",
+      "itemLabel": "L1562115-S1",
+      "prop": "P366",
+      "value": "Q103808",
+      "valueLabel": "loanword",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L1562115-S1 P366 Q103808"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L1529307-F1",
+      "itemLabel": "L1529307-F1",
+      "prop": "P366",
+      "value": "Q10673859",
+      "valueLabel": "sweeping",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L1529307-F1 P366 Q10673859"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L1369777-S1",
+      "itemLabel": "L1369777-S1",
+      "prop": "P366",
+      "value": "Q1073121",
+      "valueLabel": "heart rate",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L1369777-S1 P366 Q1073121"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L1136695",
+      "itemLabel": "L1136695",
+      "prop": "P366",
+      "value": "Q1084",
+      "valueLabel": "noun",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L1136695 P366 Q1084"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L1375688-S1",
+      "itemLabel": "L1375688-S1",
+      "prop": "P366",
+      "value": "Q11451",
+      "valueLabel": "agriculture",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L1375688-S1 P366 Q11451"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L1370163-S1",
+      "itemLabel": "L1370163-S1",
+      "prop": "P366",
+      "value": "Q11460",
+      "valueLabel": "clothing",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L1370163-S1 P366 Q11460"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L1132868",
+      "itemLabel": "L1132868",
+      "prop": "P366",
+      "value": "Q1148747",
+      "valueLabel": "payment",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L1132868 P366 Q1148747"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L1160034",
+      "itemLabel": "L1160034",
+      "prop": "P366",
+      "value": "Q122827068",
+      "valueLabel": "Q122827068",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L1160034 P366 Q122827068"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L616984",
+      "itemLabel": "L616984",
+      "prop": "P366",
+      "value": "Q124794",
+      "valueLabel": "taste",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L616984 P366 Q124794"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L1370108-S1",
+      "itemLabel": "L1370108-S1",
+      "prop": "P366",
+      "value": "Q12684",
+      "valueLabel": "fashion",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L1370108-S1 P366 Q12684"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L1369413-S1",
+      "itemLabel": "L1369413-S1",
+      "prop": "P366",
+      "value": "Q12773274",
+      "valueLabel": "cleaning",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L1369413-S1 P366 Q12773274"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L1369812-S1",
+      "itemLabel": "L1369812-S1",
+      "prop": "P366",
+      "value": "Q12953686",
+      "valueLabel": "Mahali",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L1369812-S1 P366 Q12953686"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L1365080-S1",
+      "itemLabel": "L1365080-S1",
+      "prop": "P366",
+      "value": "Q12953686",
+      "valueLabel": "Mahali",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L1365080-S1 P366 Q12953686"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L1819932",
+      "itemLabel": "L1819932",
+      "prop": "P366",
+      "value": "Q13134146",
+      "valueLabel": "storage room",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L1819932 P366 Q13134146"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L1369177-S1",
+      "itemLabel": "L1369177-S1",
+      "prop": "P366",
+      "value": "Q132241",
+      "valueLabel": "festival",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L1369177-S1 P366 Q132241"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L725314",
+      "itemLabel": "L725314",
+      "prop": "P366",
+      "value": "Q13378080",
+      "valueLabel": "nurse education",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L725314 P366 Q13378080"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L1369549-S1",
+      "itemLabel": "L1369549-S1",
+      "prop": "P366",
+      "value": "Q1367353",
+      "valueLabel": "comfort",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L1369549-S1 P366 Q1367353"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L1375312-S1",
+      "itemLabel": "L1375312-S1",
+      "prop": "P366",
+      "value": "Q1402889",
+      "valueLabel": "agriculture",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L1375312-S1 P366 Q1402889"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L2110",
+      "itemLabel": "L2110",
+      "prop": "P366",
+      "value": "Q1478451",
+      "valueLabel": "negation",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L2110 P366 Q1478451"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L1365295-S1",
+      "itemLabel": "L1365295-S1",
+      "prop": "P366",
+      "value": "Q14820887",
+      "valueLabel": "eating behavior",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L1365295-S1 P366 Q14820887"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L1375688-S1",
+      "itemLabel": "L1375688-S1",
+      "prop": "P366",
+      "value": "Q1651044",
+      "valueLabel": "shaping process",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L1375688-S1 P366 Q1651044"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L1370096-S1",
+      "itemLabel": "L1370096-S1",
+      "prop": "P366",
+      "value": "Q1778821",
+      "valueLabel": "cuisine",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L1370096-S1 P366 Q1778821"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L1369865-S1",
+      "itemLabel": "L1369865-S1",
+      "prop": "P366",
+      "value": "Q182940",
+      "valueLabel": "dessert",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L1369865-S1 P366 Q182940"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L1370361-S1",
+      "itemLabel": "L1370361-S1",
+      "prop": "P366",
+      "value": "Q196751",
+      "valueLabel": "cutting",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L1370361-S1 P366 Q196751"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L1375653-S1",
+      "itemLabel": "L1375653-S1",
+      "prop": "P366",
+      "value": "Q196751",
+      "valueLabel": "cutting",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L1375653-S1 P366 Q196751"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L732806",
+      "itemLabel": "L732806",
+      "prop": "P366",
+      "value": "Q20001315",
+      "valueLabel": "Art and Craft",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L732806 P366 Q20001315"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L725098",
+      "itemLabel": "L725098",
+      "prop": "P366",
+      "value": "Q200538",
+      "valueLabel": "party",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L725098 P366 Q200538"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L1582247-S1",
+      "itemLabel": "L1582247-S1",
+      "prop": "P366",
+      "value": "Q210272",
+      "valueLabel": "cultural heritage",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L1582247-S1 P366 Q210272"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L1370434-S1",
+      "itemLabel": "L1370434-S1",
+      "prop": "P366",
+      "value": "Q213449",
+      "valueLabel": "eating",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L1370434-S1 P366 Q213449"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L1375682-S1",
+      "itemLabel": "L1375682-S1",
+      "prop": "P366",
+      "value": "Q213449",
+      "valueLabel": "eating",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L1375682-S1 P366 Q213449"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L1375770-S1",
+      "itemLabel": "L1375770-S1",
+      "prop": "P366",
+      "value": "Q213449",
+      "valueLabel": "eating",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L1375770-S1 P366 Q213449"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L1375189-S1",
+      "itemLabel": "L1375189-S1",
+      "prop": "P366",
+      "value": "Q213449",
+      "valueLabel": "eating",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L1375189-S1 P366 Q213449"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L1375180-S1",
+      "itemLabel": "L1375180-S1",
+      "prop": "P366",
+      "value": "Q213449",
+      "valueLabel": "eating",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L1375180-S1 P366 Q213449"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L1371065-S1",
+      "itemLabel": "L1371065-S1",
+      "prop": "P366",
+      "value": "Q213449",
+      "valueLabel": "eating",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L1371065-S1 P366 Q213449"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L1821400",
+      "itemLabel": "L1821400",
+      "prop": "P366",
+      "value": "Q213449",
+      "valueLabel": "eating",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L1821400 P366 Q213449"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L1371040-S1",
+      "itemLabel": "L1371040-S1",
+      "prop": "P366",
+      "value": "Q213449",
+      "valueLabel": "eating",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L1371040-S1 P366 Q213449"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L1369457-S1",
+      "itemLabel": "L1369457-S1",
+      "prop": "P366",
+      "value": "Q2138622",
+      "valueLabel": "nutrition",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L1369457-S1 P366 Q2138622"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L1369452-S1",
+      "itemLabel": "L1369452-S1",
+      "prop": "P366",
+      "value": "Q2138622",
+      "valueLabel": "nutrition",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L1369452-S1 P366 Q2138622"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L1524591-S1",
+      "itemLabel": "L1524591-S1",
+      "prop": "P366",
+      "value": "Q231043",
+      "valueLabel": "consent",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L1524591-S1 P366 Q231043"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L732806",
+      "itemLabel": "L732806",
+      "prop": "P366",
+      "value": "Q2366864",
+      "valueLabel": "cooking pot",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L732806 P366 Q2366864"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L1365293-S1",
+      "itemLabel": "L1365293-S1",
+      "prop": "P366",
+      "value": "Q2736",
+      "valueLabel": "association football",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L1365293-S1 P366 Q2736"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L1524591-S1",
+      "itemLabel": "L1524591-S1",
+      "prop": "P366",
+      "value": "Q2824657",
+      "valueLabel": "admiration",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L1524591-S1 P366 Q2824657"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L1365080-S1",
+      "itemLabel": "L1365080-S1",
+      "prop": "P366",
+      "value": "Q315",
+      "valueLabel": "language",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L1365080-S1 P366 Q315"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L1371037-S1",
+      "itemLabel": "L1371037-S1",
+      "prop": "P366",
+      "value": "Q32489",
+      "valueLabel": "knife",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L1371037-S1 P366 Q32489"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L1130800-S1",
+      "itemLabel": "L1130800-S1",
+      "prop": "P366",
+      "value": "Q3305941",
+      "valueLabel": "save",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L1130800-S1 P366 Q3305941"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L651835",
+      "itemLabel": "L651835",
+      "prop": "P366",
+      "value": "Q37129240",
+      "valueLabel": "Cutting",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L651835 P366 Q37129240"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L1370314-S1",
+      "itemLabel": "L1370314-S1",
+      "prop": "P366",
+      "value": "Q381155",
+      "valueLabel": "sieve",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L1370314-S1 P366 Q381155"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L1369578-S1",
+      "itemLabel": "L1369578-S1",
+      "prop": "P366",
+      "value": "Q385378",
+      "valueLabel": "construction",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L1369578-S1 P366 Q385378"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L1413058-S1",
+      "itemLabel": "L1413058-S1",
+      "prop": "P366",
+      "value": "Q38695",
+      "valueLabel": "cooking",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L1413058-S1 P366 Q38695"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L1370927-S1",
+      "itemLabel": "L1370927-S1",
+      "prop": "P366",
+      "value": "Q38695",
+      "valueLabel": "cooking",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L1370927-S1 P366 Q38695"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L1370379-S1",
+      "itemLabel": "L1370379-S1",
+      "prop": "P366",
+      "value": "Q38695",
+      "valueLabel": "cooking",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L1370379-S1 P366 Q38695"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L1370323-S1",
+      "itemLabel": "L1370323-S1",
+      "prop": "P366",
+      "value": "Q38695",
+      "valueLabel": "cooking",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L1370323-S1 P366 Q38695"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L1371065-S1",
+      "itemLabel": "L1371065-S1",
+      "prop": "P366",
+      "value": "Q38695",
+      "valueLabel": "cooking",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L1371065-S1 P366 Q38695"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L1369614-S1",
+      "itemLabel": "L1369614-S1",
+      "prop": "P366",
+      "value": "Q38695",
+      "valueLabel": "cooking",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L1369614-S1 P366 Q38695"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L1371608-S1",
+      "itemLabel": "L1371608-S1",
+      "prop": "P366",
+      "value": "Q38695",
+      "valueLabel": "cooking",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L1371608-S1 P366 Q38695"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L1370330-S1",
+      "itemLabel": "L1370330-S1",
+      "prop": "P366",
+      "value": "Q38695",
+      "valueLabel": "cooking",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L1370330-S1 P366 Q38695"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L1375558-S1",
+      "itemLabel": "L1375558-S1",
+      "prop": "P366",
+      "value": "Q38695",
+      "valueLabel": "cooking",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L1375558-S1 P366 Q38695"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L1375153-S1",
+      "itemLabel": "L1375153-S1",
+      "prop": "P366",
+      "value": "Q38695",
+      "valueLabel": "cooking",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L1375153-S1 P366 Q38695"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L1370196-S1",
+      "itemLabel": "L1370196-S1",
+      "prop": "P366",
+      "value": "Q38695",
+      "valueLabel": "cooking",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L1370196-S1 P366 Q38695"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L46276-S1",
+      "itemLabel": "L46276-S1",
+      "prop": "P366",
+      "value": "Q4",
+      "valueLabel": "death",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L46276-S1 P366 Q4"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L1129313-S4",
+      "itemLabel": "L1129313-S4",
+      "prop": "P366",
+      "value": "Q4080918",
+      "valueLabel": "impersonal sentence",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L1129313-S4 P366 Q4080918"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L1370096-S1",
+      "itemLabel": "L1370096-S1",
+      "prop": "P366",
+      "value": "Q4173974",
+      "valueLabel": "flavoring",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L1370096-S1 P366 Q4173974"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L1369373-S1",
+      "itemLabel": "L1369373-S1",
+      "prop": "P366",
+      "value": "Q420",
+      "valueLabel": "biology",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L1369373-S1 P366 Q420"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L35183-S1",
+      "itemLabel": "L35183-S1",
+      "prop": "P366",
+      "value": "Q43747",
+      "valueLabel": "Internet slang",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L35183-S1 P366 Q43747"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L47046-S3",
+      "itemLabel": "L47046-S3",
+      "prop": "P366",
+      "value": "Q43747",
+      "valueLabel": "Internet slang",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L47046-S3 P366 Q43747"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L1370108-S1",
+      "itemLabel": "L1370108-S1",
+      "prop": "P366",
+      "value": "Q44539",
+      "valueLabel": "temple",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L1370108-S1 P366 Q44539"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L1375110-S1",
+      "itemLabel": "L1375110-S1",
+      "prop": "P366",
+      "value": "Q47273",
+      "valueLabel": "central nervous system",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L1375110-S1 P366 Q47273"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L1422132-S1",
+      "itemLabel": "L1422132-S1",
+      "prop": "P366",
+      "value": "Q473746",
+      "valueLabel": "subjunctive",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L1422132-S1 P366 Q473746"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L1422132-S2",
+      "itemLabel": "L1422132-S2",
+      "prop": "P366",
+      "value": "Q4810386",
+      "valueLabel": "assumptive",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L1422132-S2 P366 Q4810386"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L1370108-S1",
+      "itemLabel": "L1370108-S1",
+      "prop": "P366",
+      "value": "Q49836",
+      "valueLabel": "wedding",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L1370108-S1 P366 Q49836"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L6310",
+      "itemLabel": "L6310",
+      "prop": "P366",
+      "value": "Q52431970",
+      "valueLabel": "third-person feminine singular",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L6310 P366 Q52431970"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L1132881",
+      "itemLabel": "L1132881",
+      "prop": "P366",
+      "value": "Q55237120",
+      "valueLabel": "Q55237120",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L1132881 P366 Q55237120"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L124595-S1",
+      "itemLabel": "L124595-S1",
+      "prop": "P366",
+      "value": "Q56312399",
+      "valueLabel": "vocative expression",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L124595-S1 P366 Q56312399"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L19340-F1",
+      "itemLabel": "L19340-F1",
+      "prop": "P366",
+      "value": "Q56598130",
+      "valueLabel": "general-purpose",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L19340-F1 P366 Q56598130"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L19340-F2",
+      "itemLabel": "L19340-F2",
+      "prop": "P366",
+      "value": "Q56598132",
+      "valueLabel": "limited use",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L19340-F2 P366 Q56598132"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L1375595-S1",
+      "itemLabel": "L1375595-S1",
+      "prop": "P366",
+      "value": "Q64617960",
+      "valueLabel": "knotting",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L1375595-S1 P366 Q64617960"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L1795005",
+      "itemLabel": "L1795005",
+      "prop": "P366",
+      "value": "Q6537379",
+      "valueLabel": "walking",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L1795005 P366 Q6537379"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L1371380-S1",
+      "itemLabel": "L1371380-S1",
+      "prop": "P366",
+      "value": "Q666242",
+      "valueLabel": "flatbread",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L1371380-S1 P366 Q666242"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L1371050-S1",
+      "itemLabel": "L1371050-S1",
+      "prop": "P366",
+      "value": "Q67580447",
+      "valueLabel": "olfactory perception",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L1371050-S1 P366 Q67580447"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L1371380-S1",
+      "itemLabel": "L1371380-S1",
+      "prop": "P366",
+      "value": "Q752006",
+      "valueLabel": "chapati",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L1371380-S1 P366 Q752006"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L1422132-S3",
+      "itemLabel": "L1422132-S3",
+      "prop": "P366",
+      "value": "Q775842",
+      "valueLabel": "desire",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L1422132-S3 P366 Q775842"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L1365080-S1",
+      "itemLabel": "L1365080-S1",
+      "prop": "P366",
+      "value": "Q8091",
+      "valueLabel": "grammar",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L1365080-S1 P366 Q8091"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L725314",
+      "itemLabel": "L725314",
+      "prop": "P366",
+      "value": "Q813966",
+      "valueLabel": "public toilet",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L725314 P366 Q813966"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L1310744-S1",
+      "itemLabel": "L1310744-S1",
+      "prop": "P366",
+      "value": "Q8242",
+      "valueLabel": "literature",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L1310744-S1 P366 Q8242"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L1369777-S1",
+      "itemLabel": "L1369777-S1",
+      "prop": "P366",
+      "value": "Q82642",
+      "valueLabel": "blood pressure",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L1369777-S1 P366 Q82642"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L1369561-S1",
+      "itemLabel": "L1369561-S1",
+      "prop": "P366",
+      "value": "Q827742",
+      "valueLabel": "mastication",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L1369561-S1 P366 Q827742"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L1369441-S1",
+      "itemLabel": "L1369441-S1",
+      "prop": "P366",
+      "value": "Q827742",
+      "valueLabel": "mastication",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L1369441-S1 P366 Q827742"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L1369560-S1",
+      "itemLabel": "L1369560-S1",
+      "prop": "P366",
+      "value": "Q827742",
+      "valueLabel": "mastication",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L1369560-S1 P366 Q827742"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L1370183-S1",
+      "itemLabel": "L1370183-S1",
+      "prop": "P366",
+      "value": "Q827742",
+      "valueLabel": "mastication",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L1370183-S1 P366 Q827742"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L1369122-S1",
+      "itemLabel": "L1369122-S1",
+      "prop": "P366",
+      "value": "Q876776",
+      "valueLabel": "drinking",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L1369122-S1 P366 Q876776"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L1369804-S1",
+      "itemLabel": "L1369804-S1",
+      "prop": "P366",
+      "value": "Q876776",
+      "valueLabel": "drinking",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L1369804-S1 P366 Q876776"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L1365290-S1",
+      "itemLabel": "L1365290-S1",
+      "prop": "P366",
+      "value": "Q9158768",
+      "valueLabel": "storage",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L1365290-S1 P366 Q9158768"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L1412982-S1",
+      "itemLabel": "L1412982-S1",
+      "prop": "P366",
+      "value": "Q9158768",
+      "valueLabel": "storage",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L1412982-S1 P366 Q9158768"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L1375558-S1",
+      "itemLabel": "L1375558-S1",
+      "prop": "P366",
+      "value": "Q9158768",
+      "valueLabel": "storage",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L1375558-S1 P366 Q9158768"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L1371608-S1",
+      "itemLabel": "L1371608-S1",
+      "prop": "P366",
+      "value": "Q9158768",
+      "valueLabel": "storage",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L1371608-S1 P366 Q9158768"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L1370175-S1",
+      "itemLabel": "L1370175-S1",
+      "prop": "P366",
+      "value": "Q9158768",
+      "valueLabel": "storage",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L1370175-S1 P366 Q9158768"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L1369450-S1",
+      "itemLabel": "L1369450-S1",
+      "prop": "P366",
+      "value": "Q945237",
+      "valueLabel": "Hindu wedding",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L1369450-S1 P366 Q945237"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L1371050-S1",
+      "itemLabel": "L1371050-S1",
+      "prop": "P366",
+      "value": "Q9530",
+      "valueLabel": "breathing",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L1371050-S1 P366 Q9530"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L1370312-S1",
+      "itemLabel": "L1370312-S1",
+      "prop": "P366",
+      "value": "Q961751",
+      "valueLabel": "winnowing",
+      "slot": "F",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-6.json",
+          "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P366",
+          "statement": "L1370312-S1 P366 Q961751"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    }
+  ],
+  "schema": "dashi.wikidata.ontoclean-bhf.v2",
+  "evidenceModel": {
+    "claimEvidenceBasis": "sourceEvidence",
+    "profileEvidenceBasis": "annotationRequired",
+    "slotEvidenceBasis": "labelHeuristic only for existing B/H/F label heuristic; otherwise annotationRequired",
+    "receiptFile": "wikidata-bhf-review-6.json",
+    "receiptBlobSha": "43286c6f580b40be7b1527ae2620764d9b98577d",
+    "note": "The QLever receipt evidences the returned Wikidata statement. It does not by itself establish OntoClean metaproperties."
+  }
+}

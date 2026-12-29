@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DASHI Resident Loop / x369 Explorer</title>
+<style>
+:root{--bg:#070b14;--panel:#101a2b;--inner:#08111f;--line:#29405d;--text:#edf5ff;--muted:#9aabc2;--cyan:#67e8f9;--green:#6ee7b7;--amber:#fcd34d;--rose:#fda4af;--violet:#c4b5fd}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0,#142c4b,#070b14 44%);color:var(--text);font:14px Inter,system-ui,sans-serif}.wrap{max-width:1500px;margin:auto;padding:18px}.grid{display:grid;gap:12px}.top{grid-template-columns:1.2fr .8fr}.main{grid-template-columns:1.2fr .8fr}.panel{background:rgba(16,26,43,.95);border:1px solid var(--line);border-radius:12px;padding:14px;box-shadow:0 12px 40px #0005}.inner{background:var(--inner);border:1px solid #1d304a;border-radius:8px;padding:10px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}h1,h2,h3,p{margin:0}h1{font-size:21px}h2{font-size:14px}.sub{color:var(--muted);font-size:12px;line-height:1.5}.mono,code{font-family:"JetBrains Mono",ui-monospace,monospace}button,select{background:#12304a;color:var(--text);border:1px solid #2b627c;border-radius:7px;padding:8px 11px;cursor:pointer;font-weight:600}button:hover{background:#174d68}button.secondary{background:#101b2c;border-color:var(--line);color:var(--muted)}button:disabled{opacity:.5;cursor:not-allowed}.pill{display:inline-flex;padding:4px 8px;border:1px solid;border-radius:999px;font:11px monospace}.ok{color:var(--green);border-color:#16845d;background:#063323}.hold{color:var(--amber);border-color:#80631c;background:#332707}.bad{color:var(--rose);border-color:#873548;background:#3c0c19}.info{color:var(--cyan);border-color:#17657b;background:#062d3a}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.metric{background:#0a1727;border:1px solid #1d304a;border-radius:7px;padding:9px}.metric b{display:block;font-size:18px;margin-top:3px}.cells{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}.cell{background:#0a1727;border:1px solid #2b4261;border-radius:8px;padding:8px;text-align:center;min-height:94px}.cell.goal{border-color:#6ee7b7}.cell.path{box-shadow:0 0 0 2px #c4b5fd55 inset}.cell .phase{font-size:25px;color:var(--cyan)}.scratchgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}.scratch{background:#090f1a;border:1px dashed #52647c;border-radius:8px;padding:8px;text-align:center;min-height:72px;color:var(--muted)}.clean{color:var(--green);border-color:#16845d}.residual{font-size:12px;line-height:1.7}.trits{letter-spacing:4px;color:var(--cyan);font-size:20px}.log{max-height:210px;overflow:auto;white-space:pre-wrap;font-size:11px;line-height:1.5}.warning{border-left:3px solid var(--amber);padding-left:10px}.legend{display:flex;gap:8px;flex-wrap:wrap}.legend span{padding:4px 7px;border-radius:5px;background:#0a1727;font-size:11px}.footer{text-align:center;color:var(--muted);font-size:11px;margin-top:12px}@media(max-width:950px){.top,.main{grid-template-columns:1fr}}@media(max-width:650px){.cells,.scratchgrid{grid-template-columns:repeat(4,1fr)}.metrics{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="panel row between">
+  <div><h1>DASHI Resident Loop / x369 Explorer</h1><p class="sub">authored local transition → retained mod-3 residue → scratch cleanup → guarded replay</p></div>
+  <span id="backend" class="pill hold">initialising</span>
+</header>
+
+<section class="grid top" style="margin-top:12px">
+  <div class="panel">
+    <div class="row between"><h2>Persistent state</h2><span id="iteration" class="pill info">iteration 0</span></div>
+    <p class="sub" style="margin:8px 0">The line is a bounded resident witness. The goal is known; each loop can learn only from the east-neighbour observation. The same transition law is reused.</p>
+    <div id="cells" class="cells"></div>
+    <div class="legend" style="margin-top:10px"><span>phase = d mod 3</span><span>→ = pointer to goal</span><span>● = path flag</span><span>G = goal</span></div>
+  </div>
+  <div class="panel">
+    <h2>Controls and authority</h2>
+    <div class="row" style="margin-top:10px">
+      <button id="tick">Run one tick</button><button id="run">Run to completion</button><button id="reset" class="secondary">Reset</button>
+    </div>
+    <label class="row sub" style="margin-top:12px"><input id="gate" type="checkbox"> enable explicit promotion gate</label>
+    <p class="sub warning" style="margin-top:12px">Without the gate, rule changes are impossible and the receipt remains <code>proposalOnly</code>. A residual conflict is never averaged into 000.</p>
+    <div class="metrics" style="margin-top:12px">
+      <div class="metric"><span class="sub">candidate rule</span><b id="rule">x369-mod3</b></div>\n      <div class="metric"><span class="sub">resident rule</span><b id="residentRule">unpromoted</b></div>
+      <div class="metric"><span class="sub">eliminated</span><b id="elim">0</b></div>
+      <div class="metric"><span class="sub">residual credit</span><b id="credit">0</b></div>
+      <div class="metric"><span class="sub">authority</span><b id="authority">proposalOnly</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="grid main" style="margin-top:12px">
+  <div class="panel">
+    <div class="row between"><h2>Scratch observation</h2><span id="scratchStatus" class="pill hold">not ticked</span></div>
+    <p class="sub" style="margin:8px 0">Neighbour copies are visible before a tick and explicitly wiped after the update. The cleaned scratchpad cannot enter persistent state except through the declared transition and residual channel.</p>
+    <div id="scratch" class="scratchgrid"></div>
+  </div>
+  <div class="panel">
+    <h2>x369 ternary carrier</h2>
+    <p class="sub" style="margin:8px 0">Nine trits are a compact observable carrier for the current local state. The carrier is diagnostic; it does not replace the resident state.</p>
+    <div id="trits" class="trits mono">000000000</div>
+    <div class="residual inner" style="margin-top:10px">
+      <div><b>exact mismatch:</b> <code id="mismatch">none</code></div>
+      <div><b>tie policy ρ:</b> <code id="policy">residualBias / retain</code></div>
+      <div><b>residual state:</b> <code id="residualState">phaseDelta=[]; disagreement=[]</code></div>
+      <div><b>promotion:</b> <code id="promotion">not attempted</code></div>
+    </div>
+  </div>
+</section>
+
+<section class="panel" style="margin-top:12px">
+  <div class="row between"><h2>Replay receipt</h2><button id="export" class="secondary">Export deterministic JSON</button></div>
+  <div id="receipt" class="inner log" style="margin-top:10px"></div>
+</section>
+
+<section class="panel" style="margin-top:12px">
+  <h2>Run log</h2>
+  <div id="log" class="inner log" style="margin-top:10px"></div>
+</section>
+<footer class="footer">Resident state, scratch observation, residual state, candidate rules, and authority are separate. This page does not assert OntoClean truth, Wikidata truth, GWB truth, or physical-world truth.</footer>
+</main>
+
+<script>
+"use strict";
+const N=7;
+const blankCell=()=>({known:0,phase:0,pointer:0,path:0,goal:0});
+const goalCell=()=>({known:1,phase:0,pointer:0,path:1,goal:1});
+const clone=x=>JSON.parse(JSON.stringify(x));
+const mod3=x=>((x%3)+3)%3;
+let state,initialState,scratch,residual,iteration,eliminated,residentRuleId,promotedRuleId,authority,logs,gpu=null;
+
+function resetState(){
+  state=Array.from({length:N},()=>blankCell());
+  state[N-1]=goalCell();
+  initialState=clone(state);
+  scratch=Array.from({length:N},blankCell);
+  residual={phaseDelta:[],disagreement:[],credit:0,policy:"residualBias / retain"};
+  iteration=0; eliminated=[]; residentRuleId="unpromoted"; promotedRuleId=null; authority="proposalOnly"; logs=[];
+  draw(); log("reset: persistent state restored; scratchpad wiped");
+}
+function x369Encode(){
+  const out=[];
+  for(const c of state){out.push(c.phase);out.push(c.known?1:0);out.push(c.path?1:0)}
+  return out.slice(0,9);
+}
+function x369Digest(){
+  const trits=x369Encode(); let q=0;
+  for(const t of trits)q=(q*3+t)%19683;
+  return {trits,q9:q};
+}
+function observeScratch(){
+  return state.map((_,i)=>i+1<N?clone(state[i+1]):blankCell());
+}
+function cpuEvaluate(){
+  const observed=observeScratch();
+  scratch=observed.map(clone);
+  const before=clone(state);
+  const next=clone(state);
+  const deltas=[];
+  for(let i=0;i<N;i++){
+    const c=before[i],e=observed[i];
+    if(!c.known&&e.known){
+      next[i].known=1; next[i].phase=mod3(e.phase+1); next[i].pointer=1; next[i].path=1;
+      deltas.push({cell:i,from:c.phase,to:next[i].phase});
+    }
+  }
+  const mismatch=[];
+  for(const d of deltas)if(d.to!==mod3(state[d.cell+1]?.phase+1||0))mismatch.push(d.cell);
+  state=next;
+  return {deltas,mismatch};
+}
+function wipeScratch(){scratch=Array.from({length:N},blankCell);}
+function updateResidual(result){
+  residual.phaseDelta=result.deltas.map(d=>({cell:d.cell,delta:mod3(d.to-d.from)}));
+  residual.disagreement=result.mismatch.slice();
+  residual.credit += result.deltas.length + result.mismatch.length;
+  residual.policy="residualBias / retain";
+}
+function chooseCandidates(result){
+  const x369="x369-mod3";
+  const fallback="fallback-flat";
+  if(result.deltas.length>0&&!result.mismatch.length&&!eliminated.includes(fallback))eliminated.push(fallback);
+  const gate=document.getElementById("gate").checked;
+  if(gate&&state.every(c=>c.goal||c.path)&&!residual.disagreement.length){
+    residentRuleId=x369;promotedRuleId=x369;authority="promotedByGate";
+  }else{promotedRuleId=null;authority="proposalOnly";}
+}
+function runCpuTick(){
+  const result=cpuEvaluate();
+  updateResidual(result);
+  chooseCandidates(result);
+  iteration++;
+  wipeScratch();
+  log("tick "+iteration+": x369 eval → mismatch → residual credit → candidate decision → scratch wipe");
+  draw();
+}
+async function initGPU(){
+  if(!navigator.gpu)return null;
+  const adapter=await navigator.gpu.requestAdapter();
+  if(!adapter)return null;
+  const device=await adapter.requestDevice();
+  const shaderCopy=device.createShaderModule({code:
+"struct Cell { phase:u32, known:u32, pointer:u32, path:u32, };\\n"+
+"struct Scratch { phase:u32, known:u32, pointer:u32, path:u32, };\\n"+
+"@group(0) @binding(0) var<storage,read> current:array<Cell>;\\n"+
+"@group(0) @binding(1) var<storage,read_write> scratch:array<Scratch>;\\n"+
+"@compute @workgroup_size(64) fn main(@builtin(global_invocation_id) id:vec3<u32>){let i=id.x;if(i>=arrayLength(&current)){return;}var e=Cell(0u,0u,0u,0u);if(i+1u<arrayLength(&current)){e=current[i+1u];}scratch[i]=Scratch(e.phase,e.known,e.pointer,e.path);}"
+  });
+  const shaderUpdate=device.createShaderModule({code:
+"struct Cell { phase:u32, known:u32, pointer:u32, path:u32, };\\n"+
+"struct Scratch { phase:u32, known:u32, pointer:u32, path:u32, };\\n"+
+"@group(0) @binding(0) var<storage,read> current:array<Cell>;\\n"+
+"@group(0) @binding(1) var<storage,read_write> scratch:array<Scratch>;\\n"+
+"@group(0) @binding(2) var<storage,read_write> next:array<Cell>;\\n"+
+"@compute @workgroup_size(64) fn main(@builtin(global_invocation_id) id:vec3<u32>){let i=id.x;if(i>=arrayLength(&current)){return;}var c=current[i];let o=scratch[i];if(c.known==0u&&o.known==1u){c.known=1u;c.phase=(o.phase+1u)%3u;c.pointer=1u;c.path=1u;}next[i]=c;scratch[i]=Scratch(0u,0u,0u,0u);}"
+  });
+  function buffer(usage,data){const b=device.createBuffer({size:data.byteLength,usage:usage|GPUBufferUsage.COPY_SRC|GPUBufferUsage.COPY_DST});device.queue.writeBuffer(b,0,data);return b}
+  async function tick(cells){
+    const packed=new Uint32Array(N*4);
+    cells.forEach((c,i)=>{packed[i*4]=c.phase;packed[i*4+1]=c.known;packed[i*4+2]=c.pointer;packed[i*4+3]=c.path});
+    const current=buffer(GPUBufferUsage.STORAGE,packed);
+    const scratchB=device.createBuffer({size:packed.byteLength,usage:GPUBufferUsage.STORAGE|GPUBufferUsage.COPY_SRC});
+    const next=device.createBuffer({size:packed.byteLength,usage:GPUBufferUsage.STORAGE|GPUBufferUsage.COPY_SRC});
+    const copyPipeline=device.createComputePipeline({layout:"auto",compute:{module:shaderCopy,entryPoint:"main"}});
+    const updatePipeline=device.createComputePipeline({layout:"auto",compute:{module:shaderUpdate,entryPoint:"main"}});
+    let enc=device.createCommandEncoder();
+    let pass=enc.beginComputePass();pass.setPipeline(copyPipeline);pass.setBindGroup(0,device.createBindGroup({layout:copyPipeline.getBindGroupLayout(0),entries:[{binding:0,resource:{buffer:current}},{binding:1,resource:{buffer:scratchB}}]}));pass.dispatchWorkgroups(1);pass.end();
+    pass=enc.beginComputePass();pass.setPipeline(updatePipeline);pass.setBindGroup(0,device.createBindGroup({layout:updatePipeline.getBindGroupLayout(0),entries:[{binding:0,resource:{buffer:current}},{binding:1,resource:{buffer:scratchB}},{binding:2,resource:{buffer:next}}]}));pass.dispatchWorkgroups(1);pass.end();
+    const read=device.createBuffer({size:packed.byteLength,usage:GPUBufferUsage.COPY_DST|GPUBufferUsage.MAP_READ});enc.copyBufferToBuffer(next,0,read,0,packed.byteLength);device.queue.submit([enc.finish()]);await read.mapAsync(GPUMapMode.READ);
+    const result=new Uint32Array(read.getMappedRange().slice(0));read.unmap();[current,scratchB,next,read].forEach(b=>b.destroy());
+    return Array.from({length:N},(_,i)=>({phase:result[i*4],known:result[i*4+1],pointer:result[i*4+2],path:result[i*4+3],goal:cells[i].goal}));
+  }
+  return {tick};
+}
+async function runTick(){
+  if(gpu){
+    const observed=observeScratch();scratch=observed.map(clone);const before=clone(state);state=await gpu.tick(state);
+    const deltas=[];const mismatch=[];for(let i=0;i<N;i++){if(before[i].phase!==state[i].phase||before[i].known!==state[i].known)deltas.push({cell:i,from:before[i].phase,to:state[i].phase});if(!before[i].known&&observed[i].known&&state[i].phase!==mod3(observed[i].phase+1))mismatch.push(i);}
+    updateResidual({deltas,mismatch});chooseCandidates({deltas,mismatch});iteration++;wipeScratch();log("GPU tick "+iteration+": x369 carrier + two-pass scratch/update kernel + explicit wipe");draw();
+  }else runCpuTick();
+}
+function draw(){
+  document.getElementById("iteration").textContent="iteration "+iteration;
+  document.getElementById("cells").innerHTML=state.map((c,i)=>"<div class='cell "+(c.goal?"goal ":"")+(c.path?"path":"")+"'><div>"+(c.goal?"G":"cell "+i)+"</div><div class='phase'>"+c.phase+"</div><div>"+(c.known?"known":"unknown")+" "+(c.pointer?"→":"·")+" "+(c.path?"●":"○")+"</div></div>").join("");
+  document.getElementById("scratch").innerHTML=scratch.map((c,i)=>"<div class='scratch "+(!c.known&&!c.path?"clean":"")+"'><div>"+i+"</div><div>"+(c.known?("phase "+c.phase):"wiped")+"</div></div>").join("");
+  document.getElementById("scratchStatus").textContent=scratch.every(c=>!c.known&&!c.path)?"cleaned / zeroed":"contains observation";
+  document.getElementById("scratchStatus").className="pill "+(scratch.every(c=>!c.known&&!c.path)?"ok":"hold");
+  const d=x369Digest();document.getElementById("trits").textContent=d.trits.join("");document.getElementById("rule").textContent="x369-mod3";document.getElementById("residentRule").textContent=residentRuleId;document.getElementById("elim").textContent=eliminated.length;document.getElementById("credit").textContent=residual.credit;document.getElementById("authority").textContent=authority;
+  document.getElementById("residualState").textContent="phaseDelta="+JSON.stringify(residual.phaseDelta)+"; disagreement="+JSON.stringify(residual.disagreement)+"; q9="+d.q9;
+  document.getElementById("mismatch").textContent=residual.disagreement.length?JSON.stringify(residual.disagreement):"none";
+  document.getElementById("policy").textContent=residual.policy;
+  document.getElementById("promotion").textContent=promotedRuleId?promotedRuleId+" / "+authority:"not promoted / "+authority;
+  const receipt={schema:"dashi.resident-loop-replay.v1",iterationCount:iteration,initialPersistentState:initialState,finalPersistentState:state,finalResidualState:residual,eliminatedCandidates:eliminated,promotedRuleId:promotedRuleId,residentRuleId,authority};
+  document.getElementById("receipt").textContent=JSON.stringify(receipt,null,2);
+  document.getElementById("log").textContent=logs.join("\\n");
+}
+function log(s){logs.push(s);if(logs.length>100)logs.shift();}
+function exportReceipt(){const text=document.getElementById("receipt").textContent;const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type:"application/json"}));a.download="resident-loop-replay.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500)}
+document.getElementById("tick").onclick=runTick;
+document.getElementById("run").onclick=async()=>{let guard=0;while(!state[0].known&&guard++<N+2)await runTick()};
+document.getElementById("reset").onclick=resetState;
+document.getElementById("export").onclick=exportReceipt;
+(async()=>{resetState();try{gpu=await initGPU();document.getElementById("backend").textContent=gpu?"WebGPU resident path":"CPU deterministic fallback";document.getElementById("backend").className="pill "+(gpu?"ok":"hold");log(gpu?"WebGPU available: copy → update → scratch wipe":"WebGPU unavailable: deterministic CPU path active")}catch(e){gpu=null;document.getElementById("backend").textContent="CPU fallback / GPU init failed";document.getElementById("backend").className="pill bad";log("GPU init failed: "+e.message)}})();
+</script>
+</body>
+</html>

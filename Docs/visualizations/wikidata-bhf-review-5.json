@@ -1,0 +1,5016 @@
+{
+  "endpoint": "https://query-next.wikidata.org/sparql",
+  "query": "SELECT ?class ?classLabel ?parent ?parentLabel WHERE {\n  ?class wdt:P279 ?parent .\n  {\n    SELECT ?class WHERE {\n      ?class wdt:P279 ?candidateParent .\n    }\n    GROUP BY ?class\n    HAVING (COUNT(DISTINCT ?candidateParent) > 1)\n  }\n  SERVICE wikibase:label {\n    bd:serviceParam wikibase:language \"en\".\n  }\n}\nLIMIT 100",
+  "policy": "residual",
+  "rows": [
+    {
+      "item": "Q100052791",
+      "itemLabel": "anthropomorphic jaguar",
+      "prop": "P279",
+      "value": "Q100052008",
+      "valueLabel": "anthropomorphic Pantherinae",
+      "slot": "?",
+      "action": "annotated profile witness",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": "sourceProfileAttached",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q100052791 P279 Q100052008"
+        },
+        "profile": {
+          "basis": "sourceEvidence",
+          "reason": "Guarino-Welty metaproperty definition; bounded DASHI application, not a claim that the paper classifies this Q-ID."
+        },
+        "slot": {
+          "basis": "sourceEvidence",
+          "reason": "B/H/F coordinate supplied with the bounded profile witness."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": "+R",
+          "I": "+I",
+          "O": null,
+          "U": "+U",
+          "D": "-D"
+        },
+        "targetProfile": {
+          "R": "+R",
+          "I": "+I",
+          "O": null,
+          "U": "+U",
+          "D": "-D"
+        },
+        "evidenceBasis": "sourceEvidence",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "backbone"
+      },
+      "projectionPreserved": true
+    },
+    {
+      "item": "Q100052562",
+      "itemLabel": "anthropomorphic panther",
+      "prop": "P279",
+      "value": "Q100052008",
+      "valueLabel": "anthropomorphic Pantherinae",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q100052562 P279 Q100052008"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "Q100052791",
+      "itemLabel": "anthropomorphic jaguar",
+      "prop": "P279",
+      "value": "Q100052938",
+      "valueLabel": "fictional jaguar",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q100052791 P279 Q100052938"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "Q100004761",
+      "itemLabel": "shelf label",
+      "prop": "P279",
+      "value": "Q100095237",
+      "valueLabel": "shop shelf",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q100004761 P279 Q100095237"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "Q1001103",
+      "itemLabel": "buddy diving",
+      "prop": "P279",
+      "value": "Q1001086",
+      "valueLabel": "buddy system",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q1001103 P279 Q1001086"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "Q100052008",
+      "itemLabel": "anthropomorphic Pantherinae",
+      "prop": "P279",
+      "value": "Q100116222",
+      "valueLabel": "anthropomorphic felid",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q100052008 P279 Q100116222"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "Q1000492",
+      "itemLabel": "adventure",
+      "prop": "P279",
+      "value": "Q1090839",
+      "valueLabel": "scenario",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q1000492 P279 Q1090839"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "Q1001051",
+      "itemLabel": "Buddhist text",
+      "prop": "P279",
+      "value": "Q109361415",
+      "valueLabel": "Buddhist literature",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q1001051 P279 Q109361415"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "Q1000371",
+      "itemLabel": "personalization",
+      "prop": "P279",
+      "value": "Q11248500",
+      "valueLabel": "user experience design",
+      "slot": "F",
+      "action": "annotated profile witness",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": "sourceProfileAttached",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q1000371 P279 Q11248500"
+        },
+        "profile": {
+          "basis": "sourceEvidence",
+          "reason": "Guarino-Welty metaproperty definition; bounded DASHI application, not a claim that the paper classifies this Q-ID."
+        },
+        "slot": {
+          "basis": "sourceEvidence",
+          "reason": "B/H/F coordinate supplied with the bounded profile witness."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": "~R",
+          "I": "-I",
+          "O": "-O",
+          "U": "~U",
+          "D": "+D"
+        },
+        "targetProfile": {
+          "R": "+R",
+          "I": "+I",
+          "O": null,
+          "U": "+U",
+          "D": "-D"
+        },
+        "evidenceBasis": "sourceEvidence",
+        "computedForbiddenReason": "antiUnityViolation",
+        "computedBackboneStatus": "forbidden"
+      },
+      "projectionPreserved": true
+    },
+    {
+      "item": "Q1001045",
+      "itemLabel": "nobiles",
+      "prop": "P279",
+      "value": "Q113494566",
+      "valueLabel": "ancient Roman nobility",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q1001045 P279 Q113494566"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "Q100000058",
+      "itemLabel": "tsunami stone",
+      "prop": "P279",
+      "value": "Q11567059",
+      "valueLabel": "natural disaster monument",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q100000058 P279 Q11567059"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "Q1001125",
+      "itemLabel": "juvenile delinquency",
+      "prop": "P279",
+      "value": "Q1184270",
+      "valueLabel": "delinquency",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q1001125 P279 Q1184270"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "Q100026",
+      "itemLabel": "General Dynamics F-16 Fighting Falcon",
+      "prop": "P279",
+      "value": "Q1188543",
+      "valueLabel": "fourth-generation fighter",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q100026 P279 Q1188543"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "Q1000120",
+      "itemLabel": "maximal torus",
+      "prop": "P279",
+      "value": "Q12510",
+      "valueLabel": "torus",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q1000120 P279 Q12510"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "Q1000176",
+      "itemLabel": "chaource cheese",
+      "prop": "P279",
+      "value": "Q1256296",
+      "valueLabel": "white mold-rind cheese",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q1000176 P279 Q1256296"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "Q1000660",
+      "itemLabel": "algebra over a field",
+      "prop": "P279",
+      "value": "Q125977",
+      "valueLabel": "vector space",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q1000660 P279 Q125977"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "Q1000891",
+      "itemLabel": "Buddhism in Central Asia",
+      "prop": "P279",
+      "value": "Q12601035",
+      "valueLabel": "religion in Central Asia",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q1000891 P279 Q12601035"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "Q100004761",
+      "itemLabel": "shelf label",
+      "prop": "P279",
+      "value": "Q126793",
+      "valueLabel": "retail",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q100004761 P279 Q126793"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "Q1001125",
+      "itemLabel": "juvenile delinquency",
+      "prop": "P279",
+      "value": "Q12754227",
+      "valueLabel": "criminality",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q1001125 P279 Q12754227"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "Q100026",
+      "itemLabel": "General Dynamics F-16 Fighting Falcon",
+      "prop": "P279",
+      "value": "Q1309410",
+      "valueLabel": "single-jet aircraft",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q100026 P279 Q1309410"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "Q100023",
+      "itemLabel": "metasyntactic variable",
+      "prop": "P279",
+      "value": "Q1318274",
+      "valueLabel": "placeholder name",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q100023 P279 Q1318274"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "Q1001045",
+      "itemLabel": "nobiles",
+      "prop": "P279",
+      "value": "Q1392538",
+      "valueLabel": "social class in ancient Rome",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q1001045 P279 Q1392538"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "Q1000777",
+      "itemLabel": "fatsuit",
+      "prop": "P279",
+      "value": "Q1410477",
+      "valueLabel": "costume",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q1000777 P279 Q1410477"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "Q1001106",
+      "itemLabel": "PUVA therapy",
+      "prop": "P279",
+      "value": "Q1428072",
+      "valueLabel": "photochemotherapy",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q1001106 P279 Q1428072"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "Q1000855",
+      "itemLabel": "Buddhism in Estonia",
+      "prop": "P279",
+      "value": "Q14371213",
+      "valueLabel": "religion in Estonia",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q1000855 P279 Q14371213"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "Q1000759",
+      "itemLabel": "Buddenbrook syndrome",
+      "prop": "P279",
+      "value": "Q143925",
+      "valueLabel": "toothache",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q1000759 P279 Q143925"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "Q100000058",
+      "itemLabel": "tsunami stone",
+      "prop": "P279",
+      "value": "Q1622444",
+      "valueLabel": "high water mark",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q100000058 P279 Q1622444"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "Q100047",
+      "itemLabel": "Q100047",
+      "prop": "P279",
+      "value": "Q16338",
+      "valueLabel": "personal computer",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q100047 P279 Q16338"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "Q1001103",
+      "itemLabel": "buddy diving",
+      "prop": "P279",
+      "value": "Q17165872",
+      "valueLabel": "scuba skills",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q1001103 P279 Q17165872"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "Q1000122",
+      "itemLabel": "mean line",
+      "prop": "P279",
+      "value": "Q17334923",
+      "valueLabel": "physical location",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q1000122 P279 Q17334923"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "Q100023",
+      "itemLabel": "metasyntactic variable",
+      "prop": "P279",
+      "value": "Q1773882",
+      "valueLabel": "identifier",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q100023 P279 Q1773882"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "Q100000058",
+      "itemLabel": "tsunami stone",
+      "prop": "P279",
+      "value": "Q178743",
+      "valueLabel": "stele",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q100000058 P279 Q178743"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "Q1001051",
+      "itemLabel": "Buddhist text",
+      "prop": "P279",
+      "value": "Q179461",
+      "valueLabel": "religious text",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q1001051 P279 Q179461"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "Q1000120",
+      "itemLabel": "maximal torus",
+      "prop": "P279",
+      "value": "Q181296",
+      "valueLabel": "abelian group",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q1000120 P279 Q181296"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "Q1001103",
+      "itemLabel": "buddy diving",
+      "prop": "P279",
+      "value": "Q189447",
+      "valueLabel": "risk management",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q1001103 P279 Q189447"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "Q1000870",
+      "itemLabel": "Buddhism in Croatia",
+      "prop": "P279",
+      "value": "Q19809676",
+      "valueLabel": "Buddhism on the Earth",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q1000870 P279 Q19809676"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "Q1000861",
+      "itemLabel": "Buddhism in Ireland",
+      "prop": "P279",
+      "value": "Q19809676",
+      "valueLabel": "Buddhism on the Earth",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q1000861 P279 Q19809676"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "Q1000859",
+      "itemLabel": "Buddhism in Iceland",
+      "prop": "P279",
+      "value": "Q19809676",
+      "valueLabel": "Buddhism on the Earth",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q1000859 P279 Q19809676"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "Q1000855",
+      "itemLabel": "Buddhism in Estonia",
+      "prop": "P279",
+      "value": "Q19809676",
+      "valueLabel": "Buddhism on the Earth",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q1000855 P279 Q19809676"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "Q1000876",
+      "itemLabel": "Buddhism in Norway",
+      "prop": "P279",
+      "value": "Q19809676",
+      "valueLabel": "Buddhism on the Earth",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q1000876 P279 Q19809676"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "Q1000850",
+      "itemLabel": "Buddhism in Germany",
+      "prop": "P279",
+      "value": "Q19809676",
+      "valueLabel": "Buddhism on the Earth",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q1000850 P279 Q19809676"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "Q1000886",
+      "itemLabel": "Buddhism in Bhutan",
+      "prop": "P279",
+      "value": "Q19809676",
+      "valueLabel": "Buddhism on the Earth",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q1000886 P279 Q19809676"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "Q1000898",
+      "itemLabel": "Buddhism in Austria",
+      "prop": "P279",
+      "value": "Q19809676",
+      "valueLabel": "Buddhism on the Earth",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q1000898 P279 Q19809676"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "Q1000869",
+      "itemLabel": "Buddhism in Bangladesh",
+      "prop": "P279",
+      "value": "Q19809676",
+      "valueLabel": "Buddhism on the Earth",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q1000869 P279 Q19809676"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "Q1000928",
+      "itemLabel": "Buddhism in Mongolia",
+      "prop": "P279",
+      "value": "Q19809676",
+      "valueLabel": "Buddhism on the Earth",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q1000928 P279 Q19809676"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "Q1000970",
+      "itemLabel": "Buddhism in Sri Lanka",
+      "prop": "P279",
+      "value": "Q19809676",
+      "valueLabel": "Buddhism on the Earth",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q1000970 P279 Q19809676"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "Q1000660",
+      "itemLabel": "algebra over a field",
+      "prop": "P279",
+      "value": "Q2030545",
+      "valueLabel": "algebra over a ring",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q1000660 P279 Q2030545"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "Q1000861",
+      "itemLabel": "Buddhism in Ireland",
+      "prop": "P279",
+      "value": "Q2035475",
+      "valueLabel": "religion in the Republic of Ireland",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q1000861 P279 Q2035475"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "Q1000870",
+      "itemLabel": "Buddhism in Croatia",
+      "prop": "P279",
+      "value": "Q2035486",
+      "valueLabel": "religion in Croatia",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q1000870 P279 Q2035486"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "Q1001079",
+      "itemLabel": "buddhist philosophy",
+      "prop": "P279",
+      "value": "Q2054106",
+      "valueLabel": "religious philosophy",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q1001079 P279 Q2054106"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "Q1000371",
+      "itemLabel": "personalization",
+      "prop": "P279",
+      "value": "Q207434",
+      "valueLabel": "human–computer interaction",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q1000371 P279 Q207434"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "Q10000187",
+      "itemLabel": "SPOT-55",
+      "prop": "P279",
+      "value": "Q208281",
+      "valueLabel": "fire engine",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q10000187 P279 Q208281"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "Q1000876",
+      "itemLabel": "Buddhism in Norway",
+      "prop": "P279",
+      "value": "Q2093753",
+      "valueLabel": "religion in Norway",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q1000876 P279 Q2093753"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "Q100052562",
+      "itemLabel": "anthropomorphic panther",
+      "prop": "P279",
+      "value": "Q21009855",
+      "valueLabel": "fictional panther",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q100052562 P279 Q21009855"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "Q1000735",
+      "itemLabel": "Budd RB-1 Conestoga",
+      "prop": "P279",
+      "value": "Q21027021",
+      "valueLabel": "airlifter with 2 engines",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q1000735 P279 Q21027021"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "Q1001059",
+      "itemLabel": "writ",
+      "prop": "P279",
+      "value": "Q216200",
+      "valueLabel": "legal norm",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q1001059 P279 Q216200"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "Q1000371",
+      "itemLabel": "personalization",
+      "prop": "P279",
+      "value": "Q2164232",
+      "valueLabel": "customizing",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q1000371 P279 Q2164232"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "Q1001059",
+      "itemLabel": "writ",
+      "prop": "P279",
+      "value": "Q234460",
+      "valueLabel": "text",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q1001059 P279 Q234460"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "Q1000859",
+      "itemLabel": "Buddhism in Iceland",
+      "prop": "P279",
+      "value": "Q2502316",
+      "valueLabel": "religion in Iceland",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q1000859 P279 Q2502316"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L1370170-S1",
+      "itemLabel": "L1370170-S1",
+      "prop": "P279",
+      "value": "Q25522",
+      "valueLabel": "Annelida",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "L1370170-S1 P279 Q25522"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L1748793",
+      "itemLabel": "L1748793",
+      "prop": "P279",
+      "value": "Q2633862",
+      "valueLabel": "locomotion",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "L1748793 P279 Q2633862"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "Q1000759",
+      "itemLabel": "Buddenbrook syndrome",
+      "prop": "P279",
+      "value": "Q266018",
+      "valueLabel": "acute coronary syndrome",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q1000759 P279 Q266018"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "Q100052008",
+      "itemLabel": "anthropomorphic Pantherinae",
+      "prop": "P279",
+      "value": "Q27304565",
+      "valueLabel": "fictional Pantherinae",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q100052008 P279 Q27304565"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "Q10000558",
+      "itemLabel": "ambassador of the Czech Republic to North Korea",
+      "prop": "P279",
+      "value": "Q28038718",
+      "valueLabel": "ambassador to North Korea",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q10000558 P279 Q28038718"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "Q1000891",
+      "itemLabel": "Buddhism in Central Asia",
+      "prop": "P279",
+      "value": "Q28051303",
+      "valueLabel": "Buddhism in Asia",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q1000891 P279 Q28051303"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L1748793",
+      "itemLabel": "L1748793",
+      "prop": "P279",
+      "value": "Q29374366",
+      "valueLabel": "active motion",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "L1748793 P279 Q29374366"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "Q10000573",
+      "itemLabel": "ambassador of the Czech Republic to Luxembourg",
+      "prop": "P279",
+      "value": "Q29973520",
+      "valueLabel": "ambassador to Luxembourg",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q10000573 P279 Q29973520"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "Q10000556",
+      "itemLabel": "Ambassador of the Czech Republic to Romania",
+      "prop": "P279",
+      "value": "Q30056294",
+      "valueLabel": "ambassador to Romania",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q10000556 P279 Q30056294"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "Q10000566",
+      "itemLabel": "ambassador of the Czech Republic to Malaysia",
+      "prop": "P279",
+      "value": "Q30057152",
+      "valueLabel": "ambassador to Malaysia",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q10000566 P279 Q30057152"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "Q10000567",
+      "itemLabel": "Ambassador of the Czech Republic to Philippines",
+      "prop": "P279",
+      "value": "Q30057182",
+      "valueLabel": "ambassador to the Philippines",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q10000567 P279 Q30057182"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "Q10000562",
+      "itemLabel": "ambassador of the Czech Republic to Moldova",
+      "prop": "P279",
+      "value": "Q30159284",
+      "valueLabel": "ambassador to Moldova",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q10000562 P279 Q30159284"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "Q1001079",
+      "itemLabel": "buddhist philosophy",
+      "prop": "P279",
+      "value": "Q307043",
+      "valueLabel": "Eastern philosophy",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q1001079 P279 Q307043"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "Q1000176",
+      "itemLabel": "chaource cheese",
+      "prop": "P279",
+      "value": "Q3088318",
+      "valueLabel": "farmstead cheese",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q1000176 P279 Q3088318"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "Q1000176",
+      "itemLabel": "chaource cheese",
+      "prop": "P279",
+      "value": "Q3088323",
+      "valueLabel": "industrial cheese",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q1000176 P279 Q3088323"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "Q100026",
+      "itemLabel": "General Dynamics F-16 Fighting Falcon",
+      "prop": "P279",
+      "value": "Q320018",
+      "valueLabel": "interceptor",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q100026 P279 Q320018"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "Q10000187",
+      "itemLabel": "SPOT-55",
+      "prop": "P279",
+      "value": "Q328272",
+      "valueLabel": "T-54/55",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q10000187 P279 Q328272"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "Q1000869",
+      "itemLabel": "Buddhism in Bangladesh",
+      "prop": "P279",
+      "value": "Q3349873",
+      "valueLabel": "religion in Bangladesh",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q1000869 P279 Q3349873"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "Q1000928",
+      "itemLabel": "Buddhism in Mongolia",
+      "prop": "P279",
+      "value": "Q3407423",
+      "valueLabel": "religion in Mongolia",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q1000928 P279 Q3407423"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "Q1000492",
+      "itemLabel": "adventure",
+      "prop": "P279",
+      "value": "Q3691017",
+      "valueLabel": "script",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q1000492 P279 Q3691017"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "L1370170-S1",
+      "itemLabel": "L1370170-S1",
+      "prop": "P279",
+      "value": "Q43012",
+      "valueLabel": "leech",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "outOfScope",
+      "scopeReason": "nonQEntity",
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "L1370170-S1 P279 Q43012"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "Q1000886",
+      "itemLabel": "Buddhism in Bhutan",
+      "prop": "P279",
+      "value": "Q4393008",
+      "valueLabel": "religion in Bhutan",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q1000886 P279 Q4393008"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "Q100004761",
+      "itemLabel": "shelf label",
+      "prop": "P279",
+      "value": "Q4544523",
+      "valueLabel": "price signal",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q100004761 P279 Q4544523"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "Q100047",
+      "itemLabel": "Q100047",
+      "prop": "P279",
+      "value": "Q473708",
+      "valueLabel": "home computer",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q100047 P279 Q473708"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "Q1000371",
+      "itemLabel": "personalization",
+      "prop": "P279",
+      "value": "Q5674297",
+      "valueLabel": "adaptability",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q1000371 P279 Q5674297"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "Q1000970",
+      "itemLabel": "Buddhism in Sri Lanka",
+      "prop": "P279",
+      "value": "Q576129",
+      "valueLabel": "religion in Sri Lanka",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q1000970 P279 Q576129"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "Q10000566",
+      "itemLabel": "ambassador of the Czech Republic to Malaysia",
+      "prop": "P279",
+      "value": "Q60038322",
+      "valueLabel": "ambassador of the Czech Republic",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q10000566 P279 Q60038322"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "Q10000567",
+      "itemLabel": "Ambassador of the Czech Republic to Philippines",
+      "prop": "P279",
+      "value": "Q60038322",
+      "valueLabel": "ambassador of the Czech Republic",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q10000567 P279 Q60038322"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "Q10000562",
+      "itemLabel": "ambassador of the Czech Republic to Moldova",
+      "prop": "P279",
+      "value": "Q60038322",
+      "valueLabel": "ambassador of the Czech Republic",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q10000562 P279 Q60038322"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "Q10000573",
+      "itemLabel": "ambassador of the Czech Republic to Luxembourg",
+      "prop": "P279",
+      "value": "Q60038322",
+      "valueLabel": "ambassador of the Czech Republic",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q10000573 P279 Q60038322"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "Q10000558",
+      "itemLabel": "ambassador of the Czech Republic to North Korea",
+      "prop": "P279",
+      "value": "Q60038322",
+      "valueLabel": "ambassador of the Czech Republic",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q10000558 P279 Q60038322"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "Q10000556",
+      "itemLabel": "Ambassador of the Czech Republic to Romania",
+      "prop": "P279",
+      "value": "Q60038322",
+      "valueLabel": "ambassador of the Czech Republic",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q10000556 P279 Q60038322"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "Q1000777",
+      "itemLabel": "fatsuit",
+      "prop": "P279",
+      "value": "Q614806",
+      "valueLabel": "suit",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q1000777 P279 Q614806"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "Q1000735",
+      "itemLabel": "Budd RB-1 Conestoga",
+      "prop": "P279",
+      "value": "Q63974036",
+      "valueLabel": "aircraft with piston-propeller engines",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q1000735 P279 Q63974036"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "Q1000120",
+      "itemLabel": "maximal torus",
+      "prop": "P279",
+      "value": "Q6543832",
+      "valueLabel": "Lie subgroup",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q1000120 P279 Q6543832"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "Q1000122",
+      "itemLabel": "mean line",
+      "prop": "P279",
+      "value": "Q66018460",
+      "valueLabel": "font line",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q1000122 P279 Q66018460"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "Q100026",
+      "itemLabel": "General Dynamics F-16 Fighting Falcon",
+      "prop": "P279",
+      "value": "Q69129709",
+      "valueLabel": "land-based fighter monoplane",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q100026 P279 Q69129709"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "Q1000898",
+      "itemLabel": "Buddhism in Austria",
+      "prop": "P279",
+      "value": "Q699392",
+      "valueLabel": "religion in Austria",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q1000898 P279 Q699392"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "Q1000850",
+      "itemLabel": "Buddhism in Germany",
+      "prop": "P279",
+      "value": "Q701487",
+      "valueLabel": "religion in Germany",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q1000850 P279 Q701487"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "Q1000492",
+      "itemLabel": "adventure",
+      "prop": "P279",
+      "value": "Q71631512",
+      "valueLabel": "tabletop role-playing game supplement",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q1000492 P279 Q71631512"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    },
+    {
+      "item": "Q1001106",
+      "itemLabel": "PUVA therapy",
+      "prop": "P279",
+      "value": "Q7880715",
+      "valueLabel": "ultraviolet light therapy",
+      "slot": "?",
+      "action": "hold unresolved",
+      "authority": "proposalOnly",
+      "scopeStatus": "inScope",
+      "scopeReason": null,
+      "evidence": {
+        "claim": {
+          "basis": "sourceEvidence",
+          "receiptFile": "wikidata-bhf-review-5.json",
+          "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+          "endpoint": "https://query-next.wikidata.org/sparql",
+          "predicate": "P279",
+          "statement": "Q1001106 P279 Q7880715"
+        },
+        "profile": {
+          "basis": "annotationRequired",
+          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+        },
+        "slot": {
+          "basis": "annotationRequired",
+          "reason": "No safe B/H/F coordinate is inferred."
+        }
+      },
+      "ontoclean": {
+        "sourceProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "targetProfile": {
+          "R": null,
+          "I": null,
+          "O": null,
+          "U": null,
+          "D": null
+        },
+        "evidenceBasis": "annotationRequired",
+        "computedForbiddenReason": null,
+        "computedBackboneStatus": "unresolved"
+      },
+      "projectionPreserved": null
+    }
+  ],
+  "schema": "dashi.wikidata.ontoclean-bhf.v2",
+  "evidenceModel": {
+    "claimEvidenceBasis": "sourceEvidence",
+    "profileEvidenceBasis": "annotationRequired",
+    "slotEvidenceBasis": "labelHeuristic only for existing B/H/F label heuristic; otherwise annotationRequired",
+    "receiptFile": "wikidata-bhf-review-5.json",
+    "receiptBlobSha": "11e9c1f762e26edf10ea3e997c1281d48b2b8818",
+    "note": "The QLever receipt evidences the returned Wikidata statement. It does not by itself establish OntoClean metaproperties."
+  }
+}
