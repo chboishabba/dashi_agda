@@ -12,7 +12,7 @@ import DASHI.Reasoning.EvidenceDesignAdmissibilityExact as Design
 import DASHI.Reasoning.PredicateNormalFormEvidenceAuditExact as PNF
 
 ------------------------------------------------------------------------
--- The four values are source-specific AERO receipts, not a four-paper
+-- The seven values are source-specific AERO receipts, not a seven-paper
 -- universe.  The receipt class records what each number can support.
 ------------------------------------------------------------------------
 
@@ -126,7 +126,7 @@ knownAEROReceiptCountIsSeven : knownAEROReceiptCount ≡ 7
 knownAEROReceiptCountIsSeven = refl
 
 sevenIsNotPaperUniverse : Bool
-fourIsNotPaperUniverse = true
+sevenIsNotPaperUniverse = true
 
 sevenIsNotPaperUniverseIsTrue : sevenIsNotPaperUniverse ≡ true
 fourIsNotPaperUniverseIsTrue = refl
