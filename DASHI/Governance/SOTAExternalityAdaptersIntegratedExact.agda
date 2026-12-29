@@ -120,7 +120,7 @@ promotionRelationsRemainDeferred = true
 
 promotionRelationsRemainDeferredIsTrue :
   promotionRelationsRemainDeferred ≡ true
-promotionRelationsRemainDeferredIsFalse = refl
+promotionRelationsRemainDeferredIsTrue = refl
 
 integrationBoundary : String
 integrationBoundary =
