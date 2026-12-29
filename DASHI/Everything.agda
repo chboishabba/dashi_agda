@@ -265,6 +265,8 @@ import DASHI.Core.OddGrassmannLaneCore
 import DASHI.Core.ParityLaneOperatorCore
 import DASHI.Core.ParityLaneEigenOperatorCore
 import DASHI.Core.Prelude
+import DASHI.Core.SynthesisAndWeldExact
+import DASHI.Interop.WikidataBHFQueryExplorerExact
 import DASHI.Visual.ColourPerceptionDASHI
 import DASHI.Visual.RepositoryEvolutionEverything
 import DASHI.Physics.Closure.BothwellYe2022MillimetreRedshiftReceipt
