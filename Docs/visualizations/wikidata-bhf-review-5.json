@@ -10,10 +10,10 @@
       "value": "Q100052008",
       "valueLabel": "anthropomorphic Pantherinae",
       "slot": "?",
-      "action": "hold unresolved",
+      "action": "annotated profile witness",
       "authority": "proposalOnly",
       "scopeStatus": "inScope",
-      "scopeReason": null,
+      "scopeReason": "sourceProfileAttached",
       "evidence": {
         "claim": {
           "basis": "sourceEvidence",
@@ -24,34 +24,34 @@
           "statement": "Q100052791 P279 Q100052008"
         },
         "profile": {
-          "basis": "annotationRequired",
-          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+          "basis": "sourceEvidence",
+          "reason": "Guarino-Welty metaproperty definition; bounded DASHI application, not a claim that the paper classifies this Q-ID."
         },
         "slot": {
-          "basis": "annotationRequired",
-          "reason": "No safe B/H/F coordinate is inferred."
+          "basis": "sourceEvidence",
+          "reason": "B/H/F coordinate supplied with the bounded profile witness."
         }
       },
       "ontoclean": {
         "sourceProfile": {
-          "R": null,
-          "I": null,
+          "R": "+R",
+          "I": "+I",
           "O": null,
-          "U": null,
-          "D": null
+          "U": "+U",
+          "D": "-D"
         },
         "targetProfile": {
-          "R": null,
-          "I": null,
+          "R": "+R",
+          "I": "+I",
           "O": null,
-          "U": null,
-          "D": null
+          "U": "+U",
+          "D": "-D"
         },
-        "evidenceBasis": "annotationRequired",
+        "evidenceBasis": "sourceEvidence",
         "computedForbiddenReason": null,
-        "computedBackboneStatus": "unresolved"
+        "computedBackboneStatus": "backbone"
       },
-      "projectionPreserved": null
+      "projectionPreserved": true
     },
     {
       "item": "Q100052562",
@@ -410,10 +410,10 @@
       "value": "Q11248500",
       "valueLabel": "user experience design",
       "slot": "F",
-      "action": "candidate P366 projection",
+      "action": "annotated profile witness",
       "authority": "proposalOnly",
       "scopeStatus": "inScope",
-      "scopeReason": null,
+      "scopeReason": "sourceProfileAttached",
       "evidence": {
         "claim": {
           "basis": "sourceEvidence",
@@ -424,34 +424,34 @@
           "statement": "Q1000371 P279 Q11248500"
         },
         "profile": {
-          "basis": "annotationRequired",
-          "reason": "No source-backed OntoClean metaprofile is attached to this row."
+          "basis": "sourceEvidence",
+          "reason": "Guarino-Welty metaproperty definition; bounded DASHI application, not a claim that the paper classifies this Q-ID."
         },
         "slot": {
-          "basis": "labelHeuristic",
-          "reason": "Existing B/H/F coordinate inferred from returned label/property; not an OntoClean sign."
+          "basis": "sourceEvidence",
+          "reason": "B/H/F coordinate supplied with the bounded profile witness."
         }
       },
       "ontoclean": {
         "sourceProfile": {
-          "R": null,
-          "I": null,
-          "O": null,
-          "U": null,
-          "D": null
+          "R": "~R",
+          "I": "-I",
+          "O": "-O",
+          "U": "~U",
+          "D": "+D"
         },
         "targetProfile": {
-          "R": null,
-          "I": null,
+          "R": "+R",
+          "I": "+I",
           "O": null,
-          "U": null,
-          "D": null
+          "U": "+U",
+          "D": "-D"
         },
-        "evidenceBasis": "annotationRequired",
-        "computedForbiddenReason": null,
-        "computedBackboneStatus": "unresolved"
+        "evidenceBasis": "sourceEvidence",
+        "computedForbiddenReason": "antiUnityViolation",
+        "computedBackboneStatus": "forbidden"
       },
-      "projectionPreserved": null
+      "projectionPreserved": true
     },
     {
       "item": "Q1001045",
