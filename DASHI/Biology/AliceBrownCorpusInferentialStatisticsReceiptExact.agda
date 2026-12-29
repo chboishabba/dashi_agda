@@ -250,6 +250,17 @@ childProtectionPrimaryReceipt =
     "Brown 2008, Children Australia 33(1), pp.27-29, Analysis and Measurement and professional-responsibility results."
     "The test concerns association between questionnaire knowledge and programme type; it is not a child-outcome or causal training effect."
 
+disengagedAnalyticsPrimaryReceipt : PrimaryInferentialReceipt
+disengagedAnalyticsPrimaryReceipt =
+  primary-inferential-receipt
+    "disengaged-learning-analytics-nudging-2019"
+    "n=892 students across three courses; voluntary survey respondents EDE=18, NUR=129 and URP=12."
+    "The primary PDF reports course-level median/helpfulness values: early prompts EDE=4.67, NUR=4.71, URP=2.67, total=3.91; nudge helpfulness EDE=4.33, NUR=3.96, URP=2.62, total=3.79. Support pre/post values are also printed for the three courses and total."
+    "The displayed medians and pre/post differences are descriptive summaries; no inferential test is derived."
+    "p, CI, SE, theta/effect size, df and T are not reported."
+    "Lawrence et al. 2019, Student Success 10(2), pp.51-55, Research rationale/methodology and Figures 1-3."
+    "The study is a staged mixed-method case across three courses; access, perceived helpfulness and support ratings are not a randomized causal learning effect."
+
 studentSatisfactionPrimaryReceipt : PrimaryInferentialReceipt
 studentSatisfactionPrimaryReceipt =
   primary-inferential-receipt
@@ -412,10 +423,10 @@ primaryInferentialReceipts =
   ∷ []
 
 primaryInferentialReceiptCount : Nat
-primaryInferentialReceiptCount = 7
+primaryInferentialReceiptCount = 8
 
-primaryInferentialReceiptCountIsSeven : primaryInferentialReceiptCount ≡ 7
-primaryInferentialReceiptCountIsSeven = refl
+primaryInferentialReceiptCountIsEight : primaryInferentialReceiptCount ≡ 8
+primaryInferentialReceiptCountIsEight = refl
 
 sourceSpecificInferentialOverrideCount : Nat
 sourceSpecificInferentialOverrideCount = 9
@@ -552,7 +563,7 @@ sourceLocalCoordinatesAvailableCountIsSix = refl
 
 primaryIngestionCoverageBoundary : String
 primaryIngestionCoverageBoundary =
-  "All 93 ledger rows now have an explicit primary-ingestion state. Seven named primary receipts contain exact source-located inferential/descriptive coordinates; other source-local rows retain their existing descriptive or structural values. The remaining rows are explicitly classified as source-reviewed non-inferential, abstract-only, or review-stage unresolved; these states are not evidence that a missing primary value is zero or absent."
+  "All 93 ledger rows now have an explicit primary-ingestion state. Eight named primary receipts contain exact source-located inferential/descriptive coordinates; other source-local rows retain their existing descriptive or structural values. The remaining rows are explicitly classified as source-reviewed non-inferential, abstract-only, or review-stage unresolved; these states are not evidence that a missing primary value is zero or absent."
 
 ------------------------------------------------------------------------
 -- Prior-art welds and firewalls.
