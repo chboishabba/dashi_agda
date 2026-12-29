@@ -364,6 +364,69 @@ nonQJSONRow item value property = ontoclean-json-row
   emptyJSONProfile emptyJSONProfile annotationRequired nothing backbone
   nothing unresolvedStatus proposalOnlyAuthority
 
+
+------------------------------------------------------------------------
+-- Projection-preservation weld
+------------------------------------------------------------------------
+
+data ResidualState : Set where
+  noResidual retainedResidual reopeningRequired : ResidualState
+
+record AnnotatedClaim : Set where
+  constructor annotated-claim
+  field
+    claimSource claimTarget : OntoCleanNode
+    claimCoordinate : BHFCoordinate
+    claimResidual : ResidualState
+
+record WikidataReviewRow : Set where
+  constructor wikidata-review-row
+  field
+    rowSource rowTarget : OntoCleanNode
+    rowCoordinate : BHFCoordinate
+    rowResidual : ResidualState
+    rowBackboneStatus : BackboneStatus
+    rowForbiddenReason : ForbiddenReason
+
+claimBackboneStatus : AnnotatedClaim → BackboneStatus
+claimBackboneStatus c =
+  computedBackboneStatus
+    (AnnotatedClaim.claimSource c)
+    (AnnotatedClaim.claimTarget c)
+
+claimForbiddenReason : AnnotatedClaim → ForbiddenReason
+claimForbiddenReason c =
+  computedReason
+    (AnnotatedClaim.claimSource c)
+    (AnnotatedClaim.claimTarget c)
+
+projectClaim : AnnotatedClaim → WikidataReviewRow
+projectClaim c = wikidata-review-row
+  (AnnotatedClaim.claimSource c)
+  (AnnotatedClaim.claimTarget c)
+  (AnnotatedClaim.claimCoordinate c)
+  (AnnotatedClaim.claimResidual c)
+  (claimBackboneStatus c)
+  (claimForbiddenReason c)
+
+projection-preserves-verdict :
+  (c : AnnotatedClaim) →
+  WikidataReviewRow.rowBackboneStatus (projectClaim c) ≡
+  claimBackboneStatus c
+projection-preserves-verdict c = refl
+
+projection-preserves-forbidden-reason :
+  (c : AnnotatedClaim) →
+  WikidataReviewRow.rowForbiddenReason (projectClaim c) ≡
+  claimForbiddenReason c
+projection-preserves-forbidden-reason c = refl
+
+projection-preserves-residual :
+  (c : AnnotatedClaim) →
+  WikidataReviewRow.rowResidual (projectClaim c) ≡
+  AnnotatedClaim.claimResidual c
+projection-preserves-residual c = refl
+
 ------------------------------------------------------------------------
 -- Row-level integration surface
 --
