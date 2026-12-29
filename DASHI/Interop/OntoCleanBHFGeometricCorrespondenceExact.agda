@@ -1,6 +1,7 @@
 module DASHI.Interop.OntoCleanBHFGeometricCorrespondenceExact where
 
-open import Agda.Builtin.Bool using (Bool; true)
+open import Agda.Builtin.Bool using (Bool; false; true)
+open import Agda.Builtin.Maybe using (Maybe; just; nothing)
 open import Agda.Builtin.Equality using (_≡_; refl)\nopen import Relation.Binary.PropositionalEquality using (sym; trans; cong)
 open import Agda.Builtin.Nat using (Nat)
 open import Agda.Builtin.String using (String)
@@ -301,6 +302,67 @@ pilotWeld = transportAnnotatedNode
   "reopen role/frame if needed"
 
 ------------------------------------------------------------------------
+-- JSON row schema and scope guard
+------------------------------------------------------------------------
+
+data ScopeStatus : Set where
+  inScope outOfScope : ScopeStatus
+
+data EvidenceBasis : Set where
+  annotationRequired labelHeuristic sourceEvidence : EvidenceBasis
+
+data EntityKind : Set where
+  qItem lexemeForm propertyEntity mediainfoEntity otherEntity : EntityKind
+
+scopeGuard : EntityKind → ScopeStatus
+scopeGuard qItem = inScope
+scopeGuard lexemeForm = outOfScope
+scopeGuard propertyEntity = outOfScope
+scopeGuard mediainfoEntity = outOfScope
+scopeGuard otherEntity = outOfScope
+
+record JSONProfile : Set where
+  constructor json-profile
+  field
+    rigidityValue : Maybe MetaSign
+    carryingIdentityValue : Maybe IdentityMode
+    supplyingIdentityValue : Maybe IdentityMode
+    unityValue : Maybe UnityMode
+    dependenceValue : Maybe DependenceMode
+
+emptyJSONProfile : JSONProfile
+emptyJSONProfile = json-profile nothing nothing nothing nothing nothing
+
+record OntoCleanJSONRow : Set where
+  constructor ontoclean-json-row
+  field
+    rowItem rowValue rowProperty : String
+    rowScope : ScopeStatus
+    scopeReason : String
+    sourceProfileJSON targetProfileJSON : JSONProfile
+    evidenceBasis : EvidenceBasis
+    forbiddenReasonJSON : Maybe ForbiddenReason
+    backboneStatusJSON : BackboneStatus
+    projectionPreservedJSON : Maybe Bool
+    bhfSlotJSON : BHFSlot
+    actionCodeJSON authorityCodeJSON : String
+
+proposalOnlyAuthority : String
+proposalOnlyAuthority = "proposalOnly"
+
+unresolvedJSONRow : String → String → String → OntoCleanJSONRow
+unresolvedJSONRow item value property = ontoclean-json-row
+  item value property inScope "annotationRequired"
+  emptyJSONProfile emptyJSONProfile annotationRequired nothing backbone
+  nothing unresolved proposalOnlyAuthority
+
+nonQJSONRow : String → String → String → OntoCleanJSONRow
+nonQJSONRow item value property = ontoclean-json-row
+  item value property outOfScope "nonQEntity"
+  emptyJSONProfile emptyJSONProfile annotationRequired nothing backbone
+  nothing outOfScope proposalOnlyAuthority
+
+------------------------------------------------------------------------
 -- Row-level integration surface
 --
 -- The JSON bytes remain the external evidence artifact. These typed
@@ -324,8 +386,10 @@ record TypedReviewArtifact : Set where
   field
     artifactName sourceBlobSha : String
     rowCount : Nat
-    rowsAreTyped : Bool
-    rowsAreTypedProof : rowsAreTyped ≡ true
+    manifestBound : Bool
+    manifestBoundProof : manifestBound ≡ true
+    rowsIndividuallyTyped : Bool
+    rowsIndividuallyTypedProof : rowsIndividuallyTyped ≡ false
     allRowsProposalOnly : Bool
     allRowsProposalOnlyProof : allRowsProposalOnly ≡ true
 
@@ -333,7 +397,7 @@ review5Typed : TypedReviewArtifact
 review5Typed = typed-review-artifact
   "wikidata-bhf-review-5.json"
   "11e9c1f762e26edf10ea3e997c1281d48b2b8818"
-  100 true refl true refl
+  100 true refl false refl true refl
 
 review6Typed : TypedReviewArtifact
 review6Typed = typed-review-artifact
