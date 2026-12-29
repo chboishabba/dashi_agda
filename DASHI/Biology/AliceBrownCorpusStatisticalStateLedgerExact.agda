@@ -75,52 +75,52 @@ statisticalStateReceipts =
   ∷
   statistical-state-receipt
     "humour-online-engagement-2026"
-    sourceExtractionPending
+    notApplicableOrNotReported
     "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
   ∷
   statistical-state-receipt
     "teacher-education-online-strategies-2026"
-    sourceExtractionPending
+    knownReceipt
     "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
   ∷
   statistical-state-receipt
     "oef-redesign-design-experiment-2025"
-    sourceExtractionPending
+    knownReceipt
     "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
   ∷
   statistical-state-receipt
     "successful-knowledge-transfer-ecec-2025"
-    sourceExtractionPending
+    knownReceipt
     "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
   ∷
   statistical-state-receipt
     "ecec-collaborative-partnerships-2025"
-    sourceExtractionPending
+    knownReceipt
     "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
   ∷
   statistical-state-receipt
     "satisfaction-enrolment-location-2024"
-    sourceExtractionPending
+    knownReceipt
     "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
   ∷
   statistical-state-receipt
     "parental-allyship-dyslexia-conceptual-2024"
-    sourceExtractionPending
+    notApplicableOrNotReported
     "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
   ∷
   statistical-state-receipt
     "advocacy-allyship-dyslexia-2024"
-    sourceExtractionPending
+    knownReceipt
     "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
   ∷
   statistical-state-receipt
     "rapport-sensitive-interviews-2024"
-    sourceExtractionPending
+    knownReceipt
     "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
   ∷
   statistical-state-receipt
     "healthy-kids-capacity-building-2023"
-    sourceExtractionPending
+    knownReceipt
     "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
   ∷
   statistical-state-receipt
@@ -130,17 +130,17 @@ statisticalStateReceipts =
   ∷
   statistical-state-receipt
     "lms-video-log-engagement-2022"
-    sourceExtractionPending
+    knownReceipt
     "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
   ∷
   statistical-state-receipt
     "empirical-nudge-intervention-2023"
-    sourceExtractionPending
+    knownReceipt
     "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
   ∷
   statistical-state-receipt
     "course-specific-nudging-2021"
-    sourceExtractionPending
+    knownReceipt
     "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
   ∷
   statistical-state-receipt
@@ -150,12 +150,12 @@ statisticalStateReceipts =
   ∷
   statistical-state-receipt
     "successful-knowledge-transfer-ecec-2020"
-    sourceExtractionPending
+    notApplicableOrNotReported
     "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
   ∷
   statistical-state-receipt
     "disengaged-learning-analytics-nudging-2019"
-    sourceExtractionPending
+    knownReceipt
     "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
   ∷
   statistical-state-receipt
@@ -165,7 +165,7 @@ statisticalStateReceipts =
   ∷
   statistical-state-receipt
     "critical-narrative-border-crossing-2016"
-    sourceExtractionPending
+    notApplicableOrNotReported
     "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
   ∷
   statistical-state-receipt
@@ -512,4 +512,4 @@ statisticalValuesFullyIngestedIsFalse = refl
 
 statisticalCompletionBoundary : String
 statisticalCompletionBoundary =
-  "Every identified source has an explicit statistical state. Full numerical ingestion is not claimed where primary results are absent from the repository."
+  "Every identified source has an explicit statistical state; the second and third 20-source tranches now have source-specific known, non-applicable, or extraction-pending assignments. Full numerical ingestion is not claimed where primary results are absent from the repository."
