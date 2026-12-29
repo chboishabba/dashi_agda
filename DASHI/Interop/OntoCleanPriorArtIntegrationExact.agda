@@ -11,12 +11,14 @@ module DASHI.Interop.OntoCleanPriorArtIntegrationExact where
 open import Agda.Builtin.Bool using (Bool; false; true)
 open import Agda.Builtin.Equality using (_≡_; refl; sym)
 open import Agda.Builtin.String using (String)
+open import Data.Empty using (⊥)
 
 import DASHI.Interop.OntoCleanBHFGeometricCorrespondenceExact as Onto
 import DASHI.Core.FormalClaimTransportGeometryExact as Claim
 import DASHI.Core.ReopenableProjectionComposition as Reopenable
 import DASHI.Cognition.PNF.WikidataRepairProposal as Repair
 import DASHI.Ontology.OntologyRepairCompletionExact as Completion
+import DASHI.Core.MinimalSufficientResidual as Minimal
 import DASHI.Ontology.WikidataRepairReopeningExact as OntologyReopen
 import DASHI.Interop.SLRWorldModelSuiteConvergenceRoadmapExact as SLR
 
@@ -88,7 +90,7 @@ repairLifecycleBoundary : OntologyReopen.RepairReopeningBoundary
 repairLifecycleBoundary = OntologyReopen.canonicalRepairReopeningBoundary
 
 repairPipelineReopensExactly :
-  (state : OntologyReopen.Minimal.FineBitState) →
+  (state : Minimal.FineBitState) →
   Reopenable.reopen
     OntologyReopen.fullOntologyDiagnosticRepairPipeline
     (Reopenable.project
