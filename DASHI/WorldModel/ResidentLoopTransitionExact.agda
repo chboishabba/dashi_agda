@@ -35,9 +35,9 @@ record ResidentLoopTransition (S O R : Set) : Set₁ where
     -- persistent state.  Fresh observation and residual are the only
     -- inputs made available to the authored step.
     cleanup-non-retention-law :
-      (s : S) (o : O) (r : R) →
-      proj₁ (stepInvariant s (cleanupInvariant (observationFromState s)) r)
-        ≡ proj₁ (stepInvariant s (cleanupInvariant (observationFromState s)) r)
+      (s : S) (oldScratch₁ oldScratch₂ : O) (r : R) →
+      stepFromStoredScratch s oldScratch₁ r
+        ≡ stepFromStoredScratch s oldScratch₂ r
 
     no-silent-promotion-law :
       (s : S) (r : R) →
@@ -76,6 +76,13 @@ cleanObservation :
   O
 cleanObservation t s =
   cleanupInvariant t (observationFromState t s)
+
+stepFromStoredScratch :
+  {S O R : Set} →
+  (t : ResidentLoopTransition S O R) →
+  S → O → R → S
+stepFromStoredScratch t s _ r =
+  proj₁ (stepInvariant t s (cleanObservation t s) r)
 
 frameStep :
   {S O R : Set} →
@@ -163,9 +170,9 @@ cleanup-idempotent t = cleanup-idempotent-law t
 cleanup-non-retention :
   {S O R : Set} →
   (t : ResidentLoopTransition S O R) →
-  (s : S) (o : O) (r : R) →
-  proj₁ (stepInvariant t s (cleanupInvariant t (observationFromState t s)) r)
-    ≡ proj₁ (stepInvariant t s (cleanupInvariant t (observationFromState t s)) r)
+  (s : S) (oldScratch₁ oldScratch₂ : O) (r : R) →
+  stepFromStoredScratch t s oldScratch₁ r
+    ≡ stepFromStoredScratch t s oldScratch₂ r
 cleanup-non-retention t = cleanup-non-retention-law t
 
 no-silent-promotion :
