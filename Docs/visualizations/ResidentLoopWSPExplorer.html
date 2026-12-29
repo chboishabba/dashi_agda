@@ -160,9 +160,9 @@ async function initGPU(){
 "struct Cell { phase:u32, known:u32, pointer:u32, path:u32, };\\n"+
 "struct Scratch { phase:u32, known:u32, pointer:u32, path:u32, };\\n"+
 "@group(0) @binding(0) var<storage,read> current:array<Cell>;\\n"+
-"@group(0) @binding(1) var<storage,read> scratch:array<Scratch>;\\n"+
+"@group(0) @binding(1) var<storage,read_write> scratch:array<Scratch>;\\n"+
 "@group(0) @binding(2) var<storage,read_write> next:array<Cell>;\\n"+
-"@compute @workgroup_size(64) fn main(@builtin(global_invocation_id) id:vec3<u32>){let i=id.x;if(i>=arrayLength(&current)){return;}var c=current[i];let o=scratch[i];if(c.known==0u&&o.known==1u){c.known=1u;c.phase=(o.phase+1u)%3u;c.pointer=1u;c.path=1u;}next[i]=c;}"
+"@compute @workgroup_size(64) fn main(@builtin(global_invocation_id) id:vec3<u32>){let i=id.x;if(i>=arrayLength(&current)){return;}var c=current[i];let o=scratch[i];if(c.known==0u&&o.known==1u){c.known=1u;c.phase=(o.phase+1u)%3u;c.pointer=1u;c.path=1u;}next[i]=c;scratch[i]=Scratch(0u,0u,0u,0u);}"
   });
   function buffer(usage,data){const b=device.createBuffer({size:data.byteLength,usage:usage|GPUBufferUsage.COPY_SRC|GPUBufferUsage.COPY_DST});device.queue.writeBuffer(b,0,data);return b}
   async function tick(cells){
@@ -185,8 +185,8 @@ async function initGPU(){
 async function runTick(){
   if(gpu){
     const observed=observeScratch();scratch=observed.map(clone);const before=clone(state);state=await gpu.tick(state);
-    const deltas=[];for(let i=0;i<N;i++)if(before[i].phase!==state[i].phase||before[i].known!==state[i].known)deltas.push({cell:i,from:before[i].phase,to:state[i].phase});
-    updateResidual({deltas,mismatch:[]});chooseCandidates({deltas,mismatch:[]});iteration++;wipeScratch();log("GPU tick "+iteration+": x369 carrier + two-pass scratch/update kernel + explicit wipe");draw();
+    const deltas=[];const mismatch=[];for(let i=0;i<N;i++){if(before[i].phase!==state[i].phase||before[i].known!==state[i].known)deltas.push({cell:i,from:before[i].phase,to:state[i].phase});if(!before[i].known&&observed[i].known&&state[i].phase!==mod3(observed[i].phase+1))mismatch.push(i);}
+    updateResidual({deltas,mismatch});chooseCandidates({deltas,mismatch});iteration++;wipeScratch();log("GPU tick "+iteration+": x369 carrier + two-pass scratch/update kernel + explicit wipe");draw();
   }else runCpuTick();
 }
 function draw(){
