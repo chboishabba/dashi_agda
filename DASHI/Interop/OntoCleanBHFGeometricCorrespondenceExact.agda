@@ -504,6 +504,49 @@ nonQJSONRow item value property = ontoclean-json-row
   "unbound-QLever-receipt" "non-Q entity excluded from physical pilot"
   nothing unresolvedStatus proposalOnlyAuthority
 
+jsonProfileOf : OntoCleanProfile → JSONProfile
+jsonProfileOf p =
+  json-profile
+    (just (OntoCleanProfile.rigidity p))
+    (just (OntoCleanProfile.identity p))
+    (just (OntoCleanProfile.identity p))
+    (just (OntoCleanProfile.unity p))
+    (just (OntoCleanProfile.dependence p))
+
+-- These rows are explicit profile applications of the attributed
+-- Guarino-Welty vocabulary.  The paper supplies the metaproperty
+-- definitions; it does not assert facts about these Q-IDs.  The application
+-- note is retained so the row cannot be mistaken for a direct quotation.
+sourceBackedProfileRow :
+  String → String → String →
+  OntoCleanNode → OntoCleanNode → BHFSlot → OntoCleanJSONRow
+sourceBackedProfileRow item value property source target slot =
+  ontoclean-json-row
+    item value property inScope "sourceProfileAttached"
+    (jsonProfileOf (OntoCleanNode.profileOf source))
+    (jsonProfileOf (OntoCleanNode.profileOf target))
+    sourceEvidence sourceEvidence sourceEvidence sourceEvidence
+    "10.1145/503124.503150"
+    "Guarino-Welty metaproperty definitions; bounded DASHI profile application"
+    (just (computedReason source target))
+    (computedBackboneStatus source target)
+    (just true)
+    slot
+    "annotated profile witness"
+    proposalOnlyAuthority
+
+sourceBackedAdmissibleRow : OntoCleanJSONRow
+sourceBackedAdmissibleRow =
+  sourceBackedProfileRow
+    "Q100052791" "Q100052008" "P279"
+    physicalBuiltStructure physicalBuiltStructure constitution
+
+sourceBackedForbiddenRow : OntoCleanJSONRow
+sourceBackedForbiddenRow =
+  sourceBackedProfileRow
+    "Q1000371" "Q11248500" "P279"
+    religiousSiteRole physicalBuiltStructure roleFrame
+
 
 ------------------------------------------------------------------------
 -- Projection-preservation weld
