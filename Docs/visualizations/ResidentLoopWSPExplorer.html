@@ -31,7 +31,7 @@
     <label class="row sub" style="margin-top:12px"><input id="gate" type="checkbox"> enable explicit promotion gate</label>
     <p class="sub warning" style="margin-top:12px">Without the gate, rule changes are impossible and the receipt remains <code>proposalOnly</code>. A residual conflict is never averaged into 000.</p>
     <div class="metrics" style="margin-top:12px">
-      <div class="metric"><span class="sub">candidate rule</span><b id="rule">x369-mod3</b></div>
+      <div class="metric"><span class="sub">candidate rule</span><b id="rule">x369-mod3</b></div>\n      <div class="metric"><span class="sub">resident rule</span><b id="residentRule">unpromoted</b></div>
       <div class="metric"><span class="sub">eliminated</span><b id="elim">0</b></div>
       <div class="metric"><span class="sub">residual credit</span><b id="credit">0</b></div>
       <div class="metric"><span class="sub">authority</span><b id="authority">proposalOnly</b></div>
@@ -77,7 +77,7 @@ const blankCell=()=>({known:0,phase:0,pointer:0,path:0,goal:0});
 const goalCell=()=>({known:1,phase:0,pointer:0,path:1,goal:1});
 const clone=x=>JSON.parse(JSON.stringify(x));
 const mod3=x=>((x%3)+3)%3;
-let state,initialState,scratch,residual,iteration,eliminated,promotedRuleId,authority,logs,gpu=null;
+let state,initialState,scratch,residual,iteration,eliminated,residentRuleId,promotedRuleId,authority,logs,gpu=null;
 
 function resetState(){
   state=Array.from({length:N},()=>blankCell());
@@ -85,7 +85,7 @@ function resetState(){
   initialState=clone(state);
   scratch=Array.from({length:N},blankCell);
   residual={phaseDelta:[],disagreement:[],credit:0,policy:"residualBias / retain"};
-  iteration=0; eliminated=[]; promotedRuleId=null; authority="proposalOnly"; logs=[];
+  iteration=0; eliminated=[]; residentRuleId="unpromoted"; promotedRuleId=null; authority="proposalOnly"; logs=[];
   draw(); log("reset: persistent state restored; scratchpad wiped");
 }
 function x369Encode(){
@@ -132,7 +132,7 @@ function chooseCandidates(result){
   if(result.deltas.length>0&&!result.mismatch.length&&!eliminated.includes(fallback))eliminated.push(fallback);
   const gate=document.getElementById("gate").checked;
   if(gate&&state.every(c=>c.goal||c.path)&&!residual.disagreement.length){
-    promotedRuleId=x369;authority="promotedByGate";
+    residentRuleId=x369;promotedRuleId=x369;authority="promotedByGate";
   }else{promotedRuleId=null;authority="proposalOnly";}
 }
 function runCpuTick(){
@@ -195,12 +195,12 @@ function draw(){
   document.getElementById("scratch").innerHTML=scratch.map((c,i)=>"<div class='scratch "+(!c.known&&!c.path?"clean":"")+"'><div>"+i+"</div><div>"+(c.known?("phase "+c.phase):"wiped")+"</div></div>").join("");
   document.getElementById("scratchStatus").textContent=scratch.every(c=>!c.known&&!c.path)?"cleaned / zeroed":"contains observation";
   document.getElementById("scratchStatus").className="pill "+(scratch.every(c=>!c.known&&!c.path)?"ok":"hold");
-  const d=x369Digest();document.getElementById("trits").textContent=d.trits.join("");document.getElementById("rule").textContent=promotedRuleId||"x369-mod3";document.getElementById("elim").textContent=eliminated.length;document.getElementById("credit").textContent=residual.credit;document.getElementById("authority").textContent=authority;
+  const d=x369Digest();document.getElementById("trits").textContent=d.trits.join("");document.getElementById("rule").textContent="x369-mod3";document.getElementById("residentRule").textContent=residentRuleId;document.getElementById("elim").textContent=eliminated.length;document.getElementById("credit").textContent=residual.credit;document.getElementById("authority").textContent=authority;
   document.getElementById("residualState").textContent="phaseDelta="+JSON.stringify(residual.phaseDelta)+"; disagreement="+JSON.stringify(residual.disagreement)+"; q9="+d.q9;
   document.getElementById("mismatch").textContent=residual.disagreement.length?JSON.stringify(residual.disagreement):"none";
   document.getElementById("policy").textContent=residual.policy;
   document.getElementById("promotion").textContent=promotedRuleId?promotedRuleId+" / "+authority:"not promoted / "+authority;
-  const receipt={schema:"dashi.resident-loop-replay.v1",iterationCount:iteration,initialPersistentState:initialState,finalPersistentState:state,finalResidualState:residual,eliminatedCandidates:eliminated,promotedRuleId:promotedRuleId,authority};
+  const receipt={schema:"dashi.resident-loop-replay.v1",iterationCount:iteration,initialPersistentState:initialState,finalPersistentState:state,finalResidualState:residual,eliminatedCandidates:eliminated,promotedRuleId:promotedRuleId,residentRuleId,authority};
   document.getElementById("receipt").textContent=JSON.stringify(receipt,null,2);
   document.getElementById("log").textContent=logs.join("\\n");
 }
