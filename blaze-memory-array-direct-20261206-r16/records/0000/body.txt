@@ -1,0 +1,45 @@
+types t3 l0
+tylists t1 t3
+ty t3 = bool
+ty t4 = tuple <0,2>
+local _0: t1 return mut
+local _1: t1 binding pat0
+local _2: t1 binding pat1
+local _3: t1 temp e9 value mut
+local _4: t4 temp e9 value mut
+local _5: t3 temp e11 value mut
+local _6: t3 temp e11 value mut
+local _7: t3 temp e11 value mut
+local _8: t3 temp e11 value mut
+const c0 = scalar 0x8: t1
+const c1 = scalar 0x1e: t1
+const c2 = scalar 0x7: t1
+const c3 = scalar 0x3e8: t1
+const c4 = scalar 0x0: t1
+const c5 = scalar 0xffffffff: t1
+const c6 = scalar 0x80000000: t1
+bb0:
+  live _1 @119..120
+  call fn kc41ed2ee1fe267e13cac2631767f50f9<0,0>(const c0) -> _1 then bb1 unwind continue @123..132
+bb1:
+  live _2 @142..143
+  call fn kc41ed2ee1fe267e16656ce18940fe4cd<0,0>(copy _1, const c1) -> _2 then bb2 unwind continue @146..157
+bb2:
+  live _3 @163..168
+  _4 = checked mul(copy _2, const c2) @163..168
+  assert copy _4.1:t3 == false, overflow_mul(copy _2, const c2) then bb3 unwind continue @163..168
+bb3:
+  _3 = copy _4.0:t1 @163..168
+  _5 = eq(const c3, const c4) @163..175
+  assert move _5 == false, rem_zero(copy _3) then bb4 unwind continue @163..175
+bb4:
+  _6 = eq(const c3, const c5) @163..175
+  _7 = eq(copy _3, const c6) @163..175
+  _8 = bitand(move _6, move _7) @163..175
+  assert move _8 == false, overflow_rem(copy _3, const c3) then bb5 unwind continue @163..175
+bb5:
+  _0 = rem(copy _3, const c3) @163..175
+  dead _3 @53..177
+  dead _2 @53..177
+  dead _1 @53..177
+  return @53..177

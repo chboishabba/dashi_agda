@@ -1,0 +1,12 @@
+{
+  "schema": "hf-blaze-runtime-capture-v1",
+  "fixture_sha256": "bd6121d5db04d1bdf6b4b8800f5408ffa38cd08f81d6b79dd628262865927403",
+  "log_sha256": "818b1a17f59d7bd360c9b8159bb5b7fdca555b3c29f2ded41e0fe22713ab3315",
+  "record_manifest_sha256": "669341d8de9727e284ceff4144f71a0cdc119eaf9dfb73f2ed9ddb7775abee25",
+  "bodies": 7,
+  "admitted": 1,
+  "refusals": 6,
+  "skips": 0,
+  "diagnostic_only": false,
+  "native_execution_accepted": false
+}

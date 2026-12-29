@@ -1,0 +1,131 @@
+{
+  "cases": [
+    {
+      "h": 1,
+      "m": 2,
+      "variables": 4,
+      "clauses": 6,
+      "bypassWork": 24,
+      "status": "ADMITTED",
+      "work": 1512,
+      "choices": [
+        0
+      ],
+      "nodes": 1,
+      "live": 0,
+      "proof": {
+        "steps": 2,
+        "calls": 3,
+        "units": 2,
+        "local": 0,
+        "skipped": 0,
+        "empty": 4
+      }
+    },
+    {
+      "h": 2,
+      "m": 6,
+      "variables": 8,
+      "clauses": 16,
+      "bypassWork": 66,
+      "status": "ADMITTED",
+      "work": 8218,
+      "choices": [
+        0
+      ],
+      "nodes": 3,
+      "live": 0,
+      "proof": {
+        "steps": 10,
+        "calls": 12,
+        "units": 9,
+        "local": 0,
+        "skipped": 0,
+        "empty": 18
+      }
+    },
+    {
+      "h": 3,
+      "m": 12,
+      "variables": 14,
+      "clauses": 35,
+      "bypassWork": 146,
+      "status": "ADMITTED",
+      "work": 62822,
+      "choices": [
+        0
+      ],
+      "nodes": 11,
+      "live": 0,
+      "proof": {
+        "steps": 42,
+        "calls": 53,
+        "units": 42,
+        "local": 0,
+        "skipped": 0,
+        "empty": 63
+      }
+    },
+    {
+      "h": 4,
+      "m": 20,
+      "variables": 22,
+      "clauses": 66,
+      "bypassWork": 276,
+      "status": "ADMITTED",
+      "work": 560150,
+      "choices": [
+        0
+      ],
+      "nodes": 47,
+      "live": 0,
+      "proof": {
+        "steps": 188,
+        "calls": 256,
+        "units": 209,
+        "local": 0,
+        "skipped": 0,
+        "empty": 232
+      }
+    },
+    {
+      "h": 5,
+      "m": 30,
+      "variables": 32,
+      "clauses": 112,
+      "bypassWork": 468,
+      "status": "ADMITTED",
+      "work": 8728068,
+      "choices": [
+        0
+      ],
+      "nodes": 239,
+      "live": 0,
+      "proof": {
+        "steps": 970,
+        "calls": 1440,
+        "units": 1201,
+        "local": 0,
+        "skipped": 0,
+        "empty": 1050
+      }
+    },
+    {
+      "h": 6,
+      "m": 42,
+      "variables": 44,
+      "clauses": 176,
+      "bypassWork": 734,
+      "status": "UNKNOWN",
+      "work": 10000000,
+      "choices": [],
+      "nodes": 1,
+      "live": 1,
+      "proof": null
+    }
+  ],
+  "proved": 7,
+  "refused": 1,
+  "modelChecks": 16656,
+  "zeroBudget": "UNKNOWN"
+}

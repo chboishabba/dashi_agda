@@ -1,0 +1,283 @@
+{
+  "rows": [
+    {
+      "n": 3,
+      "k": 1,
+      "density": "1/2^1",
+      "components": 1,
+      "localWork": 1228,
+      "globalStatus": "WITNESS",
+      "globalWork": 628
+    },
+    {
+      "n": 12,
+      "k": 4,
+      "density": "1/2^4",
+      "components": 4,
+      "localWork": 12967,
+      "globalStatus": "UNKNOWN",
+      "globalWork": 2485
+    },
+    {
+      "n": 24,
+      "k": 8,
+      "density": "1/2^8",
+      "components": 8,
+      "localWork": 49451,
+      "globalStatus": "UNKNOWN",
+      "globalWork": 6941
+    },
+    {
+      "n": 48,
+      "k": 16,
+      "density": "1/2^16",
+      "components": 16,
+      "localWork": 206803,
+      "globalStatus": "UNKNOWN",
+      "globalWork": 22213
+    },
+    {
+      "n": 96,
+      "k": 32,
+      "density": "1/2^32",
+      "components": 32,
+      "localWork": 955811,
+      "globalStatus": "UNKNOWN",
+      "globalWork": 78149
+    },
+    {
+      "n": 192,
+      "k": 64,
+      "density": "1/2^64",
+      "components": 64,
+      "localWork": 4965187,
+      "globalStatus": "UNKNOWN",
+      "globalWork": 291493
+    }
+  ],
+  "matched": {
+    "totals": {
+      "witness": 0,
+      "work": 47999386
+    },
+    "rows": [
+      {
+        "n": 16,
+        "t": 0,
+        "m": 68,
+        "component-density": {
+          "status": "UNKNOWN",
+          "work": 2000000
+        }
+      },
+      {
+        "n": 16,
+        "t": 1,
+        "m": 68,
+        "component-density": {
+          "status": "UNKNOWN",
+          "work": 1999994
+        }
+      },
+      {
+        "n": 16,
+        "t": 2,
+        "m": 68,
+        "component-density": {
+          "status": "UNKNOWN",
+          "work": 1999992
+        }
+      },
+      {
+        "n": 16,
+        "t": 3,
+        "m": 68,
+        "component-density": {
+          "status": "UNKNOWN",
+          "work": 1999988
+        }
+      },
+      {
+        "n": 24,
+        "t": 0,
+        "m": 102,
+        "component-density": {
+          "status": "UNKNOWN",
+          "work": 1999988
+        }
+      },
+      {
+        "n": 24,
+        "t": 1,
+        "m": 102,
+        "component-density": {
+          "status": "UNKNOWN",
+          "work": 1999990
+        }
+      },
+      {
+        "n": 24,
+        "t": 2,
+        "m": 102,
+        "component-density": {
+          "status": "UNKNOWN",
+          "work": 1999994
+        }
+      },
+      {
+        "n": 24,
+        "t": 3,
+        "m": 102,
+        "component-density": {
+          "status": "UNKNOWN",
+          "work": 2000000
+        }
+      },
+      {
+        "n": 32,
+        "t": 0,
+        "m": 136,
+        "component-density": {
+          "status": "UNKNOWN",
+          "work": 1999973
+        }
+      },
+      {
+        "n": 32,
+        "t": 1,
+        "m": 136,
+        "component-density": {
+          "status": "UNKNOWN",
+          "work": 1999986
+        }
+      },
+      {
+        "n": 32,
+        "t": 2,
+        "m": 136,
+        "component-density": {
+          "status": "UNKNOWN",
+          "work": 1999999
+        }
+      },
+      {
+        "n": 32,
+        "t": 3,
+        "m": 136,
+        "component-density": {
+          "status": "UNKNOWN",
+          "work": 1999974
+        }
+      },
+      {
+        "n": 48,
+        "t": 0,
+        "m": 204,
+        "component-density": {
+          "status": "UNKNOWN",
+          "work": 1999977
+        }
+      },
+      {
+        "n": 48,
+        "t": 1,
+        "m": 204,
+        "component-density": {
+          "status": "UNKNOWN",
+          "work": 1999957
+        }
+      },
+      {
+        "n": 48,
+        "t": 2,
+        "m": 204,
+        "component-density": {
+          "status": "UNKNOWN",
+          "work": 1999998
+        }
+      },
+      {
+        "n": 48,
+        "t": 3,
+        "m": 204,
+        "component-density": {
+          "status": "UNKNOWN",
+          "work": 1999957
+        }
+      },
+      {
+        "n": 64,
+        "t": 0,
+        "m": 273,
+        "component-density": {
+          "status": "UNKNOWN",
+          "work": 1999929
+        }
+      },
+      {
+        "n": 64,
+        "t": 1,
+        "m": 273,
+        "component-density": {
+          "status": "UNKNOWN",
+          "work": 1999956
+        }
+      },
+      {
+        "n": 64,
+        "t": 2,
+        "m": 273,
+        "component-density": {
+          "status": "UNKNOWN",
+          "work": 1999957
+        }
+      },
+      {
+        "n": 64,
+        "t": 3,
+        "m": 273,
+        "component-density": {
+          "status": "UNKNOWN",
+          "work": 1999976
+        }
+      },
+      {
+        "n": 96,
+        "t": 0,
+        "m": 409,
+        "component-density": {
+          "status": "UNKNOWN",
+          "work": 1999943
+        }
+      },
+      {
+        "n": 96,
+        "t": 1,
+        "m": 409,
+        "component-density": {
+          "status": "UNKNOWN",
+          "work": 1999992
+        }
+      },
+      {
+        "n": 96,
+        "t": 2,
+        "m": 409,
+        "component-density": {
+          "status": "UNKNOWN",
+          "work": 1999907
+        }
+      },
+      {
+        "n": 96,
+        "t": 3,
+        "m": 409,
+        "component-density": {
+          "status": "UNKNOWN",
+          "work": 1999959
+        }
+      }
+    ]
+  },
+  "scope": "Fetched JS executed; independent components, no general sparse recovery."
+}

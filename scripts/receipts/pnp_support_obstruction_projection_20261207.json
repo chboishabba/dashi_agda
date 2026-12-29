@@ -1,0 +1,84 @@
+{
+  "source": "7598fc9f9f20d6112e7febe379d307980c98c261",
+  "method": "local V8 existing factorDAG existential projection, original extension reopening and exhaustive comparisons",
+  "cases": 240,
+  "queries": 5040,
+  "witnesses": 2343,
+  "dead": 2697,
+  "peak": 122,
+  "refusals": 1,
+  "families": [
+    {
+      "k": 1,
+      "n": 3,
+      "minimalCores": "3",
+      "nodes": 9,
+      "peak": 16,
+      "points": 65,
+      "work": 895
+    },
+    {
+      "k": 2,
+      "n": 6,
+      "minimalCores": "9",
+      "nodes": 21,
+      "peak": 34,
+      "points": 66,
+      "work": 5466
+    },
+    {
+      "k": 3,
+      "n": 9,
+      "minimalCores": "27",
+      "nodes": 35,
+      "peak": 54,
+      "points": 67,
+      "work": 12867
+    },
+    {
+      "k": 4,
+      "n": 12,
+      "minimalCores": "81",
+      "nodes": 51,
+      "peak": 76,
+      "points": 68,
+      "work": 25641
+    },
+    {
+      "k": 5,
+      "n": 15,
+      "minimalCores": "243",
+      "nodes": 69,
+      "peak": 100,
+      "points": 69,
+      "work": 51671
+    },
+    {
+      "k": 8,
+      "n": 24,
+      "minimalCores": "6561",
+      "nodes": 135,
+      "peak": 184,
+      "points": 72,
+      "work": 149690
+    },
+    {
+      "k": 16,
+      "n": 48,
+      "minimalCores": "43046721",
+      "nodes": 399,
+      "peak": 496,
+      "points": 80,
+      "work": 925089
+    },
+    {
+      "k": 32,
+      "n": 96,
+      "minimalCores": "1853020188851841",
+      "nodes": 1311,
+      "peak": 1504,
+      "points": 96,
+      "work": 5253513
+    }
+  ]
+}

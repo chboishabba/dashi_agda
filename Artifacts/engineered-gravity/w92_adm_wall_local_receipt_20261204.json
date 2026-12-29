@@ -1,0 +1,19 @@
+{
+  "adm": {
+    "fixed_covector_lapse_source": "exact",
+    "maximal_trace_kinematics": "exact",
+    "constraint_adjoint_and_residual_control": "exact"
+  },
+  "F8": {
+    "clock_polynomial": "-2*K*k**2 + 8*K*lam**2 + lam**3",
+    "fluid_polynomial": "-2*k**2*lam/3 + 2*k**2*w + lam**3 - 6*lam**2*w",
+    "transverse_factor": "z^2*(lam-6*w)",
+    "fluid_discriminant": "positive for k,w>0",
+    "high_frequency_threshold": "k>12*w",
+    "scope": "frozen derivative wall half-space only"
+  },
+  "native_evolution": false,
+  "full_adm_graph_certified": false,
+  "variable_coefficient_feedback_closed": false,
+  "physical_admission": false
+}

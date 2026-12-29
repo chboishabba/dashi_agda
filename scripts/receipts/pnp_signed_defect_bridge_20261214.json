@@ -1,0 +1,133 @@
+{
+  "sourceCommit": "6c6f44fea1134017defc52caae5e4eef4a3155d0",
+  "scope": "Unit-defect original Boolean target-cardinality carrier; conditional exact closing exchanges. Logical work excludes earlier acquisition, not a native bit clock. No full witness, kernel, CI or combined campaign rerun.",
+  "acquisition": {
+    "algorithm": "Local container C++ fixed-cardinality tabu swap, 40 restarts of 3000 moves each, random original row hole and original posting, all selected outgoing IDs, minimum signed excess delta with random ties, tabu 5..16 iterations, aspiration by global best, seed 369/370; every third restart seeded by original 63 packing plus random column. No planted labels.",
+    "moves": [
+      120000,
+      120000
+    ],
+    "swapEvaluations": [
+      69120000,
+      69120000
+    ],
+    "firstBestUnitMoves": [
+      3842,
+      1
+    ],
+    "firstBestUnitEvaluations": [
+      2212992,
+      576
+    ],
+    "shortReplay": {
+      "restarts": 2,
+      "moves": [
+        6000,
+        6000
+      ],
+      "swapEvaluations": [
+        3456000,
+        3456000
+      ]
+    },
+    "milpComparison": "SciPy HiGHS 8 seconds per source, no primal incumbent, separate unmetered timing comparator"
+  },
+  "tests": {
+    "sources": 400,
+    "queries": 1190,
+    "subsets": 165088,
+    "witnesses": 515,
+    "refusals": 675,
+    "capChecks": 1190
+  },
+  "results": [
+    {
+      "seed": 369,
+      "hole": 37,
+      "doubled": 164,
+      "queries": [
+        {
+          "K": 4,
+          "status": "REFUSED",
+          "work": 6165,
+          "nodes": 34
+        },
+        {
+          "K": 6,
+          "status": "REFUSED",
+          "work": 17529,
+          "nodes": 301
+        },
+        {
+          "K": 8,
+          "status": "REFUSED",
+          "work": 137743,
+          "nodes": 2623
+        },
+        {
+          "K": 12,
+          "status": "UNKNOWN",
+          "work": 2000000,
+          "nodes": 28495
+        },
+        {
+          "K": 64,
+          "status": "UNKNOWN",
+          "work": 2000000,
+          "nodes": 9290
+        }
+      ],
+      "independentRemovalEnumeration": [
+        2,
+        125,
+        3844,
+        77531
+      ],
+      "bestPacking": 63
+    },
+    {
+      "seed": 370,
+      "hole": 65,
+      "doubled": 33,
+      "queries": [
+        {
+          "K": 4,
+          "status": "REFUSED",
+          "work": 5815,
+          "nodes": 22
+        },
+        {
+          "K": 6,
+          "status": "REFUSED",
+          "work": 15334,
+          "nodes": 249
+        },
+        {
+          "K": 8,
+          "status": "REFUSED",
+          "work": 123502,
+          "nodes": 2327
+        },
+        {
+          "K": 12,
+          "status": "UNKNOWN",
+          "work": 2000000,
+          "nodes": 28738
+        },
+        {
+          "K": 64,
+          "status": "UNKNOWN",
+          "work": 2000000,
+          "nodes": 9316
+        }
+      ],
+      "independentRemovalEnumeration": [
+        2,
+        125,
+        3844,
+        77531
+      ],
+      "bestPacking": 63
+    }
+  ]
+}

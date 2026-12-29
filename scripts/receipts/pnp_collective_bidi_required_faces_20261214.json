@@ -1,0 +1,4586 @@
+{
+  "sourceCommit": "e7dc7e0bc221c270a9214a6dd7abc9432931a3bf",
+  "blobs": {
+    "check_pnp_cube_face_join_20261214.js": "88e591373cd06e03cbdb354f7a7a3902ad71bc72",
+    "check_pnp_bidi_partition_synthesis_20261214.js": "fcde0a159ecc39f4c8a815ff195fe321d0bb05ea",
+    "check_pnp_rooted_bidi_meet_20261214.js": "fa8aa85b4719b5d98bece7e16f80b4dc73f84a44"
+  },
+  "execution": "connector V8; no native workstation/CI/kernel; logical operation meter, coarse wide wrapper, not certified bit clock",
+  "capPerSourcePerVariant": 2000000,
+  "required": {
+    "sources": 500,
+    "queries": 1500,
+    "subsets": 963402,
+    "positive": 518,
+    "negative": 982,
+    "caps": 1500,
+    "phase": 150
+  },
+  "legacy": {
+    "affine": 300,
+    "assignments": 38676,
+    "weightQueries": 600,
+    "points": 305,
+    "cover": 700,
+    "subsets": 5509,
+    "witnesses": 233,
+    "caps": 1900,
+    "faceJoins": 19624
+  },
+  "rooted": {
+    "stats": {
+      "sources": 600,
+      "queries": 2283,
+      "subsets": 455056,
+      "inhabited": 901,
+      "empty": 1382,
+      "caps": 2283,
+      "pruned": 8681,
+      "cacheHits": 1,
+      "factorQueries": 2283,
+      "factorCaps": 2283,
+      "factorSplits": 16,
+      "factorIrrelevant": 145,
+      "collectiveQueries": 2283,
+      "collectiveCaps": 2283,
+      "collectivePhase": 818,
+      "collectivePins": 2283,
+      "deferQueries": 2283,
+      "deferCaps": 2283,
+      "phaseQueries": 2283,
+      "phaseCaps": 2283,
+      "phaseTests": 1754,
+      "phaseForced": 395,
+      "phaseReject": 222,
+      "binaryQueries": 2283,
+      "binaryCaps": 2283,
+      "binaryCalls": 139,
+      "binaryHits": 116,
+      "binaryEmpty": 23,
+      "frontierQueries": 2283,
+      "frontierCaps": 2283,
+      "frontierBranches": 1000,
+      "frontierDepth": 3
+    },
+    "chains": [
+      {
+        "k": 8,
+        "work": 1038,
+        "nodes": 10,
+        "forced": 9,
+        "gain": 1
+      },
+      {
+        "k": 32,
+        "work": 9142,
+        "nodes": 34,
+        "forced": 33,
+        "gain": 1
+      },
+      {
+        "k": 128,
+        "work": 113212,
+        "nodes": 130,
+        "forced": 129,
+        "gain": 1
+      },
+      {
+        "k": 512,
+        "work": 1681492,
+        "nodes": 514,
+        "forced": 513,
+        "gain": 1
+      }
+    ]
+  },
+  "counterexample": {
+    "n": 9,
+    "C": [
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        3,
+        4,
+        5
+      ],
+      [
+        2,
+        4,
+        6
+      ],
+      [
+        3,
+        5,
+        8
+      ],
+      [
+        0,
+        1,
+        5
+      ],
+      [
+        3,
+        4,
+        6
+      ]
+    ],
+    "X": [
+      0,
+      1
+    ],
+    "h": 6,
+    "status": "EMPTY",
+    "work": 291,
+    "nodes": 3,
+    "pruned": 3,
+    "passes": 5,
+    "hits": 0,
+    "forced": 0,
+    "branches": 1,
+    "peak": 1,
+    "closed": 3,
+    "splits": 0,
+    "irrelevant": 0
+  },
+  "summary": {
+    "plain": {
+      "witnesses": 16,
+      "work": 32556426,
+      "repairs": 31,
+      "largest": [
+        51,
+        52,
+        49,
+        51,
+        52,
+        55,
+        50,
+        52
+      ]
+    },
+    "memo": {
+      "witnesses": 16,
+      "work": 32566666,
+      "repairs": 31,
+      "largest": [
+        51,
+        52,
+        49,
+        51,
+        52,
+        55,
+        50,
+        52
+      ]
+    },
+    "support": {
+      "witnesses": 16,
+      "work": 34658440,
+      "repairs": 29,
+      "largest": [
+        51,
+        52,
+        49,
+        51,
+        52,
+        55,
+        50,
+        52
+      ]
+    },
+    "factor": {
+      "witnesses": 16,
+      "work": 35049087,
+      "repairs": 29,
+      "largest": [
+        51,
+        52,
+        49,
+        51,
+        52,
+        55,
+        50,
+        52
+      ]
+    },
+    "collective": {
+      "witnesses": 18,
+      "work": 31100883,
+      "repairs": 34,
+      "largest": [
+        51,
+        51,
+        49,
+        51,
+        52,
+        61,
+        50,
+        52
+      ]
+    },
+    "full": {
+      "witnesses": 16,
+      "work": 32309077,
+      "repairs": 16,
+      "largest": [
+        51,
+        51,
+        49,
+        51,
+        52,
+        53,
+        50,
+        52
+      ]
+    },
+    "defer": {
+      "witnesses": 18,
+      "work": 31418648,
+      "repairs": 35,
+      "largest": [
+        51,
+        52,
+        49,
+        51,
+        62,
+        53,
+        50,
+        52
+      ]
+    },
+    "deferFull": {
+      "witnesses": 17,
+      "work": 32063908,
+      "repairs": 17,
+      "largest": [
+        51,
+        51,
+        49,
+        51,
+        52,
+        53,
+        50,
+        52
+      ]
+    },
+    "phasePull": {
+      "witnesses": 16,
+      "work": 32861030,
+      "repairs": 30,
+      "largest": [
+        51,
+        51,
+        49,
+        51,
+        52,
+        61,
+        50,
+        52
+      ]
+    },
+    "deferPhase": {
+      "witnesses": 16,
+      "work": 32868650,
+      "repairs": 31,
+      "largest": [
+        51,
+        52,
+        49,
+        51,
+        52,
+        53,
+        50,
+        52
+      ]
+    },
+    "binary": {
+      "witnesses": 18,
+      "work": 31138305,
+      "repairs": 34,
+      "largest": [
+        51,
+        51,
+        49,
+        51,
+        52,
+        61,
+        50,
+        52
+      ]
+    },
+    "deferBinary": {
+      "witnesses": 18,
+      "work": 31461705,
+      "repairs": 35,
+      "largest": [
+        51,
+        52,
+        49,
+        51,
+        62,
+        53,
+        50,
+        52
+      ]
+    },
+    "frontier": {
+      "witnesses": 16,
+      "work": 32589070,
+      "repairs": 31,
+      "largest": [
+        51,
+        51,
+        49,
+        51,
+        52,
+        53,
+        50,
+        52
+      ]
+    },
+    "deferFrontier": {
+      "witnesses": 16,
+      "work": 32704983,
+      "repairs": 30,
+      "largest": [
+        51,
+        51,
+        49,
+        51,
+        52,
+        53,
+        50,
+        52
+      ]
+    }
+  },
+  "wide": [
+    {
+      "n": 24,
+      "degree": 6,
+      "seed": 369,
+      "initial": 6,
+      "plain": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 5192,
+        "repairs": 1,
+        "nodes": 34,
+        "pruned": 0,
+        "hits": 0
+      },
+      "memo": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 5296,
+        "repairs": 1,
+        "nodes": 34,
+        "pruned": 0,
+        "hits": 0
+      },
+      "support": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 14787,
+        "repairs": 1,
+        "nodes": 14,
+        "pruned": 61,
+        "hits": 0
+      },
+      "factor": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 18867,
+        "repairs": 1,
+        "nodes": 22,
+        "pruned": 61,
+        "hits": 0
+      },
+      "collective": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 2675,
+        "repairs": 1,
+        "nodes": 4,
+        "pruned": 0,
+        "hits": 0
+      },
+      "full": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 2707,
+        "repairs": 1,
+        "nodes": 4,
+        "pruned": 0,
+        "hits": 0
+      },
+      "defer": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 3611,
+        "repairs": 1,
+        "nodes": 14,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferFull": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 3846,
+        "repairs": 1,
+        "nodes": 15,
+        "pruned": 0,
+        "hits": 0
+      },
+      "phasePull": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 2824,
+        "repairs": 1,
+        "nodes": 4,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferPhase": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 4194,
+        "repairs": 1,
+        "nodes": 13,
+        "pruned": 0,
+        "hits": 0
+      },
+      "binary": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 2682,
+        "repairs": 1,
+        "nodes": 4,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferBinary": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 3624,
+        "repairs": 1,
+        "nodes": 14,
+        "pruned": 0,
+        "hits": 0
+      },
+      "frontier": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 3543,
+        "repairs": 1,
+        "nodes": 19,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferFrontier": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 3986,
+        "repairs": 1,
+        "nodes": 21,
+        "pruned": 0,
+        "hits": 0
+      }
+    },
+    {
+      "n": 24,
+      "degree": 6,
+      "seed": 370,
+      "initial": 7,
+      "plain": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 3648,
+        "repairs": 1,
+        "nodes": 14,
+        "pruned": 0,
+        "hits": 0
+      },
+      "memo": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 3680,
+        "repairs": 1,
+        "nodes": 14,
+        "pruned": 0,
+        "hits": 0
+      },
+      "support": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 9491,
+        "repairs": 1,
+        "nodes": 6,
+        "pruned": 14,
+        "hits": 0
+      },
+      "factor": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 13139,
+        "repairs": 1,
+        "nodes": 6,
+        "pruned": 14,
+        "hits": 0
+      },
+      "collective": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 3460,
+        "repairs": 1,
+        "nodes": 13,
+        "pruned": 0,
+        "hits": 0
+      },
+      "full": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 3324,
+        "repairs": 1,
+        "nodes": 9,
+        "pruned": 0,
+        "hits": 0
+      },
+      "defer": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 4337,
+        "repairs": 1,
+        "nodes": 21,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferFull": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 4326,
+        "repairs": 1,
+        "nodes": 20,
+        "pruned": 0,
+        "hits": 0
+      },
+      "phasePull": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 4083,
+        "repairs": 1,
+        "nodes": 10,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferPhase": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 5671,
+        "repairs": 1,
+        "nodes": 14,
+        "pruned": 0,
+        "hits": 0
+      },
+      "binary": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 3495,
+        "repairs": 1,
+        "nodes": 13,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferBinary": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 4393,
+        "repairs": 1,
+        "nodes": 21,
+        "pruned": 0,
+        "hits": 0
+      },
+      "frontier": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 3503,
+        "repairs": 1,
+        "nodes": 17,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferFrontier": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 3926,
+        "repairs": 1,
+        "nodes": 17,
+        "pruned": 0,
+        "hits": 0
+      }
+    },
+    {
+      "n": 24,
+      "degree": 6,
+      "seed": 371,
+      "initial": 6,
+      "plain": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 5042,
+        "repairs": 1,
+        "nodes": 38,
+        "pruned": 0,
+        "hits": 0
+      },
+      "memo": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 5170,
+        "repairs": 1,
+        "nodes": 38,
+        "pruned": 0,
+        "hits": 0
+      },
+      "support": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 15152,
+        "repairs": 1,
+        "nodes": 14,
+        "pruned": 60,
+        "hits": 0
+      },
+      "factor": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 19372,
+        "repairs": 1,
+        "nodes": 18,
+        "pruned": 60,
+        "hits": 0
+      },
+      "collective": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 2758,
+        "repairs": 1,
+        "nodes": 7,
+        "pruned": 0,
+        "hits": 0
+      },
+      "full": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 2806,
+        "repairs": 1,
+        "nodes": 7,
+        "pruned": 0,
+        "hits": 0
+      },
+      "defer": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 6875,
+        "repairs": 2,
+        "nodes": 25,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferFull": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 3429,
+        "repairs": 1,
+        "nodes": 10,
+        "pruned": 0,
+        "hits": 0
+      },
+      "phasePull": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 3113,
+        "repairs": 1,
+        "nodes": 6,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferPhase": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 7300,
+        "repairs": 2,
+        "nodes": 18,
+        "pruned": 0,
+        "hits": 0
+      },
+      "binary": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 2772,
+        "repairs": 1,
+        "nodes": 7,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferBinary": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 6923,
+        "repairs": 2,
+        "nodes": 25,
+        "pruned": 0,
+        "hits": 0
+      },
+      "frontier": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 2677,
+        "repairs": 1,
+        "nodes": 5,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferFrontier": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 3075,
+        "repairs": 1,
+        "nodes": 6,
+        "pruned": 0,
+        "hits": 0
+      }
+    },
+    {
+      "n": 24,
+      "degree": 6,
+      "seed": 372,
+      "initial": 7,
+      "plain": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 3367,
+        "repairs": 1,
+        "nodes": 9,
+        "pruned": 0,
+        "hits": 0
+      },
+      "memo": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 3371,
+        "repairs": 1,
+        "nodes": 9,
+        "pruned": 0,
+        "hits": 0
+      },
+      "support": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 8784,
+        "repairs": 1,
+        "nodes": 8,
+        "pruned": 12,
+        "hits": 0
+      },
+      "factor": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 12604,
+        "repairs": 1,
+        "nodes": 8,
+        "pruned": 12,
+        "hits": 0
+      },
+      "collective": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 2888,
+        "repairs": 1,
+        "nodes": 7,
+        "pruned": 0,
+        "hits": 0
+      },
+      "full": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 2887,
+        "repairs": 1,
+        "nodes": 7,
+        "pruned": 0,
+        "hits": 0
+      },
+      "defer": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 3102,
+        "repairs": 1,
+        "nodes": 3,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferFull": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 3074,
+        "repairs": 1,
+        "nodes": 3,
+        "pruned": 0,
+        "hits": 0
+      },
+      "phasePull": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 3464,
+        "repairs": 1,
+        "nodes": 6,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferPhase": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 3102,
+        "repairs": 1,
+        "nodes": 3,
+        "pruned": 0,
+        "hits": 0
+      },
+      "binary": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 2902,
+        "repairs": 1,
+        "nodes": 7,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferBinary": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 3102,
+        "repairs": 1,
+        "nodes": 3,
+        "pruned": 0,
+        "hits": 0
+      },
+      "frontier": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 3003,
+        "repairs": 1,
+        "nodes": 9,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferFrontier": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 3436,
+        "repairs": 1,
+        "nodes": 9,
+        "pruned": 0,
+        "hits": 0
+      }
+    },
+    {
+      "n": 24,
+      "degree": 9,
+      "seed": 369,
+      "initial": 6,
+      "plain": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 4750,
+        "repairs": 1,
+        "nodes": 12,
+        "pruned": 0,
+        "hits": 0
+      },
+      "memo": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 4766,
+        "repairs": 1,
+        "nodes": 12,
+        "pruned": 0,
+        "hits": 0
+      },
+      "support": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 12334,
+        "repairs": 1,
+        "nodes": 8,
+        "pruned": 20,
+        "hits": 0
+      },
+      "factor": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 17962,
+        "repairs": 1,
+        "nodes": 10,
+        "pruned": 20,
+        "hits": 0
+      },
+      "collective": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 4335,
+        "repairs": 1,
+        "nodes": 8,
+        "pruned": 0,
+        "hits": 0
+      },
+      "full": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 4403,
+        "repairs": 1,
+        "nodes": 8,
+        "pruned": 0,
+        "hits": 0
+      },
+      "defer": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 5544,
+        "repairs": 1,
+        "nodes": 17,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferFull": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 5138,
+        "repairs": 1,
+        "nodes": 11,
+        "pruned": 0,
+        "hits": 0
+      },
+      "phasePull": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 4411,
+        "repairs": 1,
+        "nodes": 7,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferPhase": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 5722,
+        "repairs": 1,
+        "nodes": 14,
+        "pruned": 0,
+        "hits": 0
+      },
+      "binary": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 4351,
+        "repairs": 1,
+        "nodes": 8,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferBinary": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 5632,
+        "repairs": 1,
+        "nodes": 17,
+        "pruned": 0,
+        "hits": 0
+      },
+      "frontier": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 4309,
+        "repairs": 1,
+        "nodes": 7,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferFrontier": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 4837,
+        "repairs": 1,
+        "nodes": 7,
+        "pruned": 0,
+        "hits": 0
+      }
+    },
+    {
+      "n": 24,
+      "degree": 9,
+      "seed": 370,
+      "initial": 6,
+      "plain": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 5180,
+        "repairs": 1,
+        "nodes": 19,
+        "pruned": 0,
+        "hits": 0
+      },
+      "memo": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 5224,
+        "repairs": 1,
+        "nodes": 19,
+        "pruned": 0,
+        "hits": 0
+      },
+      "support": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 13701,
+        "repairs": 1,
+        "nodes": 9,
+        "pruned": 22,
+        "hits": 0
+      },
+      "factor": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 19529,
+        "repairs": 1,
+        "nodes": 9,
+        "pruned": 22,
+        "hits": 0
+      },
+      "collective": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 8527,
+        "repairs": 2,
+        "nodes": 21,
+        "pruned": 0,
+        "hits": 0
+      },
+      "full": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 4325,
+        "repairs": 1,
+        "nodes": 7,
+        "pruned": 0,
+        "hits": 0
+      },
+      "defer": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 5069,
+        "repairs": 1,
+        "nodes": 9,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferFull": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 5054,
+        "repairs": 1,
+        "nodes": 9,
+        "pruned": 0,
+        "hits": 0
+      },
+      "phasePull": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 8775,
+        "repairs": 2,
+        "nodes": 18,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferPhase": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 4963,
+        "repairs": 1,
+        "nodes": 7,
+        "pruned": 0,
+        "hits": 0
+      },
+      "binary": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 8573,
+        "repairs": 2,
+        "nodes": 21,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferBinary": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 5100,
+        "repairs": 1,
+        "nodes": 9,
+        "pruned": 0,
+        "hits": 0
+      },
+      "frontier": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 8765,
+        "repairs": 2,
+        "nodes": 24,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferFrontier": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 9943,
+        "repairs": 2,
+        "nodes": 24,
+        "pruned": 0,
+        "hits": 0
+      }
+    },
+    {
+      "n": 24,
+      "degree": 9,
+      "seed": 371,
+      "initial": 7,
+      "plain": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 5038,
+        "repairs": 1,
+        "nodes": 14,
+        "pruned": 0,
+        "hits": 0
+      },
+      "memo": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 5062,
+        "repairs": 1,
+        "nodes": 14,
+        "pruned": 0,
+        "hits": 0
+      },
+      "support": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 15648,
+        "repairs": 1,
+        "nodes": 10,
+        "pruned": 33,
+        "hits": 0
+      },
+      "factor": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 21888,
+        "repairs": 1,
+        "nodes": 12,
+        "pruned": 33,
+        "hits": 0
+      },
+      "collective": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 6412,
+        "repairs": 1,
+        "nodes": 35,
+        "pruned": 0,
+        "hits": 0
+      },
+      "full": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 5965,
+        "repairs": 1,
+        "nodes": 24,
+        "pruned": 0,
+        "hits": 0
+      },
+      "defer": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 5042,
+        "repairs": 1,
+        "nodes": 7,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferFull": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 5013,
+        "repairs": 1,
+        "nodes": 7,
+        "pruned": 0,
+        "hits": 0
+      },
+      "phasePull": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 7178,
+        "repairs": 1,
+        "nodes": 28,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferPhase": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 5182,
+        "repairs": 1,
+        "nodes": 7,
+        "pruned": 0,
+        "hits": 0
+      },
+      "binary": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 6505,
+        "repairs": 1,
+        "nodes": 35,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferBinary": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 5050,
+        "repairs": 1,
+        "nodes": 7,
+        "pruned": 0,
+        "hits": 0
+      },
+      "frontier": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 6534,
+        "repairs": 1,
+        "nodes": 40,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferFrontier": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 7255,
+        "repairs": 1,
+        "nodes": 44,
+        "pruned": 0,
+        "hits": 0
+      }
+    },
+    {
+      "n": 24,
+      "degree": 9,
+      "seed": 372,
+      "initial": 6,
+      "plain": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 10059,
+        "repairs": 2,
+        "nodes": 30,
+        "pruned": 0,
+        "hits": 0
+      },
+      "memo": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 10123,
+        "repairs": 2,
+        "nodes": 30,
+        "pruned": 0,
+        "hits": 0
+      },
+      "support": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 28419,
+        "repairs": 2,
+        "nodes": 19,
+        "pruned": 77,
+        "hits": 0
+      },
+      "factor": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 40223,
+        "repairs": 2,
+        "nodes": 23,
+        "pruned": 77,
+        "hits": 0
+      },
+      "collective": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 4350,
+        "repairs": 1,
+        "nodes": 9,
+        "pruned": 0,
+        "hits": 0
+      },
+      "full": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 4258,
+        "repairs": 1,
+        "nodes": 5,
+        "pruned": 0,
+        "hits": 0
+      },
+      "defer": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 4765,
+        "repairs": 1,
+        "nodes": 6,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferFull": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 4858,
+        "repairs": 1,
+        "nodes": 6,
+        "pruned": 0,
+        "hits": 0
+      },
+      "phasePull": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 4526,
+        "repairs": 1,
+        "nodes": 9,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferPhase": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 5083,
+        "repairs": 1,
+        "nodes": 6,
+        "pruned": 0,
+        "hits": 0
+      },
+      "binary": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 4376,
+        "repairs": 1,
+        "nodes": 9,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferBinary": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 4774,
+        "repairs": 1,
+        "nodes": 6,
+        "pruned": 0,
+        "hits": 0
+      },
+      "frontier": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 4240,
+        "repairs": 1,
+        "nodes": 6,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferFrontier": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 4768,
+        "repairs": 1,
+        "nodes": 6,
+        "pruned": 0,
+        "hits": 0
+      }
+    },
+    {
+      "n": 48,
+      "degree": 6,
+      "seed": 369,
+      "initial": 14,
+      "plain": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 30538,
+        "repairs": 1,
+        "nodes": 139,
+        "pruned": 0,
+        "hits": 0
+      },
+      "memo": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 31288,
+        "repairs": 1,
+        "nodes": 139,
+        "pruned": 0,
+        "hits": 0
+      },
+      "support": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 123013,
+        "repairs": 1,
+        "nodes": 27,
+        "pruned": 277,
+        "hits": 0
+      },
+      "factor": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 140353,
+        "repairs": 1,
+        "nodes": 35,
+        "pruned": 277,
+        "hits": 0
+      },
+      "collective": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 20128,
+        "repairs": 1,
+        "nodes": 57,
+        "pruned": 0,
+        "hits": 0
+      },
+      "full": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 18925,
+        "repairs": 1,
+        "nodes": 41,
+        "pruned": 0,
+        "hits": 0
+      },
+      "defer": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 114952,
+        "repairs": 2,
+        "nodes": 449,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferFull": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 68475,
+        "repairs": 1,
+        "nodes": 235,
+        "pruned": 0,
+        "hits": 0
+      },
+      "phasePull": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 32140,
+        "repairs": 1,
+        "nodes": 42,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferPhase": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 253217,
+        "repairs": 2,
+        "nodes": 342,
+        "pruned": 0,
+        "hits": 0
+      },
+      "binary": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 20556,
+        "repairs": 1,
+        "nodes": 56,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferBinary": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 117573,
+        "repairs": 2,
+        "nodes": 449,
+        "pruned": 0,
+        "hits": 0
+      },
+      "frontier": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 26218,
+        "repairs": 1,
+        "nodes": 87,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferFrontier": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 34209,
+        "repairs": 1,
+        "nodes": 141,
+        "pruned": 0,
+        "hits": 0
+      }
+    },
+    {
+      "n": 48,
+      "degree": 6,
+      "seed": 370,
+      "initial": 13,
+      "plain": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 43548,
+        "repairs": 1,
+        "nodes": 208,
+        "pruned": 0,
+        "hits": 0
+      },
+      "memo": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 44700,
+        "repairs": 1,
+        "nodes": 208,
+        "pruned": 0,
+        "hits": 0
+      },
+      "support": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 217245,
+        "repairs": 1,
+        "nodes": 55,
+        "pruned": 519,
+        "hits": 0
+      },
+      "factor": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 242463,
+        "repairs": 1,
+        "nodes": 81,
+        "pruned": 518,
+        "hits": 0
+      },
+      "collective": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 133759,
+        "repairs": 2,
+        "nodes": 539,
+        "pruned": 0,
+        "hits": 0
+      },
+      "full": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 62727,
+        "repairs": 1,
+        "nodes": 212,
+        "pruned": 0,
+        "hits": 0
+      },
+      "defer": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 45364,
+        "repairs": 2,
+        "nodes": 133,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferFull": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 22094,
+        "repairs": 1,
+        "nodes": 68,
+        "pruned": 0,
+        "hits": 0
+      },
+      "phasePull": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 330547,
+        "repairs": 2,
+        "nodes": 453,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferPhase": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 80856,
+        "repairs": 2,
+        "nodes": 98,
+        "pruned": 0,
+        "hits": 0
+      },
+      "binary": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 136265,
+        "repairs": 2,
+        "nodes": 539,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferBinary": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 46175,
+        "repairs": 2,
+        "nodes": 133,
+        "pruned": 0,
+        "hits": 0
+      },
+      "frontier": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 183177,
+        "repairs": 2,
+        "nodes": 727,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferFrontier": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 218370,
+        "repairs": 2,
+        "nodes": 955,
+        "pruned": 0,
+        "hits": 0
+      }
+    },
+    {
+      "n": 48,
+      "degree": 6,
+      "seed": 371,
+      "initial": 12,
+      "plain": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 128051,
+        "repairs": 2,
+        "nodes": 495,
+        "pruned": 0,
+        "hits": 0
+      },
+      "memo": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 130865,
+        "repairs": 2,
+        "nodes": 495,
+        "pruned": 0,
+        "hits": 0
+      },
+      "support": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 637553,
+        "repairs": 2,
+        "nodes": 119,
+        "pruned": 1392,
+        "hits": 0
+      },
+      "factor": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 694847,
+        "repairs": 2,
+        "nodes": 174,
+        "pruned": 1392,
+        "hits": 0
+      },
+      "collective": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 77560,
+        "repairs": 2,
+        "nodes": 275,
+        "pruned": 0,
+        "hits": 0
+      },
+      "full": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 66554,
+        "repairs": 1,
+        "nodes": 236,
+        "pruned": 0,
+        "hits": 0
+      },
+      "defer": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 61804,
+        "repairs": 2,
+        "nodes": 213,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferFull": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 70391,
+        "repairs": 1,
+        "nodes": 261,
+        "pruned": 0,
+        "hits": 0
+      },
+      "phasePull": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 170403,
+        "repairs": 2,
+        "nodes": 220,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferPhase": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 117410,
+        "repairs": 2,
+        "nodes": 148,
+        "pruned": 0,
+        "hits": 0
+      },
+      "binary": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 78937,
+        "repairs": 2,
+        "nodes": 275,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferBinary": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 62993,
+        "repairs": 2,
+        "nodes": 213,
+        "pruned": 0,
+        "hits": 0
+      },
+      "frontier": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 110922,
+        "repairs": 2,
+        "nodes": 398,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferFrontier": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 133358,
+        "repairs": 2,
+        "nodes": 530,
+        "pruned": 0,
+        "hits": 0
+      }
+    },
+    {
+      "n": 48,
+      "degree": 6,
+      "seed": 372,
+      "initial": 13,
+      "plain": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 61293,
+        "repairs": 2,
+        "nodes": 190,
+        "pruned": 0,
+        "hits": 0
+      },
+      "memo": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 62265,
+        "repairs": 2,
+        "nodes": 190,
+        "pruned": 0,
+        "hits": 0
+      },
+      "support": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 287018,
+        "repairs": 2,
+        "nodes": 51,
+        "pruned": 441,
+        "hits": 0
+      },
+      "factor": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 323324,
+        "repairs": 2,
+        "nodes": 70,
+        "pruned": 441,
+        "hits": 0
+      },
+      "collective": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 28947,
+        "repairs": 2,
+        "nodes": 74,
+        "pruned": 0,
+        "hits": 0
+      },
+      "full": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 16861,
+        "repairs": 1,
+        "nodes": 39,
+        "pruned": 0,
+        "hits": 0
+      },
+      "defer": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 50427,
+        "repairs": 2,
+        "nodes": 189,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferFull": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 93125,
+        "repairs": 1,
+        "nodes": 371,
+        "pruned": 0,
+        "hits": 0
+      },
+      "phasePull": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 48334,
+        "repairs": 2,
+        "nodes": 67,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferPhase": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 88946,
+        "repairs": 2,
+        "nodes": 133,
+        "pruned": 0,
+        "hits": 0
+      },
+      "binary": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 29243,
+        "repairs": 2,
+        "nodes": 74,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferBinary": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 51434,
+        "repairs": 2,
+        "nodes": 189,
+        "pruned": 0,
+        "hits": 0
+      },
+      "frontier": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 40273,
+        "repairs": 2,
+        "nodes": 131,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferFrontier": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 53619,
+        "repairs": 2,
+        "nodes": 182,
+        "pruned": 0,
+        "hits": 0
+      }
+    },
+    {
+      "n": 48,
+      "degree": 9,
+      "seed": 369,
+      "initial": 12,
+      "plain": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 54711,
+        "repairs": 2,
+        "nodes": 160,
+        "pruned": 0,
+        "hits": 0
+      },
+      "memo": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 55712,
+        "repairs": 2,
+        "nodes": 160,
+        "pruned": 0,
+        "hits": 0
+      },
+      "support": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 357108,
+        "repairs": 2,
+        "nodes": 58,
+        "pruned": 517,
+        "hits": 0
+      },
+      "factor": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 415404,
+        "repairs": 2,
+        "nodes": 80,
+        "pruned": 517,
+        "hits": 0
+      },
+      "collective": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 28394,
+        "repairs": 1,
+        "nodes": 79,
+        "pruned": 0,
+        "hits": 0
+      },
+      "full": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 25354,
+        "repairs": 1,
+        "nodes": 46,
+        "pruned": 0,
+        "hits": 0
+      },
+      "defer": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 53314,
+        "repairs": 2,
+        "nodes": 138,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferFull": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 31477,
+        "repairs": 1,
+        "nodes": 69,
+        "pruned": 0,
+        "hits": 0
+      },
+      "phasePull": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 38250,
+        "repairs": 1,
+        "nodes": 60,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferPhase": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 75012,
+        "repairs": 2,
+        "nodes": 97,
+        "pruned": 0,
+        "hits": 0
+      },
+      "binary": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 28897,
+        "repairs": 1,
+        "nodes": 79,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferBinary": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 54388,
+        "repairs": 2,
+        "nodes": 138,
+        "pruned": 0,
+        "hits": 0
+      },
+      "frontier": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 31822,
+        "repairs": 1,
+        "nodes": 95,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferFrontier": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 36698,
+        "repairs": 1,
+        "nodes": 107,
+        "pruned": 0,
+        "hits": 0
+      }
+    },
+    {
+      "n": 48,
+      "degree": 9,
+      "seed": 370,
+      "initial": 13,
+      "plain": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 37137,
+        "repairs": 2,
+        "nodes": 45,
+        "pruned": 0,
+        "hits": 0
+      },
+      "memo": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 37340,
+        "repairs": 2,
+        "nodes": 45,
+        "pruned": 0,
+        "hits": 0
+      },
+      "support": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 175564,
+        "repairs": 2,
+        "nodes": 25,
+        "pruned": 152,
+        "hits": 0
+      },
+      "factor": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 225768,
+        "repairs": 2,
+        "nodes": 30,
+        "pruned": 152,
+        "hits": 0
+      },
+      "collective": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 62971,
+        "repairs": 2,
+        "nodes": 169,
+        "pruned": 0,
+        "hits": 0
+      },
+      "full": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 46909,
+        "repairs": 1,
+        "nodes": 129,
+        "pruned": 0,
+        "hits": 0
+      },
+      "defer": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 38211,
+        "repairs": 2,
+        "nodes": 58,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferFull": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 21725,
+        "repairs": 1,
+        "nodes": 31,
+        "pruned": 0,
+        "hits": 0
+      },
+      "phasePull": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 103348,
+        "repairs": 2,
+        "nodes": 148,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferPhase": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 45669,
+        "repairs": 2,
+        "nodes": 43,
+        "pruned": 0,
+        "hits": 0
+      },
+      "binary": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 64087,
+        "repairs": 2,
+        "nodes": 169,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferBinary": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 38539,
+        "repairs": 2,
+        "nodes": 58,
+        "pruned": 0,
+        "hits": 0
+      },
+      "frontier": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 82105,
+        "repairs": 2,
+        "nodes": 266,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferFrontier": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 96097,
+        "repairs": 2,
+        "nodes": 332,
+        "pruned": 0,
+        "hits": 0
+      }
+    },
+    {
+      "n": 48,
+      "degree": 9,
+      "seed": 371,
+      "initial": 12,
+      "plain": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 138997,
+        "repairs": 2,
+        "nodes": 414,
+        "pruned": 0,
+        "hits": 0
+      },
+      "memo": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 141734,
+        "repairs": 2,
+        "nodes": 414,
+        "pruned": 0,
+        "hits": 0
+      },
+      "support": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 663043,
+        "repairs": 2,
+        "nodes": 95,
+        "pruned": 1146,
+        "hits": 0
+      },
+      "factor": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 737880,
+        "repairs": 2,
+        "nodes": 140,
+        "pruned": 1146,
+        "hits": 0
+      },
+      "collective": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 34183,
+        "repairs": 2,
+        "nodes": 56,
+        "pruned": 0,
+        "hits": 0
+      },
+      "full": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 19456,
+        "repairs": 1,
+        "nodes": 35,
+        "pruned": 0,
+        "hits": 0
+      },
+      "defer": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 86548,
+        "repairs": 2,
+        "nodes": 311,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferFull": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 19333,
+        "repairs": 1,
+        "nodes": 22,
+        "pruned": 0,
+        "hits": 0
+      },
+      "phasePull": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 40892,
+        "repairs": 2,
+        "nodes": 50,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferPhase": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 129575,
+        "repairs": 2,
+        "nodes": 218,
+        "pruned": 0,
+        "hits": 0
+      },
+      "binary": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 34505,
+        "repairs": 2,
+        "nodes": 56,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferBinary": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 89052,
+        "repairs": 2,
+        "nodes": 311,
+        "pruned": 0,
+        "hits": 0
+      },
+      "frontier": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 34784,
+        "repairs": 2,
+        "nodes": 65,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferFrontier": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 39481,
+        "repairs": 2,
+        "nodes": 69,
+        "pruned": 0,
+        "hits": 0
+      }
+    },
+    {
+      "n": 48,
+      "degree": 9,
+      "seed": 372,
+      "initial": 13,
+      "plain": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 20024,
+        "repairs": 1,
+        "nodes": 41,
+        "pruned": 0,
+        "hits": 0
+      },
+      "memo": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 20206,
+        "repairs": 1,
+        "nodes": 41,
+        "pruned": 0,
+        "hits": 0
+      },
+      "support": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 79694,
+        "repairs": 1,
+        "nodes": 17,
+        "pruned": 62,
+        "hits": 0
+      },
+      "factor": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 105566,
+        "repairs": 1,
+        "nodes": 21,
+        "pruned": 62,
+        "hits": 0
+      },
+      "collective": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 41938,
+        "repairs": 2,
+        "nodes": 92,
+        "pruned": 0,
+        "hits": 0
+      },
+      "full": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 21662,
+        "repairs": 1,
+        "nodes": 41,
+        "pruned": 0,
+        "hits": 0
+      },
+      "defer": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 26846,
+        "repairs": 1,
+        "nodes": 65,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferFull": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 29223,
+        "repairs": 1,
+        "nodes": 67,
+        "pruned": 0,
+        "hits": 0
+      },
+      "phasePull": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 58792,
+        "repairs": 2,
+        "nodes": 69,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferPhase": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 36844,
+        "repairs": 1,
+        "nodes": 54,
+        "pruned": 0,
+        "hits": 0
+      },
+      "binary": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 42637,
+        "repairs": 2,
+        "nodes": 92,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferBinary": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 27177,
+        "repairs": 1,
+        "nodes": 65,
+        "pruned": 0,
+        "hits": 0
+      },
+      "frontier": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 43239,
+        "repairs": 2,
+        "nodes": 103,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferFrontier": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 51983,
+        "repairs": 2,
+        "nodes": 121,
+        "pruned": 0,
+        "hits": 0
+      }
+    },
+    {
+      "n": 96,
+      "degree": 6,
+      "seed": 369,
+      "initial": 27,
+      "plain": {
+        "status": "UNKNOWN",
+        "best": 27,
+        "work": 1999999,
+        "repairs": 0,
+        "nodes": 3210,
+        "pruned": 0,
+        "hits": 0
+      },
+      "memo": {
+        "status": "UNKNOWN",
+        "best": 27,
+        "work": 1999997,
+        "repairs": 0,
+        "nodes": 3161,
+        "pruned": 0,
+        "hits": 0
+      },
+      "support": {
+        "status": "UNKNOWN",
+        "best": 27,
+        "work": 2000000,
+        "repairs": 0,
+        "nodes": 79,
+        "pruned": 1351,
+        "hits": 0
+      },
+      "factor": {
+        "status": "UNKNOWN",
+        "best": 27,
+        "work": 1999998,
+        "repairs": 0,
+        "nodes": 103,
+        "pruned": 1300,
+        "hits": 0
+      },
+      "collective": {
+        "status": "UNKNOWN",
+        "best": 31,
+        "work": 1999998,
+        "repairs": 1,
+        "nodes": 1774,
+        "pruned": 0,
+        "hits": 0
+      },
+      "full": {
+        "status": "UNKNOWN",
+        "best": 27,
+        "work": 1999996,
+        "repairs": 0,
+        "nodes": 1647,
+        "pruned": 0,
+        "hits": 0
+      },
+      "defer": {
+        "status": "UNKNOWN",
+        "best": 27,
+        "work": 1999996,
+        "repairs": 0,
+        "nodes": 2822,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferFull": {
+        "status": "UNKNOWN",
+        "best": 27,
+        "work": 1999995,
+        "repairs": 0,
+        "nodes": 2067,
+        "pruned": 0,
+        "hits": 0
+      },
+      "phasePull": {
+        "status": "UNKNOWN",
+        "best": 31,
+        "work": 2000000,
+        "repairs": 1,
+        "nodes": 505,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferPhase": {
+        "status": "UNKNOWN",
+        "best": 27,
+        "work": 1999994,
+        "repairs": 0,
+        "nodes": 619,
+        "pruned": 0,
+        "hits": 0
+      },
+      "binary": {
+        "status": "UNKNOWN",
+        "best": 31,
+        "work": 2000000,
+        "repairs": 1,
+        "nodes": 1766,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferBinary": {
+        "status": "UNKNOWN",
+        "best": 27,
+        "work": 1999998,
+        "repairs": 0,
+        "nodes": 2762,
+        "pruned": 0,
+        "hits": 0
+      },
+      "frontier": {
+        "status": "UNKNOWN",
+        "best": 30,
+        "work": 1999996,
+        "repairs": 1,
+        "nodes": 1937,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferFrontier": {
+        "status": "UNKNOWN",
+        "best": 27,
+        "work": 1999996,
+        "repairs": 0,
+        "nodes": 2451,
+        "pruned": 0,
+        "hits": 0
+      }
+    },
+    {
+      "n": 96,
+      "degree": 6,
+      "seed": 370,
+      "initial": 25,
+      "plain": {
+        "status": "UNKNOWN",
+        "best": 27,
+        "work": 2000000,
+        "repairs": 1,
+        "nodes": 3454,
+        "pruned": 0,
+        "hits": 0
+      },
+      "memo": {
+        "status": "UNKNOWN",
+        "best": 27,
+        "work": 1999998,
+        "repairs": 1,
+        "nodes": 3408,
+        "pruned": 0,
+        "hits": 0
+      },
+      "support": {
+        "status": "UNKNOWN",
+        "best": 27,
+        "work": 1999993,
+        "repairs": 1,
+        "nodes": 85,
+        "pruned": 1489,
+        "hits": 0
+      },
+      "factor": {
+        "status": "UNKNOWN",
+        "best": 27,
+        "work": 2000000,
+        "repairs": 1,
+        "nodes": 107,
+        "pruned": 1389,
+        "hits": 0
+      },
+      "collective": {
+        "status": "UNKNOWN",
+        "best": 30,
+        "work": 1999998,
+        "repairs": 1,
+        "nodes": 1875,
+        "pruned": 0,
+        "hits": 0
+      },
+      "full": {
+        "status": "UNKNOWN",
+        "best": 25,
+        "work": 2000000,
+        "repairs": 0,
+        "nodes": 1687,
+        "pruned": 0,
+        "hits": 0
+      },
+      "defer": {
+        "status": "UNKNOWN",
+        "best": 31,
+        "work": 1999995,
+        "repairs": 1,
+        "nodes": 2569,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferFull": {
+        "status": "UNKNOWN",
+        "best": 25,
+        "work": 1999999,
+        "repairs": 0,
+        "nodes": 1988,
+        "pruned": 0,
+        "hits": 0
+      },
+      "phasePull": {
+        "status": "UNKNOWN",
+        "best": 30,
+        "work": 2000000,
+        "repairs": 1,
+        "nodes": 474,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferPhase": {
+        "status": "UNKNOWN",
+        "best": 25,
+        "work": 2000000,
+        "repairs": 0,
+        "nodes": 608,
+        "pruned": 0,
+        "hits": 0
+      },
+      "binary": {
+        "status": "UNKNOWN",
+        "best": 30,
+        "work": 2000000,
+        "repairs": 1,
+        "nodes": 1859,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferBinary": {
+        "status": "UNKNOWN",
+        "best": 31,
+        "work": 1999996,
+        "repairs": 1,
+        "nodes": 2543,
+        "pruned": 0,
+        "hits": 0
+      },
+      "frontier": {
+        "status": "UNKNOWN",
+        "best": 30,
+        "work": 1999999,
+        "repairs": 1,
+        "nodes": 1638,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferFrontier": {
+        "status": "UNKNOWN",
+        "best": 30,
+        "work": 2000000,
+        "repairs": 1,
+        "nodes": 2375,
+        "pruned": 0,
+        "hits": 0
+      }
+    },
+    {
+      "n": 96,
+      "degree": 6,
+      "seed": 371,
+      "initial": 25,
+      "plain": {
+        "status": "UNKNOWN",
+        "best": 25,
+        "work": 1999991,
+        "repairs": 0,
+        "nodes": 4098,
+        "pruned": 0,
+        "hits": 0
+      },
+      "memo": {
+        "status": "UNKNOWN",
+        "best": 25,
+        "work": 1999996,
+        "repairs": 0,
+        "nodes": 4010,
+        "pruned": 0,
+        "hits": 0
+      },
+      "support": {
+        "status": "UNKNOWN",
+        "best": 25,
+        "work": 1999992,
+        "repairs": 0,
+        "nodes": 115,
+        "pruned": 2261,
+        "hits": 0
+      },
+      "factor": {
+        "status": "UNKNOWN",
+        "best": 25,
+        "work": 2000000,
+        "repairs": 0,
+        "nodes": 148,
+        "pruned": 1963,
+        "hits": 0
+      },
+      "collective": {
+        "status": "UNKNOWN",
+        "best": 31,
+        "work": 2000000,
+        "repairs": 1,
+        "nodes": 2185,
+        "pruned": 0,
+        "hits": 0
+      },
+      "full": {
+        "status": "UNKNOWN",
+        "best": 25,
+        "work": 1999997,
+        "repairs": 0,
+        "nodes": 1626,
+        "pruned": 0,
+        "hits": 0
+      },
+      "defer": {
+        "status": "WITNESS",
+        "best": 32,
+        "work": 1888297,
+        "repairs": 2,
+        "nodes": 2120,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferFull": {
+        "status": "UNKNOWN",
+        "best": 25,
+        "work": 1999998,
+        "repairs": 0,
+        "nodes": 1991,
+        "pruned": 0,
+        "hits": 0
+      },
+      "phasePull": {
+        "status": "UNKNOWN",
+        "best": 25,
+        "work": 2000000,
+        "repairs": 0,
+        "nodes": 640,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferPhase": {
+        "status": "UNKNOWN",
+        "best": 30,
+        "work": 1999994,
+        "repairs": 1,
+        "nodes": 500,
+        "pruned": 0,
+        "hits": 0
+      },
+      "binary": {
+        "status": "UNKNOWN",
+        "best": 31,
+        "work": 1999997,
+        "repairs": 1,
+        "nodes": 2167,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferBinary": {
+        "status": "WITNESS",
+        "best": 32,
+        "work": 1907835,
+        "repairs": 2,
+        "nodes": 2120,
+        "pruned": 0,
+        "hits": 0
+      },
+      "frontier": {
+        "status": "UNKNOWN",
+        "best": 25,
+        "work": 1999997,
+        "repairs": 0,
+        "nodes": 2158,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferFrontier": {
+        "status": "UNKNOWN",
+        "best": 25,
+        "work": 2000000,
+        "repairs": 0,
+        "nodes": 2777,
+        "pruned": 0,
+        "hits": 0
+      }
+    },
+    {
+      "n": 96,
+      "degree": 6,
+      "seed": 372,
+      "initial": 24,
+      "plain": {
+        "status": "UNKNOWN",
+        "best": 28,
+        "work": 1999998,
+        "repairs": 3,
+        "nodes": 3133,
+        "pruned": 0,
+        "hits": 0
+      },
+      "memo": {
+        "status": "UNKNOWN",
+        "best": 28,
+        "work": 1999993,
+        "repairs": 3,
+        "nodes": 3093,
+        "pruned": 0,
+        "hits": 0
+      },
+      "support": {
+        "status": "UNKNOWN",
+        "best": 28,
+        "work": 1999994,
+        "repairs": 3,
+        "nodes": 72,
+        "pruned": 1392,
+        "hits": 0
+      },
+      "factor": {
+        "status": "UNKNOWN",
+        "best": 28,
+        "work": 1999999,
+        "repairs": 3,
+        "nodes": 87,
+        "pruned": 1217,
+        "hits": 0
+      },
+      "collective": {
+        "status": "UNKNOWN",
+        "best": 30,
+        "work": 2000000,
+        "repairs": 1,
+        "nodes": 1835,
+        "pruned": 0,
+        "hits": 0
+      },
+      "full": {
+        "status": "UNKNOWN",
+        "best": 24,
+        "work": 2000000,
+        "repairs": 0,
+        "nodes": 1660,
+        "pruned": 0,
+        "hits": 0
+      },
+      "defer": {
+        "status": "UNKNOWN",
+        "best": 29,
+        "work": 2000000,
+        "repairs": 1,
+        "nodes": 2400,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferFull": {
+        "status": "UNKNOWN",
+        "best": 24,
+        "work": 1999996,
+        "repairs": 0,
+        "nodes": 1880,
+        "pruned": 0,
+        "hits": 0
+      },
+      "phasePull": {
+        "status": "UNKNOWN",
+        "best": 30,
+        "work": 1999999,
+        "repairs": 1,
+        "nodes": 544,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferPhase": {
+        "status": "UNKNOWN",
+        "best": 29,
+        "work": 1999994,
+        "repairs": 1,
+        "nodes": 567,
+        "pruned": 0,
+        "hits": 0
+      },
+      "binary": {
+        "status": "UNKNOWN",
+        "best": 30,
+        "work": 2000000,
+        "repairs": 1,
+        "nodes": 1819,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferBinary": {
+        "status": "UNKNOWN",
+        "best": 29,
+        "work": 2000000,
+        "repairs": 1,
+        "nodes": 2376,
+        "pruned": 0,
+        "hits": 0
+      },
+      "frontier": {
+        "status": "UNKNOWN",
+        "best": 29,
+        "work": 2000000,
+        "repairs": 1,
+        "nodes": 1789,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferFrontier": {
+        "status": "UNKNOWN",
+        "best": 29,
+        "work": 2000000,
+        "repairs": 1,
+        "nodes": 2262,
+        "pruned": 0,
+        "hits": 0
+      }
+    },
+    {
+      "n": 96,
+      "degree": 9,
+      "seed": 369,
+      "initial": 25,
+      "plain": {
+        "status": "UNKNOWN",
+        "best": 30,
+        "work": 1999992,
+        "repairs": 1,
+        "nodes": 3301,
+        "pruned": 0,
+        "hits": 0
+      },
+      "memo": {
+        "status": "UNKNOWN",
+        "best": 30,
+        "work": 1999998,
+        "repairs": 1,
+        "nodes": 3264,
+        "pruned": 0,
+        "hits": 0
+      },
+      "support": {
+        "status": "UNKNOWN",
+        "best": 25,
+        "work": 1999998,
+        "repairs": 0,
+        "nodes": 94,
+        "pruned": 1346,
+        "hits": 0
+      },
+      "factor": {
+        "status": "UNKNOWN",
+        "best": 25,
+        "work": 1999996,
+        "repairs": 0,
+        "nodes": 119,
+        "pruned": 1191,
+        "hits": 0
+      },
+      "collective": {
+        "status": "WITNESS",
+        "best": 32,
+        "work": 1240765,
+        "repairs": 2,
+        "nodes": 1262,
+        "pruned": 0,
+        "hits": 0
+      },
+      "full": {
+        "status": "UNKNOWN",
+        "best": 25,
+        "work": 2000000,
+        "repairs": 0,
+        "nodes": 1669,
+        "pruned": 0,
+        "hits": 0
+      },
+      "defer": {
+        "status": "WITNESS",
+        "best": 32,
+        "work": 1014624,
+        "repairs": 2,
+        "nodes": 1035,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferFull": {
+        "status": "WITNESS",
+        "best": 32,
+        "work": 1673384,
+        "repairs": 1,
+        "nodes": 1430,
+        "pruned": 0,
+        "hits": 0
+      },
+      "phasePull": {
+        "status": "UNKNOWN",
+        "best": 30,
+        "work": 2000000,
+        "repairs": 1,
+        "nodes": 683,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferPhase": {
+        "status": "UNKNOWN",
+        "best": 31,
+        "work": 1999998,
+        "repairs": 1,
+        "nodes": 590,
+        "pruned": 0,
+        "hits": 0
+      },
+      "binary": {
+        "status": "WITNESS",
+        "best": 32,
+        "work": 1256013,
+        "repairs": 2,
+        "nodes": 1262,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferBinary": {
+        "status": "WITNESS",
+        "best": 32,
+        "work": 1028012,
+        "repairs": 2,
+        "nodes": 1035,
+        "pruned": 0,
+        "hits": 0
+      },
+      "frontier": {
+        "status": "UNKNOWN",
+        "best": 30,
+        "work": 2000000,
+        "repairs": 1,
+        "nodes": 1973,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferFrontier": {
+        "status": "UNKNOWN",
+        "best": 30,
+        "work": 2000000,
+        "repairs": 1,
+        "nodes": 2349,
+        "pruned": 0,
+        "hits": 0
+      }
+    },
+    {
+      "n": 96,
+      "degree": 9,
+      "seed": 370,
+      "initial": 26,
+      "plain": {
+        "status": "UNKNOWN",
+        "best": 28,
+        "work": 1999991,
+        "repairs": 1,
+        "nodes": 2009,
+        "pruned": 0,
+        "hits": 0
+      },
+      "memo": {
+        "status": "UNKNOWN",
+        "best": 28,
+        "work": 1999995,
+        "repairs": 1,
+        "nodes": 1975,
+        "pruned": 0,
+        "hits": 0
+      },
+      "support": {
+        "status": "UNKNOWN",
+        "best": 28,
+        "work": 1999997,
+        "repairs": 1,
+        "nodes": 54,
+        "pruned": 637,
+        "hits": 0
+      },
+      "factor": {
+        "status": "UNKNOWN",
+        "best": 28,
+        "work": 1999994,
+        "repairs": 1,
+        "nodes": 56,
+        "pruned": 466,
+        "hits": 0
+      },
+      "collective": {
+        "status": "UNKNOWN",
+        "best": 30,
+        "work": 1999991,
+        "repairs": 1,
+        "nodes": 1949,
+        "pruned": 0,
+        "hits": 0
+      },
+      "full": {
+        "status": "UNKNOWN",
+        "best": 26,
+        "work": 1999991,
+        "repairs": 0,
+        "nodes": 1735,
+        "pruned": 0,
+        "hits": 0
+      },
+      "defer": {
+        "status": "UNKNOWN",
+        "best": 30,
+        "work": 2000000,
+        "repairs": 1,
+        "nodes": 2162,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferFull": {
+        "status": "UNKNOWN",
+        "best": 26,
+        "work": 2000000,
+        "repairs": 0,
+        "nodes": 1750,
+        "pruned": 0,
+        "hits": 0
+      },
+      "phasePull": {
+        "status": "UNKNOWN",
+        "best": 30,
+        "work": 2000000,
+        "repairs": 1,
+        "nodes": 589,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferPhase": {
+        "status": "UNKNOWN",
+        "best": 30,
+        "work": 2000000,
+        "repairs": 1,
+        "nodes": 748,
+        "pruned": 0,
+        "hits": 0
+      },
+      "binary": {
+        "status": "UNKNOWN",
+        "best": 30,
+        "work": 1999999,
+        "repairs": 1,
+        "nodes": 1926,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferBinary": {
+        "status": "UNKNOWN",
+        "best": 30,
+        "work": 1999994,
+        "repairs": 1,
+        "nodes": 2135,
+        "pruned": 0,
+        "hits": 0
+      },
+      "frontier": {
+        "status": "UNKNOWN",
+        "best": 31,
+        "work": 1999995,
+        "repairs": 2,
+        "nodes": 1673,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferFrontier": {
+        "status": "UNKNOWN",
+        "best": 31,
+        "work": 1999993,
+        "repairs": 2,
+        "nodes": 2020,
+        "pruned": 0,
+        "hits": 0
+      }
+    },
+    {
+      "n": 96,
+      "degree": 9,
+      "seed": 371,
+      "initial": 28,
+      "plain": {
+        "status": "UNKNOWN",
+        "best": 28,
+        "work": 1999988,
+        "repairs": 0,
+        "nodes": 2788,
+        "pruned": 0,
+        "hits": 0
+      },
+      "memo": {
+        "status": "UNKNOWN",
+        "best": 28,
+        "work": 1999990,
+        "repairs": 0,
+        "nodes": 2730,
+        "pruned": 0,
+        "hits": 2
+      },
+      "support": {
+        "status": "UNKNOWN",
+        "best": 28,
+        "work": 1999990,
+        "repairs": 0,
+        "nodes": 64,
+        "pruned": 920,
+        "hits": 0
+      },
+      "factor": {
+        "status": "UNKNOWN",
+        "best": 28,
+        "work": 1999988,
+        "repairs": 0,
+        "nodes": 79,
+        "pruned": 832,
+        "hits": 0
+      },
+      "collective": {
+        "status": "UNKNOWN",
+        "best": 31,
+        "work": 1999996,
+        "repairs": 1,
+        "nodes": 1920,
+        "pruned": 0,
+        "hits": 0
+      },
+      "full": {
+        "status": "UNKNOWN",
+        "best": 28,
+        "work": 2000000,
+        "repairs": 0,
+        "nodes": 1745,
+        "pruned": 0,
+        "hits": 0
+      },
+      "defer": {
+        "status": "UNKNOWN",
+        "best": 31,
+        "work": 1999996,
+        "repairs": 1,
+        "nodes": 1876,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferFull": {
+        "status": "UNKNOWN",
+        "best": 28,
+        "work": 1999998,
+        "repairs": 0,
+        "nodes": 2078,
+        "pruned": 0,
+        "hits": 0
+      },
+      "phasePull": {
+        "status": "UNKNOWN",
+        "best": 28,
+        "work": 2000000,
+        "repairs": 0,
+        "nodes": 649,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferPhase": {
+        "status": "UNKNOWN",
+        "best": 31,
+        "work": 1999993,
+        "repairs": 1,
+        "nodes": 537,
+        "pruned": 0,
+        "hits": 0
+      },
+      "binary": {
+        "status": "UNKNOWN",
+        "best": 31,
+        "work": 1999995,
+        "repairs": 1,
+        "nodes": 1900,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferBinary": {
+        "status": "UNKNOWN",
+        "best": 31,
+        "work": 1999993,
+        "repairs": 1,
+        "nodes": 1852,
+        "pruned": 0,
+        "hits": 0
+      },
+      "frontier": {
+        "status": "UNKNOWN",
+        "best": 31,
+        "work": 1999994,
+        "repairs": 1,
+        "nodes": 1856,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferFrontier": {
+        "status": "UNKNOWN",
+        "best": 31,
+        "work": 2000000,
+        "repairs": 1,
+        "nodes": 2000,
+        "pruned": 0,
+        "hits": 0
+      }
+    },
+    {
+      "n": 96,
+      "degree": 9,
+      "seed": 372,
+      "initial": 26,
+      "plain": {
+        "status": "UNKNOWN",
+        "best": 31,
+        "work": 1999991,
+        "repairs": 1,
+        "nodes": 2920,
+        "pruned": 0,
+        "hits": 0
+      },
+      "memo": {
+        "status": "UNKNOWN",
+        "best": 31,
+        "work": 1999996,
+        "repairs": 1,
+        "nodes": 2890,
+        "pruned": 0,
+        "hits": 0
+      },
+      "support": {
+        "status": "UNKNOWN",
+        "best": 26,
+        "work": 1999996,
+        "repairs": 0,
+        "nodes": 89,
+        "pruned": 1281,
+        "hits": 0
+      },
+      "factor": {
+        "status": "UNKNOWN",
+        "best": 26,
+        "work": 1999990,
+        "repairs": 0,
+        "nodes": 107,
+        "pruned": 1126,
+        "hits": 0
+      },
+      "collective": {
+        "status": "WITNESS",
+        "best": 32,
+        "work": 1396872,
+        "repairs": 2,
+        "nodes": 1294,
+        "pruned": 0,
+        "hits": 0
+      },
+      "full": {
+        "status": "UNKNOWN",
+        "best": 26,
+        "work": 1999999,
+        "repairs": 0,
+        "nodes": 1807,
+        "pruned": 0,
+        "hits": 0
+      },
+      "defer": {
+        "status": "UNKNOWN",
+        "best": 30,
+        "work": 1999995,
+        "repairs": 1,
+        "nodes": 2112,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferFull": {
+        "status": "UNKNOWN",
+        "best": 26,
+        "work": 1999996,
+        "repairs": 0,
+        "nodes": 1954,
+        "pruned": 0,
+        "hits": 0
+      },
+      "phasePull": {
+        "status": "UNKNOWN",
+        "best": 31,
+        "work": 1999997,
+        "repairs": 1,
+        "nodes": 647,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferPhase": {
+        "status": "UNKNOWN",
+        "best": 31,
+        "work": 1999997,
+        "repairs": 1,
+        "nodes": 599,
+        "pruned": 0,
+        "hits": 0
+      },
+      "binary": {
+        "status": "WITNESS",
+        "best": 32,
+        "work": 1411582,
+        "repairs": 2,
+        "nodes": 1294,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferBinary": {
+        "status": "UNKNOWN",
+        "best": 30,
+        "work": 2000000,
+        "repairs": 1,
+        "nodes": 2089,
+        "pruned": 0,
+        "hits": 0
+      },
+      "frontier": {
+        "status": "UNKNOWN",
+        "best": 31,
+        "work": 1999995,
+        "repairs": 1,
+        "nodes": 1835,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferFrontier": {
+        "status": "UNKNOWN",
+        "best": 31,
+        "work": 2000000,
+        "repairs": 1,
+        "nodes": 1981,
+        "pruned": 0,
+        "hits": 0
+      }
+    },
+    {
+      "n": 192,
+      "degree": 6,
+      "seed": 369,
+      "initial": 51,
+      "plain": {
+        "status": "UNKNOWN",
+        "best": 51,
+        "work": 1999990,
+        "repairs": 0,
+        "nodes": 1186,
+        "pruned": 0,
+        "hits": 0
+      },
+      "memo": {
+        "status": "UNKNOWN",
+        "best": 51,
+        "work": 1999989,
+        "repairs": 0,
+        "nodes": 1176,
+        "pruned": 0,
+        "hits": 0
+      },
+      "support": {
+        "status": "UNKNOWN",
+        "best": 51,
+        "work": 1999985,
+        "repairs": 0,
+        "nodes": 16,
+        "pruned": 27,
+        "hits": 0
+      },
+      "factor": {
+        "status": "UNKNOWN",
+        "best": 51,
+        "work": 1999999,
+        "repairs": 0,
+        "nodes": 14,
+        "pruned": 18,
+        "hits": 0
+      },
+      "collective": {
+        "status": "UNKNOWN",
+        "best": 51,
+        "work": 1999992,
+        "repairs": 0,
+        "nodes": 462,
+        "pruned": 0,
+        "hits": 0
+      },
+      "full": {
+        "status": "UNKNOWN",
+        "best": 51,
+        "work": 1999999,
+        "repairs": 0,
+        "nodes": 318,
+        "pruned": 0,
+        "hits": 0
+      },
+      "defer": {
+        "status": "UNKNOWN",
+        "best": 51,
+        "work": 2000000,
+        "repairs": 0,
+        "nodes": 641,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferFull": {
+        "status": "UNKNOWN",
+        "best": 51,
+        "work": 1999997,
+        "repairs": 0,
+        "nodes": 400,
+        "pruned": 0,
+        "hits": 0
+      },
+      "phasePull": {
+        "status": "UNKNOWN",
+        "best": 51,
+        "work": 1999986,
+        "repairs": 0,
+        "nodes": 89,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferPhase": {
+        "status": "UNKNOWN",
+        "best": 51,
+        "work": 1999996,
+        "repairs": 0,
+        "nodes": 121,
+        "pruned": 0,
+        "hits": 0
+      },
+      "binary": {
+        "status": "UNKNOWN",
+        "best": 51,
+        "work": 1999995,
+        "repairs": 0,
+        "nodes": 460,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferBinary": {
+        "status": "UNKNOWN",
+        "best": 51,
+        "work": 1999989,
+        "repairs": 0,
+        "nodes": 639,
+        "pruned": 0,
+        "hits": 0
+      },
+      "frontier": {
+        "status": "UNKNOWN",
+        "best": 51,
+        "work": 1999996,
+        "repairs": 0,
+        "nodes": 404,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferFrontier": {
+        "status": "UNKNOWN",
+        "best": 51,
+        "work": 1999997,
+        "repairs": 0,
+        "nodes": 503,
+        "pruned": 0,
+        "hits": 0
+      }
+    },
+    {
+      "n": 192,
+      "degree": 6,
+      "seed": 370,
+      "initial": 51,
+      "plain": {
+        "status": "UNKNOWN",
+        "best": 52,
+        "work": 1999982,
+        "repairs": 1,
+        "nodes": 921,
+        "pruned": 0,
+        "hits": 0
+      },
+      "memo": {
+        "status": "UNKNOWN",
+        "best": 52,
+        "work": 1999998,
+        "repairs": 1,
+        "nodes": 911,
+        "pruned": 0,
+        "hits": 0
+      },
+      "support": {
+        "status": "UNKNOWN",
+        "best": 52,
+        "work": 1999986,
+        "repairs": 1,
+        "nodes": 18,
+        "pruned": 0,
+        "hits": 0
+      },
+      "factor": {
+        "status": "UNKNOWN",
+        "best": 52,
+        "work": 1999998,
+        "repairs": 1,
+        "nodes": 15,
+        "pruned": 0,
+        "hits": 0
+      },
+      "collective": {
+        "status": "UNKNOWN",
+        "best": 51,
+        "work": 2000000,
+        "repairs": 0,
+        "nodes": 462,
+        "pruned": 0,
+        "hits": 0
+      },
+      "full": {
+        "status": "UNKNOWN",
+        "best": 51,
+        "work": 2000000,
+        "repairs": 0,
+        "nodes": 326,
+        "pruned": 0,
+        "hits": 0
+      },
+      "defer": {
+        "status": "UNKNOWN",
+        "best": 52,
+        "work": 1999988,
+        "repairs": 1,
+        "nodes": 603,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferFull": {
+        "status": "UNKNOWN",
+        "best": 51,
+        "work": 2000000,
+        "repairs": 0,
+        "nodes": 425,
+        "pruned": 0,
+        "hits": 0
+      },
+      "phasePull": {
+        "status": "UNKNOWN",
+        "best": 51,
+        "work": 1999997,
+        "repairs": 0,
+        "nodes": 95,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferPhase": {
+        "status": "UNKNOWN",
+        "best": 52,
+        "work": 1999993,
+        "repairs": 1,
+        "nodes": 81,
+        "pruned": 0,
+        "hits": 0
+      },
+      "binary": {
+        "status": "UNKNOWN",
+        "best": 51,
+        "work": 2000000,
+        "repairs": 0,
+        "nodes": 460,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferBinary": {
+        "status": "UNKNOWN",
+        "best": 52,
+        "work": 1999995,
+        "repairs": 1,
+        "nodes": 599,
+        "pruned": 0,
+        "hits": 0
+      },
+      "frontier": {
+        "status": "UNKNOWN",
+        "best": 51,
+        "work": 1999998,
+        "repairs": 0,
+        "nodes": 424,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferFrontier": {
+        "status": "UNKNOWN",
+        "best": 51,
+        "work": 2000000,
+        "repairs": 0,
+        "nodes": 516,
+        "pruned": 0,
+        "hits": 0
+      }
+    },
+    {
+      "n": 192,
+      "degree": 6,
+      "seed": 371,
+      "initial": 49,
+      "plain": {
+        "status": "UNKNOWN",
+        "best": 49,
+        "work": 1999987,
+        "repairs": 0,
+        "nodes": 1599,
+        "pruned": 0,
+        "hits": 0
+      },
+      "memo": {
+        "status": "UNKNOWN",
+        "best": 49,
+        "work": 1999984,
+        "repairs": 0,
+        "nodes": 1580,
+        "pruned": 0,
+        "hits": 0
+      },
+      "support": {
+        "status": "UNKNOWN",
+        "best": 49,
+        "work": 1999994,
+        "repairs": 0,
+        "nodes": 18,
+        "pruned": 22,
+        "hits": 0
+      },
+      "factor": {
+        "status": "UNKNOWN",
+        "best": 49,
+        "work": 1999988,
+        "repairs": 0,
+        "nodes": 15,
+        "pruned": 15,
+        "hits": 0
+      },
+      "collective": {
+        "status": "UNKNOWN",
+        "best": 49,
+        "work": 2000000,
+        "repairs": 0,
+        "nodes": 550,
+        "pruned": 0,
+        "hits": 0
+      },
+      "full": {
+        "status": "UNKNOWN",
+        "best": 49,
+        "work": 1999995,
+        "repairs": 0,
+        "nodes": 338,
+        "pruned": 0,
+        "hits": 0
+      },
+      "defer": {
+        "status": "UNKNOWN",
+        "best": 49,
+        "work": 2000000,
+        "repairs": 0,
+        "nodes": 737,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferFull": {
+        "status": "UNKNOWN",
+        "best": 49,
+        "work": 1999991,
+        "repairs": 0,
+        "nodes": 358,
+        "pruned": 0,
+        "hits": 0
+      },
+      "phasePull": {
+        "status": "UNKNOWN",
+        "best": 49,
+        "work": 1999990,
+        "repairs": 0,
+        "nodes": 108,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferPhase": {
+        "status": "UNKNOWN",
+        "best": 49,
+        "work": 1999983,
+        "repairs": 0,
+        "nodes": 106,
+        "pruned": 0,
+        "hits": 0
+      },
+      "binary": {
+        "status": "UNKNOWN",
+        "best": 49,
+        "work": 1999994,
+        "repairs": 0,
+        "nodes": 547,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferBinary": {
+        "status": "UNKNOWN",
+        "best": 49,
+        "work": 2000000,
+        "repairs": 0,
+        "nodes": 732,
+        "pruned": 0,
+        "hits": 0
+      },
+      "frontier": {
+        "status": "UNKNOWN",
+        "best": 49,
+        "work": 2000000,
+        "repairs": 0,
+        "nodes": 448,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferFrontier": {
+        "status": "UNKNOWN",
+        "best": 49,
+        "work": 2000000,
+        "repairs": 0,
+        "nodes": 624,
+        "pruned": 0,
+        "hits": 0
+      }
+    },
+    {
+      "n": 192,
+      "degree": 6,
+      "seed": 372,
+      "initial": 51,
+      "plain": {
+        "status": "UNKNOWN",
+        "best": 51,
+        "work": 1999987,
+        "repairs": 0,
+        "nodes": 987,
+        "pruned": 0,
+        "hits": 0
+      },
+      "memo": {
+        "status": "UNKNOWN",
+        "best": 51,
+        "work": 1999987,
+        "repairs": 0,
+        "nodes": 980,
+        "pruned": 0,
+        "hits": 0
+      },
+      "support": {
+        "status": "UNKNOWN",
+        "best": 51,
+        "work": 1999995,
+        "repairs": 0,
+        "nodes": 19,
+        "pruned": 18,
+        "hits": 0
+      },
+      "factor": {
+        "status": "UNKNOWN",
+        "best": 51,
+        "work": 1999995,
+        "repairs": 0,
+        "nodes": 18,
+        "pruned": 17,
+        "hits": 0
+      },
+      "collective": {
+        "status": "UNKNOWN",
+        "best": 51,
+        "work": 1999995,
+        "repairs": 0,
+        "nodes": 518,
+        "pruned": 0,
+        "hits": 0
+      },
+      "full": {
+        "status": "UNKNOWN",
+        "best": 51,
+        "work": 2000000,
+        "repairs": 0,
+        "nodes": 321,
+        "pruned": 0,
+        "hits": 0
+      },
+      "defer": {
+        "status": "UNKNOWN",
+        "best": 51,
+        "work": 1999998,
+        "repairs": 0,
+        "nodes": 697,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferFull": {
+        "status": "UNKNOWN",
+        "best": 51,
+        "work": 1999990,
+        "repairs": 0,
+        "nodes": 394,
+        "pruned": 0,
+        "hits": 0
+      },
+      "phasePull": {
+        "status": "UNKNOWN",
+        "best": 51,
+        "work": 1999991,
+        "repairs": 0,
+        "nodes": 93,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferPhase": {
+        "status": "UNKNOWN",
+        "best": 51,
+        "work": 1999999,
+        "repairs": 0,
+        "nodes": 115,
+        "pruned": 0,
+        "hits": 0
+      },
+      "binary": {
+        "status": "UNKNOWN",
+        "best": 51,
+        "work": 2000000,
+        "repairs": 0,
+        "nodes": 515,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferBinary": {
+        "status": "UNKNOWN",
+        "best": 51,
+        "work": 2000000,
+        "repairs": 0,
+        "nodes": 694,
+        "pruned": 0,
+        "hits": 0
+      },
+      "frontier": {
+        "status": "UNKNOWN",
+        "best": 51,
+        "work": 2000000,
+        "repairs": 0,
+        "nodes": 484,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferFrontier": {
+        "status": "UNKNOWN",
+        "best": 51,
+        "work": 1999996,
+        "repairs": 0,
+        "nodes": 607,
+        "pruned": 0,
+        "hits": 0
+      }
+    },
+    {
+      "n": 192,
+      "degree": 9,
+      "seed": 369,
+      "initial": 52,
+      "plain": {
+        "status": "UNKNOWN",
+        "best": 52,
+        "work": 1999982,
+        "repairs": 0,
+        "nodes": 829,
+        "pruned": 0,
+        "hits": 0
+      },
+      "memo": {
+        "status": "UNKNOWN",
+        "best": 52,
+        "work": 1999977,
+        "repairs": 0,
+        "nodes": 822,
+        "pruned": 0,
+        "hits": 0
+      },
+      "support": {
+        "status": "UNKNOWN",
+        "best": 52,
+        "work": 1999986,
+        "repairs": 0,
+        "nodes": 12,
+        "pruned": 0,
+        "hits": 0
+      },
+      "factor": {
+        "status": "UNKNOWN",
+        "best": 52,
+        "work": 1999987,
+        "repairs": 0,
+        "nodes": 9,
+        "pruned": 0,
+        "hits": 0
+      },
+      "collective": {
+        "status": "UNKNOWN",
+        "best": 52,
+        "work": 2000000,
+        "repairs": 0,
+        "nodes": 448,
+        "pruned": 0,
+        "hits": 0
+      },
+      "full": {
+        "status": "UNKNOWN",
+        "best": 52,
+        "work": 1999996,
+        "repairs": 0,
+        "nodes": 359,
+        "pruned": 0,
+        "hits": 0
+      },
+      "defer": {
+        "status": "UNKNOWN",
+        "best": 62,
+        "work": 1999992,
+        "repairs": 1,
+        "nodes": 418,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferFull": {
+        "status": "UNKNOWN",
+        "best": 52,
+        "work": 1999999,
+        "repairs": 0,
+        "nodes": 358,
+        "pruned": 0,
+        "hits": 0
+      },
+      "phasePull": {
+        "status": "UNKNOWN",
+        "best": 52,
+        "work": 1999998,
+        "repairs": 0,
+        "nodes": 129,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferPhase": {
+        "status": "UNKNOWN",
+        "best": 52,
+        "work": 2000000,
+        "repairs": 0,
+        "nodes": 140,
+        "pruned": 0,
+        "hits": 0
+      },
+      "binary": {
+        "status": "UNKNOWN",
+        "best": 52,
+        "work": 1999982,
+        "repairs": 0,
+        "nodes": 446,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferBinary": {
+        "status": "UNKNOWN",
+        "best": 62,
+        "work": 1999992,
+        "repairs": 1,
+        "nodes": 414,
+        "pruned": 0,
+        "hits": 0
+      },
+      "frontier": {
+        "status": "UNKNOWN",
+        "best": 52,
+        "work": 1999988,
+        "repairs": 0,
+        "nodes": 347,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferFrontier": {
+        "status": "UNKNOWN",
+        "best": 52,
+        "work": 1999985,
+        "repairs": 0,
+        "nodes": 467,
+        "pruned": 0,
+        "hits": 0
+      }
+    },
+    {
+      "n": 192,
+      "degree": 9,
+      "seed": 370,
+      "initial": 53,
+      "plain": {
+        "status": "UNKNOWN",
+        "best": 55,
+        "work": 1999985,
+        "repairs": 1,
+        "nodes": 613,
+        "pruned": 0,
+        "hits": 0
+      },
+      "memo": {
+        "status": "UNKNOWN",
+        "best": 55,
+        "work": 1999984,
+        "repairs": 1,
+        "nodes": 608,
+        "pruned": 0,
+        "hits": 0
+      },
+      "support": {
+        "status": "UNKNOWN",
+        "best": 55,
+        "work": 1999998,
+        "repairs": 1,
+        "nodes": 11,
+        "pruned": 0,
+        "hits": 0
+      },
+      "factor": {
+        "status": "UNKNOWN",
+        "best": 55,
+        "work": 1999994,
+        "repairs": 1,
+        "nodes": 8,
+        "pruned": 0,
+        "hits": 0
+      },
+      "collective": {
+        "status": "UNKNOWN",
+        "best": 61,
+        "work": 1999992,
+        "repairs": 1,
+        "nodes": 377,
+        "pruned": 0,
+        "hits": 0
+      },
+      "full": {
+        "status": "UNKNOWN",
+        "best": 53,
+        "work": 2000000,
+        "repairs": 0,
+        "nodes": 348,
+        "pruned": 0,
+        "hits": 0
+      },
+      "defer": {
+        "status": "UNKNOWN",
+        "best": 53,
+        "work": 1999990,
+        "repairs": 0,
+        "nodes": 560,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferFull": {
+        "status": "UNKNOWN",
+        "best": 53,
+        "work": 1999984,
+        "repairs": 0,
+        "nodes": 445,
+        "pruned": 0,
+        "hits": 0
+      },
+      "phasePull": {
+        "status": "UNKNOWN",
+        "best": 61,
+        "work": 2000000,
+        "repairs": 1,
+        "nodes": 139,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferPhase": {
+        "status": "UNKNOWN",
+        "best": 53,
+        "work": 1999997,
+        "repairs": 0,
+        "nodes": 134,
+        "pruned": 0,
+        "hits": 0
+      },
+      "binary": {
+        "status": "UNKNOWN",
+        "best": 61,
+        "work": 1999984,
+        "repairs": 1,
+        "nodes": 375,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferBinary": {
+        "status": "UNKNOWN",
+        "best": 53,
+        "work": 2000000,
+        "repairs": 0,
+        "nodes": 552,
+        "pruned": 0,
+        "hits": 0
+      },
+      "frontier": {
+        "status": "UNKNOWN",
+        "best": 53,
+        "work": 2000000,
+        "repairs": 0,
+        "nodes": 366,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferFrontier": {
+        "status": "UNKNOWN",
+        "best": 53,
+        "work": 2000000,
+        "repairs": 0,
+        "nodes": 439,
+        "pruned": 0,
+        "hits": 0
+      }
+    },
+    {
+      "n": 192,
+      "degree": 9,
+      "seed": 371,
+      "initial": 50,
+      "plain": {
+        "status": "UNKNOWN",
+        "best": 50,
+        "work": 1999996,
+        "repairs": 0,
+        "nodes": 835,
+        "pruned": 0,
+        "hits": 0
+      },
+      "memo": {
+        "status": "UNKNOWN",
+        "best": 50,
+        "work": 1999994,
+        "repairs": 0,
+        "nodes": 828,
+        "pruned": 0,
+        "hits": 0
+      },
+      "support": {
+        "status": "UNKNOWN",
+        "best": 50,
+        "work": 1999988,
+        "repairs": 0,
+        "nodes": 10,
+        "pruned": 0,
+        "hits": 0
+      },
+      "factor": {
+        "status": "UNKNOWN",
+        "best": 50,
+        "work": 1999994,
+        "repairs": 0,
+        "nodes": 8,
+        "pruned": 0,
+        "hits": 0
+      },
+      "collective": {
+        "status": "UNKNOWN",
+        "best": 50,
+        "work": 1999999,
+        "repairs": 0,
+        "nodes": 558,
+        "pruned": 0,
+        "hits": 0
+      },
+      "full": {
+        "status": "UNKNOWN",
+        "best": 50,
+        "work": 2000000,
+        "repairs": 0,
+        "nodes": 303,
+        "pruned": 0,
+        "hits": 0
+      },
+      "defer": {
+        "status": "UNKNOWN",
+        "best": 50,
+        "work": 1999982,
+        "repairs": 0,
+        "nodes": 755,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferFull": {
+        "status": "UNKNOWN",
+        "best": 50,
+        "work": 2000000,
+        "repairs": 0,
+        "nodes": 373,
+        "pruned": 0,
+        "hits": 0
+      },
+      "phasePull": {
+        "status": "UNKNOWN",
+        "best": 50,
+        "work": 1999998,
+        "repairs": 0,
+        "nodes": 135,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferPhase": {
+        "status": "UNKNOWN",
+        "best": 50,
+        "work": 1999988,
+        "repairs": 0,
+        "nodes": 177,
+        "pruned": 0,
+        "hits": 0
+      },
+      "binary": {
+        "status": "UNKNOWN",
+        "best": 50,
+        "work": 1999988,
+        "repairs": 0,
+        "nodes": 555,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferBinary": {
+        "status": "UNKNOWN",
+        "best": 50,
+        "work": 1999982,
+        "repairs": 0,
+        "nodes": 732,
+        "pruned": 0,
+        "hits": 0
+      },
+      "frontier": {
+        "status": "UNKNOWN",
+        "best": 50,
+        "work": 1999998,
+        "repairs": 0,
+        "nodes": 575,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferFrontier": {
+        "status": "UNKNOWN",
+        "best": 50,
+        "work": 1999989,
+        "repairs": 0,
+        "nodes": 647,
+        "pruned": 0,
+        "hits": 0
+      }
+    },
+    {
+      "n": 192,
+      "degree": 9,
+      "seed": 372,
+      "initial": 52,
+      "plain": {
+        "status": "UNKNOWN",
+        "best": 52,
+        "work": 1999992,
+        "repairs": 0,
+        "nodes": 882,
+        "pruned": 0,
+        "hits": 0
+      },
+      "memo": {
+        "status": "UNKNOWN",
+        "best": 52,
+        "work": 1999988,
+        "repairs": 0,
+        "nodes": 870,
+        "pruned": 0,
+        "hits": 0
+      },
+      "support": {
+        "status": "UNKNOWN",
+        "best": 52,
+        "work": 1999994,
+        "repairs": 0,
+        "nodes": 10,
+        "pruned": 0,
+        "hits": 0
+      },
+      "factor": {
+        "status": "UNKNOWN",
+        "best": 52,
+        "work": 1999978,
+        "repairs": 0,
+        "nodes": 8,
+        "pruned": 0,
+        "hits": 0
+      },
+      "collective": {
+        "status": "UNKNOWN",
+        "best": 52,
+        "work": 2000000,
+        "repairs": 0,
+        "nodes": 455,
+        "pruned": 0,
+        "hits": 0
+      },
+      "full": {
+        "status": "UNKNOWN",
+        "best": 52,
+        "work": 1999981,
+        "repairs": 0,
+        "nodes": 302,
+        "pruned": 0,
+        "hits": 0
+      },
+      "defer": {
+        "status": "UNKNOWN",
+        "best": 52,
+        "work": 1999984,
+        "repairs": 0,
+        "nodes": 680,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferFull": {
+        "status": "UNKNOWN",
+        "best": 52,
+        "work": 2000000,
+        "repairs": 0,
+        "nodes": 411,
+        "pruned": 0,
+        "hits": 0
+      },
+      "phasePull": {
+        "status": "UNKNOWN",
+        "best": 52,
+        "work": 1999994,
+        "repairs": 0,
+        "nodes": 132,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferPhase": {
+        "status": "UNKNOWN",
+        "best": 52,
+        "work": 1999978,
+        "repairs": 0,
+        "nodes": 126,
+        "pruned": 0,
+        "hits": 0
+      },
+      "binary": {
+        "status": "UNKNOWN",
+        "best": 52,
+        "work": 1999993,
+        "repairs": 0,
+        "nodes": 453,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferBinary": {
+        "status": "UNKNOWN",
+        "best": 52,
+        "work": 1999990,
+        "repairs": 0,
+        "nodes": 673,
+        "pruned": 0,
+        "hits": 0
+      },
+      "frontier": {
+        "status": "UNKNOWN",
+        "best": 52,
+        "work": 2000000,
+        "repairs": 0,
+        "nodes": 385,
+        "pruned": 0,
+        "hits": 0
+      },
+      "deferFrontier": {
+        "status": "UNKNOWN",
+        "best": 52,
+        "work": 1999986,
+        "repairs": 0,
+        "nodes": 415,
+        "pruned": 0,
+        "hits": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "T": {
+    "sources": 350,
+    "queries": 1050,
+    "subsets": 57204,
+    "refused": 588,
+    "witness": 455,
+    "unknown": 7,
+    "modularOracle": 296,
+    "globalChecks": 288,
+    "capChecks": 1050
+  },
+  "strict": {
+    "binary": {
+      "status": "UNKNOWN",
+      "T": {
+        "work": 994,
+        "pivots": 9,
+        "evenPivots": 0,
+        "eliminations": 19,
+        "valuationScans": 9,
+        "moduli": 1
+      },
+      "consistent": true
+    },
+    "quaternary": {
+      "status": "REFUSED",
+      "T": {
+        "work": 1006,
+        "pivots": 9,
+        "evenPivots": 0,
+        "eliminations": 21,
+        "valuationScans": 12,
+        "moduli": 1
+      },
+      "cert": {
+        "modulus": 4,
+        "lambda": [
+          0,
+          1,
+          2,
+          3,
+          1,
+          2,
+          3,
+          0,
+          3,
+          2,
+          1,
+          0
+        ]
+      },
+      "demand": []
+    }
+  }
+}

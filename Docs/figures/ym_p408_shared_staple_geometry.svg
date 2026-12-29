@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="620" viewBox="0 0 1000 620" role="img" aria-labelledby="title desc">
+<title id="title">Shared link and diffusive collective obstruction</title><desc id="desc">Four plaquettes share a link; opposite links distinguish their signed staples. A lazy cycle with conductance a has gap of order a squared.</desc>
+<rect width="1000" height="620" fill="#fff"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#182638">
+<text x="36" y="40" font-size="24" font-weight="bold">Two different geometric payments</text>
+<text x="36" y="66" font-size="15">Local signed variation is real; collective transport still needs a physical-scale rate.</text>
+<path d="M500 90 V565" stroke="#cbd5e1" stroke-width="2"/>
+<text x="36" y="112" font-size="18" font-weight="bold">1. Shared-staple variation</text>
+<text x="526" y="112" font-size="18" font-weight="bold">2. Diffusive collective cut</text>
+<polygon points="230,212 230,358 95,314 95,168" fill="#17639c" fill-opacity=".08" stroke="#17639c" stroke-width="1.5"/>
+<path d="M95 168 V314" stroke="#17639c" stroke-width="5" stroke-linecap="round"/>
+<text x="88" y="236.0" font-size="12" text-anchor="end" fill="#17639c">o1</text>
+<polygon points="230,212 230,358 365,314 365,168" fill="#ad5b15" fill-opacity=".08" stroke="#ad5b15" stroke-width="1.5"/>
+<path d="M365 168 V314" stroke="#ad5b15" stroke-width="5" stroke-linecap="round"/>
+<text x="372" y="236.0" font-size="12" text-anchor="start" fill="#ad5b15">o2</text>
+<polygon points="230,212 230,358 141,422 141,276" fill="#177c69" fill-opacity=".08" stroke="#177c69" stroke-width="1.5"/>
+<path d="M141 276 V422" stroke="#177c69" stroke-width="5" stroke-linecap="round"/>
+<text x="134" y="344.0" font-size="12" text-anchor="end" fill="#177c69">o3</text>
+<polygon points="230,212 230,358 319,422 319,276" fill="#7c469b" fill-opacity=".08" stroke="#7c469b" stroke-width="1.5"/>
+<path d="M319 276 V422" stroke="#7c469b" stroke-width="5" stroke-linecap="round"/>
+<text x="326" y="344.0" font-size="12" text-anchor="start" fill="#7c469b">o4</text>
+<path d="M230 212 V358" stroke="#182638" stroke-width="7" stroke-linecap="round"/>
+<text x="239" y="286" font-size="14" font-weight="bold">e</text>
+<text x="36" y="473" font-size="14">Each opposite link changes just one staple.</text>
+<text x="36" y="495" font-size="12">All four share one colour; condition on its complement.</text>
+<text x="36" y="527" font-size="14" font-weight="bold">Square the signed sum, not isolated terms.</text>
+<path d="M750 135 V415" stroke="#64748b" stroke-dasharray="5 5"/>
+<path d="M875.5 301.0 L856.4 347.1" stroke="#91a2b4" stroke-width="2"/>
+<path d="M856.4 347.1 L821.1 382.4" stroke="#91a2b4" stroke-width="2"/>
+<path d="M821.1 382.4 L775.0 401.5" stroke="#91a2b4" stroke-width="2"/>
+<path d="M775.0 401.5 L725.0 401.5" stroke="#c2410c" stroke-width="4"/>
+<path d="M725.0 401.5 L678.9 382.4" stroke="#91a2b4" stroke-width="2"/>
+<path d="M678.9 382.4 L643.6 347.1" stroke="#91a2b4" stroke-width="2"/>
+<path d="M643.6 347.1 L624.5 301.0" stroke="#91a2b4" stroke-width="2"/>
+<path d="M624.5 301.0 L624.5 251.0" stroke="#91a2b4" stroke-width="2"/>
+<path d="M624.5 251.0 L643.6 204.9" stroke="#91a2b4" stroke-width="2"/>
+<path d="M643.6 204.9 L678.9 169.6" stroke="#91a2b4" stroke-width="2"/>
+<path d="M678.9 169.6 L725.0 150.5" stroke="#91a2b4" stroke-width="2"/>
+<path d="M725.0 150.5 L775.0 150.5" stroke="#c2410c" stroke-width="4"/>
+<path d="M775.0 150.5 L821.1 169.6" stroke="#91a2b4" stroke-width="2"/>
+<path d="M821.1 169.6 L856.4 204.9" stroke="#91a2b4" stroke-width="2"/>
+<path d="M856.4 204.9 L875.5 251.0" stroke="#91a2b4" stroke-width="2"/>
+<path d="M875.5 251.0 L875.5 301.0" stroke="#91a2b4" stroke-width="2"/>
+<circle cx="875.5" cy="301.0" r="7" fill="#177c69"/>
+<circle cx="856.4" cy="347.1" r="7" fill="#177c69"/>
+<circle cx="821.1" cy="382.4" r="7" fill="#177c69"/>
+<circle cx="775.0" cy="401.5" r="7" fill="#177c69"/>
+<circle cx="725.0" cy="401.5" r="7" fill="#17639c"/>
+<circle cx="678.9" cy="382.4" r="7" fill="#17639c"/>
+<circle cx="643.6" cy="347.1" r="7" fill="#17639c"/>
+<circle cx="624.5" cy="301.0" r="7" fill="#17639c"/>
+<circle cx="624.5" cy="251.0" r="7" fill="#17639c"/>
+<circle cx="643.6" cy="204.9" r="7" fill="#17639c"/>
+<circle cx="678.9" cy="169.6" r="7" fill="#17639c"/>
+<circle cx="725.0" cy="150.5" r="7" fill="#17639c"/>
+<circle cx="775.0" cy="150.5" r="7" fill="#177c69"/>
+<circle cx="821.1" cy="169.6" r="7" fill="#177c69"/>
+<circle cx="856.4" cy="204.9" r="7" fill="#177c69"/>
+<circle cx="875.5" cy="251.0" r="7" fill="#177c69"/>
+<text x="665" y="280" font-size="15" fill="#17639c">F</text>
+<text x="823" y="280" font-size="15" fill="#177c69">C</text>
+<text x="526" y="445" font-size="14">Two crossing edges; local refresh is exact.</text>
+<text x="526" y="473" font-size="14">Conductance = 1/N = a; gap = sin²(π/N).</text>
+<text x="526" y="495" font-size="14">After N steps, gap ≤ π²/N → 0.</text>
+<text x="526" y="527" font-size="14" font-weight="bold">Positive cut flow need not prevent diffusion.</text>
+<path d="M36 558 H964" stroke="#cbd5e1"/>
+<text x="36" y="588" font-size="13">Left: actual spatial Wilson incidence (schematic). Right: finite conditional-refresh comparator, not a Wilson counterexample.</text>
+</g></svg>

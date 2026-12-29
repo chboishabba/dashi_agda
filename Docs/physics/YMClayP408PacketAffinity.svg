@@ -1,0 +1,72 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1380" viewBox="0 0 1080 1380" role="img" aria-labelledby="title description" font-family="DejaVu Sans, sans-serif">
+  <title id="title">Why energy bins add error</title>
+  <desc id="description">A uniform shift puts a boundary between two energies with probability equal to their separation divided by bin width, capped at one. For amplitudes 0.8 and 0.6, a one-quarter chance of a split raises the mean squared cost from 0.04 to 0.28. At small energy gaps the added error is linear while the original cost is quadratic. A fixed threshold is a separate cut.</desc>
+  <rect x="0" y="0" width="1080" height="1380" rx="0" fill="#f6f5ee" />
+  <rect x="0" y="0" width="1080" height="148" rx="0" fill="#132f46" />
+  <text x="55" y="40" fill="#dcf2ed" font-size="17" font-weight="bold" text-anchor="start">DASHI  /  YANG–MILLS  /  TG159  /  PAIR CALCULATION</text>
+  <text x="55" y="93" fill="#ffffff" font-size="43" font-weight="bold" text-anchor="start">Why energy bins add error</text>
+  <text x="55" y="128" fill="#ffffff" font-size="21" font-weight="normal" text-anchor="start">Two nearly equal thermal weights can land on opposite sides of a boundary.</text>
+  <text x="55" y="197" fill="#006962" font-size="24" font-weight="bold" text-anchor="start">01</text>
+  <text x="113" y="197" fill="#132f46" font-size="26" font-weight="bold" text-anchor="start">Start with one pair of energy levels</text>
+  <text x="55" y="234" fill="#132f46" font-size="21" font-weight="normal" text-anchor="start">A transformation mixes two levels. Compare their thermal amplitudes, the square</text>
+  <text x="55" y="263" fill="#132f46" font-size="21" font-weight="normal" text-anchor="start">roots of their probabilities. Higher energy means a smaller amplitude.</text>
+  <rect x="55" y="285" width="970" height="84" rx="10" fill="#ffffff" />
+  <text x="78" y="320" fill="#006962" font-size="20" font-weight="bold" text-anchor="start">Lower     s = 0.80</text>
+  <rect x="78" y="336" width="240" height="11" rx="0" fill="#f6f5ee" />
+  <rect x="78" y="336" width="192.0" height="11" rx="0" fill="#006962" />
+  <text x="365" y="320" fill="#9d360e" font-size="20" font-weight="bold" text-anchor="start">Higher     t = 0.60</text>
+  <rect x="365" y="336" width="240" height="11" rx="0" fill="#f6f5ee" />
+  <rect x="365" y="336" width="144.0" height="11" rx="0" fill="#9d360e" />
+  <text x="664" y="318" fill="#385568" font-size="19" font-weight="normal" text-anchor="start">Squared difference</text>
+  <text x="664" y="350" fill="#132f46" font-size="25" font-weight="bold" text-anchor="start">(s − t)² = 0.04</text>
+  <text x="55" y="420" fill="#006962" font-size="24" font-weight="bold" text-anchor="start">02</text>
+  <text x="113" y="420" fill="#132f46" font-size="26" font-weight="bold" text-anchor="start">Slide the row of bins by one full width</text>
+  <text x="55" y="457" fill="#132f46" font-size="21" font-weight="normal" text-anchor="start">Each boundary position is equally likely. Only positions between the levels split them.</text>
+  <text x="425" y="504" fill="#132f46" font-size="18" font-weight="bold" text-anchor="middle">Lower</text>
+  <text x="655" y="504" fill="#132f46" font-size="18" font-weight="bold" text-anchor="middle">Higher</text>
+  <rect x="80" y="519" width="920" height="58" rx="0" fill="#dcf2ed" />
+  <rect x="425" y="519" width="230" height="58" rx="0" fill="#ffe3d2" />
+  <rect x="423" y="513" width="4" height="70" rx="0" fill="#132f46" />
+  <rect x="653" y="513" width="4" height="70" rx="0" fill="#132f46" />
+  <text x="252" y="556" fill="#006962" font-size="21" font-weight="bold" text-anchor="middle">Together</text>
+  <text x="540" y="556" fill="#9d360e" font-size="21" font-weight="bold" text-anchor="middle">Split</text>
+  <text x="827" y="556" fill="#006962" font-size="21" font-weight="bold" text-anchor="middle">Together</text>
+  <text x="80" y="606" fill="#385568" font-size="18" font-weight="normal" text-anchor="start">0</text>
+  <text x="540" y="606" fill="#9d360e" font-size="19" font-weight="bold" text-anchor="middle">gap d = Δ / 4</text>
+  <text x="1000" y="606" fill="#385568" font-size="18" font-weight="normal" text-anchor="end">width Δ</text>
+  <text x="55" y="646" fill="#132f46" font-size="24" font-weight="bold" text-anchor="start">Split probability   p = min(1, d / Δ)</text>
+  <text x="1024" y="646" fill="#9d360e" font-size="23" font-weight="bold" text-anchor="end">Here   p = 1 / 4</text>
+  <text x="55" y="701" fill="#006962" font-size="24" font-weight="bold" text-anchor="start">03</text>
+  <text x="113" y="701" fill="#132f46" font-size="26" font-weight="bold" text-anchor="start">Count the squared difference in each bin</text>
+  <rect x="55" y="724" width="476" height="98" rx="9" fill="#dcf2ed" />
+  <text x="75" y="758" fill="#006962" font-size="20" font-weight="bold" text-anchor="start">Together    •    75%</text>
+  <text x="75" y="799" fill="#132f46" font-size="24" font-weight="bold" text-anchor="start">(s − t)² = 0.04</text>
+  <rect x="549" y="724" width="476" height="98" rx="9" fill="#ffe3d2" />
+  <text x="569" y="758" fill="#9d360e" font-size="20" font-weight="bold" text-anchor="start">Split    •    25%</text>
+  <text x="569" y="799" fill="#132f46" font-size="24" font-weight="bold" text-anchor="start">(s − 0)² + (0 − t)² = 1.00</text>
+  <text x="55" y="861" fill="#132f46" font-size="21" font-weight="normal" text-anchor="start">A split removes the cancellation between s and t. It adds 2st each time.</text>
+  <rect x="55" y="885" width="970" height="73" rx="9" fill="#132f46" />
+  <text x="77" y="931" fill="#ffffff" font-size="25" font-weight="bold" text-anchor="start">Average   (s − t)² + 2st p</text>
+  <text x="1002" y="931" fill="#dcf2ed" font-size="25" font-weight="bold" text-anchor="end">0.04 + 0.24 = 0.28</text>
+  <text x="55" y="1009" fill="#006962" font-size="24" font-weight="bold" text-anchor="start">04</text>
+  <text x="113" y="1009" fill="#132f46" font-size="26" font-weight="bold" text-anchor="start">Shrink the gap and keep the width fixed</text>
+  <text x="55" y="1047" fill="#132f46" font-size="21" font-weight="normal" text-anchor="start">Use energy units where t / s = exp(−d). Set Δ = 4 log(4/3) and keep s² + t² = 1.</text>
+  <text x="77" y="1093" fill="#385568" font-size="19" font-weight="bold" text-anchor="start">Gap d</text>
+  <text x="384" y="1093" fill="#385568" font-size="19" font-weight="bold" text-anchor="start">Original cost</text>
+  <text x="708" y="1093" fill="#385568" font-size="19" font-weight="bold" text-anchor="start">Added cost</text>
+  <rect x="55" y="1104" width="970" height="36" rx="0" fill="#ffffff" />
+  <text x="77" y="1131" fill="#132f46" font-size="21" font-weight="normal" text-anchor="start">0.010</text>
+  <text x="384" y="1131" fill="#132f46" font-size="21" font-weight="normal" text-anchor="start">0.0000500</text>
+  <text x="708" y="1131" fill="#132f46" font-size="21" font-weight="normal" text-anchor="start">0.0086897</text>
+  <rect x="55" y="1142" width="970" height="36" rx="0" fill="#ffffff" />
+  <text x="77" y="1169" fill="#132f46" font-size="21" font-weight="normal" text-anchor="start">0.005</text>
+  <text x="384" y="1169" fill="#132f46" font-size="21" font-weight="normal" text-anchor="start">0.0000125</text>
+  <text x="708" y="1169" fill="#132f46" font-size="21" font-weight="normal" text-anchor="start">0.0043450</text>
+  <text x="55" y="1218" fill="#132f46" font-size="21" font-weight="bold" text-anchor="start">As d tends to zero, 1 − exp(−d) behaves like d. The costs scale as d² / 2 and d / Δ.</text>
+  <text x="55" y="1254" fill="#132f46" font-size="21" font-weight="normal" text-anchor="start">So no fixed multiple of the original cost controls this sharp binning error.</text>
+  <rect x="0" y="1280" width="1080" height="100" rx="0" fill="#132f46" />
+  <text x="55" y="1311" fill="#ffffff" font-size="18" font-weight="normal" text-anchor="start">Scope   •   Both levels pass the energy threshold. If only one passes, its squared</text>
+  <text x="55" y="1338" fill="#ffffff" font-size="18" font-weight="normal" text-anchor="start">amplitude is the entire cost. Multiply each pair’s cost by its mixing strength |Vᵢⱼ|²</text>
+  <text x="55" y="1365" fill="#ffffff" font-size="18" font-weight="normal" text-anchor="start">and sum for the squared commutator. These example levels are illustrative.</text>
+</svg>

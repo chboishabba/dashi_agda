@@ -1,0 +1,322 @@
+{
+  "schema": "paper9-modular-factorial-peeled-corner-v1",
+  "checks": 4557,
+  "modularChecks": 2415,
+  "rejected": 414,
+  "shiftCounts": {
+    "left": 60,
+    "right": 30,
+    "zero": 10
+  },
+  "rows": [
+    {
+      "n": 1,
+      "d": 12,
+      "bits": 2,
+      "admitted": false
+    },
+    {
+      "n": 1,
+      "d": 12,
+      "bits": 11,
+      "admitted": false
+    },
+    {
+      "n": 1,
+      "d": 12,
+      "bits": 12,
+      "admitted": false
+    },
+    {
+      "n": 1,
+      "d": 12,
+      "bits": 13,
+      "admitted": false
+    },
+    {
+      "n": 1,
+      "d": 12,
+      "bits": 80,
+      "admitted": true
+    },
+    {
+      "n": 2,
+      "d": 26,
+      "bits": 2,
+      "admitted": false
+    },
+    {
+      "n": 2,
+      "d": 26,
+      "bits": 40,
+      "admitted": false
+    },
+    {
+      "n": 2,
+      "d": 26,
+      "bits": 41,
+      "admitted": false
+    },
+    {
+      "n": 2,
+      "d": 26,
+      "bits": 42,
+      "admitted": false
+    },
+    {
+      "n": 2,
+      "d": 26,
+      "bits": 136,
+      "admitted": true
+    },
+    {
+      "n": 3,
+      "d": 40,
+      "bits": 2,
+      "admitted": false
+    },
+    {
+      "n": 3,
+      "d": 40,
+      "bits": 72,
+      "admitted": false
+    },
+    {
+      "n": 3,
+      "d": 40,
+      "bits": 73,
+      "admitted": false
+    },
+    {
+      "n": 3,
+      "d": 40,
+      "bits": 74,
+      "admitted": false
+    },
+    {
+      "n": 3,
+      "d": 40,
+      "bits": 192,
+      "admitted": true
+    },
+    {
+      "n": 7,
+      "d": 96,
+      "bits": 2,
+      "admitted": false
+    },
+    {
+      "n": 7,
+      "d": 96,
+      "bits": 197,
+      "admitted": false
+    },
+    {
+      "n": 7,
+      "d": 96,
+      "bits": 198,
+      "admitted": false
+    },
+    {
+      "n": 7,
+      "d": 96,
+      "bits": 199,
+      "admitted": false
+    },
+    {
+      "n": 7,
+      "d": 96,
+      "bits": 416,
+      "admitted": true
+    },
+    {
+      "n": 16,
+      "d": 222,
+      "bits": 2,
+      "admitted": false
+    },
+    {
+      "n": 16,
+      "d": 222,
+      "bits": 479,
+      "admitted": false
+    },
+    {
+      "n": 16,
+      "d": 222,
+      "bits": 480,
+      "admitted": false
+    },
+    {
+      "n": 16,
+      "d": 222,
+      "bits": 481,
+      "admitted": false
+    },
+    {
+      "n": 16,
+      "d": 222,
+      "bits": 920,
+      "admitted": true
+    },
+    {
+      "n": 73,
+      "d": 1020,
+      "bits": 2,
+      "admitted": false
+    },
+    {
+      "n": 73,
+      "d": 1020,
+      "bits": 2309,
+      "admitted": false
+    },
+    {
+      "n": 73,
+      "d": 1020,
+      "bits": 2310,
+      "admitted": false
+    },
+    {
+      "n": 73,
+      "d": 1020,
+      "bits": 2311,
+      "admitted": false
+    },
+    {
+      "n": 73,
+      "d": 1020,
+      "bits": 4112,
+      "admitted": true
+    },
+    {
+      "n": 147,
+      "d": 2056,
+      "bits": 2,
+      "admitted": false
+    },
+    {
+      "n": 147,
+      "d": 2056,
+      "bits": 4674,
+      "admitted": false
+    },
+    {
+      "n": 147,
+      "d": 2056,
+      "bits": 4675,
+      "admitted": false
+    },
+    {
+      "n": 147,
+      "d": 2056,
+      "bits": 4676,
+      "admitted": false
+    },
+    {
+      "n": 147,
+      "d": 2056,
+      "bits": 8256,
+      "admitted": true
+    },
+    {
+      "n": 220,
+      "d": 3078,
+      "bits": 2,
+      "admitted": false
+    },
+    {
+      "n": 220,
+      "d": 3078,
+      "bits": 7001,
+      "admitted": false
+    },
+    {
+      "n": 220,
+      "d": 3078,
+      "bits": 7002,
+      "admitted": false
+    },
+    {
+      "n": 220,
+      "d": 3078,
+      "bits": 7003,
+      "admitted": false
+    },
+    {
+      "n": 220,
+      "d": 3078,
+      "bits": 12344,
+      "admitted": true
+    },
+    {
+      "n": 294,
+      "d": 4114,
+      "bits": 2,
+      "admitted": false
+    },
+    {
+      "n": 294,
+      "d": 4114,
+      "bits": 9375,
+      "admitted": false
+    },
+    {
+      "n": 294,
+      "d": 4114,
+      "bits": 9376,
+      "admitted": false
+    },
+    {
+      "n": 294,
+      "d": 4114,
+      "bits": 9377,
+      "admitted": false
+    },
+    {
+      "n": 294,
+      "d": 4114,
+      "bits": 16488,
+      "admitted": true
+    },
+    {
+      "n": 512,
+      "d": 7166,
+      "bits": 2,
+      "admitted": false
+    },
+    {
+      "n": 512,
+      "d": 7166,
+      "bits": 16336,
+      "admitted": false
+    },
+    {
+      "n": 512,
+      "d": 7166,
+      "bits": 16337,
+      "admitted": false
+    },
+    {
+      "n": 512,
+      "d": 7166,
+      "bits": 16338,
+      "admitted": false
+    },
+    {
+      "n": 512,
+      "d": 7166,
+      "bits": 28696,
+      "admitted": true
+    }
+  ],
+  "source": {
+    "cross": 8,
+    "carries": 8160,
+    "windows": 24456
+  },
+  "kernelChecked": false,
+  "normalityProved": false,
+  "sourceOwnerBlob": "89d04ba6a0b7f8e50503b448f0cc7acd808807e8",
+  "execution": "Exact fetched source and modular diagnostic in JS runtime; no native C++ execution or kernel acceptance."
+}

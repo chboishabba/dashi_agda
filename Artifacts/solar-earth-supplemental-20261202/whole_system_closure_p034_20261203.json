@@ -1,0 +1,54 @@
+{
+  "scope": "CONDITIONAL_GEOMETRIC_WELDS_NOT_PHYSICAL_ADMISSION",
+  "initial_head": "a6a12fd6ca8c14d8435150a923990b9963f00003",
+  "base": "57e509d29202b85cbea10964911bd100fa818d81",
+  "roadmap": "Docs/research/SolarEarthWholeSystemClosureP0_20261203.md",
+  "executed": {
+    "factored_terminal": {
+      "checks": 1940,
+      "max_relative_residual": 6.658614395357437e-15,
+      "blob": "9946f4057a0e2558b122e198dd6440bc1bed2063",
+      "test_blob": "19a34a861e0d1733deef58fa73cd0378a00c3d38",
+      "scope": "96 synthetic tetrahedral nonzero-frequency cases, actual receiver consumers, exact declared DC gauge and incompatible current control; no rank certificate"
+    },
+    "legacy_terminal": {
+      "checks": 512,
+      "blob": "f372f656ee77575c21188b0f83a4f7478dcfe0bd"
+    },
+    "receiver": {
+      "checks": 640,
+      "blob": "61cfb23f063ac7db6b3db5eed3a59ecff866cd05"
+    },
+    "family": {
+      "checks": 641,
+      "blob": "350d561bb4df773d2f31768e1fb4f77df79d7c56",
+      "max_ledger_rounded": 2.19e-14,
+      "nonadditive": 192,
+      "total": 192
+    },
+    "spherical_layer": {
+      "checks": 756,
+      "max_relative_composition_error": 6.776331251938657e-14,
+      "max_relative_independent_loss_error": 1.0396246296504922e-10,
+      "max_relative_split_work_error": 2.3303557599653686e-13,
+      "max_250_to_125_matrix_change": 0.018066852177047087,
+      "blob": "c15ff8692c9f95dd5f6cfa34cea06e5b74f76d4f",
+      "test_blob": "dd12c2567890e9054435fbf6de05a678baa2447c",
+      "profile_blob": "2c2a78dd99f18eec06f6d72725b488615eb585d9",
+      "donor": "R=6371200. extracted from original ELF owner; not full donor file replay"
+    }
+  },
+  "source_written_not_run": {
+    "agda": "SolarEarthModalWorkWeldExact.sourceCompletionAllCoordinates; all finite rational quadrature sum, ordered positivity and matrix factor lift separate",
+    "boundary": "explicit inward sign helper and spatial Maxwell consumer; original normal must be outward from interior; focused regression written, full boundary/multifluid/same_current replay pending"
+  },
+  "scope_limits": [
+    "No full checkout or CI; local reconstructed exact source blobs verified individually as listed.",
+    "No Agda installed, no kernel acceptance.",
+    "PR #1521 changed-file listing limited; audit not exhaustive.",
+    "No physical 98–150 km continuation, actual source/actuator or integrated planetary mode solution.",
+    "SVD truncation not a rigorous upper bound. Exact source cap under exact factor/source assumptions only; numerical values are diagnostics.",
+    "DC quotient uses supplied exact gauge/complement/current frame; no certified full geometry basis."
+  ],
+  "physical_admission": false
+}

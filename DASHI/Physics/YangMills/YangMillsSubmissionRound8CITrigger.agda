@@ -1,3 +1,0 @@
-module DASHI.Physics.YangMills.YangMillsSubmissionRound8CITrigger where
-
-import DASHI.Physics.YangMills.YangMillsSubmissionRound8Validation

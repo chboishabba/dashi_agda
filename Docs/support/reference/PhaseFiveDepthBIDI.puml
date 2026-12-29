@@ -1,0 +1,16 @@
+@startuml
+title Signed five-adic phase carry and original marked replay
+skinparam monochrome true
+rectangle "Original antipodal-five quotient\nQuarter-turn descends to signed digit reversal" as A
+rectangle "Three balanced five-adic digits\nFrobenius shifts and emits the top carry" as B
+rectangle "Integral logarithmic PD basis\nStirling matrices are unit triangular" as C
+rectangle "Five-child reverse fibres\nSigned exp(qL) carry" as D
+rectangle "Phase order >= 3\nExact finite contraction" as E
+rectangle "Existing original marked receiver\nRetain reconstruction and certificate replay" as F
+A --> B
+B --> C
+C --> D
+C --> E
+D --> F
+E --> F
+@enduml

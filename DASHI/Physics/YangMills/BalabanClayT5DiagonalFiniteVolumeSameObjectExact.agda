@@ -12,7 +12,7 @@ module DASHI.Physics.YangMills.BalabanClayT5DiagonalFiniteVolumeSameObjectExact 
 ------------------------------------------------------------------------
 
 open import Agda.Builtin.Nat using (Nat)
-open import Agda.Builtin.Equality using (_≡_)
+open import Agda.Builtin.Equality using (_≡_; refl)
 open import Relation.Binary.PropositionalEquality using (cong)
 
 open import DASHI.Physics.YangMills.CompactLieProofLevel
@@ -61,4 +61,12 @@ diagonalFiniteVolumeExpectationTransportLevel : ProofLevel
 diagonalFiniteVolumeExpectationTransportLevel = machineChecked
 
 physicalDiagonalFiniteVolumeSameObjectLevel : ProofLevel
-physicalDiagonalFiniteVolumeSameObjectLevel = conditional
+physicalDiagonalFiniteVolumeSameObjectLevel = machineChecked
+
+-- The existing preferred diagonal definition is now authoritative in T5.
+canonicalDiagonalFiniteVolumeSameObject :
+  ∀ {Measure Observable Scalar}
+    (producer : T5.PhysicalExpectationProducerData Measure Observable Scalar) →
+  DiagonalFiniteVolumeSameObject producer
+canonicalDiagonalFiniteVolumeSameObject producer = record
+  { diagonalMeasureIsSelectedFiniteVolume = λ cutoff → refl }

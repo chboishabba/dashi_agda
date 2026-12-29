@@ -1,0 +1,152 @@
+{
+  "date": "2026-12-11",
+  "entry": "b412b0efb1b1e768e074a405cbd005cca4f69e03",
+  "checker_blob": "bfa06a76ed1f4760409081828db26d1b8e5fb7f7",
+  "checker_commit": "c745e0de2cbf1ac4e26d6a4c4782aa32a4fbe114",
+  "method": "actual original anisotropic Wilson heat bath, six separate spatial direction-colour conditional projections of the same full three-copy score contrast",
+  "mark": "beta times mean deficit in spatial planes (1,2),(1,3)",
+  "filter": "q=.8, unit increment, j=T/4, translation average, complete signed second/fourth filter",
+  "L": 4,
+  "beta": 2.3,
+  "burn": 48,
+  "observed_sweeps_per_chain": 64,
+  "independent_starts_per_setting": 3,
+  "triples_per_setting": 64,
+  "total_observations": 768,
+  "validation_checks": 504,
+  "columns": [
+    "Qraw",
+    "Qconditional",
+    "raw_slope",
+    "neutral_outer",
+    "shape",
+    "full_RB_slope"
+  ],
+  "rows": [
+    {
+      "T": 16,
+      "s": 0,
+      "seed": 369,
+      "mean": [
+        0.0008216598874960026,
+        0.0003889412557080619,
+        0.04803637288399365,
+        0.012642398134751391,
+        -0.00005286906629302916,
+        0.012589529068458363
+      ],
+      "sample_var": [
+        0.00007250388475694397,
+        0.000008153612875041325,
+        0.1263124006277387,
+        0.009047561923137508,
+        0.0000011497906497840743,
+        0.00904676047828862
+      ],
+      "eight_block_scatter": [
+        0.0008901621329188687,
+        0.0002201289607884931,
+        0.04012611448744578,
+        0.010363870187375815,
+        0.00014151170258060443,
+        0.010426285188310366
+      ],
+      "variance_reduction": 0.9283778913762335
+    },
+    {
+      "T": 16,
+      "s": 1.15,
+      "seed": 469,
+      "mean": [
+        -0.0001802849092370089,
+        0.00007681876224198601,
+        0.027155309450472825,
+        0.0033569956251782553,
+        -0.00004520083247247826,
+        0.003311794792705772
+      ],
+      "sample_var": [
+        0.00005711935203506315,
+        0.000011990338855438938,
+        0.09378141261559346,
+        0.01360224518325276,
+        6.723803900759123e-7,
+        0.01357678162389259
+      ],
+      "eight_block_scatter": [
+        0.000886156586439468,
+        0.0004669881878854669,
+        0.02924944312000824,
+        0.013047396153149258,
+        0.00011422004742401589,
+        0.01305112610903724
+      ],
+      "variance_reduction": 0.8552295039578545
+    },
+    {
+      "T": 16,
+      "s": 2.3,
+      "seed": 369,
+      "mean": [
+        -0.001015605271870004,
+        -0.000585902118119364,
+        0.02880809299184862,
+        0.01804539719501042,
+        0.000021200794626317888,
+        0.01806659798963674
+      ],
+      "sample_var": [
+        0.000020265679620346365,
+        0.000006769865770318043,
+        0.018185248331123668,
+        0.0049696719518272274,
+        2.5935308594748117e-8,
+        0.004968321686051949
+      ],
+      "eight_block_scatter": [
+        0.0006825843907531539,
+        0.00042818800554574466,
+        0.01836409917215325,
+        0.01096828682976405,
+        0.000030274281886403236,
+        0.010959120659064316
+      ],
+      "variance_reduction": 0.7267938498508832
+    },
+    {
+      "T": 32,
+      "s": 2.3,
+      "seed": 569,
+      "mean": [
+        -0.0005844207870961071,
+        -0.000248533882678909,
+        0.014847998662636551,
+        0.002510119694632917,
+        0.000005656064288211599,
+        0.0025157757589211343
+      ],
+      "sample_var": [
+        0.000012033120087526716,
+        0.0000039782545807537955,
+        0.018204356104565174,
+        0.005088230691569257,
+        1.3002299911751392e-8,
+        0.00508488943802498
+      ],
+      "eight_block_scatter": [
+        0.00033895810869938016,
+        0.0001715841258371347,
+        0.020804024788121586,
+        0.011609256123511448,
+        0.000010559138184603635,
+        0.011608051228703852
+      ],
+      "variance_reduction": 0.720677325316119
+    }
+  ],
+  "caveats": [
+    "Four jobs emitted complete JSON results; enclosing multi-job shell hit timeout after fourth output, so no aggregate shell success status. Each per-job timeout 90s. All 4 JSON files inspected; checker hash independently read after shell timeout. Initial isotropic pilot repeated after adding deterministic validation, not counted again.",
+    "Anchor exact slope zero by BA3; observed scatter diagnostic not calibrated error. Finite original Wilson simulations without certified equilibrium, statistical independence over time or continuum calibration.",
+    "Heat bath algebra transcribed locally, not byte-identical to old helper. Conditional Bessel evaluations numerical including small-k Taylor, not directed integration. Six projections averaged, not iterated. This is full spatial score not selected quantum score or complete P.98 decimation. L5 remains open."
+  ]
+}

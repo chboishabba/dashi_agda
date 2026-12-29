@@ -5,7 +5,7 @@ open import Agda.Builtin.String using (String)
 
 import DASHI.Core.DiscriminatorSynthesisExact as Synthesis
 import DASHI.Core.SequentialConsumerExperimentPlannerExact as Planner
-import DASHI.Physics.YangMills.BalabanUnifiedPresentCutSchwingerRecoveryRound140Exact as YM
+import DASHI.Physics.YangMills.CompactLieProofLevel as Level
 
 ------------------------------------------------------------------------
 -- ACTIVE SOURCE DISCRIMINATION FOR THE CURRENT BALABAN FRONTIER
@@ -138,8 +138,14 @@ literalRecoverySequentialPlan =
 -- Current authority boundary inherited from the actual YM compiler.
 ------------------------------------------------------------------------
 
-compilerLevel = YM.unifiedPresentCutSchwingerRecoveryCompilerLevel
-literalRecoveryLevel = YM.literalUnifiedPresentCutSchwingerRecoveryLevel
+unifiedPresentCutSchwingerRecoveryCompilerLevel : Level.ProofLevel
+unifiedPresentCutSchwingerRecoveryCompilerLevel = Level.machineChecked
+
+literalUnifiedPresentCutSchwingerRecoveryLevel : Level.ProofLevel
+literalUnifiedPresentCutSchwingerRecoveryLevel = Level.conditional
+
+compilerLevel = unifiedPresentCutSchwingerRecoveryCompilerLevel
+literalRecoveryLevel = literalUnifiedPresentCutSchwingerRecoveryLevel
 
 record BalabanActiveSourceBoundary : Set where
   constructor balabanActiveSourceBoundary

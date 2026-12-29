@@ -1,0 +1,138 @@
+{
+  "scope": "IDEAL_GAS_ENTROPY_REFERENCE_NOT_PHYSICAL_ADMISSION",
+  "initial_head": "88c4a0e3eb99f59169f047765b186ba58cd43427",
+  "sources": {
+    "entropy": {
+      "commit": "a1391e21017d5b2931055f42ae268396d1f56b17",
+      "blob": "dd84b3f3ec3b8265848de43743d93fe53eeb9946"
+    },
+    "inertial": {
+      "commit": "2f2a436f0d9c6f294eff7b0c40e37f8bcddf9363",
+      "blob": "bb1fab95a51839124ca5a216676d44b64e5606cc"
+    },
+    "transport": {
+      "commit": "613e5626d37148e21278ffd332bfa68666125b23",
+      "blob": "b849419ff5ef811b2de0a2e6d6c5ccf5ad542312",
+      "local_extracted_blob": "85fc30580a3c32048e40286436302a9405a8b224"
+    },
+    "test": {
+      "commit": "a12c669502b0f82c229437841c0a1f88b374856b",
+      "blob": "a003e6f752322215e5ae78ef6c963915f3b9b742"
+    },
+    "formal": {
+      "commit": "910483ca9aa71d0ac7f37fe6a90054c073c8e1e6",
+      "kernel_executed": false
+    }
+  },
+  "gradient_checks": 128,
+  "gradient_max_error": 1.6030329616130979e-15,
+  "total_checks": 468,
+  "steps": 40,
+  "rows": [
+    {
+      "lmax": 1,
+      "field_states": 69,
+      "weak_modes": 6,
+      "history_relative_error": 0,
+      "entropy_production": 1.2478701568437685e-9,
+      "entropy_balance_error": 2.7592665134022374e-15,
+      "energy_error": 3.6039825865119075e-22,
+      "relative_energy": 0.00005135190000756607,
+      "gauss_error": 1.3962167208067054e-19,
+      "thermo_balance": 2.465190328815662e-32,
+      "entropy_advection_error": 8.881784197001252e-16,
+      "heat_payment_error": 1.7794557154860382e-22,
+      "relative_fixed_point": 4.10332960017047e-15,
+      "checks": 68,
+      "steps": 8,
+      "iterations": 3
+    },
+    {
+      "lmax": 2,
+      "field_states": 184,
+      "weak_modes": 16,
+      "history_relative_error": 1.7480968634438458e-16,
+      "entropy_production": 1.2212406072172745e-9,
+      "entropy_balance_error": 1.1671567188876718e-15,
+      "energy_error": 2.137795127825615e-22,
+      "relative_energy": 0.00003803698702790551,
+      "gauss_error": 1.6974107256597284e-19,
+      "thermo_balance": 2.465190328815662e-32,
+      "entropy_advection_error": 3.4867941867133823e-16,
+      "heat_payment_error": 2.1688387380277257e-22,
+      "relative_fixed_point": 3.452209468233526e-15,
+      "checks": 68,
+      "steps": 8,
+      "iterations": 3
+    },
+    {
+      "lmax": 3,
+      "field_states": 345,
+      "weak_modes": 30,
+      "history_relative_error": 1.7480968634438458e-16,
+      "entropy_production": 1.1685287776717135e-9,
+      "entropy_balance_error": 3.9250692251015097e-16,
+      "energy_error": 6.47912103297827e-23,
+      "relative_energy": 0.000011465752922756378,
+      "gauss_error": 2.0966156493894197e-19,
+      "thermo_balance": 5.546678239835239e-32,
+      "entropy_advection_error": 9.037909309839165e-16,
+      "heat_payment_error": 2.143001905075949e-22,
+      "relative_fixed_point": 3.5795839594651915e-15,
+      "checks": 68,
+      "steps": 8,
+      "iterations": 3
+    },
+    {
+      "lmax": 5,
+      "field_states": 805,
+      "weak_modes": 70,
+      "history_relative_error": 0,
+      "entropy_production": 1.1108546785274644e-9,
+      "entropy_balance_error": 1.0472243207226476e-15,
+      "energy_error": 1.545775174038263e-22,
+      "relative_energy": 0.000008120223102262828,
+      "gauss_error": 2.633645680278275e-19,
+      "thermo_balance": 1.8488927466117464e-32,
+      "entropy_advection_error": 6.036837696399289e-16,
+      "heat_payment_error": 7.263616107369957e-23,
+      "relative_fixed_point": 3.9409531198528756e-15,
+      "checks": 68,
+      "steps": 8,
+      "iterations": 3
+    }
+  ],
+  "global_reference": {
+    "lmax": 3,
+    "field_states": 19792,
+    "weak_modes": 15,
+    "history_relative_error": 1.7305369086254167e-16,
+    "entropy_production": 1.3373168327176302e-9,
+    "entropy_balance_error": 9.793269725824898e-16,
+    "energy_error": 1.7187400798675523e-22,
+    "relative_energy": 0.000009148511849568058,
+    "gauss_error": 1.6603795825709645e-19,
+    "thermo_balance": 2.465190328815662e-32,
+    "entropy_advection_error": 6.158268339717665e-16,
+    "heat_payment_error": 2.1096250780393485e-22,
+    "relative_fixed_point": 3.100744665769743e-15,
+    "checks": 68,
+    "steps": 8,
+    "iterations": 3,
+    "labels": 43
+  },
+  "legacy": {
+    "inertial_checks": 548,
+    "inertial_steps": 64,
+    "quadratic_checks": 585,
+    "quadratic_steps": 80
+  },
+  "first_failure": "Original subtractive kinetic mixing heat gave negative roundoff and conservative_transport rejected reaction energy unpaid with zero lumped thermal pool. Stable packet-relative kinetic variance branch added; no negative heat clipping.",
+  "limits": [
+    "Ideal-gas reference with manufactured species properties, fixed volumes and centered frozen specific entropy trace; no physical EOS calibration, continuum entropy-stability, reactions or physical thermal exchange model.",
+    "Positive heat-capacity weighted redistribution of drag/mixing heat, not a measured interspecies heat allocation. No lumped thermal pool or quadratic density store concurrently.",
+    "Nonlinear fixed point accepted within tolerance for these fixtures only; no uniform existence or interval roundoff bound. Tiny step energy relative error up to 5.14e-5, mixed diagnostic.",
+    "43 retained P0.28 paths, extracted/reconstructed earlier donor bodies; updated transport body tested locally, full donor blob not replayed. Exact new entropy, inertial, regression blobs verified. No full checkout, CI or Agda kernel. No source, load, restoration or physical feasibility."
+  ],
+  "physical_admission": false
+}

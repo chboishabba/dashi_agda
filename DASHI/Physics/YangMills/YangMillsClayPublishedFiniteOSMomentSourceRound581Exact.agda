@@ -13,7 +13,7 @@ module DASHI.Physics.YangMills.YangMillsClayPublishedFiniteOSMomentSourceRound58
 --
 -- Therefore the preferred H2 finite source is:
 --
---   published finite Euclidean covariance
+--   full Euclidean vanishing cutoff defect
 --   + bosonic permutation symmetry
 --   + published Wilson reflection positivity
 --   + literal exponential moments on this SAME family
@@ -39,6 +39,7 @@ import DASHI.Physics.YangMills.YangMillsClayPublishedWilsonRPRound461Exact as R4
 import DASHI.Physics.YangMills.YangMillsClayPublishedFiniteOSSourceRound462Exact as R462
 import DASHI.Physics.YangMills.YangMillsLiteralCMP119QuantitativeMomentsRound559Exact as R559
 import DASHI.Physics.YangMills.YangMillsLiteralCMP119OS05FromMomentsRound560Exact as R560
+import DASHI.Physics.YangMills.BalabanCylinderLimitActionInvariantExact as ActionLimit
 import DASHI.Physics.YangMills.BalabanRealSequenceLimitByVanishingErrorExact as Seq
 import DASHI.Physics.YangMills.BalabanCanonicalRealLimitAlgebraExact as RealLimit
 import DASHI.Physics.YangMills.BalabanNormalizedExpectationConvergenceExact as Quotient
@@ -79,8 +80,8 @@ record PublishedFiniteOSMomentSource
 
     euclidean :
       ∀ group →
-      Euclidean.CMP119WholeLatticeEuclideanCovariance
-        Configuration EuclideanAction (family group)
+      ActionLimit.RealCylinderActionLimitInputs limitLaws
+        (Limit.asCylinderLimitData (family group)) EuclideanAction
 
     bosonic :
       ∀ group →
@@ -160,7 +161,7 @@ round581OS05IndependentSourceRequired : Bool
 round581OS05IndependentSourceRequired = false
 
 -- Physical leaves remaining in the preferred finite-OS source:
--- * published finite Euclidean/bosonic/Wilson-RP applicability;
+-- * full Euclidean cutoff-defect / finite bosonic / Wilson-RP applicability;
 -- * literal exponential moments on the exact family;
 -- * standard canonical OS0/OS5 closure;
 -- * selected OS4 clustering.

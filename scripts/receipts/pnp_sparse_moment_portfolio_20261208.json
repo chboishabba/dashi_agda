@@ -1,0 +1,1679 @@
+{
+  "source": "9a010780dd5141368cb875c8d0eda056c7987ebd",
+  "logicalMeters": true,
+  "cohort": {
+    "stats": {
+      "cases": 48,
+      "routes": {
+        "sparse-moment-quotient": 15,
+        "original-signed-fallback": 33
+      },
+      "status": {
+        "WITNESS": 42,
+        "EMPTY": 6
+      },
+      "baseline": {
+        "WITNESS": 42,
+        "EMPTY": 6
+      },
+      "work": 9842956,
+      "baseWork": 958130,
+      "maxWork": 560588,
+      "points": 552,
+      "certs": 0,
+      "prior": {
+        "WITNESS": 42,
+        "EMPTY": 6
+      },
+      "cells": 1929216,
+      "baseCells": 31336
+    },
+    "base": {
+      "cases": 418,
+      "assignmentPoints": 4872,
+      "oldUnknown": 361,
+      "newUnknown": 48,
+      "oldWitness": 54,
+      "newWitness": 349,
+      "oldEmpty": 3,
+      "newEmpty": 21,
+      "newHorn": 103,
+      "productive": 313,
+      "secondAnchors": 465,
+      "selfDual": 278,
+      "renamableSelfDual": 68,
+      "nonbijunctiveSelfDual": 210,
+      "fullColourPoints": 62694
+    },
+    "calls": [
+      {
+        "n": 3,
+        "clauses": 5,
+        "expected": "WITNESS",
+        "status": "WITNESS",
+        "route": "sparse-moment-quotient",
+        "work": 90336,
+        "baseWork": 12820,
+        "cells": 15606,
+        "baseCells": 562,
+        "limit": 29998568,
+        "contraction": "RESIDUAL",
+        "verification": "VERIFIED_RESIDUAL"
+      },
+      {
+        "n": 3,
+        "clauses": 5,
+        "expected": "WITNESS",
+        "status": "WITNESS",
+        "route": "original-signed-fallback",
+        "work": 104449,
+        "baseWork": 12807,
+        "cells": 16871,
+        "baseCells": 562,
+        "limit": 29998555,
+        "contraction": "RESIDUAL",
+        "verification": "VERIFIED_RESIDUAL"
+      },
+      {
+        "n": 3,
+        "clauses": 5,
+        "expected": "WITNESS",
+        "status": "WITNESS",
+        "route": "original-signed-fallback",
+        "work": 105028,
+        "baseWork": 12792,
+        "cells": 16973,
+        "baseCells": 562,
+        "limit": 29998542,
+        "contraction": "RESIDUAL",
+        "verification": "VERIFIED_RESIDUAL"
+      },
+      {
+        "n": 3,
+        "clauses": 5,
+        "expected": "WITNESS",
+        "status": "WITNESS",
+        "route": "sparse-moment-quotient",
+        "work": 90862,
+        "baseWork": 12791,
+        "cells": 15649,
+        "baseCells": 562,
+        "limit": 29998516,
+        "contraction": "RESIDUAL",
+        "verification": "VERIFIED_RESIDUAL"
+      },
+      {
+        "n": 3,
+        "clauses": 5,
+        "expected": "WITNESS",
+        "status": "WITNESS",
+        "route": "sparse-moment-quotient",
+        "work": 92061,
+        "baseWork": 12790,
+        "cells": 15723,
+        "baseCells": 562,
+        "limit": 29998477,
+        "contraction": "RESIDUAL",
+        "verification": "VERIFIED_RESIDUAL"
+      },
+      {
+        "n": 3,
+        "clauses": 4,
+        "expected": "WITNESS",
+        "status": "WITNESS",
+        "route": "sparse-moment-quotient",
+        "work": 81535,
+        "baseWork": 11035,
+        "cells": 12737,
+        "baseCells": 530,
+        "limit": 29998446,
+        "contraction": "RESIDUAL",
+        "verification": "VERIFIED_RESIDUAL"
+      },
+      {
+        "n": 3,
+        "clauses": 2,
+        "expected": "WITNESS",
+        "status": "WITNESS",
+        "route": "sparse-moment-quotient",
+        "work": 14491,
+        "baseWork": 6667,
+        "cells": 3620,
+        "baseCells": 386,
+        "limit": 29998442,
+        "contraction": "RESIDUAL",
+        "verification": "VERIFIED_RESIDUAL"
+      },
+      {
+        "n": 3,
+        "clauses": 5,
+        "expected": "WITNESS",
+        "status": "WITNESS",
+        "route": "original-signed-fallback",
+        "work": 103785,
+        "baseWork": 12791,
+        "cells": 16769,
+        "baseCells": 562,
+        "limit": 29998529,
+        "contraction": "RESIDUAL",
+        "verification": "VERIFIED_RESIDUAL"
+      },
+      {
+        "n": 3,
+        "clauses": 5,
+        "expected": "WITNESS",
+        "status": "WITNESS",
+        "route": "sparse-moment-quotient",
+        "work": 91416,
+        "baseWork": 12788,
+        "cells": 15784,
+        "baseCells": 562,
+        "limit": 29998503,
+        "contraction": "RESIDUAL",
+        "verification": "VERIFIED_RESIDUAL"
+      },
+      {
+        "n": 3,
+        "clauses": 5,
+        "expected": "WITNESS",
+        "status": "WITNESS",
+        "route": "sparse-moment-quotient",
+        "work": 92142,
+        "baseWork": 12791,
+        "cells": 15883,
+        "baseCells": 562,
+        "limit": 29998490,
+        "contraction": "RESIDUAL",
+        "verification": "VERIFIED_RESIDUAL"
+      },
+      {
+        "n": 3,
+        "clauses": 4,
+        "expected": "WITNESS",
+        "status": "WITNESS",
+        "route": "sparse-moment-quotient",
+        "work": 81892,
+        "baseWork": 11034,
+        "cells": 12769,
+        "baseCells": 530,
+        "limit": 29998450,
+        "contraction": "RESIDUAL",
+        "verification": "VERIFIED_RESIDUAL"
+      },
+      {
+        "n": 3,
+        "clauses": 2,
+        "expected": "WITNESS",
+        "status": "WITNESS",
+        "route": "sparse-moment-quotient",
+        "work": 14638,
+        "baseWork": 6313,
+        "cells": 3636,
+        "baseCells": 354,
+        "limit": 29998430,
+        "contraction": "RESIDUAL",
+        "verification": "VERIFIED_RESIDUAL"
+      },
+      {
+        "n": 3,
+        "clauses": 2,
+        "expected": "WITNESS",
+        "status": "WITNESS",
+        "route": "sparse-moment-quotient",
+        "work": 14638,
+        "baseWork": 6313,
+        "cells": 3636,
+        "baseCells": 354,
+        "limit": 29998426,
+        "contraction": "RESIDUAL",
+        "verification": "VERIFIED_RESIDUAL"
+      },
+      {
+        "n": 3,
+        "clauses": 2,
+        "expected": "WITNESS",
+        "status": "WITNESS",
+        "route": "sparse-moment-quotient",
+        "work": 14491,
+        "baseWork": 6667,
+        "cells": 3620,
+        "baseCells": 386,
+        "limit": 29998422,
+        "contraction": "RESIDUAL",
+        "verification": "VERIFIED_RESIDUAL"
+      },
+      {
+        "n": 3,
+        "clauses": 6,
+        "expected": "WITNESS",
+        "status": "WITNESS",
+        "route": "original-signed-fallback",
+        "work": 146093,
+        "baseWork": 14565,
+        "cells": 21439,
+        "baseCells": 594,
+        "limit": 29997470,
+        "contraction": "RESIDUAL",
+        "verification": "VERIFIED_RESIDUAL"
+      },
+      {
+        "n": 3,
+        "clauses": 14,
+        "expected": "WITNESS",
+        "status": "WITNESS",
+        "route": "original-signed-fallback",
+        "work": 302680,
+        "baseWork": 28471,
+        "cells": 65717,
+        "baseCells": 850,
+        "limit": 29995215,
+        "contraction": "RESIDUAL",
+        "verification": "VERIFIED_RESIDUAL"
+      },
+      {
+        "n": 4,
+        "clauses": 10,
+        "expected": "WITNESS",
+        "status": "WITNESS",
+        "route": "original-signed-fallback",
+        "work": 198026,
+        "baseWork": 21746,
+        "cells": 40724,
+        "baseCells": 738,
+        "limit": 29996150,
+        "contraction": "RESIDUAL",
+        "verification": "VERIFIED_RESIDUAL"
+      },
+      {
+        "n": 4,
+        "clauses": 21,
+        "expected": "EMPTY",
+        "status": "EMPTY",
+        "route": "original-signed-fallback",
+        "work": 560588,
+        "baseWork": 35147,
+        "cells": 118584,
+        "baseCells": 836,
+        "limit": 29993100,
+        "contraction": "RESIDUAL",
+        "verification": "VERIFIED_RESIDUAL"
+      },
+      {
+        "n": 4,
+        "clauses": 13,
+        "expected": "WITNESS",
+        "status": "WITNESS",
+        "route": "original-signed-fallback",
+        "work": 307882,
+        "baseWork": 26381,
+        "cells": 54696,
+        "baseCells": 754,
+        "limit": 29994041,
+        "contraction": "RESIDUAL",
+        "verification": "VERIFIED_RESIDUAL"
+      },
+      {
+        "n": 5,
+        "clauses": 11,
+        "expected": "WITNESS",
+        "status": "WITNESS",
+        "route": "original-signed-fallback",
+        "work": 216328,
+        "baseWork": 23977,
+        "cells": 36852,
+        "baseCells": 802,
+        "limit": 29995048,
+        "contraction": "RESIDUAL",
+        "verification": "VERIFIED_RESIDUAL"
+      },
+      {
+        "n": 4,
+        "clauses": 16,
+        "expected": "WITNESS",
+        "status": "WITNESS",
+        "route": "original-signed-fallback",
+        "work": 394328,
+        "baseWork": 32080,
+        "cells": 83134,
+        "baseCells": 914,
+        "limit": 29994125,
+        "contraction": "RESIDUAL",
+        "verification": "VERIFIED_RESIDUAL"
+      },
+      {
+        "n": 3,
+        "clauses": 9,
+        "expected": "WITNESS",
+        "status": "WITNESS",
+        "route": "original-signed-fallback",
+        "work": 198218,
+        "baseWork": 19801,
+        "cells": 37634,
+        "baseCells": 690,
+        "limit": 29997461,
+        "contraction": "RESIDUAL",
+        "verification": "VERIFIED_RESIDUAL"
+      },
+      {
+        "n": 3,
+        "clauses": 8,
+        "expected": "WITNESS",
+        "status": "WITNESS",
+        "route": "original-signed-fallback",
+        "work": 119345,
+        "baseWork": 17782,
+        "cells": 24870,
+        "baseCells": 626,
+        "limit": 29997485,
+        "contraction": "RESIDUAL",
+        "verification": "VERIFIED_RESIDUAL"
+      },
+      {
+        "n": 3,
+        "clauses": 19,
+        "expected": "EMPTY",
+        "status": "EMPTY",
+        "route": "original-signed-fallback",
+        "work": 391512,
+        "baseWork": 30957,
+        "cells": 84036,
+        "baseCells": 708,
+        "limit": 29994289,
+        "contraction": "RESIDUAL",
+        "verification": "VERIFIED_RESIDUAL"
+      },
+      {
+        "n": 3,
+        "clauses": 17,
+        "expected": "EMPTY",
+        "status": "EMPTY",
+        "route": "original-signed-fallback",
+        "work": 344464,
+        "baseWork": 29367,
+        "cells": 82330,
+        "baseCells": 804,
+        "limit": 29995357,
+        "contraction": "RESIDUAL",
+        "verification": "VERIFIED_RESIDUAL"
+      },
+      {
+        "n": 3,
+        "clauses": 15,
+        "expected": "WITNESS",
+        "status": "WITNESS",
+        "route": "original-signed-fallback",
+        "work": 257291,
+        "baseWork": 28575,
+        "cells": 55267,
+        "baseCells": 690,
+        "limit": 29995272,
+        "contraction": "RESIDUAL",
+        "verification": "VERIFIED_RESIDUAL"
+      },
+      {
+        "n": 3,
+        "clauses": 9,
+        "expected": "WITNESS",
+        "status": "WITNESS",
+        "route": "original-signed-fallback",
+        "work": 156811,
+        "baseWork": 19919,
+        "cells": 31135,
+        "baseCells": 690,
+        "limit": 29996335,
+        "contraction": "RESIDUAL",
+        "verification": "VERIFIED_RESIDUAL"
+      },
+      {
+        "n": 3,
+        "clauses": 16,
+        "expected": "WITNESS",
+        "status": "WITNESS",
+        "route": "original-signed-fallback",
+        "work": 337530,
+        "baseWork": 31568,
+        "cells": 69222,
+        "baseCells": 850,
+        "limit": 29995345,
+        "contraction": "RESIDUAL",
+        "verification": "VERIFIED_RESIDUAL"
+      },
+      {
+        "n": 3,
+        "clauses": 2,
+        "expected": "WITNESS",
+        "status": "WITNESS",
+        "route": "sparse-moment-quotient",
+        "work": 14634,
+        "baseWork": 6318,
+        "cells": 3636,
+        "baseCells": 354,
+        "limit": 29998232,
+        "contraction": "RESIDUAL",
+        "verification": "VERIFIED_RESIDUAL"
+      },
+      {
+        "n": 4,
+        "clauses": 20,
+        "expected": "EMPTY",
+        "status": "EMPTY",
+        "route": "original-signed-fallback",
+        "work": 500886,
+        "baseWork": 35339,
+        "cells": 103299,
+        "baseCells": 912,
+        "limit": 29994113,
+        "contraction": "RESIDUAL",
+        "verification": "VERIFIED_RESIDUAL"
+      },
+      {
+        "n": 3,
+        "clauses": 6,
+        "expected": "WITNESS",
+        "status": "WITNESS",
+        "route": "original-signed-fallback",
+        "work": 140902,
+        "baseWork": 14540,
+        "cells": 23924,
+        "baseCells": 594,
+        "limit": 29997323,
+        "contraction": "RESIDUAL",
+        "verification": "VERIFIED_RESIDUAL"
+      },
+      {
+        "n": 4,
+        "clauses": 9,
+        "expected": "WITNESS",
+        "status": "WITNESS",
+        "route": "sparse-moment-quotient",
+        "work": 155572,
+        "baseWork": 16944,
+        "cells": 29635,
+        "baseCells": 626,
+        "limit": 29996117,
+        "contraction": "RESIDUAL",
+        "verification": "VERIFIED_RESIDUAL"
+      },
+      {
+        "n": 3,
+        "clauses": 5,
+        "expected": "WITNESS",
+        "status": "WITNESS",
+        "route": "original-signed-fallback",
+        "work": 110141,
+        "baseWork": 12831,
+        "cells": 16254,
+        "baseCells": 562,
+        "limit": 29997347,
+        "contraction": "RESIDUAL",
+        "verification": "VERIFIED_RESIDUAL"
+      },
+      {
+        "n": 4,
+        "clauses": 9,
+        "expected": "WITNESS",
+        "status": "WITNESS",
+        "route": "original-signed-fallback",
+        "work": 191461,
+        "baseWork": 19417,
+        "cells": 37684,
+        "baseCells": 642,
+        "limit": 29996233,
+        "contraction": "RESIDUAL",
+        "verification": "VERIFIED_RESIDUAL"
+      },
+      {
+        "n": 5,
+        "clauses": 8,
+        "expected": "WITNESS",
+        "status": "WITNESS",
+        "route": "original-signed-fallback",
+        "work": 133796,
+        "baseWork": 17684,
+        "cells": 26481,
+        "baseCells": 618,
+        "limit": 29997179,
+        "contraction": "RESIDUAL",
+        "verification": "VERIFIED_RESIDUAL"
+      },
+      {
+        "n": 3,
+        "clauses": 6,
+        "expected": "WITNESS",
+        "status": "WITNESS",
+        "route": "original-signed-fallback",
+        "work": 131105,
+        "baseWork": 14486,
+        "cells": 21965,
+        "baseCells": 594,
+        "limit": 29997353,
+        "contraction": "RESIDUAL",
+        "verification": "VERIFIED_RESIDUAL"
+      },
+      {
+        "n": 3,
+        "clauses": 14,
+        "expected": "WITNESS",
+        "status": "WITNESS",
+        "route": "original-signed-fallback",
+        "work": 408859,
+        "baseWork": 27354,
+        "cells": 68801,
+        "baseCells": 722,
+        "limit": 29995261,
+        "contraction": "RESIDUAL",
+        "verification": "VERIFIED_RESIDUAL"
+      },
+      {
+        "n": 3,
+        "clauses": 17,
+        "expected": "WITNESS",
+        "status": "WITNESS",
+        "route": "original-signed-fallback",
+        "work": 417953,
+        "baseWork": 32237,
+        "cells": 79455,
+        "baseCells": 786,
+        "limit": 29995303,
+        "contraction": "RESIDUAL",
+        "verification": "VERIFIED_RESIDUAL"
+      },
+      {
+        "n": 3,
+        "clauses": 16,
+        "expected": "EMPTY",
+        "status": "EMPTY",
+        "route": "original-signed-fallback",
+        "work": 359418,
+        "baseWork": 27188,
+        "cells": 69696,
+        "baseCells": 740,
+        "limit": 29995329,
+        "contraction": "RESIDUAL",
+        "verification": "VERIFIED_RESIDUAL"
+      },
+      {
+        "n": 5,
+        "clauses": 13,
+        "expected": "WITNESS",
+        "status": "WITNESS",
+        "route": "original-signed-fallback",
+        "work": 166841,
+        "baseWork": 27010,
+        "cells": 49526,
+        "baseCells": 818,
+        "limit": 29994954,
+        "contraction": "RESIDUAL",
+        "verification": "VERIFIED_RESIDUAL"
+      },
+      {
+        "n": 5,
+        "clauses": 10,
+        "expected": "WITNESS",
+        "status": "WITNESS",
+        "route": "original-signed-fallback",
+        "work": 221235,
+        "baseWork": 22528,
+        "cells": 38774,
+        "baseCells": 794,
+        "limit": 29996102,
+        "contraction": "RESIDUAL",
+        "verification": "VERIFIED_RESIDUAL"
+      },
+      {
+        "n": 3,
+        "clauses": 18,
+        "expected": "EMPTY",
+        "status": "EMPTY",
+        "route": "original-signed-fallback",
+        "work": 442533,
+        "baseWork": 30449,
+        "cells": 86158,
+        "baseCells": 772,
+        "limit": 29995380,
+        "contraction": "RESIDUAL",
+        "verification": "VERIFIED_RESIDUAL"
+      },
+      {
+        "n": 4,
+        "clauses": 12,
+        "expected": "WITNESS",
+        "status": "WITNESS",
+        "route": "original-signed-fallback",
+        "work": 315309,
+        "baseWork": 24564,
+        "cells": 58965,
+        "baseCells": 722,
+        "limit": 29995115,
+        "contraction": "RESIDUAL",
+        "verification": "VERIFIED_RESIDUAL"
+      },
+      {
+        "n": 3,
+        "clauses": 12,
+        "expected": "WITNESS",
+        "status": "WITNESS",
+        "route": "sparse-moment-quotient",
+        "work": 209529,
+        "baseWork": 23946,
+        "cells": 42260,
+        "baseCells": 658,
+        "limit": 29996276,
+        "contraction": "RESIDUAL",
+        "verification": "VERIFIED_RESIDUAL"
+      },
+      {
+        "n": 3,
+        "clauses": 8,
+        "expected": "WITNESS",
+        "status": "WITNESS",
+        "route": "original-signed-fallback",
+        "work": 150698,
+        "baseWork": 18057,
+        "cells": 27520,
+        "baseCells": 658,
+        "limit": 29997436,
+        "contraction": "RESIDUAL",
+        "verification": "VERIFIED_RESIDUAL"
+      },
+      {
+        "n": 4,
+        "clauses": 18,
+        "expected": "WITNESS",
+        "status": "WITNESS",
+        "route": "original-signed-fallback",
+        "work": 410611,
+        "baseWork": 34474,
+        "cells": 90719,
+        "baseCells": 866,
+        "limit": 29994120,
+        "contraction": "RESIDUAL",
+        "verification": "VERIFIED_RESIDUAL"
+      },
+      {
+        "n": 3,
+        "clauses": 11,
+        "expected": "WITNESS",
+        "status": "WITNESS",
+        "route": "sparse-moment-quotient",
+        "work": 232107,
+        "baseWork": 22154,
+        "cells": 41416,
+        "baseCells": 626,
+        "limit": 29996428,
+        "contraction": "RESIDUAL",
+        "verification": "VERIFIED_RESIDUAL"
+      },
+      {
+        "n": 3,
+        "clauses": 9,
+        "expected": "WITNESS",
+        "status": "WITNESS",
+        "route": "original-signed-fallback",
+        "work": 206506,
+        "baseWork": 19875,
+        "cells": 38132,
+        "baseCells": 690,
+        "limit": 29997330,
+        "contraction": "RESIDUAL",
+        "verification": "VERIFIED_RESIDUAL"
+      }
+    ]
+  },
+  "localFixture": {
+    "producer": {
+      "status": "RESIDUAL",
+      "work": 7878,
+      "cells": 3026,
+      "generated": 34,
+      "peak": 34,
+      "cert": [
+        {
+          "anchor": 4,
+          "row": [
+            [
+              7,
+              1
+            ],
+            [
+              8,
+              2
+            ],
+            [
+              9,
+              2
+            ],
+            [
+              10,
+              1
+            ]
+          ],
+          "terms": [
+            [
+              6,
+              11,
+              1
+            ],
+            [
+              6,
+              0,
+              1
+            ],
+            [
+              6,
+              1,
+              2
+            ],
+            [
+              6,
+              2,
+              1
+            ],
+            [
+              3,
+              8,
+              1
+            ],
+            [
+              3,
+              3,
+              2
+            ],
+            [
+              3,
+              1,
+              1
+            ],
+            [
+              3,
+              2,
+              2
+            ],
+            [
+              4,
+              9,
+              2
+            ],
+            [
+              4,
+              0,
+              2
+            ],
+            [
+              4,
+              1,
+              2
+            ],
+            [
+              4,
+              2,
+              1
+            ],
+            [
+              5,
+              3,
+              1
+            ],
+            [
+              2,
+              3,
+              2
+            ],
+            [
+              2,
+              2,
+              2
+            ],
+            [
+              2,
+              7,
+              1
+            ],
+            [
+              2,
+              0,
+              1
+            ],
+            [
+              2,
+              1,
+              2
+            ],
+            [
+              5,
+              10,
+              2
+            ],
+            [
+              5,
+              0,
+              2
+            ],
+            [
+              5,
+              2,
+              2
+            ],
+            [
+              5,
+              4,
+              1
+            ],
+            [
+              2,
+              4,
+              1
+            ],
+            [
+              4,
+              4,
+              2
+            ],
+            [
+              3,
+              4,
+              2
+            ]
+          ]
+        },
+        {
+          "anchor": 4,
+          "row": [
+            [
+              6,
+              1
+            ],
+            [
+              8,
+              2
+            ],
+            [
+              9,
+              2
+            ],
+            [
+              10,
+              2
+            ]
+          ],
+          "terms": [
+            [
+              2,
+              4,
+              1
+            ],
+            [
+              1,
+              4,
+              2
+            ],
+            [
+              6,
+              11,
+              2
+            ],
+            [
+              6,
+              0,
+              2
+            ],
+            [
+              6,
+              1,
+              1
+            ],
+            [
+              6,
+              2,
+              2
+            ],
+            [
+              3,
+              8,
+              2
+            ],
+            [
+              3,
+              3,
+              1
+            ],
+            [
+              3,
+              1,
+              2
+            ],
+            [
+              3,
+              2,
+              1
+            ],
+            [
+              4,
+              9,
+              1
+            ],
+            [
+              4,
+              0,
+              1
+            ],
+            [
+              4,
+              1,
+              1
+            ],
+            [
+              4,
+              2,
+              2
+            ],
+            [
+              5,
+              3,
+              2
+            ],
+            [
+              2,
+              3,
+              1
+            ],
+            [
+              2,
+              2,
+              1
+            ],
+            [
+              2,
+              7,
+              2
+            ],
+            [
+              2,
+              0,
+              2
+            ],
+            [
+              2,
+              1,
+              1
+            ],
+            [
+              5,
+              10,
+              1
+            ],
+            [
+              5,
+              0,
+              1
+            ],
+            [
+              5,
+              2,
+              1
+            ],
+            [
+              5,
+              4,
+              2
+            ]
+          ]
+        },
+        {
+          "anchor": 4,
+          "row": [
+            [
+              5,
+              1
+            ],
+            [
+              8,
+              2
+            ],
+            [
+              9,
+              1
+            ],
+            [
+              10,
+              1
+            ]
+          ],
+          "terms": [
+            [
+              0,
+              4,
+              2
+            ],
+            [
+              3,
+              4,
+              1
+            ],
+            [
+              4,
+              4,
+              2
+            ],
+            [
+              5,
+              4,
+              2
+            ]
+          ]
+        },
+        {
+          "anchor": 4,
+          "row": [
+            [
+              3,
+              1
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              8,
+              2
+            ],
+            [
+              9,
+              1
+            ],
+            [
+              10,
+              1
+            ]
+          ],
+          "terms": [
+            [
+              2,
+              4,
+              1
+            ],
+            [
+              6,
+              11,
+              2
+            ],
+            [
+              6,
+              0,
+              2
+            ],
+            [
+              6,
+              1,
+              1
+            ],
+            [
+              6,
+              2,
+              2
+            ],
+            [
+              3,
+              8,
+              2
+            ],
+            [
+              3,
+              3,
+              1
+            ],
+            [
+              3,
+              1,
+              2
+            ],
+            [
+              3,
+              2,
+              1
+            ],
+            [
+              4,
+              9,
+              1
+            ],
+            [
+              4,
+              0,
+              1
+            ],
+            [
+              4,
+              1,
+              1
+            ],
+            [
+              4,
+              2,
+              2
+            ],
+            [
+              5,
+              3,
+              2
+            ],
+            [
+              2,
+              3,
+              1
+            ],
+            [
+              2,
+              2,
+              1
+            ],
+            [
+              2,
+              7,
+              2
+            ],
+            [
+              2,
+              0,
+              2
+            ],
+            [
+              2,
+              1,
+              1
+            ],
+            [
+              5,
+              10,
+              1
+            ],
+            [
+              5,
+              0,
+              1
+            ],
+            [
+              5,
+              2,
+              1
+            ],
+            [
+              4,
+              4,
+              1
+            ]
+          ]
+        },
+        {
+          "anchor": 4,
+          "row": [
+            [
+              2,
+              1
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              10,
+              1
+            ]
+          ],
+          "terms": [
+            [
+              2,
+              4,
+              2
+            ],
+            [
+              6,
+              11,
+              1
+            ],
+            [
+              6,
+              0,
+              1
+            ],
+            [
+              6,
+              1,
+              2
+            ],
+            [
+              6,
+              2,
+              1
+            ],
+            [
+              3,
+              8,
+              1
+            ],
+            [
+              3,
+              3,
+              2
+            ],
+            [
+              3,
+              1,
+              1
+            ],
+            [
+              3,
+              2,
+              2
+            ],
+            [
+              4,
+              9,
+              2
+            ],
+            [
+              4,
+              0,
+              2
+            ],
+            [
+              4,
+              1,
+              2
+            ],
+            [
+              4,
+              2,
+              1
+            ],
+            [
+              5,
+              3,
+              1
+            ],
+            [
+              2,
+              3,
+              2
+            ],
+            [
+              2,
+              2,
+              2
+            ],
+            [
+              2,
+              7,
+              1
+            ],
+            [
+              2,
+              0,
+              1
+            ],
+            [
+              2,
+              1,
+              2
+            ],
+            [
+              5,
+              10,
+              2
+            ],
+            [
+              5,
+              0,
+              2
+            ],
+            [
+              5,
+              2,
+              2
+            ],
+            [
+              3,
+              4,
+              1
+            ],
+            [
+              4,
+              4,
+              1
+            ],
+            [
+              5,
+              4,
+              1
+            ]
+          ]
+        },
+        {
+          "anchor": 4,
+          "row": [
+            [
+              1,
+              1
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              8,
+              1
+            ],
+            [
+              9,
+              1
+            ],
+            [
+              10,
+              2
+            ]
+          ],
+          "terms": [
+            [
+              5,
+              4,
+              1
+            ],
+            [
+              3,
+              4,
+              2
+            ],
+            [
+              4,
+              4,
+              2
+            ]
+          ]
+        },
+        {
+          "anchor": 4,
+          "row": [
+            [
+              0,
+              1
+            ],
+            [
+              8,
+              2
+            ],
+            [
+              9,
+              1
+            ],
+            [
+              10,
+              2
+            ]
+          ],
+          "terms": [
+            [
+              3,
+              4,
+              2
+            ],
+            [
+              2,
+              4,
+              2
+            ],
+            [
+              6,
+              11,
+              1
+            ],
+            [
+              6,
+              0,
+              1
+            ],
+            [
+              6,
+              1,
+              2
+            ],
+            [
+              6,
+              2,
+              1
+            ],
+            [
+              3,
+              8,
+              1
+            ],
+            [
+              3,
+              3,
+              2
+            ],
+            [
+              3,
+              1,
+              1
+            ],
+            [
+              3,
+              2,
+              2
+            ],
+            [
+              4,
+              9,
+              2
+            ],
+            [
+              4,
+              0,
+              2
+            ],
+            [
+              4,
+              1,
+              2
+            ],
+            [
+              4,
+              2,
+              1
+            ],
+            [
+              5,
+              3,
+              1
+            ],
+            [
+              2,
+              3,
+              2
+            ],
+            [
+              2,
+              2,
+              2
+            ],
+            [
+              2,
+              7,
+              1
+            ],
+            [
+              2,
+              0,
+              1
+            ],
+            [
+              2,
+              1,
+              2
+            ],
+            [
+              5,
+              10,
+              2
+            ],
+            [
+              5,
+              0,
+              2
+            ],
+            [
+              5,
+              2,
+              2
+            ]
+          ]
+        }
+      ]
+    },
+    "verifier": {
+      "status": "VERIFIED_RESIDUAL",
+      "work": 2706,
+      "cells": 1104,
+      "cuts": [
+        [
+          [
+            7,
+            1
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            9,
+            2
+          ],
+          [
+            10,
+            1
+          ]
+        ],
+        [
+          [
+            6,
+            1
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            9,
+            2
+          ],
+          [
+            10,
+            2
+          ]
+        ],
+        [
+          [
+            5,
+            1
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            9,
+            1
+          ],
+          [
+            10,
+            1
+          ]
+        ],
+        [
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            9,
+            1
+          ],
+          [
+            10,
+            1
+          ]
+        ],
+        [
+          [
+            2,
+            1
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            10,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            8,
+            1
+          ],
+          [
+            9,
+            1
+          ],
+          [
+            10,
+            2
+          ]
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            9,
+            1
+          ],
+          [
+            10,
+            2
+          ]
+        ]
+      ]
+    },
+    "quotient": {
+      "status": "EMPTY",
+      "work": 21224,
+      "cells": 1718,
+      "merges": 0,
+      "dimension": 12,
+      "reason": "signed delegate"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "status": "independent_js_mirror_pass",
+  "stats": {
+    "graphs": 32,
+    "nodes": 429,
+    "adds": 366,
+    "microsteps": 27588,
+    "literal_steps": 22988,
+    "wraps": 8,
+    "reopens": 32,
+    "tamper_refusals": 32,
+    "malformed": 4
+  },
+  "depth256": {
+    "stored": 257,
+    "expanded": "231584178474632390847141970017375815706539969331281128078915168015826259279871",
+    "value": 0
+  },
+  "source_commit": "59eacebe74a875560f3c9cabb54f1f82698e6c62",
+  "native_cpp_executed": false,
+  "kernel_accepted": false,
+  "scope": "pure u8 ordered acyclic add graphs; literal integer FRACTRAN for 31 small graphs, signed valuation only for depth256; no arbitrary typed language, CM2 reduction, optimization or physical resource claim",
+  "first_attempt": "macro-boundary checker incorrectly treated self-loop return as node completion; corrected using preceding boundary rule identity"
+}

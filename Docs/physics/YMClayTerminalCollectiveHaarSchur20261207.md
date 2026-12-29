@@ -1,0 +1,85 @@
+# P.31 — collective noncentral source transport and interacting adaptive Haar Schur geometry
+
+7 December 2026. Johl Brown / DASHI; original JMD and separate meta-introspector/donor provenance retained. Entry #1557 d61d9554, base c67d5d0e; #1536 4a6e4cca, #1444 9e51dfa5, #1581 d1e7ad3f, #1291 e637a9a2, #1573 6ea8bb49 metadata rechecked. Actual P.9–13, P.15, P.26, P.29–30, §56–57 and master YMClayOriginalF19CMP119MarkedActionHessianTower20261122 reopened. The latter already proves the signed conditional tower; do not claim it as new. This supplies an actual full compact-source quadratic norm, finite deformations and interacting adaptive Schur comparison for literal link readouts, rather than another bare reference Taylor expansion. It does not establish the physical infrared lower floor.
+
+## P.119 — original all-group collective Haar source: quadratic instead of linear budget
+
+Use the original normalized Wilson probability on the nonaliased admitted periodic lattice in four dimensions, S(U)=beta sum_p s(U_p), s(P)=1-Re tr rho(P)/d, faithful unitary rho of dimension d. Write g=beta^(-1/2), normalized matrix norm |A|_rho=||A||_F/sqrt(d), and identify Lie directions k_e with their skew-adjoint representation derivatives. Let k=(k_e) be a deterministic real collection, ||k||²=sum_e |k_e|_rho². Left multiply each original link by exp(g t k_e), including the literal inverse ordering for negative legs. Denote this Haar-preserving map T_t and S_t=S(T_t U). Let F_k=d_t S_t|0, H_k=d_t² S_t|0.
+
+For every U,t, expanding the ordered four-leg plaquette product gives
+    |d_t² S_p(T_t U)| <= (sum_(e in p) |k_e|_rho)^2.
+Indeed every term is a normalized trace of two tangent factors separated by unitary factors; trace Cauchy-Schwarz gives the product of their normalized Frobenius norms. This includes the same-leg k_e² term and both orders of the distinct legs. beta g²=1. Each positive link occurs in six original plaquettes, hence
+    |S_t''| <= 4 sum_p sum_(e in p) |k_e|_rho² =24||k||²=:M_k.     (119.1)
+For ordered two-parameter products exp(g t k_e) exp(g u l_e) the identical trace argument gives |partial_t partial_u S| <=24||k||||l|| for all real t,u (conjugated directions remain isometric); the direct mixed derivative vanishes when no original plaquette meets both supports. No flat chart, bound on exterior, spectral gap or independent plaquette assumption.
+
+Set R_t=exp(S_0-S_t). Exact product Haar change of variables gives E_mu R_t=1 for every real t. Taylor's bound and normalization at -t give
+    E exp(t F_k) <= exp(M_k t²/2).                              (119.2)
+For a real p>=1 or p<=0, convexity of M_k x²/2-S_x implies
+    S_(pt)-p S_t+(p-1)S_0 <= M_k p(p-1)t²/2.
+This is the convex extrapolation inequality outside the segment [0,t], also for negative t. Since R_t^p=R_(pt) exp(S_(pt)-p S_t+(p-1)S_0), normalization at pt gives the actual finite likelihood estimate
+    E R_t^p <= exp(M_k p(p-1)t²/2).                              (119.3)
+Positive and inverse moments, uniformly in cutoff and volume for bounded collective quadratic norm. The original score is centered by differentiating the normalization. Equivalently original Haar integration by parts gives E F_k²=E H_k. All these estimates are on the full original Wilson law and include rough fields. P.11's patched boundary arrays can be arbitrary C-dependent modifications, so do NOT replace their l1 bound wholesale: (119.1–3) apply to these literal Haar-preserving deformations or the admitted triangular lift below. They permit arbitrarily large deterministic support provided its quadratic norm is controlled. A physical deformation with diverging norm is not automatically affordable.
+
+## P.120 — exact all-depth signed information and finite entropy budget
+
+Let Q be ANY retained readout of the actual original configuration, including the complete projective array and the original nested F19/Schur/conditional-separator readouts. For the pushed translated probability (density R_t relative to mu), the marginal likelihood is r_Q(t)=E[R_t|Q]. No claim that an arbitrary nonlinear readout itself commutes with T_t; whenever it does, this is precisely the translated marginal on its own carrier. Jensen for p>=1 or p<=0 preserves (119.3); conditional Jensen preserves (119.2) for m_Q(k)=E[F_k|Q]. Differentiation at zero yields the actual normalized source identity
+    -partial_t log r_Q(t)|0=m_Q(k),
+    -partial_t² log r_Q(t)|0=E[H_k|Q]-Var(F_k|Q).
+The averaged complete Fisher form is I(k,l)=E[F_k F_l]. Polarization and normalization give I(k,k)=E H_k, I>=0, I<=24 Id. For mixed ordered derivatives, E F_k F_l equals expected direct mixed action derivative by the same two-source normalized change of variables. In particular I(k,l)=0 when their original plaquette supports are disjoint. Retained form I_Q(k,l)=E[m_Q(k)m_Q(l)] and loss C_Q(k,l)=E Cov(F_k,F_l|Q) obey
+    I=I_Q+C_Q,   0<=I_Q,C_Q<=24 Id.                           (120.1)
+For nested Q_0 full -> Q_J, define m_j=E[F_k|Q_j]. Orthogonal projection onto nested sigma fields gives
+    I(k,k)=I_(Q_J)(k,k)+sum_(j<J) E|m_j-m_(j+1)|².            (120.2)
+The entire signed quadratic information budget is uniformly bounded, not a bound on the sum of absolute entrywise interactions. For a fixed orthonormal coordinate basis the squared row sum of the deterministic averaged PSD matrix C_Q is <=24²; no exponentially weighted absolute-row bound on the full noncentral action follows. For disjoint original plaquette supports C_Q(k,l)=-I_Q(k,l), an exact signed cancellation that must be preserved.
+
+Finite version: D(mu||mu_t)=-E log R_t=E(S_t-S_0)<=M_k t²/2 by Taylor and centered F_k. The marginal KL is D_Q=-E log r_Q(t)>=0. Along the nested readouts D_(Q_j)-D_(Q_(j+1)) is the actual mean conditional relative entropy (chain rule or conditional Jensen); summing gives
+    D_(Q_J)+sum_(j<J)(D_(Q_j)-D_(Q_(j+1)))<=12 t² ||k||².    (120.3)
+Thus the actual normalized finite likelihood/entropy loss cannot repeatedly charge the full original quadratic budget. This is the finite-deformation analogue of the preexisting F19 signed Hessian tower. No positive lower bound on relative entropy, infrared response or auxiliary-to-physical gap.
+
+## P.121 — adaptive triangular Haar lift and actual covariant Schur upper form
+
+Use literal retained link set R of P.24–26, E its eliminated complement; q=U_R. For deterministic retained direction k and any bounded measurable eliminated direction v(q), define a triangular map
+    (q,w) -> (exp(g t k)q, exp(g t v(q))w).
+For every t this preserves full product Haar: integrate the second translated Haar carrier at fixed q, then change q. It need not be a group flow and no derivative of the measurable v with respect to q is used. All other source spectators are retained. The marginal likelihood for q is independent of v(q) by the same inner Haar change of variables. Differentiation at t=0 is valid at each finite cutoff by boundedness; the eliminated score has conditional mean zero by that change of variables alone. With xi=(k,v(q)) frozen along each individual t path,
+    I_R(k,k) = E|E[F_xi|q]|² <= E F_xi²=E H_xi.               (121.1)
+Thus exact interacting lift optimization is possible without assuming a conditional mixing theorem. If ||xi|| uniformly bounded, (119.3) still applies because T_pt is Haar-preserving on the SAME input-frozen path. KL also has the integrated bound 12 t² E||xi||² without requiring a common deterministic norm bound, for the bounded lifts used here.
+
+The original ordered plaquette chord gives an explicit positive upper metric. At U define C_U xi on each plaquette as g^-1 derivative of its representation matrix along the above input-frozen path (right trivialization by its plaquette inverse optional). This is the actual parallel-transported sum of the four oriented link tangents, not the flat additive curl. Since s(P)=|rho(P)-I|_rho²/2,
+    H_xi=sum_p [ |(C_U xi)_p|_rho²
+                 + Re <rho(P_p)-I,g^-2 rho(P_p(t))''|0>_rho ].
+The second term obeys
+    |error| <= sqrt(d) sum_p |rho(P_p)-I|_rho (sum_(e in p)|xi_e|_rho)^2.
+Here ||AB||_F/sqrt(d)<=sqrt(d)|A|_rho|B|_rho, and each intervening factor is unitary. Define a positive diagonal weight
+    W_e(q)=4 sqrt(d) sum_(p incident e) E[|rho(P_p)-I|_rho |q],
+and the ACTUAL positive conditional quadratic matrix
+    L(q)=E[C_U^* C_U|q]+diag(W_e(q) Id).
+The bound follows by four-leg Cauchy-Schwarz, giving E[H_xi|q]<=<xi,L(q)xi>. This assertion is an upper metric for the conditional expected frozen jet, not pointwise positivity of the original Hessian. It is gauge covariant: site gauge transforms left tangents by Ad at link tails, plaquette derivatives by the base conjugation and the scalar W is invariant. Conditional Haar on literal raw retained links is equivariant.
+
+For any epsilon>0 minimize <(k,v),(L(q)+epsilon Id)(k,v)> over v in eliminated directions. L(q) is measurable, bounded uniformly in operator norm by original incidence and compactness. The minimizing v_epsilon(q)=-(L_EE+epsilon Id)^(-1)L_ER k is measurable and bounded by C||k||/epsilon; it is admissible in the triangular Haar map. Applying (121.1) yields
+    I_R(k,k)<=E <k,[L_RR+epsilon Id
+                   -L_RE(L_EE+epsilon Id)^(-1)L_ER] k>.       (121.2)
+As epsilon decreases to zero, the infima decrease to the semidefinite minimum, with the usual range condition from positivity (or retain the variational infimum). Dominated convergence is justified by the v=0 upper bound for epsilon<=1. No division by a zero/neutral mode. This is an actual interacting adaptive Schur upper comparison on the retained information, at any literal retained set, including physical-size separators. It does not assert a localized inverse of L_EE, any particular noncentral relative mode is affordable at growing support, or a lower Schur bound. For a deterministic envelope |xi_e|<=b_e, the original P.16 one-face moment gives E |rho(P_p)-I|_rho<=C_G g and thus the expected error <=C_G g sum_e b_e². For arbitrary adaptive lifts the positive W(q) must be retained unless their actual joint integrability pays this product. In particular no assumption that the minimizing lift has a uniform physical-scale l2 norm. The exact original gauge directions of simultaneous site gauge (not independent link shifts) annihilate the induced marginal action since all eliminated Haar changes preserve gauge invariance. Keep these directions out of any proposed physical lower inverse; a coordinate score norm does not measure the transfer spectrum.
+
+## P.122 — centre-to-noncentral derivative weld on the actual selected periodic source
+
+Apply P.30 to original deterministic collective Lie directions, not only gauge-invariant scalar energy marks. The normalized single-plaquette score F_(k,p) is the first derivative of its original action under the literal shifted links. At fixed complete projective q its value depends only on the plaquette central flux b_p: every central link multiplier commutes with the unitary exponential and both ordered derivatives, hence every differentiated plaquette word acquires the same total central factor. No differentiation of the Borel section is needed. Flat lift multiplicities therefore cancel even for these gauge-covariant coordinate score tests. Pointwise
+    |F_(k,p)|<=sqrt(beta) B_p(k),   B_p(k)=sum_(e in p)|k_e|_rho.
+Use the exact P.30 component switch for these tests: conditional on q, exchanging a certified flux component through p exchanges this local score, and no effect at r when the component misses r. The same bad-path estimate holds since the tests are functions of q and the one-face flux, even though raw coordinate scores need not be gauge invariant. With t_beta, gamma_beta=20 t_beta and R_* of P.30,
+    E_q |Cov(F_(k,p), F_(l,r)|q)|
+       <= 2 beta B_p(k) B_r(l) t_beta gamma_beta^min(d(p,r),R_*).   (122.1)
+At sufficiently large beta and bounded rectangular aspect ratio the weighted absolute rooted row of gamma_beta^min(d,R_*) is uniformly bounded for each fixed lattice weight mu>=0, by the actual graph count and winding tail in P.118. Multiplicities and all rough sectors retained. By symmetric Schur row comparison and sum_p B_p(k)^2<=24||k||²,
+    E_q |Cov(F_k,F_l|q)| <= C_G beta t_beta ||k||||l||.         (122.2)
+The same bilinear bound holds for the sum of expected absolute local covariances, and with the stated fixed exponential weight on face pairs. In particular
+    0 <= I-I_q <= C_G beta t_beta Id ->0.                      (122.3)
+This quantifies an actual full noncentral derivative score loss due to the finite central fibre, rather than only a central energy covariance. It is uniform in support size for bounded quadratic directions. The exact projected negative-log likelihood Hessian is E[H_k|q]-Var(F_k|q); its missing-information contribution now has the controlled averaged operator bound above. Complete q is equivariant under the deterministic original link shifts (quotient of exp); no independently selected bare G/Z action. For any subsequent Q_j of q the same positive projection budget decomposes into the central loss and the surviving noncentral terms, so (122.2) is not paid again at each depth. For centreless groups the loss is identically zero. Scope is the actual admitted isotropic calendar of P.30, not arbitrary anisotropy. Does not remove winding Wilson lines from the physical theory, nor show that all large-field/projective defects are rare.
+
+## P.123 — whole-programme reverse cut and limitations
+
+The new common quadratic norm pays an actual upper and signed scale budget for the complete original directional score and finite likelihood ratios. It is distinct from §56 fixed-depth local jets and §57 incoming linear weighted rows. It gives neither the all-order connected rooted activity norm nor spatial localization of the adaptive interacting minimizer, and cannot be equated to the physical transfer gap. A massless finite periodic Gaussian gradient model on the mean-zero scalar carrier is a reverse control: its quadratic action has bounded upper Hessian, exact score identity, sub-Gaussian shift likelihood and exact projection/Schur upper bounds, yet the smallest nonzero Laplacian eigenvalue is O(L^-2). Gauge-invariant Wilson derivatives/marks and the physical transfer are not this comparator; the example disproves the abstract inference from upper-information control to a strict infrared floor. Likewise exact signed telescoping does not pay absolute W3 sums.
+
+Retain one terminal B route, not all alternatives. P0.1 next use the new actual adaptive metric with existing P.9–11 relative gauge cycle/support owners, §56 Schur-horizontal charts and §57 incoming cochain transport: the real missing bounds are (i) localized covariant lift/defect and connected mixed source rows on the surviving projective law at growing physical depth, including neutral and exceptional sectors, (ii) a strictly positive fixed-physical infrared margin or a direct estimate on the actual marked soft band. The upper metric cannot be inverted as if it were a lower bound; require an actual surviving physical stiffness/variance comparison in the relevant gauge-invariant norm, not a coordinate score bound. P0.2/3 can use actual P.29 near-vacuum split plus thermal count/drift, or original direct marked P.45. P0.4 use the already written selected-period and dense-word correspondence, not replace periodic with stationary extraction. P0.5 independent analytical and exact-head formal review; reviewed A/C donor scope and separate native/OPE interpretation unchanged. No new required terminal. The full mass gap remains open.
+
+Prior art: original Wilson/Haar/Luscher/Balaban, classical integration by parts, Fisher data processing and Louis, Finding the Observed Information Matrix When Using the EM Algorithm (1982), doi:10.1111/j.2517-6161.1982.tb01203.x; standard Schur variational principle and relative entropy chain rule. Rechecked Bhattacharjee et al. preprint v3, doi:10.20944/preprints202611.1282.v3: SU(2) continuum conclusion explicitly conditional on a spacing-uniform fixed-physical-box thermal pressure. No import as interacting proof. Johl Brown/DASHI source-specific noncentral Haar deformation and adaptive Schur weld with P.30, original attribution and distinct JMD/meta-introspector provenance retained.
+
+## Acceptance
+
+Local actual run OPENBLAS_NUM_THREADS=1 timeout 90s python scripts/check_ym_collective_haar_score.py: 23505 exact assertions PASS, git hash-object e7f9e7f03ef69b8af68ddb71469a528940bf1fbb. Exact rational SU2 quaternion noncommuting plaquette jets and inverse legs, squared-chord identity, actual 4D periodic incidence, scalar finite-likelihood comparison algebra, finite signed projection and Schur comparison controls, centre multiplier of all jets, symmetric row comparison. These tests are not continuous Wilson integration or independent verification of the analytical proof. New Agda four-leg scalar identity source-written in the existing Schur owner, no new postulate, no kernel execution (Agda/Lean unavailable). No CI, merge or master change. Both Clay flags false.

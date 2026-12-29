@@ -1,0 +1,10 @@
+{
+  "sources": 250,
+  "subsets": 965168,
+  "queries": 1000,
+  "phaseRefusals": 381,
+  "phaseWitnesses": 66,
+  "crossings": 471,
+  "restores": 250,
+  "tamper": 1
+}

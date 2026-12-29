@@ -1,0 +1,220 @@
+{
+  "source": "99b4cf49ee62dd6da5f5fe705704c43cbd1ec00d",
+  "method": "local V8 exact original query, full predicate comparator and one-defect reverse controls",
+  "cases": 295,
+  "positive": 197,
+  "negative": 98,
+  "queries": 11798,
+  "armCounts": {
+    "support": 202,
+    "watched": 88,
+    "affine": 5
+  },
+  "work": 601156,
+  "baseline": 416624,
+  "maxRatio": 5.645655877342419,
+  "refusals": 64,
+  "lifted": 120,
+  "fixtures": [
+    {
+      "k": 2,
+      "blocked": false,
+      "work": 8593,
+      "status": "WITNESS",
+      "stats": {
+        "moves": 1,
+        "queries": 1,
+        "remaining": 0,
+        "empty": false,
+        "cubes": 1,
+        "axes": 1,
+        "joins": 4,
+        "adaptiveAttempts": 16,
+        "adaptiveWork": 7365,
+        "adaptiveArms": {
+          "support": 1
+        }
+      }
+    },
+    {
+      "k": 2,
+      "blocked": true,
+      "work": 15512,
+      "status": "UNKNOWN",
+      "stats": {
+        "moves": 0,
+        "queries": 1,
+        "remaining": 1,
+        "empty": true,
+        "cubes": 0,
+        "axes": 0,
+        "joins": 0,
+        "adaptiveAttempts": 19,
+        "adaptiveWork": 15314,
+        "adaptiveArms": {
+          "support": 1
+        }
+      }
+    },
+    {
+      "k": 4,
+      "blocked": false,
+      "work": 34556,
+      "status": "WITNESS",
+      "stats": {
+        "moves": 1,
+        "queries": 1,
+        "remaining": 0,
+        "empty": false,
+        "cubes": 1,
+        "axes": 1,
+        "joins": 8,
+        "adaptiveAttempts": 22,
+        "adaptiveWork": 30656,
+        "adaptiveArms": {
+          "support": 1
+        }
+      }
+    },
+    {
+      "k": 4,
+      "blocked": true,
+      "work": 40297,
+      "status": "UNKNOWN",
+      "stats": {
+        "moves": 0,
+        "queries": 1,
+        "remaining": 1,
+        "empty": true,
+        "cubes": 0,
+        "axes": 0,
+        "joins": 0,
+        "adaptiveAttempts": 23,
+        "adaptiveWork": 39697,
+        "adaptiveArms": {
+          "affine": 1
+        }
+      }
+    },
+    {
+      "k": 8,
+      "blocked": false,
+      "work": 159457,
+      "status": "WITNESS",
+      "stats": {
+        "moves": 1,
+        "queries": 1,
+        "remaining": 0,
+        "empty": false,
+        "cubes": 1,
+        "axes": 1,
+        "joins": 8,
+        "adaptiveAttempts": 29,
+        "adaptiveWork": 145813,
+        "adaptiveArms": {
+          "affine": 1
+        }
+      }
+    },
+    {
+      "k": 8,
+      "blocked": true,
+      "work": 161271,
+      "status": "UNKNOWN",
+      "stats": {
+        "moves": 0,
+        "queries": 1,
+        "remaining": 1,
+        "empty": true,
+        "cubes": 0,
+        "axes": 0,
+        "joins": 0,
+        "adaptiveAttempts": 29,
+        "adaptiveWork": 159219,
+        "adaptiveArms": {
+          "affine": 1
+        }
+      }
+    },
+    {
+      "k": 16,
+      "blocked": false,
+      "work": 660681,
+      "status": "WITNESS",
+      "stats": {
+        "moves": 1,
+        "queries": 1,
+        "remaining": 0,
+        "empty": false,
+        "cubes": 1,
+        "axes": 1,
+        "joins": 16,
+        "adaptiveAttempts": 35,
+        "adaptiveWork": 609629,
+        "adaptiveArms": {
+          "affine": 1
+        }
+      }
+    },
+    {
+      "k": 16,
+      "blocked": true,
+      "work": 1213479,
+      "status": "UNKNOWN",
+      "stats": {
+        "moves": 0,
+        "queries": 1,
+        "remaining": 1,
+        "empty": true,
+        "cubes": 0,
+        "axes": 0,
+        "joins": 0,
+        "adaptiveAttempts": 38,
+        "adaptiveWork": 1205931,
+        "adaptiveArms": {
+          "affine": 1
+        }
+      }
+    },
+    {
+      "k": 32,
+      "blocked": false,
+      "work": 4945304,
+      "status": "WITNESS",
+      "stats": {
+        "moves": 1,
+        "queries": 1,
+        "remaining": 0,
+        "empty": false,
+        "cubes": 1,
+        "axes": 1,
+        "joins": 32,
+        "adaptiveAttempts": 44,
+        "adaptiveWork": 4748012,
+        "adaptiveArms": {
+          "affine": 1
+        }
+      }
+    },
+    {
+      "k": 32,
+      "blocked": true,
+      "work": 9467424,
+      "status": "UNKNOWN",
+      "stats": {
+        "moves": 0,
+        "queries": 1,
+        "remaining": 1,
+        "empty": true,
+        "cubes": 0,
+        "axes": 0,
+        "joins": 0,
+        "adaptiveAttempts": 47,
+        "adaptiveWork": 9438516,
+        "adaptiveArms": {
+          "affine": 1
+        }
+      }
+    }
+  ]
+}

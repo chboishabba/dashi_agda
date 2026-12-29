@@ -1,0 +1,73 @@
+{
+  "small": [
+    {
+      "d": 2,
+      "rows": 6,
+      "columns": 4,
+      "demands": 4,
+      "fullCovers": 2,
+      "hits": 8,
+      "minimal": 8
+    },
+    {
+      "d": 3,
+      "rows": 9,
+      "columns": 9,
+      "demands": 15,
+      "fullCovers": 6,
+      "hits": 90,
+      "minimal": 54
+    },
+    {
+      "d": 4,
+      "rows": 12,
+      "columns": 16,
+      "demands": 56,
+      "fullCovers": 24,
+      "hits": 1344,
+      "minimal": 320
+    },
+    {
+      "d": 5,
+      "rows": 15,
+      "columns": 25,
+      "demands": 210,
+      "fullCovers": 120,
+      "hits": 25200,
+      "minimal": 1750
+    }
+  ],
+  "large": [
+    {
+      "d": 8,
+      "rows": 24,
+      "columns": 64,
+      "distinctMinimalDemands": "11440"
+    },
+    {
+      "d": 16,
+      "rows": 48,
+      "columns": 256,
+      "distinctMinimalDemands": "565722720"
+    },
+    {
+      "d": 32,
+      "rows": 96,
+      "columns": 1024,
+      "distinctMinimalDemands": "1777090076065542336"
+    },
+    {
+      "d": 64,
+      "rows": 192,
+      "columns": 4096,
+      "distinctMinimalDemands": "23582666872052266206656578733667004800"
+    },
+    {
+      "d": 128,
+      "rows": 384,
+      "columns": 16384,
+      "distinctMinimalDemands": "5723940537996111715313858835708315671556179053122641396696743260541537985280"
+    }
+  ],
+  "scope": "One-deficit X3C with duplicate right rows is bipartite perfect matching. Superpolynomial minimal-demand count is not a search or proof-size lower bound."
+}

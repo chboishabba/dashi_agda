@@ -1,0 +1,1470 @@
+{
+  "schema": "engineered-gravity-proof-dag-v1",
+  "authority": "A listed owner is a constructor, not a proof or physical source receipt",
+  "stages": [
+    "S0_source",
+    "S1_constraints",
+    "S2_interface",
+    "S3_evolution",
+    "S4_receiver",
+    "S5_certification"
+  ],
+  "lanes": {
+    "A_shielding": {
+      "owner": [
+        "scripts/check_kk_same_action_stress.py",
+        "scripts/check_engineered_gravity_reciprocal_action_shell.py",
+        "scripts/check_engineered_gravity_nonlinear_shell.py"
+      ],
+      "unpaid": [
+        "physical material susceptibility and conserved stress",
+        "Earth source scalar/tensor junction",
+        "neutral clock/tide versus support and EM pickup"
+      ],
+      "unpaid_stages": [
+        "S0_source",
+        "S1_constraints",
+        "S4_receiver",
+        "S5_certification"
+      ],
+      "constructed": "Reciprocal shell and signed inverse owned; actual dynamical material/support action and physical source/receiver unpaid.; W12.4 #1537 exact multiport access inverse conditional work-budget donor"
+    },
+    "B_bulk": {
+      "owner": [
+        "scripts/check_engineered_gravity_hopf_axial_trajectory.py",
+        "scripts/check_engineered_gravity_g3_harmonic_receiver.py"
+      ],
+      "unpaid": [
+        "original full spacetime same-event null path",
+        "constraint-compatible physical causal boundary",
+        "converged receiver with source backreaction"
+      ],
+      "unpaid_stages": [
+        "S1_constraints",
+        "S2_interface",
+        "S3_evolution",
+        "S4_receiver",
+        "S5_certification"
+      ],
+      "constructed": "W12.1 global G3 seed, local Cauchy and causal horizontal/fibre receiver candidates.; W12.2 executable approximate original seed and analytic truncation bounds; W12.3 opt-in original finite-box seed integration written, unexecuted; W13.1 original owner history capture and same-metric observer source-written"
+    },
+    "C_radion": {
+      "owner": [
+        "scripts/check_kk_casimir_bidi_consumer.py",
+        "scripts/check_kk_radion_spherical_match.py",
+        "scripts/check_engineered_gravity_source_receiver_inverse.py"
+      ],
+      "unpaid": [
+        "physical complete KK action and stabilized source",
+        "curved matched Earth/material configuration",
+        "fifth-force and clock/tide physical budgets"
+      ],
+      "unpaid_stages": [
+        "S0_source",
+        "S1_constraints",
+        "S4_receiver",
+        "S5_certification"
+      ],
+      "constructed": "Radion/Casimir matter-frame owners; W11.11–13 separate completion controls."
+    },
+    "D_active_stress_TOV": {
+      "owner": [
+        "scripts/check_engineered_gravity_tov_material.py",
+        "scripts/check_tov_covariant_matter_hessian.py",
+        "scripts/check_tov_polar_ritz_search.py",
+        "scripts/check_tov_second_israel_shape.py",
+        "scripts/check_tov_two_face_canonical_second.py"
+      ],
+      "unpaid": [
+        "second-order bulk Einstein Cauchy source and solution",
+        "GHY/corner and moving graph-domain Hessian",
+        "full free-metric nonlinear branch and physical receiver"
+      ],
+      "unpaid_stages": [
+        "S1_constraints",
+        "S2_interface",
+        "S3_evolution",
+        "S4_receiver",
+        "S5_certification"
+      ],
+      "constructed": "W10.7 radial, W11.8–13 moved material, constraints and reduced phase candidates; adverse witness retained.; W12.2 curved TT/conformal bulk ADM coefficient written; W12.5 local TOV regular singular wall selection conditional on reconstructed equations; W13.2 executed original bare/repaired radial short finite path and moving exterior comparator"
+    },
+    "E_coherent_OCT369": {
+      "owner": [
+        "scripts/check_oct369_p024_dynamic_controller_ward.py",
+        "scripts/check_engineered_gravity_shell_compliance.py"
+      ],
+      "unpaid": [
+        "same-state microscopic Hamiltonian/current/stress",
+        "Maxwell-metric-controller joint evolution",
+        "calibrated independent gravity discriminator"
+      ],
+      "unpaid_stages": [
+        "S0_source",
+        "S1_constraints",
+        "S3_evolution",
+        "S4_receiver",
+        "S5_certification"
+      ],
+      "constructed": "Effective controller Ward and compliance owned; microscopic same-state stress absent.; W12.4 #1537 exact multiport access inverse conditional work-budget donor"
+    },
+    "F_EM_GW": {
+      "owner": [
+        "scripts/check_f8_quadratic_einstein.py",
+        "scripts/check_f8_full_pair_source.py"
+      ],
+      "unpaid": [
+        "original Maxwell/material source work and support",
+        "fully retarded sourced Einstein metric",
+        "static vs radiative neutral receiver"
+      ],
+      "unpaid_stages": [
+        "S0_source",
+        "S2_interface",
+        "S3_evolution",
+        "S4_receiver",
+        "S5_certification"
+      ],
+      "constructed": "Original F8 quadratic source and Maxwell work; G4 source distinct.; W12.3 continuum smoothness and exact FV centre high-graph obstruction; W12.4 original mode3 reverse source receiver implemented and uniform weak semidiscrete projection stability proof written; W12.5 written coupled CFL fully discrete homogeneous/forced source-projection stability; W13.2 original all-sector short-slab bulk packet samples"
+    },
+    "G_warp_junction": {
+      "owner": [
+        "scripts/check_f8_gauss_israel_energy_weld.py",
+        "scripts/check_f8_two_level_israel_trace_closure.py",
+        "scripts/check_tov_two_face_canonical_second.py"
+      ],
+      "unpaid": [
+        "same-object physical moving source/geometry",
+        "uniform curved differentiated boundary/glancing estimate",
+        "global exterior observer and energy conditions"
+      ],
+      "unpaid_stages": [
+        "S0_source",
+        "S1_constraints",
+        "S2_interface",
+        "S3_evolution",
+        "S4_receiver",
+        "S5_certification"
+      ],
+      "constructed": "Israel/geometric trace and W11 moved source tests owned; general warp distinct.; W12.2 curved TT/conformal bulk ADM coefficient written; W12.5 local TOV regular singular wall selection conditional on reconstructed equations; W13.2 TOV moving two-face trace comparator donor"
+    },
+    "H_lift": {
+      "owner": [
+        "scripts/check_engineered_gravity_source_receiver_inverse.py",
+        "scripts/check_engineered_gravity_l4_budget.py"
+      ],
+      "unpaid": [
+        "actual apparatus EM work/reaction",
+        "independent neutral free-fall/clock/tide",
+        "measured source/calibration uncertainty"
+      ],
+      "unpaid_stages": [
+        "S0_source",
+        "S4_receiver",
+        "S5_certification"
+      ],
+      "constructed": "Signed inverse and source budgets exist.; W12.4 #1537 exact multiport access inverse conditional work-budget donor"
+    },
+    "I_hybrid": {
+      "owner": [
+        "scripts/check_engineered_gravity_shell_ward_hessian.py",
+        "scripts/check_engineered_gravity_shell_compliance.py",
+        "scripts/check_kk_same_action_stress.py"
+      ],
+      "unpaid": [
+        "physical same-source orientation/support",
+        "a posteriori continuum branch bound",
+        "Einstein observer and total work ledger"
+      ],
+      "unpaid_stages": [
+        "S0_source",
+        "S1_constraints",
+        "S3_evolution",
+        "S4_receiver",
+        "S5_certification"
+      ],
+      "constructed": "Reciprocal Hessian, support Ward, compliance owned.; W12.4 #1537 exact multiport access inverse conditional work-budget donor"
+    },
+    "J_F8": {
+      "owner": [
+        "scripts/run_f8_p0_integrated_local.py",
+        "scripts/check_f8_p0_original_same_clock_state.py",
+        "scripts/check_f8_quadratic_einstein.py"
+      ],
+      "unpaid": [
+        "original source-hash-pinned native same-time capture",
+        "full scalar/vector/TT Israel constrained response",
+        "96 signed receiver and causal-null continuum"
+      ],
+      "unpaid_stages": [
+        "S1_constraints",
+        "S2_interface",
+        "S3_evolution",
+        "S4_receiver",
+        "S5_certification"
+      ],
+      "constructed": "Original full ordered source, graph and native same-clock runner/consumer owned.; W12.3 continuum smoothness and exact FV centre high-graph obstruction; W12.4 original mode3 reverse source receiver implemented and uniform weak semidiscrete projection stability proof written; W12.5 written coupled CFL fully discrete homogeneous/forced source-projection stability; W13.2 executed original all-sector short-slab bulk packet samples"
+    },
+    "G3_vacuum": {
+      "owner": [
+        "scripts/check_engineered_gravity_g3_harmonic.py",
+        "scripts/check_engineered_gravity_g3_harmonic_receiver.py"
+      ],
+      "unpaid": [
+        "physical subsidiary constraints and boundary",
+        "same-event invariant matched observer",
+        "PDE continuation/convergence"
+      ],
+      "unpaid_stages": [
+        "S1_constraints",
+        "S2_interface",
+        "S3_evolution",
+        "S4_receiver",
+        "S5_certification"
+      ],
+      "constructed": "W12.1 literal global Hopf seed, initial gauge/constraint and local physical Cauchy candidate, invariant receiver.; W12.2 executable approximate original seed and analytic truncation bounds; W12.3 opt-in original finite-box seed integration written, unexecuted; W13.1 original owner history capture and same-metric observer source-written"
+    },
+    "G4_Einstein_RMHD": {
+      "owner": [
+        "scripts/check_hopf369_br280_g4_york.py",
+        "scripts/check_hopf369_br283_284_g4_coupled.py",
+        "scripts/run_engineered_gravity_global_seed_evolution.py"
+      ],
+      "unpaid": [
+        "York physical matter initial data",
+        "nonlinear coupled Einstein-RMHD energy/entropy",
+        "matched source-receiver convergence"
+      ],
+      "unpaid_stages": [
+        "S1_constraints",
+        "S2_interface",
+        "S3_evolution",
+        "S4_receiver",
+        "S5_certification"
+      ],
+      "constructed": "W12.1 original BR280 global York/Newton/primitive, stiff RMHD principal and local Cauchy route.; W12.2 executable approximate original seed and analytic truncation bounds; W12.3 opt-in original finite-box seed integration written, unexecuted; G4 original owners corrected, previous G3/F8 cross-lane donors retained in roadmap; W13.1 original owner history capture and same-metric observer source-written"
+    }
+  },
+  "donor_prs": {
+    "1291": "indexed hyperfabric",
+    "1527": "F8 nonlinear source",
+    "1537": "common field/source boundary",
+    "1554": "BR230/232 G4 primitive, BR263-267 boundary, BR268-276 Maxwell/ADM",
+    "1555": "signed solar-vortex MHD"
+  },
+  "cross_lane_shared_welds": {
+    "ward_source": [
+      "A_shielding",
+      "C_radion",
+      "E_coherent_OCT369",
+      "F_EM_GW",
+      "I_hybrid"
+    ],
+    "constrained_Einstein": [
+      "B_bulk",
+      "D_active_stress_TOV",
+      "G_warp_junction",
+      "J_F8",
+      "G3_vacuum",
+      "G4_Einstein_RMHD"
+    ],
+    "moving_two_face": [
+      "D_active_stress_TOV",
+      "G_warp_junction",
+      "J_F8"
+    ],
+    "same_event_receiver": [
+      "A_shielding",
+      "B_bulk",
+      "C_radion",
+      "D_active_stress_TOV",
+      "E_coherent_OCT369",
+      "F_EM_GW",
+      "G_warp_junction",
+      "H_lift",
+      "I_hybrid",
+      "J_F8",
+      "G3_vacuum",
+      "G4_Einstein_RMHD"
+    ]
+  },
+  "w1_source_boundary_welds": {
+    "tov_mass_traction_israel": {
+      "lanes": [
+        "D_active_stress_TOV"
+      ],
+      "source_owner": "scripts/check_engineered_gravity_tov_material.py",
+      "checker": "scripts/check_tov_spherical_source_israel_abi.py",
+      "scope": "exact static/polar-areal spherical Einstein mass+radial traction to Israel K; dynamic velocity, GHY and metric open",
+      "source_equation": "m_prime=4pi*r^2*rho; nu_prime=(m+4pi*r^3*p_r)/(r^2*(1-2m/r))",
+      "physical_paid": false,
+      "source_git_blob_sha1": "a21cd32b78ce849fdbc5a2a9a70bad40e89e15ec",
+      "checker_git_blob_sha1": "5f577ec1fc071edc37b1195c91a49ad09954d755"
+    },
+    "reciprocal_controller_ward": {
+      "lanes": [
+        "A_shielding",
+        "I_hybrid"
+      ],
+      "source_owner": "scripts/check_engineered_gravity_reciprocal_action_shell.py",
+      "checker": "scripts/check_engineered_gravity_reciprocal_controller_ward.py",
+      "scope": "signed static radial G(X) flux, geometric dilution, nonzero controller work; physical action embedding and Einstein open",
+      "source_equation": "r^2 G(X) u_prime=q; T_rr_prime+4*T_rr/r=-(1/2)u_prime^T G_X u_prime X_prime",
+      "physical_paid": false,
+      "source_git_blob_sha1": "e0faa5cf1cd543c5c49a9845a0a8bee09c7ba67d",
+      "checker_git_blob_sha1": "25d79cd6c6194034d06c0b32f8414f5f6b962256"
+    },
+    "maxwell_source_work": {
+      "lanes": [
+        "E_coherent_OCT369",
+        "F_EM_GW",
+        "H_lift",
+        "G4_Einstein_RMHD"
+      ],
+      "source_owner": "scripts/check_engineered_gravity_maxwell_source_work_abi.py",
+      "checker": "scripts/check_engineered_gravity_maxwell_source_work_abi.py",
+      "scope": "Standalone sourced Maxwell polarization/J-work mathematical model only; NO original apparatus current, F8 triad or MHD current admitted; physical source owner missing, Einstein response open",
+      "source_equation": "partial_t((E^2+B^2)/2)+partial_x(E B)=-J E",
+      "physical_paid": false,
+      "physical_source_owner": null,
+      "source_git_blob_sha1": "6f9f5608e5e91d70c88589f4614f5fa5a02f1e51",
+      "checker_git_blob_sha1": "6f9f5608e5e91d70c88589f4614f5fa5a02f1e51"
+    },
+    "f8_israel_current": {
+      "lanes": [
+        "J_F8"
+      ],
+      "source_owner": "scripts/check_f8_full_pair_source.py",
+      "checker": "scripts/check_f8_current_israel_reciprocal_weld.py",
+      "scope": "original F8 master/Israel flux donor, same-clock native sidecar and full moving trace unpaid",
+      "source_equation": "original GN Israel source and reciprocal master flux",
+      "physical_paid": false,
+      "source_git_blob_sha1": "647269cb54d332f8e021eedeb2f5965088e64198",
+      "checker_git_blob_sha1": "011023f65649b64d507294598de77349991ee134"
+    },
+    "g3_harmonic_receiver": {
+      "lanes": [
+        "B_bulk",
+        "G3_vacuum"
+      ],
+      "source_owner": "scripts/check_engineered_gravity_g3_harmonic.py",
+      "checker": "scripts/check_engineered_gravity_g3_harmonic_receiver.py",
+      "scope": "harmonic reduced Einstein comparator, not physical constraint propagation/causal domain",
+      "source_equation": "reduced Ricci=0 plus independent subsidiary constraints",
+      "physical_paid": false,
+      "source_git_blob_sha1": "bf65d5c68b27dce4f132f396dc86fc3122f7f489",
+      "checker_git_blob_sha1": "e634f687e0e6adb9785ba3318e10ac4a1b52effd",
+      "historical_source_git_blob_sha1": "6c6ab7ee9ecdd6a723f6caf0797dfa8c090744a6",
+      "previous_source_git_blob_sha1": "fec8607393777aec1b39339660ea07a31a3cf703"
+    },
+    "g4_curved_frame": {
+      "lanes": [
+        "G4_Einstein_RMHD"
+      ],
+      "source_owner": "scripts/check_f8_material_momentum_frame_weld.py",
+      "checker": "scripts/check_hopf369_br268_273_endpoint.py",
+      "external_checker_pr": 1554,
+      "scope": "external donor curved primitive stress; not in #1547 checkout nor a coupled Einstein-RMHD solution",
+      "source_equation": "ADM frame transformed RMHD stress",
+      "physical_paid": false,
+      "source_git_blob_sha1": "a9c921903fa207addc13458188dd299e4bdfcf39",
+      "checker_git_blob_sha1": "6bf3f5e0be64db624ccf7c6e2b8c8c7c731ae142",
+      "external_checker_head": "888859ed04881def4d23adf65865ab5316878a31"
+    },
+    "reciprocal_interface_traction": {
+      "lanes": [
+        "A_shielding",
+        "I_hybrid"
+      ],
+      "source_owner": "scripts/check_engineered_gravity_reciprocal_action_shell.py",
+      "checker": "scripts/check_engineered_gravity_reciprocal_interface_traction.py",
+      "scope": "original static radial reciprocal two-face traction and sourced support; physical wall/controller absent",
+      "source_equation": "[Trr]=q1(Xplus-Xminus)(2q2+q1(Xplus+Xminus))/(2r^4); sheet=-[Trr]",
+      "physical_paid": false,
+      "source_git_blob_sha1": "e0faa5cf1cd543c5c49a9845a0a8bee09c7ba67d",
+      "checker_git_blob_sha1": "f1d2a1f19972366e38561b6c6c83874f1731b74d"
+    }
+  },
+  "w2_boundary_packets": {
+    "moving_tov_timelike": {
+      "lanes": [
+        "D_active_stress_TOV"
+      ],
+      "source_owner": "scripts/check_engineered_gravity_tov_material.py",
+      "checker": "scripts/check_tov_moving_timelike_israel_abi.py",
+      "scope": "exact moving timelike proper-time spherical shell with static polar-areal metrics per face, mass-continuous Einstein source; no dynamic metric/GHY",
+      "source_equation": "Delta_Ktau=4*pi*r*((f+v^2)*pr+v^2*rho)/(f*sqrt(f+v^2))",
+      "physical_paid": false,
+      "source_git_blob_sha1": "a21cd32b78ce849fdbc5a2a9a70bad40e89e15ec",
+      "checker_git_blob_sha1": "16ce2ab9c3f903974a9bf4bdff181a04bacc484c"
+    },
+    "three_source_reverse": {
+      "lanes": [
+        "A_shielding",
+        "D_active_stress_TOV",
+        "E_coherent_OCT369",
+        "F_EM_GW",
+        "H_lift",
+        "I_hybrid"
+      ],
+      "source_owner": "scripts/check_engineered_gravity_boundary_packet_w2.py",
+      "checker": "scripts/check_engineered_gravity_boundary_packet_w2.py",
+      "scope": "three distinct typed symbolic boundary inverses; no common physical material/device or coupled Einstein dynamics",
+      "source_equation": "TOV Ktheta -> mass; Ktau rank-1(p,rho); reciprocal traction -> support; Maxwell energy balance -> J only when E!=0",
+      "physical_paid": false,
+      "source_git_blob_sha1": "ffc4b7dc9d5ee0b21f763b4aff816180342bef4c",
+      "checker_git_blob_sha1": "ffc4b7dc9d5ee0b21f763b4aff816180342bef4c"
+    },
+    "dynamic_tov_flux_israel": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G4_Einstein_RMHD"
+      ],
+      "source_owner": "scripts/check_engineered_gravity_tov_material.py",
+      "checker": "scripts/check_tov_dynamic_flux_israel_abi.py",
+      "scope": "spherical nonstationary polar-areal Einstein mass/pressure/energy-flux source to moving normal Israel, same boundary N/f; no full Einstein matter evolution or free GHY",
+      "source_equation": "Delta_Ktau=(4*pi*r)/(f*sqrt(f+v^2))*((f+v^2)*p_r+v^2*rho-2*v*sqrt(f+v^2)*j)",
+      "physical_paid": false,
+      "source_git_blob_sha1": "a21cd32b78ce849fdbc5a2a9a70bad40e89e15ec",
+      "checker_git_blob_sha1": "5fd775dc25104bd79f0a670198e08c8278315f76"
+    },
+    "mass_flux_surface": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction",
+        "G4_Einstein_RMHD"
+      ],
+      "source_owner": "scripts/check_engineered_gravity_tov_material.py",
+      "checker": "scripts/check_tov_mass_flux_surface_closure.py",
+      "scope": "Original Einstein mass radial/time integrability, moving mass continuity and no-shell Israel jointly determine wall radial flux and pressure. Necessary spherical source admissibility only, not full Einstein-matter evolution.",
+      "source_equation": "m_r=4*pi*r^2*rho, m_t=-4*pi*r^2*N*sqrt(f)*j; moving vacuum wall requires j=rho*v/sqrt(f+v^2), p_r=rho*v^2/(f+v^2)",
+      "physical_paid": false,
+      "source_git_blob_sha1": "a21cd32b78ce849fdbc5a2a9a70bad40e89e15ec",
+      "checker_git_blob_sha1": "df20eed79509be852151ce1f38c656130b44ffe9"
+    },
+    "wall_frame_stress_inverse": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction",
+        "G4_Einstein_RMHD"
+      ],
+      "source_owner": "scripts/check_tov_dynamic_flux_israel_abi.py",
+      "checker": "scripts/check_tov_wall_frame_stress_inverse.py",
+      "scope": "Exact 1+1 orthonormal wall-frame stress and inverse zero-normal-flux/traction condition, signed velocity, rank-one source. Tangential stresses and full 3+1 boundary are not identified.",
+      "source_equation": "T_nn=T_un=0 iff j=rho*v/sqrt(f+v^2), p_r=rho*v^2/(f+v^2); rho*p_r=j^2",
+      "physical_paid": false,
+      "source_git_blob_sha1": "5fd775dc25104bd79f0a670198e08c8278315f76",
+      "checker_git_blob_sha1": "b27efd0f5110228955276a99801675027faa97a9"
+    },
+    "moving_constraint_family": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G3_vacuum",
+        "G4_Einstein_RMHD"
+      ],
+      "source_owner": "scripts/check_engineered_gravity_tov_material.py",
+      "checker": "scripts/check_tov_moving_constraint_family.py",
+      "scope": "Constructive nonstationary radial mass/lapse-slope density and pressure shape with exact original TOV static limit, zero surface source and Schwarzschild spatial matching. Off-original-constitutive-action and unsolved angular Einstein/matter dynamics.",
+      "source_equation": "m(t,r)=alpha/2*((r/R)^3/3-(r/R)^5/5); rho=alpha*(1-(r/R)^2)/(8pi R^3); j=rho*r*R_t/(R*N*sqrt(f))",
+      "physical_paid": false,
+      "source_git_blob_sha1": "a21cd32b78ce849fdbc5a2a9a70bad40e89e15ec",
+      "checker_git_blob_sha1": "23f2f03c33300c59a15d648698201220f76c6f5d"
+    },
+    "original_material_flux_weld": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction"
+      ],
+      "source_owner": "scripts/check_engineered_gravity_tov_material.py",
+      "checker": "scripts/check_tov_original_material_flux_weld.py",
+      "scope": "Original repaired covariant a,d,V matter stress/j compared to constructed moving radial Einstein mass profile at first velocity order; strict bulk obstruction to uniform label scaling and smooth reverse material velocity; material Euler/Einstein evolution still open.",
+      "source_equation": "j_action=(rho+p_r)*r*Sdot/(N*sqrt(f)); j_mass=rho*r*Sdot/(N*sqrt(f)); mismatch=p_r*r*Sdot/(N*sqrt(f)); Y_t_required=-(lambda+2)*r*Sdot/(lambda+1+r^2)",
+      "physical_paid": false,
+      "source_git_blob_sha1": "a21cd32b78ce849fdbc5a2a9a70bad40e89e15ec",
+      "checker_git_blob_sha1": "671a81ab6afac23e30dacc5e8b739e0ec5d066af"
+    },
+    "original_euler_firstjet": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction",
+        "G4_Einstein_RMHD"
+      ],
+      "source_owner": "scripts/check_tov_original_material_flux_weld.py",
+      "checker": "scripts/check_tov_original_euler_firstjet_weld.py",
+      "source_git_blob_sha1": "671a81ab6afac23e30dacc5e8b739e0ec5d066af",
+      "checker_git_blob_sha1": "c7ee43c76d864b3490638599f5a33600fc3194ec",
+      "physical_paid": false,
+      "scope": "Original repaired material action first time jets: radial mass flux and density time derivative exactly match the prescribed scaled Einstein mass profile, but scaled radial-pressure profile is incompatible; original action pressure demands lapse-gradient correction. Full material Euler acceleration and angular Einstein evolution open.",
+      "source_equation": "Y_t=-r*(lambda+2)/(lambda+1+r^2)*Sdot; rho_t=alpha*(-3+5r^2)*Sdot/(8pi); delta(nu_r)_t=4pi*r*(p_action,t-p_scaled,t)/f0"
+    },
+    "original_euler_frozen_surface": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction"
+      ],
+      "source_owner": "scripts/check_engineered_gravity_tov_material.py",
+      "checker": "scripts/check_tov_original_euler_boundary_obstruction.py",
+      "source_git_blob_sha1": "a21cd32b78ce849fdbc5a2a9a70bad40e89e15ec",
+      "checker_git_blob_sha1": "76648b5dd7bbb3900753041aaa4dc9511f474a7c",
+      "physical_paid": false,
+      "scope": "Restricted EXACT frozen undeformed Y=r, f=f0,N=N0 slice with nonzero reverse-solved Y_t and bounded Y_tt, N_t, f_t: nonlinear material Euler residual persists at wall. O(v^2) corrected initial spatial and metric geometry explicitly untested.",
+      "source_equation": "ELwall=-225*lambda*(lambda+2)*Sdot^2/[8pi(2lambda^2+4lambda-15)^2] !=0; bounded acceleration coefficient d(1)=0"
+    }
+  },
+  "w3_original_action_boundary": {
+    "surface_gradient_repair": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction"
+      ],
+      "source_owner": "scripts/check_engineered_gravity_tov_material.py",
+      "checker": "scripts/check_tov_euler_moving_gradient_repair.py",
+      "source_git_blob_sha1": "a21cd32b78ce849fdbc5a2a9a70bad40e89e15ec",
+      "checker_git_blob_sha1": "c9d167e6b5ff8a5287d82365070cbc80292f8661",
+      "physical_paid": false,
+      "scope": "Exact nonlinear Euler degenerate surface trace gives f Yr²-Yt²/N²=f0_wall, and moving level set fixes Yr. No global bulk Euler/Einstein or GHY.",
+      "source_equation": "Yr_wall²=f0_wall/(f_wall-Rt_coordinate²/N_wall²)"
+    },
+    "quadratic_mass_constraint": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction"
+      ],
+      "source_owner": "scripts/check_tov_original_material_flux_weld.py",
+      "checker": "scripts/check_tov_quadratic_constraint_ritz.py",
+      "source_git_blob_sha1": "671a81ab6afac23e30dacc5e8b739e0ec5d066af",
+      "checker_git_blob_sha1": "ff263d3e89ed9754428c6fa2d3aa68a138262af5",
+      "physical_paid": false,
+      "scope": "Original-action radial density O(v²) plus Einstein mass constraint and corrected Euler wall trace; finite-volume 256/512/1024 candidate, not angular Einstein/fully coupled evolution.",
+      "source_equation": "M2'+8pi*r*d0*M2=4pi*r²(k*A+d0*U²/N0²), k=(M2_wall+U_wall²/(2*N_wall²))/f0_wall"
+    },
+    "bulk_euler_acceleration": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction"
+      ],
+      "source_owner": "scripts/check_engineered_gravity_tov_material.py",
+      "checker": "scripts/check_tov_bulk_euler_acceleration_inverse.py",
+      "source_git_blob_sha1": "a21cd32b78ce849fdbc5a2a9a70bad40e89e15ec",
+      "checker_git_blob_sha1": "969467be871bdd4270f32f9710e21e40655261b4",
+      "physical_paid": false,
+      "scope": "Exact radial original a,d,V material Euler differential operator and conditional unique interior Ytt inverse; degeneracy d(1)=0 and wall trace separate. Actual compatible Einstein lapse time jet and evolution unpaid.",
+      "source_equation": "EL=2*d(Y²)*Ytt/N²+S[Y,Yr,Yrr,Yt,f,N,fr,ft,Nr,Nt]; Ytt=-N²*S/(2*d) for d>0"
+    },
+    "nonlinear_radial_shooting": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction"
+      ],
+      "source_owner": "scripts/check_engineered_gravity_tov_material.py",
+      "checker": "scripts/check_tov_nonlinear_einstein_euler_shooting.py",
+      "source_git_blob_sha1": "a21cd32b78ce849fdbc5a2a9a70bad40e89e15ec",
+      "checker_git_blob_sha1": "4ba53d61be238ff9a77bd456277e223da1fe47dc",
+      "physical_paid": false,
+      "scope": "Original-action fully nonlinear spherical radial Einstein mass/lapse constraints and exact degenerate Euler wall trace solved by two-parameter shooting; finite grid 120/240/480. Interior Euler acceleration computed conditioned on Nt=0 at instant, not the actual Einstein lapse time evolution. No full coupled Einstein PDE/GHY. Independent angular Einstein f_tt vs differentiated momentum f_tt converges quadratically in radial mesh; gauge Nt coefficient cancels, full evolution still unpaid.",
+      "source_equation": "m_r=4*pi*r²*rho_original[Y,Yr,Yt,f,N]; N_r/N=(m+4*pi*r³*p_original)/(r²*f); wall N²=f and f*Yr²-Yt²/N²=f_original_wall"
+    },
+    "angular_einstein_timejet": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction",
+        "G3_vacuum"
+      ],
+      "source_owner": "scripts/check_engineered_gravity_tov_material.py",
+      "checker": "scripts/check_tov_angular_einstein_timejet.py",
+      "source_git_blob_sha1": "a21cd32b78ce849fdbc5a2a9a70bad40e89e15ec",
+      "checker_git_blob_sha1": "4e4faf77145169fcee5b23c090acdf54dc1f878c",
+      "physical_paid": false,
+      "scope": "Original anisotropic TOV angular Gtheta=8pi p_t via exact 2+2 warped-product Ricci, unique ftt coefficient and cancelling lapse-time gauge term in time differentiated momentum. Mathematically exact identity; not solution of full Einstein PDE.",
+      "source_equation": "Gtheta=(f*Nrr/N+Nr*fr/(2N)+f*Nr/(r*N)+fr/(2r))+ftt/(2N²f)-3ft²/(4N²f²)-Nt*ft/(2N³f)=8pi*p_t"
+    },
+    "differentiated_lapse_exact": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction"
+      ],
+      "source_owner": "scripts/check_engineered_gravity_tov_material.py",
+      "checker": "scripts/check_tov_differentiated_lapse_weld.py",
+      "source_git_blob_sha1": "a21cd32b78ce849fdbc5a2a9a70bad40e89e15ec",
+      "checker_git_blob_sha1": "24d686c561066c9896cd12519c94c50403941f13",
+      "physical_paid": false,
+      "scope": "Exact original Euler acceleration removes lapse-time feedback in material pressure; radial Einstein derivative fixes q_r, vacuum surface clock fixes q_wall. No nonlinear time evolution.",
+      "source_equation": "q_r=(m_t+4*pi*r^3*p_t)/(r^2*f)-nu_r*f_t/f; Ytt=Ytt0+Yt*q; p_t(q)=p_t(0)"
+    },
+    "differentiated_lapse_profile": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction"
+      ],
+      "source_owner": "scripts/check_engineered_gravity_tov_material.py",
+      "checker": "scripts/check_tov_differentiated_lapse_profile.py",
+      "source_git_blob_sha1": "a21cd32b78ce849fdbc5a2a9a70bad40e89e15ec",
+      "checker_git_blob_sha1": "d450c3cf51622e59e87b89f18c4b889eac69c758",
+      "physical_paid": false,
+      "scope": "Finite 120/240/480 radial source-identical lapse-time profile reconstructed from nonlinear W3.2 shoot with q_wall=0; signed velocity parity; no independent continuum acceptance.",
+      "source_equation": "q(r)=-integral_r^wall q_r(s) ds; q_wall=0, source p_t independent q after material Euler"
+    },
+    "noether_mass_propagation": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction",
+        "G3_vacuum",
+        "G4_Einstein_RMHD"
+      ],
+      "source_owner": "scripts/check_engineered_gravity_tov_material.py",
+      "checker": "scripts/check_tov_mass_constraint_noether_propagation.py",
+      "source_git_blob_sha1": "a21cd32b78ce849fdbc5a2a9a70bad40e89e15ec",
+      "checker_git_blob_sha1": "1a5b58f153e6d226b3f9271af07ebf1062f03e8c",
+      "physical_paid": false,
+      "scope": "Exact spherical source-identical sigma-model Euler + Einstein radial mass/lapse/momentum constraints force compatibility of m_rt=m_tr; no assumption of independent density conservation, no finite-time Einstein evolution or GHY/corner. G3/G4 consumers require their own action and geometry transport.",
+      "source_equation": "rho_t - 2/r^2*(r^2*d*f*Y_t*Y_r)_r=Y_t*Euler + d*(Y_t*Y_r*(2*f*nu_r-f_r)+f_t*(Y_r^2+Y_t^2/(f*N^2)))=0 on original Einstein constraints"
+    },
+    "bianchi_angular_dependency": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction",
+        "G3_vacuum",
+        "G4_Einstein_RMHD"
+      ],
+      "source_owner": "scripts/check_tov_angular_einstein_timejet.py",
+      "checker": "scripts/check_tov_bianchi_angular_dependency.py",
+      "source_git_blob_sha1": "4e4faf77145169fcee5b23c090acdf54dc1f878c",
+      "checker_git_blob_sha1": "867ebc628657440f1599101d779af0ac253a59ba",
+      "physical_paid": false,
+      "scope": "Independent exact four-dimensional spherical Bianchi radial identity for the original Einstein residual. Angular field equation follows if radial and momentum residuals vanish as smooth spacetime fields; on an initial slice the momentum time-derivative remains essential. Does not solve evolved constraints, original material PDE or full boundary.",
+      "source_equation": "2*Etheta/r=partial_t(E^t_r)+partial_r(E^r_r)+(Nt/N-ft/(2*f))*E^t_r+(Nr/N+2/r)*E^r_r-(Nr/N)*E^t_t"
+    },
+    "bianchi_bidirectional": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction",
+        "G3_vacuum",
+        "G4_Einstein_RMHD"
+      ],
+      "source_owner": "scripts/check_tov_bianchi_angular_dependency.py",
+      "checker": "scripts/check_tov_bianchi_bidirectional_propagation.py",
+      "source_git_blob_sha1": "867ebc628657440f1599101d779af0ac253a59ba",
+      "checker_git_blob_sha1": "ff315fe194acd878f5fb1e8417243d9bd84d6417",
+      "physical_paid": false,
+      "scope": "Exact four-dimensional mixed Einstein residual temporal and radial Bianchi divergences, necessary original matter conservation, reverse A_t and Etheta and moving C boundary. Neither initial-slice-only nor independent source-current payments admitted.",
+      "source_equation": "A_t=N²*f*C_r+f_t*(A-B)/(2*f)+(3*N*N_r*f+N²*f_r/2+2*N²*f/r)*C; 2*S/r=C_t+B_r+(N_t/N-f_t/(2*f))*C+(N_r/N+2/r)*B-(N_r/N)*A"
+    },
+    "bianchi_principal_symbol_guard": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction",
+        "G3_vacuum",
+        "G4_Einstein_RMHD"
+      ],
+      "source_owner": "scripts/check_tov_bianchi_angular_dependency.py",
+      "checker": "scripts/check_tov_bianchi_principal_symbol_guard.py",
+      "source_git_blob_sha1": "867ebc628657440f1599101d779af0ac253a59ba",
+      "checker_git_blob_sha1": "998e4b9a108607f00d15e8a0f96b44e5afbffc62",
+      "physical_paid": false,
+      "scope": "Frozen principal symbol of residual-only Bianchi equations at B=S=0 has a nilpotent rank-one Jordan block, frequency-growing amplification and requires momentum derivative control; not physical Einstein-matter instability or continuum illposedness theorem.",
+      "source_equation": "A_t=N²*f*C_r, C_t=0 => principal matrix [[0,N²*f],[0,0]], norm² mode=1+k²*N^4*f²*t²"
+    },
+    "original_stress_noether_4d": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction",
+        "G3_vacuum",
+        "G4_Einstein_RMHD"
+      ],
+      "source_owner": "scripts/check_engineered_gravity_tov_material.py",
+      "checker": "scripts/check_tov_original_stress_noether_4d.py",
+      "source_git_blob_sha1": "a21cd32b78ce849fdbc5a2a9a70bad40e89e15ec",
+      "checker_git_blob_sha1": "884068727ddf0edc2dacf3bfc10e7ed9d34d1729",
+      "physical_paid": false,
+      "scope": "Original radial sigma-model a,d,V stress gives full temporal and radial 4D divergence exactly -Y_mu*Euler; when original Euler holds matter source is conserved. Separate actual PDE evolution, moving wall graph trace and full GHY are open. Other G3/G4 actions need independent transport.",
+      "source_equation": "nabla_mu T^mu_t=-Y_t*Euler; nabla_mu T^mu_r=-Y_r*Euler; actual original rho,pr,pt,C=-2*d*Y_t*Y_r/N²"
+    },
+    "original_moving_scalar_energy": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction",
+        "G3_vacuum",
+        "G4_Einstein_RMHD"
+      ],
+      "source_owner": "scripts/check_engineered_gravity_tov_material.py",
+      "checker": "scripts/check_tov_material_moving_energy_weld.py",
+      "source_git_blob_sha1": "a21cd32b78ce849fdbc5a2a9a70bad40e89e15ec",
+      "checker_git_blob_sha1": "7c21ca4579a2c3c0a70d9ac9882a5d4977bf1972",
+      "physical_paid": false,
+      "scope": "Original TOV a,d,V coefficient yields positive interior scalar wave Hessians A,B and linearly degenerate material boundary, frozen principal moving-wall incoming/outgoing flux. Not the full coupled Einstein-matter symmetrizer or incoming wall boundary condition.",
+      "source_equation": "A=2*r²*d/(N*sqrt(f)); B=2*r²*N*sqrt(f)*d; c=N*sqrt(f); flux=(c+Rdot)*incoming²/4+(Rdot-c)*outgoing²/4"
+    },
+    "strengthened_material_graph_trace": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction",
+        "G3_vacuum",
+        "G4_Einstein_RMHD"
+      ],
+      "source_owner": "scripts/check_tov_graph_trace.py",
+      "checker": "scripts/check_tov_weighted_graph_trace_weld.py",
+      "source_git_blob_sha1": "1d54e83ff00073806822626e5c6ceb43f07d5b62",
+      "checker_git_blob_sha1": "5cdff59855f3b645183e832359ea757cb18a07bb",
+      "physical_paid": false,
+      "scope": "Conditional strengthened graph-domain wall trace requires extra UNWEIGHTED L2(u), weighted L2(w)(Lu), coefficient V bound and absolute continuity. Natural weighted form/graph norm alone NOT shown. The original material p,w vanish linearly at wall.",
+      "source_equation": "|u(0)| <= (sqrt(2/delta)+2*b*sqrt(delta)/a)||u||_L2 + sqrt(c/2)*delta/a||Lu||_L2(w), if J'=V*u-w*Lu, p>=a*t, |V|<=b, w<=c*t, J(0)=0"
+    },
+    "moving_weight_transport": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction",
+        "G3_vacuum",
+        "G4_Einstein_RMHD"
+      ],
+      "source_owner": "scripts/check_engineered_gravity_tov_material.py",
+      "checker": "scripts/check_tov_moving_weight_transport.py",
+      "source_git_blob_sha1": "a21cd32b78ce849fdbc5a2a9a70bad40e89e15ec",
+      "checker_git_blob_sha1": "e2d31771c606ec581dda062cedf80c28478ba7a4",
+      "physical_paid": false,
+      "scope": "Full variable-coefficient scalar principal energy identity, conditional wall flux and original material weight log-time transport in moving coordinates. Requires nonzero bounded material gradient, bounded metric/lapse jets and actual incoming boundary, not a full Einstein-matter graph estimate.",
+      "source_equation": "E_t-(B*u_t*u_r)_r=force*u_t-A_t*u_t²/2+B_t*u_r²/2; d(Y²)~(lambda*(lambda+2)/(8pi*f0_wall))*g*(R-r), D_t d/d -> g_t/g when D_t Y=0"
+    },
+    "canonical_ghy_israel_two_face": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction",
+        "G3_vacuum",
+        "G4_Einstein_RMHD"
+      ],
+      "source_owner": "scripts/check_tov_harmonic_gauge_boundary.py",
+      "checker": "scripts/check_tov_canonical_interface_energy_weld.py",
+      "source_git_blob_sha1": "fc129b60d80d32eb32eab45e1c2b49d03e7b5db1",
+      "checker_git_blob_sha1": "73434ffa7038f2e0670650a36607d7a9822ee455",
+      "physical_paid": false,
+      "scope": "Common induced Lorentzian three-metric and matching gravitational canonical momentum cancel oriented EH+GHY first boundary variation and paired canonical symplectic current; trace reversal is injective. This is NOT a positive wave-energy estimate or full moving corner action; the original material scalar incoming trace is independent.",
+      "source_equation": "pi=sqrt(|gamma|)*(K^ab-K*gamma^ab), pi_inside=pi_outside iff all shared metric variations have zero first interface term; Israel map has zero scalar-incoming column"
+    },
+    "weighted_two_sector_scattering_guard": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction",
+        "G3_vacuum",
+        "G4_Einstein_RMHD"
+      ],
+      "source_owner": "scripts/check_tov_material_moving_energy_weld.py",
+      "checker": "scripts/check_tov_weighted_interface_scattering_guard.py",
+      "source_git_blob_sha1": "7c21ca4579a2c3c0a70d9ac9882a5d4977bf1972",
+      "checker_git_blob_sha1": "d3bf93a630c777615e59b926c8c9845edcfc6d60",
+      "physical_paid": false,
+      "scope": "Conditional gravitational/material two-sector positive characteristic flux comparator with material weight epsilon. Weighted isometry can be unbounded on the unweighted scalar trace as epsilon->0, so energy-conserving transmission alone does not supply physical graph trace; this is not a derived coupled Einstein-material characteristic map.",
+      "source_equation": "M=Wout^(-1/2)*O*Win^(1/2), M^T*Wout*M=Win; with material weights epsilon*a/b and fixed nonzero cross mixing M21~epsilon^(-1/2)"
+    },
+    "original_material_levelset_characteristic": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction",
+        "G3_vacuum",
+        "G4_Einstein_RMHD"
+      ],
+      "source_owner": "scripts/check_engineered_gravity_tov_material.py",
+      "checker": "scripts/check_tov_material_levelset_characteristic_abi.py",
+      "source_git_blob_sha1": "a21cd32b78ce849fdbc5a2a9a70bad40e89e15ec",
+      "checker_git_blob_sha1": "ee1886de250dd76352ca55a71f3849429788054d",
+      "physical_paid": false,
+      "scope": "Actual original scalar material level set Y(t,R(t))=1 yields Y_t=-Rdot Y_r, characteristic incoming/outgoing relation, normal conormal and signed moving energy flux. Linearized bounded wall velocity/metric speed coupling is O(sqrt(A)) where original A vanishes linearly. Only kinematic scalar channel, not full harmonic/York Einstein characteristic map, no graph trace or nonlinear wall evolution.",
+      "source_equation": "(c+Rdot)w_++(c-Rdot)w_-=0; delta w_+=-[(c-Rdot)delta w_-+2*sqrt(A)*Yr*(c*delta Rdot-Rdot*delta c)]/(c+Rdot); F_wall=-A*Rdot*(c²-Rdot²)*Yr²/2"
+    },
+    "original_source_israel_scalar_rank": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction",
+        "G3_vacuum",
+        "G4_Einstein_RMHD"
+      ],
+      "source_owner": "scripts/check_tov_canonical_interface_energy_weld.py",
+      "checker": "scripts/check_tov_source_boundary_rank_weld.py",
+      "source_git_blob_sha1": "73434ffa7038f2e0670650a36607d7a9822ee455",
+      "checker_git_blob_sha1": "8fa5cab06ae1417830744eb370ddcb02759ee20c",
+      "physical_paid": false,
+      "scope": "Actual original a,d,V functions vanish at material Y=1, hence regular source rho,p_r,j traces vanish. This does not guarantee exterior mass equality or full Israel; an independent mass mismatch makes angular curvature jump. The combined canonical gravitational plus scalar transported-level-set partial map has rank three of five variables, leaving outgoing scalar and wall velocity unknown.",
+      "source_equation": "Y=1 => a=d=V=0 and rho=p_r=j=0 for bounded field jets; angular Ktheta² difference=2*(m_out-m_in)/R³; rank3 of (delta gamma,delta pi,w+,w-,delta Rdot) partial boundary ABI"
+    },
+    "original_wall_mass_israel_propagation": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction",
+        "G3_vacuum",
+        "G4_Einstein_RMHD"
+      ],
+      "source_owner": "scripts/check_tov_dynamic_flux_israel_abi.py",
+      "checker": "scripts/check_tov_original_moving_israel_propagation.py",
+      "source_git_blob_sha1": "5fd775dc25104bd79f0a670198e08c8278315f76",
+      "checker_git_blob_sha1": "044a6684790159af276fd45d41160626e59f9439",
+      "physical_paid": false,
+      "scope": "Original a,d,V vacuum material level set implies rho=p_r=j=0 for regular field jets; Einstein mass equations then preserve m along moving wall. Given initial exterior mass equality and common induced clock/embedding, both Israel principal curvatures match. Does not establish those initial/boundary data, actual moving PDE evolution, EH/GHY/corners, or nonspherical gauge modes.",
+      "source_equation": "D_tau m=m_t*U^t+m_r*v=4*pi*R²*(rho*v-N*sqrt(f)*j*U^t)=0 when rho=j=0; Delta Ktau=0 when rho=p_r=j=0; Delta(Ktheta²)=2*(M_out-M_in)/R³"
+    },
+    "moving_canonical_second_weld": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction",
+        "G3_vacuum",
+        "G4_Einstein_RMHD"
+      ],
+      "source_owner": "scripts/check_tov_two_face_canonical_second.py",
+      "checker": "scripts/check_tov_moving_canonical_second_weld.py",
+      "source_git_blob_sha1": "932df2da6bbdd9ec4d0bf3acf7008a659f89dda8",
+      "checker_git_blob_sha1": "231da1b1e658ceddaf5db086a7007719bbd54246",
+      "physical_paid": false,
+      "scope": "Exact common moving worldtube first/second pullback and second canonical gamma/K mismatch; original material vacuum mass transport conditional on smooth solution. Already existing 2-face second variation and moving-shape inverse reused; evolved K2 and moving EH/GHY corners not paid.",
+      "source_equation": "D_t q=q_t+v*q_r; D_t²q=q_tt+2*v*q_tr+v²*q_rr+a*q_r; Delta pi2=rev(Delta K2) if first jets match"
+    },
+    "moving_exterior_master_energy": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction",
+        "G3_vacuum",
+        "G4_Einstein_RMHD"
+      ],
+      "source_owner": "scripts/check_tov_master_trace_reconstruction.py",
+      "checker": "scripts/check_tov_moving_exterior_master_energy.py",
+      "source_git_blob_sha1": "3fede8804af524ea5b2907b061994776ebe2f661",
+      "checker_git_blob_sha1": "bbc6b68ce218044869ebec0fd3d9ad50b52a1e65",
+      "physical_paid": false,
+      "scope": "Exact Schwarzschild moving tortoise left-boundary exterior RW/Zerilli master energy flux, including moving potential energy. Existing fixed-radius master reconstruction reused but actual interior gauge-invariant trace range and GHY corner absent.",
+      "source_equation": "d/dt int_X^infty E=flux(infty)-flux(X)-Xdot E(X); Xdot=Rdot/F; E=(psi_t²+psi_x²+V psi²)/2"
+    },
+    "moving_master_canonical_balance": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction",
+        "G3_vacuum",
+        "G4_Einstein_RMHD"
+      ],
+      "source_owner": "scripts/check_tov_axial_master_flux.py",
+      "checker": "scripts/check_tov_moving_master_canonical_balance.py",
+      "source_git_blob_sha1": "78f37c178cd464092e217c3cdbbb8651c8e3235b",
+      "checker_git_blob_sha1": "7ea2951914447ed29470d26e49e631e19ec9a89e",
+      "physical_paid": false,
+      "scope": "Exact transported axial/polar fixed-radius canonical-current identity with nonzero worldtube advective correction; distinct from moving exterior energy boundary work. Existing master canonical sources reused, physical corner normalization and interior physical trace open.",
+      "source_equation": "omega+kappa D_t(pq)=2*kappa*p_t*q+kappa*Xdot*(pq)_x; moving exterior boundary power=-(psi_t psi_x+Xdot E)"
+    },
+    "existing_owner_gap_reconciliation": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction",
+        "G3_vacuum",
+        "G4_Einstein_RMHD"
+      ],
+      "source_owner": "scripts/check_tov_two_face_canonical_second.py",
+      "checker": "scripts/check_tov_w39_existing_owners_audit.py",
+      "source_git_blob_sha1": "932df2da6bbdd9ec4d0bf3acf7008a659f89dda8",
+      "checker_git_blob_sha1": "5604c6907c253d9fb5d4511de411f16997995048",
+      "physical_paid": false,
+      "scope": "Fail-closed blob pin inventory of 13 EXISTING previously marked outstanding canonical/harmonic/York/master/graph constructors. Explicitly separates reusable identities from true moving physical weld; full master/other-PR exhaustive search not claimed.",
+      "source_equation": "13 owner SHA1 blobs identical in full checkout; 3 necessary moving welds and 6 continuum obligations explicitly unpaid"
+    },
+    "w4_repaired_radial_action": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction"
+      ],
+      "source_owner": "scripts/check_tov_causal_constitutive_repair.py",
+      "checker": "scripts/check_tov_repaired_radial_action_weld.py",
+      "source_git_blob_sha1": "26c53a7d6ce5dd8204a3e2098f57870a91acdf75",
+      "checker_git_blob_sha1": "deca1a8749a20d78dbbead73477320c4c36f31fe",
+      "physical_paid": false,
+      "scope": "Exact spherical reduction of causal strain repair; bare W2/W3 is distinct. Corrected pressure first jet and radius-dependent degenerate wall trace.",
+      "source_equation": "D=d+2*c*b/F0; H=2*a*Y²/r²+V+c*(b²-2*b); W=D*X+H; X=f*Yr²-Yt²/N²; b=Y²/r²-1"
+    },
+    "w4_material_coordinate_evolution": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction"
+      ],
+      "source_owner": "scripts/check_tov_repaired_radial_action_weld.py",
+      "checker": "scripts/check_tov_material_coordinate_evolution.py",
+      "source_git_blob_sha1": "deca1a8749a20d78dbbead73477320c4c36f31fe",
+      "checker_git_blob_sha1": "63a8d4b7ae81e45eed02bd180fcc51e5e5b31eb4",
+      "physical_paid": false,
+      "scope": "Both distinct radial actions in monotone inverse material coordinate y=Y; eliminates lapse-time jet; exact first differentiated wall inverse. No time evolution existence.",
+      "source_equation": "r_t=-N*Z*J; m_y=4*pi*r²*J*rho; Z_t(label)=-N*Z*Z_y-N*S/(2*D); wall X=HY/DY; d(Cdot)/dZy=2*N*(f/J²+2*Z²)"
+    },
+    "w4_repaired_static_graph": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction"
+      ],
+      "source_owner": "scripts/check_tov_causal_constitutive_repair.py",
+      "checker": "scripts/check_tov_repaired_static_graph_domain.py",
+      "source_git_blob_sha1": "26c53a7d6ce5dd8204a3e2098f57870a91acdf75",
+      "checker_git_blob_sha1": "a97a6bada5c4ac656dc9165f6fa1935b1c554ee2",
+      "physical_paid": false,
+      "scope": "Exact rational bounds for selected static repaired constrained radial quadratic form. Natural Friedrichs graph controls unweighted collar L2 and wall value. Not nonlinear or full coupled graph estimate.",
+      "source_equation": "G/r²>1.6893 at lambda=1/10; Vtilde>=141/1600 on collar; ||u||L²(collar)²<=||Lu||w*||u||w/vmin"
+    },
+    "w4_compatible_initial_data": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction"
+      ],
+      "source_owner": "scripts/check_tov_material_coordinate_evolution.py",
+      "checker": "scripts/check_tov_repaired_compatible_initial_data.py",
+      "source_git_blob_sha1": "63a8d4b7ae81e45eed02bd180fcc51e5e5b31eb4",
+      "checker_git_blob_sha1": "58400eb66a9620b3f9806688a1901d895fe40c57",
+      "physical_paid": false,
+      "scope": "Separate bare and repaired initial radial constraint shooting including first transported Euler wall compatibility. Finite mesh and numerical roots, not time evolution or continuum existence.",
+      "source_equation": "Nw²=f_w; X=HY/DY; D_t(X-HY/DY)=0; solved shape k, central lapse Nc, signed velocity slope h"
+    },
+    "w4_repaired_noether_receiver": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction"
+      ],
+      "source_owner": "scripts/check_tov_repaired_radial_action_weld.py",
+      "checker": "scripts/check_tov_repaired_noether_receiver_closure.py",
+      "source_git_blob_sha1": "deca1a8749a20d78dbbead73477320c4c36f31fe",
+      "checker_git_blob_sha1": "ed02ad454a29d83510686dca2332f44c19ffa7cf",
+      "physical_paid": false,
+      "scope": "Both radial actions full correct angular stress and covariant Noether, mass and lapse compatibility. Conditional fixed-mass spherical vacuum exterior no-go, not other geometries.",
+      "source_equation": "p_t=-W-r*partial_r_explicit(W)/2; div T=-grad Y*Euler; spherical vacuum m_r=m_t=0, same exterior mass and clock imply unchanged exterior curvature"
+    },
+    "w5_fixed_label_singular_symmetrizer": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction"
+      ],
+      "source_owner": "scripts/check_tov_material_coordinate_evolution.py",
+      "checker": "scripts/check_tov_fixed_label_singular_symmetrizer.py",
+      "source_git_blob_sha1": "63a8d4b7ae81e45eed02bd180fcc51e5e5b31eb4",
+      "checker_git_blob_sha1": "182f5a9ce382ce4c54d0bac70eaa50ec1c09575c",
+      "physical_paid": false,
+      "scope": "Exact moving-collar principal matrix and weighted cancellation for both original actions; conditional background bounds, no nonlinear graph theorem.",
+      "source_equation": "A=N[[Z,J],[f/J^3,Z]], S=[[f/J^4,Z/J],[Z/J,1]], SA/2=sym(SPA), det S=(f/J^2-Z^2)/J^2"
+    },
+    "w5_fixed_label_constraint_energy": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction"
+      ],
+      "source_owner": "scripts/check_tov_material_coordinate_evolution.py",
+      "checker": "scripts/check_tov_fixed_label_constraint_energy.py",
+      "source_git_blob_sha1": "63a8d4b7ae81e45eed02bd180fcc51e5e5b31eb4",
+      "checker_git_blob_sha1": "779f643e78a11f00a4cacb3fc3a55e9c16ecb455",
+      "physical_paid": false,
+      "scope": "Mass and relative lapse constraint forcing, anchored weighted Hardy volume control and wall position trace obstruction; conditional linearized collar only.",
+      "source_equation": "(log(N/sqrt(f)))_y=8*pi*r*J*D*(f/J^2+Z^2)/f; integral log(delta/z) dz=delta; no natural first energy wall trace"
+    },
+    "w5_fixed_label_wall_taylor": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction"
+      ],
+      "source_owner": "scripts/check_tov_material_coordinate_evolution.py",
+      "checker": "scripts/check_tov_fixed_label_wall_taylor.py",
+      "source_git_blob_sha1": "63a8d4b7ae81e45eed02bd180fcc51e5e5b31eb4",
+      "checker_git_blob_sha1": "ac246659b1d14bd2ecd0352c80435e063a274143",
+      "physical_paid": false,
+      "scope": "Formal normal recurrence on prescribed timelike analytic wall, exact rational fifth-order residual replay both actions and signed velocities; not analytic convergence, global initial data or nonlinear existence.",
+      "source_equation": "det((kI+P)A)=-k(k+1)N^2(f/J^2-Z^2), k>=1; independent r,m,N constraints and mass evolution replay"
+    },
+    "w6_commuted_graph": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction"
+      ],
+      "source_owner": "scripts/check_tov_fixed_label_singular_symmetrizer.py",
+      "checker": "scripts/check_tov_fixed_label_commuted_graph.py",
+      "source_git_blob_sha1": "182f5a9ce382ce4c54d0bac70eaa50ec1c09575c",
+      "checker_git_blob_sha1": "6471ebd824d6f8863c7057c020b0785386d9f830",
+      "physical_paid": false,
+      "scope": "Conditional linearized moving-collar two-level time graph and trace estimate; bounded background, retained inner flux. No nonlinear IBVP.",
+      "source_equation": "w=A*u; G=partial_z+P/z; Q=A^-T*H*A^-1; sym(Q*A*P)=Q*A/2; G*w=A^-1*(w_t-F)"
+    },
+    "w6_center_corner": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction"
+      ],
+      "source_owner": "scripts/check_tov_repaired_radial_action_weld.py",
+      "checker": "scripts/check_tov_fixed_label_center_corner.py",
+      "source_git_blob_sha1": "deca1a8749a20d78dbbead73477320c4c36f31fe",
+      "checker_git_blob_sha1": "dd3dab4dc5c19568a150fbd4bc8f000e4e8fcf89",
+      "physical_paid": false,
+      "scope": "Source-specific central pole cancellation on regular parity profiles, matched spherical boost corner term cancellation conditional on common embedding and clock. No general moving EH/GHY variation.",
+      "source_equation": "lim y*S=4*(a0-d0)/q^2=0; eta=asinh(v_tau/sqrt(f)); opposite oriented area*eta/(8*pi*G)"
+    },
+    "w6_mixed_constraint_graph": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction"
+      ],
+      "source_owner": "scripts/check_tov_fixed_label_constraint_energy.py",
+      "checker": "scripts/check_tov_fixed_label_mixed_constraint_graph.py",
+      "source_git_blob_sha1": "779f643e78a11f00a4cacb3fc3a55e9c16ecb455",
+      "checker_git_blob_sha1": "5cdb4328482dc8c2a11ba45800e69a54be71fdef",
+      "physical_paid": false,
+      "scope": "Mixed anchor linearized collar constraint contraction and arbitrary time commutator recurrence, orders 1..8 checked. Interior radius anchor, signed flux and uniform nonlinear bounds unpaid.",
+      "source_equation": "V_z=B V+C w; ||T_B||<=M*delta; m,q wall anchors fixed; G*w^(j)=partial_t^j(A^-1*(w_t-F))"
+    },
+    "w7_nonlinear_flux_chart": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction"
+      ],
+      "source_owner": "scripts/check_tov_fixed_label_singular_symmetrizer.py",
+      "checker": "scripts/check_tov_nonlinear_flux_chart.py",
+      "source_git_blob_sha1": "182f5a9ce382ce4c54d0bac70eaa50ec1c09575c",
+      "checker_git_blob_sha1": "3677798d7d265d59cb19d3c2549501279f3dde63",
+      "physical_paid": false,
+      "scope": "Exact nonlinear fixed-projector flux chart and inverse on positive timelike collar; principal perturbation flux invariant at fixed reconstructed geometry. Uniform nonlinear estimates not paid.",
+      "source_equation": "W=(JZ,(Z²-f/J²+L)/2); T=A/N; J²=(f-W1²)/(L-2W2); W_t=A*(W_z+P W/z)+regular"
+    },
+    "w7_global_radial_constraints": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction"
+      ],
+      "source_owner": "scripts/check_tov_material_coordinate_evolution.py",
+      "checker": "scripts/check_tov_global_radial_constraints.py",
+      "source_git_blob_sha1": "63a8d4b7ae81e45eed02bd180fcc51e5e5b31eb4",
+      "checker_git_blob_sha1": "14d2ba39c744247dda1b8bfbf24e7983f1e6e5da",
+      "physical_paid": false,
+      "scope": "Global centre-anchored mass integrating factor and wall-normalized relative lapse reconstruction for regular prescribed material state and positive metric.",
+      "source_equation": "m_y+alpha*m=beta; alpha=8*pi*r*D/J; beta=4*pi*r²*(D/J+J*(D*Z²+H)); q_y=8*pi*r*J*D*(f/J²+Z²)/f"
+    },
+    "w7_reconstructed_mass_propagation": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction"
+      ],
+      "source_owner": "scripts/check_tov_repaired_noether_receiver_closure.py",
+      "checker": "scripts/check_tov_reconstructed_mass_propagation.py",
+      "source_git_blob_sha1": "ed02ad454a29d83510686dca2332f44c19ffa7cf",
+      "checker_git_blob_sha1": "c414fb9871ab616928cf9de7db2ca924fad9845f",
+      "physical_paid": false,
+      "scope": "Actual reconstructed mass time derivative equals mixed Einstein target for smooth reduced material evolution by homogeneous centre-anchored ODE, both action variants; no existence claim.",
+      "source_equation": "K=m_t(actual)-m_t(target); K_r+8*pi*r*D*Y_r²*K=0; K(0)=0"
+    },
+    "w7_global_constraint_numeric": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction"
+      ],
+      "source_owner": "scripts/check_tov_repaired_compatible_initial_data.py",
+      "checker": "scripts/check_tov_global_constraint_reconstruction_numeric.py",
+      "source_git_blob_sha1": "58400eb66a9620b3f9806688a1901d895fe40c57",
+      "checker_git_blob_sha1": "547549322ab25df1ed998e5e268fd15efc23e35e",
+      "physical_paid": false,
+      "scope": "Finite quadrature vs independently integrated original mass/lapse ODE on static and signed nonstatic prescribed profiles, both actions. Not all wall-compatible or time evolved.",
+      "source_equation": "global integrating factors vs independent ODE, n=128,256,512; exact static mass and even velocity parity"
+    },
+    "w7_patched_flux_constraint_defects": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction"
+      ],
+      "source_owner": "scripts/check_tov_nonlinear_flux_chart.py",
+      "checker": "scripts/check_tov_patched_flux_constraint_defects.py",
+      "source_git_blob_sha1": "3677798d7d265d59cb19d3c2549501279f3dde63",
+      "checker_git_blob_sha1": "e68b388075530c82b7db4cc4c5710f6d7e99413f",
+      "physical_paid": false,
+      "scope": "Independent flux-chart time evolution with reconstructed geometry, conditional on smooth matching interior and positive collar; two homogeneous radial defects propagate from zero inner anchor. No smooth solution constructed.",
+      "source_equation": "E=(r_t-r_t*,m_t-m_t*); delta=E_m/(r J²)+(L_r/2-m/(r² J²))*E_r; U_t-U_t*=-T^-1 e2 delta; E_y=B E"
+    },
+    "w8_analytic_endpoint_normal_form": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction"
+      ],
+      "source_owner": "scripts/check_tov_nonlinear_flux_chart.py",
+      "checker": "scripts/check_tov_analytic_endpoint_normal_form.py",
+      "source_git_blob_sha1": "3677798d7d265d59cb19d3c2549501279f3dde63",
+      "checker_git_blob_sha1": "43a6807661bae274f7b80de18bbe8c8052d0fc25",
+      "physical_paid": false,
+      "scope": "Exact endpoint residue and coefficient-majorant regression; written CK-based analytic convergence proof of separate local centre and moving wall germs under positive margins; W4 fixed-label and W7 constraint defect owners retained. No nonstatic global matching, nonlinear smooth Cauchy wellposedness, or physical receiver proof.",
+      "source_equation": "det(nI-K_center)=n^3(n+3)^2; det(nI-K_wall)=n^4(n+1); normal majorant U_s=C0(B+ U_t+F+)/(1-C0 U R+); wall zero radius/mass defect anchors"
+    },
+    "w9_prepared_global_radial_weld": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction"
+      ],
+      "source_owner": "scripts/check_tov_patched_flux_constraint_defects.py",
+      "checker": "scripts/check_tov_prepared_global_radial_weld.py",
+      "source_git_blob_sha1": "e68b388075530c82b7db4cc4c5710f6d7e99413f",
+      "checker_git_blob_sha1": "bb2dc8698ba6ef18f27a24ed3e555e6be432f658",
+      "physical_paid": false,
+      "scope": "Written prepared-family smooth local radial solution proof by W8 analytic endpoint germs, scalar mass IFT and regular annulus anchored-lapse uniqueness; independent repaired spectral compactness proof. Literal-source checker PASS; analytic/PDE proof not independently accepted; general weighted IBVP and physical endpoints open.",
+      "source_equation": "delta m=(-4 pi y^2 p_r0)h; partial_M F=-1; partial_t E_r=0; partial_t E_m=(partial_r m_t)E_r+(partial_m m_t)E_m"
+    },
+    "w10_common_nonlinear_graph_energy": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction"
+      ],
+      "source_owner": "scripts/check_tov_nonlinear_flux_chart.py",
+      "checker": "scripts/check_tov_common_nonlinear_graph_energy.py",
+      "source_git_blob_sha1": "3677798d7d265d59cb19d3c2549501279f3dde63",
+      "checker_git_blob_sha1": "a842b1f00c8cfea008abebfd02655bf5d57f5c5c",
+      "physical_paid": false,
+      "scope": "Exact central paired fixed graph and wall cancellation; written weighted constraint reconstruction and no highest time jet loss a priori estimate conditional on lower continuation norm. General graph embedding/iteration open.",
+      "source_equation": "G_c=diag(d_y+3/y,d_y-1/y); G_w=d_z+P/z; E_s'<=C_s(B,margin,clock)(1+E_s)"
+    },
+    "w11_analytic_vacuum_trace_range": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction",
+        "G3_vacuum"
+      ],
+      "source_owner": "scripts/check_tov_two_face_canonical_second.py",
+      "checker": "scripts/check_tov_analytic_vacuum_trace_range.py",
+      "source_git_blob_sha1": "932df2da6bbdd9ec4d0bf3acf7008a659f89dda8",
+      "checker_git_blob_sha1": "e5a0a865e1b104b70af3e5749f1b0de4ccf00ed2",
+      "physical_paid": false,
+      "scope": "Analytic all-parity local vacuum trace inverse by Gauss/Codazzi and Bianchi, conditional source/geometry matching; flat linear sideways Sobolev obstruction and causal trace range. Smooth curved causal IBVP and interior trace open.",
+      "source_equation": "C=(tau^2-trK^2-R(h))/2; C_a=div K-d tau; Ric_ab=0; normal Bianchi C_n+div C+2tau C=0; (C_a)_n-d_a C+tau C_a=0"
+    },
+    "w10_w11_rh_harmonic_causal_weld": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction",
+        "G3_vacuum"
+      ],
+      "source_owner": "scripts/check_tov_common_nonlinear_graph_energy.py",
+      "source_git_blob_sha1": "a842b1f00c8cfea008abebfd02655bf5d57f5c5c",
+      "checker": "scripts/check_tov_rh_harmonic_causal_weld.py",
+      "checker_git_blob_sha1": "b0605c4a0cb7e12725c5bc30cbbdf8d252fe9cac",
+      "physical_paid": false,
+      "scope": "Written paired harmonic closed-domain embeddings with actual wall jet correction; actual fixed-wall curved RW/Zerilli Lax–Milgram and prescribed moving-wall master Dirichlet-to-conormal energy construction. Mixed time/graph and coupled interior trace open. Literal symbolic checker PASS.",
+      "source_equation": "B^2=diag(Delta_l,Delta_l+1); (jI+P)W_j=[A^-1(W_t-R)]_(j-1); -Re(conj(s)Q conj(P))=sigma||u||_s^2; J_v+v E_v=(T+vQ)(Q+vT)"
+    },
+    "w10_5_mixed_volterra_continuation": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction",
+        "G3_vacuum"
+      ],
+      "source_owner": "scripts/check_tov_common_nonlinear_graph_energy.py",
+      "source_git_blob_sha1": "a842b1f00c8cfea008abebfd02655bf5d57f5c5c",
+      "checker": "scripts/check_tov_mixed_volterra_continuation.py",
+      "checker_git_blob_sha1": "895b05dc5c1e56b3915b2fabc9b2f2f67c33a2e8",
+      "physical_paid": false,
+      "scope": "Written scaled-centre regular source and mixed Lp time-normal bootstrap, bounded finite wall trace packet and weighted smooth difference energy conditional on actual smooth compatible solutions. Approximation and coupled physical trace open. Literal symbolic checker twice PASS.",
+      "source_equation": "G_c(Q,Z)=y G_5(a,b); G_5=diag(d_y+4/y,d_y); Lp2->Lp3->Lp6->Linf with one time order per step; D_0'<=C D_0; moving port p*c=((p+c)^2-(p-c)^2)/4"
+    },
+    "w10_6_compatible_germ_density": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction",
+        "G3_vacuum"
+      ],
+      "source_owner": "scripts/check_tov_analytic_endpoint_normal_form.py",
+      "source_git_blob_sha1": "43a6807661bae274f7b80de18bbe8c8052d0fc25",
+      "checker": "scripts/check_tov_compatible_germ_density.py",
+      "checker_git_blob_sha1": "6670978b0ca290a983b3fee76cfdc159ba478ac6",
+      "physical_paid": false,
+      "scope": "Written finite compatible initial-data density by original analytic endpoint germs and exact scalar mass match, local prepared solutions each but no common lifetime; all-parity moved geometric first trace inverse and linearized vacuum constraints. Exact algebra checker only.",
+      "source_equation": "F_e(M)=m_e(1;M)-M; F_e'= -1+O(e^2); H=gamma_tan+2phi K+Lie_xi h; X=(gamma_tan,n-D gamma_n-gamma_nn K)/2+phi K_n-Hess phi+Lie_xi K"
+    },
+    "w10_7_common_domain_picard": {
+      "lanes": [
+        "D_active_stress_TOV"
+      ],
+      "source_owner": "scripts/check_tov_mixed_volterra_continuation.py",
+      "source_git_blob_sha1": "895b05dc5c1e56b3915b2fabc9b2f2f67c33a2e8",
+      "checker": "scripts/check_tov_common_domain_picard.py",
+      "checker_git_blob_sha1": "d121fca87cbc84975460b66675cbdaa6821dd632",
+      "physical_paid": false,
+      "scope": "Written general fully-compatible smooth near-background radial local-existence proof candidate via common-domain frozen linear groups, averaged anchor, mixed Volterra uniform Picard and exact constraint recovery. Functional analysis independently unverified; no evolved solution or physical claim.",
+      "source_equation": "U_t=C(U,c)G U+R(U,c); c_t=avg(-NZJ); d_n'<=C(d_n+d_(n-1)); delta U_phys=-Phi_(J,Z)^-1(Phi_r E_r+Phi_m E_m)"
+    },
+    "w11_7_all_parity_principal_transmission": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction",
+        "G3_vacuum",
+        "G4_Einstein_RMHD"
+      ],
+      "source_owner": "scripts/check_tov_covariant_matter_hessian.py",
+      "source_git_blob_sha1": "e656806a97569cd3601132712f7e77b3e25cfaa5",
+      "checker": "scripts/check_tov_all_parity_principal_transmission.py",
+      "checker_git_blob_sha1": "ac6125f9874d685518f3b75070e853affcb6b229",
+      "physical_paid": false,
+      "scope": "Static original all-parity block principal symbol and normalized stiffness; weighted derivative-only gradient Garding candidate; rank-three material levelset normal chart; rank-ten common-gauge metric derivative transmission; conditional distributional Ward/subsidiary. Full lower terms, coupled evolution and trace attainment open.",
+      "source_equation": "A(n)=2[Ktilde-c(I-nn^T)]; E_A=w(div P_hat_A-W_hat_,A)+B_A; B_A=w_B A^B_mu P_hat_A^mu-w_A W_hat; [C_a]=[gamma_na,n]; [C_n]=([gamma_nn,n]-tr_h[gamma_ab,n])/2"
+    },
+    "w11_7_triadic_trace_6plus4": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction",
+        "G3_vacuum"
+      ],
+      "source_owner": "scripts/check_tov_all_parity_principal_transmission.py",
+      "source_git_blob_sha1": "ac6125f9874d685518f3b75070e853affcb6b229",
+      "checker": "scripts/check_tov_triadic_trace_6plus4.py",
+      "checker_git_blob_sha1": "318861e8983df3e9815d5fd81e15cd5d16ae8dd0",
+      "physical_paid": false,
+      "scope": "Exact rational three-dimensional canonical inverse / Q3 finite residual; four-dimensional harmonic trace reversal same-normal 6+4 chart; projective face/corner basis with twisted corner actor and inversion refusal. No analytic or physical promotion.",
+      "source_equation": "J_h^2=3 J_h; S_n-T_3^-1=3^n J_h/2; (R_4 H)_ab=B-h C_n; det chart=-1; |det face|=|det corner|=16"
+    },
+    "w11_8_moved_material_surface": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction"
+      ],
+      "source_owner": "scripts/check_tov_all_parity_principal_transmission.py",
+      "source_git_blob_sha1": "ac6125f9874d685518f3b75070e853affcb6b229",
+      "checker": "scripts/check_tov_moved_material_surface_symbol.py",
+      "checker_git_blob_sha1": "90c93bf2615e161d865e28de362edec3f25a7e01",
+      "physical_paid": false,
+      "scope": "Original fixed-metric moved material Hessian, rank-one-null correction, written three-residue variational evolution and adverse localized high-tangential-frequency energy test for both actions. Coupled constraints, actual spectrum and physical stability open.",
+      "source_equation": "Q_move-Q_e=4[tr(K F^2)-tr F tr(K F)]+W0[(tr F)^2-tr(F^2)]; M_C=[[2R-C,2T-3C],[2T-3C,2T-C]]; det M_1=-11071537/2624400"
+    },
+    "w11_10_conformal_surface_reduction": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction",
+        "G3_vacuum"
+      ],
+      "source_owner": "scripts/check_tov_conformal_monopole_inverse.py",
+      "source_git_blob_sha1": "6fdf344ce3b3d8adcdbc22e67eeb2ff4383abc47",
+      "checker": "scripts/check_tov_conformal_surface_reduction.py",
+      "checker_git_blob_sha1": "2f854c726281a1021dfb561a3d16e13235a74c5d",
+      "physical_paid": false,
+      "scope": "Written same-action time-symmetric linearized conformal constraint inverse and constrained static ADM surface-layer negative-form candidate; exact frozen variational pencil and negative Rayleigh bounds; separate KK/string physical completion conditions. No coupled spectrum or physical acceptance.",
+      "source_equation": "(-Delta+8pi(S-rho))u=2pi F_xi; Q_constraint=Q_material+O(k^-3); frozen Rayleigh upper bounds -13058/20137 and -259361825762/1890669609433"
+    },
+    "w11_11_constraint_kk_surface_completion": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction",
+        "G3_vacuum"
+      ],
+      "source_owner": "scripts/check_tov_conformal_surface_reduction.py",
+      "source_git_blob_sha1": "2f854c726281a1021dfb561a3d16e13235a74c5d",
+      "checker": "scripts/check_tov_constraint_kk_surface_completion.py",
+      "checker_git_blob_sha1": "9040f5673d05a041bcc1eeceb1368852f8e5ebcd",
+      "physical_paid": false,
+      "scope": "Written nonlinear time-symmetric original constraint IFT and ADM mass second variation candidate; maximal York time-odd constraint/kinetic graph; frozen isolated negative eigenvalue proof candidate; explicit separate winding-compensated 5D action with isometric inherited branch and vertical stress identity. No coupled physical spectrum or stability acceptance.",
+      "source_equation": "G_v(0,0)=0; (phi^5 rho)''=20V+96c; Q_odd>=0; H_tail(n)>= (min(R,T)-C)(1+n^2)I; W5=beta W4(Y,B/beta)/(2pi b0), p5=tr4(T)/2"
+    },
+    "w11_12_reduced_phase_causal_repair": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction",
+        "G3_vacuum"
+      ],
+      "source_owner": "scripts/check_tov_constraint_kk_surface_completion.py",
+      "source_git_blob_sha1": "9040f5673d05a041bcc1eeceb1368852f8e5ebcd",
+      "checker": "scripts/check_tov_reduced_phase_causal_repair.py",
+      "checker_git_blob_sha1": "cad20ff9e434cb7ebb29bfc167b9d0e98be37dc0",
+      "physical_paid": false,
+      "scope": "Written original reduced ADM/York phase pairing with TT sector and fixed-mode coupled weak variational spectrum candidate; exact universal rational profile and planar same-static-stress/same-kinetic causal strain-only obstruction; necessary kinetic allowance and simple clock square refusal. No physical coupled growing mode or positive non-isometric completion.",
+      "source_equation": "L u=2pi F_xi+(Ric-16pi Ktilde):h_TT/8; Q_C=-1358599/64800000-193 C/40000; correction<=d(4D-E0)/2<=0; eta>=2717198/374643967"
+    },
+    "w11_13_boost_strain_gradient_completion": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction",
+        "G3_vacuum"
+      ],
+      "source_owner": "scripts/check_tov_reduced_phase_causal_repair.py",
+      "source_git_blob_sha1": "cad20ff9e434cb7ebb29bfc167b9d0e98be37dc0",
+      "checker": "scripts/check_tov_boost_strain_gradient_completion.py",
+      "checker_git_blob_sha1": "b1deb35c60c7cb3f50ac973c89d03432365fada5",
+      "physical_paid": false,
+      "scope": "Exact Lorentz scalar boost inertia budget and same-static-stress strain correction; separate covariant derivative-strain action frozen high-k positive form candidate and exact repaired transverse frozen finite-propagation refusal; planar TT ADM principal Hessian. No admitted stable causal completion or coupled eigenmode.",
+      "source_equation": "b^T M b+a^T G(n)a=rho+p_n; Q_new >= (d k^2-7K0)||sym F||_w^2; u_tt=u_xx+(c^2-1)/l^2*(K_l*u-u)"
+    },
+    "w12_1_global_g3_g4": {
+      "lanes": [
+        "B_bulk",
+        "G3_vacuum",
+        "G4_Einstein_RMHD"
+      ],
+      "source_owner": "scripts/check_engineered_gravity_g3_harmonic.py",
+      "source_git_blob_sha1": "bf65d5c68b27dce4f132f396dc86fc3122f7f489",
+      "checker": "scripts/check_engineered_gravity_global_g3_g4.py",
+      "checker_git_blob_sha1": "41a7704dfffb1537a094dbee3a3e8446c439facf",
+      "physical_paid": false,
+      "scope": "Literal G3 global positive conformal seed and BR280 full-space York/Newton/primitive proof candidates; RMHD stiff-fluid principal cone; initial gauge subsidiary and local Cauchy route; invariant receiver causal projection. No PDE or physical acceptance.",
+      "source_equation": "G3 int r V=1/18; G4 Q=1/375000; contraction<=7Q; H-w c_s^2 nn^T-DD^T positive; 2 E(n,.)=normal C derivative; G(V,V)=g_H(v,v)+p_y^2/b^2",
+      "historical_source_git_blob_sha1": "6c6ab7ee9ecdd6a723f6caf0797dfa8c090744a6",
+      "previous_source_git_blob_sha1": "fec8607393777aec1b39339660ea07a31a3cf703"
+    },
+    "w12_2_global_seed_enclosure": {
+      "lanes": [
+        "B_bulk",
+        "G3_vacuum",
+        "G4_Einstein_RMHD"
+      ],
+      "source_owner": "scripts/check_engineered_gravity_global_g3_g4.py",
+      "source_git_blob_sha1": "41a7704dfffb1537a094dbee3a3e8446c439facf",
+      "checker": "scripts/check_engineered_gravity_global_seed_enclosure.py",
+      "checker_git_blob_sha1": "0a72cf0a940540c94b09623f17fece1092e17e8b",
+      "physical_paid": false,
+      "scope": "Executable initial seed packets with exact analytic truncation bounds; numerical quadrature/rounding and native integration separate.",
+      "source_equation": "G3 u''+(1+cos(t)^4/3)u=0; G4 ||psi-psi1||<=7Q^2, ||grad error||<=7Q(88eps^2+Q)"
+    },
+    "w12_2_curved_adm_tt_hessian": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction"
+      ],
+      "source_owner": "scripts/check_tov_reduced_phase_causal_repair.py",
+      "source_git_blob_sha1": "cad20ff9e434cb7ebb29bfc167b9d0e98be37dc0",
+      "checker": "scripts/check_tov_curved_adm_tt_hessian.py",
+      "checker_git_blob_sha1": "661570107881102c7674b7f70f9a0f93fc9400c9",
+      "physical_paid": false,
+      "scope": "Written general curved TT and mixed conformal ADM integrated Hessian; exact warped geometry and mixed algebra checks; domain, gauge and actual coupled eigenmode unpaid.",
+      "source_equation": "I''_TT=int N(|grad h|^2/2-Ric:h^2-Riem(h,h)+R|h|^2/2)-Delta N |h|^2+Hess N:h^2"
+    },
+    "w12_3_f8_centre_graph": {
+      "lanes": [
+        "F_EM_GW",
+        "J_F8"
+      ],
+      "source_owner": "scripts/ksw668_f8_fv_source_flux.py",
+      "source_git_blob_sha1": "dec4e79e3a4899952a5deceb786324bc0745982c",
+      "checker": "scripts/check_f8_original_radial_graph_projection.py",
+      "checker_git_blob_sha1": "cab227c05aa8987fc661a41cbfc441cd7f179db9",
+      "physical_paid": false,
+      "scope": "Exact original continuum source chart and FV centre high-graph obstruction; graph-compatible comparison with retained signed residual; numerical trials poorly resolved, no receiver bound.",
+      "source_equation": "A_d=-4x d_x^2-2d d_x; (L_h^m C_h G)_0=g2 h^(2-2m) residue+O(h^(4-2m)); weighted norm >= const h^-1/2"
+    },
+    "w12_3_global_seed_evolution_adapter": {
+      "lanes": [
+        "B_bulk",
+        "G3_vacuum",
+        "G4_Einstein_RMHD"
+      ],
+      "source_owner": "scripts/check_hopf369_br283_284_g4_coupled.py",
+      "source_git_blob_sha1": "85199c26d74a2a6b280ff72c4b56de7eacf4149f",
+      "checker": "scripts/run_engineered_gravity_global_seed_evolution.py",
+      "checker_git_blob_sha1": "87e92d4e30a80b200a9650427433744563b781ed",
+      "physical_paid": false,
+      "scope": "Source-written opt-in original G3 and BR283 finite-box seed adapter; not locally executed; historical defaults retained.",
+      "source_equation": "original g,v,U layout; discrete initial harmonic projection; unchanged original RHS",
+      "previous_source_git_blob_sha1": "76d1c763bb6e16f424e651286176f50fa1786bcf"
+    },
+    "w12_4_original_mode3_receiver_dual": {
+      "lanes": [
+        "F_EM_GW",
+        "J_F8"
+      ],
+      "source_owner": "scripts/ksw668_f8_tt_multipole.py",
+      "source_git_blob_sha1": "28f114fa2fd364a8569f04a7e2ace15e45ffe980",
+      "checker": "scripts/check_f8_mode3_receiver_dual.py",
+      "checker_git_blob_sha1": "8064462c1af446ef9ae848acf9452d416f813c34",
+      "physical_paid": false,
+      "scope": "Original direct mode3 finite source adjoint and receiver rows; default finite algebra tested, production source-pinned replay not executed; written uniform weak semidiscrete projection response.",
+      "source_equation": "delta J=<g,e>; ||U_wall||² <= 4/(dy(m+1)) sum H||U||²+8dy*m sum H||N||²"
+    },
+    "w12_4_original_mode3_stage_dual_parity": {
+      "lanes": [
+        "J_F8"
+      ],
+      "source_owner": "scripts/warp_stage_adjoint.py",
+      "source_git_blob_sha1": "9b9adec4987e28f564c053fcca511616510ae224",
+      "checker": "scripts/check_f8_mode3_actual_receiver_dual.py",
+      "checker_git_blob_sha1": "3d3bdb3656c3a33cc9ec2b90f58e50f126a79639",
+      "physical_paid": false,
+      "scope": "Source-written small actual-stage FV/weak source dual parity, not yet executed.",
+      "source_equation": "J=sum_n r_n X_n=<g,s> for zero initial state"
+    },
+    "w12_5_mode3_coupled_cfl": {
+      "lanes": [
+        "F_EM_GW",
+        "J_F8"
+      ],
+      "source_owner": "scripts/ksw668_f8_tt_multipole.py",
+      "source_git_blob_sha1": "28f114fa2fd364a8569f04a7e2ace15e45ffe980",
+      "checker": "scripts/check_f8_mode3_coupled_cfl.py",
+      "checker_git_blob_sha1": "ef4fe5ee98f89f26649d1cab988896c67bdc2822",
+      "physical_paid": false,
+      "scope": "Written nonautonomous fully discrete stability and source-lift projection estimate under stricter coupled CFL; exact algebra and finite matrix diagnostics, historical timestep not certified.",
+      "source_equation": "dt*(sqrt(44)/dr+8/dy+2gamma_*)<=1; gamma_*=(3/2)tmax sqrt(8)"
+    },
+    "w12_5_tov_wall_fuchsian": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction"
+      ],
+      "source_owner": "scripts/check_tov_moved_material_surface_symbol.py",
+      "source_git_blob_sha1": "90c93bf2615e161d865e28de362edec3f25a7e01",
+      "checker": "scripts/check_tov_wall_fuchsian_weld.py",
+      "checker_git_blob_sha1": "fdf08220913f4c4e7a0eea4b3639052aa30419f0",
+      "physical_paid": false,
+      "scope": "Local fixed-angular analytic harmonic/material normal form and finite energy selection conditional on actual reconstructed equations; generic exact recurrence checks, no physical mode.",
+      "source_equation": "z X'=diag(0,-I_3,0,0)X+z M(z)X; P~c/z implies xi~A(0)^-1 c log z"
+    },
+    "w13_0_coarse_effective_action": {
+      "lanes": [
+        "A_shielding",
+        "E_coherent_OCT369",
+        "H_lift",
+        "I_hybrid",
+        "F_EM_GW"
+      ],
+      "source_owner": "scripts/check_engineered_gravity_reciprocal_action_shell.py",
+      "source_git_blob_sha1": "e0faa5cf1cd543c5c49a9845a0a8bee09c7ba67d",
+      "checker": "scripts/check_engineered_gravity_coarse_action.py",
+      "checker_git_blob_sha1": "ae067612aef16871a2aebf4c5986e298f3bfed67",
+      "physical_paid": false,
+      "scope": "Separate closed homogeneous effective action and same-event stress inverse; not original apparatus/EM source identity. Coarse family contract covers all 12 lanes.",
+      "source_equation": "C_H'= -2 theta C_H; rho=K+V+e; e'= -4J e-e X'; Q sign non-descent"
+    },
+    "w13_1_original_history_receiver": {
+      "lanes": [
+        "B_bulk",
+        "G3_vacuum",
+        "G4_Einstein_RMHD"
+      ],
+      "source_owner": "scripts/check_engineered_gravity_g3_harmonic.py",
+      "source_git_blob_sha1": "bf65d5c68b27dce4f132f396dc86fc3122f7f489",
+      "checker": "scripts/check_engineered_gravity_original_history_receiver.py",
+      "checker_git_blob_sha1": "0ddcf0ba76ab9d4c6c58a1e5ab8c83011400004e",
+      "physical_paid": false,
+      "scope": "Original owner opt-in capture plus common metric geodesic/parallel-frame receiver and signed central defects. Standalone fixture tests only; original paths unexecuted.",
+      "source_equation": "dV/dt=-Gamma(V,V)/V^0; dF/dt=-Gamma(V,F)/V^0; g_H(V_H,V_H)=G(V,V)-p_y²/q"
+    },
+    "w13_2_original_radial_history": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction"
+      ],
+      "source_owner": "scripts/check_tov_repaired_compatible_initial_data.py",
+      "source_git_blob_sha1": "58400eb66a9620b3f9806688a1901d895fe40c57",
+      "checker": "scripts/check_tov_original_radial_history.py",
+      "checker_git_blob_sha1": "3ce93aa4a12b17d7f3edf15f3f8c3316f7659a9b",
+      "physical_paid": false,
+      "scope": "Executed original two-action short finite midpoint path with radial reconstruction, moving wall trace and fixed-mass exterior comparator; not exact matching, PDE or physical acceptance.",
+      "source_equation": "r_t=-NZJ; J_t=partial_y r_t; Z_t=-NZ Z_y-N S/(2D); retain m_wall-M0, induced clock and angular K defects"
+    },
+    "w13_2_original_all_sector_packet": {
+      "lanes": [
+        "F_EM_GW",
+        "J_F8"
+      ],
+      "source_owner": "scripts/check_f8_full_pair_source.py",
+      "source_git_blob_sha1": "647269cb54d332f8e021eedeb2f5965088e64198",
+      "checker": "scripts/check_f8_original_all_sector_packet.py",
+      "checker_git_blob_sha1": "8968f911e060f6ba5551bb82f7d253be38e670c9",
+      "physical_paid": false,
+      "scope": "Executed actual original short-slab finite-band full bulk Ricci samples at zero/nonzero output, reversible scalar/vector/TT charts with retained exchange/skew; no retarded metric or wall/receiver acceptance.",
+      "source_equation": "Qdirect=(A+B)/2+(A-B)/2; zero 3+1+6+5; nonzero 6+1+6+2"
+    }
+  },
+  "source_action_reconciliation": {
+    "schema": "tov-action-variant-v1",
+    "bare_owner": "scripts/check_engineered_gravity_tov_material.py",
+    "repaired_owner": "scripts/check_tov_causal_constitutive_repair.py",
+    "bare_and_repaired_share_static_background": true,
+    "off_background_identical": false,
+    "previous_W2_W3_scope": "Earlier nonlinear W2/W3 a,d,V shooting, pressure jets, Euler inverse and numerical lapse/angle receipts refer to the bare inverse action. They are not repaired-action stability or nonlinear receipts. Junction geometry and source-neutral identities transport only through exact assumptions. Earlier constant wall-gradient formula applies at R=1; general wall X=H_Y(1,R)/D_Y(1,R).",
+    "static_repaired_radial_graph": "proved for selected reduced Friedrichs operator only",
+    "physical_paid": false
+  },
+  "coarse_source_fibres": {
+    "path": "Artifacts/engineered-gravity/whole_system_coarse_source_fibres_20261201.json",
+    "reference_head": "224bab185252c333221e60deb04f8cd472b99d88",
+    "physical_paid": false,
+    "priority": "whole original source-to-receiver paths first; no original source promotion"
+  }
+}

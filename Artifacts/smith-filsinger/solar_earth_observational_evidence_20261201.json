@@ -1,0 +1,494 @@
+{
+  "status": "PRIOR_RADAR_REPLAY_RECOVERED_OTHER_EVENT_OBSERVATIONS_UNJOINED",
+  "source_head": "19da25f093d9dc178242e7e8ee42bd7d97f1c0d6",
+  "event": {
+    "id": "van-hazendonk-2017-12-18-ULF",
+    "doi": "10.1029/2024JA032633",
+    "start_utc": "2017-12-18T03:15:00Z",
+    "end_utc": "2017-12-18T05:30:00Z",
+    "duration_s": 8100,
+    "observed_frequency_mHz": [
+      3.3,
+      4.4
+    ],
+    "radar_dominant_mHz": 4.4,
+    "magnetometer_dominant_mHz": 3.9,
+    "scope": "Natural event, not intervention, no loaded comparison. Published reconstructed quantities only."
+  },
+  "archives": [
+    {
+      "id": "eiscat",
+      "url": "https://madrigal.eiscat.se/",
+      "role": "Analyzed radar density, electron/ion temperatures, line-of-sight velocity; not full signed tensor or direct vector Poynting flux",
+      "publication_cadence_s": 60,
+      "status": "prior local original HDF5 products acquired and replayed, digest-bound receipt recovered; no raw bytes re-acquired in this cut"
+    },
+    {
+      "id": "image",
+      "url": "https://space.fmi.fi/image/",
+      "role": "Ground magnetic variations",
+      "publication_cadence_s": 10,
+      "status": "archive cited; event bytes not retrieved"
+    },
+    {
+      "id": "supermag",
+      "url": "https://supermag.jhuapl.edu/",
+      "role": "Ground magnetic variations, spatial support",
+      "publication_cadence_s": 60,
+      "status": "archive cited; event bytes not retrieved"
+    },
+    {
+      "id": "dscovr",
+      "url": "https://omniweb.gsfc.nasa.gov/ftpbrowser/dscovr_merged.html",
+      "role": "Upstream solar wind; separate propagation and boundary map needed",
+      "status": "archive cited; event bytes not retrieved"
+    },
+    {
+      "id": "omni",
+      "url": "https://omniweb.gsfc.nasa.gov/html/ow_data.html",
+      "role": "Bow-shock-shifted solar-wind plasma and field; not actual incoming tube wave",
+      "publication_cadence_s": 60,
+      "status": "catalog verified; event bytes not retrieved"
+    }
+  ],
+  "existing_receipts": [
+    {
+      "id": "lin",
+      "blob": "59da4f2401858e3a08057a47d8a33fd6b4bdee14",
+      "role": "Simulated integrated diagnostics and component-product keogram; not observed event"
+    },
+    {
+      "id": "auslamp",
+      "blob": "9dd2a7c4375ed689fffa8a857b1df6b8f52d6c02",
+      "role": "Separate Queensland MT transfer, 41 sites, not colocated with polar event; unloaded impedance not loaded boundary"
+    }
+  ],
+  "unpaid": [
+    "remaining co-indexed upstream and ground observations, exact event subset and uncertainty/calibration; prior radar raw-product replay already exists",
+    "joint geometry/propagation map",
+    "vector electromagnetic flux and covariance observation operators",
+    "signed material tensor and its uncertainty",
+    "physical terminal loaded comparison",
+    "independently measured control cost",
+    "complete restored work ledger"
+  ],
+  "physical_admission": false,
+  "prior_radar_replay": {
+    "receipt": "Artifacts/smith-filsinger/solar_population_energy_radar_replay_receipt_20261126.json",
+    "blob": "7008e9ffde457f3148e351d12564ecec0fa7301c",
+    "products": {
+      "6300": {
+        "sha256": "a6a52500c3937f9beed9aa5ce941c45d08fae652fbef3174cf964a1c45b95b25",
+        "total": 275508,
+        "context": 39936
+      },
+      "6301": {
+        "sha256": "eed18b6fd8f54b780446a370a6373fbbb250db5278b43cb67e7f1fab90090eb8",
+        "total": 301844,
+        "context": 44096
+      },
+      "6302": {
+        "sha256": "344c31d5db5d661d59ec2deb4a0d6867773c1dc064bb3dc236aaf3e2f50ae5ad",
+        "total": 2341,
+        "context": 0
+      },
+      "6400": {
+        "sha256": "d62180251bf74884910831c522ada43d9bec084d3f9ca6323f67c575ee05708d",
+        "total": 55931,
+        "context": 8112
+      }
+    },
+    "quality_accepted": 7452,
+    "region_rows": 3087,
+    "records": 208,
+    "pointwise_rank": 1,
+    "pointwise_nullity": 2,
+    "context": "02:30–06:00 UTC context, not all rows restricted to publication's 03:15–05:30 event",
+    "retarded_receipt": "Artifacts/smith-filsinger/solar_retarded_current_replay_20261126.json",
+    "retarded_blob": "a7c387e4526e6b6f38ca5ae14fe667a4489a3034",
+    "retarded_tensor_checks": 24696,
+    "scope": "prior executed observation/conditional prescribed-field replay; not a full source/loaded field witness"
+  },
+  "prior_material_model": {
+    "receipt": "Artifacts/smith-filsinger/solar_physical_model_replay_20261126.json",
+    "blob": "910aad4c61f10db2d56fd6462822576aef363d61",
+    "packet": "d771b81b3498e4cf9424325afe9e27f1c3f8125d0ba6c608c175cb62bd955fb6",
+    "rows": 3087,
+    "records": 208,
+    "scope": "IGRF/MSIS/IRI conditional model evaluated; not measured vector field or event-band response"
+  },
+  "prior_loaded_material_comparison": {
+    "receipt": "Artifacts/smith-filsinger/solar_material_exterior_weld_receipt_20261128.json",
+    "blob": "31a1b4fcc3fd80a40ba9c8be168763896395ca66",
+    "scope": "synthetic finite model, separate from radar packet; no physical source/cost join"
+  },
+  "event_ingress": {
+    "owner": "scripts/solar_earth_event_observation_join.py",
+    "omni_url": "https://cdaweb.gsfc.nasa.gov/pub/data/omni/high_res_omni/monthly_1min/omni_min201712.asc",
+    "image_url": "https://space.fmi.fi/image/www/data_download.php?starttime=2017121802&length=240&format=text&sample_rate=10&stations=LYR_HOR_BJN_SOR",
+    "status": "monthly OMNI exceeds web fetch size; direct download failed; HAPI/CGI and IMAGE inaccessible; existing local ingress unrun",
+    "expected_event_minutes": 135,
+    "expected_image_timestamps_per_station": 810,
+    "scope": "clock overlap only, not physical source or directional inference"
+  },
+  "physical_boundary_decision": "Artifacts/smith-filsinger/solar_earth_physical_boundary_decision_20261201.json",
+  "independent_passive_field_observations": {
+    "status": "PUBLISHED_SIMULTANEOUS_PASSIVE_FIELD_OBSERVATIONS",
+    "source": {
+      "authors": "Hartinger, Shih, Lucas, Murphy, Kelbert, Baker, Rigler, Bedrosian (2020)",
+      "doi": "10.1029/2020GL089441",
+      "url": "https://pubs.usgs.gov/publication/70215191",
+      "sections": "2 and 3, Figures 3 and 4",
+      "scope": "Reported direct measured ULF perturbation amplitudes, not reprocessed original arrays or statistical confidence bounds"
+    },
+    "cases": [
+      {
+        "date": "2011-10-24",
+        "reported_period_s_approx": 120,
+        "electric_amplitude_V_per_km": [
+          0.3,
+          0.4
+        ],
+        "electric_component": "north-south",
+        "magnetic_amplitude_nT": [
+          10,
+          15
+        ]
+      },
+      {
+        "date": "2012-07-15",
+        "reported_period_s_approx": 300,
+        "electric_amplitude_V_per_km": [
+          0.5,
+          1
+        ],
+        "magnetic_amplitude_nT_approx": 100
+      }
+    ],
+    "coordinated_case": {
+      "date": "2014-09-25",
+      "wave": "plasmaspheric virtual resonance",
+      "observations": "satellite, radar and ground; ten EMScope stations with direct simultaneous horizontal E and B; 1 s cadence; measured/modelled E kept separate",
+      "scope": "independent observational transport evidence, not December 2017 or loaded test"
+    },
+    "independent_data": {
+      "authors": "Simpson and Bahr",
+      "paper_doi": "10.1029/2019SW002432",
+      "dataset_doi": "10.5285/59d3c54d-8179-4904-8ee7-1a81564ed893",
+      "event": "2017-09-08",
+      "channels": [
+        "Hx",
+        "Hy",
+        "Hz",
+        "Ex",
+        "Ey"
+      ],
+      "site_count": 7,
+      "archive_status": "catalogue verified; DOI target inaccessible via web; catalogue Data link resolves to search interface, not bytes; no raw retrieval"
+    },
+    "followup": {
+      "doi": "10.1029/2024SW004046",
+      "scope": "Independent 2011-10-25 coordinated natural event, simultaneous multi-scale E/B perturbations; not the 2011-10-24 Hartinger event"
+    },
+    "measurement_limit": "Perturbation amplitudes alone do not identify signed normal E cross H, time-average work, background terms, aperture integral or terminal power. No physical source upper inferred. Existing joint gate unchanged; no operation, site selection or hardware prescription.",
+    "raw_replay": false,
+    "physical_admission": false
+  },
+  "long_duration_passive_evidence": {
+    "source": {
+      "doi": "10.1038/s41598-025-20474-z",
+      "authors": "Inceoglu and Loto’aniu",
+      "span": "1995-07-01 to 2025-05-10",
+      "detections": {
+        "radial": 27279,
+        "azimuthal": 26145,
+        "parallel": 31259
+      },
+      "window": "one hour with 30 minute overlap; persistent peaks may be counted repeatedly",
+      "scope": "reported GOES detection counts, not ground duty or independent events"
+    },
+    "independent_long_event": {
+      "doi": "10.1029/2007JA012660",
+      "scope": "published five consecutive days of narrowband Pc5 observations at geosynchronous orbit across successive spacecraft passages; not uninterrupted ground or terminal availability"
+    },
+    "ground_space": {
+      "doi": "10.1007/s11038-025-09562-2",
+      "scope": "reported event coherence in selected example; paper prose gives conflicting direction of occurrence contrast; no adoption of 92/74 percentages as duty or persistence"
+    },
+    "readout": {
+      "owner": "scripts/solar_earth_event_observation_join.py",
+      "scope": "complete-case signed increment covariance and sampled sign transition missingness bounds; not wave coherence, favorable state, flux, physical work or operational prescription",
+      "status": "SOURCE_WRITTEN_NO_RAW_REPLAY"
+    }
+  },
+  "satellite_poynting_evidence": {
+    "status": "PUBLISHED_DERIVED_OBSERVATIONS_CATALOG_PINNED_RAW_NOT_REPLAYED",
+    "dmsp": {
+      "authors": "Kilcommons, Knipp, Hairston, Coley",
+      "doi": "10.1029/2022JA030299",
+      "table": 2,
+      "statistical_northern_integrated_bin_mean_GW": {
+        "full": "31.9",
+        "single": "22.8",
+        "difference": "9.1",
+        "relative_single_deficit": "91/319",
+        "full_day": "11.3",
+        "single_day": "6.8"
+      },
+      "scope": "Nine spacecraft-years, binned magnetic-coordinate statistics mapped to approximately 110 km; not a contiguous time history, whole closed boundary, same-loaded receiver or physical upper cap. Rounded published table entries.",
+      "dataset_doi": "10.5281/zenodo.5829535",
+      "catalog": "https://zenodo.org/records/5829535",
+      "catalog_total": "46.5 GB",
+      "files": [
+        {
+          "name": "f15_2011_2013_pass_Sb_m_2021poynting.h5",
+          "md5": "eb877d34d4d6962f24c7a6d12f9c6ccd"
+        },
+        {
+          "name": "f16_2012_2014_pass_Sb_m_2021poynting.h5",
+          "md5": "1a43afa7ab1952ee4d8f6eba89f18877"
+        },
+        {
+          "name": "f18_2012_2014_pass_qweight_Sb_m_2021poynting.h5",
+          "md5": "1a2c97d06535fc5f844df6424cb45bb0"
+        }
+      ],
+      "upstream_software_doi": "10.5281/zenodo.5842038",
+      "upstream_software": "https://github.com/lkilcommons/esabin",
+      "scope_ingress": "Use upstream bin definition and quality weighting; crossing timestamps are approximate Julian dates, OMNI hourly context; do not join component arrays merely by row index or interpret bin counts as time duty. Catalogue MD5 only, raw bytes not retrieved."
+    },
+    "swarm": {
+      "authors": "Billett, McWilliams, Pakhotin, Burchill, Knudsen, Martin",
+      "doi": "10.1029/2022JA030573",
+      "resolution_comparison_Hz": [
+        16,
+        2
+      ],
+      "approx_years": 7,
+      "reported_underestimate_max_percent": 15,
+      "scope": "Published selected scale comparisons of derived perturbation flux; not universal error bar, not applied as correction to DMSP or other archive."
+    },
+    "boundary_theorem": {
+      "author": "A. D. Richmond",
+      "doi": "10.1029/2010JA015768",
+      "scope": "Quasistatic perturbation Poynting flux, side equipotential, bottom base of ionosphere; area-integrated equality to EM energy dissipation in specified volume, not pointwise nor arbitrary flux tube, and not available terminal work."
+    },
+    "new_owner": "scripts/solar_earth_observation_certificate.py",
+    "physical_terminal_upper": null,
+    "physical_admission": false,
+    "execution": "SOURCE_WRITTEN_NO_RAW_REPLAY"
+  },
+  "energy_partition_evidence": {
+    "status": "PUBLISHED_SIGNED_PARTITION_RECONCILED_NO_RAW_REPLAY",
+    "sources": [
+      {
+        "authors": "Yordanova et al.",
+        "doi": "10.1029/2006GL028617",
+        "publication_year": 2007,
+        "event": "2002-02-01 12:00–12:30 UTC",
+        "sections": "4, paragraphs 11–13 and Figure 4",
+        "unit": "mW/m^2",
+        "reported": {
+          "mapped_em_paragraph_11": "12",
+          "joule_estimate_paragraph_13": "3",
+          "mapped_em_from_threefold_comparison_paragraph_13": "9",
+          "particle_electron": "0.19",
+          "particle_ion": "0.15",
+          "F_region_input_estimate": "0.4"
+        },
+        "arithmetic_only": {
+          "paragraph_13_difference": "6",
+          "paragraph_11_minus_paragraph_13_heat": "9"
+        },
+        "scope": "Both approximate EM summaries preserved; not a certified [9,12] interval. Closest magnetic footprint separation about 400 km. Joule heat reconstructed using equivalent current, Hall-only assumption, no conductance gradients; unresolved small-scale variability. Net perturbation flux, not gross incident power. No measured terminal work."
+      },
+      {
+        "authors": "Tian et al.",
+        "doi": "10.1029/2024JA032644",
+        "publication_year": 2024,
+        "event": "1998-09-25",
+        "table": 1,
+        "unit": "mW/m^2 mapped to 100 km",
+        "sign": "positive earthward",
+        "upper": {
+          "em": "22.72",
+          "ion": "-2.35",
+          "electron": "-0.03",
+          "total": "20.34"
+        },
+        "lower": {
+          "em": "5.80",
+          "ion": "0.27",
+          "electron": "6.55",
+          "total": "12.62"
+        },
+        "arithmetic": {
+          "em_drop": "16.92",
+          "ion_gain": "2.62",
+          "electron_gain": "6.58",
+          "signed_unallocated": "7.72"
+        },
+        "scope": "Spatial-average quasi-conjunction, not simultaneous complete flux surface; side transport/storage and other terms unresolved; no positive terminal lower or finite cap.",
+        "catalogues": [
+          "https://cdaweb.gsfc.nasa.gov/data/polar/",
+          "https://cdaweb.gsfc.nasa.gov/data/fast/"
+        ]
+      },
+      {
+        "authors": "Ivarsen et al.",
+        "doi": "10.1029/2020JA028119",
+        "publication_year": 2020,
+        "scope": "Five years Swarm A observations; statistical reflection coefficient and Poynting flux; inferred Hall conductance role based on natural precipitation and model, not controlled material change or loaded useful work. Mode conversion and horizontal transport must be retained."
+      },
+      {
+        "authors": "Park et al.",
+        "doi": "10.1002/2016JA023527",
+        "publication_year": 2017,
+        "scope": "Reflection inference assumes coplanar waves and oxygen-ion plasma, may fail for other modes; signed amplitude coefficient not itself power fraction."
+      }
+    ],
+    "consumer": "scripts/solar_earth_joint_feasibility_gate.py",
+    "physical_useful_upper": null,
+    "physical_admission": false,
+    "execution": "SOURCE_WRITTEN_NO_RAW_REPLAY"
+  },
+  "natural_material_state_comparison": {
+    "status": "OBSERVATIONAL_ASSOCIATION_AND_MODEL_COUNTERFACTUAL_DISTINCT",
+    "studies": [
+      {
+        "authors": "Knipp et al.",
+        "doi": "10.1029/2021GL094781",
+        "year": 2021,
+        "source": "DMSP 2011–2014; nine satellite-years",
+        "location": "Figure 3 and discussion; co-sampled local summer conjugate bins",
+        "reported_GW": {
+          "north": "31",
+          "south": "24",
+          "difference": "7"
+        },
+        "arithmetic_from_rounded_values": {
+          "ratio_north_south": "31/24",
+          "relative_to_south": "7/24",
+          "relative_to_mean": "14/55"
+        },
+        "scope": "Published binned estimates over corresponding sampled regions in different local summers; not simultaneous complete boundary, fixed forcing or certified intervals. Solar illumination, geometry, FAC and sampling differ. Electric field and PF seasonal variation out of phase. Not a loaded terminal.",
+        "archives": [
+          "https://cdaweb.gsfc.nasa.gov/pub/data/dmsp/",
+          "https://spdf.gsfc.nasa.gov/pub/data/dmsp/"
+        ],
+        "material_effect": null
+      },
+      {
+        "authors": "Yu et al.",
+        "doi": "10.1029/2024JA032519",
+        "year": 2024,
+        "source": "DMSP F13 1998–2009, Kp<3",
+        "scope": "Quiet-time north/south and seasonal association; orbit sampling, geometry and different illumination remain. Up/down conditional averages combined by authors; not a synchronized integrated boundary or controlled material effect."
+      },
+      {
+        "authors": "Oliveira and Zesta",
+        "doi": "10.1029/2024JA032486",
+        "year": 2024,
+        "storm_count": 427,
+        "scope": "OMNI-indexed storm statistics show reversal of hemispheric PF preference in different IMF By strata; broad average does not identify material-state cause. Particle precipitation comparison limited by missing conjugate coverage."
+      },
+      {
+        "authors": "Hong et al.",
+        "doi": "10.1029/2026JA035392",
+        "year": 2026,
+        "event": "2021-12-04",
+        "source": "GITM/SWMF sequential directional coupling, paired eclipse/no-eclipse simulations; observed TEC comparison",
+        "reported_model_diagnostics": {
+          "maximum_pedersen_reduction_percent": 29,
+          "maximum_hall_reduction_percent": 32,
+          "reported_southern_CPCP_kV": [
+            "46",
+            "66"
+          ],
+          "reported_peak_southern_FAC_reduction_percent": 20
+        },
+        "scope": "Model contrasts only; TEC observation supports qualitative response, substorms and day-to-day variability confound observational contrast. No simultaneous measurement of conductance and terminal work, no total energy partition or control cost. No extrapolation or operation parameters.",
+        "archive": "https://doi.org/10.5281/zenodo.15871438",
+        "raw_replay": false
+      }
+    ],
+    "reported_association_GW": "7",
+    "material_only_contrast_GW": [
+      null,
+      null
+    ],
+    "physical_terminal_work_bounds": [
+      null,
+      null
+    ],
+    "physical_admission": false,
+    "execution": "SOURCE_WRITTEN_NO_RAW_REPLAY"
+  },
+  "neutral_wind_multiscale_partition": {
+    "status": "REPORTED_CLIMATOLOGY_AND_SIGNED_MULTISCALE_OBSERVATIONS",
+    "studies": [
+      {
+        "authors": "Zhan et al.",
+        "doi": "10.1029/2021JA029719",
+        "published": "2021-11-14",
+        "observation_years": [
+          2010,
+          2019
+        ],
+        "support": "PFISR 90–130 km, evening sector moderate geomagnetic activity, all solar activity levels; Fig. 2 / section 3",
+        "unit": "mW/m^2",
+        "reported_enhancements": {
+          "summer": {
+            "stationary_neutral_proxy": "2.18",
+            "joule": "1.98",
+            "em": "1.85"
+          },
+          "fall": {
+            "stationary_neutral_proxy": "3.86",
+            "joule": "3.27",
+            "em": "3.40"
+          },
+          "spring": {
+            "stationary_neutral_proxy": "4.45",
+            "joule": "3.87",
+            "em": "4.21"
+          },
+          "winter": {
+            "stationary_neutral_proxy": "4.97",
+            "joule": "4.28",
+            "em": "4.45"
+          }
+        },
+        "winter_summer_em_ratio": "89/37",
+        "scope": "Separate climatological median enhancements; do not subtract peaks to infer mechanical work, integrate over a clock or infer confidence bounds. Conductivity uses radar and NRLMSISE-00; Bayesian velocities assume spatial uniformity. 130–150 km additional 27–38% conductance (not heat fraction). Quiet conditions can show negative mechanical energy transfer, with neutral kinetic work contributing to heating. No terminal measurement.",
+        "processed_doi": "10.5281/zenodo.3885547",
+        "raw_archive": "https://isr.sri.com/madrigal",
+        "retrieval": "DOI and Zenodo record inaccessible; publication data statement verified"
+      },
+      {
+        "authors": "Zhan et al.",
+        "doi": "10.1029/2021JA029371",
+        "scope": "Fall 2015, active conditions neutral winds can reduce heating by 25% or more relative to stationary-neutral proxy; not universal uncertainty correction.",
+        "processed_doi": "10.5281/zenodo.4627540",
+        "retrieval": "Zenodo record inaccessible"
+      },
+      {
+        "authors": "Billett et al.",
+        "doi": "10.1029/2023GL103733",
+        "year": 2023,
+        "scope": "Three Swarm/SuperDARN/AMPERE conjunctions, residual electric field multiplied by total perturbation magnetic field; small/mesoscale contribution up to about half in studied events. Opposing signed terms during about 40 s make total closer to zero. Storm-case static and residual each reach approximately 70 mW/m², not guaranteed simultaneous peaks. No universal scale correction or complete loaded boundary. Arbitrary filter not orthogonal projection.",
+        "data_sources": [
+          "https://swarm-diss.eo.esa.int",
+          "https://superdarn.ca/data-products",
+          "http://ampere.jhuapl.edu/"
+        ]
+      }
+    ],
+    "terminal_work_bounds": [
+      null,
+      null
+    ],
+    "physical_admission": false,
+    "raw_replay": false
+  }
+}

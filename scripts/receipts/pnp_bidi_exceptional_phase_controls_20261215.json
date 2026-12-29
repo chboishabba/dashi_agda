@@ -1,0 +1,172 @@
+{
+  "T": {
+    "queries": 500,
+    "assignments": 101662,
+    "witness": 169,
+    "refused": 331,
+    "leaves": 2406,
+    "matchingRefusals": 3,
+    "tamper": 1,
+    "sourceQueries": 600,
+    "sourceSubsets": 481888,
+    "globalChecks": 443,
+    "returned": 430,
+    "caps": 200
+  },
+  "regression": {
+    "T": {
+      "factorQueries": 600,
+      "assignments": 223970,
+      "factorWitness": 264,
+      "factorRefused": 336,
+      "blossoms": 3150,
+      "sourceQueries": 900,
+      "sourceSubsets": 1050400,
+      "sourceWitness": 154,
+      "sourceRefused": 696,
+      "sourceUnknown": 50,
+      "sourceMatchingRefused": 0,
+      "tamper": 1,
+      "caps": 300
+    },
+    "strict": {
+      "status": "REFUSED",
+      "barrier": [],
+      "T": {
+        "work": 253,
+        "augments": 14,
+        "blossoms": 8,
+        "exposureQueries": 6
+      },
+      "vertices": 6,
+      "edges": 6
+    }
+  },
+  "actual": [
+    {
+      "tag": "root",
+      "status": "UNKNOWN",
+      "reason": "exception cap",
+      "T": {
+        "chartWork": 6528,
+        "matching": {
+          "work": 0,
+          "exceptional": 576,
+          "leaves": 0,
+          "unitRefusals": 0,
+          "matchingRefusals": 0,
+          "matchingWork": 0
+        },
+        "phases": 576,
+        "factors": 192
+      }
+    },
+    {
+      "tag": "L16",
+      "status": "UNKNOWN",
+      "reason": "exception cap",
+      "T": {
+        "chartWork": 4752,
+        "matching": {
+          "work": 0,
+          "exceptional": 265,
+          "leaves": 0,
+          "unitRefusals": 0,
+          "matchingRefusals": 0,
+          "matchingWork": 0
+        },
+        "phases": 281,
+        "factors": 141
+      }
+    },
+    {
+      "tag": "R16",
+      "status": "UNKNOWN",
+      "reason": "exception cap",
+      "T": {
+        "chartWork": 4644,
+        "matching": {
+          "work": 0,
+          "exceptional": 255,
+          "leaves": 0,
+          "unitRefusals": 0,
+          "matchingRefusals": 0,
+          "matchingWork": 0
+        },
+        "phases": 271,
+        "factors": 140
+      }
+    },
+    {
+      "tag": "known32",
+      "status": "UNKNOWN",
+      "reason": "exception cap",
+      "T": {
+        "chartWork": 3228,
+        "matching": {
+          "work": 0,
+          "exceptional": 118,
+          "leaves": 0,
+          "unitRefusals": 0,
+          "matchingRefusals": 0,
+          "matchingWork": 0
+        },
+        "phases": 150,
+        "factors": 89
+      }
+    },
+    {
+      "tag": "known40",
+      "status": "WITNESS",
+      "T": {
+        "chartWork": 4074,
+        "matching": {
+          "work": 206,
+          "exceptional": 0,
+          "leaves": 1,
+          "unitRefusals": 0,
+          "matchingRefusals": 0,
+          "matchingWork": 103
+        },
+        "phases": 102,
+        "factors": 0
+      }
+    },
+    {
+      "tag": "known44",
+      "status": "WITNESS",
+      "T": {
+        "chartWork": 3094,
+        "matching": {
+          "work": 164,
+          "exceptional": 0,
+          "leaves": 1,
+          "unitRefusals": 0,
+          "matchingRefusals": 0,
+          "matchingWork": 82
+        },
+        "phases": 81,
+        "factors": 0
+      }
+    },
+    {
+      "tag": "known48",
+      "status": "WITNESS",
+      "T": {
+        "chartWork": 2380,
+        "matching": {
+          "work": 130,
+          "exceptional": 0,
+          "leaves": 1,
+          "unitRefusals": 0,
+          "matchingRefusals": 0,
+          "matchingWork": 65
+        },
+        "phases": 64,
+        "factors": 0
+      }
+    }
+  ],
+  "seed": 370,
+  "fingerprint": 2953556593
+}

@@ -1,10 +1,10 @@
 module DASHI.Biology.EducationCorpusSourceRegistry where
 
-open import Agda.Builtin.Bool using (Bool; true)
+open import Agda.Builtin.Bool using (Bool; true; false)
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import Agda.Builtin.List using (List; []; _∷_)
 open import Agda.Builtin.Nat using (Nat)
-open import Agda.Builtin.String using (String)
+open import Agda.Builtin.String using (String; primStringEquality)
 
 ------------------------------------------------------------------------
 -- Source-bound registry for the education-paper corpus.
@@ -256,3 +256,115 @@ canonicalEducationCorpusSourceRegistry =
     true refl
     true refl
     "Nine source-bound papers/items are retained with title, author, DOI-or-explicit-no-DOI, venue and boundary metadata. Paper claims, cross-paper inferences, and DASHI extensions remain distinct promotion levels."
+------------------------------------------------------------------------
+-- Publication-version index, 2026-12-04. Stable fibre identity is NOT
+-- bibliographic version identity. Historical derivations retain their
+-- original conference/draft anchor. Attribution: Johl Brown / DASHI
+-- for this registry reconciliation, not authorship of the source papers.
+------------------------------------------------------------------------
+
+humourFrameworkPublishedPaper : PaperReference
+humourFrameworkPublishedPaper =
+  mkPaperReference
+    "online-humour-engagement-framework-2026-olj-5276"
+    "Key Considerations for Incorporating Humour as a Strategy to Support Student Online Learning and Engagement in Higher Education: An Emerging Framework"
+    ("Anja Pabel" ∷ "Alice Brown" ∷ "Josephine Pryce" ∷ [])
+    "10.24059/olj.v30i4.5276"
+    "Online Learning"
+    2026
+    "30(4)"
+    "e5276"
+    "Literature-informed conceptual framework with seven considerations; Table 2 pp. 9-10; iterative methodology Figure 1 p. 7; future research pp. 15-17."
+    "No primary human-participant data or formal framework test; informal dissemination feedback is not empirical validation. Student co-research and inclusive design are future research, not completed outcomes."
+    true refl
+
+humourFrameworkRelatedCairnsPaper : PaperReference
+humourFrameworkRelatedCairnsPaper =
+  mkPaperReference
+    "online-humour-student-success-cairns-2025-07a"
+    "Considerations for integrating humour to support student engagement in online higher education learning environments: An emerging initiative"
+    ("Anja Pabel" ∷ "Alice Brown" ∷ "Josephine Pryce" ∷ [])
+    "no DOI listed"
+    "Student Success Conference, Cairns"
+    2025
+    "emerging initiative 07A"
+    "conference contribution"
+    "Related earlier dissemination of a literature-informed online humour framework."
+    "Related work, not a distinct empirical validation or a demonstrated exact manuscript-version identity."
+    true refl
+
+humourPublishedURL : String
+humourPublishedURL =
+  "https://olj.onlinelearningconsortium.org/index.php/olj/article/view/5276"
+
+humourPublishedFullTextURL : String
+humourPublishedFullTextURL =
+  "https://researchonline.jcu.edu.au/94973/1/94973.pdf"
+
+humourRelatedCairnsURL : String
+humourRelatedCairnsURL =
+  "https://unistars.org/papers/STUDENTSUCCESS2025/07A.pdf"
+
+humourFrameworkVersions : List PaperReference
+humourFrameworkVersions =
+  humourFrameworkPaper ∷ humourFrameworkPublishedPaper ∷ []
+
+-- The supplied draft is retained as a historical content basis rather
+-- than inventing a public bibliographic identity or claiming byte equality.
+humourDraftProvenance : String
+humourDraftProvenance =
+  "Supplied manuscript/draft underlies the historical seven-consideration encoding; exact manuscript-to-publication text identity is not asserted."
+
+paperPublicationVersions : PaperReference → List PaperReference
+paperPublicationVersions p with primStringEquality (paperKey p) (paperKey humourFrameworkPaper) | primStringEquality (paperKey p) (paperKey humourFrameworkPublishedPaper)
+... | true | _ = humourFrameworkVersions
+... | false | true = humourFrameworkVersions
+... | false | false = p ∷ []
+
+-- Reverse resolution is defined on registered keys, not inferred from
+-- similarity of arbitrary paper titles or from a common author list.
+paperFibreAnchor : PaperReference → PaperReference
+paperFibreAnchor p with primStringEquality (paperKey p) (paperKey humourFrameworkPublishedPaper)
+... | true = humourFrameworkPaper
+... | false = p
+
+appendPublications : List PaperReference → List PaperReference → List PaperReference
+appendPublications [] ys = ys
+appendPublications (x ∷ xs) ys = x ∷ appendPublications xs ys
+
+expandPublicationVersions : List PaperReference → List PaperReference
+expandPublicationVersions [] = []
+expandPublicationVersions (x ∷ xs) =
+  appendPublications (paperPublicationVersions x) (expandPublicationVersions xs)
+
+canonicalEducationCorpusPublicationIndex : List PaperReference
+canonicalEducationCorpusPublicationIndex =
+  expandPublicationVersions canonicalEducationCorpusPapers
+
+humourPublishedDOIExact :
+  paperDOI humourFrameworkPublishedPaper ≡ "10.24059/olj.v30i4.5276"
+humourPublishedDOIExact = refl
+
+humourHistoricalVersionResolution :
+  paperPublicationVersions humourFrameworkPaper ≡ humourFrameworkVersions
+humourHistoricalVersionResolution = refl
+
+humourIndependentFormalisationCredit : String
+humourIndependentFormalisationCredit =
+  "Johl Brown / DASHI: independent Corpus Loom, cross-paper synthesis, source-version reconciliation and formal extensions; original humour scholarship credited to Pabel, Brown and Pryce."
+
+
+-- Discovery index includes the separately marked related conference item;
+-- canonical fibre-version coverage excludes it pending exact lineage review.
+canonicalEducationCorpusBibliographicIndex : List PaperReference
+canonicalEducationCorpusBibliographicIndex =
+  appendPublications canonicalEducationCorpusPublicationIndex
+    (humourFrameworkRelatedCairnsPaper ∷ [])
+
+humourPublishedVersionResolution :
+  paperPublicationVersions humourFrameworkPublishedPaper ≡ humourFrameworkVersions
+humourPublishedVersionResolution = refl
+
+humourPublishedReverseAnchor :
+  paperFibreAnchor humourFrameworkPublishedPaper ≡ humourFrameworkPaper
+humourPublishedReverseAnchor = refl

@@ -1,3 +1,79 @@
+# 2026-11-29 YM historical-R migration automation
+
+- Tightened static import analysis to follow only public transitive exports,
+  collect recursive public-exported names, recognize actual underscore-delimited
+  Agda operators, and classify pure import-only umbrellas without false hidden
+  context hazards.
+- Added checkpointed static-safe import removal, explicit current-source orphan
+  reporting, and a recoverable deletion verification gate. The graph now reports
+  654 historical import edges, one genuine unused-import context blocker, and
+  342 source-orphan candidates rather than conflating these with missing proofs.
+- Added per-target timeout handling to the virtual-environment LSP preflight;
+  broad LSP checks are explicit and cannot stall the default migration run.
+- Focused migration tests pass 52/52. No Agda kernel check was invoked in this
+  static automation tranche.
+- Added the cached repository-wide symbol-owner index. It separates 229 unique
+  same-name owner candidates from 606 ambiguous matches and 992 names with no
+  canonical same-name owner; generated/cache shadow trees are excluded. Two of
+  the unique candidates have identical normalized declaration blocks. It still
+  never writes mappings from name similarity alone.
+- Added the checkpointed consensus-rewrite loop. It baseline-checks complete
+  unique-owner substitutions, rewrites one import at a time, reruns the LSP,
+  and rolls back failures. Twelve substitutions passed, including three whose
+  unchanged external diagnostics were preserved; no candidate remains in the
+  current symbol index.
+- Ran a fresh bounded LSP sweep over 227 consumers: 63 clean and 164 queued
+  diagnostics. Source-location validation classified all 164 as stale-index
+  evidence, leaving zero actionable repair edits.
+- Fixed Python 3.13 timeout-byte handling in `round_context_probe.py`; worker 2
+  then ran both exact remaining probes with Agda 2.9. H3 reached a parse error
+  and Real-B reached an unsafe-import boundary. Both receipts were merged
+  without applying removals.
+- The lifecycle now consumes those failure classes as external proof-cone
+  states, so they remain verification blockers without being counted as
+  migration repair work.
+- Reconciliation now places all seven failed worker receipts in the external
+  proof-cone queue; mechanical-repair queue count is zero.
+- Added the shared-bundle owner scan; all four unresolved structural
+  declarations have `no-current-owner` evidence, so recipient assignment is
+  correctly left gated.
+
+# 2026-10-29 RH/Feynman TOE normalization
+
+# 2026-11-23 Semantic naming migration
+
+- Introduced `config/semantic-name-registry.json` and
+  `scripts/semantic_round_rename.py` for explicit, provenance-preserving
+  semantic renames.
+- Renamed the Wilson WEXT/mixed-log/continuum/source-first covariance owner
+  modules and updated their Agda import consumers. The pilot checker reports
+  zero stale references.
+- A blind Round-number deletion is rejected: the current tree has genuine
+  same-stem historical collisions, so each remaining family needs a curated
+  semantic owner name.
+
+- Reused the current Agda RH three-route max-cut as the golden frontier.
+  Added one non-versioned Unified facade and wired it through `Unifier` and
+  `EverythingTOESymmetryResolved369`. A1 carrier/curvature/compensation,
+  the A2 strict scalar payment, and Route-B eventual signed-fifth
+  nonnegativity remain open. The older pole-quotient Off/Gamma allowance
+  compiler remains reusable. The determinant/window-Schur lane remains
+  diagnostic and non-terminal. RH remains unproved.
+
+- Reused the existing Feynman/TSFV derivation and experimental-source owners.
+  `Unified.Physics` now exposes their exact non-promotion boundary through
+  `Unifier` and the TOE root. The architecture is compatible with the
+  Feynman layer and the structural nonseparable action is derived. Justified
+  history realization and action/phase calibration remain open. TSFV does not
+  currently derive the Feynman propagator. The finite-path experiments do not
+  validate TSFV. Stationarity is not promoted to minimum or metric-shortest
+  path.
+
+- `dashi_lean4` mirrors the golden residual-budget/allowance grammar and the
+  Feynman non-promotion status under `AgdaMirror`. Lean does not own route
+  authority. No ESD surface changed. No new Fleet formal-gap identity was
+  asserted.
+
 # 2026-07-17 NS target interaction-closure instrumentation
 
 - Paused further production runs to freeze evidence authority and comparison
@@ -5558,3 +5634,24 @@
   requiring positive integrated nonlinear input.  It can also choose a
   dominant output carrier by requested modal-activity coverage rather than a
   fixed low-coverage count.  N16 static and one-step staged CPU smokes pass.
+# 2026-11-23 — Repository-wide semantic naming inventory
+
+After the Wilson pilot, audited live Agda and sibling Lean paths for remaining
+round-style module names. Found 3,388 Agda and 90 Lean candidates, concentrated
+in Physics/NSBControl but also present in Moonshine, Culture, Education,
+Biology, Analysis, Governance, and Integration. Added
+`Docs/SemanticNamingInventory20261123.md`; the next implementation batch will
+use a curated non-YM family registry rather than unsafe global number stripping.
+# 2026-11-23 — Bishop/Machin semantic naming batch
+
+Applied the bounded non-YM Bishop/Machin Route-B batch through the explicit
+semantic registry. Renamed active Agda module and declaration surfaces across
+Moonshine, Interop, Analysis, Foundations, Geometry, and the Bishop source
+cutset consumers. The registry checker reports zero stale references. Lean
+mirrors remain for the next language-aware batch; no full typecheck was run.
+# 2026-11-23 — Lean Bishop/Machin mirror naming batch
+
+Extended `semantic_round_rename.py` so module moves run in the owning Agda or
+Lean worktree, then migrated the Bishop/Machin Integration mirror in
+`dashi_lean4`. The combined registry check reports zero stale references. The
+tool now excludes imported Lean staging trees from active scans.

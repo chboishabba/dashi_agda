@@ -1,0 +1,47 @@
+{
+  "donor": "e1ea23bf6a77fe190ee73514421f1610fc9f8481",
+  "stats": {
+    "cases": 1109,
+    "primal": 134,
+    "dual": 975,
+    "guards": 33135,
+    "projectionCoefficients": 6432,
+    "dualFixedCoefficients": 7800,
+    "orderChecks": 237146,
+    "maxBracketBits": 8
+  },
+  "controls": {
+    "wrongProjection": true,
+    "negativeWeight": true,
+    "unsafeScale": true,
+    "nonpositiveScale": true
+  },
+  "inventory": [
+    {
+      "name": "Fixtures",
+      "cases": 25,
+      "inside": 10
+    },
+    {
+      "name": "Origin",
+      "cases": 1,
+      "inside": 1
+    },
+    {
+      "name": "Unit",
+      "cases": 121,
+      "inside": 1
+    },
+    {
+      "name": "RootShell",
+      "cases": 961,
+      "inside": 121
+    },
+    {
+      "name": "Shifted",
+      "cases": 1,
+      "inside": 1
+    }
+  ],
+  "scope": "exact JS replay of native checker premises and source generation; Agda kernel not executed"
+}

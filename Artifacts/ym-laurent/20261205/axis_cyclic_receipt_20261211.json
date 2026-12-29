@@ -1,0 +1,156 @@
+{
+  "schema": "ym-actual-axis-cyclic-receipt/v1",
+  "date": "2026-12-11",
+  "entry": "b836f42c69a118c16f51b354cca0d14ea2aa0013",
+  "source": {
+    "path": "Artifacts/ym-laurent/20261205/vertices.json",
+    "blob": "01c11bcb571ef8eafc67dbe66e641279304fee28",
+    "previously_recorded_sha256": "bfd4e182f2b923b9b371454cea36f0b988ddffff8e038eac0f0807136bc36eb3"
+  },
+  "checker": {
+    "path": "scripts/check_ym_actual_grid_axis_cyclic.mjs",
+    "blob": "17150c2ebe5647cb3528e9d5b558588ee6179c97",
+    "commit": "1cc8846ed14bbfa9f41d893de6006173b85bc77f"
+  },
+  "driver": {
+    "path": "scripts/run_ym_axis_cyclic_shards.mjs",
+    "blob": "5267595148ca35f3c2a8b9308bf8abc3d50fe594",
+    "commit": "039aded4f1cfa06ee5d80d65b46a9e213445006a",
+    "pure_helper_selftest": 154,
+    "native_node_cli_executed": false
+  },
+  "local_reference": {
+    "name": "check_ym_shell_axis_cyclic.py",
+    "exact_ring_comparisons": 3,
+    "numerical_noncommuting_signed_loop_comparisons": 15,
+    "max_error": 4.440911272258937e-16,
+    "scope": "local Python reference, not source-pinned full grid"
+  },
+  "directM6": {
+    "base_runner_blob": "3a755f20837e6c3a5806e7dc814e9eff797c2be0",
+    "execution_variant": "M6 rational 53-bit sqrt(3)/2 bracket and doubled evalp arithmetic radius; connector isolate",
+    "M": 6,
+    "representatives": 656,
+    "covered": 1296,
+    "center": -0.22987577856877148,
+    "radius": 0.0000027385495087890236,
+    "max_node_radius": 0.0000041532312183765195,
+    "sum_units": "-60299478729766877423195257675733981456561076978131466641552620511693919660152333991803079843253882465269541033926521709488946738315399608915310627852307690486472113246914967969128455492045344148925462433608960530729994722491176442577972398107824222571018016203693723688009155486500660343631096245493063676703998650689442021376",
+    "radius_units": "718358014418838209860020124052515377427250711469390181147768785960387308141671092036841651233160478875685812316775587144895899273868592113648225326406125374815378010127512708123668970516040603551573856304693174640605351385043564039389143640332071650154412238202288846167799469108903902648625168288455316562881968689119232",
+    "unit": "2^-1074",
+    "infinite_volume_sign": false
+  },
+  "finiteSlices": {
+    "M": 48,
+    "checker_blob": "64a07aba7578066e052c5b625973a72ca753516e",
+    "commit": "2dcfb7af9837589357e51df7e3136b043da372d1",
+    "rows": [
+      {
+        "fixed": [
+          0,
+          0,
+          0
+        ],
+        "direct": 0.3946298009316706,
+        "directRadius": 0.000001363381185909069,
+        "cyclic": 0.3946298009316708,
+        "cyclicRadius": 0.0007478775279472135,
+        "initialCyclicRadius": 12681543.628455142
+      },
+      {
+        "fixed": [
+          24,
+          12,
+          8
+        ],
+        "direct": 0.11177132365326647,
+        "directRadius": 0.00000271899018642625,
+        "cyclic": 0.11177132365326486,
+        "cyclicRadius": 0.0013913357861303863,
+        "initialCyclicRadius": 44068042.849065386
+      },
+      {
+        "fixed": [
+          7,
+          11,
+          19
+        ],
+        "direct": -0.17808726340701575,
+        "directRadius": 0.0000033722094899312667,
+        "cyclic": -0.1780872634070203,
+        "cyclicRadius": 0.005125977090502702,
+        "initialCyclicRadius": 434680120.84283453
+      }
+    ]
+  },
+  "infiniteSlices": {
+    "M": 48,
+    "checker_blob": "72ad76469503ed3b5c5b8ac292a5af7434269992",
+    "commit": "3d10071806b3cd59ef85442e0faffb8af1668979",
+    "depth": 4,
+    "rows": [
+      {
+        "fixed": [
+          0,
+          0,
+          0
+        ],
+        "center": 0.39462980093167077,
+        "radius": 0.0003330536413937827,
+        "tailRadius": 1.1420656019943496e-9,
+        "b0": 3.0696280725582873e-10
+      },
+      {
+        "fixed": [
+          24,
+          12,
+          8
+        ],
+        "center": 0.11177132365326492,
+        "radius": 0.000588335643256543,
+        "tailRadius": 7.09531016019071e-10,
+        "b0": 1.252210101584433e-10
+      },
+      {
+        "fixed": [
+          7,
+          11,
+          19
+        ],
+        "center": -0.17808726340702052,
+        "radius": 0.0017211958900090903,
+        "tailRadius": 2.675571991427835e-9,
+        "b0": 1.1993134173244608e-10
+      }
+    ]
+  },
+  "actualPartialShard": {
+    "M": 48,
+    "depth": 4,
+    "lo": 0,
+    "hi": 2,
+    "next": 2,
+    "representatives": 2,
+    "covered": 3,
+    "sum_units": "239937034912310202530772266572808997719793857347608667444271226156467419254807105740270870930048299319488352179808591243712183795639069728578034114672223734249003604362246292833597089399863526877927838229441487064154411962054219740910358946929774641654723543273705347487916591222662064277594204066409335861199214252597968896",
+    "radius_units": "219165529748586187923857690613122429285045505112126076518159019083880333435124561746004338995460526684328334049326820704290617197912309914101558796581908261530997795293573797888239255792578121603872999228519053054049066808279311996071353633936643793891908449534654542387519240330990025211151192190357376569066731792760832",
+    "maxRadius": 0.0003748839743099795,
+    "maxTail": 1.4291943885172459e-9,
+    "unit": "2^-1074"
+  },
+  "full_scope": {
+    "transverse_grid_mass": 110592,
+    "representatives": 55300,
+    "source_pinned_winding_upper": "3573/1000000",
+    "complete": false,
+    "first_shell_infinite_sign": false,
+    "common_running_coefficient": false,
+    "L5": false
+  },
+  "caveats": [
+    "Actual connector-isolate source retrieval checked git blob, not independently recomputed SHA256 in isolate; native runner checks both.",
+    "Initial three-slice combined infinite-axis trial timed out; split tests completed.",
+    "Directed arithmetic under existing binary64 norm/error model; no independent interval implementation or kernel acceptance.",
+    "Only sampled axial tails, not uniform arithmetic radius or wall-clock benchmark. Node filesystem resume path source-written, pure merge helpers tested in isolate. No CI, master mutation, or physical gap."
+  ]
+}

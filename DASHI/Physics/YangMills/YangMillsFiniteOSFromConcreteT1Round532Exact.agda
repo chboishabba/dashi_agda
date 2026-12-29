@@ -25,6 +25,8 @@ import DASHI.Physics.YangMills.YangMillsClayPinnedPhysicalCarriersExact as Physi
 open import Agda.Builtin.Nat using (Nat)
 open import DASHI.Foundations.RealAnalysisAxioms using (ℝ)
 import DASHI.Physics.YangMills.YangMillsClayPublishedFiniteOSSourceRound462Exact as R462
+import DASHI.Physics.YangMills.BalabanCylinderLimitActionInvariantExact as ActionLimit
+import DASHI.Physics.YangMills.YangMillsFinitePhysicalMeasureLimitExact as Limit
 import DASHI.Physics.YangMills.YangMillsClayPinnedCMP119BosonicOS3SourceExact as Bosonic
 import DASHI.Physics.YangMills.YangMillsClayPinnedCMP119OS05CanonicalLimitExact as OS05
 import DASHI.Physics.YangMills.BalabanRealSequenceLimitByVanishingErrorExact as Seq
@@ -71,6 +73,14 @@ record FiniteOSCompletion
         limitLaws quotient division endpoint)
     : Set₂ where
   field
+    -- T1's exact lattice symmetry is retained, but the full continuum
+    -- action needs its actual vanishing cutoff defect on the SAME family.
+    euclideanLimit :
+      ∀ group →
+      ActionLimit.RealCylinderActionLimitInputs limitLaws
+        (Limit.asCylinderLimitData (Endpoint.family endpoint group))
+        EuclideanAction
+
     bosonic :
       ∀ group →
       Bosonic.LiteralCMP119BosonicPermutationSymmetry
@@ -119,7 +129,7 @@ compilePublishedFiniteOSSource
   ; R462.PublishedFiniteOSSource.observableAlgebra =
       T1.observableAlgebra t1
   ; R462.PublishedFiniteOSSource.euclidean =
-      T1.euclidean t1
+      euclideanLimit completion
   ; R462.PublishedFiniteOSSource.bosonic =
       bosonic completion
   ; R462.PublishedFiniteOSSource.wilsonRP =
@@ -135,17 +145,16 @@ compilePublishedFiniteOSSource
 round532FiniteOSFromT1CompilerLevel : ProofLevel
 round532FiniteOSFromT1CompilerLevel = machineChecked
 
--- Euclidean and Wilson-RP applicability are no longer independently selected
--- once the concrete T1 source has been chosen.
+-- The source FAMILY and finite Wilson RP are not reselected. Full-action
+-- restoration is additional to T1's lattice-preserving symmetry.
 round532IndependentEuclideanApplicationRequired : Agda.Builtin.Bool.Bool
-round532IndependentEuclideanApplicationRequired = Agda.Builtin.Bool.false
+round532IndependentEuclideanApplicationRequired = Agda.Builtin.Bool.true
 
 round532IndependentWilsonRPApplicationRequired : Agda.Builtin.Bool.Bool
 round532IndependentWilsonRPApplicationRequired = Agda.Builtin.Bool.false
 
--- The only finite-OS source applicability not already owned by T1 is bosonic
--- permutation applicability.  OS0/5 and OS4 are supplied by their existing
--- quantitative/B source lanes.
+-- Bosonic permutation applicability and full continuum-action restoration
+-- are selected on the same T1 family. OS0/5 and OS4 retain their owners.
 literalRound532BosonicSameFamilyAttachmentLevel : ProofLevel
 literalRound532BosonicSameFamilyAttachmentLevel =
   Bosonic.literalCMP119BosonicObservableAttachmentLevel

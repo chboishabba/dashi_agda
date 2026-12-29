@@ -1,0 +1,176 @@
+{
+  "checker": "24b1022cfaafb6b6f971250a5b6a8db80fe0ad4a",
+  "receiver": "7bf08e1b3a9a0602280d33d3b79ff9bed33d7e8f",
+  "pc": {
+    "checks": 400,
+    "positive": 285,
+    "empty": 115,
+    "semantic": 66472,
+    "refusals": 400,
+    "malformed": 801
+  },
+  "tests": [
+    {
+      "n": 9,
+      "d": 2,
+      "vars": 273,
+      "clauses": 19887,
+      "expected": "1436",
+      "base": {
+        "status": "WITNESS",
+        "work": 1607250,
+        "peak": 24,
+        "archive": "1436"
+      },
+      "pull": {
+        "status": "WITNESS",
+        "work": 723703,
+        "peak": 24,
+        "ingress": {
+          "status": "ADMITTED",
+          "work": 94829,
+          "pairs": 19752,
+          "total": 439898
+        },
+        "archive": "1436"
+      }
+    },
+    {
+      "n": 9,
+      "d": 3,
+      "vars": 477,
+      "clauses": 44853,
+      "expected": "1115",
+      "base": {
+        "status": "UNKNOWN",
+        "work": 3999996,
+        "peak": 60
+      },
+      "pull": {
+        "status": "WITNESS",
+        "work": 2313180,
+        "peak": 60,
+        "ingress": {
+          "status": "ADMITTED",
+          "work": 222160,
+          "pairs": 44601,
+          "total": 1674265
+        },
+        "archive": "1115"
+      }
+    },
+    {
+      "n": 12,
+      "d": 3,
+      "vars": 666,
+      "clauses": 63960,
+      "expected": "30785",
+      "base": {
+        "status": "UNKNOWN",
+        "work": 3999989
+      },
+      "pull": {
+        "status": "UNKNOWN",
+        "work": 4000000,
+        "peak": 60,
+        "ingress": {
+          "status": "ADMITTED",
+          "work": 327559,
+          "pairs": 63636
+        }
+      }
+    },
+    {
+      "n": 15,
+      "d": 3,
+      "vars": 855,
+      "clauses": 83067,
+      "expected": "833128",
+      "base": {
+        "status": "UNKNOWN",
+        "work": 3999962
+      },
+      "pull": {
+        "status": "UNKNOWN",
+        "work": 3999996,
+        "peak": 60,
+        "ingress": {
+          "status": "ADMITTED",
+          "work": 439726,
+          "pairs": 82671
+        }
+      }
+    },
+    {
+      "n": 18,
+      "d": 3,
+      "vars": 1044,
+      "clauses": 102174,
+      "expected": "22493227",
+      "base": {
+        "status": "UNKNOWN",
+        "work": 3999997
+      },
+      "pull": {
+        "status": "UNKNOWN",
+        "work": 3999999,
+        "peak": 60,
+        "ingress": {
+          "status": "ADMITTED",
+          "work": 567952,
+          "pairs": 101706
+        }
+      }
+    },
+    {
+      "n": 27,
+      "d": 1,
+      "vars": 231,
+      "clauses": 3696,
+      "expected": "2541865828329",
+      "base": {
+        "status": "WITNESS",
+        "work": 430455,
+        "peak": 3,
+        "archive": "2541865828329"
+      },
+      "pull": {
+        "status": "WITNESS",
+        "work": 183549,
+        "peak": 3,
+        "ingress": {
+          "status": "ADMITTED",
+          "work": 22790,
+          "pairs": 3591,
+          "total": 129646
+        },
+        "archive": "2541865828329"
+      }
+    },
+    {
+      "n": 81,
+      "d": 1,
+      "vars": 717,
+      "clauses": 11688,
+      "expected": "147808829414345923316083210206383297601",
+      "base": {
+        "status": "WITNESS",
+        "work": 2771326,
+        "peak": 3,
+        "archive": "147808829414345923316083210206383297601"
+      },
+      "pull": {
+        "status": "WITNESS",
+        "work": 1104997,
+        "peak": 3,
+        "ingress": {
+          "status": "ADMITTED",
+          "work": 94043,
+          "pairs": 11367,
+          "total": 934562
+        },
+        "archive": "147808829414345923316083210206383297601"
+      }
+    }
+  ]
+}

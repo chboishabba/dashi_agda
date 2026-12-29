@@ -1,0 +1,10 @@
+{
+  "globalQuery": 1200,
+  "globalFeedback": 618,
+  "checkpoint": 400,
+  "persistent": 2800,
+  "endpoint": 2250,
+  "primePower": 524,
+  "integralPhase": 1000,
+  "integralFeedback": 623
+}

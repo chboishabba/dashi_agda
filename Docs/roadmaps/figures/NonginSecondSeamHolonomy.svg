@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 410" role="img" aria-labelledby="title desc">
+<title id="title">Second seam produces nontrivial phase holonomy</title>
+<desc id="desc">Four sibling positions are linked by an existing route of identity transports. The new reverse seam multiplies by zeta squared. A circuit sends one to zeta squared, two circuits to zeta, and three circuits back to one. All three phases are retained, with no fixed individual phase. These are synthetic phase labels.</desc>
+<rect width="880" height="410" fill="#fff"/>
+<g font-family="sans-serif" fill="#17232d"><text x="28" y="35" font-size="22" font-weight="bold">New relation, retained identities, changed coherence</text><text x="28" y="63" font-size="15">Follow the existing route, then return across the new seam.</text>
+<g stroke="#256c80" stroke-width="3" fill="none"><path d="M120 133 H270 l-10 -6 m10 6 l-10 6"/><path d="M330 133 H550 l-10 -6 m10 6 l-10 6"/><path d="M610 133 H760 l-10 -6 m10 6 l-10 6"/></g>
+<g font-size="14" text-anchor="middle"><text x="195" y="115">× 1</text><text x="440" y="115">× 1</text><text x="685" y="115">× 1</text></g>
+<g stroke="#256c80" fill="#e0f2f1" stroke-width="2"><circle cx="90" cy="133" r="28"/><circle cx="300" cy="133" r="28"/><circle cx="580" cy="133" r="28"/><circle cx="790" cy="133" r="28"/></g>
+<g font-size="20" text-anchor="middle"><text x="90" y="140">A₂</text><text x="300" y="140">A₁</text><text x="580" y="140">B₁</text><text x="790" y="140">B₂</text></g>
+<path d="M782 165 Q440 340 98 165 l14 2 m-14 -2 l7 12" stroke="#774a9b" stroke-width="3" fill="none"/><text x="440" y="260" text-anchor="middle" font-size="18" font-weight="bold" fill="#774a9b">New reverse seam: × ζ²</text>
+<text x="440" y="301" text-anchor="middle" font-size="16">1 → ζ² → ζ → 1 after three circuits</text><text x="440" y="333" text-anchor="middle" font-weight="bold" font-size="18">No fixed individual phase. Least coherent packet: {1, ζ, ζ²}.</text><text x="440" y="372" text-anchor="middle" font-size="14">Phase labels are mathematical transport data, not ratings of people.</text></g></svg>

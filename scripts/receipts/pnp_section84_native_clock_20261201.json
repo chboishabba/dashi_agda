@@ -1,0 +1,124 @@
+{
+  "scope": "Exact source and campaign executed in JS connector runtime; logical work not bit clock; no native kernel run.",
+  "source": "33077f3b310abf18b8118ae158fb3d638fae0dfa",
+  "campaign": "5dc1871477be1965570afc65513d63875883170d",
+  "tape": "7fa87acbbf058b3845e73d0307a1e249fea24bca",
+  "guard": "624b28e993d72a379c977b1dd66a9feeebfb1aa1",
+  "status": "PASS",
+  "tapePoints": 2400,
+  "tapeEdges": 10318,
+  "guardEdges": 10318,
+  "halt": 1797,
+  "partial": 603,
+  "nativeUnknown": 2400,
+  "charged": {
+    "table": 326880,
+    "input": 9600,
+    "fetch": 18676,
+    "transition": 10318,
+    "stalk": 30954,
+    "trace": 21426,
+    "digitCopy": 20408,
+    "digitLocal": 11108,
+    "digitTrim": 7416
+  },
+  "long": [
+    {
+      "N": 64,
+      "time": 131,
+      "work": 2356,
+      "parts": {
+        "table": 141,
+        "input": 64,
+        "fetch": 326,
+        "transition": 131,
+        "stalk": 393,
+        "trace": 391,
+        "digitCopy": 455,
+        "digitLocal": 260,
+        "digitTrim": 195
+      }
+    },
+    {
+      "N": 256,
+      "time": 515,
+      "work": 8884,
+      "parts": {
+        "table": 141,
+        "input": 256,
+        "fetch": 1286,
+        "transition": 515,
+        "stalk": 1545,
+        "trace": 1543,
+        "digitCopy": 1799,
+        "digitLocal": 1028,
+        "digitTrim": 771
+      }
+    },
+    {
+      "N": 1024,
+      "time": 2051,
+      "work": 34996,
+      "parts": {
+        "table": 141,
+        "input": 1024,
+        "fetch": 5126,
+        "transition": 2051,
+        "stalk": 6153,
+        "trace": 6151,
+        "digitCopy": 7175,
+        "digitLocal": 4100,
+        "digitTrim": 3075
+      }
+    },
+    {
+      "N": 4096,
+      "time": 8195,
+      "work": 139444,
+      "parts": {
+        "table": 141,
+        "input": 4096,
+        "fetch": 20486,
+        "transition": 8195,
+        "stalk": 24585,
+        "trace": 24583,
+        "digitCopy": 28679,
+        "digitLocal": 16388,
+        "digitTrim": 12291
+      }
+    }
+  ],
+  "fracPoints": 18432,
+  "macro": 13824,
+  "integerEdges": 27648,
+  "blocked": 120960,
+  "self": 2304,
+  "zeros": 31104,
+  "negative": 1152,
+  "huge": [
+    {
+      "k": 16,
+      "time": 16,
+      "micro": 32,
+      "work": 1061,
+      "digits": 17
+    },
+    {
+      "k": 64,
+      "time": 16,
+      "micro": 32,
+      "work": 1829,
+      "digits": 65
+    },
+    {
+      "k": 256,
+      "time": 16,
+      "micro": 32,
+      "work": 4901,
+      "digits": 257
+    }
+  ],
+  "pendingControls": 3,
+  "digitChecks": 264,
+  "reverseChecks": 240
+}

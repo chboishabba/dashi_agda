@@ -1,0 +1,20 @@
+#version 450
+// DASHI Paper 9 exact integer peer of dashiCORE spv/comp/gather_u32.comp
+// and prefix_scan_blocks.comp (ef186990e61d8c60cf85017467fcf7a3027bc2be).
+// Host aligns sorted prime ledgers to a common indexed support, zero absent.
+// No floating point, atomics, or shaderInt64 feature. Four residual inputs:
+// left.P, left.Q, right.P, right.Q. Output g, joined.P, joined.Q, status.
+layout(local_size_x=256) in;
+layout(std430,set=0,binding=0) readonly buffer In { uvec4 expIn[]; };
+layout(std430,set=0,binding=1) writeonly buffer Out { uvec4 expOut[]; };
+layout(push_constant) uniform PC { uint n; } pc;
+void main() {
+ uint i=gl_GlobalInvocationID.x;
+ if(i>=pc.n)return;
+ uvec4 x=expIn[i];
+ uint g=min(x.x,x.w);
+ uint carryP,carryQ;
+ uint p=uaddCarry(x.x-g,x.z,carryP);
+ uint q=uaddCarry(x.y,x.w-g,carryQ);
+ expOut[i]=uvec4(g,p,q,carryP|carryQ);
+}

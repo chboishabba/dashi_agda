@@ -1,0 +1,217 @@
+{
+  "trials": 720,
+  "points": 12736,
+  "witnesses": 410,
+  "empty": 138,
+  "exact": 432,
+  "interval": 288,
+  "dense": [
+    {
+      "n": 12,
+      "m": 51,
+      "status": "WITNESS",
+      "lo": "3",
+      "hi": "3",
+      "stats": {
+        "expanded": 56,
+        "unique": 64,
+        "reused": 2,
+        "frontier": 0,
+        "forced": 47,
+        "absorbed": 97,
+        "components": 0,
+        "rankCalls": 8014,
+        "rowOps": 4042,
+        "forestPairs": 0,
+        "reopens": 0
+      }
+    },
+    {
+      "n": 20,
+      "m": 85,
+      "status": "EMPTY",
+      "lo": "0",
+      "hi": "0",
+      "stats": {
+        "expanded": 124,
+        "unique": 136,
+        "reused": 0,
+        "frontier": 0,
+        "forced": 113,
+        "absorbed": 332,
+        "components": 0,
+        "rankCalls": 55626,
+        "rowOps": 18838,
+        "forestPairs": 0,
+        "reopens": 0
+      }
+    },
+    {
+      "n": 32,
+      "m": 136,
+      "status": "WITNESS",
+      "lo": "6",
+      "hi": "813694982",
+      "stats": {
+        "expanded": 128,
+        "unique": 141,
+        "reused": 0,
+        "frontier": 2,
+        "forced": 115,
+        "absorbed": 462,
+        "components": 1,
+        "rankCalls": 237693,
+        "rowOps": 56512,
+        "forestPairs": 0,
+        "reopens": 0
+      }
+    },
+    {
+      "n": 48,
+      "m": 204,
+      "status": "UNKNOWN",
+      "lo": "0",
+      "hi": "158398528094208",
+      "stats": {
+        "expanded": 128,
+        "unique": 137,
+        "reused": 0,
+        "frontier": 5,
+        "forced": 120,
+        "absorbed": 374,
+        "components": 0,
+        "rankCalls": 226085,
+        "rowOps": 37667,
+        "forestPairs": 0,
+        "reopens": 0
+      }
+    },
+    {
+      "n": 72,
+      "m": 307,
+      "status": "UNKNOWN",
+      "lo": "0",
+      "hi": "2990678383087600009216",
+      "stats": {
+        "expanded": 128,
+        "unique": 138,
+        "reused": 0,
+        "frontier": 7,
+        "forced": 119,
+        "absorbed": 195,
+        "components": 0,
+        "rankCalls": 138432,
+        "rowOps": 14508,
+        "forestPairs": 0,
+        "reopens": 0
+      }
+    },
+    {
+      "n": 96,
+      "m": 409,
+      "status": "UNKNOWN",
+      "lo": "0",
+      "hi": "49478915945187542870964305920",
+      "stats": {
+        "expanded": 128,
+        "unique": 141,
+        "reused": 0,
+        "frontier": 9,
+        "forced": 116,
+        "absorbed": 121,
+        "components": 0,
+        "rankCalls": 89060,
+        "rowOps": 5518,
+        "forestPairs": 0,
+        "reopens": 0
+      }
+    }
+  ],
+  "clique": [
+    {
+      "n": 8,
+      "count": "37",
+      "stats": {
+        "expanded": 25,
+        "unique": 28,
+        "reused": 10,
+        "frontier": 0,
+        "forced": 13,
+        "absorbed": 105,
+        "components": 0,
+        "rankCalls": 3859,
+        "rowOps": 3442,
+        "forestPairs": 0,
+        "reopens": 0
+      }
+    },
+    {
+      "n": 12,
+      "count": "79",
+      "stats": {
+        "expanded": 54,
+        "unique": 57,
+        "reused": 18,
+        "frontier": 0,
+        "forced": 34,
+        "absorbed": 546,
+        "components": 0,
+        "rankCalls": 22599,
+        "rowOps": 15825,
+        "forestPairs": 0,
+        "reopens": 0
+      }
+    },
+    {
+      "n": 16,
+      "count": "137",
+      "stats": {
+        "expanded": 93,
+        "unique": 96,
+        "reused": 26,
+        "frontier": 0,
+        "forced": 65,
+        "absorbed": 798,
+        "components": 0,
+        "rankCalls": 34662,
+        "rowOps": 16077,
+        "forestPairs": 0,
+        "reopens": 0
+      }
+    },
+    {
+      "n": 20,
+      "count": "211",
+      "stats": {
+        "expanded": 142,
+        "unique": 145,
+        "reused": 34,
+        "frontier": 0,
+        "forced": 106,
+        "absorbed": 1050,
+        "components": 0,
+        "rankCalls": 63459,
+        "rowOps": 16329,
+        "forestPairs": 0,
+        "reopens": 0
+      }
+    },
+    {
+      "n": 24,
+      "count": "301",
+      "stats": {
+        "expanded": 201,
+        "unique": 204,
+        "reused": 42,
+        "frontier": 0,
+        "forced": 157,
+        "absorbed": 1218,
+        "components": 0,
+        "rankCalls": 121745,
+        "rowOps": 16497,
+        "forestPairs": 0,
+        "reopens": 0
+      }
+    }
+  ]
+}

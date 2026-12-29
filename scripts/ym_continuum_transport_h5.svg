@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="390" viewBox="0 0 920 390">
+  <title>Original Wilson continuum transport: one shared carrier</title>
+  <style>text{font-family: sans-serif} .title{font-size:22px;font-weight:700;fill:#102a43}
+  .box{fill:#e8f1fb;stroke:#1769aa;stroke-width:2} .mid{fill:#fff4d6;stroke:#b7791f;stroke-width:2}
+  .label{font-size:15px;fill:#102a43} .row{font-size:15px;fill:#243b53} .ok{fill:#137333;font-weight:700}
+  .arrow{stroke:#52606d;stroke-width:2;marker-end:url(#arrow)} </style>
+  <defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 z" fill="#52606d"/></marker></defs>
+  <text x="42" y="38" class="title">Same original-Wilson carrier across refinement</text>
+  <rect x="42" y="70" width="230" height="70" rx="12" class="box"/>
+  <text x="62" y="98" class="label">level n cylinder</text><text x="62" y="121" class="label">Wₙ, Zₙ, observable f</text>
+  <rect x="345" y="55" width="230" height="100" rx="12" class="mid"/>
+  <text x="368" y="84" class="label">shared middle</text><text x="368" y="107" class="label">πₙ₊₁,ₙ* Wₙ₊₁ = Wₙ</text>
+  <text x="368" y="130" class="label">Eₙ₊₁[f∘π] = Eₙ[f]</text>
+  <rect x="648" y="70" width="230" height="70" rx="12" class="box"/>
+  <text x="668" y="98" class="label">level n+1 cylinder</text><text x="668" y="121" class="label">Wₙ₊₁, Zₙ₊₁, f∘π</text>
+  <path d="M272 105 L345 105" class="arrow"/><path d="M575 105 L648 105" class="arrow"/>
+  <text x="42" y="168" class="label">Exact regression: 16 checks</text><text x="42" y="190" class="row">all partitions Zₙ = 1 (7 levels): <tspan class="ok">PASS</tspan></text><text x="42" y="214" class="row">all pushforwards πₙ₊₁,ₙ*Wₙ₊₁ = Wₙ (7 levels): <tspan class="ok">PASS</tspan></text><text x="42" y="238" class="row">transported cylinder observable (6 refinements): <tspan class="ok">PASS</tspan></text><text x="42" y="262" class="row">normalized quotient stability (exact rational bound): <tspan class="ok">PASS</tspan></text>
+  <text x="520" y="190" class="label">Forward: Wilson source + normalization</text>
+  <text x="520" y="218" class="label">Backward: transport-compatible cylinder observable</text>
+  <text x="520" y="246" class="label">Analytic H5 promotion still requires uniform bounds</text>
+  <text x="520" y="269" class="label">and OS transfer-spectrum identification.</text>
+</svg>

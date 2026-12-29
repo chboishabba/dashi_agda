@@ -1,0 +1,45 @@
+{
+  "source": "a3e603d0b0e73688497ee29e32e267cf88547b3b",
+  "method": "local V8 full physical local chain with nonzero shared selector, synthetic fixed clock",
+  "q": "DONE",
+  "h": 7,
+  "t": 3522398348,
+  "extent": 78007,
+  "dispatch": 2079960,
+  "lookups": 7618592,
+  "cacheHits": 88960537,
+  "scanSegments": 568967,
+  "scanCells": 3520887355,
+  "work": {
+    "cellReads": 35293136,
+    "cellWrites": 921247,
+    "indexUpdates": 1842494,
+    "blockTests": 28163631,
+    "symbolTests": 62874054,
+    "cacheHits": 0,
+    "blockSkips": 27403784,
+    "skippedCells": 3489988330
+  },
+  "joinClock": 137793456,
+  "decisionClock": 3521324440,
+  "decodeClock": 3521971929,
+  "decoderWord": [
+    "o",
+    "e"
+  ],
+  "templateEnd": 47386,
+  "selected": [
+    "T/v1@D",
+    "T/v0"
+  ],
+  "decisionCalls": 2,
+  "fixture": {
+    "n": 2,
+    "s": 0,
+    "k": 0,
+    "b": 0,
+    "selectors": 1,
+    "innerClock": 1,
+    "outerClock": 1
+  }
+}

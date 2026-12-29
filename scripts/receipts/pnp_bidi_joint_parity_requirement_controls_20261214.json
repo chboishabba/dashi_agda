@@ -1,0 +1,79 @@
+{
+  "sourceHead": "a6b508c240f0c868f83496d602d4e79b09ce5d30",
+  "implementation": "7893328a0ef1fd6997c7775fb4304c51c06070fc",
+  "scope": "Code-mode execution; exact binary normal original proof; joint parity quotient shortest path and original disjoint pair strengthening. Partial requirement producer, not full cover or C1 totality.",
+  "T": {
+    "sources": 400,
+    "queries": 1200,
+    "subsets": 456064,
+    "binary": 7,
+    "unit": 1016,
+    "row": 1,
+    "witness": 171,
+    "open": 5,
+    "relations": 5,
+    "rankMax": 3,
+    "lower2": 0,
+    "lower3": 0,
+    "globalChecks": 679,
+    "relationChecks": 8,
+    "caps": 1200
+  },
+  "controls": [
+    {
+      "rows": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "heavy": [
+        2,
+        3
+      ],
+      "rank": 2,
+      "target": 3,
+      "activeClasses": 2,
+      "activeCrossing": 2,
+      "originalCrossing": 2,
+      "quotientMinimum": 2,
+      "disjointLower": 2,
+      "trace": [
+        1,
+        0
+      ],
+      "compatible": [
+        0,
+        1
+      ]
+    },
+    {
+      "rows": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "heavy": [
+        2,
+        3
+      ],
+      "rank": 2,
+      "target": 3,
+      "activeClasses": 2,
+      "activeCrossing": 2,
+      "originalCrossing": 2,
+      "quotientMinimum": 2,
+      "disjointLower": 3,
+      "trace": [
+        1,
+        0
+      ],
+      "compatible": null
+    }
+  ]
+}

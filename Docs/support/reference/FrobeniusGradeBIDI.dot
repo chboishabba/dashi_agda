@@ -1,0 +1,30 @@
+digraph Grade {
+  graph [rankdir=TB, bgcolor="white", pad="0.25", nodesep="0.24", ranksep="0.43", labelloc=t, label="Pull back only the root grades needed by the marked equation", fontsize=19, fontname="DejaVu Sans"];
+  node [shape=box, style="rounded,filled", fillcolor="#eff6ff", color="#64748b", fontcolor="#172033", fontname="DejaVu Sans", fontsize=11, margin="0.16,0.10"];
+  edge [fontname="DejaVu Sans", fontsize=10, color="#53677b", fontcolor="#334155", arrowsize=.7];
+  subgraph cluster_grades {
+    label="1. Frobenius multiplies the root grade by 5 modulo 125"; fontname="DejaVu Sans"; color="#cbd5e1"; style="rounded";
+    a [label="100 unit grades\nexample: 1"];
+    b [label="20 grades divisible by 5\nexample: 5"];
+    c [label="4 grades divisible by 25\nexample: 25"];
+    z [label="Grade 0\nkeep all terms", fillcolor="#dcfce7", color="#2b8057"];
+    {rank=same; a;b;c;z;}
+    a -> b -> c -> z [label="φ"];
+  }
+  pair [label="2. Cancel matching filtered nonzero grades\nPivot = −I + K, with K³ = 0\nInverse = −(I + K + K²)", fillcolor="#eff6ff"];
+  retain [label="Keep low filtration at every grade\nand all grade-zero coordinates", fillcolor="#dcfce7", color="#2b8057"];
+  {rank=same;pair;retain;}
+  b -> pair; z -> retain;
+  source [label="Forward: original source cycle\n12,434,375 → 335,075 coordinates", fillcolor="#eff6ff"];
+  req [label="3. Shared original equations\nsource cycle + marked precision relation\nuse corrected chain projection", fillcolor="#f1f5f9"];
+  target [label="Backward: original marked demand\n4,308,750 → 44,390 target rows", fillcolor="#eff6ff"];
+  {rank=same;source;req;target;}
+  pair -> req;retain -> req;
+  source -> req [dir=both]; req -> target [dir=both];
+  witness [label="Member: reconstruct the witness\nrestore eliminated boundary by H", fillcolor="#f0fdf4", color="#2b8057"];
+  sep [label="Nonmember: pull separator back\nsubtract source-cycle charge H* R* b", fillcolor="#fef3c7", color="#a16207"];
+  {rank=same;witness;sep;}
+  req -> witness; req -> sep;
+  original [label="4. Replay against original implicit columns\nUnverified normalization or resource limit = unresolved", fillcolor="#f1f5f9"];
+  witness -> original;sep -> original;
+}

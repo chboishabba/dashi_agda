@@ -1,3 +1,4 @@
+{-# OPTIONS --safe #-}
 module Base369 where
 
 open import Agda.Builtin.Equality

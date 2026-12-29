@@ -1,0 +1,23 @@
+BR316–317 finite and exact symbolic local construction receipts, 2026-11-29.
+Python 3, NumPy/SymPy. OPENBLAS_NUM_THREADS=1 and <=45s timeout for each independent invocation. Original full BR280/BR290 source not present in this local runtime; only manufactured BR312 source and matching standalone prototype exercised. These are equivalents of committed code with local import names and not exact-byte execution of GitHub branch. No native, full runner, CI, continuum/empirical promotion.
+
+BR316 manufactured conformal SPD scalar k(x), original SBP D, original Maxwell energy form, inherited incoming SAT. Energy-orthogonal projection:
+C=(Dx,Dy,Dz) discrete full-volume B divergence;
+G_B=diag(W*k) repeated on B_x,B_y,B_z;
+A=C G_B^-1 C^T (singular one-dimensional gauge);
+P=I-G_B^-1 C^T A^+ C.
+Numerical spectral pseudoinverse with explicit cutoff 1e-10 of maximum positive eigenvalue; assert rank n³-1. Tests directly C(P Bdot), B-weighted projection work error, negative control C(unprojected SAT Bdot), and six actual implicit-midpoint energy history steps. Picard convergence residual checked.
+
+n5: rank 124/125, energy 1.524958692802528 -> 1.4928343846373517, boundary dissipation 0.032124308165175856, ledger -4.440892098500626e-16, max magnetic divergence 1.6653345369377348e-16, projected RHS divergence 2.4147350785597155e-15, B-weighted orthogonality 1.0714119749819645e-17; unprojected SAT magnetic RHS divergence 0.6889841422780564. EXIT0.
+n7: rank342/343, energy 1.8111923020447556 -> 1.7767043697748082, dissipation 0.03448793226994731, ledger 0, max divB 2.220446049250313e-16, projected RHS divergence 6.106226635438361e-15, orthogonality 4.336808689942018e-18; unprojected 1.067704023968241. EXIT0.
+n9: rank728/729, energy 1.94655344255158 -> 1.9108739705002136, dissipation 0.03567947205136621, ledger -2.220446049250313e-16, max divB 3.937822290467352e-16, projected RHS divergence 1.2434497875801753e-14, orthogonality 6.071532165918825e-18; unprojected 1.4979482264561463. EXIT0.
+
+This resolves finite energy + magnetic divergence simultaneously by NONLOCAL weighted Helmholtz projection. It does NOT supply an Einstein-RMHD constraint-preserving maximal dissipative boundary, local edge/face flux law, or a causal physical exterior. Pseudoinverse spectral cutoff is numerical acceptance only. The original-mode of BR316 remains registered/unrun and recreates original Hopf A via BR312's compatible SBP curl; source correction cannot be promoted to fixed original matter U.
+
+BR317 exact symbolic rational 2x3 source:
+C=[[a,b,0],[0,c,d]], G=diag(g1,g2,g3) with positive variables, A=C G^-1 C^T, det A=(a²c²g3+a²d²g2+b²d²g1)/(g1g2g3)>0. Projector P=I-G^-1 C^T A^-1 C proves CP=0, P²=P, GP symmetric, invariant kernel vector z=(-b/a,1,-c/d) and signed work z^T G(Pv-v)=0 for arbitrary v. Wrong sign gives C P_wrong=2C, nontrivial negative control. SymPy exit0. This is an exact representative with general linear algebra proof by projector identities, but not arbitrary-size native Agda/Lean acceptance.
+
+GitHub code commits:
+BR316 3617f9dafad74899b52afff0fc8b0290ce8863df.
+BR317 d3200f55846bd73c29eca52e8fdbfac25d1501a5.
+Manifest updated to 35 source nodes and all seven endpoint statuses remain held; runner adds BR316 six and BR317 one (148->155 total stages). Do not confuse local equivalent tests with exact repo checkout execution.

@@ -1,0 +1,11 @@
+{
+  "source": "c7b25cba93a6e11452dc1549d594d4373098b3eb",
+  "execution": "V8 host reference and existing physical frame controls; not native kernel or new tape machine",
+  "valid": 243,
+  "invalid": 8108,
+  "assignments": 1489,
+  "large": 160,
+  "physical": 24,
+  "maxRatio": 1.5,
+  "maxComparisons": 888
+}

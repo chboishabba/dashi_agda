@@ -1,0 +1,106 @@
+{
+  "ref": "160175a3bd8dcdc367b7e3aeab3616382df7489b",
+  "blobs": [
+    {
+      "path": "scripts/check_pnp_bidi_partition_synthesis_20261214.js",
+      "sha": "68b37b9ade5f30055b8c9af664491834698e5d85"
+    },
+    {
+      "path": "scripts/receipts/pnp_bidi_exterior_dual_20261214.json",
+      "sha": "432e4952c9aace994c9132fede97487f9ce96987"
+    },
+    {
+      "path": "scripts/receipts/pnp_bidi_dual_shell_cores_20261214.json",
+      "sha": "bc53647146b59b5ffc363adb949db09f60abea73"
+    }
+  ],
+  "scope": "uses specialist proof-derived global omitted cores as supplied; no new full-source refusal; 2M per pair including root and pin filters, previous acquisition excluded",
+  "stats": {
+    "queries": 400,
+    "subsets": 87022,
+    "exclusions": 232,
+    "cap": 400
+  },
+  "result": [
+    {
+      "seed": 369,
+      "K": 7,
+      "coreCount": 5,
+      "dualB": 47636,
+      "budget": 22364,
+      "root": {
+        "status": "LIVE",
+        "bound": 10200,
+        "work": 4206,
+        "classes": 24,
+        "states": 22
+      },
+      "done": 383,
+      "excluded": [
+        89,
+        126,
+        152,
+        153,
+        192,
+        222,
+        262,
+        366,
+        370,
+        372
+      ],
+      "unknown": 1,
+      "work": 1999999
+    },
+    {
+      "seed": 370,
+      "K": 5,
+      "coreCount": 4,
+      "dualB": 33371,
+      "budget": 16629,
+      "root": {
+        "status": "LIVE",
+        "bound": 8559,
+        "work": 3125,
+        "classes": 14,
+        "states": 11
+      },
+      "done": 380,
+      "excluded": [
+        1,
+        27,
+        63,
+        71,
+        87,
+        107,
+        116,
+        135,
+        167,
+        197,
+        207,
+        237,
+        267,
+        273,
+        276,
+        295,
+        317,
+        352,
+        359,
+        381,
+        383,
+        386,
+        418,
+        432,
+        438,
+        450,
+        465,
+        469,
+        490,
+        508,
+        554,
+        565
+      ],
+      "unknown": 0,
+      "work": 1533525
+    }
+  ]
+}

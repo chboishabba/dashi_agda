@@ -1,0 +1,175 @@
+{
+  "sourceHead": "509bca2d7c7d8bf8e83f8a1e38cdbdf6b613caf2",
+  "scope": "Finite logical campaign counters and exact independent source-state replay. Setup counters incomplete for inline final passes; no predecessor acquisition, native machine, actual binary clock, or total polynomial claim.",
+  "arms": [
+    {
+      "name": "watches",
+      "rows": [
+        {
+          "search": 10000000,
+          "generated": 36807,
+          "bytes": 2896419,
+          "retained": 0,
+          "checks": 0,
+          "inventory": 0,
+          "setup": 299761
+        },
+        {
+          "search": 10000000,
+          "generated": 36268,
+          "bytes": 2858781,
+          "retained": 0,
+          "checks": 0,
+          "inventory": 0,
+          "setup": 299761
+        },
+        {
+          "search": 10000000,
+          "generated": 36775,
+          "bytes": 2913134,
+          "retained": 0,
+          "checks": 0,
+          "inventory": 0,
+          "setup": 299761
+        }
+      ]
+    },
+    {
+      "name": "boundary fan",
+      "rows": [
+        {
+          "search": 8310378,
+          "generated": 99365,
+          "bytes": 7423637,
+          "retained": 36916,
+          "checks": 2521541,
+          "inventory": 1283206,
+          "setup": 1283206
+        },
+        {
+          "search": 10000000,
+          "generated": 105999,
+          "bytes": 7891561,
+          "retained": 74812,
+          "checks": 5359724,
+          "inventory": 2562618,
+          "setup": 2475931
+        },
+        {
+          "search": 10000000,
+          "generated": 100946,
+          "bytes": 7482488,
+          "retained": 58031,
+          "checks": 3944359,
+          "inventory": 4762545,
+          "setup": 2954023
+        }
+      ]
+    },
+    {
+      "name": "partial fan",
+      "rows": [
+        {
+          "search": 8318223,
+          "generated": 105743,
+          "bytes": 7938265,
+          "retained": 104748,
+          "checks": 7258230,
+          "inventory": 951490,
+          "setup": 951490
+        },
+        {
+          "search": 4999554,
+          "generated": 55311,
+          "bytes": 4126047,
+          "retained": 54824,
+          "checks": 4454830,
+          "inventory": 1117582,
+          "setup": 1117582
+        },
+        {
+          "search": 8925894,
+          "generated": 77007,
+          "bytes": 5694957,
+          "retained": 1,
+          "checks": 260,
+          "inventory": 3553591,
+          "setup": 3553591
+        }
+      ]
+    },
+    {
+      "name": "parent demand",
+      "rows": [
+        {
+          "search": 6000000,
+          "generated": 62556,
+          "bytes": 4646701,
+          "retained": 0,
+          "checks": 0,
+          "inventory": 1777051,
+          "setup": null
+        }
+      ]
+    },
+    {
+      "name": "three payments",
+      "rows": [
+        {
+          "search": 9189704,
+          "generated": 106566,
+          "bytes": 7969929,
+          "retained": 27272,
+          "checks": 1855680,
+          "inventory": 1776804,
+          "setup": null
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "search": 95743753,
+    "generated": 823343,
+    "bytes": 61841919,
+    "retained": 356604,
+    "checks": 25394624,
+    "inventory": 17784887,
+    "setup": 13235106
+  },
+  "remoteReplay": {
+    "children": 20,
+    "nodes": 329332,
+    "incidences": 23538944,
+    "parentRoots": [
+      173,
+      174
+    ]
+  },
+  "originalStates": [
+    {
+      "index": 173,
+      "pins": 11,
+      "bank": 310,
+      "exact": true
+    },
+    {
+      "index": 174,
+      "pins": 10,
+      "bank": 313,
+      "exact": true
+    },
+    {
+      "index": 175,
+      "pins": 9,
+      "bank": 316,
+      "exact": true
+    }
+  ],
+  "final": {
+    "index": 175,
+    "domain": [
+      89,
+      353
+    ]
+  }
+}

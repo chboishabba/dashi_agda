@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="390" viewBox="0 0 900 390">
+<rect width="900" height="390" fill="#f8fafc"/>
+<g font-family="DejaVu Sans,sans-serif" fill="#17243b">
+<text x="32" y="38" font-size="24" font-weight="bold">Two-boundary bridges: can a collective path bypass the cuts?</text>
+<text x="32" y="65" font-size="14">Each row is one spatial link history. Time goes left to right; the closing holonomy is retained.</text>
+<rect x="45" y="90" width="90" height="180" rx="8" fill="#dbeafe"/><rect x="765" y="90" width="90" height="180" rx="8" fill="#ffedd5"/>
+<text x="90" y="111" text-anchor="middle" font-size="15" font-weight="bold">Mark F</text><text x="810" y="111" text-anchor="middle" font-size="15" font-weight="bold">Mark G</text>
+<g stroke="#64748b" stroke-width="4" stroke-linecap="round"><path d="M90 140 H260 M290 140 H440 M470 140 H810"/><path d="M90 195 H440 M470 195 H630 M660 195 H810"/><path d="M90 250 H170 M200 250 H530 M560 250 H810"/></g>
+<g stroke="#0f766e" stroke-width="3" stroke-dasharray="5 4"><path d="M260 127 L290 153 M290 127 L260 153 M440 127 L470 153 M470 127 L440 153 M440 182 L470 208 M470 182 L440 208 M630 182 L660 208 M660 182 L630 208 M170 237 L200 263 M200 237 L170 263 M530 237 L560 263 M560 237 L530 263"/></g>
+<g stroke="#b45309" stroke-width="5" stroke-linecap="round"><path d="M350 140 V195 M595 195 V250"/></g>
+<text x="45" y="294" font-size="14" fill="#0f766e">Teal crosses: independent constant-kernel cuts</text><text x="475" y="294" font-size="14" fill="#b45309">Orange: activated spatial interaction</text>
+<rect x="32" y="310" width="836" height="59" rx="8" fill="#fff" stroke="#94a3b8"/>
+<text x="48" y="333" font-size="16" font-weight="bold">Weak spatial coupling: bypass probability is summably small.</text>
+<text x="48" y="354" font-size="14">At isotropy the activation bound is too large; the collective path estimate is not yet established.</text>
+</g></svg>

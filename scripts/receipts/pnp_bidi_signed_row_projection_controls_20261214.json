@@ -1,0 +1,19 @@
+{
+  "sourceHead": "019d212d84d1ed4b83b90d14ab9193ac21d5bf51",
+  "implementation": "d7fbb7f5d405df6732bad709fc6d8147d1ea6e77",
+  "scope": "Code-mode JS; exact-one complement substitution, independent original row proof, exhaustive original witnesses, composed query/cap controls; no C1 totality.",
+  "tests": {
+    "sources": 400,
+    "subsets": 908032,
+    "seeds": 2673,
+    "queries": 1600,
+    "projections": 0,
+    "strict": 0,
+    "globalChecks": 0,
+    "core": 1255,
+    "witness": 213,
+    "open": 132,
+    "cap": 1600,
+    "composed": 1600
+  }
+}

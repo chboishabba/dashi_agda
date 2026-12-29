@@ -1,0 +1,163 @@
+{
+  "sourceHead": "34f9b679241f5426eea9d39082b1c9a182b6dd4b",
+  "implementation": "33d36e67e7a9dfbb1722919f606e05f09473e419",
+  "scope": "Code-mode exact function execution; actual retrieved wideCampaign function with original columns only; fixed prior query replay, independent proof checker. Optional cardinality target derives from integer triple incidence before reduction; no kernel or Node checkout execution.",
+  "fixture": {
+    "n": 6,
+    "C": [
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        1,
+        3
+      ],
+      [
+        0,
+        1,
+        4
+      ],
+      [
+        0,
+        1,
+        5
+      ],
+      [
+        0,
+        2,
+        3
+      ],
+      [
+        0,
+        2,
+        4
+      ],
+      [
+        0,
+        2,
+        5
+      ],
+      [
+        0,
+        3,
+        4
+      ],
+      [
+        0,
+        3,
+        5
+      ],
+      [
+        0,
+        4,
+        5
+      ]
+    ],
+    "raw": {
+      "status": "OPEN",
+      "work": 458,
+      "forced": 0,
+      "scans": 6,
+      "dualWork": 300
+    },
+    "cardinality": {
+      "status": "CORE",
+      "work": 451,
+      "forced": 0,
+      "scans": 6,
+      "dualWork": 241,
+      "kind": "affine",
+      "plus": [],
+      "minus": [],
+      "lambda": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cardinality": true,
+      "affineForced": null,
+      "affineWidth": 0
+    }
+  },
+  "tests": {
+    "sources": 500,
+    "assignments": 971988,
+    "queries": 2000,
+    "unit": 1187,
+    "affine": 7,
+    "boolean": 12,
+    "witness": 761,
+    "open": 33,
+    "openUnsat": 4,
+    "globalChecks": 3507,
+    "caps": 2000
+  },
+  "uniform": {
+    "sources": 300,
+    "queries": 900,
+    "subsets": 55008,
+    "cores": 812,
+    "witness": 87,
+    "open": 1,
+    "newCores": 0,
+    "globalChecks": 294,
+    "caps": 900
+  },
+  "results": [
+    {
+      "seed": 369,
+      "queries": 248,
+      "oldCore": 212,
+      "oldUnknown": 36,
+      "unit": 94,
+      "affine": 13,
+      "boolean": 3,
+      "witness": 0,
+      "open": 138,
+      "capped": 0,
+      "oldCoreDirect": 110,
+      "oldUnknownDirect": 0,
+      "oldUnknownWitness": 0,
+      "oldCoreWidth": 3518,
+      "directWidth": 8180,
+      "work": 75880023,
+      "dualWork": 57869333,
+      "matchedBranchWork": 234914,
+      "matchedDirectWork": 11747829,
+      "smaller": 50,
+      "equal": 5,
+      "larger": 55
+    },
+    {
+      "seed": 370,
+      "queries": 230,
+      "oldCore": 191,
+      "oldUnknown": 39,
+      "unit": 103,
+      "affine": 3,
+      "boolean": 2,
+      "witness": 0,
+      "open": 122,
+      "capped": 0,
+      "oldCoreDirect": 108,
+      "oldUnknownDirect": 0,
+      "oldUnknownWitness": 0,
+      "oldCoreWidth": 3503,
+      "directWidth": 8649,
+      "work": 73882218,
+      "dualWork": 52777301,
+      "matchedBranchWork": 214088,
+      "matchedDirectWork": 13286740,
+      "smaller": 18,
+      "equal": 9,
+      "larger": 81
+    }
+  ]
+}

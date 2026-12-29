@@ -1,0 +1,11 @@
+{
+  "implementation": "f7ac4ca2211293ea35182cad899622746fe35d94",
+  "T": {
+    "sources": 180,
+    "queries": 353,
+    "subsets": 247744,
+    "partial": 61,
+    "completed": 292,
+    "retained": 717
+  }
+}

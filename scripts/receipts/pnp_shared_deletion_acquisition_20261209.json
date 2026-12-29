@@ -1,0 +1,529 @@
+{
+  "base": "a69d7f30b735bcdffb8db67a35f4ee1eb65cc0aa",
+  "receiver": "411950612bf31c1a0d6ca939e4177d79d9fa2ce6",
+  "execution": "Fetched CommonJS in isolated V8; 4M logical work cap, not native timing",
+  "controls": 144,
+  "attempts": 265,
+  "positive": 242,
+  "negative": 5,
+  "empty": 0,
+  "refused": 18,
+  "work": 1973703,
+  "tamper": 10,
+  "checkedEmpty": 18,
+  "positiveComplete": 125,
+  "positiveUnknown": 1,
+  "zeroReplay": 7,
+  "structured": [
+    {
+      "name": "conditioned-switch-3",
+      "count": "11",
+      "base": {
+        "status": "WITNESS",
+        "work": 33981,
+        "nodes": 42,
+        "root": "candidate width"
+      },
+      "opt": {
+        "status": "WITNESS",
+        "work": 33141,
+        "nodes": 5,
+        "root": "candidate width",
+        "conditioned": {
+          "attempts": 4,
+          "positive": 4,
+          "negative": 0,
+          "empty": 0,
+          "refused": 0,
+          "work": 2494,
+          "maxDepth": 1,
+          "components": 3,
+          "discovered": 4,
+          "tamper": 0,
+          "sharedWork": 0,
+          "sharedUses": 0,
+          "sharedPrepared": false,
+          "sharedRefused": false
+        }
+      }
+    },
+    {
+      "name": "conditioned-shared-3",
+      "count": "11",
+      "base": {
+        "status": "WITNESS",
+        "work": 33981,
+        "nodes": 42,
+        "root": "candidate width"
+      },
+      "opt": {
+        "status": "WITNESS",
+        "work": 14469,
+        "nodes": 5,
+        "conditioned": {
+          "attempts": 4,
+          "positive": 4,
+          "negative": 0,
+          "empty": 0,
+          "refused": 0,
+          "work": 2615,
+          "maxDepth": 1,
+          "components": 3,
+          "discovered": 0,
+          "tamper": 0,
+          "sharedWork": 806,
+          "sharedUses": 4,
+          "sharedPrepared": true,
+          "sharedRefused": false,
+          "sharedComponents": 3
+        }
+      }
+    },
+    {
+      "name": "conditioned-original-order-3",
+      "count": "11",
+      "base": {
+        "status": "WITNESS",
+        "work": 33850,
+        "nodes": 40,
+        "root": "candidate width"
+      },
+      "opt": {
+        "status": "WITNESS",
+        "work": 64394,
+        "nodes": 7,
+        "root": "candidate width",
+        "conditioned": {
+          "attempts": 6,
+          "positive": 4,
+          "negative": 0,
+          "empty": 0,
+          "refused": 2,
+          "work": 33750,
+          "maxDepth": 3,
+          "components": 4,
+          "discovered": 4,
+          "tamper": 0,
+          "sharedWork": 0,
+          "sharedUses": 0,
+          "sharedPrepared": false,
+          "sharedRefused": false
+        }
+      }
+    },
+    {
+      "name": "conditioned-switch-4",
+      "count": "19",
+      "base": {
+        "status": "WITNESS",
+        "work": 62186,
+        "nodes": 77,
+        "root": "candidate width"
+      },
+      "opt": {
+        "status": "WITNESS",
+        "work": 57083,
+        "nodes": 5,
+        "root": "candidate width",
+        "conditioned": {
+          "attempts": 4,
+          "positive": 4,
+          "negative": 0,
+          "empty": 0,
+          "refused": 0,
+          "work": 4161,
+          "maxDepth": 1,
+          "components": 4,
+          "discovered": 4,
+          "tamper": 0,
+          "sharedWork": 0,
+          "sharedUses": 0,
+          "sharedPrepared": false,
+          "sharedRefused": false
+        }
+      }
+    },
+    {
+      "name": "conditioned-shared-4",
+      "count": "19",
+      "base": {
+        "status": "WITNESS",
+        "work": 62186,
+        "nodes": 77,
+        "root": "candidate width"
+      },
+      "opt": {
+        "status": "WITNESS",
+        "work": 21839,
+        "nodes": 5,
+        "conditioned": {
+          "attempts": 4,
+          "positive": 4,
+          "negative": 0,
+          "empty": 0,
+          "refused": 0,
+          "work": 4479,
+          "maxDepth": 1,
+          "components": 4,
+          "discovered": 0,
+          "tamper": 0,
+          "sharedWork": 1130,
+          "sharedUses": 4,
+          "sharedPrepared": true,
+          "sharedRefused": false,
+          "sharedComponents": 4
+        }
+      }
+    },
+    {
+      "name": "conditioned-original-order-4",
+      "count": "19",
+      "base": {
+        "status": "WITNESS",
+        "work": 61977,
+        "nodes": 75,
+        "root": "candidate width"
+      },
+      "opt": {
+        "status": "WITNESS",
+        "work": 102349,
+        "nodes": 7,
+        "root": "candidate width",
+        "conditioned": {
+          "attempts": 6,
+          "positive": 4,
+          "negative": 0,
+          "empty": 0,
+          "refused": 2,
+          "work": 49453,
+          "maxDepth": 3,
+          "components": 5,
+          "discovered": 4,
+          "tamper": 0,
+          "sharedWork": 0,
+          "sharedUses": 0,
+          "sharedPrepared": false,
+          "sharedRefused": false
+        }
+      }
+    },
+    {
+      "name": "conditioned-switch-8",
+      "count": "259",
+      "base": {
+        "status": "WITNESS",
+        "work": 447166,
+        "nodes": 1049,
+        "root": "candidate width"
+      },
+      "opt": {
+        "status": "WITNESS",
+        "work": 208856,
+        "nodes": 5,
+        "root": "candidate width",
+        "conditioned": {
+          "attempts": 4,
+          "positive": 4,
+          "negative": 0,
+          "empty": 0,
+          "refused": 0,
+          "work": 10214,
+          "maxDepth": 1,
+          "components": 8,
+          "discovered": 4,
+          "tamper": 0,
+          "sharedWork": 0,
+          "sharedUses": 0,
+          "sharedPrepared": false,
+          "sharedRefused": false
+        }
+      }
+    },
+    {
+      "name": "conditioned-shared-8",
+      "count": "259",
+      "base": {
+        "status": "WITNESS",
+        "work": 447166,
+        "nodes": 1049,
+        "root": "candidate width"
+      },
+      "opt": {
+        "status": "WITNESS",
+        "work": 56700,
+        "nodes": 5,
+        "conditioned": {
+          "attempts": 4,
+          "positive": 4,
+          "negative": 0,
+          "empty": 0,
+          "refused": 0,
+          "work": 11169,
+          "maxDepth": 1,
+          "components": 8,
+          "discovered": 0,
+          "tamper": 0,
+          "sharedWork": 2511,
+          "sharedUses": 4,
+          "sharedPrepared": true,
+          "sharedRefused": false,
+          "sharedComponents": 8
+        }
+      }
+    },
+    {
+      "name": "conditioned-original-order-8",
+      "count": "259",
+      "base": {
+        "status": "WITNESS",
+        "work": 447672,
+        "nodes": 1052,
+        "root": "candidate width"
+      },
+      "opt": {
+        "status": "WITNESS",
+        "work": 782474,
+        "nodes": 11,
+        "root": "candidate width",
+        "conditioned": {
+          "attempts": 10,
+          "positive": 6,
+          "negative": 0,
+          "empty": 0,
+          "refused": 4,
+          "work": 582496,
+          "maxDepth": 5,
+          "components": 9,
+          "discovered": 6,
+          "tamper": 0,
+          "sharedWork": 0,
+          "sharedUses": 0,
+          "sharedPrepared": false,
+          "sharedRefused": false
+        }
+      }
+    },
+    {
+      "name": "conditioned-switch-16",
+      "count": "65539",
+      "base": {
+        "status": "UNKNOWN",
+        "work": 3999992,
+        "nodes": 6972,
+        "root": "candidate width"
+      },
+      "opt": {
+        "status": "WITNESS",
+        "work": 322697,
+        "nodes": 5,
+        "root": "candidate width",
+        "conditioned": {
+          "attempts": 4,
+          "positive": 4,
+          "negative": 0,
+          "empty": 0,
+          "refused": 0,
+          "work": 27576,
+          "maxDepth": 1,
+          "components": 16,
+          "discovered": 4,
+          "tamper": 0,
+          "sharedWork": 0,
+          "sharedUses": 0,
+          "sharedPrepared": false,
+          "sharedRefused": false
+        }
+      }
+    },
+    {
+      "name": "conditioned-shared-16",
+      "count": "65539",
+      "base": {
+        "status": "UNKNOWN",
+        "work": 3999992,
+        "nodes": 6972,
+        "root": "candidate width"
+      },
+      "opt": {
+        "status": "WITNESS",
+        "work": 168006,
+        "nodes": 5,
+        "conditioned": {
+          "attempts": 4,
+          "positive": 4,
+          "negative": 0,
+          "empty": 0,
+          "refused": 0,
+          "work": 30765,
+          "maxDepth": 1,
+          "components": 16,
+          "discovered": 0,
+          "tamper": 0,
+          "sharedWork": 6041,
+          "sharedUses": 4,
+          "sharedPrepared": true,
+          "sharedRefused": false,
+          "sharedComponents": 16
+        }
+      }
+    },
+    {
+      "name": "conditioned-original-order-16",
+      "count": "65539",
+      "base": {
+        "status": "UNKNOWN",
+        "work": 3999996,
+        "nodes": 6977,
+        "root": "candidate width"
+      },
+      "opt": {
+        "status": "UNKNOWN",
+        "work": 3999999,
+        "nodes": 5086,
+        "root": "candidate width",
+        "conditioned": {
+          "attempts": 16,
+          "positive": 8,
+          "negative": 0,
+          "empty": 0,
+          "refused": 8,
+          "work": 999996,
+          "maxDepth": 6,
+          "components": 17,
+          "discovered": 8,
+          "tamper": 0,
+          "sharedWork": 0,
+          "sharedUses": 0,
+          "sharedPrepared": false,
+          "sharedRefused": false
+        }
+      }
+    },
+    {
+      "name": "conditioned-switch-32",
+      "count": "4294967299",
+      "base": {
+        "status": "UNKNOWN",
+        "work": 3999992,
+        "nodes": 2245,
+        "root": "candidate width"
+      },
+      "opt": {
+        "status": "WITNESS",
+        "work": 723926,
+        "nodes": 5,
+        "root": "candidate width",
+        "conditioned": {
+          "attempts": 4,
+          "positive": 4,
+          "negative": 0,
+          "empty": 0,
+          "refused": 0,
+          "work": 83829,
+          "maxDepth": 1,
+          "components": 32,
+          "discovered": 4,
+          "tamper": 0,
+          "sharedWork": 0,
+          "sharedUses": 0,
+          "sharedPrepared": false,
+          "sharedRefused": false
+        }
+      }
+    },
+    {
+      "name": "conditioned-shared-32",
+      "count": "4294967299",
+      "base": {
+        "status": "UNKNOWN",
+        "work": 3999992,
+        "nodes": 2245,
+        "root": "candidate width"
+      },
+      "opt": {
+        "status": "WITNESS",
+        "work": 561516,
+        "nodes": 5,
+        "conditioned": {
+          "attempts": 4,
+          "positive": 4,
+          "negative": 0,
+          "empty": 0,
+          "refused": 0,
+          "work": 95326,
+          "maxDepth": 1,
+          "components": 32,
+          "discovered": 0,
+          "tamper": 0,
+          "sharedWork": 16173,
+          "sharedUses": 4,
+          "sharedPrepared": true,
+          "sharedRefused": false,
+          "sharedComponents": 32
+        }
+      }
+    },
+    {
+      "name": "conditioned-budget-refusal",
+      "count": "0",
+      "base": {
+        "status": "UNKNOWN",
+        "work": 2305,
+        "nodes": 3
+      },
+      "opt": {
+        "status": "UNKNOWN",
+        "work": 2305,
+        "nodes": 3,
+        "conditioned": {
+          "attempts": 0,
+          "positive": 0,
+          "negative": 0,
+          "empty": 0,
+          "refused": 0,
+          "work": 0,
+          "maxDepth": 0,
+          "components": 0,
+          "discovered": 0,
+          "tamper": 0,
+          "sharedWork": 0,
+          "sharedUses": 0,
+          "sharedPrepared": false,
+          "sharedRefused": false
+        }
+      }
+    },
+    {
+      "name": "conditioned-budget-active",
+      "count": "2",
+      "base": {
+        "status": "WITNESS",
+        "work": 1216,
+        "nodes": 5
+      },
+      "opt": {
+        "status": "WITNESS",
+        "work": 1216,
+        "nodes": 5,
+        "conditioned": {
+          "attempts": 2,
+          "positive": 0,
+          "negative": 0,
+          "empty": 0,
+          "refused": 2,
+          "work": 0,
+          "maxDepth": 1,
+          "components": 0,
+          "discovered": 0,
+          "tamper": 0,
+          "sharedWork": 0,
+          "sharedUses": 0,
+          "sharedPrepared": false,
+          "sharedRefused": false
+        }
+      }
+    }
+  ],
+  "regression144": 140,
+  "regression143": 334
+}

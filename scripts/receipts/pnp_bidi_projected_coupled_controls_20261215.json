@@ -1,0 +1,14 @@
+{
+  "systems": 800,
+  "assignments": 490466,
+  "fixedPoints": 288,
+  "projectedHits": 1,
+  "oneHotChecks": 3888,
+  "coupledComparisons": 1400,
+  "coupledSubsets": 3828960,
+  "coupledRemoved": 1074,
+  "coupledRefusals": 0,
+  "rootComparisons": 240,
+  "rootSubsets": 166784,
+  "tamperRejected": 1
+}

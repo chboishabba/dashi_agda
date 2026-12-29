@@ -334,7 +334,7 @@ dotScaleLeft a (x ∷ xs) [] =
 dotScaleLeft a (x ∷ xs) (y ∷ ys) =
   trans
     (cong₂ F3.triAdd
-      (F3.triMul-assoc a x y)
+      (sym (F3.triMul-assoc a x y))
       (dotScaleLeft a xs ys))
     (sym
       (F3.triDistribˡ

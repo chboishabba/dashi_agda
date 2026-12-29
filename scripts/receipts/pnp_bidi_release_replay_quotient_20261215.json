@@ -1,0 +1,37 @@
+{
+  "controls": {
+    "sources": 300,
+    "subsets": 1843448,
+    "queries": 975,
+    "witnesses": 272,
+    "refusals": 703,
+    "cores": 105,
+    "proofNodes": 2134,
+    "alternatives": 2843,
+    "caps": 300,
+    "tamper": 1
+  },
+  "seed": 370,
+  "fingerprint": 2953556593,
+  "raw": {
+    "cores": 80,
+    "nodes": 695,
+    "alternatives": 123023,
+    "originalAlternatives": 123021,
+    "dominanceChecks": 0,
+    "childChecks": 4238,
+    "pairChecks": 97929,
+    "radiusSkips": 122234
+  },
+  "compressed": {
+    "cores": 80,
+    "nodes": 695,
+    "alternatives": 715,
+    "originalAlternatives": 123021,
+    "dominanceChecks": 112708,
+    "childChecks": 4107,
+    "pairChecks": 3178,
+    "radiusSkips": 30365
+  },
+  "tamper": 2
+}

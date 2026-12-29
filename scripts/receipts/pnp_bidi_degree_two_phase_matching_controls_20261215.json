@@ -1,0 +1,29 @@
+{
+  "T": {
+    "factorQueries": 600,
+    "assignments": 223970,
+    "factorWitness": 264,
+    "factorRefused": 336,
+    "blossoms": 3150,
+    "sourceQueries": 900,
+    "sourceSubsets": 1050400,
+    "sourceWitness": 154,
+    "sourceRefused": 696,
+    "sourceUnknown": 50,
+    "sourceMatchingRefused": 0,
+    "tamper": 1,
+    "caps": 300
+  },
+  "strict": {
+    "status": "REFUSED",
+    "barrier": [],
+    "T": {
+      "work": 253,
+      "augments": 14,
+      "blossoms": 8,
+      "exposureQueries": 6
+    },
+    "vertices": 6,
+    "edges": 6
+  }
+}

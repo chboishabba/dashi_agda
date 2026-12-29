@@ -1,5 +1,5 @@
 {
-  description = "dashi_agda local merge-prep nix/zkperf surface";
+  description = "dashi_agda — Monster group proofs with zkperf tracing";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
@@ -178,71 +178,73 @@
 
         agdaRecord = pkgs.writeShellScriptBin "agda-record" ''
           set -euo pipefail
-          file="''${1:?Usage: agda-record <file.agda> [outdir]}"
-          outdir="''${2:-recordings}"
-          base="$(basename "$file" .agda)"
-          mkdir -p "$outdir"
+          FILE="''${1:?Usage: agda-record <file.agda> [outdir]}"
+          OUTDIR="''${2:-recordings}"
+          BASE=$(basename "$FILE" .agda)
+          mkdir -p "$OUTDIR"
 
-          echo "=== Recording $file ==="
+          echo "=== Recording $FILE ==="
 
+          # perf record: call-graph dwarf, full registers, multi-event
           ${perf}/bin/perf record \
-            -o "$outdir/$base.perf.data" \
+            -o "$OUTDIR/$BASE.perf.data" \
             -g \
             --call-graph dwarf,65528 \
             --user-regs=AX,BX,CX,DX,SI,DI,BP,SP,IP,FLAGS,R8,R9,R10,R11,R12,R13,R14,R15 \
             -e cycles:u,instructions:u,cache-misses:u,branch-misses:u \
             -c 100 \
-            -- ${agdaWithDashiDeps}/bin/agda ${agdaArgs} "$file" \
-            2>"$outdir/$base.record.log" || true
+            -- ${agdaWithDashiDeps}/bin/agda ${agdaArgs} "$FILE" \
+            2>"$OUTDIR/$BASE.record.log" || true
 
-          ${perf}/bin/perf report -i "$outdir/$base.perf.data" --stdio \
-            > "$outdir/$base.report.txt" 2>&1 || true
+          # perf report
+          ${perf}/bin/perf report -i "$OUTDIR/$BASE.perf.data" --stdio \
+            > "$OUTDIR/$BASE.report.txt" 2>&1 || true
 
-          ${perf}/bin/perf script -i "$outdir/$base.perf.data" \
+          # perf script: full symbolic trace with registers
+          ${perf}/bin/perf script -i "$OUTDIR/$BASE.perf.data" \
             -F comm,pid,tid,cpu,time,event,ip,sym,dso,symoff,srcline \
-            > "$outdir/$base.script.txt" 2>&1 || true
+            > "$OUTDIR/$BASE.script.txt" 2>&1 || true
 
-          ${perf}/bin/perf annotate -i "$outdir/$base.perf.data" --stdio \
-            > "$outdir/$base.annotate.txt" 2>&1 || true
+          # perf annotate: instruction-level hotspots
+          ${perf}/bin/perf annotate -i "$OUTDIR/$BASE.perf.data" --stdio \
+            > "$OUTDIR/$BASE.annotate.txt" 2>&1 || true
 
+          # perf stat counters (separate run for clean numbers)
           ${perf}/bin/perf stat \
             -e cycles,instructions,cache-misses,cache-references,branch-misses,branches \
-            -- ${agdaWithDashiDeps}/bin/agda ${agdaArgs} "$file" \
-            2>"$outdir/$base.stat.txt" || true
+            -- ${agdaWithDashiDeps}/bin/agda ${agdaArgs} "$FILE" \
+            2>"$OUTDIR/$BASE.stat.txt" || true
 
-          ${zkperfParse}/bin/zkperf-parse "$outdir/$base.stat.txt" "$file" \
-            > "$outdir/$base.witness.json" 2>/dev/null || true
+          # Parse stat to witness JSON (stat file written by now)
+          ${zkperfParse}/bin/zkperf-parse "$OUTDIR/$BASE.stat.txt" "$FILE" \
+            > "$OUTDIR/$BASE.witness.json" 2>/dev/null || true
 
-          echo "=== $base recorded ==="
-          ls -lh "$outdir/$base".*
+          echo "=== $BASE recorded ==="
+          ls -lh "$OUTDIR/$BASE".*
         '';
 
+        # Script: batch record all .agda files
         agdaRecordAll = pkgs.writeShellScriptBin "agda-record-all" ''
           set -euo pipefail
-          outdir="''${1:-recordings}"
-          mkdir -p "$outdir"
+          DIR="''${1:-.}"
+          OUTDIR="''${2:-recordings}"
+          mkdir -p "$OUTDIR"
 
-          while IFS= read -r file; do
-            [ -n "$file" ] || continue
-            ${agdaRecord}/bin/agda-record "$file" "$outdir"
-          done < <(${pkgs.bash}/bin/bash scripts/list_merge_agda_targets.sh record)
+          for f in "$DIR"/*.agda; do
+            [ -f "$f" ] || continue
+            ${agdaRecord}/bin/agda-record "$f" "$OUTDIR"
+          done
 
-          mapfile -t witness_files < <(
-            find "$outdir" -maxdepth 1 -type f -name '*.witness.json' | LC_ALL=C sort
-          )
-
-          if [ "''${#witness_files[@]}" -gt 0 ]; then
-            cat "''${witness_files[@]}" > "$outdir/all_witnesses.jsonl"
-            ${zkperfParse}/bin/zkperf-parse --combine < "$outdir/all_witnesses.jsonl" \
-              > "$outdir/commitment.json" 2>/dev/null || true
-          else
-            : > "$outdir/all_witnesses.jsonl"
-            printf '{}\n' > "$outdir/commitment.json"
+          if [ -d "$DIR/Verification" ]; then
+            for f in "$DIR"/Verification/*.agda; do
+              [ -f "$f" ] || continue
+              ${agdaRecord}/bin/agda-record "$f" "$OUTDIR"
+            done
           fi
 
           echo "=== All recorded ==="
-          echo "Witnesses: $(wc -l < "$outdir/all_witnesses.jsonl")"
-          cat "$outdir/commitment.json"
+          echo "Witnesses: $(wc -l < "$OUTDIR/all_witnesses.jsonl")"
+          cat "$OUTDIR/commitment.json"
         '';
       in {
         checks = {
@@ -251,6 +253,25 @@
           merge-smoke = mergeSmokeCheck;
         };
 
+        checkAll = pkgs.runCommand "dashi-agda-check" {
+          buildInputs = [ agdaWithDashiDeps ];
+          src = ./.;
+        } ''
+          mkdir -p $out
+          cd $src
+          ok=0; fail=0
+          for f in *.agda; do
+            [ -f "$f" ] || continue
+            if agda "$f" >> $out/check.log 2>&1; then
+              ok=$((ok+1))
+            else
+              echo "FAIL: $f" >> $out/check.log
+              fail=$((fail+1))
+            fi
+          done
+          echo "$ok OK, $fail FAIL" | tee -a $out/check.log
+        '';
+
         packages = {
           default = dashiAgda;
           dashi-agda = dashiAgda;
@@ -258,10 +279,40 @@
           cubical = cubicalLocal;
           agda-with-dashi-deps = agdaWithDashiDeps;
           agda29-parallel = agda29.packages.${system}.debug.bin;
+          lean-world-bin = pkgs.lean4;
           check = authoritativeCheck;
           zeta-check = zetaCheck;
           merge-smoke = mergeSmokeCheck;
           inherit agdaRecord agdaRecordAll;
+        };
+
+        # Focused federation proof shell: avoids the unrelated zkperf Rust
+        # workspace build (which can fail before Agda starts).
+        devShells.federated-topology = pkgs.mkShell {
+          buildInputs = [ agdaWithDashiDeps pkgs.python3 pkgs.bash ];
+          shellHook = ''
+            echo "Federated topology focused Agda shell (no zkperf dependency)"
+          '';
+        };
+
+        # Reuses the same pinned nixpkgs/flake.lock as the Agda runners.
+        # A repo's lean-toolchain MUST match this Lean binary; the worker
+        # refuses mismatches rather than silently selecting another version.
+        devShells.lean-world = pkgs.mkShell {
+          packages = [
+            pkgs.lean4
+            (pkgs.python3.withPackages (ps: [ ps.psycopg ]))
+            pkgs.bash
+            pkgs.coreutils
+            pkgs.git
+            pkgs.postgresql_16
+            pkgs.rustc
+            pkgs.cargo
+          ];
+          shellHook = ''
+            echo "DASHI source-pinned Lean elaboration worker shell"
+            echo "  nix develop .#lean-world --command lean --version"
+          '';
         };
 
         devShells.default = pkgs.mkShell {
@@ -271,7 +322,6 @@
             zkperfParse
             agdaRecord
             agdaRecordAll
-            pkgs.bash
             pkgs.python3
           ];
           shellHook = ''

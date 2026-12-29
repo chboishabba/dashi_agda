@@ -1,0 +1,63 @@
+{
+  "cases": 576,
+  "points": 22448,
+  "empty": 242,
+  "positive": 334,
+  "refused": 0,
+  "steps": 282,
+  "words": 10635,
+  "hints": 337,
+  "malformed": 484,
+  "rows": [
+    {
+      "n": 3,
+      "N": 17,
+      "steps": 21,
+      "L": 281,
+      "W": 104,
+      "bound": 18961,
+      "wordBound": 392,
+      "work": 16492
+    },
+    {
+      "n": 6,
+      "N": 33,
+      "steps": 21,
+      "L": 375,
+      "W": 104,
+      "bound": 24601,
+      "wordBound": 546,
+      "work": 55472
+    },
+    {
+      "n": 12,
+      "N": 65,
+      "steps": 21,
+      "L": 563,
+      "W": 104,
+      "bound": 35881,
+      "wordBound": 854,
+      "work": 243765
+    },
+    {
+      "n": 24,
+      "N": 129,
+      "steps": 21,
+      "L": 939,
+      "W": 104,
+      "bound": 58441,
+      "wordBound": 1470,
+      "work": 1309654
+    },
+    {
+      "n": 48,
+      "N": 257,
+      "steps": 21,
+      "L": 1691,
+      "W": 104,
+      "bound": 103561,
+      "wordBound": 2726,
+      "work": 8182391
+    }
+  ]
+}

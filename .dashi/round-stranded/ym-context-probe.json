@@ -1,0 +1,177 @@
+{
+  "applied_batches": [],
+  "consumer_count": 4,
+  "deletion_authorized": false,
+  "processed_consumer_count": 2,
+  "purpose": "Agda context probe receipts; batch evidence never authorizes deletion",
+  "receipt_count": 6,
+  "receipts": [
+    {
+      "authorization": "batch-evidence-only",
+      "batch_index": 0,
+      "batch_key": "654cb46fdfad53fe8a7ec202a6abfadcba300fdaf415ea6432db5557983383df",
+      "command": "DASHI_NO_TMUX=1 AGDA_JOBS=1 DASHI_AGDA_RSS_LIMIT_MB=8192 scripts/run_agda29_parallel_check.sh DASHI/Physics/YangMills/BalabanActiveSourceDiscriminator2026Exact.agda",
+      "consumer": "DASHI.Physics.YangMills.BalabanActiveSourceDiscriminator2026Exact",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanActiveSourceDiscriminator2026Exact.agda",
+      "output_tail": "unpacking 'github:hercules-ci/flake-parts/34fed993f1674c8d06d58b37ce1e0fe5eebcb9f5?narHash=sha256-YcVE5emp1qQ8ieHUnxt1wCZCC3ZfAS%2BSRRWZ2TMda7E%3D' into the Git cache...\nerror:\n       \u2026 while evaluating the attribute 'root.result'\n         at \u00abflakes-internal\u00bb/call-flake.nix:94:7:\n           93|     {\n           94|       result =\n             |       ^\n           95|         if node.flake or true then\n\n       \u2026 in the left operand of the update (//) operator\n         at \u00abflakes-internal\u00bb/call-flake.nix:75:9:\n           74|       result =\n           75|         outputs\n             |         ^\n           76|         # We add the sourceInfo attribute for its metadata, as they are\n\n       (stack trace truncated; use '--show-trace' to show the full, detailed trace)\n\n       error: opening Git repository \"/tmp/dashi-round-probe-77c_l32j/repo/.cache/nix/tarball-cache-v2\": could not find repository at '/tmp/dashi-round-probe-77c_l32j/repo/.cache/nix/tarball-cache-v2' (libgit2 error code = 6)\n",
+      "removed_historical_modules": [
+        "DASHI.Physics.YangMills.BalabanUnifiedPresentCutSchwingerRecoveryRound140Exact"
+      ],
+      "removed_imports": [
+        {
+          "historical_module": "DASHI.Physics.YangMills.BalabanUnifiedPresentCutSchwingerRecoveryRound140Exact",
+          "line": 8
+        }
+      ],
+      "removed_line_count": 1,
+      "returncode": 1,
+      "source_sha256": "367a39732a89c711811d6778d6317e284505a559c46d2c6914083450fd2f0715",
+      "status": "probe-fail"
+    },
+    {
+      "authorization": "batch-evidence-only",
+      "batch_index": 0,
+      "batch_key": "e331327c676257d0be6d843a40ff79ba1eb856057dce7d6323bbe2d4d560f190",
+      "command": "DASHI_NO_TMUX=1 AGDA_JOBS=1 DASHI_AGDA_RSS_LIMIT_MB=8192 scripts/run_agda29_parallel_check.sh DASHI/Physics/YangMills/BalabanBetaDrivenCMP119Equation171FiniteVolumeExact.agda",
+      "consumer": "DASHI.Physics.YangMills.BalabanBetaDrivenCMP119Equation171FiniteVolumeExact",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanBetaDrivenCMP119Equation171FiniteVolumeExact.agda",
+      "output_tail": "unpacking 'github:hercules-ci/flake-parts/34fed993f1674c8d06d58b37ce1e0fe5eebcb9f5?narHash=sha256-YcVE5emp1qQ8ieHUnxt1wCZCC3ZfAS%2BSRRWZ2TMda7E%3D' into the Git cache...\nerror:\n       \u2026 while evaluating the attribute 'root.result'\n         at \u00abflakes-internal\u00bb/call-flake.nix:94:7:\n           93|     {\n           94|       result =\n             |       ^\n           95|         if node.flake or true then\n\n       \u2026 in the left operand of the update (//) operator\n         at \u00abflakes-internal\u00bb/call-flake.nix:75:9:\n           74|       result =\n           75|         outputs\n             |         ^\n           76|         # We add the sourceInfo attribute for its metadata, as they are\n\n       (stack trace truncated; use '--show-trace' to show the full, detailed trace)\n\n       error: opening Git repository \"/tmp/dashi-round-probe-gvj4ir5r/repo/.cache/nix/tarball-cache-v2\": could not find repository at '/tmp/dashi-round-probe-gvj4ir5r/repo/.cache/nix/tarball-cache-v2' (libgit2 error code = 6)\n",
+      "removed_historical_modules": [
+        "DASHI.Physics.YangMills.BalabanBetaDrivenCMP119ResidualFamilyRound219Exact",
+        "DASHI.Physics.YangMills.BalabanFiniteVolumeReopeningPresentationRound283Exact"
+      ],
+      "removed_imports": [
+        {
+          "historical_module": "DASHI.Physics.YangMills.BalabanBetaDrivenCMP119ResidualFamilyRound219Exact",
+          "line": 12
+        },
+        {
+          "historical_module": "DASHI.Physics.YangMills.BalabanFiniteVolumeReopeningPresentationRound283Exact",
+          "line": 20
+        }
+      ],
+      "removed_line_count": 2,
+      "returncode": 1,
+      "source_sha256": "88f3d5508ea2f42146baf4186d2576584b67b9fde25211f690866feb2b7eb9c6",
+      "status": "probe-fail"
+    },
+    {
+      "authorization": "batch-evidence-only",
+      "batch_index": 1,
+      "batch_key": "e20b8c70ab25de12e57a6112366a5bd459df9c7dc0919ffd493e8d8dd47e6f10",
+      "command": "DASHI_NO_TMUX=1 AGDA_JOBS=1 DASHI_AGDA_RSS_LIMIT_MB=8192 scripts/run_agda29_parallel_check.sh DASHI/Physics/YangMills/BalabanBetaDrivenCMP119Equation171FiniteVolumeExact.agda",
+      "consumer": "DASHI.Physics.YangMills.BalabanBetaDrivenCMP119Equation171FiniteVolumeExact",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanBetaDrivenCMP119Equation171FiniteVolumeExact.agda",
+      "output_tail": "unpacking 'github:hercules-ci/flake-parts/34fed993f1674c8d06d58b37ce1e0fe5eebcb9f5?narHash=sha256-YcVE5emp1qQ8ieHUnxt1wCZCC3ZfAS%2BSRRWZ2TMda7E%3D' into the Git cache...\nerror:\n       \u2026 while evaluating the attribute 'root.result'\n         at \u00abflakes-internal\u00bb/call-flake.nix:94:7:\n           93|     {\n           94|       result =\n             |       ^\n           95|         if node.flake or true then\n\n       \u2026 in the left operand of the update (//) operator\n         at \u00abflakes-internal\u00bb/call-flake.nix:75:9:\n           74|       result =\n           75|         outputs\n             |         ^\n           76|         # We add the sourceInfo attribute for its metadata, as they are\n\n       (stack trace truncated; use '--show-trace' to show the full, detailed trace)\n\n       error: opening Git repository \"/tmp/dashi-round-probe-gvj4ir5r/repo/.cache/nix/tarball-cache-v2\": could not find repository at '/tmp/dashi-round-probe-gvj4ir5r/repo/.cache/nix/tarball-cache-v2' (libgit2 error code = 6)\n",
+      "removed_historical_modules": [
+        "DASHI.Physics.YangMills.BalabanBetaDrivenCMP119ResidualFamilyRound219Exact"
+      ],
+      "removed_imports": [
+        {
+          "historical_module": "DASHI.Physics.YangMills.BalabanBetaDrivenCMP119ResidualFamilyRound219Exact",
+          "line": 12
+        }
+      ],
+      "removed_line_count": 1,
+      "returncode": 1,
+      "source_sha256": "88f3d5508ea2f42146baf4186d2576584b67b9fde25211f690866feb2b7eb9c6",
+      "status": "probe-fail"
+    },
+    {
+      "authorization": "batch-evidence-only",
+      "batch_index": 2,
+      "batch_key": "1d1b0e20e07e1e6eb73f1e0b91e4d074eeeb161b5723f0eeb77b9657385145fb",
+      "command": "DASHI_NO_TMUX=1 AGDA_JOBS=1 DASHI_AGDA_RSS_LIMIT_MB=8192 scripts/run_agda29_parallel_check.sh DASHI/Physics/YangMills/BalabanBetaDrivenCMP119Equation171FiniteVolumeExact.agda",
+      "consumer": "DASHI.Physics.YangMills.BalabanBetaDrivenCMP119Equation171FiniteVolumeExact",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanBetaDrivenCMP119Equation171FiniteVolumeExact.agda",
+      "output_tail": "unpacking 'github:hercules-ci/flake-parts/34fed993f1674c8d06d58b37ce1e0fe5eebcb9f5?narHash=sha256-YcVE5emp1qQ8ieHUnxt1wCZCC3ZfAS%2BSRRWZ2TMda7E%3D' into the Git cache...\nerror:\n       \u2026 while evaluating the attribute 'root.result'\n         at \u00abflakes-internal\u00bb/call-flake.nix:94:7:\n           93|     {\n           94|       result =\n             |       ^\n           95|         if node.flake or true then\n\n       \u2026 in the left operand of the update (//) operator\n         at \u00abflakes-internal\u00bb/call-flake.nix:75:9:\n           74|       result =\n           75|         outputs\n             |         ^\n           76|         # We add the sourceInfo attribute for its metadata, as they are\n\n       (stack trace truncated; use '--show-trace' to show the full, detailed trace)\n\n       error: opening Git repository \"/tmp/dashi-round-probe-gvj4ir5r/repo/.cache/nix/tarball-cache-v2\": could not find repository at '/tmp/dashi-round-probe-gvj4ir5r/repo/.cache/nix/tarball-cache-v2' (libgit2 error code = 6)\n",
+      "removed_historical_modules": [
+        "DASHI.Physics.YangMills.BalabanFiniteVolumeReopeningPresentationRound283Exact"
+      ],
+      "removed_imports": [
+        {
+          "historical_module": "DASHI.Physics.YangMills.BalabanFiniteVolumeReopeningPresentationRound283Exact",
+          "line": 20
+        }
+      ],
+      "removed_line_count": 1,
+      "returncode": 1,
+      "source_sha256": "88f3d5508ea2f42146baf4186d2576584b67b9fde25211f690866feb2b7eb9c6",
+      "status": "probe-fail"
+    },
+    {
+      "authorization": "batch-evidence-only",
+      "batch_key": "5980100fc0f9c2b3426fc7b6f8a03b000a72a2a6f4adc251d251decd2366a497",
+      "command": "DASHI_NO_TMUX=1 AGDA_JOBS=1 DASHI_AGDA_RSS_LIMIT_MB=49152 scripts/run_agda29_parallel_check.sh DASHI/Physics/YangMills/YangMillsClayCMP119CoreSemigroupH3Exact.agda",
+      "consumer": "DASHI.Physics.YangMills.YangMillsClayCMP119CoreSemigroupH3Exact",
+      "consumer_path": "DASHI/Physics/YangMills/YangMillsClayCMP119CoreSemigroupH3Exact.agda",
+      "failure_class": "parse-error",
+      "first_diagnostic": "/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/YangMillsClayCMP119CoreSemigroupH3Exact.agda:338.49: error: [ParseError] =<ERROR>",
+      "output_tail": "Logging Agda output to: /home/c/.gemini/antigravity/scratch/dashi-agda29-parallel-check-20261129-083841-DASHI__Physics__YangMills__YangMillsClayCMP119CoreSemigroupH3Exact.agda.log\nAgda RSS guard: 49152 MiB\nChecking: DASHI/Physics/YangMills/YangMillsClayCMP119CoreSemigroupH3Exact.agda\n/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/YangMillsClayCMP119CoreSemigroupH3Exact.agda:338.49: error: [ParseError]\n=<ERROR> \n        Pinned.reconstructedH...\nAgda failed for: DASHI/Physics/YangMills/YangMillsClayCMP119CoreSemigroupH3Exact.agda\n",
+      "probe_kind": "import-removal-batch",
+      "removed_historical_modules": [
+        "DASHI.Physics.YangMills.BalabanOSIndexedTransferCoordinateRound331Exact",
+        "DASHI.Physics.YangMills.BalabanTransferEnergyDecayRatioCoordinateRound302Exact",
+        "DASHI.Physics.YangMills.BalabanPairwiseMassRateFromTransferCoordinateRound311Exact",
+        "DASHI.Physics.YangMills.BalabanContinuumCovarianceSpectrumConstructorRound281Exact",
+        "DASHI.Physics.YangMills.BalabanConnectedCovarianceExpectationLimitRound278Exact"
+      ],
+      "removed_imports": [
+        {
+          "historical_module": "DASHI.Physics.YangMills.BalabanOSIndexedTransferCoordinateRound331Exact",
+          "line": 34
+        },
+        {
+          "historical_module": "DASHI.Physics.YangMills.BalabanTransferEnergyDecayRatioCoordinateRound302Exact",
+          "line": 35
+        },
+        {
+          "historical_module": "DASHI.Physics.YangMills.BalabanPairwiseMassRateFromTransferCoordinateRound311Exact",
+          "line": 36
+        },
+        {
+          "historical_module": "DASHI.Physics.YangMills.BalabanContinuumCovarianceSpectrumConstructorRound281Exact",
+          "line": 39
+        },
+        {
+          "historical_module": "DASHI.Physics.YangMills.BalabanConnectedCovarianceExpectationLimitRound278Exact",
+          "line": 40
+        }
+      ],
+      "removed_line_count": 5,
+      "returncode": 42,
+      "source_sha256": "21da12087595d9b1d96d3dad3f76237e19e6467d4ab9b4cfb97152866bb9d9ba",
+      "status": "probe-fail"
+    },
+    {
+      "authorization": "batch-evidence-only",
+      "batch_key": "9f959aac8107b3956bac49d294e7360ec99d08c65cfb69739ca75765e2c10ee6",
+      "command": "DASHI_NO_TMUX=1 AGDA_JOBS=1 DASHI_AGDA_RSS_LIMIT_MB=49152 scripts/run_agda29_parallel_check.sh DASHI/Physics/YangMills/YangMillsClayPinnedCMP119RealBMinCutExact.agda",
+      "consumer": "DASHI.Physics.YangMills.YangMillsClayPinnedCMP119RealBMinCutExact",
+      "consumer_path": "DASHI/Physics/YangMills/YangMillsClayPinnedCMP119RealBMinCutExact.agda",
+      "failure_class": "unsafe-import-boundary",
+      "first_diagnostic": "/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/YangMillsClayPinnedCMP119RealBMinCutExact.agda:29.1-65: error: [CoInfectiveImport] Importing module DASHI.Foundations.RealAnalysisAxioms not using the",
+      "output_tail": "Logging Agda output to: /home/c/.gemini/antigravity/scratch/dashi-agda29-parallel-check-20261129-083905-DASHI__Physics__YangMills__YangMillsClayPinnedCMP119RealBMinCutExact.agda.log\nAgda RSS guard: 49152 MiB\nChecking: DASHI/Physics/YangMills/YangMillsClayPinnedCMP119RealBMinCutExact.agda\nChecking DASHI.Physics.YangMills.YangMillsClayPinnedCMP119RealBMinCutExact (/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/YangMillsClayPinnedCMP119RealBMinCutExact.agda).\n/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/YangMillsClayPinnedCMP119RealBMinCutExact.agda:29.1-65: error: [CoInfectiveImport]\nImporting module DASHI.Foundations.RealAnalysisAxioms not using the\n--safe flag from a module which does.\nwhen scope checking the declaration\n  open import DASHI.Foundations.RealAnalysisAxioms using (\u211d; _\u2264\u211d_)\nAgda failed for: DASHI/Physics/YangMills/YangMillsClayPinnedCMP119RealBMinCutExact.agda\n",
+      "probe_kind": "import-removal-batch",
+      "removed_historical_modules": [
+        "DASHI.Physics.YangMills.BalabanConnectedCovarianceExpectationLimitRound278Exact",
+        "DASHI.Physics.YangMills.BalabanRationalBetaCertificateToRealSlopeRound102Exact"
+      ],
+      "removed_imports": [
+        {
+          "historical_module": "DASHI.Physics.YangMills.BalabanConnectedCovarianceExpectationLimitRound278Exact",
+          "line": 42
+        },
+        {
+          "historical_module": "DASHI.Physics.YangMills.BalabanRationalBetaCertificateToRealSlopeRound102Exact",
+          "line": 48
+        }
+      ],
+      "removed_line_count": 2,
+      "returncode": 42,
+      "source_sha256": "07e54da7922e01a134aecc283bf5a11eefcb798ad5c1d1529c02738784980c29",
+      "status": "probe-fail"
+    }
+  ],
+  "schema_version": 2
+}

@@ -24,7 +24,7 @@ module DASHI.Mathematics.Complexity.BooleanFormulaFiniteSATDecisionExact where
 open import Agda.Builtin.Bool using (Bool; false; true)
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import Agda.Builtin.Nat using (zero; suc)
-open import Data.Empty using (⊥)
+open import Data.Empty using (⊥; ⊥-elim)
 open import Data.Sum.Base using (_⊎_; inj₁; inj₂)
 import Data.Fin.Base as Fin
 open import Relation.Binary.PropositionalEquality using (sym; trans)
@@ -55,24 +55,34 @@ zeroVariableAssignmentUnique assignment ()
 decideZeroVariableSAT :
   (formula : SAT.BooleanFormula zero) →
   SatisfiableDecision formula
-decideZeroVariableSAT formula
-    with SAT.evaluate formula emptyAssignment
-... | true =
-  inj₁
-    (SAT.satisfying emptyAssignment refl)
-... | false =
-  inj₂ refute
+decideZeroVariableSAT formula =
+  classify (SAT.evaluate formula emptyAssignment) refl
   where
-    refute :
-      SAT.Satisfying formula → ⊥
-    refute witness =
-      falseNotTrue
-        (trans
-          (SAT.evaluateExtensional
-            formula
-            (zeroVariableAssignmentUnique
-              (SAT.assignment witness)))
-          (SAT.evaluatesTrue witness))
+    classify :
+      (bit : Bool) →
+      SAT.evaluate formula emptyAssignment ≡ bit →
+      SatisfiableDecision formula
+    classify true evaluationEq =
+      inj₁
+        (SAT.satisfying emptyAssignment evaluationEq)
+    classify false evaluationEq =
+      inj₂ refute
+      where
+        refute :
+          SAT.Satisfying formula → ⊥
+        refute witness =
+          falseNotTrue
+            (trans
+              (sym evaluationEq)
+              (trans
+                (SAT.evaluateExtensional
+                  formula
+                  (λ index →
+                    sym
+                      (zeroVariableAssignmentUnique
+                        (SAT.assignment witness)
+                        index)))
+                (SAT.evaluatesTrue witness)))
 
 decideFiniteSAT :
   ∀ {variables}
@@ -122,7 +132,7 @@ decideFiniteSATBoolSound formula accepted
 ... | inj₁ witness =
   witness
 ... | inj₂ impossible =
-  falseNotTrue accepted
+  ⊥-elim (falseNotTrue accepted)
 
 decideFiniteSATBoolComplete :
   ∀ {variables}
@@ -136,12 +146,12 @@ decideFiniteSATBoolComplete formula witness
 ... | inj₂ impossible =
   absurd
   where
+    caseImpossible : ⊥ → false ≡ true
+    caseImpossible ()
+
     absurd : false ≡ true
     absurd =
       caseImpossible (impossible witness)
-
-    caseImpossible : ⊥ → false ≡ true
-    caseImpossible ()
 
 
 ------------------------------------------------------------------------
@@ -165,14 +175,23 @@ correctFiniteSATDeciderBlocksSelfDiagonal :
   ⊥
 correctFiniteSATDeciderBlocksSelfDiagonal
     formula satisfiableIfRejects rejectsIfSatisfiable
-    with decideFiniteSATBool formula
-... | true =
-  falseNotTrue
-    (rejectsIfSatisfiable
-      (decideFiniteSATBoolSound formula refl))
-... | false =
-  falseNotTrue
-    (sym
-      (decideFiniteSATBoolComplete
-        formula
-        (satisfiableIfRejects refl)))
+    = byDecision (decideFiniteSATBool formula) refl
+  where
+    byDecision :
+      (decision : Bool) →
+      decideFiniteSATBool formula ≡ decision →
+      ⊥
+    byDecision true decisionEq =
+      falseNotTrue
+        (sym
+          (trans
+            (sym decisionEq)
+            (rejectsIfSatisfiable
+              (decideFiniteSATBoolSound formula decisionEq))))
+    byDecision false decisionEq =
+      falseNotTrue
+        (trans
+          (sym decisionEq)
+          (decideFiniteSATBoolComplete
+            formula
+            (satisfiableIfRejects decisionEq)))

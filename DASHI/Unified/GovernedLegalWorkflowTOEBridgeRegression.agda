@@ -301,119 +301,62 @@ unifierSemanticAdmissionIsNotLegalAuthority =
 
 
 ------------------------------------------------------------------------
--- Exact compiler-product reuse regression.
+-- Legal-source authority invariant handoff regression.
 ------------------------------------------------------------------------
 
-unifierExactReuseAdmissionAliasIsExact :
-  Bridge.ExactReuseCreatesSemanticAdmission → ⊥
-unifierExactReuseAdmissionAliasIsExact =
-  Unifier.toeExactReuseDoesNotCreateSemanticAdmission
-
-unifierExactReuseAuthorityAliasIsExact :
-  Bridge.ExactReuseCreatesSemanticAuthority → ⊥
-unifierExactReuseAuthorityAliasIsExact =
-  Unifier.toeExactReuseDoesNotCreateSemanticAuthority
-
-unifierExactReuseApplicabilityAliasIsExact :
-  Bridge.ExactReuseCreatesApplicability → ⊥
-unifierExactReuseApplicabilityAliasIsExact =
-  Unifier.toeExactReuseDoesNotCreateApplicability
-
-unifierExactReuseEntityIdentityAliasIsExact :
-  Bridge.ExactReuseCreatesEntityIdentity → ⊥
-unifierExactReuseEntityIdentityAliasIsExact =
-  Unifier.toeExactReuseDoesNotCreateEntityIdentity
-
-unifierExactReusePropositionIdentityAliasIsExact :
-  Bridge.ExactReuseCreatesPropositionIdentity → ⊥
-unifierExactReusePropositionIdentityAliasIsExact =
-  Unifier.toeExactReuseDoesNotCreatePropositionIdentity
-
-unifierExactReuseEventIdentityAliasIsExact :
-  Bridge.ExactReuseCreatesEventIdentity → ⊥
-unifierExactReuseEventIdentityAliasIsExact =
-  Unifier.toeExactReuseDoesNotCreateEventIdentity
-
-unifierExactReuseClaimTruthAliasIsExact :
-  Bridge.ExactReuseCreatesClaimTruth → ⊥
-unifierExactReuseClaimTruthAliasIsExact =
-  Unifier.toeExactReuseDoesNotCreateClaimTruth
-
-invariantHandoffCarriesExactReuseAdmissionFirewall :
-  Bridge.ExactReuseCreatesSemanticAdmission → ⊥
-invariantHandoffCarriesExactReuseAdmissionFirewall =
-  Bridge.exactReuseAdmissionFirewall
-    Unifier.toeGovernedLegalWorkflowInvariantHandoff
-
-invariantHandoffCarriesExactReuseAuthorityFirewall :
-  Bridge.ExactReuseCreatesSemanticAuthority → ⊥
-invariantHandoffCarriesExactReuseAuthorityFirewall =
-  Bridge.exactReuseAuthorityFirewall
-    Unifier.toeGovernedLegalWorkflowInvariantHandoff
-
-invariantHandoffCarriesExactReuseApplicabilityFirewall :
-  Bridge.ExactReuseCreatesApplicability → ⊥
-invariantHandoffCarriesExactReuseApplicabilityFirewall =
-  Bridge.exactReuseApplicabilityFirewall
-    Unifier.toeGovernedLegalWorkflowInvariantHandoff
-
-invariantHandoffCarriesExactReuseClaimTruthFirewall :
-  Bridge.ExactReuseCreatesClaimTruth → ⊥
-invariantHandoffCarriesExactReuseClaimTruthFirewall =
-  Bridge.exactReuseClaimTruthFirewall
-    Unifier.toeGovernedLegalWorkflowInvariantHandoff
-
-------------------------------------------------------------------------
--- Direct legal-governance firewall regression.
-------------------------------------------------------------------------
-
-unifierDurableReviewTruthAliasIsExact :
-  Bridge.DurableReviewStateCreatesTruth → ⊥
-unifierDurableReviewTruthAliasIsExact =
-  Unifier.unifierDurableReviewStateDoesNotCreateTruth
-
-unifierAcceptanceMutationAliasIsExact :
-  Bridge.AcceptanceReceiptMutatesMatter → ⊥
-unifierAcceptanceMutationAliasIsExact =
-  Unifier.unifierAcceptanceReceiptDoesNotMutateMatter
-
-unifierExternalSourceTruthAliasIsExact :
-  Bridge.ExternalSourceClaimImpliesTruthAdmitted → ⊥
-unifierExternalSourceTruthAliasIsExact =
-  Unifier.unifierExternalSourceDoesNotAdmitTruth
-
-unifierLegalAuthorityTruthAliasIsExact :
-  Bridge.LegalAuthorityCreatesTruthStatus → ⊥
-unifierLegalAuthorityTruthAliasIsExact =
-  Unifier.unifierLegalAuthorityDoesNotCreateTruthStatus
-
-unifierPromotionAuthorityAliasIsExact :
-  Bridge.PromotionStageMaySkipPromotionAuthority → ⊥
-unifierPromotionAuthorityAliasIsExact =
-  Unifier.unifierPromotionStageDoesNotBypassPromotionAuthority
-
-unifierWrongTypeViolationAliasIsExact :
-  Bridge.SourceRealisedWrongTypeAutomaticallyViolated → ⊥
-unifierWrongTypeViolationAliasIsExact =
-  Unifier.unifierSourceRealisedWrongTypeDoesNotAutoViolate
-
-unifierExceptionsDefencesAliasIsExact :
-  Bridge.AllElementsProvedIgnoresExceptionsDefences → ⊥
-unifierExceptionsDefencesAliasIsExact =
-  Unifier.unifierElementsDoNotEraseExceptionsOrDefences
-
-unifierComplianceWitnessAliasIsCanonical :
-  Unifier.unifierComplianceCompositionRetainsIntermediateWitness
+unifierUsesCanonicalAuthorityInvariantHandoff :
+  Unifier.unifierGovernedLegalWorkflowAuthorityInvariantHandoff
   ≡
-  Bridge.complianceCompositionRetainsIntermediateWitnessIsTrue
-    Bridge.canonicalGovernedLegalWorkflowTOEBoundary
-unifierComplianceWitnessAliasIsCanonical = refl
+  Bridge.canonicalGovernedLegalWorkflowAuthorityInvariantHandoff
+unifierUsesCanonicalAuthorityInvariantHandoff = refl
 
-unifierCanonicalLegalAuthorityBoundaryIsExact :
-  Unifier.unifierCanonicalLegalSourceAuthorityBoundary
-  ≡ Bridge.toeCanonicalLegalSourceAuthorityBoundary
-unifierCanonicalLegalAuthorityBoundaryIsExact = refl
+authorityHandoffUsesCanonicalWorkflowHandoff :
+  Bridge.workflowInvariantHandoff
+    Unifier.unifierGovernedLegalWorkflowAuthorityInvariantHandoff
+  ≡
+  Bridge.canonicalGovernedLegalWorkflowTOEInvariantHandoff
+authorityHandoffUsesCanonicalWorkflowHandoff =
+  Bridge.workflowInvariantHandoffIsCanonical
+    Unifier.unifierGovernedLegalWorkflowAuthorityInvariantHandoff
 
+authorityHandoffUsesCanonicalLegalSourceBoundary :
+  Bridge.legalSourceAuthorityBoundary
+    Unifier.unifierGovernedLegalWorkflowAuthorityInvariantHandoff
+  ≡
+  Bridge.toeCanonicalLegalSourceAuthorityBoundary
+authorityHandoffUsesCanonicalLegalSourceBoundary =
+  Bridge.legalSourceAuthorityBoundaryIsCanonical
+    Unifier.unifierGovernedLegalWorkflowAuthorityInvariantHandoff
+
+authorityHandoffCandidateFirewallIsExact :
+  Bridge.CandidateSourceIsAuthoritative → ⊥
+authorityHandoffCandidateFirewallIsExact =
+  Bridge.candidateSourceAuthorityFirewall
+    Unifier.unifierGovernedLegalWorkflowAuthorityInvariantHandoff
+
+authorityHandoffSameSystemFirewallIsExact :
+  Bridge.SameLegalSystemAutomaticallyMeansAuthority → ⊥
+authorityHandoffSameSystemFirewallIsExact =
+  Bridge.sameSystemAuthorityFirewall
+    Unifier.unifierGovernedLegalWorkflowAuthorityInvariantHandoff
+
+authorityHandoffValidityFirewallIsExact :
+  Bridge.CurrentValidityAutomaticallyMeansApplicability → ⊥
+authorityHandoffValidityFirewallIsExact =
+  Bridge.currentValidityApplicabilityFirewall
+    Unifier.unifierGovernedLegalWorkflowAuthorityInvariantHandoff
+
+authorityHandoffAdmissionFirewallIsExact :
+  Bridge.SemanticAdmissionAuthorityIsLegalSourceAuthority → ⊥
+authorityHandoffAdmissionFirewallIsExact =
+  Bridge.semanticAdmissionAuthorityFirewall
+    Unifier.unifierGovernedLegalWorkflowAuthorityInvariantHandoff
+
+authorityHandoffDocumentRoleFirewallIsExact :
+  Bridge.DocumentRoleSuppliesLegalSourceAuthority → ⊥
+authorityHandoffDocumentRoleFirewallIsExact =
+  Bridge.documentRoleAuthorityFirewall
+    Unifier.unifierGovernedLegalWorkflowAuthorityInvariantHandoff
 
 
 ------------------------------------------------------------------------

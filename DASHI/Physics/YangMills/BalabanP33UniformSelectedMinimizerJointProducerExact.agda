@@ -48,6 +48,7 @@ import DASHI.Physics.YangMills.BalabanSelectedCorrelatedResidualOwnershipExact a
 import DASHI.Physics.YangMills.BalabanP33UniformSelectedMinimizerPairEnclosureExact as Uniform
 import DASHI.Physics.YangMills.BalabanSelectedCorrelatedJointSingletonClosureExact as JointClosure
 import DASHI.Physics.YangMills.BalabanP33JointCorrelatedResidualExact as Joint
+import DASHI.Physics.YangMills.BalabanSelectedSinglePlaquetteWitnessExact as Plaquette
 
 literalRawExtractor :
   Coordinates.PhysicalSU2BondField4 → Physical.Plaquette4 → KKT.StateVector
@@ -217,6 +218,59 @@ selectedSingletonWitnessFromUniformRegion :
 selectedSingletonWitnessFromUniformRegion dataSet =
   JointClosure.jointCorrelatedSingletonExtractionWitness
     (selectedJointExtraction dataSet)
+
+------------------------------------------------------------------------
+-- Shared-minimizer family compiler.
+------------------------------------------------------------------------
+--
+-- The selected plaquette family is indexed by all four-dimensional
+-- plaquettes, but its physical background and tangent must be one object.
+-- A separate `UniformLiteralJointProducer` for each plaquette is therefore
+-- insufficient unless their selected minimizers are explicitly identified.
+-- This compiler performs that identification once and returns the literal
+-- family consumed by the existing P.33 selector.
+
+record UniformLiteralJointPlaquetteFamilyProducer
+    (Configuration : Set)
+    (backgroundAt : Configuration → Physical.RationalSU2Background4)
+    (bondFieldAt : Configuration → Coordinates.PhysicalSU2BondField4)
+    : Set₂ where
+  field
+    selectedConfiguration : Configuration
+
+    atPlaquette : ∀ plaquette →
+      UniformLiteralJointProducer
+        Configuration backgroundAt bondFieldAt plaquette
+
+    selectedMinimizerIsShared : ∀ plaquette →
+      Uniform.selectedMinimizer (uniform (atPlaquette plaquette))
+      ≡ selectedConfiguration
+
+open UniformLiteralJointPlaquetteFamilyProducer public
+
+uniformLiteralJointFamilyAtSharedMinimizer :
+  ∀ {Configuration backgroundAt bondFieldAt}
+    (dataSet : UniformLiteralJointPlaquetteFamilyProducer
+      Configuration backgroundAt bondFieldAt) →
+  Plaquette.LiteralSelectedPlaquetteFamily
+    (backgroundAt (selectedConfiguration dataSet))
+    (bondFieldAt (selectedConfiguration dataSet))
+uniformLiteralJointFamilyAtSharedMinimizer dataSet = record
+  { Plaquette.LiteralSelectedPlaquetteFamily.atPlaquette =
+      λ plaquette →
+        subst
+          (λ configuration →
+            Selector.SingletonExtractionWitness
+              (backgroundAt configuration)
+              (bondFieldAt configuration)
+              plaquette)
+          (selectedMinimizerIsShared dataSet plaquette)
+          (selectedSingletonWitnessFromUniformRegion
+            (atPlaquette dataSet plaquette))
+  }
+
+uniformLiteralJointPlaquetteFamilyLevel : ProofLevel
+uniformLiteralJointPlaquetteFamilyLevel = machineChecked
 
 p33UniformSelectedMinimizerJointProducerLevel : ProofLevel
 p33UniformSelectedMinimizerJointProducerLevel = machineChecked

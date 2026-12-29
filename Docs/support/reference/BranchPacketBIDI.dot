@@ -1,0 +1,17 @@
+digraph G {
+ graph [rankdir=TB,bgcolor="white",pad=.25,nodesep=.30,ranksep=.40,labelloc=t,label="The original branches determine which information must survive",fontname="DejaVu Sans",fontsize=19];
+ node [shape=box,style="rounded,filled",fillcolor="#eff6ff",color="#64748b",fontcolor="#172033",fontname="DejaVu Sans",fontsize=11,margin=".18,.12"];
+ edge [fontname="DejaVu Sans",fontsize=10,color="#475569",arrowsize=.7];
+ p3 [label="Prime 3: actual ramified cyclotomic algebra\nBinary orientation × ternary pants path"];
+ p5 [label="Prime 5: actual midpoint overlap\nFive signed children, three moments + two residuals"];
+ f [label="Append a zero slot: t^j → T^(3j)\nOne retained branch per ternary junction"];
+ r [label="Exact residual decoder\nTwo complementary slots per junction\nMinimum rank of Frobenius commutation defect",fillcolor="#dcfce7"];
+ shift [label="Endpoint faces multiply by T^(g/5) or its inverse\nWrap across a phase packet contributes exp(±L)"];
+ face [label="Even phase residual, odd bar input\nInitially all three moments are zero\nEndpoint difference makes M₀ = 2L (times Z^(2g/5))",fillcolor="#fef3c7"];
+ d [label="Centered differential: a γⱼ(L)+g γⱼ₋₁(L)\nRoot differential independent of phase\nDirect transpose has at most two phase-log parents"];
+ receiver [label="Preserve original witness and separator replay\nShare diagonal root fibres; retain endpoint charges\nNo global moment-only quotient",fillcolor="#dcfce7"];
+ {rank=same;p3;p5;}
+ p3->f->r;p5->shift->face;p5->d;
+ r->receiver [style=dashed,label="same branch-retention principle, different primes"];
+ face->receiver;d->receiver;
+}

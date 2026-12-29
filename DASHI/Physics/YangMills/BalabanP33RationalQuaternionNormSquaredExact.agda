@@ -35,15 +35,17 @@ module DASHI.Physics.YangMills.BalabanP33RationalQuaternionNormSquaredExact wher
 ------------------------------------------------------------------------
 
 open import Agda.Builtin.Equality using (_≡_)
+open import Agda.Builtin.List using ([]; _∷_)
 open import Data.Integer.Base using (+_)
 open import Data.Rational.Base as ℚ using
-  (ℚ; 0ℚ; _+_; _-_; _*_; -_; _≤_; _/_; NonNegative)
+  (ℚ; 0ℚ; _+_; _-_; _*_; -_; _≤_; _<_; _/_; NonNegative; Positive; positive)
 import Data.Rational.Properties as ℚP
 import Data.Rational.Tactic.RingSolver as ℚRing
 open import Relation.Binary.PropositionalEquality using (cong; subst; sym; trans)
 
 open import DASHI.Physics.YangMills.CompactLieProofLevel
-import DASHI.Physics.Closure.NSTriadKNRationalOrderedFiniteL2 as FiniteL2
+-- Only scalar positivity is needed; use the existing lightweight order core.
+import DASHI.Physics.Closure.NSTriadKNLuoFiniteRationalOrderCore as FiniteL2
 import DASHI.Physics.YangMills.BalabanP33RationalQuaternionWilsonSecondVariationExact as Q
 
 normSq : Q.RationalQuaternion → ℚ
@@ -69,54 +71,57 @@ normSqMultiplyExact : ∀ left right →
 normSqMultiplyExact
     (Q.quat a0 a1 a2 a3)
     (Q.quat b0 b1 b2 b3) =
-  ℚRing.solve-∀ a0 a1 a2 a3 b0 b1 b2 b3
+  ℚRing.solve (a0 ∷ a1 ∷ a2 ∷ a3 ∷ b0 ∷ b1 ∷ b2 ∷ b3 ∷ [])
 
 normSqConjugateExact : ∀ value →
   normSq (conjugate value) ≡ normSq value
 normSqConjugateExact (Q.quat q0 q1 q2 q3) =
-  ℚRing.solve-∀ q0 q1 q2 q3
+  ℚRing.solve (q0 ∷ q1 ∷ q2 ∷ q3 ∷ [])
+
+private
+  addSquareRight : ∀ base x → base ≤ base + x * x
+  addSquareRight base x =
+    subst (λ left → left ≤ base + x * x)
+      (ℚP.+-identityʳ base)
+      (ℚP.+-monoʳ-≤ base (FiniteL2.squareNonnegative x))
 
 scalarPartSquareBelowNormSq : ∀ value →
   Q.q0 value * Q.q0 value ≤ normSq value
 scalarPartSquareBelowNormSq (Q.quat q0 q1 q2 q3) =
-  let
-    tailNonnegative :
-      0ℚ ≤ q1 * q1 + q2 * q2 + q3 * q3
-    tailNonnegative =
-      FiniteL2.addNonnegative
-        (FiniteL2.addNonnegative
-          (FiniteL2.squareNonnegative q1)
-          (FiniteL2.squareNonnegative q2))
-        (FiniteL2.squareNonnegative q3)
-  in
-  subst
-    (λ lower → lower ≤ q0 * q0 + q1 * q1 + q2 * q2 + q3 * q3)
-    (ℚP.+-identityʳ (q0 * q0))
-    (ℚP.+-monoʳ-≤ (q0 * q0) tailNonnegative)
+  ℚP.≤-trans (addSquareRight (q0 * q0) q1)
+    (ℚP.≤-trans (addSquareRight (q0 * q0 + q1 * q1) q2)
+      (addSquareRight (q0 * q0 + q1 * q1 + q2 * q2) q3))
 
 nonnegativeDifferenceImpliesBelow : ∀ {lower upper} →
   0ℚ ≤ upper - lower → lower ≤ upper
 nonnegativeDifferenceImpliesBelow {lower} {upper} differenceNonnegative =
   let
     translated : lower + 0ℚ ≤ lower + (upper - lower)
-    translated = ℚP.+-monoˡ-≤ lower differenceNonnegative
+    translated = ℚP.+-monoʳ-≤ lower differenceNonnegative
+
+    cancelDifference : lower + (upper - lower) ≡ upper
+    cancelDifference = ℚRing.solve (lower ∷ upper ∷ [])
   in
   subst
     (λ left → left ≤ upper)
     (ℚP.+-identityʳ lower)
     (subst
       (λ right → lower + 0ℚ ≤ right)
-      (ℚRing.solve-∀ lower upper)
+      cancelDifference
       translated)
 
 scalarTwoTermSquareBound : ∀ left right →
   (left + right) * (left + right)
   ≤ (+ 2 / 1) * (left * left + right * right)
 scalarTwoTermSquareBound left right =
+  let
+    gap : (left - right) * (left - right)
+        ≡ (+ 2 / 1) * (left * left + right * right)
+            - (left + right) * (left + right)
+    gap = ℚRing.solve (left ∷ right ∷ [])
+  in
   nonnegativeDifferenceImpliesBelow
-    (subst
-      (λ selected → 0ℚ ≤ selected)
-      (ℚRing.solve-∀ left right)
+    (subst (λ selected → 0ℚ ≤ selected) gap
       (FiniteL2.squareNonnegative (left - right)))
 
 normSqAddBound : ∀ left right →
@@ -143,13 +148,22 @@ normSqAddBound
             (scalarTwoTermSquareBound a1 b1))
           (scalarTwoTermSquareBound a2 b2))
         (scalarTwoTermSquareBound a3 b3)
+    regroup :
+      (+ 2 / 1) * (a0 * a0 + b0 * b0)
+        + (+ 2 / 1) * (a1 * a1 + b1 * b1)
+        + (+ 2 / 1) * (a2 * a2 + b2 * b2)
+        + (+ 2 / 1) * (a3 * a3 + b3 * b3)
+      ≡ (+ 2 / 1) * (normSq (Q.quat a0 a1 a2 a3)
+                     + normSq (Q.quat b0 b1 b2 b3))
+    regroup = ℚRing.solve (a0 ∷ a1 ∷ a2 ∷ a3 ∷ b0 ∷ b1 ∷ b2 ∷ b3 ∷ [])
+
   in
   subst
     (λ upper →
       normSq
         (Q.quat (a0 + b0) (a1 + b1) (a2 + b2) (a3 + b3))
       ≤ upper)
-    (ℚRing.solve-∀ a0 a1 a2 a3 b0 b1 b2 b3)
+    regroup
     components
 
 scaleNonnegative : ∀ scale {left right} →
@@ -161,6 +175,12 @@ scaleNonnegative scale scaleNonnegativeProof leftBelowRight =
       scaleNN = ℚ.nonNegative scaleNonnegativeProof
   in
   ℚP.*-monoˡ-≤-nonNeg scale leftBelowRight
+
+private
+  doublePairDouble : ∀ a b c d →
+    (+ 2 / 1) * ((+ 2 / 1) * (a + b) + (+ 2 / 1) * (c + d))
+    ≡ (+ 4 / 1) * (a + b + c + d)
+  doublePairDouble a b c d = ℚRing.solve (a ∷ b ∷ c ∷ d ∷ [])
 
 normSqSum4Bound : ∀ first second third fourth →
   normSq (first Q.+q (second Q.+q (third Q.+q fourth)))
@@ -218,7 +238,7 @@ normSqSum4Bound first second third fourth =
     (subst
       (λ upper →
         normSq (leftPair Q.+q rightPair) ≤ upper)
-      (ℚRing.solve-∀
+      (doublePairDouble
         (normSq first) (normSq second)
         (normSq third) (normSq fourth))
       combined)
@@ -231,3 +251,64 @@ rationalQuaternionScalarPartBoundLevel = machineChecked
 
 rationalQuaternionFiniteTriangleSquaredLevel : ProofLevel
 rationalQuaternionFiniteTriangleSquaredLevel = machineChecked
+
+------------------------------------------------------------------------
+-- Weighted square triangle for literal quaternion chord bounds.
+-- For positive rational radii a,b:
+-- ab N(u+v) <= (a+b)(b N(u)+a N(v)).
+-- The difference is N(bu-av), so no square-root authority or rounded
+-- operator norm is required.
+------------------------------------------------------------------------
+
+scaleQuaternion : ℚ → Q.RationalQuaternion → Q.RationalQuaternion
+scaleQuaternion a (Q.quat x y z w) =
+  Q.quat (a * x) (a * y) (a * z) (a * w)
+
+weightedDifferenceQuaternion : ℚ → ℚ →
+  Q.RationalQuaternion → Q.RationalQuaternion → Q.RationalQuaternion
+weightedDifferenceQuaternion a b u v =
+  scaleQuaternion b u Q.+q Q.negQ (scaleQuaternion a v)
+
+weightedNormGapExact : ∀ a b u v →
+  normSq (weightedDifferenceQuaternion a b u v)
+  ≡ (a + b) * (b * normSq u + a * normSq v)
+      - (a * b) * normSq (u Q.+q v)
+weightedNormGapExact a b (Q.quat x y z w) (Q.quat p q r t) =
+  ℚRing.solve (a ∷ b ∷ x ∷ y ∷ z ∷ w ∷ p ∷ q ∷ r ∷ t ∷ [])
+
+weightedNormAddBound : ∀ a b u v →
+  (a * b) * normSq (u Q.+q v)
+  ≤ (a + b) * (b * normSq u + a * normSq v)
+weightedNormAddBound a b u v =
+  nonnegativeDifferenceImpliesBelow
+    (subst (λ gap → 0ℚ ≤ gap)
+      (weightedNormGapExact a b u v)
+      (normSqNonnegative (weightedDifferenceQuaternion a b u v)))
+
+radiusTriangleSquared :
+  ∀ a b u v →
+  0ℚ < a → 0ℚ < b →
+  normSq u ≤ a * a → normSq v ≤ b * b →
+  normSq (u Q.+q v) ≤ (a + b) * (a + b)
+radiusTriangleSquared a b u v ap bp ub vb =
+  let
+    instance
+      aPositive : Positive a
+      aPositive = positive ap
+      bPositive : Positive b
+      bPositive = positive bp
+      abPositive : Positive (a * b)
+      abPositive = positive (ℚP.positive⁻¹ (a * b))
+    an = ℚP.<⇒≤ ap
+    bn = ℚP.<⇒≤ bp
+    inner = ℚP.+-mono-≤
+      (scaleNonnegative b bn ub)
+      (scaleNonnegative a an vb)
+    lifted = scaleNonnegative (a + b) (FiniteL2.addNonnegative an bn) inner
+    combined = ℚP.≤-trans (weightedNormAddBound a b u v) lifted
+    rhs : (a + b) * (b * (a * a) + a * (b * b))
+      ≡ (a * b) * ((a + b) * (a + b))
+    rhs = ℚRing.solve (a ∷ b ∷ [])
+  in ℚP.*-cancelˡ-≤-pos (a * b)
+       (subst (λ upper → (a * b) * normSq (u Q.+q v) ≤ upper)
+         rhs combined)

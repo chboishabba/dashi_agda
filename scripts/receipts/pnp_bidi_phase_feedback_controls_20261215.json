@@ -1,0 +1,140 @@
+{
+  "T": {
+    "sources": 250,
+    "subsets": 628868,
+    "comparisons": 500,
+    "returned": 52,
+    "phaseRefusals": 109,
+    "phaseWitnesses": 32,
+    "hallDeficits": 90,
+    "crossings": 221
+  },
+  "gap": {
+    "n": 12,
+    "C": [
+      [
+        0,
+        4,
+        8
+      ],
+      [
+        0,
+        5,
+        9
+      ],
+      [
+        0,
+        6,
+        10
+      ],
+      [
+        0,
+        7,
+        11
+      ],
+      [
+        1,
+        4,
+        9
+      ],
+      [
+        1,
+        5,
+        10
+      ],
+      [
+        1,
+        6,
+        11
+      ],
+      [
+        1,
+        7,
+        8
+      ],
+      [
+        2,
+        4,
+        10
+      ],
+      [
+        2,
+        5,
+        11
+      ],
+      [
+        2,
+        6,
+        8
+      ],
+      [
+        2,
+        7,
+        9
+      ],
+      [
+        3,
+        4,
+        11
+      ],
+      [
+        3,
+        5,
+        8
+      ],
+      [
+        3,
+        6,
+        9
+      ],
+      [
+        3,
+        7,
+        10
+      ]
+    ],
+    "exactCovers": 0,
+    "Hall": {
+      "status": "UNKNOWN",
+      "certs": [],
+      "T": {
+        "work": 2618,
+        "charts": 16,
+        "slots": 128,
+        "augments": 128,
+        "arcScans": 402,
+        "deficits": 0,
+        "chargeChecks": 0,
+        "twinCharts": 0
+      }
+    },
+    "phase": {
+      "status": "UNKNOWN",
+      "T": {
+        "work": 1976,
+        "phaseCount": 16,
+        "pairRows": 0,
+        "phaseColumns": 16,
+        "rows": 12,
+        "projections": 72,
+        "arcs": 144,
+        "checks": 0,
+        "unsupported": 0
+      }
+    },
+    "mod4": [
+      0,
+      1,
+      2,
+      3,
+      0,
+      1,
+      2,
+      3,
+      0,
+      3,
+      2,
+      1
+    ]
+  }
+}

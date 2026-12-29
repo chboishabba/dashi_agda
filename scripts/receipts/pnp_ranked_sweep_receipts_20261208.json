@@ -1,0 +1,46 @@
+{
+  "source": "b8ae6099f1901dfb3f567511e0841f6e163cec97",
+  "blaze": "ac0f4ac45d86c7c362f31bbd8709eee6f11d04ea",
+  "controls": 1200,
+  "prefixes": 4673,
+  "refusals": 4444,
+  "overwrites": 1616,
+  "huge": [
+    {
+      "bits": 32,
+      "clockBits": 34,
+      "inputRuns": 4,
+      "outputRuns": 3
+    },
+    {
+      "bits": 64,
+      "clockBits": 66,
+      "inputRuns": 4,
+      "outputRuns": 3
+    },
+    {
+      "bits": 128,
+      "clockBits": 130,
+      "inputRuns": 4,
+      "outputRuns": 3
+    },
+    {
+      "bits": 256,
+      "clockBits": 258,
+      "inputRuns": 4,
+      "outputRuns": 3
+    },
+    {
+      "bits": 1024,
+      "clockBits": 1026,
+      "inputRuns": 4,
+      "outputRuns": 3
+    },
+    {
+      "bits": 4096,
+      "clockBits": 4098,
+      "inputRuns": 4,
+      "outputRuns": 3
+    }
+  ]
+}

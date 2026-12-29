@@ -1,0 +1,660 @@
+{
+  "quotient": {
+    "sources": 550,
+    "subsets": 2428980,
+    "comparisons": 1650,
+    "quotientHits": 4,
+    "quotientDominance": 0,
+    "componentSplits": 0,
+    "componentResidueRefusals": 0,
+    "componentMemoHits": 0,
+    "componentNodes": 0,
+    "separatorCuts": 0,
+    "separatorProfiles": 0,
+    "separatorWitnesses": 0,
+    "separatorRefusals": 0,
+    "separatorAcquired": 0,
+    "separatorDeferred": 0,
+    "separatorUnsupported": 0
+  },
+  "seam": {
+    "sources": 400,
+    "subsets": 1815212,
+    "comparisons": 1200,
+    "quotientHits": 4,
+    "quotientDominance": 0,
+    "componentSplits": 0,
+    "componentResidueRefusals": 3,
+    "componentMemoHits": 0,
+    "componentNodes": 67,
+    "separatorCuts": 14,
+    "separatorProfiles": 112,
+    "separatorWitnesses": 14,
+    "separatorRefusals": 0,
+    "separatorAcquired": 32,
+    "separatorDeferred": 4,
+    "separatorUnsupported": 2
+  },
+  "strictSeams": [
+    {
+      "n": 9,
+      "status": "REFUSED",
+      "T": {
+        "nodes": 1,
+        "rowScans": 9,
+        "guardChecks": 0,
+        "supportChecks": 0,
+        "guardDeleted": 0,
+        "guardRefusals": 0,
+        "empty": 0,
+        "branches": 0,
+        "maxDepth": 0,
+        "unit": 0,
+        "escapeScans": 0,
+        "escapeSupportChecks": 0,
+        "escapeRowChecks": 0,
+        "escapeDeleted": 0,
+        "escapeRefusals": 0,
+        "escapePasses": 0,
+        "escapeSplits": 0,
+        "escapeSplitBranches": 0,
+        "quotientHits": 0,
+        "quotientExact": 0,
+        "quotientDominance": 0,
+        "quotientChecks": 0,
+        "quotientStores": 1,
+        "quotientDropped": 0,
+        "componentScans": 81,
+        "componentIncidences": 200,
+        "componentSplits": 0,
+        "componentResidueRefusals": 0,
+        "componentNodes": 0,
+        "componentMemoHits": 0,
+        "componentProofs": 0,
+        "separatorChecks": 9,
+        "separatorCuts": 1,
+        "separatorProfiles": 4,
+        "separatorJoins": 8,
+        "separatorWitnesses": 0,
+        "separatorRefusals": 1,
+        "separatorUnknown": 0,
+        "separatorSupportChecks": 0,
+        "separatorUnsupported": 0,
+        "separatorDeferred": 0,
+        "separatorAcquired": 0,
+        "separatorResidueProfiles": 4
+      },
+      "replay": {
+        "checks": 1,
+        "cuts": 0,
+        "quotientReplays": 0,
+        "componentReplays": 4
+      },
+      "profiles": [
+        [
+          {
+            "B": "0",
+            "status": "local-total-residue"
+          },
+          {
+            "B": "100",
+            "status": "local-total-residue"
+          }
+        ],
+        [
+          {
+            "B": "0",
+            "status": "local-total-residue"
+          },
+          {
+            "B": "100",
+            "status": "local-total-residue"
+          }
+        ]
+      ],
+      "possibleSupport": [
+        [],
+        []
+      ],
+      "definiteSupport": [
+        [],
+        []
+      ],
+      "capStatus": "REFUSED",
+      "tamperRejected": true
+    },
+    {
+      "n": 12,
+      "status": "WITNESS",
+      "T": {
+        "nodes": 7,
+        "rowScans": 30,
+        "guardChecks": 0,
+        "supportChecks": 0,
+        "guardDeleted": 0,
+        "guardRefusals": 0,
+        "empty": 0,
+        "branches": 0,
+        "maxDepth": 0,
+        "unit": 0,
+        "escapeScans": 0,
+        "escapeSupportChecks": 0,
+        "escapeRowChecks": 0,
+        "escapeDeleted": 0,
+        "escapeRefusals": 0,
+        "escapePasses": 0,
+        "escapeSplits": 0,
+        "escapeSplitBranches": 0,
+        "quotientHits": 0,
+        "quotientExact": 0,
+        "quotientDominance": 0,
+        "quotientChecks": 0,
+        "quotientStores": 0,
+        "quotientDropped": 0,
+        "componentScans": 162,
+        "componentIncidences": 757,
+        "componentSplits": 0,
+        "componentResidueRefusals": 0,
+        "componentNodes": 6,
+        "componentMemoHits": 0,
+        "componentProofs": 0,
+        "separatorChecks": 12,
+        "separatorCuts": 1,
+        "separatorProfiles": 4,
+        "separatorJoins": 42,
+        "separatorWitnesses": 1,
+        "separatorRefusals": 0,
+        "separatorUnknown": 0,
+        "separatorSupportChecks": 9,
+        "separatorUnsupported": 0,
+        "separatorDeferred": 0,
+        "separatorAcquired": 2,
+        "separatorResidueProfiles": 2
+      },
+      "replay": {
+        "checks": 1,
+        "cuts": 0,
+        "quotientReplays": 0,
+        "componentReplays": 8
+      },
+      "profiles": [
+        [
+          {
+            "B": "0",
+            "status": "local-total-residue"
+          },
+          {
+            "B": "800",
+            "status": "WITNESS"
+          }
+        ],
+        [
+          {
+            "B": "0",
+            "status": "WITNESS"
+          },
+          {
+            "B": "800",
+            "status": "local-total-residue"
+          }
+        ]
+      ],
+      "possibleSupport": [
+        [
+          1
+        ],
+        [
+          0
+        ]
+      ],
+      "definiteSupport": [
+        [
+          1
+        ],
+        [
+          0
+        ]
+      ],
+      "capStatus": "UNKNOWN",
+      "tamperRejected": true
+    },
+    {
+      "n": 12,
+      "status": "REFUSED",
+      "T": {
+        "nodes": 9,
+        "rowScans": 21,
+        "guardChecks": 0,
+        "supportChecks": 0,
+        "guardDeleted": 0,
+        "guardRefusals": 0,
+        "empty": 0,
+        "branches": 0,
+        "maxDepth": 0,
+        "unit": 0,
+        "escapeScans": 0,
+        "escapeSupportChecks": 0,
+        "escapeRowChecks": 0,
+        "escapeDeleted": 0,
+        "escapeRefusals": 0,
+        "escapePasses": 0,
+        "escapeSplits": 0,
+        "escapeSplitBranches": 0,
+        "quotientHits": 0,
+        "quotientExact": 0,
+        "quotientDominance": 0,
+        "quotientChecks": 0,
+        "quotientStores": 1,
+        "quotientDropped": 0,
+        "componentScans": 834,
+        "componentIncidences": 2072,
+        "componentSplits": 0,
+        "componentResidueRefusals": 5,
+        "componentNodes": 8,
+        "componentMemoHits": 0,
+        "componentProofs": 5,
+        "separatorChecks": 78,
+        "separatorCuts": 1,
+        "separatorProfiles": 8,
+        "separatorJoins": 128,
+        "separatorWitnesses": 0,
+        "separatorRefusals": 1,
+        "separatorUnknown": 0,
+        "separatorSupportChecks": 18,
+        "separatorUnsupported": 1,
+        "separatorDeferred": 1,
+        "separatorAcquired": 3,
+        "separatorResidueProfiles": 4
+      },
+      "replay": {
+        "checks": 1,
+        "cuts": 0,
+        "quotientReplays": 0,
+        "componentReplays": 13
+      },
+      "profiles": [
+        [
+          {
+            "B": "0",
+            "status": "local-total-residue"
+          },
+          {
+            "B": "400",
+            "status": "WITNESS"
+          },
+          {
+            "B": "800",
+            "status": "local-residue"
+          },
+          {
+            "B": "c00",
+            "status": "local-total-residue"
+          }
+        ],
+        [
+          {
+            "B": "0",
+            "status": "local-total-residue"
+          },
+          {
+            "B": "400",
+            "status": "unknown"
+          },
+          {
+            "B": "800",
+            "status": "local-residue"
+          },
+          {
+            "B": "c00",
+            "status": "local-total-residue"
+          }
+        ]
+      ],
+      "possibleSupport": [
+        [],
+        []
+      ],
+      "definiteSupport": [
+        [],
+        []
+      ],
+      "capStatus": "UNKNOWN",
+      "tamperRejected": true
+    }
+  ],
+  "strictQuotient": {
+    "status": "REFUSED",
+    "T": {
+      "nodes": 3,
+      "rowScans": 7,
+      "guardChecks": 0,
+      "supportChecks": 0,
+      "guardDeleted": 0,
+      "guardRefusals": 0,
+      "empty": 1,
+      "branches": 1,
+      "maxDepth": 1,
+      "unit": 0,
+      "escapeScans": 0,
+      "escapeSupportChecks": 0,
+      "escapeRowChecks": 0,
+      "escapeDeleted": 0,
+      "escapeRefusals": 0,
+      "escapePasses": 0,
+      "escapeSplits": 0,
+      "escapeSplitBranches": 0,
+      "quotientHits": 1,
+      "quotientExact": 1,
+      "quotientDominance": 0,
+      "quotientChecks": 0,
+      "quotientStores": 2,
+      "quotientDropped": 0,
+      "componentScans": 0,
+      "componentIncidences": 0,
+      "componentSplits": 0,
+      "componentResidueRefusals": 0,
+      "componentNodes": 0,
+      "componentMemoHits": 0,
+      "componentProofs": 0,
+      "separatorChecks": 0,
+      "separatorCuts": 0,
+      "separatorProfiles": 0,
+      "separatorJoins": 0,
+      "separatorWitnesses": 0,
+      "separatorRefusals": 0,
+      "separatorUnknown": 0,
+      "separatorSupportChecks": 0,
+      "separatorUnsupported": 0,
+      "separatorDeferred": 0,
+      "separatorAcquired": 0,
+      "separatorResidueProfiles": 0
+    },
+    "replay": {
+      "checks": 3,
+      "cuts": 0,
+      "quotientReplays": 1,
+      "componentReplays": 0
+    },
+    "tamperRejected": true
+  },
+  "strictComponents": [
+    {
+      "n": 9,
+      "status": "REFUSED",
+      "T": {
+        "nodes": 1,
+        "rowScans": 9,
+        "guardChecks": 0,
+        "supportChecks": 0,
+        "guardDeleted": 0,
+        "guardRefusals": 0,
+        "empty": 0,
+        "branches": 0,
+        "maxDepth": 0,
+        "unit": 0,
+        "escapeScans": 0,
+        "escapeSupportChecks": 0,
+        "escapeRowChecks": 0,
+        "escapeDeleted": 0,
+        "escapeRefusals": 0,
+        "escapePasses": 0,
+        "escapeSplits": 0,
+        "escapeSplitBranches": 0,
+        "quotientHits": 0,
+        "quotientExact": 0,
+        "quotientDominance": 0,
+        "quotientChecks": 0,
+        "quotientStores": 1,
+        "quotientDropped": 0,
+        "componentScans": 9,
+        "componentIncidences": 14,
+        "componentSplits": 0,
+        "componentResidueRefusals": 1,
+        "componentNodes": 0,
+        "componentMemoHits": 0,
+        "componentProofs": 0,
+        "separatorChecks": 0,
+        "separatorCuts": 0,
+        "separatorProfiles": 0,
+        "separatorJoins": 0,
+        "separatorWitnesses": 0,
+        "separatorRefusals": 0,
+        "separatorUnknown": 0,
+        "separatorSupportChecks": 0,
+        "separatorUnsupported": 0,
+        "separatorDeferred": 0,
+        "separatorAcquired": 0,
+        "separatorResidueProfiles": 0
+      },
+      "replay": {
+        "checks": 1,
+        "cuts": 0,
+        "quotientReplays": 0,
+        "componentReplays": 1
+      },
+      "tamperRejected": true
+    },
+    {
+      "n": 12,
+      "status": "WITNESS",
+      "T": {
+        "nodes": 8,
+        "rowScans": 30,
+        "guardChecks": 0,
+        "supportChecks": 0,
+        "guardDeleted": 0,
+        "guardRefusals": 0,
+        "empty": 0,
+        "branches": 0,
+        "maxDepth": 0,
+        "unit": 0,
+        "escapeScans": 0,
+        "escapeSupportChecks": 0,
+        "escapeRowChecks": 0,
+        "escapeDeleted": 0,
+        "escapeRefusals": 0,
+        "escapePasses": 0,
+        "escapeSplits": 0,
+        "escapeSplitBranches": 0,
+        "quotientHits": 0,
+        "quotientExact": 0,
+        "quotientDominance": 0,
+        "quotientChecks": 0,
+        "quotientStores": 0,
+        "quotientDropped": 0,
+        "componentScans": 42,
+        "componentIncidences": 122,
+        "componentSplits": 1,
+        "componentResidueRefusals": 0,
+        "componentNodes": 7,
+        "componentMemoHits": 0,
+        "componentProofs": 0,
+        "separatorChecks": 0,
+        "separatorCuts": 0,
+        "separatorProfiles": 0,
+        "separatorJoins": 0,
+        "separatorWitnesses": 0,
+        "separatorRefusals": 0,
+        "separatorUnknown": 0,
+        "separatorSupportChecks": 0,
+        "separatorUnsupported": 0,
+        "separatorDeferred": 0,
+        "separatorAcquired": 0,
+        "separatorResidueProfiles": 0
+      },
+      "replay": {
+        "checks": 1,
+        "cuts": 0,
+        "quotientReplays": 0,
+        "componentReplays": 7
+      },
+      "tamperRejected": true
+    }
+  ],
+  "feedback": {
+    "status": "REFUSED_AT_DEPTH",
+    "T": {
+      "nodes": 1,
+      "choices": 0,
+      "proofEdges": 0,
+      "guards": 1,
+      "exactHits": 0,
+      "guardHits": 0,
+      "guardChecks": 0,
+      "guardWords": 12,
+      "maxDepth": 0,
+      "cap": 1000,
+      "depth": 4,
+      "imported": 0,
+      "importEdges": 0,
+      "eligibleImported": 0,
+      "importHits": 0,
+      "backjumps": 0,
+      "meetCalls": 0,
+      "meetNodes": 0,
+      "meetScans": 0,
+      "meetEdges": 0,
+      "meetRefusals": 0,
+      "meetWitnesses": 0,
+      "hitDP": 0,
+      "hitRowsSaved": 0,
+      "meetHitDP": 0,
+      "meetHitRowsSaved": 0,
+      "weldCalls": 1,
+      "weldNodes": 9,
+      "weldRefusals": 1,
+      "weldWitnesses": 0,
+      "weldCuts": 0,
+      "weldChecks": 1,
+      "weldScans": 0,
+      "weldQuotientHits": 0,
+      "weldComponentSplits": 0,
+      "weldSeparatorCuts": 1,
+      "weldSeparatorProfiles": 8,
+      "weldLocalReplays": 13,
+      "weldQuotientReplays": 0,
+      "weldSeparatorJoins": 128
+    },
+    "replay": {
+      "guards": 1,
+      "edges": 1,
+      "nestedLocal": 13,
+      "nestedQuotients": 0
+    },
+    "returnedStatus": "REFUSED",
+    "returnedT": {
+      "nodes": 1,
+      "rowScans": 0,
+      "guardChecks": 0,
+      "supportChecks": 0,
+      "guardDeleted": 0,
+      "guardRefusals": 0,
+      "empty": 0,
+      "branches": 0,
+      "maxDepth": 0,
+      "unit": 0,
+      "escapeScans": 1,
+      "escapeSupportChecks": 0,
+      "escapeRowChecks": 0,
+      "escapeDeleted": 0,
+      "escapeRefusals": 1,
+      "escapePasses": 1,
+      "escapeSplits": 0,
+      "escapeSplitBranches": 0,
+      "quotientHits": 0,
+      "quotientExact": 0,
+      "quotientDominance": 0,
+      "quotientChecks": 0,
+      "quotientStores": 0,
+      "quotientDropped": 0,
+      "componentScans": 0,
+      "componentIncidences": 0,
+      "componentSplits": 0,
+      "componentResidueRefusals": 0,
+      "componentNodes": 0,
+      "componentMemoHits": 0,
+      "componentProofs": 0,
+      "separatorChecks": 0,
+      "separatorCuts": 0,
+      "separatorProfiles": 0,
+      "separatorJoins": 0,
+      "separatorWitnesses": 0,
+      "separatorRefusals": 0,
+      "separatorUnknown": 0,
+      "separatorSupportChecks": 0,
+      "separatorUnsupported": 0,
+      "separatorDeferred": 0,
+      "separatorAcquired": 0,
+      "separatorResidueProfiles": 0
+    },
+    "returnedReplay": {
+      "checks": 1,
+      "cuts": 0,
+      "quotientReplays": 0,
+      "componentReplays": 0
+    }
+  },
+  "exponential": [
+    {
+      "k": 1,
+      "sourceRows": 6,
+      "augmentedRows": 21,
+      "augmentedColumns": 15,
+      "distinctReachableCarrierLowerBound": "2",
+      "enumerated": 2
+    },
+    {
+      "k": 2,
+      "sourceRows": 12,
+      "augmentedRows": 39,
+      "augmentedColumns": 29,
+      "distinctReachableCarrierLowerBound": "4",
+      "enumerated": 4
+    },
+    {
+      "k": 4,
+      "sourceRows": 24,
+      "augmentedRows": 75,
+      "augmentedColumns": 57,
+      "distinctReachableCarrierLowerBound": "16",
+      "enumerated": 16
+    },
+    {
+      "k": 8,
+      "sourceRows": 48,
+      "augmentedRows": 147,
+      "augmentedColumns": 113,
+      "distinctReachableCarrierLowerBound": "256",
+      "enumerated": 256
+    },
+    {
+      "k": 12,
+      "sourceRows": 72,
+      "augmentedRows": 219,
+      "augmentedColumns": 169,
+      "distinctReachableCarrierLowerBound": "4096",
+      "enumerated": 4096
+    },
+    {
+      "k": 32,
+      "sourceRows": 192,
+      "augmentedRows": 579,
+      "augmentedColumns": 449,
+      "distinctReachableCarrierLowerBound": "4294967296",
+      "enumerated": null
+    },
+    {
+      "k": 64,
+      "sourceRows": 384,
+      "augmentedRows": 1155,
+      "augmentedColumns": 897,
+      "distinctReachableCarrierLowerBound": "18446744073709551616",
+      "enumerated": null
+    }
+  ],
+  "regression": {
+    "guard": 2800,
+    "weld": 2250,
+    "closed": 2213
+  }
+}

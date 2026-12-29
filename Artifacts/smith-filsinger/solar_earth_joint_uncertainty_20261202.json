@@ -1,0 +1,63 @@
+{
+  "status": "SOURCE_WRITTEN_JOINT_UNCERTAINTY",
+  "parent": "fb3539ca3f1844d2634068d9945a9e39f5ef3978",
+  "owners": {
+    "gate": "64f819f477e2535a93f86198f8e3838625090801",
+    "roadmap": "c0606674105702663d76c464ecc478059eb834c0",
+    "impedance_receipt": "Artifacts/smith-filsinger/solar_earth_passive_impedance_identification_20261201.json"
+  },
+  "axes": [
+    {
+      "id": "natural_terminal_work",
+      "physical_joint_bound": null
+    },
+    {
+      "id": "numerical_receiver_error",
+      "physical_joint_bound": null
+    },
+    {
+      "id": "loaded_impedance_backreaction",
+      "physical_joint_bound": null
+    },
+    {
+      "id": "availability",
+      "physical_joint_bound": null
+    },
+    {
+      "id": "signed_spatial_coherence",
+      "physical_joint_bound": null
+    },
+    {
+      "id": "material_interaction",
+      "physical_joint_bound": null
+    }
+  ],
+  "passive_positive_witness": null,
+  "passive_finite_upper": null,
+  "active_advantage_bounds": [
+    null,
+    null
+  ],
+  "targets_w": [
+    {
+      "w": "1/1000",
+      "status": "UNRESOLVED"
+    },
+    {
+      "w": "1",
+      "status": "UNRESOLVED"
+    },
+    {
+      "w": "1000",
+      "status": "UNRESOLVED"
+    },
+    {
+      "w": "1000000",
+      "status": "UNRESOLVED"
+    }
+  ],
+  "world_coverage": false,
+  "physical_admission": false,
+  "execution": "NOT_RUN",
+  "kernel": "NOT_RUN"
+}

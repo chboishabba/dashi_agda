@@ -1,0 +1,255 @@
+{
+  "sourceHead": "f172be36b0497378343374e740da410f6b441fd4",
+  "sourceFingerprint": 2953556593,
+  "seed": 370,
+  "scope": "Local explicit-incidence reference; Python assertions enabled. Eight final arms 10k branch nodes each, 35s wall guard, concurrent within one campaign. Earlier 1k arms and root probes are separate; observed wall times exclude independent replay. No full-source witness, C1, kernel or CI claim.",
+  "arms": [
+    {
+      "mode": "full-base",
+      "nodes": 10000,
+      "status": "UNKNOWN",
+      "forced": 29526,
+      "starCalls": 0,
+      "starDeleted": 0,
+      "pairDeleted": 0,
+      "learned": 0,
+      "reuses": 0,
+      "bestDepth": 55,
+      "seconds": 2.267,
+      "open": 32
+    },
+    {
+      "mode": "full-local",
+      "nodes": 10000,
+      "status": "UNKNOWN",
+      "forced": 34145,
+      "starCalls": 6549,
+      "starDeleted": 596,
+      "pairDeleted": 1338,
+      "learned": 0,
+      "reuses": 0,
+      "bestDepth": 55,
+      "seconds": 14.865,
+      "open": 30
+    },
+    {
+      "mode": "full-transport",
+      "nodes": 10000,
+      "status": "UNKNOWN",
+      "forced": 35928,
+      "starCalls": 5958,
+      "starDeleted": 329,
+      "pairDeleted": 885,
+      "learned": 1243,
+      "reuses": 3193,
+      "bestDepth": 55,
+      "seconds": 13.705,
+      "open": 29
+    },
+    {
+      "mode": "full-indexed",
+      "nodes": 10000,
+      "status": "UNKNOWN",
+      "forced": 35928,
+      "starCalls": 5958,
+      "starDeleted": 329,
+      "pairDeleted": 885,
+      "learned": 1243,
+      "reuses": 3193,
+      "bestDepth": 55,
+      "seconds": 22.59,
+      "open": 29
+    },
+    {
+      "mode": "conditioned-base",
+      "nodes": 10000,
+      "status": "UNKNOWN",
+      "forced": 35397,
+      "starCalls": 0,
+      "starDeleted": 0,
+      "pairDeleted": 0,
+      "learned": 0,
+      "reuses": 0,
+      "bestDepth": 54,
+      "seconds": 5.779,
+      "open": 17
+    },
+    {
+      "mode": "conditioned-local",
+      "nodes": 10000,
+      "status": "UNKNOWN",
+      "forced": 39666,
+      "starCalls": 5992,
+      "starDeleted": 392,
+      "pairDeleted": 747,
+      "learned": 0,
+      "reuses": 0,
+      "bestDepth": 54,
+      "seconds": 19.35,
+      "open": 14
+    },
+    {
+      "mode": "conditioned-transport",
+      "nodes": 10000,
+      "status": "UNKNOWN",
+      "forced": 40826,
+      "starCalls": 5622,
+      "starDeleted": 187,
+      "pairDeleted": 558,
+      "learned": 761,
+      "reuses": 3192,
+      "bestDepth": 50,
+      "seconds": 15.091,
+      "open": 16
+    },
+    {
+      "mode": "conditioned-indexed",
+      "nodes": 10000,
+      "status": "UNKNOWN",
+      "forced": 40826,
+      "starCalls": 5622,
+      "starDeleted": 187,
+      "pairDeleted": 558,
+      "learned": 761,
+      "reuses": 3192,
+      "bestDepth": 50,
+      "seconds": 16.866,
+      "open": 16
+    }
+  ],
+  "index": {
+    "full": {
+      "scans": 5776170,
+      "indexedScans": 3712039,
+      "visits": 1395279,
+      "subsetChecks": 16501,
+      "retired": 4,
+      "peak": 1321,
+      "learnedLiterals": 132845,
+      "globalDeletes": 2984,
+      "globalForces": 209
+    },
+    "conditioned": {
+      "scans": 3858704,
+      "indexedScans": 2609644,
+      "visits": 1504063,
+      "subsetChecks": 8527,
+      "retired": 4,
+      "peak": 839,
+      "learnedLiterals": 74627,
+      "globalDeletes": 3120,
+      "globalForces": 72
+    },
+    "traceAgreement": "Full event and branch trace identical. Conditioned branch trace identical, events identical after excluding reason indices; alternative verified clause indices differ. No wall-time gain. All reuses of new clauses, none of historical82."
+  },
+  "replay": {
+    "nodes": 80000,
+    "events": 310709,
+    "normalChecks": 562263,
+    "learned": 4008,
+    "reuses": 12770,
+    "open": 183,
+    "scope": "Counts include duplicate runs for indexed/linear policy, not distinct source-global clauses across both policies."
+  },
+  "controls": {
+    "projection": {
+      "sources": 500,
+      "subsets": 170584,
+      "starDeletions": 498,
+      "pairDeletions": 0,
+      "parityRefusals": 284,
+      "checks": 6907
+    },
+    "transport": {
+      "sources": 300,
+      "subsets": 173748,
+      "comparisons": 1200,
+      "zeroCap": 1200,
+      "learned": 58,
+      "reuses": 0,
+      "guardImplications": 92
+    },
+    "strictNegative": {
+      "rows": 12,
+      "columns": 16,
+      "parityPoints": 16,
+      "oneHotSupportAll": true,
+      "starDeleted": 15,
+      "pairDeleted": 1,
+      "fullCovers": 0,
+      "oracleNodes": 13,
+      "solverNodes": 1,
+      "normalChecks": 408
+    },
+    "strictPositive": {
+      "rows": 18,
+      "columns": 36,
+      "starDeleted": 0,
+      "pairDeleted": 23,
+      "fullCovers": [
+        [
+          1,
+          8,
+          13,
+          25,
+          26,
+          32
+        ],
+        [
+          1,
+          8,
+          9,
+          25,
+          26,
+          28
+        ],
+        [
+          8,
+          12,
+          25,
+          26,
+          32,
+          33
+        ],
+        [
+          5,
+          9,
+          11,
+          16,
+          26,
+          33
+        ]
+      ],
+      "oracleNodes": 32,
+      "solverNodes": 5,
+      "scopedProbes": 128,
+      "globalImplications": 3232,
+      "normalChecks": 1448
+    },
+    "arithmetic": {
+      "shuffle": 16,
+      "transpose": 32768,
+      "split": 4096,
+      "escape": 2016
+    },
+    "mutationsRejected": [
+      "altered normal",
+      "altered normal support",
+      "missing partner case",
+      "deleted global escape literal",
+      "changed propagated column",
+      "changed branch ancestry",
+      "promoted open root"
+    ]
+  },
+  "blobs": {
+    "projection": "a4851e2c0f30ac56a6fe4cddf15f363adeaf3cad",
+    "transport": "14e75618e52db93907c2816f6cd1072cbe299a5a",
+    "controls": "9b406085f56c86757c3e6aa4490f0a0fcca8e0da",
+    "agda": "3ef168be32443351c2bde9b8c7a5e1e3710433e1",
+    "visualizer": "97011b90065acbb007972f7ac87b86db1d5db547",
+    "uml": "74483eedabeca8bbf7280e487d7210eada6ada3e"
+  },
+  "C1": "OPEN",
+  "C2": "PARTIAL"
+}

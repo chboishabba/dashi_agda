@@ -1,0 +1,117 @@
+{
+  "scope": "IGRF13_INTERNAL_GEOMETRY_NORMALIZED_TRANSPORT_NOT_EARTH_CALIBRATION",
+  "source_input_blob": "e44c9f2822a8fa9034b1745c1cf2d0cc5166e018",
+  "original_coefficient_blob": "9b362e0641b9f9b0c4ce7dd66e3619c2c6bc0449",
+  "reference_grid_blob": "4f23a3d46e5b10cd697d984e2361b7a90b7955fe",
+  "year": 2017.962100456621,
+  "geometry": {
+    "traces": 48,
+    "returned": 43,
+    "truncated": 5,
+    "segments": 24,
+    "reference_points": 20,
+    "max_reference_error_nT": 1.9223620667007833e-10,
+    "max_flux_relative_error": 1.1035277958093559e-7,
+    "max_fd_endpoint_relative_error": 0.00009064431316295464,
+    "max_normalized_offdiagonal": 0.5651510770352293,
+    "median_per_trace_max_normalized_offdiagonal": 0.1684465599676207,
+    "max_metric_condition": 7.9040375819388675
+  },
+  "transport": {
+    "attempts": 28,
+    "solved": 26,
+    "rejected": 2,
+    "max_global_work_residual": 8.032908106053727e-15,
+    "max_continuity_residual": 2.0523975564794737e-13,
+    "max_independent_distributed_loss_residual": 6.665674956440881e-16,
+    "max_port_adjoint_residual": 5.684341886080802e-14,
+    "normalized_omega": 1,
+    "point_variant": {
+      "levels": [
+        2,
+        3,
+        4
+      ],
+      "line_loss": [
+        0.024907009433274604,
+        0.011912298386658944,
+        0.002761186404198983
+      ],
+      "mid_power": [
+        0.004060776092227802,
+        0.004195600456256818,
+        0.000618394406547745
+      ]
+    },
+    "point_level4": {
+      "baseline": {
+        "line_loss": 0.0026626616212217817,
+        "mid_power": 0.0005219722905669898
+      },
+      "variant": {
+        "line_loss": 0.002761186404198983,
+        "mid_power": 0.000618394406547745
+      },
+      "diagonal_baseline": {
+        "line_loss": 0.002656506929130036,
+        "mid_power": 0.0005408350822526558
+      },
+      "diagonal_variant": {
+        "line_loss": 0.002742334039722892,
+        "mid_power": 0.0006421535405886733
+      }
+    },
+    "footprint": {
+      "width_normalized_label": 0.18,
+      "level2": "REJECTED_UNRESOLVED",
+      "levels": [
+        3,
+        4,
+        5
+      ],
+      "baseline": {
+        "line_loss": [
+          0.021450419805732143,
+          0.022377013011294234,
+          0.022799832068291892
+        ],
+        "mid_power": [
+          0.000056516078670064114,
+          -0.000607886456204892,
+          -0.0005863417568910433
+        ]
+      },
+      "variant": {
+        "line_loss": [
+          0.02405488705270634,
+          0.025015946580760808,
+          0.02548427858199302
+        ],
+        "mid_power": [
+          0.0016655420425290915,
+          0.0008672019605708734,
+          0.0008864159897482152
+        ]
+      },
+      "level5_baseline": {
+        "source_work": 1.8699779693601968,
+        "source_loss": 1.7343585129142802,
+        "sheet_loss": 0.11281962437762404
+      },
+      "level5_variant": {
+        "source_work": 1.8603180354174118,
+        "source_loss": 1.7180979361309356,
+        "sheet_loss": 0.11673582070448302
+      }
+    },
+    "verdict": "Point-gradient coupling collapses under refinement. Fixed reference label-space footprint improves last shell refinement, but baseline midpoint changes sign across levels 3–4; no physical footprint, seed quadrature convergence, or continuum certification."
+  },
+  "local_blobs": {
+    "mapping": "211fb67f7e7db04e96bc7dfde85681e8ca2793fa",
+    "transport": "e4250fc511f464fe098f5d3c7401ece35ab0d473",
+    "renderer": "7ea0e3e4825dc7747d51e2115e76b848980c4813",
+    "shell_donor": "13daf2bed085414df0ab890f69c0d13a471ca527",
+    "alfven_donor": "f8632987f6915cc5bd5c157bbbca50bd23dd0037"
+  },
+  "physical_admission": false
+}

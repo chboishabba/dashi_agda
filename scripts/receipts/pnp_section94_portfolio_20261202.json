@@ -1,0 +1,44 @@
+{
+  "checked": 84,
+  "inhabited": 57,
+  "negative": 27,
+  "witness": 56,
+  "unknown": 28,
+  "positiveUnknown": 1,
+  "maxWork": 2648956,
+  "large": [
+    {
+      "n": 12,
+      "status": "UNKNOWN",
+      "work": 1999806,
+      "steps": 13,
+      "completedTrials": 8,
+      "reason": "shared work"
+    },
+    {
+      "n": 20,
+      "status": "UNKNOWN",
+      "work": 1999999,
+      "steps": 5,
+      "completedTrials": 5,
+      "reason": "shared work"
+    },
+    {
+      "n": 32,
+      "status": "UNKNOWN",
+      "work": 1999605,
+      "steps": 3,
+      "completedTrials": 2,
+      "reason": "shared work"
+    },
+    {
+      "n": 48,
+      "status": "UNKNOWN",
+      "work": 1999646,
+      "steps": 1,
+      "completedTrials": 1,
+      "reason": "shared work"
+    }
+  ],
+  "zeroCap": "UNKNOWN"
+}

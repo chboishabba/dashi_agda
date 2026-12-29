@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "git_blob": "dbbf6dc6e0c23e5aa7741af95f24bb0a80a46da1",
+  "sha256": "77eabbc9dbc2830e18e4ab43ca72fff0c865f2fb08ca4c99f1801e5748e563ce",
+  "stats": {
+    "affine_admission_checks": 2120,
+    "affine_codim_sum": 3030,
+    "balanced_rank_checks": 96,
+    "circuit_points": 2400,
+    "full_cube_points": 8260,
+    "original_candidate_replays": 94040,
+    "original_rejection_labels": 431,
+    "patch_circuits": 320,
+    "patch_weight_sum": 1508,
+    "reopened_affine_labels": 431,
+    "wire_support_points": 38026
+  },
+  "scope": "local Python, timeout 90s normal exit; scratch copies of required donor definitions, not checkout; native kernels not run; not a universal bound"
+}

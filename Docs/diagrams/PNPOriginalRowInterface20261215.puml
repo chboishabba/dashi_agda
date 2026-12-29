@@ -1,0 +1,28 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+actor "Original incidence" as Source
+rectangle "Earliest-row column ownership" as Order
+rectangle "Forward reachable masks" as Left
+rectangle "Backward accepted masks" as Right
+rectangle "Shared affine cut\nprefix / suffix span" as Affine
+rectangle "Exact completed-layer meet" as Meet
+rectangle "Optional middle SAT\nreduced mask decision diagrams" as Middle
+rectangle "Original column readback\nindependent integer incidence check" as Verify
+Source --> Order
+Order --> Left
+Order --> Right
+Affine --> Left : admissibility
+Affine --> Right : admissibility
+Left --> Meet
+Right --> Meet
+Left --> Middle : completed table
+Right --> Middle : completed table
+Meet --> Verify : matching masks
+Middle --> Verify : model
+note bottom of Meet
+Only complete tables can refuse.
+Unverified solver UNSAT and capped
+layers never close the source.
+end note
+@enduml

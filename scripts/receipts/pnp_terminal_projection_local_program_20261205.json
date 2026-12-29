@@ -1,0 +1,60 @@
+{
+  "receipt": {
+    "states": 46,
+    "symbols": 80,
+    "checks": 65836,
+    "low": 26,
+    "abiChecks": 964694,
+    "rows": [
+      {
+        "n": 5,
+        "N": 32,
+        "steps": 1578,
+        "maxScratch": 8
+      },
+      {
+        "n": 6,
+        "N": 64,
+        "steps": 3484,
+        "maxScratch": 9
+      },
+      {
+        "n": 7,
+        "N": 128,
+        "steps": 7664,
+        "maxScratch": 10
+      },
+      {
+        "n": 8,
+        "N": 256,
+        "steps": 16774,
+        "maxScratch": 11
+      },
+      {
+        "n": 9,
+        "N": 512,
+        "steps": 36510,
+        "maxScratch": 12
+      },
+      {
+        "n": 10,
+        "N": 1024,
+        "steps": 79032,
+        "maxScratch": 13
+      },
+      {
+        "n": 11,
+        "N": 2048,
+        "steps": 170196,
+        "maxScratch": 14
+      },
+      {
+        "n": 12,
+        "N": 4096,
+        "steps": 364786,
+        "maxScratch": 15
+      }
+    ]
+  },
+  "scope": "Actual fixed numeric transition table in fetched V8 JS, standard gate cap zero; no general positive-threshold transfer. Exhaustive n1..4, scaled controls n5..12."
+}

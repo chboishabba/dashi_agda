@@ -1,0 +1,20 @@
+{
+  "source_commit": "6566fb3eec67e892d9f0092ff69de328c6c0b9bd",
+  "execution": "V8 fixed local transition tables, exact original CNF and selector template comparison",
+  "fixtures": 17,
+  "cells": 14143,
+  "counts": [
+    10,
+    7
+  ],
+  "maxSteps": 7687682,
+  "maxExtent": 4090,
+  "states": [
+    261,
+    328
+  ],
+  "rules": [
+    21924,
+    27552
+  ]
+}

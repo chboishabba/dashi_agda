@@ -1,0 +1,225 @@
+{
+  "sourceHead": "2a863f4c0410201132013e7eeaec7bab2871f2da",
+  "sourceFingerprint": 2953556593,
+  "seed": 370,
+  "scope": "Container-local Python/libz3, original input bundle. Four dense and four sparse arms each nominal 10M solver rlimit, 12s wall guard, 193-call cap; concurrent within groups. All UNKNOWN. Counts observational, not fixed machine clock. No full64, no C1/Clay promotion.",
+  "overlap": {
+    "initial": [
+      3,
+      4,
+      9,
+      15,
+      17,
+      28,
+      32,
+      36,
+      45,
+      92,
+      201,
+      220,
+      355,
+      415,
+      427,
+      458,
+      471,
+      512,
+      521
+    ],
+    "rank": 54,
+    "quotient": 75,
+    "overlapRows": 9,
+    "overlapExcess": 12,
+    "conflictEdges": 14,
+    "minRemovals": 7,
+    "maxIndependentSets": 16,
+    "independentSubsets": 32256,
+    "distinctDebts": 32256,
+    "visits": 103999,
+    "additionScans": [
+      1,
+      440,
+      96580,
+      14100680
+    ],
+    "syndromeMatches": 0,
+    "minimumIntroductions": 4,
+    "minimumSymmetricDifference": 11,
+    "seconds": 3.9612853680000626
+  },
+  "supplementalKernelDiagnostic": {
+    "uniqueWeightAtMost2Sums": 105571,
+    "triplesScanned": 16011909,
+    "weight5Relations": [
+      [
+        129,
+        201,
+        220,
+        298,
+        391
+      ]
+    ],
+    "rawMatches": 10,
+    "scope": "Exploratory exact meet of sizes <=2 and 3; one distinct relation, no weight<=4 relation; toggling it on original19 yields20 columns,10 overlap rows/11 excess. Not a global repair theorem."
+  },
+  "rank": {
+    "initialBank": 117,
+    "initialFullColumnRank": 117,
+    "grownBank": 185,
+    "grownFullColumnRank": 185,
+    "omitted": 391,
+    "fullQuotientDimension": 7,
+    "independentSetBasedRank": 185,
+    "priorGuards": 108,
+    "scope": "108 distinct guards from the 132 previously verified guard records; prior proof DAGs not replayed again."
+  },
+  "arms": [
+    {
+      "mode": "dense-eager",
+      "status": "UNKNOWN",
+      "calls": 1,
+      "countermodels": 0,
+      "defined": 185,
+      "xorNodes": 32370,
+      "initialOmittedConflicts": 3107,
+      "addedConflicts": 3725,
+      "guards": 0,
+      "bestExcess": null,
+      "rlimit": 10000000,
+      "seconds": 2.236611396
+    },
+    {
+      "mode": "dense-pair",
+      "status": "UNKNOWN",
+      "calls": 38,
+      "countermodels": 37,
+      "defined": 42,
+      "xorNodes": 7610,
+      "initialOmittedConflicts": 3107,
+      "addedConflicts": 37,
+      "guards": 0,
+      "bestExcess": 48,
+      "rlimit": 10001009,
+      "seconds": 3.427948528
+    },
+    {
+      "mode": "dense-row",
+      "status": "UNKNOWN",
+      "calls": 10,
+      "countermodels": 9,
+      "defined": 48,
+      "xorNodes": 8607,
+      "initialOmittedConflicts": 3107,
+      "addedConflicts": 269,
+      "guards": 0,
+      "bestExcess": 48,
+      "rlimit": 10001013,
+      "seconds": 3.261038928
+    },
+    {
+      "mode": "dense-row-guard",
+      "status": "UNKNOWN",
+      "calls": 10,
+      "countermodels": 9,
+      "defined": 46,
+      "xorNodes": 8334,
+      "initialOmittedConflicts": 3107,
+      "addedConflicts": 265,
+      "guards": 108,
+      "bestExcess": 96,
+      "rlimit": 10001009,
+      "seconds": 3.19076725
+    },
+    {
+      "mode": "sparse-row",
+      "status": "UNKNOWN",
+      "calls": 17,
+      "countermodels": 16,
+      "defined": null,
+      "xorNodes": 1536,
+      "initialOmittedConflicts": 3107,
+      "addedConflicts": 434,
+      "guards": 0,
+      "bestExcess": 90,
+      "rlimit": 10001152,
+      "seconds": 3.330902841
+    },
+    {
+      "mode": "sparse-pair",
+      "status": "UNKNOWN",
+      "calls": 25,
+      "countermodels": 24,
+      "defined": null,
+      "xorNodes": 1536,
+      "initialOmittedConflicts": 3107,
+      "addedConflicts": 24,
+      "guards": 0,
+      "bestExcess": 90,
+      "rlimit": 10001152,
+      "seconds": 3.375775785
+    },
+    {
+      "mode": "sparse-row-guard",
+      "status": "UNKNOWN",
+      "calls": 9,
+      "countermodels": 8,
+      "defined": null,
+      "xorNodes": 1536,
+      "initialOmittedConflicts": 3107,
+      "addedConflicts": 253,
+      "guards": 108,
+      "bestExcess": 108,
+      "rlimit": 10001152,
+      "seconds": 5.021881689
+    },
+    {
+      "mode": "sparse-weight",
+      "status": "UNKNOWN",
+      "calls": 1,
+      "countermodels": 0,
+      "defined": null,
+      "xorNodes": 1536,
+      "initialOmittedConflicts": 3107,
+      "addedConflicts": 0,
+      "guards": 0,
+      "bestExcess": null,
+      "rlimit": 3741402,
+      "seconds": 12.007696814
+    }
+  ],
+  "controls": {
+    "overlap": {
+      "attemptedSources": 200,
+      "applicableSources": 109,
+      "subsets": 2654,
+      "comparisons": 109
+    },
+    "dense": {
+      "attemptedSources": 200,
+      "rankAdmitted": 147,
+      "rankDeficient": 53,
+      "subsets": 43572,
+      "compatible": 315,
+      "witnessComparisons": 108,
+      "comparisons": 441
+    },
+    "sparse": {
+      "sources": 100,
+      "subsets": 19422,
+      "comparisons": 300
+    }
+  },
+  "independentReplay": {
+    "rank": 185,
+    "events": 103,
+    "conflicts": 1282,
+    "rowChecks": 19776
+  },
+  "blobs": {
+    "overlap": "a9a11dc62676ff514ba9523fed6293e7a5ea3431",
+    "predecessor": "b82057ef04a0df30bc1271717d587ee9e19e5809",
+    "sparse": "bf7f61e8ada9e08d34a41337d15323bfa4226d4b",
+    "replay": "13fbe28de5379d6e16cd5b2ac0e08f6caf3fbb6c"
+  },
+  "C1": "OPEN",
+  "C2": "PARTIAL"
+}

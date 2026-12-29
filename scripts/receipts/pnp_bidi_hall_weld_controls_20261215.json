@@ -1,0 +1,10 @@
+{
+  "sources": 250,
+  "subsets": 1160684,
+  "queries": 1000,
+  "hallRefusals": 809,
+  "hallWitnesses": 156,
+  "crossings": 494,
+  "restores": 250,
+  "tamper": 1
+}

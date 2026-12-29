@@ -1,0 +1,27 @@
+@startuml
+title Degree-filtered proof acquisition
+skinparam monochrome true
+skinparam shadowing false
+start
+:Read original signed source and field axioms;
+:Retain independent derived rows
+in degree-first echelon form;
+while (Unprocessed admissible multiplication?) is (yes)
+  :Select a derived row in the admissible subspace;
+  :Multiply by one coordinate;
+  if (Reduced calculus?) then (yes)
+    :Normalize with explicit Frobenius corrections;
+  endif
+  :Reduce against existing pivots;
+  if (New independent row?) then (yes)
+    :Retain row and provenance;
+  endif
+  if (Unit derived?) then (yes)
+    :Trim to unit ancestry and replay;
+    stop
+  endif
+endwhile (no)
+:Replay closed basis and admissible multipliers;
+:Report no refutation at this degree only;
+stop
+@enduml

@@ -1,0 +1,119 @@
+{
+  "status": "LOCAL_RAW_TWO_ARCHIVE_REPLAY_AND_COARSE_PHYSICAL_SCALE",
+  "tested_parent": "f769b858fc3d2983cfbd50bea18ae87edb970270",
+  "source_owner": "scripts/solar_earth_event_observation_join.py",
+  "execution": {
+    "method": "Local CPU container, original OMNI parser and grid/digest definitions copied from connector source; new IMAGE parser and coarse summary functions executed on both actual user uploads; separate independent full-file timestamp/cadence audit. No full committed module or CLI execution, no CI.",
+    "timeout_seconds": 90,
+    "exit": 0,
+    "parser_function_sha256": "ff1a76b9f6a571c15605f8a9620e0532d44788957def83457ba30b553b21e651",
+    "summary_function_sha256": "5f4f22f2a5f02c9cacd43ac8647065134cf7be5b5e305df85c612013969581f4",
+    "controls": "Actual flattened file, line-table vs flattened equivalence, incomplete token record and duplicate timestamp rejection passed. Integrated fixture added but full module not run."
+  },
+  "event": {
+    "start_utc": "2017-12-18T03:15:00Z",
+    "end_utc": "2017-12-18T05:30:00Z",
+    "duration_s": 8100
+  },
+  "raw": {
+    "omni": {
+      "filename": "omni_min201712.asc",
+      "bytes": 13392000,
+      "sha256": "d18cb7e46efff4e00e319d879de65978c5ae40fd81b034dc0a9c3ec900e47300",
+      "records": 44640,
+      "record_width": 299,
+      "chronological_cadence_s": 60,
+      "event_magnetic_complete": 135,
+      "event_plasma_joint_complete": 109,
+      "event_expected": 135,
+      "provenance": "user supplied after requested NASA archive links; independent host-byte match not established"
+    },
+    "image": {
+      "filename": "data_download.php.txt",
+      "bytes": 149589,
+      "sha256": "5f7622737c7dcde299e562eaff06a285448585f8dc38debd1699b672b57e8be0",
+      "records": 1440,
+      "chronological_cadence_s": 10,
+      "context_records": 1260,
+      "event_joint_complete": 810,
+      "event_expected": 810,
+      "channels": 12,
+      "provenance": "user supplied flattened archive; original host bytes not independently verified"
+    },
+    "radar": {
+      "status": "PRIOR_EXECUTED_RECEIPT_ONLY_CURRENT_RAW_MISSING",
+      "required_product": "6400",
+      "expected_sha256": "d62180251bf74884910831c522ada43d9bec084d3f9ca6323f67c575ee05708d",
+      "catalogue": "https://madrigal.eiscat.se/madrigal/"
+    }
+  },
+  "source_statistics": {
+    "Bmag_nT": {
+      "n": 135,
+      "min": 4.11,
+      "median": 7.18,
+      "mean": 7.014592592592593,
+      "max": 8.11
+    },
+    "speed_km_s": {
+      "n": 109,
+      "min": 579.9,
+      "median": 595.1,
+      "mean": 595.8513761467891,
+      "max": 619.3
+    },
+    "proton_density_cm3": {
+      "n": 109,
+      "min": 4.97,
+      "median": 6.2,
+      "mean": 6.527339449541284,
+      "max": 9.42
+    },
+    "pressure_nPa": {
+      "n": 109,
+      "min": 3.6,
+      "median": 4.38,
+      "mean": 4.631467889908257,
+      "max": 6.82
+    }
+  },
+  "upstream_point_proxy_W_m2": {
+    "proton_bulk_kinetic": {
+      "n": 109,
+      "min": 0.0009012808545338604,
+      "median": 0.001086952683701488,
+      "mean": 0.0011468473786392331,
+      "max": 0.0016922562785388596
+    },
+    "ideal_mhd_em": {
+      "n": 109,
+      "min": 6.739471769456404e-9,
+      "median": 0.000006108881566192352,
+      "mean": 0.000007819433316145678,
+      "max": 0.000026816552777373648
+    }
+  },
+  "proxy_scope": "Products of shifted minute means, signed inward negative GSE X at bow-shock-nose point, proton bulk kinetic only, ideal-MHD assumption. No spatial integration, no sub-minute covariance, no fill interpolation or full-clock bound. Not calibrated ULF mode input or terminal output.",
+  "published_event_comparators": {
+    "doi": "10.1029/2024JA032633",
+    "joule_J": 12400000000000,
+    "friction_J": 7300000000000,
+    "ionization_J": 8700000000000,
+    "mean_Joule_W": 1530864197.5308642,
+    "mean_friction_W": 901234567.9012346,
+    "mean_ionization_W": 1074074074.074074,
+    "scope": "Published regional extrapolations, not new measured energy. Joule/friction are alternative estimates, not additive. Ionization separate process, not proof of additional independently selected funding. No spatial mapping from upstream point."
+  },
+  "coarse_decision": {
+    "passive_useful_lower_W": 0,
+    "passive_useful_upper_W": null,
+    "active_net_bounds_W": [
+      null,
+      null
+    ],
+    "sustained_power_targets": "UNRESOLVED",
+    "next": "Reconcile comparable observed and modeled accessible-boundary energy partition and material-maintenance energy on same event, not more certificate expansion.",
+    "physical_admission": false
+  },
+  "raw_redistributed": false
+}

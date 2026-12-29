@@ -1,0 +1,107 @@
+{
+  "status": "PASS",
+  "scope": "exact committed JS bodies in V8 module shim; finite logical operations and full-language capacities only",
+  "source_commit": "83f1dd67348c60dbc3b115ca02b0631bebdf5282",
+  "blobs": [
+    "dcf3683151a87b1d99c21f001d280afcfb9e7871",
+    "c4f2f0c4f146e9335cb871d084b846e04dccae48",
+    "6721d516f869487a95cabbe2ed3083be165bf613",
+    "71ba8ea6b490983f57199a65f3e2949cd660bc3e",
+    "94a3632761435c2ea6d9cd7d013d256d8e7fb409",
+    "0983109462ff21bd0f5df43fcb37d78705c7b003",
+    "7fa87acbbf058b3845e73d0307a1e249fea24bca",
+    "e5b1c65cfe85d7220ffe1f6e6531b550e826ac46",
+    "4de4d969f8bdae61a2f302f256cf4cdf7ddedca2"
+  ],
+  "fixtures": 280,
+  "witnesses": 84,
+  "dominanceDrops": 57,
+  "dominanceProbes": 59,
+  "plainWork": 28944,
+  "dominanceWork": 29412,
+  "refusals": 709,
+  "retainedChecks": 196,
+  "antichainChecks": 5460,
+  "antichainWidths": [
+    {
+      "n": 1,
+      "keys": 2
+    },
+    {
+      "n": 2,
+      "keys": 4
+    },
+    {
+      "n": 3,
+      "keys": 8
+    },
+    {
+      "n": 4,
+      "keys": 16
+    },
+    {
+      "n": 5,
+      "keys": 32
+    },
+    {
+      "n": 6,
+      "keys": 64
+    }
+  ],
+  "maskCases": 804,
+  "rectangleChecks": 705676,
+  "strictCapacity": 776,
+  "actualCutChecks": 779,
+  "weightedChecks": 12768,
+  "subsetControls": 3,
+  "rows": [
+    {
+      "N": 4,
+      "s": 0,
+      "low": 4,
+      "minMaxRectangle": 2,
+      "maxMaxRectangle": 3,
+      "strictMasks": 14
+    },
+    {
+      "N": 4,
+      "s": 1,
+      "low": 16,
+      "minMaxRectangle": 16,
+      "maxMaxRectangle": 16,
+      "strictMasks": 0
+    },
+    {
+      "N": 4,
+      "s": 2,
+      "low": 16,
+      "minMaxRectangle": 16,
+      "maxMaxRectangle": 16,
+      "strictMasks": 0
+    },
+    {
+      "N": 8,
+      "s": 0,
+      "low": 5,
+      "minMaxRectangle": 1,
+      "maxMaxRectangle": 4,
+      "strictMasks": 254
+    },
+    {
+      "N": 8,
+      "s": 1,
+      "low": 38,
+      "minMaxRectangle": 4,
+      "maxMaxRectangle": 19,
+      "strictMasks": 254
+    },
+    {
+      "N": 8,
+      "s": 2,
+      "low": 152,
+      "minMaxRectangle": 16,
+      "maxMaxRectangle": 88,
+      "strictMasks": 254
+    }
+  ]
+}

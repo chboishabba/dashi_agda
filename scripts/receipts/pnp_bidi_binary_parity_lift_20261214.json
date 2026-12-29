@@ -1,0 +1,1488 @@
+{
+  "sourceHead": "99eff8ff11f1fc29337a35c34784bd15397e4333",
+  "implementation": "005844bf13d5c4da38c5ef7f908d9e93a2021277",
+  "scope": "Code-mode JS; all 75 prior UNKNOWN, per-query 500k logical cap; deterministic original-only basis/circuit descent and scoped original repair; no native clock, no planted identities.",
+  "tests": {
+    "sources": 400,
+    "queries": 1200,
+    "subsets": 616224,
+    "witness": 202,
+    "core": 988,
+    "open": 10,
+    "unknown": 0,
+    "points": 9,
+    "improved": 0,
+    "globalChecks": 650,
+    "caps": 1200
+  },
+  "opt": {
+    "bases": 4,
+    "pairs": true,
+    "repair": true,
+    "repairCap": 50000,
+    "maxRepairExcess": 8
+  },
+  "results": [
+    {
+      "seed": 369,
+      "fingerprint": 1802515415,
+      "queries": 36,
+      "witness": 0,
+      "core": 0,
+      "open": 0,
+      "unknown": 36,
+      "work": 17999591,
+      "firstMin": 80,
+      "bestMin": 74,
+      "improved": 36,
+      "points": 0,
+      "repairCalls": 0,
+      "repairWork": 0,
+      "details": [
+        {
+          "index": 53,
+          "attempt": 0,
+          "status": "UNKNOWN",
+          "work": 499995,
+          "lift": {
+            "status": "UNKNOWN",
+            "work": 446468,
+            "firstWeight": 92,
+            "bestWeight": 74,
+            "bases": 2,
+            "cycles": 124,
+            "improvements": 4,
+            "pairMoves": 2,
+            "repairCalls": 0,
+            "repairWork": 0,
+            "pointMask": "32078680610986976363638529782073901269180212621442907406011193967763338543113323640388496032158177028652478556122640901412173803148049905492750804413695642780770727100440"
+          }
+        },
+        {
+          "index": 54,
+          "attempt": 0,
+          "status": "UNKNOWN",
+          "work": 499983,
+          "lift": {
+            "status": "UNKNOWN",
+            "work": 446540,
+            "firstWeight": 100,
+            "bestWeight": 76,
+            "bases": 2,
+            "cycles": 186,
+            "improvements": 2,
+            "pairMoves": 1,
+            "repairCalls": 0,
+            "repairWork": 0,
+            "pointMask": "15458209060245994158249761525285499965762722295332769760019986530105094670852563719500833643962851349761933942668532966499601447449279448669963514893564644252907866180061200"
+          }
+        },
+        {
+          "index": 55,
+          "attempt": 0,
+          "status": "UNKNOWN",
+          "work": 499984,
+          "lift": {
+            "status": "UNKNOWN",
+            "work": 446625,
+            "firstWeight": 96,
+            "bestWeight": 78,
+            "bases": 2,
+            "cycles": 194,
+            "improvements": 2,
+            "pairMoves": 0,
+            "repairCalls": 0,
+            "repairWork": 0,
+            "pointMask": "90634066358605271495496946165812129952726045724835615574455917860373449705972957265859724236150078464270732378939303303135487245136583160485339467973462658029575462848560"
+          }
+        },
+        {
+          "index": 56,
+          "attempt": 0,
+          "status": "UNKNOWN",
+          "work": 499975,
+          "lift": {
+            "status": "UNKNOWN",
+            "work": 446700,
+            "firstWeight": 90,
+            "bestWeight": 76,
+            "bases": 2,
+            "cycles": 161,
+            "improvements": 2,
+            "pairMoves": 1,
+            "repairCalls": 0,
+            "repairWork": 0,
+            "pointMask": "15518562974947625391121010451905796415838435234589543842228336135913276033288779621311164316959082955236147954984966730355191133826944134207253011444131013781416355983165456"
+          }
+        },
+        {
+          "index": 57,
+          "attempt": 0,
+          "status": "UNKNOWN",
+          "work": 499975,
+          "lift": {
+            "status": "UNKNOWN",
+            "work": 446784,
+            "firstWeight": 80,
+            "bestWeight": 76,
+            "bases": 2,
+            "cycles": 142,
+            "improvements": 2,
+            "pairMoves": 1,
+            "repairCalls": 0,
+            "repairWork": 0,
+            "pointMask": "58968162888374990915961047838082711489494721679632091486078059431238119415970306143490985942000624252069876136785094815687605168506825061933230011515749930917693491208"
+          }
+        },
+        {
+          "index": 58,
+          "attempt": 0,
+          "status": "UNKNOWN",
+          "work": 499994,
+          "lift": {
+            "status": "UNKNOWN",
+            "work": 446887,
+            "firstWeight": 80,
+            "bestWeight": 76,
+            "bases": 2,
+            "cycles": 119,
+            "improvements": 2,
+            "pairMoves": 1,
+            "repairCalls": 0,
+            "repairWork": 0,
+            "pointMask": "60383398797148201310251990522913420929069973397531765432950739629839366401025057679221670668178985193511007905508841689443710429595552228830693986502027843410051517644808"
+          }
+        },
+        {
+          "index": 59,
+          "attempt": 0,
+          "status": "UNKNOWN",
+          "work": 499996,
+          "lift": {
+            "status": "UNKNOWN",
+            "work": 445277,
+            "firstWeight": 94,
+            "bestWeight": 78,
+            "bases": 2,
+            "cycles": 220,
+            "improvements": 2,
+            "pairMoves": 0,
+            "repairCalls": 0,
+            "repairWork": 0,
+            "pointMask": "62270380023631807176546905347725073488476186686440852028689745371866436522845040019299396277254662362036702351061814999984524264758603491016039637586164249667368927625256"
+          }
+        },
+        {
+          "index": 60,
+          "attempt": 0,
+          "status": "UNKNOWN",
+          "work": 499984,
+          "lift": {
+            "status": "UNKNOWN",
+            "work": 443921,
+            "firstWeight": 94,
+            "bestWeight": 78,
+            "bases": 2,
+            "cycles": 220,
+            "improvements": 2,
+            "pairMoves": 0,
+            "repairCalls": 0,
+            "repairWork": 0,
+            "pointMask": "62270380023631807176546905347725073488476186686440852028689745371866436522845040019299396277254662362036702351061814999984524264758603491016039637586164249667368927625256"
+          }
+        },
+        {
+          "index": 61,
+          "attempt": 0,
+          "status": "UNKNOWN",
+          "work": 499992,
+          "lift": {
+            "status": "UNKNOWN",
+            "work": 444343,
+            "firstWeight": 100,
+            "bestWeight": 76,
+            "bases": 2,
+            "cycles": 111,
+            "improvements": 3,
+            "pairMoves": 1,
+            "repairCalls": 0,
+            "repairWork": 0,
+            "pointMask": "60413343567364575226204140562289386692874668040784091685652519019625740924108721930133424283600353481579599993983717093138654374416637594348343662238750089454251466065960"
+          }
+        },
+        {
+          "index": 116,
+          "attempt": 2,
+          "status": "UNKNOWN",
+          "work": 500000,
+          "lift": {
+            "status": "UNKNOWN",
+            "work": 446557,
+            "firstWeight": 94,
+            "bestWeight": 78,
+            "bases": 2,
+            "cycles": 186,
+            "improvements": 2,
+            "pairMoves": 1,
+            "repairCalls": 0,
+            "repairWork": 0,
+            "pointMask": "48367102436526950359019126695582148370719439313013910694267003451645711612680821096234433076585732079277313167018850761203713305100503783331632719771297874268828538956154928"
+          }
+        },
+        {
+          "index": 117,
+          "attempt": 2,
+          "status": "UNKNOWN",
+          "work": 499991,
+          "lift": {
+            "status": "UNKNOWN",
+            "work": 446632,
+            "firstWeight": 92,
+            "bestWeight": 78,
+            "bases": 2,
+            "cycles": 194,
+            "improvements": 2,
+            "pairMoves": 1,
+            "repairCalls": 0,
+            "repairWork": 0,
+            "pointMask": "460688775993623776360408020203263865428783836589894285025403433686881098152127128110037360352799235939922434488170241448601756655397727020793551190087290780047771672"
+          }
+        },
+        {
+          "index": 118,
+          "attempt": 2,
+          "status": "UNKNOWN",
+          "work": 499994,
+          "lift": {
+            "status": "UNKNOWN",
+            "work": 446719,
+            "firstWeight": 94,
+            "bestWeight": 76,
+            "bases": 2,
+            "cycles": 169,
+            "improvements": 2,
+            "pairMoves": 1,
+            "repairCalls": 0,
+            "repairWork": 0,
+            "pointMask": "1934185226816560679057238023573120668252929932952343894512110711787324045314963747818498513946204242700074753786848053473439278617416171092306996028002538849875259713128448"
+          }
+        },
+        {
+          "index": 119,
+          "attempt": 2,
+          "status": "UNKNOWN",
+          "work": 499997,
+          "lift": {
+            "status": "UNKNOWN",
+            "work": 446806,
+            "firstWeight": 80,
+            "bestWeight": 76,
+            "bases": 2,
+            "cycles": 142,
+            "improvements": 2,
+            "pairMoves": 1,
+            "repairCalls": 0,
+            "repairWork": 0,
+            "pointMask": "58968162888374990915961047838082711489494721679632091486078059431238119415970306143490985942000624252069876136785094815687605168506825061933230011515749930917693491208"
+          }
+        },
+        {
+          "index": 120,
+          "attempt": 2,
+          "status": "UNKNOWN",
+          "work": 499994,
+          "lift": {
+            "status": "UNKNOWN",
+            "work": 446887,
+            "firstWeight": 80,
+            "bestWeight": 76,
+            "bases": 2,
+            "cycles": 118,
+            "improvements": 2,
+            "pairMoves": 1,
+            "repairCalls": 0,
+            "repairWork": 0,
+            "pointMask": "60383398797148201310251990522913420929069973397531765432950739629839366401025057679221670668178985193511007905508841689443710429595552228830693986502027843410051517644808"
+          }
+        },
+        {
+          "index": 121,
+          "attempt": 2,
+          "status": "UNKNOWN",
+          "work": 499987,
+          "lift": {
+            "status": "UNKNOWN",
+            "work": 445268,
+            "firstWeight": 94,
+            "bestWeight": 78,
+            "bases": 2,
+            "cycles": 220,
+            "improvements": 2,
+            "pairMoves": 0,
+            "repairCalls": 0,
+            "repairWork": 0,
+            "pointMask": "62270380023631807176546905347725073488476186686440852028689745371866436522845040019299396277254662362036702351061814999984524264758603491016039637586164249667368927625256"
+          }
+        },
+        {
+          "index": 122,
+          "attempt": 2,
+          "status": "UNKNOWN",
+          "work": 499982,
+          "lift": {
+            "status": "UNKNOWN",
+            "work": 443919,
+            "firstWeight": 94,
+            "bestWeight": 78,
+            "bases": 2,
+            "cycles": 220,
+            "improvements": 2,
+            "pairMoves": 0,
+            "repairCalls": 0,
+            "repairWork": 0,
+            "pointMask": "62270380023631807176546905347725073488476186686440852028689745371866436522845040019299396277254662362036702351061814999984524264758603491016039637586164249667368927625256"
+          }
+        },
+        {
+          "index": 123,
+          "attempt": 2,
+          "status": "UNKNOWN",
+          "work": 499989,
+          "lift": {
+            "status": "UNKNOWN",
+            "work": 444340,
+            "firstWeight": 100,
+            "bestWeight": 76,
+            "bases": 2,
+            "cycles": 111,
+            "improvements": 3,
+            "pairMoves": 1,
+            "repairCalls": 0,
+            "repairWork": 0,
+            "pointMask": "60413343567364575226204140562289386692874668040784091685652519019625740924108721930133424283600353481579599993983717093138654374416637594348343662238750089454251466065960"
+          }
+        },
+        {
+          "index": 178,
+          "attempt": 5,
+          "status": "UNKNOWN",
+          "work": 499987,
+          "lift": {
+            "status": "UNKNOWN",
+            "work": 446544,
+            "firstWeight": 94,
+            "bestWeight": 78,
+            "bases": 2,
+            "cycles": 186,
+            "improvements": 2,
+            "pairMoves": 1,
+            "repairCalls": 0,
+            "repairWork": 0,
+            "pointMask": "48367102436526950359019126695582148370719439313013910694267003451645711612680821096234433076585732079277313167018850761203713305100503783331632719771297874268828538956154928"
+          }
+        },
+        {
+          "index": 179,
+          "attempt": 5,
+          "status": "UNKNOWN",
+          "work": 499993,
+          "lift": {
+            "status": "UNKNOWN",
+            "work": 446634,
+            "firstWeight": 92,
+            "bestWeight": 78,
+            "bases": 2,
+            "cycles": 190,
+            "improvements": 2,
+            "pairMoves": 1,
+            "repairCalls": 0,
+            "repairWork": 0,
+            "pointMask": "460688775993623776360408020203263865428783836589894285025403433686881098152127128110037360352799235939922434488170241448601756655397727020793551190087290780047771672"
+          }
+        },
+        {
+          "index": 180,
+          "attempt": 5,
+          "status": "UNKNOWN",
+          "work": 499978,
+          "lift": {
+            "status": "UNKNOWN",
+            "work": 446703,
+            "firstWeight": 94,
+            "bestWeight": 76,
+            "bases": 2,
+            "cycles": 175,
+            "improvements": 2,
+            "pairMoves": 1,
+            "repairCalls": 0,
+            "repairWork": 0,
+            "pointMask": "1934185226816560679057238023573120668252929932952343894512110711787324045314963747818498513946204242700074753786848053473439278617416171092306996028002538849875259713128448"
+          }
+        },
+        {
+          "index": 181,
+          "attempt": 5,
+          "status": "UNKNOWN",
+          "work": 499995,
+          "lift": {
+            "status": "UNKNOWN",
+            "work": 446804,
+            "firstWeight": 80,
+            "bestWeight": 76,
+            "bases": 2,
+            "cycles": 136,
+            "improvements": 2,
+            "pairMoves": 1,
+            "repairCalls": 0,
+            "repairWork": 0,
+            "pointMask": "58968162888374990915961047838082711489494721679632091486078059431238119415970306143490985942000624252069876136785094815687605168506825061933230011515749930917693491208"
+          }
+        },
+        {
+          "index": 182,
+          "attempt": 5,
+          "status": "UNKNOWN",
+          "work": 499989,
+          "lift": {
+            "status": "UNKNOWN",
+            "work": 446882,
+            "firstWeight": 80,
+            "bestWeight": 76,
+            "bases": 2,
+            "cycles": 119,
+            "improvements": 2,
+            "pairMoves": 1,
+            "repairCalls": 0,
+            "repairWork": 0,
+            "pointMask": "60383398797148201310251990522913420929069973397531765432950739629839366401025057679221670668178985193511007905508841689443710429595552228830693986502027843410051517644808"
+          }
+        },
+        {
+          "index": 183,
+          "attempt": 5,
+          "status": "UNKNOWN",
+          "work": 499990,
+          "lift": {
+            "status": "UNKNOWN",
+            "work": 445271,
+            "firstWeight": 94,
+            "bestWeight": 78,
+            "bases": 2,
+            "cycles": 220,
+            "improvements": 2,
+            "pairMoves": 0,
+            "repairCalls": 0,
+            "repairWork": 0,
+            "pointMask": "62270380023631807176546905347725073488476186686440852028689745371866436522845040019299396277254662362036702351061814999984524264758603491016039637586164249667368927625256"
+          }
+        },
+        {
+          "index": 184,
+          "attempt": 5,
+          "status": "UNKNOWN",
+          "work": 499991,
+          "lift": {
+            "status": "UNKNOWN",
+            "work": 443928,
+            "firstWeight": 94,
+            "bestWeight": 78,
+            "bases": 2,
+            "cycles": 220,
+            "improvements": 2,
+            "pairMoves": 0,
+            "repairCalls": 0,
+            "repairWork": 0,
+            "pointMask": "62270380023631807176546905347725073488476186686440852028689745371866436522845040019299396277254662362036702351061814999984524264758603491016039637586164249667368927625256"
+          }
+        },
+        {
+          "index": 185,
+          "attempt": 5,
+          "status": "UNKNOWN",
+          "work": 499982,
+          "lift": {
+            "status": "UNKNOWN",
+            "work": 444333,
+            "firstWeight": 100,
+            "bestWeight": 76,
+            "bases": 2,
+            "cycles": 111,
+            "improvements": 3,
+            "pairMoves": 1,
+            "repairCalls": 0,
+            "repairWork": 0,
+            "pointMask": "60413343567364575226204140562289386692874668040784091685652519019625740924108721930133424283600353481579599993983717093138654374416637594348343662238750089454251466065960"
+          }
+        },
+        {
+          "index": 186,
+          "attempt": 5,
+          "status": "UNKNOWN",
+          "work": 499983,
+          "lift": {
+            "status": "UNKNOWN",
+            "work": 446463,
+            "firstWeight": 92,
+            "bestWeight": 76,
+            "bases": 1,
+            "cycles": 114,
+            "improvements": 2,
+            "pairMoves": 1,
+            "repairCalls": 0,
+            "repairWork": 0,
+            "pointMask": "31006875282347856585639283358952169161173439659939882002452288214326227177529527088626868646755633555330465316044284298715594338168962974567280381386132365996489546506848813"
+          }
+        },
+        {
+          "index": 238,
+          "attempt": 7,
+          "status": "UNKNOWN",
+          "work": 499987,
+          "lift": {
+            "status": "UNKNOWN",
+            "work": 445807,
+            "firstWeight": 102,
+            "bestWeight": 76,
+            "bases": 2,
+            "cycles": 168,
+            "improvements": 3,
+            "pairMoves": 2,
+            "repairCalls": 0,
+            "repairWork": 0,
+            "pointMask": "15520420472078647269135967767160930435346002085904527285318273063083691175984878887393266253666440841419366623281224769970546125331895646568096206121720231211799302987841560"
+          }
+        },
+        {
+          "index": 239,
+          "attempt": 7,
+          "status": "UNKNOWN",
+          "work": 499982,
+          "lift": {
+            "status": "UNKNOWN",
+            "work": 445886,
+            "firstWeight": 92,
+            "bestWeight": 76,
+            "bases": 2,
+            "cycles": 176,
+            "improvements": 2,
+            "pairMoves": 1,
+            "repairCalls": 0,
+            "repairWork": 0,
+            "pointMask": "15458150092083096024052285302522267814593483816842413558936554378429689878773859503853940572821628460431567180500841404372096292385557522500028164653194765849997342180378640"
+          }
+        },
+        {
+          "index": 240,
+          "attempt": 7,
+          "status": "UNKNOWN",
+          "work": 499985,
+          "lift": {
+            "status": "UNKNOWN",
+            "work": 445973,
+            "firstWeight": 86,
+            "bestWeight": 74,
+            "bases": 2,
+            "cycles": 184,
+            "improvements": 2,
+            "pairMoves": 1,
+            "repairCalls": 0,
+            "repairWork": 0,
+            "pointMask": "15458150092083096453534226620927689544853922910804707223361163446111404996379579985337623815887208173974874787049782755900297850387221407478303464775788868220616428396742656"
+          }
+        },
+        {
+          "index": 241,
+          "attempt": 7,
+          "status": "UNKNOWN",
+          "work": 499993,
+          "lift": {
+            "status": "UNKNOWN",
+            "work": 446065,
+            "firstWeight": 86,
+            "bestWeight": 76,
+            "bases": 2,
+            "cycles": 96,
+            "improvements": 4,
+            "pairMoves": 2,
+            "repairCalls": 0,
+            "repairWork": 0,
+            "pointMask": "15490258371933657408701679131126021000105926202171465253000123830506123369647099938105039397413630530934971554252140994123732996773467761128996892701060507951330969998589952"
+          }
+        },
+        {
+          "index": 242,
+          "attempt": 7,
+          "status": "UNKNOWN",
+          "work": 499984,
+          "lift": {
+            "status": "UNKNOWN",
+            "work": 445564,
+            "firstWeight": 86,
+            "bestWeight": 76,
+            "bases": 2,
+            "cycles": 194,
+            "improvements": 2,
+            "pairMoves": 1,
+            "repairCalls": 0,
+            "repairWork": 0,
+            "pointMask": "15520509385025752663526332437621298178928281580872173462083737413360801409574601976611512961156254547886620288298020013631002016468001952631127532891461523819660809687040008"
+          }
+        },
+        {
+          "index": 243,
+          "attempt": 7,
+          "status": "UNKNOWN",
+          "work": 499989,
+          "lift": {
+            "status": "UNKNOWN",
+            "work": 442750,
+            "firstWeight": 86,
+            "bestWeight": 76,
+            "bases": 2,
+            "cycles": 191,
+            "improvements": 2,
+            "pairMoves": 1,
+            "repairCalls": 0,
+            "repairWork": 0,
+            "pointMask": "15520509385025752663526332437621298178928281580872173462083737413360801409574601976611512961156254547886620288298020013631002016468001952631127532891461523819660809687040008"
+          }
+        },
+        {
+          "index": 244,
+          "attempt": 7,
+          "status": "UNKNOWN",
+          "work": 499999,
+          "lift": {
+            "status": "UNKNOWN",
+            "work": 444037,
+            "firstWeight": 94,
+            "bestWeight": 74,
+            "bases": 2,
+            "cycles": 165,
+            "improvements": 3,
+            "pairMoves": 1,
+            "repairCalls": 0,
+            "repairWork": 0,
+            "pointMask": "29944770233643186887799182996296457482872398432782540534782285980588525982109956231576851034140625081381583828180610967525096599365178071248282697988937236826177013784"
+          }
+        },
+        {
+          "index": 245,
+          "attempt": 7,
+          "status": "UNKNOWN",
+          "work": 499983,
+          "lift": {
+            "status": "UNKNOWN",
+            "work": 446325,
+            "firstWeight": 90,
+            "bestWeight": 78,
+            "bases": 2,
+            "cycles": 149,
+            "improvements": 3,
+            "pairMoves": 1,
+            "repairCalls": 0,
+            "repairWork": 0,
+            "pointMask": "17392305949976342730132123499465999685579688160807879200480280809810785947862871666647617031406661891685171535041578503621836459572720405729572499972113404395713126983958552"
+          }
+        },
+        {
+          "index": 246,
+          "attempt": 7,
+          "status": "UNKNOWN",
+          "work": 499996,
+          "lift": {
+            "status": "UNKNOWN",
+            "work": 446419,
+            "firstWeight": 90,
+            "bestWeight": 76,
+            "bases": 1,
+            "cycles": 106,
+            "improvements": 3,
+            "pairMoves": 2,
+            "repairCalls": 0,
+            "repairWork": 0,
+            "pointMask": "15580892323134124762264139191209303201796195407582409362542165603119898084109371928987820952947467016800749902321399612461181044198416439660021070373434838507307169774600192"
+          }
+        },
+        {
+          "index": 247,
+          "attempt": 7,
+          "status": "UNKNOWN",
+          "work": 499993,
+          "lift": {
+            "status": "UNKNOWN",
+            "work": 446497,
+            "firstWeight": 96,
+            "bestWeight": 76,
+            "bases": 1,
+            "cycles": 109,
+            "improvements": 5,
+            "pairMoves": 2,
+            "repairCalls": 0,
+            "repairWork": 0,
+            "pointMask": "1932283503549364861089312973667926258030829220733506266095701986744493891513726897137763220514466893719115305254462799124016822213291518463552881030747940283594257425498146"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 370,
+      "fingerprint": 2953556593,
+      "queries": 39,
+      "witness": 0,
+      "core": 0,
+      "open": 0,
+      "unknown": 39,
+      "work": 19499597,
+      "firstMin": 80,
+      "bestMin": 74,
+      "improved": 39,
+      "points": 0,
+      "repairCalls": 0,
+      "repairWork": 0,
+      "details": [
+        {
+          "index": 48,
+          "attempt": 0,
+          "status": "UNKNOWN",
+          "work": 499995,
+          "lift": {
+            "status": "UNKNOWN",
+            "work": 437318,
+            "firstWeight": 102,
+            "bestWeight": 76,
+            "bases": 2,
+            "cycles": 194,
+            "improvements": 2,
+            "pairMoves": 1,
+            "repairCalls": 0,
+            "repairWork": 0,
+            "pointMask": "38645376205551431233831728627762612963477156153811222930523756925079892552738121500682454235671061397643289846136115418377642267062923604881228169312271395987510401775470656"
+          }
+        },
+        {
+          "index": 49,
+          "attempt": 0,
+          "status": "UNKNOWN",
+          "work": 499984,
+          "lift": {
+            "status": "UNKNOWN",
+            "work": 439197,
+            "firstWeight": 84,
+            "bestWeight": 76,
+            "bases": 2,
+            "cycles": 198,
+            "improvements": 2,
+            "pairMoves": 0,
+            "repairCalls": 0,
+            "repairWork": 0,
+            "pointMask": "38645382615589468602584224751794524813702212239754703877701689086129759418366228514877258372454778298137646324874164844070644489885913933417768545356733656739582500428318788"
+          }
+        },
+        {
+          "index": 50,
+          "attempt": 0,
+          "status": "UNKNOWN",
+          "work": 499999,
+          "lift": {
+            "status": "UNKNOWN",
+            "work": 438266,
+            "firstWeight": 90,
+            "bestWeight": 78,
+            "bases": 2,
+            "cycles": 194,
+            "improvements": 2,
+            "pairMoves": 1,
+            "repairCalls": 0,
+            "repairWork": 0,
+            "pointMask": "7729086127758975595901348935865707963572302820242369067844778428903742584366313835055219237749820156722826525120191057502676318636870201889824231283398570413450108544780352"
+          }
+        },
+        {
+          "index": 51,
+          "attempt": 0,
+          "status": "UNKNOWN",
+          "work": 499993,
+          "lift": {
+            "status": "UNKNOWN",
+            "work": 437997,
+            "firstWeight": 98,
+            "bestWeight": 74,
+            "bases": 2,
+            "cycles": 168,
+            "improvements": 3,
+            "pairMoves": 1,
+            "repairCalls": 0,
+            "repairWork": 0,
+            "pointMask": "122558510027914003581143649746814656174077360312898580350480883821342549098961599731560009072446041367527347933246605090117022121914847100708279671130848130006811574854"
+          }
+        },
+        {
+          "index": 52,
+          "attempt": 0,
+          "status": "UNKNOWN",
+          "work": 499989,
+          "lift": {
+            "status": "UNKNOWN",
+            "work": 437383,
+            "firstWeight": 88,
+            "bestWeight": 76,
+            "bases": 2,
+            "cycles": 170,
+            "improvements": 2,
+            "pairMoves": 1,
+            "repairCalls": 0,
+            "repairWork": 0,
+            "pointMask": "7729079663719910000433877122156930146436702895817899486280559067586856850884952067078880246966644398332541566053807781736651911537700902596323667856593345735839434911383616"
+          }
+        },
+        {
+          "index": 53,
+          "attempt": 0,
+          "status": "UNKNOWN",
+          "work": 499986,
+          "lift": {
+            "status": "UNKNOWN",
+            "work": 441055,
+            "firstWeight": 96,
+            "bestWeight": 78,
+            "bases": 2,
+            "cycles": 131,
+            "improvements": 2,
+            "pairMoves": 1,
+            "repairCalls": 0,
+            "repairWork": 0,
+            "pointMask": "30916301127111112032776767871973337685209486539030792934794268245624477788900687893786773547165673633383563543809833970336373074987501893136751785729136168045409522617221186"
+          }
+        },
+        {
+          "index": 54,
+          "attempt": 0,
+          "status": "UNKNOWN",
+          "work": 499997,
+          "lift": {
+            "status": "UNKNOWN",
+            "work": 442680,
+            "firstWeight": 90,
+            "bestWeight": 78,
+            "bases": 1,
+            "cycles": 117,
+            "improvements": 2,
+            "pairMoves": 1,
+            "repairCalls": 0,
+            "repairWork": 0,
+            "pointMask": "7729075981837143512641708328732194335082370334370164808145303797817199460783593122735064988906427356504789232532469393378707220580247554445684729646905036164387908926573120"
+          }
+        },
+        {
+          "index": 55,
+          "attempt": 0,
+          "status": "UNKNOWN",
+          "work": 499994,
+          "lift": {
+            "status": "UNKNOWN",
+            "work": 442761,
+            "firstWeight": 94,
+            "bestWeight": 76,
+            "bases": 1,
+            "cycles": 121,
+            "improvements": 3,
+            "pairMoves": 2,
+            "repairCalls": 0,
+            "repairWork": 0,
+            "pointMask": "46374576515728614526378719021918833399845834567908481304541777631799956011608270443115617452323261482141006780534796934430275476102170566487413750074445633290422405927305218"
+          }
+        },
+        {
+          "index": 56,
+          "attempt": 0,
+          "status": "UNKNOWN",
+          "work": 499995,
+          "lift": {
+            "status": "UNKNOWN",
+            "work": 442846,
+            "firstWeight": 94,
+            "bestWeight": 78,
+            "bases": 1,
+            "cycles": 125,
+            "improvements": 2,
+            "pairMoves": 1,
+            "repairCalls": 0,
+            "repairWork": 0,
+            "pointMask": "11070931019795685093669520986719759280958369202236325252655043496925665313332980399164606604102696145659784960626333894365096570014488161944406854250915355541272330306"
+          }
+        },
+        {
+          "index": 102,
+          "attempt": 3,
+          "status": "UNKNOWN",
+          "work": 499985,
+          "lift": {
+            "status": "UNKNOWN",
+            "work": 436052,
+            "firstWeight": 86,
+            "bestWeight": 76,
+            "bases": 2,
+            "cycles": 170,
+            "improvements": 3,
+            "pairMoves": 2,
+            "repairCalls": 0,
+            "repairWork": 0,
+            "pointMask": "25119497585122579537909467618335890479202615605837372152153184037976542118076943890369113770694168656070532496754816675265174974608555435632020442188383069710031315919341568"
+          }
+        },
+        {
+          "index": 103,
+          "attempt": 3,
+          "status": "UNKNOWN",
+          "work": 499983,
+          "lift": {
+            "status": "UNKNOWN",
+            "work": 434918,
+            "firstWeight": 86,
+            "bestWeight": 76,
+            "bases": 2,
+            "cycles": 170,
+            "improvements": 3,
+            "pairMoves": 2,
+            "repairCalls": 0,
+            "repairWork": 0,
+            "pointMask": "25119497585122579537909467618335890479202615605837372152153184037976542118076943890369113770694168656070532496754816675265174974608555435632020442188383069710031315919341568"
+          }
+        },
+        {
+          "index": 104,
+          "attempt": 3,
+          "status": "UNKNOWN",
+          "work": 499990,
+          "lift": {
+            "status": "UNKNOWN",
+            "work": 434831,
+            "firstWeight": 82,
+            "bestWeight": 74,
+            "bases": 2,
+            "cycles": 150,
+            "improvements": 3,
+            "pairMoves": 2,
+            "repairCalls": 0,
+            "repairWork": 0,
+            "pointMask": "2415461273657226369597431440053030240811144711369615469600047122976846660667429701890770890863338851810069260563415557139386614797920827933152067330793203771743558206750720"
+          }
+        },
+        {
+          "index": 105,
+          "attempt": 3,
+          "status": "UNKNOWN",
+          "work": 499984,
+          "lift": {
+            "status": "UNKNOWN",
+            "work": 434562,
+            "firstWeight": 86,
+            "bestWeight": 76,
+            "bases": 3,
+            "cycles": 180,
+            "improvements": 2,
+            "pairMoves": 0,
+            "repairCalls": 0,
+            "repairWork": 0,
+            "pointMask": "2415457573722017354372813805742612327037463300506882285092668276068360706168249131965276417470608780687659518189742578490083354442574823071069613070146535314516579704897600"
+          }
+        },
+        {
+          "index": 106,
+          "attempt": 3,
+          "status": "UNKNOWN",
+          "work": 499980,
+          "lift": {
+            "status": "UNKNOWN",
+            "work": 438764,
+            "firstWeight": 92,
+            "bestWeight": 74,
+            "bases": 2,
+            "cycles": 184,
+            "improvements": 2,
+            "pairMoves": 1,
+            "repairCalls": 0,
+            "repairWork": 0,
+            "pointMask": "38645375230172804836678134841673108852383885307423476233957665001224685473615359794032191624511277595125747966100674919096596845609441364733185675027262186203335729233527300"
+          }
+        },
+        {
+          "index": 107,
+          "attempt": 3,
+          "status": "UNKNOWN",
+          "work": 499990,
+          "lift": {
+            "status": "UNKNOWN",
+            "work": 438858,
+            "firstWeight": 86,
+            "bestWeight": 76,
+            "bases": 2,
+            "cycles": 167,
+            "improvements": 2,
+            "pairMoves": 1,
+            "repairCalls": 0,
+            "repairWork": 0,
+            "pointMask": "7729104544512704423745870786013144213130036911454710190919198985213665281927337285938266459476708274772691263472301653991136106916182950834664305592997805262209866100375618"
+          }
+        },
+        {
+          "index": 108,
+          "attempt": 3,
+          "status": "UNKNOWN",
+          "work": 499980,
+          "lift": {
+            "status": "UNKNOWN",
+            "work": 435412,
+            "firstWeight": 86,
+            "bestWeight": 76,
+            "bases": 2,
+            "cycles": 160,
+            "improvements": 2,
+            "pairMoves": 1,
+            "repairCalls": 0,
+            "repairWork": 0,
+            "pointMask": "7729104544512704423745870786013144213130036911454710190919198985213665281927337285938266459476708274772691263472301653991136106916182950834664305592997805262209866100375618"
+          }
+        },
+        {
+          "index": 109,
+          "attempt": 3,
+          "status": "UNKNOWN",
+          "work": 499987,
+          "lift": {
+            "status": "UNKNOWN",
+            "work": 436457,
+            "firstWeight": 88,
+            "bestWeight": 78,
+            "bases": 2,
+            "cycles": 144,
+            "improvements": 2,
+            "pairMoves": 1,
+            "repairCalls": 0,
+            "repairWork": 0,
+            "pointMask": "7729196685950486104105668978591792222955410487515218794867148402027163677090003999813655498336148583851536913085959100792302949459509467511295261493717859987462269472145472"
+          }
+        },
+        {
+          "index": 110,
+          "attempt": 3,
+          "status": "UNKNOWN",
+          "work": 499993,
+          "lift": {
+            "status": "UNKNOWN",
+            "work": 434970,
+            "firstWeight": 88,
+            "bestWeight": 78,
+            "bases": 2,
+            "cycles": 141,
+            "improvements": 2,
+            "pairMoves": 1,
+            "repairCalls": 0,
+            "repairWork": 0,
+            "pointMask": "7729196685950486104105668978591792222955410487515218794867148402027163677090003999813655498336148583851536913085959100792302949459509467511295261493717859987462269472145472"
+          }
+        },
+        {
+          "index": 111,
+          "attempt": 3,
+          "status": "UNKNOWN",
+          "work": 499982,
+          "lift": {
+            "status": "UNKNOWN",
+            "work": 436228,
+            "firstWeight": 94,
+            "bestWeight": 74,
+            "bases": 2,
+            "cycles": 110,
+            "improvements": 3,
+            "pairMoves": 1,
+            "repairCalls": 0,
+            "repairWork": 0,
+            "pointMask": "117968718174774665884697732498416622860461133333139153738220493919580020834618834467700930639846340434698953654810284127391199772162880622214400673299312232166239242242"
+          }
+        },
+        {
+          "index": 112,
+          "attempt": 3,
+          "status": "UNKNOWN",
+          "work": 499991,
+          "lift": {
+            "status": "UNKNOWN",
+            "work": 444677,
+            "firstWeight": 100,
+            "bestWeight": 78,
+            "bases": 1,
+            "cycles": 115,
+            "improvements": 2,
+            "pairMoves": 1,
+            "repairCalls": 0,
+            "repairWork": 0,
+            "pointMask": "38645522650594136735926956344812661417489517878627702422119845479369812651772419760597722482398514806856034807564367695215094638868056562789810144141891835974829562873348130"
+          }
+        },
+        {
+          "index": 167,
+          "attempt": 7,
+          "status": "UNKNOWN",
+          "work": 499996,
+          "lift": {
+            "status": "UNKNOWN",
+            "work": 447800,
+            "firstWeight": 92,
+            "bestWeight": 80,
+            "bases": 1,
+            "cycles": 109,
+            "improvements": 3,
+            "pairMoves": 2,
+            "repairCalls": 0,
+            "repairWork": 0,
+            "pointMask": "7371024315160008376126883087846623326261002038107631854919025103975228788196984309241646217073328530461185303337631431399185521056283712952950185289871597510777374848"
+          }
+        },
+        {
+          "index": 168,
+          "attempt": 7,
+          "status": "UNKNOWN",
+          "work": 499995,
+          "lift": {
+            "status": "UNKNOWN",
+            "work": 447883,
+            "firstWeight": 98,
+            "bestWeight": 76,
+            "bases": 1,
+            "cycles": 113,
+            "improvements": 4,
+            "pairMoves": 1,
+            "repairCalls": 0,
+            "repairWork": 0,
+            "pointMask": "15458150092069472806278503502405293805097262289769231106324550987540256558435391066868822852146877709958416256515526514951886215696138671687111204108408201111388218997113472"
+          }
+        },
+        {
+          "index": 169,
+          "attempt": 7,
+          "status": "UNKNOWN",
+          "work": 499994,
+          "lift": {
+            "status": "UNKNOWN",
+            "work": 447966,
+            "firstWeight": 98,
+            "bestWeight": 76,
+            "bases": 1,
+            "cycles": 117,
+            "improvements": 2,
+            "pairMoves": 1,
+            "repairCalls": 0,
+            "repairWork": 0,
+            "pointMask": "439377348751826099047643780074183629122351063413631456492967977975585571364606269787930692889691190034193326467072654676612962518636343437670671737344514986624"
+          }
+        },
+        {
+          "index": 170,
+          "attempt": 7,
+          "status": "UNKNOWN",
+          "work": 499985,
+          "lift": {
+            "status": "UNKNOWN",
+            "work": 448213,
+            "firstWeight": 92,
+            "bestWeight": 80,
+            "bases": 1,
+            "cycles": 121,
+            "improvements": 2,
+            "pairMoves": 1,
+            "repairCalls": 0,
+            "repairWork": 0,
+            "pointMask": "1932279818067508580079357620415429467147602683551923373252973432979226402424646979547961014944346263697131884285006701618283716735700678114973284560864505855647922950242372"
+          }
+        },
+        {
+          "index": 171,
+          "attempt": 7,
+          "status": "UNKNOWN",
+          "work": 499984,
+          "lift": {
+            "status": "UNKNOWN",
+            "work": 448296,
+            "firstWeight": 104,
+            "bestWeight": 82,
+            "bases": 1,
+            "cycles": 125,
+            "improvements": 2,
+            "pairMoves": 1,
+            "repairCalls": 0,
+            "repairWork": 0,
+            "pointMask": "1932268761512144032548462380171514846487168213450504402246038919357352324727483124992604506953183351857970251533573476704357549968452416477409574328057200531795115132485664"
+          }
+        },
+        {
+          "index": 172,
+          "attempt": 7,
+          "status": "UNKNOWN",
+          "work": 499985,
+          "lift": {
+            "status": "UNKNOWN",
+            "work": 448381,
+            "firstWeight": 90,
+            "bestWeight": 80,
+            "bases": 1,
+            "cycles": 129,
+            "improvements": 2,
+            "pairMoves": 1,
+            "repairCalls": 0,
+            "repairWork": 0,
+            "pointMask": "28777235143222698593717118545876527135481156700168104532264246036913470433450540827976308660257613424949897454445304957414057522014165284882592647823112603435012"
+          }
+        },
+        {
+          "index": 173,
+          "attempt": 7,
+          "status": "UNKNOWN",
+          "work": 499982,
+          "lift": {
+            "status": "UNKNOWN",
+            "work": 448462,
+            "firstWeight": 106,
+            "bestWeight": 82,
+            "bases": 2,
+            "cycles": 187,
+            "improvements": 1,
+            "pairMoves": 0,
+            "repairCalls": 0,
+            "repairWork": 0,
+            "pointMask": "7371048698894507728120898162970317383882095862844556204874553173496260851195513800911715500900061700428561969845668959745840536609018262813564694194371711471479459872"
+          }
+        },
+        {
+          "index": 174,
+          "attempt": 7,
+          "status": "UNKNOWN",
+          "work": 499983,
+          "lift": {
+            "status": "UNKNOWN",
+            "work": 448355,
+            "firstWeight": 90,
+            "bestWeight": 80,
+            "bases": 1,
+            "cycles": 136,
+            "improvements": 2,
+            "pairMoves": 1,
+            "repairCalls": 0,
+            "repairWork": 0,
+            "pointMask": "7371048479244524828793401924785284490932609111641777628230035354815645329374511214203792418749297561458328175749779330344691048617060873727652458477985702930230317248"
+          }
+        },
+        {
+          "index": 175,
+          "attempt": 7,
+          "status": "UNKNOWN",
+          "work": 499987,
+          "lift": {
+            "status": "UNKNOWN",
+            "work": 448232,
+            "firstWeight": 96,
+            "bestWeight": 82,
+            "bases": 1,
+            "cycles": 138,
+            "improvements": 2,
+            "pairMoves": 1,
+            "repairCalls": 0,
+            "repairWork": 0,
+            "pointMask": "1932268761509782515337765196163942488660978957298607298453350204812286699669574558200756365367616636511729988605587501519277186046626463422765568561900270060707425615516352"
+          }
+        },
+        {
+          "index": 220,
+          "attempt": 10,
+          "status": "UNKNOWN",
+          "work": 499977,
+          "lift": {
+            "status": "UNKNOWN",
+            "work": 437777,
+            "firstWeight": 86,
+            "bestWeight": 76,
+            "bases": 3,
+            "cycles": 224,
+            "improvements": 2,
+            "pairMoves": 0,
+            "repairCalls": 0,
+            "repairWork": 0,
+            "pointMask": "7371948920970272860389273605805368461363981806044853410160480400405142906337894300036573716080474712777478761711833769993497406439983516813333056414202272526214627332"
+          }
+        },
+        {
+          "index": 221,
+          "attempt": 10,
+          "status": "UNKNOWN",
+          "work": 499992,
+          "lift": {
+            "status": "UNKNOWN",
+            "work": 436646,
+            "firstWeight": 80,
+            "bestWeight": 74,
+            "bases": 2,
+            "cycles": 162,
+            "improvements": 2,
+            "pairMoves": 1,
+            "repairCalls": 0,
+            "repairWork": 0,
+            "pointMask": "15458268029322710129338936595995766218370136322482140967715533600047679554679462559041522162673105582018377751428764915568022754703793234208483816381675144525442691276734468"
+          }
+        },
+        {
+          "index": 222,
+          "attempt": 10,
+          "status": "UNKNOWN",
+          "work": 499998,
+          "lift": {
+            "status": "UNKNOWN",
+            "work": 434132,
+            "firstWeight": 80,
+            "bestWeight": 74,
+            "bases": 2,
+            "cycles": 162,
+            "improvements": 2,
+            "pairMoves": 1,
+            "repairCalls": 0,
+            "repairWork": 0,
+            "pointMask": "15458268029322710129338936595995766218370136322482140967715533600047679554679462559041522162673105582018377751428764915568022754703793234208483816381675144525442691276734468"
+          }
+        },
+        {
+          "index": 223,
+          "attempt": 10,
+          "status": "UNKNOWN",
+          "work": 500000,
+          "lift": {
+            "status": "UNKNOWN",
+            "work": 434176,
+            "firstWeight": 92,
+            "bestWeight": 76,
+            "bases": 2,
+            "cycles": 164,
+            "improvements": 2,
+            "pairMoves": 1,
+            "repairCalls": 0,
+            "repairWork": 0,
+            "pointMask": "125308274696750702581377407229867580308607394762573224579724016833167474410622235209708167683467325931795524306761939872499620897520381321162275101658802061719879286848"
+          }
+        },
+        {
+          "index": 224,
+          "attempt": 10,
+          "status": "UNKNOWN",
+          "work": 499995,
+          "lift": {
+            "status": "UNKNOWN",
+            "work": 435440,
+            "firstWeight": 84,
+            "bestWeight": 76,
+            "bases": 2,
+            "cycles": 170,
+            "improvements": 2,
+            "pairMoves": 1,
+            "repairCalls": 0,
+            "repairWork": 0,
+            "pointMask": "121622764296587394309731832928407107683846084074976882949173503265661569700827588874046751881792188665134620774162416199495968399377295548033531632541242227317519974401"
+          }
+        },
+        {
+          "index": 225,
+          "attempt": 10,
+          "status": "UNKNOWN",
+          "work": 500000,
+          "lift": {
+            "status": "UNKNOWN",
+            "work": 435351,
+            "firstWeight": 108,
+            "bestWeight": 74,
+            "bases": 2,
+            "cycles": 174,
+            "improvements": 2,
+            "pairMoves": 1,
+            "repairCalls": 0,
+            "repairWork": 0,
+            "pointMask": "15458271721104350087895617047572197964492121753925286172582116750446890298153659849228266297153391818678000590908367498569814161967497174863850217026801451906394380543459394"
+          }
+        },
+        {
+          "index": 226,
+          "attempt": 10,
+          "status": "UNKNOWN",
+          "work": 499993,
+          "lift": {
+            "status": "UNKNOWN",
+            "work": 440706,
+            "firstWeight": 88,
+            "bestWeight": 78,
+            "bases": 2,
+            "cycles": 182,
+            "improvements": 2,
+            "pairMoves": 1,
+            "repairCalls": 0,
+            "repairWork": 0,
+            "pointMask": "121622765175335126036972846483993868416535330587139977337526115449357905282368699360101899658572045384515736290456103315987846883947695627763419082043465881128645165057"
+          }
+        },
+        {
+          "index": 227,
+          "attempt": 10,
+          "status": "UNKNOWN",
+          "work": 499987,
+          "lift": {
+            "status": "UNKNOWN",
+            "work": 440953,
+            "firstWeight": 98,
+            "bestWeight": 76,
+            "bases": 2,
+            "cycles": 188,
+            "improvements": 2,
+            "pairMoves": 1,
+            "repairCalls": 0,
+            "repairWork": 0,
+            "pointMask": "927900970127808044146384161362515159984886926274312060559484566885228464894634297759677713110214382327853626125772006808484046407712206484457130292366857009889348"
+          }
+        },
+        {
+          "index": 228,
+          "attempt": 10,
+          "status": "UNKNOWN",
+          "work": 499995,
+          "lift": {
+            "status": "UNKNOWN",
+            "work": 443435,
+            "firstWeight": 90,
+            "bestWeight": 78,
+            "bases": 2,
+            "cycles": 202,
+            "improvements": 1,
+            "pairMoves": 0,
+            "repairCalls": 0,
+            "repairWork": 0,
+            "pointMask": "128993784437786176398722705337088140366260621885343154351449542517732528281313704357480060309587784447362494297552988966898262596236753756310335529553215643258984628229"
+          }
+        },
+        {
+          "index": 229,
+          "attempt": 10,
+          "status": "UNKNOWN",
+          "work": 499992,
+          "lift": {
+            "status": "UNKNOWN",
+            "work": 441432,
+            "firstWeight": 94,
+            "bestWeight": 76,
+            "bases": 2,
+            "cycles": 130,
+            "improvements": 3,
+            "pairMoves": 1,
+            "repairCalls": 0,
+            "repairWork": 0,
+            "pointMask": "117939953244700805301646695267646634464989937442836647841880348151683762652485711367732735202436342240438085686753899255011608588788375073718776563476968456448414812164"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "source": "38fba61a56843bbe807a55a4254cf6fcb614c215",
+  "stats": {
+    "cases": 224,
+    "points": 16256,
+    "verified": 224,
+    "tamper": 224
+  },
+  "rows": [
+    {
+      "n": 128,
+      "query": "WITNESS",
+      "work": 28920,
+      "other": {
+        "sparse": {
+          "status": "WITNESS",
+          "work": 818305
+        },
+        "watched": {
+          "status": "WITNESS",
+          "work": 252963
+        },
+        "learned": {
+          "status": "WITNESS",
+          "work": 258931
+        },
+        "completion-portfolio": {
+          "status": "NOT_RUN",
+          "reason": "Error: unloaded dependency ./check_pnp_section103_gauge_autarky_20261202.js"
+        },
+        "switch-factored-wide": {
+          "status": "UNKNOWN",
+          "work": 1000000
+        },
+        "component-port-factored-frontier": {
+          "status": "UNKNOWN",
+          "work": 703614
+        }
+      }
+    },
+    {
+      "n": 288,
+      "query": "WITNESS",
+      "work": 211197,
+      "other": {
+        "sparse": {
+          "status": "UNKNOWN",
+          "work": 981303
+        },
+        "watched": {
+          "status": "UNKNOWN",
+          "work": 989511
+        },
+        "learned": {
+          "status": "UNKNOWN",
+          "work": 987625
+        },
+        "completion-portfolio": {
+          "status": "NOT_RUN",
+          "reason": "Error: unloaded dependency ./check_pnp_section103_gauge_autarky_20261202.js"
+        },
+        "switch-factored-wide": {
+          "status": "UNKNOWN",
+          "work": 990951
+        },
+        "component-port-factored-frontier": {
+          "status": "UNKNOWN",
+          "work": 994888
+        }
+      }
+    },
+    {
+      "n": 512,
+      "query": "WITNESS",
+      "work": 209179,
+      "other": {
+        "sparse": {
+          "status": "UNKNOWN",
+          "work": 975391
+        },
+        "watched": {
+          "status": "UNKNOWN",
+          "work": 973626
+        },
+        "learned": {
+          "status": "UNKNOWN",
+          "work": 973626
+        },
+        "completion-portfolio": {
+          "status": "NOT_RUN",
+          "reason": "Error: unloaded dependency ./check_pnp_section103_gauge_autarky_20261202.js"
+        },
+        "switch-factored-wide": {
+          "status": "UNKNOWN",
+          "work": 988365
+        },
+        "component-port-factored-frontier": {
+          "status": "UNKNOWN",
+          "work": 999998
+        }
+      }
+    }
+  ],
+  "logicalMeters": true
+}

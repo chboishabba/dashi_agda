@@ -1,0 +1,22 @@
+Non-kernel receipt: source-written elaboration repair only.
+
+Target: DASHI/Physics/YangMills/YMClayW1ActualConditionalCovarianceExact.agda
+Source SHA-256: a7ab6ee76f43d9c67b5732712c0758a80360a865350a27603ca7a711d3fa05da
+
+Change: add adjacentTelescope and adjacentAbsoluteBound, and route trajectoryCovarianceExact/trajectoryCovarianceAbsoluteBound through those local lemmas without changing theorem statements, imports, authorities, or assumptions.
+
+Declarations affected:
+- adjacentTelescope
+- adjacentAbsoluteBound
+- trajectoryCovarianceExact
+- trajectoryCovarianceAbsoluteBound
+- actualTrajectoryCovarianceExact
+- actualTrajectoryCovarianceAbsoluteBound
+
+Status: CONSTRUCTED_PENDING_KERNEL
+Result: no sanctioned Agda run was available. Worker 1 session dashi-agda-worker-1 was absent from colab sessions; resume/connect/status failed. Worker 2 and newly allocated runtimes remain excluded by the current operational constraint, so no kernel acceptance is claimed.
+
+Trust boundary: this receipt records source construction only. It does not establish KERNEL_ACCEPTED_LOCAL, does not extend the accepted ledger chain, and does not imply transitive axiom-free acceptance, physical decay, endpoint consumption, source Q identification, or Clay promotion.
+
+YangMillsClaySolved=false
+clayYangMillsPromoted=false

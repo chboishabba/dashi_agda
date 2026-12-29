@@ -1,0 +1,52 @@
+{
+  "sympy": "1.14.0",
+  "checks": 3875,
+  "by_family": {
+    "Fejer polynomial": 1,
+    "all 243 sign masks": 243,
+    "C5 projectors idempotent": 4,
+    "C5 projector symmetric": 4,
+    "C5 projector trace": 4,
+    "C5 intertwining": 3,
+    "C5 mutually orthogonal": 1,
+    "C5 split": 1,
+    "icosahedral orthogonal frame": 2,
+    "icosahedral cross orthogonality": 1,
+    "icosahedral completeness": 1,
+    "icosahedral projector A": 1,
+    "icosahedral projector B": 1,
+    "no rational kernel": 2,
+    "row conservation": 2,
+    "uniform stationary": 2,
+    "lumping": 2,
+    "average push": 2,
+    "path likelihood ratio": 3576,
+    "coarse codec": 1,
+    "symmetric source": 1,
+    "driven nonreversibility": 1,
+    "source incidence Hamiltonian": 1,
+    "one ground mode": 1,
+    "driven decomposition": 1,
+    "skew current": 1,
+    "coarse Hamiltonian": 1,
+    "entropy coefficient": 1,
+    "coarse detailed balance": 1,
+    "YM scaling exponent": 9,
+    "compactified coupling dimension": 3
+  },
+  "details": {
+    "states": 18,
+    "undirected_edges": 24,
+    "H_charpoly": "lambda*(lambda - 3)*(lambda - 1)*(lambda**3 - 11*lambda**2 + 32*lambda - 17)**2*(lambda**3 - 8*lambda**2 + 17*lambda - 8)*(lambda**3 - 7*lambda**2 + 12*lambda - 3)**2",
+    "H_rank": 17,
+    "driven_entropy_production": "log(2)/3",
+    "coarse_spectrum": [
+      0,
+      1,
+      3
+    ],
+    "universal_masks": 77
+  },
+  "elapsed_s": 3.657488753999928,
+  "scope": "Exact finite reference using source path and specified rates; no kernel or physical continuum acceptance."
+}

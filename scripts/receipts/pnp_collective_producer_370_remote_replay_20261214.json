@@ -1,0 +1,42 @@
+{
+  "sourceHead": "07662ff89ca65753d6193c37e8621b1547458507",
+  "scope": "Independent original incidence replay of every compact seed370 proof chunk and named root; actual query states reconstructed from earlier receipts, no native or kernel promotion.",
+  "seed": 370,
+  "roots": [
+    56,
+    170,
+    55,
+    169,
+    54,
+    112,
+    168,
+    53,
+    111,
+    167,
+    52,
+    110,
+    229,
+    109,
+    228,
+    107,
+    108,
+    227,
+    106
+  ],
+  "remaining": [
+    175,
+    174,
+    173,
+    172,
+    171
+  ],
+  "T": {
+    "priorNodes": 21037,
+    "newNodes": 163676,
+    "pivots": 204066,
+    "incidenceChecks": 12700143,
+    "clauseElements": 12396725,
+    "compactBytes": 3639989,
+    "roots": 19
+  }
+}

@@ -212,11 +212,6 @@ record CMP119RealSelectedExpectationLimits
     {tests :
       R278.SelectedConnectedCovarianceTests
         (Carrier.cmp119PhysicalMeasureConvergenceData a group)}
-    (presentation :
-      CMP119RealSelectedWilsonPresentation
-        G X Configuration Position CurvaturePolynomial LocalOperator
-        OPECoefficient StressTensor Hilbert Hamiltonian Vacuum Loop
-        a covarianceLaws group tests)
     (index : R278.Index tests)
     : Set₁ where
   private
@@ -265,24 +260,14 @@ selectedExpectationLimits :
       OPECoefficient StressTensor Hilbert Hamiltonian Vacuum Loop
       sequenceLimit limitLaws quotient division S
       a covarianceLaws group tests}
-    (presentation :
-      CMP119RealSelectedWilsonPresentation
-        G X Configuration Position CurvaturePolynomial LocalOperator
-        OPECoefficient StressTensor Hilbert Hamiltonian Vacuum Loop
-        {sequenceLimit = sequenceLimit}
-        {limitLaws = limitLaws}
-        {quotient = quotient}
-        {division = division}
-        {S = S}
-        a covarianceLaws group tests)
     index →
   CMP119RealSelectedExpectationLimits
     G X Configuration Position CurvaturePolynomial LocalOperator
     OPECoefficient StressTensor Hilbert Hamiltonian Vacuum Loop
-    presentation index
+    index
 selectedExpectationLimits
     {a = a} {covarianceLaws = covarianceLaws} {group = group}
-    {tests = tests} presentation index =
+    {tests = tests} index =
   let
     dataSet = Carrier.cmp119PhysicalMeasureConvergenceData a group
   in
@@ -306,8 +291,17 @@ cmp119CoreSelectedWilsonCompilerLevel = machineChecked
 cmp119RealSelectedWilsonH2CompilerLevel : ProofLevel
 cmp119RealSelectedWilsonH2CompilerLevel = machineChecked
 
+-- This is the direct same-family expectation-tail payment on the pinned real
+-- carrier.  It is the R278 bounded-weak-convergence theorem, not a Wilson
+-- product-presentation theorem.
+cmp119RealSelectedExpectationTailLevel : ProofLevel
+cmp119RealSelectedExpectationTailLevel =
+  R278.round278ConnectedCovarianceLimitCompilerLevel
+
 -- Physical H2b is exactly this same-object Wilson-cylinder presentation.
--- Boundedness and all three expectation limits are definitional/compiler-owned
--- on the actual CMP119 convergence carrier.
+-- Boundedness and all three expectation limits are compiler-owned on the
+-- actual CMP119 convergence carrier.  They do not depend on the stronger
+-- singleton Wilson presentation; that presentation remains a separate
+-- physical-provenance obligation for the literal OS/Wilson route.
 cmp119RealSelectedWilsonH2PhysicalPresentationLevel : ProofLevel
 cmp119RealSelectedWilsonH2PhysicalPresentationLevel = conditional

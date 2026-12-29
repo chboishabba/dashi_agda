@@ -1,0 +1,189 @@
+{
+  "status": "PASS",
+  "scope": "fixed balanced bipartition exact disjoint rectangle partitions when certified; bounded search otherwise; length-specialized decider and finite oracle controls, not uniform complexity proof",
+  "stats": {
+    "cases": 117,
+    "exact": 86,
+    "rankTight": 70,
+    "unresolved": 31,
+    "probes": 629511,
+    "oracleLocal": 828,
+    "oracleCross": 340,
+    "oracleMissingCorners": 310,
+    "finiteMachineRuns": 828,
+    "finiteMachineLabels": 14,
+    "variablePartitionChecks": 340
+  },
+  "rows": [
+    {
+      "n": 1,
+      "N": 2,
+      "s": 0,
+      "functions": 3,
+      "balancedCuts": 1,
+      "exact": 1,
+      "unresolved": 0,
+      "rankMax": 2,
+      "partitionLowerMax": 2,
+      "partitionUpperMax": 2,
+      "histogram": {
+        "2": 1
+      },
+      "finiteMachineAcceptingLabels": 1,
+      "finiteMachineNonemptyInputOwners": 1,
+      "finiteControlPrefixStates": 3
+    },
+    {
+      "n": 1,
+      "N": 2,
+      "s": 1,
+      "functions": 4,
+      "balancedCuts": 1,
+      "exact": 1,
+      "unresolved": 0,
+      "rankMax": 1,
+      "partitionLowerMax": 1,
+      "partitionUpperMax": 1,
+      "histogram": {
+        "1": 1
+      },
+      "finiteMachineAcceptingLabels": 1,
+      "finiteMachineNonemptyInputOwners": 1,
+      "finiteControlPrefixStates": 3
+    },
+    {
+      "n": 1,
+      "N": 2,
+      "s": 2,
+      "functions": 4,
+      "balancedCuts": 1,
+      "exact": 1,
+      "unresolved": 0,
+      "rankMax": 1,
+      "partitionLowerMax": 1,
+      "partitionUpperMax": 1,
+      "histogram": {
+        "1": 1
+      },
+      "finiteMachineAcceptingLabels": 1,
+      "finiteMachineNonemptyInputOwners": 1,
+      "finiteControlPrefixStates": 3
+    },
+    {
+      "n": 2,
+      "N": 4,
+      "s": 0,
+      "functions": 4,
+      "balancedCuts": 3,
+      "exact": 3,
+      "unresolved": 0,
+      "rankMax": 3,
+      "partitionLowerMax": 3,
+      "partitionUpperMax": 3,
+      "histogram": {
+        "3": 3
+      },
+      "finiteMachineAcceptingLabels": 1,
+      "finiteMachineNonemptyInputOwners": 1,
+      "finiteControlPrefixStates": 15
+    },
+    {
+      "n": 2,
+      "N": 4,
+      "s": 1,
+      "functions": 16,
+      "balancedCuts": 3,
+      "exact": 3,
+      "unresolved": 0,
+      "rankMax": 1,
+      "partitionLowerMax": 1,
+      "partitionUpperMax": 1,
+      "histogram": {
+        "1": 3
+      },
+      "finiteMachineAcceptingLabels": 1,
+      "finiteMachineNonemptyInputOwners": 1,
+      "finiteControlPrefixStates": 15
+    },
+    {
+      "n": 2,
+      "N": 4,
+      "s": 2,
+      "functions": 16,
+      "balancedCuts": 3,
+      "exact": 3,
+      "unresolved": 0,
+      "rankMax": 1,
+      "partitionLowerMax": 1,
+      "partitionUpperMax": 1,
+      "histogram": {
+        "1": 3
+      },
+      "finiteMachineAcceptingLabels": 1,
+      "finiteMachineNonemptyInputOwners": 1,
+      "finiteControlPrefixStates": 15
+    },
+    {
+      "n": 3,
+      "N": 8,
+      "s": 0,
+      "functions": 5,
+      "balancedCuts": 35,
+      "exact": 35,
+      "unresolved": 0,
+      "rankMax": 5,
+      "partitionLowerMax": 5,
+      "partitionUpperMax": 5,
+      "histogram": {
+        "4": 6,
+        "5": 29
+      },
+      "finiteMachineAcceptingLabels": 1,
+      "finiteMachineNonemptyInputOwners": 1,
+      "finiteControlPrefixStates": 255
+    },
+    {
+      "n": 3,
+      "N": 8,
+      "s": 1,
+      "functions": 38,
+      "balancedCuts": 35,
+      "exact": 35,
+      "unresolved": 0,
+      "rankMax": 15,
+      "partitionLowerMax": 16,
+      "partitionUpperMax": 16,
+      "histogram": {
+        "8": 3,
+        "13": 16,
+        "14": 4,
+        "16": 12
+      },
+      "finiteMachineAcceptingLabels": 1,
+      "finiteMachineNonemptyInputOwners": 1,
+      "finiteControlPrefixStates": 255
+    },
+    {
+      "n": 3,
+      "N": 8,
+      "s": 2,
+      "functions": 152,
+      "balancedCuts": 35,
+      "exact": 4,
+      "unresolved": 31,
+      "rankMax": 16,
+      "partitionLowerMax": 16,
+      "partitionUpperMax": 16,
+      "histogram": {
+        "10": 3,
+        "16": 1,
+        "13..14": 15,
+        "12..16": 4,
+        "13..16": 12
+      },
+      "finiteMachineAcceptingLabels": 1,
+      "finiteMachineNonemptyInputOwners": 1,
+      "finiteControlPrefixStates": 255
+    }
+  ]
+}

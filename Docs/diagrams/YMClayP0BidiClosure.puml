@@ -1,0 +1,65 @@
+@startuml
+title P.408 P0 bidi closure: route-neutral mass-gap intermediate
+skinparam shadowing false
+skinparam defaultFontName sans-serif
+skinparam componentStyle rectangle
+skinparam backgroundColor transparent
+
+skinparam component {
+  BackgroundColor #F1F1F1
+  BorderColor #555555
+}
+skinparam rectangle {
+  BackgroundColor #F1F1F1
+  BorderColor #555555
+}
+
+component "Forward physical routes\nCSK10 / P33 / far-band /\ndirect Schur-Feshbach /\nsigned crossing / terminal-minus-loss" as forward #E6F2FF
+component "ONE literal indexed family\ncutoff, marks, D, physical gap" as family #FFF2CC
+component "Same-witness M+epsilon compiler\nresiduals stay named\nGram certificate → receiver" as relative #FFF2CC
+component "Same-witness signed-response bridge\nsigned response ≤ literal physical gap\nsame terminal/list receiver retained" as response #FFF2CC
+component "GB3 same-witness dual\nmᵀC†m → ||g_J||² → E\nvisibility is still an input" as gb3 #FFF2CC
+component "Geometric dual producer\nsame-witness pairing ≥ aD\nprojected cost ≤ KD\nCauchy/Gram reserve contract" as dual #FFF2CC
+component "OD3/OD4 + TG141 overlap\nprojected residual and mᵀC†m\nreserve ≤ Gram cost ≤ response ≤ gap\nvisibility remains physical input" as overlap #FFF2CC
+component "Scalar/list loss weld\nterminal − total loss\n= literal pullback" as loss #FFF2CC
+component "BidiPhysicalTransferGap\ncommon positive floor\nforwardFloorAt + backwardFloorAt" as middle #DDEBFF
+component "Backward transfer receiver\nterminal gap + losses\ntransfer-chain pullback" as backward #F1F1F1
+component "Cutoff-uniform gap master\nphysical gap ≥ common floor" as master #E8F4E8
+component "Five-role Clay compiler\nT1–T5 on same Y and all G" as clay #E8F4E8
+rectangle "Open P0 theorem\ninhabit the forward floor\nuniformly on the actual family" as open #FDE2E2
+
+forward --> family : same witness / same marks
+family --> middle : literal object identity
+family --> relative : literal D=M+epsilon
+relative --> response : common floor / residual compiler
+response --> middle : signed response identified with physical gap
+relative --> gb3 : literal Gram endpoint
+gb3 --> middle : response floor when visibility is supplied
+dual --> gb3 : same Gram object / visibility route
+overlap --> response : same residual / same marked D
+overlap --> backward : same terminal/list family
+family --> loss : exact loss encoding
+loss --> middle : same lower-bound object
+middle --> backward : accepts backward obligations
+middle --> master : consumes forward floor
+backward --> middle : pullback ≤ physical gap
+master --> clay : mass-gap input
+forward --> open : physical estimate required
+open ..> middle : only promotion gate
+
+note right of middle
+  The middle is not a CSK10 wrapper.
+  It is the common contract every
+  admissible forward route must satisfy.
+  A four-step producer may enter
+  through direct Schur/Feshbach data,
+  but only on named transfer maps.
+end note
+
+note bottom of clay
+  Structural compiler surfaces are machine-checked in Agda.
+  Physical inhabitation, same-family continuum, local fields,
+  nontriviality, all-group scope, and independent review remain
+  separate acceptance obligations.
+end note
+@enduml

@@ -1,0 +1,115 @@
+{
+  "sourceHead": "a49057220d518324080a4f8fe68fe821f919470f",
+  "sourceFingerprint": 2953556593,
+  "seed": 370,
+  "scope": "Container-local Python/libz3 incremental SAT reference; 10M nominal rlimit per arm, 12s wall guard, concurrent arms. Counters are observational, not equal total bit-work. No solver UNSAT promoted without independent certificate.",
+  "initialConflictClauses": 6832,
+  "incumbents": {
+    "left": 63,
+    "right": 63,
+    "union": 117
+  },
+  "inventory": {
+    "frontierRoots": 24514,
+    "distinctClauses": 13274,
+    "selected": 82
+  },
+  "runs": [
+    {
+      "mode": "direct",
+      "status": "UNKNOWN",
+      "solverChecks": 1,
+      "rlimitCount": 4714686,
+      "rows": 192,
+      "proofClauses": 0,
+      "models": 0,
+      "seconds": 12.011381662000076,
+      "reason": "timeout"
+    },
+    {
+      "mode": "adaptive",
+      "status": "UNKNOWN",
+      "solverChecks": 148,
+      "rlimitCount": 10001152,
+      "rows": 150,
+      "proofClauses": 0,
+      "models": 147,
+      "modelRows": 28224,
+      "pathLabels": 411,
+      "pathEdgeVisits": 25340,
+      "clauseLiterals": 1350,
+      "totalClauses": 6982,
+      "bestPacking": 62,
+      "seconds": 4.382713796000189,
+      "reason": "max. resource limit exceeded"
+    },
+    {
+      "mode": "allrows",
+      "status": "UNKNOWN",
+      "solverChecks": 2,
+      "rlimitCount": 4746219,
+      "rows": 192,
+      "proofClauses": 0,
+      "models": 1,
+      "modelRows": 192,
+      "pathLabels": 3,
+      "pathEdgeVisits": 159,
+      "bestPacking": 0,
+      "seconds": 12.01232617100004,
+      "reason": "timeout"
+    },
+    {
+      "mode": "fabric",
+      "status": "UNKNOWN",
+      "solverChecks": 83,
+      "rlimitCount": 10001152,
+      "rows": 85,
+      "proofClauses": 82,
+      "models": 82,
+      "modelRows": 15744,
+      "pathLabels": 219,
+      "pathEdgeVisits": 13786,
+      "inventoryChecks": 4130,
+      "clauseLiterals": 1503,
+      "totalClauses": 6999,
+      "bestPacking": 62,
+      "seconds": 8.647302228999706,
+      "reason": "canceled"
+    }
+  ],
+  "eventReplay": {
+    "adaptivePaths": 147,
+    "adaptiveEdges": 414,
+    "allrowsPaths": 1,
+    "allrowsEdges": 5,
+    "fabricPaths": 82,
+    "fabricEdges": 222,
+    "selectedProofs": 82
+  },
+  "checkpointReplay": {
+    "records": 6073531,
+    "incidenceChecks": 40705665,
+    "discharges": 6049017,
+    "selectedProofs": 82,
+    "sha256": "cf4c28355a03f3ebb89a8ddc3b406e5ffa4ca1d15880d0fe4c3a2ee792ca4707",
+    "seconds": 14.198110985000312
+  },
+  "controls": {
+    "sources": 100,
+    "subsets": 34336,
+    "oracle": 400,
+    "witness": 164,
+    "unsatOracleAgreement": 236,
+    "unknown": 0,
+    "paths": 301,
+    "edges": 334,
+    "proofUses": 93,
+    "zeroCap": 400
+  },
+  "development": {
+    "smokeRlimit": 10000,
+    "clockStatMissingOnTrivialResult": "fixed adapter to preserve previous statistic and count missing reads; actual recorded arms predate patch; no acquisition logic changed"
+  },
+  "C1": "OPEN",
+  "C2": "PARTIAL"
+}

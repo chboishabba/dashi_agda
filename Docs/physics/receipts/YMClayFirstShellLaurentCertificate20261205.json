@@ -1,0 +1,122 @@
+{
+  "entry": "484f2aa990a7f8c0c28ba2496f72ee063b13c7b9",
+  "scope": "actual SU2 native averaged first shell, external axial p e0 and transverse e1 unit Cartan; exact Laurent coefficients, not generated L>2 or physical running",
+  "producer": {
+    "commit": "f7c78840c27ed88366a83242a21bbfa2d6a50476",
+    "blob": "45daddf4704dcfd8a9d36a3aa279a29d2568927f",
+    "path": "scripts/check_ym_actual_laurent_vertices.py",
+    "checkpointSHA256": "bfd4e182f2b923b9b371454cea36f0b988ddffff8e038eac0f0807136bc36eb3",
+    "checkpointBytes": 1462229,
+    "chunk": 15,
+    "completedChunks": 9,
+    "verification": "All nine chunks generated with local 90s-capped batches; local sum(axis) vs committed sum(axis=axis) readback difference corrected; committed blob matched and stiffness + first cubic block replayed entrywise. Full checkpoint locally retained, regenerable; not committed as a large data blob."
+  },
+  "supports": {
+    "stiffnessShifts": 33,
+    "bubbleTaylorLaurentTerms": 64,
+    "transverseQuarticTaylorLaurentTerms": 43,
+    "longitudinalQuarticTaylorLaurentTerms": 9
+  },
+  "denominatorsByTaylorOrder": {
+    "H": [
+      64,
+      1,
+      1
+    ],
+    "B": [
+      32,
+      512,
+      512
+    ],
+    "transverse": [
+      32,
+      1,
+      12288
+    ],
+    "longitudinal": [
+      1,
+      1,
+      2048
+    ]
+  },
+  "nodeReplay": {
+    "commit": "b3f283fc00291c5ed2807c7bdf699dc305f37146",
+    "blob": "2b41711245058ac9c1aada28c204a840e55c435b",
+    "all16TotalMatches": true,
+    "mean": "-1486855541/10160640000",
+    "quarticLaurentAdjoints": true
+  },
+  "offSignWard": {
+    "commit": "36e3d4573019ca58e35e2aa1e90109a0b1227c25",
+    "blob": "c39fafe90a38704a82323efe3d55afaec4cb8d41",
+    "nodes": [
+      {
+        "z": [
+          "i",
+          "1",
+          "1",
+          "1"
+        ],
+        "constant": "-41313/161602"
+      },
+      {
+        "z": [
+          "1",
+          "i",
+          "1",
+          "1"
+        ],
+        "constant": "-13977097430/19586404803"
+      },
+      {
+        "z": [
+          "i",
+          "i",
+          "1",
+          "1"
+        ],
+        "constant": "-7690887/13707848"
+      }
+    ],
+    "scope": "exact original constant Ward derivative of log determinant; not p² at these nodes"
+  },
+  "scalarCertificate": {
+    "commit": "8483a88b0f8a3fa60219361a2d433d694d068b3d",
+    "blob": "d98a3b76579079a4fbd9ba408185a1e155ebd18e",
+    "sourceOwnerBlob": "0892fd4e4a2b9ea828fa855d20d4d35b67f3eca0",
+    "ownerReplay": "Used literal fetched owner function bodies locally transcribed, not whole owner blob replay; adapter comparison exact.",
+    "bubbleStep": "7/233",
+    "tadpoleStep": "21/178",
+    "tadpoleResidualSquared": "454476447/32444416",
+    "bubbleObjective": "5279720477157/3643273117696",
+    "tadpoleObjective": "-360416427/519110656",
+    "interval": [
+      "-173558083921703343593712767875072251129838717269/8806874501120000000000000000",
+      "173558083921703343583917625501870174408647311019/8806874501120000000000000000"
+    ]
+  },
+  "matrixCertificate": {
+    "commit": "80379fd359cba49c89948d1e6940489dae1f4d32",
+    "blob": "7637f05444c88cede6f75e70309c76b0855a91e8",
+    "proposal": "constant least-squares P=(CT H*H)^-1 CT H*, rounded to denominator 256; X=P B P*",
+    "tadpoleResidualSquared": "189964013/16777216",
+    "bubbleResidualNormUpper": [
+      "247169777/20000000",
+      "98733657/20000000",
+      "22406561/12500000"
+    ],
+    "bubbleObjective": "497678695973997771/288230376151711744",
+    "tadpoleObjective": "279049857/2147483648",
+    "interval": [
+      "-141411044248740243606785383581610483961904115407/17592186044416000000000000000",
+      "141411044248740243596837404897389284071767396657/17592186044416000000000000000"
+    ]
+  },
+  "acceptance": "Exact integer/rational actual first-shell coefficient generation, node replay, off-sign Ward and directed integral enclosures conditional on existing uniform stiffness lower bound. Enclosures far too wide for sign. No generated mixed-shell attachment beyond first shell, no higher-order running, continuous Wilson integration, Agda or CI. A/B/C open.",
+  "currentArtifactRetention": {
+    "artifact": "Artifacts/ym-laurent/20261205/vertices.json",
+    "commit": "72979c5f382a2be2b800fd18d6e55e1f3338df44",
+    "blob": "01c11bcb571ef8eafc67dbe66e641279304fee28",
+    "status": "Original complete checkpoint now committed; matching readback. §54 actual grid execution remains pending."
+  }
+}

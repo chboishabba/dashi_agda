@@ -1,0 +1,21 @@
+{
+  "T": {
+    "sources": 120,
+    "queries": 360,
+    "subsets": 59624,
+    "positive": 194,
+    "zero": 166,
+    "wave": 199,
+    "affine": 161,
+    "modes": 20396,
+    "paired": 20197,
+    "replay": 360,
+    "acquired": 91,
+    "refused": 29,
+    "caps": 120
+  },
+  "alias": {
+    "modularAssignments": 5,
+    "exactCovers": "4"
+  }
+}

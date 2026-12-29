@@ -1,0 +1,20 @@
+{
+  "status": "independent_js_campaign_pass",
+  "kernelAccepted": false,
+  "numericPrimeArithmeticProved": false,
+  "receipt": {
+    "programs": 1000,
+    "macroChecks": 126852,
+    "microChecks": 226376,
+    "haltChecks": 27328,
+    "positiveDec": 65092,
+    "zeroFallback": 15684,
+    "selfJumps": 21540,
+    "largeCounters": 96,
+    "historyMacros": 26756,
+    "selectedRuleChecks": 199048,
+    "blockedPrefixChecks": 832916,
+    "integerDecodes": 199048,
+    "maxIntegerBits": 4508
+  }
+}

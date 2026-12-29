@@ -1,0 +1,328 @@
+{
+  "status": "finite_exact_JS_range_certificate",
+  "kernelAccepted": false,
+  "universalConjectureProved": false,
+  "result": {
+    "primeChecks": 999999,
+    "spfChecks": 4095,
+    "small": {
+      "N": 4096,
+      "safe": 4095,
+      "unresolved": [],
+      "hits": [],
+      "blocks": [
+        [
+          2,
+          5,
+          "bound"
+        ],
+        [
+          6,
+          13,
+          "bound"
+        ],
+        [
+          14,
+          29,
+          "bound"
+        ],
+        [
+          30,
+          61,
+          "bound"
+        ],
+        [
+          62,
+          125,
+          "bound"
+        ],
+        [
+          126,
+          253,
+          "bound"
+        ],
+        [
+          254,
+          509,
+          "bound"
+        ],
+        [
+          510,
+          1021,
+          "bound"
+        ],
+        [
+          1022,
+          2045,
+          "bound"
+        ],
+        [
+          2046,
+          4093,
+          "bound"
+        ],
+        [
+          4094,
+          4096,
+          "bound"
+        ]
+      ],
+      "probes": 15,
+      "guardStages": 0,
+      "maxBlock": 2048,
+      "ops": {
+        "multiplies": 5045,
+        "maxMantissa": 32
+      },
+      "leaves": 4093,
+      "joins": 4082,
+      "reopens": 66,
+      "blockCount": 11
+    },
+    "large": {
+      "N": 1000000,
+      "safe": 999999,
+      "unresolved": [],
+      "hits": [],
+      "blocks": [
+        [
+          2,
+          5,
+          "bound"
+        ],
+        [
+          6,
+          13,
+          "bound"
+        ],
+        [
+          14,
+          29,
+          "bound"
+        ],
+        [
+          30,
+          61,
+          "bound"
+        ],
+        [
+          62,
+          125,
+          "bound"
+        ],
+        [
+          126,
+          253,
+          "bound"
+        ],
+        [
+          254,
+          509,
+          "bound"
+        ],
+        [
+          510,
+          1021,
+          "bound"
+        ],
+        [
+          1022,
+          2045,
+          "bound"
+        ],
+        [
+          2046,
+          4093,
+          "bound"
+        ],
+        [
+          4094,
+          6141,
+          "bound"
+        ],
+        [
+          6142,
+          10237,
+          "bound"
+        ],
+        [
+          10238,
+          14333,
+          "bound"
+        ],
+        [
+          14334,
+          18429,
+          "bound"
+        ],
+        [
+          18430,
+          26621,
+          "bound"
+        ],
+        [
+          26622,
+          43005,
+          "bound"
+        ],
+        [
+          43006,
+          59389,
+          "bound"
+        ],
+        [
+          59390,
+          75773,
+          "bound"
+        ],
+        [
+          75774,
+          92157,
+          "bound"
+        ],
+        [
+          92158,
+          124925,
+          "bound"
+        ],
+        [
+          124926,
+          157693,
+          "bound"
+        ],
+        [
+          157694,
+          190461,
+          "bound"
+        ],
+        [
+          190462,
+          223229,
+          "bound"
+        ],
+        [
+          223230,
+          255997,
+          "bound"
+        ],
+        [
+          255998,
+          288765,
+          "bound"
+        ],
+        [
+          288766,
+          321533,
+          "bound"
+        ],
+        [
+          321534,
+          354301,
+          "bound"
+        ],
+        [
+          354302,
+          419837,
+          "bound"
+        ],
+        [
+          419838,
+          485373,
+          "bound"
+        ],
+        [
+          485374,
+          550909,
+          "bound"
+        ],
+        [
+          550910,
+          616445,
+          "bound"
+        ],
+        [
+          616446,
+          681981,
+          "bound"
+        ],
+        [
+          681982,
+          747517,
+          "bound"
+        ],
+        [
+          747518,
+          813053,
+          "bound"
+        ],
+        [
+          813054,
+          878589,
+          "bound"
+        ],
+        [
+          878590,
+          944125,
+          "bound"
+        ],
+        [
+          944126,
+          1000000,
+          "bound"
+        ]
+      ],
+      "probes": 54,
+      "guardStages": 0,
+      "maxBlock": 65536,
+      "ops": {
+        "multiplies": 1021710,
+        "maxMantissa": 32
+      },
+      "leaves": 944125,
+      "joins": 944110,
+      "reopens": 413,
+      "blockCount": 37
+    },
+    "blockChecks": 11,
+    "pointChecks": 2047,
+    "tiny": {
+      "safe": 22,
+      "unresolved": 105,
+      "hits": 0
+    },
+    "goldbach": {
+      "witnessChecks": 499999,
+      "scalarChecks": 2047,
+      "wordOps": 356043,
+      "usedPrimes": 98,
+      "unresolved": 0,
+      "truncatedUnresolved": 421501
+    },
+    "rangeControls": 3036,
+    "admitted": 2383
+  },
+  "benchmark": {
+    "N": 4096,
+    "scope": "warm prebuilt atlas, JS, milliseconds; no kernel or native timing",
+    "baseline": [
+      4933,
+      4949,
+      4830
+    ],
+    "batch": [
+      4,
+      3,
+      5
+    ],
+    "counts": [
+      {
+        "safe": 4095,
+        "multiplies": 5620098
+      },
+      {
+        "safe": 4095,
+        "multiplies": 5045
+      }
+    ]
+  }
+}

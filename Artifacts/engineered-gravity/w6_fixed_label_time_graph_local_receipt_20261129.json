@@ -1,0 +1,55 @@
+{
+  "date": "2026-11-29",
+  "cut": "W6 moving linearized time graph, mixed wall constraints, regular centre and spherical corner",
+  "reference_head": "07edfc07f3814a4a6c3839a8eea1ad38a8ec4314",
+  "scope": "Three actual literal local SymPy checks, rerun with inherited environment, OPENBLAS_NUM_THREADS=1, 90s per checker. All GitHub source bytes match local Git blob hashes. Analytic proofs in controlling roadmap, not formal kernel certificates.",
+  "checks": [
+    {
+      "path": "scripts/check_tov_fixed_label_center_corner.py",
+      "git_blob_sha1": "dd3dab4dc5c19568a150fbd4bc8f000e4e8fcf89",
+      "source_sha256": "9a86bfef65b0c20952c889b73ddcb0a62f2979ce1c555df5f9f7e50028f5a1d6",
+      "stdout_sha256": "53e8dc3e71b3760e5a1c86ff585713129d4c6868c1f41180ea7d53272b1075ba",
+      "exit_code": 0,
+      "local_literal_source_matches": true
+    },
+    {
+      "path": "scripts/check_tov_fixed_label_commuted_graph.py",
+      "git_blob_sha1": "6471ebd824d6f8863c7057c020b0785386d9f830",
+      "source_sha256": "c4eebf1e32f2b8ed60bc207c6c7268de5cbdf6be04087c33ef90a6a591b81788",
+      "stdout_sha256": "0ed3376f6cb39519fe7de58a694d099de52cb407c96ac802aa7d43083da723a3",
+      "exit_code": 0,
+      "local_literal_source_matches": true
+    },
+    {
+      "path": "scripts/check_tov_fixed_label_mixed_constraint_graph.py",
+      "git_blob_sha1": "5cdb4328482dc8c2a11ba45800e69a54be71fdef",
+      "source_sha256": "76e043e523091764281ef704a7273efca8a932f2cf60ffa7d02202f56558ace2",
+      "stdout_sha256": "6fac09757c18c3e8c44df96b23b5955326a5d3d353aaf1c5a964a864079a138c",
+      "exit_code": 0,
+      "local_literal_source_matches": true
+    }
+  ],
+  "written_analytic_results": [
+    "Exact flux variable conjugation and singular weight cancellation; arbitrary-order time graph commutation without extra time derivative for bounded smooth linearized coefficients",
+    "Mixed wall mass/relative lapse and inner radius constraint integral inverse for M_c*delta<=1/2",
+    "Conditional linearized moving collar time energies with signed artificial interface flux and interior radius anchors",
+    "First time graph controls unweighted volume and radius trace; two levels above E0 control material H1 trace and linearized Euler wall relation",
+    "Original source centre pole cancellation and matched spherical oriented joint integrand"
+  ],
+  "reused": [
+    "W5 actual source moving singular symmetrizer and all-order formal wall-normal recurrence",
+    "W4 original bare/repaired radial action and fixed label source",
+    "Hopf #1554 BR56/BR305 and original F8 two-level trace inspected; no cross-source assumption"
+  ],
+  "open": [
+    "uniform nonlinear coefficient and graph tame bounds",
+    "centre-to-collar common energy and anchors/flux",
+    "actual nonlinear iteration or convergent centre-compatible analytic solution",
+    "complete off-shell moving EH/GHY action and all-parity boundary reconstruction",
+    "full aggregate, native and formal kernel execution"
+  ],
+  "physical_obligations_open": 36,
+  "negative_controls_declared": 58,
+  "full_aggregate_run": false,
+  "physical_paid": false
+}

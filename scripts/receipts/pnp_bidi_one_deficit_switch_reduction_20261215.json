@@ -1,0 +1,50 @@
+{
+  "sources": 150,
+  "sourceSubsets": 2646,
+  "endpointSubsets": 2609664,
+  "lifts": 339,
+  "lowers": 339,
+  "audits": 150,
+  "large": [
+    {
+      "sourceRows": 12,
+      "sourceColumns": 4,
+      "rows": 39,
+      "columns": 25,
+      "incumbent": 12,
+      "requiredIntroduced": 13,
+      "forcedSwitch": 9,
+      "connected": 21
+    },
+    {
+      "sourceRows": 48,
+      "sourceColumns": 16,
+      "rows": 147,
+      "columns": 97,
+      "incumbent": 48,
+      "requiredIntroduced": 49,
+      "forcedSwitch": 33,
+      "connected": 81
+    },
+    {
+      "sourceRows": 192,
+      "sourceColumns": 64,
+      "rows": 579,
+      "columns": 385,
+      "incumbent": 192,
+      "requiredIntroduced": 193,
+      "forcedSwitch": 129,
+      "connected": 321
+    },
+    {
+      "sourceRows": 768,
+      "sourceColumns": 256,
+      "rows": 2307,
+      "columns": 1537,
+      "incumbent": 768,
+      "requiredIntroduced": 769,
+      "forcedSwitch": 513,
+      "connected": 1281
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "seed": 370,
+  "fingerprint": 2953556593,
+  "scope": "Full-depth original forward exchange and backward exact-cover endpoint, mutual proof interfaces, bounded work, no generator labels.",
+  "forward": {
+    "status": "UNKNOWN",
+    "T": {
+      "nodes": 6000,
+      "choices": 1211289,
+      "proofEdges": 39608,
+      "guards": 5563,
+      "exactHits": 0,
+      "guardHits": 0,
+      "guardChecks": 0,
+      "guardWords": 279536,
+      "maxDepth": 49,
+      "cap": 6000,
+      "depth": 64,
+      "imported": 0,
+      "importEdges": 0,
+      "eligibleImported": 0,
+      "importHits": 0,
+      "backjumps": 402,
+      "meetCalls": 669,
+      "meetNodes": 18000,
+      "meetScans": 12075867,
+      "meetEdges": 142389,
+      "meetRefusals": 612,
+      "meetWitnesses": 0
+    },
+    "replay": {
+      "guards": 5563,
+      "edges": 142109
+    },
+    "result": {
+      "kind": "unknown"
+    }
+  },
+  "backward": [
+    {
+      "tag": "cold",
+      "status": "UNKNOWN",
+      "T": {
+        "nodes": 12000,
+        "rowScans": 904621,
+        "guardChecks": 0,
+        "supportChecks": 0,
+        "guardDeleted": 0,
+        "guardRefusals": 0,
+        "empty": 1501,
+        "branches": 10499,
+        "maxDepth": 54,
+        "unit": 8980
+      },
+      "compiled": {
+        "imported": 0,
+        "fullDepth": 0,
+        "impossible": 0,
+        "duplicates": 0,
+        "subsumedSupports": 0,
+        "supports": 0,
+        "incidences": 0
+      },
+      "replay": {
+        "checks": 12001,
+        "cuts": 0
+      }
+    },
+    {
+      "tag": "weld",
+      "status": "UNKNOWN",
+      "T": {
+        "nodes": 12000,
+        "rowScans": 904618,
+        "guardChecks": 14914420,
+        "supportChecks": 23420107,
+        "guardDeleted": 2,
+        "guardRefusals": 0,
+        "empty": 1501,
+        "branches": 10499,
+        "maxDepth": 54,
+        "unit": 8980
+      },
+      "compiled": {
+        "imported": 5563,
+        "fullDepth": 5563,
+        "impossible": 0,
+        "duplicates": 865,
+        "subsumedSupports": 11438,
+        "supports": 191795,
+        "incidences": 854400
+      },
+      "replay": {
+        "checks": 12001,
+        "cuts": 2
+      }
+    }
+  ]
+}

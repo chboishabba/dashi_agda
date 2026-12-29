@@ -1,0 +1,78 @@
+{
+  "status": "PASSIVE_IMPEDANCE_IDENTIFIABILITY_SOURCE_WRITTEN",
+  "head_before": "b3397dcc5ffc72d082aed82aab2df4e729e03f90",
+  "prior_ground_receipt": {
+    "path": "Artifacts/smith-filsinger/solar_ground_bridge_receipt_20261126.json",
+    "blob": "9dd2a7c4375ed689fffa8a857b1df6b8f52d6c02",
+    "counts": {
+      "all": {
+        "n": 1467,
+        "positive": 1297,
+        "negative": 170,
+        "contractive": 1297,
+        "margin_ohm_quantiles": [
+          -0.007260759338057521,
+          0.00041634453868544686,
+          0.015266809488249294
+        ],
+        "positive_after_assumed_1_scale": 1175,
+        "positive_after_assumed_3_scale": 1024,
+        "max_condition": 73.66192729274
+      },
+      "5mHz": {
+        "n": 39,
+        "positive": 38,
+        "negative": 1,
+        "contractive": 38,
+        "margin_ohm_quantiles": [
+          -0.00012546724320774922,
+          0.0009147050743968163,
+          0.0024284720134035752
+        ],
+        "positive_after_assumed_1_scale": 37,
+        "positive_after_assumed_3_scale": 37,
+        "max_condition": 15.253157067398108
+      },
+      "50mHz": {
+        "n": 39,
+        "positive": 38,
+        "negative": 1,
+        "contractive": 38,
+        "margin_ohm_quantiles": [
+          -0.0003024805333822591,
+          0.0012786716490928197,
+          0.011768089930900762
+        ],
+        "positive_after_assumed_1_scale": 37,
+        "positive_after_assumed_3_scale": 37,
+        "max_condition": 4.1704354553361425
+      }
+    },
+    "scope": "Pointwise compatibility in assumed common right-handed frame, not proof of causal/passive physical Earth operator. MT impedance is an observed transfer, not automatically a loaded Dirichlet-to-Neumann boundary for arbitrary horizontal wavenumber. Variance-scale multiples are hypothetical spectral-norm bounds, not confidence levels. No repair, no source/region mapping, no causal cross-frequency fit, no real actuation, no physical extraction. Exact passive missing-link counterexample retains all transmitted plus other-exit work; no identification from source total and fixed terminal alone."
+  },
+  "source_literature": [
+    {
+      "doi": "10.1007/s10712-023-09813-9",
+      "scope": "MT plane-wave transfer valid under source-scale assumptions; spatial source effects"
+    },
+    {
+      "doi": "10.1186/s40623-018-0781-0",
+      "scope": "observed source bias in MT transfer functions from geomagnetic pulsations"
+    },
+    {
+      "doi": "10.1029/2024SW003894",
+      "scope": "independent passive current observations and validation; current alone not useful terminal work; no infrastructure details imported"
+    }
+  ],
+  "identifiability": {
+    "owner": "scripts/solar_earth_common_source_comparison.py",
+    "model": "abstract affine pointwise port e=v-Zi, independently common v",
+    "observed": "Z restricted to span of current differences",
+    "hidden": "arbitrary action on orthogonal complement; strictly passive alternatives can share data",
+    "no_common_source": "source drift confounds impedance; no identification",
+    "scope": "exact retrospective algebra only; not uncertainty-certified or broadband identification, no physical design or source fit",
+    "execution": "SOURCE_WRITTEN"
+  },
+  "physical_useful_upper": null,
+  "physical_admission": false
+}

@@ -1,0 +1,391 @@
+{
+  "doi": "10.1080/01587919.2026.2669288",
+  "authors": [
+    "Seyum Getenet",
+    "Katie Burke",
+    "Melissa Fanshawe",
+    "Alice Brown"
+  ],
+  "publication": "Distance Education, 20 May 2026",
+  "pdf_sha256": "00f44527552698a3c1e0938613f0f0fd1573469fbf8290aa9db512af9c57f174",
+  "pdf_pages": 23,
+  "normalization": "PyMuPDF 1.26.7 page.get_text(); remove U+00AD; whitespace split and single-space join; 1-based PDF pages, zero-based half-open Unicode offsets; concatenate segments with LF",
+  "review_state": "source inspected, candidate only; no independent review or admission",
+  "anchors": [
+    {
+      "id": "questions",
+      "part": "originalQuestions",
+      "axis": "pedagogyAndLearning",
+      "segments": [
+        [
+          3,
+          2147,
+          2498
+        ]
+      ],
+      "sha256": "17937e5770ea662172e268d9d38746e9f9ca31bf38b1711ef60f74206f0cdc57",
+      "question": "What questions did the study ask?",
+      "report": "Three research questions on helpful ideas, theoretical alignment and design implications.",
+      "ceiling": "Research questions; not empirical answers.",
+      "kind": "bounded_source_report"
+    },
+    {
+      "id": "sample",
+      "part": "eligiblePopulationAndSampling",
+      "axis": "participantVoice",
+      "segments": [
+        [
+          7,
+          1899,
+          2594
+        ],
+        [
+          8,
+          156,
+          310
+        ]
+      ],
+      "sha256": "eab5c7e3088f0da370175bfddee030c5da12370802b1fbe68b548c98d608d788",
+      "question": "Who supplied the study responses?",
+      "report": "584 responses from 885 survey invitations across 12 offerings, 2019-2024.",
+      "ceiling": "No demographic stratification or unique-person nonresponse inference.",
+      "kind": "bounded_source_report"
+    },
+    {
+      "id": "instrument",
+      "part": "openResponseInstrument",
+      "axis": "participantVoice",
+      "segments": [
+        [
+          7,
+          2594,
+          3114
+        ],
+        [
+          8,
+          0,
+          310
+        ]
+      ],
+      "sha256": "62e7d11b20300a59d02e8634a0bd1cffb1ce36b26af34d735941fe3bbb3c8466",
+      "question": "What was the elicitation instrument?",
+      "report": "One open-ended helpful-idea question.",
+      "ceiling": "Elicited self-report, not exhaustive experience or decision authority.",
+      "kind": "bounded_source_report"
+    },
+    {
+      "id": "coding",
+      "part": "codingAndThematicMethod",
+      "axis": "pedagogyAndLearning",
+      "segments": [
+        [
+          8,
+          310,
+          2808
+        ],
+        [
+          9,
+          20,
+          1738
+        ],
+        [
+          10,
+          1150,
+          1256
+        ]
+      ],
+      "sha256": "f074cb22336e1cf4197f830280dcf8fe0635090fa37983bc8162aab127beef9a",
+      "question": "How were the reported themes constructed?",
+      "report": "Inductive six-phase thematic analysis; 45 responses assigned two themes.",
+      "ceiling": "Author-reported method, not independently reproduced coding.",
+      "kind": "bounded_source_report"
+    },
+    {
+      "id": "positionality",
+      "part": "researcherPositionality",
+      "axis": "researcherEpistemicPosition",
+      "segments": [
+        [
+          9,
+          1738,
+          2089
+        ],
+        [
+          10,
+          21,
+          597
+        ]
+      ],
+      "sha256": "8274bd6737d1c9ebf1339a528518b196c33724513b576e0b943bda9d258c1315",
+      "question": "What researcher positions and safeguards are reported?",
+      "report": "Teacher-educator positionality, independent initial coding and negotiation.",
+      "ceiling": "Reported reflexive practice, not a proof of absence of bias.",
+      "kind": "bounded_source_report"
+    },
+    {
+      "id": "autonomyCount",
+      "part": "autonomyAndFlexibility",
+      "axis": "pedagogyAndLearning",
+      "segments": [
+        [
+          10,
+          2622,
+          2663
+        ]
+      ],
+      "sha256": "b2bd46d7e71a14fe461b5493adde39af6c6d3628af02914409fa98ca4543d0a7",
+      "question": "What is the reported autonomy theme assignment count?",
+      "report": "101 coded assignments in Table 2.",
+      "ceiling": "Assignment count, not causal effect or general autonomy.",
+      "kind": "bounded_source_report"
+    },
+    {
+      "id": "resourceCount",
+      "part": "accessibleResources",
+      "axis": "pedagogyAndLearning",
+      "segments": [
+        [
+          10,
+          2514,
+          2568
+        ]
+      ],
+      "sha256": "bdc002c8cbf9405766e3fba4a53257333a735009342e5cda6b71f44a3ddefd1d",
+      "question": "What is the reported resources theme assignment count?",
+      "report": "126 coded assignments in Table 2.",
+      "ceiling": "Assignment count, not measured disability access.",
+      "kind": "bounded_source_report"
+    },
+    {
+      "id": "communityCount",
+      "part": "communityAndInteraction",
+      "axis": "pedagogyAndLearning",
+      "segments": [
+        [
+          10,
+          2470,
+          2514
+        ]
+      ],
+      "sha256": "72964779a91f4ac86d2d91d4740d812831370e21a4f9782fa125c236410c48ff",
+      "question": "What is the reported interaction theme assignment count?",
+      "report": "146 coded assignments in Table 2.",
+      "ceiling": "Assignment count, not measured consequential authority.",
+      "kind": "bounded_source_report"
+    },
+    {
+      "id": "scaffoldCount",
+      "part": "scaffoldingAndGuidance",
+      "axis": "pedagogyAndLearning",
+      "segments": [
+        [
+          10,
+          2663,
+          2702
+        ]
+      ],
+      "sha256": "b72fc7614ab40c21605ce1ad02b1c906a75ea0011f1ccce924e29e872f22a48c",
+      "question": "What is the reported scaffolding theme assignment count?",
+      "report": "100 coded assignments in Table 2.",
+      "ceiling": "Assignment count, not intervention effect.",
+      "kind": "bounded_source_report"
+    },
+    {
+      "id": "organisationCount",
+      "part": "selfOrganisation",
+      "axis": "pedagogyAndLearning",
+      "segments": [
+        [
+          10,
+          2568,
+          2622
+        ]
+      ],
+      "sha256": "e47c4206060100a900e98a0a9d27172bb8b2218da82c15eeae5c01117012220f",
+      "question": "What is the reported self-management theme assignment count?",
+      "report": "115 coded assignments in Table 2.",
+      "ceiling": "Assignment count, not independent autonomy or benefit.",
+      "kind": "bounded_source_report"
+    },
+    {
+      "id": "negativeCount",
+      "part": "negativeAndOutlierResponses",
+      "axis": "pedagogyAndLearning",
+      "segments": [
+        [
+          10,
+          2702,
+          2757
+        ]
+      ],
+      "sha256": "9908a04c7d6f160ff50f9914a56d02f0194de2a8875f3436a98ec2bb229d3e2a",
+      "question": "What contrasting categories and total assignments are reported?",
+      "report": "26 negative, 15 outliers; total 629 assignments.",
+      "ceiling": "Not an exhaustive negative-experience prevalence estimate.",
+      "kind": "bounded_source_report"
+    },
+    {
+      "id": "demographics",
+      "part": "eligiblePopulationAndSampling",
+      "axis": "effectiveDisabilityAccess",
+      "segments": [
+        [
+          7,
+          2301,
+          2594
+        ]
+      ],
+      "sha256": "58d0c20b6a480b6e7327276504a4351d63404a4319a9bffe7365fe16cc9e2f05",
+      "question": "Were cohort-specific demographic data collected?",
+      "report": "The authors state cohort-specific demographics were not collected.",
+      "ceiling": "Evidence of scoped measurement limitation, not direct measurement of disability-specific access.",
+      "kind": "measurement_limitation"
+    },
+    {
+      "id": "autonomyVoice",
+      "part": "autonomyAndFlexibility",
+      "axis": "participantVoice",
+      "segments": [
+        [
+          10,
+          1990,
+          2406
+        ],
+        [
+          11,
+          21,
+          615
+        ]
+      ],
+      "sha256": "68aa8de5edb0bb3613ed6071e8b43ca84443e4360fc8745e4e6e32678e8cb418",
+      "question": "How do the published learner examples describe flexibility?",
+      "report": "Selected examples of scheduling, caring/work obligations and revisiting material.",
+      "ceiling": "Source-mediated excerpts, not independently recovered participant histories.",
+      "kind": "bounded_source_report"
+    },
+    {
+      "id": "resourceVoice",
+      "part": "accessibleResources",
+      "axis": "participantVoice",
+      "segments": [
+        [
+          11,
+          2303,
+          3236
+        ]
+      ],
+      "sha256": "480959a26409e657109c9eb7965252f273e08fc363161d6aefe10e086d3063c0",
+      "question": "How do published learners describe resource access?",
+      "report": "Examples describe printing and recorded tutorials fitting circumstances.",
+      "ceiling": "No disability inference or universal accessibility.",
+      "kind": "bounded_source_report"
+    },
+    {
+      "id": "forumAuthority",
+      "part": "communityAndInteraction",
+      "axis": "consequentialDecisionAuthority",
+      "segments": [
+        [
+          12,
+          1548,
+          1792
+        ],
+        [
+          16,
+          1712,
+          2035
+        ]
+      ],
+      "sha256": "657776b3303e52ac783273539d45a7eb4b6c9d8f1fdab743756c53686b611724",
+      "question": "What assessment constraint contextualises participation?",
+      "report": "Weekly forums described as mandatory learning; forum posts part of assessment.",
+      "ceiling": "Contextual evidence only; no actual participant authority, refusal or alternatives established.",
+      "kind": "bounded_source_report"
+    },
+    {
+      "id": "nonresponse",
+      "part": "unobservedAndExcludedPositions",
+      "axis": "participantVoice",
+      "segments": [
+        [
+          8,
+          156,
+          310
+        ]
+      ],
+      "sha256": "06c6706fdffc585da543dedd119911e9dae2ca5fcc0e69632d4d2f2fe02a7465",
+      "question": "What invitation-minus-response denominator is recoverable?",
+      "report": "885 minus 584 equals 301 invitation-minus-response units.",
+      "ceiling": "No unique-person assertion or imputation of absent experiences.",
+      "kind": "bounded_source_report"
+    },
+    {
+      "id": "theory",
+      "part": "socialConstructivistTheory",
+      "axis": "pedagogyAndLearning",
+      "segments": [
+        [
+          4,
+          3376,
+          3607
+        ]
+      ],
+      "sha256": "2f6fd1fce33c6bf7aa01b7fadbcb6141fc5f71586d84a169d693012c6de5720e",
+      "question": "What theoretical lens frames the research?",
+      "report": "Social constructivism is introduced as an interactive-learning lens.",
+      "ceiling": "Theoretical framing, not a tested mechanism.",
+      "kind": "bounded_source_report"
+    },
+    {
+      "id": "conclusion",
+      "part": "boundedOriginalInterpretation",
+      "axis": "pedagogyAndLearning",
+      "segments": [
+        [
+          19,
+          196,
+          1362
+        ]
+      ],
+      "sha256": "4f24a3eb9894a47f8108e1b0e539f33274f8ab4884c391899cd26e1e6256fe59",
+      "question": "What bounded interpretation do the authors give?",
+      "report": "Five supportive themes, contrasting challenges, interpreted through social constructivism.",
+      "ceiling": "Descriptive and interpretive findings, no universal causal efficacy.",
+      "kind": "bounded_source_report"
+    },
+    {
+      "id": "limits",
+      "part": "boundedOriginalInterpretation",
+      "axis": "researcherEpistemicPosition",
+      "segments": [
+        [
+          19,
+          1362,
+          1884
+        ]
+      ],
+      "sha256": "2075053e0f37ec720f4f48701102b306c0b152b072974b7ebb5e5762ca47a483",
+      "question": "What limitations do the authors state?",
+      "report": "Single open response, potential recall bias, positive prompt and need for broader evidence.",
+      "ceiling": "Limits the claim ceiling, not an estimate of bias magnitude.",
+      "kind": "bounded_source_report"
+    },
+    {
+      "id": "negativeVoice",
+      "part": "negativeAndOutlierResponses",
+      "axis": "participantVoice",
+      "segments": [
+        [
+          15,
+          21,
+          1687
+        ]
+      ],
+      "sha256": "db611135945d995f13d7c2fe64304d32982daf3bc118ca185255c89fe9d69db6",
+      "question": "What contrasting learner experiences are illustrated?",
+      "report": "Selected reports of difficulty, reduced support and disengagement.",
+      "ceiling": "Source-mediated accounts; no diagnostic or causal inference.",
+      "kind": "bounded_source_report"
+    }
+  ]
+}

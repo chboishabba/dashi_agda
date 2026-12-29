@@ -1,0 +1,28 @@
+{
+  "base": "468a11a71c736413a1bf2668beb91f58a8a94afd",
+  "execution": "JS function bodies",
+  "receipt": {
+    "fibres": 80,
+    "nonzeroKernelDirections": 80,
+    "coordinateMarks": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "selectorCounts": [
+      54,
+      18,
+      6,
+      2
+    ],
+    "globalProbeRows": 9,
+    "adaptiveRowsPerFibre": 3,
+    "inverseCoefficientChecks": 720,
+    "reconstructionChecks": 4080,
+    "parsevalChecks": 1360,
+    "threeCoordinateNegativeControls": 56,
+    "fullTorusTwirlEntries": 720,
+    "distinctRootResidues": 240
+  }
+}

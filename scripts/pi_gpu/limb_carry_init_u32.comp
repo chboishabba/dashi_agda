@@ -1,0 +1,17 @@
+#version 450
+// A coefficient contributes three shifted digits. Sum in each column;
+// carry domain {0,1,2}. Store low digit and the three transition outputs.
+layout(local_size_x=64) in;
+layout(std430,set=0,binding=0) readonly buffer In { uvec4 coefficient[]; };
+layout(std430,set=0,binding=1) writeonly buffer Out { uvec4 transition[]; };
+layout(push_constant) uniform PC { uint n; } pc;
+void main(){
+ uint i=gl_GlobalInvocationID.x;if(i>=pc.n+2u)return;
+ uint a=i<pc.n?coefficient[i].x:0u;
+ uint b=i>=1u&&i-1u<pc.n?coefficient[i-1u].y:0u;
+ uint c=i>=2u&&i-2u<pc.n?coefficient[i-2u].z:0u;
+ uint c0,c1,c2,c3;
+ uint low=uaddCarry(a,b,c0);low=uaddCarry(low,c,c1);
+ uint ignored=uaddCarry(low,1u,c2);ignored=uaddCarry(low,2u,c3);
+ uint q=c0+c1;transition[i]=uvec4(low,q,q+c2,q+c3);
+}

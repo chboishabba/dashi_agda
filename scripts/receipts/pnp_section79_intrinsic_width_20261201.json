@@ -1,0 +1,1424 @@
+{
+  "scope": "Complete committed kernel and campaign executed in connector JS runtime, no local Node/CI/native checker; Python adapter and dispatcher source-written only",
+  "kernel": "2ca00f49b11586f87d81982eb6d93223ba4ba71f",
+  "adapter": "2bc8e16190a1bd2729cff94919e2b7d12b805093",
+  "dispatch": "55e6b8f20639c30dd77d5cbf44cbf85c67208a84",
+  "script": "45aec635a675b678e16af8dbbe994933d4396392",
+  "status": "PASS",
+  "sourceChecks": 17436,
+  "exhaustive": 9728,
+  "projectionChecks": 288,
+  "replays": 18,
+  "tamper": 1,
+  "rows": [
+    {
+      "k": 4,
+      "n": 7,
+      "clauses": 25,
+      "clique": 5,
+      "treewidthLower": 4,
+      "affineRank": 4,
+      "residualDimension": 3,
+      "h0": 0,
+      "odd": false,
+      "status": "WITNESS",
+      "stats": {
+        "nodes": 1,
+        "units": 0,
+        "hall": 0,
+        "splits": 0,
+        "extracted": 6
+      },
+      "work": 2908
+    },
+    {
+      "k": 4,
+      "n": 7,
+      "clauses": 25,
+      "clique": 5,
+      "treewidthLower": 4,
+      "affineRank": null,
+      "residualDimension": null,
+      "h0": 0,
+      "odd": true,
+      "status": "EMPTY",
+      "stats": {
+        "nodes": 1,
+        "units": 0,
+        "hall": 0,
+        "splits": 0,
+        "extracted": 6
+      },
+      "work": 1479
+    },
+    {
+      "k": 4,
+      "n": 7,
+      "clauses": 25,
+      "clique": 5,
+      "treewidthLower": 4,
+      "affineRank": 4,
+      "residualDimension": 3,
+      "h0": 1,
+      "odd": false,
+      "status": "WITNESS",
+      "stats": {
+        "nodes": 2,
+        "units": 0,
+        "hall": 0,
+        "splits": 1,
+        "extracted": 6
+      },
+      "work": 5419
+    },
+    {
+      "k": 4,
+      "n": 7,
+      "clauses": 25,
+      "clique": 5,
+      "treewidthLower": 4,
+      "affineRank": null,
+      "residualDimension": null,
+      "h0": 1,
+      "odd": true,
+      "status": "EMPTY",
+      "stats": {
+        "nodes": 1,
+        "units": 0,
+        "hall": 0,
+        "splits": 0,
+        "extracted": 6
+      },
+      "work": 1479
+    },
+    {
+      "k": 5,
+      "n": 8,
+      "clauses": 41,
+      "clique": 6,
+      "treewidthLower": 5,
+      "affineRank": 5,
+      "residualDimension": 3,
+      "h0": 0,
+      "odd": false,
+      "status": "WITNESS",
+      "stats": {
+        "nodes": 1,
+        "units": 0,
+        "hall": 0,
+        "splits": 0,
+        "extracted": 10
+      },
+      "work": 5502
+    },
+    {
+      "k": 5,
+      "n": 8,
+      "clauses": 41,
+      "clique": 6,
+      "treewidthLower": 5,
+      "affineRank": null,
+      "residualDimension": null,
+      "h0": 0,
+      "odd": true,
+      "status": "EMPTY",
+      "stats": {
+        "nodes": 1,
+        "units": 0,
+        "hall": 0,
+        "splits": 0,
+        "extracted": 10
+      },
+      "work": 2405
+    },
+    {
+      "k": 5,
+      "n": 8,
+      "clauses": 41,
+      "clique": 6,
+      "treewidthLower": 5,
+      "affineRank": 5,
+      "residualDimension": 3,
+      "h0": 1,
+      "odd": false,
+      "status": "WITNESS",
+      "stats": {
+        "nodes": 2,
+        "units": 0,
+        "hall": 0,
+        "splits": 1,
+        "extracted": 10
+      },
+      "work": 10544
+    },
+    {
+      "k": 5,
+      "n": 8,
+      "clauses": 41,
+      "clique": 6,
+      "treewidthLower": 5,
+      "affineRank": null,
+      "residualDimension": null,
+      "h0": 1,
+      "odd": true,
+      "status": "EMPTY",
+      "stats": {
+        "nodes": 1,
+        "units": 0,
+        "hall": 0,
+        "splits": 0,
+        "extracted": 10
+      },
+      "work": 2405
+    },
+    {
+      "k": 8,
+      "n": 11,
+      "clauses": 113,
+      "clique": 9,
+      "treewidthLower": 8,
+      "affineRank": 8,
+      "residualDimension": 3,
+      "h0": 0,
+      "odd": false,
+      "status": "WITNESS",
+      "stats": {
+        "nodes": 1,
+        "units": 0,
+        "hall": 0,
+        "splits": 0,
+        "extracted": 28
+      },
+      "work": 25708
+    },
+    {
+      "k": 8,
+      "n": 11,
+      "clauses": 113,
+      "clique": 9,
+      "treewidthLower": 8,
+      "affineRank": null,
+      "residualDimension": null,
+      "h0": 0,
+      "odd": true,
+      "status": "EMPTY",
+      "stats": {
+        "nodes": 1,
+        "units": 0,
+        "hall": 0,
+        "splits": 0,
+        "extracted": 28
+      },
+      "work": 6823
+    },
+    {
+      "k": 8,
+      "n": 11,
+      "clauses": 113,
+      "clique": 9,
+      "treewidthLower": 8,
+      "affineRank": 8,
+      "residualDimension": 3,
+      "h0": 1,
+      "odd": false,
+      "status": "WITNESS",
+      "stats": {
+        "nodes": 2,
+        "units": 0,
+        "hall": 0,
+        "splits": 1,
+        "extracted": 28
+      },
+      "work": 54349
+    },
+    {
+      "k": 8,
+      "n": 11,
+      "clauses": 113,
+      "clique": 9,
+      "treewidthLower": 8,
+      "affineRank": null,
+      "residualDimension": null,
+      "h0": 1,
+      "odd": true,
+      "status": "EMPTY",
+      "stats": {
+        "nodes": 1,
+        "units": 0,
+        "hall": 0,
+        "splits": 0,
+        "extracted": 28
+      },
+      "work": 6823
+    },
+    {
+      "k": 12,
+      "n": 15,
+      "clauses": 265,
+      "clique": 13,
+      "treewidthLower": 12,
+      "affineRank": 12,
+      "residualDimension": 3,
+      "h0": 0,
+      "odd": false,
+      "status": "WITNESS",
+      "stats": {
+        "nodes": 1,
+        "units": 0,
+        "hall": 0,
+        "splits": 0,
+        "extracted": 66
+      },
+      "work": 108716
+    },
+    {
+      "k": 12,
+      "n": 15,
+      "clauses": 265,
+      "clique": 13,
+      "treewidthLower": 12,
+      "affineRank": null,
+      "residualDimension": null,
+      "h0": 0,
+      "odd": true,
+      "status": "EMPTY",
+      "stats": {
+        "nodes": 1,
+        "units": 0,
+        "hall": 0,
+        "splits": 0,
+        "extracted": 66
+      },
+      "work": 17157
+    },
+    {
+      "k": 12,
+      "n": 15,
+      "clauses": 265,
+      "clique": 13,
+      "treewidthLower": 12,
+      "affineRank": 12,
+      "residualDimension": 3,
+      "h0": 1,
+      "odd": false,
+      "status": "WITNESS",
+      "stats": {
+        "nodes": 2,
+        "units": 0,
+        "hall": 0,
+        "splits": 1,
+        "extracted": 66
+      },
+      "work": 244055
+    },
+    {
+      "k": 12,
+      "n": 15,
+      "clauses": 265,
+      "clique": 13,
+      "treewidthLower": 12,
+      "affineRank": null,
+      "residualDimension": null,
+      "h0": 1,
+      "odd": true,
+      "status": "EMPTY",
+      "stats": {
+        "nodes": 1,
+        "units": 0,
+        "hall": 0,
+        "splits": 0,
+        "extracted": 66
+      },
+      "work": 17157
+    },
+    {
+      "k": 16,
+      "n": 19,
+      "clauses": 481,
+      "clique": 17,
+      "treewidthLower": 16,
+      "affineRank": 16,
+      "residualDimension": 3,
+      "h0": 0,
+      "odd": false,
+      "status": "WITNESS",
+      "stats": {
+        "nodes": 1,
+        "units": 0,
+        "hall": 0,
+        "splits": 0,
+        "extracted": 120
+      },
+      "work": 318988
+    },
+    {
+      "k": 16,
+      "n": 19,
+      "clauses": 481,
+      "clique": 17,
+      "treewidthLower": 16,
+      "affineRank": null,
+      "residualDimension": null,
+      "h0": 0,
+      "odd": true,
+      "status": "EMPTY",
+      "stats": {
+        "nodes": 1,
+        "units": 0,
+        "hall": 0,
+        "splits": 0,
+        "extracted": 120
+      },
+      "work": 33425
+    },
+    {
+      "k": 16,
+      "n": 19,
+      "clauses": 481,
+      "clique": 17,
+      "treewidthLower": 16,
+      "affineRank": 16,
+      "residualDimension": 3,
+      "h0": 1,
+      "odd": false,
+      "status": "WITNESS",
+      "stats": {
+        "nodes": 2,
+        "units": 0,
+        "hall": 0,
+        "splits": 1,
+        "extracted": 120
+      },
+      "work": 738265
+    },
+    {
+      "k": 16,
+      "n": 19,
+      "clauses": 481,
+      "clique": 17,
+      "treewidthLower": 16,
+      "affineRank": null,
+      "residualDimension": null,
+      "h0": 1,
+      "odd": true,
+      "status": "EMPTY",
+      "stats": {
+        "nodes": 1,
+        "units": 0,
+        "hall": 0,
+        "splits": 0,
+        "extracted": 120
+      },
+      "work": 33425
+    },
+    {
+      "k": 24,
+      "n": 27,
+      "clauses": 1105,
+      "clique": 25,
+      "treewidthLower": 24,
+      "affineRank": 24,
+      "residualDimension": 3,
+      "h0": 0,
+      "odd": false,
+      "status": "WITNESS",
+      "stats": {
+        "nodes": 1,
+        "units": 0,
+        "hall": 0,
+        "splits": 0,
+        "extracted": 276
+      },
+      "work": 1523948
+    },
+    {
+      "k": 24,
+      "n": 27,
+      "clauses": 1105,
+      "clique": 25,
+      "treewidthLower": 24,
+      "affineRank": null,
+      "residualDimension": null,
+      "h0": 0,
+      "odd": true,
+      "status": "EMPTY",
+      "stats": {
+        "nodes": 1,
+        "units": 0,
+        "hall": 0,
+        "splits": 0,
+        "extracted": 276
+      },
+      "work": 87611
+    },
+    {
+      "k": 24,
+      "n": 27,
+      "clauses": 1105,
+      "clique": 25,
+      "treewidthLower": 24,
+      "affineRank": 24,
+      "residualDimension": 3,
+      "h0": 1,
+      "odd": false,
+      "status": "WITNESS",
+      "stats": {
+        "nodes": 2,
+        "units": 0,
+        "hall": 0,
+        "splits": 1,
+        "extracted": 276
+      },
+      "work": 3629189
+    },
+    {
+      "k": 24,
+      "n": 27,
+      "clauses": 1105,
+      "clique": 25,
+      "treewidthLower": 24,
+      "affineRank": null,
+      "residualDimension": null,
+      "h0": 1,
+      "odd": true,
+      "status": "EMPTY",
+      "stats": {
+        "nodes": 1,
+        "units": 0,
+        "hall": 0,
+        "splits": 0,
+        "extracted": 276
+      },
+      "work": 87611
+    },
+    {
+      "k": 32,
+      "n": 35,
+      "clauses": 1985,
+      "clique": 33,
+      "treewidthLower": 32,
+      "affineRank": 32,
+      "residualDimension": 3,
+      "h0": 0,
+      "odd": false,
+      "status": "WITNESS",
+      "stats": {
+        "nodes": 1,
+        "units": 0,
+        "hall": 0,
+        "splits": 0,
+        "extracted": 496
+      },
+      "work": 4714636
+    },
+    {
+      "k": 32,
+      "n": 35,
+      "clauses": 1985,
+      "clique": 33,
+      "treewidthLower": 32,
+      "affineRank": null,
+      "residualDimension": null,
+      "h0": 0,
+      "odd": true,
+      "status": "EMPTY",
+      "stats": {
+        "nodes": 1,
+        "units": 0,
+        "hall": 0,
+        "splits": 0,
+        "extracted": 496
+      },
+      "work": 177061
+    },
+    {
+      "k": 32,
+      "n": 35,
+      "clauses": 1985,
+      "clique": 33,
+      "treewidthLower": 32,
+      "affineRank": 32,
+      "residualDimension": 3,
+      "h0": 1,
+      "odd": false,
+      "status": "WITNESS",
+      "stats": {
+        "nodes": 2,
+        "units": 0,
+        "hall": 0,
+        "splits": 1,
+        "extracted": 496
+      },
+      "work": 11373265
+    },
+    {
+      "k": 32,
+      "n": 35,
+      "clauses": 1985,
+      "clique": 33,
+      "treewidthLower": 32,
+      "affineRank": null,
+      "residualDimension": null,
+      "h0": 1,
+      "odd": true,
+      "status": "EMPTY",
+      "stats": {
+        "nodes": 1,
+        "units": 0,
+        "hall": 0,
+        "splits": 0,
+        "extracted": 496
+      },
+      "work": 177061
+    },
+    {
+      "k": 48,
+      "n": 51,
+      "clauses": 4513,
+      "clique": 49,
+      "treewidthLower": 48,
+      "affineRank": 48,
+      "residualDimension": 3,
+      "h0": 0,
+      "odd": false,
+      "status": "WITNESS",
+      "stats": {
+        "nodes": 1,
+        "units": 0,
+        "hall": 0,
+        "splits": 0,
+        "extracted": 1128
+      },
+      "work": 23499788
+    },
+    {
+      "k": 48,
+      "n": 51,
+      "clauses": 4513,
+      "clique": 49,
+      "treewidthLower": 48,
+      "affineRank": null,
+      "residualDimension": null,
+      "h0": 0,
+      "odd": true,
+      "status": "EMPTY",
+      "stats": {
+        "nodes": 1,
+        "units": 0,
+        "hall": 0,
+        "splits": 0,
+        "extracted": 1128
+      },
+      "work": 492471
+    },
+    {
+      "k": 48,
+      "n": 51,
+      "clauses": 4513,
+      "clique": 49,
+      "treewidthLower": 48,
+      "affineRank": 48,
+      "residualDimension": 3,
+      "h0": 1,
+      "odd": false,
+      "status": "WITNESS",
+      "stats": {
+        "nodes": 2,
+        "units": 0,
+        "hall": 0,
+        "splits": 1,
+        "extracted": 1128
+      },
+      "work": 57350729
+    },
+    {
+      "k": 48,
+      "n": 51,
+      "clauses": 4513,
+      "clique": 49,
+      "treewidthLower": 48,
+      "affineRank": null,
+      "residualDimension": null,
+      "h0": 1,
+      "odd": true,
+      "status": "EMPTY",
+      "stats": {
+        "nodes": 1,
+        "units": 0,
+        "hall": 0,
+        "splits": 0,
+        "extracted": 1128
+      },
+      "work": 492471
+    },
+    {
+      "k": 64,
+      "n": 67,
+      "clauses": 8065,
+      "clique": 65,
+      "treewidthLower": 64,
+      "affineRank": 64,
+      "residualDimension": 3,
+      "h0": 0,
+      "odd": false,
+      "status": "WITNESS",
+      "stats": {
+        "nodes": 1,
+        "units": 0,
+        "hall": 0,
+        "splits": 0,
+        "extracted": 2016
+      },
+      "work": 73868428
+    },
+    {
+      "k": 64,
+      "n": 67,
+      "clauses": 8065,
+      "clique": 65,
+      "treewidthLower": 64,
+      "affineRank": null,
+      "residualDimension": null,
+      "h0": 0,
+      "odd": true,
+      "status": "EMPTY",
+      "stats": {
+        "nodes": 1,
+        "units": 0,
+        "hall": 0,
+        "splits": 0,
+        "extracted": 2016
+      },
+      "work": 1041099
+    },
+    {
+      "k": 64,
+      "n": 67,
+      "clauses": 8065,
+      "clique": 65,
+      "treewidthLower": 64,
+      "affineRank": 64,
+      "residualDimension": 3,
+      "h0": 1,
+      "odd": false,
+      "status": "UNKNOWN",
+      "stats": {
+        "nodes": 2,
+        "units": 0,
+        "hall": 0,
+        "splits": 1,
+        "extracted": 2016
+      },
+      "work": 79999423
+    },
+    {
+      "k": 64,
+      "n": 67,
+      "clauses": 8065,
+      "clique": 65,
+      "treewidthLower": 64,
+      "affineRank": null,
+      "residualDimension": null,
+      "h0": 1,
+      "odd": true,
+      "status": "EMPTY",
+      "stats": {
+        "nodes": 1,
+        "units": 0,
+        "hall": 0,
+        "splits": 0,
+        "extracted": 2016
+      },
+      "work": 1041099
+    }
+  ],
+  "compactRows": [
+    {
+      "k": 4,
+      "h0": 0,
+      "odd": false,
+      "status": "WITNESS",
+      "work": 2769,
+      "compression": {
+        "extracted": 6,
+        "retained": 4,
+        "discovery": 747
+      },
+      "stats": {
+        "nodes": 1,
+        "units": 0,
+        "hall": 0,
+        "splits": 0,
+        "extracted": 4
+      }
+    },
+    {
+      "k": 4,
+      "h0": 0,
+      "odd": true,
+      "status": "EMPTY",
+      "work": 1619,
+      "compression": {
+        "extracted": 6,
+        "retained": 5,
+        "discovery": 749
+      },
+      "stats": {
+        "nodes": 1,
+        "units": 0,
+        "hall": 0,
+        "splits": 0,
+        "extracted": 5
+      }
+    },
+    {
+      "k": 4,
+      "h0": 1,
+      "odd": false,
+      "status": "WITNESS",
+      "work": 4862,
+      "compression": {
+        "extracted": 6,
+        "retained": 4,
+        "discovery": 747
+      },
+      "stats": {
+        "nodes": 2,
+        "units": 0,
+        "hall": 0,
+        "splits": 1,
+        "extracted": 4
+      }
+    },
+    {
+      "k": 4,
+      "h0": 1,
+      "odd": true,
+      "status": "EMPTY",
+      "work": 1619,
+      "compression": {
+        "extracted": 6,
+        "retained": 5,
+        "discovery": 749
+      },
+      "stats": {
+        "nodes": 1,
+        "units": 0,
+        "hall": 0,
+        "splits": 0,
+        "extracted": 5
+      }
+    },
+    {
+      "k": 5,
+      "h0": 0,
+      "odd": false,
+      "status": "WITNESS",
+      "work": 4669,
+      "compression": {
+        "extracted": 10,
+        "retained": 5,
+        "discovery": 1328
+      },
+      "stats": {
+        "nodes": 1,
+        "units": 0,
+        "hall": 0,
+        "splits": 0,
+        "extracted": 5
+      }
+    },
+    {
+      "k": 5,
+      "h0": 0,
+      "odd": true,
+      "status": "EMPTY",
+      "work": 2351,
+      "compression": {
+        "extracted": 10,
+        "retained": 6,
+        "discovery": 1216
+      },
+      "stats": {
+        "nodes": 1,
+        "units": 0,
+        "hall": 0,
+        "splits": 0,
+        "extracted": 6
+      }
+    },
+    {
+      "k": 5,
+      "h0": 1,
+      "odd": false,
+      "status": "WITNESS",
+      "work": 8221,
+      "compression": {
+        "extracted": 10,
+        "retained": 5,
+        "discovery": 1328
+      },
+      "stats": {
+        "nodes": 2,
+        "units": 0,
+        "hall": 0,
+        "splits": 1,
+        "extracted": 5
+      }
+    },
+    {
+      "k": 5,
+      "h0": 1,
+      "odd": true,
+      "status": "EMPTY",
+      "work": 2351,
+      "compression": {
+        "extracted": 10,
+        "retained": 6,
+        "discovery": 1216
+      },
+      "stats": {
+        "nodes": 1,
+        "units": 0,
+        "hall": 0,
+        "splits": 0,
+        "extracted": 6
+      }
+    },
+    {
+      "k": 8,
+      "h0": 0,
+      "odd": false,
+      "status": "WITNESS",
+      "work": 16149,
+      "compression": {
+        "extracted": 28,
+        "retained": 8,
+        "discovery": 5195
+      },
+      "stats": {
+        "nodes": 1,
+        "units": 0,
+        "hall": 0,
+        "splits": 0,
+        "extracted": 8
+      }
+    },
+    {
+      "k": 8,
+      "h0": 0,
+      "odd": true,
+      "status": "EMPTY",
+      "work": 5677,
+      "compression": {
+        "extracted": 28,
+        "retained": 9,
+        "discovery": 3517
+      },
+      "stats": {
+        "nodes": 1,
+        "units": 0,
+        "hall": 0,
+        "splits": 0,
+        "extracted": 9
+      }
+    },
+    {
+      "k": 8,
+      "h0": 1,
+      "odd": false,
+      "status": "WITNESS",
+      "work": 29530,
+      "compression": {
+        "extracted": 28,
+        "retained": 8,
+        "discovery": 5195
+      },
+      "stats": {
+        "nodes": 2,
+        "units": 0,
+        "hall": 0,
+        "splits": 1,
+        "extracted": 8
+      }
+    },
+    {
+      "k": 8,
+      "h0": 1,
+      "odd": true,
+      "status": "EMPTY",
+      "work": 5677,
+      "compression": {
+        "extracted": 28,
+        "retained": 9,
+        "discovery": 3517
+      },
+      "stats": {
+        "nodes": 1,
+        "units": 0,
+        "hall": 0,
+        "splits": 0,
+        "extracted": 9
+      }
+    },
+    {
+      "k": 12,
+      "h0": 0,
+      "odd": false,
+      "status": "WITNESS",
+      "work": 51241,
+      "compression": {
+        "extracted": 66,
+        "retained": 12,
+        "discovery": 19955
+      },
+      "stats": {
+        "nodes": 1,
+        "units": 0,
+        "hall": 0,
+        "splits": 0,
+        "extracted": 12
+      }
+    },
+    {
+      "k": 12,
+      "h0": 0,
+      "odd": true,
+      "status": "EMPTY",
+      "work": 13195,
+      "compression": {
+        "extracted": 66,
+        "retained": 13,
+        "discovery": 9133
+      },
+      "stats": {
+        "nodes": 1,
+        "units": 0,
+        "hall": 0,
+        "splits": 0,
+        "extracted": 13
+      }
+    },
+    {
+      "k": 12,
+      "h0": 1,
+      "odd": false,
+      "status": "WITNESS",
+      "work": 92998,
+      "compression": {
+        "extracted": 66,
+        "retained": 12,
+        "discovery": 19955
+      },
+      "stats": {
+        "nodes": 2,
+        "units": 0,
+        "hall": 0,
+        "splits": 1,
+        "extracted": 12
+      }
+    },
+    {
+      "k": 12,
+      "h0": 1,
+      "odd": true,
+      "status": "EMPTY",
+      "work": 13195,
+      "compression": {
+        "extracted": 66,
+        "retained": 13,
+        "discovery": 9133
+      },
+      "stats": {
+        "nodes": 1,
+        "units": 0,
+        "hall": 0,
+        "splits": 0,
+        "extracted": 13
+      }
+    },
+    {
+      "k": 16,
+      "h0": 0,
+      "odd": false,
+      "status": "WITNESS",
+      "work": 123597,
+      "compression": {
+        "extracted": 120,
+        "retained": 16,
+        "discovery": 56163
+      },
+      "stats": {
+        "nodes": 1,
+        "units": 0,
+        "hall": 0,
+        "splits": 0,
+        "extracted": 16
+      }
+    },
+    {
+      "k": 16,
+      "h0": 0,
+      "odd": true,
+      "status": "EMPTY",
+      "work": 24937,
+      "compression": {
+        "extracted": 120,
+        "retained": 17,
+        "discovery": 18365
+      },
+      "stats": {
+        "nodes": 1,
+        "units": 0,
+        "hall": 0,
+        "splits": 0,
+        "extracted": 17
+      }
+    },
+    {
+      "k": 16,
+      "h0": 1,
+      "odd": false,
+      "status": "WITNESS",
+      "work": 218498,
+      "compression": {
+        "extracted": 120,
+        "retained": 16,
+        "discovery": 56163
+      },
+      "stats": {
+        "nodes": 2,
+        "units": 0,
+        "hall": 0,
+        "splits": 1,
+        "extracted": 16
+      }
+    },
+    {
+      "k": 16,
+      "h0": 1,
+      "odd": true,
+      "status": "EMPTY",
+      "work": 24937,
+      "compression": {
+        "extracted": 120,
+        "retained": 17,
+        "discovery": 18365
+      },
+      "stats": {
+        "nodes": 1,
+        "units": 0,
+        "hall": 0,
+        "splits": 0,
+        "extracted": 17
+      }
+    },
+    {
+      "k": 24,
+      "h0": 0,
+      "odd": false,
+      "status": "WITNESS",
+      "work": 465349,
+      "compression": {
+        "extracted": 276,
+        "retained": 24,
+        "discovery": 260507
+      },
+      "stats": {
+        "nodes": 1,
+        "units": 0,
+        "hall": 0,
+        "splits": 0,
+        "extracted": 24
+      }
+    },
+    {
+      "k": 24,
+      "h0": 0,
+      "odd": true,
+      "status": "EMPTY",
+      "work": 64167,
+      "compression": {
+        "extracted": 276,
+        "retained": 25,
+        "discovery": 50749
+      },
+      "stats": {
+        "nodes": 1,
+        "units": 0,
+        "hall": 0,
+        "splits": 0,
+        "extracted": 25
+      }
+    },
+    {
+      "k": 24,
+      "h0": 1,
+      "odd": false,
+      "status": "WITNESS",
+      "work": 771562,
+      "compression": {
+        "extracted": 276,
+        "retained": 24,
+        "discovery": 260507
+      },
+      "stats": {
+        "nodes": 2,
+        "units": 0,
+        "hall": 0,
+        "splits": 1,
+        "extracted": 24
+      }
+    },
+    {
+      "k": 24,
+      "h0": 1,
+      "odd": true,
+      "status": "EMPTY",
+      "work": 64167,
+      "compression": {
+        "extracted": 276,
+        "retained": 25,
+        "discovery": 50749
+      },
+      "stats": {
+        "nodes": 1,
+        "units": 0,
+        "hall": 0,
+        "splits": 0,
+        "extracted": 25
+      }
+    },
+    {
+      "k": 32,
+      "h0": 0,
+      "odd": false,
+      "status": "WITNESS",
+      "work": 1257981,
+      "compression": {
+        "extracted": 496,
+        "retained": 32,
+        "discovery": 799475
+      },
+      "stats": {
+        "nodes": 1,
+        "units": 0,
+        "hall": 0,
+        "splits": 0,
+        "extracted": 32
+      }
+    },
+    {
+      "k": 32,
+      "h0": 0,
+      "odd": true,
+      "status": "EMPTY",
+      "work": 129507,
+      "compression": {
+        "extracted": 496,
+        "retained": 33,
+        "discovery": 106813
+      },
+      "stats": {
+        "nodes": 1,
+        "units": 0,
+        "hall": 0,
+        "splits": 0,
+        "extracted": 33
+      }
+    },
+    {
+      "k": 32,
+      "h0": 1,
+      "odd": false,
+      "status": "WITNESS",
+      "work": 1966738,
+      "compression": {
+        "extracted": 496,
+        "retained": 32,
+        "discovery": 799475
+      },
+      "stats": {
+        "nodes": 2,
+        "units": 0,
+        "hall": 0,
+        "splits": 1,
+        "extracted": 32
+      }
+    },
+    {
+      "k": 32,
+      "h0": 1,
+      "odd": true,
+      "status": "EMPTY",
+      "work": 129507,
+      "compression": {
+        "extracted": 496,
+        "retained": 33,
+        "discovery": 106813
+      },
+      "stats": {
+        "nodes": 1,
+        "units": 0,
+        "hall": 0,
+        "splits": 0,
+        "extracted": 33
+      }
+    },
+    {
+      "k": 48,
+      "h0": 0,
+      "odd": false,
+      "status": "WITNESS",
+      "work": 5430829,
+      "compression": {
+        "extracted": 1128,
+        "retained": 48,
+        "discovery": 3974915
+      },
+      "stats": {
+        "nodes": 1,
+        "units": 0,
+        "hall": 0,
+        "splits": 0,
+        "extracted": 48
+      }
+    },
+    {
+      "k": 48,
+      "h0": 0,
+      "odd": true,
+      "status": "EMPTY",
+      "work": 363101,
+      "compression": {
+        "extracted": 1128,
+        "retained": 49,
+        "discovery": 314557
+      },
+      "stats": {
+        "nodes": 1,
+        "units": 0,
+        "hall": 0,
+        "splits": 0,
+        "extracted": 49
+      }
+    },
+    {
+      "k": 48,
+      "h0": 1,
+      "odd": false,
+      "status": "WITNESS",
+      "work": 7764130,
+      "compression": {
+        "extracted": 1128,
+        "retained": 48,
+        "discovery": 3974915
+      },
+      "stats": {
+        "nodes": 2,
+        "units": 0,
+        "hall": 0,
+        "splits": 1,
+        "extracted": 48
+      }
+    },
+    {
+      "k": 48,
+      "h0": 1,
+      "odd": true,
+      "status": "EMPTY",
+      "work": 363101,
+      "compression": {
+        "extracted": 1128,
+        "retained": 49,
+        "discovery": 314557
+      },
+      "stats": {
+        "nodes": 1,
+        "units": 0,
+        "hall": 0,
+        "splits": 0,
+        "extracted": 49
+      }
+    },
+    {
+      "k": 64,
+      "h0": 0,
+      "odd": false,
+      "status": "WITNESS",
+      "work": 15849309,
+      "compression": {
+        "extracted": 2016,
+        "retained": 64,
+        "discovery": 12507027
+      },
+      "stats": {
+        "nodes": 1,
+        "units": 0,
+        "hall": 0,
+        "splits": 0,
+        "extracted": 64
+      }
+    },
+    {
+      "k": 64,
+      "h0": 0,
+      "odd": true,
+      "status": "EMPTY",
+      "work": 774871,
+      "compression": {
+        "extracted": 2016,
+        "retained": 65,
+        "discovery": 690749
+      },
+      "stats": {
+        "nodes": 1,
+        "units": 0,
+        "hall": 0,
+        "splits": 0,
+        "extracted": 65
+      }
+    },
+    {
+      "k": 64,
+      "h0": 1,
+      "odd": false,
+      "status": "WITNESS",
+      "work": 21309362,
+      "compression": {
+        "extracted": 2016,
+        "retained": 64,
+        "discovery": 12507027
+      },
+      "stats": {
+        "nodes": 2,
+        "units": 0,
+        "hall": 0,
+        "splits": 1,
+        "extracted": 64
+      }
+    },
+    {
+      "k": 64,
+      "h0": 1,
+      "odd": true,
+      "status": "EMPTY",
+      "work": 774871,
+      "compression": {
+        "extracted": 2016,
+        "retained": 65,
+        "discovery": 690749
+      },
+      "stats": {
+        "nodes": 1,
+        "units": 0,
+        "hall": 0,
+        "splits": 0,
+        "extracted": 65
+      }
+    }
+  ],
+  "compactReplays": 18,
+  "random": 160,
+  "points": 4970
+}

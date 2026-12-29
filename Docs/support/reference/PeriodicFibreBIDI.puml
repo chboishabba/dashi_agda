@@ -1,0 +1,28 @@
+@startuml
+title Periodic overlap and persistent original-fibre acquisition
+skinparam monochrome true
+rectangle "Original monic producer" as O
+rectangle "Ordinary periodic resolution" as P
+rectangle "Retained conormal curvature correction" as C
+rectangle "Filtered FM comparison still unpaid" as G
+rectangle "Forward original source columns" as S
+rectangle "Backward marked row" as B
+rectangle "Valuation-aware carry packets" as V
+rectangle "Shared persistent affine fibre" as F
+rectangle "Original witness replay" as W
+rectangle "Original separating row replay" as N
+rectangle "Unresolved frontier checkpoint" as U
+O --> P
+P --> C
+C --> G
+O --> S
+O --> B
+B --> V
+V --> F
+S <--> F
+F --> W
+F --> N
+F --> U
+U ..> F : resume
+G ..> F : not admitted
+@enduml

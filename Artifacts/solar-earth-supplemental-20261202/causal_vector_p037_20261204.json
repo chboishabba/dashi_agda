@@ -1,0 +1,202 @@
+{
+  "scope": "PASSIVE_CAUSAL_VECTOR_REFERENCE_NOT_PHYSICAL_ADMISSION",
+  "initial_head": "63cf8570a21d32110b2680b31542ab1060bfffb3",
+  "solver": {
+    "path": "scripts/solar_earth_p0_causal_vector.py",
+    "commit": "a153c4e6232828041998ddf1e0def8978ee62570",
+    "blob": "be8c487a56abab7392ab791f045269be76711262"
+  },
+  "work_check": {
+    "path": "scripts/check_causal_vector_work.py",
+    "commit": "d5fdc00f5e4572baf88a6e399b762ba7b4fe5a3b",
+    "blob": "6fedda4f822c2d11b6157fd04f85763b57b75a75"
+  },
+  "sources": {
+    "vector_blob": "4cdaa2af807d98a56972268ff8f95f90d3a11b03",
+    "integrated_trace_blob": "9cbcb68348d53c94483d03557cc2fe77f852a68b",
+    "profile_blob": "2c2a78dd99f18eec06f6d72725b488615eb585d9",
+    "local_donors": "P0.36 extracted mapping, radial layer and line reduction donors; no full exact original donor module replay; coefficient vector inherited from P0.35 manually transferred input checked against 48 prior seed fields, not original input blob"
+  },
+  "geometry": {
+    "labels": 36,
+    "latitude_band_deg": [
+      20,
+      50
+    ],
+    "angular_degree_max": 3,
+    "tangent_modes": 30,
+    "reference_line_omega_scale_Hz": 7.83,
+    "scope": "Reference time scale, not physical magnetospheric dispersion"
+  },
+  "rows": [
+    {
+      "states": 19134,
+      "labels": 36,
+      "segments": 24,
+      "radial_step_m": 1000,
+      "frequency": [
+        {
+          "f": 5,
+          "relative_trace_error": 0.0014412457534528707,
+          "work_error": 6.661338147750939e-16,
+          "admission": 0.591492173371017,
+          "reference_admission": 0.5912217137919152
+        },
+        {
+          "f": 7.83,
+          "relative_trace_error": 0.0024677198826405524,
+          "work_error": 6.661338147750939e-16,
+          "admission": 0.7364321324218308,
+          "reference_admission": 0.7364720517794858
+        },
+        {
+          "f": 14.3,
+          "relative_trace_error": 0.010611059298822716,
+          "work_error": 4.440892098500626e-16,
+          "admission": 0.26528584285669154,
+          "reference_admission": 0.2658514871284441
+        }
+      ],
+      "time_steps": 20,
+      "max_step_work_error": 1.9651164376299768e-18,
+      "wave_work_error": 5.692061405548898e-19,
+      "history_work_error": 1.0842021724855044e-17
+    },
+    {
+      "states": 38340,
+      "labels": 36,
+      "segments": 48,
+      "radial_step_m": 500,
+      "frequency": [
+        {
+          "f": 5,
+          "relative_trace_error": 0.0003624454927719891,
+          "work_error": 3.774758283725532e-15,
+          "admission": 0.5889490573262566,
+          "reference_admission": 0.588880824465942
+        },
+        {
+          "f": 7.83,
+          "relative_trace_error": 0.0006193578615586495,
+          "work_error": 1.5543122344752192e-15,
+          "admission": 0.7357212275630329,
+          "reference_admission": 0.7357306304319399
+        },
+        {
+          "f": 14.3,
+          "relative_trace_error": 0.002678316858846461,
+          "work_error": 6.106226635438361e-16,
+          "admission": 0.26514462226380786,
+          "reference_admission": 0.26529460880028666
+        }
+      ],
+      "time_steps": 20,
+      "max_step_work_error": 3.7947076036992655e-18,
+      "wave_work_error": 4.472333961502706e-19,
+      "history_work_error": 1.848564704087785e-17
+    },
+    {
+      "states": 76752,
+      "labels": 36,
+      "segments": 96,
+      "radial_step_m": 250,
+      "frequency": [
+        {
+          "f": 5,
+          "relative_trace_error": 0.00009075044451369432,
+          "work_error": 8.992806499463768e-15,
+          "admission": 0.5883103909447247,
+          "reference_admission": 0.5882932917316627
+        },
+        {
+          "f": 7.83,
+          "relative_trace_error": 0.00015499338725838012,
+          "work_error": 2.6645352591003757e-15,
+          "admission": 0.7355425432569478,
+          "reference_admission": 0.7355448589911738
+        },
+        {
+          "f": 14.3,
+          "relative_trace_error": 0.0006712287773781526,
+          "work_error": 1.1102230246251565e-16,
+          "admission": 0.26511799072334585,
+          "reference_admission": 0.2651560229266534
+        }
+      ],
+      "time_steps": 20,
+      "max_step_work_error": 7.209944447028604e-18,
+      "wave_work_error": 6.776263578034403e-19,
+      "history_work_error": 3.2634485391813683e-17
+    }
+  ],
+  "positive_real": [
+    {
+      "s": [
+        1,
+        0
+      ],
+      "relative_identity_error": 9.030007958056394e-19,
+      "min_real_eigenvalue": 0.4824099008982079
+    },
+    {
+      "s": [
+        1,
+        2
+      ],
+      "relative_identity_error": 6.625043613894568e-16,
+      "min_real_eigenvalue": 0.48256426056264135
+    },
+    {
+      "s": [
+        3,
+        5
+      ],
+      "relative_identity_error": 1.3295037902191878e-16,
+      "min_real_eigenvalue": 0.569074393628849
+    },
+    {
+      "s": [
+        10,
+        20
+      ],
+      "relative_identity_error": 1.0605434868725383e-15,
+      "min_real_eigenvalue": 0.954204889694407
+    }
+  ],
+  "endpoint_work": {
+    "states": 19134,
+    "time_steps": 40,
+    "max_step_error": 6.0455504058868524e-18,
+    "restored_metric": true,
+    "restored_state": false,
+    "histories": [
+      {
+        "switched": false,
+        "natural": 0.0005877878325810518,
+        "controller": 0,
+        "modulation": 0,
+        "loss": 0.00021875161842871302,
+        "useful": 2.106919651206483e-14,
+        "storage": 0.0003690362141312595
+      },
+      {
+        "switched": true,
+        "natural": 0.000587787796126381,
+        "controller": 0,
+        "modulation": 2.2463644774927732e-11,
+        "loss": 0.00021875165117912431,
+        "useful": 2.1145023521650256e-14,
+        "storage": 0.0003690361673897519
+      }
+    ]
+  },
+  "limits": [
+    "Fixed 36-label surface; not the finest P0.35/36 surface quadrature. No angular or surface convergence.",
+    "PEC, median literature conductivity, artificial 98–150 km near-vacuum, reference magnetic RLC and nominal time scale, manufactured incident waves. No physical ionospheric tensor, external magnetic field or plasma calibration.",
+    "Auxiliary radial Maxwell field, not nonlinear material kinetics or full dispersive ADE response.",
+    "Positive-real proof under exact SPD/PSD/skew and full column trace hypotheses; samples are floating numerical checks, not interval certification.",
+    "Endpoint-work check is a prescribed arbitrary coordinate change, no physical actuator or optimization, no restored full state, no actual costs or net result.",
+    "No full checkout, CI, Agda kernel or old boundary regression replay. Local CPU, 90s timeout, per-level receipt checkpoint."
+  ],
+  "physical_admission": false
+}

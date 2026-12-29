@@ -1,0 +1,11 @@
+{
+  "sources": 450,
+  "subsets": 24466432,
+  "complete": 450,
+  "capped": 115,
+  "cubes": 114,
+  "globalChecks": 359,
+  "proofNodes": 1258,
+  "strict": 105,
+  "tamper": 1
+}

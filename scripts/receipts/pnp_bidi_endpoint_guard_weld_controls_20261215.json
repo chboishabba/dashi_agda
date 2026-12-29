@@ -1,0 +1,18 @@
+{
+  "sources": 450,
+  "subsets": 1279764,
+  "forwardComparisons": 900,
+  "backwardComparisons": 900,
+  "pinnedComparisons": 450,
+  "meetCalls": 669,
+  "meetNodes": 1740,
+  "meetRefusals": 392,
+  "meetWitnesses": 277,
+  "hitRowsSaved": 0,
+  "meetHitRowsSaved": 59,
+  "globalCuts": 38,
+  "globalRefusals": 442,
+  "importedProofs": 391,
+  "tamperRejected": 1,
+  "zeroCaps": 450
+}

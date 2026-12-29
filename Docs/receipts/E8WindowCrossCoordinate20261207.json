@@ -1,0 +1,15 @@
+{
+  "comparisons": 285,
+  "counts": {
+    "interior": 137,
+    "boundary": 10,
+    "exterior": 138
+  },
+  "rootCounts": {
+    "interior": 120,
+    "boundary": 0,
+    "exterior": 120
+  },
+  "sourceChartProjectionComparisons": 285,
+  "scope": "both exact LP coordinate receivers; no prover kernel run"
+}

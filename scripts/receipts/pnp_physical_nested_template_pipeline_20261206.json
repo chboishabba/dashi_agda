@@ -1,0 +1,10 @@
+{
+  "source_commit": "7072e1ce4329758571290a71415fccc5721aedd3",
+  "execution": "V8 literal transition tables; actual prepared nested sources; synthetic always-accept standard machine",
+  "fixtures": 4,
+  "inner": 2,
+  "outer": 2,
+  "actualWords": 5,
+  "maxSteps": 13387884,
+  "maxRules": 75439
+}

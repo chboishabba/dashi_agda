@@ -1,0 +1,49 @@
+{
+  "schema": "hf-blaze-memory-array-v1",
+  "upstream": "a14f976814a6226ccea6475b91c1468d6374d732",
+  "body": "0006",
+  "projection": "promoted_cfg",
+  "checks": [
+    {
+      "input": [
+        0,
+        0
+      ],
+      "want": 0,
+      "source_steps": 6,
+      "microclock": 60,
+      "segments": 6
+    },
+    {
+      "input": [
+        1,
+        2
+      ],
+      "want": 3,
+      "source_steps": 6,
+      "microclock": 114,
+      "segments": 6
+    },
+    {
+      "input": [
+        42,
+        7
+      ],
+      "want": 49,
+      "source_steps": 6,
+      "microclock": 1250,
+      "segments": 6
+    },
+    {
+      "input": [
+        127,
+        128
+      ],
+      "want": 255,
+      "source_steps": 6,
+      "microclock": 5154,
+      "segments": 6
+    }
+  ],
+  "accepted": true
+}

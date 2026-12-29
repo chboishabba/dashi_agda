@@ -1,0 +1,94 @@
+{
+  "scope": "Exact JS arithmetic and literal Lean source serialization audit, not Lean kernel acceptance",
+  "blobs": {
+    "geometry": "eeb4035934bc22b98d2b7a56ab900c47c9474247",
+    "receiver": "25c4edacd89d22c8e1ee19c9611bce2fc3cb955c",
+    "enumerator": "ca731bbb6c7a0bc001d1faf79f59fa17980b0361",
+    "lex": "88a22276d44d5c0a234bf08e5e3c8d139e0d7e81",
+    "patch": "bb6e12b5eb1e362244f51006946c071f00d43b57",
+    "formal": "32c98c8cfce6982d25c878ae979cdba3952a1d86",
+    "replay": "b90b996cbe9ec68ca8f99c91d9f048d3f5c2b1bf",
+    "originalReceipts": "8b29937f4b9120309574d969a86cfebb446d6486"
+  },
+  "patches": [
+    {
+      "stats": {
+        "nodes": 7610,
+        "lattice": 2401,
+        "physical": 1,
+        "interior": 0,
+        "boundary": 0,
+        "outside": 0
+      },
+      "epsilon": [
+        "1",
+        "0",
+        "2"
+      ],
+      "decisions": 1,
+      "admissions": 1
+    },
+    {
+      "stats": {
+        "nodes": 7610,
+        "lattice": 2401,
+        "physical": 121,
+        "interior": 0,
+        "boundary": 0,
+        "outside": 0
+      },
+      "epsilon": [
+        "7",
+        "-3",
+        "4"
+      ],
+      "decisions": 121,
+      "admissions": 1
+    },
+    {
+      "stats": {
+        "nodes": 12374,
+        "lattice": 2401,
+        "physical": 961,
+        "interior": 0,
+        "boundary": 0,
+        "outside": 0
+      },
+      "epsilon": [
+        "14",
+        "-5",
+        "142"
+      ],
+      "decisions": 961,
+      "admissions": 121
+    },
+    {
+      "stats": {
+        "nodes": 4642,
+        "lattice": 1118,
+        "physical": 1,
+        "interior": 0,
+        "boundary": 0,
+        "outside": 0
+      },
+      "epsilon": [
+        "5",
+        "-2",
+        "5"
+      ],
+      "decisions": 1,
+      "admissions": 1
+    }
+  ],
+  "scalarChecks": 2168,
+  "limitControl": true,
+  "certificateLimitControl": true,
+  "unsafeScaleRefused": true,
+  "serialization": {
+    "rootRows": 240,
+    "rootCoordinates": 1920,
+    "fieldTriples": 353,
+    "supportIndices": 56,
+    "certificates": 25
+  }
+}

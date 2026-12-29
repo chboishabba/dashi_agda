@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "source": "c4a9dbca883eb6454731bc6c6e2c06c0a2b562fa",
+  "script": "scripts/check_pnp_physical_selector_decode.js",
+  "campaign": "primitiveRowCampaign",
+  "cases": 11520,
+  "steps": 154080,
+  "maxExtent": 21,
+  "counts": {
+    "inc": 2880,
+    "dec": 2880,
+    "read": 1440,
+    "emit": 1440,
+    "jmp": 1440,
+    "halt": 1440
+  },
+  "method": "Executed exact updated JS source in tool V8 module shim; independent frame-update and row-count prediction, exact emitted rows until next instruction boundary, head home and high-water equality.",
+  "limits": "Bounded two-register admitted frames; no native proof kernel, full decoder or whole recurrent regression; no uniform acceptance or terminal Clay result."
+}

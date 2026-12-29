@@ -1,0 +1,76 @@
+{
+  "status": "PASS",
+  "runtime": "Python local exact scripts, SymPy 1.14.0 independent rank; no Node, no CI, native unavailable",
+  "ed": {
+    "runs": 3412,
+    "steps": 1332170,
+    "yes": 152,
+    "ownership_checks": 456,
+    "capacity_checks": 10,
+    "permutation_fibres": 4692,
+    "rows": [
+      {
+        "m": 2,
+        "width": 1,
+        "N": 5,
+        "yes": 2,
+        "max_steps": 39,
+        "labels": 4
+      },
+      {
+        "m": 3,
+        "width": 2,
+        "N": 10,
+        "yes": 6,
+        "max_steps": 166,
+        "labels": 13
+      },
+      {
+        "m": 4,
+        "width": 2,
+        "N": 13,
+        "yes": 24,
+        "max_steps": 353,
+        "labels": 43
+      },
+      {
+        "m": 5,
+        "width": 3,
+        "N": 21,
+        "yes": 120,
+        "max_steps": 971,
+        "labels": 298
+      }
+    ],
+    "scope": "actual constant-state ED on valid equal-width delimited words; visited-range labels, not full canonical verifier or dominant snapshot replay"
+  },
+  "oracle": {
+    "queries": 14840,
+    "candidate_probes": 432820,
+    "coordinate_checks": 863726,
+    "prefix_checks": 14840,
+    "streams": 6360,
+    "scope": "exact finite merge answers; not actual one-tape PH oracle simulation"
+  },
+  "sympy": {
+    "balanced_complement_matrix_ranks": [
+      2,
+      3,
+      6,
+      10,
+      20,
+      35,
+      70
+    ],
+    "m": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ]
+  },
+  "native": "command -v lean lake agda elan found none; Python and GCC available. No configured Mathlib or Elan directory found; no installation or kernel execution."
+}

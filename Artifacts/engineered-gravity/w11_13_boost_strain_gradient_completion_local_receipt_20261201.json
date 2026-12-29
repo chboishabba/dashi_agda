@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-01",
+  "reference_head": "8fc12675d0f966b06cc742892d3414e512dcf450",
+  "checks": [
+    {
+      "path": "scripts/check_tov_boost_strain_gradient_completion.py",
+      "git_blob_sha1": "b1deb35c60c7cb3f50ac973c89d03432365fada5",
+      "sha256": "82faa0757417b757f70d2cded35b396a6aa68810b46f5c5fa36ff9692c08f761",
+      "stdout_sha256": "0321b39c80392ec5d2e41946e41b83911cd0cd5d0e636e5aa438bb7f028f081e",
+      "status": "PASS",
+      "exit_code": 0,
+      "local_replays": 2,
+      "timeout_seconds": 90
+    }
+  ],
+  "scope": "Four exact local diagnostic groups; literal source executed twice, identical stdout and Git hash-object. Written multiple-scalar, weighted Korn, mixed-order causality and curvature arguments not independently verified. No coupled eigenmode, admitted stabilization, formal kernel or physical acceptance.",
+  "physical_paid": false
+}

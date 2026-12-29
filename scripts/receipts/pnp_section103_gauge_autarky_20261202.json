@@ -1,0 +1,61 @@
+{
+  "fixtures": 280,
+  "gauges": 278,
+  "autarkies": 177,
+  "lifts": 3824,
+  "checks": 560,
+  "rows": [
+    {
+      "k": 9,
+      "n": 81,
+      "clauses": 171,
+      "work": 11578,
+      "stats": {
+        "nodes": 1,
+        "matching": 1,
+        "autarkyClauses": 0,
+        "autarkyVariables": 0,
+        "gaugeCalls": 1
+      }
+    },
+    {
+      "k": 18,
+      "n": 324,
+      "clauses": 720,
+      "work": 60868,
+      "stats": {
+        "nodes": 1,
+        "matching": 1,
+        "autarkyClauses": 0,
+        "autarkyVariables": 0,
+        "gaugeCalls": 1
+      }
+    },
+    {
+      "k": 36,
+      "n": 1296,
+      "clauses": 2952,
+      "work": 352309,
+      "stats": {
+        "nodes": 1,
+        "matching": 1,
+        "autarkyClauses": 0,
+        "autarkyVariables": 0,
+        "gaugeCalls": 1
+      }
+    },
+    {
+      "k": 72,
+      "n": 5184,
+      "clauses": 11952,
+      "work": 2264563,
+      "stats": {
+        "nodes": 1,
+        "matching": 1,
+        "autarkyClauses": 0,
+        "autarkyVariables": 0,
+        "gaugeCalls": 1
+      }
+    }
+  ]
+}

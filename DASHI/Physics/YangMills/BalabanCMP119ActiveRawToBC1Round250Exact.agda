@@ -217,6 +217,52 @@ activeRawBC1Carrier :
 activeRawBC1Carrier inputs =
   BC1.bc1CanonicalCarrier (asBC1CanonicalPhysicalInputs inputs)
 
+------------------------------------------------------------------------
+-- Complete the preferred constructor, not only its continuation. The old
+-- generic input record remains the consumer; derive its decoder and raw
+-- witness directly from the same concrete theorem-1 witness.
+------------------------------------------------------------------------
+
+module _
+    {trajectory Mode Atom betaData history
+      Density Background Fluctuation
+      Action WilsonTerm RTerm BoundaryTerm Vacuum}
+    {objects : RawHistory.CMP119RawObjectsOverHistory
+      {trajectory = trajectory} {Mode = Mode} {Atom = Atom}
+      {betaData = betaData} history
+      Density Background Fluctuation
+      Action WilsonTerm (Background → ℝ) RTerm BoundaryTerm Vacuum}
+    (inputs : R248.ConcreteELocalizationSection2PredicateInputs objects)
+    (theorem1 : Active.ActiveBalaban1989Theorem1Witness
+      (Theorem1Raw.asActiveEffectiveDensityFlow
+        {trajectory = trajectory} {Mode = Mode} {Atom = Atom}
+        {betaData = betaData} {history = history}
+        (R248.preferredConcreteELocalizationPredicates inputs)))
+  where
+
+  preferredConcreteBC1Inputs :
+    (TangentSpace : Set) →
+    (calculusData : Finite.SecondVariationLinearity Background TangentSpace) →
+    Eq51.CMP109Equation51OnContinuation
+      (preferredConcreteActiveContinuation inputs theorem1 TangentSpace)
+      calculusData →
+    R247.ActiveScaleIndex history →
+    R248.ConcreteELocalizationSection2PredicateInputs.Volume inputs →
+    Canon.CMP116FiniteNormalizedAnalyticDemands →
+    ActiveRawCMP119BC1Inputs objects
+      (R248.preferredConcreteELocalizationPredicates inputs)
+      (R248.preferredConcreteELocalizationIdentityDecoder inputs)
+      (RawHistory.activeRawWitnessFromFiniteHistoryAndTheorem1 objects theorem1)
+  preferredConcreteBC1Inputs TangentSpace calculusData equationData
+      scaleIndex selectedVolume demands = record
+    { Tangent = TangentSpace
+    ; calculus = calculusData
+    ; equation51 = equationData
+    ; index = scaleIndex
+    ; volume = selectedVolume
+    ; analyticDemands = demands
+    }
+
 -- The source identity carried all the way through the modern active path:
 -- the generated BC1 potential is literally the raw CMP119 regular small-field
 -- function at the underlying active scale.

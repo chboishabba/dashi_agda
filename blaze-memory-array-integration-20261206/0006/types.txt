@@ -1,0 +1,5 @@
+t0 Uint(U8)
+t1 Uint(Usize)
+t2 ConstValue { ty: PTy(1), bits: 1 }
+t3 Array(PTy(0), PTy(2))
+t4 Tuple(List { start: 0, len: 0 })

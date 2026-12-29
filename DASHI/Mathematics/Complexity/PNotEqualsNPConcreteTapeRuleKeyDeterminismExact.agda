@@ -14,6 +14,7 @@ module DASHI.Mathematics.Complexity.PNotEqualsNPConcreteTapeRuleKeyDeterminismEx
 ------------------------------------------------------------------------
 
 open import Agda.Builtin.Equality using (_≡_; refl)
+open import Agda.Builtin.Bool using (Bool; false; true)
 open import Agda.Builtin.List using (List; []; _∷_)
 open import Agda.Builtin.Maybe using (nothing; just)
 open import Data.Empty using (⊥)
@@ -58,39 +59,65 @@ scanRuleTableComplete :
       Interpreter.scanRuleTable machine q a rules ≡ just matched)
 scanRuleTableComplete machine q a [] wanted () sourceEq readEq
 scanRuleTableComplete machine q a (rule ∷ rest) .rule
-    Local.ruleHere sourceEq readEq
-    rewrite sourceEq
-          | readEq
-          | Local.decideEqualRefl (Local.finiteState machine) q
-          | Local.decideEqualRefl (Local.finiteSymbol machine) a =
-  Interpreter.matched-rule rule Local.ruleHere refl refl , refl
+    Local.ruleHere refl refl =
+  Interpreter.matched-rule rule Local.ruleHere
+    (Local.decideEqualSound
+      (Local.finiteState machine)
+      (Local.decideEqualRefl
+        (Local.finiteState machine)
+        (Local.sourceState rule)))
+    (Local.decideEqualSound
+      (Local.finiteSymbol machine)
+      (Local.decideEqualRefl
+        (Local.finiteSymbol machine)
+        (Local.readSymbol rule)))
+  , Interpreter.scanRuleTableHeadExact machine rule rest
 scanRuleTableComplete machine q a (rule ∷ rest) wanted
-    (Local.ruleThere occurs) sourceEq readEq
-    with
+    (Local.ruleThere occurs) sourceEq readEq =
+  scanHead
+    (Local.decideEqual (Local.finiteState machine)
+      (Local.sourceState rule) q)
+    (Local.decideEqual (Local.finiteSymbol machine)
+      (Local.readSymbol rule) a)
+    refl
+    refl
+  where
+    scanHead :
+      (stateBit symbolBit : Bool) →
       Local.decideEqual (Local.finiteState machine)
-        (Local.sourceState rule) q
-       |
+        (Local.sourceState rule) q ≡ stateBit →
       Local.decideEqual (Local.finiteSymbol machine)
-        (Local.readSymbol rule) a
-... | true | true =
-  Interpreter.matched-rule
-    rule
-    Local.ruleHere
-    (Local.decideEqualSound (Local.finiteState machine) refl)
-    (Local.decideEqualSound (Local.finiteSymbol machine) refl)
-  , refl
-... | true | false
-    with scanRuleTableComplete machine q a rest wanted occurs sourceEq readEq
-...   | matched , scanEq rewrite scanEq =
-  Interpreter.liftMatchedRule matched , refl
-... | false | true
-    with scanRuleTableComplete machine q a rest wanted occurs sourceEq readEq
-...   | matched , scanEq rewrite scanEq =
-  Interpreter.liftMatchedRule matched , refl
-... | false | false
-    with scanRuleTableComplete machine q a rest wanted occurs sourceEq readEq
-...   | matched , scanEq rewrite scanEq =
-  Interpreter.liftMatchedRule matched , refl
+        (Local.readSymbol rule) a ≡ symbolBit →
+      Σ (Interpreter.MatchedRule machine q a (rule ∷ rest))
+        (λ matched →
+          Interpreter.scanRuleTable machine q a (rule ∷ rest)
+            ≡ just matched)
+    scanHead true true stateProof symbolProof =
+      Interpreter.matched-rule
+        rule
+        Local.ruleHere
+        (Local.decideEqualSound (Local.finiteState machine) stateProof)
+        (Local.decideEqualSound (Local.finiteSymbol machine) symbolProof)
+      , Interpreter.scanRuleTableHeadTrue
+          machine q a rule rest stateProof symbolProof
+    scanHead true false stateProof symbolProof
+      with scanRuleTableComplete machine q a rest wanted occurs sourceEq readEq
+    ... | matched , scanEq =
+      Interpreter.liftMatchedRule matched
+      , Interpreter.scanRuleTableTailSymbolFalse
+          machine q a rule rest stateProof symbolProof scanEq
+    scanHead false true stateProof symbolProof
+      with scanRuleTableComplete machine q a rest wanted occurs sourceEq readEq
+    ... | matched , scanEq =
+      Interpreter.liftMatchedRule matched
+      , Interpreter.scanRuleTableTailStateFalse
+          machine q a rule rest stateProof scanEq
+    scanHead false false stateProof symbolProof
+      with scanRuleTableComplete machine q a rest wanted occurs sourceEq readEq
+    ... | matched , scanEq =
+      Interpreter.liftMatchedRule matched
+      , Interpreter.scanRuleTableTailStateFalse
+          machine q a rule rest stateProof scanEq
 
 fetchConcreteRuleComplete :
   (machine : Local.ConcreteTapeMachine) →

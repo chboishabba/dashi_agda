@@ -1,0 +1,64 @@
+{
+  "sourceCommit": "aff10c7f70614b43a7785a2777138d3ad1f386dc",
+  "sourceBlob": "aa2166ef84b5ca029a02169870a2105b73af0130",
+  "donorCommit": "c698ec853564e8757d710a9597564544aaf316ba",
+  "execution": "exact JS function bodies in tool runtime",
+  "status": "PASS",
+  "stats": {
+    "systems": 96,
+    "states": 4260,
+    "reachable": 4139,
+    "unreachable": 121,
+    "horizons": 4139,
+    "governance": 4139,
+    "large": [
+      {
+        "n": 32,
+        "rank": 32,
+        "firstHit": 31,
+        "work": 24278,
+        "queryWork": 2489,
+        "explicitStates": "2^32"
+      },
+      {
+        "n": 64,
+        "rank": 64,
+        "firstHit": 63,
+        "work": 160118,
+        "queryWork": 9017,
+        "explicitStates": "2^64"
+      },
+      {
+        "n": 128,
+        "rank": 128,
+        "firstHit": 127,
+        "work": 1159890,
+        "queryWork": 34389,
+        "explicitStates": "2^128"
+      },
+      {
+        "n": 256,
+        "rank": 256,
+        "firstHit": 255,
+        "work": 8824274,
+        "queryWork": 134357,
+        "explicitStates": "2^256"
+      }
+    ],
+    "refusals": 2,
+    "parameterFamilies": 96,
+    "parameterPoints": 1251,
+    "parameterEmpty": 7,
+    "counter": {
+      "n": 12,
+      "knownFirstHit": 4095,
+      "refusal": {
+        "status": "UNKNOWN",
+        "stage": "pullback",
+        "reason": "rank",
+        "work": 3800
+      }
+    }
+  },
+  "scope": "total deterministic actions, existential action words, scalar Boolean target, exact source replay; modeled work only"
+}

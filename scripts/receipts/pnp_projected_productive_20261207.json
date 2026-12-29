@@ -1,0 +1,215 @@
+{
+  "source": "499e58d8368faa64a9a2acc255edd7660d721bba",
+  "method": "local V8 full original productive policy, reverse-order negative replay and gated controls",
+  "cases": 300,
+  "positive": 108,
+  "negative": 192,
+  "multi": 5,
+  "work": 638927,
+  "fixtures": [
+    {
+      "k": 1,
+      "blocked": false,
+      "status": "WITNESS",
+      "work": 1117,
+      "stats": {
+        "moves": 1,
+        "queries": 1,
+        "remaining": 0,
+        "empty": false,
+        "cubes": 1,
+        "axes": 1,
+        "joins": 1,
+        "projectionSeeds": 1,
+        "projectionPeak": 31
+      }
+    },
+    {
+      "k": 1,
+      "blocked": true,
+      "status": "UNKNOWN",
+      "work": 1379,
+      "stats": {
+        "moves": 0,
+        "queries": 1,
+        "remaining": 1,
+        "empty": true,
+        "cubes": 0,
+        "axes": 0,
+        "joins": 0,
+        "projectionSeeds": 1,
+        "projectionPeak": 34
+      }
+    },
+    {
+      "k": 2,
+      "blocked": false,
+      "status": "WITNESS",
+      "work": 3346,
+      "stats": {
+        "moves": 1,
+        "queries": 1,
+        "remaining": 0,
+        "empty": false,
+        "cubes": 1,
+        "axes": 1,
+        "joins": 2,
+        "projectionSeeds": 1,
+        "projectionPeak": 58
+      }
+    },
+    {
+      "k": 2,
+      "blocked": true,
+      "status": "UNKNOWN",
+      "work": 4963,
+      "stats": {
+        "moves": 0,
+        "queries": 1,
+        "remaining": 1,
+        "empty": true,
+        "cubes": 0,
+        "axes": 0,
+        "joins": 0,
+        "projectionSeeds": 1,
+        "projectionPeak": 91
+      }
+    },
+    {
+      "k": 3,
+      "blocked": false,
+      "status": "WITNESS",
+      "work": 7093,
+      "stats": {
+        "moves": 1,
+        "queries": 1,
+        "remaining": 0,
+        "empty": false,
+        "cubes": 1,
+        "axes": 1,
+        "joins": 3,
+        "projectionSeeds": 1,
+        "projectionPeak": 85
+      }
+    },
+    {
+      "k": 3,
+      "blocked": true,
+      "status": "UNKNOWN",
+      "work": 11607,
+      "stats": {
+        "moves": 0,
+        "queries": 1,
+        "remaining": 1,
+        "empty": true,
+        "cubes": 0,
+        "axes": 0,
+        "joins": 0,
+        "projectionSeeds": 1,
+        "projectionPeak": 168
+      }
+    },
+    {
+      "k": 4,
+      "blocked": false,
+      "status": "WITNESS",
+      "work": 12682,
+      "stats": {
+        "moves": 1,
+        "queries": 1,
+        "remaining": 0,
+        "empty": false,
+        "cubes": 1,
+        "axes": 1,
+        "joins": 4,
+        "projectionSeeds": 1,
+        "projectionPeak": 112
+      }
+    },
+    {
+      "k": 4,
+      "blocked": true,
+      "status": "UNKNOWN",
+      "work": 22361,
+      "stats": {
+        "moves": 0,
+        "queries": 1,
+        "remaining": 1,
+        "empty": true,
+        "cubes": 0,
+        "axes": 0,
+        "joins": 0,
+        "projectionSeeds": 1,
+        "projectionPeak": 266
+      }
+    },
+    {
+      "k": 5,
+      "blocked": false,
+      "status": "WITNESS",
+      "work": 20437,
+      "stats": {
+        "moves": 1,
+        "queries": 1,
+        "remaining": 0,
+        "empty": false,
+        "cubes": 1,
+        "axes": 1,
+        "joins": 5,
+        "projectionSeeds": 1,
+        "projectionPeak": 139
+      }
+    },
+    {
+      "k": 5,
+      "blocked": true,
+      "status": "UNKNOWN",
+      "work": 38215,
+      "stats": {
+        "moves": 0,
+        "queries": 1,
+        "remaining": 1,
+        "empty": true,
+        "cubes": 0,
+        "axes": 0,
+        "joins": 0,
+        "projectionSeeds": 1,
+        "projectionPeak": 385
+      }
+    },
+    {
+      "k": 6,
+      "blocked": false,
+      "status": "WITNESS",
+      "work": 30682,
+      "stats": {
+        "moves": 1,
+        "queries": 1,
+        "remaining": 0,
+        "empty": false,
+        "cubes": 1,
+        "axes": 1,
+        "joins": 6,
+        "projectionSeeds": 1,
+        "projectionPeak": 166
+      }
+    },
+    {
+      "k": 6,
+      "blocked": true,
+      "status": "UNKNOWN",
+      "work": 60159,
+      "stats": {
+        "moves": 0,
+        "queries": 1,
+        "remaining": 1,
+        "empty": true,
+        "cubes": 0,
+        "axes": 0,
+        "joins": 0,
+        "projectionSeeds": 1,
+        "projectionPeak": 525
+      }
+    }
+  ]
+}

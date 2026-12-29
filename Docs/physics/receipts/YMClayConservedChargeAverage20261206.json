@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "assertions": 11547,
+  "script_commit": "b62dbe0d8d9f2a54282a215b85430bbbb7587827",
+  "script_blob": "cbd18e3a35864401f5e5acf512708c8fc8d3493a",
+  "proof_commit": "9e5cf07187691a4f79be137f55c667b200ffbc5e",
+  "concurrent_proof": "8db0c836243f0a1830b10f5911044d222b0a0aec",
+  "command": "OPENBLAS_NUM_THREADS=1 timeout 90s python /mnt/data/ym-charge/check_ym_conserved_charge_average.py",
+  "stdout": "11547 exact assertions PASS",
+  "exit_code": 0,
+  "scope": "Exact finite timelike and null tensor algebra, spectral orbit integral and dyadic overlap comparators. No actual continuous Wilson spectral measure evaluation, gap, or formal kernel."
+}

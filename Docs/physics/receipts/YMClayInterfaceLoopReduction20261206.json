@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "assertions": 2045,
+  "script_commit": "27a49d1d6f550470dfff9292318b73487586e755",
+  "script_blob": "ca64d395bfd65eef53e8156dd8628956acf6da5a",
+  "proof_commit": "8515243fa8f7c7f9743b711e352f5790be6264c5",
+  "command": "OPENBLAS_NUM_THREADS=1 timeout 90s python /mnt/data/ym-path/check_ym_interface_loop_reduction.py",
+  "stdout": "2045 exact assertions PASS",
+  "exit_code": 0,
+  "scope": "Exact Q8 path and loop Haar controls, signed core leaf cancellation and local mixed likelihood ratio bounds with overlap; not continuous SU(N) integration, full branching-core contraction or formal kernel."
+}

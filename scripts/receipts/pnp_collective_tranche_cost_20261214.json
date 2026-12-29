@@ -1,0 +1,160 @@
+{
+  "sourceHead": "4706d595a0332b1a6af88943c27899f64a02f0fd",
+  "scope": "Cost counters for the three executed logical campaigns. Failure detail transcribed from actual JS tool results; reproducible seed manifests and new successful root receipts committed. Separate counts, not total bit-clock. Export reruns and predecessor campaigns explicitly excluded.",
+  "secondFailed": [
+    {
+      "seed": 370,
+      "index": 173,
+      "status": "UNKNOWN",
+      "T": {
+        "work": 6000000,
+        "projectionChecks": 180046,
+        "subsumptionChecks": 30744,
+        "proofNodes": 83990,
+        "proofBytes": 6682481
+      }
+    },
+    {
+      "seed": 370,
+      "index": 175,
+      "status": "UNKNOWN",
+      "T": {
+        "work": 6000000,
+        "projectionChecks": 180046,
+        "subsumptionChecks": 34540,
+        "proofNodes": 83490,
+        "proofBytes": 6640151
+      }
+    },
+    {
+      "seed": 370,
+      "index": 174,
+      "status": "UNKNOWN",
+      "T": {
+        "work": 6000000,
+        "projectionChecks": 180046,
+        "subsumptionChecks": 31291,
+        "proofNodes": 83504,
+        "proofBytes": 6642115
+      }
+    },
+    {
+      "seed": 370,
+      "index": 172,
+      "status": "UNKNOWN",
+      "T": {
+        "work": 6000000,
+        "projectionChecks": 180046,
+        "subsumptionChecks": 30928,
+        "proofNodes": 85628,
+        "proofBytes": 6812150
+      }
+    }
+  ],
+  "thirdFailed": [
+    {
+      "seed": 370,
+      "index": 173,
+      "status": "UNKNOWN",
+      "T": {
+        "work": 10000000,
+        "projectionChecks": 254098,
+        "subsumptionChecks": 30014,
+        "proofNodes": 140112,
+        "proofBytes": 11240015
+      }
+    },
+    {
+      "seed": 370,
+      "index": 175,
+      "status": "UNKNOWN",
+      "T": {
+        "work": 10000000,
+        "projectionChecks": 299761,
+        "subsumptionChecks": 34541,
+        "proofNodes": 138169,
+        "proofBytes": 11087054
+      }
+    },
+    {
+      "seed": 370,
+      "index": 174,
+      "status": "UNKNOWN",
+      "T": {
+        "work": 10000000,
+        "projectionChecks": 299761,
+        "subsumptionChecks": 30551,
+        "proofNodes": 138592,
+        "proofBytes": 11114593
+      }
+    }
+  ],
+  "ledger": {
+    "summary": [
+      {
+        "round": 1,
+        "attempts": 28,
+        "core": 23,
+        "witness": 0,
+        "unknown": 5,
+        "searchWork": 41378917,
+        "projectionChecks": 676569,
+        "subsumptionChecks": 779021,
+        "generatedNodes": 636897,
+        "generatedProofBytes": 50697940,
+        "retainedNodes": 179327,
+        "independentIncidenceChecks": 12286746,
+        "independentReferences": 377344,
+        "incomplete": []
+      },
+      {
+        "round": 2,
+        "attempts": 5,
+        "core": 1,
+        "witness": 0,
+        "unknown": 4,
+        "searchWork": 29608064,
+        "projectionChecks": 900230,
+        "subsumptionChecks": 158728,
+        "generatedNodes": 414707,
+        "generatedProofBytes": 32982469,
+        "retainedNodes": 78005,
+        "independentIncidenceChecks": 5753483,
+        "independentReferences": 163595,
+        "incomplete": []
+      },
+      {
+        "round": 3,
+        "attempts": 4,
+        "core": 1,
+        "witness": 0,
+        "unknown": 3,
+        "searchWork": 33527795,
+        "projectionChecks": 1107718,
+        "subsumptionChecks": 126034,
+        "generatedNodes": 466247,
+        "generatedProofBytes": 37357077,
+        "retainedNodes": 49336,
+        "independentIncidenceChecks": 3713064,
+        "independentReferences": 103440,
+        "incomplete": []
+      }
+    ],
+    "distinctNew": 25,
+    "remaining": [
+      "370:175",
+      "370:174",
+      "370:173"
+    ],
+    "searchWork": 104514776,
+    "generatedNodes": 1517851,
+    "generatedProofBytes": 121037486,
+    "retainedNodes": 306668,
+    "independentIncidenceChecks": 21753293,
+    "scope": "One logical campaign per arm; exclude deterministic reruns for export, prior inventory acquisition, parsing/replay and machine overhead from search work. Counters separately reported; not a total machine clock."
+  },
+  "reference": {
+    "R": "19",
+    "scope": "Conditional reference implementation size parameter, not a machine-clock receipt. C1 must bound S and L by fixed polynomials in N and prove productive success."
+  }
+}

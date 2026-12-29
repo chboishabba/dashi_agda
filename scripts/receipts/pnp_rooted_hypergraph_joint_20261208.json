@@ -1,0 +1,725 @@
+{
+  "source": "e66ecb5f94c8700593fb7edc153f04a6f5157ab3",
+  "rows": [
+    {
+      "mode": "cycle",
+      "k": 16,
+      "t": 0,
+      "n": 49,
+      "result": {
+        "status": "WITNESS",
+        "work": 35506,
+        "stats": {
+          "rows": 48,
+          "maxDegree": 3,
+          "nodes": 811,
+          "probes": 0,
+          "forced": 5,
+          "rollbacks": 788,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 22,
+          "checks": 1,
+          "best": null
+        },
+        "witness": "535986774329469"
+      }
+    },
+    {
+      "mode": "cycle",
+      "k": 16,
+      "t": 1,
+      "n": 49,
+      "result": {
+        "status": "WITNESS",
+        "work": 35875,
+        "stats": {
+          "rows": 48,
+          "maxDegree": 3,
+          "nodes": 817,
+          "probes": 0,
+          "forced": 12,
+          "rollbacks": 791,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 25,
+          "checks": 1,
+          "best": null
+        },
+        "witness": "158210959712665"
+      }
+    },
+    {
+      "mode": "cycle",
+      "k": 16,
+      "t": 2,
+      "n": 49,
+      "result": {
+        "status": "WITNESS",
+        "work": 36171,
+        "stats": {
+          "rows": 48,
+          "maxDegree": 3,
+          "nodes": 823,
+          "probes": 0,
+          "forced": 16,
+          "rollbacks": 793,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 29,
+          "checks": 1,
+          "best": null
+        },
+        "witness": "36709457568261"
+      }
+    },
+    {
+      "mode": "cycle",
+      "k": 32,
+      "t": 0,
+      "n": 97,
+      "result": {
+        "status": "WITNESS",
+        "work": 86101,
+        "stats": {
+          "rows": 96,
+          "maxDegree": 3,
+          "nodes": 1615,
+          "probes": 0,
+          "forced": 30,
+          "rollbacks": 1562,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 52,
+          "checks": 1,
+          "best": null
+        },
+        "witness": "23944039513889157024398302777"
+      }
+    },
+    {
+      "mode": "cycle",
+      "k": 32,
+      "t": 1,
+      "n": 97,
+      "result": {
+        "status": "WITNESS",
+        "work": 95360,
+        "stats": {
+          "rows": 96,
+          "maxDegree": 3,
+          "nodes": 1695,
+          "probes": 0,
+          "forced": 39,
+          "rollbacks": 1648,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 46,
+          "checks": 1,
+          "best": null
+        },
+        "witness": "32134923962629964390093340897"
+      }
+    },
+    {
+      "mode": "cycle",
+      "k": 32,
+      "t": 2,
+      "n": 97,
+      "result": {
+        "status": "WITNESS",
+        "work": 89836,
+        "stats": {
+          "rows": 96,
+          "maxDegree": 3,
+          "nodes": 1674,
+          "probes": 0,
+          "forced": 46,
+          "rollbacks": 1618,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 55,
+          "checks": 1,
+          "best": null
+        },
+        "witness": "3917121273192176673756817769"
+      }
+    },
+    {
+      "mode": "cycle",
+      "k": 64,
+      "t": 0,
+      "n": 193,
+      "result": {
+        "status": "WITNESS",
+        "work": 224309,
+        "stats": {
+          "rows": 192,
+          "maxDegree": 3,
+          "nodes": 3210,
+          "probes": 0,
+          "forced": 46,
+          "rollbacks": 3116,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 93,
+          "checks": 1,
+          "best": null
+        },
+        "witness": "3073124755240269468430479018394988016630631845821908578003"
+      }
+    },
+    {
+      "mode": "cycle",
+      "k": 64,
+      "t": 1,
+      "n": 193,
+      "result": {
+        "status": "WITNESS",
+        "work": 221215,
+        "stats": {
+          "rows": 192,
+          "maxDegree": 3,
+          "nodes": 3227,
+          "probes": 0,
+          "forced": 54,
+          "rollbacks": 3126,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 100,
+          "checks": 1,
+          "best": null
+        },
+        "witness": "6246057622177192022084826828117239077204234717988762250369"
+      }
+    },
+    {
+      "mode": "cycle",
+      "k": 64,
+      "t": 2,
+      "n": 193,
+      "result": {
+        "status": "WITNESS",
+        "work": 225966,
+        "stats": {
+          "rows": 192,
+          "maxDegree": 3,
+          "nodes": 3227,
+          "probes": 0,
+          "forced": 48,
+          "rollbacks": 3138,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 88,
+          "checks": 1,
+          "best": null
+        },
+        "witness": "11374686888704924314623917414862853947746849728595447774097"
+      }
+    },
+    {
+      "mode": "cycle",
+      "k": 96,
+      "t": 0,
+      "n": 289,
+      "result": {
+        "status": "WITNESS",
+        "work": 446515,
+        "stats": {
+          "rows": 288,
+          "maxDegree": 3,
+          "nodes": 4940,
+          "probes": 0,
+          "forced": 115,
+          "rollbacks": 4806,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 134,
+          "checks": 1,
+          "best": null
+        },
+        "witness": "869456785440560245686365093805409180869453199906141115402071439840694088597160211126077"
+      }
+    },
+    {
+      "mode": "cycle",
+      "k": 96,
+      "t": 1,
+      "n": 289,
+      "result": {
+        "status": "WITNESS",
+        "work": 419694,
+        "stats": {
+          "rows": 288,
+          "maxDegree": 3,
+          "nodes": 4850,
+          "probes": 0,
+          "forced": 88,
+          "rollbacks": 4716,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 134,
+          "checks": 1,
+          "best": null
+        },
+        "witness": "76002623414307087156922642141609240365761812473573676579225048757105505227925102093457"
+      }
+    },
+    {
+      "mode": "cycle",
+      "k": 96,
+      "t": 2,
+      "n": 289,
+      "result": {
+        "status": "WITNESS",
+        "work": 524294,
+        "stats": {
+          "rows": 288,
+          "maxDegree": 3,
+          "nodes": 5823,
+          "probes": 0,
+          "forced": 435,
+          "rollbacks": 5693,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 130,
+          "checks": 1,
+          "best": null
+        },
+        "witness": "117328994341767765860480227246146874434043115588578017113865346014521430248674021713019"
+      }
+    },
+    {
+      "mode": "cycle",
+      "k": 128,
+      "t": 0,
+      "n": 385,
+      "result": {
+        "status": "WITNESS",
+        "work": 638634,
+        "stats": {
+          "rows": 384,
+          "maxDegree": 3,
+          "nodes": 6396,
+          "probes": 0,
+          "forced": 90,
+          "rollbacks": 6216,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 179,
+          "checks": 1,
+          "best": null
+        },
+        "witness": "41157860464363523209375965475851144686326130890929569651160220867454387044179388346649215830901333968136296758846259"
+      }
+    },
+    {
+      "mode": "cycle",
+      "k": 128,
+      "t": 1,
+      "n": 385,
+      "result": {
+        "status": "WITNESS",
+        "work": 653816,
+        "stats": {
+          "rows": 384,
+          "maxDegree": 3,
+          "nodes": 6476,
+          "probes": 0,
+          "forced": 128,
+          "rollbacks": 6275,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 200,
+          "checks": 1,
+          "best": null
+        },
+        "witness": "7683492404524170372805822761365731061140281518750036550700516881395604633102908963057500286264950079063262402097259"
+      }
+    },
+    {
+      "mode": "cycle",
+      "k": 128,
+      "t": 2,
+      "n": 385,
+      "result": {
+        "status": "WITNESS",
+        "work": 646546,
+        "stats": {
+          "rows": 384,
+          "maxDegree": 3,
+          "nodes": 6448,
+          "probes": 0,
+          "forced": 126,
+          "rollbacks": 6261,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 186,
+          "checks": 1,
+          "best": null
+        },
+        "witness": "48962235565492842434837787150922808678597684186483567433258032084251895518195897415186100270884432122868600985021635"
+      }
+    },
+    {
+      "mode": "random",
+      "k": 16,
+      "t": 0,
+      "n": 49,
+      "result": {
+        "status": "WITNESS",
+        "work": 132454,
+        "stats": {
+          "rows": 48,
+          "maxDegree": 3,
+          "nodes": 806,
+          "probes": 0,
+          "forced": 34,
+          "rollbacks": 790,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 15,
+          "checks": 1,
+          "best": null
+        },
+        "witness": "535986774329469"
+      }
+    },
+    {
+      "mode": "random",
+      "k": 16,
+      "t": 1,
+      "n": 49,
+      "result": {
+        "status": "WITNESS",
+        "work": 128938,
+        "stats": {
+          "rows": 48,
+          "maxDegree": 3,
+          "nodes": 742,
+          "probes": 0,
+          "forced": 28,
+          "rollbacks": 726,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 16,
+          "checks": 1,
+          "best": null
+        },
+        "witness": "158210959712665"
+      }
+    },
+    {
+      "mode": "random",
+      "k": 16,
+      "t": 2,
+      "n": 49,
+      "result": {
+        "status": "WITNESS",
+        "work": 135046,
+        "stats": {
+          "rows": 48,
+          "maxDegree": 3,
+          "nodes": 815,
+          "probes": 0,
+          "forced": 32,
+          "rollbacks": 787,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 27,
+          "checks": 1,
+          "best": null
+        },
+        "witness": "36709457568261"
+      }
+    },
+    {
+      "mode": "random",
+      "k": 32,
+      "t": 0,
+      "n": 97,
+      "result": {
+        "status": "WITNESS",
+        "work": 532909,
+        "stats": {
+          "rows": 96,
+          "maxDegree": 3,
+          "nodes": 1600,
+          "probes": 0,
+          "forced": 89,
+          "rollbacks": 1551,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 48,
+          "checks": 1,
+          "best": null
+        },
+        "witness": "23944039513889157024398302777"
+      }
+    },
+    {
+      "mode": "random",
+      "k": 32,
+      "t": 1,
+      "n": 97,
+      "result": {
+        "status": "WITNESS",
+        "work": 521458,
+        "stats": {
+          "rows": 96,
+          "maxDegree": 3,
+          "nodes": 1623,
+          "probes": 0,
+          "forced": 114,
+          "rollbacks": 1570,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 53,
+          "checks": 1,
+          "best": null
+        },
+        "witness": "32134923962629964390093340897"
+      }
+    },
+    {
+      "mode": "random",
+      "k": 32,
+      "t": 2,
+      "n": 97,
+      "result": {
+        "status": "WITNESS",
+        "work": 541883,
+        "stats": {
+          "rows": 96,
+          "maxDegree": 3,
+          "nodes": 1613,
+          "probes": 0,
+          "forced": 116,
+          "rollbacks": 1561,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 51,
+          "checks": 1,
+          "best": null
+        },
+        "witness": "3917121273192176673756817769"
+      }
+    },
+    {
+      "mode": "random",
+      "k": 64,
+      "t": 0,
+      "n": 193,
+      "result": {
+        "status": "UNKNOWN",
+        "work": 999999,
+        "stats": {
+          "rows": 192,
+          "maxDegree": 3,
+          "nodes": 1479,
+          "probes": 0,
+          "forced": 91,
+          "rollbacks": 1448,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 0,
+          "checks": 0,
+          "best": null
+        },
+        "reason": "budget or stack"
+      }
+    },
+    {
+      "mode": "random",
+      "k": 64,
+      "t": 1,
+      "n": 193,
+      "result": {
+        "status": "UNKNOWN",
+        "work": 999997,
+        "stats": {
+          "rows": 192,
+          "maxDegree": 3,
+          "nodes": 1484,
+          "probes": 0,
+          "forced": 52,
+          "rollbacks": 1464,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 0,
+          "checks": 0,
+          "best": null
+        },
+        "reason": "budget or stack"
+      }
+    },
+    {
+      "mode": "random",
+      "k": 64,
+      "t": 2,
+      "n": 193,
+      "result": {
+        "status": "UNKNOWN",
+        "work": 1000000,
+        "stats": {
+          "rows": 192,
+          "maxDegree": 3,
+          "nodes": 1587,
+          "probes": 0,
+          "forced": 46,
+          "rollbacks": 1566,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 0,
+          "checks": 0,
+          "best": null
+        },
+        "reason": "budget or stack"
+      }
+    },
+    {
+      "mode": "random",
+      "k": 96,
+      "t": 0,
+      "n": 289,
+      "result": {
+        "status": "UNKNOWN",
+        "work": 999998,
+        "stats": {
+          "rows": 288,
+          "maxDegree": 3,
+          "nodes": 993,
+          "probes": 0,
+          "forced": 49,
+          "rollbacks": 960,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 0,
+          "checks": 0,
+          "best": null
+        },
+        "reason": "budget or stack"
+      }
+    },
+    {
+      "mode": "random",
+      "k": 96,
+      "t": 1,
+      "n": 289,
+      "result": {
+        "status": "UNKNOWN",
+        "work": 1000000,
+        "stats": {
+          "rows": 288,
+          "maxDegree": 3,
+          "nodes": 988,
+          "probes": 0,
+          "forced": 46,
+          "rollbacks": 952,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 0,
+          "checks": 0,
+          "best": null
+        },
+        "reason": "budget or stack"
+      }
+    },
+    {
+      "mode": "random",
+      "k": 96,
+      "t": 2,
+      "n": 289,
+      "result": {
+        "status": "UNKNOWN",
+        "work": 999998,
+        "stats": {
+          "rows": 288,
+          "maxDegree": 3,
+          "nodes": 931,
+          "probes": 0,
+          "forced": 49,
+          "rollbacks": 900,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 0,
+          "checks": 0,
+          "best": null
+        },
+        "reason": "budget or stack"
+      }
+    },
+    {
+      "mode": "random",
+      "k": 128,
+      "t": 0,
+      "n": 385,
+      "result": {
+        "status": "UNKNOWN",
+        "work": 999997,
+        "stats": {
+          "rows": 384,
+          "maxDegree": 3,
+          "nodes": 726,
+          "probes": 0,
+          "forced": 36,
+          "rollbacks": 670,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 0,
+          "checks": 0,
+          "best": null
+        },
+        "reason": "budget or stack"
+      }
+    },
+    {
+      "mode": "random",
+      "k": 128,
+      "t": 1,
+      "n": 385,
+      "result": {
+        "status": "UNKNOWN",
+        "work": 999999,
+        "stats": {
+          "rows": 384,
+          "maxDegree": 3,
+          "nodes": 712,
+          "probes": 0,
+          "forced": 43,
+          "rollbacks": 661,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 0,
+          "checks": 0,
+          "best": null
+        },
+        "reason": "budget or stack"
+      }
+    },
+    {
+      "mode": "random",
+      "k": 128,
+      "t": 2,
+      "n": 385,
+      "result": {
+        "status": "UNKNOWN",
+        "work": 1000000,
+        "stats": {
+          "rows": 384,
+          "maxDegree": 3,
+          "nodes": 726,
+          "probes": 0,
+          "forced": 28,
+          "rollbacks": 681,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 0,
+          "checks": 0,
+          "best": null
+        },
+        "reason": "budget or stack"
+      }
+    }
+  ]
+}

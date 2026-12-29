@@ -1,0 +1,157 @@
+{
+  "scope": "EXECUTED_CONDITIONAL_BRANCH_NETWORK_AND_LOCAL_DISPERSION",
+  "controls": {
+    "checks": 184,
+    "max_split_error": 5.3023352432620566e-14,
+    "max_ledger_error": 6.840394236726974e-16,
+    "executed_blob": "fb53ab31852d6c65dbb62891c88802e1dd4f76d5",
+    "ci": false
+  },
+  "local_dispersion": {
+    "geometry_sha256": "ef8f2dbf3d38446835281cbf04231a72c4331be9a8f4a208d0bd0f3c84248bb7",
+    "executed_extracted_audit_blob": "5a34cb9adc94697d532b98fdc45e9984b774d2d6",
+    "paths": 576,
+    "candidate_cells": 19262,
+    "columns": [
+      "f_Hz",
+      "H_ev_minus",
+      "H_near_minus",
+      "H_kplus_ratio_median",
+      "H_kminus_ratio_median",
+      "O_ev_minus",
+      "O_near_minus",
+      "O_kplus_ratio_median",
+      "O_kminus_ratio_median"
+    ],
+    "rows": [
+      [
+        0.01,
+        0,
+        0,
+        0.9999524737231236,
+        1.0000475330583054,
+        0,
+        0,
+        0.9992399657339079,
+        1.000761771268519
+      ],
+      [
+        0.1,
+        0,
+        0,
+        0.9995250421887116,
+        1.0004756360727876,
+        0,
+        0,
+        0.9924767463947464,
+        1.0076969830128002
+      ],
+      [
+        1,
+        0,
+        0,
+        0.9952806797797081,
+        1.0047871509185855,
+        515,
+        35,
+        0.9316224261054962,
+        1.083884309476633
+      ],
+      [
+        3,
+        0,
+        0,
+        0.9860392364124112,
+        1.0145715622969858,
+        2910,
+        95,
+        0.82859022527768,
+        1.2952035167288047
+      ],
+      [
+        5,
+        0,
+        0,
+        0.9770507328576663,
+        1.0246477246368335,
+        6643,
+        204,
+        0.7535899868132181,
+        1.5323130477114453
+      ],
+      [
+        7.83,
+        16,
+        10,
+        0.9647422822402836,
+        1.039385194253153,
+        11640,
+        230,
+        0.6755031698755452,
+        1.8847527462624274
+      ],
+      [
+        10,
+        118,
+        11,
+        0.9556134372289962,
+        1.0509613467584975,
+        14545,
+        226,
+        0.629726332886839,
+        2.1423530668503115
+      ],
+      [
+        14.3,
+        396,
+        28,
+        0.9382647598127131,
+        1.074377775022918,
+        17781,
+        144,
+        0.5611250349817539,
+        2.9841891195528523
+      ],
+      [
+        20,
+        800,
+        24,
+        0.9166611337488743,
+        1.1067316940043335,
+        19245,
+        10,
+        0.49731798089219037,
+        6.77028103582948
+      ],
+      [
+        26,
+        1265,
+        39,
+        0.8954601922038834,
+        1.1428517266643985,
+        19262,
+        0,
+        0.44918975440465425,
+        null
+      ],
+      [
+        32,
+        1694,
+        44,
+        0.8756666708923193,
+        1.1813024700910884,
+        19262,
+        0,
+        0.4127834342365392,
+        null
+      ]
+    ],
+    "plus_all_propagating": true,
+    "near_pole_relative_threshold": 0.01,
+    "limits": "Pure H/O, cold collisionless local parallel cells, same simplified density proxy; unweighted counts, not path attenuation or physical event coverage; native replay unrun"
+  },
+  "physical_admission": false,
+  "physical_net": "UNKNOWN",
+  "global_branch_network_physical_join": false,
+  "observed_source_covariance": null
+}

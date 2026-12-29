@@ -1,0 +1,500 @@
+{
+  "status": "PASS",
+  "seed": 91369,
+  "chartCap": 40000000,
+  "perArmCap": 2000000,
+  "rows": [
+    {
+      "bits": 8,
+      "N": "169",
+      "factors": [
+        13,
+        13
+      ],
+      "trial": 0,
+      "n": 185,
+      "m": 719,
+      "chart": {
+        "extracted": 77,
+        "affineRank": 77,
+        "status": "CHART",
+        "free": 108,
+        "active": 108,
+        "flats": 363,
+        "vanished": 356,
+        "work": 2928251
+      },
+      "compact": {
+        "status": "UNKNOWN",
+        "work": 1999827,
+        "stats": {
+          "nodes": 15,
+          "units": 14,
+          "hall": 0,
+          "splits": 0,
+          "extracted": 77,
+          "rootRank": 77,
+          "preSplitRank": 91,
+          "maxBranchRank": 91
+        }
+      },
+      "geometry": {
+        "status": "UNKNOWN",
+        "work": 1999787,
+        "first": "UNKNOWN",
+        "firstWork": 999978
+      }
+    },
+    {
+      "bits": 8,
+      "N": "169",
+      "factors": [
+        13,
+        13
+      ],
+      "trial": 1,
+      "n": 185,
+      "m": 719,
+      "chart": {
+        "extracted": 77,
+        "affineRank": 77,
+        "status": "CHART",
+        "free": 108,
+        "active": 108,
+        "flats": 363,
+        "vanished": 356,
+        "work": 2928251
+      },
+      "compact": {
+        "status": "UNKNOWN",
+        "work": 1999827,
+        "stats": {
+          "nodes": 15,
+          "units": 14,
+          "hall": 0,
+          "splits": 0,
+          "extracted": 77,
+          "rootRank": 77,
+          "preSplitRank": 91,
+          "maxBranchRank": 91
+        }
+      },
+      "geometry": {
+        "status": "UNKNOWN",
+        "work": 1999787,
+        "first": "UNKNOWN",
+        "firstWork": 999978
+      }
+    },
+    {
+      "bits": 12,
+      "N": "2773",
+      "factors": [
+        59,
+        47
+      ],
+      "trial": 0,
+      "n": 409,
+      "m": 1605,
+      "chart": {
+        "extracted": 163,
+        "affineRank": 163,
+        "status": "CHART",
+        "free": 246,
+        "active": 246,
+        "flats": 855,
+        "vanished": 750,
+        "work": 19186661
+      },
+      "compact": {
+        "status": "UNKNOWN",
+        "work": 1999869,
+        "stats": {
+          "nodes": 9,
+          "units": 8,
+          "hall": 0,
+          "splits": 0,
+          "extracted": 163,
+          "rootRank": 163,
+          "preSplitRank": 170,
+          "maxBranchRank": 170
+        }
+      },
+      "geometry": {
+        "status": "UNKNOWN",
+        "work": 1999917,
+        "first": "UNKNOWN",
+        "firstWork": 999789
+      }
+    },
+    {
+      "bits": 12,
+      "N": "3233",
+      "factors": [
+        53,
+        61
+      ],
+      "trial": 1,
+      "n": 409,
+      "m": 1605,
+      "chart": {
+        "extracted": 163,
+        "affineRank": 163,
+        "status": "CHART",
+        "free": 246,
+        "active": 246,
+        "flats": 855,
+        "vanished": 750,
+        "work": 19184181
+      },
+      "compact": {
+        "status": "UNKNOWN",
+        "work": 1999869,
+        "stats": {
+          "nodes": 9,
+          "units": 8,
+          "hall": 0,
+          "splits": 0,
+          "extracted": 163,
+          "rootRank": 163,
+          "preSplitRank": 170,
+          "maxBranchRank": 170
+        }
+      },
+      "geometry": {
+        "status": "UNKNOWN",
+        "work": 1999917,
+        "first": "UNKNOWN",
+        "firstWork": 999789
+      }
+    },
+    {
+      "bits": 16,
+      "N": "43811",
+      "factors": [
+        227,
+        193
+      ],
+      "trial": 0,
+      "n": 721,
+      "m": 2843,
+      "chart": {
+        "extracted": 281,
+        "affineRank": 281,
+        "status": "UNKNOWN",
+        "work": 39999753
+      },
+      "compact": {
+        "status": "UNKNOWN",
+        "work": 1999938,
+        "stats": {
+          "nodes": 4,
+          "units": 3,
+          "hall": 0,
+          "splits": 0,
+          "extracted": 281,
+          "rootRank": 281,
+          "preSplitRank": 284,
+          "maxBranchRank": 284
+        }
+      },
+      "geometry": {
+        "status": "UNKNOWN",
+        "work": 1999234,
+        "first": "UNKNOWN",
+        "firstWork": 999795
+      }
+    },
+    {
+      "bits": 16,
+      "N": "43357",
+      "factors": [
+        227,
+        191
+      ],
+      "trial": 1,
+      "n": 721,
+      "m": 2843,
+      "chart": {
+        "extracted": 281,
+        "affineRank": 281,
+        "status": "UNKNOWN",
+        "work": 39996764
+      },
+      "compact": {
+        "status": "UNKNOWN",
+        "work": 1999938,
+        "stats": {
+          "nodes": 4,
+          "units": 3,
+          "hall": 0,
+          "splits": 0,
+          "extracted": 281,
+          "rootRank": 281,
+          "preSplitRank": 284,
+          "maxBranchRank": 284
+        }
+      },
+      "geometry": {
+        "status": "UNKNOWN",
+        "work": 1999234,
+        "first": "UNKNOWN",
+        "firstWork": 999795
+      }
+    },
+    {
+      "bits": 20,
+      "N": "891581",
+      "factors": [
+        907,
+        983
+      ],
+      "trial": 0,
+      "n": 1121,
+      "m": 4433,
+      "chart": {
+        "extracted": 431,
+        "affineRank": 431,
+        "status": "UNKNOWN",
+        "work": 39998998
+      },
+      "compact": {
+        "status": "UNKNOWN",
+        "work": 1998763,
+        "stats": {
+          "nodes": 2,
+          "units": 1,
+          "hall": 0,
+          "splits": 0,
+          "extracted": 431,
+          "rootRank": 431,
+          "preSplitRank": 431,
+          "maxBranchRank": 431
+        }
+      },
+      "geometry": {
+        "status": "UNKNOWN",
+        "work": 1999479,
+        "first": "UNKNOWN",
+        "firstWork": 999850
+      }
+    },
+    {
+      "bits": 20,
+      "N": "692831",
+      "factors": [
+        727,
+        953
+      ],
+      "trial": 1,
+      "n": 1121,
+      "m": 4433,
+      "chart": {
+        "extracted": 431,
+        "affineRank": 431,
+        "status": "UNKNOWN",
+        "work": 39998998
+      },
+      "compact": {
+        "status": "UNKNOWN",
+        "work": 1998763,
+        "stats": {
+          "nodes": 2,
+          "units": 1,
+          "hall": 0,
+          "splits": 0,
+          "extracted": 431,
+          "rootRank": 431,
+          "preSplitRank": 431,
+          "maxBranchRank": 431
+        }
+      },
+      "geometry": {
+        "status": "UNKNOWN",
+        "work": 1999479,
+        "first": "UNKNOWN",
+        "firstWork": 999850
+      }
+    },
+    {
+      "bits": 24,
+      "N": "9390947",
+      "factors": [
+        3163,
+        2969
+      ],
+      "trial": 0,
+      "n": 1609,
+      "m": 6375,
+      "chart": {
+        "extracted": 613,
+        "affineRank": 613,
+        "status": "UNKNOWN",
+        "work": 39998978
+      },
+      "compact": {
+        "status": "UNKNOWN",
+        "work": 1998876,
+        "stats": {
+          "nodes": 1,
+          "units": 0,
+          "hall": 0,
+          "splits": 0,
+          "extracted": 613
+        }
+      },
+      "geometry": {
+        "status": "UNKNOWN",
+        "work": 1998956,
+        "first": "UNKNOWN",
+        "firstWork": 998366
+      }
+    },
+    {
+      "bits": 24,
+      "N": "12637567",
+      "factors": [
+        3643,
+        3469
+      ],
+      "trial": 1,
+      "n": 1609,
+      "m": 6375,
+      "chart": {
+        "extracted": 613,
+        "affineRank": 613,
+        "status": "UNKNOWN",
+        "work": 39998978
+      },
+      "compact": {
+        "status": "UNKNOWN",
+        "work": 1998876,
+        "stats": {
+          "nodes": 1,
+          "units": 0,
+          "hall": 0,
+          "splits": 0,
+          "extracted": 613
+        }
+      },
+      "geometry": {
+        "status": "UNKNOWN",
+        "work": 1998956,
+        "first": "UNKNOWN",
+        "firstWork": 998366
+      }
+    },
+    {
+      "bits": 32,
+      "N": "2438779747",
+      "factors": [
+        52313,
+        46619
+      ],
+      "trial": 0,
+      "n": 2849,
+      "m": 11315,
+      "chart": {
+        "extracted": 1073,
+        "affineRank": 1073,
+        "status": "UNKNOWN",
+        "work": 39998537
+      },
+      "compact": {
+        "status": "UNKNOWN",
+        "work": 1998902,
+        "stats": null
+      },
+      "geometry": {
+        "status": "UNKNOWN",
+        "work": 1996564,
+        "first": "UNKNOWN",
+        "firstWork": 998282
+      }
+    },
+    {
+      "bits": 32,
+      "N": "2997895471",
+      "factors": [
+        53887,
+        55633
+      ],
+      "trial": 1,
+      "n": 2849,
+      "m": 11315,
+      "chart": {
+        "extracted": 1073,
+        "affineRank": 1073,
+        "status": "UNKNOWN",
+        "work": 39998537
+      },
+      "compact": {
+        "status": "UNKNOWN",
+        "work": 1998902,
+        "stats": null
+      },
+      "geometry": {
+        "status": "UNKNOWN",
+        "work": 1996564,
+        "first": "UNKNOWN",
+        "firstWork": 998282
+      }
+    },
+    {
+      "bits": 40,
+      "N": "760479445469",
+      "factors": [
+        894527,
+        850147
+      ],
+      "trial": 0,
+      "n": 4441,
+      "m": 17663,
+      "chart": {
+        "extracted": 1661,
+        "affineRank": 1661,
+        "status": "UNKNOWN",
+        "work": 39999081
+      },
+      "compact": {
+        "status": "UNKNOWN",
+        "work": 1994182,
+        "stats": null
+      },
+      "geometry": {
+        "status": "UNKNOWN",
+        "work": 1998460,
+        "first": "UNKNOWN",
+        "firstWork": 999230
+      }
+    },
+    {
+      "bits": 40,
+      "N": "724348204039",
+      "factors": [
+        806977,
+        897607
+      ],
+      "trial": 1,
+      "n": 4441,
+      "m": 17663,
+      "chart": {
+        "extracted": 1661,
+        "affineRank": 1661,
+        "status": "UNKNOWN",
+        "work": 39999081
+      },
+      "compact": {
+        "status": "UNKNOWN",
+        "work": 1994182,
+        "stats": null
+      },
+      "geometry": {
+        "status": "UNKNOWN",
+        "work": 1998460,
+        "first": "UNKNOWN",
+        "firstWork": 999230
+      }
+    }
+  ]
+}

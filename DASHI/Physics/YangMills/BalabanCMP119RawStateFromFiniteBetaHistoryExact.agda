@@ -51,6 +51,8 @@ record CMP119RawObjectsOverHistory
     (Density Background Fluctuation
       Action WilsonTerm SmallFieldTerm RTerm BoundaryTerm Vacuum : Set) : Set₁ where
   field
+    -- Retained input metadata for old callers. The selected history owns
+    -- the actual terminal index. Literal source reuse must compare these.
     terminalScale : Nat
 
     effectiveDensity : Nat → Density
@@ -96,7 +98,7 @@ rawStateFromFiniteBetaHistory :
     Density Background Fluctuation
     Action WilsonTerm SmallFieldTerm RTerm BoundaryTerm Vacuum
 rawStateFromFiniteBetaHistory {history = history} objects = record
-  { Raw.CMP119SourceNativeRawState.terminalScale = terminalScale objects
+  { Raw.CMP119SourceNativeRawState.terminalScale = History.terminalScale history
   ; Raw.CMP119SourceNativeRawState.effectiveDensity = effectiveDensity objects
   ; Raw.CMP119SourceNativeRawState.backgroundField = backgroundField objects
   ; Raw.CMP119SourceNativeRawState.fluctuationFields = fluctuationFields objects
@@ -111,6 +113,19 @@ rawStateFromFiniteBetaHistory {history = history} objects = record
   ; Raw.CMP119SourceNativeRawState.wilsonCoefficient = wilsonCoefficient objects
   ; Raw.CMP119SourceNativeRawState.equation223 = equation223 objects
   }
+
+terminalScaleIsFiniteHistoryTerminal :
+  ∀ {trajectory Mode Atom betaData history
+      Density Background Fluctuation
+      Action WilsonTerm SmallFieldTerm RTerm BoundaryTerm Vacuum}
+    (objects : CMP119RawObjectsOverHistory
+      {trajectory = trajectory} {Mode = Mode} {Atom = Atom}
+      {betaData = betaData} history
+      Density Background Fluctuation
+      Action WilsonTerm SmallFieldTerm RTerm BoundaryTerm Vacuum) →
+  Raw.terminalScale (rawStateFromFiniteBetaHistory objects)
+  ≡ History.terminalScale history
+terminalScaleIsFiniteHistoryTerminal objects = refl
 
 runningCouplingIsFiniteHistoryCoupling :
   ∀ {trajectory : Flow.SourceNormalizedCouplingTrajectory}

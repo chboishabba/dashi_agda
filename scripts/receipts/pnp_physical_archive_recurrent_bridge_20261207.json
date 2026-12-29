@@ -1,0 +1,80 @@
+{
+  "source": "5d68645f2a5663769a2f7b8c8fdc5aa3906d6832",
+  "method": "local V8 original archive symbolic transition generator and indexed resident execution",
+  "q": "-1",
+  "h": 3,
+  "t": 3305005646,
+  "cursor": 2,
+  "extent": 67229,
+  "dispatch": 3275034,
+  "lookups": 10359133,
+  "skips": 3301730612,
+  "shifts": 2,
+  "work": {
+    "cellReads": 47949950,
+    "cellWrites": 1299412,
+    "indexUpdates": 2598824,
+    "blockTests": 26591964,
+    "symbolTests": 61540217,
+    "cacheHits": 0,
+    "blockSkips": 25595394,
+    "skippedCells": 3261216003
+  },
+  "mode": "success",
+  "reads": [
+    {
+      "h": 1,
+      "t": 57,
+      "cursor": 2,
+      "view": [
+        "D:W/H",
+        "D:W/0",
+        "D:W/e",
+        "D:W/e",
+        "D:W/old",
+        "D:W/c:o",
+        "D:W/c:e",
+        "D:W/end"
+      ]
+    },
+    {
+      "h": 2,
+      "t": 1653267493,
+      "cursor": 2,
+      "view": [
+        "D:W/H",
+        "D:W/1",
+        "D:W/e",
+        "D:W/e",
+        "D:W/old",
+        "D:W/c:o",
+        "D:W/c:e",
+        "D:W/end"
+      ]
+    },
+    {
+      "h": 3,
+      "t": 3305005645,
+      "cursor": 2,
+      "view": [
+        "D:W/full",
+        "D:W/0",
+        "D:W/e",
+        "D:W/e",
+        "D:W/old",
+        "D:W/c:o",
+        "D:W/c:e",
+        "D:W/end"
+      ]
+    }
+  ],
+  "fixture": {
+    "n": 1,
+    "s": 0,
+    "word": [
+      0,
+      1
+    ],
+    "synthetic": true
+  }
+}

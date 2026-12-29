@@ -1,0 +1,178 @@
+[
+  {
+    "node": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "holonomy": "-11/24",
+    "curvature_weight": "15/32",
+    "direct": "-25/128"
+  },
+  {
+    "node": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "holonomy": "31/210",
+    "curvature_weight": "46/105",
+    "direct": "-23/126"
+  },
+  {
+    "node": [
+      0,
+      0,
+      1,
+      0
+    ],
+    "holonomy": "31/210",
+    "curvature_weight": "46/105",
+    "direct": "-23/126"
+  },
+  {
+    "node": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "holonomy": "1/12",
+    "curvature_weight": "5/12",
+    "direct": "-25/144"
+  },
+  {
+    "node": [
+      0,
+      1,
+      0,
+      0
+    ],
+    "holonomy": "7543/3675",
+    "curvature_weight": "839/1680",
+    "direct": "-839/4032"
+  },
+  {
+    "node": [
+      0,
+      1,
+      0,
+      1
+    ],
+    "holonomy": "8/9",
+    "curvature_weight": "15/32",
+    "direct": "-25/128"
+  },
+  {
+    "node": [
+      0,
+      1,
+      1,
+      0
+    ],
+    "holonomy": "8/9",
+    "curvature_weight": "15/32",
+    "direct": "-25/128"
+  },
+  {
+    "node": [
+      0,
+      1,
+      1,
+      1
+    ],
+    "holonomy": "17/25",
+    "curvature_weight": "107/240",
+    "direct": "-107/576"
+  },
+  {
+    "node": [
+      1,
+      0,
+      0,
+      0
+    ],
+    "holonomy": "31/210",
+    "curvature_weight": "839/1680",
+    "direct": "-839/4032"
+  },
+  {
+    "node": [
+      1,
+      0,
+      0,
+      1
+    ],
+    "holonomy": "1/12",
+    "curvature_weight": "15/32",
+    "direct": "-25/128"
+  },
+  {
+    "node": [
+      1,
+      0,
+      1,
+      0
+    ],
+    "holonomy": "1/12",
+    "curvature_weight": "15/32",
+    "direct": "-25/128"
+  },
+  {
+    "node": [
+      1,
+      0,
+      1,
+      1
+    ],
+    "holonomy": "1/30",
+    "curvature_weight": "107/240",
+    "direct": "-107/576"
+  },
+  {
+    "node": [
+      1,
+      1,
+      0,
+      0
+    ],
+    "holonomy": "8/9",
+    "curvature_weight": "25/48",
+    "direct": "-125/576"
+  },
+  {
+    "node": [
+      1,
+      1,
+      0,
+      1
+    ],
+    "holonomy": "17/25",
+    "curvature_weight": "59/120",
+    "direct": "-59/288"
+  },
+  {
+    "node": [
+      1,
+      1,
+      1,
+      0
+    ],
+    "holonomy": "17/25",
+    "curvature_weight": "59/120",
+    "direct": "-59/288"
+  },
+  {
+    "node": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "holonomy": "5/8",
+    "curvature_weight": "15/32",
+    "direct": "-25/128"
+  }
+]

@@ -14,7 +14,7 @@ open import Agda.Builtin.Equality using (_≡_; refl)
 open import Agda.Builtin.Nat using (Nat; zero; suc)
 open import Data.Empty using (⊥; ⊥-elim)
 open import Data.Sum using (_⊎_; inj₁; inj₂)
-open import Relation.Binary.PropositionalEquality using (cong)
+open import Relation.Binary.PropositionalEquality using (cong; sym; trans)
 
 record BinarySelfReduction : Set₁ where
   field
@@ -65,6 +65,9 @@ record ExactDecisionOracle
 
 open ExactDecisionOracle public
 
+falseNotTrue : false ≡ true → ⊥
+falseNotTrue ()
+
 falseDecisionExcludesSatisfiable :
   ∀ {reduction : BinarySelfReduction}
     (oracle : ExactDecisionOracle reduction)
@@ -74,8 +77,8 @@ falseDecisionExcludesSatisfiable :
   SatisfiableAt reduction node →
   ⊥
 falseDecisionExcludesSatisfiable oracle node decidedFalse satisfiable
-    with complete oracle node satisfiable
-... | ()
+  = falseNotTrue
+      (trans (sym decidedFalse) (complete oracle node satisfiable))
 
 record SearchResult
     (reduction : BinarySelfReduction)
@@ -101,37 +104,42 @@ recoverWitness reduction oracle {zero} node satisfiable = record
   ; exactQueryCount = refl
   }
 recoverWitness reduction oracle {suc remaining} node satisfiable
-    with decide oracle (chooseFalse reduction node)
-... | true =
-  let recursive =
-        recoverWitness reduction oracle
-          (chooseFalse reduction node)
-          (sound oracle (chooseFalse reduction node) refl)
-  in record
-      { solution =
-          liftFalseSolution reduction node (solution recursive)
-      ; decisionQueries = suc (decisionQueries recursive)
-      ; exactQueryCount = cong suc (exactQueryCount recursive)
-      }
-... | false with satisfiableSplits reduction node satisfiable
-...   | inj₁ falseSat =
-  ⊥-elim
-    (falseDecisionExcludesSatisfiable
-      oracle
-      (chooseFalse reduction node)
-      refl
-      falseSat)
-...   | inj₂ trueSat =
-  let recursive =
-        recoverWitness reduction oracle
-          (chooseTrue reduction node)
-          trueSat
-  in record
-      { solution =
-          liftTrueSolution reduction node (solution recursive)
-      ; decisionQueries = suc (decisionQueries recursive)
-      ; exactQueryCount = cong suc (exactQueryCount recursive)
-      }
+  = byDecision (decide oracle (chooseFalse reduction node)) refl
+  where
+  byDecision :
+    (decision : Bool) →
+    decide oracle (chooseFalse reduction node) ≡ decision →
+    SearchResult reduction (suc remaining) node
+  byDecision true decisionEq =
+    let recursive =
+          recoverWitness reduction oracle
+            (chooseFalse reduction node)
+            (sound oracle (chooseFalse reduction node) decisionEq)
+    in record
+        { solution =
+            liftFalseSolution reduction node (solution recursive)
+        ; decisionQueries = suc (decisionQueries recursive)
+        ; exactQueryCount = cong suc (exactQueryCount recursive)
+        }
+  byDecision false decisionEq with satisfiableSplits reduction node satisfiable
+  ... | inj₁ falseSat =
+    ⊥-elim
+      (falseDecisionExcludesSatisfiable
+        oracle
+        (chooseFalse reduction node)
+        decisionEq
+        falseSat)
+  ... | inj₂ trueSat =
+    let recursive =
+          recoverWitness reduction oracle
+            (chooseTrue reduction node)
+            trueSat
+    in record
+        { solution =
+            liftTrueSolution reduction node (solution recursive)
+        ; decisionQueries = suc (decisionQueries recursive)
+        ; exactQueryCount = cong suc (exactQueryCount recursive)
+        }
 
 record SATDecisionSearchBoundary : Set where
   constructor sat-decision-search-boundary

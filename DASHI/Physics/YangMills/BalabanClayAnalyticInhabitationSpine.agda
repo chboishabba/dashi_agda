@@ -58,6 +58,9 @@ import DASHI.Physics.YangMills.BalabanOneStepAllScaleAnalyticInhabitation
 import DASHI.Physics.YangMills.BalabanThermodynamicContinuumOSAnalyticInhabitation
 import DASHI.Physics.YangMills.BalabanUniformPhysicalMassGapAnalyticInhabitation
 import DASHI.Physics.YangMills.BalabanUnconditionalSolutionCertificate
+import DASHI.Physics.YangMills.YMClayOriginalWilsonLiteralSupportProducerExact
+import DASHI.Physics.YangMills.BalabanSu3SingleBlockWeakCouplingActivityExact
+import DASHI.Physics.YangMills.YMClaySU3CenterSectorSplitExact as YMClaySU3CenterSectorSplitExact
 
 ------------------------------------------------------------------------
 -- One fail-closed status ledger for the complete mathematical cutset.
@@ -291,6 +294,33 @@ finiteTraceKoteckyPreissBoundLevel = machineChecked
 physicalPolymerTraceEncodingLevel : ProofLevel
 physicalPolymerTraceEncodingLevel = conditional
 
+literalWilsonSupportProducerLevel : ProofLevel
+literalWilsonSupportProducerLevel = machineChecked
+
+literalWilsonSupportCoverageLevel : ProofLevel
+literalWilsonSupportCoverageLevel = machineChecked
+
+literalWilsonSupportDepthBoundLevel : ProofLevel
+literalWilsonSupportDepthBoundLevel = machineChecked
+
+singleBlockWeakCouplingActivityLevel : ProofLevel
+singleBlockWeakCouplingActivityLevel =
+  BalabanSu3SingleBlockWeakCouplingActivityExact.singleBlockActivityProofLevel
+
+singleBlockLocalChartLevel : ProofLevel
+singleBlockLocalChartLevel =
+  BalabanSu3SingleBlockWeakCouplingActivityExact.singleBlockUsesLocalChartLevel
+
+singleBlockGaussianCompletionLevel : ProofLevel
+singleBlockGaussianCompletionLevel =
+  BalabanSu3SingleBlockWeakCouplingActivityExact.singleBlockUsesGaussianCompletionLevel
+
+singleBlockPeierlsBranchLevel : ProofLevel
+singleBlockPeierlsBranchLevel =
+  BalabanSu3SingleBlockWeakCouplingActivityExact.singleBlockUsesPeierlsBranchLevel
+
+
+
 physicalKoteckyPreissGeometricSumLevel : ProofLevel
 physicalKoteckyPreissGeometricSumLevel = conditional
 
@@ -410,3 +440,163 @@ unconditionalSolutionInhabitationLevel = conjectural
 -- `UnconditionalYangMillsSolution` value has actually been constructed.
 clayYangMillsSubmissionPromoted : Bool
 clayYangMillsSubmissionPromoted = false
+
+------------------------------------------------------------------------
+-- SU(3) discrete centre fibre / sector-local Wilson boundary.
+------------------------------------------------------------------------
+
+centerSectorCarrierLevel : ProofLevel
+centerSectorCarrierLevel =
+  YMClaySU3CenterSectorSplitExact.centerSectorCarrierLevel
+
+centerSectorGroupLawLevel : ProofLevel
+centerSectorGroupLawLevel =
+  YMClaySU3CenterSectorSplitExact.centerSectorGroupLawLevel
+
+centerSectorLocalChartArchitectureLevel : ProofLevel
+centerSectorLocalChartArchitectureLevel =
+  YMClaySU3CenterSectorSplitExact.centerSectorLocalChartArchitectureLevel
+
+centerSectorLiteralEmbeddingLevel : ProofLevel
+centerSectorLiteralEmbeddingLevel =
+  YMClaySU3CenterSectorSplitExact.centerSectorLiteralEmbeddingLevel
+
+centerSectorWilsonSumLevel : ProofLevel
+centerSectorWilsonSumLevel =
+  YMClaySU3CenterSectorSplitExact.centerSectorWilsonSumLevel
+
+centerSectorWilsonKPBoundLevel : ProofLevel
+centerSectorWilsonKPBoundLevel =
+  YMClaySU3CenterSectorSplitExact.centerSectorWilsonKPBoundLevel
+
+import DASHI.Physics.YangMills.YMClaySU3GellMann136BindingExact
+import DASHI.Physics.YangMills.BalabanSu3SingleBlockPhase2AClosureExact as Phase2A
+import DASHI.Physics.YangMills.BalabanSu3MultiScaleRGInductionExact as Phase2B
+import DASHI.Physics.YangMills.YMClayD1VolumeUniformPolymerFactorizationExact as D1
+
+
+------------------------------------------------------------------------
+-- Unified Phase 2A composition owner.
+------------------------------------------------------------------------
+
+singleBlockPhase2ACompositionLevel : ProofLevel
+singleBlockPhase2ACompositionLevel =
+  Phase2A.finitePhase2ACompositionLevel
+
+singleBlockPhase2AFiniteCentreLevel : ProofLevel
+singleBlockPhase2AFiniteCentreLevel =
+  Phase2A.finiteCentreSectorAlgebraLevel
+
+singleBlockPhase2AFiniteGellMannLevel : ProofLevel
+singleBlockPhase2AFiniteGellMannLevel =
+  Phase2A.finiteGellMannSupportLevel
+
+singleBlockPhase2AFinite136Level : ProofLevel
+singleBlockPhase2AFinite136Level =
+  Phase2A.finite136MultiplicityLevel
+
+singleBlockPhase2ALiteralGateLevel : ProofLevel
+singleBlockPhase2ALiteralGateLevel =
+  Phase2A.literalMatrixTheoryLevel
+
+
+------------------------------------------------------------------------
+-- Unified Phase 2B finite scale induction owner.
+------------------------------------------------------------------------
+
+finiteDyadicRGInductionLevel : ProofLevel
+finiteDyadicRGInductionLevel =
+  Phase2B.finiteDyadicRGInductionLevel
+
+phase2BPhysicalBetaRemainderLevel : ProofLevel
+phase2BPhysicalBetaRemainderLevel =
+  Phase2B.physicalBetaRemainderLevel
+
+phase2BUniformActivityLevel : ProofLevel
+phase2BUniformActivityLevel =
+  Phase2B.allScaleUniformActivityLevel
+
+phase2BInfraredContinuationLevel : ProofLevel
+phase2BInfraredContinuationLevel =
+  Phase2B.infraredContinuationLevel
+
+
+------------------------------------------------------------------------
+-- D1 retained-residual factorization owner.
+------------------------------------------------------------------------
+
+d1FiniteFactorizationLevel : ProofLevel
+d1FiniteFactorizationLevel = D1.d1FiniteFactorizationLevel
+
+d1LiteralWilsonIndependenceLevel : ProofLevel
+d1LiteralWilsonIndependenceLevel = D1.d1LiteralWilsonIndependenceLevel
+
+d1VolumeUniformKPLevel : ProofLevel
+d1VolumeUniformKPLevel = D1.d1VolumeUniformKPLevel
+
+d1AllScaleCompositionLevel : ProofLevel
+d1AllScaleCompositionLevel = D1.d1AllScaleCompositionLevel
+
+
+------------------------------------------------------------------------
+-- E1 / D1 / D2 / N1 same-object continuation owner.
+------------------------------------------------------------------------
+
+import DASHI.Physics.YangMills.YMClayE1D1D2N1ContinuationExact as E1D1D2N1
+
+e1D1D2N1SameObjectAssemblyLevel : ProofLevel
+e1D1D2N1SameObjectAssemblyLevel =
+  E1D1D2N1.e1D1D2N1SameObjectAssemblyLevel
+
+e1OriginalFiniteSourceLevel : ProofLevel
+e1OriginalFiniteSourceLevel =
+  E1D1D2N1.e1OriginalFiniteSourceLevel
+
+e1PhysicalContinuumLimitLevel : ProofLevel
+e1PhysicalContinuumLimitLevel =
+  E1D1D2N1.e1PhysicalContinuumLimitLevel
+
+d1FiniteRetainedResidualLevel : ProofLevel
+d1FiniteRetainedResidualLevel =
+  E1D1D2N1.d1FiniteRetainedResidualLevel
+
+d1PhysicalFullWilsonClusteringLevel : ProofLevel
+d1PhysicalFullWilsonClusteringLevel =
+  E1D1D2N1.d1PhysicalFullWilsonClusteringLevel
+
+d2SameE1HamiltonianAssemblyLevel : ProofLevel
+d2SameE1HamiltonianAssemblyLevel =
+  E1D1D2N1.d2SameE1HamiltonianAssemblyLevel
+
+d2PhysicalSpectralExclusionLevel : ProofLevel
+d2PhysicalSpectralExclusionLevel =
+  E1D1D2N1.d2PhysicalSpectralExclusionLevel
+
+n1SameE1ObservableAssemblyLevel : ProofLevel
+n1SameE1ObservableAssemblyLevel =
+  E1D1D2N1.n1SameE1ObservableAssemblyLevel
+
+n1PhysicalNoncollapseLevel : ProofLevel
+n1PhysicalNoncollapseLevel =
+  E1D1D2N1.n1PhysicalNoncollapseLevel
+
+------------------------------------------------------------------------
+-- The spine keeps the global promotion flag false.
+------------------------------------------------------------------------
+
+clayYangMillsSubmissionPromotedAfterE1D1D2N1 : Bool
+clayYangMillsSubmissionPromotedAfterE1D1D2N1 = false
+
+
+e1SelectedConvergenceCompilerLevel : ProofLevel
+e1SelectedConvergenceCompilerLevel =
+  E1D1D2N1.e1SelectedConvergenceCompilerLevel
+
+
+e1D1D2N1PhysicalCompilerLevel : ProofLevel
+e1D1D2N1PhysicalCompilerLevel =
+  E1D1D2N1.e1D1D2N1PhysicalCompilerLevel
+
+e1D1D2N1PhysicalPaymentLevel : ProofLevel
+e1D1D2N1PhysicalPaymentLevel =
+  E1D1D2N1.e1D1D2N1PhysicalPaymentLevel

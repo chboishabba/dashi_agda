@@ -1,0 +1,138 @@
+{
+  "status": "PASS",
+  "routes": {
+    "original": 391,
+    "factor": 229,
+    "coface-empty": 116
+  },
+  "small": {
+    "trials": 720,
+    "points": 12736,
+    "exact": 498,
+    "interval": 222,
+    "witnesses": 418,
+    "empty": 166
+  },
+  "matched": [
+    {
+      "n": 12,
+      "old": "WITNESS",
+      "adaptive": "WITNESS",
+      "oldExpanded": 56,
+      "newExpanded": 56,
+      "oldLo": "3",
+      "newLo": "3",
+      "oldHi": "3",
+      "newHi": "3",
+      "preprocessRankCalls": 54,
+      "preprocessNormalReads": 2941
+    },
+    {
+      "n": 20,
+      "old": "EMPTY",
+      "adaptive": "EMPTY",
+      "oldExpanded": 124,
+      "newExpanded": 124,
+      "oldLo": "0",
+      "newLo": "0",
+      "oldHi": "0",
+      "newHi": "0",
+      "preprocessRankCalls": 85,
+      "preprocessNormalReads": 9328
+    },
+    {
+      "n": 32,
+      "old": "WITNESS",
+      "adaptive": "WITNESS",
+      "oldExpanded": 128,
+      "newExpanded": 128,
+      "oldLo": "6",
+      "newLo": "6",
+      "oldHi": "813694982",
+      "newHi": "813694982",
+      "preprocessRankCalls": 138,
+      "preprocessNormalReads": 23320
+    },
+    {
+      "n": 48,
+      "old": "UNKNOWN",
+      "adaptive": "UNKNOWN",
+      "oldExpanded": 128,
+      "newExpanded": 128,
+      "oldLo": "0",
+      "newLo": "0",
+      "oldHi": "158398528094208",
+      "newHi": "158398528094208",
+      "preprocessRankCalls": 205,
+      "preprocessNormalReads": 53615
+    },
+    {
+      "n": 72,
+      "old": "UNKNOWN",
+      "adaptive": "UNKNOWN",
+      "oldExpanded": 128,
+      "newExpanded": 128,
+      "oldLo": "0",
+      "newLo": "0",
+      "oldHi": "2990678383087600009216",
+      "newHi": "2990678383087600009216",
+      "preprocessRankCalls": 307,
+      "preprocessNormalReads": 121265
+    },
+    {
+      "n": 96,
+      "old": "UNKNOWN",
+      "adaptive": "UNKNOWN",
+      "oldExpanded": 128,
+      "newExpanded": 128,
+      "oldLo": "0",
+      "newLo": "0",
+      "oldHi": "49478915945187542870964305920",
+      "newHi": "49478915945187542870964305920",
+      "preprocessRankCalls": 410,
+      "preprocessNormalReads": 216420
+    }
+  ],
+  "dense": [
+    {
+      "n": 8,
+      "route": "factor",
+      "expanded": 2,
+      "cacheHits": 3,
+      "lo": "81",
+      "hi": "81"
+    },
+    {
+      "n": 16,
+      "route": "factor",
+      "expanded": 2,
+      "cacheHits": 7,
+      "lo": "6561",
+      "hi": "6561"
+    },
+    {
+      "n": 32,
+      "route": "factor",
+      "expanded": 2,
+      "cacheHits": 15,
+      "lo": "43046721",
+      "hi": "43046721"
+    },
+    {
+      "n": 64,
+      "route": "factor",
+      "expanded": 2,
+      "cacheHits": 31,
+      "lo": "1853020188851841",
+      "hi": "1853020188851841"
+    },
+    {
+      "n": 128,
+      "route": "factor",
+      "expanded": 2,
+      "cacheHits": 63,
+      "lo": "3433683820292512484657849089281",
+      "hi": "3433683820292512484657849089281"
+    }
+  ]
+}

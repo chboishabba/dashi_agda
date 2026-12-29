@@ -1,0 +1,71 @@
+@startuml
+title CSK10 source weld: what is proved and what must still be identified
+skinparam shadowing false
+skinparam defaultFontName sans-serif
+skinparam componentStyle rectangle
+skinparam backgroundColor transparent
+
+skinparam component {
+  BackgroundColor #F1F1F1
+  BorderColor #555555
+}
+skinparam rectangle {
+  BackgroundColor #F1F1F1
+  BorderColor #555555
+}
+
+component "P33 selected Wilson owner\nH >= alpha B\nC = cross-charge" as p33 #E8F4E8
+component "CSK10 marked object\nD = M + epsilon\nE = complete response" as csk #E6F2FF
+component "Typed span replacement\nstate + mark basis\ncoefficients + response functional" as typed #E6F2FF
+component "Uniform typed producer\ncommon deltaG\npaid R = move + norm + o(1)" as producer #E6F2FF
+component "moving witness\nR = r_move + r_norm + r_asym" as move #FFF2CC
+component "same-witness middle\nD, E, deltaG, R\nCSK10BidiIntermediate" as middle #DDEBFF
+component "GB1 slow receiver\nE <= (rate + R) D" as gb1 #F1F1F1
+rectangle "Gate A\nD <= B\ntransport source Hessian to literal D" as a #FDE2E2
+rectangle "Gate B\nE = actual CSK10 response\nnot a surrogate Hessian" as b #FDE2E2
+rectangle "Gate C\nC / D identification\nspillover paid relative to D" as c #FDE2E2
+rectangle "Gate D\nR paid on the same D\nwith moving marks retained" as d #FDE2E2
+component "Contradiction\nif deltaG > rate + R" as done #E8F4E8
+
+p33 --> a : proved source floor
+a --> middle : conditional transport
+p33 --> c : source charge budget
+c --> middle : conditional normalization link
+csk --> typed : actual score object
+typed --> b : typed equality required
+b --> middle : same-object equality
+producer --> middle : toBidiIntermediateFamily
+move --> d : residual terms
+d --> middle : same-D budget
+middle --> gb1 : same witness
+gb1 --> done : strict threshold
+
+note right of p33
+  The source owner supplies
+  B, H, and C as distinct terms.
+  Its H >= alpha B proof does
+  not mention CSK10 D.
+end note
+
+note right of csk
+  D=M+epsilon is exact only
+  after the marked normalization
+  is identified with the source
+  family at the selected witness.
+end note
+
+note right of typed
+  The old sibling surface used
+  bare fields of type Prop.
+  They were not proof-bearing
+  or tied to the response.
+end note
+
+note bottom of done
+  This is a proof compiler, not a physical certificate.
+  The negative control fixes B,H,C while changing D, so
+  the four gates cannot be recovered by renaming or
+  rational simplification. The producer-to-middle arrow
+  is conditional until its physical family is inhabited.
+end note
+@enduml

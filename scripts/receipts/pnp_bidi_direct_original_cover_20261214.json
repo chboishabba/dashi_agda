@@ -1,0 +1,120 @@
+{
+  "sourceCommit": "c4e2c267c4a8b0be9a3123c56ee9758dc3b1773e",
+  "scope": "Full original 192x576 source, no owner-distance restriction, shared50M logical per source and <=12.5M per ordering. Prior carrier acquisition excluded. Classical complete exact-cover search if not capped, no uniform polynomial claim.",
+  "tests": {
+    "fixtures": 400,
+    "subsets": 152564,
+    "queries": 1200,
+    "caps": 1200,
+    "yes": 522,
+    "no": 678
+  },
+  "results": [
+    {
+      "seed": 369,
+      "attempts": [
+        {
+          "mode": "vote",
+          "seed": 369,
+          "status": "UNKNOWN",
+          "work": 12500000,
+          "nodes": 136993,
+          "branches": 136993,
+          "dead": 17004,
+          "units": 103004,
+          "maxRank": 57,
+          "retainedVotes": 0
+        },
+        {
+          "mode": "least",
+          "seed": 370,
+          "status": "UNKNOWN",
+          "work": 12500000,
+          "nodes": 133950,
+          "branches": 133950,
+          "dead": 16657,
+          "units": 100663,
+          "maxRank": 57,
+          "retainedVotes": 0
+        },
+        {
+          "mode": "random",
+          "seed": 369,
+          "status": "UNKNOWN",
+          "work": 12500000,
+          "nodes": 131881,
+          "branches": 131880,
+          "dead": 16172,
+          "units": 99545,
+          "maxRank": 57,
+          "retainedVotes": 0
+        },
+        {
+          "mode": "random",
+          "seed": 370,
+          "status": "UNKNOWN",
+          "work": 12500000,
+          "nodes": 132251,
+          "branches": 132251,
+          "dead": 16042,
+          "units": 100178,
+          "maxRank": 57,
+          "retainedVotes": 0
+        }
+      ]
+    },
+    {
+      "seed": 370,
+      "attempts": [
+        {
+          "mode": "vote",
+          "seed": 369,
+          "status": "UNKNOWN",
+          "work": 12500000,
+          "nodes": 135789,
+          "branches": 135788,
+          "dead": 17313,
+          "units": 101202,
+          "maxRank": 56,
+          "retainedVotes": 0
+        },
+        {
+          "mode": "least",
+          "seed": 370,
+          "status": "UNKNOWN",
+          "work": 12500000,
+          "nodes": 134428,
+          "branches": 134428,
+          "dead": 17488,
+          "units": 99506,
+          "maxRank": 59,
+          "retainedVotes": 0
+        },
+        {
+          "mode": "random",
+          "seed": 369,
+          "status": "UNKNOWN",
+          "work": 12500000,
+          "nodes": 130197,
+          "branches": 130197,
+          "dead": 15999,
+          "units": 98220,
+          "maxRank": 57,
+          "retainedVotes": 0
+        },
+        {
+          "mode": "random",
+          "seed": 370,
+          "status": "UNKNOWN",
+          "work": 12500000,
+          "nodes": 130675,
+          "branches": 130675,
+          "dead": 16464,
+          "units": 97785,
+          "maxRank": 56,
+          "retainedVotes": 0
+        }
+      ]
+    }
+  ]
+}

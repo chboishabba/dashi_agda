@@ -1,0 +1,562 @@
+{
+  "sourceRef": "ac05284b4d21024686a6ce475e9917b535b8c51e",
+  "scope": "standalone donor wideCampaign; NOT strict combined activation",
+  "opt": {
+    "seed": 371,
+    "extend": true,
+    "bankPeriod": 256,
+    "bankCap": 120000,
+    "pool": 18,
+    "retainAll": true
+  },
+  "added": {
+    "costedPull": true,
+    "costedPeriod": 128,
+    "costedCap": 15000
+  },
+  "cap": 2000000,
+  "base": {
+    "solved": 17,
+    "totalWork": 32054362,
+    "largest": [
+      61,
+      61,
+      60,
+      61,
+      62,
+      62,
+      61,
+      62
+    ],
+    "cases": [
+      {
+        "n": 24,
+        "d": 6,
+        "t": 0,
+        "status": "WITNESS",
+        "best": 8,
+        "work": 1802
+      },
+      {
+        "n": 24,
+        "d": 6,
+        "t": 1,
+        "status": "WITNESS",
+        "best": 8,
+        "work": 2885
+      },
+      {
+        "n": 24,
+        "d": 6,
+        "t": 2,
+        "status": "WITNESS",
+        "best": 8,
+        "work": 9346
+      },
+      {
+        "n": 24,
+        "d": 6,
+        "t": 3,
+        "status": "WITNESS",
+        "best": 8,
+        "work": 1696
+      },
+      {
+        "n": 24,
+        "d": 9,
+        "t": 0,
+        "status": "WITNESS",
+        "best": 8,
+        "work": 1721
+      },
+      {
+        "n": 24,
+        "d": 9,
+        "t": 1,
+        "status": "WITNESS",
+        "best": 8,
+        "work": 28023
+      },
+      {
+        "n": 24,
+        "d": 9,
+        "t": 2,
+        "status": "WITNESS",
+        "best": 8,
+        "work": 14387
+      },
+      {
+        "n": 24,
+        "d": 9,
+        "t": 3,
+        "status": "WITNESS",
+        "best": 8,
+        "work": 4241
+      },
+      {
+        "n": 48,
+        "d": 6,
+        "t": 0,
+        "status": "WITNESS",
+        "best": 16,
+        "work": 90769
+      },
+      {
+        "n": 48,
+        "d": 6,
+        "t": 1,
+        "status": "WITNESS",
+        "best": 16,
+        "work": 143624
+      },
+      {
+        "n": 48,
+        "d": 6,
+        "t": 2,
+        "status": "WITNESS",
+        "best": 16,
+        "work": 183846
+      },
+      {
+        "n": 48,
+        "d": 6,
+        "t": 3,
+        "status": "WITNESS",
+        "best": 16,
+        "work": 176229
+      },
+      {
+        "n": 48,
+        "d": 9,
+        "t": 0,
+        "status": "WITNESS",
+        "best": 16,
+        "work": 164796
+      },
+      {
+        "n": 48,
+        "d": 9,
+        "t": 1,
+        "status": "WITNESS",
+        "best": 16,
+        "work": 14231
+      },
+      {
+        "n": 48,
+        "d": 9,
+        "t": 2,
+        "status": "WITNESS",
+        "best": 16,
+        "work": 20880
+      },
+      {
+        "n": 48,
+        "d": 9,
+        "t": 3,
+        "status": "WITNESS",
+        "best": 16,
+        "work": 148646
+      },
+      {
+        "n": 96,
+        "d": 6,
+        "t": 0,
+        "status": "UNKNOWN",
+        "best": 31,
+        "work": 2000000
+      },
+      {
+        "n": 96,
+        "d": 6,
+        "t": 1,
+        "status": "UNKNOWN",
+        "best": 31,
+        "work": 2000000
+      },
+      {
+        "n": 96,
+        "d": 6,
+        "t": 2,
+        "status": "UNKNOWN",
+        "best": 31,
+        "work": 2000000
+      },
+      {
+        "n": 96,
+        "d": 6,
+        "t": 3,
+        "status": "UNKNOWN",
+        "best": 31,
+        "work": 2000000
+      },
+      {
+        "n": 96,
+        "d": 9,
+        "t": 0,
+        "status": "UNKNOWN",
+        "best": 31,
+        "work": 2000000
+      },
+      {
+        "n": 96,
+        "d": 9,
+        "t": 1,
+        "status": "UNKNOWN",
+        "best": 31,
+        "work": 2000000
+      },
+      {
+        "n": 96,
+        "d": 9,
+        "t": 2,
+        "status": "WITNESS",
+        "best": 32,
+        "work": 1047240
+      },
+      {
+        "n": 96,
+        "d": 9,
+        "t": 3,
+        "status": "UNKNOWN",
+        "best": 31,
+        "work": 2000000
+      },
+      {
+        "n": 192,
+        "d": 6,
+        "t": 0,
+        "status": "UNKNOWN",
+        "best": 61,
+        "work": 2000000
+      },
+      {
+        "n": 192,
+        "d": 6,
+        "t": 1,
+        "status": "UNKNOWN",
+        "best": 61,
+        "work": 2000000
+      },
+      {
+        "n": 192,
+        "d": 6,
+        "t": 2,
+        "status": "UNKNOWN",
+        "best": 60,
+        "work": 2000000
+      },
+      {
+        "n": 192,
+        "d": 6,
+        "t": 3,
+        "status": "UNKNOWN",
+        "best": 61,
+        "work": 2000000
+      },
+      {
+        "n": 192,
+        "d": 9,
+        "t": 0,
+        "status": "UNKNOWN",
+        "best": 62,
+        "work": 2000000
+      },
+      {
+        "n": 192,
+        "d": 9,
+        "t": 1,
+        "status": "UNKNOWN",
+        "best": 62,
+        "work": 2000000
+      },
+      {
+        "n": 192,
+        "d": 9,
+        "t": 2,
+        "status": "UNKNOWN",
+        "best": 61,
+        "work": 2000000
+      },
+      {
+        "n": 192,
+        "d": 9,
+        "t": 3,
+        "status": "UNKNOWN",
+        "best": 62,
+        "work": 2000000
+      }
+    ]
+  },
+  "test": {
+    "solved": 17,
+    "totalWork": 32414822,
+    "largest": [
+      61,
+      60,
+      60,
+      61,
+      62,
+      62,
+      61,
+      62
+    ],
+    "cases": [
+      {
+        "n": 24,
+        "d": 6,
+        "t": 0,
+        "status": "WITNESS",
+        "best": 8,
+        "work": 1802
+      },
+      {
+        "n": 24,
+        "d": 6,
+        "t": 1,
+        "status": "WITNESS",
+        "best": 8,
+        "work": 2885
+      },
+      {
+        "n": 24,
+        "d": 6,
+        "t": 2,
+        "status": "WITNESS",
+        "best": 8,
+        "work": 9346
+      },
+      {
+        "n": 24,
+        "d": 6,
+        "t": 3,
+        "status": "WITNESS",
+        "best": 8,
+        "work": 1696
+      },
+      {
+        "n": 24,
+        "d": 9,
+        "t": 0,
+        "status": "WITNESS",
+        "best": 8,
+        "work": 1721
+      },
+      {
+        "n": 24,
+        "d": 9,
+        "t": 1,
+        "status": "WITNESS",
+        "best": 8,
+        "work": 28023
+      },
+      {
+        "n": 24,
+        "d": 9,
+        "t": 2,
+        "status": "WITNESS",
+        "best": 8,
+        "work": 14387
+      },
+      {
+        "n": 24,
+        "d": 9,
+        "t": 3,
+        "status": "WITNESS",
+        "best": 8,
+        "work": 4241
+      },
+      {
+        "n": 48,
+        "d": 6,
+        "t": 0,
+        "status": "WITNESS",
+        "best": 16,
+        "work": 120769
+      },
+      {
+        "n": 48,
+        "d": 6,
+        "t": 1,
+        "status": "WITNESS",
+        "best": 16,
+        "work": 173624
+      },
+      {
+        "n": 48,
+        "d": 6,
+        "t": 2,
+        "status": "WITNESS",
+        "best": 16,
+        "work": 259925
+      },
+      {
+        "n": 48,
+        "d": 6,
+        "t": 3,
+        "status": "WITNESS",
+        "best": 16,
+        "work": 221229
+      },
+      {
+        "n": 48,
+        "d": 9,
+        "t": 0,
+        "status": "WITNESS",
+        "best": 16,
+        "work": 194762
+      },
+      {
+        "n": 48,
+        "d": 9,
+        "t": 1,
+        "status": "WITNESS",
+        "best": 16,
+        "work": 14231
+      },
+      {
+        "n": 48,
+        "d": 9,
+        "t": 2,
+        "status": "WITNESS",
+        "best": 16,
+        "work": 20880
+      },
+      {
+        "n": 48,
+        "d": 9,
+        "t": 3,
+        "status": "WITNESS",
+        "best": 16,
+        "work": 178646
+      },
+      {
+        "n": 96,
+        "d": 6,
+        "t": 0,
+        "status": "UNKNOWN",
+        "best": 31,
+        "work": 2000000
+      },
+      {
+        "n": 96,
+        "d": 6,
+        "t": 1,
+        "status": "UNKNOWN",
+        "best": 31,
+        "work": 2000000
+      },
+      {
+        "n": 96,
+        "d": 6,
+        "t": 2,
+        "status": "UNKNOWN",
+        "best": 31,
+        "work": 2000000
+      },
+      {
+        "n": 96,
+        "d": 6,
+        "t": 3,
+        "status": "UNKNOWN",
+        "best": 31,
+        "work": 2000000
+      },
+      {
+        "n": 96,
+        "d": 9,
+        "t": 0,
+        "status": "UNKNOWN",
+        "best": 31,
+        "work": 2000000
+      },
+      {
+        "n": 96,
+        "d": 9,
+        "t": 1,
+        "status": "UNKNOWN",
+        "best": 31,
+        "work": 2000000
+      },
+      {
+        "n": 96,
+        "d": 9,
+        "t": 2,
+        "status": "WITNESS",
+        "best": 32,
+        "work": 1167204
+      },
+      {
+        "n": 96,
+        "d": 9,
+        "t": 3,
+        "status": "UNKNOWN",
+        "best": 31,
+        "work": 2000000
+      },
+      {
+        "n": 192,
+        "d": 6,
+        "t": 0,
+        "status": "UNKNOWN",
+        "best": 61,
+        "work": 2000000
+      },
+      {
+        "n": 192,
+        "d": 6,
+        "t": 1,
+        "status": "UNKNOWN",
+        "best": 60,
+        "work": 2000000
+      },
+      {
+        "n": 192,
+        "d": 6,
+        "t": 2,
+        "status": "UNKNOWN",
+        "best": 60,
+        "work": 2000000
+      },
+      {
+        "n": 192,
+        "d": 6,
+        "t": 3,
+        "status": "UNKNOWN",
+        "best": 61,
+        "work": 2000000
+      },
+      {
+        "n": 192,
+        "d": 9,
+        "t": 0,
+        "status": "UNKNOWN",
+        "best": 62,
+        "work": 2000000
+      },
+      {
+        "n": 192,
+        "d": 9,
+        "t": 1,
+        "status": "UNKNOWN",
+        "best": 62,
+        "work": 1999451
+      },
+      {
+        "n": 192,
+        "d": 9,
+        "t": 2,
+        "status": "UNKNOWN",
+        "best": 61,
+        "work": 2000000
+      },
+      {
+        "n": 192,
+        "d": 9,
+        "t": 3,
+        "status": "UNKNOWN",
+        "best": 62,
+        "work": 2000000
+      }
+    ]
+  }
+}

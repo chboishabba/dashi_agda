@@ -1,0 +1,82 @@
+{
+  "donor": "d5cde55d94dffcb80b8c6f711448b6667dddffac",
+  "base": "78fd9b7483459df1c208c4d227ec97ecf735a946",
+  "execution": "JavaScript function bodies; Node CLI and kernel pending",
+  "receipt": {
+    "partitionOrbit": 1120,
+    "rootWeylOrder": "348364800",
+    "idealStabilizerOrder": "311040",
+    "preservingGeneratorIndices": [
+      4,
+      5
+    ],
+    "rootDifferenceSpan": 81,
+    "movingPartitionCovarianceChecks": 1612800,
+    "signedProjectionCoefficientChecks": 4320,
+    "ungaugedCoefficientFailures": 1328,
+    "collision": {
+      "actor": 0,
+      "left": [
+        0,
+        -1,
+        -2,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "right": [
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        0,
+        0
+      ],
+      "leftImage": [
+        0,
+        -1,
+        -2,
+        -1,
+        -1,
+        -1,
+        0,
+        -1
+      ],
+      "rightImage": [
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        0
+      ],
+      "before": [
+        2,
+        2,
+        1,
+        0
+      ],
+      "after": [
+        [
+          2,
+          0,
+          1,
+          0
+        ],
+        [
+          2,
+          1,
+          1,
+          0
+        ]
+      ]
+    },
+    "edges": 6720
+  }
+}

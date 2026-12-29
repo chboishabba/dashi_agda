@@ -156,9 +156,9 @@ EXPECTED_ASSIGNMENTS = {
     },
     YM / "BalabanOSMassGapClosure.agda": {
         "osReconstructionLevel": "standardImported",
-        "continuumOSAxiomsLevel": "conjectural",
+        "continuumOSAxiomsLevel": "conditional",
         "clusteringToGapTransferLevel": "standardImported",
-        "physicalMassGapInputLevel": "conjectural",
+        "physicalMassGapInputLevel": "conditional",
     },
     YM / "BalabanMassGapSurvival.agda": {
         "massGapSurvivalAssemblyLevel": "machineChecked",

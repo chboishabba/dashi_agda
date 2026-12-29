@@ -1,0 +1,31 @@
+{
+  "absent_examples": [
+    "DASHI/Physics/YangMills/BalabanA1Equation51JetGaussianInteractionSplitRound108Exact.agda",
+    "DASHI/Physics/YangMills/BalabanA1Equation51SplitToLiteralCMP109Round108Exact.agda",
+    "DASHI/Physics/YangMills/BalabanA1FixedCoordinateGaussianPatchRound108Exact.agda",
+    "DASHI/Physics/YangMills/BalabanA1GaussianWQRToJetRound108Exact.agda",
+    "DASHI/Physics/YangMills/BalabanA1HistoryUniformPositivePointwiseBetaRound101Exact.agda",
+    "DASHI/Physics/YangMills/BalabanA1RecurrenceFromPhysicalJetRound128Exact.agda",
+    "DASHI/Physics/YangMills/BalabanA2DirectMarginalDerivativeRound229Exact.agda",
+    "DASHI/Physics/YangMills/BalabanA2MixedCauchyCubicMarginalRound112Exact.agda",
+    "DASHI/Physics/YangMills/BalabanA2MixedCauchyToDirectMarginalRound230Exact.agda",
+    "DASHI/Physics/YangMills/BalabanAmplitudeParametricSubgapUpperRound345Validation.agda"
+  ],
+  "agda_invoked": false,
+  "already_absent_from_pr_tree": 421,
+  "base_commit": "294bde7d01f225cc15a3b4c531a51598a0c527fc",
+  "campaign_receipt": "/home/c/Documents/code/cleanup-campaign/.dashi/round-stranded/repository-cleanup-receipt.json",
+  "candidate_count": 1033,
+  "content_mismatches": 0,
+  "destination_collisions": 0,
+  "exact_matches_quarantined": 612,
+  "fresh_reverse_import_gate": {
+    "blocked": {},
+    "checked_modules": 1033,
+    "eligible_modules": 1033
+  },
+  "purpose": "repository-wide fresh-gated cleanup campaign applied to the PR tree",
+  "rollback": "restore_quarantine() can restore every moved path from the receipt; the Git commit is also reversible.",
+  "schema_version": 1,
+  "status": "applied-exact-matches-only"
+}

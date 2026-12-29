@@ -1,0 +1,22 @@
+@startuml
+title PNP §110 — exact colour boundary contraction
+skinparam monochrome true
+start
+:Retain original graph and signed source;
+repeat
+  :Remove low-degree vertex or forced diamond equality;
+  :Otherwise discover bounded interior with at most two boundary vertices;
+  :Evaluate exact equal and different representative extensions;
+  if (Neither representative admitted?) then (yes)
+    :Return EMPTY;
+    stop
+  else (no)
+    :Remove interior and retain extension for each admitted orbit;
+    :Merge boundary, insert edge or leave unrestricted;
+  endif
+repeat while (Further productive reductions?) is (yes)
+:Decide admitted bounded core or return UNKNOWN;
+:Reopen in reverse and relabel local colourings;
+:Reconstruct original nonzero signs and verify each source row;
+stop
+@enduml

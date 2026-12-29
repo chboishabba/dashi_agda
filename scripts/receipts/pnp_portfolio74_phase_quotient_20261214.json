@@ -1,0 +1,790 @@
+{
+  "ref": "bfde628904845ca374c26fd7f202412603a33e9d",
+  "donorBlobs": [
+    {
+      "path": "scripts/check_pnp_bidi_partition_synthesis_20261214.js",
+      "sha": "fcde0a159ecc39f4c8a815ff195fe321d0bb05ea"
+    },
+    {
+      "path": "scripts/check_pnp_cube_face_join_20261214.js",
+      "sha": "88e591373cd06e03cbdb354f7a7a3902ad71bc72"
+    },
+    {
+      "path": "scripts/check_pnp_rooted_bidi_meet_20261214.js",
+      "sha": "fa8aa85b4719b5d98bece7e16f80b4dc73f84a44"
+    },
+    {
+      "path": "scripts/pnp_portfolio74_phase_quotient.js",
+      "sha": "40731959e0ff2fa8b50f53472172083e70f535bc"
+    }
+  ],
+  "scope": "same regular-source generator, standalone rooted collective vs phase quotient, 2M logical cap; not strict combined campaign",
+  "summary": {
+    "baseline": {
+      "solved": 18,
+      "work": 31100883,
+      "largest": [
+        51,
+        51,
+        49,
+        51,
+        52,
+        61,
+        50,
+        52
+      ]
+    },
+    "variant": {
+      "solved": 16,
+      "work": 33659233,
+      "largest": [
+        51,
+        51,
+        49,
+        51,
+        52,
+        53,
+        50,
+        52
+      ]
+    }
+  },
+  "result": [
+    {
+      "n": 24,
+      "degree": 6,
+      "seed": 369,
+      "baseline": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 2675,
+        "repairs": 1,
+        "branches": 0,
+        "rawHard": 0,
+        "hard": 0
+      },
+      "variant": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 16327,
+        "repairs": 2,
+        "branches": 17,
+        "rawHard": 41,
+        "hard": 41
+      }
+    },
+    {
+      "n": 24,
+      "degree": 6,
+      "seed": 370,
+      "baseline": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 3460,
+        "repairs": 1,
+        "branches": 0,
+        "rawHard": 0,
+        "hard": 0
+      },
+      "variant": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 8323,
+        "repairs": 1,
+        "branches": 9,
+        "rawHard": 22,
+        "hard": 22
+      }
+    },
+    {
+      "n": 24,
+      "degree": 6,
+      "seed": 371,
+      "baseline": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 2758,
+        "repairs": 1,
+        "branches": 0,
+        "rawHard": 0,
+        "hard": 0
+      },
+      "variant": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 8560,
+        "repairs": 1,
+        "branches": 11,
+        "rawHard": 19,
+        "hard": 19
+      }
+    },
+    {
+      "n": 24,
+      "degree": 6,
+      "seed": 372,
+      "baseline": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 2888,
+        "repairs": 1,
+        "branches": 0,
+        "rawHard": 0,
+        "hard": 0
+      },
+      "variant": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 9630,
+        "repairs": 1,
+        "branches": 11,
+        "rawHard": 22,
+        "hard": 22
+      }
+    },
+    {
+      "n": 24,
+      "degree": 9,
+      "seed": 369,
+      "baseline": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 4335,
+        "repairs": 1,
+        "branches": 0,
+        "rawHard": 0,
+        "hard": 0
+      },
+      "variant": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 20146,
+        "repairs": 1,
+        "branches": 22,
+        "rawHard": 19,
+        "hard": 19
+      }
+    },
+    {
+      "n": 24,
+      "degree": 9,
+      "seed": 370,
+      "baseline": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 8527,
+        "repairs": 2,
+        "branches": 0,
+        "rawHard": 0,
+        "hard": 0
+      },
+      "variant": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 71652,
+        "repairs": 2,
+        "branches": 104,
+        "rawHard": 41,
+        "hard": 41
+      }
+    },
+    {
+      "n": 24,
+      "degree": 9,
+      "seed": 371,
+      "baseline": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 6412,
+        "repairs": 1,
+        "branches": 0,
+        "rawHard": 0,
+        "hard": 0
+      },
+      "variant": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 15281,
+        "repairs": 1,
+        "branches": 6,
+        "rawHard": 22,
+        "hard": 22
+      }
+    },
+    {
+      "n": 24,
+      "degree": 9,
+      "seed": 372,
+      "baseline": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 4350,
+        "repairs": 1,
+        "branches": 0,
+        "rawHard": 0,
+        "hard": 0
+      },
+      "variant": {
+        "status": "WITNESS",
+        "best": 8,
+        "work": 65199,
+        "repairs": 2,
+        "branches": 90,
+        "rawHard": 41,
+        "hard": 41
+      }
+    },
+    {
+      "n": 48,
+      "degree": 6,
+      "seed": 369,
+      "baseline": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 20128,
+        "repairs": 1,
+        "branches": 0,
+        "rawHard": 0,
+        "hard": 0
+      },
+      "variant": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 24134,
+        "repairs": 1,
+        "branches": 12,
+        "rawHard": 43,
+        "hard": 43
+      }
+    },
+    {
+      "n": 48,
+      "degree": 6,
+      "seed": 370,
+      "baseline": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 133759,
+        "repairs": 2,
+        "branches": 0,
+        "rawHard": 0,
+        "hard": 0
+      },
+      "variant": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 69519,
+        "repairs": 1,
+        "branches": 56,
+        "rawHard": 40,
+        "hard": 40
+      }
+    },
+    {
+      "n": 48,
+      "degree": 6,
+      "seed": 371,
+      "baseline": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 77560,
+        "repairs": 2,
+        "branches": 0,
+        "rawHard": 0,
+        "hard": 0
+      },
+      "variant": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 198080,
+        "repairs": 2,
+        "branches": 193,
+        "rawHard": 80,
+        "hard": 80
+      }
+    },
+    {
+      "n": 48,
+      "degree": 6,
+      "seed": 372,
+      "baseline": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 28947,
+        "repairs": 2,
+        "branches": 0,
+        "rawHard": 0,
+        "hard": 0
+      },
+      "variant": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 163266,
+        "repairs": 2,
+        "branches": 154,
+        "rawHard": 86,
+        "hard": 86
+      }
+    },
+    {
+      "n": 48,
+      "degree": 9,
+      "seed": 369,
+      "baseline": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 28394,
+        "repairs": 1,
+        "branches": 0,
+        "rawHard": 0,
+        "hard": 0
+      },
+      "variant": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 124335,
+        "repairs": 2,
+        "branches": 63,
+        "rawHard": 80,
+        "hard": 80
+      }
+    },
+    {
+      "n": 48,
+      "degree": 9,
+      "seed": 370,
+      "baseline": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 62971,
+        "repairs": 2,
+        "branches": 0,
+        "rawHard": 0,
+        "hard": 0
+      },
+      "variant": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 447436,
+        "repairs": 2,
+        "branches": 398,
+        "rawHard": 86,
+        "hard": 86
+      }
+    },
+    {
+      "n": 48,
+      "degree": 9,
+      "seed": 371,
+      "baseline": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 34183,
+        "repairs": 2,
+        "branches": 0,
+        "rawHard": 0,
+        "hard": 0
+      },
+      "variant": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 133956,
+        "repairs": 2,
+        "branches": 71,
+        "rawHard": 83,
+        "hard": 83
+      }
+    },
+    {
+      "n": 48,
+      "degree": 9,
+      "seed": 372,
+      "baseline": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 41938,
+        "repairs": 2,
+        "branches": 0,
+        "rawHard": 0,
+        "hard": 0
+      },
+      "variant": {
+        "status": "WITNESS",
+        "best": 16,
+        "work": 283858,
+        "repairs": 2,
+        "branches": 211,
+        "rawHard": 86,
+        "hard": 86
+      }
+    },
+    {
+      "n": 96,
+      "degree": 6,
+      "seed": 369,
+      "baseline": {
+        "status": "UNKNOWN",
+        "best": 31,
+        "work": 1999998,
+        "repairs": 1,
+        "branches": 0,
+        "rawHard": 0,
+        "hard": 0
+      },
+      "variant": {
+        "status": "UNKNOWN",
+        "best": 27,
+        "work": 2000000,
+        "repairs": 0,
+        "branches": 1024,
+        "rawHard": 82,
+        "hard": 82
+      }
+    },
+    {
+      "n": 96,
+      "degree": 6,
+      "seed": 370,
+      "baseline": {
+        "status": "UNKNOWN",
+        "best": 30,
+        "work": 1999998,
+        "repairs": 1,
+        "branches": 0,
+        "rawHard": 0,
+        "hard": 0
+      },
+      "variant": {
+        "status": "UNKNOWN",
+        "best": 25,
+        "work": 2000000,
+        "repairs": 0,
+        "branches": 994,
+        "rawHard": 76,
+        "hard": 76
+      }
+    },
+    {
+      "n": 96,
+      "degree": 6,
+      "seed": 371,
+      "baseline": {
+        "status": "UNKNOWN",
+        "best": 31,
+        "work": 2000000,
+        "repairs": 1,
+        "branches": 0,
+        "rawHard": 0,
+        "hard": 0
+      },
+      "variant": {
+        "status": "UNKNOWN",
+        "best": 29,
+        "work": 2000000,
+        "repairs": 1,
+        "branches": 990,
+        "rawHard": 164,
+        "hard": 164
+      }
+    },
+    {
+      "n": 96,
+      "degree": 6,
+      "seed": 372,
+      "baseline": {
+        "status": "UNKNOWN",
+        "best": 30,
+        "work": 2000000,
+        "repairs": 1,
+        "branches": 0,
+        "rawHard": 0,
+        "hard": 0
+      },
+      "variant": {
+        "status": "UNKNOWN",
+        "best": 30,
+        "work": 2000000,
+        "repairs": 1,
+        "branches": 910,
+        "rawHard": 164,
+        "hard": 164
+      }
+    },
+    {
+      "n": 96,
+      "degree": 9,
+      "seed": 369,
+      "baseline": {
+        "status": "WITNESS",
+        "best": 32,
+        "work": 1240765,
+        "repairs": 2,
+        "branches": 0,
+        "rawHard": 0,
+        "hard": 0
+      },
+      "variant": {
+        "status": "UNKNOWN",
+        "best": 31,
+        "work": 2000000,
+        "repairs": 2,
+        "branches": 841,
+        "rawHard": 258,
+        "hard": 258
+      }
+    },
+    {
+      "n": 96,
+      "degree": 9,
+      "seed": 370,
+      "baseline": {
+        "status": "UNKNOWN",
+        "best": 30,
+        "work": 1999991,
+        "repairs": 1,
+        "branches": 0,
+        "rawHard": 0,
+        "hard": 0
+      },
+      "variant": {
+        "status": "UNKNOWN",
+        "best": 26,
+        "work": 1999937,
+        "repairs": 0,
+        "branches": 1025,
+        "rawHard": 79,
+        "hard": 79
+      }
+    },
+    {
+      "n": 96,
+      "degree": 9,
+      "seed": 371,
+      "baseline": {
+        "status": "UNKNOWN",
+        "best": 31,
+        "work": 1999996,
+        "repairs": 1,
+        "branches": 0,
+        "rawHard": 0,
+        "hard": 0
+      },
+      "variant": {
+        "status": "UNKNOWN",
+        "best": 28,
+        "work": 2000000,
+        "repairs": 0,
+        "branches": 999,
+        "rawHard": 85,
+        "hard": 85
+      }
+    },
+    {
+      "n": 96,
+      "degree": 9,
+      "seed": 372,
+      "baseline": {
+        "status": "WITNESS",
+        "best": 32,
+        "work": 1396872,
+        "repairs": 2,
+        "branches": 0,
+        "rawHard": 0,
+        "hard": 0
+      },
+      "variant": {
+        "status": "UNKNOWN",
+        "best": 26,
+        "work": 2000000,
+        "repairs": 0,
+        "branches": 1118,
+        "rawHard": 79,
+        "hard": 79
+      }
+    },
+    {
+      "n": 192,
+      "degree": 6,
+      "seed": 369,
+      "baseline": {
+        "status": "UNKNOWN",
+        "best": 51,
+        "work": 1999992,
+        "repairs": 0,
+        "branches": 0,
+        "rawHard": 0,
+        "hard": 0
+      },
+      "variant": {
+        "status": "UNKNOWN",
+        "best": 51,
+        "work": 2000000,
+        "repairs": 0,
+        "branches": 436,
+        "rawHard": 154,
+        "hard": 154
+      }
+    },
+    {
+      "n": 192,
+      "degree": 6,
+      "seed": 370,
+      "baseline": {
+        "status": "UNKNOWN",
+        "best": 51,
+        "work": 2000000,
+        "repairs": 0,
+        "branches": 0,
+        "rawHard": 0,
+        "hard": 0
+      },
+      "variant": {
+        "status": "UNKNOWN",
+        "best": 51,
+        "work": 2000000,
+        "repairs": 0,
+        "branches": 468,
+        "rawHard": 154,
+        "hard": 154
+      }
+    },
+    {
+      "n": 192,
+      "degree": 6,
+      "seed": 371,
+      "baseline": {
+        "status": "UNKNOWN",
+        "best": 49,
+        "work": 2000000,
+        "repairs": 0,
+        "branches": 0,
+        "rawHard": 0,
+        "hard": 0
+      },
+      "variant": {
+        "status": "UNKNOWN",
+        "best": 49,
+        "work": 1999902,
+        "repairs": 0,
+        "branches": 497,
+        "rawHard": 148,
+        "hard": 148
+      }
+    },
+    {
+      "n": 192,
+      "degree": 6,
+      "seed": 372,
+      "baseline": {
+        "status": "UNKNOWN",
+        "best": 51,
+        "work": 1999995,
+        "repairs": 0,
+        "branches": 0,
+        "rawHard": 0,
+        "hard": 0
+      },
+      "variant": {
+        "status": "UNKNOWN",
+        "best": 51,
+        "work": 2000000,
+        "repairs": 0,
+        "branches": 496,
+        "rawHard": 154,
+        "hard": 154
+      }
+    },
+    {
+      "n": 192,
+      "degree": 9,
+      "seed": 369,
+      "baseline": {
+        "status": "UNKNOWN",
+        "best": 52,
+        "work": 2000000,
+        "repairs": 0,
+        "branches": 0,
+        "rawHard": 0,
+        "hard": 0
+      },
+      "variant": {
+        "status": "UNKNOWN",
+        "best": 52,
+        "work": 2000000,
+        "repairs": 0,
+        "branches": 447,
+        "rawHard": 157,
+        "hard": 157
+      }
+    },
+    {
+      "n": 192,
+      "degree": 9,
+      "seed": 370,
+      "baseline": {
+        "status": "UNKNOWN",
+        "best": 61,
+        "work": 1999992,
+        "repairs": 1,
+        "branches": 0,
+        "rawHard": 0,
+        "hard": 0
+      },
+      "variant": {
+        "status": "UNKNOWN",
+        "best": 53,
+        "work": 2000000,
+        "repairs": 0,
+        "branches": 452,
+        "rawHard": 160,
+        "hard": 160
+      }
+    },
+    {
+      "n": 192,
+      "degree": 9,
+      "seed": 371,
+      "baseline": {
+        "status": "UNKNOWN",
+        "best": 50,
+        "work": 1999999,
+        "repairs": 0,
+        "branches": 0,
+        "rawHard": 0,
+        "hard": 0
+      },
+      "variant": {
+        "status": "UNKNOWN",
+        "best": 50,
+        "work": 1999692,
+        "repairs": 0,
+        "branches": 405,
+        "rawHard": 151,
+        "hard": 151
+      }
+    },
+    {
+      "n": 192,
+      "degree": 9,
+      "seed": 372,
+      "baseline": {
+        "status": "UNKNOWN",
+        "best": 52,
+        "work": 2000000,
+        "repairs": 0,
+        "branches": 0,
+        "rawHard": 0,
+        "hard": 0
+      },
+      "variant": {
+        "status": "UNKNOWN",
+        "best": 52,
+        "work": 2000000,
+        "repairs": 0,
+        "branches": 500,
+        "rawHard": 157,
+        "hard": 157
+      }
+    }
+  ]
+}

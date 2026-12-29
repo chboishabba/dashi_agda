@@ -1,0 +1,592 @@
+{
+  "sourceCommit": "c81f8a3d599b1681cb18fbb837b666a3c3fbaff9",
+  "sourceBlob": "016b9f8e7c448602cd1c159246f7ca027968b009",
+  "execution": "connector JS runtime, exact kernel and campaign bodies; Node CLI not executed",
+  "status": "PASS",
+  "counts": {
+    "random": 240,
+    "sat": 85,
+    "unsat": 155,
+    "replayed": 155,
+    "mixed": [
+      {
+        "h": 4,
+        "mode": "plain",
+        "n": 20,
+        "clauses": 45,
+        "status": "EMPTY",
+        "stats": {
+          "nodes": 1,
+          "units": 0,
+          "hall": 1,
+          "splits": 0,
+          "extracted": 0
+        },
+        "work": 3265,
+        "bytes": 209,
+        "replayWork": 227
+      },
+      {
+        "h": 4,
+        "mode": "masked",
+        "n": 35,
+        "clauses": 75,
+        "status": "EMPTY",
+        "stats": {
+          "nodes": 1,
+          "units": 0,
+          "hall": 1,
+          "splits": 0,
+          "extracted": 10
+        },
+        "work": 10816,
+        "bytes": 489,
+        "replayWork": 2408
+      },
+      {
+        "h": 4,
+        "mode": "enabled",
+        "n": 35,
+        "clauses": 75,
+        "status": "WITNESS",
+        "stats": {
+          "nodes": 1,
+          "units": 0,
+          "hall": 0,
+          "splits": 0,
+          "extracted": 10
+        },
+        "work": 13626,
+        "bytes": 0,
+        "replayWork": 0
+      },
+      {
+        "h": 8,
+        "mode": "plain",
+        "n": 72,
+        "clauses": 297,
+        "status": "EMPTY",
+        "stats": {
+          "nodes": 1,
+          "units": 0,
+          "hall": 1,
+          "splits": 0,
+          "extracted": 0
+        },
+        "work": 16087,
+        "bytes": 445,
+        "replayWork": 1379
+      },
+      {
+        "h": 8,
+        "mode": "masked",
+        "n": 99,
+        "clauses": 351,
+        "status": "EMPTY",
+        "stats": {
+          "nodes": 1,
+          "units": 0,
+          "hall": 1,
+          "splits": 0,
+          "extracted": 18
+        },
+        "work": 57404,
+        "bytes": 961,
+        "replayWork": 18276
+      },
+      {
+        "h": 8,
+        "mode": "enabled",
+        "n": 99,
+        "clauses": 351,
+        "status": "WITNESS",
+        "stats": {
+          "nodes": 1,
+          "units": 0,
+          "hall": 0,
+          "splits": 0,
+          "extracted": 18
+        },
+        "work": 76900,
+        "bytes": 0,
+        "replayWork": 0
+      },
+      {
+        "h": 16,
+        "mode": "plain",
+        "n": 272,
+        "clauses": 2193,
+        "status": "EMPTY",
+        "stats": {
+          "nodes": 1,
+          "units": 0,
+          "hall": 1,
+          "splits": 0,
+          "extracted": 0
+        },
+        "work": 124403,
+        "bytes": 1385,
+        "replayWork": 9539
+      },
+      {
+        "h": 16,
+        "mode": "masked",
+        "n": 323,
+        "clauses": 2295,
+        "status": "EMPTY",
+        "stats": {
+          "nodes": 1,
+          "units": 0,
+          "hall": 1,
+          "splits": 0,
+          "extracted": 34
+        },
+        "work": 443758,
+        "bytes": 2503,
+        "replayWork": 198168
+      },
+      {
+        "h": 16,
+        "mode": "enabled",
+        "n": 323,
+        "clauses": 2295,
+        "status": "WITNESS",
+        "stats": {
+          "nodes": 1,
+          "units": 0,
+          "hall": 0,
+          "splits": 0,
+          "extracted": 34
+        },
+        "work": 611440,
+        "bytes": 0,
+        "replayWork": 0
+      },
+      {
+        "h": 24,
+        "mode": "plain",
+        "n": 600,
+        "clauses": 7225,
+        "status": "EMPTY",
+        "stats": {
+          "nodes": 1,
+          "units": 0,
+          "hall": 1,
+          "splits": 0,
+          "extracted": 0
+        },
+        "work": 434571,
+        "bytes": 2865,
+        "replayWork": 30627
+      },
+      {
+        "h": 24,
+        "mode": "masked",
+        "n": 675,
+        "clauses": 7375,
+        "status": "EMPTY",
+        "stats": {
+          "nodes": 1,
+          "units": 0,
+          "hall": 1,
+          "splits": 0,
+          "extracted": 50
+        },
+        "work": 1665330,
+        "bytes": 4569,
+        "replayWork": 877682
+      },
+      {
+        "h": 24,
+        "mode": "enabled",
+        "n": 675,
+        "clauses": 7375,
+        "status": "WITNESS",
+        "stats": {
+          "nodes": 1,
+          "units": 0,
+          "hall": 0,
+          "splits": 0,
+          "extracted": 50
+        },
+        "work": 2318876,
+        "bytes": 0,
+        "replayWork": 0
+      },
+      {
+        "h": 40,
+        "mode": "plain",
+        "n": 1640,
+        "clauses": 32841,
+        "status": "EMPTY",
+        "stats": {
+          "nodes": 1,
+          "units": 0,
+          "hall": 1,
+          "splits": 0,
+          "extracted": 0
+        },
+        "work": 2222172,
+        "bytes": 8002,
+        "replayWork": 136163
+      },
+      {
+        "h": 40,
+        "mode": "masked",
+        "n": 1763,
+        "clauses": 33087,
+        "status": "EMPTY",
+        "stats": {
+          "nodes": 1,
+          "units": 0,
+          "hall": 1,
+          "splits": 0,
+          "extracted": 82
+        },
+        "work": 9744441,
+        "bytes": 11240,
+        "replayWork": 6070298
+      },
+      {
+        "h": 40,
+        "mode": "enabled",
+        "n": 1763,
+        "clauses": 33087,
+        "status": "WITNESS",
+        "stats": {
+          "nodes": 1,
+          "units": 0,
+          "hall": 0,
+          "splits": 0,
+          "extracted": 82
+        },
+        "work": 13708884,
+        "bytes": 0,
+        "replayWork": 0
+      }
+    ],
+    "factoring": [
+      {
+        "w": 3,
+        "N": 15,
+        "n": 106,
+        "m": 408,
+        "status": "WITNESS",
+        "truth": true,
+        "factors": [
+          5,
+          3
+        ],
+        "stats": {
+          "nodes": 63,
+          "units": 59,
+          "hall": 0,
+          "splits": 2,
+          "extracted": 46
+        },
+        "work": 8103702
+      },
+      {
+        "w": 3,
+        "N": 17,
+        "n": 106,
+        "m": 408,
+        "status": "UNKNOWN",
+        "truth": false,
+        "factors": null,
+        "stats": {
+          "nodes": 97,
+          "units": 90,
+          "hall": 0,
+          "splits": 3,
+          "extracted": 46
+        },
+        "work": 9999834
+      },
+      {
+        "w": 3,
+        "N": 21,
+        "n": 106,
+        "m": 408,
+        "status": "UNKNOWN",
+        "truth": true,
+        "factors": null,
+        "stats": {
+          "nodes": 92,
+          "units": 86,
+          "hall": 0,
+          "splits": 3,
+          "extracted": 46
+        },
+        "work": 9999900
+      },
+      {
+        "w": 4,
+        "N": 35,
+        "n": 185,
+        "m": 719,
+        "status": "UNKNOWN",
+        "truth": true,
+        "factors": null,
+        "stats": {
+          "nodes": 40,
+          "units": 36,
+          "hall": 0,
+          "splits": 2,
+          "extracted": 77
+        },
+        "work": 9999764
+      },
+      {
+        "w": 4,
+        "N": 37,
+        "n": 185,
+        "m": 719,
+        "status": "UNKNOWN",
+        "truth": false,
+        "factors": null,
+        "stats": {
+          "nodes": 42,
+          "units": 38,
+          "hall": 0,
+          "splits": 2,
+          "extracted": 77
+        },
+        "work": 9999829
+      },
+      {
+        "w": 5,
+        "N": 77,
+        "n": 286,
+        "m": 1118,
+        "status": "UNKNOWN",
+        "truth": true,
+        "factors": null,
+        "stats": {
+          "nodes": 24,
+          "units": 23,
+          "hall": 0,
+          "splits": 0,
+          "extracted": 116
+        },
+        "work": 9999606
+      },
+      {
+        "w": 5,
+        "N": 83,
+        "n": 286,
+        "m": 1118,
+        "status": "UNKNOWN",
+        "truth": false,
+        "factors": null,
+        "stats": {
+          "nodes": 24,
+          "units": 23,
+          "hall": 0,
+          "splits": 0,
+          "extracted": 116
+        },
+        "work": 9999809
+      }
+    ],
+    "tamper": 12,
+    "rup": 1,
+    "threshold": {
+      "sat": 60,
+      "unsat": 12,
+      "unknown": 0,
+      "splits": 222
+    },
+    "bitPHP": [
+      {
+        "l": 1,
+        "p": 2,
+        "n": 2,
+        "m": 2,
+        "status": "WITNESS",
+        "work": 94,
+        "stats": {
+          "nodes": 1,
+          "units": 0,
+          "hall": 0,
+          "splits": 0,
+          "extracted": 1
+        }
+      },
+      {
+        "l": 1,
+        "p": 3,
+        "n": 3,
+        "m": 6,
+        "status": "EMPTY",
+        "work": 355,
+        "stats": {
+          "nodes": 1,
+          "units": 0,
+          "hall": 0,
+          "splits": 0,
+          "extracted": 3
+        }
+      },
+      {
+        "l": 2,
+        "p": 4,
+        "n": 8,
+        "m": 24,
+        "status": "WITNESS",
+        "work": 14491,
+        "stats": {
+          "nodes": 13,
+          "units": 4,
+          "hall": 0,
+          "splits": 6,
+          "extracted": 0
+        }
+      },
+      {
+        "l": 2,
+        "p": 5,
+        "n": 10,
+        "m": 40,
+        "status": "EMPTY",
+        "work": 426445,
+        "stats": {
+          "nodes": 235,
+          "units": 116,
+          "hall": 0,
+          "splits": 59,
+          "extracted": 0
+        }
+      },
+      {
+        "l": 3,
+        "p": 8,
+        "n": 24,
+        "m": 224,
+        "status": "WITNESS",
+        "work": 956350,
+        "stats": {
+          "nodes": 53,
+          "units": 16,
+          "hall": 0,
+          "splits": 24,
+          "extracted": 0
+        }
+      },
+      {
+        "l": 3,
+        "p": 9,
+        "n": 27,
+        "m": 288,
+        "status": "UNKNOWN",
+        "work": 9999983,
+        "stats": {
+          "nodes": 287,
+          "units": 132,
+          "hall": 0,
+          "splits": 81,
+          "extracted": 0
+        }
+      },
+      {
+        "l": 4,
+        "p": 16,
+        "n": 64,
+        "m": 1920,
+        "status": "UNKNOWN",
+        "work": 9999922,
+        "stats": {
+          "nodes": 63,
+          "units": 16,
+          "hall": 0,
+          "splits": 32,
+          "extracted": 0
+        }
+      },
+      {
+        "l": 4,
+        "p": 17,
+        "n": 68,
+        "m": 2176,
+        "status": "UNKNOWN",
+        "work": 9999949,
+        "stats": {
+          "nodes": 57,
+          "units": 14,
+          "hall": 0,
+          "splits": 30,
+          "extracted": 0
+        }
+      }
+    ],
+    "expansion": [
+      {
+        "v": 8,
+        "n": 12,
+        "odd": 0,
+        "edgeExpansion": [
+          4,
+          4
+        ],
+        "status": "WITNESS",
+        "work": 3409
+      },
+      {
+        "v": 8,
+        "n": 12,
+        "odd": 1,
+        "edgeExpansion": [
+          4,
+          4
+        ],
+        "status": "EMPTY",
+        "work": 1977
+      },
+      {
+        "v": 12,
+        "n": 18,
+        "odd": 0,
+        "edgeExpansion": [
+          4,
+          6
+        ],
+        "status": "WITNESS",
+        "work": 7657
+      },
+      {
+        "v": 12,
+        "n": 18,
+        "odd": 1,
+        "edgeExpansion": [
+          4,
+          6
+        ],
+        "status": "EMPTY",
+        "work": 3259
+      },
+      {
+        "v": 16,
+        "n": 24,
+        "odd": 0,
+        "edgeExpansion": [
+          4,
+          8
+        ],
+        "status": "WITNESS",
+        "work": 14897
+      },
+      {
+        "v": 16,
+        "n": 24,
+        "odd": 1,
+        "edgeExpansion": [
+          4,
+          8
+        ],
+        "status": "EMPTY",
+        "work": 4749
+      }
+    ]
+  },
+  "scope": "bounded mixed affine/Hall/clause/split and deletion-free RUP; unknown retained"
+}
