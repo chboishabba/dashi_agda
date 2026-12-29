@@ -16,6 +16,7 @@ import DASHI.Governance.IndigenousAuthoritySourceRegistryExact as IndigenousSour
 import DASHI.Environment.LESCountryExternalityRealisationExact as Country
 import DASHI.Reasoning.TrialecticBraidedTwoEyedCoordinationExact as Braiding
 import DASHI.Governance.ExternalityFormalisationCoreExact as Core
+import DASHI.Core.AttributedSourceCore as Attr
 import DASHI.Biology.AliceBrownExternalitySourceInstantiationExact as Alice
 
 record IntegratedSOTAOwnerSet : Set₁ where
@@ -27,7 +28,7 @@ record IntegratedSOTAOwnerSet : Set₁ where
       Intersectional.NonFactorabilityWitness
         Intersectional.flatProjection
         Intersectional.relationalOutcome
-    crenshawOwner : Crenshaw.Attr.AttributedSourceAtlas
+    crenshawOwner : Attr.AttributedSourceAtlas
     institutionalPowerOwner : Power.SecondOrderPower
     captureOwner : Power.SecondOrderPower
     countryAuthorityOwner : Indigenous.AuthorityEnvelope
