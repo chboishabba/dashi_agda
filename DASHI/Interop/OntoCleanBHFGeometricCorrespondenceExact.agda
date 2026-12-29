@@ -3,7 +3,7 @@ module DASHI.Interop.OntoCleanBHFGeometricCorrespondenceExact where
 open import Agda.Builtin.Bool using (Bool; false; true)
 open import Agda.Builtin.Maybe using (Maybe; just; nothing)
 
-import DASHI.Interop.OntoCleanModalSemanticsFullClosureExact
+open import DASHI.Interop.OntoCleanModalSemanticsFullClosureExact
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import Relation.Binary.PropositionalEquality using (sym; trans; cong)
 open import Agda.Builtin.Nat using (Nat)
@@ -280,28 +280,83 @@ record BHFCoordinate : Set where
   field
     constitutionSlot historySlot roleSlot : BHFSlot
 
+rigidityTag :
+  {M : FullModalModel} {p : FullModalModel.Predicate M} →
+  RigidityEvidence M p → MetaSign
+rigidityTag (rigidEvidence _) = positive
+rigidityTag (nonRigidEvidence _) = negative
+rigidityTag (antiRigidEvidence _) = anti
+
+identityTag :
+  {M : FullModalModel} {p : FullModalModel.Predicate M} →
+  IdentityEvidence M p → IdentityMode
+identityTag (carryingIdentityEvidence _) = carryingIdentity
+identityTag (nonCarryingIdentityEvidence _) = noCarryingIdentity
+identityTag (supplyingIdentityEvidence _) = supplyingIdentity
+identityTag (nonSupplyingIdentityEvidence _) = noSupplyingIdentity
+
+unityTag :
+  {M : FullModalModel} {p : FullModalModel.Predicate M} →
+  UnityEvidence M p → UnityMode
+unityTag (positiveUnityEvidence _) = positiveUnity
+unityTag (negativeUnityEvidence _) = negativeUnity
+unityTag (antiUnityEvidence _) = antiUnity
+
+dependenceTag :
+  {M : FullModalModel} {p : FullModalModel.Predicate M} →
+  DependenceEvidence M p → DependenceMode
+dependenceTag (positiveDependenceEvidence _) = positiveDependence
+dependenceTag (negativeDependenceEvidence _) = negativeDependence
+
+modalProfileFromEvidence : ModalProfileEvidence → OntoCleanProfile
+modalProfileFromEvidence evidence =
+  profile
+    (rigidityTag (ModalProfileEvidence.rigidityEvidence evidence))
+    (identityTag (ModalProfileEvidence.identityEvidence evidence))
+    (unityTag (ModalProfileEvidence.unityEvidence evidence))
+    (dependenceTag (ModalProfileEvidence.dependenceEvidence evidence))
+
+record ModalAnnotatedNode : Set₁ where
+  constructor modal-annotated-node
+  field
+    displayedNode : OntoCleanNode
+    semanticEvidence : ModalProfileEvidence
+    profileMatches :
+      modalProfileFromEvidence semanticEvidence ≡
+      OntoCleanNode.profileOf displayedNode
+    profileSource : String
+
 record GeometricFibre : Set where
   constructor geometric-fibre
   field
     coordinate : BHFCoordinate
     residualState : String
     reopeningState : String
+    sourcePredicateName : String
 
 record SameObjectWeld : Set₁ where
   constructor same-object-weld
   field
-    sourceNode : OntoCleanNode
+    sourceNode : ModalAnnotatedNode
     targetFibre : GeometricFibre
     profilePreserved :
-      OntoCleanNode.profileOf sourceNode ≡ OntoCleanNode.profileOf sourceNode
+      modalProfileFromEvidence
+        (ModalAnnotatedNode.semanticEvidence sourceNode) ≡
+      OntoCleanNode.profileOf (ModalAnnotatedNode.displayedNode sourceNode)
     predicatePreserved :
-      OntoCleanNode.predicateName sourceNode ≡
-      OntoCleanNode.predicateName sourceNode
+      GeometricFibre.sourcePredicateName targetFibre ≡
+      OntoCleanNode.predicateName
+        (ModalAnnotatedNode.displayedNode sourceNode)
 
 transportAnnotatedNode :
-  OntoCleanNode → BHFCoordinate → String → String → SameObjectWeld
-transportAnnotatedNode n c r o = same-object-weld n
-  (geometric-fibre c r o) refl refl
+  ModalAnnotatedNode → BHFCoordinate → String → String → SameObjectWeld
+transportAnnotatedNode n c r o =
+  same-object-weld n
+    (geometric-fibre
+      c r o
+      (OntoCleanNode.predicateName (ModalAnnotatedNode.displayedNode n)))
+    (ModalAnnotatedNode.profileMatches n)
+    refl
 
 constitutionCoordinate : BHFCoordinate → BHFSlot
 constitutionCoordinate c = BHFCoordinate.constitutionSlot c
