@@ -129,7 +129,7 @@ sevenIsNotPaperUniverse : Bool
 sevenIsNotPaperUniverse = true
 
 sevenIsNotPaperUniverseIsTrue : sevenIsNotPaperUniverse ≡ true
-fourIsNotPaperUniverseIsTrue = refl
+sevenIsNotPaperUniverseIsTrue = refl
 
 underlyingPaperStatisticsFullyChecked : Bool
 underlyingPaperStatisticsFullyChecked = false
