@@ -25,7 +25,7 @@ statisticalStateReceipts : List StatisticalStateReceipt
 statisticalStateReceipts =
   statistical-state-receipt
     "oef-online-engagement-framework-2018"
-    sourceExtractionPending
+    notApplicableOrNotReported
     "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
   ∷
   statistical-state-receipt
@@ -65,12 +65,12 @@ statisticalStateReceipts =
   ∷
   statistical-state-receipt
     "student-voice-epistemic-expansion-2026"
-    sourceExtractionPending
+    notApplicableOrNotReported
     "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
   ∷
   statistical-state-receipt
     "ecology-of-data-custodianship-2025"
-    sourceExtractionPending
+    notApplicableOrNotReported
     "Statistical state assigned; no value beyond an attributed repository receipt is inferred."
   ∷
   statistical-state-receipt
