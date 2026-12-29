@@ -254,8 +254,464 @@ onlineStrategiesInstructors115AERO =
     "International survey sample for mapping instructor strategy use."
     "Not an evaluation sample proving causal effectiveness of individual strategies."
 
+onlineRedesignCourseOfferings24AERO : KnownAEROReceipt
+onlineRedesignCourseOfferings24AERO =
+  known-aero-receipt
+    Known.onlineRedesignCourseOfferings24
+    contextualStructureReceipt
+    Ceiling.canonicalStudyClaimCeilingBoundary
+    Design.canonicalEvidenceDesignBoundary
+    PNF.canonicalPredicateNormalFormBoundary
+    "Source-specific receipt for onlineRedesignCourseOfferings24."
+    "Not a universal population estimate, causal effect, or transport claim beyond the source design."
+
+knowledgeTransferInvited10AERO : KnownAEROReceipt
+knowledgeTransferInvited10AERO =
+  known-aero-receipt
+    Known.knowledgeTransferInvited10
+    contextualStructureReceipt
+    Ceiling.canonicalStudyClaimCeilingBoundary
+    Design.canonicalEvidenceDesignBoundary
+    PNF.canonicalPredicateNormalFormBoundary
+    "Source-specific receipt for knowledgeTransferInvited10."
+    "Not a universal population estimate, causal effect, or transport claim beyond the source design."
+
+knowledgeTransferServices4AERO : KnownAEROReceipt
+knowledgeTransferServices4AERO =
+  known-aero-receipt
+    Known.knowledgeTransferServices4
+    contextualStructureReceipt
+    Ceiling.canonicalStudyClaimCeilingBoundary
+    Design.canonicalEvidenceDesignBoundary
+    PNF.canonicalPredicateNormalFormBoundary
+    "Source-specific receipt for knowledgeTransferServices4."
+    "Not a universal population estimate, causal effect, or transport claim beyond the source design."
+
+knowledgeTransferEducators12AERO : KnownAEROReceipt
+knowledgeTransferEducators12AERO =
+  known-aero-receipt
+    Known.knowledgeTransferEducators12
+    qualitativeSampleReceipt
+    Ceiling.canonicalStudyClaimCeilingBoundary
+    Design.canonicalEvidenceDesignBoundary
+    PNF.canonicalPredicateNormalFormBoundary
+    "Source-specific receipt for knowledgeTransferEducators12."
+    "Not a universal population estimate, causal effect, or transport claim beyond the source design."
+
+knowledgeTransferInterviews12AERO : KnownAEROReceipt
+knowledgeTransferInterviews12AERO =
+  known-aero-receipt
+    Known.knowledgeTransferInterviews12
+    qualitativeSampleReceipt
+    Ceiling.canonicalStudyClaimCeilingBoundary
+    Design.canonicalEvidenceDesignBoundary
+    PNF.canonicalPredicateNormalFormBoundary
+    "Source-specific receipt for knowledgeTransferInterviews12."
+    "Not a universal population estimate, causal effect, or transport claim beyond the source design."
+
+partnershipServices3AERO : KnownAEROReceipt
+partnershipServices3AERO =
+  known-aero-receipt
+    Known.partnershipServices3
+    contextualStructureReceipt
+    Ceiling.canonicalStudyClaimCeilingBoundary
+    Design.canonicalEvidenceDesignBoundary
+    PNF.canonicalPredicateNormalFormBoundary
+    "Source-specific receipt for partnershipServices3."
+    "Not a universal population estimate, causal effect, or transport claim beyond the source design."
+
+satisfactionObservations165AERO : KnownAEROReceipt
+satisfactionObservations165AERO =
+  known-aero-receipt
+    Known.satisfactionObservations165
+    contextualStructureReceipt
+    Ceiling.canonicalStudyClaimCeilingBoundary
+    Design.canonicalEvidenceDesignBoundary
+    PNF.canonicalPredicateNormalFormBoundary
+    "Source-specific receipt for satisfactionObservations165."
+    "Not a universal population estimate, causal effect, or transport claim beyond the source design."
+
+satisfactionUniversities3AERO : KnownAEROReceipt
+satisfactionUniversities3AERO =
+  known-aero-receipt
+    Known.satisfactionUniversities3
+    contextualStructureReceipt
+    Ceiling.canonicalStudyClaimCeilingBoundary
+    Design.canonicalEvidenceDesignBoundary
+    PNF.canonicalPredicateNormalFormBoundary
+    "Source-specific receipt for satisfactionUniversities3."
+    "Not a universal population estimate, causal effect, or transport claim beyond the source design."
+
+rapportChildren10AERO : KnownAEROReceipt
+rapportChildren10AERO =
+  known-aero-receipt
+    Known.rapportChildren10
+    qualitativeSampleReceipt
+    Ceiling.canonicalStudyClaimCeilingBoundary
+    Design.canonicalEvidenceDesignBoundary
+    PNF.canonicalPredicateNormalFormBoundary
+    "Source-specific receipt for rapportChildren10."
+    "Not a universal population estimate, causal effect, or transport claim beyond the source design."
+
+rapportParents10AERO : KnownAEROReceipt
+rapportParents10AERO =
+  known-aero-receipt
+    Known.rapportParents10
+    qualitativeSampleReceipt
+    Ceiling.canonicalStudyClaimCeilingBoundary
+    Design.canonicalEvidenceDesignBoundary
+    PNF.canonicalPredicateNormalFormBoundary
+    "Source-specific receipt for rapportParents10."
+    "Not a universal population estimate, causal effect, or transport claim beyond the source design."
+
+healthyKidsAdvisory16AERO : KnownAEROReceipt
+healthyKidsAdvisory16AERO =
+  known-aero-receipt
+    Known.healthyKidsAdvisory16
+    contextualStructureReceipt
+    Ceiling.canonicalStudyClaimCeilingBoundary
+    Design.canonicalEvidenceDesignBoundary
+    PNF.canonicalPredicateNormalFormBoundary
+    "Source-specific receipt for healthyKidsAdvisory16."
+    "Not a universal population estimate, causal effect, or transport claim beyond the source design."
+
+healthyKidsSurvey201AERO : KnownAEROReceipt
+healthyKidsSurvey201AERO =
+  known-aero-receipt
+    Known.healthyKidsSurvey201
+    descriptiveResponseReceipt
+    Ceiling.canonicalStudyClaimCeilingBoundary
+    Design.canonicalEvidenceDesignBoundary
+    PNF.canonicalPredicateNormalFormBoundary
+    "Source-specific receipt for healthyKidsSurvey201."
+    "Not a universal population estimate, causal effect, or transport claim beyond the source design."
+
+healthyKidsCommunities10AERO : KnownAEROReceipt
+healthyKidsCommunities10AERO =
+  known-aero-receipt
+    Known.healthyKidsCommunities10
+    contextualStructureReceipt
+    Ceiling.canonicalStudyClaimCeilingBoundary
+    Design.canonicalEvidenceDesignBoundary
+    PNF.canonicalPredicateNormalFormBoundary
+    "Source-specific receipt for healthyKidsCommunities10."
+    "Not a universal population estimate, causal effect, or transport claim beyond the source design."
+
+lmsStudentsSemesterOne1176AERO : KnownAEROReceipt
+lmsStudentsSemesterOne1176AERO =
+  known-aero-receipt
+    Known.lmsStudentsSemesterOne1176
+    descriptiveResponseReceipt
+    Ceiling.canonicalStudyClaimCeilingBoundary
+    Design.canonicalEvidenceDesignBoundary
+    PNF.canonicalPredicateNormalFormBoundary
+    "Source-specific receipt for lmsStudentsSemesterOne1176."
+    "Not a universal population estimate, causal effect, or transport claim beyond the source design."
+
+lmsStudentsSemesterTwo690AERO : KnownAEROReceipt
+lmsStudentsSemesterTwo690AERO =
+  known-aero-receipt
+    Known.lmsStudentsSemesterTwo690
+    descriptiveResponseReceipt
+    Ceiling.canonicalStudyClaimCeilingBoundary
+    Design.canonicalEvidenceDesignBoundary
+    PNF.canonicalPredicateNormalFormBoundary
+    "Source-specific receipt for lmsStudentsSemesterTwo690."
+    "Not a universal population estimate, causal effect, or transport claim beyond the source design."
+
+lmsVideos77AERO : KnownAEROReceipt
+lmsVideos77AERO =
+  known-aero-receipt
+    Known.lmsVideos77
+    contextualStructureReceipt
+    Ceiling.canonicalStudyClaimCeilingBoundary
+    Design.canonicalEvidenceDesignBoundary
+    PNF.canonicalPredicateNormalFormBoundary
+    "Source-specific receipt for lmsVideos77."
+    "Not a universal population estimate, causal effect, or transport claim beyond the source design."
+
+lmsCourses8AERO : KnownAEROReceipt
+lmsCourses8AERO =
+  known-aero-receipt
+    Known.lmsCourses8
+    contextualStructureReceipt
+    Ceiling.canonicalStudyClaimCeilingBoundary
+    Design.canonicalEvidenceDesignBoundary
+    PNF.canonicalPredicateNormalFormBoundary
+    "Source-specific receipt for lmsCourses8."
+    "Not a universal population estimate, causal effect, or transport claim beyond the source design."
+
+empiricalNudgeEnrolments187AERO : KnownAEROReceipt
+empiricalNudgeEnrolments187AERO =
+  known-aero-receipt
+    Known.empiricalNudgeEnrolments187
+    descriptiveResponseReceipt
+    Ceiling.canonicalStudyClaimCeilingBoundary
+    Design.canonicalEvidenceDesignBoundary
+    PNF.canonicalPredicateNormalFormBoundary
+    "Source-specific receipt for empiricalNudgeEnrolments187."
+    "Not a universal population estimate, causal effect, or transport claim beyond the source design."
+
+empiricalNudgeEducation86AERO : KnownAEROReceipt
+empiricalNudgeEducation86AERO =
+  known-aero-receipt
+    Known.empiricalNudgeEducation86
+    descriptiveResponseReceipt
+    Ceiling.canonicalStudyClaimCeilingBoundary
+    Design.canonicalEvidenceDesignBoundary
+    PNF.canonicalPredicateNormalFormBoundary
+    "Source-specific receipt for empiricalNudgeEducation86."
+    "Not a universal population estimate, causal effect, or transport claim beyond the source design."
+
+empiricalNudgePlanning101AERO : KnownAEROReceipt
+empiricalNudgePlanning101AERO =
+  known-aero-receipt
+    Known.empiricalNudgePlanning101
+    descriptiveResponseReceipt
+    Ceiling.canonicalStudyClaimCeilingBoundary
+    Design.canonicalEvidenceDesignBoundary
+    PNF.canonicalPredicateNormalFormBoundary
+    "Source-specific receipt for empiricalNudgePlanning101."
+    "Not a universal population estimate, causal effect, or transport claim beyond the source design."
+
+empiricalNudgeSurvey33AERO : KnownAEROReceipt
+empiricalNudgeSurvey33AERO =
+  known-aero-receipt
+    Known.empiricalNudgeSurvey33
+    descriptiveResponseReceipt
+    Ceiling.canonicalStudyClaimCeilingBoundary
+    Design.canonicalEvidenceDesignBoundary
+    PNF.canonicalPredicateNormalFormBoundary
+    "Source-specific receipt for empiricalNudgeSurvey33."
+    "Not a universal population estimate, causal effect, or transport claim beyond the source design."
+
+empiricalNudgePrompted14AERO : KnownAEROReceipt
+empiricalNudgePrompted14AERO =
+  known-aero-receipt
+    Known.empiricalNudgePrompted14
+    contextualStructureReceipt
+    Ceiling.canonicalStudyClaimCeilingBoundary
+    Design.canonicalEvidenceDesignBoundary
+    PNF.canonicalPredicateNormalFormBoundary
+    "Source-specific receipt for empiricalNudgePrompted14."
+    "Not a universal population estimate, causal effect, or transport claim beyond the source design."
+
+empiricalNudgeDropped9AERO : KnownAEROReceipt
+empiricalNudgeDropped9AERO =
+  known-aero-receipt
+    Known.empiricalNudgeDropped9
+    contextualStructureReceipt
+    Ceiling.canonicalStudyClaimCeilingBoundary
+    Design.canonicalEvidenceDesignBoundary
+    PNF.canonicalPredicateNormalFormBoundary
+    "Source-specific receipt for empiricalNudgeDropped9."
+    "Not a universal population estimate, causal effect, or transport claim beyond the source design."
+
+empiricalNudgeIncrease21AERO : KnownAEROReceipt
+empiricalNudgeIncrease21AERO =
+  known-aero-receipt
+    Known.empiricalNudgeIncrease21
+    contextualStructureReceipt
+    Ceiling.canonicalStudyClaimCeilingBoundary
+    Design.canonicalEvidenceDesignBoundary
+    PNF.canonicalPredicateNormalFormBoundary
+    "Source-specific receipt for empiricalNudgeIncrease21."
+    "Not a universal population estimate, causal effect, or transport claim beyond the source design."
+
+empiricalNudgeIncrease50AERO : KnownAEROReceipt
+empiricalNudgeIncrease50AERO =
+  known-aero-receipt
+    Known.empiricalNudgeIncrease50
+    contextualStructureReceipt
+    Ceiling.canonicalStudyClaimCeilingBoundary
+    Design.canonicalEvidenceDesignBoundary
+    PNF.canonicalPredicateNormalFormBoundary
+    "Source-specific receipt for empiricalNudgeIncrease50."
+    "Not a universal population estimate, causal effect, or transport claim beyond the source design."
+
+empiricalNudgeEngagement37BeforeAERO : KnownAEROReceipt
+empiricalNudgeEngagement37BeforeAERO =
+  known-aero-receipt
+    Known.empiricalNudgeEngagement37Before
+    contextualStructureReceipt
+    Ceiling.canonicalStudyClaimCeilingBoundary
+    Design.canonicalEvidenceDesignBoundary
+    PNF.canonicalPredicateNormalFormBoundary
+    "Source-specific receipt for empiricalNudgeEngagement37Before."
+    "Not a universal population estimate, causal effect, or transport claim beyond the source design."
+
+empiricalNudgeEngagement74AfterAERO : KnownAEROReceipt
+empiricalNudgeEngagement74AfterAERO =
+  known-aero-receipt
+    Known.empiricalNudgeEngagement74After
+    contextualStructureReceipt
+    Ceiling.canonicalStudyClaimCeilingBoundary
+    Design.canonicalEvidenceDesignBoundary
+    PNF.canonicalPredicateNormalFormBoundary
+    "Source-specific receipt for empiricalNudgeEngagement74After."
+    "Not a universal population estimate, causal effect, or transport claim beyond the source design."
+
+empiricalNudgeModule45BeforeAERO : KnownAEROReceipt
+empiricalNudgeModule45BeforeAERO =
+  known-aero-receipt
+    Known.empiricalNudgeModule45Before
+    contextualStructureReceipt
+    Ceiling.canonicalStudyClaimCeilingBoundary
+    Design.canonicalEvidenceDesignBoundary
+    PNF.canonicalPredicateNormalFormBoundary
+    "Source-specific receipt for empiricalNudgeModule45Before."
+    "Not a universal population estimate, causal effect, or transport claim beyond the source design."
+
+empiricalNudgeModule70AfterAERO : KnownAEROReceipt
+empiricalNudgeModule70AfterAERO =
+  known-aero-receipt
+    Known.empiricalNudgeModule70After
+    contextualStructureReceipt
+    Ceiling.canonicalStudyClaimCeilingBoundary
+    Design.canonicalEvidenceDesignBoundary
+    PNF.canonicalPredicateNormalFormBoundary
+    "Source-specific receipt for empiricalNudgeModule70After."
+    "Not a universal population estimate, causal effect, or transport claim beyond the source design."
+
+courseNudgeSurvey58AERO : KnownAEROReceipt
+courseNudgeSurvey58AERO =
+  known-aero-receipt
+    Known.courseNudgeSurvey58
+    descriptiveResponseReceipt
+    Ceiling.canonicalStudyClaimCeilingBoundary
+    Design.canonicalEvidenceDesignBoundary
+    PNF.canonicalPredicateNormalFormBoundary
+    "Source-specific receipt for courseNudgeSurvey58."
+    "Not a universal population estimate, causal effect, or transport claim beyond the source design."
+
+courseNudgeInterviewsApprox39AERO : KnownAEROReceipt
+courseNudgeInterviewsApprox39AERO =
+  known-aero-receipt
+    Known.courseNudgeInterviewsApprox39
+    qualitativeSampleReceipt
+    Ceiling.canonicalStudyClaimCeilingBoundary
+    Design.canonicalEvidenceDesignBoundary
+    PNF.canonicalPredicateNormalFormBoundary
+    "Source-specific receipt for courseNudgeInterviewsApprox39."
+    "Not a universal population estimate, causal effect, or transport claim beyond the source design."
+
+courseNudgeTargetedCourses13AERO : KnownAEROReceipt
+courseNudgeTargetedCourses13AERO =
+  known-aero-receipt
+    Known.courseNudgeTargetedCourses13
+    contextualStructureReceipt
+    Ceiling.canonicalStudyClaimCeilingBoundary
+    Design.canonicalEvidenceDesignBoundary
+    PNF.canonicalPredicateNormalFormBoundary
+    "Source-specific receipt for courseNudgeTargetedCourses13."
+    "Not a universal population estimate, causal effect, or transport claim beyond the source design."
+
+courseNudgeCourses19AERO : KnownAEROReceipt
+courseNudgeCourses19AERO =
+  known-aero-receipt
+    Known.courseNudgeCourses19
+    contextualStructureReceipt
+    Ceiling.canonicalStudyClaimCeilingBoundary
+    Design.canonicalEvidenceDesignBoundary
+    PNF.canonicalPredicateNormalFormBoundary
+    "Source-specific receipt for courseNudgeCourses19."
+    "Not a universal population estimate, causal effect, or transport claim beyond the source design."
+
+courseNudgeDisciplines6AERO : KnownAEROReceipt
+courseNudgeDisciplines6AERO =
+  known-aero-receipt
+    Known.courseNudgeDisciplines6
+    contextualStructureReceipt
+    Ceiling.canonicalStudyClaimCeilingBoundary
+    Design.canonicalEvidenceDesignBoundary
+    PNF.canonicalPredicateNormalFormBoundary
+    "Source-specific receipt for courseNudgeDisciplines6."
+    "Not a universal population estimate, causal effect, or transport claim beyond the source design."
+
+disengagedStudents892AERO : KnownAEROReceipt
+disengagedStudents892AERO =
+  known-aero-receipt
+    Known.disengagedStudents892
+    descriptiveResponseReceipt
+    Ceiling.canonicalStudyClaimCeilingBoundary
+    Design.canonicalEvidenceDesignBoundary
+    PNF.canonicalPredicateNormalFormBoundary
+    "Source-specific receipt for disengagedStudents892."
+    "Not a universal population estimate, causal effect, or transport claim beyond the source design."
+
+disengagedEDE18AERO : KnownAEROReceipt
+disengagedEDE18AERO =
+  known-aero-receipt
+    Known.disengagedEDE18
+    descriptiveResponseReceipt
+    Ceiling.canonicalStudyClaimCeilingBoundary
+    Design.canonicalEvidenceDesignBoundary
+    PNF.canonicalPredicateNormalFormBoundary
+    "Source-specific receipt for disengagedEDE18."
+    "Not a universal population estimate, causal effect, or transport claim beyond the source design."
+
+disengagedNUR129AERO : KnownAEROReceipt
+disengagedNUR129AERO =
+  known-aero-receipt
+    Known.disengagedNUR129
+    descriptiveResponseReceipt
+    Ceiling.canonicalStudyClaimCeilingBoundary
+    Design.canonicalEvidenceDesignBoundary
+    PNF.canonicalPredicateNormalFormBoundary
+    "Source-specific receipt for disengagedNUR129."
+    "Not a universal population estimate, causal effect, or transport claim beyond the source design."
+
+disengagedURP12AERO : KnownAEROReceipt
+disengagedURP12AERO =
+  known-aero-receipt
+    Known.disengagedURP12
+    descriptiveResponseReceipt
+    Ceiling.canonicalStudyClaimCeilingBoundary
+    Design.canonicalEvidenceDesignBoundary
+    PNF.canonicalPredicateNormalFormBoundary
+    "Source-specific receipt for disengagedURP12."
+    "Not a universal population estimate, causal effect, or transport claim beyond the source design."
+
 knownAEROReceipts : List KnownAEROReceipt
 knownAEROReceipts =
+  onlineRedesignCourseOfferings24AERO ∷
+  knowledgeTransferInvited10AERO ∷
+  knowledgeTransferServices4AERO ∷
+  knowledgeTransferEducators12AERO ∷
+  knowledgeTransferInterviews12AERO ∷
+  partnershipServices3AERO ∷
+  satisfactionObservations165AERO ∷
+  satisfactionUniversities3AERO ∷
+  rapportChildren10AERO ∷
+  rapportParents10AERO ∷
+  healthyKidsAdvisory16AERO ∷
+  healthyKidsSurvey201AERO ∷
+  healthyKidsCommunities10AERO ∷
+  lmsStudentsSemesterOne1176AERO ∷
+  lmsStudentsSemesterTwo690AERO ∷
+  lmsVideos77AERO ∷
+  lmsCourses8AERO ∷
+  empiricalNudgeEnrolments187AERO ∷
+  empiricalNudgeEducation86AERO ∷
+  empiricalNudgePlanning101AERO ∷
+  empiricalNudgeSurvey33AERO ∷
+  empiricalNudgePrompted14AERO ∷
+  empiricalNudgeDropped9AERO ∷
+  empiricalNudgeIncrease21AERO ∷
+  empiricalNudgeIncrease50AERO ∷
+  empiricalNudgeEngagement37BeforeAERO ∷
+  empiricalNudgeEngagement74AfterAERO ∷
+  empiricalNudgeModule45BeforeAERO ∷
+  empiricalNudgeModule70AfterAERO ∷
+  courseNudgeSurvey58AERO ∷
+  courseNudgeInterviewsApprox39AERO ∷
+  courseNudgeTargetedCourses13AERO ∷
+  courseNudgeCourses19AERO ∷
+  courseNudgeDisciplines6AERO ∷
+  disengagedStudents892AERO ∷
+  disengagedEDE18AERO ∷
+  disengagedNUR129AERO ∷
+  disengagedURP12AERO ∷
   onlineSupport584AERO
   ∷ parentalFear24AERO
   ∷ advocacyAllyship10AERO
@@ -271,9 +727,9 @@ knownAEROReceipts =
   ∷ []
 
 knownAEROReceiptCount : Nat
-knownAEROReceiptCount = 20
+knownAEROReceiptCount = 56
 
-knownAEROReceiptCountIsTwenty : knownAEROReceiptCount ≡ 20
+knownAEROReceiptCountIsTwenty : knownAEROReceiptCount ≡ 56
 knownAEROReceiptCountIsTwenty = refl
 
 sevenIsNotPaperUniverse : Bool
@@ -291,4 +747,4 @@ underlyingPaperStatisticsFullyCheckedIsFalse = refl
 
 knownStatisticsBoundary : String
 knownStatisticsBoundary =
-  "These twenty are the explicit repository numerical/model/reach/context receipts after checking the AJET AI paper and scanning the Alice source-local tranche modules. The scan does not establish that no other source paper contains statistics; primary full-text extraction remains required for pending records."
+  "These fifty-six are the explicit repository numerical/model/reach/context receipts after checking the AJET AI paper and the second and third 20-source tranches and scanning the Alice source-local tranche modules. The scan does not establish that no other source paper contains statistics; primary full-text extraction remains required for pending records."
