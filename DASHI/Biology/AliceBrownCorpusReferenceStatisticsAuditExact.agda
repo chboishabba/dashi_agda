@@ -116,9 +116,9 @@ primaryInferentialReceiptsOwner = Inferential.primaryInferentialReceipts
 primaryInferentialReceiptOwnerCount : Nat
 primaryInferentialReceiptOwnerCount = Inferential.primaryInferentialReceiptCount
 
-primaryInferentialReceiptOwnerCountIsEight :
-  primaryInferentialReceiptOwnerCount ≡ 8
-primaryInferentialReceiptOwnerCountIsEight = refl
+primaryInferentialReceiptOwnerCountIsEleven :
+  primaryInferentialReceiptOwnerCount ≡ 11
+primaryInferentialReceiptOwnerCountIsEleven = refl
 
 primaryInferentialFullIngestionBoundary : Bool
 primaryInferentialFullIngestionBoundary =
