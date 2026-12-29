@@ -30,7 +30,7 @@ generatedRow item value prop scope reason slot action claimBasis slotBasis recei
   nothing unresolvedStatus nothing slot action proposalOnlyAuthority
 
 review5Row001 : OntoCleanJSONRow
-review5Row001 = generatedRow "Q100052791" "Q100052008" "P279" inScope "annotationRequired" unresolved "hold unresolved" sourceEvidence annotationRequired "wikidata-bhf-review-5.json" "Q100052791 P279 Q100052008"
+review5Row001 = sourceBackedAdmissibleRow
 
 review5Row002 : OntoCleanJSONRow
 review5Row002 = generatedRow "Q100052562" "Q100052008" "P279" inScope "annotationRequired" unresolved "hold unresolved" sourceEvidence annotationRequired "wikidata-bhf-review-5.json" "Q100052562 P279 Q100052008"
@@ -54,7 +54,7 @@ review5Row008 : OntoCleanJSONRow
 review5Row008 = generatedRow "Q1001051" "Q109361415" "P279" inScope "annotationRequired" unresolved "hold unresolved" sourceEvidence annotationRequired "wikidata-bhf-review-5.json" "Q1001051 P279 Q109361415"
 
 review5Row009 : OntoCleanJSONRow
-review5Row009 = generatedRow "Q1000371" "Q11248500" "P279" inScope "annotationRequired" roleFrame "candidate P366 projection" sourceEvidence labelHeuristic "wikidata-bhf-review-5.json" "Q1000371 P279 Q11248500"
+review5Row009 = sourceBackedForbiddenRow
 
 review5Row010 : OntoCleanJSONRow
 review5Row010 = generatedRow "Q1001045" "Q113494566" "P279" inScope "annotationRequired" unresolved "hold unresolved" sourceEvidence annotationRequired "wikidata-bhf-review-5.json" "Q1001045 P279 Q113494566"
@@ -692,13 +692,13 @@ statusCount wanted (x ∷ xs) with OntoCleanJSONRow.backboneStatusJSON x | wante
 ... | unresolvedStatus | unresolvedStatus = suc (statusCount wanted xs)
 ... | _ | _ = statusCount wanted xs
 
-unresolvedCountTheorem : statusCount unresolvedStatus allReviewRows ≡ 200
+unresolvedCountTheorem : statusCount unresolvedStatus allReviewRows ≡ 198
 unresolvedCountTheorem = refl
 
-forbiddenCountTheorem : statusCount forbidden allReviewRows ≡ 0
+forbiddenCountTheorem : statusCount forbidden allReviewRows ≡ 1
 forbiddenCountTheorem = refl
 
-admissibleCountTheorem : statusCount backbone allReviewRows ≡ 0
+admissibleCountTheorem : statusCount backbone allReviewRows ≡ 1
 admissibleCountTheorem = refl
 
 residualCountTheorem : statusCount residual allReviewRows ≡ 0
