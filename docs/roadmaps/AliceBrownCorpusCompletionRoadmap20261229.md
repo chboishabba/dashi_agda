@@ -58,9 +58,12 @@ The crosswalk should be prepared privately first, with a public-safe summary onl
 metrics, internal promotion wording, CV working material and personal evidence should remain outside the public
 repository unless explicitly approved.
 
-## 3. Corpus-level loom after source completion
+## 3. Corpus-level loom — completed
 
-Once the eight missing records are supplied, build the corpus loom:
+The canonical corpus loom has now been integrated in `DASHI/Biology/AliceBrownCorpusLoom.agda`. It carries the tranche source lists and presentation records as source fibres, while retaining the existing nine-fibre structure and firewalls.
+
+The loom is:
+
 
 [
 mathsf{Loom}(mathcal C)=
@@ -83,6 +86,12 @@ The resulting promotion formalism should distinguish:
 - invited esteem;
 - evidenced impact;
 - unresolved or unverified claims.
+
+## 4. Promotion crosswalk — completed
+
+The public-safe claim/evidence crosswalk is implemented in `DASHI/Biology/AliceBrownCorpusLoomPromotionCrosswalkExact.agda`. It separates contribution, leadership, translation, capacity building, invited esteem, evidenced impact and unresolved boundaries. Raw promotion metrics remain unpublished.
+
+The remaining private task is to join the metrics spreadsheet and promotion draft to those crosswalk entries, with provenance and scope checks.
 
 ## Current public boundary
 
