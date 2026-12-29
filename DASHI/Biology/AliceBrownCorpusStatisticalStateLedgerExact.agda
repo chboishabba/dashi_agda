@@ -9,6 +9,7 @@ open import Agda.Builtin.String using (String)
 data StatisticalState : Set where
   knownReceipt : StatisticalState
   sourceExtractionPending : StatisticalState
+  referenceAndEffectExtractionPending : StatisticalState
   notApplicableOrNotReported : StatisticalState
   reviewStageUnresolved : StatisticalState
 
@@ -185,7 +186,7 @@ statisticalStateReceipts =
   ∷
   statistical-state-receipt
     "international-teachers-crossing-over-2010"
-    sourceExtractionPending
+    referenceAndEffectExtractionPending
     "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
@@ -215,12 +216,12 @@ statisticalStateReceipts =
   ∷
   statistical-state-receipt
     "sociocultural-engagement-chapter-2025"
-    sourceExtractionPending
+    referenceAndEffectExtractionPending
     "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
     "online-student-engagement-handbook-chapter-2024"
-    sourceExtractionPending
+    referenceAndEffectExtractionPending
     "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
@@ -270,7 +271,7 @@ statisticalStateReceipts =
   ∷
   statistical-state-receipt
     "paediatric-inactivity-context-2008"
-    sourceExtractionPending
+    referenceAndEffectExtractionPending
     "State is source-local; participant, reference, reviewed-study, instrument, outcome/effect and analytic-unit counts are never pooled across papers."
   ∷
   statistical-state-receipt
@@ -512,4 +513,4 @@ statisticalValuesFullyIngestedIsFalse = refl
 
 statisticalCompletionBoundary : String
 statisticalCompletionBoundary =
-  "Every identified source has an explicit statistical state; the fourth and fifth 20-source tranches now have source-specific known, structural, or extraction-pending assignments. Richer counts are recorded where source evidence is available, while unresolved reference/effect/sample extraction remains explicit."
+  "Every identified source has an explicit statistical state; the fourth and fifth 20-source tranches now have source-specific known, structural, or extraction-pending assignments. Richer counts are recorded where source evidence is available; sources still requiring reference/effect/sample extraction carry a distinct pending state."
