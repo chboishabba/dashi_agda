@@ -164,6 +164,40 @@ possibleVersionOverlapReconciliationCountIsTwo :
   possibleVersionOverlapReconciliationCount ≡ 2
 possibleVersionOverlapReconciliationCountIsTwo = refl
 
+
+------------------------------------------------------------------------
+-- CV identity-resolution check.
+--
+-- The supplied CV was re-read for the two aggregate-only rows. It states
+-- eight under-review papers and names six; it supplies no title, authors,
+-- venue or DOI for the remaining two. They therefore cannot be resolved
+-- from the CV alone.
+------------------------------------------------------------------------
+
+suppliedCVNamedUnderReviewCount : Nat
+suppliedCVNamedUnderReviewCount = 6
+
+suppliedCVUnidentifiedUnderReviewCount : Nat
+suppliedCVUnidentifiedUnderReviewCount = 2
+
+suppliedCVContainsNoIdentityForUnidentifiedRows : Bool
+suppliedCVContainsNoIdentityForUnidentifiedRows = true
+
+suppliedCVContainsNoIdentityForUnidentifiedRowsIsTrue :
+  suppliedCVContainsNoIdentityForUnidentifiedRows ≡ true
+suppliedCVContainsNoIdentityForUnidentifiedRowsIsTrue = refl
+
+unidentifiedRowsRemainUnresolvedFromSuppliedCV : Bool
+unidentifiedRowsRemainUnresolvedFromSuppliedCV = true
+
+unidentifiedRowsRemainUnresolvedFromSuppliedCVIsTrue :
+  unidentifiedRowsRemainUnresolvedFromSuppliedCV ≡ true
+unidentifiedRowsRemainUnresolvedFromSuppliedCVIsTrue = refl
+
+cvIdentityResolutionBoundary : String
+cvIdentityResolutionBoundary =
+  "The supplied CV permits reconciliation of six named under-review entries and confirms two aggregate-only entries, but it does not identify the latter. Resolving those two requires another source artifact, such as a manuscript title page, submission record, reviewer correspondence or later CV version; no identity is invented here."
+
 bibliographicReconciliationBoundary : String
 bibliographicReconciliationBoundary =
-  "All eight CV under-review entries now have explicit reconciliation receipts. Six have named review-stage identities; two remain deliberately unidentified because the supplied CV summary gives no title or authors. Two named records have possible version overlap and are not counted as independent works. No DOI, publication decision, sample, effect or promotion relation is invented."
+  "All eight CV under-review entries now have explicit reconciliation receipts. Six have named review-stage identities; two remain deliberately unidentified because the supplied CV summary gives no title or authors. Two named records have possible version overlap and are not counted as independent works. No DOI, publication decision, sample, effect or promotion relation is invented. The two aggregate-only rows remain unresolved from the supplied CV."
