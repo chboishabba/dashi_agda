@@ -123,11 +123,11 @@ record AliceBrownCorpusLoom : Set₁ where
       dialecticalDevelopment ≡
       Development.canonicalCrossPaperDialecticalDevelopment
 
-    tranche1Sources : List Tranche1.Tranche1Source
-    tranche2Sources : List Tranche2.Tranche2Source
-    tranche3Sources : List Tranche3.Tranche3Source
-    tranche4Sources : List Tranche4.Tranche4Source
-    tranche5Sources : List Tranche5.Tranche5Source
+    tranche1Sources : List Tranche1.TrancheSource
+    tranche2Sources : List Tranche1.TrancheSource
+    tranche3Sources : List Tranche1.TrancheSource
+    tranche4Sources : List Tranche1.TrancheSource
+    tranche5Sources : List Tranche1.TrancheSource
     tranche6Sources : List Tranche6.Tranche6Source
     tranche7Sources : List Tranche7.Tranche7Source
     tranche8Sources : List Tranche8.Tranche8Source
