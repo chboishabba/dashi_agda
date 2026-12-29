@@ -114,10 +114,10 @@ record ReviewBatchManifest : Set where
     firstBatch : ReviewArtifact
     secondBatch : ReviewArtifact
     browserReadsCommittedArtifacts : Bool
-    browserReadsCommittedArtifactsIsTrue : browserReadsCommittedArtifacts ≡ true
+    browserReadsCommittedArtifactsIsFalse : browserReadsCommittedArtifacts ≡ false
     editsRemainDisabled : Bool
     editsRemainDisabledIsFalse : editsRemainDisabled ≡ false
 
 canonicalReviewBatchManifest : ReviewBatchManifest
 canonicalReviewBatchManifest = review-batch-manifest
-  review5 review6 true refl false refl
+  review5 review6 false refl false refl
