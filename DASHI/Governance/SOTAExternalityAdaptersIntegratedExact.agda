@@ -116,10 +116,10 @@ allAliceExternalityReceiptsHaveTypedAdapterBindingsIsTrue :
 allAliceExternalityReceiptsHaveTypedAdapterBindingsIsTrue = refl
 
 promotionRelationsRemainDeferred : Bool
-promotionRelationsRemainDeferred = false
+promotionRelationsRemainDeferred = true
 
-promotionRelationsRemainDeferredIsFalse :
-  promotionRelationsRemainDeferred ≡ false
+promotionRelationsRemainDeferredIsTrue :
+  promotionRelationsRemainDeferred ≡ true
 promotionRelationsRemainDeferredIsFalse = refl
 
 integrationBoundary : String
