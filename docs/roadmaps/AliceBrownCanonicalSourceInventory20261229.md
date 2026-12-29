@@ -15,13 +15,14 @@ The corpus must use three different counts:
 
 A manifestation does not automatically create a new source family. A source family does not automatically become a loom fibre. A work can remain an adjacent or contextual source while still being formally represented in the intake register.
 
-The existing canonical loom remains **9 source fibres**. The supplied full profile now gives us a substantially larger candidate universe. This document proposes a **working intake inventory of 69 source families**:
+The existing canonical loom remains **9 source fibres**. The supplied full profile now gives us a substantially larger candidate universe. This document proposes a **working intake inventory of 70 provisional rows**, representing **69 expected distinct source families after one already-flagged duplicate is resolved**:
 
 - **9 existing canonical fibres**;
 - **60 additional candidate or contextual source families**;
+- **1 provisional duplicate/identity-check row**;
 - separate manifestation queues for book chapters, conference copies, accepted manuscripts, news items and other versions.
 
-The number 69 is the current working inventory count, not a claim that all 69 are already source-admitted or that all belong in the final loom. Phase 0 must verify the count against DOI, publisher and author records.
+The 69 figure is a working distinct-family estimate, not a claim that all 69 are already source-admitted or that all belong in the final loom. Phase 0 must verify the count against DOI, publisher and author records.
 
 ## 2. Existing canonical nine
 
@@ -111,7 +112,7 @@ All entries in this section are `candidate-new-fibre` or `contextual-adjacent` u
 69. Brown (2011), *Power lunches with leaders of tomorrow*.
 70. Brown (2011), *An Investigation Into Postmodernism and Its Significance in J. D. Salinger’s Nine Stories* — likely outside the education corpus and must remain `needs-author-review` or be excluded after identity confirmation.
 
-Rows 66–70 show why the provisional count must be verified: some records may be duplicated across sections or may be homonymous/adjacent rather than corpus sources. The working inventory preserves them for review rather than deleting them.
+Rows 66–70 show why the provisional count must be verified: row 67 may duplicate row 53, while rows 69–70 may be contextual or homonymous rather than corpus sources. The provisional row count is therefore 70, with 69 expected distinct families pending Phase 0. The working inventory preserves them for review rather than deleting them.
 
 ## 4. Manifestation queues
 
