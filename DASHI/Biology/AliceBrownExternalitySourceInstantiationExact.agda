@@ -777,7 +777,7 @@ sourceExternalityReceipts =
   ∷
   source-externality-receipt
     "peer-engaged-learning-2026"
-    Core.translation
+    Core.institutionalisation
     "professional audiences"
     "institutions/resource owners"
     "audiences/practitioners"
@@ -787,7 +787,7 @@ sourceExternalityReceipts =
   ∷
   source-externality-receipt
     "sotl-place-legacy-2025"
-    Core.translation
+    Core.institutionalisation
     "professional audiences"
     "institutions/resource owners"
     "audiences/practitioners"
@@ -797,7 +797,7 @@ sourceExternalityReceipts =
   ∷
   source-externality-receipt
     "five-cs-research-2025"
-    Core.translation
+    Core.institutionalisation
     "professional audiences"
     "institutions/resource owners"
     "audiences/practitioners"
@@ -807,7 +807,7 @@ sourceExternalityReceipts =
   ∷
   source-externality-receipt
     "trauma-toxic-stress-2023"
-    Core.translation
+    Core.institutionalisation
     "professional audiences"
     "institutions/resource owners"
     "audiences/practitioners"
@@ -817,7 +817,7 @@ sourceExternalityReceipts =
   ∷
   source-externality-receipt
     "trauma-brain-2021"
-    Core.translation
+    Core.institutionalisation
     "professional audiences"
     "institutions/resource owners"
     "audiences/practitioners"
@@ -827,7 +827,7 @@ sourceExternalityReceipts =
   ∷
   source-externality-receipt
     "connecting-kids-townsville-2018"
-    Core.translation
+    Core.institutionalisation
     "professional audiences"
     "institutions/resource owners"
     "audiences/practitioners"
@@ -837,7 +837,7 @@ sourceExternalityReceipts =
   ∷
   source-externality-receipt
     "connecting-kids-first5-forever-2018"
-    Core.translation
+    Core.institutionalisation
     "professional audiences"
     "institutions/resource owners"
     "audiences/practitioners"
@@ -847,7 +847,7 @@ sourceExternalityReceipts =
   ∷
   source-externality-receipt
     "power-lunches-2014"
-    Core.translation
+    Core.institutionalisation
     "professional audiences"
     "institutions/resource owners"
     "audiences/practitioners"
@@ -857,7 +857,7 @@ sourceExternalityReceipts =
   ∷
   source-externality-receipt
     "gladwrapped-tafe-2013"
-    Core.translation
+    Core.institutionalisation
     "professional audiences"
     "institutions/resource owners"
     "audiences/practitioners"
@@ -867,7 +867,7 @@ sourceExternalityReceipts =
   ∷
   source-externality-receipt
     "gladwrapped-invitation-to-play-2012"
-    Core.translation
+    Core.institutionalisation
     "professional audiences"
     "institutions/resource owners"
     "audiences/practitioners"
@@ -877,7 +877,7 @@ sourceExternalityReceipts =
   ∷
   source-externality-receipt
     "power-lunches-mcsa-2011"
-    Core.translation
+    Core.institutionalisation
     "professional audiences"
     "institutions/resource owners"
     "audiences/practitioners"
@@ -887,7 +887,7 @@ sourceExternalityReceipts =
   ∷
   source-externality-receipt
     "floating-clouds-2009"
-    Core.translation
+    Core.institutionalisation
     "professional audiences"
     "institutions/resource owners"
     "audiences/practitioners"
@@ -897,7 +897,7 @@ sourceExternalityReceipts =
   ∷
   source-externality-receipt
     "under-review-widening-doors-he"
-    Core.reviewStatus
+    Core.formalisation
     "review-stage authors/readers"
     "future publication systems"
     "unresolved metadata"
@@ -907,7 +907,7 @@ sourceExternalityReceipts =
   ∷
   source-externality-receipt
     "under-review-five-cs-formula"
-    Core.reviewStatus
+    Core.formalisation
     "review-stage authors/readers"
     "future publication systems"
     "unresolved metadata"
@@ -917,7 +917,7 @@ sourceExternalityReceipts =
   ∷
   source-externality-receipt
     "under-review-online-engagement-framework"
-    Core.reviewStatus
+    Core.formalisation
     "review-stage authors/readers"
     "future publication systems"
     "unresolved metadata"
@@ -927,7 +927,7 @@ sourceExternalityReceipts =
   ∷
   source-externality-receipt
     "under-review-online-strategies-instructors"
-    Core.reviewStatus
+    Core.formalisation
     "review-stage authors/readers"
     "future publication systems"
     "unresolved metadata"
@@ -937,7 +937,7 @@ sourceExternalityReceipts =
   ∷
   source-externality-receipt
     "under-review-humour-online-engagement"
-    Core.reviewStatus
+    Core.formalisation
     "review-stage authors/readers"
     "future publication systems"
     "unresolved metadata"
@@ -947,7 +947,7 @@ sourceExternalityReceipts =
   ∷
   source-externality-receipt
     "under-review-elearning-model-early-childhood"
-    Core.reviewStatus
+    Core.formalisation
     "review-stage authors/readers"
     "future publication systems"
     "unresolved metadata"
