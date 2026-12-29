@@ -66,6 +66,9 @@ import DASHI.Biology.ParentalFearIntegratedFormalismExact
 import DASHI.Biology.InterpretiveCodingSystem
 import DASHI.Biology.CrossPaperDialecticalDevelopment
 import DASHI.Biology.AliceBrownCorpusLoom
+import DASHI.Biology.AliceBrownCorpusLoomPromotionCrosswalkExact
+import DASHI.Biology.AliceBrownCorpusOntologyEpistemicCrosswalkExact
+import DASHI.Biology.AliceBrownSourceStructuralCrosswalkExact
 import DASHI.Biology.AliceBrownDissentGovernanceCrossPollinationExact
 -- Stateful multiplex conscious-access / psychedelic reweighting tranche.
 import DASHI.Biology.StateDependentMultiplexTransducer
