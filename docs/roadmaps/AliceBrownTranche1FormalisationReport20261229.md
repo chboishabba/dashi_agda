@@ -49,6 +49,25 @@ This is a coherent first tranche because it contains:
 
 The tranche therefore tests whether one shared source-local formalisation can accommodate framework, intervention, observation, AI proxy, epistemic agency and ecological-methodological sources.
 
+
+
+## Explicit source-specific modules
+
+The ten source formalisations are printed separately so that each document can be reviewed without reconstructing it from the aggregate:
+
+1. `AliceBrownTranche1Source01AnOnlineEngagementFramework2018Exact.agda`
+2. `AliceBrownTranche1Source02OnlineEngagementConceptualFramework2022Exact.agda`
+3. `AliceBrownTranche1Source03NudgeProtocol2023Exact.agda`
+4. `AliceBrownTranche1Source04NudgeEffectiveness2024Exact.agda`
+5. `AliceBrownTranche1Source05StudentPerceptionsOnlineEngagement2023Exact.agda`
+6. `AliceBrownTranche1Source06OnlineEngagementFatigue2023Exact.agda`
+7. `AliceBrownTranche1Source07OnlineStrategiesInstructors2026Exact.agda`
+8. `AliceBrownTranche1Source08AIFeedback2024Exact.agda`
+9. `AliceBrownTranche1Source09StudentVoiceAgency2026Exact.agda`
+10. `AliceBrownTranche1Source10EcologyOfDataCustodianship2025Exact.agda`
+
+Each module exposes `sourceFormalisation`, `sourceFormalisationPriorArt`, `sourceFormalisationContribution`, `sourceFormalisationBoundary`, the source-claim register witness and an explicit cross-paper-promotion rejection witness.
+
 ## Attribution outcome
 
 The formalisation retains the following separation:
