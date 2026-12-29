@@ -1,0 +1,30 @@
+# Alice corpus reference/statistics and typed-adapter integration
+
+## Correction
+
+The four existing receipts are not “the only four papers with statistical claims.” They are the four numerical or reach receipts currently explicit in the repository:
+
+- 584 pre-service-teacher responses;
+- 24 parent interviews;
+- 10 Australian parent interviews;
+- 538 professional-development attendees.
+
+The remaining corpus has not been numerically extracted from primary results in this branch. It is therefore represented as sourceExtractionPending, notApplicableOrNotReported, or reviewStageUnresolved, rather than silently treated as having no statistics.
+
+## AERO crosswalk
+
+The 93-record audit now points directly to the existing AERO owners:
+
+source -> (sample, analysis n, design, comparator, measurement, missingness, confounding, fidelity, multiplicity, effect, uncertainty, time, transport, epistemic role) -> claim ceiling.
+
+The Getenet profile is directly imported as a worked source-specific example: n=885 invitation denominator, n=584 analysed responses, 629 thematic assignments, no causal effect estimate, no inferential interval, and a context-bounded qualitative/implementation claim. Those values are not generalised to the rest of Alice’s corpus.
+
+## Typed SOTA integration
+
+The new integrated adapter imports existing typed owners for Marxian political economy, feminist epistemology, intersectional non-factorability, Crenshaw’s attributed source atlas, institutional power and capture, Indigenous authority/protocol sources, Country externality accounting, and trialectic/braided Two-Eyed coordination.
+
+The 93 Alice externality receipts are lifted into typed adapter bindings. Their primary routes are determined by the existing neutral externality mechanism; attribution is preserved and authority is not transferred.
+
+## Boundary
+
+Promotion relations remain absent from this tranche. No adapter proves an Alice empirical result, a universal effect, or a promotion claim.
