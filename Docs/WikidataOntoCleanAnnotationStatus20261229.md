@@ -18,9 +18,10 @@ Each row now has three independent evidence channels:
 
 - `claimEvidenceBasis = sourceEvidence`: the pinned QLever response supports the returned Wikidata statement, including its item, property, and value IDs.
 - `slotEvidenceBasis = labelHeuristic` only for the existing DASHI B/H/F coordinate heuristic; otherwise it is `annotationRequired`.
-- `profileEvidenceBasis = annotationRequired`: no query row is treated as proof of `+R/-R/~R`, `+I/-I`, `+O/-O`, unity, or dependence.
+- `profileEvidenceBasis = annotationRequired`: ordinary query rows are not treated as proof of `+R/-R/~R`, `+I/-I`, `+O/-O`, unity, or dependence.
+- The two explicitly annotated fixtures carry `sourceEvidence` for their bounded DASHI application, while retaining the Guarino–Welty DOI as the authority for the vocabulary and rules.
 
-The one existing B/H/F candidate in the Q-item batch is:
+The remaining unprofiled B/H/F candidate in the Q-item batch is:
 
 `Q1000371 personalization — P279 — Q11248500 user experience design`
 
@@ -65,8 +66,25 @@ The bounded semantic cut is now present:
 4. projection verdicts are computed from modal evidence and proved equal to the displayed-row verdict;
 5. two batch rows exercise admissible and forbidden outcomes.
 
-The application annotations remain explicitly bounded: the DOI is source authority for the OntoClean vocabulary, not a claim that Guarino and Welty classified these Wikidata Q-IDs. Full closure still requires the deferred `agda --safe` run and additional independently documented item profiles.
+The application annotations remain explicitly bounded: the DOI is source authority for the OntoClean vocabulary, not a claim that Guarino and Welty classified these Wikidata Q-IDs. The prior-art composition is now owned by `DASHI/Interop/OntoCleanPriorArtIntegrationExact.agda`, which reuses existing claim transport, exact reopening, evidence-sensitive repair routing, repair lifecycle, and SLR candidate-world boundaries. Full closure still requires the deferred `agda --safe` run and additional independently documented item profiles.
 
+
+## Prior-art owners reused by the semantic weld
+
+The OntoClean-specific modules now compose existing repository owners rather than reproducing their generic proofs:
+
+| Concern | Existing owner |
+|---|---|
+| Claim/verdict factorisation | `DASHI/Core/FormalClaimTransportGeometryExact.agda` |
+| Exact projection receipts and reopening | `DASHI/Core/ReopenableProjectionComposition.agda` |
+| Fibre collisions and consumer-relative descent | `DASHI/Core/ConsumerDescentMinimalObserverExact.agda`, `DASHI/Core/ConsumerFibreRepairExact.agda` |
+| Sectioned residual/provenance transport | `DASHI/Core/SectionedProjectionProvenanceBridgeExact.agda` |
+| Proposal-only Wikidata boundary | `DASHI/Cognition/PNF/WikidataRepairProposal.agda` |
+| Evidence-sensitive repair routing | `DASHI/Ontology/OntologyRepairCompletionExact.agda` |
+| Exact repair reopening lifecycle | `DASHI/Ontology/WikidataRepairReopeningExact.agda` |
+| Candidate-world provenance boundary | `DASHI/Interop/SLRWorldModelSuiteConvergenceRoadmapExact.agda` |
+
+The new integration owner exports the composed verdict transport, forbidden-reason transport, exact row reopening, repair route, candidate-world fixture, and truth-promotion prohibition. It does not identify OntoClean modal worlds with the SLR/GWB candidate world.
 
 ## Repository-local “world / GWB” correction
 
