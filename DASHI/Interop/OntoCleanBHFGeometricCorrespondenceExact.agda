@@ -95,7 +95,7 @@ data ForbiddenReason : Set where
   dependenceViolation : ForbiddenReason
 
 data BackboneStatus : Set where
-  backbone residual forbidden : BackboneStatus
+  backbone residual forbidden unresolvedStatus : BackboneStatus
 
 rigidityReason : MetaSign → MetaSign → ForbiddenReason
 rigidityReason positive anti = rigidityViolation
@@ -354,13 +354,13 @@ unresolvedJSONRow : String → String → String → OntoCleanJSONRow
 unresolvedJSONRow item value property = ontoclean-json-row
   item value property inScope "annotationRequired"
   emptyJSONProfile emptyJSONProfile annotationRequired nothing backbone
-  nothing unresolved proposalOnlyAuthority
+  nothing unresolvedStatus proposalOnlyAuthority
 
 nonQJSONRow : String → String → String → OntoCleanJSONRow
 nonQJSONRow item value property = ontoclean-json-row
   item value property outOfScope "nonQEntity"
   emptyJSONProfile emptyJSONProfile annotationRequired nothing backbone
-  nothing outOfScope proposalOnlyAuthority
+  nothing unresolvedStatus proposalOnlyAuthority
 
 ------------------------------------------------------------------------
 -- Row-level integration surface
