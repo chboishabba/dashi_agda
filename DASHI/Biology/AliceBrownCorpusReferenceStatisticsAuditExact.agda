@@ -22,17 +22,23 @@ data ClaimUseClass : Set where
   causalUse : ClaimUseClass
   reachOnlyUse : ClaimUseClass
   reviewStageUse : ClaimUseClass
+  abstractSurfaceUse : ClaimUseClass
+  reviewedNoInferentialUse : ClaimUseClass
 
 data StatisticalSupport : Set where
   reportedRepositoryReceipt : StatisticalSupport
   primarySourceExtractionRequired : StatisticalSupport
   notApplicableOrNotReportedSupport : StatisticalSupport
   unresolvedReviewSupport : StatisticalSupport
+  repositoryAbstractSupport : StatisticalSupport
+  reviewedNoInferentialSupport : StatisticalSupport
 
 supportFor : Ledger.StatisticalState → StatisticalSupport
 supportFor Ledger.knownReceipt = reportedRepositoryReceipt
 supportFor Ledger.sourceExtractionPending = primarySourceExtractionRequired
 supportFor Ledger.referenceAndEffectExtractionPending = primarySourceExtractionRequired
+supportFor Ledger.sourceReviewedAbstractSurface = repositoryAbstractSupport
+supportFor Ledger.sourceReviewedNoInferentialSurface = reviewedNoInferentialSupport
 supportFor Ledger.notApplicableOrNotReported = notApplicableOrNotReportedSupport
 supportFor Ledger.reviewStageUnresolved = unresolvedReviewSupport
 
@@ -40,6 +46,8 @@ claimClassFor : Ledger.StatisticalState → ClaimUseClass
 claimClassFor Ledger.knownReceipt = descriptiveQuantitativeUse
 claimClassFor Ledger.sourceExtractionPending = sourceExtractionPendingUse
 claimClassFor Ledger.referenceAndEffectExtractionPending = sourceExtractionPendingUse
+claimClassFor Ledger.sourceReviewedAbstractSurface = abstractSurfaceUse
+claimClassFor Ledger.sourceReviewedNoInferentialSurface = reviewedNoInferentialUse
 claimClassFor Ledger.notApplicableOrNotReported = conceptualMechanismUse
 claimClassFor Ledger.reviewStageUnresolved = reviewStageUse
 
@@ -118,4 +126,4 @@ allNumericalClaimsFullyExtractedIsFalse = refl
 
 claimCeilingBoundary : String
 claimCeilingBoundary =
-  "One hundred and eighteen is the current count of explicit repository numerical/model/reach/reference/structure receipts, not the count of papers or participants. The audit now includes cited-reference counts, reviewed-project counts, instrument items, analytic categories and process phases where source-local evidence is available. Every source has an audit state; unresolved reference/effect/sample extraction remains pending and no absent statistic is invented."
+  "One hundred and eighteen is the current count of explicit repository numerical/model/reach/reference/structure receipts, not the count of papers or participants. The audit now includes cited-reference counts, reviewed-project counts, instrument items, analytic categories and process phases where source-local evidence is available. Every source has an audit state; repository-abstract review and source-reviewed non-inferential results are explicit, while primary-full-text inferential completion remains a separate boundary. No absent statistic is invented."
