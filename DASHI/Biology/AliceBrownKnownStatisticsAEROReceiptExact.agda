@@ -729,8 +729,8 @@ knownAEROReceipts =
 knownAEROReceiptCount : Nat
 knownAEROReceiptCount = 58
 
-knownAEROReceiptCountIsTwenty : knownAEROReceiptCount ≡ 58
-knownAEROReceiptCountIsTwenty = refl
+knownAEROReceiptCountIsFiftyEight : knownAEROReceiptCount ≡ 58
+knownAEROReceiptCountIsFiftyEight = refl
 
 sevenIsNotPaperUniverse : Bool
 sevenIsNotPaperUniverse = true
