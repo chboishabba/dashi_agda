@@ -24,7 +24,7 @@ humour2026 : T.TrancheSource
 humour2026 = T.tranche-source
   "humour-online-engagement-2026"
   "Key considerations for incorporating humour as a strategy to support student online learning and engagement in higher education: An emerging framework"
-  ("Alice Pabel" ∷ "Alice Brown" ∷ "Jemma Pryce" ∷ [])
+  ("Anja Pabel" ∷ "Alice Brown" ∷ "Josephine Pryce" ∷ [])
   "Online Learning"
   2026
   "10.24059/olj.v30i4.5276"
