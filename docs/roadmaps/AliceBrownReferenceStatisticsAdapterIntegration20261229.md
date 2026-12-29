@@ -28,3 +28,9 @@ The 93 Alice externality receipts are lifted into typed adapter bindings. Their 
 ## Boundary
 
 Promotion relations remain absent from this tranche. No adapter proves an Alice empirical result, a universal effect, or a promotion claim.
+
+## Source-module scan
+
+The Alice source-local tranche modules were scanned for explicit sample, interview, attendance, percentage, p-value, effect-size, confidence-interval and related statistical tokens. No additional numerical receipt was found in those formalisation modules.
+
+This result means only that the current repository formalisation has four explicit numerical/reach receipts. It does not mean the underlying papers contain no further statistics. The new AliceBrownKnownStatisticsAEROReceiptExact module records those four receipts with source-specific admissible and prohibited uses. Full-text/results extraction remains the correct next step for pending papers.
