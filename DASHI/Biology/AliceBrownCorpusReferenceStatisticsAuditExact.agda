@@ -125,6 +125,20 @@ primaryInferentialFullIngestionBoundary =
   Inferential.primaryFullTextInferentialValuesFullyIngested
 
 
+
+primarySourceStatisticalReceiptsOwner :
+  List Inferential.PrimarySourceStatisticalReceipt
+primarySourceStatisticalReceiptsOwner =
+  Inferential.allPrimarySourceStatisticalReceipts
+
+primarySourceStatisticalReceiptOwnerCount : Nat
+primarySourceStatisticalReceiptOwnerCount =
+  Inferential.primarySourceStatisticalReceiptCount
+
+primarySourceStatisticalReceiptOwnerCountIs118 :
+  primarySourceStatisticalReceiptOwnerCount ≡ 118
+primarySourceStatisticalReceiptOwnerCountIs118 = refl
+
 primaryPaperIngestionOwner :
   List Inferential.PrimaryPaperIngestionReceipt
 primaryPaperIngestionOwner =
