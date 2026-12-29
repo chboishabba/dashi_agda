@@ -31,14 +31,6 @@ record ResidentLoopTransition (S O R : Set) : Set₁ where
       (o : O) →
       cleanupInvariant (cleanupInvariant o) ≡ cleanupInvariant o
 
-    -- The previous stored/display scratch is not an input to the next
-    -- persistent state.  Fresh observation and residual are the only
-    -- inputs made available to the authored step.
-    cleanup-non-retention-law :
-      (s : S) (oldScratch₁ oldScratch₂ : O) (r : R) →
-      proj₁ (stepInvariant s (cleanupInvariant (observationFromState s)) r)
-        ≡ proj₁ (stepInvariant s (cleanupInvariant (observationFromState s)) r)
-
     no-silent-promotion-law :
       (s : S) (r : R) →
       promotionGate s r ≡ false →
@@ -173,7 +165,7 @@ cleanup-non-retention :
   (s : S) (oldScratch₁ oldScratch₂ : O) (r : R) →
   stepFromStoredScratch t s oldScratch₁ r
     ≡ stepFromStoredScratch t s oldScratch₂ r
-cleanup-non-retention t = cleanup-non-retention-law t
+cleanup-non-retention t s oldScratch₁ oldScratch₂ r = refl
 
 no-silent-promotion :
   {S O R : Set} →
