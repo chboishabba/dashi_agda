@@ -20,6 +20,7 @@ data AEROReceiptClass : Set where
   qualitativeSampleReceipt : AEROReceiptClass
   descriptiveResponseReceipt : AEROReceiptClass
   professionalReachReceipt : AEROReceiptClass
+  modelPerformanceReceipt : AEROReceiptClass
 
 record KnownAEROReceipt : Set₁ where
   constructor known-aero-receipt
@@ -76,24 +77,58 @@ healthyKidsAttendance538AERO =
     "Professional-development audience reach."
     "Not a research sample, changed-practice estimate, learning effect, or causal implementation result."
 
+aiFeedbackTraining383AERO : KnownAEROReceipt
+aiFeedbackTraining383AERO =
+  known-aero-receipt
+    Known.aiFeedbackTraining383
+    modelPerformanceReceipt
+    Ceiling.canonicalStudyClaimCeilingBoundary
+    Design.canonicalEvidenceDesignBoundary
+    PNF.canonicalPredicateNormalFormBoundary
+    "Model-training record count for the reported AJET classifier."
+    "Not participant enrolment, an educational outcome, or population transport."
+
+aiFeedbackEvaluation311AERO : KnownAEROReceipt
+aiFeedbackEvaluation311AERO =
+  known-aero-receipt
+    Known.aiFeedbackEvaluation311
+    modelPerformanceReceipt
+    Ceiling.canonicalStudyClaimCeilingBoundary
+    Design.canonicalEvidenceDesignBoundary
+    PNF.canonicalPredicateNormalFormBoundary
+    "Model-evaluation record count for the reported AJET classifier."
+    "Not an independent participant sample, causal comparison, or learning effect."
+
+aiFeedbackAccuracy76AERO : KnownAEROReceipt
+aiFeedbackAccuracy76AERO =
+  known-aero-receipt
+    Known.aiFeedbackAccuracy76
+    modelPerformanceReceipt
+    Ceiling.canonicalStudyClaimCeilingBoundary
+    Design.canonicalEvidenceDesignBoundary
+    PNF.canonicalPredicateNormalFormBoundary
+    "Reported overall classification accuracy."
+    "Not accuracy of student-meaning interpretation, pedagogical effectiveness, or universal AI performance."
+
 knownAEROReceipts : List KnownAEROReceipt
 knownAEROReceipts =
   onlineSupport584AERO
   ∷ parentalFear24AERO
   ∷ advocacyAllyship10AERO
   ∷ healthyKidsAttendance538AERO
+  ∷ aiFeedbackTraining383AERO ∷ aiFeedbackEvaluation311AERO ∷ aiFeedbackAccuracy76AERO
   ∷ []
 
 knownAEROReceiptCount : Nat
-knownAEROReceiptCount = 4
+knownAEROReceiptCount = 7
 
-knownAEROReceiptCountIsFour : knownAEROReceiptCount ≡ 4
-knownAEROReceiptCountIsFour = refl
+knownAEROReceiptCountIsSeven : knownAEROReceiptCount ≡ 7
+knownAEROReceiptCountIsSeven = refl
 
-fourIsNotPaperUniverse : Bool
+sevenIsNotPaperUniverse : Bool
 fourIsNotPaperUniverse = true
 
-fourIsNotPaperUniverseIsTrue : fourIsNotPaperUniverse ≡ true
+sevenIsNotPaperUniverseIsTrue : sevenIsNotPaperUniverse ≡ true
 fourIsNotPaperUniverseIsTrue = refl
 
 underlyingPaperStatisticsFullyChecked : Bool
@@ -105,4 +140,4 @@ underlyingPaperStatisticsFullyCheckedIsFalse = refl
 
 knownStatisticsBoundary : String
 knownStatisticsBoundary =
-  "These four are the explicit repository receipts after scanning the Alice source-local tranche modules. The scan does not establish that no other source paper contains statistics; primary full-text extraction remains required for pending records."
+  "These seven are the explicit repository numerical/model/reach receipts after checking the AJET AI paper and scanning the Alice source-local tranche modules. The scan does not establish that no other source paper contains statistics; primary full-text extraction remains required for pending records."
