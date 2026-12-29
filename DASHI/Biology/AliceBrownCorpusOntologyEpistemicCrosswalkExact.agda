@@ -150,7 +150,7 @@ sourceAttributionReceipts =
     "DASHI/Biology/AliceBrownTranche1TenSourcesExact.agda"
     "DASHI/Biology/EducationCorpusSourceRegistry.agda"
     listedSourceAuthors
-    statsNotIngested
+    sourceStatsNotIngested
     "Source identity and authorship remain source-bound; statistical values require primary-source extraction."
   ∷
   source-attribution-receipt
@@ -158,7 +158,7 @@ sourceAttributionReceipts =
     "DASHI/Biology/AliceBrownTranche1TenSourcesExact.agda"
     "DASHI/Biology/EducationCorpusSourceRegistry.agda"
     listedSourceAuthors
-    statsNotIngested
+    sourceStatsNotIngested
     "Source identity and authorship remain source-bound; statistical values require primary-source extraction."
   ∷
   source-attribution-receipt
@@ -166,7 +166,7 @@ sourceAttributionReceipts =
     "DASHI/Biology/AliceBrownTranche1TenSourcesExact.agda"
     "DASHI/Biology/EducationCorpusSourceRegistry.agda"
     listedSourceAuthors
-    statsNotIngested
+    sourceStatsNotIngested
     "Source identity and authorship remain source-bound; statistical values require primary-source extraction."
   ∷
   source-attribution-receipt
@@ -174,7 +174,7 @@ sourceAttributionReceipts =
     "DASHI/Biology/AliceBrownTranche1TenSourcesExact.agda"
     "DASHI/Biology/EducationCorpusSourceRegistry.agda"
     listedSourceAuthors
-    statsNotIngested
+    sourceStatsNotIngested
     "Source identity and authorship remain source-bound; statistical values require primary-source extraction."
   ∷
   source-attribution-receipt
@@ -182,7 +182,7 @@ sourceAttributionReceipts =
     "DASHI/Biology/AliceBrownTranche1TenSourcesExact.agda"
     "DASHI/Biology/EducationCorpusSourceRegistry.agda"
     listedSourceAuthors
-    statsNotIngested
+    sourceStatsNotIngested
     "Source identity and authorship remain source-bound; statistical values require primary-source extraction."
   ∷
   source-attribution-receipt
@@ -190,7 +190,7 @@ sourceAttributionReceipts =
     "DASHI/Biology/AliceBrownTranche1TenSourcesExact.agda"
     "DASHI/Biology/EducationCorpusSourceRegistry.agda"
     listedSourceAuthors
-    statsNotIngested
+    sourceStatsNotIngested
     "Source identity and authorship remain source-bound; statistical values require primary-source extraction."
   ∷
   source-attribution-receipt
@@ -198,7 +198,7 @@ sourceAttributionReceipts =
     "DASHI/Biology/AliceBrownTranche1TenSourcesExact.agda"
     "DASHI/Biology/EducationCorpusSourceRegistry.agda"
     listedSourceAuthors
-    statsNotIngested
+    sourceStatsNotIngested
     "Source identity and authorship remain source-bound; statistical values require primary-source extraction."
   ∷
   source-attribution-receipt
@@ -206,7 +206,7 @@ sourceAttributionReceipts =
     "DASHI/Biology/AliceBrownTranche1TenSourcesExact.agda"
     "DASHI/Biology/EducationCorpusSourceRegistry.agda"
     listedSourceAuthors
-    statsNotIngested
+    sourceStatsNotIngested
     "Source identity and authorship remain source-bound; statistical values require primary-source extraction."
   ∷
   source-attribution-receipt
@@ -214,7 +214,7 @@ sourceAttributionReceipts =
     "DASHI/Biology/AliceBrownTranche1TenSourcesExact.agda"
     "DASHI/Biology/EducationCorpusSourceRegistry.agda"
     listedSourceAuthors
-    statsNotIngested
+    sourceStatsNotIngested
     "Source identity and authorship remain source-bound; statistical values require primary-source extraction."
   ∷
   source-attribution-receipt
@@ -222,7 +222,7 @@ sourceAttributionReceipts =
     "DASHI/Biology/AliceBrownTranche1TenSourcesExact.agda"
     "DASHI/Biology/EducationCorpusSourceRegistry.agda"
     listedSourceAuthors
-    statsNotIngested
+    sourceStatsNotIngested
     "Source identity and authorship remain source-bound; statistical values require primary-source extraction."
   ∷
   source-attribution-receipt
@@ -230,7 +230,7 @@ sourceAttributionReceipts =
     "DASHI/Biology/AliceBrownTranche2TenSourcesExact.agda"
     "DASHI/Biology/EducationCorpusSourceRegistry.agda"
     listedSourceAuthors
-    statsNotIngested
+    sourceStatsNotIngested
     "Source identity and authorship remain source-bound; statistical values require primary-source extraction."
   ∷
   source-attribution-receipt
@@ -238,7 +238,7 @@ sourceAttributionReceipts =
     "DASHI/Biology/AliceBrownTranche2TenSourcesExact.agda"
     "DASHI/Biology/EducationCorpusSourceRegistry.agda"
     listedSourceAuthors
-    statsNotIngested
+    sourceStatsNotIngested
     "Source identity and authorship remain source-bound; statistical values require primary-source extraction."
   ∷
   source-attribution-receipt
@@ -246,7 +246,7 @@ sourceAttributionReceipts =
     "DASHI/Biology/AliceBrownTranche2TenSourcesExact.agda"
     "DASHI/Biology/EducationCorpusSourceRegistry.agda"
     listedSourceAuthors
-    statsNotIngested
+    sourceStatsNotIngested
     "Source identity and authorship remain source-bound; statistical values require primary-source extraction."
   ∷
   source-attribution-receipt
@@ -254,7 +254,7 @@ sourceAttributionReceipts =
     "DASHI/Biology/AliceBrownTranche2TenSourcesExact.agda"
     "DASHI/Biology/EducationCorpusSourceRegistry.agda"
     listedSourceAuthors
-    statsNotIngested
+    sourceStatsNotIngested
     "Source identity and authorship remain source-bound; statistical values require primary-source extraction."
   ∷
   source-attribution-receipt
@@ -262,7 +262,7 @@ sourceAttributionReceipts =
     "DASHI/Biology/AliceBrownTranche2TenSourcesExact.agda"
     "DASHI/Biology/EducationCorpusSourceRegistry.agda"
     listedSourceAuthors
-    statsNotIngested
+    sourceStatsNotIngested
     "Source identity and authorship remain source-bound; statistical values require primary-source extraction."
   ∷
   source-attribution-receipt
@@ -270,7 +270,7 @@ sourceAttributionReceipts =
     "DASHI/Biology/AliceBrownTranche2TenSourcesExact.agda"
     "DASHI/Biology/EducationCorpusSourceRegistry.agda"
     listedSourceAuthors
-    statsNotIngested
+    sourceStatsNotIngested
     "Source identity and authorship remain source-bound; statistical values require primary-source extraction."
   ∷
   source-attribution-receipt
@@ -278,7 +278,7 @@ sourceAttributionReceipts =
     "DASHI/Biology/AliceBrownTranche2TenSourcesExact.agda"
     "DASHI/Biology/EducationCorpusSourceRegistry.agda"
     listedSourceAuthors
-    statsNotIngested
+    sourceStatsNotIngested
     "Source identity and authorship remain source-bound; statistical values require primary-source extraction."
   ∷
   source-attribution-receipt
@@ -286,7 +286,7 @@ sourceAttributionReceipts =
     "DASHI/Biology/AliceBrownTranche2TenSourcesExact.agda"
     "DASHI/Biology/EducationCorpusSourceRegistry.agda"
     listedSourceAuthors
-    statsNotIngested
+    sourceStatsNotIngested
     "Source identity and authorship remain source-bound; statistical values require primary-source extraction."
   ∷
   source-attribution-receipt
@@ -294,7 +294,7 @@ sourceAttributionReceipts =
     "DASHI/Biology/AliceBrownTranche2TenSourcesExact.agda"
     "DASHI/Biology/EducationCorpusSourceRegistry.agda"
     listedSourceAuthors
-    statsNotIngested
+    sourceStatsNotIngested
     "Source identity and authorship remain source-bound; statistical values require primary-source extraction."
   ∷
   source-attribution-receipt
@@ -302,7 +302,7 @@ sourceAttributionReceipts =
     "DASHI/Biology/AliceBrownTranche2TenSourcesExact.agda"
     "DASHI/Biology/EducationCorpusSourceRegistry.agda"
     listedSourceAuthors
-    statsNotIngested
+    sourceStatsNotIngested
     "Source identity and authorship remain source-bound; statistical values require primary-source extraction."
   ∷
   source-attribution-receipt
@@ -310,7 +310,7 @@ sourceAttributionReceipts =
     "DASHI/Biology/AliceBrownTranche3TenSourcesExact.agda"
     "DASHI/Biology/EducationCorpusSourceRegistry.agda"
     listedSourceAuthors
-    statsNotIngested
+    sourceStatsNotIngested
     "Source identity and authorship remain source-bound; statistical values require primary-source extraction."
   ∷
   source-attribution-receipt
@@ -318,7 +318,7 @@ sourceAttributionReceipts =
     "DASHI/Biology/AliceBrownTranche3TenSourcesExact.agda"
     "DASHI/Biology/EducationCorpusSourceRegistry.agda"
     listedSourceAuthors
-    statsNotIngested
+    sourceStatsNotIngested
     "Source identity and authorship remain source-bound; statistical values require primary-source extraction."
   ∷
   source-attribution-receipt
@@ -326,7 +326,7 @@ sourceAttributionReceipts =
     "DASHI/Biology/AliceBrownTranche3TenSourcesExact.agda"
     "DASHI/Biology/EducationCorpusSourceRegistry.agda"
     listedSourceAuthors
-    statsNotIngested
+    sourceStatsNotIngested
     "Source identity and authorship remain source-bound; statistical values require primary-source extraction."
   ∷
   source-attribution-receipt
@@ -334,7 +334,7 @@ sourceAttributionReceipts =
     "DASHI/Biology/AliceBrownTranche3TenSourcesExact.agda"
     "DASHI/Biology/EducationCorpusSourceRegistry.agda"
     listedSourceAuthors
-    statsNotIngested
+    sourceStatsNotIngested
     "Source identity and authorship remain source-bound; statistical values require primary-source extraction."
   ∷
   source-attribution-receipt
@@ -342,7 +342,7 @@ sourceAttributionReceipts =
     "DASHI/Biology/AliceBrownTranche3TenSourcesExact.agda"
     "DASHI/Biology/EducationCorpusSourceRegistry.agda"
     listedSourceAuthors
-    statsNotIngested
+    sourceStatsNotIngested
     "Source identity and authorship remain source-bound; statistical values require primary-source extraction."
   ∷
   source-attribution-receipt
@@ -350,7 +350,7 @@ sourceAttributionReceipts =
     "DASHI/Biology/AliceBrownTranche3TenSourcesExact.agda"
     "DASHI/Biology/EducationCorpusSourceRegistry.agda"
     listedSourceAuthors
-    statsNotIngested
+    sourceStatsNotIngested
     "Source identity and authorship remain source-bound; statistical values require primary-source extraction."
   ∷
   source-attribution-receipt
@@ -358,7 +358,7 @@ sourceAttributionReceipts =
     "DASHI/Biology/AliceBrownTranche3TenSourcesExact.agda"
     "DASHI/Biology/EducationCorpusSourceRegistry.agda"
     listedSourceAuthors
-    statsNotIngested
+    sourceStatsNotIngested
     "Source identity and authorship remain source-bound; statistical values require primary-source extraction."
   ∷
   source-attribution-receipt
@@ -366,7 +366,7 @@ sourceAttributionReceipts =
     "DASHI/Biology/AliceBrownTranche3TenSourcesExact.agda"
     "DASHI/Biology/EducationCorpusSourceRegistry.agda"
     listedSourceAuthors
-    statsNotIngested
+    sourceStatsNotIngested
     "Source identity and authorship remain source-bound; statistical values require primary-source extraction."
   ∷
   source-attribution-receipt
@@ -374,7 +374,7 @@ sourceAttributionReceipts =
     "DASHI/Biology/AliceBrownTranche3TenSourcesExact.agda"
     "DASHI/Biology/EducationCorpusSourceRegistry.agda"
     listedSourceAuthors
-    statsNotIngested
+    sourceStatsNotIngested
     "Source identity and authorship remain source-bound; statistical values require primary-source extraction."
   ∷
   source-attribution-receipt
@@ -382,7 +382,7 @@ sourceAttributionReceipts =
     "DASHI/Biology/AliceBrownTranche3TenSourcesExact.agda"
     "DASHI/Biology/EducationCorpusSourceRegistry.agda"
     listedSourceAuthors
-    statsNotIngested
+    sourceStatsNotIngested
     "Source identity and authorship remain source-bound; statistical values require primary-source extraction."
   ∷
   source-attribution-receipt
@@ -390,7 +390,7 @@ sourceAttributionReceipts =
     "DASHI/Biology/AliceBrownTranche4TenSourcesExact.agda"
     "DASHI/Biology/EducationCorpusSourceRegistry.agda"
     listedSourceAuthors
-    statsNotIngested
+    sourceStatsNotIngested
     "Source identity and authorship remain source-bound; statistical values require primary-source extraction."
   ∷
   source-attribution-receipt
@@ -398,7 +398,7 @@ sourceAttributionReceipts =
     "DASHI/Biology/AliceBrownTranche4TenSourcesExact.agda"
     "DASHI/Biology/EducationCorpusSourceRegistry.agda"
     listedSourceAuthors
-    statsNotIngested
+    sourceStatsNotIngested
     "Source identity and authorship remain source-bound; statistical values require primary-source extraction."
   ∷
   source-attribution-receipt
@@ -406,7 +406,7 @@ sourceAttributionReceipts =
     "DASHI/Biology/AliceBrownTranche4TenSourcesExact.agda"
     "DASHI/Biology/EducationCorpusSourceRegistry.agda"
     listedSourceAuthors
-    statsNotIngested
+    sourceStatsNotIngested
     "Source identity and authorship remain source-bound; statistical values require primary-source extraction."
   ∷
   source-attribution-receipt
@@ -414,7 +414,7 @@ sourceAttributionReceipts =
     "DASHI/Biology/AliceBrownTranche4TenSourcesExact.agda"
     "DASHI/Biology/EducationCorpusSourceRegistry.agda"
     listedSourceAuthors
-    statsNotIngested
+    sourceStatsNotIngested
     "Source identity and authorship remain source-bound; statistical values require primary-source extraction."
   ∷
   source-attribution-receipt
@@ -422,7 +422,7 @@ sourceAttributionReceipts =
     "DASHI/Biology/AliceBrownTranche4TenSourcesExact.agda"
     "DASHI/Biology/EducationCorpusSourceRegistry.agda"
     listedSourceAuthors
-    statsNotIngested
+    sourceStatsNotIngested
     "Source identity and authorship remain source-bound; statistical values require primary-source extraction."
   ∷
   source-attribution-receipt
@@ -430,7 +430,7 @@ sourceAttributionReceipts =
     "DASHI/Biology/AliceBrownTranche4TenSourcesExact.agda"
     "DASHI/Biology/EducationCorpusSourceRegistry.agda"
     listedSourceAuthors
-    statsNotIngested
+    sourceStatsNotIngested
     "Source identity and authorship remain source-bound; statistical values require primary-source extraction."
   ∷
   source-attribution-receipt
@@ -438,7 +438,7 @@ sourceAttributionReceipts =
     "DASHI/Biology/AliceBrownTranche4TenSourcesExact.agda"
     "DASHI/Biology/EducationCorpusSourceRegistry.agda"
     listedSourceAuthors
-    statsNotIngested
+    sourceStatsNotIngested
     "Source identity and authorship remain source-bound; statistical values require primary-source extraction."
   ∷
   source-attribution-receipt
@@ -446,7 +446,7 @@ sourceAttributionReceipts =
     "DASHI/Biology/AliceBrownTranche4TenSourcesExact.agda"
     "DASHI/Biology/EducationCorpusSourceRegistry.agda"
     listedSourceAuthors
-    statsNotIngested
+    sourceStatsNotIngested
     "Source identity and authorship remain source-bound; statistical values require primary-source extraction."
   ∷
   source-attribution-receipt
@@ -454,7 +454,7 @@ sourceAttributionReceipts =
     "DASHI/Biology/AliceBrownTranche4TenSourcesExact.agda"
     "DASHI/Biology/EducationCorpusSourceRegistry.agda"
     listedSourceAuthors
-    statsNotIngested
+    sourceStatsNotIngested
     "Source identity and authorship remain source-bound; statistical values require primary-source extraction."
   ∷
   source-attribution-receipt
@@ -462,7 +462,7 @@ sourceAttributionReceipts =
     "DASHI/Biology/AliceBrownTranche4TenSourcesExact.agda"
     "DASHI/Biology/EducationCorpusSourceRegistry.agda"
     listedSourceAuthors
-    statsNotIngested
+    sourceStatsNotIngested
     "Source identity and authorship remain source-bound; statistical values require primary-source extraction."
   ∷
   source-attribution-receipt
@@ -470,7 +470,7 @@ sourceAttributionReceipts =
     "DASHI/Biology/AliceBrownTranche5TenSourcesExact.agda"
     "DASHI/Biology/EducationCorpusSourceRegistry.agda"
     listedSourceAuthors
-    statsNotIngested
+    sourceStatsNotIngested
     "Source identity and authorship remain source-bound; statistical values require primary-source extraction."
   ∷
   source-attribution-receipt
@@ -478,7 +478,7 @@ sourceAttributionReceipts =
     "DASHI/Biology/AliceBrownTranche5TenSourcesExact.agda"
     "DASHI/Biology/EducationCorpusSourceRegistry.agda"
     listedSourceAuthors
-    statsNotIngested
+    sourceStatsNotIngested
     "Source identity and authorship remain source-bound; statistical values require primary-source extraction."
   ∷
   source-attribution-receipt
@@ -486,7 +486,7 @@ sourceAttributionReceipts =
     "DASHI/Biology/AliceBrownTranche5TenSourcesExact.agda"
     "DASHI/Biology/EducationCorpusSourceRegistry.agda"
     listedSourceAuthors
-    statsNotIngested
+    sourceStatsNotIngested
     "Source identity and authorship remain source-bound; statistical values require primary-source extraction."
   ∷
   source-attribution-receipt
@@ -494,7 +494,7 @@ sourceAttributionReceipts =
     "DASHI/Biology/AliceBrownTranche5TenSourcesExact.agda"
     "DASHI/Biology/EducationCorpusSourceRegistry.agda"
     listedSourceAuthors
-    statsNotIngested
+    sourceStatsNotIngested
     "Source identity and authorship remain source-bound; statistical values require primary-source extraction."
   ∷
   source-attribution-receipt
@@ -502,7 +502,7 @@ sourceAttributionReceipts =
     "DASHI/Biology/AliceBrownTranche5TenSourcesExact.agda"
     "DASHI/Biology/EducationCorpusSourceRegistry.agda"
     listedSourceAuthors
-    statsNotIngested
+    sourceStatsNotIngested
     "Source identity and authorship remain source-bound; statistical values require primary-source extraction."
   ∷
   source-attribution-receipt
@@ -510,7 +510,7 @@ sourceAttributionReceipts =
     "DASHI/Biology/AliceBrownTranche5TenSourcesExact.agda"
     "DASHI/Biology/EducationCorpusSourceRegistry.agda"
     listedSourceAuthors
-    statsNotIngested
+    sourceStatsNotIngested
     "Source identity and authorship remain source-bound; statistical values require primary-source extraction."
   ∷
   source-attribution-receipt
@@ -518,7 +518,7 @@ sourceAttributionReceipts =
     "DASHI/Biology/AliceBrownTranche5TenSourcesExact.agda"
     "DASHI/Biology/EducationCorpusSourceRegistry.agda"
     listedSourceAuthors
-    statsNotIngested
+    sourceStatsNotIngested
     "Source identity and authorship remain source-bound; statistical values require primary-source extraction."
   ∷
   source-attribution-receipt
@@ -526,7 +526,7 @@ sourceAttributionReceipts =
     "DASHI/Biology/AliceBrownTranche5TenSourcesExact.agda"
     "DASHI/Biology/EducationCorpusSourceRegistry.agda"
     listedSourceAuthors
-    statsNotIngested
+    sourceStatsNotIngested
     "Source identity and authorship remain source-bound; statistical values require primary-source extraction."
   ∷
   source-attribution-receipt
@@ -534,7 +534,7 @@ sourceAttributionReceipts =
     "DASHI/Biology/AliceBrownTranche5TenSourcesExact.agda"
     "DASHI/Biology/EducationCorpusSourceRegistry.agda"
     listedSourceAuthors
-    statsNotIngested
+    sourceStatsNotIngested
     "Source identity and authorship remain source-bound; statistical values require primary-source extraction."
   ∷
   source-attribution-receipt
@@ -542,7 +542,7 @@ sourceAttributionReceipts =
     "DASHI/Biology/AliceBrownTranche5TenSourcesExact.agda"
     "DASHI/Biology/EducationCorpusSourceRegistry.agda"
     listedSourceAuthors
-    statsNotIngested
+    sourceStatsNotIngested
     "Source identity and authorship remain source-bound; statistical values require primary-source extraction."
   ∷
   source-attribution-receipt
@@ -550,7 +550,7 @@ sourceAttributionReceipts =
     "DASHI/Biology/AliceBrownTranche6TenSourcesExact.agda"
     "DASHI/Biology/EducationCorpusSourceRegistry.agda"
     listedSourceAuthors
-    statsNotIngested
+    sourceStatsNotIngested
     "Source identity and authorship remain source-bound; statistical values require primary-source extraction."
   ∷
   source-attribution-receipt
@@ -558,7 +558,7 @@ sourceAttributionReceipts =
     "DASHI/Biology/AliceBrownTranche6TenSourcesExact.agda"
     "DASHI/Biology/EducationCorpusSourceRegistry.agda"
     listedSourceAuthors
-    statsNotIngested
+    sourceStatsNotIngested
     "Source identity and authorship remain source-bound; statistical values require primary-source extraction."
   ∷
   source-attribution-receipt
@@ -566,7 +566,7 @@ sourceAttributionReceipts =
     "DASHI/Biology/AliceBrownTranche6TenSourcesExact.agda"
     "DASHI/Biology/EducationCorpusSourceRegistry.agda"
     listedSourceAuthors
-    statsNotIngested
+    sourceStatsNotIngested
     "Source identity and authorship remain source-bound; statistical values require primary-source extraction."
   ∷
   source-attribution-receipt
@@ -574,7 +574,7 @@ sourceAttributionReceipts =
     "DASHI/Biology/AliceBrownTranche6TenSourcesExact.agda"
     "DASHI/Biology/EducationCorpusSourceRegistry.agda"
     listedSourceAuthors
-    statsNotIngested
+    sourceStatsNotIngested
     "Source identity and authorship remain source-bound; statistical values require primary-source extraction."
   ∷
   source-attribution-receipt
@@ -582,7 +582,7 @@ sourceAttributionReceipts =
     "DASHI/Biology/AliceBrownTranche6TenSourcesExact.agda"
     "DASHI/Biology/EducationCorpusSourceRegistry.agda"
     listedSourceAuthors
-    statsNotIngested
+    sourceStatsNotIngested
     "Source identity and authorship remain source-bound; statistical values require primary-source extraction."
   ∷
   source-attribution-receipt
@@ -590,7 +590,7 @@ sourceAttributionReceipts =
     "DASHI/Biology/AliceBrownTranche6TenSourcesExact.agda"
     "DASHI/Biology/EducationCorpusSourceRegistry.agda"
     listedSourceAuthors
-    statsNotIngested
+    sourceStatsNotIngested
     "Source identity and authorship remain source-bound; statistical values require primary-source extraction."
   ∷
   source-attribution-receipt
@@ -598,7 +598,7 @@ sourceAttributionReceipts =
     "DASHI/Biology/AliceBrownTranche6TenSourcesExact.agda"
     "DASHI/Biology/EducationCorpusSourceRegistry.agda"
     listedSourceAuthors
-    statsNotIngested
+    sourceStatsNotIngested
     "Source identity and authorship remain source-bound; statistical values require primary-source extraction."
   ∷
   source-attribution-receipt
@@ -606,7 +606,7 @@ sourceAttributionReceipts =
     "DASHI/Biology/AliceBrownTranche6TenSourcesExact.agda"
     "DASHI/Biology/EducationCorpusSourceRegistry.agda"
     listedSourceAuthors
-    statsNotIngested
+    sourceStatsNotIngested
     "Source identity and authorship remain source-bound; statistical values require primary-source extraction."
   ∷
   source-attribution-receipt
@@ -614,7 +614,7 @@ sourceAttributionReceipts =
     "DASHI/Biology/AliceBrownTranche6TenSourcesExact.agda"
     "DASHI/Biology/EducationCorpusSourceRegistry.agda"
     listedSourceAuthors
-    statsNotIngested
+    sourceStatsNotIngested
     "Source identity and authorship remain source-bound; statistical values require primary-source extraction."
   ∷
   source-attribution-receipt
@@ -622,7 +622,7 @@ sourceAttributionReceipts =
     "DASHI/Biology/AliceBrownTranche6TenSourcesExact.agda"
     "DASHI/Biology/EducationCorpusSourceRegistry.agda"
     listedSourceAuthors
-    statsNotIngested
+    sourceStatsNotIngested
     "Source identity and authorship remain source-bound; statistical values require primary-source extraction."
   ∷
   source-attribution-receipt
@@ -630,7 +630,7 @@ sourceAttributionReceipts =
     "DASHI/Biology/AliceBrownTranche7TenSourcesExact.agda"
     "DASHI/Biology/EducationCorpusSourceRegistry.agda"
     listedSourceAuthors
-    statsNotIngested
+    sourceStatsNotIngested
     "Source identity and authorship remain source-bound; statistical values require primary-source extraction."
   ∷
   source-attribution-receipt
@@ -638,7 +638,7 @@ sourceAttributionReceipts =
     "DASHI/Biology/AliceBrownTranche7TenSourcesExact.agda"
     "DASHI/Biology/EducationCorpusSourceRegistry.agda"
     listedSourceAuthors
-    statsNotIngested
+    sourceStatsNotIngested
     "Source identity and authorship remain source-bound; statistical values require primary-source extraction."
   ∷
   source-attribution-receipt
@@ -646,7 +646,7 @@ sourceAttributionReceipts =
     "DASHI/Biology/AliceBrownTranche7TenSourcesExact.agda"
     "DASHI/Biology/EducationCorpusSourceRegistry.agda"
     listedSourceAuthors
-    statsNotIngested
+    sourceStatsNotIngested
     "Source identity and authorship remain source-bound; statistical values require primary-source extraction."
   ∷
   source-attribution-receipt
@@ -654,7 +654,7 @@ sourceAttributionReceipts =
     "DASHI/Biology/AliceBrownTranche7TenSourcesExact.agda"
     "DASHI/Biology/EducationCorpusSourceRegistry.agda"
     listedSourceAuthors
-    statsNotIngested
+    sourceStatsNotIngested
     "Source identity and authorship remain source-bound; statistical values require primary-source extraction."
   ∷
   source-attribution-receipt
@@ -662,7 +662,7 @@ sourceAttributionReceipts =
     "DASHI/Biology/AliceBrownTranche7TenSourcesExact.agda"
     "DASHI/Biology/EducationCorpusSourceRegistry.agda"
     listedSourceAuthors
-    statsNotIngested
+    sourceStatsNotIngested
     "Source identity and authorship remain source-bound; statistical values require primary-source extraction."
   ∷
   source-attribution-receipt
@@ -670,7 +670,7 @@ sourceAttributionReceipts =
     "DASHI/Biology/AliceBrownTranche7TenSourcesExact.agda"
     "DASHI/Biology/EducationCorpusSourceRegistry.agda"
     listedSourceAuthors
-    statsNotIngested
+    sourceStatsNotIngested
     "Source identity and authorship remain source-bound; statistical values require primary-source extraction."
   ∷
   source-attribution-receipt
@@ -678,7 +678,7 @@ sourceAttributionReceipts =
     "DASHI/Biology/AliceBrownTranche7TenSourcesExact.agda"
     "DASHI/Biology/EducationCorpusSourceRegistry.agda"
     listedSourceAuthors
-    statsNotIngested
+    sourceStatsNotIngested
     "Source identity and authorship remain source-bound; statistical values require primary-source extraction."
   ∷
   source-attribution-receipt
@@ -686,7 +686,7 @@ sourceAttributionReceipts =
     "DASHI/Biology/AliceBrownTranche7TenSourcesExact.agda"
     "DASHI/Biology/EducationCorpusSourceRegistry.agda"
     listedSourceAuthors
-    statsNotIngested
+    sourceStatsNotIngested
     "Source identity and authorship remain source-bound; statistical values require primary-source extraction."
   ∷
   source-attribution-receipt
@@ -694,7 +694,7 @@ sourceAttributionReceipts =
     "DASHI/Biology/AliceBrownTranche7TenSourcesExact.agda"
     "DASHI/Biology/EducationCorpusSourceRegistry.agda"
     listedSourceAuthors
-    statsNotIngested
+    sourceStatsNotIngested
     "Source identity and authorship remain source-bound; statistical values require primary-source extraction."
   ∷
   source-attribution-receipt
@@ -702,7 +702,7 @@ sourceAttributionReceipts =
     "DASHI/Biology/AliceBrownTranche7TenSourcesExact.agda"
     "DASHI/Biology/EducationCorpusSourceRegistry.agda"
     listedSourceAuthors
-    statsNotIngested
+    sourceStatsNotIngested
     "Source identity and authorship remain source-bound; statistical values require primary-source extraction."
   ∷
   source-attribution-receipt
@@ -710,7 +710,7 @@ sourceAttributionReceipts =
     "DASHI/Biology/AliceBrownTranche8RemainingArtefactsExact.agda"
     "DASHI/Biology/EducationCorpusSourceRegistry.agda"
     listedSourceAuthors
-    statsNotIngested
+    sourceStatsNotIngested
     "Source identity and authorship remain source-bound; statistical values require primary-source extraction."
   ∷
   source-attribution-receipt
@@ -718,7 +718,7 @@ sourceAttributionReceipts =
     "DASHI/Biology/AliceBrownTranche8RemainingArtefactsExact.agda"
     "DASHI/Biology/EducationCorpusSourceRegistry.agda"
     listedSourceAuthors
-    statsNotIngested
+    sourceStatsNotIngested
     "Source identity and authorship remain source-bound; statistical values require primary-source extraction."
   ∷
   source-attribution-receipt
@@ -726,7 +726,7 @@ sourceAttributionReceipts =
     "DASHI/Biology/AliceBrownTranche8RemainingArtefactsExact.agda"
     "DASHI/Biology/EducationCorpusSourceRegistry.agda"
     listedSourceAuthors
-    statsNotIngested
+    sourceStatsNotIngested
     "Source identity and authorship remain source-bound; statistical values require primary-source extraction."
   ∷
   source-attribution-receipt
@@ -734,7 +734,7 @@ sourceAttributionReceipts =
     "DASHI/Biology/AliceBrownTranche8RemainingArtefactsExact.agda"
     "DASHI/Biology/EducationCorpusSourceRegistry.agda"
     listedSourceAuthors
-    statsNotIngested
+    sourceStatsNotIngested
     "Source identity and authorship remain source-bound; statistical values require primary-source extraction."
   ∷
   source-attribution-receipt
@@ -742,7 +742,7 @@ sourceAttributionReceipts =
     "DASHI/Biology/AliceBrownTranche8RemainingArtefactsExact.agda"
     "DASHI/Biology/EducationCorpusSourceRegistry.agda"
     listedSourceAuthors
-    statsNotIngested
+    sourceStatsNotIngested
     "Source identity and authorship remain source-bound; statistical values require primary-source extraction."
   ∷
   source-attribution-receipt
@@ -750,7 +750,7 @@ sourceAttributionReceipts =
     "DASHI/Biology/AliceBrownTranche9PresentationsExact.agda"
     "DASHI/Biology/EducationCorpusSourceRegistry.agda"
     listedSourceAuthors
-    statsNotIngested
+    sourceStatsNotIngested
     "Source identity and authorship remain source-bound; statistical values require primary-source extraction."
   ∷
   source-attribution-receipt
@@ -758,7 +758,7 @@ sourceAttributionReceipts =
     "DASHI/Biology/AliceBrownTranche9PresentationsExact.agda"
     "DASHI/Biology/EducationCorpusSourceRegistry.agda"
     listedSourceAuthors
-    statsNotIngested
+    sourceStatsNotIngested
     "Source identity and authorship remain source-bound; statistical values require primary-source extraction."
   ∷
   source-attribution-receipt
@@ -766,7 +766,7 @@ sourceAttributionReceipts =
     "DASHI/Biology/AliceBrownTranche9PresentationsExact.agda"
     "DASHI/Biology/EducationCorpusSourceRegistry.agda"
     listedSourceAuthors
-    statsNotIngested
+    sourceStatsNotIngested
     "Source identity and authorship remain source-bound; statistical values require primary-source extraction."
   ∷
   source-attribution-receipt
@@ -774,7 +774,7 @@ sourceAttributionReceipts =
     "DASHI/Biology/AliceBrownTranche9PresentationsExact.agda"
     "DASHI/Biology/EducationCorpusSourceRegistry.agda"
     listedSourceAuthors
-    statsNotIngested
+    sourceStatsNotIngested
     "Source identity and authorship remain source-bound; statistical values require primary-source extraction."
   ∷
   source-attribution-receipt
@@ -782,7 +782,7 @@ sourceAttributionReceipts =
     "DASHI/Biology/AliceBrownTranche9PresentationsExact.agda"
     "DASHI/Biology/EducationCorpusSourceRegistry.agda"
     listedSourceAuthors
-    statsNotIngested
+    sourceStatsNotIngested
     "Source identity and authorship remain source-bound; statistical values require primary-source extraction."
   ∷
   source-attribution-receipt
@@ -790,7 +790,7 @@ sourceAttributionReceipts =
     "DASHI/Biology/AliceBrownTranche9PresentationsExact.agda"
     "DASHI/Biology/EducationCorpusSourceRegistry.agda"
     listedSourceAuthors
-    statsNotIngested
+    sourceStatsNotIngested
     "Source identity and authorship remain source-bound; statistical values require primary-source extraction."
   ∷
   source-attribution-receipt
@@ -798,7 +798,7 @@ sourceAttributionReceipts =
     "DASHI/Biology/AliceBrownTranche9PresentationsExact.agda"
     "DASHI/Biology/EducationCorpusSourceRegistry.agda"
     listedSourceAuthors
-    statsNotIngested
+    sourceStatsNotIngested
     "Source identity and authorship remain source-bound; statistical values require primary-source extraction."
   ∷
   source-attribution-receipt
@@ -806,7 +806,7 @@ sourceAttributionReceipts =
     "DASHI/Biology/AliceBrownTranche9PresentationsExact.agda"
     "DASHI/Biology/EducationCorpusSourceRegistry.agda"
     listedSourceAuthors
-    statsNotIngested
+    sourceStatsNotIngested
     "Source identity and authorship remain source-bound; statistical values require primary-source extraction."
   ∷
   source-attribution-receipt
@@ -814,7 +814,7 @@ sourceAttributionReceipts =
     "DASHI/Biology/AliceBrownTranche9PresentationsExact.agda"
     "DASHI/Biology/EducationCorpusSourceRegistry.agda"
     listedSourceAuthors
-    statsNotIngested
+    sourceStatsNotIngested
     "Source identity and authorship remain source-bound; statistical values require primary-source extraction."
   ∷
   source-attribution-receipt
@@ -822,7 +822,7 @@ sourceAttributionReceipts =
     "DASHI/Biology/AliceBrownTranche9PresentationsExact.agda"
     "DASHI/Biology/EducationCorpusSourceRegistry.agda"
     listedSourceAuthors
-    statsNotIngested
+    sourceStatsNotIngested
     "Source identity and authorship remain source-bound; statistical values require primary-source extraction."
   ∷
   source-attribution-receipt
@@ -830,7 +830,7 @@ sourceAttributionReceipts =
     "DASHI/Biology/AliceBrownTranche9PresentationsExact.agda"
     "DASHI/Biology/EducationCorpusSourceRegistry.agda"
     listedSourceAuthors
-    statsNotIngested
+    sourceStatsNotIngested
     "Source identity and authorship remain source-bound; statistical values require primary-source extraction."
   ∷
   source-attribution-receipt
@@ -838,7 +838,7 @@ sourceAttributionReceipts =
     "DASHI/Biology/AliceBrownTranche9PresentationsExact.agda"
     "DASHI/Biology/EducationCorpusSourceRegistry.agda"
     listedSourceAuthors
-    statsNotIngested
+    sourceStatsNotIngested
     "Source identity and authorship remain source-bound; statistical values require primary-source extraction."
   ∷
   source-attribution-receipt
@@ -846,7 +846,7 @@ sourceAttributionReceipts =
     "DASHI/Biology/AliceBrownUnderReviewIdentifiedExact.agda"
     "DASHI/Biology/EducationCorpusSourceRegistry.agda"
     listedSourceAuthors
-    statsNotIngested
+    sourceStatsNotIngested
     "Source identity and authorship remain source-bound; statistical values require primary-source extraction."
   ∷
   source-attribution-receipt
@@ -854,7 +854,7 @@ sourceAttributionReceipts =
     "DASHI/Biology/AliceBrownUnderReviewIdentifiedExact.agda"
     "DASHI/Biology/EducationCorpusSourceRegistry.agda"
     listedSourceAuthors
-    statsNotIngested
+    sourceStatsNotIngested
     "Source identity and authorship remain source-bound; statistical values require primary-source extraction."
   ∷
   source-attribution-receipt
@@ -862,7 +862,7 @@ sourceAttributionReceipts =
     "DASHI/Biology/AliceBrownUnderReviewIdentifiedExact.agda"
     "DASHI/Biology/EducationCorpusSourceRegistry.agda"
     listedSourceAuthors
-    statsNotIngested
+    sourceStatsNotIngested
     "Source identity and authorship remain source-bound; statistical values require primary-source extraction."
   ∷
   source-attribution-receipt
@@ -870,7 +870,7 @@ sourceAttributionReceipts =
     "DASHI/Biology/AliceBrownUnderReviewIdentifiedExact.agda"
     "DASHI/Biology/EducationCorpusSourceRegistry.agda"
     listedSourceAuthors
-    statsNotIngested
+    sourceStatsNotIngested
     "Source identity and authorship remain source-bound; statistical values require primary-source extraction."
   ∷
   source-attribution-receipt
@@ -878,7 +878,7 @@ sourceAttributionReceipts =
     "DASHI/Biology/AliceBrownUnderReviewIdentifiedExact.agda"
     "DASHI/Biology/EducationCorpusSourceRegistry.agda"
     listedSourceAuthors
-    statsNotIngested
+    sourceStatsNotIngested
     "Source identity and authorship remain source-bound; statistical values require primary-source extraction."
   ∷
   source-attribution-receipt
@@ -886,7 +886,7 @@ sourceAttributionReceipts =
     "DASHI/Biology/AliceBrownUnderReviewIdentifiedExact.agda"
     "DASHI/Biology/EducationCorpusSourceRegistry.agda"
     listedSourceAuthors
-    statsNotIngested
+    sourceStatsNotIngested
     "Source identity and authorship remain source-bound; statistical values require primary-source extraction."
   ∷ []
 
