@@ -604,9 +604,9 @@ knownStatistics =
   ∷ []
 
 knownStatisticCount : Nat
-knownStatisticCount = 56
+knownStatisticCount = 58
 
-knownStatisticCountIsTwenty : knownStatisticCount ≡ 56
+knownStatisticCountIsTwenty : knownStatisticCount ≡ 58
 knownStatisticCountIsTwenty = refl
 
 sourceStatisticsFullyIngested : Bool
@@ -624,4 +624,4 @@ aliceCorpusSourceCountIs87 = refl
 
 statisticsBoundary : String
 statisticsBoundary =
-  "Fifty-six explicit numerical/model/reach/context receipts are now present in the repository after checking four additional empirical papers. These receipts span the second and third 20-source tranches. They include course/site scope, qualitative interviews, survey responses, LMS analytic panels, and source-reported descriptive percentages. Conceptual and methodological sources remain non-statistical or extraction-pending where their own primary sample is not established. This is not a count of papers with statistics; no missing values, effects, intervals, p-values, denominators or model parameters are inferred for the remaining corpus."
+  "Fifty-eight explicit numerical/model/reach/context receipts are now present in the repository after checking four additional empirical papers. These receipts span the second and third 20-source tranches. They include course/site scope, qualitative interviews, survey responses, LMS analytic panels, and source-reported descriptive percentages. Conceptual and methodological sources remain non-statistical or extraction-pending where their own primary sample is not established. This is not a count of papers with statistics; no missing values, effects, intervals, p-values, denominators or model parameters are inferred for the remaining corpus."
