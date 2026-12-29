@@ -2,14 +2,14 @@
 
 ## Correction
 
-The four existing receipts are not “the only four papers with statistical claims.” They are the four numerical or reach receipts currently explicit in the repository:
+The initial four receipts were not “the only four papers with statistical claims.” After checking the AJET AI paper, the repository now has seven explicit numerical/model/reach receipts. They are not a paper count:
 
 - 584 pre-service-teacher responses;
 - 24 parent interviews;
 - 10 Australian parent interviews;
 - 538 professional-development attendees.
 
-The remaining corpus has not been numerically extracted from primary results in this branch. It is therefore represented as sourceExtractionPending, notApplicableOrNotReported, or reviewStageUnresolved, rather than silently treated as having no statistics.
+The remaining corpus has not been numerically extracted from primary results in this branch. The AJET AI paper is now treated separately from participant-sample papers: its 383 and 311 values are model-data counts, and its 76% is classifier performance, not educational effectiveness. It is therefore represented as sourceExtractionPending, notApplicableOrNotReported, or reviewStageUnresolved, rather than silently treated as having no statistics.
 
 ## AERO crosswalk
 
@@ -31,6 +31,6 @@ Promotion relations remain absent from this tranche. No adapter proves an Alice 
 
 ## Source-module scan
 
-The Alice source-local tranche modules were scanned for explicit sample, interview, attendance, percentage, p-value, effect-size, confidence-interval and related statistical tokens. No additional numerical receipt was found in those formalisation modules.
+The Alice source-local tranche modules were scanned for explicit sample, interview, attendance, percentage, p-value, effect-size, confidence-interval and related statistical tokens. No additional numerical receipt was found in those formalisation modules; the AJET paper itself was separately checked and supplied three additional model receipts.
 
-This result means only that the current repository formalisation has four explicit numerical/reach receipts. It does not mean the underlying papers contain no further statistics. The new AliceBrownKnownStatisticsAEROReceiptExact module records those four receipts with source-specific admissible and prohibited uses. Full-text/results extraction remains the correct next step for pending papers.
+This result means only that the current repository formalisation has four explicit numerical/reach receipts. It does not mean the underlying papers contain no further statistics. The AliceBrownKnownStatisticsAEROReceiptExact module records those seven receipts with source-specific admissible and prohibited uses. Full-text/results extraction remains the correct next step for pending papers.
