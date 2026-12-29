@@ -2,6 +2,8 @@ module DASHI.Interop.OntoCleanBHFGeometricCorrespondenceExact where
 
 open import Agda.Builtin.Bool using (Bool; false; true)
 open import Agda.Builtin.Maybe using (Maybe; just; nothing)
+
+import DASHI.Interop.OntoCleanModalSemanticsFullClosureExact
 open import Agda.Builtin.Equality using (_≡_; refl)\nopen import Relation.Binary.PropositionalEquality using (sym; trans; cong)
 open import Agda.Builtin.Nat using (Nat)
 open import Agda.Builtin.String using (String)
