@@ -16,7 +16,7 @@ observation
   → replay receipt
 ```
 
-It does not identify any of the four world layers:
+It does not identify or collapse any of the four world layers:
 
 1. OntoClean modal worlds remain semantic evaluation contexts.
 2. DASHI world-model trajectories remain action-conditioned state/rollout objects.
