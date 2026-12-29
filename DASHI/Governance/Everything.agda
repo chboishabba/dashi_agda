@@ -84,6 +84,7 @@ import DASHI.Governance.RevolutionarySourceAtlas
 import DASHI.Governance.RevolutionaryPracticeBraid
 import DASHI.Governance.TraumaMemorySublationBoundary
 import DASHI.Governance.CabarlahTraumaProjectionBridgeExact
+import DASHI.Governance.ExternalityFormalisationCoreExact
 import DASHI.Governance.ComparativeCrisisClimateAtlas
 import DASHI.Governance.RevolutionaryAdjunctRegression
 
