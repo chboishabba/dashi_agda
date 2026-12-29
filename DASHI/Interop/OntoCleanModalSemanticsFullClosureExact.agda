@@ -2,7 +2,7 @@ module DASHI.Interop.OntoCleanModalSemanticsFullClosureExact where
 
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import Data.Empty using (⊥)
-open import Data.Product using (Σ; _,_)
+open import Data.Product using (Σ; _,_; proj₁; proj₂)
 
 ------------------------------------------------------------------------
 -- Source boundary
@@ -97,6 +97,10 @@ CarriesIC M p =
 NonCarriesIC : (M : FullModalModel) →
   FullModalModel.Predicate M → Set
 NonCarriesIC M p = ¬ CarriesIC M p
+
+NonSuppliesIC : (M : FullModalModel) →
+  FullModalModel.Predicate M → Set
+NonSuppliesIC M p = ¬ SuppliesIC M p
 
 InheritedIC : (M : FullModalModel) →
   FullModalModel.Predicate M → FullModalModel.Predicate M → Set
@@ -292,3 +296,207 @@ canonicalNonRigid rigidWitness =
 -- With Subsumes p q defined here as Inst(p) -> Inst(q), the
 -- corresponding matrix cell is represented as +D(p) -> -D(q).
 -- The direction is recorded rather than silently inferred from labels.
+
+
+------------------------------------------------------------------------
+-- Constructor-level modal profile evidence
+--
+-- A sign is not accepted as a bare enum.  Each constructor carries the
+-- corresponding world-indexed witness.  The negative forms are explicit
+-- negations of the positive property; anti-rigidity and anti-unity retain
+-- their stronger universal/existential meanings.
+------------------------------------------------------------------------
+
+data RigidityEvidence
+  (M : FullModalModel)
+  (p : FullModalModel.Predicate M) : Set where
+  rigidEvidence : Rigid M p → RigidityEvidence M p
+  nonRigidEvidence : NonRigid M p → RigidityEvidence M p
+  antiRigidEvidence : AntiRigid M p → RigidityEvidence M p
+
+data IdentityEvidence
+  (M : FullModalModel)
+  (p : FullModalModel.Predicate M) : Set where
+  carryingIdentityEvidence : CarriesIC M p → IdentityEvidence M p
+  nonCarryingIdentityEvidence : NonCarriesIC M p → IdentityEvidence M p
+  supplyingIdentityEvidence : SuppliesIC M p → IdentityEvidence M p
+  nonSupplyingIdentityEvidence : NonSuppliesIC M p → IdentityEvidence M p
+
+data UnityEvidence
+  (M : FullModalModel)
+  (p : FullModalModel.Predicate M) : Set where
+  positiveUnityEvidence : CarriesUnity M p → UnityEvidence M p
+  negativeUnityEvidence : NonUnity M p → UnityEvidence M p
+  antiUnityEvidence : AntiUnity M p → UnityEvidence M p
+
+data DependenceEvidence
+  (M : FullModalModel)
+  (p : FullModalModel.Predicate M) : Set where
+  positiveDependenceEvidence :
+    ExternallyDependent M p → DependenceEvidence M p
+  negativeDependenceEvidence :
+    NonDependent M p → DependenceEvidence M p
+
+record ModalProfileEvidence : Set₁ where
+  constructor modal-profile-evidence
+  field
+    model : FullModalModel
+    predicate : FullModalModel.Predicate model
+    rigidityEvidence : RigidityEvidence model predicate
+    identityEvidence : IdentityEvidence model predicate
+    unityEvidence : UnityEvidence model predicate
+    dependenceEvidence : DependenceEvidence model predicate
+    sourceReference : One
+
+------------------------------------------------------------------------
+-- Semantic obligations carried by a subsumption edge
+--
+-- Bare Inst(p) -> Inst(q) is sufficient for rigidity and anti-unity
+-- contradictions, but identity, unity, and dependence inheritance are
+-- domain-semantic obligations.  They are carried explicitly here rather
+-- than smuggled in as enum pattern matches.
+------------------------------------------------------------------------
+
+record ModalSubsumptionEvidence
+  (M : FullModalModel)
+  (p q : FullModalModel.Predicate M) : Set where
+  constructor modal-subsumption-evidence
+  field
+    edge : Subsumes M p q
+    sourceWitness :
+      Σ (FullModalModel.Entity M)
+        (λ x → Inhabited M x p)
+    carriesICInheritance :
+      CarriesIC M p → CarriesIC M q
+    suppliesICInheritance :
+      SuppliesIC M p → SuppliesIC M q
+    carriesUnityInheritance :
+      CarriesUnity M p → CarriesUnity M q
+    carriesUnityReflection :
+      CarriesUnity M q → CarriesUnity M p
+    unityRelationReflection :
+      (w : FullModalModel.World M) →
+      (x : FullModalModel.Entity M) →
+      FullModalModel.UnityRelation M w q x →
+      FullModalModel.UnityRelation M w p x
+    externallyDependentInheritance :
+      ExternallyDependent M p → ExternallyDependent M q
+
+rigidAntiSubsumptionContradiction :
+  {M : FullModalModel}
+  {p q : FullModalModel.Predicate M} →
+  ModalSubsumptionEvidence M p q →
+  Rigid M p →
+  AntiRigid M q →
+  ⊥
+rigidAntiSubsumptionContradiction evidence rigid anti =
+  let
+    x = proj₁ (ModalSubsumptionEvidence.sourceWitness evidence)
+    iw = proj₂ (ModalSubsumptionEvidence.sourceWitness evidence)
+    w = proj₁ iw
+    ip = proj₂ iw
+    qip = ModalSubsumptionEvidence.edge evidence w x ip
+    gap = anti x (w , qip)
+    w' = proj₁ gap
+    notQ = proj₂ gap
+  in
+    notQ
+      (ModalSubsumptionEvidence.edge evidence w' x
+        (rigid x iw w'))
+
+carryingIdentitySubsumptionContradiction :
+  {M : FullModalModel}
+  {p q : FullModalModel.Predicate M} →
+  ModalSubsumptionEvidence M p q →
+  CarriesIC M p →
+  NonCarriesIC M q →
+  ⊥
+carryingIdentitySubsumptionContradiction evidence carries nonCarries =
+  nonCarries
+    (ModalSubsumptionEvidence.carriesICInheritance evidence carries)
+
+supplyingIdentitySubsumptionContradiction :
+  {M : FullModalModel}
+  {p q : FullModalModel.Predicate M} →
+  ModalSubsumptionEvidence M p q →
+  SuppliesIC M p →
+  NonSuppliesIC M q →
+  ⊥
+supplyingIdentitySubsumptionContradiction evidence supplies nonSupplies =
+  nonSupplies
+    (ModalSubsumptionEvidence.suppliesICInheritance evidence supplies)
+
+positiveUnityNonUnitySubsumptionContradiction :
+  {M : FullModalModel}
+  {p q : FullModalModel.Predicate M} →
+  ModalSubsumptionEvidence M p q →
+  CarriesUnity M p →
+  NonUnity M q →
+  ⊥
+positiveUnityNonUnitySubsumptionContradiction evidence carries nonCarries =
+  nonCarries
+    (ModalSubsumptionEvidence.carriesUnityInheritance evidence carries)
+
+positiveUnityAntiUnitySubsumptionContradiction :
+  {M : FullModalModel}
+  {p q : FullModalModel.Predicate M} →
+  ModalSubsumptionEvidence M p q →
+  CarriesUnity M p →
+  AntiUnity M q →
+  ⊥
+positiveUnityAntiUnitySubsumptionContradiction evidence carries anti =
+  let
+    x = proj₁ (ModalSubsumptionEvidence.sourceWitness evidence)
+    iw = proj₂ (ModalSubsumptionEvidence.sourceWitness evidence)
+    w = proj₁ iw
+    ip = proj₂ iw
+    qip = ModalSubsumptionEvidence.edge evidence w x ip
+    wholeQ =
+      ModalSubsumptionEvidence.carriesUnityInheritance evidence carries
+    qUnity = wholeQ x (w , qip) w qip
+  in
+    anti x w qip qUnity
+
+antiUnityPositiveUnitySubsumptionContradiction :
+  {M : FullModalModel}
+  {p q : FullModalModel.Predicate M} →
+  ModalSubsumptionEvidence M p q →
+  AntiUnity M p →
+  CarriesUnity M q →
+  ⊥
+antiUnityPositiveUnitySubsumptionContradiction evidence anti wholeQ =
+  let
+    x = proj₁ (ModalSubsumptionEvidence.sourceWitness evidence)
+    iw = proj₂ (ModalSubsumptionEvidence.sourceWitness evidence)
+    w = proj₁ iw
+    ip = proj₂ iw
+    qip = ModalSubsumptionEvidence.edge evidence w x ip
+    qUnity = wholeQ x (w , qip) w qip
+    pUnity =
+      ModalSubsumptionEvidence.unityRelationReflection evidence w x qUnity
+  in
+    anti x w ip pUnity
+
+nonUnityPositiveUnitySubsumptionContradiction :
+  {M : FullModalModel}
+  {p q : FullModalModel.Predicate M} →
+  ModalSubsumptionEvidence M p q →
+  NonUnity M p →
+  CarriesUnity M q →
+  ⊥
+nonUnityPositiveUnitySubsumptionContradiction evidence nonWhole wholeQ =
+  nonWhole
+    (ModalSubsumptionEvidence.carriesUnityReflection evidence wholeQ)
+
+positiveDependenceNonDependentSubsumptionContradiction :
+  {M : FullModalModel}
+  {p q : FullModalModel.Predicate M} →
+  ModalSubsumptionEvidence M p q →
+  ExternallyDependent M p →
+  NonDependent M q →
+  ⊥
+positiveDependenceNonDependentSubsumptionContradiction
+  evidence dependent nonDependent =
+  nonDependent
+    (ModalSubsumptionEvidence.externallyDependentInheritance
+      evidence dependent)
