@@ -2,7 +2,7 @@
 
 ## Correction
 
-The initial four receipts were not “the only four papers with statistical claims.” After checking the AJET AI paper, the repository now has seven explicit numerical/model/reach receipts. They are not a paper count:
+The initial four receipts were not “the only four papers with statistical claims.” After checking the AJET AI paper, the repository now has twenty explicit numerical/model/reach/context receipts. They are not a paper count:
 
 - 584 pre-service-teacher responses;
 - 24 parent interviews;
@@ -33,7 +33,7 @@ Promotion relations remain absent from this tranche. No adapter proves an Alice 
 
 The Alice source-local tranche modules were scanned for explicit sample, interview, attendance, percentage, p-value, effect-size, confidence-interval and related statistical tokens. No additional numerical receipt was found in those formalisation modules; the AJET paper itself was separately checked and supplied three additional model receipts.
 
-This result means only that the current repository formalisation has four explicit numerical/reach receipts. It does not mean the underlying papers contain no further statistics. The AliceBrownKnownStatisticsAEROReceiptExact module records those seven receipts with source-specific admissible and prohibited uses. Full-text/results extraction remains the correct next step for pending papers.
+This result means only that the current repository formalisation has four explicit numerical/reach receipts. It does not mean the underlying papers contain no further statistics. The AliceBrownKnownStatisticsAEROReceiptExact module records those twenty receipts with source-specific admissible and prohibited uses. Full-text/results extraction remains the correct next step for pending papers.
 
 ## Newly checked empirical papers
 
@@ -56,4 +56,34 @@ This result means only that the current repository formalisation has four explic
 | Student voice 2026 | Argument/framework paper using exemplars; no own participant dataset established | Not applicable/not reported |
 | Ecology of data 2025 | Methodological article drawing on an earlier Studio project; underlying-study (n) not transferred | Not applicable/not reported |
 
-The tranche now contains 20 explicit numerical/model/context receipts. This is a receipt count, not a paper count and not a pooled sample size. The nudge protocol remains the only tranche item with a known structural scope but an unresolved participant denominator.
+The first ten-source tranche contains 20 explicit numerical/model/context receipts. This is a receipt count, not a paper count and not a pooled sample size. The nudge protocol remains the only tranche item with a known structural scope but an unresolved participant denominator.
+
+
+## Tranches 2 and 3: 20-source extraction
+
+The next 20 corpus sources were checked against the primary paper or accessible full-text record. The resulting receipts are source-specific and are not pooled.
+
+| Source | Formal result |
+|---|---|
+| Humour / online engagement framework (2026) | Conceptual narrative synthesis; no own participant denominator established; not applicable/not reported |
+| Teacher-education online strategies (2026) | Existing source-specific (n=584) receipt aligned to this ledger key |
+| OEF redesign design experiment (2025) | 24 course offerings analysed; course scope, not participant (n) |
+| Successful knowledge transfer, ECEC (2025) | 10 invited centres; 4 participating services; 12 educators; 12 interviews |
+| Collaborative partnerships, ECEC (2025) | 3 exceeding-level services; participant denominator not reported in accessible record |
+| Satisfaction and enrolment/location (2024) | 165 university-year observations; 3 universities |
+| Parental allyship conceptual lens (2024) | Conceptual paper; no own sample |
+| Advocacy/allyship dyslexia (2024) | Existing (n=10) parent-interview receipt aligned to this ledger key |
+| Rapport-sensitive interviews (2024) | 10 children and parent-linked inquiry context; qualitative, not prevalence |
+| Healthy Kids capacity building (2023) | 16 advisory members; 201 educator survey responses; 10 target communities |
+| Pivoting online (2023) | International qualitative case; participant denominator still requires full-text extraction |
+| LMS video-log engagement (2022) | 1,176 semester-one and 690 semester-two course enrolments; 77 videos; 8 courses |
+| Empirical nudge intervention (2023) | 187 enrolments (86 Education, 101 Planning); 33 survey responses; source-reported descriptive access percentages and subgroup counts |
+| Course-specific nudging (2021) | 19 courses, 6 disciplines, 58 survey responses, approximately 39 interviews across 13 targeted courses |
+| Critical reflection / online engagement (2021/22) | International academic case; denominator still requires full-text extraction |
+| Successful knowledge transfer conceptual framework (2020) | Literature interrogation and conceptual framework; not applicable/not reported |
+| Disengaged learning analytics/nudging (2019) | 892 students; course survey counts 18, 129 and 12 |
+| CHE dialogical interviews (2017) | Methodological paper drawing on two studies; participant denominators remain extraction-pending |
+| Critical narrative / border crossing (2016) | Framework plus exemplar narrative; no own participant dataset established |
+| Parents’ screen-time interpretations (2016) | In-depth parent interviews; denominator remains extraction-pending |
+
+The 20-source tranche adds 36 explicit receipts, taking the repository receipt count from 20 to 56. This is a receipt count, not a count of papers, a pooled sample size, or evidence that every underlying paper is statistically complete.
