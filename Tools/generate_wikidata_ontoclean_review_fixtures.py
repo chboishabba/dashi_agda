@@ -40,14 +40,18 @@ def row_term(name: str, row: dict) -> str:
     in_scope = bool(Q_ID.fullmatch(item) and Q_ID.fullmatch(value))
     slot = SLOT.get(row.get("slot", "?"), "unresolved")
     if not in_scope:
-        scope, reason, slot = "outOfScope", "nonQEntity", "outOfScope"
+        scope, reason, slot, slot_basis = "outOfScope", "nonQEntity", "outOfScope", "annotationRequired"
     else:
         scope, reason = "inScope", "annotationRequired"
+        slot_basis = "labelHeuristic" if slot != "unresolved" else "annotationRequired"
+    receipt = "wikidata-bhf-review-5.json" if name.startswith("review5") else "wikidata-bhf-review-6.json"
+    statement = f"{item} {prop} {value}"
     return (
-        f"{name} : OntoCleanJSONRow\n"
+        f"{name} : OntoCleanJSONRow\\n"
         f"{name} = generatedRow {agda_string(item)} {agda_string(value)} "
         f"{agda_string(prop)} {scope} {agda_string(reason)} {slot} "
-        f"{agda_string(row.get('action', 'reviewProposalOnly'))}\n"
+        f"{agda_string(row.get('action', 'reviewProposalOnly'))} "
+        f"sourceEvidence {slot_basis} {agda_string(receipt)} {agda_string(statement)}\\n"
     )
 
 def load(path: Path) -> list[dict]:
@@ -70,10 +74,12 @@ def generate(paths: list[Path]) -> str:
         "infixr 5 _∷_",
         "",
         "generatedRow : String → String → String → ScopeStatus → String →",
-        "  BHFSlot → String → OntoCleanJSONRow",
-        "generatedRow item value prop scope reason slot action =",
+        "  BHFSlot → String → EvidenceBasis → EvidenceBasis → String → String →",
+        "  OntoCleanJSONRow",
+        "generatedRow item value prop scope reason slot action claimBasis slotBasis receipt statement =",
         "  ontoclean-json-row item value prop scope reason",
-        "    emptyJSONProfile emptyJSONProfile annotationRequired nothing",
+        "    emptyJSONProfile emptyJSONProfile annotationRequired claimBasis",
+        "    annotationRequired slotBasis receipt statement nothing",
         "    unresolvedStatus nothing slot action proposalOnlyAuthority",
         "",
     ]
