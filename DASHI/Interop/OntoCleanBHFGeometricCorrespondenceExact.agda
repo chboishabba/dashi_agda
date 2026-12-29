@@ -512,10 +512,10 @@ nonQJSONRow item value property = ontoclean-json-row
 data ResidualState : Set where
   noResidual retainedResidual reopeningRequired : ResidualState
 
-record AnnotatedClaim : Set where
+record AnnotatedClaim : Set₁ where
   constructor annotated-claim
   field
-    claimSource claimTarget : OntoCleanNode
+    claimSource claimTarget : ModalAnnotatedNode
     claimCoordinate : BHFCoordinate
     claimResidual : ResidualState
 
@@ -528,22 +528,75 @@ record WikidataReviewRow : Set where
     rowBackboneStatus : BackboneStatus
     rowForbiddenReason : ForbiddenReason
 
+displayedNodeOf : ModalAnnotatedNode → OntoCleanNode
+displayedNodeOf = ModalAnnotatedNode.displayedNode
+
+semanticNodeOf : ModalAnnotatedNode → OntoCleanNode
+semanticNodeOf n =
+  node
+    (OntoCleanNode.predicateName (displayedNodeOf n))
+    (modalProfileFromEvidence (ModalAnnotatedNode.semanticEvidence n))
+
+claimSemanticReason : AnnotatedClaim → ForbiddenReason
+claimSemanticReason c =
+  computedReason
+    (semanticNodeOf (AnnotatedClaim.claimSource c))
+    (semanticNodeOf (AnnotatedClaim.claimTarget c))
+
+claimDisplayedReason : AnnotatedClaim → ForbiddenReason
+claimDisplayedReason c =
+  computedReason
+    (displayedNodeOf (AnnotatedClaim.claimSource c))
+    (displayedNodeOf (AnnotatedClaim.claimTarget c))
+
+claimReasonAgreement :
+  (c : AnnotatedClaim) →
+  claimSemanticReason c ≡ claimDisplayedReason c
+claimReasonAgreement c =
+  trans
+    (cong
+      (λ p →
+        computedReason
+          (node
+            (OntoCleanNode.predicateName
+              (displayedNodeOf (AnnotatedClaim.claimSource c)))
+            (modalProfileFromEvidence
+              (ModalProfileEvidence.semanticEvidence?)))
+          (node
+            (OntoCleanNode.predicateName
+              (displayedNodeOf (AnnotatedClaim.claimTarget c)))
+            p))
+      (ModalAnnotatedNode.profileMatches (AnnotatedClaim.claimTarget c))
+    )
+    (cong
+      (λ p →
+        computedReason
+          (node
+            (OntoCleanNode.predicateName
+              (displayedNodeOf (AnnotatedClaim.claimSource c)))
+            p)
+          (displayedNodeOf (AnnotatedClaim.claimTarget c)))
+      (ModalAnnotatedNode.profileMatches (AnnotatedClaim.claimSource c))
+
 claimBackboneStatus : AnnotatedClaim → BackboneStatus
-claimBackboneStatus c =
-  computedBackboneStatus
-    (AnnotatedClaim.claimSource c)
-    (AnnotatedClaim.claimTarget c)
+claimBackboneStatus c = statusOfReason (claimSemanticReason c)
 
 claimForbiddenReason : AnnotatedClaim → ForbiddenReason
-claimForbiddenReason c =
-  computedReason
-    (AnnotatedClaim.claimSource c)
-    (AnnotatedClaim.claimTarget c)
+claimForbiddenReason = claimSemanticReason
+
+claimDisplayedStatusAgreement :
+  (c : AnnotatedClaim) →
+  computedBackboneStatus
+    (displayedNodeOf (AnnotatedClaim.claimSource c))
+    (displayedNodeOf (AnnotatedClaim.claimTarget c))
+    ≡ claimBackboneStatus c
+claimDisplayedStatusAgreement c =
+  sym (cong statusOfReason (claimReasonAgreement c))
 
 projectClaim : AnnotatedClaim → WikidataReviewRow
 projectClaim c = wikidata-review-row
-  (AnnotatedClaim.claimSource c)
-  (AnnotatedClaim.claimTarget c)
+  (displayedNodeOf (AnnotatedClaim.claimSource c))
+  (displayedNodeOf (AnnotatedClaim.claimTarget c))
   (AnnotatedClaim.claimCoordinate c)
   (AnnotatedClaim.claimResidual c)
   (claimBackboneStatus c)
@@ -552,13 +605,13 @@ projectClaim c = wikidata-review-row
 projection-preserves-verdict :
   (c : AnnotatedClaim) →
   WikidataReviewRow.rowBackboneStatus (projectClaim c) ≡
-  claimBackboneStatus c
+  statusOfReason (claimSemanticReason c)
 projection-preserves-verdict c = refl
 
 projection-preserves-forbidden-reason :
   (c : AnnotatedClaim) →
   WikidataReviewRow.rowForbiddenReason (projectClaim c) ≡
-  claimForbiddenReason c
+  claimSemanticReason c
 projection-preserves-forbidden-reason c = refl
 
 projection-preserves-residual :
