@@ -124,6 +124,24 @@ primaryInferentialFullIngestionBoundary : Bool
 primaryInferentialFullIngestionBoundary =
   Inferential.primaryFullTextInferentialValuesFullyIngested
 
+
+primaryPaperIngestionOwner :
+  List Inferential.PrimaryPaperIngestionReceipt
+primaryPaperIngestionOwner =
+  Inferential.allPrimaryPaperIngestionReceipts
+
+primaryPaperIngestionOwnerCount : Nat
+primaryPaperIngestionOwnerCount =
+  Inferential.primaryPaperIngestionReceiptCount
+
+primaryPaperIngestionOwnerCountIs93 :
+  primaryPaperIngestionOwnerCount ≡ 93
+primaryPaperIngestionOwnerCountIs93 = refl
+
+all93RowsHavePrimaryIngestionState : Bool
+all93RowsHavePrimaryIngestionState =
+  Inferential.all93RowsHavePrimaryIngestionState
+
 bibliographicReconciliationOwner : List Bibliography.ReconciliationReceipt
 bibliographicReconciliationOwner = Bibliography.underReviewReconciliations
 
