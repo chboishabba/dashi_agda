@@ -3,6 +3,7 @@ module DASHI.Interop.OntoCleanModalSemanticsFullClosureExact where
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import Data.Empty using (⊥)
 open import Data.Product using (Σ; _,_; proj₁; proj₂)
+open import Agda.Builtin.String using (String)
 
 ------------------------------------------------------------------------
 -- Source boundary
@@ -347,7 +348,7 @@ record ModalProfileEvidence : Set₁ where
     identityEvidence : IdentityEvidence model predicate
     unityEvidence : UnityEvidence model predicate
     dependenceEvidence : DependenceEvidence model predicate
-    sourceReference : One
+    sourceReference : String
 
 ------------------------------------------------------------------------
 -- Semantic obligations carried by a subsumption edge
@@ -589,4 +590,4 @@ canonicalRoleProfileEvidence =
     (nonCarryingIdentityEvidence canonicalRoleNonCarriesIC)
     (antiUnityEvidence canonicalRoleAntiUnity)
     (positiveDependenceEvidence canonicalRoleDependent)
-    one
+    "10.1145/503124.503150"
