@@ -763,7 +763,7 @@ knownAEROReceipts =
   ∷ conceptualFrameworkSurveyEDE18AERO ∷ conceptualFrameworkSurveyNUR129AERO ∷ conceptualFrameworkSurveyURP12AERO
   ∷ nudgeProtocolCourses19AERO ∷ nudgeProtocolDisciplines6AERO
   ∷ onlineStrategiesInstructors115AERO
-  ∷ [] ++_aero additionalKnownAEROReceipts
+  ∷ ([] ++_aero additionalKnownAEROReceipts)
 
 knownAEROReceiptCount : Nat
 knownAEROReceiptCount = 118
