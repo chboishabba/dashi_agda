@@ -470,7 +470,7 @@ all118SourceStatisticsLinkedIsTrue = refl
 ------------------------------------------------------------------------
 
 data PrimaryPaperIngestionStatus : Set where
-  primaryCoordinatesRecorded : PrimaryPaperIngestionStatus
+  sourceLocalCoordinatesAvailable : PrimaryPaperIngestionStatus
   primarySourceReviewedNonInferential : PrimaryPaperIngestionStatus
   primarySourceAbstractOnly : PrimaryPaperIngestionStatus
   primarySourceReviewUnresolved : PrimaryPaperIngestionStatus
@@ -486,7 +486,7 @@ record PrimaryPaperIngestionReceipt : Set₁ where
 open PrimaryPaperIngestionReceipt public
 
 ingestionStatusFor : Ledger.StatisticalState → PrimaryPaperIngestionStatus
-ingestionStatusFor Ledger.knownReceipt = primaryCoordinatesRecorded
+ingestionStatusFor Ledger.knownReceipt = sourceLocalCoordinatesAvailable
 ingestionStatusFor Ledger.sourceExtractionPending = primarySourceAbstractOnly
 ingestionStatusFor Ledger.referenceAndEffectExtractionPending = primarySourceAbstractOnly
 ingestionStatusFor Ledger.sourceReviewedAbstractSurface = primarySourceAbstractOnly
@@ -531,16 +531,16 @@ all93RowsHavePrimaryIngestionStateIsTrue :
   all93RowsHavePrimaryIngestionState ≡ true
 all93RowsHavePrimaryIngestionStateIsTrue = refl
 
-primaryCoordinatesRecordedCount : Nat
-primaryCoordinatesRecordedCount = 6
+sourceLocalCoordinatesAvailableCount : Nat
+sourceLocalCoordinatesAvailableCount = 6
 
-primaryCoordinatesRecordedCountIsSix :
-  primaryCoordinatesRecordedCount ≡ 6
-primaryCoordinatesRecordedCountIsSix = refl
+sourceLocalCoordinatesAvailableCountIsSix :
+  sourceLocalCoordinatesAvailableCount ≡ 6
+sourceLocalCoordinatesAvailableCountIsSix = refl
 
 primaryIngestionCoverageBoundary : String
 primaryIngestionCoverageBoundary =
-  "All 93 ledger rows now have an explicit primary-ingestion state. Six named primary receipts contain exact source-located inferential/descriptive coordinates. The remaining rows are explicitly classified as source-reviewed non-inferential, abstract-only, or review-stage unresolved; these states are not evidence that a missing primary value is zero or absent."
+  "All 93 ledger rows now have an explicit primary-ingestion state. Six named primary receipts contain exact source-located inferential/descriptive coordinates; other source-local rows retain their existing descriptive or structural values. The remaining rows are explicitly classified as source-reviewed non-inferential, abstract-only, or review-stage unresolved; these states are not evidence that a missing primary value is zero or absent."
 
 ------------------------------------------------------------------------
 -- Prior-art welds and firewalls.
