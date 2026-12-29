@@ -8,6 +8,8 @@ open import Agda.Builtin.String using (String)
 
 import DASHI.Biology.AliceBrownCorpusStatisticalStateLedgerExact as Ledger
 import DASHI.Biology.AliceBrownCorpusStatisticsReceiptExact as Known
+import DASHI.Biology.AliceBrownCorpusInferentialStatisticsReceiptExact as Inferential
+import DASHI.Biology.AliceBrownBibliographicReconciliationExact as Bibliography
 import DASHI.Education.DigitalESDStudyClaimCeilingExact as Ceiling
 import DASHI.Education.DigitalESDGetenetExperimentalProofSearchExact as Getenet
 import DASHI.Reasoning.EvidenceDesignAdmissibilityExact as Design
@@ -99,6 +101,19 @@ aeroEvidenceDesignOwner = Design.canonicalEvidenceDesignBoundary
 
 aeroPredicateNormalFormOwner : PNF.PredicateNormalFormBoundary
 aeroPredicateNormalFormOwner = PNF.canonicalPredicateNormalFormBoundary
+
+
+inferentialSurfaceOwner : List Inferential.InferentialSurface
+inferentialSurfaceOwner = Inferential.allInferentialSurfaces
+
+inferentialSurfaceOwnerCount : Nat
+inferentialSurfaceOwnerCount = Inferential.inferentialSurfaceCount
+
+bibliographicReconciliationOwner : List Bibliography.ReconciliationReceipt
+bibliographicReconciliationOwner = Bibliography.underReviewReconciliations
+
+bibliographicReconciliationOwnerCount : Nat
+bibliographicReconciliationOwnerCount = Bibliography.reconciliationCount
 
 knownRepositoryStatistics : List Known.KnownStatistic
 knownRepositoryStatistics = Known.knownStatistics
