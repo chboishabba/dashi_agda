@@ -12,8 +12,8 @@ import DASHI.Reasoning.EvidenceDesignAdmissibilityExact as Design
 import DASHI.Reasoning.PredicateNormalFormEvidenceAuditExact as PNF
 
 ------------------------------------------------------------------------
--- The fifty-eight values are source-specific AERO receipts, not a
--- fifty-six-paper universe.  The receipt class records what each number can support.
+-- The receipt list is source-specific AERO evidence, not a paper universe.
+-- Numeric values and structural counts retain their source-local claim ceilings.  The receipt class records what each number can support.
 ------------------------------------------------------------------------
 
 data AEROReceiptClass : Set where
@@ -33,6 +33,45 @@ record KnownAEROReceipt : Set₁ where
     predicateNormalFormBoundary : PNF.PredicateNormalFormBoundary
     admissibleUse : String
     prohibitedUse : String
+
+
+aeroClassFor : Known.StatisticKind → AEROReceiptClass
+aeroClassFor Known.participantSample = qualitativeSampleReceipt
+aeroClassFor Known.interviewSample = qualitativeSampleReceipt
+aeroClassFor Known.presentationAttendance = professionalReachReceipt
+aeroClassFor Known.modelRecordCount = modelPerformanceReceipt
+aeroClassFor Known.modelPerformanceMetric = modelPerformanceReceipt
+aeroClassFor Known.percentageMetric = descriptiveResponseReceipt
+aeroClassFor Known.contextualCount = contextualStructureReceipt
+aeroClassFor Known.referenceCount = contextualStructureReceipt
+aeroClassFor Known.reviewedStudyCount = contextualStructureReceipt
+aeroClassFor Known.outcomeCount = descriptiveResponseReceipt
+aeroClassFor Known.instrumentItemCount = contextualStructureReceipt
+aeroClassFor Known.analyticCategoryCount = contextualStructureReceipt
+aeroClassFor Known.effectCount = descriptiveResponseReceipt
+aeroClassFor Known.studyPhaseCount = contextualStructureReceipt
+
+additionalAEROFor : Known.KnownStatistic → KnownAEROReceipt
+additionalAEROFor s =
+  known-aero-receipt
+    s
+    (aeroClassFor (Known.kind s))
+    Ceiling.canonicalStudyClaimCeilingBoundary
+    Design.canonicalEvidenceDesignBoundary
+    PNF.canonicalPredicateNormalFormBoundary
+    (Known.interpretationBoundary s)
+    "Not a pooled cross-paper estimate, causal effect, population prevalence, or promotion claim."
+
+mapAdditionalAERO : List Known.KnownStatistic → List KnownAEROReceipt
+mapAdditionalAERO [] = []
+mapAdditionalAERO (x ∷ xs) = additionalAEROFor x ∷ mapAdditionalAERO xs
+
+additionalKnownAEROReceipts : List KnownAEROReceipt
+additionalKnownAEROReceipts = mapAdditionalAERO Known.additionalKnownStatistics
+
+_++_aero : List KnownAEROReceipt → List KnownAEROReceipt → List KnownAEROReceipt
+[] ++_aero ys = ys
+(x ∷ xs) ++_aero ys = x ∷ (xs ++_aero ys)
 
 onlineSupport584AERO : KnownAEROReceipt
 onlineSupport584AERO =
@@ -724,13 +763,13 @@ knownAEROReceipts =
   ∷ conceptualFrameworkSurveyEDE18AERO ∷ conceptualFrameworkSurveyNUR129AERO ∷ conceptualFrameworkSurveyURP12AERO
   ∷ nudgeProtocolCourses19AERO ∷ nudgeProtocolDisciplines6AERO
   ∷ onlineStrategiesInstructors115AERO
-  ∷ []
+  ∷ [] ++_aero additionalKnownAEROReceipts
 
 knownAEROReceiptCount : Nat
-knownAEROReceiptCount = 58
+knownAEROReceiptCount = 118
 
-knownAEROReceiptCountIsFiftyEight : knownAEROReceiptCount ≡ 58
-knownAEROReceiptCountIsFiftyEight = refl
+knownAEROReceiptCountIsOneHundredEighteen : knownAEROReceiptCount ≡ 118
+knownAEROReceiptCountIsOneHundredEighteen = refl
 
 sevenIsNotPaperUniverse : Bool
 sevenIsNotPaperUniverse = true
@@ -747,4 +786,4 @@ underlyingPaperStatisticsFullyCheckedIsFalse = refl
 
 knownStatisticsBoundary : String
 knownStatisticsBoundary =
-  "These fifty-eight are the explicit repository numerical/model/reach/context receipts after checking the AJET AI paper and the second and third 20-source tranches and scanning the Alice source-local tranche modules. The scan does not establish that no other source paper contains statistics; primary full-text extraction remains required for pending records."
+  "These one hundred and eighteen are explicit repository numerical/model/reach/reference/structure receipts after widening the audit to cited-literature counts, reviewed-project counts, instrument structure, analytic categories and process phases, while retaining the source-local claim ceiling. Pending source-local surfaces remain explicit; no absent statistic is inferred and no values are pooled across papers."
