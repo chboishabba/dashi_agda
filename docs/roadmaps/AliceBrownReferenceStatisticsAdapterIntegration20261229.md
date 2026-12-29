@@ -2,14 +2,7 @@
 
 ## Correction
 
-The initial four receipts were not “the only four papers with statistical claims.” After checking the AJET AI paper and the next 20-source tranche, the repository now has fifty-eight explicit numerical/model/reach/context receipts. They are not a paper count:
-
-- 584 pre-service-teacher responses;
-- 24 parent interviews;
-- 10 Australian parent interviews;
-- 538 professional-development attendees.
-
-The remaining corpus has not been numerically extracted from primary results in this branch where its primary denominator or analytic unit is still unresolved. The checked empirical papers now include model counts, course-iteration counts, survey/interview counts and qualitative interview counts, each with its own claim ceiling. The AJET AI paper is now treated separately from participant-sample papers: its 383 and 311 values are model-data counts, and its 76% is classifier performance, not educational effectiveness. It is therefore represented as sourceExtractionPending, notApplicableOrNotReported, or reviewStageUnresolved, rather than silently treated as having no statistics.
+The initial 58 receipts were a narrow first pass, not a claim that only four papers had statistical content. The audit has now been widened to reference, reviewed-study, instrument, analytic-category, phase and reported-percentage counts.
 
 ## AERO crosswalk
 
@@ -33,7 +26,7 @@ Promotion relations remain absent from this tranche. No adapter proves an Alice 
 
 The Alice source-local tranche modules were scanned for explicit sample, interview, attendance, percentage, p-value, effect-size, confidence-interval and related statistical tokens. No additional numerical receipt was found in those formalisation modules; the AJET paper itself was separately checked and supplied three additional model receipts.
 
-This result means that the current repository formalisation has fifty-eight explicit numerical/model/reach/context receipts. It does not mean the underlying papers contain no further statistics. The AliceBrownKnownStatisticsAEROReceiptExact module records those twenty receipts with source-specific admissible and prohibited uses. Full-text/results extraction remains the correct next step for pending papers.
+This result means that the current repository formalisation has one hundred and eighteen explicit numerical/model/reach/context receipts. It does not mean the underlying papers contain no further statistics. The AliceBrownKnownStatisticsAEROReceiptExact module records those twenty receipts with source-specific admissible and prohibited uses. Full-text/results extraction remains the correct next step for pending papers.
 
 ## Newly checked empirical papers
 
@@ -87,3 +80,60 @@ The next 20 corpus sources were checked against the primary paper or accessible 
 | Parents’ screen-time interpretations (2016) | In-depth parent interviews; denominator remains extraction-pending |
 
 The 20-source tranche adds 38 explicit receipts, taking the repository receipt count from 20 to 58. This is a receipt count, not a count of papers, a pooled sample size, or evidence that every underlying paper is statistically complete.
+
+## Broadened statistical surface — tranches 4 and 5
+
+The earlier 58-count was a narrow first pass over explicit participant, interview, reach, model, course and percentage receipts. It must not be read as “only 58 numerical claims” or “only four papers with statistics.”
+
+The widened receipt surface is now:
+
+\[
+\mathsf{Stat}(s)=
+\{
+n_{\mathrm{participant}},
+n_{\mathrm{interview}},
+n_{\mathrm{reference}},
+n_{\mathrm{reviewed\ study}},
+n_{\mathrm{instrument\ item}},
+n_{\mathrm{analytic\ category}},
+n_{\mathrm{phase}},
+n_{\mathrm{outcome/effect}},
+p_{\mathrm{reported}}
+\}.
+\]
+
+Only the components actually evidenced for a source are inhabited. The current repository count is:
+
+\[
+|\mathsf{KnownStatistic}|=118,
+\]
+
+with 60 new source-local receipts added after reviewing the previous tranches and formalising tranches 4 and 5. The new receipts include:
+
+- reference counts: 30, 39, 26 and 18 for the papers whose reference lists were directly counted;
+- participant, interview and analytic-unit denominators for the fear, professional-development, scholarship, practicum and child-protection studies;
+- survey/instrument structure: questions, sections, response-scale points, principles, project stages, strategy groups and data channels;
+- reported percentages, retained as descriptive source values rather than effects;
+- book-level structure: seven-year span, three contributing research projects and five-principle chapter frames.
+
+The four tranche-4/5 sources still requiring direct source extraction are not marked “no statistics”: international-teachers-crossing-over-2010, sociocultural-engagement-chapter-2025, online-student-engagement-handbook-chapter-2024, and paediatric-inactivity-context-2008 remain explicit extraction-pending surfaces. Their references, reviewed-paper counts, outcome/effect counts and any sample denominators must be counted from the source, not inferred from genre.
+
+The formal boundary is:
+
+\[
+\text{no participant }n
+\;\not\Rightarrow\;
+\text{no statistical object}.
+\]
+
+Conversely,
+
+\[
+n_{\mathrm{reference}},n_{\mathrm{study}},n_{\mathrm{item}},n_{\mathrm{category}}
+\;\not\Rightarrow\;
+n_{\mathrm{participant}}
+\quad\text{or}\quad
+\text{effect}.
+\]
+
+All receipts remain source-local and are not pooled across papers or converted into promotion claims.
