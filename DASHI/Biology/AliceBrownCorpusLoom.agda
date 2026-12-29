@@ -21,6 +21,7 @@ import DASHI.Biology.ParentalFearDynamicQuotientBridgeExact as FearDynamics
 import DASHI.Biology.ParentalFearIntegratedFormalismExact as FearIntegrated
 import DASHI.Biology.InterpretiveCodingSystem as Coding
 import DASHI.Biology.CrossPaperDialecticalDevelopment as Development
+import DASHI.Biology.AliceBrownTranche123AuditExact as TrancheAudit
 
 ------------------------------------------------------------------------
 -- Corpus-level loom.
