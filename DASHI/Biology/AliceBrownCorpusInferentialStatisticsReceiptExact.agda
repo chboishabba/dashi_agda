@@ -137,17 +137,17 @@ childProtectionInferentialOverride =
     Ledger.knownReceipt
     (fieldReported "n=84 final-year pre-service teachers")
     (fieldReported "chi-square test of independence")
-    (fieldNotReported "Degrees of freedom not retained in the current source-local receipt.")
-    (fieldNotReported "Exact p-values are not retained in the current source-local receipt.")
-    (fieldReported "alpha=0.05 significance threshold")
+    (fieldNotReported "The chi-square degrees of freedom is not printed in the primary PDF.")
+    (fieldNotReported "The exact chi-square statistic and p-value are not printed in the primary PDF.")
+    (fieldReported "5 percent significance level")
     (fieldNotReported "Standard error not reported in the current source-local receipt.")
     (fieldNotReported "No standardized inferential effect size reported in the current source-local receipt.")
     (fieldNotReported "No confidence interval reported in the current source-local receipt.")
     (fieldReported "Reported questionnaire percentages and four abuse-type categories")
     "Questionnaire responses concerning knowledge, perceived responsibility and reporting responsibility."
-    "Brown 2008, questionnaire/results; source-specific abstract/full-text receipt"
+    "Brown 2008, Children Australia 33(1), pp.27-29, Analysis and Measurement; primary PDF receipt"
     "Chi-square testing and alpha threshold support an inferential procedure, not a causal child-protection effect."
-    "Exact p-values, test statistic values, confidence intervals and effect sizes remain absent rather than reconstructed."
+    "The primary PDF reports the chi-square decision and 5 percent threshold but not the exact test statistic or p-value; CI, SE and effect size remain absent rather than reconstructed."
 
 studentPerspectivesReliabilityOverride : InferentialSurface
 studentPerspectivesReliabilityOverride =
@@ -238,6 +238,17 @@ empiricalNudgeInferentialOverride =
     "Brown et al. 2023, Results and Discussion section 4.1; Figures 2 and 3 discussion."
     "The estimand is click access in the observed course contexts, not student learning or a general nudge effect."
     "Reported t, df and p values are retained; absent SE, CI and standardized effect size are not reconstructed."
+
+childProtectionPrimaryReceipt : PrimaryInferentialReceipt
+childProtectionPrimaryReceipt =
+  primary-inferential-receipt
+    "pre-service-child-protection-understandings-2008"
+    "n=84 final-year pre-service teachers."
+    "The primary PDF reports a chi-square test of independence at a 5 percent significance level and concludes that knowledge of professional obligations was not associated with programme type."
+    "No test statistic or p-value is derived from the reported decision."
+    "Exact chi-square statistic, p, df, SE, theta/effect size and CI are not printed."
+    "Brown 2008, Children Australia 33(1), pp.27-29, Analysis and Measurement and professional-responsibility results."
+    "The test concerns association between questionnaire knowledge and programme type; it is not a child-outcome or causal training effect."
 
 studentSatisfactionPrimaryReceipt : PrimaryInferentialReceipt
 studentSatisfactionPrimaryReceipt =
@@ -392,6 +403,7 @@ studentPerceptionsInferentialOverride =
 primaryInferentialReceipts : List PrimaryInferentialReceipt
 primaryInferentialReceipts =
   empiricalNudgePrimaryReceipt
+  ∷ childProtectionPrimaryReceipt
   ∷ studentSatisfactionPrimaryReceipt
   ∷ nudgeEffectivenessPrimaryReceipt
   ∷ onlineStrategiesPrimaryReceipt
@@ -400,10 +412,10 @@ primaryInferentialReceipts =
   ∷ []
 
 primaryInferentialReceiptCount : Nat
-primaryInferentialReceiptCount = 6
+primaryInferentialReceiptCount = 7
 
-primaryInferentialReceiptCountIsSix : primaryInferentialReceiptCount ≡ 6
-primaryInferentialReceiptCountIsSix = refl
+primaryInferentialReceiptCountIsSeven : primaryInferentialReceiptCount ≡ 7
+primaryInferentialReceiptCountIsSeven = refl
 
 sourceSpecificInferentialOverrideCount : Nat
 sourceSpecificInferentialOverrideCount = 9
@@ -540,7 +552,7 @@ sourceLocalCoordinatesAvailableCountIsSix = refl
 
 primaryIngestionCoverageBoundary : String
 primaryIngestionCoverageBoundary =
-  "All 93 ledger rows now have an explicit primary-ingestion state. Six named primary receipts contain exact source-located inferential/descriptive coordinates; other source-local rows retain their existing descriptive or structural values. The remaining rows are explicitly classified as source-reviewed non-inferential, abstract-only, or review-stage unresolved; these states are not evidence that a missing primary value is zero or absent."
+  "All 93 ledger rows now have an explicit primary-ingestion state. Seven named primary receipts contain exact source-located inferential/descriptive coordinates; other source-local rows retain their existing descriptive or structural values. The remaining rows are explicitly classified as source-reviewed non-inferential, abstract-only, or review-stage unresolved; these states are not evidence that a missing primary value is zero or absent."
 
 ------------------------------------------------------------------------
 -- Prior-art welds and firewalls.
