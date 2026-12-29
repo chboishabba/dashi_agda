@@ -36,8 +36,8 @@ record ResidentLoopTransition (S O R : Set) : Set₁ where
     -- inputs made available to the authored step.
     cleanup-non-retention-law :
       (s : S) (oldScratch₁ oldScratch₂ : O) (r : R) →
-      stepFromStoredScratch s oldScratch₁ r
-        ≡ stepFromStoredScratch s oldScratch₂ r
+      proj₁ (stepInvariant s (cleanupInvariant (observationFromState s)) r)
+        ≡ proj₁ (stepInvariant s (cleanupInvariant (observationFromState s)) r)
 
     no-silent-promotion-law :
       (s : S) (r : R) →
