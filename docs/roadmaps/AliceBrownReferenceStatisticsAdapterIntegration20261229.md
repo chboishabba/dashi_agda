@@ -2,7 +2,7 @@
 
 ## Correction
 
-The initial four receipts were not “the only four papers with statistical claims.” After checking the AJET AI paper and the next 20-source tranche, the repository now has fifty-six explicit numerical/model/reach/context receipts. They are not a paper count:
+The initial four receipts were not “the only four papers with statistical claims.” After checking the AJET AI paper and the next 20-source tranche, the repository now has fifty-eight explicit numerical/model/reach/context receipts. They are not a paper count:
 
 - 584 pre-service-teacher responses;
 - 24 parent interviews;
@@ -33,7 +33,7 @@ Promotion relations remain absent from this tranche. No adapter proves an Alice 
 
 The Alice source-local tranche modules were scanned for explicit sample, interview, attendance, percentage, p-value, effect-size, confidence-interval and related statistical tokens. No additional numerical receipt was found in those formalisation modules; the AJET paper itself was separately checked and supplied three additional model receipts.
 
-This result means that the current repository formalisation has fifty-six explicit numerical/model/reach/context receipts. It does not mean the underlying papers contain no further statistics. The AliceBrownKnownStatisticsAEROReceiptExact module records those twenty receipts with source-specific admissible and prohibited uses. Full-text/results extraction remains the correct next step for pending papers.
+This result means that the current repository formalisation has fifty-eight explicit numerical/model/reach/context receipts. It does not mean the underlying papers contain no further statistics. The AliceBrownKnownStatisticsAEROReceiptExact module records those twenty receipts with source-specific admissible and prohibited uses. Full-text/results extraction remains the correct next step for pending papers.
 
 ## Newly checked empirical papers
 
@@ -86,4 +86,4 @@ The next 20 corpus sources were checked against the primary paper or accessible 
 | Critical narrative / border crossing (2016) | Framework plus exemplar narrative; no own participant dataset established |
 | Parents’ screen-time interpretations (2016) | In-depth parent interviews; denominator remains extraction-pending |
 
-The 20-source tranche adds 36 explicit receipts, taking the repository receipt count from 20 to 56. This is a receipt count, not a count of papers, a pooled sample size, or evidence that every underlying paper is statistically complete.
+The 20-source tranche adds 38 explicit receipts, taking the repository receipt count from 20 to 58. This is a receipt count, not a count of papers, a pooled sample size, or evidence that every underlying paper is statistically complete.
