@@ -16,9 +16,7 @@ N_{mathrm{underReview}}=8,qquad
 operatorname{TitlesAvailable}=mathrm{false}.
 ]
 
-No titles, authors, venues, years, DOIs, claims or impact statements are invented. The next action is to
-supply the eight records, after which each can be formalised as a source-local object and linked to its
-appropriate fibre.
+The six named entries are formalised in `AliceBrownUnderReviewIdentifiedExact.agda`. Two unresolved entries remain without invented titles, authors, venues, DOIs, claims or impact statements. Two named entries also carry a possible version-overlap boundary and are not double-counted as new accepted publications.
 
 ## 2. Promotion evidence and metrics
 
