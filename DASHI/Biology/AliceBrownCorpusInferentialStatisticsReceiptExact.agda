@@ -187,12 +187,230 @@ aiFeedbackModelOverride =
     "Model performance is not student-learning effectiveness, construct validity, or causal intervention effect."
     "Training/evaluation record counts and accuracy remain separate from participant, outcome and uncertainty coordinates."
 
-sourceSpecificInferentialOverrideCount : Nat
-sourceSpecificInferentialOverrideCount = 3
 
-sourceSpecificInferentialOverrideCountIsThree :
-  sourceSpecificInferentialOverrideCount ≡ 3
-sourceSpecificInferentialOverrideCountIsThree = refl
+------------------------------------------------------------------------
+-- Primary-source extraction receipts.
+--
+-- reportedValues records values printed by the primary source. derivedValues
+-- records calculations made by the source from printed inputs. These are not
+-- interchangeable, and neither category licenses a causal or transport claim.
+------------------------------------------------------------------------
+
+record PrimaryInferentialReceipt : Set₁ where
+  constructor primary-inferential-receipt
+  field
+    primarySourceKey : String
+    primaryAnalysisN : String
+    reportedValues : String
+    derivedValues : String
+    unreportedCoordinates : String
+    primaryLocator : String
+    primaryBoundary : String
+
+open PrimaryInferentialReceipt public
+
+empiricalNudgePrimaryReceipt : PrimaryInferentialReceipt
+empiricalNudgePrimaryReceipt =
+  primary-inferential-receipt
+    "empirical-nudge-intervention-2023"
+    "Overall study n=187; Planning comparison n=108 in 2017 and n=95 in 2018; Education comparison n=135 in 2017 and n=79 in 2018."
+    "Planning: t=-6.99, df=155.49, p<.001. Education: t=-3.23, df=148.03, p=.001. Planning means/SDs: 415/257.79 and 778/457.05. Education means/SDs: 304/230.35 and 446/328.68."
+    "The source reports the independent two-sample t-tests after excluding outliers; no repository-derived inferential value is added."
+    "SE, standardized theta/effect size and CI are not reported in the inspected primary source."
+    "Brown et al. 2023, Education Sciences 13(2), article 145, Results and Discussion section 4.1; PDF/HTML discussion of Figures 2 and 3."
+    "Click-access outcomes in two disciplines are not a general learning effect or a transported causal estimate."
+
+empiricalNudgeInferentialOverride : InferentialSurface
+empiricalNudgeInferentialOverride =
+  inferential-surface
+    "empirical-nudge-intervention-2023"
+    Ledger.knownReceipt
+    (fieldReported "Overall n=187; Planning n=108/95 and Education n=135/79 for the two-year comparisons.")
+    (fieldReported "Independent two-sample t-tests excluding outliers: Planning t=-6.99; Education t=-3.23.")
+    (fieldReported "Planning df=155.49; Education df=148.03.")
+    (fieldReported "Planning p<.001; Education p=.001.")
+    (fieldNotReported "No alpha threshold located in the inspected primary report.")
+    (fieldNotReported "Standard errors are not reported.")
+    (fieldNotReported "No standardized effect size is reported.")
+    (fieldNotReported "No confidence interval is reported.")
+    (fieldReported "Planning means/SDs 415/257.79 versus 778/457.05; Education means/SDs 304/230.35 versus 446/328.68.")
+    "Difference in click-access outcomes between study years, after outlier exclusion."
+    "Brown et al. 2023, Results and Discussion section 4.1; Figures 2 and 3 discussion."
+    "The estimand is click access in the observed course contexts, not student learning or a general nudge effect."
+    "Reported t, df and p values are retained; absent SE, CI and standardized effect size are not reconstructed."
+
+studentSatisfactionPrimaryReceipt : PrimaryInferentialReceipt
+studentSatisfactionPrimaryReceipt =
+  primary-inferential-receipt
+    "satisfaction-enrolment-location-2024"
+    "N=165 university-year observations."
+    "Poisson coefficients SAT_OVERALL beta=1.636 (t=3.049, Table 4 Model 1) and beta=.531 (t=1.800, Table 4 Model 2). Table 4 significance coding is *** 1 percent, ** 5 percent, * 10 percent. Table 4 Wald chi-square=107.53 and 470.60. Table 6 reports beta=1.935 (t=3.909), beta=.352 (t=1.143), and SAT_OVERALL x METRO beta=.293 (t=4.984) and .130 (t=3.458)."
+    "The source calculates a 26.10 percent and 7.80 percent increase in expected enrolments from exp(beta x .142), using the reported SAT_OVERALL SD=.142. These are source-derived expected-count changes, not standardized effect sizes."
+    "Exact p-values, df, SE and CI are not printed in the inspected primary source; p bounds are represented only through the source's star convention."
+    "Biswas et al. 2024, Australian Business Review 27(2), Results p.805, Tables 2 and 4; moderation results Table 6 p.810."
+    "Observational university-year Poisson associations are not causal student-level effects and do not transport automatically beyond the three-university setting."
+
+studentSatisfactionInferentialOverride : InferentialSurface
+studentSatisfactionInferentialOverride =
+  inferential-surface
+    "satisfaction-enrolment-location-2024"
+    Ledger.knownReceipt
+    (fieldReported "N=165 university-year observations.")
+    (fieldReported "Poisson regression; Table 4 t=3.049 and 1.800; Wald chi-square=107.53 and 470.60. Table 6 also reports t=3.909, 1.143, 4.984 and 3.458.")
+    (fieldNotReported "Degrees of freedom are not printed.")
+    (fieldReported "Table 4 star bounds: SAT_OVERALL Model 1 p<.01 and Model 2 p<.10; exact p-values are not printed.")
+    (fieldReported "*** 1 percent, ** 5 percent, * 10 percent, as stated in the table note.")
+    (fieldNotReported "Standard errors are not printed.")
+    (fieldReported "Poisson beta coefficients: SAT_OVERALL 1.636 and .531; Table 6 coefficients include 1.935, .352, .293 and .130. These are model coefficients, not standardized effects.")
+    (fieldNotReported "No confidence interval is reported.")
+    (fieldReported "Poisson coefficients, t statistics, pseudo-R2 and Wald chi-square statistics.")
+    "Association between observed student satisfaction measures and university enrolment counts."
+    "Biswas et al. 2024, Results pp.805-810, Tables 2, 4, 5 and 6."
+    "The source-derived percentage changes are expected-count transformations, not causal or standardized effects."
+    "Reported coefficients and test statistics are separated from source-derived transformations; exact p, df, SE and CI remain unavailable."
+
+nudgeEffectivenessPrimaryReceipt : PrimaryInferentialReceipt
+nudgeEffectivenessPrimaryReceipt =
+  primary-inferential-receipt
+    "nudge-effectiveness-2024"
+    "S1 total N=1176 across 8 courses; S2 total N=477 across 10 courses. Selected comparison counts include Engineering 109/116, Education 35/35 and Physics 37/54."
+    "Table 1 reports average access increases of 5.5 percent in S1 and 18.1 percent in S2. Table 2 reports pre/post access differences of 15.9, 14.3, 19.8, 22.0, 24.3 and 19.9 percentage points for the selected Engineering, Education and Physics cohorts. Table 3 reports differences of 30, 25 and 15.9 percentage points for the selected comparison cohorts."
+    "The paper defines its increase as post-nudge access percentage minus pre-nudge access percentage; the differences are therefore source-derived descriptive contrasts, not inferential effect sizes."
+    "No p-value, test statistic, df, SE, standardized theta/effect size or CI is reported."
+    "Brown et al. 2024, Methodology p.86; Table 1 p.87; Tables 2-3 pp.90-91; Figures 3, 5 and 8 pp.92-96."
+    "Course-iteration access is a proxy outcome in a non-random comparison; it is not meaningful engagement, learning gain or a transported causal effect."
+
+nudgeEffectivenessInferentialOverride : InferentialSurface
+nudgeEffectivenessInferentialOverride =
+  inferential-surface
+    "nudge-effectiveness-2024"
+    Ledger.knownReceipt
+    (fieldReported "S1 N=1176 across 8 courses; S2 N=477 across 10 courses; selected comparisons Engineering 109/116, Education 35/35 and Physics 37/54.")
+    (fieldNotApplicable "No inferential test statistic is reported; the paper presents descriptive course-iteration comparisons.")
+    (fieldNotApplicable "No degrees of freedom applies to the reported descriptive comparisons.")
+    (fieldNotApplicable "No p-value is reported.")
+    (fieldNotApplicable "No alpha threshold is reported.")
+    (fieldNotReported "Standard error is not reported.")
+    (fieldNotApplicable "No standardized effect size is reported; percentage-point contrasts are descriptive/source-derived.")
+    (fieldNotReported "No confidence interval is reported.")
+    (fieldReported "Table 1 average increases 5.5 percent and 18.1 percent; Tables 2-3 selected pre/post percentage-point differences.")
+    "Descriptive resource-access change across course iterations."
+    "Brown et al. 2024, Methodology p.86; Tables 1-3 pp.87 and 90-91; Figures 3, 5 and 8 pp.92-96."
+    "The reported unit is access to resources, not engagement, learning, retention or causal impact."
+    "Author-derived percentage-point differences are retained as derived descriptive values, not converted to p, CI, SE or effect size."
+
+onlineStrategiesPrimaryReceipt : PrimaryInferentialReceipt
+onlineStrategiesPrimaryReceipt =
+  primary-inferential-receipt
+    "online-strategies-instructors-2026"
+    "Abstract reports N=115; methodology reports 172 responses, 57 fully completed and 115 partially completed. The analysis is based on the 57 completed surveys."
+    "The paper reports a 21-question survey, five sections, and thematic/summative content analysis with counts by category; it does not report a hypothesis test or inferential estimate."
+    "No inferential value is derived."
+    "p, CI, SE, theta/effect size, df and T are not applicable to the reported descriptive/thematic analysis."
+    "Brown et al. 2026, Abstract p.377; Participants pp.384-385; Instrument and Data Analysis p.385."
+    "The abstract/methodology denominator discrepancy is retained rather than silently reconciled; no effectiveness claim is made."
+
+onlineStrategiesInferentialOverride : InferentialSurface
+onlineStrategiesInferentialOverride =
+  inferential-surface
+    "online-strategies-instructors-2026"
+    Ledger.knownReceipt
+    (fieldReported "172 total responses; 57 fully completed analytic responses; 115 partially completed; abstract states N=115.")
+    (fieldNotApplicable "The source uses thematic content analysis and category counts, not inferential testing.")
+    (fieldNotApplicable "No degrees of freedom applies.")
+    (fieldNotApplicable "No p-value applies.")
+    (fieldNotApplicable "No alpha threshold applies.")
+    (fieldNotApplicable "No standard error applies.")
+    (fieldNotApplicable "No inferential effect size applies.")
+    (fieldNotApplicable "No confidence interval applies.")
+    (fieldReported "21-question survey; five sections; category counts.")
+    "Descriptive account of strategies reported by instructors and learning designers."
+    "Brown et al. 2026, Abstract p.377; Participants pp.384-385; Instrument/Data Analysis p.385."
+    "The source does not evaluate strategy effectiveness."
+    "The abstract/methodology denominator discrepancy remains source-specific and is not repaired by inference."
+
+oefRedesignPrimaryReceipt : PrimaryInferentialReceipt
+oefRedesignPrimaryReceipt =
+  primary-inferential-receipt
+    "oef-redesign-design-experiment-2025"
+    "24 course offerings: 13 Year 1 and 11 Year 3; satisfaction statement refers to 23 offerings."
+    "The paper reports access moving from 56.2 percent to 91.46 percent, approximately 30 percent satisfied/very satisfied in 23 offerings, and satisfaction rising from below 4.0/5.0 to an average of 4.6 across 24 offerings."
+    "The pre/post percentages and average changes are descriptive contrasts reported or calculated within the case study; no inferential estimator is derived."
+    "p, CI, SE, theta/effect size, df and T are not reported and are not applicable to the stated simple comparative/thematic analysis."
+    "Fanshawe, Brown and Redmond 2025, Methods pp.271-277; Findings and Conclusion pp.282-293; Table 1."
+    "Single-site design-experiment evidence is not a general causal redesign effect."
+
+oefRedesignInferentialOverride : InferentialSurface
+oefRedesignInferentialOverride =
+  inferential-surface
+    "oef-redesign-design-experiment-2025"
+    Ledger.knownReceipt
+    (fieldReported "24 course offerings: 13 Year 1 and 11 Year 3; satisfaction statement uses 23 offerings.")
+    (fieldNotApplicable "Simple comparative analysis; no inferential test statistic is reported.")
+    (fieldNotApplicable "No degrees of freedom applies.")
+    (fieldNotApplicable "No p-value is reported.")
+    (fieldNotApplicable "No alpha threshold applies.")
+    (fieldNotApplicable "No standard error applies.")
+    (fieldNotApplicable "No inferential effect size applies.")
+    (fieldNotApplicable "No confidence interval applies.")
+    (fieldReported "Access 56.2 percent to 91.46 percent; approximately 30 percent satisfied/very satisfied; satisfaction below 4.0/5.0 to 4.6; inherited 2015-2017 withdrawal average 16 percent.")
+    "Descriptive pre/post redesign outcomes across course offerings."
+    "Fanshawe, Brown and Redmond 2025, Methods pp.271-277; Findings/Conclusion pp.282-293; Table 1."
+    "The case study supports a local redesign account, not a causal population effect."
+    "No inferential coordinate is reconstructed from the descriptive percentages."
+
+studentPerceptionsPrimaryReceipt : PrimaryInferentialReceipt
+studentPerceptionsPrimaryReceipt =
+  primary-inferential-receipt
+    "student-perceptions-online-engagement-2023"
+    "611 survey participants: 406 in 2018 and 205 in 2019; 17 semi-structured interview participants, 9 in 2018 and 8 in 2019."
+    "Figure 1 reports 2018 N=391 and 2019 N=204 for interaction ratings. Figure 2 reports 2018 n=335 and 2019 n=198 for engagement-type ratings. Table 2 reports category counts including practice exercises/questions 84 and tutorials 69."
+    "Percentages and theme counts are descriptive summaries; no inferential statistic is derived."
+    "p, CI, SE, theta/effect size, df and T are not reported; the analysis uses visual percentage comparisons, counts and thematic coding."
+    "Redmond et al. 2023, Research Participants p.388; Data Analysis p.389; Table 2 p.390; Figure 1 p.393; Figure 2 p.394."
+    "Self-reported, single-institution perceptions do not establish actual engagement behaviour or a general effect."
+
+studentPerceptionsInferentialOverride : InferentialSurface
+studentPerceptionsInferentialOverride =
+  inferential-surface
+    "student-perceptions-online-engagement-2023"
+    Ledger.knownReceipt
+    (fieldReported "611 survey participants; 17 interviews. Figure 1 analytic denominators N=391 and N=204; Figure 2 n=335 and n=198.")
+    (fieldNotApplicable "Visual percentage comparison and thematic coding; no inferential test statistic.")
+    (fieldNotApplicable "No degrees of freedom applies.")
+    (fieldNotApplicable "No p-value applies.")
+    (fieldNotApplicable "No alpha threshold applies.")
+    (fieldNotApplicable "No standard error applies.")
+    (fieldNotApplicable "No inferential effect size applies.")
+    (fieldNotApplicable "No confidence interval applies.")
+    (fieldReported "Self-reported interaction and engagement percentages; Table 2 theme counts.")
+    "Student-perceived engagement and interaction patterns."
+    "Redmond et al. 2023, pp.388-390 and 393-394, Tables 1-2 and Figures 1-2."
+    "The paper explicitly limits generalisation and does not measure actual online engagement behaviour."
+    "Participant n, question-specific analytic n and descriptive category counts remain distinct."
+
+primaryInferentialReceipts : List PrimaryInferentialReceipt
+primaryInferentialReceipts =
+  empiricalNudgePrimaryReceipt
+  ∷ studentSatisfactionPrimaryReceipt
+  ∷ nudgeEffectivenessPrimaryReceipt
+  ∷ onlineStrategiesPrimaryReceipt
+  ∷ oefRedesignPrimaryReceipt
+  ∷ studentPerceptionsPrimaryReceipt
+  ∷ []
+
+primaryInferentialReceiptCount : Nat
+primaryInferentialReceiptCount = 6
+
+primaryInferentialReceiptCountIsSix : primaryInferentialReceiptCount ≡ 6
+primaryInferentialReceiptCountIsSix = refl
+
+sourceSpecificInferentialOverrideCount : Nat
+sourceSpecificInferentialOverrideCount = 9
+
+sourceSpecificInferentialOverrideCountIsNine :
+  sourceSpecificInferentialOverrideCount ≡ 9
+sourceSpecificInferentialOverrideCountIsNine = refl
 
 ------------------------------------------------------------------------
 -- Prior-art welds and firewalls.
@@ -240,4 +458,4 @@ primaryFullTextInferentialValuesFullyIngestedIsFalse = refl
 
 inferentialBoundary : String
 inferentialBoundary =
-  "The Alice corpus now has one inferential surface for every statistical-state row and three source-specific overrides for already-paid inferential/procedural content. Repository-level abstract/statistical surfaces are audited. Confidence intervals, standard errors, p-values, test statistics and effect sizes are inhabited only when the exact source receipt pays them; absence is typed and is never repaired from a neighbouring paper, a degrees-of-freedom inversion, a percentage, or a formal object."
+  "The Alice corpus now has one inferential surface for every statistical-state row and nine source-specific overrides for already-paid inferential/procedural content, including six primary-source extraction receipts with locators. Repository-level abstract/statistical surfaces are audited. Confidence intervals, standard errors, p-values, test statistics and effect sizes are inhabited only when the exact source receipt pays them; absence is typed and is never repaired from a neighbouring paper, a degrees-of-freedom inversion, a percentage, or a formal object."
