@@ -606,8 +606,8 @@ knownStatistics =
 knownStatisticCount : Nat
 knownStatisticCount = 58
 
-knownStatisticCountIsTwenty : knownStatisticCount ≡ 58
-knownStatisticCountIsTwenty = refl
+knownStatisticCountIsFiftyEight : knownStatisticCount ≡ 58
+knownStatisticCountIsFiftyEight = refl
 
 sourceStatisticsFullyIngested : Bool
 sourceStatisticsFullyIngested = false
