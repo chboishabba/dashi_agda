@@ -97,7 +97,7 @@ knownRepositoryStatisticCount : Nat
 knownRepositoryStatisticCount = Known.knownStatisticCount
 
 knownRepositoryStatisticCountIsTwenty :
-  knownRepositoryStatisticCount ≡ 56
+  knownRepositoryStatisticCount ≡ 58
 knownRepositoryStatisticCountIsTwenty = refl
 
 all93RecordsHaveClaimCeilingState : Bool
@@ -116,4 +116,4 @@ allNumericalClaimsFullyExtractedIsFalse = refl
 
 claimCeilingBoundary : String
 claimCeilingBoundary =
-  "Fifty-six is the current count of explicit repository numerical/model/reach/context receipts, not the count of papers that may contain statistical claims. Every source has an audit state; pending source extraction remains pending, including the unresolved educator case-study, critical-reflection, CHE, pivoting-online, and screen-time samples, qualitative and conceptual sources are not forced into statistical claims, and no absent statistic is invented."
+  "Fifty-eight is the current count of explicit repository numerical/model/reach/context receipts, not the count of papers that may contain statistical claims. Every source has an audit state; pending source extraction remains pending, including the unresolved educator case-study, critical-reflection, CHE, pivoting-online, and screen-time samples, qualitative and conceptual sources are not forced into statistical claims, and no absent statistic is invented."
