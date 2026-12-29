@@ -90,18 +90,75 @@ aiFeedbackAccuracy76 = known-statistic
   "Dann et al. 2024, Results; AJET 40(3), p. 7"
   "Classification performance in the reported evaluation; not student-learning effectiveness, validity of student meaning, or population transport."
 
+nudgeEffectivenessNoNudge109 : KnownStatistic
+nudgeEffectivenessNoNudge109 = known-statistic
+  "nudge-effectiveness-2024"
+  participantSample
+  109
+  "students in the non-nudged first course iteration"
+  "Brown et al. 2024, Figure 3; Distance Education"
+  "Course-iteration comparison unit; not a randomized participant-level control group."
+
+nudgeEffectivenessNudged116 : KnownStatistic
+nudgeEffectivenessNudged116 = known-statistic
+  "nudge-effectiveness-2024"
+  participantSample
+  116
+  "students in the nudged second course iteration"
+  "Brown et al. 2024, Figure 3; Distance Education"
+  "Course-iteration comparison unit; not a universal intervention effect or independently randomized sample."
+
+studentPerceptionsSurvey611 : KnownStatistic
+studentPerceptionsSurvey611 = known-statistic
+  "student-perceptions-online-engagement-2023"
+  participantSample
+  611
+  "student survey participants"
+  "Redmond et al. 2023, Research Participants, p. 388"
+  "Mixed-methods survey sample across 12 courses and four semesters at one regional university."
+
+studentPerceptionsInterviews17 : KnownStatistic
+studentPerceptionsInterviews17 = known-statistic
+  "student-perceptions-online-engagement-2023"
+  interviewSample
+  17
+  "semi-structured student interviews"
+  "Redmond et al. 2023, Research Participants, p. 388"
+  "Qualitative interview sample; not interchangeable with the 611 survey participants."
+
+engagementFatigueStudents18 : KnownStatistic
+engagementFatigueStudents18 = known-statistic
+  "online-engagement-fatigue-2023"
+  interviewSample
+  18
+  "student interviews"
+  "Maloney et al. 2023, Abstract/Method, pp. 1-3"
+  "Convenience qualitative sample; not prevalence or a population estimate."
+
+engagementFatigueEducators10 : KnownStatistic
+engagementFatigueEducators10 = known-statistic
+  "online-engagement-fatigue-2023"
+  interviewSample
+  10
+  "educator interviews"
+  "Maloney et al. 2023, Abstract/Method, p. 3"
+  "Situated educator sample; not representative of all educators or evidence of causal fatigue effects."
+
 knownStatistics : List KnownStatistic
 knownStatistics =
   onlineSupport584 ∷ parentalFear24 ∷ advocacyAllyship10
   ∷ healthyKidsAttendance538
   ∷ aiFeedbackTraining383 ∷ aiFeedbackEvaluation311 ∷ aiFeedbackAccuracy76
+  ∷ nudgeEffectivenessNoNudge109 ∷ nudgeEffectivenessNudged116
+  ∷ studentPerceptionsSurvey611 ∷ studentPerceptionsInterviews17
+  ∷ engagementFatigueStudents18 ∷ engagementFatigueEducators10
   ∷ []
 
 knownStatisticCount : Nat
-knownStatisticCount = 7
+knownStatisticCount = 13
 
-knownStatisticCountIsSeven : knownStatisticCount ≡ 7
-knownStatisticCountIsSeven = refl
+knownStatisticCountIsThirteen : knownStatisticCount ≡ 13
+knownStatisticCountIsThirteen = refl
 
 sourceStatisticsFullyIngested : Bool
 sourceStatisticsFullyIngested = false
@@ -118,4 +175,4 @@ aliceCorpusSourceCountIs87 = refl
 
 statisticsBoundary : String
 statisticsBoundary =
-  "Seven explicit numerical/model/reach receipts are now present in the repository after checking the AJET AI paper. This is not a count of papers with statistics; no missing values, effects, intervals, p-values, denominators or model parameters are inferred for the remaining corpus."
+  "Thirteen explicit numerical/model/reach receipts are now present in the repository after checking four additional empirical papers. This is not a count of papers with statistics; no missing values, effects, intervals, p-values, denominators or model parameters are inferred for the remaining corpus."
