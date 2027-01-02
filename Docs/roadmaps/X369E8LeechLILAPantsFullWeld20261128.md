@@ -335,3 +335,15 @@ Therefore the punctured-sector metric weld is **complete**. The remaining bounda
 4. Monster/VOA product preservation remains a separate weld.
 
 The prior “scaled-isometric source lattice still open” line is superseded by this result. The authoritative implementation is scripts/check_x369_punctured_standard_wl_intertwiner.py.
+
+
+## 2027-01-02 primitive Leech closure
+
+The generated rank-six image is non-primitive with Smith factors ((1,3,3,3,3,3)), hence saturation index (243). Saturating inside the certified Leech basis yields a primitive (S_3\times C_2)-stable sublattice with:
+
+- exact Gram matrix recorded in the audit;
+- discriminant (15{,}552);
+- minimum physical norm (4);
+- explicit norm-four primitive-basis vector ((-1,-4,-2,3,-1,0)).
+
+This closes the requested lattice-invariant calculation. The object is now suitable for a separate QEC analysis, but no QEC interpretation is promoted until an encoding/stabilizer map, logical dimension, noise model, decoder, and threshold comparison are supplied.
