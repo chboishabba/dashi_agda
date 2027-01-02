@@ -913,3 +913,48 @@ The same correction applies downstream:
 So the selected-path max-cut remains complete as an obstruction, but the
 remaining positive cut is now stated correctly: **actor selection is available;
 source-action alignment is the unpaid theorem**.
+
+
+## 19. Finite candidate-family audit: coordinate C6 and Eisenstein W remain separate
+
+The repository already owns the explicit coordinate (C_6) family and the
+intrinsic fixed-point-free order-three Eisenstein actor. A new finite audit
+records their exact separation:
+
+- `P^i Q^j), for (0 \le i < 3) and (0 \le j < 2), preserve the selected
+  common-glue presentation and commute with one another;
+- the order-three member of that family has nonzero real fixed rank, so it is
+  not a fixed-point-free Eisenstein complex structure;
+- (W) and (W^2) are order-three real isometries with fixed rank zero, but
+  fail the selected common-glue preservation and the selected (P,Q)
+  commutation boundary.
+
+The executable audit is
+`scripts/check_x369_pleccative_candidate_family.py`; its written result is
+`Docs/papers/X369PleccativeCandidateFamilyAudit20270102.md`.
+
+| Checked family | Common glue | Mutual (C_6) commutation | Fixed-point-free order-three actor |
+| --- | ---: | ---: | ---: |
+| (P^iQ^j) | yes | yes | no |
+| (W,W^2) | no | no | yes |
+
+This closes the remaining **actor-discovery** claim for the explicit candidates
+already in the repository. It does not enumerate (mathrm{Co}_0), and it
+does not prove a universal obstruction.
+
+The remaining first-arrow obligation is now exactly source alignment:
+
+1. map the existing X369 generators
+   ({	exttt{sourceRotate},	exttt{sourceMirror},	exttt{sourceNegative}})
+   into one wider certified Leech actor family;
+2. prove lattice membership, real bilinear-form/norm preservation, glue
+   transport, and generator intertwining;
+3. if the actor family is finite and explicitly bounded, discharge it by an
+   exhaustive certificate; otherwise retain the result as a selected-family
+   theorem rather than a universal claim.
+
+The finite grid laws of
+`DASHI/Cognition/PNF/X369OriginalSignedSourceGridAutomorphismExact.agda`
+already pay native adjacency and marked-source closure. They explicitly do not
+pay a Leech action. Monster/VOA/Griess transport and the (196884)
+representation calculation remain downstream of this source-action boundary.
