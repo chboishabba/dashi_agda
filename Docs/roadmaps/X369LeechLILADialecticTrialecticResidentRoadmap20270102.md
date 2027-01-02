@@ -1,0 +1,458 @@
+# X369 × Leech-LILA resident synthesis: dialectic, pants, and trialectic roadmap
+
+**Date:** 2027-01-02  
+**Status:** roadmap addendum / implementation contract  
+**Scope:** DASHI `master`, the X369 resident learner, LeechTransformer resident readout, and the comparison with Kornienko's *Geometric Attention* / Sovereign-LILA-E8 preprint.
+
+This document supersedes the earlier informal description of the three E8 lanes as three copies of one wave. The lanes are a typed dialectic/trialectic construction:
+
+```text
+participant/appraisal A
+          \\
+           → mediated interaction Z
+          // 
+participant/appraisal B
+```
+
+The three chart lanes are therefore coupled same-object views, not independent neural channels.
+
+Original Leech-LILA architecture and reported results remain attributed to **Anatolii Kornienko**. DASHI owns the extensions, formal transport, source-preserving interfaces, and resident synthesis described here.
+
+## 1. Target architecture
+
+The intended resident path is:
+
+```text
+native source observation
+→ T³ local cube
+→ dialectic / interaction state
+→ three-cube hyperfabric T³(A) × T³(B) × T³(Z)
+→ exact native9 state in F₃⁹
+→ antipodal-five orbit + retained polarity
+→ C₃ / Eisenstein phase transport
+→ fibre pull + retained residual
+→ three coupled chart waves
+→ typed pants seam
+→ trialectic attached face / cocycle
+→ polarised 24D readout plus retained centres
+→ paired GELU / shared geometric cell
+→ resident vocabulary head
+→ on-device top-k token
+```
+
+The carrier remains the source object. E8 is a chart/readout boundary, not a replacement for the native nine-trit/fibre state.
+
+## 2. Correct three-lane interpretation
+
+The existing dialectic/hyperfabric owners distinguish:
+
+- one local T³ interaction cube;
+- two independent participant/appraisal cubes;
+- the resulting T⁹ / 3⁹ hyperfabric.
+
+The three wave lanes should therefore be named:
+
+| Lane | Typed role | Runtime interpretation |
+| --- | --- | --- |
+| A | first participant/appraisal fibre | chart-specific wave derived from the first retained hyperfabric component |
+| B | second participant/appraisal fibre | chart-specific wave derived from the second retained hyperfabric component |
+| Z | interaction/synthesis fibre | mediated wave produced from the dialectic relation, phase, residual, and seam |
+
+The correct relationship is:
+
+```text
+W_A = A_A(native9, phase, residual)
+W_B = A_B(native9, phase, residual)
+W_Z = G(W_A, W_B, seam, phase, residual)
+```
+
+`W_Z` must not be implemented as an independently learned third copy. It is the interaction output of the A/B dialectic, with its own retained provenance and residual.
+
+The 24D packet is:
+
+```text
+W₂₄ = W_A ‖ W_B ‖ W_Z
+```
+
+where each lane is an 8D E8-chart wave. The nine-site Fourier split also retains centres:
+
+```text
+nine-site state = μ ⊕ w
+                 = R ⊕ R⁸
+```
+
+Thus the complete packet is:
+
+```text
+24D wave packet + (μ_A, μ_B, μ_Z)
+```
+
+The centres may gate chart amplitudes, but they may not be discarded.
+
+## 3. Pants gluing is an interface contract
+
+A pants seam is not established by matching colours, logits, or numerical wave values. The existing five-field `InterfaceMatch` requires equality of:
+
+1. proposition;
+2. capacity;
+3. phase;
+4. wave;
+5. openness.
+
+The runtime seam must preserve:
+
+- source scope and object identity;
+- selected leg and boundary orientation;
+- ordered provenance;
+- capacity and phase;
+- wave/centre values;
+- residual and history;
+- consumer-specific readout obligations.
+
+The seam is a typed transport certificate. It does not silently identify complete branch channels or manufacture a new global hyperfabric.
+
+For the three-lane weld:
+
+- two original interface matches may supply the third signature match by transitivity;
+- all three real incidences and provenance lists remain;
+- a signature-level quotient is allowed only when the consumer factorisation proof is present;
+- any omitted source-observable residual must be retained.
+
+## 4. Trialectic is a higher-order face, not a third pairwise edge
+
+The existing trialectic owners distinguish:
+
+- the dyadic/pairwise boundary skeleton;
+- the attached irreducible relational two-cell;
+- the cocycle/closure condition around the three chart transports.
+
+Therefore:
+
+```text
+pairwise A↔B, B↔Z, Z↔A matches
+```
+
+do not by themselves prove a coherent trialectic face. The implementation must carry an explicit attached-face witness or a declared negative/refusal.
+
+The chart transport must satisfy a closure condition of the form:
+
+```text
+transport_ZA ∘ transport_BZ ∘ transport_AB
+  = identity on the retained chart object
+```
+
+up to the explicitly declared C₃ phase action and residual. A pairwise colour or activation match that fails this cocycle is not a valid global three-chart state.
+
+## 5. Relation to Sovereign-LILA-E8
+
+The preprint's demonstrated model is a conventional GPT decoder:
+
+```text
+tokens
+→ 512D embedding
+→ 12 independent Transformer layers
+   → causal Q/K/V attention
+   → one E8 bias direction per head
+   → FFN/GELU
+   → optional soft E8 quantisation
+→ tied 10k vocabulary head
+→ logits
+```
+
+Its geometric contribution is comparatively thin: a projected E8 root direction biases each attention head, and a soft E8 quantiser may regularise hidden states.
+
+The X369 synthesis uses the same general insight—high-symmetry geometry can guide a compact language model—but changes the substrate:
+
+| Sovereign-LILA-E8 | X369 resident synthesis |
+| --- | --- |
+| token-indexed continuous hidden state | native9-indexed finite carrier |
+| 12 distinct layers | shared geometric cell repeated for D passes |
+| one E8 vector per head | A/B/Z coupled 24D polarised wave probe |
+| pairwise attention bias | typed fibre/pants/trialectic transport |
+| optional soft quantisation | exact phase, polarity, seam, and residual retention |
+| ordinary dense vocabulary head | resident structural plus lexical readout |
+| 40M parameter checkpoint | compact cache-resident state/rule system |
+
+The LILA checkpoint is therefore prior art, a teacher, or a compatibility comparator—not the resident parameter target.
+
+## 6. Cache/residency target
+
+The carrier and shared cell are intended to remain within the RX 580's approximately 2 MB L2 working-set budget.
+
+The design budget is:
+
+| Object | Target |
+| --- | --- |
+| packed 196,884-trit carrier | approximately 49 KB at 2 bits/trit |
+| native9, polarity, phase, centres, residual | bounded compact state |
+| A/B/Z chart and seam metadata | bounded packed tables |
+| shared recurrent cell | reused across all logical passes |
+| E8 chart primitives | frozen compact tables |
+| lexical readout | factored/quantised, not a conventional dense 384×V matrix |
+| host transfer | token ID or compact receipt only |
+
+This is a design target, not yet a hardware acceptance result. GPU WebGPU/RADV cannot be instructed to pin a buffer in L2. Acceptance requires timestamped tier measurements and, where available, cache-counter evidence.
+
+## 7. Phased implementation plan
+
+### Phase 0 — source and formal inventory
+
+**Status:** substantially paid.
+
+Reuse the existing owners rather than creating duplicate geometry:
+
+- `Base369Ternary27HypervoxelFabricGeometryExact.agda`
+- `Dialectic27ThreeColourPantsSeamExact.agda`
+- `TypedHyperfabricPantsGluingBridgeExact.agda`
+- `TrialecticAttachedTwoCellExact.agda`
+- `Trialectic369RubikRefinementExact.agda`
+- `IIT369PantsGluingBridgeExact.agda`
+- `X369IndexedRecurrentResidualWeldExact.agda`
+- `CanonicalFutureObservableAlgebraExact.agda`
+- `X369ConsumerSufficientCompressionNoGoExact.agda`
+- `X369TernarySourceMaskPullbackExact.agda`
+- `LeechPuncturedNineLearningBridgeExact.agda`
+- `Leech369TrialecticWaveLearningArchitectureBidiExact.agda`
+
+### Phase 1 — three-lane wave object
+
+**Deliverables**
+
+1. Define the typed runtime record for:
+   ```text
+   WaveLane A, WaveLane B, WaveLane Z
+   ```
+2. Preserve `μ_A, μ_B, μ_Z` and the eight non-DC modes for each lane.
+3. Define `W_Z = G(W_A, W_B, seam, phase, residual)`.
+4. Prove the 24D-plus-three-centre round trip.
+5. Prove that the three lanes retain one native source identity.
+6. Add a negative witness for independent-third-copy substitution.
+
+**Acceptance**
+
+- exact inverse/reconstruction;
+- centre preservation;
+- source and provenance preservation;
+- no numeric coincidence promoted to same-object equality.
+
+### Phase 2 — pants/trialectic chart weld
+
+**Deliverables**
+
+1. Instantiate the five-field interface for A/B and the mediated Z leg.
+2. Reuse the existing nonvacuous three-leg seam quotient.
+3. Attach the trialectic face/cocycle witness.
+4. Preserve residual when phase, wave, capacity, or openness fails.
+5. Add cyclic C₃ transport and closure receipts.
+6. Expose seam refusal as a first-class runtime result.
+
+**Acceptance**
+
+- all five interface fields match on admitted seams;
+- pairwise matches do not silently create a face;
+- cocycle closure is checked;
+- all three original incidences and provenance lists reopen exactly.
+
+### Phase 3 — geometric head integration
+
+**Deliverables**
+
+1. Define a head probe indexed by:
+   ```text
+   antipodal-five class × retained polarity × C₃ phase × chart lane
+   ```
+2. Replace “one E8 direction per head” with the structured A/B/Z probe.
+3. Define μ gating and chart-specific amplitudes.
+4. Preserve paired GELU even/odd channels.
+5. Implement CPU and SPV/WGSL versions.
+6. Prove CPU/SPV parity for lane order, phase, polarity, centre, and scaling.
+
+**Acceptance**
+
+- exact or bounded-error CPU/SPV parity;
+- no chart lane can be read without its source/seam identity;
+- inactive or refused lanes cannot contribute silently.
+
+### Phase 4 — native9-to-language weld
+
+**Deliverables**
+
+1. Attach the genuine source-owned token/observation port.
+2. Run:
+   ```text
+   native9
+   → recurrent evaluation
+   → exact mismatch
+   → residual credit
+   → candidate elimination/promotion
+   → A/B/Z wave packet
+   → vocabulary head
+   ```
+3. Keep the structural head authoritative.
+4. Keep the lexical head as a consumer until preservation is demonstrated.
+5. Emit routing scores, structural scores, vocabulary logits, and top-k provenance separately.
+
+**Acceptance**
+
+- no six-float substitute;
+- exact source address in `[0,3⁹)`;
+- carrier/rule mutation receipts;
+- source-to-readout same-object or explicit refusal.
+
+### Phase 5 — resident runtime and throughput
+
+**Deliverables**
+
+Timestamp-fenced tiers:
+
+1. structural carrier;
+2. wave/E8/centre readout;
+3. paired GELU and geometric head;
+4. resident lexical scores;
+5. GPU top-k;
+6. host compatibility/readback.
+
+Each receipt must include:
+
+- working-set byte manifest;
+- dtype and packing;
+- vocabulary size;
+- top-k;
+- host-readback bytes;
+- backend and device;
+- cache/timestamp provenance.
+
+**Acceptance**
+
+- L2 residency is measured, not inferred from arithmetic size;
+- 6,436 tok/s is classified by actual tier;
+- 10k+ claims are made only for the measured tier.
+
+### Phase 6 — language quality comparison
+
+**Deliverables**
+
+Run matched experiments against the preprint configuration:
+
+- TinyStories;
+- 10k vocabulary;
+- 512-token context;
+- fixed train/dev split;
+- equivalent training exposure;
+- 512-token coherence;
+- 1500-token continuation;
+- repetition/loop statistics;
+- cross-entropy, perplexity, top-k accuracy;
+- structural accuracy and rule-promotion metrics;
+- resident throughput.
+
+The preprint's reported results are treated as reported claims until independently reproduced. No grokking or coherence claim transfers from its paper to X369 without the matched run.
+
+### Phase 7 — forensic interpretation
+
+**Deliverables**
+
+The viewer must expose:
+
+```text
+native9
+→ A/B/Z lane states
+→ μ centres
+→ phase/polarity
+→ pants seam fields
+→ trialectic face/cocycle
+→ residual
+→ rule lifecycle
+→ geometric score
+→ token logits/top-k
+```
+
+A good/bad continuation comparison must identify the first failed seam, phase transport, residual, candidate, or lexical readout—not merely display divergent text.
+
+## 8. Exact remaining lemmas and welds
+
+The following are the real remaining obligations:
+
+1. **Three-lane same-object lemma**  
+   Native T⁹/hyperfabric state reconstructs A, B, and mediated Z lanes with retained provenance.
+
+2. **Mediated-Z lemma**  
+   The Z wave is produced from the A/B dialectic plus phase, residual, and seam data, not independently guessed.
+
+3. **Centre preservation lemma**  
+   `μ_A, μ_B, μ_Z` survive wave projection, chart transport, paired GELU, and readout.
+
+4. **Five-field seam transport lemma**  
+   Proposition, capacity, phase, wave, and openness are preserved through the A/B/Z chart map.
+
+5. **Trialectic attached-face lemma**  
+   Pairwise seams plus the declared attached two-cell/cocycle produce the admissible three-way face; otherwise the runtime refuses.
+
+6. **C₃ closure lemma**  
+   The cyclic chart transports close on the same retained source object, modulo the declared phase/residual action.
+
+7. **24D-plus-centres round-trip lemma**  
+   `native9 → W₂₄ + centres → native9` is exact on the admitted source domain.
+
+8. **Head-probe parity lemma**  
+   CPU, SPV, and eventual GPU head scores agree in lane order, polarity, phase, centre gating, and scaling.
+
+9. **Source-to-logit factorisation lemma**  
+   The lexical output is a valid consumer of the native source state; if not, the missing observable is retained as residual.
+
+10. **Resident working-set lemma**  
+    The actual carrier, rules, residuals, chart probes, shared cell, and lexical readout fit the declared L2/L3 budget for a specified dtype/packing.
+
+11. **Matched language benchmark**  
+    X369 reproduces the preprint's TinyStories protocol before claiming superiority, compression, or extrapolation.
+
+12. **Causal continuation lemma**  
+    Good/bad generation divergence is attributable to an explicit geometric, seam, residual, rule, or readout event.
+
+## 9. Non-goals and refusal boundaries
+
+This roadmap does not:
+
+- identify three E8 charts merely because they are all 8D;
+- identify 196,884, 196,560, 19,683, or 24 by cardinality;
+- treat the three lanes as independent neural activations;
+- turn a pants seam into smooth topology or a physical cobordism;
+- treat pairwise compatibility as a trialectic face;
+- claim the original 40M LILA model is L2-resident;
+- claim that a historical 6,436 tok/s figure included resident vocabulary logits;
+- infer native9 addresses from six semantic floats;
+- claim the paper's TinyStories results for X369;
+- replace the original source with an invented adapter.
+
+## 10. Definition of done
+
+The X369/LILA synthesis is complete when:
+
+1. A/B/Z are emitted from the genuine native source.
+2. Z is mediated rather than copied.
+3. the five-field pants seam is checked;
+4. the trialectic face/cocycle is explicit;
+5. all centres, polarity, phase, residual, and provenance survive;
+6. the 24D head probe is CPU/SPV-parity checked;
+7. the resident lexical head produces real logits/top-k;
+8. the working-set manifest and timestamps support the cache claim;
+9. matched TinyStories and long-generation results are recorded;
+10. the forensic trace identifies causal divergence in geometric terms.
+
+Until then, the architecture is a coherent and strongly specified synthesis, but the language-quality and hardware-residency claims remain runtime acceptance obligations.
+
+## Relevant source owners
+
+- [Base369Ternary27HypervoxelFabricGeometryExact.agda](https://github.com/chboishabba/dashi_agda/blob/master/DASHI/Foundations/Base369Ternary27HypervoxelFabricGeometryExact.agda)
+- [Dialectic27ThreeColourPantsSeamExact.agda](https://github.com/chboishabba/dashi_agda/blob/master/DASHI/Reasoning/Dialectic27ThreeColourPantsSeamExact.agda)
+- [TypedHyperfabricPantsGluingBridgeExact.agda](https://github.com/chboishabba/dashi_agda/blob/master/DASHI/Reasoning/TypedHyperfabricPantsGluingBridgeExact.agda)
+- [TrialecticAttachedTwoCellExact.agda](https://github.com/chboishabba/dashi_agda/blob/master/DASHI/Reasoning/TrialecticAttachedTwoCellExact.agda)
+- [Trialectic369RubikRefinementExact.agda](https://github.com/chboishabba/dashi_agda/blob/master/DASHI/Reasoning/Trialectic369RubikRefinementExact.agda)
+- [IIT369PantsGluingBridgeExact.agda](https://github.com/chboishabba/dashi_agda/blob/master/DASHI/Biology/IIT369PantsGluingBridgeExact.agda)
+- [RecursiveFibreTower.agda](https://github.com/chboishabba/dashi_agda/blob/master/DASHI/Cognition/RecursiveFibreTower.agda)
+- [TetrationalContextFutureLanguageExact.agda](https://github.com/chboishabba/dashi_agda/blob/master/DASHI/Topology/TetrationalContextFutureLanguageExact.agda)
+- [X369IndexedRecurrentResidualWeldExact.agda](https://github.com/chboishabba/dashi_agda/blob/master/DASHI/Cognition/PNF/X369IndexedRecurrentResidualWeldExact.agda)
+- [CanonicalFutureObservableAlgebraExact.agda](https://github.com/chboishabba/dashi_agda/blob/master/DASHI/Cognition/PNF/CanonicalFutureObservableAlgebraExact.agda)
+- [X369ConsumerSufficientCompressionNoGoExact.agda](https://github.com/chboishabba/dashi_agda/blob/master/DASHI/Cognition/PNF/X369ConsumerSufficientCompressionNoGoExact.agda)
+- [X369TernarySourceMaskPullbackExact.agda](https://github.com/chboishabba/dashi_agda/blob/master/DASHI/Cognition/PNF/X369TernarySourceMaskPullbackExact.agda)
+- [X369E8LeechLILAPantsFullWeld20261128.md](https://github.com/chboishabba/dashi_agda/blob/master/Docs/roadmaps/X369E8LeechLILAPantsFullWeld20261128.md)
