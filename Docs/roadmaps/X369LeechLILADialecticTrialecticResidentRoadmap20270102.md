@@ -1063,3 +1063,70 @@ The remaining positive/negative cut is therefore narrower:
 This still does not constitute a universal Co(_0) obstruction. It closes the
 existing (P,Q) candidate family and excludes the fixed-point-free (W) route
 under the invariant-linear-subspace interpretation.
+
+
+## 21. Non-abelian (Co_0) triple: found, then excluded at the requested boundary
+
+The repository already contained the non-abelian concrete-Leech candidate that
+the preceding Section 20 left as the next search target:
+
+[
+(W_L,S_L,-I_{24}).
+]
+
+The intrinsic order-three actor (W_L) and the committed signed normalizer
+involution (S_L) satisfy
+
+[
+W_L^3=1,quad S_L^2=1,quad S_LW_LS_L=W_L^2,
+]
+
+and the central (-I_{24}) gives (S_3	imes C_2). The existing normalizer
+and ramification checkers verify concrete Construction-A Leech membership for
+these maps.
+
+This resolves the **existence of a non-abelian Leech-side triple**. It does
+not resolve the requested X369 weld:
+
+1. (W_L) has an explicit committed witness (xin K) with
+   (W_Lx
+otin K), where (K) is the selected old (E_8^3) common-glue
+   chamber. Therefore the triple is not (K)-preserving.
+2. The literal X369 source matrices
+   (R=operatorname{diag}(r,r,r)), (S=operatorname{diag}(s,-s,s)),
+   (N=-I_9) have (R)-fixed rank (3), while (W_L) has fixed rank
+   (0). Hence no injective linear intertwiner can send sourceRotate to
+   (W_L).
+3. The source (S_3)-character is
+   (2mathbf 1+operatorname{sgn}+3operatorname{std}), while the selected
+   ((W_L,S_L)) target has character ((24,-12,0)), namely
+   (12operatorname{std}). The target contains no trivial or sign summand.
+
+The exact reusable audit is
+`scripts/check_x369_co0_s3c2_selected_glue.py`, with the detailed result in
+`Docs/proofs/X369Co0S3C2SelectedGlueIntertwinerAudit20270102.md`.
+
+### Updated first-arrow status
+
+| Boundary | Status |
+| --- | --- |
+| Non-abelian concrete-Leech (S_3	imes C_2) candidate | **Found in-repo** |
+| Full concrete-Leech membership | **Existing checks paid** |
+| Selected old (E_8^3) glue preservation | **Excluded for (W_L)** |
+| Literal X369 source intertwiner | **Excluded for ((W_L,S_L,-I_{24}))** |
+| Glue-preserving (P,Q) family | **Paid but abelian; cannot realise source (S_3)** |
+| Universal (Co_0) no-go | **Still not claimed** |
+
+This is not a universal obstruction over all (Co_0) conjugacy classes. It is
+the maximal honest result from the committed candidate families: the repo has a
+non-abelian triple, but no committed triple currently satisfies all three
+conditions simultaneously—selected (K), literal X369 source matrices, and
+(S_3	imes C_2) relations.
+
+The remaining choice is explicit:
+
+- change the glue boundary to the (W_L)-invariant (2B) core and redesign the
+  source representation accordingly; or
+- keep the literal source and selected (K), then enumerate/prove the
+  stabilizer of (K) for a universal stabilizer-level exclusion or a new
+  compatible triple.
