@@ -605,3 +605,23 @@ The fail-closed admission receipt is intentionally refused until the source addr
 6. **Acceptance.** Add Agda 2.9 replay, CPU/SPV parity, timestamped tiers, and matched TinyStories/readout measurements.
 
 This makes the current gap precise: the repo already has the source geometry, phase/polarity, wave arithmetic, and trialectic face owners; the missing item is the inhabited same-object source-to-packet/mediated-Z/round-trip weld, followed by the optional continuous readout bridge.
+
+
+### Reuse correction
+
+The follow-up audit found that the repository already contains the concrete native Stage13 source chart:
+
+- X369NativeNineStageThirteenChartExact.agda
+- X369RecursiveHypervoxelPantsSameObjectExact.agda
+
+The packet leaf now imports and reuses the first of these through Native9Stage13Witness. Its sourceCentral field is constructed by sourceCentralFromNinePlusFour, and its native9RoundTrip and stageFourRoundTrip fields are discharged by the existing nineBidi and fourBidi proofs. This closes the finite native9-to-Stage13 provenance portion of the boundary.
+
+It does not, and must not, pretend that this Stage13 source chart is already a 24D E8/SU(3) chart. The remaining bridge is narrower and explicit:
+
+    native9 + retained Stage13/source residual
+      -> A/B boundary lanes
+      -> seam-licensed mediated Z lane
+      -> three punctured-eight wave lanes
+      -> optional E8/SU(3) consumer probe
+
+The source-stage and pants same-object infrastructure is therefore reuse material, not a new theorem to recreate. The unpaid part is the final source-owned lane producer and its round-trip into the existing WaveBlock24 packet, followed by runtime admission.
