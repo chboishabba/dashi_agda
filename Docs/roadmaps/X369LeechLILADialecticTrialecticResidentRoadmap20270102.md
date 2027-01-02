@@ -750,3 +750,104 @@ Therefore the highest-value new theorem is now:
 ]
 
 with an explicit intertwiner and a proved obstruction if one of the glue, integrality, source-action, or Griess-product laws fails. No new pleccative, Eisenstein, Golay, Mathieu, Leech, VOA, or Griess construction is needed.
+
+
+## 17. Max-cut result: selected first-arrow obstruction
+
+The selected first arrow has now been reduced to an executable exact finite
+certificate rather than an open prose claim:
+
+[
+	ext{X369 source action}
+;longrightarrow;
+	ext{selected intrinsic Eisenstein actor}
+;longrightarrow;
+	ext{selected }E_8^3	ext{ common glue}.
+]
+
+The new source-owned checker is:
+
+- `scripts/check_x369_pleccative_max_cut.py`;
+- report: `Docs/papers/X369PleccativeLeechSelectedPathMaxCut20270102.md`.
+
+It composes the existing intrinsic-Leech and 3-adic phase checkers and fails
+closed if their boundary facts change.
+
+### The selected route is obstructed
+
+The existing intrinsic actor is a genuine selected order-three, fixed-point-free
+actor on the concrete Leech presentation:
+
+- (W^3=1);
+- real fixed rank (0);
+- ramified index (3^{12});
+- concrete Leech membership and minimum-shell checks pass.
+
+But the same checker supplies an explicit finite witness
+
+[
+xin K,qquad Wx
+otin K
+]
+
+for the selected common (E_8^3) glue/chamber (K). Hence (W(K)
+eq K).
+It also records that the selected coordinate (C_6) actors do not commute with
+(W).
+
+Therefore the selected identification
+
+[
+	ext{X369 coordinate }C_6 equiv W
+]
+
+cannot be a common-glue-preserving intertwiner for this chart. This is a
+specific obstruction to the selected actor/chart choice, not a universal
+no-go theorem for every possible integral Leech actor or every possible glue
+chart.
+
+### The 3-adic route is local, not integral
+
+The existing phase checker still proves the positive local statement: a
+phase-equivariant (E_8^3	oLambda_{24}) transport exists modulo (3^k) at
+each checked Newton depth. It explicitly does not produce:
+
+- an integral real (E_8^3	oLambda_{24}) isometry;
+- the original common ambient chart identity;
+- a Monster intertwiner.
+
+The local result therefore cannot be promoted across the integral/glue
+boundary.
+
+### Status after the max-cut
+
+| Boundary | Status |
+| --- | --- |
+| X369 finite signed source action | Paid: native-grid adjacency and marked-source closure |
+| Selected intrinsic Eisenstein actor on concrete Leech | Paid: exact finite actor checks |
+| Selected common (E_8^3) glue preservation | **Refuted for this actor/chart by explicit witness** |
+| Selected coordinate (C_6) commutation | **Refuted for this actor** |
+| Integral real (E_8^3	oLambda_{24}) bridge | Not inhabited; 3-adic only |
+| X369-specific Monster actor recognition | Not inhabited |
+| X369-specific Griess product preservation | Downstream and not inhabited |
+| (196884) character decomposition | Not claimed; arithmetic only |
+
+The max-cut is consequently complete for the selected path: it ends in a
+sharp obstruction, not a fabricated positive map.
+
+### Only remaining positive cut
+
+A positive result now requires one new source-specific construction:
+
+1. choose a different integral Leech actor and/or explicit glue chart;
+2. map the X369 source generators into it;
+3. prove lattice membership, real bilinear-form/norm preservation, and
+   generator intertwining;
+4. only then attach the existing Monster/VOA/Griess carrier and test the
+   pants/trialectic product law;
+5. only after that run the (196884) representation/character calculation.
+
+If no alternative actor preserves the required source action and glue, the
+next theorem is the universal obstruction obtained by quantifying over the
+remaining certified actor family. The current result does not silently make
+that stronger claim.
