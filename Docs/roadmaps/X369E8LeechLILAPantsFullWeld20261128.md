@@ -293,3 +293,20 @@ The remaining pure-math cut is consequently not “build punctured geometry.” 
 2. stay on the selected K boundary and prove/find a K-preserving non-abelian Co0 triple with the required source action.
 
 The existing W_L witness W_L(K) != K remains a selected-glue obstruction. No universal Co0 no-go is claimed. The punctured BIDI is complete for the geometric/readout route but does not itself pay the stronger integral source-to-Co0 intertwiner.
+
+
+## 2027-01-02 explicit punctured standard-sector result
+
+The remaining 6-to-24 cut now has a concrete witness. The new script scripts/check_x369_punctured_standard_wl_intertwiner.py:
+
+- extracts the actual rank-six 3·standard source sector using (2I-R-R^2)/3;
+- constructs an explicit rank-six F into the existing W_L/S_L carrier;
+- verifies W_L F = F R_6 and S_L F = F S_6;
+- finds minimal integer scale 4 for all six image basis columns to satisfy the concrete Construction-A Leech membership predicate;
+- verifies actor closure because R_6 and S_6 are integral.
+
+The stronger metric condition is not paid by this witness: F^T F is not a scalar multiple of the source-sector Gram matrix. Therefore the result is:
+
+**integral invariant rank-six Leech submodule: found; scaled-isometric source lattice: still open.**
+
+This is a real finite positive result, but it is not yet a QEC code theorem, a Monster/VOA weld, or a selected-old-glue result. The old K obstruction W_L(K) != K remains. The next pure-math search is over the exact 36-dimensional rational equivariant-map space, imposing Leech membership and the Gram similitude equation simultaneously. If that search fails, record the resulting arithmetic obstruction; if it succeeds, compute the primitive Gram, minimum norm, discriminant, and only then evaluate any QEC interpretation.
