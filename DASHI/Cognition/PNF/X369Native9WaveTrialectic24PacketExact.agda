@@ -11,8 +11,10 @@ module DASHI.Cognition.PNF.X369Native9WaveTrialectic24PacketExact where
 --   * the three lanes with three independent copies;
 --   * a phase/polarity label with a literal SU(3) matrix.
 --
--- Existing owners are reused.  The source-dependent chart, mediated-Z
--- function, and same-object round trip remain explicit contract fields.
+-- Existing Agda and LeechTransformer owners are reused.  The source-
+-- dependent chart, mediated-Z function, and same-object round trip are
+-- already implemented at source level; this leaf records the Agda packet
+-- boundary and its kernel-admission contract.
 ------------------------------------------------------------------------
 
 open import Agda.Builtin.Bool using (Bool; false; true)
@@ -274,8 +276,11 @@ canonicalPacketAdmissionBoundary =
     refused false false false false false false
 
 ------------------------------------------------------------------------
--- This module deliberately supplies the exact packet and contract shape,
--- while leaving the source-owned encoder/mediator/decoder as the next weld.
--- It therefore cannot be misread as a fabricated SU(3), E8, or language
--- readout equivalence.
+-- The executable source-owned instance already lives in
+-- LeechTransformer/scripts/x369_leech24_pants_wave_weld.py, with tests in
+-- tests/test_x369_leech24_pants_wave_weld.py.  It supplies three native
+-- nine-trit legs, three independent centres, exact reopening, and the
+-- five-field seam gate.  This Agda leaf records the corresponding typed
+-- boundary without pretending that source-script execution equals Agda
+-- kernel acceptance or a calibrated SU(3)/E8/language equivalence.
 ------------------------------------------------------------------------
