@@ -27,7 +27,14 @@ from scripts.check_pleccative_intrinsic_leech_normalizer import (
     REVERSERS,
     signed_matrix,
 )
-from scripts.check_x369_concrete_leech_golay_glue import membership
+from scripts.check_x369_concrete_leech_golay_glue import membership, generator_columns
+from scripts.check_pleccative_mixed_glue_cube import (
+    representatives,
+    signature,
+    scale,
+    sub,
+    in_common,
+)
 
 
 def source_matrices():
@@ -121,6 +128,16 @@ def explicit_intertwiner():
     ])
 
 
+def selected_glue_witness(w):
+    reps, basis = representatives()
+    generators = [scale(g, 2) for g in basis]
+    generators += [sub(g, reps[signature(g)]) for g in generator_columns()]
+    for x in generators:
+        if in_common(x) and not in_common(tuple(map(int, w * Matrix(x)))):
+            return tuple(x)
+    return None
+
+
 def scalar_multiple(left, right):
     ratio = None
     for a, b in zip(left, right):
@@ -168,6 +185,9 @@ def certify():
     assert w * mf == mf * r6
     assert sl * mf == mf * s6
 
+    glue_witness = selected_glue_witness(w)
+    assert glue_witness is not None
+
     source_gram = u.T * u
     image_gram = mf.T * mf
     is_similitude, ratio = scalar_multiple(image_gram, source_gram)
@@ -188,6 +208,7 @@ def certify():
         "scaled_euclidean_gram": False,
         "similitude_ratio": str(ratio),
         "selected_old_glue_K_preservation": False,
+        "selected_old_glue_counterexample": glue_witness,
         "universal_Co0_claimed": False,
         "qec_parameters_claimed": False,
     }
