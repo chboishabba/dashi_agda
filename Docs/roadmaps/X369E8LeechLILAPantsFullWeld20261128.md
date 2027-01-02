@@ -347,3 +347,27 @@ The generated rank-six image is non-primitive with Smith factors ((1,3,3,3,3,3))
 - explicit norm-four primitive-basis vector ((-1,-4,-2,3,-1,0)).
 
 This closes the requested lattice-invariant calculation. The object is now suitable for a separate QEC analysis, but no QEC interpretation is promoted until an encoding/stabilizer map, logical dimension, noise model, decoder, and threshold comparison are supplied.
+
+
+## 2027-01-02 physics-correspondence crosswalk
+
+The repository already contains the relevant GRQFT, KK/E6, quantum, periodic-table, and CMS/LHC owners. The new primitive Leech theorem is therefore recorded as a reusable finite internal carrier, not as a replacement for any of those physical source contracts.
+
+See [X369PrimitiveLeechPhysicsCorrespondenceBoundary20270102](../proofs/X369PrimitiveLeechPhysicsCorrespondenceBoundary20270102.md).
+
+The valid dependency is:
+
+X369 punctured source
+  -> primitive Leech sector
+  -> consumer-specific metric/measure/observable adapter
+  -> GRQFT, KK, quantum, atomic, or HEPData consumer.
+
+Existing owners already provide the target-specific boundaries:
+
+- AtomicPeriodicTable369GenerativeExact keeps physical realization, orbital labels, fermionic occupancy, energy, shell recurrence, and periodic observation separate from ternary cardinality.
+- GRQFTHEPDataCoarseObservablePhysicalCut provides coarse/fine factorisation and bounded CMS/HEPData comparison, but no physical identification of a Leech coordinate with a CMS bin.
+- OCT369P038 supplies a finite continuous-SU(3) Haar fibre pushforward and its Wilson counterterm; it does not identify the Leech sector with a 5D measure or continuum YM.
+- OCT369P037 supplies the original KK/E6 non-Abelian source geometry; it does not identify W_L/S_L with a KK graviphoton, colour connection, or particle spectrum.
+- Existing DASHI Quantum owners supply finite quantum carrier and non-promotion boundaries; they do not supply a physical encoding, noise channel, decoder, or threshold for this lattice.
+
+The new theorem closes the internal lattice bridge. The next nontrivial work is consumer-specific adapter construction, not another finite-geometry search.
