@@ -851,3 +851,65 @@ If no alternative actor preserves the required source action and glue, the
 next theorem is the universal obstruction obtained by quantifying over the
 remaining certified actor family. The current result does not silently make
 that stronger claim.
+
+
+## 18. Double-check correction: actors exist; source alignment does not
+
+A follow-up repository-wide audit narrows the remaining claim further.
+
+The repository already contains multiple concrete integral Leech actors and
+lifts:
+
+- Golay sign and cyclic lattice actions in
+  `scripts/check_x369_concrete_leech_golay_glue.py`;
+- discriminant/central-extension lifts in
+  `scripts/check_x369_leech_discriminant_central_weld.py`;
+- selected (P,Q) coordinate actors and their actual Monster-lift recognition;
+- the intrinsic (W) Eisenstein actor and its selected normalizer.
+
+Therefore “find an alternative integral actor” is not the missing discovery.
+The real missing construction is:
+
+[
+	ext{X369 signed source generators}
+longrightarrow
+	ext{one existing certified Leech actor family}
+]
+
+with the full source-specific proof of lattice membership, real
+bilinear-form preservation, glue action, and generator intertwining.
+
+The existing
+`DASHI.Moonshine.Base369Ternary27SignedSymmetryMonsterIntertwinerExact`
+does provide a finite ternary phase-conjugation intertwiner, but its boundary
+explicitly refuses to promote that result to action recognition, Leech
+transport, or a full Monster intertwiner.
+
+The same correction applies downstream:
+
+- `Base369Monster3BActualActionRecognitionBidiExact.agda` composes an
+  actual-sector recognition **when supplied**, but its canonical boundary
+  records `actualActionRecognitionInhabitedHere = false`;
+- `Base369Monster3BSingleActionProducerBidiExact.agda` still requires the
+  same literal eigenspace recognition;
+- `Monster27GriessNeutralSpokeActualVOAWeldExact.agda` defines
+  `SameVOAGriessUnitSource` conditionally, including explicit mode-one/Griess
+  product preservation, but no X369-specific inhabitant is present;
+- the existing Griess/VOA product owners are therefore paid as interfaces, not
+  as the missing X369 source map.
+
+### Revised exact status
+
+| Supposed gap | Correct status |
+| --- | --- |
+| Integral Leech actors exist | **Already paid** |
+| Selected intrinsic (W) preserves selected common glue | **Refuted by witness** |
+| Some alternative actor/glue might work | **Open** |
+| X369 generators aligned to an existing actor | **Still missing** |
+| X369 action transported into genuine Griess carrier | **Still missing** |
+| Griess product preservation for that transported source | **Still missing** |
+| Universal no-go over all certified actors | **Not proved** |
+
+So the selected-path max-cut remains complete as an obstruction, but the
+remaining positive cut is now stated correctly: **actor selection is available;
+source-action alignment is the unpaid theorem**.
