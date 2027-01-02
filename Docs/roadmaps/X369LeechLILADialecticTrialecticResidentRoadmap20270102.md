@@ -530,3 +530,27 @@ It is deliberately labelled illustrative. It visualizes left/right transport, me
 16. **Normalized error/score bound**  
     Instantiate a concrete finite analogue of the denominator/error argument; prove a uniform bound for the admitted chart family rather than relying on visual similarity.
 
+
+
+### SVG composition update
+
+The visual prototype now renders the full composition rather than only the local three-lane trace:
+
+```text
+T³(A) × T³(B) × T³(Z)
+→ native9 / 3⁹
+→ five orbit classes × polarity
+→ C₃ phase and +54 hub
+→ left / centre / right pants mediation
+→ three 8D E₈ lanes + retained centres
+→ polarised 24D probe
+→ geometric head score
+```
+
+It remains an illustrative renderer until connected to DuckDB, but the visual vocabulary now matches the typed architecture and keeps the following distinctions visible:
+
+- the nine-trit fine address is not the nine-state coarse sector;
+- the centre Z lane is not the entire +54 Monster summand;
+- the three E₈ lanes are coupled A/B/Z views, not independent activations;
+- the 24D packet is a consumer readout, not the 196884 carrier;
+- the Monster arithmetic is shown as fine plus coarse capacity, not as a representation decomposition.
