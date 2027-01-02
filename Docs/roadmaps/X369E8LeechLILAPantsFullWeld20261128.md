@@ -310,3 +310,28 @@ The stronger metric condition is not paid by this witness: F^T F is not a scalar
 **integral invariant rank-six Leech submodule: found; scaled-isometric source lattice: still open.**
 
 This is a real finite positive result, but it is not yet a QEC code theorem, a Monster/VOA weld, or a selected-old-glue result. The old K obstruction W_L(K) != K remains. The next pure-math search is over the exact 36-dimensional rational equivariant-map space, imposing Leech membership and the Gram similitude equation simultaneously. If that search fails, record the resulting arithmetic obstruction; if it succeeds, compute the primitive Gram, minimum norm, discriminant, and only then evaluate any QEC interpretation.
+
+
+## 2027-01-02 metric weld closed
+
+The exact 36D search has now found the stronger witness previously queued:
+
+[
+W_LF=FR_6,qquad S_LF=FS_6,qquad F^TF=3G_{\mathrm{source}}.
+]
+
+At minimal integer scale 4, every image basis column is a certified Construction-A Leech member. Under the Leech metric (integer coordinate norm divided by 8), the generated rank-six lattice has:
+
+- physical Gram ratio (6) over the source-sector Gram;
+- discriminant (918330048);
+- minimum physical norm (36);
+- (W_L/S_L)-closure inherited from the integral source actions.
+
+Therefore the punctured-sector metric weld is **complete**. The remaining boundaries are now:
+
+1. selected old (E_8^3) glue (K) is still excluded because (W_L(K)\neq K);
+2. literal 9D source injection remains excluded by the (2\mathbf1+\operatorname{sgn}) character content;
+3. the generated rank-six lattice has not yet been promoted to a QEC code: stabilizer/encoding interpretation, noise model, decoder, threshold, and comparison baseline are still required;
+4. Monster/VOA product preservation remains a separate weld.
+
+The prior “scaled-isometric source lattice still open” line is superseded by this result. The authoritative implementation is scripts/check_x369_punctured_standard_wl_intertwiner.py.
