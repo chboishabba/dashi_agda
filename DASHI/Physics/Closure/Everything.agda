@@ -81,6 +81,11 @@ import DASHI.Physics.Closure.TSFVPairActionCandidateAuditExact
 import DASHI.Physics.Closure.TSFVNonseparableTransitionKernelExact
 import DASHI.Physics.Closure.TSFVBidirectionalActionRealizationObligationExact
 import DASHI.Physics.Closure.TSFVActionPhaseWeightSeparationExact
+import DASHI.Quantum.DelayedChoiceEntanglementSwappingExact
+import DASHI.Quantum.TSVFStoriesExact
+import DASHI.Quantum.PostSelectedCTCExact
+import DASHI.Quantum.BoundaryConditionedFrameworkBridgeExact
+import DASHI.Quantum.BoundaryConditionedFrameworkTests
 import DASHI.Physics.Closure.TSFVMultiverseViabilityCrossPollinationExact
 import DASHI.Physics.Closure.MultiverseAttractorDiscriminatorBidiExact
 import DASHI.Physics.Closure.EinsteinEquationBidiResidualExact

@@ -58,6 +58,12 @@ import DASHI.Quantum.AgreementDepth
 import DASHI.Quantum.DepthEmbeddingIsometry
 import DASHI.Quantum.TSVF
 import DASHI.Quantum.TSVFTests
+import DASHI.Quantum.BoundaryConditionSourceRegistryExact
+import DASHI.Quantum.DelayedChoiceEntanglementSwappingExact
+import DASHI.Quantum.TSVFStoriesExact
+import DASHI.Quantum.PostSelectedCTCExact
+import DASHI.Quantum.BoundaryConditionedFrameworkBridgeExact
+import DASHI.Quantum.BoundaryConditionedFrameworkTests
 import DASHI.Quantum.AnomalyFreedom
 
 import DASHI.Quantum.QuantumBirthmarkSourceBoundaryExact
