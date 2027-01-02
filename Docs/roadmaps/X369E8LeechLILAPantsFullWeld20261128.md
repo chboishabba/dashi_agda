@@ -264,3 +264,110 @@ The controlling *original learned source* roadmap is now Docs/roadmaps/X369Origi
 28 Nov live divergence: DASHI #1550 is 89 ahead and 64 behind master; old TOE pants branch 95 ahead / 99,744 behind master; LeechTransformer #5 652 ahead / 0 behind its base (snapshots before these commits). No blanket merge; preserve original master signatures.
 
 No new regression checkout run or native checkpoint/gfx803 execution here, and Agda kernel is deliberately deferred. The exact next source-specific mathematical requirement is one-step original observation/transition factorization for a smaller consumer chart, not another hyperfabric/sheaf or generic word theorem.
+
+
+## 2027-01-02 Co0 / punctured-source reconciliation
+
+The punctured route is already an implemented consumer-relative architecture, not an unpaid item:
+
+- eight nonzero F3^2 sheet points;
+- three labelled 8-coordinate wave lanes;
+- retained DC/centre side-state;
+- coefficient-sign versus point-antipode separation;
+- A/B/Z trialectic and existing pants owners;
+- native9 <-> wave8 plus centre BIDI.
+
+The representation audit adds one boundary that must remain explicit. The literal nine-dimensional source decomposes as 2·trivial + sign + 3·standard, while the selected W_L/S_L target is 12·standard. Therefore the full 9D injective source weld is impossible for W_L, but the six-dimensional 3·standard sector is character-compatible in principle.
+
+That compatible punctured sector must not be conflated with any of the following:
+
+- the eight nonzero spatial sites;
+- the eight non-DC Fourier coordinates;
+- the three-lane 24D packet;
+- an integral Leech submodule;
+- the old E8^3 selected glue K.
+
+The remaining pure-math cut is consequently not “build punctured geometry.” It is one of:
+
+1. inhabit an explicit S3-equivariant map from the chosen 3·standard source sector into the W_L 12·standard carrier, then test integral/Leech membership; or
+2. stay on the selected K boundary and prove/find a K-preserving non-abelian Co0 triple with the required source action.
+
+The existing W_L witness W_L(K) != K remains a selected-glue obstruction. No universal Co0 no-go is claimed. The punctured BIDI is complete for the geometric/readout route but does not itself pay the stronger integral source-to-Co0 intertwiner.
+
+
+## 2027-01-02 explicit punctured standard-sector result
+
+The remaining 6-to-24 cut now has a concrete witness. The new script scripts/check_x369_punctured_standard_wl_intertwiner.py:
+
+- extracts the actual rank-six 3·standard source sector using (2I-R-R^2)/3;
+- constructs an explicit rank-six F into the existing W_L/S_L carrier;
+- verifies W_L F = F R_6 and S_L F = F S_6;
+- finds minimal integer scale 4 for all six image basis columns to satisfy the concrete Construction-A Leech membership predicate;
+- verifies actor closure because R_6 and S_6 are integral.
+
+The stronger metric condition is not paid by this witness: F^T F is not a scalar multiple of the source-sector Gram matrix. Therefore the result is:
+
+**integral invariant rank-six Leech submodule: found; scaled-isometric source lattice: still open.**
+
+This is a real finite positive result, but it is not yet a QEC code theorem, a Monster/VOA weld, or a selected-old-glue result. The old K obstruction W_L(K) != K remains. The next pure-math search is over the exact 36-dimensional rational equivariant-map space, imposing Leech membership and the Gram similitude equation simultaneously. If that search fails, record the resulting arithmetic obstruction; if it succeeds, compute the primitive Gram, minimum norm, discriminant, and only then evaluate any QEC interpretation.
+
+
+## 2027-01-02 metric weld closed
+
+The exact 36D search has now found the stronger witness previously queued:
+
+[
+W_LF=FR_6,qquad S_LF=FS_6,qquad F^TF=3G_{\mathrm{source}}.
+]
+
+At minimal integer scale 4, every image basis column is a certified Construction-A Leech member. Under the Leech metric (integer coordinate norm divided by 8), the generated rank-six lattice has:
+
+- physical Gram ratio (6) over the source-sector Gram;
+- discriminant (918330048);
+- minimum physical norm (36);
+- (W_L/S_L)-closure inherited from the integral source actions.
+
+Therefore the punctured-sector metric weld is **complete**. The remaining boundaries are now:
+
+1. selected old (E_8^3) glue (K) is still excluded because (W_L(K)\neq K);
+2. literal 9D source injection remains excluded by the (2\mathbf1+\operatorname{sgn}) character content;
+3. the generated rank-six lattice has not yet been promoted to a QEC code: stabilizer/encoding interpretation, noise model, decoder, threshold, and comparison baseline are still required;
+4. Monster/VOA product preservation remains a separate weld.
+
+The prior “scaled-isometric source lattice still open” line is superseded by this result. The authoritative implementation is scripts/check_x369_punctured_standard_wl_intertwiner.py.
+
+
+## 2027-01-02 primitive Leech closure
+
+The generated rank-six image is non-primitive with Smith factors ((1,3,3,3,3,3)), hence saturation index (243). Saturating inside the certified Leech basis yields a primitive (S_3\times C_2)-stable sublattice with:
+
+- exact Gram matrix recorded in the audit;
+- discriminant (15{,}552);
+- minimum physical norm (4);
+- explicit norm-four primitive-basis vector ((-1,-4,-2,3,-1,0)).
+
+This closes the requested lattice-invariant calculation. The object is now suitable for a separate QEC analysis, but no QEC interpretation is promoted until an encoding/stabilizer map, logical dimension, noise model, decoder, and threshold comparison are supplied.
+
+
+## 2027-01-02 physics-correspondence crosswalk
+
+The repository already contains the relevant GRQFT, KK/E6, quantum, periodic-table, and CMS/LHC owners. The new primitive Leech theorem is therefore recorded as a reusable finite internal carrier, not as a replacement for any of those physical source contracts.
+
+See [X369PrimitiveLeechPhysicsCorrespondenceBoundary20270102](../proofs/X369PrimitiveLeechPhysicsCorrespondenceBoundary20270102.md).
+
+The valid dependency is:
+
+X369 punctured source
+  -> primitive Leech sector
+  -> consumer-specific metric/measure/observable adapter
+  -> GRQFT, KK, quantum, atomic, or HEPData consumer.
+
+Existing owners already provide the target-specific boundaries:
+
+- AtomicPeriodicTable369GenerativeExact keeps physical realization, orbital labels, fermionic occupancy, energy, shell recurrence, and periodic observation separate from ternary cardinality.
+- GRQFTHEPDataCoarseObservablePhysicalCut provides coarse/fine factorisation and bounded CMS/HEPData comparison, but no physical identification of a Leech coordinate with a CMS bin.
+- OCT369P038 supplies a finite continuous-SU(3) Haar fibre pushforward and its Wilson counterterm; it does not identify the Leech sector with a 5D measure or continuum YM.
+- OCT369P037 supplies the original KK/E6 non-Abelian source geometry; it does not identify W_L/S_L with a KK graviphoton, colour connection, or particle spectrum.
+- Existing DASHI Quantum owners supply finite quantum carrier and non-promotion boundaries; they do not supply a physical encoding, noise channel, decoder, or threshold for this lattice.
+
+The new theorem closes the internal lattice bridge. The next nontrivial work is consumer-specific adapter construction, not another finite-geometry search.
