@@ -21,6 +21,8 @@ is made here.
 """
 
 from sympy import Matrix, Rational, eye
+from sympy.polys.matrices import DomainMatrix
+from sympy.polys.matrices.normalforms import smith_normal_decomp
 
 from scripts.check_pleccative_intrinsic_leech_ramification import numerator
 from scripts.check_pleccative_intrinsic_leech_normalizer import (
@@ -138,6 +140,34 @@ def selected_glue_witness(w):
         if in_common(x) and not in_common(tuple(map(int, w * Matrix(x)))):
             return tuple(x)
     return None
+
+
+def primitive_closure(mf):
+    """Saturate the generated sublattice inside the concrete Leech lattice."""
+    # Coordinates are taken in the existing certified integral Leech basis.
+    coordinates = leech_basis().inv() * mf
+    assert all(entry.q == 1 for entry in coordinates)
+    diagonal, row_transform, _ = smith_normal_decomp(
+        DomainMatrix.from_Matrix(coordinates, fmt="dense")
+    )
+    diagonal = diagonal.to_Matrix()
+    invariant_factors = [int(diagonal[i, i]) for i in range(6)]
+    row_transform = row_transform.to_Matrix()
+    saturated_coordinates = row_transform.inv()[:, :6]
+    saturated = leech_basis() * saturated_coordinates
+    assert all(
+        membership(tuple(int(v) for v in saturated[:, j])) is not None
+        for j in range(6)
+    )
+    gram = saturated.T * saturated / 8
+    # The existing Leech membership/rootlessness owner supplies the lower
+    # bound 4 for every nonzero lattice vector. This explicit vector attains
+    # it in the saturated basis.
+    attaining_coordinates = Matrix([-1, -4, -2, 3, -1, 0])
+    attaining = saturated * attaining_coordinates
+    assert membership(tuple(int(v) for v in attaining)) is not None
+    assert (attaining.T * attaining)[0] / 8 == 4
+    return invariant_factors, saturated, gram, attaining_coordinates
 
 
 def scalar_multiple(left, right):
