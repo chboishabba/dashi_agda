@@ -21,12 +21,25 @@ module DASHI.Moonshine.Base369AppraisalToTernaryGolayExact where
 -- subrepresentation.  Those require separate action/intertwiner data.
 ------------------------------------------------------------------------
 
+open import Agda.Builtin.Bool using (Bool; false; true)
 open import Agda.Builtin.Equality using (_≡_; refl)
 
 import DASHI.Foundations.Base369Ternary27HypervoxelFabricGeometryExact as H
 import DASHI.Foundations.SSPTritCarrier as SSP
 import DASHI.Foundations.TernaryGolay.CodeBoundary as Code
 import DASHI.Foundations.TernaryGolay.ExplicitCode729 as Golay
+
+sym : ∀ {A : Set} {x y : A} → x ≡ y → y ≡ x
+sym refl = refl
+
+trans : ∀ {A : Set} {x y z : A} → x ≡ y → y ≡ z → x ≡ z
+trans refl yz = yz
+
+cong :
+  ∀ {A B : Set} (f : A → B) {x y : A} →
+  x ≡ y → f x ≡ f y
+cong f refl = refl
+
 
 ------------------------------------------------------------------------
 -- Coordinate BIDI between the two six-trit carriers.
