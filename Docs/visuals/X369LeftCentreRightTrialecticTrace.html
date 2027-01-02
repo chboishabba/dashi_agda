@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>X369 Left / Centre / Right Trialectic Trace</title>
+<style>
+:root{--bg:#0b1118;--panel:#111c27;--line:#284052;--text:#e8f0f5;--muted:#91a7b5;--cyan:#49d7e8;--amber:#f0b35a;--green:#63d39c;--red:#f27a86;--blue:#7da9ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:22px 28px;border-bottom:1px solid var(--line);background:#0d1822}h1{margin:0 0 5px;font-size:22px}p{color:var(--muted);margin:6px 0 14px}
+main{max-width:1320px;margin:auto;padding:20px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}
+button{background:#182a38;border:1px solid #36566d;color:var(--text);border-radius:6px;padding:8px 12px;cursor:pointer}
+button.active{border-color:var(--cyan);color:var(--cyan);box-shadow:0 0 0 1px #49d7e855 inset}
+.grid{display:grid;grid-template-columns:1.5fr 1fr;gap:15px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:15px}.wide{grid-column:1/-1}
+h2{font-size:14px;text-transform:uppercase;letter-spacing:.12em;color:#b8cfdb;margin:0 0 13px}
+.flow{display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:12px;align-items:center;position:relative}
+.lane,.centre{border:1px solid #376073;border-radius:8px;padding:13px;min-height:148px;background:#10222d}.lane.left{border-color:#4d91b9}.lane.right{border-color:#9e7550}.centre{border-color:var(--green);background:#122a29}
+.lane h3,.centre h3{margin:0 0 8px;font-size:15px}.role{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.wave{display:flex;gap:4px;margin:12px 0}.cell{width:27px;height:31px;display:grid;place-items:center;border-radius:4px;background:#183546;font-family:ui-monospace,monospace;font-size:11px}.left .cell{background:#17384b}.right .cell{background:#493522}.centre .cell{background:#1a4a3d}
+.arrow{font-size:28px;color:var(--amber);text-align:center}.arrow small{display:block;font-size:10px;color:var(--muted);letter-spacing:.08em}
+.meta{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.meta b{color:var(--text);font-family:ui-monospace,monospace}
+.sheet{display:grid;grid-template-columns:repeat(8,1fr);gap:5px}.sheet div{height:24px;border-radius:3px;background:#1c3c4a;display:grid;place-items:center;font:11px ui-monospace,monospace}.sheet div:nth-child(3n){background:#594327}.sheet div:nth-child(4n){background:#265849}
+.badges{display:flex;flex-wrap:wrap;gap:7px}.badge{border:1px solid #3b5d6d;border-radius:20px;padding:6px 9px;color:var(--muted)}.badge.ok{border-color:#368c69;color:var(--green)}.badge.warn{border-color:#a8753a;color:var(--amber)}
+table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:left;padding:9px;border-bottom:1px solid #233744}th{color:var(--muted);font-weight:500}td code{font-family:ui-monospace,monospace;color:#d7e9f1}.good{color:var(--green)}.note{font-size:11px;color:var(--muted);border-left:3px solid var(--amber);padding-left:10px;margin-top:13px}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}.flow{grid-template-columns:1fr}.arrow{transform:rotate(90deg)}}
+</style>
+</head>
+<body>
+<header><h1>X369 left / centre / right trialectic trace</h1><p>Illustrative viewer contract: left and right are transported legs; centre is mediated interaction, not an independent third activation.</p></header>
+<main>
+<div class="toolbar">
+  <button class="active" data-mode="baseline">baseline</button>
+  <button data-mode="left">left transport</button>
+  <button data-mode="right">right transport</button>
+  <button data-mode="both">left + right transport</button>
+</div>
+<div class="grid">
+<section class="panel wide"><h2>Native source and retained centre</h2>
+  <div class="meta"><span>native9 <b id="addr">+ 0 - + 0 0 - + -</b></span><span>source address <b>14267</b></span><span>phase <b id="phase">C₃¹ / ζ¹</b></span></div>
+</section>
+<section class="panel wide"><h2>Dialectic → trialectic mediation</h2>
+  <div class="flow">
+    <div class="lane left"><div class="role">left · participant/appraisal A</div><h3>W<sub>A</sub></h3><div class="wave" id="leftWave"></div><div class="meta"><span>μ<sub>A</sub></span><b id="muL">0.42</b></div><div class="meta"><span>polarity / phase</span><b id="lp">+ / 1</b></div></div>
+    <div class="arrow">→<small>typed seam</small><br>←<small>five-field match</small></div>
+    <div class="centre"><div class="role">centre · mediated interaction Z</div><h3>W<sub>Z</sub> = G(W<sub>A</sub>, W<sub>B</sub>, seam)</h3><div class="wave" id="centreWave"></div><div class="meta"><span>μ<sub>Z</sub></span><b id="muC">0.57</b></div><div class="meta"><span>attached face</span><b class="good">present</b></div></div>
+    <div class="arrow">←<small>typed seam</small><br>→<small>five-field match</small></div>
+    <div class="lane right"><div class="role">right · participant/appraisal B</div><h3>W<sub>B</sub></h3><div class="wave" id="rightWave"></div><div class="meta"><span>μ<sub>B</sub></span><b id="muR">0.36</b></div><div class="meta"><span>polarity / phase</span><b id="rp">- / 2</b></div></div>
+  </div>
+  <div class="note">The visual uses left/centre/right for orientation. Formal source roles remain A/B/Z, and the centre lane is generated by the declared trialectic mediation.</div>
+</section>
+<section class="panel"><h2>24D polarised probe</h2><div class="sheet" id="probe"></div><div class="meta" style="margin-top:10px"><span>three 8D E₈ lanes</span><b>24 coordinates</b></div><div class="meta"><span>retained centres</span><b id="centres">μA / μZ / μB</b></div></section>
+<section class="panel"><h2>Seam and invariants</h2><div class="badges"><span class="badge ok">source identity</span><span class="badge ok">proposition</span><span class="badge ok">capacity</span><span class="badge ok">phase</span><span class="badge ok">wave</span><span class="badge ok">openness</span><span class="badge warn">centre floor z = 0.21</span></div><table style="margin-top:12px"><tr><th>quantity</th><th>before</th><th>after transport</th></tr><tr><td>source hash</td><td><code>9f2a…71</code></td><td class="good">unchanged</td></tr><tr><td>seam signature</td><td><code>p/c/φ/w/o</code></td><td class="good">preserved</td></tr><tr><td>centre readout</td><td>0.57</td><td id="score">0.57</td></tr><tr><td>head score</td><td>18.25</td><td id="headScore">18.25</td></tr></table></section>
+<section class="panel wide"><h2>Geometric head score</h2><div class="meta"><span>structured probe <b>orbit × polarity × phase × lane</b></span><span>readout <b id="readout">candidate: blue · rank 1</b></span></div><p id="explain">Left and right are in the canonical chart. The mediated centre closes the trialectic face and preserves the readout floor.</p></section>
+</div>
+</main>
+<script>
+const base={
+ left:[.80,.20,-.40,.55,.10,-.25,.65,-.10],
+ right:[-.25,.60,.15,-.55,.40,.05,-.30,.72],
+ centre:[.28,.44,-.12,.10,.24,-.08,.31,.19],
+ mu:[.42,.57,.36], phase:["C₃¹ / ζ¹","C₃¹ / ζ¹"], score:"0.57", head:"18.25",
+ explain:"Left and right are in the canonical chart. The mediated centre closes the trialectic face and preserves the readout floor."
+};
+const modes={
+ baseline:{left:base.left,right:base.right,centre:base.centre,mu:base.mu,phase:base.phase,score:base.score,head:base.head},
+ left:{left:base.left.map((x,i)=>x+(i%2?.12:-.08)),right:base.right,centre:base.centre.map((x,i)=>x+(i%2?.04:-.03)),mu:[.39,.56,.36],phase:["C₃² / ζ²","C₃¹ / ζ¹"],score:"0.56",head:"18.21"},
+ right:{left:base.left,right:base.right.map((x,i)=>x+(i%2?.10:-.06)),centre:base.centre.map((x,i)=>x+(i%2?.03:-.02)),mu:[.42,.55,.34],phase:["C₃¹ / ζ¹","C₃² / ζ²"],score:"0.55",head:"18.08"},
+ both:{left:base.left.map((x,i)=>x+(i%2?.12:-.08)),right:base.right.map((x,i)=>x+(i%2?.10:-.06)),centre:base.centre.map((x,i)=>x+(i%2?.07:-.05)),mu:[.39,.52,.34],phase:["C₃² / ζ²","C₃² / ζ²"],score:"0.49",head:"17.62"}
+};
+function wave(id,vals){document.getElementById(id).innerHTML=vals.map(v=>'<span class="cell">'+v.toFixed(2)+'</span>').join('')}
+function render(mode){
+ const d=modes[mode]; wave("leftWave",d.left);wave("rightWave",d.right);wave("centreWave",d.centre);
+ document.getElementById("muL").textContent=d.mu[0].toFixed(2);document.getElementById("muC").textContent=d.mu[1].toFixed(2);document.getElementById("muR").textContent=d.mu[2].toFixed(2);
+ document.getElementById("phase").textContent=d.phase[0];document.getElementById("score").textContent=d.score;document.getElementById("headScore").textContent=d.head;
+ document.getElementById("explain").textContent=mode==="baseline"?base.explain:"Transport changes lane coordinates and phase labels; the centre is recomputed through the mediated interaction. A real runtime trace must replace these illustrative values with DuckDB records.";
+ const all=[...d.left,...d.centre,...d.right];document.getElementById("probe").innerHTML=all.map((v,i)=>'<div title="lane '+Math.floor(i/8)+' coord '+i%8+'">'+v.toFixed(2)+'</div>').join('');
+}
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>{document.querySelectorAll('button').forEach(x=>x.classList.remove('active'));b.classList.add('active');render(b.dataset.mode)});
+render("baseline");
+</script>
+</body>
+</html>
