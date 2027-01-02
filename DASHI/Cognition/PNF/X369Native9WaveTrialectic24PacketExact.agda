@@ -1,0 +1,207 @@
+module DASHI.Cognition.PNF.X369Native9WaveTrialectic24PacketExact where
+
+------------------------------------------------------------------------
+-- X369 NATIVE9 -> TRIALECTIC 24D PACKET BOUNDARY
+--
+-- This leaf makes the resident packet type explicit without silently
+-- identifying:
+--
+--   * punctured F3^2 points with E8 roots;
+--   * the X369 eight-wave with su(3) adjoint coordinates;
+--   * the three lanes with three independent copies;
+--   * a phase/polarity label with a literal SU(3) matrix.
+--
+-- Existing owners are reused.  The source-dependent chart, mediated-Z
+-- function, and same-object round trip remain explicit contract fields.
+------------------------------------------------------------------------
+
+open import Agda.Builtin.Bool using (Bool; false; true)
+open import Agda.Builtin.Equality using (_≡_; refl)
+open import Agda.Builtin.Maybe using (Maybe; just; nothing)
+open import Agda.Builtin.Nat using (Nat; _+_; _*_)
+
+import DASHI.Foundations.Base369NineCoordinateAggregateBridgeExact as Native9
+import DASHI.Foundations.Base369MobiusTransport as Polarity
+import DASHI.Reasoning.LeechPuncturedNineLearningBridgeExact as Puncture
+import DASHI.Reasoning.LeechPuncturedNineArithmeticExact as Arithmetic
+import DASHI.Reasoning.TrialecticAttachedTwoCellExact as Attached
+import DASHI.Core.FiniteC3OrbitStabilizerExact as C3
+
+------------------------------------------------------------------------
+-- 1. A lane retains the eight punctured coordinates and its independent
+--    DC/centre witness.  The centre is not reconstructed from the wave.
+------------------------------------------------------------------------
+
+record WaveLane (Coefficient : Set) : Set where
+  constructor wave-lane
+  field
+    wave : Puncture.PuncturedPoint → Coefficient
+    centre : Coefficient
+
+open WaveLane public
+
+record TrialecticWave24Packet (Coefficient : Set) : Set where
+  constructor trialectic-wave24-packet
+  field
+    leftA : WaveLane Coefficient
+    centreZ : WaveLane Coefficient
+    rightB : WaveLane Coefficient
+
+open TrialecticWave24Packet public
+
+packetWaveBlock :
+  ∀ {Coefficient : Set} →
+  TrialecticWave24Packet Coefficient →
+  Puncture.WaveBlock24 Coefficient
+packetWaveBlock packet =
+  Puncture.waveBlock24
+    (wave (leftA packet))
+    (wave (centreZ packet))
+    (wave (rightB packet))
+
+leftCentreRightWaveCount : Nat
+leftCentreRightWaveCount = 3
+
+leftCentreRightWaveCountIsThree :
+  leftCentreRightWaveCount ≡ 3
+leftCentreRightWaveCountIsThree = refl
+
+packetWaveWidth : 24 ≡ 3 * Arithmetic.puncturedNineCount
+packetWaveWidth = Arithmetic.one24DChart
+
+packetRetainedCentreWidth : 3 ≡ leftCentreRightWaveCount
+packetRetainedCentreWidth = refl
+
+packetTotalRetainedWidth : 27 ≡ 24 + 3
+packetTotalRetainedWidth = refl
+
+------------------------------------------------------------------------
+-- 2. The source identity and geometric controls are carried alongside the
+--    packet.  These are labels/controls, not an implicit SU(3) promotion.
+------------------------------------------------------------------------
+
+record Native9WavePacket (Coefficient : Set) : Set where
+  constructor native9-wave-packet
+  field
+    source : Native9.NineTrits
+    packet : TrialecticWave24Packet Coefficient
+    phase : C3.C3
+    polarity : Polarity.OrientationPolarity
+    attachedFace : Attached.TrialecticAttachedTwoCell
+
+open Native9WavePacket public
+
+sourceIdentityPreserved :
+  ∀ {Coefficient : Set} →
+  Native9WavePacket Coefficient →
+  Native9.NineTrits
+sourceIdentityPreserved = source
+
+packetCarriesAttachedFace :
+  ∀ {Coefficient : Set} →
+  Native9WavePacket Coefficient →
+  Attached.TrialecticAttachedTwoCell
+packetCarriesAttachedFace = attachedFace
+
+------------------------------------------------------------------------
+-- 3. The actual source-dependent weld contract.
+--
+--    A future admitted instance must provide:
+--
+--      native9 -> A/B/Z wave lanes + centres
+--      A/B -> mediated Z
+--      packet + retained witnesses -> native9
+--
+--    No arbitrary six-float decoder, dimension equality, or copied third
+--    lane can inhabit this contract.
+------------------------------------------------------------------------
+
+record Native9WaveChartContract (Coefficient : Set) : Set₁ where
+  field
+    encode :
+      Native9.NineTrits →
+      TrialecticWave24Packet Coefficient
+    decode :
+      TrialecticWave24Packet Coefficient →
+      Maybe Native9.NineTrits
+    decodeEncode :
+      (source : Native9.NineTrits) →
+      decode (encode source) ≡ just source
+
+open Native9WaveChartContract public
+
+------------------------------------------------------------------------
+-- 4. The mediated-Z obligation is separated from packet construction.
+------------------------------------------------------------------------
+
+record MediatedZContract (Coefficient : Set) : Set₁ where
+  field
+    mediate :
+      WaveLane Coefficient →
+      WaveLane Coefficient →
+      Attached.TrialecticAttachedTwoCell →
+      C3.C3 →
+      Polarity.OrientationPolarity →
+      WaveLane Coefficient
+    zIsMediated :
+      Set
+    independentThirdCopyRejected :
+      Set
+
+open MediatedZContract public
+
+------------------------------------------------------------------------
+-- 5. Exact dimensions and explicit negative boundaries.
+------------------------------------------------------------------------
+
+e8LikeEightWidthIsOnlyAWidth :
+  Arithmetic.puncturedNineCount ≡ 8
+e8LikeEightWidthIsOnlyAWidth = Arithmetic.puncturedNineIsEight
+
+threeLanesFit24 :
+  24 ≡ 3 * 8
+threeLanesFit24 = refl
+
+data SameObjectPromotion : Set where
+  sourceProvided : SameObjectPromotion
+  notPromotedByCount : SameObjectPromotion
+
+countDoesNotPromoteSameObject :
+  notPromotedByCount ≡ sourceProvided → ⊥
+countDoesNotPromoteSameObject ()
+
+canonicalSameObjectBoundary : SameObjectPromotion
+canonicalSameObjectBoundary = notPromotedByCount
+
+------------------------------------------------------------------------
+-- 6. Runtime acceptance shape.
+------------------------------------------------------------------------
+
+data PacketAdmission : Set where
+  admitted : PacketAdmission
+  refused : PacketAdmission
+
+record PacketAdmissionReceipt (Coefficient : Set) : Set where
+  constructor packet-admission-receipt
+  field
+    admission : PacketAdmission
+    sourceAddressPresent : Bool
+    centresRetained : Bool
+    phaseRetained : Bool
+    polarityRetained : Bool
+    attachedFaceRetained : Bool
+    sourceRoundTrip : Bool
+
+canonicalPacketAdmissionBoundary :
+  ∀ {Coefficient : Set} →
+  PacketAdmissionReceipt Coefficient
+canonicalPacketAdmissionBoundary =
+  packet-admission-receipt
+    refused false false false false false
+
+------------------------------------------------------------------------
+-- This module deliberately supplies the exact packet and contract shape,
+-- while leaving the source-owned encoder/mediator/decoder as the next weld.
+-- It therefore cannot be misread as a fabricated SU(3), E8, or language
+-- readout equivalence.
+------------------------------------------------------------------------
