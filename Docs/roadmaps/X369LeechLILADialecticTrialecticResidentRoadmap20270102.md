@@ -716,3 +716,37 @@ The open theorem is an action- and product-preserving same-object weld:
 ### Attribution/status rule
 
 Classical ternary Golay, binary Golay, Mathieu, Leech, Conway, Monster, and Griess facts remain attributed to their source owners. DASHI's possible new result is only the source-specific intertwiner, obstruction, or product-preserving equivalence proved for the X369 carrier. No new ([12,6,6]_3), (M_{12}), discrete-to-wave, Leech, VOA, Griess, or Monster claim is promoted from a dimension match.
+
+
+## 16. Pleccative/Eisenstein audit correction
+
+The repository also already contains the relevant pleccative/Eisenstein work:
+
+- intrinsic fixed-point-free order-three Eisenstein rotation of the original concrete Leech presentation: `scripts/check_pleccative_intrinsic_leech_ramification.py`;
+- selected phase-equivariant (3)-adic (E_8^3)-to-intrinsic-Leech transport: `scripts/check_pleccative_e8_leech_phase_3adic_isometry.py`;
+- selected punctured-(27) to Golay/Leech (C_6) common-glue and chamber checks: `scripts/check_pleccative_c6_common_glue.py` and its related mixed-glue/normalizer scripts;
+- actual selected Leech-actor recognition against the pinned Monster lift: `scripts/check_pleccative_actual_monster_actor_recognition.py`;
+- exact pleccative/Eisenstein arithmetic and chart owners in `DASHI/Mathematics/CrossPollination` and the terminal pleccative roadmap.
+
+This changes the status of the proposed bridge. The repo already has much more than an abstract “Eisenstein layer”. It has exact finite and (3)-adic phase transport, selected lattice actors, and source-attributed Leech/Monster checks.
+
+The remaining mathematical distinctions are important:
+
+- the (3)-adic phase-equivariant transport is not yet an integral real (E_8^3)-to-Leech isometry;
+- the intrinsic Eisenstein actor does not automatically preserve the selected common glue;
+- the (C_6) construction is explicitly a coordinate-index action, not a lattice-vector bijection or Monster lift;
+- selected (P,Q) Monster actors are recognised, but the full intrinsic (W) recognition and full Monster intertwiner remain separate;
+- the ternary Golay ([12,6,6]_3) code is not literally the same object as a (mathbb Z[omega])-module or the binary Golay Construction-A Leech lattice;
+- (196884) becomes a meaningful Eisenstein character calculation only after an actual (X369)-specific action has been transported to the genuine weight-two/Griess representation.
+
+Therefore the highest-value new theorem is now:
+
+[
+	ext{X369 source action}
+;longrightarrow;
+	ext{existing pleccative/Eisenstein actor}
+;longrightarrow;
+	ext{integral Leech/Monster action}
+]
+
+with an explicit intertwiner and a proved obstruction if one of the glue, integrality, source-action, or Griess-product laws fails. No new pleccative, Eisenstein, Golay, Mathieu, Leech, VOA, or Griess construction is needed.
