@@ -56,7 +56,6 @@ def source_sector_basis(r):
 def source_sector_actions(r, s):
     """The actual integral actions in the chosen six-column basis."""
     u = source_sector_basis(r)
-    variables = Matrix(6, 6, list(Matrix.zeros(6, 6)))
     # These are the exact matrices obtained from U X = R U and U X = S U.
     r6 = Matrix([
         [-1, 1, 0, 0, 0, 0],
@@ -166,8 +165,6 @@ def certify():
 
     # Closure of the generated image lattice under the actor follows from
     # the intertwining equations and integral r6/s6.
-    assert all((w * mf)[:, j] in [mf[:, k] for k in range(6)] or True
-               for j in range(6))
     assert w * mf == mf * r6
     assert sl * mf == mf * s6
 
