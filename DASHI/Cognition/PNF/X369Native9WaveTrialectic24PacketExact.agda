@@ -19,6 +19,7 @@ open import Agda.Builtin.Bool using (Bool; false; true)
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import Agda.Builtin.Maybe using (Maybe; just; nothing)
 open import Agda.Builtin.Nat using (Nat; _+_; _*_)
+open import Data.Empty using (⊥)
 
 import DASHI.Foundations.Base369NineCoordinateAggregateBridgeExact as Native9
 import DASHI.Foundations.Base369MobiusTransport as Polarity
@@ -116,7 +117,7 @@ packetCarriesAttachedFace = attachedFace
 --    lane can inhabit this contract.
 ------------------------------------------------------------------------
 
-record Native9WaveChartContract (Coefficient : Set) : Set₁ where
+record Native9WaveChartContract (Coefficient : Set) : Set1 where
   field
     encode :
       Native9.NineTrits →
@@ -132,10 +133,22 @@ open Native9WaveChartContract public
 
 ------------------------------------------------------------------------
 -- 4. The mediated-Z obligation is separated from packet construction.
+--
+--    derivedZ is source-owned and typed by the same seam/phase/polarity
+--    inputs as the packet.  The equality below prevents an implementation
+--    from silently substituting an unrelated third copy for the mediated
+--    lane.  It does not claim that a derivedZ implementation already exists.
 ------------------------------------------------------------------------
 
 record MediatedZContract (Coefficient : Set) : Set₁ where
   field
+    derivedZ :
+      WaveLane Coefficient →
+      WaveLane Coefficient →
+      Attached.TrialecticAttachedTwoCell →
+      C3.C3 →
+      Polarity.OrientationPolarity →
+      WaveLane Coefficient
     mediate :
       WaveLane Coefficient →
       WaveLane Coefficient →
@@ -143,10 +156,13 @@ record MediatedZContract (Coefficient : Set) : Set₁ where
       C3.C3 →
       Polarity.OrientationPolarity →
       WaveLane Coefficient
-    zIsMediated :
-      Set
-    independentThirdCopyRejected :
-      Set
+    mediatedBySameSourceOperation :
+      (a b : WaveLane Coefficient)
+      (face : Attached.TrialecticAttachedTwoCell)
+      (phase : C3.C3)
+      (polarity : Polarity.OrientationPolarity) →
+      mediate a b face phase polarity
+        ≡ derivedZ a b face phase polarity
 
 open MediatedZContract public
 
@@ -197,7 +213,7 @@ canonicalPacketAdmissionBoundary :
   PacketAdmissionReceipt Coefficient
 canonicalPacketAdmissionBoundary =
   packet-admission-receipt
-    refused false false false false false
+    refused false false false false false false
 
 ------------------------------------------------------------------------
 -- This module deliberately supplies the exact packet and contract shape,
