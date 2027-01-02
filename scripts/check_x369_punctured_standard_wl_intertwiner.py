@@ -20,7 +20,7 @@ the existing scripts and sources.  No Co0 enumeration or Agda kernel claim
 is made here.
 """
 
-from sympy import Matrix, eye
+from sympy import Matrix, Rational, eye
 
 from scripts.check_pleccative_intrinsic_leech_ramification import numerator
 from scripts.check_pleccative_intrinsic_leech_normalizer import (
@@ -103,20 +103,20 @@ def explicit_intertwiner():
     # S_L-fixed source standard generators to three target multiplicity
     # directions with squared norms (2, 6, 2).  It is exact over Q.
     return Matrix([
-        [-3/2, 0, 5/2, -2, 0, 0],
-        [-3/2, 0, -3/2, 0, 0, 0],
-        [-3/2, 3, 1/2, -1, 0, 0],
-        [3/2, 0, -1/2, -2, 0, 0],
+        [-Rational(3, 2), 0, Rational(5, 2), -2, 0, 0],
+        [-Rational(3, 2), 0, -Rational(3, 2), 0, 0, 0],
+        [-Rational(3, 2), 3, Rational(1, 2), -1, 0, 0],
+        [3/2, 0, -Rational(1, 2), -2, 0, 0],
         [0, 0, 0, 0, 0, 0],
-        [-3/2, 3, -1/2, 1, 0, 0],
-        [-3/2, 0, -1/2, -2, 0, 0],
+        [-Rational(3, 2), 3, -Rational(1, 2), 1, 0, 0],
+        [-Rational(3, 2), 0, -Rational(1, 2), -2, 0, 0],
         [0, 0, 0, 0, 0, 0],
-        [-3/2, 0, -5/2, 2, 0, 0],
+        [-Rational(3, 2), 0, -Rational(5, 2), 2, 0, 0],
         [0, 0, 0, 0, 0, 0],
         [0, 0, 0, 0, 3, 0],
         [0, 0, 0, 0, 0, -3],
         [0, 0, 0, 0, 0, 0],
-        [3/2, 0, -3/2, 0, 0, 0],
+        [3/2, 0, -Rational(3, 2), 0, 0, 0],
         [0, 0, 0, 0, 0, 0],
         [0, 0, 0, 0, 0, 0],
         [0, 0, 0, 0, 0, 0],
