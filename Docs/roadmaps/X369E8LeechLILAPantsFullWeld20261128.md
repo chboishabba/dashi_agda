@@ -264,3 +264,32 @@ The controlling *original learned source* roadmap is now Docs/roadmaps/X369Origi
 28 Nov live divergence: DASHI #1550 is 89 ahead and 64 behind master; old TOE pants branch 95 ahead / 99,744 behind master; LeechTransformer #5 652 ahead / 0 behind its base (snapshots before these commits). No blanket merge; preserve original master signatures.
 
 No new regression checkout run or native checkpoint/gfx803 execution here, and Agda kernel is deliberately deferred. The exact next source-specific mathematical requirement is one-step original observation/transition factorization for a smaller consumer chart, not another hyperfabric/sheaf or generic word theorem.
+
+
+## 2027-01-02 Co0 / punctured-source reconciliation
+
+The punctured route is already an implemented consumer-relative architecture, not an unpaid item:
+
+- eight nonzero F3^2 sheet points;
+- three labelled 8-coordinate wave lanes;
+- retained DC/centre side-state;
+- coefficient-sign versus point-antipode separation;
+- A/B/Z trialectic and existing pants owners;
+- native9 <-> wave8 plus centre BIDI.
+
+The representation audit adds one boundary that must remain explicit. The literal nine-dimensional source decomposes as 2·trivial + sign + 3·standard, while the selected W_L/S_L target is 12·standard. Therefore the full 9D injective source weld is impossible for W_L, but the six-dimensional 3·standard sector is character-compatible in principle.
+
+That compatible punctured sector must not be conflated with any of the following:
+
+- the eight nonzero spatial sites;
+- the eight non-DC Fourier coordinates;
+- the three-lane 24D packet;
+- an integral Leech submodule;
+- the old E8^3 selected glue K.
+
+The remaining pure-math cut is consequently not “build punctured geometry.” It is one of:
+
+1. inhabit an explicit S3-equivariant map from the chosen 3·standard source sector into the W_L 12·standard carrier, then test integral/Leech membership; or
+2. stay on the selected K boundary and prove/find a K-preserving non-abelian Co0 triple with the required source action.
+
+The existing W_L witness W_L(K) != K remains a selected-glue obstruction. No universal Co0 no-go is claimed. The punctured BIDI is complete for the geometric/readout route but does not itself pay the stronger integral source-to-Co0 intertwiner.
