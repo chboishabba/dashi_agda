@@ -625,3 +625,62 @@ It does not, and must not, pretend that this Stage13 source chart is already a 2
       -> optional E8/SU(3) consumer probe
 
 The source-stage and pants same-object infrastructure is therefore reuse material, not a new theorem to recreate. The unpaid part is the final source-owned lane producer and its round-trip into the existing WaveBlock24 packet, followed by runtime admission.
+
+
+## 14. Audit correction: the 24D wave/pants bridge already exists
+
+The earlier “remaining implementation order” overstated the missing work. A repository-wide recheck found the following existing source-owned implementation in LeechTransformer:
+
+- scripts/x369_leech24_pants_wave_weld.py
+- tests/test_x369_leech24_pants_wave_weld.py
+- scripts/x369_full_fabric_pants_source_weld.py
+- tests/test_x369_full_fabric_pants_source_weld.py
+
+The 24D script already implements:
+
+1. three labelled native 9-trit legs;
+2. one exact 8D punctured-nine Fourier wave per leg;
+3. three independently retained source centres;
+4. exact 24D wave plus centre3 reopening;
+5. five-field pants matching for proposition, capacity, phase, wave, and openness;
+6. refusal on every mismatched field;
+7. retained original source provenance;
+8. explicit non-promotion of E8³ to the Leech lattice, neural hidden state, or arbitrary sheaf glue.
+
+The formal side also already contains:
+
+- X369NativeNineStageThirteenChartExact: native9 plus independent Stage13 residual/centre BIDI;
+- X369RecursiveHypervoxelPantsSameObjectExact: retained native fabric, source-central state, residual, and index;
+- X369PantsFullFabricSourceWeldExact: source-preserving heterogeneous seam;
+- X369PantsThreeLegConsumerCoherenceExact: three-leg incidence/provenance BIDI;
+- X369OriginalPantsSheafSourceWeldExact: exact 13-stage local gluing/restriction reuse;
+- X369FullNativeE8LeechPriorWeldExact: native9-to-wave/E8 prior boundary and centre-erasure obstruction;
+- X369E8TripleLeechGlueObstructionExact: explicit obstruction to calling three unglued E8 blocks a Leech lattice.
+
+### Correct status table
+
+| Area | Correct status |
+| --- | --- |
+| 3-cube hyperfabric, native9, 3⁹ | Existing exact source geometry |
+| Native9 → Stage13 and retained centre | Existing exact BIDI |
+| Two/three-leg typed pants seam | Existing formal/source welds |
+| Native9 → three 8D waves + three centres | Existing LeechTransformer implementation and regression tests |
+| 24D reopening | Existing exact Fourier/source BIDI |
+| Five-field seam refusal | Existing executable tests |
+| E8 roots/reflections | Existing exact finite prior and residual/nonclosure checks |
+| Three E8 blocks = Leech lattice | Explicitly refused; genuine lattice gluing remains absent |
+| SU(3) from three lanes | Candidate diagnostic only; metric obstruction remains |
+| Monster 196884 identity | Exact typed arithmetic only; no Griess/Monster representation theorem |
+| Agda kernel acceptance of the combined new packet | Still requires the requested Agda 2.9 replay |
+| Actual checkpoint/source callback | Still requires authenticated runtime admission |
+| SPV/DuckDB trace and timestamped readout | Still requires runtime integration |
+
+The immediate roadmap is therefore reduced to acceptance and integration:
+
+1. import the existing source implementation into the packet admission/trace contract;
+2. run the Agda 2.9 checks for the combined boundary;
+3. bind the source-owned native callback to the target checkpoint;
+4. emit the already-defined wave, centre, seam, and provenance fields into DuckDB;
+5. prove CPU/SPV parity and produce timestamped resident-readout receipts.
+
+The geometry itself should not be rebuilt. The real remaining question is whether the actual checkpoint emits the source-owned native packet required by the already-existing bridge.
