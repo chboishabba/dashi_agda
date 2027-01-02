@@ -694,22 +694,25 @@ The pure-math audit has been corrected. The repository already contains the rele
 - explicit ternary Golay: `ExplicitCode729.agda`, including the systematic ([12,6,6]_3) generator, left inverse, enumeration, Gram and weight receipts;
 - Mathieu/monomial action: `MathieuPresentationAction.agda`, including the 132-hexad orbit, code-preserving signed lifts, the central-square receipt, and the explicit non-promotion of abstract group isomorphism;
 - concrete binary Golay/Construction-A Leech: `scripts/check_x369_concrete_leech_golay_glue.py`, `tests/test_x369_concrete_leech_golay_glue.py`, the three-(E_8) common-glue checker, and actual coordinate-alignment scripts;
-- Base369/Monster 3B sector: `Base369Monster3BActualActionRecognitionBidiExact.agda` and related appraisal/fibre BIDI owners.
+- Base369/Monster 3B sector: `Base369Monster3BActualActionRecognitionBidiExact.agda` and related appraisal/fibre BIDI owners;
+- actual VOA/Griess carrier, graded action, trace, and product owners, including `MonsterGradedVOALiteralActionSameObjectBidiExact` and `Monster27GriessNeutralSpokeActualVOAWeldExact`.
 
 The previously-added appraisal-to-ternary-Golay wrapper was removed because it only composed existing maps and would not constitute a new theorem.
 
 ### What is actually unproved
 
-The remaining pure-math gap is not “does (729=3^6)?” and not “can six ternary coordinates be encoded by the existing Golay generator?”. It is an action- and product-preserving same-object theorem:
+The remaining pure-math gap is not “does (729=3^6)?”, not “can six ternary coordinates be encoded by the existing Golay generator?”, and not “does a VOA/Griess carrier exist?”. Those are already represented by source-owned modules.
 
-1. **Leech-side X369 intertwiner.** Construct a source-specific map from the admitted X369 source/action carrier into the concrete Construction-A Leech carrier, and prove that the declared X369 generators transport to the already-certified Leech isometries. The map must preserve the relevant lattice membership, norm/bilinear form, and source action; a coordinate bijection or shared cardinality is insufficient.
+The open theorem is an action- and product-preserving same-object weld:
 
-2. **Monster/Griess-side product weld.** For the existing (3B)/VOA source, inhabit the selected actual action/sector recognition and construct the linear intertwiner into the genuine weight-two/Griess carrier. Then prove mode-one/Griess product preservation on the selected source span. The current `Monster27GriessNeutralSpokeActualVOAWeldExact` remains a conditional interface because its `SameVOAGriessUnitSource` witness is not inhabited.
+1. **Leech-side X369 intertwiner.** Construct a source-specific map from the admitted X369 source/action chart into the concrete Construction-A Leech carrier, and prove that the declared X369 generators transport to the already-certified Leech isometries. The map must preserve lattice membership, norm/bilinear form, and source action; a coordinate bijection or shared cardinality is insufficient.
+
+2. **X369-to-existing-VOA/Griess weld.** Inhabit the selected Base369/3B action recognition and construct the linear map from the X369 appraisal/(mathrm{Fin},90) sector into the already-existing genuine VOA/Griess carrier. Then prove mode-one/Griess product preservation on the selected source span. The missing object is this source-specific map and witness, not the underlying VOA/Griess construction.
 
 3. **Representation-level closure.** Only after (1) or (2) is inhabited can the (196884=(5cdot2)3^9+(3cdot2)3^2) arithmetic be tested against an actual representation decomposition. The arithmetic itself is already exact and is not a representation theorem.
 
-4. **Purely new finite theorem candidate.** The highest-value tractable cut is the X369 action intertwiner into the existing concrete Leech Construction-A presentation, followed by the induced action on the actual (3B) appraisal/(mathrm{Fin},90) sector. If the source action does not preserve the Leech membership/glue or the Griess product, the resulting obstruction is itself the theorem.
+4. **Highest-value finite cut.** The best tractable theorem is the X369 action intertwiner into the existing concrete Leech Construction-A presentation, followed by its compatibility with the existing Base369/3B sector and, where admitted, the existing Griess product. If the source action fails to preserve Leech glue or the Griess product, that obstruction is itself the result.
 
 ### Attribution/status rule
 
-Classical ternary Golay, binary Golay, Mathieu, Leech, Conway, Monster, and Griess facts remain attributed to their source owners. DASHI's possible new result is only the source-specific intertwiner, obstruction, or product-preserving equivalence proved for the X369 carrier. No new ([12,6,6]_3), M12, discrete-to-wave, Leech, or Monster claim is promoted from a dimension match.
+Classical ternary Golay, binary Golay, Mathieu, Leech, Conway, Monster, and Griess facts remain attributed to their source owners. DASHI's possible new result is only the source-specific intertwiner, obstruction, or product-preserving equivalence proved for the X369 carrier. No new ([12,6,6]_3), (M_{12}), discrete-to-wave, Leech, VOA, Griess, or Monster claim is promoted from a dimension match.
