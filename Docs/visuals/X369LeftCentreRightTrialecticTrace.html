@@ -3,80 +3,50 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>X369 Left / Centre / Right Trialectic Trace</title>
+<title>X369 Full Geometric Composition</title>
 <style>
-:root{--bg:#0b1118;--panel:#111c27;--line:#284052;--text:#e8f0f5;--muted:#91a7b5;--cyan:#49d7e8;--amber:#f0b35a;--green:#63d39c;--red:#f27a86;--blue:#7da9ff}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px system-ui,-apple-system,Segoe UI,sans-serif}
-header{padding:22px 28px;border-bottom:1px solid var(--line);background:#0d1822}h1{margin:0 0 5px;font-size:22px}p{color:var(--muted);margin:6px 0 14px}
-main{max-width:1320px;margin:auto;padding:20px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}
-button{background:#182a38;border:1px solid #36566d;color:var(--text);border-radius:6px;padding:8px 12px;cursor:pointer}
-button.active{border-color:var(--cyan);color:var(--cyan);box-shadow:0 0 0 1px #49d7e855 inset}
-.grid{display:grid;grid-template-columns:1.5fr 1fr;gap:15px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:15px}.wide{grid-column:1/-1}
-h2{font-size:14px;text-transform:uppercase;letter-spacing:.12em;color:#b8cfdb;margin:0 0 13px}
-.flow{display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:12px;align-items:center;position:relative}
-.lane,.centre{border:1px solid #376073;border-radius:8px;padding:13px;min-height:148px;background:#10222d}.lane.left{border-color:#4d91b9}.lane.right{border-color:#9e7550}.centre{border-color:var(--green);background:#122a29}
-.lane h3,.centre h3{margin:0 0 8px;font-size:15px}.role{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
-.wave{display:flex;gap:4px;margin:12px 0}.cell{width:27px;height:31px;display:grid;place-items:center;border-radius:4px;background:#183546;font-family:ui-monospace,monospace;font-size:11px}.left .cell{background:#17384b}.right .cell{background:#493522}.centre .cell{background:#1a4a3d}
-.arrow{font-size:28px;color:var(--amber);text-align:center}.arrow small{display:block;font-size:10px;color:var(--muted);letter-spacing:.08em}
-.meta{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.meta b{color:var(--text);font-family:ui-monospace,monospace}
-.sheet{display:grid;grid-template-columns:repeat(8,1fr);gap:5px}.sheet div{height:24px;border-radius:3px;background:#1c3c4a;display:grid;place-items:center;font:11px ui-monospace,monospace}.sheet div:nth-child(3n){background:#594327}.sheet div:nth-child(4n){background:#265849}
-.badges{display:flex;flex-wrap:wrap;gap:7px}.badge{border:1px solid #3b5d6d;border-radius:20px;padding:6px 9px;color:var(--muted)}.badge.ok{border-color:#368c69;color:var(--green)}.badge.warn{border-color:#a8753a;color:var(--amber)}
-table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:left;padding:9px;border-bottom:1px solid #233744}th{color:var(--muted);font-weight:500}td code{font-family:ui-monospace,monospace;color:#d7e9f1}.good{color:var(--green)}.note{font-size:11px;color:var(--muted);border-left:3px solid var(--amber);padding-left:10px;margin-top:13px}
-@media(max-width:850px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}.flow{grid-template-columns:1fr}.arrow{transform:rotate(90deg)}}
+:root{--bg:#071019;--panel:#0d1b27;--line:#274355;--text:#e8f2f6;--muted:#8ca5b3;--cyan:#50d9e8;--teal:#43c2a5;--amber:#f0b35a;--pink:#ef8fb0;--blue:#83a9ff;--red:#ef7d89}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px system-ui,-apple-system,Segoe UI,sans-serif}header{padding:20px 28px;background:#0b1722;border-bottom:1px solid var(--line)}h1{margin:0;font-size:24px}header p{margin:6px 0 0;color:var(--muted)}main{max-width:1640px;margin:auto;padding:18px}.toolbar{display:flex;gap:8px;align-items:center;margin-bottom:12px}button{background:#122737;border:1px solid #36586c;color:var(--text);border-radius:6px;padding:8px 12px;cursor:pointer}button.active{border-color:var(--cyan);color:var(--cyan)}.legend{margin-left:auto;color:var(--muted);font-size:12px}.frame{border:1px solid var(--line);border-radius:10px;background:#0a151e;padding:8px;overflow:auto}svg{display:block;width:100%;min-width:1100px;height:auto}.note{color:var(--muted);font-size:12px;margin:10px 4px}.hot{filter:drop-shadow(0 0 5px #50d9e899)}.dim{opacity:.3}.selected{stroke:var(--amber)!important;stroke-width:3!important}.readout{fill:#153b45;stroke:var(--cyan);stroke-width:2}.small{font-size:11px;fill:var(--muted)}.label{font-size:13px;fill:var(--text)}.title{font-size:15px;font-weight:700;fill:var(--text)}.formula{font-family:ui-monospace,monospace;font-size:12px;fill:#b9d5df}.count{font-family:ui-monospace,monospace;font-size:14px;fill:var(--cyan)}.arrow{stroke:#f0b35a;stroke-width:2;fill:none;marker-end:url(#arrow)}.edge{stroke:#4ba9bb;stroke-width:2;fill:none;marker-end:url(#arrow)}.dashed{stroke-dasharray:6 5;opacity:.7}.box{fill:var(--panel);stroke:var(--line);stroke-width:1.2}.cubeCell{stroke:#08202c;stroke-width:1}.trit{font-family:ui-monospace,monospace;font-size:12px;font-weight:700}.phase{fill:#193b55;stroke:var(--blue);stroke-width:1.5}.orbit{fill:#25334b;stroke:#7da9ff;stroke-width:1.5}.polarity{fill:#4b3040;stroke:#ef8fb0;stroke-width:1.2}.hub{fill:#173e43;stroke:var(--teal);stroke-width:2}.chart{fill:#102833;stroke:#43c2a5;stroke-width:1.5}.probe{fill:#183b49;stroke:#50d9e8;stroke-width:1}.centre{fill:#3b3040;stroke:#f0b35a;stroke-width:2}.ok{fill:#63d39c}.warn{fill:#f0b35a}.fail{fill:#ef7d89}
 </style>
 </head>
 <body>
-<header><h1>X369 left / centre / right trialectic trace</h1><p>Illustrative viewer contract: left and right are transported legs; centre is mediated interaction, not an independent third activation.</p></header>
+<header>
+<h1>X369 full geometric composition</h1>
+<p>Three-cube hyperfabric → native9 → antipodal-five/polarity → C₃/54 hub → left/centre/right trialectic → three E₈ lanes → polarised 24D probe</p>
+</header>
 <main>
 <div class="toolbar">
-  <button class="active" data-mode="baseline">baseline</button>
-  <button data-mode="left">left transport</button>
-  <button data-mode="right">right transport</button>
-  <button data-mode="both">left + right transport</button>
+<button class="active" data-mode="all">full composition</button>
+<button data-mode="fine">fine carrier</button>
+<button data-mode="trialectic">pants / trialectic</button>
+<button data-mode="readout">E₈ / 24D readout</button>
+<span class="legend">cyan = source path · amber = mediation · pink = polarity · green = retained invariant</span>
 </div>
-<div class="grid">
-<section class="panel wide"><h2>Native source and retained centre</h2>
-  <div class="meta"><span>native9 <b id="addr">+ 0 - + 0 0 - + -</b></span><span>source address <b>14267</b></span><span>phase <b id="phase">C₃¹ / ζ¹</b></span></div>
-</section>
-<section class="panel wide"><h2>Dialectic → trialectic mediation</h2>
-  <div class="flow">
-    <div class="lane left"><div class="role">left · participant/appraisal A</div><h3>W<sub>A</sub></h3><div class="wave" id="leftWave"></div><div class="meta"><span>μ<sub>A</sub></span><b id="muL">0.42</b></div><div class="meta"><span>polarity / phase</span><b id="lp">+ / 1</b></div></div>
-    <div class="arrow">→<small>typed seam</small><br>←<small>five-field match</small></div>
-    <div class="centre"><div class="role">centre · mediated interaction Z</div><h3>W<sub>Z</sub> = G(W<sub>A</sub>, W<sub>B</sub>, seam)</h3><div class="wave" id="centreWave"></div><div class="meta"><span>μ<sub>Z</sub></span><b id="muC">0.57</b></div><div class="meta"><span>attached face</span><b class="good">present</b></div></div>
-    <div class="arrow">←<small>typed seam</small><br>→<small>five-field match</small></div>
-    <div class="lane right"><div class="role">right · participant/appraisal B</div><h3>W<sub>B</sub></h3><div class="wave" id="rightWave"></div><div class="meta"><span>μ<sub>B</sub></span><b id="muR">0.36</b></div><div class="meta"><span>polarity / phase</span><b id="rp">- / 2</b></div></div>
-  </div>
-  <div class="note">The visual uses left/centre/right for orientation. Formal source roles remain A/B/Z, and the centre lane is generated by the declared trialectic mediation.</div>
-</section>
-<section class="panel"><h2>24D polarised probe</h2><div class="sheet" id="probe"></div><div class="meta" style="margin-top:10px"><span>three 8D E₈ lanes</span><b>24 coordinates</b></div><div class="meta"><span>retained centres</span><b id="centres">μA / μZ / μB</b></div></section>
-<section class="panel"><h2>Seam and invariants</h2><div class="badges"><span class="badge ok">source identity</span><span class="badge ok">proposition</span><span class="badge ok">capacity</span><span class="badge ok">phase</span><span class="badge ok">wave</span><span class="badge ok">openness</span><span class="badge warn">centre floor z = 0.21</span></div><table style="margin-top:12px"><tr><th>quantity</th><th>before</th><th>after transport</th></tr><tr><td>source hash</td><td><code>9f2a…71</code></td><td class="good">unchanged</td></tr><tr><td>seam signature</td><td><code>p/c/φ/w/o</code></td><td class="good">preserved</td></tr><tr><td>centre readout</td><td>0.57</td><td id="score">0.57</td></tr><tr><td>head score</td><td>18.25</td><td id="headScore">18.25</td></tr></table></section>
-<section class="panel wide"><h2>Geometric head score</h2><div class="meta"><span>structured probe <b>orbit × polarity × phase × lane</b></span><span>readout <b id="readout">candidate: blue · rank 1</b></span></div><p id="explain">Left and right are in the canonical chart. The mediated centre closes the trialectic face and preserves the readout floor.</p></section>
-</div>
+<div class="frame"><svg id="viz" viewBox="0 0 1600 1120" role="img" aria-label="X369 full geometric composition"></svg></div>
+<p class="note">Structural renderer prototype. Counts and typed relationships are architectural; live wave values, seam fields, and readout scores become authoritative when supplied by DuckDB traces.</p>
 </main>
 <script>
-const base={
- left:[.80,.20,-.40,.55,.10,-.25,.65,-.10],
- right:[-.25,.60,.15,-.55,.40,.05,-.30,.72],
- centre:[.28,.44,-.12,.10,.24,-.08,.31,.19],
- mu:[.42,.57,.36], phase:["C₃¹ / ζ¹","C₃¹ / ζ¹"], score:"0.57", head:"18.25",
- explain:"Left and right are in the canonical chart. The mediated centre closes the trialectic face and preserves the readout floor."
-};
-const modes={
- baseline:{left:base.left,right:base.right,centre:base.centre,mu:base.mu,phase:base.phase,score:base.score,head:base.head},
- left:{left:base.left.map((x,i)=>x+(i%2?.12:-.08)),right:base.right,centre:base.centre.map((x,i)=>x+(i%2?.04:-.03)),mu:[.39,.56,.36],phase:["C₃² / ζ²","C₃¹ / ζ¹"],score:"0.56",head:"18.21"},
- right:{left:base.left,right:base.right.map((x,i)=>x+(i%2?.10:-.06)),centre:base.centre.map((x,i)=>x+(i%2?.03:-.02)),mu:[.42,.55,.34],phase:["C₃¹ / ζ¹","C₃² / ζ²"],score:"0.55",head:"18.08"},
- both:{left:base.left.map((x,i)=>x+(i%2?.12:-.08)),right:base.right.map((x,i)=>x+(i%2?.10:-.06)),centre:base.centre.map((x,i)=>x+(i%2?.07:-.05)),mu:[.39,.52,.34],phase:["C₃² / ζ²","C₃² / ζ²"],score:"0.49",head:"17.62"}
-};
-function wave(id,vals){document.getElementById(id).innerHTML=vals.map(v=>'<span class="cell">'+v.toFixed(2)+'</span>').join('')}
-function render(mode){
- const d=modes[mode]; wave("leftWave",d.left);wave("rightWave",d.right);wave("centreWave",d.centre);
- document.getElementById("muL").textContent=d.mu[0].toFixed(2);document.getElementById("muC").textContent=d.mu[1].toFixed(2);document.getElementById("muR").textContent=d.mu[2].toFixed(2);
- document.getElementById("phase").textContent=d.phase[0];document.getElementById("score").textContent=d.score;document.getElementById("headScore").textContent=d.head;
- document.getElementById("explain").textContent=mode==="baseline"?base.explain:"Transport changes lane coordinates and phase labels; the centre is recomputed through the mediated interaction. A real runtime trace must replace these illustrative values with DuckDB records.";
- const all=[...d.left,...d.centre,...d.right];document.getElementById("probe").innerHTML=all.map((v,i)=>'<div title="lane '+Math.floor(i/8)+' coord '+i%8+'">'+v.toFixed(2)+'</div>').join('');
-}
-document.querySelectorAll('button').forEach(b=>b.onclick=()=>{document.querySelectorAll('button').forEach(x=>x.classList.remove('active'));b.classList.add('active');render(b.dataset.mode)});
-render("baseline");
+const NS='http://www.w3.org/2000/svg';
+const svg=document.getElementById('viz');
+function el(tag,attrs={},parent=svg){const n=document.createElementNS(NS,tag);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,v));if(parent)parent.appendChild(n);return n}
+function txt(x,y,s,cls='label',parent=svg){const n=el('text',{x,y,class:cls},parent);n.textContent=s;return n}
+function rect(x,y,w,h,cls='box',rx=8,parent=svg){return el('rect',{x,y,width:w,height:h,rx,class:cls},parent)}
+function line(x1,y1,x2,y2,cls='edge',parent=svg){return el('line',{x1,y1,x2,y2,class:cls},parent)}
+function path(d,cls='edge',parent=svg){return el('path',{d,class:cls},parent)}
+function circle(cx,cy,r,cls='orbit',parent=svg){return el('circle',{cx,cy,r,class:cls},parent)}
+function panel(x,y,w,h,title,subtitle=''){rect(x,y,w,h,'box');txt(x+16,y+24,title,'title');if(subtitle)txt(x+16,y+43,subtitle,'small')}
+function sectionLabel(x,y,s){txt(x,y,s,'formula')}
+function clear(){while(svg.firstChild)svg.removeChild(svg.firstChild);const defs=el('defs');const marker=el('marker',{id:'arrow',viewBox:'0 0 10 10',refX:'9',refY:'5',markerWidth:'6',markerHeight:'6',orient:'auto'} ,defs);path('M 0 0 L 10 5 L 0 10 z','',marker);marker.lastChild.setAttribute('fill','#f0b35a')}
+function cube(x,y,label,color,active){const g=el('g');txt(x,y-12,label,'label',g);txt(x,y+8,'T³ = 27','small',g);for(let z=0;z<3;z++){const ox=x+z*13,oy=y+z*13;for(let r=0;r<3;r++)for(let c=0;c<3;c++){const on=active && ((r+c+z)%4===0);const q=rect(ox+c*21,oy+r*21,18,18,'cubeCell',0,g);q.setAttribute('fill',on?color:'#1a3441');if(on)q.classList.add('hot')}}}
+function tritStrip(){const vals=['+','0','−','+','0','0','−','−','+'];const x=74,y=250;txt(x,y-16,'native9 = (t₀ … t₈)','title');vals.forEach((v,i)=>{const fill=i<3?'#21546b':i<6?'#4a3b30':'#3d3150';const q=rect(x+i*35,y,29,29,'cubeCell',4);q.setAttribute('fill',fill);txt(x+i*35+10,y+20,v,'trit');});txt(x,y+50,'A', 'small');txt(x+105,y+50,'B','small');txt(x+210,y+50,'Z','small');txt(x+95,y+72,'3 × 3 trits = 3⁹ = 19,683 native addresses','count')}
+function orbitLayer(x,y){txt(x,y-28,'antipodal-five quotient','title');txt(x,y-9,'five orbit classes × retained polarity','small');const names=['0','axis₁','axis₂','diag +','diag −'];names.forEach((n,i)=>{const xx=x+i*75;circle(xx,y,22,'orbit');txt(xx-7,y+4,n,'small');circle(xx-18,y+31,8,'polarity');circle(xx+18,y+31,8,'polarity');txt(xx-29,y+54,'±','small')});txt(x+55,y+86,'(5×2) × 3⁹ = 196,830 fine states','count')}
+function phaseHub(x,y){txt(x,y-80,'coarse triality hub','title');txt(x,y-60,'(3×2) × 3² = 54','count');circle(x,y,34,'hub');txt(x-22,y+4,'+54','label');txt(x-25,y+20,'hub','small');const ps=[['1',x,y-95],['ζ',x-82,y-35],['ζ²',x+82,y-35]];ps.forEach(p=>{circle(p[1],p[2],20,'phase');txt(p[1]-5,p[2]+5,p[0],'label');line(x,y-34,p[1],p[2]+20,'dashed')});for(let r=0;r<3;r++)for(let c=0;c<3;c++){const q=rect(x-34+c*24,y+55+r*24,19,19,'cubeCell',2);q.setAttribute('fill',(r+c)%2?'#214a57':'#3d3150')}txt(x-37,y+140,'3² coarse addresses','small')}
+function pants(x,y){txt(x,y-25,'typed dialectic / trialectic mediation','title');txt(x,y-5,'left and right are legs; centre Z is produced interaction','small');const L=[x,y+65],R=[x+400,y+65],C=[x+200,y+185];circle(L[0],L[1],44,'chart');circle(R[0],R[1],44,'chart');circle(C[0],C[1],55,'centre');txt(L[0]-27,L[1]+4,'LEFT A','label');txt(R[0]-32,R[1]+4,'RIGHT B','label');txt(C[0]-27,C[1]+4,'Z','label');path('M '+(L[0]+35)+' '+(L[1]+25)+' Q '+(x+125)+' '+(y+105)+' '+(C[0]-40)+' '+(C[1]-30),'arrow');path('M '+(R[0]-35)+' '+(R[1]+25)+' Q '+(x+275)+' '+(y+105)+' '+(C[0]+40)+' '+(C[1]-30),'arrow');txt(x+88,y+83,'five-field seam','small');txt(x+290,y+83,'five-field seam','small');txt(C[0]-42,C[1]+78,'WZ = G(WA, WB, seam)','formula');['proposition','capacity','phase','wave','openness'].forEach((s,i)=>{const q=rect(x+45+i*75,y+235,68,22,'cubeCell',4);q.setAttribute('fill','#173e43');txt(x+51+i*75,y+250,s,'small')});txt(x+145,y+282,'trialectic attached face / C₃ cocycle','count')}
+function charts(x,y){txt(x,y-30,'three coupled E₈ chart lanes','title');txt(x,y-10,'each lane = 8D wave + retained μ; not independent copies','small');const labels=['LEFT A','CENTRE Z','RIGHT B'];labels.forEach((lab,l)=>{const yy=y+l*78;rect(x,yy,380,58,'chart',6);txt(x+12,yy+21,lab,'label');txt(x+12,yy+41,'μ = '+['0.42','0.57','0.36'][l],'small');for(let i=0;i<8;i++){const q=rect(x+105+i*31,yy+15,24,28,'probe',3);q.setAttribute('fill',i%3===0?'#3d3150':i%2?'#21546b':'#245548');txt(x+111+i*31,yy+33,['.8','.2','-.4','.5','.1','-.2','.6','-.1'][i],'small')}});txt(x+95,y+245,'[W_A ‖ W_Z ‖ W_B] = 24D polarised probe + μ_A, μ_Z, μ_B','count')}
+function readout(x,y){panel(x,y,440,240,'geometric head score','structured probe → paired GELU → resident readout');const labels=['odd wave','even energy','phase/polarity','centre μ'];labels.forEach((s,i)=>{const yy=y+65+i*35;txt(x+18,yy,s,'small');const q=rect(x+130,yy-14,230,18,'probe',3);q.setAttribute('width',[170,120,195,145][i]);txt(x+370,yy,s==='centre μ'?'0.57':['+18.2','+11.4','ζ²'][i],'formula')});txt(x+18,y+215,'top-k: fox · blue · the','label')}
+function counts(x,y){panel(x,y,300,240,'Monster carrier accounting','typed arithmetic, not representation proof');txt(x+18,y+70,'fine', 'small');txt(x+18,y+91,'(5×2) × 3⁹', 'formula');txt(x+180,y+91,'196,830','count');txt(x+18,y+125,'coarse', 'small');txt(x+18,y+146,'(3×2) × 3²', 'formula');txt(x+180,y+146,'54','count');line(x+18,y+168,x+260,y+168,'dashed');txt(x+18,y+198,'total 196,884','title');txt(x+18,y+220,'carrier capacity; not 196,884 neurons','small')}
+function render(mode){clear();txt(28,32,'X369 FULL GEOMETRIC COMPOSITION','title');txt(28,54,'T³(A) × T³(B) × T³(Z) → 3⁹ → (5×2)·3⁹ + (3×2)·3² → 24D readout','formula');panel(25,75,540,210,'1 · 369 → 27 → native9','three local cubes form one exact nine-trit source state');cube(75,160,'A · appraisal', '#50d9e8',mode!=='readout');cube(235,160,'B · appraisal','#83a9ff',mode!=='readout');cube(395,160,'Z · interaction','#f0b35a',mode!=='readout');tritStrip();path('M 540 185 C 590 185 590 255 625 255','arrow');panel(585,75,440,210,'2 · fine orbit and polarity','antipodal-five is retained provenance, not a collapse');orbitLayer(645,145);path('M 890 170 C 940 170 940 180 980 180','arrow');phaseHub(980,170);panel(1045,75,530,210,'3 · coarse C₃ / 54 hub','shared triality sector and coarse 3² address');txt(1070,135,'C₃ phase', 'small');txt(1070,158,'1 · ζ · ζ²','count');txt(1070,194,'orientation × coarse address','small');txt(1070,216,'(3×2) × 3² = 54','formula');txt(1070,254,'The +54 hub coordinates seam/phase transport; it is not identical to the local Z lane.','small');path('M 800 285 C 800 330 800 335 800 365','arrow');panel(25,315,920,380,'4 · left / centre / right pants and trialectic','A/B are boundary legs; Z is the mediated interaction');pants(180,370);panel(965,315,610,380,'5 · three E₈ chart lanes','three related 8D views, with centres retained');charts(995,365);path('M 780 695 C 780 730 780 740 780 770','arrow');panel(25,735,650,280,'6 · full Monster carrier','fine + coarse typed accounting');counts(190,775);panel(710,735,865,280,'7 · 24D polarised readout','three 8D lanes, paired channels, geometric head score');readout(735,775);txt(28,1050,'Selected trace view: '+mode+' · illustrative geometry; live values must come from source-owned DuckDB replay','small')}
+clear();render('all');document.querySelectorAll('button').forEach(b=>b.onclick=()=>{document.querySelectorAll('button').forEach(x=>x.classList.remove('active'));b.classList.add('active');render(b.dataset.mode)});
 </script>
 </body>
 </html>
