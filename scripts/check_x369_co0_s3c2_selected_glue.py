@@ -124,12 +124,12 @@ def certify():
     assert source_r_fixed == 3
     assert target_w_fixed == 0
 
-    source_chars = dict(identity=int(r9.trace() * 0 + 9),
-                        cycle=int(r9.trace()),
-                        transposition=int(s9.trace()))
-    target_chars = dict(identity=int(eye(24).trace()),
-                        cycle=int(w.trace()),
-                        transposition=int(s.trace()))
+    source_chars = dict(identity_trace=9,
+                        cycle_trace=int(r9.trace()),
+                        transposition_trace=int(s9.trace()))
+    target_chars = dict(identity_trace=int(eye(24).trace()),
+                        cycle_trace=int(w.trace()),
+                        transposition_trace=int(s.trace()))
     source_mult = s3_multiplicities(**source_chars)
     target_mult = s3_multiplicities(**target_chars)
     assert source_mult == source_s3_multiplicities()
