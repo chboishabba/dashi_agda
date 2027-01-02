@@ -240,3 +240,33 @@ So the earlier “norm-similitude still open” status is now closed positively:
 > The punctured (3\operatorname{std}) sector admits an explicit rank-six (S_3)-equivariant, scaled-isometric integral sublattice inside the concrete Leech lattice.
 
 This remains a selected (W_L/S_L) punctured-sector theorem. It is not a literal 9D source weld, does not preserve the old (E_8^3) glue chamber (K), and does not by itself establish a QEC code or Monster/VOA product homomorphism.
+
+
+## Primitive closure
+
+The generated scaled basis is not primitive in (Lambda_{24}). Smith normal form in the certified integral Leech basis gives invariant factors
+[
+(1,3,3,3,3,3),
+]
+so the saturation index is (3^5=243).
+
+The primitive closure inside (Lambda_{24}) has exact Gram matrix
+[
+egin{pmatrix}
+72&-6&-6&18&18&0\\
+-6&4&-2&0&-6&0\\
+-6&-2&4&0&6&0\\
+18&0&0&12&18&0\\
+18&-6&6&18&52&2\\
+0&0&0&0&2&4
+end{pmatrix},
+]
+with:
+
+- discriminant (15{,}552);
+- minimum physical norm (4);
+- an attaining primitive-basis coordinate vector ((-1,-4,-2,3,-1,0)).
+
+The minimum is exact: the existing Leech rootlessness owner gives the lower bound (4) for every nonzero Leech vector, and the displayed vector attains it.
+
+This is the correct lattice object for any downstream code analysis. It is an (S_3\times C_2)-stable primitive Leech sublattice for the selected punctured sector, but it is not yet a quantum code: no stabilizer, logical-qudit identification, noise channel, decoder, or threshold has been defined.
