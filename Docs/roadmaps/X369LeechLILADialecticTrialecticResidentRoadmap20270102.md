@@ -1130,3 +1130,43 @@ The remaining choice is explicit:
 - keep the literal source and selected (K), then enumerate/prove the
   stabilizer of (K) for a universal stabilizer-level exclusion or a new
   compatible triple.
+
+
+## 22. Consumer Step 1: primitive-Leech discriminant classification paid
+
+The first consumer cut is implemented by
+`scripts/check_x369_primitive_leech_discriminant.py` and documented in
+`Docs/proofs/X369PrimitiveLeechDiscriminantClassification20270103.md`.
+
+For the primitive closure `L` of the positive rank-six punctured-sector image,
+the exact certificate is:
+
+| item | result |
+| --- | --- |
+| rank | `6` |
+| discriminant | `15552 = 2^6 · 3^5` |
+| Smith invariants | `(2, 2, 6, 6, 6, 18)` |
+| `L*/L` | `Z/2 ⊕ Z/2 ⊕ (Z/6)^3 ⊕ Z/18` |
+| discriminant form | `q([x]) = xᵀG⁻¹x mod 2Z` |
+| minimum norm | `4` |
+| kissing number | `12` (`8` two-four, `4` octad) |
+| actor descent | `W_L` and `S_L` preserve `G` and the discriminant relations |
+
+The exact shell pairwise inner-product multiset is
+`{-4: 6, -2: 12, 0: 36, +2: 12}`. A named catalogue isometry class is
+deliberately not asserted: determinant and shell data are invariants, not a
+complete classification certificate. This also closes the casual direct
+`A₂³` identification without inventing a replacement name.
+
+### Consumer phase status
+
+| phase | status | next paid object |
+| --- | --- | --- |
+| 1. lattice/discriminant classification | **complete for selected `L`** | none |
+| 2. QEC adapter | open | 2-/3-primary form, isotropic subgroups, rate/distance |
+| 3. GRQFT adapter | downstream | coarse observable factorisation |
+| 4. KK / `E₆` / `SU(3)` adapter | downstream | inner-product/Haar/Wilson pushforward |
+| 5. periodic-table adapter | downstream | physical-realisation contract |
+
+The next max-cut is Step 2, beginning with the 3-primary discriminant form.
+No QEC threshold or physics claim is promoted by this classification alone.
