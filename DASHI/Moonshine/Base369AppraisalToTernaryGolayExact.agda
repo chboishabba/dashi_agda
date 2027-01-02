@@ -181,6 +181,7 @@ record AppraisalGolayAuthorityBoundary : Set where
     coordinateBidiProved : Bool
     explicitGolayEncodingUsed : Bool
     codewordCountMatched : Bool
+    coordinateF3LinearityDerived : Bool
     m12ActionDerived : Bool
     leechLatticeDerived : Bool
     monsterRepresentationDerived : Bool
@@ -191,4 +192,4 @@ canonicalAppraisalGolayAuthorityBoundary :
   AppraisalGolayAuthorityBoundary
 canonicalAppraisalGolayAuthorityBoundary =
   appraisalGolayAuthorityBoundary
-    true true true false false false
+    true true true false false false false
