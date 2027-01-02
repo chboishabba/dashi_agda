@@ -124,3 +124,51 @@ There are now only two honest paths:
 2. **Keep the literal X369 source and old (K):** enumerate/prove the relevant stabilizer of (K) and test whether it contains a non-abelian triple with the source character, rather than reusing (W_L).
 
 The existing repo does not justify silently identifying either path with the other.
+
+
+## Punctured-work reconciliation
+
+The repository already contains the punctured route that the representation audit must not relist as missing.
+
+The relevant owners are:
+
+- DASHI/Reasoning/LeechPuncturedNineLearningBridgeExact.agda: eight nonzero F3^2 sheet points, three labelled wave lanes, coefficient/point antipode distinction, exact antipode involution, and a retained centre-side residual.
+- DASHI/Reasoning/LeechPuncturedNineArithmeticExact.agda: 9=1+8, 8=4x2, and 24=3x8, with the explicit warning that site amplitudes, non-DC modes, and dual characters are not identified merely by cardinality.
+- DASHI/Reasoning/Leech369TrialecticWaveLearningArchitectureBidiExact.agda: the three-lane A/B/Z architecture, separate C2/C3 actions, and the 3x24 / 8x9 bookkeeping.
+- DASHI/Cognition/PNF/X369FullNativeE8LeechPriorWeldExact.agda: native9 <-> wave8 plus centre BIDI, centre-retention necessity, and the explicit boundary that an ambient 8D chart is not automatically an E8 root-lattice or Leech action.
+- DASHI/Cognition/PNF/X369Source384ChartMetricExact.agda and X369CompletedTorusZeroZetaWeldExact.agda: the existing lane/centre factorisations and exact finite C3 chart actions.
+
+Therefore the status is not “punctured work missing”:
+
+| Cut | Status |
+|---|---|
+| Eight-point punctured sheet | **Already present** |
+| Three 8-coordinate wave lanes / ambient 24 packet | **Already present** |
+| Antipode and coefficient-sign distinction | **Already present** |
+| Retained DC/centre residual | **Already present** |
+| A/B/Z trialectic/pants wiring | **Already present** |
+| Literal source S3 decomposition 2·1 + sgn + 3·std | **Paid by the character audit** |
+| Abstract compatibility of the 3·std sector with a 12·std target | **Not obstructed** |
+| Explicit source-specific 6-to-24 S3-equivariant map into W_L | **Not yet inhabited by the punctured owners** |
+| Integral/Leech membership and selected-K preservation for that map | **Not paid; selected W_L,K path is excluded** |
+
+The key distinction is between three eight-dimensional objects that the repository deliberately keeps separate:
+
+1. the eight nonzero spatial points of the punctured 3x3 sheet;
+2. the eight non-DC Fourier coordinates in R9 = R plus W8;
+3. the 3·std six-dimensional S3-isotypic summand of the literal nine-dimensional source representation.
+
+The first two have dimension eight but are not identified without a chosen transform. The third has dimension six and is a representation-theoretic quotient/complement, not the whole three-lane 24-coordinate packet. The existing Agda owners preserve exactly these distinctions.
+
+So the punctured result changes the frontier:
+
+> The consumer-relative punctured/wave architecture is already built. What remains is only the stronger lattice statement: choose an explicit 3·std source sector, inhabit its S3-equivariant map into the selected 12·std Leech actor, and then separately prove integrality/glue preservation. The existing punctured BIDI does not silently supply those stronger witnesses.
+
+This also narrows the Co0 search. A universal no-go for the literal 9D source cannot be inferred from the fixed-point-free W_L target alone, because the punctured 3·std sector is character-compatible. Conversely, finding a compatible abstract real map would not settle the requested integral bridge: W_L still fails the selected old E8^3 glue K, and the punctured spatial chart is not itself a Leech lattice submodule.
+
+The honest next cuts are therefore:
+
+1. retain the existing punctured route as complete for the geometric/readout architecture;
+2. if the pure-math target is the selected K, prove a K-stabilizer no-go or find a different K-preserving non-abelian actor;
+3. if the target is the W_L-invariant 2B carrier, construct the explicit 3·std map there and test integral membership;
+4. do not relabel the existing 24=3x8 wave BIDI as that integral 6-to-24 source intertwiner.
