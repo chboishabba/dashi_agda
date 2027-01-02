@@ -99,27 +99,29 @@ def target_actor():
 
 
 def explicit_intertwiner():
-    # A deterministic rank-six member of Hom_S3(3·std, 12·std).
+    # This member is selected by matching three mutually orthogonal
+    # S_L-fixed source standard generators to three target multiplicity
+    # directions with squared norms (2, 6, 2).  It is exact over Q.
     return Matrix([
-        [1, -3, -1, 2, 1, -2],
-        [-1, 0, 0, 0, 0, 0],
-        [-2, 0, 1, 1, -1, -1],
-        [-2, 1, 2, -1, -2, 1],
+        [-3/2, 0, 5/2, -2, 0, 0],
+        [-3/2, 0, -3/2, 0, 0, 0],
+        [-3/2, 3, 1/2, -1, 0, 0],
+        [3/2, 0, -1/2, -2, 0, 0],
         [0, 0, 0, 0, 0, 0],
-        [2, 0, 2, -1, 2, -1],
-        [-2, 3, -1, 2, -1, 2],
+        [-3/2, 3, -1/2, 1, 0, 0],
+        [-3/2, 0, -1/2, -2, 0, 0],
         [0, 0, 0, 0, 0, 0],
-        [1, 1, 1, 1, 1, 1],
+        [-3/2, 0, -5/2, 2, 0, 0],
         [0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 3, 0],
+        [0, 0, 0, 0, 0, -3],
         [0, 0, 0, 0, 0, 0],
-        [0, 0, 0, 0, 0, 0],
-        [0, 0, 0, 0, 0, 0],
-        [1, 0, 0, 0, 0, 0],
-        [0, 0, 0, 0, 0, 0],
-        [0, 0, 0, 0, 0, 0],
+        [3/2, 0, -3/2, 0, 0, 0],
         [0, 0, 0, 0, 0, 0],
         [0, 0, 0, 0, 0, 0],
         [0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, -3, 3],
         [0, 0, 0, 0, 0, 0],
         [0, 0, 0, 0, 0, 0],
         [0, 0, 0, 0, 0, 0],
@@ -191,9 +193,18 @@ def certify():
     source_gram = u.T * u
     image_gram = mf.T * mf
     is_similitude, ratio = scalar_multiple(image_gram, source_gram)
+    assert is_similitude and ratio == 48
+    physical_gram = image_gram / 8
+    physical_ratio = ratio / 8
+    assert physical_ratio == 6
+    # The source Gram is three copies of 3*A2, whose minimum is 6.
+    # The Construction-A Leech metric is integer-coordinate norm / 8.
+    minimum_physical_norm = 6 * 6
+    physical_discriminant = int(physical_gram.det())
+    assert physical_discriminant == 918330048
 
     return {
-        "status": "integral_invariant_submodule_found_norm_similitude_not_paid",
+        "status": "integral_scaled_isometric_punctured_leech_submodule_found",
         "source_sector_dimension": 6,
         "source_sector": "3·standard",
         "target_actor": "W_L,S_L",
@@ -205,8 +216,11 @@ def certify():
         "actor_closure": True,
         "source_gram": source_gram.tolist(),
         "image_gram": image_gram.tolist(),
-        "scaled_euclidean_gram": False,
-        "similitude_ratio": str(ratio),
+        "scaled_euclidean_gram": True,
+        "coordinate_gram_ratio": str(ratio),
+        "physical_leech_gram_ratio": str(physical_ratio),
+        "physical_discriminant": physical_discriminant,
+        "minimum_physical_norm": minimum_physical_norm,
         "selected_old_glue_K_preservation": False,
         "selected_old_glue_counterexample": glue_witness,
         "universal_Co0_claimed": False,
