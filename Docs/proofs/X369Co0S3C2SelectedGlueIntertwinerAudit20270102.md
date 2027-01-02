@@ -207,3 +207,36 @@ Thus the punctured route is stronger than a character-level permission: there is
 This is not a universal nonexistence result for norm-similitudes. The equivariant map space remains 36-dimensional, so the next lattice question is now sharply stated: search that exact rational intertwiner space for a positive-rank map satisfying both Leech membership and (F^TF=cG_{\mathrm{source}}). The current witness proves existence of the invariant integral carrier, not the stronger metric weld.
 
 It also does **not** turn the selected old-glue route positive: (W_L(K)\neq K) remains the committed obstruction.
+
+
+## Metric weld result
+
+The 36-dimensional equivariant search now has a positive exact solution. The checker was upgraded to a rational (F) satisfying
+[
+W_LF=FR_6,qquad S_LF=FS_6,qquad
+F^TF=3G_{\mathrm{source}}.
+]
+
+The first integer scale whose six columns satisfy concrete Construction-A Leech membership is (4). With the Leech metric normalized as integer-coordinate norm divided by (8), the resulting lattice basis satisfies
+[
+(4F)^T G_{\Lambda_{24}}(4F)=6G_{\mathrm{source}}.
+]
+
+The exact generated sublattice receipt is:
+
+| Quantity | Value |
+|---|---:|
+| Source sector | (3\operatorname{std}), dimension 6 |
+| Equivariant rank | 6 |
+| Minimal membership scale | 4 |
+| Physical Gram ratio | 6 |
+| Physical discriminant of generated basis | 918,330,048 |
+| Minimum physical norm of generated lattice | 36 |
+| (W_L,S_L) closure | proved by intertwining |
+| Selected old glue (K) | still not preserved |
+
+So the earlier “norm-similitude still open” status is now closed positively:
+
+> The punctured (3\operatorname{std}) sector admits an explicit rank-six (S_3)-equivariant, scaled-isometric integral sublattice inside the concrete Leech lattice.
+
+This remains a selected (W_L/S_L) punctured-sector theorem. It is not a literal 9D source weld, does not preserve the old (E_8^3) glue chamber (K), and does not by itself establish a QEC code or Monster/VOA product homomorphism.
