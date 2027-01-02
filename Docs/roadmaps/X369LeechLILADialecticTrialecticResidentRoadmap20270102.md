@@ -958,3 +958,108 @@ The finite grid laws of
 already pay native adjacency and marked-source closure. They explicitly do not
 pay a Leech action. Monster/VOA/Griess transport and the (196884)
 representation calculation remain downstream of this source-action boundary.
+
+
+## 20. Source-group/frame-shape cut
+
+The exact signed matrices induced by
+`X369OriginalSignedSourceGridAutomorphismExact.agda` are now recorded by
+`scripts/check_x369_source_group_frame_shapes.py`.
+
+With (r(x,y,z)=(y,z,x)), (s(x,y,z)=(z,y,x)), the source matrices are
+
+[
+R=\operatorname{diag}(r,r,r),\qquad
+S=\operatorname{diag}(s,-s,s),\qquad
+N=-I_9.
+]
+
+They satisfy
+
+[
+R^3=S^2=N^2=1,qquad SRS=R^{-1},qquad [N,R]=[N,S]=1.
+]
+
+Therefore the exact generated source group is
+
+[
+\langle R,S,N\rangle \cong S_3\times C_2,
+qquad |\langle R,S,N\rangle|=12.
+]
+
+The (9)-dimensional source representation has:
+
+| Generator/type | Order | Trace | Fixed rank | Characteristic polynomial |
+| --- | ---: | ---: | ---: | --- |
+| (R) | 3 | 0 | 3 | ((x-1)^3(x^2+x+1)^3) |
+| (S) | 2 | 1 | 5 | ((x-1)^5(x+1)^4) |
+| (N) | 2 | -9 | 0 | ((x+1)^9) |
+| (RN) | 6 | 0 | 0 | ((x+1)^3(x^2-x+1)^3) |
+
+As an (S_3\times C_2) representation, it decomposes as
+
+[
+\bigl(2\,\mathbf 1_{S_3}\oplus\operatorname{sgn}_{S_3}
+\oplus3\,\operatorname{std}_{S_3}\bigr)
+\otimes\operatorname{sgn}_{C_2}.
+]
+
+Its minimal faithful integral real representation has dimension (3)
+((2)-dimensional (S_3) standard representation plus the (C_2) sign line).
+
+### Consequence for the existing (P,Q) family
+
+The existing (P,Q) actors generate an abelian (C_6). Therefore they cannot
+realise the full source triple: if (R) maps to the nontrivial order-three
+element (P) or (P^2), every candidate image of (S) inside
+(langle P,Qangle) commutes with it, contradicting (SRS=R^{-1}).
+
+This is stronger than the earlier “fixed-point-free versus glue-preserving”
+separation: the checked (P,Q) family is structurally too small for the
+non-abelian source action, independently of lattice membership.
+
+### Co(_0) frame-shape comparison
+
+For an order-three orthogonal operator in (24) dimensions, fixed rank (f)
+gives characteristic polynomial
+
+[
+(x-1)^f(x^2+x+1)^{(24-f)/2}.
+]
+
+The standard Co(_0) order-three frame-shape data include fixed ranks
+(12,8,6) (traces (6,0,-3)) and the fixed-point-free Eisenstein case
+(f=0) (trace (-12), characteristic polynomial
+((x^2+x+1)^{12})). The source (R) has fixed rank (3), so it is not itself
+a (24)-dimensional Co(_0) class; any Leech comparison requires a
+(15)-dimensional complement.
+
+In particular, the intrinsic fixed-point-free (W) cannot contain the
+(9)-dimensional source representation as an invariant subrepresentation:
+(W) has fixed rank (0), whereas (R) already has three fixed directions.
+This is a necessary representation-level obstruction, not yet a nonlinear
+finite-state no-go theorem.
+
+The frame-shape reference is the published Co(_0) table in
+[Höhn--Mason, Table 1](https://web.math.sinica.edu.tw/bulletin_ns/20192/2019204.pdf#page=12);
+the repository audit remains the source-owned computation and does not promote
+the external table into a new DASHI theorem.
+
+### Revised first-arrow status
+
+The explicit coordinate (C_6) family is now ruled out for two independent
+reasons:
+
+1. it is abelian, while the source group is (S_3\times C_2);
+2. its order-three actor is not fixed-point-free, while (W) is fixed-point-free
+   but cannot contain the source (R) invariantly.
+
+The remaining positive/negative cut is therefore narrower:
+
+- search for a **non-abelian** certified Co(_0) triple satisfying the
+  (S_3\times C_2) relations and the source frame/trace constraints; or
+- prove that no such triple preserves the selected glue and source map.
+
+This still does not constitute a universal Co(_0) obstruction. It closes the
+existing (P,Q) candidate family and excludes the fixed-point-free (W) route
+under the invariant-linear-subspace interpretation.
