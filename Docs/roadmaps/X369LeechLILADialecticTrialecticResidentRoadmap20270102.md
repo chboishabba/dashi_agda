@@ -1170,3 +1170,37 @@ complete classification certificate. This also closes the casual direct
 
 The next max-cut is Step 2, beginning with the 3-primary discriminant form.
 No QEC threshold or physics claim is promoted by this classification alone.
+
+
+## 23. Consumer Step 2: 3-primary isotropic cut
+
+The 3-primary discriminant form is now enumerated by
+`scripts/check_x369_primitive_leech_3primary.py`, with the result recorded in
+`Docs/proofs/X369PrimitiveLeech3PrimaryIsotropicCut20270103.md`.
+
+The exact finite result is:
+
+| object | result |
+| --- | --- |
+| `D₃` | `(Z/3)^3 ⊕ Z/9`, order `243`, exponent `9` |
+| `D₃[3]` | `(Z/3)^4`, order `81` |
+| q-zero elements | `27` in `D₃`, `27` in `D₃[3]` |
+| q-isotropic subgroup sizes | `1`, `3`, and `9` |
+| maximal isotropic subgroups | `4`, all order `9` |
+| actor-invariant isotropic subgroups | trivial plus one order-`3` subgroup |
+| actor-invariant maximal isotropic subgroup | **none** |
+
+The unique nontrivial invariant subgroup is setwise fixed by both `W_L` and
+`S_L`; its nonzero elements are fixed by `W_L` and exchanged by `S_L`. It
+produces an even overlattice of discriminant `1728`. The maximal isotropic
+extensions would have discriminant `192`, but all four fail full selected-actor
+invariance.
+
+### Revised consumer status
+
+Step 2 now has a precise negative boundary for the strongest symmetric route:
+there is no `W_L/S_L`-invariant maximal isotropic subgroup of this selected
+3-primary discriminant form. This is not a QEC no-go theorem. The remaining
+adapter choices are to use the invariant order-`3` subgroup, define a different
+symplectic/physical structure, or relax full actor invariance before measuring
+rate, distance, or thresholds.
