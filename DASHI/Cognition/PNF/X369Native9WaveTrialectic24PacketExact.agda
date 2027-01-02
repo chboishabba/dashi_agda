@@ -22,6 +22,8 @@ open import Agda.Builtin.Nat using (Nat; _+_; _*_)
 open import Data.Empty using (⊥)
 
 import DASHI.Foundations.Base369NineCoordinateAggregateBridgeExact as Native9
+import DASHI.Cognition.PNF.X369NativeNineStageThirteenChartExact as StageChart
+import DASHI.Biology.RelationalAppraisalPointedPhaseExact as Rel
 import DASHI.Foundations.Base369MobiusTransport as Polarity
 import DASHI.Reasoning.LeechPuncturedNineLearningBridgeExact as Puncture
 import DASHI.Reasoning.LeechPuncturedNineArithmeticExact as Arithmetic
@@ -103,6 +105,62 @@ packetCarriesAttachedFace :
   Native9WavePacket Coefficient →
   Attached.TrialecticAttachedTwoCell
 packetCarriesAttachedFace = attachedFace
+
+
+------------------------------------------------------------------------
+-- 2b. Reuse the already-existing native Stage13 source chart.
+--
+-- This is the concrete finite source witness that the generic packet
+-- contract must eventually consume.  It preserves the nine native trits
+-- while retaining the independent four Stage13 residual/centre values.
+------------------------------------------------------------------------
+
+record Native9Stage13Witness : Set where
+  constructor native9-stage13-witness
+  field
+    sourceNine : Native9.NineTrits
+    stageResidual : StageChart.StageFour
+    sourceCentral : Rel.SourceCentralCompletionCarrier
+    native9RoundTrip :
+      StageChart.nativeNineFromCentral sourceCentral ≡ sourceNine
+    stageFourRoundTrip :
+      StageChart.stageFourFromCentral sourceCentral ≡ stageResidual
+
+open Native9Stage13Witness public
+
+stage13Witness :
+  Native9.NineTrits →
+  StageChart.StageFour →
+  Native9Stage13Witness
+stage13Witness sourceNine stageResidual =
+  native9-stage13-witness
+    sourceNine
+    stageResidual
+    central
+    (StageChart.nineBidi sourceNine stageResidual)
+    (StageChart.fourBidi sourceNine stageResidual)
+  where
+    central : Rel.SourceCentralCompletionCarrier
+    central = StageChart.sourceCentralFromNinePlusFour
+      sourceNine stageResidual
+
+stage13WitnessPreservesSource :
+  (sourceNine : Native9.NineTrits)
+  (stageResidual : StageChart.StageFour) →
+  StageChart.nativeNineFromCentral
+    (sourceCentral (stage13Witness sourceNine stageResidual))
+  ≡ sourceNine
+stage13WitnessPreservesSource sourceNine stageResidual =
+  native9RoundTrip (stage13Witness sourceNine stageResidual)
+
+stage13WitnessPreservesIndependentResidual :
+  (sourceNine : Native9.NineTrits)
+  (stageResidual : StageChart.StageFour) →
+  StageChart.stageFourFromCentral
+    (sourceCentral (stage13Witness sourceNine stageResidual))
+  ≡ stageResidual
+stage13WitnessPreservesIndependentResidual sourceNine stageResidual =
+  stageFourRoundTrip (stage13Witness sourceNine stageResidual)
 
 ------------------------------------------------------------------------
 -- 3. The actual source-dependent weld contract.
