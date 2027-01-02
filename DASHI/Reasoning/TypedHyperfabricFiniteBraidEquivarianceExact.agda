@@ -285,3 +285,32 @@ canonicalTypedHyperfabricFiniteBraidBoundary =
     false refl
     false refl
     "FiniteBraidRhizomeCalculus owns Braid2 deformation/action. A TypedHyperfabric admits that deformation only after explicit vertex/edge actions, invertible stalk maps, incidence transport and restriction equivariance are supplied. Section transport is an additional witness. Ordered action traces retain provenance/history but do not by themselves pay this physical equivariance obligation, and braid equivariance does not create consumer quotient authority."
+
+
+------------------------------------------------------------------------
+-- GENERIC BRAID-DEFORMATION LIFT
+--
+-- The reusable generic seam is a dependent type: a fabric supplies explicit
+-- equivariance, and a section-transport witness then lifts the braid action.
+-- No arbitrary-fabric action is inferred from an ordered trace.
+------------------------------------------------------------------------
+
+BraidDeformationLiftedToGenericHyperfabricTransport :
+  ∀ {Vertex Edge : Set}
+    {fabric : Hyperfabric.TypedHyperfabric Vertex Edge} →
+  TypedHyperfabricBraidEquivariance fabric → Set₁
+BraidDeformationLiftedToGenericHyperfabricTransport action =
+  TypedHyperfabricBraidSectionTransport action
+
+genericBraidDeformationLiftedToGenericHyperfabricTransport :
+  ∀ {Vertex Edge : Set}
+    {fabric : Hyperfabric.TypedHyperfabric Vertex Edge}
+    (action : TypedHyperfabricBraidEquivariance fabric) →
+  Set₁
+genericBraidDeformationLiftedToGenericHyperfabricTransport =
+  BraidDeformationLiftedToGenericHyperfabricTransport
+
+canonicalGenericBraidDeformationLift :
+  BraidDeformationLiftedToGenericHyperfabricTransport
+    strandBraidEquivariance
+canonicalGenericBraidDeformationLift = strandSectionTransport

@@ -34,3 +34,18 @@ finiteTwoStrandSpecimenHasSectionTransport :
   Bridge.finiteTwoStrandSectionTransportConstructed
     Bridge.canonicalTypedHyperfabricFiniteBraidBoundary ≡ true
 finiteTwoStrandSpecimenHasSectionTransport = refl
+
+
+genericBraidLiftIsExplicitlyTyped :
+  Bridge.BraidDeformationLiftedToGenericHyperfabricTransport
+    Bridge.strandBraidEquivariance
+  ≡
+  Bridge.TypedHyperfabricBraidSectionTransport
+    Bridge.strandBraidEquivariance
+genericBraidLiftIsExplicitlyTyped = refl
+
+canonicalGenericBraidLiftIsConstructed :
+  Bridge.canonicalGenericBraidDeformationLift
+  ≡
+  Bridge.strandSectionTransport
+canonicalGenericBraidLiftIsConstructed = refl
