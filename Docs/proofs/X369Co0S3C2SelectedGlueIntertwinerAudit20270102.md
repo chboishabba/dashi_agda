@@ -172,3 +172,38 @@ The honest next cuts are therefore:
 2. if the pure-math target is the selected K, prove a K-stabilizer no-go or find a different K-preserving non-abelian actor;
 3. if the target is the W_L-invariant 2B carrier, construct the explicit 3·std map there and test integral membership;
 4. do not relabel the existing 24=3x8 wave BIDI as that integral 6-to-24 source intertwiner.
+
+
+## Explicit punctured 6-to-24 computation
+
+The punctured standard-sector calculation is now executable in:
+
+scripts/check_x369_punctured_standard_wl_intertwiner.py
+
+It uses the actual X369 source matrices, extracts the rank-six (3\operatorname{std}) sector with the representation projector
+[
+P_{\mathrm{std}}=(2I-R-R^2)/3,
+]
+and uses an explicit rank-six matrix (F) satisfying
+[
+W_LF=F R_6,qquad S_LF=F S_6.
+]
+
+The exact result is:
+
+| Test | Result |
+|---|---|
+| Source sector | rank 6, (3\operatorname{std}) |
+| Equivariance under (S_3) | **Pass** |
+| Rank of (F) | **6** |
+| First integer scale with all six columns in Construction-A Leech membership | **4** |
+| Closure under (W_L,S_L) | **Pass**, because (R_6,S_6) are integral |
+| Selected old (E_8^3) glue (K) | **Still not preserved** |
+| Scaled Euclidean Gram similitude | **Fails for this explicit integral witness** |
+| QEC parameters/threshold | **Not claimed** |
+
+Thus the punctured route is stronger than a character-level permission: there is an explicit integral invariant rank-six Leech submodule for the selected (W_L,S_L) actor after scale four. But the witness is not an isometric copy of the source (3\operatorname{std}) lattice: its image Gram matrix is not a scalar multiple of the source-sector Gram matrix.
+
+This is not a universal nonexistence result for norm-similitudes. The equivariant map space remains 36-dimensional, so the next lattice question is now sharply stated: search that exact rational intertwiner space for a positive-rank map satisfying both Leech membership and (F^TF=cG_{\mathrm{source}}). The current witness proves existence of the invariant integral carrier, not the stronger metric weld.
+
+It also does **not** turn the selected old-glue route positive: (W_L(K)\neq K) remains the committed obstruction.
