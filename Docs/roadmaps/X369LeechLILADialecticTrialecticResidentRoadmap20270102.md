@@ -554,3 +554,54 @@ It remains an illustrative renderer until connected to DuckDB, but the visual vo
 - the three E₈ lanes are coupled A/B/Z views, not independent activations;
 - the 24D packet is a consumer readout, not the 196884 carrier;
 - the Monster arithmetic is shown as fine plus coarse capacity, not as a representation decomposition.
+
+
+## 13. Native9-to-trialectic packet weld (2027-01-02)
+
+The repository audit found the finite ingredients already present, but no single typed boundary that carries them into the proposed resident readout. The new leaf
+
+- [X369Native9WaveTrialectic24PacketExact.agda](https://github.com/chboishabba/dashi_agda/blob/roadmap/x369-lila-pants-trialectic-20270102/DASHI/Cognition/PNF/X369Native9WaveTrialectic24PacketExact.agda)
+
+now makes that boundary explicit.
+
+### Admitted packet shape
+
+    NineTrits
+      -> (A lane, Z lane, B lane)
+      -> three x eight punctured-wave coordinates = 24D
+      + one retained centre per lane
+      + C3 phase
+      + C2 polarity
+      + attached trialectic face
+
+The module reuses the existing NineTrits, punctured-nine WaveBlock24, OrientationPolarity, C3, and TrialecticAttachedTwoCell owners. It does not identify the punctured eight-point carrier with E8 roots, with the SU(3) adjoint, or with a language-model logit space.
+
+### What this closes
+
+| Obligation | Status |
+| --- | --- |
+| Typed A/Z/B lane packet | Implemented as TrialecticWave24Packet |
+| Independent DC/centre retention | Implemented in every WaveLane |
+| 24D width accounting | Exact 3 x 8 = 24 reuse |
+| Native source carried with packet | Implemented by Native9WavePacket |
+| C3 phase and polarity retained | Implemented as explicit fields |
+| Trialectic attached face retained | Implemented as explicit field |
+| Source-preserving chart contract | Required by Native9WaveChartContract.decodeEncode |
+| Mediated Z contract | Required by MediatedZContract.mediatedBySameSourceOperation |
+| Actual source encoder/decoder | Still unpaid |
+| Actual seam-mediated Z implementation | Still unpaid |
+| Native9 -> 24D same-object round trip | Still unpaid |
+| SU(3)/E8 same-object identification | Not claimed; requires a separate source-backed theorem |
+
+The fail-closed admission receipt is intentionally refused until the source address, centres, phase, polarity, attached face, and round trip are all supplied. This is the correct status for the current runtime: the six-float decoder and a dimension/cardinality match cannot inhabit the contract.
+
+### Remaining implementation order
+
+1. **Source-owned chart instance.** Construct the actual Native9WaveChartContract from the existing three-cube/native9 owner and the punctured-nine centre/residual owner. It must emit A/Z/B lanes, not three copies.
+2. **Pants/trialectic mediator.** Implement derivedZ from the typed five-field seam and attached face, with phase, polarity, and residual witnesses retained.
+3. **Round-trip witness.** Prove decode (encode source) ≡ just source, including the centre/residual and seam witnesses; reject any projection that loses them.
+4. **Continuous chart bridge.** Only after the finite round trip exists, attach the optional three-lane E8/SU(3) readout as a consumer transformation with an explicit equivariance/scale law. No 8D width match may be promoted to an identity.
+5. **Runtime trace/ABI.** Emit the packet fields into DuckDB and bind the SPV wave/head path only to an admitted packet; otherwise return the refusal receipt.
+6. **Acceptance.** Add Agda 2.9 replay, CPU/SPV parity, timestamped tiers, and matched TinyStories/readout measurements.
+
+This makes the current gap precise: the repo already has the source geometry, phase/polarity, wave arithmetic, and trialectic face owners; the missing item is the inhabited same-object source-to-packet/mediated-Z/round-trip weld, followed by the optional continuous readout bridge.
