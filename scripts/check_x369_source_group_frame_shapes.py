@@ -76,7 +76,7 @@ def signed_cycle_data(a: Matrix) -> tuple[tuple[int, int], ...] | None:
 
 def source_matrices() -> tuple[Matrix, Matrix, Matrix, Matrix]:
     identity = eye(9)
-    rotation = perm3((1, 2, 0))
+    rotation = perm3((2, 0, 1))
     mirror = perm3((2, 1, 0))
     source_rotate = Matrix.diag(rotation, rotation, rotation)
     source_mirror = Matrix.diag(mirror, -mirror, mirror)
